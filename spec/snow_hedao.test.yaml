@@ -51,7 +51,7 @@ deploy:
       - send: "xJ{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("待确认", 1, true)
       - send: "xJ{Escape}"
-        assert: commit == nil and #cand == 0
+        assert: commit == nil and tostring(#cand) == "0"
       - send: "xnJ"
         assert: commit == nil and cand[1].comment:find("待确认", 1, true)
       - send: "xJb"
