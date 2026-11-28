@@ -64,70 +64,80 @@ deploy:
       - send: "xJ{Escape}"
         assert: commit == nil and tostring(#cand) == "0"
       - send: "xnJ"
-        assert: commit == nil and cand[1].comment == "__外"
+        assert: commit == nil and cand[1].comment:find("__外", 1, true) == 1
       - send: "xJb"
         assert: commit == "除外"
       - send: "xJ "
         assert: commit == "除外"
       - send: "xJ1"
-        assert: commit == nil and cand[1].comment == "__外"
+        assert: commit == nil and cand[1].comment:find("__外", 1, true) == 1
       # SSSB: 完整连接保留在候选区。
       - send: "khwiJ"
-        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment:find("就_", 1, true) == 1
       # SSSBB: 完整连接保留在候选区。
       - send: "khwiuJ"
-        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment:find("就_", 1, true) == 1
       # SSSBBB: 完整连接保留在候选区。
       - send: "khwiuuJ"
-        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment:find("就_", 1, true) == 1
       - send: "khwiuJu"
-        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment:find("就_", 1, true) == 1
       - send: "khwiuuJ{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("_", 1, true)
       # SBSB: 完整连接保留在候选区。
       - send: "sudaZ"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       # SBSBB: 完整连接保留在候选区。
       - send: "sudaiZ"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       # SBSBBB: 完整连接保留在候选区。
       - send: "sudaioZ"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       - send: "sudaiZo"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       - send: "sudaioZ{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("_", 1, true)
       # SBSS: 完整连接保留在候选区。
       - send: "goxjS"
-        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment == "__中"
+        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment:find("__中", 1, true) == 1
       # SBSSB: 完整连接保留在候选区。
       - send: "goxjaS"
-        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment == "__中"
+        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment:find("__中", 1, true) == 1
       # SBSSBB: 完整连接保留在候选区。
       - send: "goxjaeS"
-        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment == "__中"
+        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment:find("__中", 1, true) == 1
       - send: "goxjaSe"
-        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment == "__中"
+        assert: commit == nil and cand[1].text == "过程中" and cand[1].comment:find("__中", 1, true) == 1
       - send: "goxjaeS{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("_", 1, true)
       # SSSSB: 完整连接保留在候选区。
       - send: "sldhuZ"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       # SSSSBB: 完整连接保留在候选区。
       - send: "sldhuaZ"
-        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment:find("在_", 1, true) == 1
       # four-character-core: 完整连接保留在候选区。
       - send: "xafsK"
-        assert: commit == nil and cand[1].text == "可持续发展" and cand[1].comment == "可_"
+        assert: commit == nil and cand[1].text == "可持续发展" and cand[1].comment:find("可_", 1, true) == 1
       # long-single: 完整连接保留在候选区。
       - send: "fauooeeF"
-        assert: commit == nil and cand[1].text == "非法" and cand[1].comment == "非_"
+        assert: commit == nil and cand[1].text == "非法" and cand[1].comment:find("非_", 1, true) == 1
       - send: "fauooeFe"
-        assert: commit == nil and cand[1].text == "非法" and cand[1].comment == "非_"
+        assert: commit == nil and cand[1].text == "非法" and cand[1].comment:find("非_", 1, true) == 1
       - send: "fauooeeF{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("_", 1, true)
       - send: "kyfsG"
         assert: commit == nil and cand[1].text == "科学发展观"
+      - send: "khwiJ"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment:find("〔续 ", 1, true) ~= nil
+      - send: "khwiJuu{BackSpace}"
+        assert: commit == nil and cand[1].text == "就可以" and preedit == "khwi·J 续[u]"
+      - send: "khwiJuu{BackSpace}{BackSpace}"
+        assert: commit == nil and cand[1].text == "就可以" and preedit == "khwi·J"
+      - send: "khwiJuu{BackSpace}{BackSpace}{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("_", 1, true)
+      - send: "khwiJuu{BackSpace}b"
+        assert: commit == "就可以"
   sbs:
     tests:
       - send: rug

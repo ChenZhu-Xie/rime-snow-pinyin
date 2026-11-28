@@ -1,3492 +1,3492 @@
-# input	tier	text	weight	direction
-b	0	但不	450335	pre
-b	0	但被	9999	pre
-b	0	但比	9999	pre
-baw	2	但并没有	18550	pre
-baw	2	但不限于	9	pre
-bawe	2	但不限于	9	pre
-bawei	2	但不限于	9	pre
-baweie	2	但不限于	9	pre
-bawo	2	但并没有	18550	pre
-bawou	2	但并没有	18550	pre
-bawoue	2	但并没有	18550	pre
-bb	1	但并不	60360	pre
-bbdbe	3	但并不代表	100	pre
-bbdbee	3	但并不代表	100	pre
-bbe	1	但并不	60360	pre
-bbeu	1	但并不	60360	pre
-bbeuo	1	但并不	60360	pre
-bbeuou	1	但并不	60360	pre
-bbfye	3	但并不妨碍	100	pre
-bbfyee	3	但并不妨碍	100	pre
-bbv	2	但并不是	18765	pre
-bbvi	2	但并不是	18765	pre
-bbvio	2	但并不是	18765	pre
-bbvioe	2	但并不是	18765	pre
-bd	1	但不到	1915	pre
-bd	1	但别的	100	pre
-bd	1	但不多	100	pre
-bdb	2	但不代表	100	pre
-bdbxe	2	但不代表	100	pre
-bdbxei	2	但不代表	100	pre
-bde	1	但不到	1915	pre
-bdea	1	但不到	1915	pre
-bdeae	1	但不到	1915	pre
-bdeaeu	1	但不到	1915	pre
-bdu	1	但别的	100	pre
-bdu	1	但不多	100	pre
-bdua	1	但不多	100	pre
-bduae	1	但不多	100	pre
-bduaeu	1	但不多	100	pre
-bdui	1	但别的	100	pre
-bduio	1	但别的	100	pre
-bduioa	1	但别的	100	pre
-be	0	但被	9999	pre
-bed	2	但不一定	6580	pre
-bed	2	但不确定	100	pre
-bedb	3	但并不代表	100	pre
-bedbo	3	但并不代表	100	pre
-bedboe	3	但并不代表	100	pre
-bede	2	但不一定	6580	pre
-bede	2	但不确定	100	pre
-bedeu	2	但不确定	100	pre
-bedeuo	2	但不确定	100	pre
-bedv	3	但不幸的是	100	pre
-bedve	3	但不幸的是	100	pre
-bedveo	3	但不幸的是	100	pre
-befy	3	但并不妨碍	100	pre
-befyo	3	但并不妨碍	100	pre
-befyoe	3	但并不妨碍	100	pre
-beh	2	但不喜欢	100	pre
-behe	2	但不喜欢	100	pre
-beheo	2	但不喜欢	100	pre
-beheoa	2	但不喜欢	100	pre
-beo	0	但被	9999	pre
-beoa	0	但被	9999	pre
-beoaa	0	但被	9999	pre
-beoaau	0	但被	9999	pre
-bev	2	但并不是	18765	pre
-bevo	2	但并不是	18765	pre
-bevou	2	但并不是	18765	pre
-bevouo	2	但并不是	18765	pre
-bew	2	但不至于	151	pre
-bewe	2	但不至于	151	pre
-bewea	2	但不至于	151	pre
-beweae	2	但不至于	151	pre
-bf	1	但并非	16335	pre
-bfd	2	但不确定	100	pre
-bfdqe	2	但不确定	100	pre
-bfdqee	2	但不确定	100	pre
-bfi	1	但并非	16335	pre
-bfie	1	但并非	16335	pre
-bfieo	1	但并非	16335	pre
-bfieou	1	但并非	16335	pre
-bg	1	但不管	23455	pre
-bg	1	但不敢	353	pre
-bga	1	但不敢	353	pre
-bgae	1	但不敢	353	pre
-bgaee	1	但不敢	353	pre
-bgaeeu	1	但不敢	353	pre
-bgu	1	但不管	23455	pre
-bgue	1	但不管	23455	pre
-bguee	1	但不管	23455	pre
-bgueeu	1	但不管	23455	pre
-bi	0	但比	9999	pre
-bib	2	但不代表	100	pre
-bibe	2	但不代表	100	pre
-bibee	2	但不代表	100	pre
-bibeee	2	但不代表	100	pre
-bie	0	但比	9999	pre
-biea	0	但比	9999	pre
-bieau	0	但比	9999	pre
-bieaua	0	但比	9999	pre
-bij	1	但毕竟	38850	pre
-bijq	1	但毕竟	38850	pre
-bijqe	1	但毕竟	38850	pre
-bijqeo	1	但毕竟	38850	pre
-biyw	3	但不仅限于	339	pre
-biywe	3	但不仅限于	339	pre
-biywee	3	但不仅限于	339	pre
-bj	1	但毕竟	38850	pre
-bj	1	但不久	8495	pre
-bjf	2	但不完全	100	pre
-bjfte	2	但不完全	100	pre
-bjfteo	2	但不完全	100	pre
-bjo	1	但毕竟	38850	pre
-bjoe	1	但毕竟	38850	pre
-bjoee	1	但毕竟	38850	pre
-bjoeea	1	但毕竟	38850	pre
-bju	1	但不久	8495	pre
-bjua	1	但不久	8495	pre
-bjuae	1	但不久	8495	pre
-bjuaeu	1	但不久	8495	pre
-bjv	2	但毕竟是	100	pre
-bjvi	2	但毕竟是	100	pre
-bjvie	2	但毕竟是	100	pre
-bjvieo	2	但毕竟是	100	pre
-bjywi	3	但不仅限于	339	pre
-bjywie	3	但不仅限于	339	pre
-bmw	2	但并没有	18550	pre
-bmwyo	2	但并没有	18550	pre
-bmwyoa	2	但并没有	18550	pre
-bn	1	但不能	77850	pre
-bna	1	但不能	77850	pre
-bnao	1	但不能	77850	pre
-bnaoe	1	但不能	77850	pre
-bnaoeu	1	但不能	77850	pre
-bob	2	但不是不	695	pre
-bobe	2	但不是不	695	pre
-bobei	2	但不是不	695	pre
-bobeie	2	但不是不	695	pre
-bof	2	但不完全	100	pre
-bofe	2	但不完全	100	pre
-bofeo	2	但不完全	100	pre
-bofeoi	2	但不完全	100	pre
-bov	2	但毕竟是	100	pre
-bove	2	但毕竟是	100	pre
-bovee	2	但毕竟是	100	pre
-boveeo	2	但毕竟是	100	pre
-bowj	3	但不是因为	100	pre
-bowje	3	但不是因为	100	pre
-bowjeo	3	但不是因为	100	pre
-bqb	1	但并不	60360	pre
-bqbu	1	但并不	60360	pre
-bqbuo	1	但并不	60360	pre
-bqbuoe	1	但并不	60360	pre
-bqf	1	但并非	16335	pre
-bqfe	1	但并非	16335	pre
-bqfeo	1	但并非	16335	pre
-bqfeoi	1	但并非	16335	pre
-bs	1	但不知	25500	pre
-bsu	1	但不知	25500	pre
-bsue	1	但不知	25500	pre
-bsuee	1	但不知	25500	pre
-bsueeu	1	但不知	25500	pre
-bsw	2	但不至于	151	pre
-bswe	2	但不至于	151	pre
-bswee	2	但不至于	151	pre
-bswpe	2	但不至于	151	pre
-bswpee	2	但不至于	151	pre
-bu	0	但不	450335	pre
-bud	1	但不到	1915	pre
-bud	1	但不多	100	pre
-budk	1	但不到	1915	pre
-budke	1	但不到	1915	pre
-budkee	1	但不到	1915	pre
-budo	1	但不多	100	pre
-budoe	1	但不多	100	pre
-budoeu	1	但不多	100	pre
-bue	0	但不	450335	pre
-bueu	0	但不	450335	pre
-bueui	0	但不	450335	pre
-bueuio	0	但不	450335	pre
-bug	1	但不管	23455	pre
-bug	1	但不敢	353	pre
-bugl	1	但不敢	353	pre
-bugle	1	但不敢	353	pre
-buglea	1	但不敢	353	pre
-bugt	1	但不管	23455	pre
-bugte	1	但不管	23455	pre
-bugteu	1	但不管	23455	pre
-buj	1	但不久	8495	pre
-bujw	1	但不久	8495	pre
-bujwe	1	但不久	8495	pre
-bujweu	1	但不久	8495	pre
-bun	1	但不能	77850	pre
-bunj	1	但不能	77850	pre
-bunje	1	但不能	77850	pre
-bunjea	1	但不能	77850	pre
-bus	1	但不知	25500	pre
-busd	3	但必须知道	100	pre
-busdo	3	但必须知道	100	pre
-busdoo	3	但必须知道	100	pre
-busi	1	但不知	25500	pre
-busie	1	但不知	25500	pre
-busieu	1	但不知	25500	pre
-buv	1	但不是	9999	pre
-buvi	1	但不是	9999	pre
-buvie	1	但不是	9999	pre
-buvieo	1	但不是	9999	pre
-buy	1	但不幸	5670	pre
-buyq	1	但不幸	5670	pre
-buyqe	1	但不幸	5670	pre
-buyqee	1	但不幸	5670	pre
-buz	1	但不作	450	pre
-buzo	1	但不作	450	pre
-buzoe	1	但不作	450	pre
-buzoei	1	但不作	450	pre
-bv	1	但不是	9999	pre
-bvb	2	但不是不	695	pre
-bvbu	2	但不是不	695	pre
-bvbue	2	但不是不	695	pre
-bvbueo	2	但不是不	695	pre
-bvo	1	但不是	9999	pre
-bvoi	1	但不是	9999	pre
-bvoie	1	但不是	9999	pre
-bvoieu	1	但不是	9999	pre
-bvwjo	3	但不是因为	100	pre
-bvwjoo	3	但不是因为	100	pre
-bwd	2	但不一定	6580	pre
-bwdqe	2	但不一定	6580	pre
-bwdqee	2	但不一定	6580	pre
-by	1	但不幸	5670	pre
-bydve	3	但不幸的是	100	pre
-bydveo	3	但不幸的是	100	pre
-bye	1	但不幸	5670	pre
-byeo	1	但不幸	5670	pre
-byeoe	1	但不幸	5670	pre
-byeoeu	1	但不幸	5670	pre
-byh	2	但不喜欢	100	pre
-byhte	2	但不喜欢	100	pre
-byhtee	2	但不喜欢	100	pre
-bysdu	3	但必须知道	100	pre
-bysduo	3	但必须知道	100	pre
-byw	2	但不限于	9	pre
-bywe	2	但不限于	9	pre
-bywea	2	但不限于	9	pre
-bywpe	2	但不限于	9	pre
-bywpea	2	但不限于	9	pre
-bz	1	但不作	450	pre
-bzd	1	但别的	100	pre
-bzdho	1	但别的	100	pre
-bzdhou	1	但别的	100	pre
-bzi	1	但不作	450	pre
-bziu	1	但不作	450	pre
-bziue	1	但不作	450	pre
-bziueu	1	但不作	450	pre
-c	0	但从	159100	pre
-c	0	但此	111	pre
-cfl	2	但残缺了	100	pre
-cflhe	2	但残缺了	100	pre
-cflheu	2	但残缺了	100	pre
-ci	0	但此	111	pre
-cii	0	但此	111	pre
-ciie	0	但此	111	pre
-ciieu	0	但此	111	pre
-ciieua	0	但此	111	pre
-cik	1	但此刻	6205	pre
-cikh	1	但此刻	6205	pre
-cikhi	1	但此刻	6205	pre
-cikhio	1	但此刻	6205	pre
-civ	1	但此时	20970	pre
-civi	1	但此时	20970	pre
-civii	1	但此时	20970	pre
-civiio	1	但此时	20970	pre
-ck	1	但此刻	6205	pre
-cko	1	但此刻	6205	pre
-ckoe	1	但此刻	6205	pre
-ckoei	1	但此刻	6205	pre
-ckoeie	1	但此刻	6205	pre
-cl	1	但从来	6755	pre
-cle	1	但从来	6755	pre
-cleo	1	但从来	6755	pre
-cleoi	1	但从来	6755	pre
-cleoii	1	但从来	6755	pre
-cm	0	但从	159100	pre
-cmi	0	但从	159100	pre
-cmii	0	但从	159100	pre
-cmiii	0	但从	159100	pre
-cml	1	但从来	6755	pre
-cmlfi	1	但从来	6755	pre
-cmlfie	1	但从来	6755	pre
-cog	2	但从这个	100	pre
-cogi	2	但从这个	100	pre
-cogie	2	但从这个	100	pre
-cogiei	2	但从这个	100	pre
-csg	2	但从这个	100	pre
-csghi	2	但从这个	100	pre
-csghio	2	但从这个	100	pre
-csgi	2	但从这个	100	pre
-csgio	2	但从这个	100	pre
-cul	2	但残缺了	100	pre
-cule	2	但残缺了	100	pre
-culee	2	但残缺了	100	pre
-culeea	2	但残缺了	100	pre
-cv	1	但此时	20970	pre
-cvo	1	但此时	20970	pre
-cvoi	1	但此时	20970	pre
-cvoii	1	但此时	20970	pre
-cvoiie	1	但此时	20970	pre
-d	0	但对	192090	pre
-d	0	但当	118245	pre
-d	0	但都	68365	pre
-d	0	但到	48100	pre
-d	0	但丁	10890	pre
-d	0	但得	9999	pre
-da	0	但打	5515	pre
-dai	0	但打	5515	pre
-daiu	0	但打	5515	pre
-daiue	0	但打	5515	pre
-daiuei	0	但打	5515	pre
-damx	3	但道桑麻长	1	pre
-damxo	3	但道桑麻长	1	pre
-damxou	3	但道桑麻长	1	pre
-dasf	3	但得酒中趣	1	pre
-dasfu	3	但得酒中趣	1	pre
-dasfue	3	但得酒中趣	1	pre
-ddv	2	但大多数	18370	pre
-ddvu	2	但大多数	18370	pre
-ddvue	2	但大多数	18370	pre
-ddvueu	2	但大多数	18370	pre
-ddw	2	但丁地狱	100	pre
-ddwe	2	但丁地狱	100	pre
-ddwee	2	但丁地狱	100	pre
-ddwpe	2	但丁地狱	100	pre
-ddwpee	2	但丁地狱	100	pre
-de	0	但得	9999	pre
-deu	0	但得	9999	pre
-deuu	0	但得	9999	pre
-deuuo	0	但得	9999	pre
-deuuoi	0	但得	9999	pre
-dew	2	但丁地狱	100	pre
-dewe	2	但丁地狱	100	pre
-deweo	2	但丁地狱	100	pre
-deweou	2	但丁地狱	100	pre
-djsfa	3	但得酒中趣	1	pre
-djsfae	3	但得酒中趣	1	pre
-dk	0	但到	48100	pre
-dke	0	但到	48100	pre
-dkea	0	但到	48100	pre
-dkeai	0	但到	48100	pre
-dkeaii	0	但到	48100	pre
-dly	1	但担心	100	pre
-dlyri	1	但担心	100	pre
-dlyrio	1	但担心	100	pre
-dmm	2	但丁密码	100	pre
-dmma	2	但丁密码	100	pre
-dmmae	2	但丁密码	100	pre
-dmmaeo	2	但丁密码	100	pre
-dn	0	但当	118245	pre
-dni	0	但当	118245	pre
-dnio	0	但当	118245	pre
-dnioa	0	但当	118245	pre
-dnioae	0	但当	118245	pre
-dnv	1	但当时	65	pre
-dnvi	1	但当时	65	pre
-dnvii	1	但当时	65	pre
-dnviio	1	但当时	65	pre
-dom	2	但丁密码	100	pre
-dome	2	但丁密码	100	pre
-domeo	2	但丁密码	100	pre
-domeoe	2	但丁密码	100	pre
-don	2	但担心你	100	pre
-doni	2	但担心你	100	pre
-donia	2	但担心你	100	pre
-doniai	2	但担心你	100	pre
-donm	3	但担心你们	100	pre
-donmi	3	但担心你们	100	pre
-donmii	3	但担心你们	100	pre
-dov	1	但多数	12480	pre
-dovu	1	但多数	12480	pre
-dovuu	1	但多数	12480	pre
-dovuuo	1	但多数	12480	pre
-doy	2	但担心啊	100	pre
-doyi	2	但担心啊	100	pre
-doyia	2	但担心啊	100	pre
-doyiao	2	但担心啊	100	pre
-dp	0	但对	192090	pre
-dpa	0	但对	192090	pre
-dpao	0	但对	192090	pre
-dpaoe	0	但对	192090	pre
-dpaoei	0	但对	192090	pre
-dpw	1	但对于	101255	pre
-dpwpa	1	但对于	101255	pre
-dpwpae	1	但对于	101255	pre
-dq	0	但丁	10890	pre
-dqe	0	但丁	10890	pre
-dqei	0	但丁	10890	pre
-dqeii	0	但丁	10890	pre
-dqmxa	3	但道桑麻长	1	pre
-dqmxau	3	但道桑麻长	1	pre
-duv	2	但大多数	18370	pre
-duve	2	但大多数	18370	pre
-duvea	2	但大多数	18370	pre
-duveao	2	但大多数	18370	pre
-dv	1	但多数	12480	pre
-dv	1	但都是	100	pre
-dv	1	但当时	65	pre
-dvo	1	但多数	12480	pre
-dvo	1	但都是	100	pre
-dvo	1	但当时	65	pre
-dvoi	1	但都是	100	pre
-dvoi	1	但当时	65	pre
-dvoii	1	但当时	65	pre
-dvoiio	1	但当时	65	pre
-dvoiu	1	但都是	100	pre
-dvoiuo	1	但都是	100	pre
-dvou	1	但多数	12480	pre
-dvouu	1	但多数	12480	pre
-dvouua	1	但多数	12480	pre
-dw	1	但对于	101255	pre
-dwe	1	但对于	101255	pre
-dwee	1	但对于	101255	pre
-dweea	1	但对于	101255	pre
-dweeao	1	但对于	101255	pre
-dy	0	但都	68365	pre
-dy	1	但担心	100	pre
-dyn	2	但担心你	100	pre
-dyni	2	但担心你	100	pre
-dynii	2	但担心你	100	pre
-dyniio	2	但担心你	100	pre
-dynmo	3	但担心你们	100	pre
-dynmoi	3	但担心你们	100	pre
-dyo	1	但担心	100	pre
-dyoa	1	但担心	100	pre
-dyoai	1	但担心	100	pre
-dyoaiu	1	但担心	100	pre
-dyu	0	但都	68365	pre
-dyuo	0	但都	68365	pre
-dyuoa	0	但都	68365	pre
-dyuoai	0	但都	68365	pre
-dyv	1	但都是	100	pre
-dyvi	1	但都是	100	pre
-dyviu	1	但都是	100	pre
-dyviuo	1	但都是	100	pre
-dyy	2	但担心啊	100	pre
-dyya	2	但担心啊	100	pre
-dyyai	2	但担心啊	100	pre
-dyyaio	2	但担心啊	100	pre
-f	0	但却	264595	pre
-f	0	但其	209625	pre
-f	0	但请	44440	pre
-f	0	但求	27295	pre
-f	0	但凡	22365	pre
-f	0	但非	1180	pre
-faw	2	但求如愿	100	pre
-fawe	2	但求如愿	100	pre
-faweu	2	但求如愿	100	pre
-faweue	2	但求如愿	100	pre
-fay	1	但发现	100	pre
-fays	1	但发现	100	pre
-faysa	1	但发现	100	pre
-faysae	1	但发现	100	pre
-fe	0	但非	1180	pre
-feb	2	但凡有本	100	pre
-febu	2	但凡有本	100	pre
-febuu	2	但凡有本	100	pre
-febuue	2	但凡有本	100	pre
-feg	2	但求无过	2590	pre
-feg	2	但凡有个	100	pre
-fege	2	但求无过	2590	pre
-fegee	2	但求无过	2590	pre
-fegeee	2	但求无过	2590	pre
-fegu	2	但凡有个	100	pre
-feguu	2	但凡有个	100	pre
-feguui	2	但凡有个	100	pre
-fei	0	但非	1180	pre
-feie	0	但非	1180	pre
-feiei	0	但非	1180	pre
-feieie	0	但非	1180	pre
-fej	2	但分析家	160	pre
-feju	2	但分析家	160	pre
-fejuu	2	但分析家	160	pre
-fejuuo	2	但分析家	160	pre
-fer	2	但凡有人	100	pre
-feru	2	但凡有人	100	pre
-feruu	2	但凡有人	100	pre
-feruui	2	但凡有人	100	pre
-fewg	3	但凡有一个	100	pre
-fewgu	3	但凡有一个	100	pre
-fewgui	3	但凡有一个	100	pre
-ff	1	但缺乏	13005	pre
-ffu	1	但缺乏	13005	pre
-ffuo	1	但缺乏	13005	pre
-ffuou	1	但缺乏	13005	pre
-ffuoue	1	但缺乏	13005	pre
-fg	1	但奇怪	5410	pre
-fgo	1	但奇怪	5410	pre
-fgoo	1	但奇怪	5410	pre
-fgooe	1	但奇怪	5410	pre
-fgooeu	1	但奇怪	5410	pre
-fi	0	但其	209625	pre
-fie	0	但其	209625	pre
-fiei	0	但其	209625	pre
-fieiu	0	但其	209625	pre
-fieiuo	0	但其	209625	pre
-fig	1	但奇怪	5410	pre
-figq	1	但奇怪	5410	pre
-figqe	1	但奇怪	5410	pre
-figqeo	1	但奇怪	5410	pre
-fiv	1	但其实	100	pre
-fivi	1	但其实	100	pre
-fivie	1	但其实	100	pre
-fivieo	1	但其实	100	pre
-fiw	1	但其与	600	pre
-fiwp	1	但其与	600	pre
-fiwpe	1	但其与	600	pre
-fiwpee	1	但其与	600	pre
-fjg	2	但求无过	2590	pre
-fjgo	2	但求无过	2590	pre
-fjgoe	2	但求无过	2590	pre
-fjgoee	2	但求无过	2590	pre
-fl	0	但凡	22365	pre
-flu	0	但凡	22365	pre
-flua	0	但凡	22365	pre
-fluao	0	但凡	22365	pre
-fluaoo	0	但凡	22365	pre
-flw	1	但凡有	100	pre
-flwyu	1	但凡有	100	pre
-flwyue	1	但凡有	100	pre
-fob	2	但其实并	100	pre
-fob	2	但其实吧	100	pre
-fob	2	但其实不	100	pre
-fobc	3	但其实不错	100	pre
-fobce	3	但其实不错	100	pre
-fobcei	3	但其实不错	100	pre
-fobe	2	但其实并	100	pre
-fobe	2	但其实吧	100	pre
-fobe	2	但其实不	100	pre
-fobeo	2	但其实并	100	pre
-fobeo	2	但其实吧	100	pre
-fobeo	2	但其实不	100	pre
-fobeoe	2	但其实不	100	pre
-fobeoo	2	但其实并	100	pre
-fobeoo	2	但其实吧	100	pre
-fobh	3	但其实不好	100	pre
-fobhe	3	但其实不好	100	pre
-fobhea	3	但其实不好	100	pre
-fobv	3	但其实不是	100	pre
-fobve	3	但其实不是	100	pre
-fobveo	3	但其实不是	100	pre
-fobw	3	但其实不要	100	pre
-fobwe	3	但其实不要	100	pre
-fobwee	3	但其实不要	100	pre
-foby	3	但其实不想	100	pre
-fobye	3	但其实不想	100	pre
-fobyee	3	但其实不想	100	pre
-fokn	3	但确实可能	100	pre
-fokne	3	但确实可能	100	pre
-foknea	3	但确实可能	100	pre
-fom	2	但其是没	100	pre
-fome	2	但其是没	100	pre
-fomei	2	但其是没	100	pre
-fomeia	2	但其是没	100	pre
-fomw	3	但其是没有	100	pre
-fomwe	3	但其是没有	100	pre
-fomwee	3	但其是没有	100	pre
-fon	2	但其实呢	100	pre
-fone	2	但其实呢	100	pre
-foneo	2	但其实呢	100	pre
-foneoo	2	但其实呢	100	pre
-form	3	但逢新人民	1	pre
-formu	3	但逢新人民	1	pre
-formua	3	但逢新人民	1	pre
-fos	2	但其实这	100	pre
-fosb	3	但其实这并	100	pre
-fosbe	3	但其实这并	100	pre
-fosbeo	3	但其实这并	100	pre
-fose	2	但其实这	100	pre
-foseo	2	但其实这	100	pre
-foseoo	2	但其实这	100	pre
-fow	2	但其实呀	100	pre
-fowe	2	但其实呀	100	pre
-foweo	2	但其实呀	100	pre
-foweoo	2	但其实呀	100	pre
-fq	0	但请	44440	pre
-fqo	0	但请	44440	pre
-fqoa	0	但请	44440	pre
-fqoae	0	但请	44440	pre
-fqoaee	0	但请	44440	pre
-frw	2	但求如愿	100	pre
-frwe	2	但求如愿	100	pre
-frwea	2	但求如愿	100	pre
-frwte	2	但求如愿	100	pre
-frwtea	2	但求如愿	100	pre
-fv	0	但却	264595	pre
-fv	1	但确实	9999	pre
-fv	1	但却是	2885	pre
-fv	1	但其实	100	pre
-fvb	2	但其实并	100	pre
-fvb	2	但其实吧	100	pre
-fvb	2	但其实不	100	pre
-fvba	2	但其实吧	100	pre
-fvbae	2	但其实吧	100	pre
-fvbaeo	2	但其实吧	100	pre
-fvbco	3	但其实不错	100	pre
-fvbcoi	3	但其实不错	100	pre
-fvbho	3	但其实不好	100	pre
-fvbhoa	3	但其实不好	100	pre
-fvbqe	2	但其实并	100	pre
-fvbqeo	2	但其实并	100	pre
-fvbu	2	但其实不	100	pre
-fvbue	2	但其实不	100	pre
-fvbueo	2	但其实不	100	pre
-fvbvo	3	但其实不是	100	pre
-fvbvoo	3	但其实不是	100	pre
-fvbwo	3	但其实不要	100	pre
-fvbwoe	3	但其实不要	100	pre
-fvbyo	3	但其实不想	100	pre
-fvbyoe	3	但其实不想	100	pre
-fve	0	但却	264595	pre
-fveo	0	但却	264595	pre
-fveoa	0	但却	264595	pre
-fveoai	0	但却	264595	pre
-fvf	1	但缺乏	13005	pre
-fvfa	1	但缺乏	13005	pre
-fvfau	1	但缺乏	13005	pre
-fvfauu	1	但缺乏	13005	pre
-fvkno	3	但确实可能	100	pre
-fvknoa	3	但确实可能	100	pre
-fvm	2	但其是没	100	pre
-fvme	2	但其是没	100	pre
-fvmee	2	但其是没	100	pre
-fvmeeo	2	但其是没	100	pre
-fvmwo	3	但其是没有	100	pre
-fvmwoe	3	但其是没有	100	pre
-fvn	2	但其实呢	100	pre
-fvnhe	2	但其实呢	100	pre
-fvnheo	2	但其实呢	100	pre
-fvo	1	但确实	9999	pre
-fvo	1	但却是	2885	pre
-fvo	1	但其实	100	pre
-fvoi	1	但却是	2885	pre
-fvoie	1	但却是	2885	pre
-fvoieo	1	但却是	2885	pre
-fvoo	1	但确实	9999	pre
-fvoo	1	但其实	100	pre
-fvooe	1	但确实	9999	pre
-fvooe	1	但其实	100	pre
-fvooei	1	但其实	100	pre
-fvooeu	1	但确实	9999	pre
-fvs	2	但其实这	100	pre
-fvsbo	3	但其实这并	100	pre
-fvsboo	3	但其实这并	100	pre
-fvse	2	但其实这	100	pre
-fvseo	2	但其实这	100	pre
-fvshe	2	但其实这	100	pre
-fvsheo	2	但其实这	100	pre
-fvv	1	但确实	9999	pre
-fvv	1	但却是	2885	pre
-fvvi	1	但确实	9999	pre
-fvvi	1	但却是	2885	pre
-fvvie	1	但确实	9999	pre
-fvvie	1	但却是	2885	pre
-fvvieo	1	但确实	9999	pre
-fvvieo	1	但却是	2885	pre
-fvw	2	但其实呀	100	pre
-fvwa	2	但其实呀	100	pre
-fvwae	2	但其实呀	100	pre
-fvwaeo	2	但其实呀	100	pre
-fvwe	2	但其实呀	100	pre
-fvweo	2	但其实呀	100	pre
-fw	0	但求	27295	pre
-fw	1	但其与	600	pre
-fw	1	但凡有	100	pre
-fwb	2	但凡有本	100	pre
-fwbdu	2	但凡有本	100	pre
-fwbdue	2	但凡有本	100	pre
-fwe	0	但求	27295	pre
-fwe	1	但其与	600	pre
-fwe	1	但凡有	100	pre
-fwea	1	但其与	600	pre
-fweae	1	但其与	600	pre
-fweaei	1	但其与	600	pre
-fwei	0	但求	27295	pre
-fweio	0	但求	27295	pre
-fweioe	0	但求	27295	pre
-fweu	1	但凡有	100	pre
-fweuu	1	但凡有	100	pre
-fweuua	1	但凡有	100	pre
-fwg	2	但凡有个	100	pre
-fwghu	2	但凡有个	100	pre
-fwghue	2	但凡有个	100	pre
-fwr	2	但凡有人	100	pre
-fwrdu	2	但凡有人	100	pre
-fwrdue	2	但凡有人	100	pre
-fwwge	3	但凡有一个	100	pre
-fwwgei	3	但凡有一个	100	pre
-fy	1	但发现	100	pre
-fye	1	但发现	100	pre
-fyee	1	但发现	100	pre
-fyeea	1	但发现	100	pre
-fyeeau	1	但发现	100	pre
-fyj	2	但分析家	160	pre
-fyjbu	2	但分析家	160	pre
-fyjbue	2	但分析家	160	pre
-fyrmo	3	但逢新人民	1	pre
-fyrmoa	3	但逢新人民	1	pre
-g	0	但更	54850	pre
-g	0	但该	38990	pre
-g	0	但跟	9999	pre
-gbjvo	3	但感别经时	2	pre
-gbjvoo	3	但感别经时	2	pre
-gd	0	但跟	9999	pre
-gdo	0	但跟	9999	pre
-gdoi	0	但跟	9999	pre
-gdoia	0	但跟	9999	pre
-gdoiae	0	但跟	9999	pre
-gf	0	但该	38990	pre
-gf	1	但国庆	100	pre
-gfo	0	但该	38990	pre
-gfo	1	但国庆	100	pre
-gfoa	0	但该	38990	pre
-gfoao	0	但该	38990	pre
-gfoaoe	0	但该	38990	pre
-gfoe	1	但国庆	100	pre
-gfoei	1	但国庆	100	pre
-gfoeia	1	但国庆	100	pre
-ghr	1	但个人	154	pre
-ghrdi	1	但个人	154	pre
-ghrdii	1	但个人	154	pre
-gj	0	但更	54850	pre
-gj	1	但感觉	100	pre
-gj	1	但估计	64	pre
-gje	0	但更	54850	pre
-gjei	0	但更	54850	pre
-gjeia	0	但更	54850	pre
-gjeiae	0	但更	54850	pre
-gjo	1	但感觉	100	pre
-gjo	1	但估计	64	pre
-gjoa	1	但估计	64	pre
-gjoai	1	但估计	64	pre
-gjoaiu	1	但估计	64	pre
-gjoo	1	但感觉	100	pre
-gjooe	1	但感觉	100	pre
-gjooeu	1	但感觉	100	pre
-glj	1	但感觉	100	pre
-gljve	1	但感觉	100	pre
-gljveo	1	但感觉	100	pre
-gof	1	但国庆	100	pre
-gofq	1	但国庆	100	pre
-gofqi	1	但国庆	100	pre
-gofqio	1	但国庆	100	pre
-gojv	3	但感别经时	2	pre
-gojve	3	但感别经时	2	pre
-gojveo	3	但感别经时	2	pre
-gr	1	但个人	154	pre
-gri	1	但个人	154	pre
-grii	1	但个人	154	pre
-griii	1	但个人	154	pre
-griiii	1	但个人	154	pre
-gsw	2	但更重要	7250	pre
-gswe	2	但更重要	7250	pre
-gsweu	2	但更重要	7250	pre
-gswke	2	但更重要	7250	pre
-gswkeu	2	但更重要	7250	pre
-guj	1	但估计	64	pre
-guji	1	但估计	64	pre
-gujii	1	但估计	64	pre
-gujiio	1	但估计	64	pre
-guw	2	但更重要	7250	pre
-guwe	2	但更重要	7250	pre
-guwee	2	但更重要	7250	pre
-guweee	2	但更重要	7250	pre
-h	0	但还	120105	pre
-h	0	但很	69645	pre
-h	0	但会	33170	pre
-h	0	但和	6000	pre
-haw	2	但还没有	340	pre
-hawe	2	但还没有	340	pre
-haweu	2	但还没有	340	pre
-haweue	2	但还没有	340	pre
-hd	0	但很	69645	pre
-hd	1	但很多	100	pre
-hdd	1	但很多	100	pre
-hddo	1	但很多	100	pre
-hddou	1	但很多	100	pre
-hddouu	1	但很多	100	pre
-hdk	1	但很快	17440	pre
-hdkqu	1	但很快	17440	pre
-hdkquo	1	但很快	17440	pre
-hdu	0	但很	69645	pre
-hdu	1	但很多	100	pre
-hdua	1	但很多	100	pre
-hduau	1	但很多	100	pre
-hduauu	1	但很多	100	pre
-hduu	0	但很	69645	pre
-hduua	0	但很	69645	pre
-hduuae	0	但很	69645	pre
-hdv	1	但很少	7615	pre
-hdvku	1	但很少	7615	pre
-hdvkui	1	但很少	7615	pre
-hew	2	但还需要	1720	pre
-hewe	2	但还需要	1720	pre
-heweo	2	但还需要	1720	pre
-heweoe	2	但还需要	1720	pre
-hf	0	但还	120105	pre
-hfe	0	但还	120105	pre
-hfeu	0	但还	120105	pre
-hfeuo	0	但还	120105	pre
-hfeuoa	0	但还	120105	pre
-hfh	1	但还好	100	pre
-hfhke	1	但还好	100	pre
-hfhkea	1	但还好	100	pre
-hfv	1	但还是	99105	pre
-hfvi	1	但还是	99105	pre
-hfvie	1	但还是	99105	pre
-hfvieo	1	但还是	99105	pre
-hfz	1	但还在	215	pre
-hfzfe	1	但还在	215	pre
-hfzfee	1	但还在	215	pre
-hh	0	但和	6000	pre
-hh	1	但还好	100	pre
-hha	1	但还好	100	pre
-hhau	1	但还好	100	pre
-hhaue	1	但还好	100	pre
-hhaueu	1	但还好	100	pre
-hhu	0	但和	6000	pre
-hhue	0	但和	6000	pre
-hhueo	0	但和	6000	pre
-hhueoo	0	但和	6000	pre
-hjbxo	3	但好景不长	100	pre
-hjbxou	3	但好景不长	100	pre
-hk	1	但很快	17440	pre
-hko	1	但很快	17440	pre
-hkoo	1	但很快	17440	pre
-hkoou	1	但很快	17440	pre
-hkoouu	1	但很快	17440	pre
-hl	1	但后来	35080	pre
-hle	1	但后来	35080	pre
-hleo	1	但后来	35080	pre
-hleou	1	但后来	35080	pre
-hleouu	1	但后来	35080	pre
-hmw	2	但还没有	340	pre
-hmwe	2	但还没有	340	pre
-hmwea	2	但还没有	340	pre
-hmwye	2	但还没有	340	pre
-hmwyea	2	但还没有	340	pre
-hobx	3	但好景不长	100	pre
-hobxa	3	但好景不长	100	pre
-hobxau	3	但好景不长	100	pre
-hohl	3	但话说回来	100	pre
-hohlo	3	但话说回来	100	pre
-hohloe	3	但话说回来	100	pre
-hoj	2	但和这家	100	pre
-hoju	2	但和这家	100	pre
-hojue	2	但和这家	100	pre
-hojueo	2	但和这家	100	pre
-hp	0	但会	33170	pre
-hpi	0	但会	33170	pre
-hpie	0	但会	33170	pre
-hpiee	0	但会	33170	pre
-hpieea	0	但会	33170	pre
-hsj	2	但和这家	100	pre
-hsjbu	2	但和这家	100	pre
-hsjbuo	2	但和这家	100	pre
-hv	1	但还是	99105	pre
-hv	1	但很少	7615	pre
-hvhlo	3	但话说回来	100	pre
-hvhloe	3	但话说回来	100	pre
-hvi	1	但很少	7615	pre
-hviu	1	但很少	7615	pre
-hviuu	1	但很少	7615	pre
-hviuuu	1	但很少	7615	pre
-hvo	1	但还是	99105	pre
-hvoi	1	但还是	99105	pre
-hvoie	1	但还是	99105	pre
-hvoieu	1	但还是	99105	pre
-hyl	1	但后来	35080	pre
-hylfu	1	但后来	35080	pre
-hylfue	1	但后来	35080	pre
-hyw	2	但还需要	1720	pre
-hywe	2	但还需要	1720	pre
-hywee	2	但还需要	1720	pre
-hywke	2	但还需要	1720	pre
-hywkee	2	但还需要	1720	pre
-hz	1	但还在	215	pre
-hze	1	但还在	215	pre
-hzeu	1	但还在	215	pre
-hzeue	1	但还在	215	pre
-hzeueu	1	但还在	215	pre
-j	0	但我	500303	pre
-j	0	但为	64140	pre
-j	0	但未	51310	pre
-j	0	但见	46840	pre
-j	0	但仅	15090	pre
-j	0	但经	5555	pre
-jag	2	但为君故	100	pre
-jago	2	但为君故	100	pre
-jagoe	2	但为君故	100	pre
-jagoeu	2	但为君故	100	pre
-jahv	3	但见泪痕湿	6	pre
-jahvi	3	但见泪痕湿	6	pre
-jahvia	3	但见泪痕湿	6	pre
-jahx	3	但见书画传	1	pre
-jahxi	3	但见书画传	1	pre
-jahxii	3	但见书画传	1	pre
-jas	2	但王治郅	4	pre
-jase	2	但王治郅	4	pre
-jasea	2	但王治郅	4	pre
-jaseae	2	但王治郅	4	pre
-jaw	2	但我没有	8035	pre
-jawu	2	但我没有	8035	pre
-jawuu	2	但我没有	8035	pre
-jawuue	2	但我没有	8035	pre
-jb	1	但绝不	11885	pre
-jb	1	但基本	9999	pre
-jb	1	但未必	2685	pre
-jb	1	但决不	1485	pre
-jbe	1	但绝不	11885	pre
-jbe	1	但基本	9999	pre
-jbe	1	但决不	1485	pre
-jbei	1	但基本	9999	pre
-jbeie	1	但基本	9999	pre
-jbeiei	1	但基本	9999	pre
-jbeu	1	但绝不	11885	pre
-jbeu	1	但决不	1485	pre
-jbeua	1	但绝不	11885	pre
-jbeuaa	1	但绝不	11885	pre
-jbeuo	1	但决不	1485	pre
-jbeuoe	1	但决不	1485	pre
-jbj	2	但基本就	9999	pre
-jbjve	3	但基本就是	9999	pre
-jbjveo	3	但基本就是	9999	pre
-jbjwe	2	但基本就	9999	pre
-jbjwee	2	但基本就	9999	pre
-jbo	1	但未必	2685	pre
-jboa	1	但未必	2685	pre
-jboae	1	但未必	2685	pre
-jboaee	1	但未必	2685	pre
-jbsde	3	但我不知道	100	pre
-jbsdeo	3	但我不知道	100	pre
-jby	2	但我不想	2795	pre
-jbycu	2	但我不想	2795	pre
-jbycue	2	但我不想	2795	pre
-jbyu	2	但我不想	2795	pre
-jbyue	2	但我不想	2795	pre
-jc	1	但未曾	415	pre
-jco	1	但未曾	415	pre
-jcou	1	但未曾	415	pre
-jcoue	1	但未曾	415	pre
-jcouee	1	但未曾	415	pre
-jd	0	但闻	4735	pre
-jdo	0	但闻	4735	pre
-jdoi	0	但闻	4735	pre
-jdoie	0	但闻	4735	pre
-jdoiei	0	但闻	4735	pre
-je	0	但为	64140	pre
-je	0	但未	51310	pre
-jeb	1	但未必	2685	pre
-jebi	1	但未必	2685	pre
-jebie	1	但未必	2685	pre
-jebieo	1	但未必	2685	pre
-jec	1	但未曾	415	pre
-jecj	1	但未曾	415	pre
-jecje	1	但未曾	415	pre
-jecjeo	1	但未曾	415	pre
-jee	0	但未	51310	pre
-jeee	0	但未	51310	pre
-jeeei	0	但未	51310	pre
-jeeeiu	0	但未	51310	pre
-jej	2	但基本就	9999	pre
-jeje	2	但基本就	9999	pre
-jejei	2	但基本就	9999	pre
-jejeio	2	但基本就	9999	pre
-jejv	3	但基本就是	9999	pre
-jejve	3	但基本就是	9999	pre
-jejveo	3	但基本就是	9999	pre
-jel	1	但为了	100	pre
-jelh	1	但为了	100	pre
-jelho	1	但为了	100	pre
-jelhoa	1	但为了	100	pre
-jen	1	但未能	5685	pre
-jenj	1	但未能	5685	pre
-jenje	1	但未能	5685	pre
-jenjea	1	但未能	5685	pre
-jeo	0	但为	64140	pre
-jeou	0	但为	64140	pre
-jeoua	0	但为	64140	pre
-jeouao	0	但为	64140	pre
-jesd	3	但我不知道	100	pre
-jesdu	3	但我不知道	100	pre
-jesduo	3	但我不知道	100	pre
-jew	2	但我可以	6050	pre
-jewu	2	但我可以	6050	pre
-jewuo	2	但我可以	6050	pre
-jewuoa	2	但我可以	6050	pre
-jey	2	但我相信	13360	pre
-jey	2	但我不想	2795	pre
-jeyu	2	但我相信	13360	pre
-jeyu	2	但我不想	2795	pre
-jeyui	2	但我相信	13360	pre
-jeyuii	2	但我相信	13360	pre
-jeyuu	2	但我不想	2795	pre
-jeyuue	2	但我不想	2795	pre
-jez	2	但我现在	4910	pre
-jezu	2	但我现在	4910	pre
-jezue	2	但我现在	4910	pre
-jezuee	2	但我现在	4910	pre
-jf	1	但我却	100	pre
-jf	1	但无法	62	pre
-jfa	1	但无法	62	pre
-jfae	1	但无法	62	pre
-jfaee	1	但无法	62	pre
-jfaeee	1	但无法	62	pre
-jfe	1	但我却	100	pre
-jfeo	1	但我却	100	pre
-jfeou	1	但我却	100	pre
-jfeoue	1	但我却	100	pre
-jgj	2	但我估计	341	pre
-jgji	2	但我估计	341	pre
-jgjiu	2	但我估计	341	pre
-jgjiui	2	但我估计	341	pre
-jh	1	但无害	40	pre
-jho	1	但无害	40	pre
-jhoo	1	但无害	40	pre
-jhooe	1	但无害	40	pre
-jhooee	1	但无害	40	pre
-jib	1	但基本	9999	pre
-jibd	1	但基本	9999	pre
-jibde	1	但基本	9999	pre
-jibdee	1	但基本	9999	pre
-jif	2	但我们却	100	pre
-jifu	2	但我们却	100	pre
-jifuo	2	但我们却	100	pre
-jifuoe	2	但我们却	100	pre
-jij	2	但我估计	341	pre
-jiju	2	但我估计	341	pre
-jijuu	2	但我估计	341	pre
-jijuuo	2	但我估计	341	pre
-jilg	3	但为人乐观	100	pre
-jilgo	3	但为人乐观	100	pre
-jilgoa	3	但为人乐观	100	pre
-jim	2	但为什么	100	pre
-jimo	2	但为什么	100	pre
-jimou	2	但为什么	100	pre
-jimouu	2	但为什么	100	pre
-jir	1	但既然	8110	pre
-jirl	1	但既然	8110	pre
-jirla	1	但既然	8110	pre
-jirlau	1	但既然	8110	pre
-jiv	1	但即使	15950	pre
-jivi	1	但即使	15950	pre
-jivia	1	但即使	15950	pre
-jiviai	1	但即使	15950	pre
-jiwy	3	但闻人语响	1180	pre
-jiwyo	3	但闻人语响	1180	pre
-jiwyoo	3	但闻人语响	1180	pre
-jj	1	但究竟	6690	pre
-jj	1	但仅仅	5375	pre
-jj	1	但据我	100	pre
-jjd	2	但我觉得	19205	pre
-jjdhu	2	但我觉得	19205	pre
-jjdhuo	2	但我觉得	19205	pre
-jjg	2	但为君故	100	pre
-jjgu	2	但为君故	100	pre
-jjguo	2	但为君故	100	pre
-jjguoa	2	但为君故	100	pre
-jji	1	但仅仅	5375	pre
-jjia	1	但仅仅	5375	pre
-jjiai	1	但仅仅	5375	pre
-jjiaia	1	但仅仅	5375	pre
-jjn	2	但近几年	2150	pre
-jjnsu	2	但近几年	2150	pre
-jjnsuu	2	但近几年	2150	pre
-jjo	1	但究竟	6690	pre
-jjoe	1	但究竟	6690	pre
-jjoeo	1	但究竟	6690	pre
-jjoeoo	1	但究竟	6690	pre
-jju	1	但据我	100	pre
-jjue	1	但据我	100	pre
-jjuei	1	但据我	100	pre
-jjueiu	1	但据我	100	pre
-jk	1	但我看	102	pre
-jki	1	但我看	102	pre
-jkiu	1	但我看	102	pre
-jkiuu	1	但我看	102	pre
-jkiuue	1	但我看	102	pre
-jkw	2	但我可以	6050	pre
-jkwi	2	但我可以	6050	pre
-jkwiu	2	但我可以	6050	pre
-jkwiue	2	但我可以	6050	pre
-jkwu	2	但我可以	6050	pre
-jkwue	2	但我可以	6050	pre
-jl	1	但无论	41330	pre
-jl	1	但觉厉	100	pre
-jl	1	但为了	100	pre
-jla	1	但为了	100	pre
-jlai	1	但为了	100	pre
-jlaio	1	但为了	100	pre
-jlaiou	1	但为了	100	pre
-jle	1	但觉厉	100	pre
-jleu	1	但觉厉	100	pre
-jleuo	1	但觉厉	100	pre
-jleuoo	1	但觉厉	100	pre
-jlhva	3	但见泪痕湿	6	pre
-jlhvaa	3	但见泪痕湿	6	pre
-jlo	1	但无论	41330	pre
-jloa	1	但无论	41330	pre
-jloae	1	但无论	41330	pre
-jloaee	1	但无论	41330	pre
-jlrho	3	但无论如何	100	pre
-jlrhoi	3	但无论如何	100	pre
-jlv	2	但无论是	100	pre
-jlvi	2	但无论是	100	pre
-jlvie	2	但无论是	100	pre
-jlvieo	2	但无论是	100	pre
-jlw	1	但万一	100	pre
-jlwi	1	但万一	100	pre
-jlwie	1	但万一	100	pre
-jlwiee	1	但万一	100	pre
-jm	1	但我们	8	pre
-jmf	2	但我们却	100	pre
-jmfvu	2	但我们却	100	pre
-jmfvui	2	但我们却	100	pre
-jmi	1	但我们	8	pre
-jmio	1	但我们	8	pre
-jmiou	1	但我们	8	pre
-jmioue	1	但我们	8	pre
-jmw	2	但我没有	8035	pre
-jmwu	2	但我没有	8035	pre
-jmwua	2	但我没有	8035	pre
-jmwyu	2	但我没有	8035	pre
-jmwyua	2	但我没有	8035	pre
-jn	1	但未能	5685	pre
-jn	1	但无奈	100	pre
-jna	1	但未能	5685	pre
-jnao	1	但未能	5685	pre
-jnaoe	1	但未能	5685	pre
-jnaoee	1	但未能	5685	pre
-jne	1	但无奈	100	pre
-jneu	1	但无奈	100	pre
-jneue	1	但无奈	100	pre
-jneuee	1	但无奈	100	pre
-jnl	2	但近年来	8860	pre
-jnlfu	2	但近年来	8860	pre
-jnlfuu	2	但近年来	8860	pre
-jo	0	但我	500303	pre
-jod	2	但我觉得	19205	pre
-jodu	2	但我觉得	19205	pre
-joduo	2	但我觉得	19205	pre
-joduou	2	但我觉得	19205	pre
-jof	1	但我却	100	pre
-jofv	1	但我却	100	pre
-jofvu	1	但我却	100	pre
-jofvue	1	但我却	100	pre
-joj	2	但我认为	15680	pre
-joju	2	但我认为	15680	pre
-jojua	2	但我认为	15680	pre
-jojuao	2	但我认为	15680	pre
-jok	1	但我看	102	pre
-jokl	1	但我看	102	pre
-joklu	1	但我看	102	pre
-joklui	1	但我看	102	pre
-jol	2	但我这里	100	pre
-jolu	2	但我这里	100	pre
-jolue	2	但我这里	100	pre
-joluei	2	但我这里	100	pre
-joly	3	但我这里啊	100	pre
-jolyu	3	但我这里啊	100	pre
-jolyuo	3	但我这里啊	100	pre
-jom	1	但我们	8	pre
-jomd	1	但我们	8	pre
-jomdu	1	但我们	8	pre
-jomdui	1	但我们	8	pre
-jorh	3	但无论如何	100	pre
-jorhe	3	但无论如何	100	pre
-jorhei	3	但无论如何	100	pre
-jory	3	但见新人笑	8	pre
-joryi	3	但见新人笑	8	pre
-joryiu	3	但见新人笑	8	pre
-jou	0	但我	500303	pre
-joue	0	但我	500303	pre
-jouei	0	但我	500303	pre
-joueie	0	但我	500303	pre
-jov	2	但无论是	100	pre
-jove	2	但无论是	100	pre
-jovea	2	但无论是	100	pre
-joveao	2	但无论是	100	pre
-jovv	3	但觉衣裳湿	1	pre
-jovvo	3	但觉衣裳湿	1	pre
-jovvoa	3	但觉衣裳湿	1	pre
-jow	1	但我又	100	pre
-jowy	1	但我又	100	pre
-jowyu	1	但我又	100	pre
-jowyua	1	但我又	100	pre
-joy	1	但我想	21085	pre
-joyc	1	但我想	21085	pre
-joycu	1	但我想	21085	pre
-joycue	1	但我想	21085	pre
-jpj	1	但据我	100	pre
-jpjo	1	但据我	100	pre
-jpjoi	1	但据我	100	pre
-jpjoiu	1	但据我	100	pre
-jq	0	但经	5555	pre
-jqa	0	但经	5555	pre
-jqaa	0	但经	5555	pre
-jqaaa	0	但经	5555	pre
-jqaaao	0	但经	5555	pre
-jr	0	但仅	15090	pre
-jr	1	但既然	8110	pre
-jri	0	但仅	15090	pre
-jria	0	但仅	15090	pre
-jriao	0	但仅	15090	pre
-jriaoo	0	但仅	15090	pre
-jrj	1	但仅仅	5375	pre
-jrj	2	但我认为	15680	pre
-jrje	2	但我认为	15680	pre
-jrjeu	2	但我认为	15680	pre
-jrjeuo	2	但我认为	15680	pre
-jrjri	1	但仅仅	5375	pre
-jrjrii	1	但仅仅	5375	pre
-jrlgi	3	但为人乐观	100	pre
-jrlgia	3	但为人乐观	100	pre
-jru	1	但既然	8110	pre
-jrua	1	但既然	8110	pre
-jruaa	1	但既然	8110	pre
-jruaae	1	但既然	8110	pre
-jrwyi	3	但闻人语响	1180	pre
-jrwyio	3	但闻人语响	1180	pre
-js	0	但见	46840	pre
-js	1	但截至	2355	pre
-jsd	2	但我知道	20640	pre
-jsdku	2	但我知道	20640	pre
-jsdkuu	2	但我知道	20640	pre
-jse	1	但截至	2355	pre
-jsea	1	但截至	2355	pre
-jseau	1	但截至	2355	pre
-jseauo	1	但截至	2355	pre
-jsi	0	但见	46840	pre
-jsia	0	但见	46840	pre
-jsiau	0	但见	46840	pre
-jsiaua	0	但见	46840	pre
-jsl	2	但我这里	100	pre
-jsli	2	但我这里	100	pre
-jsliu	2	但我这里	100	pre
-jsliuo	2	但我这里	100	pre
-jslyo	3	但我这里啊	100	pre
-jslyoo	3	但我这里啊	100	pre
-jss	2	但王治郅	4	pre
-jsse	2	但王治郅	4	pre
-jssea	2	但王治郅	4	pre
-jssi	2	但王治郅	4	pre
-jssie	2	但王治郅	4	pre
-jssiea	2	但王治郅	4	pre
-jsw	1	但建议	100	pre
-jswi	1	但建议	100	pre
-jswia	1	但建议	100	pre
-jswiao	1	但建议	100	pre
-jsy	1	但坚信	100	pre
-jsyri	1	但坚信	100	pre
-jsyrii	1	但坚信	100	pre
-jud	2	但我知道	20640	pre
-judu	2	但我知道	20640	pre
-judue	2	但我知道	20640	pre
-judueo	2	但我知道	20640	pre
-juf	1	但无法	62	pre
-jufa	1	但无法	62	pre
-jufae	1	但无法	62	pre
-jufaea	1	但无法	62	pre
-juh	1	但无害	40	pre
-juhf	1	但无害	40	pre
-juhfe	1	但无害	40	pre
-juhfeo	1	但无害	40	pre
-jul	1	但无论	41330	pre
-jul	2	但近年来	8860	pre
-julg	1	但无论	41330	pre
-julge	1	但无论	41330	pre
-julgeo	1	但无论	41330	pre
-julu	2	但近年来	8860	pre
-julue	2	但近年来	8860	pre
-juluee	2	但近年来	8860	pre
-jun	1	但无奈	100	pre
-jun	2	但近几年	2150	pre
-junf	1	但无奈	100	pre
-junfe	1	但无奈	100	pre
-junfee	1	但无奈	100	pre
-junu	2	但近几年	2150	pre
-junua	2	但近几年	2150	pre
-junuau	2	但近几年	2150	pre
-jv	1	但即使	15950	pre
-jv	1	但就是	100	pre
-jvb	1	但绝不	11885	pre
-jvb	1	但决不	1485	pre
-jvbu	1	但绝不	11885	pre
-jvbu	1	但决不	1485	pre
-jvbua	1	但绝不	11885	pre
-jvbuae	1	但绝不	11885	pre
-jvbuo	1	但决不	1485	pre
-jvbuoe	1	但决不	1485	pre
-jvhxa	3	但见书画传	1	pre
-jvhxai	3	但见书画传	1	pre
-jvi	1	但即使	15950	pre
-jvie	1	但即使	15950	pre
-jviea	1	但即使	15950	pre
-jvieae	1	但即使	15950	pre
-jvl	1	但觉厉	100	pre
-jvli	1	但觉厉	100	pre
-jvlio	1	但觉厉	100	pre
-jvlioe	1	但觉厉	100	pre
-jvm	2	但为什么	100	pre
-jvmho	2	但为什么	100	pre
-jvmhoi	2	但为什么	100	pre
-jvo	1	但就是	100	pre
-jvoi	1	但就是	100	pre
-jvoio	1	但就是	100	pre
-jvoioe	1	但就是	100	pre
-jw	1	但我又	100	pre
-jw	1	但建议	100	pre
-jw	1	但万一	100	pre
-jwa	1	但我又	100	pre
-jwao	1	但我又	100	pre
-jwaou	1	但我又	100	pre
-jwaoue	1	但我又	100	pre
-jwe	1	但万一	100	pre
-jwee	1	但万一	100	pre
-jweee	1	但万一	100	pre
-jweeea	1	但万一	100	pre
-jwj	1	但究竟	6690	pre
-jwjqo	1	但究竟	6690	pre
-jwjqoo	1	但究竟	6690	pre
-jwo	1	但建议	100	pre
-jwoa	1	但建议	100	pre
-jwoaa	1	但建议	100	pre
-jwoaae	1	但建议	100	pre
-jwv	1	但就是	100	pre
-jwvi	1	但就是	100	pre
-jwvio	1	但就是	100	pre
-jwvioo	1	但就是	100	pre
-jwvvo	3	但觉衣裳湿	1	pre
-jwvvoa	3	但觉衣裳湿	1	pre
-jy	1	但我想	21085	pre
-jy	1	但坚信	100	pre
-jye	1	但我想	21085	pre
-jyei	1	但我想	21085	pre
-jyeiu	1	但我想	21085	pre
-jyeiue	1	但我想	21085	pre
-jyi	1	但坚信	100	pre
-jyio	1	但坚信	100	pre
-jyioi	1	但坚信	100	pre
-jyioii	1	但坚信	100	pre
-jyryo	3	但见新人笑	8	pre
-jyryou	3	但见新人笑	8	pre
-jyy	2	但我相信	13360	pre
-jyyru	2	但我相信	13360	pre
-jyyrue	2	但我相信	13360	pre
-jyyu	2	但我相信	13360	pre
-jyyue	2	但我相信	13360	pre
-jyz	2	但我现在	4910	pre
-jyzfu	2	但我现在	4910	pre
-jyzfue	2	但我现在	4910	pre
-jzs	1	但截至	2355	pre
-jzsi	1	但截至	2355	pre
-jzsiu	1	但截至	2355	pre
-jzsiue	1	但截至	2355	pre
-k	0	但看	41405	pre
-k	0	但可	8287	pre
-kaw	2	但可以用	100	pre
-kawe	2	但可以用	100	pre
-kaweo	2	但可以用	100	pre
-kaweou	2	但可以用	100	pre
-kawj	3	但可以用计	100	pre
-kawje	3	但可以用计	100	pre
-kawjeo	3	但可以用计	100	pre
-kd	1	但肯定	216	pre
-kdd	1	但肯定	216	pre
-kddqi	1	但肯定	216	pre
-kddqio	1	但肯定	216	pre
-kdo	1	但肯定	216	pre
-kdoo	1	但肯定	216	pre
-kdooi	1	但肯定	216	pre
-kdooie	1	但肯定	216	pre
-kfsko	3	但恐放箸空	1	pre
-kfskoo	3	但恐放箸空	1	pre
-kh	0	但可	8287	pre
-kh	1	但客户	67	pre
-khe	0	但可	8287	pre
-kheo	0	但可	8287	pre
-kheoi	0	但可	8287	pre
-kheoii	0	但可	8287	pre
-khh	1	但客户	67	pre
-khhu	1	但客户	67	pre
-khhuo	1	但客户	67	pre
-khhuoo	1	但客户	67	pre
-kho	1	但客户	67	pre
-khoa	1	但客户	67	pre
-khoao	1	但客户	67	pre
-khoaoo	1	但客户	67	pre
-khw	1	但可以	61565	pre
-khwi	1	但可以	61565	pre
-khwie	1	但可以	61565	pre
-khwiea	1	但可以	61565	pre
-khy	1	但可惜	7265	pre
-khyi	1	但可惜	7265	pre
-khyie	1	但可惜	7265	pre
-khyieo	1	但可惜	7265	pre
-kl	0	但看	41405	pre
-kli	0	但看	41405	pre
-kliu	0	但看	41405	pre
-kliui	0	但看	41405	pre
-kliuia	0	但看	41405	pre
-kosk	3	但恐放箸空	1	pre
-koske	3	但恐放箸空	1	pre
-koskeo	3	但恐放箸空	1	pre
-koxr	3	但恐是痴人	18	pre
-koxre	3	但恐是痴人	18	pre
-koxrei	3	但恐是痴人	18	pre
-kuth	3	但恐失桃花	1	pre
-kuthe	3	但恐失桃花	1	pre
-kuthei	3	但恐失桃花	1	pre
-kvthu	3	但恐失桃花	1	pre
-kvthui	3	但恐失桃花	1	pre
-kvxro	3	但恐是痴人	18	pre
-kvxroi	3	但恐是痴人	18	pre
-kw	1	但可以	61565	pre
-kwa	1	但可以	61565	pre
-kwao	1	但可以	61565	pre
-kwaoe	1	但可以	61565	pre
-kwaoeo	1	但可以	61565	pre
-kww	2	但可以用	100	pre
-kwwe	2	但可以用	100	pre
-kwwea	2	但可以用	100	pre
-kwwja	3	但可以用计	100	pre
-kwwjao	3	但可以用计	100	pre
-kwwme	2	但可以用	100	pre
-kwwmea	2	但可以用	100	pre
-ky	1	但可惜	7265	pre
-kyo	1	但可惜	7265	pre
-kyoo	1	但可惜	7265	pre
-kyooe	1	但可惜	7265	pre
-kyooeo	1	但可惜	7265	pre
-l	0	但离	9999	pre
-l	0	但令	9999	pre
-lcs	1	但两者	7410	pre
-lcshe	1	但两者	7410	pre
-lcsheu	1	但两者	7410	pre
-ldstu	3	但懒得折腾	100	pre
-ldstuu	3	但懒得折腾	100	pre
-lefm	3	但另一方面	100	pre
-lefmo	3	但另一方面	100	pre
-lefmoe	3	但另一方面	100	pre
-lgwri	3	但令归有日	1	pre
-lgwrio	3	但令归有日	1	pre
-li	0	但离	9999	pre
-lio	0	但离	9999	pre
-lioe	0	但离	9999	pre
-lioei	0	但离	9999	pre
-lioeia	0	但离	9999	pre
-liwr	3	但令归有日	1	pre
-liwri	3	但令归有日	1	pre
-liwrio	3	但令归有日	1	pre
-lq	0	但令	9999	pre
-lqi	0	但令	9999	pre
-lqio	0	但令	9999	pre
-lqioa	0	但令	9999	pre
-lqioao	0	但令	9999	pre
-lqr	1	但令人	9210	pre
-lqrdi	1	但令人	9210	pre
-lqrdii	1	但令人	9210	pre
-lr	1	但令人	9210	pre
-lri	1	但令人	9210	pre
-lrii	1	但令人	9210	pre
-lriii	1	但令人	9210	pre
-lriiio	1	但令人	9210	pre
-ls	1	但两者	7410	pre
-lsu	1	但两者	7410	pre
-lsuo	1	但两者	7410	pre
-lsuoe	1	但两者	7410	pre
-lsuoei	1	但两者	7410	pre
-lust	3	但懒得折腾	100	pre
-lusto	3	但懒得折腾	100	pre
-lustou	3	但懒得折腾	100	pre
-lwfme	3	但另一方面	100	pre
-lwfmee	3	但另一方面	100	pre
-m	0	但没	144040	pre
-mav	1	但马上	8925	pre
-mavn	1	但马上	8925	pre
-mavna	1	但马上	8925	pre
-mavnai	1	但马上	8925	pre
-me	0	但没	144040	pre
-mea	0	但没	144040	pre
-meau	0	但没	144040	pre
-meaua	0	但没	144040	pre
-meauaa	0	但没	144040	pre
-mec	2	但每一次	100	pre
-mecu	2	但每一次	100	pre
-med	2	但民进党	23	pre
-meda	2	但民进党	23	pre
-medae	2	但民进党	23	pre
-medaei	2	但民进党	23	pre
-mef	1	但没法	2222	pre
-mef	1	但没发	1111	pre
-mefa	1	但没法	2222	pre
-mefa	1	但没发	1111	pre
-mefaa	1	但没法	2222	pre
-mefaa	1	但没发	1111	pre
-mefaaa	1	但没法	2222	pre
-mefaaa	1	但没发	1111	pre
-mew	1	但没有	56700	pre
-mewy	1	但没有	56700	pre
-mewya	1	但没有	56700	pre
-mewyae	1	但没有	56700	pre
-mf	1	但目前	73530	pre
-mf	1	但没法	2222	pre
-mf	1	但没发	1111	pre
-mfa	1	但没法	2222	pre
-mfa	1	但没发	1111	pre
-mfae	1	但没法	2222	pre
-mfaea	1	但没法	2222	pre
-mfaeau	1	但没法	2222	pre
-mfau	1	但没发	1111	pre
-mfaua	1	但没发	1111	pre
-mfauau	1	但没发	1111	pre
-mfo	1	但目前	73530	pre
-mfou	1	但目前	73530	pre
-mfoui	1	但目前	73530	pre
-mfouia	1	但目前	73530	pre
-mjd	2	但民进党	23	pre
-mjdna	2	但民进党	23	pre
-mjdnae	2	但民进党	23	pre
-mqy	1	但明显	100	pre
-mqyso	1	但明显	100	pre
-mqysoo	1	但明显	100	pre
-muf	1	但目前	73530	pre
-mufs	1	但目前	73530	pre
-mufsi	1	但目前	73530	pre
-mufsio	1	但目前	73530	pre
-mv	1	但马上	8925	pre
-mvi	1	但马上	8925	pre
-mvie	1	但马上	8925	pre
-mviea	1	但马上	8925	pre
-mvieaa	1	但马上	8925	pre
-mw	1	但没有	56700	pre
-mwc	2	但每一次	100	pre
-mwci	2	但每一次	100	pre
-mwciu	2	但每一次	100	pre
-mwciue	2	但每一次	100	pre
-mwe	1	但没有	56700	pre
-mweu	1	但没有	56700	pre
-mweua	1	但没有	56700	pre
-mweuau	1	但没有	56700	pre
-my	1	但明显	100	pre
-myo	1	但明显	100	pre
-myoi	1	但明显	100	pre
-myoio	1	但明显	100	pre
-myoioi	1	但明显	100	pre
-n	0	但你	150205	pre
-n	0	但那	70605	pre
-n	0	但能	52305	pre
-n	0	但难	1111	pre
-na	0	但那	70605	pre
-naa	0	但那	70605	pre
-naae	0	但那	70605	pre
-naaea	0	但那	70605	pre
-naaeai	0	但那	70605	pre
-naj	1	但那位	126	pre
-naje	1	但那位	126	pre
-najea	1	但那位	126	pre
-najeai	1	但那位	126	pre
-nav	1	但那是	8365	pre
-nav	1	但那时	7720	pre
-navi	1	但那是	8365	pre
-navi	1	但那时	7720	pre
-navia	1	但那是	8365	pre
-navia	1	但那时	7720	pre
-naviao	1	但那是	8365	pre
-naviao	1	但那时	7720	pre
-naw	2	但你没有	100	pre
-nawi	2	但你没有	100	pre
-nawiu	2	但你没有	100	pre
-nawiue	2	但你没有	100	pre
-nazw	3	但那又怎样	100	pre
-nazwa	3	但那又怎样	100	pre
-nazwae	3	但那又怎样	100	pre
-nbv	2	但你不是	372	pre
-nbvi	2	但你不是	372	pre
-nbvii	2	但你不是	372	pre
-nbviie	2	但你不是	372	pre
-ncc	2	但你从此	100	pre
-ncci	2	但你从此	100	pre
-nccii	2	但你从此	100	pre
-ncciii	2	但你从此	100	pre
-nccji	3	但你从此就	100	pre
-nccjio	3	但你从此就	100	pre
-nd	1	但尼丁	100	pre
-nde	1	但尼丁	100	pre
-ndei	1	但尼丁	100	pre
-ndeia	1	但尼丁	100	pre
-ndeiae	1	但尼丁	100	pre
-nemw	3	但你有没有	100	pre
-nemwi	3	但你有没有	100	pre
-nemwie	3	但你有没有	100	pre
-nes	2	但你可知	100	pre
-nesi	2	但你可知	100	pre
-nesio	2	但你可知	100	pre
-nesiou	2	但你可知	100	pre
-nev	2	但你不是	372	pre
-nevi	2	但你不是	372	pre
-neviu	2	但你不是	372	pre
-neviuo	2	但你不是	372	pre
-new	2	但你可以	100	pre
-newi	2	但你可以	100	pre
-newio	2	但你可以	100	pre
-newioa	2	但你可以	100	pre
-nfy	2	但你放心	100	pre
-nfyri	2	但你放心	100	pre
-nfyrio	2	但你放心	100	pre
-ni	0	但你	150205	pre
-nic	2	但你从此	100	pre
-nici	2	但你从此	100	pre
-nicii	2	但你从此	100	pre
-niciii	2	但你从此	100	pre
-nicj	3	但你从此就	100	pre
-nicji	3	但你从此就	100	pre
-nicjio	3	但你从此就	100	pre
-nid	1	但尼丁	100	pre
-nidq	1	但尼丁	100	pre
-nidqa	1	但尼丁	100	pre
-nidqae	1	但尼丁	100	pre
-nii	0	但你	150205	pre
-niiu	0	但你	150205	pre
-niiua	0	但你	150205	pre
-niiuai	0	但你	150205	pre
-nim	1	但你们	75	pre
-nimd	1	但你们	75	pre
-nimdi	1	但你们	75	pre
-nimdii	1	但你们	75	pre
-nj	0	但能	52305	pre
-nj	1	但那位	126	pre
-nja	0	但能	52305	pre
-njao	0	但能	52305	pre
-njaou	0	但能	52305	pre
-njaoua	0	但能	52305	pre
-nji	1	但那位	126	pre
-njio	1	但那位	126	pre
-njioa	1	但那位	126	pre
-njioae	1	但那位	126	pre
-nks	2	但你可知	100	pre
-nksi	2	但你可知	100	pre
-nksii	2	但你可知	100	pre
-nksiie	2	但你可知	100	pre
-nkw	2	但你可以	100	pre
-nkwi	2	但你可以	100	pre
-nkwii	2	但你可以	100	pre
-nkwiie	2	但你可以	100	pre
-nl	0	但难	1111	pre
-nla	0	但难	1111	pre
-nlao	0	但难	1111	pre
-nlaoi	0	但难	1111	pre
-nlaoio	0	但难	1111	pre
-nm	1	但你们	75	pre
-nmi	1	但你们	75	pre
-nmio	1	但你们	75	pre
-nmioi	1	但你们	75	pre
-nmioiu	1	但你们	75	pre
-nmw	2	但你没有	100	pre
-nmwyi	2	但你没有	100	pre
-nmwyia	2	但你没有	100	pre
-nof	2	但内心却	100	pre
-nofi	2	但内心却	100	pre
-nofia	2	但内心却	100	pre
-nofiae	2	但内心却	100	pre
-noy	2	但你放心	100	pre
-noyi	2	但你放心	100	pre
-noyie	2	但你放心	100	pre
-noyieo	2	但你放心	100	pre
-nsdmu	3	但你知道吗	100	pre
-nsdmuo	3	但你知道吗	100	pre
-nubj	3	但你先别急	100	pre
-nubji	3	但你先别急	100	pre
-nubjiu	3	但你先别急	100	pre
-nudm	3	但你知道吗	100	pre
-nudmi	3	但你知道吗	100	pre
-nudmio	3	但你知道吗	100	pre
-nv	1	但那是	8365	pre
-nv	1	但那时	7720	pre
-nvo	1	但那是	8365	pre
-nvo	1	但那时	7720	pre
-nvoi	1	但那是	8365	pre
-nvoi	1	但那时	7720	pre
-nvoia	1	但那是	8365	pre
-nvoia	1	但那时	7720	pre
-nvoiae	1	但那是	8365	pre
-nvoiae	1	但那时	7720	pre
-nwmwe	3	但你有没有	100	pre
-nwmwee	3	但你有没有	100	pre
-nwzwa	3	但那又怎样	100	pre
-nwzwae	3	但那又怎样	100	pre
-nybju	3	但你先别急	100	pre
-nybjuu	3	但你先别急	100	pre
-nyf	2	但内心却	100	pre
-nyfvi	2	但内心却	100	pre
-nyfvio	2	但内心却	100	pre
-p	0	但跑	7777	pre
-p	0	但凭	6235	pre
-pel	2	但跑起来	777	pre
-pelo	2	但跑起来	777	pre
-peloo	2	但跑起来	777	pre
-pelooe	2	但跑起来	777	pre
-pff	2	但凭吩咐	100	pre
-pffu	2	但凭吩咐	100	pre
-pffui	2	但凭吩咐	100	pre
-pffuio	2	但凭吩咐	100	pre
-pfl	2	但跑起来	777	pre
-pflfo	2	但跑起来	777	pre
-pflfoe	2	但跑起来	777	pre
-pk	0	但跑	7777	pre
-pko	0	但跑	7777	pre
-pkoi	0	但跑	7777	pre
-pkoiu	0	但跑	7777	pre
-pkoiua	0	但跑	7777	pre
-pof	2	但凭吩咐	100	pre
-pofi	2	但凭吩咐	100	pre
-pofiu	2	但凭吩咐	100	pre
-pofiuo	2	但凭吩咐	100	pre
-pq	0	但凭	6235	pre
-pqi	0	但凭	6235	pre
-pqiu	0	但凭	6235	pre
-pqiuu	0	但凭	6235	pre
-pqiuua	0	但凭	6235	pre
-qah	2	但撒了谎	69	pre
-qahi	2	但撒了谎	69	pre
-qahii	2	但撒了谎	69	pre
-qahiio	2	但撒了谎	69	pre
-qh	1	但随后	9495	pre
-qhu	1	但随后	9495	pre
-qhuu	1	但随后	9495	pre
-qhuua	1	但随后	9495	pre
-qhuuai	1	但随后	9495	pre
-qlh	2	但撒了谎	69	pre
-qlhci	2	但撒了谎	69	pre
-qlhcia	2	但撒了谎	69	pre
-qlhi	2	但撒了谎	69	pre
-qlhia	2	但撒了谎	69	pre
-qph	1	但随后	9495	pre
-qphya	1	但随后	9495	pre
-qphyau	1	但随后	9495	pre
-qps	1	但随着	67980	pre
-qpsha	1	但随着	67980	pre
-qpshao	1	但随着	67980	pre
-qs	1	但随着	67980	pre
-qso	1	但随着	67980	pre
-qsou	1	但随着	67980	pre
-qsoua	1	但随着	67980	pre
-qsouai	1	但随着	67980	pre
-r	0	但如	201725	pre
-r	0	但人	49070	pre
-r	0	但若	1185	pre
-rd	0	但人	49070	pre
-rdi	0	但人	49070	pre
-rdii	0	但人	49070	pre
-rf	1	但若非	100	pre
-rfi	1	但若非	100	pre
-rfie	1	但若非	100	pre
-rfiei	1	但若非	100	pre
-rfieii	1	但若非	100	pre
-rfrci	3	但若非如此	100	pre
-rfrcii	3	但若非如此	100	pre
-rg	1	但如果	100	pre
-rgb	2	但如果不	100	pre
-rgbu	2	但如果不	100	pre
-rgbua	2	但如果不	100	pre
-rgbuai	2	但如果不	100	pre
-rgbvi	3	但如果不是	100	pre
-rgbvio	3	但如果不是	100	pre
-rgi	1	但如果	100	pre
-rgia	1	但如果	100	pre
-rgiaa	1	但如果	100	pre
-rgiaau	1	但如果	100	pre
-rgv	2	但如果是	100	pre
-rgvi	2	但如果是	100	pre
-rgvia	2	但如果是	100	pre
-rgviai	2	但如果是	100	pre
-rib	2	但如果不	100	pre
-riba	2	但如果不	100	pre
-ribaa	2	但如果不	100	pre
-ribaae	2	但如果不	100	pre
-ribv	3	但如果不是	100	pre
-ribva	3	但如果不是	100	pre
-ribvao	3	但如果不是	100	pre
-rirc	3	但若非如此	100	pre
-rirci	3	但若非如此	100	pre
-rircii	3	但若非如此	100	pre
-riv	2	但如果是	100	pre
-riva	2	但如果是	100	pre
-rivaa	2	但如果是	100	pre
-rivaao	2	但如果是	100	pre
-rj	1	但如今	11035	pre
-rji	1	但如今	11035	pre
-rjio	1	但如今	11035	pre
-rjioa	1	但如今	11035	pre
-rjioau	1	但如今	11035	pre
-rjr	1	但仍然	41775	pre
-rjrli	1	但仍然	41775	pre
-rjrliu	1	但仍然	41775	pre
-rjv	1	但仍是	5080	pre
-rjvi	1	但仍是	5080	pre
-rjvii	1	但仍是	5080	pre
-rjviio	1	但仍是	5080	pre
-ro	0	但若	1185	pre
-rof	1	但若非	100	pre
-rofe	1	但若非	100	pre
-rofei	1	但若非	100	pre
-rofeii	1	但若非	100	pre
-roi	0	但若	1185	pre
-roii	0	但若	1185	pre
-roiie	0	但若	1185	pre
-roiieu	0	但若	1185	pre
-rov	1	但若是	6130	pre
-rovi	1	但若是	6130	pre
-rovii	1	但若是	6130	pre
-roviio	1	但若是	6130	pre
-rr	1	但仍然	41775	pre
-rru	1	但仍然	41775	pre
-rrua	1	但仍然	41775	pre
-rruai	1	但仍然	41775	pre
-rruaia	1	但仍然	41775	pre
-ru	0	但如	201725	pre
-rua	0	但如	201725	pre
-ruau	0	但如	201725	pre
-ruauo	0	但如	201725	pre
-ruauoo	0	但如	201725	pre
-rug	1	但如果	100	pre
-rugo	1	但如果	100	pre
-rugoa	1	但如果	100	pre
-rugoai	1	但如果	100	pre
-ruj	1	但如今	11035	pre
-rujr	1	但如今	11035	pre
-rujra	1	但如今	11035	pre
-rujrai	1	但如今	11035	pre
-rv	1	但若是	6130	pre
-rv	1	但仍是	5080	pre
-rvo	1	但若是	6130	pre
-rvo	1	但仍是	5080	pre
-rvoi	1	但若是	6130	pre
-rvoi	1	但仍是	5080	pre
-rvoii	1	但若是	6130	pre
-rvoii	1	但仍是	5080	pre
-rvoiia	1	但仍是	5080	pre
-rvoiii	1	但若是	6130	pre
-s	0	但这	470915	pre
-s	0	但真	40805	pre
-s	0	但终	9999	pre
-s	0	但正	3333	pre
-sabv	3	但这绝不是	100	pre
-sabvo	3	但这绝不是	100	pre
-sabvoo	3	但这绝不是	100	pre
-saw	2	但这没用	100	pre
-sawo	2	但这没用	100	pre
-sawou	2	但这没用	100	pre
-sawouu	2	但这没用	100	pre
-sax	2	但只给出	100	pre
-saxl	3	但只给出了	100	pre
-saxlo	3	但只给出了	100	pre
-saxloa	3	但只给出了	100	pre
-saxo	2	但只给出	100	pre
-saxoa	2	但只给出	100	pre
-saxoaa	2	但只给出	100	pre
-sbdbe	3	但这不代表	100	pre
-sbdbee	3	但这不代表	100	pre
-sbf	2	但这并非	100	pre
-sbfe	2	但这并非	100	pre
-sbfeo	2	但这并非	100	pre
-sbfeoo	2	但这并非	100	pre
-sbv	2	但这不是	7165	pre
-sbvi	2	但这不是	7165	pre
-sbvio	2	但这不是	7165	pre
-sbvioe	2	但这不是	7165	pre
-sc	1	但这次	20605	pre
-sco	1	但这次	20605	pre
-scoe	1	但这次	20605	pre
-scoeo	1	但这次	20605	pre
-scoeoe	1	但这次	20605	pre
-sd	0	但真	40805	pre
-sd	1	但直到	10545	pre
-sd	1	但值得	9095	pre
-sd	1	但这都	1690	pre
-sde	1	但直到	10545	pre
-sdea	1	但直到	10545	pre
-sdeau	1	但直到	10545	pre
-sdeauo	1	但直到	10545	pre
-sdu	0	但真	40805	pre
-sdu	1	但值得	9095	pre
-sdu	1	但这都	1690	pre
-sduo	0	但真	40805	pre
-sduo	1	但这都	1690	pre
-sduoo	1	但这都	1690	pre
-sduooe	1	但这都	1690	pre
-sduou	0	但真	40805	pre
-sduouo	0	但真	40805	pre
-sduu	1	但值得	9095	pre
-sduui	1	但值得	9095	pre
-sduuiu	1	但值得	9095	pre
-sec	2	但这一次	5020	pre
-seco	2	但这一次	5020	pre
-sedb	3	但这不代表	100	pre
-sedbo	3	但这不代表	100	pre
-sedboe	3	但这不代表	100	pre
-sef	2	但这一切	5795	pre
-sefo	2	但这一切	5795	pre
-sev	2	但这不是	7165	pre
-sevo	2	但这不是	7165	pre
-sevou	2	但这不是	7165	pre
-sevouo	2	但这不是	7165	pre
-sew	2	但这需要	100	pre
-sewo	2	但这需要	100	pre
-sewoo	2	但这需要	100	pre
-sewooe	2	但这需要	100	pre
-sg	1	但只给	100	pre
-sga	1	但只给	100	pre
-sgaa	1	但只给	100	pre
-sgaao	1	但只给	100	pre
-sgaaou	1	但只给	100	pre
-sgv	2	但这个是	100	pre
-sgvi	2	但这个是	100	pre
-sgvio	2	但这个是	100	pre
-sgvioi	2	但这个是	100	pre
-sgx	2	但只给出	100	pre
-sgxla	3	但只给出了	100	pre
-sgxlaa	3	但只给出了	100	pre
-sgxu	2	但只给出	100	pre
-sgxuo	2	但只给出	100	pre
-sgxuoa	2	但只给出	100	pre
-sh	0	但这	470915	pre
-sh	1	但这会	100	pre
-shc	1	但这次	20605	pre
-shci	1	但这次	20605	pre
-shcio	1	但这次	20605	pre
-shcioo	1	但这次	20605	pre
-shd	1	但这都	1690	pre
-shdyo	1	但这都	1690	pre
-shdyou	1	但这都	1690	pre
-shh	1	但这会	100	pre
-shhpo	1	但这会	100	pre
-shhpoi	1	但这会	100	pre
-shi	1	但这会	100	pre
-shie	1	但这会	100	pre
-shieo	1	但这会	100	pre
-shieoe	1	但这会	100	pre
-sho	0	但这	470915	pre
-shoe	0	但这	470915	pre
-shoeo	0	但这	470915	pre
-shoeoa	0	但这	470915	pre
-shs	1	但这种	100	pre
-shsmo	1	但这种	100	pre
-shsmou	1	但这种	100	pre
-shy	2	但这会儿	100	pre
-shye	2	但这会儿	100	pre
-shyeo	2	但这会儿	100	pre
-shyeoi	2	但这会儿	100	pre
-sid	1	但直到	10545	pre
-sid	1	但值得	9095	pre
-sidh	1	但值得	9095	pre
-sidhi	1	但值得	9095	pre
-sidhiu	1	但值得	9095	pre
-sidk	1	但直到	10545	pre
-sidku	1	但直到	10545	pre
-sidkue	1	但直到	10545	pre
-sig	1	但只给	100	pre
-sige	1	但只给	100	pre
-sigeo	1	但只给	100	pre
-sigeoa	1	但只给	100	pre
-sij	1	但至今	12650	pre
-sij	2	但正因为	333	pre
-sije	2	但正因为	333	pre
-sijea	2	但正因为	333	pre
-sijeao	2	但正因为	333	pre
-sijr	1	但至今	12650	pre
-sijre	1	但至今	12650	pre
-sijrei	1	但至今	12650	pre
-sirc	3	但正因如此	100	pre
-sirce	3	但正因如此	100	pre
-sircei	3	但正因如此	100	pre
-siv	1	但至少	30715	pre
-siv	1	但只是	9999	pre
-siv	2	但这个是	100	pre
-sivi	1	但只是	9999	pre
-sivio	1	但只是	9999	pre
-sivioo	1	但只是	9999	pre
-sivk	1	但至少	30715	pre
-sivke	1	但至少	30715	pre
-sivkei	1	但至少	30715	pre
-sivo	2	但这个是	100	pre
-sivoi	2	但这个是	100	pre
-sivoio	2	但这个是	100	pre
-siw	1	但只要	47695	pre
-siw	1	但只有	23260	pre
-siwk	1	但只要	47695	pre
-siwko	1	但只要	47695	pre
-siwkoe	1	但只要	47695	pre
-siwy	1	但只有	23260	pre
-siwyo	1	但只有	23260	pre
-siwyoe	1	但只有	23260	pre
-siy	2	但这会儿	100	pre
-siyo	2	但这会儿	100	pre
-siyoe	2	但这会儿	100	pre
-siyoeu	2	但这会儿	100	pre
-sj	0	但正	3333	pre
-sj	1	但至今	12650	pre
-sj	1	但终究	100	pre
-sjbva	3	但这绝不是	100	pre
-sjbvao	3	但这绝不是	100	pre
-sje	0	但正	3333	pre
-sjei	0	但正	3333	pre
-sjeie	0	但正	3333	pre
-sjeiei	0	但正	3333	pre
-sji	1	但至今	12650	pre
-sjio	1	但至今	12650	pre
-sjioe	1	但至今	12650	pre
-sjioea	1	但至今	12650	pre
-sjj	2	但终究我	100	pre
-sjjmo	3	但终究我们	100	pre
-sjjmoi	3	但终究我们	100	pre
-sjjo	2	但终究我	100	pre
-sjjoa	2	但终究我	100	pre
-sjjoao	2	但终究我	100	pre
-sjo	1	但终究	100	pre
-sjoo	1	但终究	100	pre
-sjooa	1	但终究	100	pre
-sjooaa	1	但终究	100	pre
-sjw	1	但正因	333	pre
-sjwre	1	但正因	333	pre
-sjwrei	1	但正因	333	pre
-sjwyo	3	但终究有限	100	pre
-sjwyoa	3	但终究有限	100	pre
-skw	1	但昭义	100	pre
-skwi	1	但昭义	100	pre
-skwio	1	但昭义	100	pre
-skwioo	1	但昭义	100	pre
-sm	0	但终	9999	pre
-sma	0	但终	9999	pre
-smaa	0	但终	9999	pre
-smaau	0	但终	9999	pre
-smaaua	0	但终	9999	pre
-smj	1	但终究	100	pre
-smjwa	1	但终究	100	pre
-smjwao	1	但终究	100	pre
-smw	2	但这没用	100	pre
-smwmo	2	但这没用	100	pre
-smwmoa	2	但这没用	100	pre
-sof	2	但这并非	100	pre
-sofo	2	但这并非	100	pre
-sofou	2	但这并非	100	pre
-sofoui	2	但这并非	100	pre
-soj	2	但终究我	100	pre
-soja	2	但终究我	100	pre
-sojao	2	但终究我	100	pre
-sojaou	2	但终究我	100	pre
-sojm	3	但终究我们	100	pre
-sojma	3	但终究我们	100	pre
-sojmai	3	但终究我们	100	pre
-sowy	3	但终究有限	100	pre
-sowya	3	但终究有限	100	pre
-sowyaa	3	但终究有限	100	pre
-ss	1	但这种	100	pre
-ssdyu	3	但这种东西	100	pre
-ssdyue	3	但这种东西	100	pre
-ssu	1	但这种	100	pre
-ssue	1	但这种	100	pre
-ssueo	1	但这种	100	pre
-ssueoe	1	但这种	100	pre
-ssvhu	3	但这种时候	100	pre
-ssvhui	3	但这种时候	100	pre
-sudy	3	但这种东西	100	pre
-sudyo	3	但这种东西	100	pre
-sudyoe	3	但这种东西	100	pre
-suvh	3	但这种时候	100	pre
-suvho	3	但这种时候	100	pre
-suvhoi	3	但这种时候	100	pre
-sv	1	但至少	30715	pre
-sv	1	但只是	9999	pre
-svi	1	但至少	30715	pre
-sviu	1	但至少	30715	pre
-sviue	1	但至少	30715	pre
-sviuea	1	但至少	30715	pre
-svo	1	但只是	9999	pre
-svoi	1	但只是	9999	pre
-svoio	1	但只是	9999	pre
-svoiou	1	但只是	9999	pre
-sw	1	但只要	47695	pre
-sw	1	但只有	23260	pre
-sw	1	但正因	333	pre
-sw	1	但昭义	100	pre
-swc	2	但这一次	5020	pre
-swci	2	但这一次	5020	pre
-swcio	2	但这一次	5020	pre
-swcioe	2	但这一次	5020	pre
-swe	1	但只要	47695	pre
-swe	1	但只有	23260	pre
-swei	1	但只要	47695	pre
-sweio	1	但只要	47695	pre
-sweiou	1	但只要	47695	pre
-sweu	1	但只有	23260	pre
-sweuo	1	但只有	23260	pre
-sweuou	1	但只有	23260	pre
-swf	2	但这一切	5795	pre
-swfzo	2	但这一切	5795	pre
-swfzoe	2	但这一切	5795	pre
-swi	1	但正因	333	pre
-swia	1	但正因	333	pre
-swiae	1	但正因	333	pre
-swiaei	1	但正因	333	pre
-swj	2	但正因为	333	pre
-swje	2	但正因为	333	pre
-swjee	2	但正因为	333	pre
-swjeei	2	但正因为	333	pre
-swo	1	但昭义	100	pre
-swou	1	但昭义	100	pre
-swouo	1	但昭义	100	pre
-swouoi	1	但昭义	100	pre
-swrci	3	但正因如此	100	pre
-swrcii	3	但正因如此	100	pre
-syw	2	但这需要	100	pre
-sywko	2	但这需要	100	pre
-sywkoe	2	但这需要	100	pre
-t	0	但听	20375	pre
-t	0	但他	9999	pre
-t	0	但她	7777	pre
-t	0	但它	1111	pre
-t	0	但同	1111	pre
-ta	0	但他	9999	pre
-ta	0	但她	7777	pre
-ta	0	但它	1111	pre
-taa	0	但她	7777	pre
-taau	0	但她	7777	pre
-taaua	0	但她	7777	pre
-taauai	0	但她	7777	pre
-taf	1	但他却	100	pre
-tafv	1	但他却	100	pre
-tafvi	1	但他却	100	pre
-tafvie	1	但他却	100	pre
-tai	0	但他	9999	pre
-taia	0	但他	9999	pre
-taiai	0	但他	9999	pre
-taiaia	0	但他	9999	pre
-tam	1	但他们	9999	pre
-tam	1	但她们	7777	pre
-tamd	1	但他们	9999	pre
-tamd	1	但她们	7777	pre
-tamda	1	但她们	7777	pre
-tamdai	1	但她们	7777	pre
-tamdi	1	但他们	9999	pre
-tamdii	1	但他们	9999	pre
-tao	0	但它	1111	pre
-taoo	0	但它	1111	pre
-taoou	0	但它	1111	pre
-taooua	0	但它	1111	pre
-tar	1	但他仍	100	pre
-tarj	1	但他仍	100	pre
-tarji	1	但他仍	100	pre
-tarjii	1	但他仍	100	pre
-taw	1	但他也	100	pre
-tawh	1	但他也	100	pre
-tawhi	1	但他也	100	pre
-tawhia	1	但他也	100	pre
-tbb	2	但他并不	100	pre
-tbbu	2	但他并不	100	pre
-tbbui	2	但他并不	100	pre
-tbbuio	2	但他并不	100	pre
-tew	2	但它可以	100	pre
-tew	2	但她可以	100	pre
-tew	2	但他可以	100	pre
-tewa	2	但她可以	100	pre
-tewao	2	但她可以	100	pre
-tewaoa	2	但她可以	100	pre
-tewi	2	但他可以	100	pre
-tewio	2	但他可以	100	pre
-tewioa	2	但他可以	100	pre
-tewo	2	但它可以	100	pre
-tewoo	2	但它可以	100	pre
-tewooa	2	但它可以	100	pre
-tf	1	但他却	100	pre
-tfe	1	但他却	100	pre
-tfeo	1	但他却	100	pre
-tfeoi	1	但他却	100	pre
-tfeoia	1	但他却	100	pre
-tid	2	但它们的	5555	pre
-tido	2	但它们的	5555	pre
-tidoo	2	但它们的	5555	pre
-tidoou	2	但它们的	5555	pre
-tif	2	但他们却	100	pre
-tifi	2	但他们却	100	pre
-tifio	2	但他们却	100	pre
-tifioe	2	但他们却	100	pre
-tkw	2	但它可以	100	pre
-tkw	2	但她可以	100	pre
-tkw	2	但他可以	100	pre
-tkwi	2	但它可以	100	pre
-tkwi	2	但她可以	100	pre
-tkwi	2	但他可以	100	pre
-tkwia	2	但她可以	100	pre
-tkwiae	2	但她可以	100	pre
-tkwii	2	但他可以	100	pre
-tkwiie	2	但他可以	100	pre
-tkwio	2	但它可以	100	pre
-tkwioe	2	但它可以	100	pre
-tm	0	但同	1111	pre
-tm	1	但他们	9999	pre
-tm	1	但她们	7777	pre
-tmd	2	但它们的	5555	pre
-tmdho	2	但它们的	5555	pre
-tmdhoi	2	但它们的	5555	pre
-tmf	2	但他们却	100	pre
-tmfvi	2	但他们却	100	pre
-tmfvii	2	但他们却	100	pre
-tmi	0	但同	1111	pre
-tmi	1	但他们	9999	pre
-tmi	1	但她们	7777	pre
-tmia	0	但同	1111	pre
-tmiae	0	但同	1111	pre
-tmiaeo	0	但同	1111	pre
-tmio	1	但他们	9999	pre
-tmio	1	但她们	7777	pre
-tmioa	1	但她们	7777	pre
-tmioau	1	但她们	7777	pre
-tmioi	1	但他们	9999	pre
-tmioia	1	但他们	9999	pre
-tmv	1	但同时	82315	pre
-tmvi	1	但同时	82315	pre
-tmvii	1	但同时	82315	pre
-tmviio	1	但同时	82315	pre
-tob	2	但他并不	100	pre
-tobi	2	但他并不	100	pre
-tobiu	2	但他并不	100	pre
-tobiue	2	但他并不	100	pre
-torc	3	但天意如此	100	pre
-torce	3	但天意如此	100	pre
-torcei	3	但天意如此	100	pre
-tow	2	但同时又	100	pre
-towi	2	但同时又	100	pre
-towii	2	但同时又	100	pre
-towiia	2	但同时又	100	pre
-tq	0	但听	20375	pre
-tqo	0	但听	20375	pre
-tqou	0	但听	20375	pre
-tqouu	0	但听	20375	pre
-tqouue	0	但听	20375	pre
-tr	1	但他仍	100	pre
-tri	1	但他仍	100	pre
-tria	1	但他仍	100	pre
-triai	1	但他仍	100	pre
-triaia	1	但他仍	100	pre
-tv	1	但同时	82315	pre
-tvo	1	但同时	82315	pre
-tvoi	1	但同时	82315	pre
-tvoii	1	但同时	82315	pre
-tvoiia	1	但同时	82315	pre
-tvw	2	但同时又	100	pre
-tvwyi	2	但同时又	100	pre
-tvwyio	2	但同时又	100	pre
-tw	1	但他也	100	pre
-twa	1	但他也	100	pre
-twai	1	但他也	100	pre
-twaii	1	但他也	100	pre
-twaiia	1	但他也	100	pre
-twrco	3	但天意如此	100	pre
-twrcoi	3	但天意如此	100	pre
-v	0	但是	502944	pre
-v	0	但使	21480	pre
-v	0	但说	17735	pre
-v	0	但书	3890	pre
-v	0	但伤	1395	pre
-vag	2	但是经过	7720	pre
-vago	2	但是经过	7720	pre
-vagoa	2	但是经过	7720	pre
-vagoae	2	但是经过	7720	pre
-val	2	但是没了	100	pre
-valo	2	但是没了	100	pre
-valou	2	但是没了	100	pre
-valoua	2	但是没了	100	pre
-vap	2	但是没牌	100	pre
-vapo	2	但是没牌	100	pre
-vapou	2	但是没牌	100	pre
-vapouu	2	但是没牌	100	pre
-vaw	2	但是没有	105	pre
-vawo	2	但是没有	105	pre
-vawou	2	但是没有	105	pre
-vawoue	2	但是没有	105	pre
-vb	1	但是被	6666	pre
-vbn	2	但是不能	362	pre
-vbnjo	2	但是不能	362	pre
-vbnjoe	2	但是不能	362	pre
-vbo	1	但是被	6666	pre
-vboa	1	但是被	6666	pre
-vboao	1	但是被	6666	pre
-vboaoi	1	但是被	6666	pre
-vbsde	3	但是不知道	100	pre
-vbsdeo	3	但是不知道	100	pre
-vbv	2	但是不是	156	pre
-vbvi	2	但是不是	156	pre
-vbvio	2	但是不是	156	pre
-vbvioe	2	但是不是	156	pre
-vbw	2	但是不要	206	pre
-vbw	2	但是不用	100	pre
-vbwko	2	但是不要	206	pre
-vbwkoe	2	但是不要	206	pre
-vbwmo	2	但是不用	100	pre
-vbwmoe	2	但是不用	100	pre
-vc	1	但是从	44630	pre
-vcf	1	但双方	7715	pre
-vcfna	1	但双方	7715	pre
-vcfnao	1	但双方	7715	pre
-vci	1	但是从	44630	pre
-vcii	1	但是从	44630	pre
-vciio	1	但是从	44630	pre
-vciioi	1	但是从	44630	pre
-vcy	2	但谁曾想	100	pre
-vcyco	2	但谁曾想	100	pre
-vcycoo	2	但谁曾想	100	pre
-vd	1	但是当	35080	pre
-vdi	1	但是当	35080	pre
-vdio	1	但是当	35080	pre
-vdioo	1	但是当	35080	pre
-vdiooi	1	但是当	35080	pre
-vdj	2	但是大家	10565	pre
-vdjbo	2	但是大家	10565	pre
-vdjboe	2	但是大家	10565	pre
-vdv	2	但是但是	100	pre
-vdvi	2	但是但是	100	pre
-vdvio	2	但是但是	100	pre
-vdvioi	2	但是但是	100	pre
-vef	2	但是政府	2425	pre
-vef	2	但说无妨	980	pre
-vefo	2	但是政府	2425	pre
-vefo	2	但说无妨	980	pre
-vefoe	2	但说无妨	980	pre
-vefoea	2	但说无妨	980	pre
-vefoi	2	但是政府	2425	pre
-vefoio	2	但是政府	2425	pre
-vej	2	但是大家	10565	pre
-vej	2	但是感觉	100	pre
-vejj	3	但使愿无违	3	pre
-vejji	3	但使愿无违	3	pre
-vejjie	3	但使愿无违	3	pre
-vejo	2	但是大家	10565	pre
-vejo	2	但是感觉	100	pre
-vejou	2	但是大家	10565	pre
-vejou	2	但是感觉	100	pre
-vejouo	2	但是大家	10565	pre
-vejouo	2	但是感觉	100	pre
-ven	2	但是不能	362	pre
-veno	2	但是不能	362	pre
-venou	2	但是不能	362	pre
-venoua	2	但是不能	362	pre
-vesd	3	但是不知道	100	pre
-vesdo	3	但是不知道	100	pre
-vesdoo	3	但是不知道	100	pre
-vev	2	但是不是	156	pre
-vev	2	但实在是	100	pre
-vevo	2	但是不是	156	pre
-vevo	2	但实在是	100	pre
-vevou	2	但是不是	156	pre
-vevou	2	但实在是	100	pre
-vevouo	2	但是不是	156	pre
-vevouo	2	但实在是	100	pre
-vew	1	但谁也	100	pre
-vew	2	但是不要	206	pre
-vew	2	但是不用	100	pre
-vew	2	但是可以	69	pre
-vewh	1	但谁也	100	pre
-vewho	1	但谁也	100	pre
-vewhoa	1	但谁也	100	pre
-vewj	3	但事与愿违	100	pre
-vewje	3	但事与愿违	100	pre
-vewjee	3	但事与愿违	100	pre
-vewo	2	但是不要	206	pre
-vewo	2	但是不用	100	pre
-vewo	2	但是可以	69	pre
-vewoo	2	但是可以	69	pre
-vewooa	2	但是可以	69	pre
-vewou	2	但是不要	206	pre
-vewou	2	但是不用	100	pre
-vewoue	2	但是不要	206	pre
-vewouu	2	但是不用	100	pre
-vez	2	但是现在	63935	pre
-vezo	2	但是现在	63935	pre
-vezoe	2	但是现在	63935	pre
-vezoee	2	但是现在	63935	pre
-vf	1	但双方	7715	pre
-vfo	1	但双方	7715	pre
-vfoe	1	但双方	7715	pre
-vfoea	1	但双方	7715	pre
-vfoeao	1	但双方	7715	pre
-vgj	2	但是感觉	100	pre
-vgjvo	2	但是感觉	100	pre
-vgjvoe	2	但是感觉	100	pre
-vgn	2	但是国内	3155	pre
-vgne	2	但是国内	3155	pre
-vgneo	2	但是国内	3155	pre
-vgneoi	2	但是国内	3155	pre
-vgq	2	但是公司	3680	pre
-vgqi	2	但是公司	3680	pre
-vgqio	2	但是公司	3680	pre
-vgqiou	2	但是公司	3680	pre
-vh	1	但事后	85	pre
-vhu	1	但事后	85	pre
-vhuu	1	但事后	85	pre
-vhuue	1	但事后	85	pre
-vhuuei	1	但事后	85	pre
-vi	0	但是	502944	pre
-vi	0	但使	21480	pre
-vib	1	但是被	6666	pre
-vibe	1	但是被	6666	pre
-vibeo	1	但是被	6666	pre
-vibeoo	1	但是被	6666	pre
-vic	1	但是从	44630	pre
-vicm	1	但是从	44630	pre
-vicmo	1	但是从	44630	pre
-vicmoi	1	但是从	44630	pre
-vid	1	但是当	35080	pre
-vidn	1	但是当	35080	pre
-vidno	1	但是当	35080	pre
-vidnoi	1	但是当	35080	pre
-vig	2	但是价格	6380	pre
-vigo	2	但是价格	6380	pre
-vigoi	2	但是价格	6380	pre
-vigoie	2	但是价格	6380	pre
-vih	1	但事后	85	pre
-vihy	1	但事后	85	pre
-vihye	1	但事后	85	pre
-vihyeu	1	但事后	85	pre
-vii	0	但使	21480	pre
-viie	0	但使	21480	pre
-viiei	0	但使	21480	pre
-viieia	0	但使	21480	pre
-vij	1	但实际	96390	pre
-vij	1	但是我	100	pre
-vij	2	但是因为	29110	pre
-viji	1	但实际	96390	pre
-vijio	1	但实际	96390	pre
-vijioa	1	但实际	96390	pre
-vijo	1	但是我	100	pre
-vijo	2	但是因为	29110	pre
-vijoa	2	但是因为	29110	pre
-vijoao	2	但是因为	29110	pre
-vijoo	1	但是我	100	pre
-vijoou	1	但是我	100	pre
-vim	2	但是你们	5780	pre
-vim	2	但是他们	223	pre
-vimo	2	但是你们	5780	pre
-vimo	2	但是他们	223	pre
-vimoa	2	但是他们	223	pre
-vimoai	2	但是他们	223	pre
-vimou	2	但是你们	5780	pre
-vimoui	2	但是你们	5780	pre
-vimw	3	但是你没有	100	pre
-vimwo	3	但是你没有	100	pre
-vimwoe	3	但是你没有	100	pre
-vin	1	但是你	71290	pre
-vin	1	但是呢	100	pre
-vin	2	但是国内	3155	pre
-vinh	1	但是呢	100	pre
-vinho	1	但是呢	100	pre
-vinhoo	1	但是呢	100	pre
-vini	1	但是你	71290	pre
-vinio	1	但是你	71290	pre
-vinioi	1	但是你	71290	pre
-vino	2	但是国内	3155	pre
-vinoa	2	但是国内	3155	pre
-vinoai	2	但是国内	3155	pre
-vio	0	但是	502944	pre
-vioi	0	但是	502944	pre
-vioie	0	但是	502944	pre
-vioiei	0	但是	502944	pre
-vis	1	但始终	14695	pre
-vism	1	但始终	14695	pre
-visma	1	但始终	14695	pre
-vismaa	1	但始终	14695	pre
-vit	1	但是他	107350	pre
-vit	1	但是她	41395	pre
-vit	1	但是它	95	pre
-vit	2	但是今天	11050	pre
-vita	1	但是他	107350	pre
-vita	1	但是她	41395	pre
-vita	1	但是它	95	pre
-vitao	1	但是他	107350	pre
-vitao	1	但是她	41395	pre
-vitao	1	但是它	95	pre
-vitaoa	1	但是她	41395	pre
-vitaoi	1	但是他	107350	pre
-vitaoo	1	但是它	95	pre
-vito	2	但是今天	11050	pre
-vitoo	2	但是今天	11050	pre
-vitooe	2	但是今天	11050	pre
-viv	1	但事实	100	pre
-viv	2	但是但是	100	pre
-vivi	1	但事实	100	pre
-vivie	1	但事实	100	pre
-vivieo	1	但事实	100	pre
-vivo	2	但是但是	100	pre
-vivoo	2	但是但是	100	pre
-vivooo	2	但是但是	100	pre
-viw	1	但是有	54470	pre
-viw	1	但是要	44520	pre
-viw	1	但是由	3975	pre
-viw	1	但是呀	100	pre
-viwa	1	但是呀	100	pre
-viwao	1	但是呀	100	pre
-viwaoo	1	但是呀	100	pre
-viwk	1	但是要	44520	pre
-viwko	1	但是要	44520	pre
-viwkoe	1	但是要	44520	pre
-viwy	1	但是有	54470	pre
-viwy	1	但是由	3975	pre
-viwyo	1	但是有	54470	pre
-viwyo	1	但是由	3975	pre
-viwyoe	1	但是有	54470	pre
-viwyoi	1	但是由	3975	pre
-vix	1	但市场	18850	pre
-vixn	1	但市场	18850	pre
-vixno	1	但市场	18850	pre
-vixnoe	1	但市场	18850	pre
-viz	1	但是在	210595	pre
-vizf	1	但是在	210595	pre
-vizfo	1	但是在	210595	pre
-vizfoe	1	但是在	210595	pre
-vj	1	但实际	96390	pre
-vj	1	但尚未	22260	pre
-vj	1	但是我	100	pre
-vja	1	但实际	96390	pre
-vjai	1	但实际	96390	pre
-vjaio	1	但实际	96390	pre
-vjaioo	1	但实际	96390	pre
-vje	1	但尚未	22260	pre
-vjee	1	但尚未	22260	pre
-vjeei	1	但尚未	22260	pre
-vjeeio	1	但尚未	22260	pre
-vjf	2	但说无妨	980	pre
-vjfno	2	但说无妨	980	pre
-vjfnoe	2	但说无妨	980	pre
-vjg	2	但是经过	7720	pre
-vjg	2	但是价格	6380	pre
-vjgho	2	但是价格	6380	pre
-vjghoi	2	但是价格	6380	pre
-vjgo	2	但是经过	7720	pre
-vjgoo	2	但是经过	7720	pre
-vjgooa	2	但是经过	7720	pre
-vjjdu	3	但是我觉得	100	pre
-vjjduu	3	但是我觉得	100	pre
-vjl	2	但是为了	21300	pre
-vjlho	2	但是为了	21300	pre
-vjlhoo	2	但是为了	21300	pre
-vjm	2	但是我没	100	pre
-vjme	2	但是我没	100	pre
-vjmeo	2	但是我没	100	pre
-vjmeou	2	但是我没	100	pre
-vjmwu	3	但是我没有	100	pre
-vjmwue	3	但是我没有	100	pre
-vjmyu	3	但是我没啊	100	pre
-vjmyuo	3	但是我没啊	100	pre
-vjs	2	但是记者	2525	pre
-vjsho	2	但是记者	2525	pre
-vjshoo	2	但是记者	2525	pre
-vjt	2	但是今天	11050	pre
-vjtso	2	但是今天	11050	pre
-vjtsoi	2	但是今天	11050	pre
-vju	1	但是我	100	pre
-vjue	1	但是我	100	pre
-vjueo	1	但是我	100	pre
-vjueoi	1	但是我	100	pre
-vjw	2	但是我有	100	pre
-vjwyo	2	但是我有	100	pre
-vjwyou	2	但是我有	100	pre
-vjwyu	3	但是我有啊	100	pre
-vjwyuo	3	但是我有啊	100	pre
-vjyyu	3	但是我相信	100	pre
-vjyyui	3	但是我相信	100	pre
-vkw	2	但是可以	69	pre
-vkwi	2	但是可以	69	pre
-vkwio	2	但是可以	69	pre
-vkwioe	2	但是可以	69	pre
-vml	2	但是没了	100	pre
-vmlho	2	但是没了	100	pre
-vmlhoa	2	但是没了	100	pre
-vmp	2	但是没牌	100	pre
-vmpfo	2	但是没牌	100	pre
-vmpfoa	2	但是没牌	100	pre
-vmw	2	但是没有	105	pre
-vmwyo	2	但是没有	105	pre
-vmwyoa	2	但是没有	105	pre
-vn	0	但伤	1395	pre
-vn	1	但是你	71290	pre
-vn	1	但是呢	100	pre
-vni	0	但伤	1395	pre
-vni	1	但是你	71290	pre
-vniu	0	但伤	1395	pre
-vniu	1	但是你	71290	pre
-vniue	0	但伤	1395	pre
-vniuea	0	但伤	1395	pre
-vniuo	1	但是你	71290	pre
-vniuoi	1	但是你	71290	pre
-vnj	1	但尚未	22260	pre
-vnje	1	但尚未	22260	pre
-vnjei	1	但尚未	22260	pre
-vnjeie	1	但尚未	22260	pre
-vnm	2	但是你们	5780	pre
-vnmdo	2	但是你们	5780	pre
-vnmdoi	2	但是你们	5780	pre
-vnmwi	3	但是你没有	100	pre
-vnmwie	3	但是你没有	100	pre
-vno	1	但是呢	100	pre
-vnoa	1	但是呢	100	pre
-vnoao	1	但是呢	100	pre
-vnoaoi	1	但是呢	100	pre
-vo	0	但说	17735	pre
-vog	2	但是这个	346	pre
-vogo	2	但是这个	346	pre
-vogoe	2	但是这个	346	pre
-vogoei	2	但是这个	346	pre
-voh	2	但说实话	100	pre
-voho	2	但说实话	100	pre
-vohoo	2	但说实话	100	pre
-vohooo	2	但说实话	100	pre
-voj	2	但是最近	5490	pre
-vojo	2	但是最近	5490	pre
-vojoi	2	但是最近	5490	pre
-vojoiu	2	但是最近	5490	pre
-vol	2	但是为了	21300	pre
-volo	2	但是为了	21300	pre
-volou	2	但是为了	21300	pre
-voloua	2	但是为了	21300	pre
-voo	0	但说	17735	pre
-vooa	0	但说	17735	pre
-vooao	0	但说	17735	pre
-vooaou	0	但说	17735	pre
-vos	2	但是记者	2525	pre
-vosm	3	但事实证明	100	pre
-vosme	3	但事实证明	100	pre
-vosmeo	3	但事实证明	100	pre
-voso	2	但是记者	2525	pre
-vosoa	2	但是记者	2525	pre
-vosoau	2	但是记者	2525	pre
-vot	2	但是昨天	1420	pre
-voto	2	但是昨天	1420	pre
-votoi	2	但是昨天	1420	pre
-votoie	2	但是昨天	1420	pre
-vov	2	但事实上	35750	pre
-vove	2	但事实上	35750	pre
-voveo	2	但事实上	35750	pre
-voveoi	2	但事实上	35750	pre
-vow	2	但是这样	16160	pre
-vow	2	但是只有	100	pre
-vowo	2	但是这样	16160	pre
-vowo	2	但是只有	100	pre
-vowoe	2	但是这样	16160	pre
-vowoee	2	但是这样	16160	pre
-vowou	2	但是只有	100	pre
-vowoue	2	但是只有	100	pre
-vox	2	但是市场	4670	pre
-voxo	2	但是市场	4670	pre
-voxoe	2	但是市场	4670	pre
-voxoee	2	但是市场	4670	pre
-voy	2	但谁曾想	100	pre
-voyo	2	但谁曾想	100	pre
-voyou	2	但谁曾想	100	pre
-voyoue	2	但谁曾想	100	pre
-vs	1	但始终	14695	pre
-vsa	1	但始终	14695	pre
-vsaa	1	但始终	14695	pre
-vsaaa	1	但始终	14695	pre
-vsaaau	1	但始终	14695	pre
-vsf	2	但是政府	2425	pre
-vsfu	2	但是政府	2425	pre
-vsfuo	2	但是政府	2425	pre
-vsfuoe	2	但是政府	2425	pre
-vsg	2	但是这个	346	pre
-vsgho	2	但是这个	346	pre
-vsghoo	2	但是这个	346	pre
-vsv	2	但实质上	100	pre
-vsvno	2	但实质上	100	pre
-vsvnou	2	但实质上	100	pre
-vsw	2	但是这样	16160	pre
-vsw	2	但是只有	100	pre
-vswno	2	但是这样	16160	pre
-vswnoo	2	但是这样	16160	pre
-vswyo	2	但是只有	100	pre
-vswyoo	2	但是只有	100	pre
-vt	1	但是他	107350	pre
-vt	1	但是她	41395	pre
-vt	1	但是它	95	pre
-vta	1	但是她	41395	pre
-vtau	1	但是她	41395	pre
-vtauo	1	但是她	41395	pre
-vtauoi	1	但是她	41395	pre
-vti	1	但是他	107350	pre
-vtia	1	但是他	107350	pre
-vtiao	1	但是他	107350	pre
-vtiaoi	1	但是他	107350	pre
-vtm	2	但是他们	223	pre
-vtmdo	2	但是他们	223	pre
-vtmdoi	2	但是他们	223	pre
-vto	1	但是它	95	pre
-vtoo	1	但是它	95	pre
-vtooo	1	但是它	95	pre
-vtoooi	1	但是它	95	pre
-vu	0	但书	3890	pre
-vua	0	但书	3890	pre
-vuaa	0	但书	3890	pre
-vuaai	0	但书	3890	pre
-vuaaio	0	但书	3890	pre
-vujd	3	但是我觉得	100	pre
-vujdo	3	但是我觉得	100	pre
-vujdou	3	但是我觉得	100	pre
-vum	2	但是我没	100	pre
-vumo	2	但是我没	100	pre
-vumoe	2	但是我没	100	pre
-vumoea	2	但是我没	100	pre
-vumw	3	但是我没有	100	pre
-vumwo	3	但是我没有	100	pre
-vumwoe	3	但是我没有	100	pre
-vumy	3	但是我没啊	100	pre
-vumyo	3	但是我没啊	100	pre
-vumyoo	3	但是我没啊	100	pre
-vuq	2	但是公司	3680	pre
-vuqo	2	但是公司	3680	pre
-vuqoo	2	但是公司	3680	pre
-vuqooa	2	但是公司	3680	pre
-vuv	2	但实质上	100	pre
-vuvo	2	但实质上	100	pre
-vuvou	2	但实质上	100	pre
-vuvoui	2	但实质上	100	pre
-vuw	2	但是我有	100	pre
-vuwo	2	但是我有	100	pre
-vuwoe	2	但是我有	100	pre
-vuwoee	2	但是我有	100	pre
-vuwy	3	但是我有啊	100	pre
-vuwyo	3	但是我有啊	100	pre
-vuwyoo	3	但是我有啊	100	pre
-vuyy	3	但是我相信	100	pre
-vuyyo	3	但是我相信	100	pre
-vuyyoi	3	但是我相信	100	pre
-vv	1	但事实	100	pre
-vvh	2	但说实话	100	pre
-vvhso	2	但说实话	100	pre
-vvhsoo	2	但说实话	100	pre
-vvo	1	但事实	100	pre
-vvoo	1	但事实	100	pre
-vvooe	1	但事实	100	pre
-vvooei	1	但事实	100	pre
-vvsmo	3	但事实证明	100	pre
-vvsmoo	3	但事实证明	100	pre
-vvv	2	但事实上	35750	pre
-vvvne	2	但事实上	35750	pre
-vvvneo	2	但事实上	35750	pre
-vvx	2	但是市场	4670	pre
-vvxno	2	但是市场	4670	pre
-vvxnoo	2	但是市场	4670	pre
-vw	1	但是有	54470	pre
-vw	1	但是要	44520	pre
-vw	1	但是由	3975	pre
-vw	1	但谁也	100	pre
-vw	1	但是呀	100	pre
-vwa	1	但谁也	100	pre
-vwai	1	但谁也	100	pre
-vwaio	1	但谁也	100	pre
-vwaioa	1	但谁也	100	pre
-vwe	1	但是有	54470	pre
-vwe	1	但是要	44520	pre
-vwei	1	但是要	44520	pre
-vweio	1	但是要	44520	pre
-vweioi	1	但是要	44520	pre
-vweu	1	但是有	54470	pre
-vweuo	1	但是有	54470	pre
-vweuoi	1	但是有	54470	pre
-vwi	1	但是由	3975	pre
-vwia	1	但是由	3975	pre
-vwiao	1	但是由	3975	pre
-vwiaoi	1	但是由	3975	pre
-vwj	2	但是因为	29110	pre
-vwje	2	但是因为	29110	pre
-vwjeo	2	但是因为	29110	pre
-vwjeoi	2	但是因为	29110	pre
-vwjje	3	但使愿无违	3	pre
-vwjjee	3	但使愿无违	3	pre
-vwo	1	但是呀	100	pre
-vwoe	1	但是呀	100	pre
-vwoeo	1	但是呀	100	pre
-vwoeoi	1	但是呀	100	pre
-vwwje	3	但事与愿违	100	pre
-vwwjee	3	但事与愿违	100	pre
-vx	1	但市场	18850	pre
-vxe	1	但市场	18850	pre
-vxeo	1	但市场	18850	pre
-vxeoo	1	但市场	18850	pre
-vxeooe	1	但市场	18850	pre
-vyz	2	但是现在	63935	pre
-vyzfo	2	但是现在	63935	pre
-vyzfoe	2	但是现在	63935	pre
-vz	1	但是在	210595	pre
-vze	1	但是在	210595	pre
-vzeu	1	但是在	210595	pre
-vzeuo	1	但是在	210595	pre
-vzeuoi	1	但是在	210595	pre
-vzj	2	但是最近	5490	pre
-vzjro	2	但是最近	5490	pre
-vzjroo	2	但是最近	5490	pre
-vzt	2	但是昨天	1420	pre
-vztso	2	但是昨天	1420	pre
-vztsoo	2	但是昨天	1420	pre
-vzv	2	但实在是	100	pre
-vzvi	2	但实在是	100	pre
-vzvio	2	但实在是	100	pre
-vzvioe	2	但实在是	100	pre
-w	0	但也	331335	pre
-w	0	但有	178135	pre
-w	0	但要	155720	pre
-w	0	但又	144050	pre
-w	0	但因	80385	pre
-w	0	但愿	79535	pre
-wac	2	但愿如此	2190	pre
-wace	2	但愿如此	2190	pre
-waceu	2	但愿如此	2190	pre
-waceui	2	但愿如此	2190	pre
-wam	2	但已经没	100	pre
-wama	2	但已经没	100	pre
-wamaa	2	但已经没	100	pre
-wamaaa	2	但已经没	100	pre
-waw	2	但要注意	21660	pre
-waw	2	但也没有	100	pre
-wawa	2	但也没有	100	pre
-wawau	2	但也没有	100	pre
-wawaue	2	但也没有	100	pre
-wawe	2	但要注意	21660	pre
-waweo	2	但要注意	21660	pre
-waweoo	2	但要注意	21660	pre
-wb	1	但愿吧	470	pre
-wbj	2	但也毕竟	100	pre
-wbjqa	2	但也毕竟	100	pre
-wbjqae	2	但也毕竟	100	pre
-wbjve	3	但也毕竟是	100	pre
-wbjveo	3	但也毕竟是	100	pre
-wbn	2	但也不能	100	pre
-wbnja	2	但也不能	100	pre
-wbnjae	2	但也不能	100	pre
-wbo	1	但愿吧	470	pre
-wboa	1	但愿吧	470	pre
-wboae	1	但愿吧	470	pre
-wboaeu	1	但愿吧	470	pre
-wbsde	3	但又不知道	100	pre
-wbsdeo	3	但又不知道	100	pre
-wbv	2	但愿不是	100	pre
-wbv	2	但也不是	100	pre
-wbvi	2	但愿不是	100	pre
-wbvi	2	但也不是	100	pre
-wbvia	2	但也不是	100	pre
-wbviae	2	但也不是	100	pre
-wbvie	2	但愿不是	100	pre
-wbviee	2	但愿不是	100	pre
-wc	1	但与此	10425	pre
-wc	1	但一次	100	pre
-wci	1	但与此	10425	pre
-wcie	1	但与此	10425	pre
-wciee	1	但与此	10425	pre
-wcieea	1	但与此	10425	pre
-wco	1	但一次	100	pre
-wcoe	1	但一次	100	pre
-wcoee	1	但一次	100	pre
-wcoeee	1	但一次	100	pre
-wcz	2	但也存在	63	pre
-wczfa	2	但也存在	63	pre
-wczfae	2	但也存在	63	pre
-wd	1	但一定	100	pre
-wdbwo	3	但一定不要	100	pre
-wdbwoe	3	但一定不要	100	pre
-wdo	1	但一定	100	pre
-wdoo	1	但一定	100	pre
-wdooe	1	但一定	100	pre
-wdooee	1	但一定	100	pre
-wdw	2	但一定要	100	pre
-wdwe	2	但一定要	100	pre
-wdweo	2	但一定要	100	pre
-wdwke	2	但一定要	100	pre
-wdwkeo	2	但一定要	100	pre
-wed	2	但有一点	100	pre
-wede	2	但有一点	100	pre
-wej	2	但也毕竟	100	pre
-weja	2	但也毕竟	100	pre
-wejaa	2	但也毕竟	100	pre
-wejaao	2	但也毕竟	100	pre
-wejv	3	但也毕竟是	100	pre
-wejva	3	但也毕竟是	100	pre
-wejvao	3	但也毕竟是	100	pre
-wen	2	但也不能	100	pre
-wena	2	但也不能	100	pre
-wenau	2	但也不能	100	pre
-wenaua	2	但也不能	100	pre
-wesd	3	但又不知道	100	pre
-wesda	3	但又不知道	100	pre
-wesdao	3	但又不知道	100	pre
-wev	2	但愿不是	100	pre
-wev	2	但以理书	100	pre
-wev	2	但也不是	100	pre
-weva	2	但以理书	100	pre
-weva	2	但也不是	100	pre
-wevae	2	但以理书	100	pre
-wevaea	2	但以理书	100	pre
-wevau	2	但也不是	100	pre
-wevauo	2	但也不是	100	pre
-weve	2	但愿不是	100	pre
-weveu	2	但愿不是	100	pre
-weveuo	2	但愿不是	100	pre
-weyr	3	但愿天下人	1	pre
-weyre	3	但愿天下人	1	pre
-weyrei	3	但愿天下人	1	pre
-wez	2	但也存在	63	pre
-weza	2	但也存在	63	pre
-wezau	2	但也存在	63	pre
-wezaue	2	但也存在	63	pre
-wg	1	但原告	1720	pre
-wg	1	但应该	100	pre
-wgo	1	但应该	100	pre
-wgoa	1	但应该	100	pre
-wgoao	1	但应该	100	pre
-wgoaoe	1	但应该	100	pre
-wgu	1	但原告	1720	pre
-wgue	1	但原告	1720	pre
-wguee	1	但原告	1720	pre
-wgueeu	1	但原告	1720	pre
-wh	0	但也	331335	pre
-wha	0	但也	331335	pre
-whai	0	但也	331335	pre
-whaia	0	但也	331335	pre
-whaiaa	0	但也	331335	pre
-whm	1	但也没	100	pre
-whme	1	但也没	100	pre
-whmea	1	但也没	100	pre
-whmeaa	1	但也没	100	pre
-whv	1	但也是	100	pre
-whvi	1	但也是	100	pre
-whvia	1	但也是	100	pre
-whviao	1	但也是	100	pre
-whw	1	但也有	59230	pre
-whw	1	但也要	73	pre
-whwka	1	但也要	73	pre
-whwkae	1	但也要	73	pre
-whwya	1	但也有	59230	pre
-whwyae	1	但也有	59230	pre
-wi	0	但以	49910	pre
-wi	0	但已	46855	pre
-wia	0	但以	49910	pre
-wia	0	但已	46855	pre
-wiae	0	但已	46855	pre
-wiaea	0	但已	46855	pre
-wiaeaa	0	但已	46855	pre
-wiao	0	但以	49910	pre
-wiaoi	0	但以	49910	pre
-wiaoii	0	但以	49910	pre
-wic	1	但一次	100	pre
-wici	1	但一次	100	pre
-wicie	1	但一次	100	pre
-wicieo	1	但一次	100	pre
-wid	1	但一定	100	pre
-widq	1	但一定	100	pre
-widqe	1	但一定	100	pre
-widqeo	1	但一定	100	pre
-wij	1	但已经	100	pre
-wijq	1	但已经	100	pre
-wijqa	1	但已经	100	pre
-wijqaa	1	但已经	100	pre
-wil	1	但以理	100	pre
-wili	1	但以理	100	pre
-wilia	1	但以理	100	pre
-wiliae	1	但以理	100	pre
-wir	1	但依然	18420	pre
-wirl	1	但依然	18420	pre
-wirli	1	但依然	18420	pre
-wirliu	1	但依然	18420	pre
-wit	1	但依托	100	pre
-wito	1	但依托	100	pre
-witoi	1	但依托	100	pre
-witoii	1	但依托	100	pre
-wixj	3	但愿人长久	5250	pre
-wixje	3	但愿人长久	5250	pre
-wixjeu	3	但愿人长久	5250	pre
-wj	1	但因为	56080	pre
-wj	1	但已经	100	pre
-wja	1	但已经	100	pre
-wjaa	1	但已经	100	pre
-wjaaa	1	但已经	100	pre
-wjaaae	1	但已经	100	pre
-wjm	2	但愿我们	3250	pre
-wjm	2	但已经没	100	pre
-wjmde	2	但愿我们	3250	pre
-wjmdeu	2	但愿我们	3250	pre
-wjme	2	但已经没	100	pre
-wjmea	2	但已经没	100	pre
-wjmeaa	2	但已经没	100	pre
-wjo	1	但因为	56080	pre
-wjou	1	但因为	56080	pre
-wjoui	1	但因为	56080	pre
-wjouia	1	但因为	56080	pre
-wk	0	但要	155720	pre
-wke	0	但要	155720	pre
-wkei	0	但要	155720	pre
-wkeia	0	但要	155720	pre
-wkeiau	0	但要	155720	pre
-wl	1	但以理	100	pre
-wle	1	但以理	100	pre
-wlee	1	但以理	100	pre
-wleea	1	但以理	100	pre
-wleeao	1	但以理	100	pre
-wlv	2	但以理书	100	pre
-wlvu	2	但以理书	100	pre
-wlvua	2	但以理书	100	pre
-wlvuae	2	但以理书	100	pre
-wm	0	但用	21615	pre
-wm	1	但也没	100	pre
-wm	1	但欲寐	9	pre
-wma	1	但也没	100	pre
-wmau	1	但也没	100	pre
-wmaua	1	但也没	100	pre
-wmauai	1	但也没	100	pre
-wmo	1	但欲寐	9	pre
-wmoo	1	但欲寐	9	pre
-wmoou	1	但欲寐	9	pre
-wmoouo	1	但欲寐	9	pre
-wmsdo	3	但又明知道	100	pre
-wmsdoo	3	但又明知道	100	pre
-wmu	0	但用	21615	pre
-wmua	0	但用	21615	pre
-wmuae	0	但用	21615	pre
-wmuaee	0	但用	21615	pre
-wmw	2	但也没有	100	pre
-wmwya	2	但也没有	100	pre
-wmwyaa	2	但也没有	100	pre
-wn	1	但愿那	490	pre
-wn	1	但愿你	100	pre
-wna	1	但愿那	490	pre
-wnae	1	但愿那	490	pre
-wnaee	1	但愿那	490	pre
-wnaeeu	1	但愿那	490	pre
-wni	1	但愿你	100	pre
-wniu	1	但愿你	100	pre
-wniue	1	但愿你	100	pre
-wniueu	1	但愿你	100	pre
-wobw	3	但一定不要	100	pre
-wobwe	3	但一定不要	100	pre
-wobwee	3	但一定不要	100	pre
-woh	2	但有时候	6630	pre
-wohe	2	但有时候	6630	pre
-wohei	2	但有时候	6630	pre
-woheii	2	但有时候	6630	pre
-wom	2	但也证明	100	pre
-woma	2	但也证明	100	pre
-womaa	2	但也证明	100	pre
-womaao	2	但也证明	100	pre
-worq	3	但欲遏人算	100	pre
-worqu	3	但欲遏人算	100	pre
-worquu	3	但欲遏人算	100	pre
-wosd	3	但又明知道	100	pre
-wosda	3	但又明知道	100	pre
-wosdao	3	但又明知道	100	pre
-wov	2	但也只是	371	pre
-wova	2	但也只是	371	pre
-wovau	2	但也只是	371	pre
-wovauo	2	但也只是	371	pre
-wow	2	但一定要	100	pre
-wowe	2	但一定要	100	pre
-woweo	2	但一定要	100	pre
-woweoe	2	但一定要	100	pre
-wp	0	但与	65825	pre
-wpc	1	但与此	10425	pre
-wpci	1	但与此	10425	pre
-wpcie	1	但与此	10425	pre
-wpciei	1	但与此	10425	pre
-wpe	0	但与	65825	pre
-wpea	0	但与	65825	pre
-wpeae	0	但与	65825	pre
-wpeaee	0	但与	65825	pre
-wpm	1	但欲寐	9	pre
-wpme	1	但欲寐	9	pre
-wpmeu	1	但欲寐	9	pre
-wpmeuo	1	但欲寐	9	pre
-wq	0	但应	52035	pre
-wqg	1	但应该	100	pre
-wqgfo	1	但应该	100	pre
-wqgfoo	1	但应该	100	pre
-wqo	0	但应	52035	pre
-wqoe	0	但应	52035	pre
-wqoeo	0	但应	52035	pre
-wqoeoo	0	但应	52035	pre
-wr	0	但因	80385	pre
-wr	1	但依然	18420	pre
-wr	1	但愿人	255	pre
-wrc	2	但愿如此	2190	pre
-wrce	2	但愿如此	2190	pre
-wrcea	2	但愿如此	2190	pre
-wrci	2	但愿如此	2190	pre
-wrcie	2	但愿如此	2190	pre
-wrciea	2	但愿如此	2190	pre
-wri	0	但因	80385	pre
-wri	1	但愿人	255	pre
-wria	0	但因	80385	pre
-wriae	0	但因	80385	pre
-wriaeu	0	但因	80385	pre
-wrii	1	但愿人	255	pre
-wriie	1	但愿人	255	pre
-wriieu	1	但愿人	255	pre
-wrj	1	但因为	56080	pre
-wrje	1	但因为	56080	pre
-wrjei	1	但因为	56080	pre
-wrjeio	1	但因为	56080	pre
-wru	1	但依然	18420	pre
-wrua	1	但依然	18420	pre
-wruai	1	但依然	18420	pre
-wruaio	1	但依然	18420	pre
-wrxji	3	但愿人长久	5250	pre
-wrxjiu	3	但愿人长久	5250	pre
-wsm	2	但也证明	100	pre
-wsmqa	2	但也证明	100	pre
-wsmqao	2	但也证明	100	pre
-wsv	2	但也只是	371	pre
-wsvi	2	但也只是	371	pre
-wsvia	2	但也只是	371	pre
-wsviao	2	但也只是	371	pre
-wsw	2	但要注意	21660	pre
-wswe	2	但要注意	21660	pre
-wswea	2	但要注意	21660	pre
-wswi	2	但要注意	21660	pre
-wswie	2	但要注意	21660	pre
-wswiea	2	但要注意	21660	pre
-wswyu	3	但压制一下	100	pre
-wswyue	3	但压制一下	100	pre
-wt	0	但愿	79535	pre
-wt	1	但依托	100	pre
-wtb	1	但愿吧	470	pre
-wtba	1	但愿吧	470	pre
-wtbae	1	但愿吧	470	pre
-wtbaeo	1	但愿吧	470	pre
-wte	0	但愿	79535	pre
-wteu	0	但愿	79535	pre
-wteuo	0	但愿	79535	pre
-wteuoa	0	但愿	79535	pre
-wtg	1	但原告	1720	pre
-wtgke	1	但原告	1720	pre
-wtgkeu	1	但原告	1720	pre
-wti	1	但依托	100	pre
-wtiu	1	但依托	100	pre
-wtiui	1	但依托	100	pre
-wtiuio	1	但依托	100	pre
-wtn	1	但愿那	490	pre
-wtn	1	但愿你	100	pre
-wtna	1	但愿那	490	pre
-wtnae	1	但愿那	490	pre
-wtnaea	1	但愿那	490	pre
-wtni	1	但愿你	100	pre
-wtnie	1	但愿你	100	pre
-wtniei	1	但愿你	100	pre
-wtr	1	但愿人	255	pre
-wtrde	1	但愿人	255	pre
-wtrdei	1	但愿人	255	pre
-wtyre	3	但愿天下人	1	pre
-wtyrei	3	但愿天下人	1	pre
-wum	2	但愿我们	3250	pre
-wume	2	但愿我们	3250	pre
-wumee	2	但愿我们	3250	pre
-wumeei	2	但愿我们	3250	pre
-wuwy	3	但压制一下	100	pre
-wuwye	3	但压制一下	100	pre
-wuwyee	3	但压制一下	100	pre
-wv	1	但有时	25800	pre
-wv	1	但又是	12900	pre
-wv	1	但也是	100	pre
-wvh	2	但有时候	6630	pre
-wvhye	2	但有时候	6630	pre
-wvhyeo	2	但有时候	6630	pre
-wvo	1	但有时	25800	pre
-wvo	1	但又是	12900	pre
-wvo	1	但也是	100	pre
-wvoi	1	但有时	25800	pre
-wvoi	1	但又是	12900	pre
-wvoi	1	但也是	100	pre
-wvoia	1	但又是	12900	pre
-wvoia	1	但也是	100	pre
-wvoiai	1	但也是	100	pre
-wvoiao	1	但又是	12900	pre
-wvoie	1	但有时	25800	pre
-wvoieu	1	但有时	25800	pre
-ww	1	但由于	287225	pre
-ww	1	但也有	59230	pre
-ww	1	但有用	100	pre
-ww	1	但也要	73	pre
-wwd	2	但有一点	100	pre
-wwdse	2	但有一点	100	pre
-wwdsee	2	但有一点	100	pre
-wwe	1	但由于	287225	pre
-wwe	1	但也有	59230	pre
-wwe	1	但也要	73	pre
-wwee	1	但由于	287225	pre
-wweei	1	但由于	287225	pre
-wweeia	1	但由于	287225	pre
-wwei	1	但也要	73	pre
-wweia	1	但也要	73	pre
-wweiai	1	但也要	73	pre
-wweu	1	但也有	59230	pre
-wweua	1	但也有	59230	pre
-wweuai	1	但也有	59230	pre
-wwu	1	但有用	100	pre
-wwua	1	但有用	100	pre
-wwuae	1	但有用	100	pre
-wwuaeu	1	但有用	100	pre
-wy	0	但有	178135	pre
-wy	0	但又	144050	pre
-wy	1	但有些	32995	pre
-wya	0	但又	144050	pre
-wyao	0	但又	144050	pre
-wyaoo	0	但又	144050	pre
-wye	0	但有	178135	pre
-wyeu	0	但有	178135	pre
-wyeuu	0	但有	178135	pre
-wyeuuu	0	但有	178135	pre
-wyi	1	但有些	32995	pre
-wyie	1	但有些	32995	pre
-wyiee	1	但有些	32995	pre
-wyieeu	1	但有些	32995	pre
-wyrqo	3	但欲遏人算	100	pre
-wyrqou	3	但欲遏人算	100	pre
-wyv	1	但有时	25800	pre
-wyv	1	但又是	12900	pre
-wyvi	1	但有时	25800	pre
-wyvi	1	但又是	12900	pre
-wyvia	1	但又是	12900	pre
-wyviao	1	但又是	12900	pre
-wyvie	1	但有时	25800	pre
-wyvieo	1	但有时	25800	pre
-wyw	1	但由于	287225	pre
-wyw	1	但有用	100	pre
-wywme	1	但有用	100	pre
-wywmeu	1	但有用	100	pre
-wywpi	1	但由于	287225	pre
-wywpie	1	但由于	287225	pre
-wyy	1	但有些	32995	pre
-wyyze	1	但有些	32995	pre
-wyyzei	1	但有些	32995	pre
-xef	2	但查无妨	100	pre
-xefe	2	但查无妨	100	pre
-xefee	2	但查无妨	100	pre
-xefeea	2	但查无妨	100	pre
-xjf	2	但查无妨	100	pre
-xjfne	2	但查无妨	100	pre
-xjfnee	2	但查无妨	100	pre
-xuy	1	但出现	15180	pre
-xuys	1	但出现	15180	pre
-xuysa	1	但出现	15180	pre
-xuysae	1	但出现	15180	pre
-xy	1	但出现	15180	pre
-xye	1	但出现	15180	pre
-xyee	1	但出现	15180	pre
-xyeea	1	但出现	15180	pre
-xyeeai	1	但出现	15180	pre
-y	0	但需	39150	pre
-y	0	但须	15800	pre
-y	0	但爱	7315	pre
-y	0	但想	1180	pre
-yav	2	但行好事	205	pre
-yavu	2	但行好事	205	pre
-yavuu	2	但行好事	205	pre
-yavuue	2	但行好事	205	pre
-yaw	2	但需注意	1940	pre
-yawe	2	但需注意	1940	pre
-yaweo	2	但需注意	1940	pre
-yaweoo	2	但需注意	1940	pre
-yb	1	但想必	100	pre
-ybo	1	但想必	100	pre
-yboa	1	但想必	100	pre
-yboae	1	但想必	100	pre
-yboaei	1	但想必	100	pre
-ybwwe	3	但瑕不掩瑜	100	pre
-ybwwee	3	但瑕不掩瑜	100	pre
-yc	0	但想	1180	pre
-ycb	1	但想必	100	pre
-ycbi	1	但想必	100	pre
-ycbie	1	但想必	100	pre
-ycbieo	1	但想必	100	pre
-yce	0	但想	1180	pre
-ycei	0	但想	1180	pre
-yceio	0	但想	1180	pre
-yceioa	0	但想	1180	pre
-yebt	3	但想想不妥	100	pre
-yebte	3	但想想不妥	100	pre
-yebteu	3	但想想不妥	100	pre
-yed	2	但现在的	100	pre
-yede	2	但现在的	100	pre
-yedeu	2	但现在的	100	pre
-yedeuu	2	但现在的	100	pre
-yerx	3	但惜夏日长	1	pre
-yerxo	3	但惜夏日长	1	pre
-yerxou	3	但惜夏日长	1	pre
-yeww	3	但瑕不掩瑜	100	pre
-yewwe	3	但瑕不掩瑜	100	pre
-yewwee	3	但瑕不掩瑜	100	pre
-yf	0	但爱	7315	pre
-yfu	0	但爱	7315	pre
-yfuo	0	但爱	7315	pre
-yfuoe	0	但爱	7315	pre
-yfuoeu	0	但爱	7315	pre
-yfv	1	但爱是	100	pre
-yfvi	1	但爱是	100	pre
-yfviu	1	但爱是	100	pre
-yfviuo	1	但爱是	100	pre
-yfw	1	但碍于	100	pre
-yfwpe	1	但碍于	100	pre
-yfwpee	1	但碍于	100	pre
-yhv	2	但行好事	205	pre
-yhvi	2	但行好事	205	pre
-yhviu	2	但行好事	205	pre
-yhviua	2	但行好事	205	pre
-yij	2	但相信我	255	pre
-yije	2	但相信我	255	pre
-yijeo	2	但相信我	255	pre
-yijeou	2	但相信我	255	pre
-yim	2	但嫌冒昧	100	pre
-yima	2	但嫌冒昧	100	pre
-yimaa	2	但嫌冒昧	100	pre
-yimaao	2	但嫌冒昧	100	pre
-ylwmu	3	但爱鲈鱼美	17	pre
-ylwmuo	3	但爱鲈鱼美	17	pre
-ymm	2	但嫌冒昧	100	pre
-ymme	2	但嫌冒昧	100	pre
-ymmea	2	但嫌冒昧	100	pre
-ymmeai	2	但嫌冒昧	100	pre
-yos	2	但现实中	100	pre
-yose	2	但现实中	100	pre
-yoseo	2	但现实中	100	pre
-yoseoi	2	但现实中	100	pre
-yp	0	但需	39150	pre
-yp	0	但须	15800	pre
-ype	0	但需	39150	pre
-ypeo	0	但需	39150	pre
-ypeoe	0	但需	39150	pre
-ypeoeu	0	但需	39150	pre
-ypu	0	但须	15800	pre
-ypuu	0	但须	15800	pre
-ypuue	0	但须	15800	pre
-ypuueu	0	但须	15800	pre
-ysw	2	但需注意	1940	pre
-yswe	2	但需注意	1940	pre
-yswea	2	但需注意	1940	pre
-yswi	2	但需注意	1940	pre
-yswie	2	但需注意	1940	pre
-yswiea	2	但需注意	1940	pre
-ysz	1	但现在	115175	pre
-yszfe	1	但现在	115175	pre
-yszfee	1	但现在	115175	pre
-yuwm	3	但爱鲈鱼美	17	pre
-yuwmu	3	但爱鲈鱼美	17	pre
-yuwmuo	3	但爱鲈鱼美	17	pre
-yv	1	但爱是	100	pre
-yvo	1	但爱是	100	pre
-yvoi	1	但爱是	100	pre
-yvoiu	1	但爱是	100	pre
-yvoiuo	1	但爱是	100	pre
-yvs	2	但现实中	100	pre
-yvse	2	但现实中	100	pre
-yvseo	2	但现实中	100	pre
-yvsme	2	但现实中	100	pre
-yvsmeo	2	但现实中	100	pre
-yw	1	但碍于	100	pre
-ywe	1	但碍于	100	pre
-ywee	1	但碍于	100	pre
-yweee	1	但碍于	100	pre
-yweeeu	1	但碍于	100	pre
-yybte	3	但想想不妥	100	pre
-yybteu	3	但想想不妥	100	pre
-yyj	2	但相信我	255	pre
-yyjo	2	但相信我	255	pre
-yyjoe	2	但相信我	255	pre
-yyjoei	2	但相信我	255	pre
-yyrxe	3	但惜夏日长	1	pre
-yyrxeu	3	但惜夏日长	1	pre
-yz	1	但现在	115175	pre
-yzd	2	但现在的	100	pre
-yzdhe	2	但现在的	100	pre
-yzdhee	2	但现在的	100	pre
-yze	1	但现在	115175	pre
-yzeu	1	但现在	115175	pre
-yzeue	1	但现在	115175	pre
-yzeuee	1	但现在	115175	pre
-z	0	但在	500325	pre
-z	0	但总	48070	pre
-z	0	但做	9999	pre
-z	0	但走	3333	pre
-zc	1	但自从	8545	pre
-zci	1	但自从	8545	pre
-zcii	1	但自从	8545	pre
-zciiu	1	但自从	8545	pre
-zciiui	1	但自从	8545	pre
-zd	1	但遭到	4965	pre
-zd	1	但走到	666	pre
-zde	1	但遭到	4965	pre
-zde	1	但走到	666	pre
-zdea	1	但遭到	4965	pre
-zdea	1	但走到	666	pre
-zdeae	1	但遭到	4965	pre
-zdeae	1	但走到	666	pre
-zdeaei	1	但遭到	4965	pre
-zdeaeo	1	但走到	666	pre
-zdzhe	3	但走到最后	3333	pre
-zdzheu	3	但走到最后	3333	pre
-zel	2	但做起来	1111	pre
-zeli	2	但做起来	1111	pre
-zelio	2	但做起来	1111	pre
-zelioe	2	但做起来	1111	pre
-zevs	3	但在现实中	100	pre
-zevse	3	但在现实中	100	pre
-zevsei	3	但在现实中	100	pre
-zeyf	3	但奏无弦琴	2	pre
-zeyfe	3	但奏无弦琴	2	pre
-zeyfee	3	但奏无弦琴	2	pre
-zezh	3	但走到最后	3333	pre
-zezhe	3	但走到最后	3333	pre
-zezheu	3	但走到最后	3333	pre
-zf	0	但在	500325	pre
-zfe	0	但在	500325	pre
-zfeu	0	但在	500325	pre
-zfeue	0	但在	500325	pre
-zfeueo	0	但在	500325	pre
-zfl	2	但做起来	1111	pre
-zflfi	2	但做起来	1111	pre
-zflfie	2	但做起来	1111	pre
-zic	1	但自从	8545	pre
-zicm	1	但自从	8545	pre
-zicmu	1	但自从	8545	pre
-zicmui	1	但自从	8545	pre
-zij	1	但自己	100	pre
-ziji	1	但自己	100	pre
-zijiu	1	但自己	100	pre
-zijiua	1	但自己	100	pre
-zj	1	但自己	100	pre
-zja	1	但自己	100	pre
-zjae	1	但自己	100	pre
-zjaeu	1	但自己	100	pre
-zjaeui	1	但自己	100	pre
-zjyfe	3	但奏无弦琴	2	pre
-zjyfee	3	但奏无弦琴	2	pre
-zkd	1	但遭到	4965	pre
-zkdke	1	但遭到	4965	pre
-zkdkee	1	但遭到	4965	pre
-zm	0	但总	48070	pre
-zmb	2	但怎么把	100	pre
-zmba	2	但怎么把	100	pre
-zmbau	2	但怎么把	100	pre
-zmbauu	2	但怎么把	100	pre
-zmo	0	但总	48070	pre
-zmou	0	但总	48070	pre
-zmouo	0	但总	48070	pre
-zmouoa	0	但总	48070	pre
-zmt	1	但总体	21130	pre
-zmti	1	但总体	21130	pre
-zmtio	1	但总体	21130	pre
-zmtioi	1	但总体	21130	pre
-zo	0	但做	9999	pre
-zoi	0	但做	9999	pre
-zoiu	0	但做	9999	pre
-zoiuo	0	但做	9999	pre
-zoiuoo	0	但做	9999	pre
-zps	1	但最终	37940	pre
-zpsmo	1	但最终	37940	pre
-zpsmoa	1	但最终	37940	pre
-zs	1	但最终	37940	pre
-zsa	1	但最终	37940	pre
-zsaa	1	但最终	37940	pre
-zsaao	1	但最终	37940	pre
-zsaaoi	1	但最终	37940	pre
-zt	1	但总体	21130	pre
-zti	1	但总体	21130	pre
-ztie	1	但总体	21130	pre
-ztieo	1	但总体	21130	pre
-ztieou	1	但总体	21130	pre
-zub	2	但怎么把	100	pre
-zubu	2	但怎么把	100	pre
-zubua	2	但怎么把	100	pre
-zubuai	2	但怎么把	100	pre
-zy	0	但走	3333	pre
-zyd	1	但走到	666	pre
-zydke	1	但走到	666	pre
-zydkee	1	但走到	666	pre
-zye	0	但走	3333	pre
-zyeo	0	但走	3333	pre
-zyeoi	0	但走	3333	pre
-zyeoie	0	但走	3333	pre
-zyvse	3	但在现实中	100	pre
-zyvsei	3	但在现实中	100	pre
+# input	tier	text	weight	direction	next_keys
+b	0	但不	450335	pre	u
+b	0	但被	9999	pre	e
+b	0	但比	9999	pre	i
+baw	2	但并没有	18550	pre	o
+baw	2	但不限于	9	pre	e
+bawe	2	但不限于	9	pre	i
+bawei	2	但不限于	9	pre	e
+baweie	2	但不限于	9	pre	-
+bawo	2	但并没有	18550	pre	u
+bawou	2	但并没有	18550	pre	e
+bawoue	2	但并没有	18550	pre	-
+bb	1	但并不	60360	pre	e
+bbdbe	3	但并不代表	100	pre	e
+bbdbee	3	但并不代表	100	pre	-
+bbe	1	但并不	60360	pre	u
+bbeu	1	但并不	60360	pre	o
+bbeuo	1	但并不	60360	pre	u
+bbeuou	1	但并不	60360	pre	-
+bbfye	3	但并不妨碍	100	pre	e
+bbfyee	3	但并不妨碍	100	pre	-
+bbv	2	但并不是	18765	pre	i
+bbvi	2	但并不是	18765	pre	o
+bbvio	2	但并不是	18765	pre	e
+bbvioe	2	但并不是	18765	pre	-
+bd	1	但不到	1915	pre	e
+bd	1	但别的	100	pre	u
+bd	1	但不多	100	pre	u
+bdb	2	但不代表	100	pre	-
+bdbxe	2	但不代表	100	pre	i
+bdbxei	2	但不代表	100	pre	-
+bde	1	但不到	1915	pre	a
+bdea	1	但不到	1915	pre	e
+bdeae	1	但不到	1915	pre	u
+bdeaeu	1	但不到	1915	pre	-
+bdu	1	但别的	100	pre	i
+bdu	1	但不多	100	pre	a
+bdua	1	但不多	100	pre	e
+bduae	1	但不多	100	pre	u
+bduaeu	1	但不多	100	pre	-
+bdui	1	但别的	100	pre	o
+bduio	1	但别的	100	pre	a
+bduioa	1	但别的	100	pre	-
+be	0	但被	9999	pre	o
+bed	2	但不一定	6580	pre	e
+bed	2	但不确定	100	pre	e
+bedb	3	但并不代表	100	pre	o
+bedbo	3	但并不代表	100	pre	e
+bedboe	3	但并不代表	100	pre	-
+bede	2	但不一定	6580	pre	-
+bede	2	但不确定	100	pre	u
+bedeu	2	但不确定	100	pre	o
+bedeuo	2	但不确定	100	pre	-
+bedv	3	但不幸的是	100	pre	e
+bedve	3	但不幸的是	100	pre	o
+bedveo	3	但不幸的是	100	pre	-
+befy	3	但并不妨碍	100	pre	o
+befyo	3	但并不妨碍	100	pre	e
+befyoe	3	但并不妨碍	100	pre	-
+beh	2	但不喜欢	100	pre	e
+behe	2	但不喜欢	100	pre	o
+beheo	2	但不喜欢	100	pre	a
+beheoa	2	但不喜欢	100	pre	-
+beo	0	但被	9999	pre	a
+beoa	0	但被	9999	pre	a
+beoaa	0	但被	9999	pre	u
+beoaau	0	但被	9999	pre	-
+bev	2	但并不是	18765	pre	o
+bevo	2	但并不是	18765	pre	u
+bevou	2	但并不是	18765	pre	o
+bevouo	2	但并不是	18765	pre	-
+bew	2	但不至于	151	pre	e
+bewe	2	但不至于	151	pre	a
+bewea	2	但不至于	151	pre	e
+beweae	2	但不至于	151	pre	-
+bf	1	但并非	16335	pre	i
+bfd	2	但不确定	100	pre	-
+bfdqe	2	但不确定	100	pre	e
+bfdqee	2	但不确定	100	pre	-
+bfi	1	但并非	16335	pre	e
+bfie	1	但并非	16335	pre	o
+bfieo	1	但并非	16335	pre	u
+bfieou	1	但并非	16335	pre	-
+bg	1	但不管	23455	pre	u
+bg	1	但不敢	353	pre	a
+bga	1	但不敢	353	pre	e
+bgae	1	但不敢	353	pre	e
+bgaee	1	但不敢	353	pre	u
+bgaeeu	1	但不敢	353	pre	-
+bgu	1	但不管	23455	pre	e
+bgue	1	但不管	23455	pre	e
+bguee	1	但不管	23455	pre	u
+bgueeu	1	但不管	23455	pre	-
+bi	0	但比	9999	pre	e
+bib	2	但不代表	100	pre	e
+bibe	2	但不代表	100	pre	e
+bibee	2	但不代表	100	pre	e
+bibeee	2	但不代表	100	pre	-
+bie	0	但比	9999	pre	a
+biea	0	但比	9999	pre	u
+bieau	0	但比	9999	pre	a
+bieaua	0	但比	9999	pre	-
+bij	1	但毕竟	38850	pre	-
+bijq	1	但毕竟	38850	pre	e
+bijqe	1	但毕竟	38850	pre	o
+bijqeo	1	但毕竟	38850	pre	-
+biyw	3	但不仅限于	339	pre	e
+biywe	3	但不仅限于	339	pre	e
+biywee	3	但不仅限于	339	pre	-
+bj	1	但毕竟	38850	pre	o
+bj	1	但不久	8495	pre	u
+bjf	2	但不完全	100	pre	-
+bjfte	2	但不完全	100	pre	o
+bjfteo	2	但不完全	100	pre	-
+bjo	1	但毕竟	38850	pre	e
+bjoe	1	但毕竟	38850	pre	e
+bjoee	1	但毕竟	38850	pre	a
+bjoeea	1	但毕竟	38850	pre	-
+bju	1	但不久	8495	pre	a
+bjua	1	但不久	8495	pre	e
+bjuae	1	但不久	8495	pre	u
+bjuaeu	1	但不久	8495	pre	-
+bjv	2	但毕竟是	100	pre	i
+bjvi	2	但毕竟是	100	pre	e
+bjvie	2	但毕竟是	100	pre	o
+bjvieo	2	但毕竟是	100	pre	-
+bjywi	3	但不仅限于	339	pre	e
+bjywie	3	但不仅限于	339	pre	-
+bmw	2	但并没有	18550	pre	-
+bmwyo	2	但并没有	18550	pre	a
+bmwyoa	2	但并没有	18550	pre	-
+bn	1	但不能	77850	pre	a
+bna	1	但不能	77850	pre	o
+bnao	1	但不能	77850	pre	e
+bnaoe	1	但不能	77850	pre	u
+bnaoeu	1	但不能	77850	pre	-
+bob	2	但不是不	695	pre	e
+bobe	2	但不是不	695	pre	i
+bobei	2	但不是不	695	pre	e
+bobeie	2	但不是不	695	pre	-
+bof	2	但不完全	100	pre	e
+bofe	2	但不完全	100	pre	o
+bofeo	2	但不完全	100	pre	i
+bofeoi	2	但不完全	100	pre	-
+bov	2	但毕竟是	100	pre	e
+bove	2	但毕竟是	100	pre	e
+bovee	2	但毕竟是	100	pre	o
+boveeo	2	但毕竟是	100	pre	-
+bowj	3	但不是因为	100	pre	e
+bowje	3	但不是因为	100	pre	o
+bowjeo	3	但不是因为	100	pre	-
+bqb	1	但并不	60360	pre	u
+bqbu	1	但并不	60360	pre	o
+bqbuo	1	但并不	60360	pre	e
+bqbuoe	1	但并不	60360	pre	-
+bqf	1	但并非	16335	pre	e
+bqfe	1	但并非	16335	pre	o
+bqfeo	1	但并非	16335	pre	i
+bqfeoi	1	但并非	16335	pre	-
+bs	1	但不知	25500	pre	u
+bsu	1	但不知	25500	pre	e
+bsue	1	但不知	25500	pre	e
+bsuee	1	但不知	25500	pre	u
+bsueeu	1	但不知	25500	pre	-
+bsw	2	但不至于	151	pre	e
+bswe	2	但不至于	151	pre	e
+bswee	2	但不至于	151	pre	-
+bswpe	2	但不至于	151	pre	e
+bswpee	2	但不至于	151	pre	-
+bu	0	但不	450335	pre	e
+bud	1	但不到	1915	pre	-
+bud	1	但不多	100	pre	o
+budk	1	但不到	1915	pre	e
+budke	1	但不到	1915	pre	e
+budkee	1	但不到	1915	pre	-
+budo	1	但不多	100	pre	e
+budoe	1	但不多	100	pre	u
+budoeu	1	但不多	100	pre	-
+bue	0	但不	450335	pre	u
+bueu	0	但不	450335	pre	i
+bueui	0	但不	450335	pre	o
+bueuio	0	但不	450335	pre	-
+bug	1	但不管	23455	pre	-
+bug	1	但不敢	353	pre	-
+bugl	1	但不敢	353	pre	e
+bugle	1	但不敢	353	pre	a
+buglea	1	但不敢	353	pre	-
+bugt	1	但不管	23455	pre	e
+bugte	1	但不管	23455	pre	u
+bugteu	1	但不管	23455	pre	-
+buj	1	但不久	8495	pre	-
+bujw	1	但不久	8495	pre	e
+bujwe	1	但不久	8495	pre	u
+bujweu	1	但不久	8495	pre	-
+bun	1	但不能	77850	pre	-
+bunj	1	但不能	77850	pre	e
+bunje	1	但不能	77850	pre	a
+bunjea	1	但不能	77850	pre	-
+bus	1	但不知	25500	pre	i
+busd	3	但必须知道	100	pre	o
+busdo	3	但必须知道	100	pre	o
+busdoo	3	但必须知道	100	pre	-
+busi	1	但不知	25500	pre	e
+busie	1	但不知	25500	pre	u
+busieu	1	但不知	25500	pre	-
+buv	1	但不是	9999	pre	i
+buvi	1	但不是	9999	pre	e
+buvie	1	但不是	9999	pre	o
+buvieo	1	但不是	9999	pre	-
+buy	1	但不幸	5670	pre	-
+buyq	1	但不幸	5670	pre	e
+buyqe	1	但不幸	5670	pre	e
+buyqee	1	但不幸	5670	pre	-
+buz	1	但不作	450	pre	o
+buzo	1	但不作	450	pre	e
+buzoe	1	但不作	450	pre	i
+buzoei	1	但不作	450	pre	-
+bv	1	但不是	9999	pre	o
+bvb	2	但不是不	695	pre	u
+bvbu	2	但不是不	695	pre	e
+bvbue	2	但不是不	695	pre	o
+bvbueo	2	但不是不	695	pre	-
+bvo	1	但不是	9999	pre	i
+bvoi	1	但不是	9999	pre	e
+bvoie	1	但不是	9999	pre	u
+bvoieu	1	但不是	9999	pre	-
+bvwjo	3	但不是因为	100	pre	o
+bvwjoo	3	但不是因为	100	pre	-
+bwd	2	但不一定	6580	pre	-
+bwdqe	2	但不一定	6580	pre	e
+bwdqee	2	但不一定	6580	pre	-
+by	1	但不幸	5670	pre	e
+bydve	3	但不幸的是	100	pre	o
+bydveo	3	但不幸的是	100	pre	-
+bye	1	但不幸	5670	pre	o
+byeo	1	但不幸	5670	pre	e
+byeoe	1	但不幸	5670	pre	u
+byeoeu	1	但不幸	5670	pre	-
+byh	2	但不喜欢	100	pre	-
+byhte	2	但不喜欢	100	pre	e
+byhtee	2	但不喜欢	100	pre	-
+bysdu	3	但必须知道	100	pre	o
+bysduo	3	但必须知道	100	pre	-
+byw	2	但不限于	9	pre	e
+bywe	2	但不限于	9	pre	a
+bywea	2	但不限于	9	pre	-
+bywpe	2	但不限于	9	pre	a
+bywpea	2	但不限于	9	pre	-
+bz	1	但不作	450	pre	i
+bzd	1	但别的	100	pre	-
+bzdho	1	但别的	100	pre	u
+bzdhou	1	但别的	100	pre	-
+bzi	1	但不作	450	pre	u
+bziu	1	但不作	450	pre	e
+bziue	1	但不作	450	pre	u
+bziueu	1	但不作	450	pre	-
+c	0	但从	159100	pre	-
+c	0	但此	111	pre	i
+cfl	2	但残缺了	100	pre	-
+cflhe	2	但残缺了	100	pre	u
+cflheu	2	但残缺了	100	pre	-
+ci	0	但此	111	pre	i
+cii	0	但此	111	pre	e
+ciie	0	但此	111	pre	u
+ciieu	0	但此	111	pre	a
+ciieua	0	但此	111	pre	-
+cik	1	但此刻	6205	pre	-
+cikh	1	但此刻	6205	pre	i
+cikhi	1	但此刻	6205	pre	o
+cikhio	1	但此刻	6205	pre	-
+civ	1	但此时	20970	pre	i
+civi	1	但此时	20970	pre	i
+civii	1	但此时	20970	pre	o
+civiio	1	但此时	20970	pre	-
+ck	1	但此刻	6205	pre	o
+cko	1	但此刻	6205	pre	e
+ckoe	1	但此刻	6205	pre	i
+ckoei	1	但此刻	6205	pre	e
+ckoeie	1	但此刻	6205	pre	-
+cl	1	但从来	6755	pre	e
+cle	1	但从来	6755	pre	o
+cleo	1	但从来	6755	pre	i
+cleoi	1	但从来	6755	pre	i
+cleoii	1	但从来	6755	pre	-
+cm	0	但从	159100	pre	i
+cmi	0	但从	159100	pre	i
+cmii	0	但从	159100	pre	i
+cmiii	0	但从	159100	pre	-
+cml	1	但从来	6755	pre	-
+cmlfi	1	但从来	6755	pre	e
+cmlfie	1	但从来	6755	pre	-
+cog	2	但从这个	100	pre	i
+cogi	2	但从这个	100	pre	e
+cogie	2	但从这个	100	pre	i
+cogiei	2	但从这个	100	pre	-
+csg	2	但从这个	100	pre	i
+csghi	2	但从这个	100	pre	o
+csghio	2	但从这个	100	pre	-
+csgi	2	但从这个	100	pre	o
+csgio	2	但从这个	100	pre	-
+cul	2	但残缺了	100	pre	e
+cule	2	但残缺了	100	pre	e
+culee	2	但残缺了	100	pre	a
+culeea	2	但残缺了	100	pre	-
+cv	1	但此时	20970	pre	o
+cvo	1	但此时	20970	pre	i
+cvoi	1	但此时	20970	pre	i
+cvoii	1	但此时	20970	pre	e
+cvoiie	1	但此时	20970	pre	-
+d	0	但对	192090	pre	-
+d	0	但当	118245	pre	-
+d	0	但都	68365	pre	-
+d	0	但到	48100	pre	-
+d	0	但丁	10890	pre	-
+d	0	但得	9999	pre	e
+da	0	但打	5515	pre	i
+dai	0	但打	5515	pre	u
+daiu	0	但打	5515	pre	e
+daiue	0	但打	5515	pre	i
+daiuei	0	但打	5515	pre	-
+damx	3	但道桑麻长	1	pre	o
+damxo	3	但道桑麻长	1	pre	u
+damxou	3	但道桑麻长	1	pre	-
+dasf	3	但得酒中趣	1	pre	u
+dasfu	3	但得酒中趣	1	pre	e
+dasfue	3	但得酒中趣	1	pre	-
+ddv	2	但大多数	18370	pre	u
+ddvu	2	但大多数	18370	pre	e
+ddvue	2	但大多数	18370	pre	u
+ddvueu	2	但大多数	18370	pre	-
+ddw	2	但丁地狱	100	pre	e
+ddwe	2	但丁地狱	100	pre	e
+ddwee	2	但丁地狱	100	pre	-
+ddwpe	2	但丁地狱	100	pre	e
+ddwpee	2	但丁地狱	100	pre	-
+de	0	但得	9999	pre	u
+deu	0	但得	9999	pre	u
+deuu	0	但得	9999	pre	o
+deuuo	0	但得	9999	pre	i
+deuuoi	0	但得	9999	pre	-
+dew	2	但丁地狱	100	pre	e
+dewe	2	但丁地狱	100	pre	o
+deweo	2	但丁地狱	100	pre	u
+deweou	2	但丁地狱	100	pre	-
+djsfa	3	但得酒中趣	1	pre	e
+djsfae	3	但得酒中趣	1	pre	-
+dk	0	但到	48100	pre	e
+dke	0	但到	48100	pre	a
+dkea	0	但到	48100	pre	i
+dkeai	0	但到	48100	pre	i
+dkeaii	0	但到	48100	pre	-
+dly	1	但担心	100	pre	-
+dlyri	1	但担心	100	pre	o
+dlyrio	1	但担心	100	pre	-
+dmm	2	但丁密码	100	pre	a
+dmma	2	但丁密码	100	pre	e
+dmmae	2	但丁密码	100	pre	o
+dmmaeo	2	但丁密码	100	pre	-
+dn	0	但当	118245	pre	i
+dni	0	但当	118245	pre	o
+dnio	0	但当	118245	pre	a
+dnioa	0	但当	118245	pre	e
+dnioae	0	但当	118245	pre	-
+dnv	1	但当时	65	pre	i
+dnvi	1	但当时	65	pre	i
+dnvii	1	但当时	65	pre	o
+dnviio	1	但当时	65	pre	-
+dom	2	但丁密码	100	pre	e
+dome	2	但丁密码	100	pre	o
+domeo	2	但丁密码	100	pre	e
+domeoe	2	但丁密码	100	pre	-
+don	2	但担心你	100	pre	i
+doni	2	但担心你	100	pre	a
+donia	2	但担心你	100	pre	i
+doniai	2	但担心你	100	pre	-
+donm	3	但担心你们	100	pre	i
+donmi	3	但担心你们	100	pre	i
+donmii	3	但担心你们	100	pre	-
+dov	1	但多数	12480	pre	u
+dovu	1	但多数	12480	pre	u
+dovuu	1	但多数	12480	pre	o
+dovuuo	1	但多数	12480	pre	-
+doy	2	但担心啊	100	pre	i
+doyi	2	但担心啊	100	pre	a
+doyia	2	但担心啊	100	pre	o
+doyiao	2	但担心啊	100	pre	-
+dp	0	但对	192090	pre	a
+dpa	0	但对	192090	pre	o
+dpao	0	但对	192090	pre	e
+dpaoe	0	但对	192090	pre	i
+dpaoei	0	但对	192090	pre	-
+dpw	1	但对于	101255	pre	-
+dpwpa	1	但对于	101255	pre	e
+dpwpae	1	但对于	101255	pre	-
+dq	0	但丁	10890	pre	e
+dqe	0	但丁	10890	pre	i
+dqei	0	但丁	10890	pre	i
+dqeii	0	但丁	10890	pre	-
+dqmxa	3	但道桑麻长	1	pre	u
+dqmxau	3	但道桑麻长	1	pre	-
+duv	2	但大多数	18370	pre	e
+duve	2	但大多数	18370	pre	a
+duvea	2	但大多数	18370	pre	o
+duveao	2	但大多数	18370	pre	-
+dv	1	但多数	12480	pre	o
+dv	1	但都是	100	pre	o
+dv	1	但当时	65	pre	o
+dvo	1	但多数	12480	pre	u
+dvo	1	但都是	100	pre	i
+dvo	1	但当时	65	pre	i
+dvoi	1	但都是	100	pre	u
+dvoi	1	但当时	65	pre	i
+dvoii	1	但当时	65	pre	o
+dvoiio	1	但当时	65	pre	-
+dvoiu	1	但都是	100	pre	o
+dvoiuo	1	但都是	100	pre	-
+dvou	1	但多数	12480	pre	u
+dvouu	1	但多数	12480	pre	a
+dvouua	1	但多数	12480	pre	-
+dw	1	但对于	101255	pre	e
+dwe	1	但对于	101255	pre	e
+dwee	1	但对于	101255	pre	a
+dweea	1	但对于	101255	pre	o
+dweeao	1	但对于	101255	pre	-
+dy	0	但都	68365	pre	u
+dy	1	但担心	100	pre	o
+dyn	2	但担心你	100	pre	i
+dyni	2	但担心你	100	pre	i
+dynii	2	但担心你	100	pre	o
+dyniio	2	但担心你	100	pre	-
+dynmo	3	但担心你们	100	pre	i
+dynmoi	3	但担心你们	100	pre	-
+dyo	1	但担心	100	pre	a
+dyoa	1	但担心	100	pre	i
+dyoai	1	但担心	100	pre	u
+dyoaiu	1	但担心	100	pre	-
+dyu	0	但都	68365	pre	o
+dyuo	0	但都	68365	pre	a
+dyuoa	0	但都	68365	pre	i
+dyuoai	0	但都	68365	pre	-
+dyv	1	但都是	100	pre	i
+dyvi	1	但都是	100	pre	u
+dyviu	1	但都是	100	pre	o
+dyviuo	1	但都是	100	pre	-
+dyy	2	但担心啊	100	pre	a
+dyya	2	但担心啊	100	pre	i
+dyyai	2	但担心啊	100	pre	o
+dyyaio	2	但担心啊	100	pre	-
+f	0	但却	264595	pre	-
+f	0	但其	209625	pre	i
+f	0	但请	44440	pre	-
+f	0	但求	27295	pre	-
+f	0	但凡	22365	pre	-
+f	0	但非	1180	pre	e
+faw	2	但求如愿	100	pre	e
+fawe	2	但求如愿	100	pre	u
+faweu	2	但求如愿	100	pre	e
+faweue	2	但求如愿	100	pre	-
+fay	1	但发现	100	pre	-
+fays	1	但发现	100	pre	a
+faysa	1	但发现	100	pre	e
+faysae	1	但发现	100	pre	-
+fe	0	但非	1180	pre	i
+feb	2	但凡有本	100	pre	u
+febu	2	但凡有本	100	pre	u
+febuu	2	但凡有本	100	pre	e
+febuue	2	但凡有本	100	pre	-
+feg	2	但求无过	2590	pre	e
+feg	2	但凡有个	100	pre	u
+fege	2	但求无过	2590	pre	e
+fegee	2	但求无过	2590	pre	e
+fegeee	2	但求无过	2590	pre	-
+fegu	2	但凡有个	100	pre	u
+feguu	2	但凡有个	100	pre	i
+feguui	2	但凡有个	100	pre	-
+fei	0	但非	1180	pre	e
+feie	0	但非	1180	pre	i
+feiei	0	但非	1180	pre	e
+feieie	0	但非	1180	pre	-
+fej	2	但分析家	160	pre	u
+feju	2	但分析家	160	pre	u
+fejuu	2	但分析家	160	pre	o
+fejuuo	2	但分析家	160	pre	-
+fer	2	但凡有人	100	pre	u
+feru	2	但凡有人	100	pre	u
+feruu	2	但凡有人	100	pre	i
+feruui	2	但凡有人	100	pre	-
+fewg	3	但凡有一个	100	pre	u
+fewgu	3	但凡有一个	100	pre	i
+fewgui	3	但凡有一个	100	pre	-
+ff	1	但缺乏	13005	pre	u
+ffu	1	但缺乏	13005	pre	o
+ffuo	1	但缺乏	13005	pre	u
+ffuou	1	但缺乏	13005	pre	e
+ffuoue	1	但缺乏	13005	pre	-
+fg	1	但奇怪	5410	pre	o
+fgo	1	但奇怪	5410	pre	o
+fgoo	1	但奇怪	5410	pre	e
+fgooe	1	但奇怪	5410	pre	u
+fgooeu	1	但奇怪	5410	pre	-
+fi	0	但其	209625	pre	e
+fie	0	但其	209625	pre	i
+fiei	0	但其	209625	pre	u
+fieiu	0	但其	209625	pre	o
+fieiuo	0	但其	209625	pre	-
+fig	1	但奇怪	5410	pre	-
+figq	1	但奇怪	5410	pre	e
+figqe	1	但奇怪	5410	pre	o
+figqeo	1	但奇怪	5410	pre	-
+fiv	1	但其实	100	pre	i
+fivi	1	但其实	100	pre	e
+fivie	1	但其实	100	pre	o
+fivieo	1	但其实	100	pre	-
+fiw	1	但其与	600	pre	-
+fiwp	1	但其与	600	pre	e
+fiwpe	1	但其与	600	pre	e
+fiwpee	1	但其与	600	pre	-
+fjg	2	但求无过	2590	pre	o
+fjgo	2	但求无过	2590	pre	e
+fjgoe	2	但求无过	2590	pre	e
+fjgoee	2	但求无过	2590	pre	-
+fl	0	但凡	22365	pre	u
+flu	0	但凡	22365	pre	a
+flua	0	但凡	22365	pre	o
+fluao	0	但凡	22365	pre	o
+fluaoo	0	但凡	22365	pre	-
+flw	1	但凡有	100	pre	-
+flwyu	1	但凡有	100	pre	e
+flwyue	1	但凡有	100	pre	-
+fob	2	但其实并	100	pre	e
+fob	2	但其实吧	100	pre	e
+fob	2	但其实不	100	pre	e
+fobc	3	但其实不错	100	pre	e
+fobce	3	但其实不错	100	pre	i
+fobcei	3	但其实不错	100	pre	-
+fobe	2	但其实并	100	pre	o
+fobe	2	但其实吧	100	pre	o
+fobe	2	但其实不	100	pre	o
+fobeo	2	但其实并	100	pre	o
+fobeo	2	但其实吧	100	pre	o
+fobeo	2	但其实不	100	pre	e
+fobeoe	2	但其实不	100	pre	-
+fobeoo	2	但其实并	100	pre	-
+fobeoo	2	但其实吧	100	pre	-
+fobh	3	但其实不好	100	pre	e
+fobhe	3	但其实不好	100	pre	a
+fobhea	3	但其实不好	100	pre	-
+fobv	3	但其实不是	100	pre	e
+fobve	3	但其实不是	100	pre	o
+fobveo	3	但其实不是	100	pre	-
+fobw	3	但其实不要	100	pre	e
+fobwe	3	但其实不要	100	pre	e
+fobwee	3	但其实不要	100	pre	-
+foby	3	但其实不想	100	pre	e
+fobye	3	但其实不想	100	pre	e
+fobyee	3	但其实不想	100	pre	-
+fokn	3	但确实可能	100	pre	e
+fokne	3	但确实可能	100	pre	a
+foknea	3	但确实可能	100	pre	-
+fom	2	但其是没	100	pre	e
+fome	2	但其是没	100	pre	i
+fomei	2	但其是没	100	pre	a
+fomeia	2	但其是没	100	pre	-
+fomw	3	但其是没有	100	pre	e
+fomwe	3	但其是没有	100	pre	e
+fomwee	3	但其是没有	100	pre	-
+fon	2	但其实呢	100	pre	e
+fone	2	但其实呢	100	pre	o
+foneo	2	但其实呢	100	pre	o
+foneoo	2	但其实呢	100	pre	-
+form	3	但逢新人民	1	pre	u
+formu	3	但逢新人民	1	pre	a
+formua	3	但逢新人民	1	pre	-
+fos	2	但其实这	100	pre	e
+fosb	3	但其实这并	100	pre	e
+fosbe	3	但其实这并	100	pre	o
+fosbeo	3	但其实这并	100	pre	-
+fose	2	但其实这	100	pre	o
+foseo	2	但其实这	100	pre	o
+foseoo	2	但其实这	100	pre	-
+fow	2	但其实呀	100	pre	e
+fowe	2	但其实呀	100	pre	o
+foweo	2	但其实呀	100	pre	o
+foweoo	2	但其实呀	100	pre	-
+fq	0	但请	44440	pre	o
+fqo	0	但请	44440	pre	a
+fqoa	0	但请	44440	pre	e
+fqoae	0	但请	44440	pre	e
+fqoaee	0	但请	44440	pre	-
+frw	2	但求如愿	100	pre	e
+frwe	2	但求如愿	100	pre	a
+frwea	2	但求如愿	100	pre	-
+frwte	2	但求如愿	100	pre	a
+frwtea	2	但求如愿	100	pre	-
+fv	0	但却	264595	pre	e
+fv	1	但确实	9999	pre	o
+fv	1	但却是	2885	pre	o
+fv	1	但其实	100	pre	o
+fvb	2	但其实并	100	pre	-
+fvb	2	但其实吧	100	pre	a
+fvb	2	但其实不	100	pre	u
+fvba	2	但其实吧	100	pre	e
+fvbae	2	但其实吧	100	pre	o
+fvbaeo	2	但其实吧	100	pre	-
+fvbco	3	但其实不错	100	pre	i
+fvbcoi	3	但其实不错	100	pre	-
+fvbho	3	但其实不好	100	pre	a
+fvbhoa	3	但其实不好	100	pre	-
+fvbqe	2	但其实并	100	pre	o
+fvbqeo	2	但其实并	100	pre	-
+fvbu	2	但其实不	100	pre	e
+fvbue	2	但其实不	100	pre	o
+fvbueo	2	但其实不	100	pre	-
+fvbvo	3	但其实不是	100	pre	o
+fvbvoo	3	但其实不是	100	pre	-
+fvbwo	3	但其实不要	100	pre	e
+fvbwoe	3	但其实不要	100	pre	-
+fvbyo	3	但其实不想	100	pre	e
+fvbyoe	3	但其实不想	100	pre	-
+fve	0	但却	264595	pre	o
+fveo	0	但却	264595	pre	a
+fveoa	0	但却	264595	pre	i
+fveoai	0	但却	264595	pre	-
+fvf	1	但缺乏	13005	pre	a
+fvfa	1	但缺乏	13005	pre	u
+fvfau	1	但缺乏	13005	pre	u
+fvfauu	1	但缺乏	13005	pre	-
+fvkno	3	但确实可能	100	pre	a
+fvknoa	3	但确实可能	100	pre	-
+fvm	2	但其是没	100	pre	e
+fvme	2	但其是没	100	pre	e
+fvmee	2	但其是没	100	pre	o
+fvmeeo	2	但其是没	100	pre	-
+fvmwo	3	但其是没有	100	pre	e
+fvmwoe	3	但其是没有	100	pre	-
+fvn	2	但其实呢	100	pre	-
+fvnhe	2	但其实呢	100	pre	o
+fvnheo	2	但其实呢	100	pre	-
+fvo	1	但确实	9999	pre	o
+fvo	1	但却是	2885	pre	i
+fvo	1	但其实	100	pre	o
+fvoi	1	但却是	2885	pre	e
+fvoie	1	但却是	2885	pre	o
+fvoieo	1	但却是	2885	pre	-
+fvoo	1	但确实	9999	pre	e
+fvoo	1	但其实	100	pre	e
+fvooe	1	但确实	9999	pre	u
+fvooe	1	但其实	100	pre	i
+fvooei	1	但其实	100	pre	-
+fvooeu	1	但确实	9999	pre	-
+fvs	2	但其实这	100	pre	e
+fvsbo	3	但其实这并	100	pre	o
+fvsboo	3	但其实这并	100	pre	-
+fvse	2	但其实这	100	pre	o
+fvseo	2	但其实这	100	pre	-
+fvshe	2	但其实这	100	pre	o
+fvsheo	2	但其实这	100	pre	-
+fvv	1	但确实	9999	pre	i
+fvv	1	但却是	2885	pre	i
+fvvi	1	但确实	9999	pre	e
+fvvi	1	但却是	2885	pre	e
+fvvie	1	但确实	9999	pre	o
+fvvie	1	但却是	2885	pre	o
+fvvieo	1	但确实	9999	pre	-
+fvvieo	1	但却是	2885	pre	-
+fvw	2	但其实呀	100	pre	ae
+fvwa	2	但其实呀	100	pre	e
+fvwae	2	但其实呀	100	pre	o
+fvwaeo	2	但其实呀	100	pre	-
+fvwe	2	但其实呀	100	pre	o
+fvweo	2	但其实呀	100	pre	-
+fw	0	但求	27295	pre	e
+fw	1	但其与	600	pre	-
+fw	1	但凡有	100	pre	-
+fwb	2	但凡有本	100	pre	-
+fwbdu	2	但凡有本	100	pre	e
+fwbdue	2	但凡有本	100	pre	-
+fwe	0	但求	27295	pre	i
+fwe	1	但其与	600	pre	a
+fwe	1	但凡有	100	pre	u
+fwea	1	但其与	600	pre	e
+fweae	1	但其与	600	pre	i
+fweaei	1	但其与	600	pre	-
+fwei	0	但求	27295	pre	o
+fweio	0	但求	27295	pre	e
+fweioe	0	但求	27295	pre	-
+fweu	1	但凡有	100	pre	u
+fweuu	1	但凡有	100	pre	a
+fweuua	1	但凡有	100	pre	-
+fwg	2	但凡有个	100	pre	-
+fwghu	2	但凡有个	100	pre	e
+fwghue	2	但凡有个	100	pre	-
+fwr	2	但凡有人	100	pre	-
+fwrdu	2	但凡有人	100	pre	e
+fwrdue	2	但凡有人	100	pre	-
+fwwge	3	但凡有一个	100	pre	i
+fwwgei	3	但凡有一个	100	pre	-
+fy	1	但发现	100	pre	e
+fye	1	但发现	100	pre	e
+fyee	1	但发现	100	pre	a
+fyeea	1	但发现	100	pre	u
+fyeeau	1	但发现	100	pre	-
+fyj	2	但分析家	160	pre	-
+fyjbu	2	但分析家	160	pre	e
+fyjbue	2	但分析家	160	pre	-
+fyrmo	3	但逢新人民	1	pre	a
+fyrmoa	3	但逢新人民	1	pre	-
+g	0	但更	54850	pre	-
+g	0	但该	38990	pre	-
+g	0	但跟	9999	pre	-
+gbjvo	3	但感别经时	2	pre	o
+gbjvoo	3	但感别经时	2	pre	-
+gd	0	但跟	9999	pre	o
+gdo	0	但跟	9999	pre	i
+gdoi	0	但跟	9999	pre	a
+gdoia	0	但跟	9999	pre	e
+gdoiae	0	但跟	9999	pre	-
+gf	0	但该	38990	pre	o
+gf	1	但国庆	100	pre	-
+gfo	0	但该	38990	pre	a
+gfo	1	但国庆	100	pre	e
+gfoa	0	但该	38990	pre	o
+gfoao	0	但该	38990	pre	e
+gfoaoe	0	但该	38990	pre	-
+gfoe	1	但国庆	100	pre	i
+gfoei	1	但国庆	100	pre	a
+gfoeia	1	但国庆	100	pre	-
+ghr	1	但个人	154	pre	-
+ghrdi	1	但个人	154	pre	i
+ghrdii	1	但个人	154	pre	-
+gj	0	但更	54850	pre	e
+gj	1	但感觉	100	pre	o
+gj	1	但估计	64	pre	o
+gje	0	但更	54850	pre	i
+gjei	0	但更	54850	pre	a
+gjeia	0	但更	54850	pre	e
+gjeiae	0	但更	54850	pre	-
+gjo	1	但感觉	100	pre	o
+gjo	1	但估计	64	pre	a
+gjoa	1	但估计	64	pre	i
+gjoai	1	但估计	64	pre	u
+gjoaiu	1	但估计	64	pre	-
+gjoo	1	但感觉	100	pre	e
+gjooe	1	但感觉	100	pre	u
+gjooeu	1	但感觉	100	pre	-
+glj	1	但感觉	100	pre	-
+gljve	1	但感觉	100	pre	o
+gljveo	1	但感觉	100	pre	-
+gof	1	但国庆	100	pre	-
+gofq	1	但国庆	100	pre	i
+gofqi	1	但国庆	100	pre	o
+gofqio	1	但国庆	100	pre	-
+gojv	3	但感别经时	2	pre	e
+gojve	3	但感别经时	2	pre	o
+gojveo	3	但感别经时	2	pre	-
+gr	1	但个人	154	pre	i
+gri	1	但个人	154	pre	i
+grii	1	但个人	154	pre	i
+griii	1	但个人	154	pre	i
+griiii	1	但个人	154	pre	-
+gsw	2	但更重要	7250	pre	e
+gswe	2	但更重要	7250	pre	u
+gsweu	2	但更重要	7250	pre	-
+gswke	2	但更重要	7250	pre	u
+gswkeu	2	但更重要	7250	pre	-
+guj	1	但估计	64	pre	i
+guji	1	但估计	64	pre	i
+gujii	1	但估计	64	pre	o
+gujiio	1	但估计	64	pre	-
+guw	2	但更重要	7250	pre	e
+guwe	2	但更重要	7250	pre	e
+guwee	2	但更重要	7250	pre	e
+guweee	2	但更重要	7250	pre	-
+h	0	但还	120105	pre	-
+h	0	但很	69645	pre	-
+h	0	但会	33170	pre	-
+h	0	但和	6000	pre	-
+haw	2	但还没有	340	pre	e
+hawe	2	但还没有	340	pre	u
+haweu	2	但还没有	340	pre	e
+haweue	2	但还没有	340	pre	-
+hd	0	但很	69645	pre	u
+hd	1	但很多	100	pre	-
+hdd	1	但很多	100	pre	o
+hddo	1	但很多	100	pre	u
+hddou	1	但很多	100	pre	u
+hddouu	1	但很多	100	pre	-
+hdk	1	但很快	17440	pre	-
+hdkqu	1	但很快	17440	pre	o
+hdkquo	1	但很快	17440	pre	-
+hdu	0	但很	69645	pre	u
+hdu	1	但很多	100	pre	a
+hdua	1	但很多	100	pre	u
+hduau	1	但很多	100	pre	u
+hduauu	1	但很多	100	pre	-
+hduu	0	但很	69645	pre	a
+hduua	0	但很	69645	pre	e
+hduuae	0	但很	69645	pre	-
+hdv	1	但很少	7615	pre	-
+hdvku	1	但很少	7615	pre	i
+hdvkui	1	但很少	7615	pre	-
+hew	2	但还需要	1720	pre	e
+hewe	2	但还需要	1720	pre	o
+heweo	2	但还需要	1720	pre	e
+heweoe	2	但还需要	1720	pre	-
+hf	0	但还	120105	pre	e
+hfe	0	但还	120105	pre	u
+hfeu	0	但还	120105	pre	o
+hfeuo	0	但还	120105	pre	a
+hfeuoa	0	但还	120105	pre	-
+hfh	1	但还好	100	pre	-
+hfhke	1	但还好	100	pre	a
+hfhkea	1	但还好	100	pre	-
+hfv	1	但还是	99105	pre	i
+hfvi	1	但还是	99105	pre	e
+hfvie	1	但还是	99105	pre	o
+hfvieo	1	但还是	99105	pre	-
+hfz	1	但还在	215	pre	-
+hfzfe	1	但还在	215	pre	e
+hfzfee	1	但还在	215	pre	-
+hh	0	但和	6000	pre	u
+hh	1	但还好	100	pre	a
+hha	1	但还好	100	pre	u
+hhau	1	但还好	100	pre	e
+hhaue	1	但还好	100	pre	u
+hhaueu	1	但还好	100	pre	-
+hhu	0	但和	6000	pre	e
+hhue	0	但和	6000	pre	o
+hhueo	0	但和	6000	pre	o
+hhueoo	0	但和	6000	pre	-
+hjbxo	3	但好景不长	100	pre	u
+hjbxou	3	但好景不长	100	pre	-
+hk	1	但很快	17440	pre	o
+hko	1	但很快	17440	pre	o
+hkoo	1	但很快	17440	pre	u
+hkoou	1	但很快	17440	pre	u
+hkoouu	1	但很快	17440	pre	-
+hl	1	但后来	35080	pre	e
+hle	1	但后来	35080	pre	o
+hleo	1	但后来	35080	pre	u
+hleou	1	但后来	35080	pre	u
+hleouu	1	但后来	35080	pre	-
+hmw	2	但还没有	340	pre	e
+hmwe	2	但还没有	340	pre	a
+hmwea	2	但还没有	340	pre	-
+hmwye	2	但还没有	340	pre	a
+hmwyea	2	但还没有	340	pre	-
+hobx	3	但好景不长	100	pre	a
+hobxa	3	但好景不长	100	pre	u
+hobxau	3	但好景不长	100	pre	-
+hohl	3	但话说回来	100	pre	o
+hohlo	3	但话说回来	100	pre	e
+hohloe	3	但话说回来	100	pre	-
+hoj	2	但和这家	100	pre	u
+hoju	2	但和这家	100	pre	e
+hojue	2	但和这家	100	pre	o
+hojueo	2	但和这家	100	pre	-
+hp	0	但会	33170	pre	i
+hpi	0	但会	33170	pre	e
+hpie	0	但会	33170	pre	e
+hpiee	0	但会	33170	pre	a
+hpieea	0	但会	33170	pre	-
+hsj	2	但和这家	100	pre	-
+hsjbu	2	但和这家	100	pre	o
+hsjbuo	2	但和这家	100	pre	-
+hv	1	但还是	99105	pre	o
+hv	1	但很少	7615	pre	i
+hvhlo	3	但话说回来	100	pre	e
+hvhloe	3	但话说回来	100	pre	-
+hvi	1	但很少	7615	pre	u
+hviu	1	但很少	7615	pre	u
+hviuu	1	但很少	7615	pre	u
+hviuuu	1	但很少	7615	pre	-
+hvo	1	但还是	99105	pre	i
+hvoi	1	但还是	99105	pre	e
+hvoie	1	但还是	99105	pre	u
+hvoieu	1	但还是	99105	pre	-
+hyl	1	但后来	35080	pre	-
+hylfu	1	但后来	35080	pre	e
+hylfue	1	但后来	35080	pre	-
+hyw	2	但还需要	1720	pre	e
+hywe	2	但还需要	1720	pre	e
+hywee	2	但还需要	1720	pre	-
+hywke	2	但还需要	1720	pre	e
+hywkee	2	但还需要	1720	pre	-
+hz	1	但还在	215	pre	e
+hze	1	但还在	215	pre	u
+hzeu	1	但还在	215	pre	e
+hzeue	1	但还在	215	pre	u
+hzeueu	1	但还在	215	pre	-
+j	0	但我	500303	pre	o
+j	0	但为	64140	pre	e
+j	0	但未	51310	pre	e
+j	0	但见	46840	pre	-
+j	0	但仅	15090	pre	-
+j	0	但经	5555	pre	-
+jag	2	但为君故	100	pre	o
+jago	2	但为君故	100	pre	e
+jagoe	2	但为君故	100	pre	u
+jagoeu	2	但为君故	100	pre	-
+jahv	3	但见泪痕湿	6	pre	i
+jahvi	3	但见泪痕湿	6	pre	a
+jahvia	3	但见泪痕湿	6	pre	-
+jahx	3	但见书画传	1	pre	i
+jahxi	3	但见书画传	1	pre	i
+jahxii	3	但见书画传	1	pre	-
+jas	2	但王治郅	4	pre	e
+jase	2	但王治郅	4	pre	a
+jasea	2	但王治郅	4	pre	e
+jaseae	2	但王治郅	4	pre	-
+jaw	2	但我没有	8035	pre	u
+jawu	2	但我没有	8035	pre	u
+jawuu	2	但我没有	8035	pre	e
+jawuue	2	但我没有	8035	pre	-
+jb	1	但绝不	11885	pre	e
+jb	1	但基本	9999	pre	e
+jb	1	但未必	2685	pre	o
+jb	1	但决不	1485	pre	e
+jbe	1	但绝不	11885	pre	u
+jbe	1	但基本	9999	pre	i
+jbe	1	但决不	1485	pre	u
+jbei	1	但基本	9999	pre	e
+jbeie	1	但基本	9999	pre	i
+jbeiei	1	但基本	9999	pre	-
+jbeu	1	但绝不	11885	pre	a
+jbeu	1	但决不	1485	pre	o
+jbeua	1	但绝不	11885	pre	a
+jbeuaa	1	但绝不	11885	pre	-
+jbeuo	1	但决不	1485	pre	e
+jbeuoe	1	但决不	1485	pre	-
+jbj	2	但基本就	9999	pre	-
+jbjve	3	但基本就是	9999	pre	o
+jbjveo	3	但基本就是	9999	pre	-
+jbjwe	2	但基本就	9999	pre	e
+jbjwee	2	但基本就	9999	pre	-
+jbo	1	但未必	2685	pre	a
+jboa	1	但未必	2685	pre	e
+jboae	1	但未必	2685	pre	e
+jboaee	1	但未必	2685	pre	-
+jbsde	3	但我不知道	100	pre	o
+jbsdeo	3	但我不知道	100	pre	-
+jby	2	但我不想	2795	pre	u
+jbycu	2	但我不想	2795	pre	e
+jbycue	2	但我不想	2795	pre	-
+jbyu	2	但我不想	2795	pre	e
+jbyue	2	但我不想	2795	pre	-
+jc	1	但未曾	415	pre	o
+jco	1	但未曾	415	pre	u
+jcou	1	但未曾	415	pre	e
+jcoue	1	但未曾	415	pre	e
+jcouee	1	但未曾	415	pre	-
+jd	0	但闻	4735	pre	o
+jdo	0	但闻	4735	pre	i
+jdoi	0	但闻	4735	pre	e
+jdoie	0	但闻	4735	pre	i
+jdoiei	0	但闻	4735	pre	-
+je	0	但为	64140	pre	o
+je	0	但未	51310	pre	e
+jeb	1	但未必	2685	pre	i
+jebi	1	但未必	2685	pre	e
+jebie	1	但未必	2685	pre	o
+jebieo	1	但未必	2685	pre	-
+jec	1	但未曾	415	pre	-
+jecj	1	但未曾	415	pre	e
+jecje	1	但未曾	415	pre	o
+jecjeo	1	但未曾	415	pre	-
+jee	0	但未	51310	pre	e
+jeee	0	但未	51310	pre	i
+jeeei	0	但未	51310	pre	u
+jeeeiu	0	但未	51310	pre	-
+jej	2	但基本就	9999	pre	e
+jeje	2	但基本就	9999	pre	i
+jejei	2	但基本就	9999	pre	o
+jejeio	2	但基本就	9999	pre	-
+jejv	3	但基本就是	9999	pre	e
+jejve	3	但基本就是	9999	pre	o
+jejveo	3	但基本就是	9999	pre	-
+jel	1	但为了	100	pre	-
+jelh	1	但为了	100	pre	o
+jelho	1	但为了	100	pre	a
+jelhoa	1	但为了	100	pre	-
+jen	1	但未能	5685	pre	-
+jenj	1	但未能	5685	pre	e
+jenje	1	但未能	5685	pre	a
+jenjea	1	但未能	5685	pre	-
+jeo	0	但为	64140	pre	u
+jeou	0	但为	64140	pre	a
+jeoua	0	但为	64140	pre	o
+jeouao	0	但为	64140	pre	-
+jesd	3	但我不知道	100	pre	u
+jesdu	3	但我不知道	100	pre	o
+jesduo	3	但我不知道	100	pre	-
+jew	2	但我可以	6050	pre	u
+jewu	2	但我可以	6050	pre	o
+jewuo	2	但我可以	6050	pre	a
+jewuoa	2	但我可以	6050	pre	-
+jey	2	但我相信	13360	pre	u
+jey	2	但我不想	2795	pre	u
+jeyu	2	但我相信	13360	pre	i
+jeyu	2	但我不想	2795	pre	u
+jeyui	2	但我相信	13360	pre	i
+jeyuii	2	但我相信	13360	pre	-
+jeyuu	2	但我不想	2795	pre	e
+jeyuue	2	但我不想	2795	pre	-
+jez	2	但我现在	4910	pre	u
+jezu	2	但我现在	4910	pre	e
+jezue	2	但我现在	4910	pre	e
+jezuee	2	但我现在	4910	pre	-
+jf	1	但我却	100	pre	e
+jf	1	但无法	62	pre	a
+jfa	1	但无法	62	pre	e
+jfae	1	但无法	62	pre	e
+jfaee	1	但无法	62	pre	e
+jfaeee	1	但无法	62	pre	-
+jfe	1	但我却	100	pre	o
+jfeo	1	但我却	100	pre	u
+jfeou	1	但我却	100	pre	e
+jfeoue	1	但我却	100	pre	-
+jgj	2	但我估计	341	pre	i
+jgji	2	但我估计	341	pre	u
+jgjiu	2	但我估计	341	pre	i
+jgjiui	2	但我估计	341	pre	-
+jh	1	但无害	40	pre	o
+jho	1	但无害	40	pre	o
+jhoo	1	但无害	40	pre	e
+jhooe	1	但无害	40	pre	e
+jhooee	1	但无害	40	pre	-
+jib	1	但基本	9999	pre	-
+jibd	1	但基本	9999	pre	e
+jibde	1	但基本	9999	pre	e
+jibdee	1	但基本	9999	pre	-
+jif	2	但我们却	100	pre	u
+jifu	2	但我们却	100	pre	o
+jifuo	2	但我们却	100	pre	e
+jifuoe	2	但我们却	100	pre	-
+jij	2	但我估计	341	pre	u
+jiju	2	但我估计	341	pre	u
+jijuu	2	但我估计	341	pre	o
+jijuuo	2	但我估计	341	pre	-
+jilg	3	但为人乐观	100	pre	o
+jilgo	3	但为人乐观	100	pre	a
+jilgoa	3	但为人乐观	100	pre	-
+jim	2	但为什么	100	pre	o
+jimo	2	但为什么	100	pre	u
+jimou	2	但为什么	100	pre	u
+jimouu	2	但为什么	100	pre	-
+jir	1	但既然	8110	pre	-
+jirl	1	但既然	8110	pre	a
+jirla	1	但既然	8110	pre	u
+jirlau	1	但既然	8110	pre	-
+jiv	1	但即使	15950	pre	i
+jivi	1	但即使	15950	pre	a
+jivia	1	但即使	15950	pre	i
+jiviai	1	但即使	15950	pre	-
+jiwy	3	但闻人语响	1180	pre	o
+jiwyo	3	但闻人语响	1180	pre	o
+jiwyoo	3	但闻人语响	1180	pre	-
+jj	1	但究竟	6690	pre	o
+jj	1	但仅仅	5375	pre	i
+jj	1	但据我	100	pre	u
+jjd	2	但我觉得	19205	pre	-
+jjdhu	2	但我觉得	19205	pre	o
+jjdhuo	2	但我觉得	19205	pre	-
+jjg	2	但为君故	100	pre	u
+jjgu	2	但为君故	100	pre	o
+jjguo	2	但为君故	100	pre	a
+jjguoa	2	但为君故	100	pre	-
+jji	1	但仅仅	5375	pre	a
+jjia	1	但仅仅	5375	pre	i
+jjiai	1	但仅仅	5375	pre	a
+jjiaia	1	但仅仅	5375	pre	-
+jjn	2	但近几年	2150	pre	-
+jjnsu	2	但近几年	2150	pre	u
+jjnsuu	2	但近几年	2150	pre	-
+jjo	1	但究竟	6690	pre	e
+jjoe	1	但究竟	6690	pre	o
+jjoeo	1	但究竟	6690	pre	o
+jjoeoo	1	但究竟	6690	pre	-
+jju	1	但据我	100	pre	e
+jjue	1	但据我	100	pre	i
+jjuei	1	但据我	100	pre	u
+jjueiu	1	但据我	100	pre	-
+jk	1	但我看	102	pre	i
+jki	1	但我看	102	pre	u
+jkiu	1	但我看	102	pre	u
+jkiuu	1	但我看	102	pre	e
+jkiuue	1	但我看	102	pre	-
+jkw	2	但我可以	6050	pre	ui
+jkwi	2	但我可以	6050	pre	u
+jkwiu	2	但我可以	6050	pre	e
+jkwiue	2	但我可以	6050	pre	-
+jkwu	2	但我可以	6050	pre	e
+jkwue	2	但我可以	6050	pre	-
+jl	1	但无论	41330	pre	o
+jl	1	但觉厉	100	pre	e
+jl	1	但为了	100	pre	a
+jla	1	但为了	100	pre	i
+jlai	1	但为了	100	pre	o
+jlaio	1	但为了	100	pre	u
+jlaiou	1	但为了	100	pre	-
+jle	1	但觉厉	100	pre	u
+jleu	1	但觉厉	100	pre	o
+jleuo	1	但觉厉	100	pre	o
+jleuoo	1	但觉厉	100	pre	-
+jlhva	3	但见泪痕湿	6	pre	a
+jlhvaa	3	但见泪痕湿	6	pre	-
+jlo	1	但无论	41330	pre	a
+jloa	1	但无论	41330	pre	e
+jloae	1	但无论	41330	pre	e
+jloaee	1	但无论	41330	pre	-
+jlrho	3	但无论如何	100	pre	i
+jlrhoi	3	但无论如何	100	pre	-
+jlv	2	但无论是	100	pre	i
+jlvi	2	但无论是	100	pre	e
+jlvie	2	但无论是	100	pre	o
+jlvieo	2	但无论是	100	pre	-
+jlw	1	但万一	100	pre	i
+jlwi	1	但万一	100	pre	e
+jlwie	1	但万一	100	pre	e
+jlwiee	1	但万一	100	pre	-
+jm	1	但我们	8	pre	i
+jmf	2	但我们却	100	pre	-
+jmfvu	2	但我们却	100	pre	i
+jmfvui	2	但我们却	100	pre	-
+jmi	1	但我们	8	pre	o
+jmio	1	但我们	8	pre	u
+jmiou	1	但我们	8	pre	e
+jmioue	1	但我们	8	pre	-
+jmw	2	但我没有	8035	pre	u
+jmwu	2	但我没有	8035	pre	a
+jmwua	2	但我没有	8035	pre	-
+jmwyu	2	但我没有	8035	pre	a
+jmwyua	2	但我没有	8035	pre	-
+jn	1	但未能	5685	pre	a
+jn	1	但无奈	100	pre	e
+jna	1	但未能	5685	pre	o
+jnao	1	但未能	5685	pre	e
+jnaoe	1	但未能	5685	pre	e
+jnaoee	1	但未能	5685	pre	-
+jne	1	但无奈	100	pre	u
+jneu	1	但无奈	100	pre	e
+jneue	1	但无奈	100	pre	e
+jneuee	1	但无奈	100	pre	-
+jnl	2	但近年来	8860	pre	-
+jnlfu	2	但近年来	8860	pre	u
+jnlfuu	2	但近年来	8860	pre	-
+jo	0	但我	500303	pre	u
+jod	2	但我觉得	19205	pre	u
+jodu	2	但我觉得	19205	pre	o
+joduo	2	但我觉得	19205	pre	u
+joduou	2	但我觉得	19205	pre	-
+jof	1	但我却	100	pre	-
+jofv	1	但我却	100	pre	u
+jofvu	1	但我却	100	pre	e
+jofvue	1	但我却	100	pre	-
+joj	2	但我认为	15680	pre	u
+joju	2	但我认为	15680	pre	a
+jojua	2	但我认为	15680	pre	o
+jojuao	2	但我认为	15680	pre	-
+jok	1	但我看	102	pre	-
+jokl	1	但我看	102	pre	u
+joklu	1	但我看	102	pre	i
+joklui	1	但我看	102	pre	-
+jol	2	但我这里	100	pre	u
+jolu	2	但我这里	100	pre	e
+jolue	2	但我这里	100	pre	i
+joluei	2	但我这里	100	pre	-
+joly	3	但我这里啊	100	pre	u
+jolyu	3	但我这里啊	100	pre	o
+jolyuo	3	但我这里啊	100	pre	-
+jom	1	但我们	8	pre	-
+jomd	1	但我们	8	pre	u
+jomdu	1	但我们	8	pre	i
+jomdui	1	但我们	8	pre	-
+jorh	3	但无论如何	100	pre	e
+jorhe	3	但无论如何	100	pre	i
+jorhei	3	但无论如何	100	pre	-
+jory	3	但见新人笑	8	pre	i
+joryi	3	但见新人笑	8	pre	u
+joryiu	3	但见新人笑	8	pre	-
+jou	0	但我	500303	pre	e
+joue	0	但我	500303	pre	i
+jouei	0	但我	500303	pre	e
+joueie	0	但我	500303	pre	-
+jov	2	但无论是	100	pre	e
+jove	2	但无论是	100	pre	a
+jovea	2	但无论是	100	pre	o
+joveao	2	但无论是	100	pre	-
+jovv	3	但觉衣裳湿	1	pre	o
+jovvo	3	但觉衣裳湿	1	pre	a
+jovvoa	3	但觉衣裳湿	1	pre	-
+jow	1	但我又	100	pre	-
+jowy	1	但我又	100	pre	u
+jowyu	1	但我又	100	pre	a
+jowyua	1	但我又	100	pre	-
+joy	1	但我想	21085	pre	-
+joyc	1	但我想	21085	pre	u
+joycu	1	但我想	21085	pre	e
+joycue	1	但我想	21085	pre	-
+jpj	1	但据我	100	pre	o
+jpjo	1	但据我	100	pre	i
+jpjoi	1	但据我	100	pre	u
+jpjoiu	1	但据我	100	pre	-
+jq	0	但经	5555	pre	a
+jqa	0	但经	5555	pre	a
+jqaa	0	但经	5555	pre	a
+jqaaa	0	但经	5555	pre	o
+jqaaao	0	但经	5555	pre	-
+jr	0	但仅	15090	pre	i
+jr	1	但既然	8110	pre	u
+jri	0	但仅	15090	pre	a
+jria	0	但仅	15090	pre	o
+jriao	0	但仅	15090	pre	o
+jriaoo	0	但仅	15090	pre	-
+jrj	1	但仅仅	5375	pre	-
+jrj	2	但我认为	15680	pre	e
+jrje	2	但我认为	15680	pre	u
+jrjeu	2	但我认为	15680	pre	o
+jrjeuo	2	但我认为	15680	pre	-
+jrjri	1	但仅仅	5375	pre	i
+jrjrii	1	但仅仅	5375	pre	-
+jrlgi	3	但为人乐观	100	pre	a
+jrlgia	3	但为人乐观	100	pre	-
+jru	1	但既然	8110	pre	a
+jrua	1	但既然	8110	pre	a
+jruaa	1	但既然	8110	pre	e
+jruaae	1	但既然	8110	pre	-
+jrwyi	3	但闻人语响	1180	pre	o
+jrwyio	3	但闻人语响	1180	pre	-
+js	0	但见	46840	pre	i
+js	1	但截至	2355	pre	e
+jsd	2	但我知道	20640	pre	-
+jsdku	2	但我知道	20640	pre	u
+jsdkuu	2	但我知道	20640	pre	-
+jse	1	但截至	2355	pre	a
+jsea	1	但截至	2355	pre	u
+jseau	1	但截至	2355	pre	o
+jseauo	1	但截至	2355	pre	-
+jsi	0	但见	46840	pre	a
+jsia	0	但见	46840	pre	u
+jsiau	0	但见	46840	pre	a
+jsiaua	0	但见	46840	pre	-
+jsl	2	但我这里	100	pre	i
+jsli	2	但我这里	100	pre	u
+jsliu	2	但我这里	100	pre	o
+jsliuo	2	但我这里	100	pre	-
+jslyo	3	但我这里啊	100	pre	o
+jslyoo	3	但我这里啊	100	pre	-
+jss	2	但王治郅	4	pre	ei
+jsse	2	但王治郅	4	pre	a
+jssea	2	但王治郅	4	pre	-
+jssi	2	但王治郅	4	pre	e
+jssie	2	但王治郅	4	pre	a
+jssiea	2	但王治郅	4	pre	-
+jsw	1	但建议	100	pre	i
+jswi	1	但建议	100	pre	a
+jswia	1	但建议	100	pre	o
+jswiao	1	但建议	100	pre	-
+jsy	1	但坚信	100	pre	-
+jsyri	1	但坚信	100	pre	i
+jsyrii	1	但坚信	100	pre	-
+jud	2	但我知道	20640	pre	u
+judu	2	但我知道	20640	pre	e
+judue	2	但我知道	20640	pre	o
+judueo	2	但我知道	20640	pre	-
+juf	1	但无法	62	pre	a
+jufa	1	但无法	62	pre	e
+jufae	1	但无法	62	pre	a
+jufaea	1	但无法	62	pre	-
+juh	1	但无害	40	pre	-
+juhf	1	但无害	40	pre	e
+juhfe	1	但无害	40	pre	o
+juhfeo	1	但无害	40	pre	-
+jul	1	但无论	41330	pre	-
+jul	2	但近年来	8860	pre	u
+julg	1	但无论	41330	pre	e
+julge	1	但无论	41330	pre	o
+julgeo	1	但无论	41330	pre	-
+julu	2	但近年来	8860	pre	e
+julue	2	但近年来	8860	pre	e
+juluee	2	但近年来	8860	pre	-
+jun	1	但无奈	100	pre	-
+jun	2	但近几年	2150	pre	u
+junf	1	但无奈	100	pre	e
+junfe	1	但无奈	100	pre	e
+junfee	1	但无奈	100	pre	-
+junu	2	但近几年	2150	pre	a
+junua	2	但近几年	2150	pre	u
+junuau	2	但近几年	2150	pre	-
+jv	1	但即使	15950	pre	i
+jv	1	但就是	100	pre	o
+jvb	1	但绝不	11885	pre	u
+jvb	1	但决不	1485	pre	u
+jvbu	1	但绝不	11885	pre	a
+jvbu	1	但决不	1485	pre	o
+jvbua	1	但绝不	11885	pre	e
+jvbuae	1	但绝不	11885	pre	-
+jvbuo	1	但决不	1485	pre	e
+jvbuoe	1	但决不	1485	pre	-
+jvhxa	3	但见书画传	1	pre	i
+jvhxai	3	但见书画传	1	pre	-
+jvi	1	但即使	15950	pre	e
+jvie	1	但即使	15950	pre	a
+jviea	1	但即使	15950	pre	e
+jvieae	1	但即使	15950	pre	-
+jvl	1	但觉厉	100	pre	i
+jvli	1	但觉厉	100	pre	o
+jvlio	1	但觉厉	100	pre	e
+jvlioe	1	但觉厉	100	pre	-
+jvm	2	但为什么	100	pre	-
+jvmho	2	但为什么	100	pre	i
+jvmhoi	2	但为什么	100	pre	-
+jvo	1	但就是	100	pre	i
+jvoi	1	但就是	100	pre	o
+jvoio	1	但就是	100	pre	e
+jvoioe	1	但就是	100	pre	-
+jw	1	但我又	100	pre	a
+jw	1	但建议	100	pre	o
+jw	1	但万一	100	pre	e
+jwa	1	但我又	100	pre	o
+jwao	1	但我又	100	pre	u
+jwaou	1	但我又	100	pre	e
+jwaoue	1	但我又	100	pre	-
+jwe	1	但万一	100	pre	e
+jwee	1	但万一	100	pre	e
+jweee	1	但万一	100	pre	a
+jweeea	1	但万一	100	pre	-
+jwj	1	但究竟	6690	pre	-
+jwjqo	1	但究竟	6690	pre	o
+jwjqoo	1	但究竟	6690	pre	-
+jwo	1	但建议	100	pre	a
+jwoa	1	但建议	100	pre	a
+jwoaa	1	但建议	100	pre	e
+jwoaae	1	但建议	100	pre	-
+jwv	1	但就是	100	pre	i
+jwvi	1	但就是	100	pre	o
+jwvio	1	但就是	100	pre	o
+jwvioo	1	但就是	100	pre	-
+jwvvo	3	但觉衣裳湿	1	pre	a
+jwvvoa	3	但觉衣裳湿	1	pre	-
+jy	1	但我想	21085	pre	e
+jy	1	但坚信	100	pre	i
+jye	1	但我想	21085	pre	i
+jyei	1	但我想	21085	pre	u
+jyeiu	1	但我想	21085	pre	e
+jyeiue	1	但我想	21085	pre	-
+jyi	1	但坚信	100	pre	o
+jyio	1	但坚信	100	pre	i
+jyioi	1	但坚信	100	pre	i
+jyioii	1	但坚信	100	pre	-
+jyryo	3	但见新人笑	8	pre	u
+jyryou	3	但见新人笑	8	pre	-
+jyy	2	但我相信	13360	pre	u
+jyyru	2	但我相信	13360	pre	e
+jyyrue	2	但我相信	13360	pre	-
+jyyu	2	但我相信	13360	pre	e
+jyyue	2	但我相信	13360	pre	-
+jyz	2	但我现在	4910	pre	-
+jyzfu	2	但我现在	4910	pre	e
+jyzfue	2	但我现在	4910	pre	-
+jzs	1	但截至	2355	pre	i
+jzsi	1	但截至	2355	pre	u
+jzsiu	1	但截至	2355	pre	e
+jzsiue	1	但截至	2355	pre	-
+k	0	但看	41405	pre	-
+k	0	但可	8287	pre	-
+kaw	2	但可以用	100	pre	e
+kawe	2	但可以用	100	pre	o
+kaweo	2	但可以用	100	pre	u
+kaweou	2	但可以用	100	pre	-
+kawj	3	但可以用计	100	pre	e
+kawje	3	但可以用计	100	pre	o
+kawjeo	3	但可以用计	100	pre	-
+kd	1	但肯定	216	pre	o
+kdd	1	但肯定	216	pre	-
+kddqi	1	但肯定	216	pre	o
+kddqio	1	但肯定	216	pre	-
+kdo	1	但肯定	216	pre	o
+kdoo	1	但肯定	216	pre	i
+kdooi	1	但肯定	216	pre	e
+kdooie	1	但肯定	216	pre	-
+kfsko	3	但恐放箸空	1	pre	o
+kfskoo	3	但恐放箸空	1	pre	-
+kh	0	但可	8287	pre	e
+kh	1	但客户	67	pre	o
+khe	0	但可	8287	pre	o
+kheo	0	但可	8287	pre	i
+kheoi	0	但可	8287	pre	i
+kheoii	0	但可	8287	pre	-
+khh	1	但客户	67	pre	u
+khhu	1	但客户	67	pre	o
+khhuo	1	但客户	67	pre	o
+khhuoo	1	但客户	67	pre	-
+kho	1	但客户	67	pre	a
+khoa	1	但客户	67	pre	o
+khoao	1	但客户	67	pre	o
+khoaoo	1	但客户	67	pre	-
+khw	1	但可以	61565	pre	i
+khwi	1	但可以	61565	pre	e
+khwie	1	但可以	61565	pre	a
+khwiea	1	但可以	61565	pre	-
+khy	1	但可惜	7265	pre	i
+khyi	1	但可惜	7265	pre	e
+khyie	1	但可惜	7265	pre	o
+khyieo	1	但可惜	7265	pre	-
+kl	0	但看	41405	pre	i
+kli	0	但看	41405	pre	u
+kliu	0	但看	41405	pre	i
+kliui	0	但看	41405	pre	a
+kliuia	0	但看	41405	pre	-
+kosk	3	但恐放箸空	1	pre	e
+koske	3	但恐放箸空	1	pre	o
+koskeo	3	但恐放箸空	1	pre	-
+koxr	3	但恐是痴人	18	pre	e
+koxre	3	但恐是痴人	18	pre	i
+koxrei	3	但恐是痴人	18	pre	-
+kuth	3	但恐失桃花	1	pre	e
+kuthe	3	但恐失桃花	1	pre	i
+kuthei	3	但恐失桃花	1	pre	-
+kvthu	3	但恐失桃花	1	pre	i
+kvthui	3	但恐失桃花	1	pre	-
+kvxro	3	但恐是痴人	18	pre	i
+kvxroi	3	但恐是痴人	18	pre	-
+kw	1	但可以	61565	pre	a
+kwa	1	但可以	61565	pre	o
+kwao	1	但可以	61565	pre	e
+kwaoe	1	但可以	61565	pre	o
+kwaoeo	1	但可以	61565	pre	-
+kww	2	但可以用	100	pre	e
+kwwe	2	但可以用	100	pre	a
+kwwea	2	但可以用	100	pre	-
+kwwja	3	但可以用计	100	pre	o
+kwwjao	3	但可以用计	100	pre	-
+kwwme	2	但可以用	100	pre	a
+kwwmea	2	但可以用	100	pre	-
+ky	1	但可惜	7265	pre	o
+kyo	1	但可惜	7265	pre	o
+kyoo	1	但可惜	7265	pre	e
+kyooe	1	但可惜	7265	pre	o
+kyooeo	1	但可惜	7265	pre	-
+l	0	但离	9999	pre	i
+l	0	但令	9999	pre	-
+lcs	1	但两者	7410	pre	-
+lcshe	1	但两者	7410	pre	u
+lcsheu	1	但两者	7410	pre	-
+ldstu	3	但懒得折腾	100	pre	u
+ldstuu	3	但懒得折腾	100	pre	-
+lefm	3	但另一方面	100	pre	o
+lefmo	3	但另一方面	100	pre	e
+lefmoe	3	但另一方面	100	pre	-
+lgwri	3	但令归有日	1	pre	o
+lgwrio	3	但令归有日	1	pre	-
+li	0	但离	9999	pre	o
+lio	0	但离	9999	pre	e
+lioe	0	但离	9999	pre	i
+lioei	0	但离	9999	pre	a
+lioeia	0	但离	9999	pre	-
+liwr	3	但令归有日	1	pre	i
+liwri	3	但令归有日	1	pre	o
+liwrio	3	但令归有日	1	pre	-
+lq	0	但令	9999	pre	i
+lqi	0	但令	9999	pre	o
+lqio	0	但令	9999	pre	a
+lqioa	0	但令	9999	pre	o
+lqioao	0	但令	9999	pre	-
+lqr	1	但令人	9210	pre	-
+lqrdi	1	但令人	9210	pre	i
+lqrdii	1	但令人	9210	pre	-
+lr	1	但令人	9210	pre	i
+lri	1	但令人	9210	pre	i
+lrii	1	但令人	9210	pre	i
+lriii	1	但令人	9210	pre	o
+lriiio	1	但令人	9210	pre	-
+ls	1	但两者	7410	pre	u
+lsu	1	但两者	7410	pre	o
+lsuo	1	但两者	7410	pre	e
+lsuoe	1	但两者	7410	pre	i
+lsuoei	1	但两者	7410	pre	-
+lust	3	但懒得折腾	100	pre	o
+lusto	3	但懒得折腾	100	pre	u
+lustou	3	但懒得折腾	100	pre	-
+lwfme	3	但另一方面	100	pre	e
+lwfmee	3	但另一方面	100	pre	-
+m	0	但没	144040	pre	e
+mav	1	但马上	8925	pre	-
+mavn	1	但马上	8925	pre	a
+mavna	1	但马上	8925	pre	i
+mavnai	1	但马上	8925	pre	-
+me	0	但没	144040	pre	a
+mea	0	但没	144040	pre	u
+meau	0	但没	144040	pre	a
+meaua	0	但没	144040	pre	a
+meauaa	0	但没	144040	pre	-
+mec	2	但每一次	100	pre	u
+mecu	2	但每一次	100	pre	-
+med	2	但民进党	23	pre	a
+meda	2	但民进党	23	pre	e
+medae	2	但民进党	23	pre	i
+medaei	2	但民进党	23	pre	-
+mef	1	但没法	2222	pre	a
+mef	1	但没发	1111	pre	a
+mefa	1	但没法	2222	pre	a
+mefa	1	但没发	1111	pre	a
+mefaa	1	但没法	2222	pre	a
+mefaa	1	但没发	1111	pre	a
+mefaaa	1	但没法	2222	pre	-
+mefaaa	1	但没发	1111	pre	-
+mew	1	但没有	56700	pre	-
+mewy	1	但没有	56700	pre	a
+mewya	1	但没有	56700	pre	e
+mewyae	1	但没有	56700	pre	-
+mf	1	但目前	73530	pre	o
+mf	1	但没法	2222	pre	a
+mf	1	但没发	1111	pre	a
+mfa	1	但没法	2222	pre	e
+mfa	1	但没发	1111	pre	u
+mfae	1	但没法	2222	pre	a
+mfaea	1	但没法	2222	pre	u
+mfaeau	1	但没法	2222	pre	-
+mfau	1	但没发	1111	pre	a
+mfaua	1	但没发	1111	pre	u
+mfauau	1	但没发	1111	pre	-
+mfo	1	但目前	73530	pre	u
+mfou	1	但目前	73530	pre	i
+mfoui	1	但目前	73530	pre	a
+mfouia	1	但目前	73530	pre	-
+mjd	2	但民进党	23	pre	-
+mjdna	2	但民进党	23	pre	e
+mjdnae	2	但民进党	23	pre	-
+mqy	1	但明显	100	pre	-
+mqyso	1	但明显	100	pre	o
+mqysoo	1	但明显	100	pre	-
+muf	1	但目前	73530	pre	-
+mufs	1	但目前	73530	pre	i
+mufsi	1	但目前	73530	pre	o
+mufsio	1	但目前	73530	pre	-
+mv	1	但马上	8925	pre	i
+mvi	1	但马上	8925	pre	e
+mvie	1	但马上	8925	pre	a
+mviea	1	但马上	8925	pre	a
+mvieaa	1	但马上	8925	pre	-
+mw	1	但没有	56700	pre	e
+mwc	2	但每一次	100	pre	i
+mwci	2	但每一次	100	pre	u
+mwciu	2	但每一次	100	pre	e
+mwciue	2	但每一次	100	pre	-
+mwe	1	但没有	56700	pre	u
+mweu	1	但没有	56700	pre	a
+mweua	1	但没有	56700	pre	u
+mweuau	1	但没有	56700	pre	-
+my	1	但明显	100	pre	o
+myo	1	但明显	100	pre	i
+myoi	1	但明显	100	pre	o
+myoio	1	但明显	100	pre	i
+myoioi	1	但明显	100	pre	-
+n	0	但你	150205	pre	i
+n	0	但那	70605	pre	a
+n	0	但能	52305	pre	-
+n	0	但难	1111	pre	-
+na	0	但那	70605	pre	a
+naa	0	但那	70605	pre	e
+naae	0	但那	70605	pre	a
+naaea	0	但那	70605	pre	i
+naaeai	0	但那	70605	pre	-
+naj	1	但那位	126	pre	e
+naje	1	但那位	126	pre	a
+najea	1	但那位	126	pre	i
+najeai	1	但那位	126	pre	-
+nav	1	但那是	8365	pre	i
+nav	1	但那时	7720	pre	i
+navi	1	但那是	8365	pre	a
+navi	1	但那时	7720	pre	a
+navia	1	但那是	8365	pre	o
+navia	1	但那时	7720	pre	o
+naviao	1	但那是	8365	pre	-
+naviao	1	但那时	7720	pre	-
+naw	2	但你没有	100	pre	i
+nawi	2	但你没有	100	pre	u
+nawiu	2	但你没有	100	pre	e
+nawiue	2	但你没有	100	pre	-
+nazw	3	但那又怎样	100	pre	a
+nazwa	3	但那又怎样	100	pre	e
+nazwae	3	但那又怎样	100	pre	-
+nbv	2	但你不是	372	pre	i
+nbvi	2	但你不是	372	pre	i
+nbvii	2	但你不是	372	pre	e
+nbviie	2	但你不是	372	pre	-
+ncc	2	但你从此	100	pre	i
+ncci	2	但你从此	100	pre	i
+nccii	2	但你从此	100	pre	i
+ncciii	2	但你从此	100	pre	-
+nccji	3	但你从此就	100	pre	o
+nccjio	3	但你从此就	100	pre	-
+nd	1	但尼丁	100	pre	e
+nde	1	但尼丁	100	pre	i
+ndei	1	但尼丁	100	pre	a
+ndeia	1	但尼丁	100	pre	e
+ndeiae	1	但尼丁	100	pre	-
+nemw	3	但你有没有	100	pre	i
+nemwi	3	但你有没有	100	pre	e
+nemwie	3	但你有没有	100	pre	-
+nes	2	但你可知	100	pre	i
+nesi	2	但你可知	100	pre	o
+nesio	2	但你可知	100	pre	u
+nesiou	2	但你可知	100	pre	-
+nev	2	但你不是	372	pre	i
+nevi	2	但你不是	372	pre	u
+neviu	2	但你不是	372	pre	o
+neviuo	2	但你不是	372	pre	-
+new	2	但你可以	100	pre	i
+newi	2	但你可以	100	pre	o
+newio	2	但你可以	100	pre	a
+newioa	2	但你可以	100	pre	-
+nfy	2	但你放心	100	pre	-
+nfyri	2	但你放心	100	pre	o
+nfyrio	2	但你放心	100	pre	-
+ni	0	但你	150205	pre	i
+nic	2	但你从此	100	pre	i
+nici	2	但你从此	100	pre	i
+nicii	2	但你从此	100	pre	i
+niciii	2	但你从此	100	pre	-
+nicj	3	但你从此就	100	pre	i
+nicji	3	但你从此就	100	pre	o
+nicjio	3	但你从此就	100	pre	-
+nid	1	但尼丁	100	pre	-
+nidq	1	但尼丁	100	pre	a
+nidqa	1	但尼丁	100	pre	e
+nidqae	1	但尼丁	100	pre	-
+nii	0	但你	150205	pre	u
+niiu	0	但你	150205	pre	a
+niiua	0	但你	150205	pre	i
+niiuai	0	但你	150205	pre	-
+nim	1	但你们	75	pre	-
+nimd	1	但你们	75	pre	i
+nimdi	1	但你们	75	pre	i
+nimdii	1	但你们	75	pre	-
+nj	0	但能	52305	pre	a
+nj	1	但那位	126	pre	i
+nja	0	但能	52305	pre	o
+njao	0	但能	52305	pre	u
+njaou	0	但能	52305	pre	a
+njaoua	0	但能	52305	pre	-
+nji	1	但那位	126	pre	o
+njio	1	但那位	126	pre	a
+njioa	1	但那位	126	pre	e
+njioae	1	但那位	126	pre	-
+nks	2	但你可知	100	pre	i
+nksi	2	但你可知	100	pre	i
+nksii	2	但你可知	100	pre	e
+nksiie	2	但你可知	100	pre	-
+nkw	2	但你可以	100	pre	i
+nkwi	2	但你可以	100	pre	i
+nkwii	2	但你可以	100	pre	e
+nkwiie	2	但你可以	100	pre	-
+nl	0	但难	1111	pre	a
+nla	0	但难	1111	pre	o
+nlao	0	但难	1111	pre	i
+nlaoi	0	但难	1111	pre	o
+nlaoio	0	但难	1111	pre	-
+nm	1	但你们	75	pre	i
+nmi	1	但你们	75	pre	o
+nmio	1	但你们	75	pre	i
+nmioi	1	但你们	75	pre	u
+nmioiu	1	但你们	75	pre	-
+nmw	2	但你没有	100	pre	-
+nmwyi	2	但你没有	100	pre	a
+nmwyia	2	但你没有	100	pre	-
+nof	2	但内心却	100	pre	i
+nofi	2	但内心却	100	pre	a
+nofia	2	但内心却	100	pre	e
+nofiae	2	但内心却	100	pre	-
+noy	2	但你放心	100	pre	i
+noyi	2	但你放心	100	pre	e
+noyie	2	但你放心	100	pre	o
+noyieo	2	但你放心	100	pre	-
+nsdmu	3	但你知道吗	100	pre	o
+nsdmuo	3	但你知道吗	100	pre	-
+nubj	3	但你先别急	100	pre	i
+nubji	3	但你先别急	100	pre	u
+nubjiu	3	但你先别急	100	pre	-
+nudm	3	但你知道吗	100	pre	i
+nudmi	3	但你知道吗	100	pre	o
+nudmio	3	但你知道吗	100	pre	-
+nv	1	但那是	8365	pre	o
+nv	1	但那时	7720	pre	o
+nvo	1	但那是	8365	pre	i
+nvo	1	但那时	7720	pre	i
+nvoi	1	但那是	8365	pre	a
+nvoi	1	但那时	7720	pre	a
+nvoia	1	但那是	8365	pre	e
+nvoia	1	但那时	7720	pre	e
+nvoiae	1	但那是	8365	pre	-
+nvoiae	1	但那时	7720	pre	-
+nwmwe	3	但你有没有	100	pre	e
+nwmwee	3	但你有没有	100	pre	-
+nwzwa	3	但那又怎样	100	pre	e
+nwzwae	3	但那又怎样	100	pre	-
+nybju	3	但你先别急	100	pre	u
+nybjuu	3	但你先别急	100	pre	-
+nyf	2	但内心却	100	pre	-
+nyfvi	2	但内心却	100	pre	o
+nyfvio	2	但内心却	100	pre	-
+p	0	但跑	7777	pre	-
+p	0	但凭	6235	pre	-
+pel	2	但跑起来	777	pre	o
+pelo	2	但跑起来	777	pre	o
+peloo	2	但跑起来	777	pre	e
+pelooe	2	但跑起来	777	pre	-
+pff	2	但凭吩咐	100	pre	u
+pffu	2	但凭吩咐	100	pre	i
+pffui	2	但凭吩咐	100	pre	o
+pffuio	2	但凭吩咐	100	pre	-
+pfl	2	但跑起来	777	pre	-
+pflfo	2	但跑起来	777	pre	e
+pflfoe	2	但跑起来	777	pre	-
+pk	0	但跑	7777	pre	o
+pko	0	但跑	7777	pre	i
+pkoi	0	但跑	7777	pre	u
+pkoiu	0	但跑	7777	pre	a
+pkoiua	0	但跑	7777	pre	-
+pof	2	但凭吩咐	100	pre	i
+pofi	2	但凭吩咐	100	pre	u
+pofiu	2	但凭吩咐	100	pre	o
+pofiuo	2	但凭吩咐	100	pre	-
+pq	0	但凭	6235	pre	i
+pqi	0	但凭	6235	pre	u
+pqiu	0	但凭	6235	pre	u
+pqiuu	0	但凭	6235	pre	a
+pqiuua	0	但凭	6235	pre	-
+qah	2	但撒了谎	69	pre	i
+qahi	2	但撒了谎	69	pre	i
+qahii	2	但撒了谎	69	pre	o
+qahiio	2	但撒了谎	69	pre	-
+qh	1	但随后	9495	pre	u
+qhu	1	但随后	9495	pre	u
+qhuu	1	但随后	9495	pre	a
+qhuua	1	但随后	9495	pre	i
+qhuuai	1	但随后	9495	pre	-
+qlh	2	但撒了谎	69	pre	i
+qlhci	2	但撒了谎	69	pre	a
+qlhcia	2	但撒了谎	69	pre	-
+qlhi	2	但撒了谎	69	pre	a
+qlhia	2	但撒了谎	69	pre	-
+qph	1	但随后	9495	pre	-
+qphya	1	但随后	9495	pre	u
+qphyau	1	但随后	9495	pre	-
+qps	1	但随着	67980	pre	-
+qpsha	1	但随着	67980	pre	o
+qpshao	1	但随着	67980	pre	-
+qs	1	但随着	67980	pre	o
+qso	1	但随着	67980	pre	u
+qsou	1	但随着	67980	pre	a
+qsoua	1	但随着	67980	pre	i
+qsouai	1	但随着	67980	pre	-
+r	0	但如	201725	pre	u
+r	0	但人	49070	pre	-
+r	0	但若	1185	pre	o
+rd	0	但人	49070	pre	i
+rdi	0	但人	49070	pre	i
+rdii	0	但人	49070	pre	-
+rf	1	但若非	100	pre	i
+rfi	1	但若非	100	pre	e
+rfie	1	但若非	100	pre	i
+rfiei	1	但若非	100	pre	i
+rfieii	1	但若非	100	pre	-
+rfrci	3	但若非如此	100	pre	i
+rfrcii	3	但若非如此	100	pre	-
+rg	1	但如果	100	pre	i
+rgb	2	但如果不	100	pre	u
+rgbu	2	但如果不	100	pre	a
+rgbua	2	但如果不	100	pre	i
+rgbuai	2	但如果不	100	pre	-
+rgbvi	3	但如果不是	100	pre	o
+rgbvio	3	但如果不是	100	pre	-
+rgi	1	但如果	100	pre	a
+rgia	1	但如果	100	pre	a
+rgiaa	1	但如果	100	pre	u
+rgiaau	1	但如果	100	pre	-
+rgv	2	但如果是	100	pre	i
+rgvi	2	但如果是	100	pre	a
+rgvia	2	但如果是	100	pre	i
+rgviai	2	但如果是	100	pre	-
+rib	2	但如果不	100	pre	a
+riba	2	但如果不	100	pre	a
+ribaa	2	但如果不	100	pre	e
+ribaae	2	但如果不	100	pre	-
+ribv	3	但如果不是	100	pre	a
+ribva	3	但如果不是	100	pre	o
+ribvao	3	但如果不是	100	pre	-
+rirc	3	但若非如此	100	pre	i
+rirci	3	但若非如此	100	pre	i
+rircii	3	但若非如此	100	pre	-
+riv	2	但如果是	100	pre	a
+riva	2	但如果是	100	pre	a
+rivaa	2	但如果是	100	pre	o
+rivaao	2	但如果是	100	pre	-
+rj	1	但如今	11035	pre	i
+rji	1	但如今	11035	pre	o
+rjio	1	但如今	11035	pre	a
+rjioa	1	但如今	11035	pre	u
+rjioau	1	但如今	11035	pre	-
+rjr	1	但仍然	41775	pre	-
+rjrli	1	但仍然	41775	pre	u
+rjrliu	1	但仍然	41775	pre	-
+rjv	1	但仍是	5080	pre	i
+rjvi	1	但仍是	5080	pre	i
+rjvii	1	但仍是	5080	pre	o
+rjviio	1	但仍是	5080	pre	-
+ro	0	但若	1185	pre	i
+rof	1	但若非	100	pre	e
+rofe	1	但若非	100	pre	i
+rofei	1	但若非	100	pre	i
+rofeii	1	但若非	100	pre	-
+roi	0	但若	1185	pre	i
+roii	0	但若	1185	pre	e
+roiie	0	但若	1185	pre	u
+roiieu	0	但若	1185	pre	-
+rov	1	但若是	6130	pre	i
+rovi	1	但若是	6130	pre	i
+rovii	1	但若是	6130	pre	o
+roviio	1	但若是	6130	pre	-
+rr	1	但仍然	41775	pre	u
+rru	1	但仍然	41775	pre	a
+rrua	1	但仍然	41775	pre	i
+rruai	1	但仍然	41775	pre	a
+rruaia	1	但仍然	41775	pre	-
+ru	0	但如	201725	pre	a
+rua	0	但如	201725	pre	u
+ruau	0	但如	201725	pre	o
+ruauo	0	但如	201725	pre	o
+ruauoo	0	但如	201725	pre	-
+rug	1	但如果	100	pre	o
+rugo	1	但如果	100	pre	a
+rugoa	1	但如果	100	pre	i
+rugoai	1	但如果	100	pre	-
+ruj	1	但如今	11035	pre	-
+rujr	1	但如今	11035	pre	a
+rujra	1	但如今	11035	pre	i
+rujrai	1	但如今	11035	pre	-
+rv	1	但若是	6130	pre	o
+rv	1	但仍是	5080	pre	o
+rvo	1	但若是	6130	pre	i
+rvo	1	但仍是	5080	pre	i
+rvoi	1	但若是	6130	pre	i
+rvoi	1	但仍是	5080	pre	i
+rvoii	1	但若是	6130	pre	i
+rvoii	1	但仍是	5080	pre	a
+rvoiia	1	但仍是	5080	pre	-
+rvoiii	1	但若是	6130	pre	-
+s	0	但这	470915	pre	-
+s	0	但真	40805	pre	-
+s	0	但终	9999	pre	-
+s	0	但正	3333	pre	-
+sabv	3	但这绝不是	100	pre	o
+sabvo	3	但这绝不是	100	pre	o
+sabvoo	3	但这绝不是	100	pre	-
+saw	2	但这没用	100	pre	o
+sawo	2	但这没用	100	pre	u
+sawou	2	但这没用	100	pre	u
+sawouu	2	但这没用	100	pre	-
+sax	2	但只给出	100	pre	o
+saxl	3	但只给出了	100	pre	o
+saxlo	3	但只给出了	100	pre	a
+saxloa	3	但只给出了	100	pre	-
+saxo	2	但只给出	100	pre	a
+saxoa	2	但只给出	100	pre	a
+saxoaa	2	但只给出	100	pre	-
+sbdbe	3	但这不代表	100	pre	e
+sbdbee	3	但这不代表	100	pre	-
+sbf	2	但这并非	100	pre	e
+sbfe	2	但这并非	100	pre	o
+sbfeo	2	但这并非	100	pre	o
+sbfeoo	2	但这并非	100	pre	-
+sbv	2	但这不是	7165	pre	i
+sbvi	2	但这不是	7165	pre	o
+sbvio	2	但这不是	7165	pre	e
+sbvioe	2	但这不是	7165	pre	-
+sc	1	但这次	20605	pre	o
+sco	1	但这次	20605	pre	e
+scoe	1	但这次	20605	pre	o
+scoeo	1	但这次	20605	pre	e
+scoeoe	1	但这次	20605	pre	-
+sd	0	但真	40805	pre	u
+sd	1	但直到	10545	pre	e
+sd	1	但值得	9095	pre	-
+sd	1	但这都	1690	pre	-
+sde	1	但直到	10545	pre	a
+sdea	1	但直到	10545	pre	u
+sdeau	1	但直到	10545	pre	o
+sdeauo	1	但直到	10545	pre	-
+sdu	0	但真	40805	pre	o
+sdu	1	但值得	9095	pre	u
+sdu	1	但这都	1690	pre	-
+sduo	0	但真	40805	pre	u
+sduo	1	但这都	1690	pre	o
+sduoo	1	但这都	1690	pre	e
+sduooe	1	但这都	1690	pre	-
+sduou	0	但真	40805	pre	o
+sduouo	0	但真	40805	pre	-
+sduu	1	但值得	9095	pre	i
+sduui	1	但值得	9095	pre	u
+sduuiu	1	但值得	9095	pre	-
+sec	2	但这一次	5020	pre	o
+seco	2	但这一次	5020	pre	-
+sedb	3	但这不代表	100	pre	o
+sedbo	3	但这不代表	100	pre	e
+sedboe	3	但这不代表	100	pre	-
+sef	2	但这一切	5795	pre	o
+sefo	2	但这一切	5795	pre	-
+sev	2	但这不是	7165	pre	o
+sevo	2	但这不是	7165	pre	u
+sevou	2	但这不是	7165	pre	o
+sevouo	2	但这不是	7165	pre	-
+sew	2	但这需要	100	pre	o
+sewo	2	但这需要	100	pre	o
+sewoo	2	但这需要	100	pre	e
+sewooe	2	但这需要	100	pre	-
+sg	1	但只给	100	pre	a
+sga	1	但只给	100	pre	a
+sgaa	1	但只给	100	pre	o
+sgaao	1	但只给	100	pre	u
+sgaaou	1	但只给	100	pre	-
+sgv	2	但这个是	100	pre	i
+sgvi	2	但这个是	100	pre	o
+sgvio	2	但这个是	100	pre	i
+sgvioi	2	但这个是	100	pre	-
+sgx	2	但只给出	100	pre	u
+sgxla	3	但只给出了	100	pre	a
+sgxlaa	3	但只给出了	100	pre	-
+sgxu	2	但只给出	100	pre	o
+sgxuo	2	但只给出	100	pre	a
+sgxuoa	2	但只给出	100	pre	-
+sh	0	但这	470915	pre	o
+sh	1	但这会	100	pre	i
+shc	1	但这次	20605	pre	i
+shci	1	但这次	20605	pre	o
+shcio	1	但这次	20605	pre	o
+shcioo	1	但这次	20605	pre	-
+shd	1	但这都	1690	pre	-
+shdyo	1	但这都	1690	pre	u
+shdyou	1	但这都	1690	pre	-
+shh	1	但这会	100	pre	-
+shhpo	1	但这会	100	pre	i
+shhpoi	1	但这会	100	pre	-
+shi	1	但这会	100	pre	e
+shie	1	但这会	100	pre	o
+shieo	1	但这会	100	pre	e
+shieoe	1	但这会	100	pre	-
+sho	0	但这	470915	pre	e
+shoe	0	但这	470915	pre	o
+shoeo	0	但这	470915	pre	a
+shoeoa	0	但这	470915	pre	-
+shs	1	但这种	100	pre	-
+shsmo	1	但这种	100	pre	u
+shsmou	1	但这种	100	pre	-
+shy	2	但这会儿	100	pre	e
+shye	2	但这会儿	100	pre	o
+shyeo	2	但这会儿	100	pre	i
+shyeoi	2	但这会儿	100	pre	-
+sid	1	但直到	10545	pre	-
+sid	1	但值得	9095	pre	-
+sidh	1	但值得	9095	pre	i
+sidhi	1	但值得	9095	pre	u
+sidhiu	1	但值得	9095	pre	-
+sidk	1	但直到	10545	pre	u
+sidku	1	但直到	10545	pre	e
+sidkue	1	但直到	10545	pre	-
+sig	1	但只给	100	pre	e
+sige	1	但只给	100	pre	o
+sigeo	1	但只给	100	pre	a
+sigeoa	1	但只给	100	pre	-
+sij	1	但至今	12650	pre	-
+sij	2	但正因为	333	pre	e
+sije	2	但正因为	333	pre	a
+sijea	2	但正因为	333	pre	o
+sijeao	2	但正因为	333	pre	-
+sijr	1	但至今	12650	pre	e
+sijre	1	但至今	12650	pre	i
+sijrei	1	但至今	12650	pre	-
+sirc	3	但正因如此	100	pre	e
+sirce	3	但正因如此	100	pre	i
+sircei	3	但正因如此	100	pre	-
+siv	1	但至少	30715	pre	-
+siv	1	但只是	9999	pre	i
+siv	2	但这个是	100	pre	o
+sivi	1	但只是	9999	pre	o
+sivio	1	但只是	9999	pre	o
+sivioo	1	但只是	9999	pre	-
+sivk	1	但至少	30715	pre	e
+sivke	1	但至少	30715	pre	i
+sivkei	1	但至少	30715	pre	-
+sivo	2	但这个是	100	pre	i
+sivoi	2	但这个是	100	pre	o
+sivoio	2	但这个是	100	pre	-
+siw	1	但只要	47695	pre	-
+siw	1	但只有	23260	pre	-
+siwk	1	但只要	47695	pre	o
+siwko	1	但只要	47695	pre	e
+siwkoe	1	但只要	47695	pre	-
+siwy	1	但只有	23260	pre	o
+siwyo	1	但只有	23260	pre	e
+siwyoe	1	但只有	23260	pre	-
+siy	2	但这会儿	100	pre	o
+siyo	2	但这会儿	100	pre	e
+siyoe	2	但这会儿	100	pre	u
+siyoeu	2	但这会儿	100	pre	-
+sj	0	但正	3333	pre	e
+sj	1	但至今	12650	pre	i
+sj	1	但终究	100	pre	o
+sjbva	3	但这绝不是	100	pre	o
+sjbvao	3	但这绝不是	100	pre	-
+sje	0	但正	3333	pre	i
+sjei	0	但正	3333	pre	e
+sjeie	0	但正	3333	pre	i
+sjeiei	0	但正	3333	pre	-
+sji	1	但至今	12650	pre	o
+sjio	1	但至今	12650	pre	e
+sjioe	1	但至今	12650	pre	a
+sjioea	1	但至今	12650	pre	-
+sjj	2	但终究我	100	pre	o
+sjjmo	3	但终究我们	100	pre	i
+sjjmoi	3	但终究我们	100	pre	-
+sjjo	2	但终究我	100	pre	a
+sjjoa	2	但终究我	100	pre	o
+sjjoao	2	但终究我	100	pre	-
+sjo	1	但终究	100	pre	o
+sjoo	1	但终究	100	pre	a
+sjooa	1	但终究	100	pre	a
+sjooaa	1	但终究	100	pre	-
+sjw	1	但正因	333	pre	-
+sjwre	1	但正因	333	pre	i
+sjwrei	1	但正因	333	pre	-
+sjwyo	3	但终究有限	100	pre	a
+sjwyoa	3	但终究有限	100	pre	-
+skw	1	但昭义	100	pre	i
+skwi	1	但昭义	100	pre	o
+skwio	1	但昭义	100	pre	o
+skwioo	1	但昭义	100	pre	-
+sm	0	但终	9999	pre	a
+sma	0	但终	9999	pre	a
+smaa	0	但终	9999	pre	u
+smaau	0	但终	9999	pre	a
+smaaua	0	但终	9999	pre	-
+smj	1	但终究	100	pre	-
+smjwa	1	但终究	100	pre	o
+smjwao	1	但终究	100	pre	-
+smw	2	但这没用	100	pre	-
+smwmo	2	但这没用	100	pre	a
+smwmoa	2	但这没用	100	pre	-
+sof	2	但这并非	100	pre	o
+sofo	2	但这并非	100	pre	u
+sofou	2	但这并非	100	pre	i
+sofoui	2	但这并非	100	pre	-
+soj	2	但终究我	100	pre	a
+soja	2	但终究我	100	pre	o
+sojao	2	但终究我	100	pre	u
+sojaou	2	但终究我	100	pre	-
+sojm	3	但终究我们	100	pre	a
+sojma	3	但终究我们	100	pre	i
+sojmai	3	但终究我们	100	pre	-
+sowy	3	但终究有限	100	pre	a
+sowya	3	但终究有限	100	pre	a
+sowyaa	3	但终究有限	100	pre	-
+ss	1	但这种	100	pre	u
+ssdyu	3	但这种东西	100	pre	e
+ssdyue	3	但这种东西	100	pre	-
+ssu	1	但这种	100	pre	e
+ssue	1	但这种	100	pre	o
+ssueo	1	但这种	100	pre	e
+ssueoe	1	但这种	100	pre	-
+ssvhu	3	但这种时候	100	pre	i
+ssvhui	3	但这种时候	100	pre	-
+sudy	3	但这种东西	100	pre	o
+sudyo	3	但这种东西	100	pre	e
+sudyoe	3	但这种东西	100	pre	-
+suvh	3	但这种时候	100	pre	o
+suvho	3	但这种时候	100	pre	i
+suvhoi	3	但这种时候	100	pre	-
+sv	1	但至少	30715	pre	i
+sv	1	但只是	9999	pre	o
+svi	1	但至少	30715	pre	u
+sviu	1	但至少	30715	pre	e
+sviue	1	但至少	30715	pre	a
+sviuea	1	但至少	30715	pre	-
+svo	1	但只是	9999	pre	i
+svoi	1	但只是	9999	pre	o
+svoio	1	但只是	9999	pre	u
+svoiou	1	但只是	9999	pre	-
+sw	1	但只要	47695	pre	e
+sw	1	但只有	23260	pre	e
+sw	1	但正因	333	pre	i
+sw	1	但昭义	100	pre	o
+swc	2	但这一次	5020	pre	i
+swci	2	但这一次	5020	pre	o
+swcio	2	但这一次	5020	pre	e
+swcioe	2	但这一次	5020	pre	-
+swe	1	但只要	47695	pre	i
+swe	1	但只有	23260	pre	u
+swei	1	但只要	47695	pre	o
+sweio	1	但只要	47695	pre	u
+sweiou	1	但只要	47695	pre	-
+sweu	1	但只有	23260	pre	o
+sweuo	1	但只有	23260	pre	u
+sweuou	1	但只有	23260	pre	-
+swf	2	但这一切	5795	pre	-
+swfzo	2	但这一切	5795	pre	e
+swfzoe	2	但这一切	5795	pre	-
+swi	1	但正因	333	pre	a
+swia	1	但正因	333	pre	e
+swiae	1	但正因	333	pre	i
+swiaei	1	但正因	333	pre	-
+swj	2	但正因为	333	pre	e
+swje	2	但正因为	333	pre	e
+swjee	2	但正因为	333	pre	i
+swjeei	2	但正因为	333	pre	-
+swo	1	但昭义	100	pre	u
+swou	1	但昭义	100	pre	o
+swouo	1	但昭义	100	pre	i
+swouoi	1	但昭义	100	pre	-
+swrci	3	但正因如此	100	pre	i
+swrcii	3	但正因如此	100	pre	-
+syw	2	但这需要	100	pre	-
+sywko	2	但这需要	100	pre	e
+sywkoe	2	但这需要	100	pre	-
+t	0	但听	20375	pre	-
+t	0	但他	9999	pre	a
+t	0	但她	7777	pre	a
+t	0	但它	1111	pre	a
+t	0	但同	1111	pre	-
+ta	0	但他	9999	pre	i
+ta	0	但她	7777	pre	a
+ta	0	但它	1111	pre	o
+taa	0	但她	7777	pre	u
+taau	0	但她	7777	pre	a
+taaua	0	但她	7777	pre	i
+taauai	0	但她	7777	pre	-
+taf	1	但他却	100	pre	-
+tafv	1	但他却	100	pre	i
+tafvi	1	但他却	100	pre	e
+tafvie	1	但他却	100	pre	-
+tai	0	但他	9999	pre	a
+taia	0	但他	9999	pre	i
+taiai	0	但他	9999	pre	a
+taiaia	0	但他	9999	pre	-
+tam	1	但他们	9999	pre	-
+tam	1	但她们	7777	pre	-
+tamd	1	但他们	9999	pre	i
+tamd	1	但她们	7777	pre	a
+tamda	1	但她们	7777	pre	i
+tamdai	1	但她们	7777	pre	-
+tamdi	1	但他们	9999	pre	i
+tamdii	1	但他们	9999	pre	-
+tao	0	但它	1111	pre	o
+taoo	0	但它	1111	pre	u
+taoou	0	但它	1111	pre	a
+taooua	0	但它	1111	pre	-
+tar	1	但他仍	100	pre	-
+tarj	1	但他仍	100	pre	i
+tarji	1	但他仍	100	pre	i
+tarjii	1	但他仍	100	pre	-
+taw	1	但他也	100	pre	-
+tawh	1	但他也	100	pre	i
+tawhi	1	但他也	100	pre	a
+tawhia	1	但他也	100	pre	-
+tbb	2	但他并不	100	pre	u
+tbbu	2	但他并不	100	pre	i
+tbbui	2	但他并不	100	pre	o
+tbbuio	2	但他并不	100	pre	-
+tew	2	但它可以	100	pre	o
+tew	2	但她可以	100	pre	a
+tew	2	但他可以	100	pre	i
+tewa	2	但她可以	100	pre	o
+tewao	2	但她可以	100	pre	a
+tewaoa	2	但她可以	100	pre	-
+tewi	2	但他可以	100	pre	o
+tewio	2	但他可以	100	pre	a
+tewioa	2	但他可以	100	pre	-
+tewo	2	但它可以	100	pre	o
+tewoo	2	但它可以	100	pre	a
+tewooa	2	但它可以	100	pre	-
+tf	1	但他却	100	pre	e
+tfe	1	但他却	100	pre	o
+tfeo	1	但他却	100	pre	i
+tfeoi	1	但他却	100	pre	a
+tfeoia	1	但他却	100	pre	-
+tid	2	但它们的	5555	pre	o
+tido	2	但它们的	5555	pre	o
+tidoo	2	但它们的	5555	pre	u
+tidoou	2	但它们的	5555	pre	-
+tif	2	但他们却	100	pre	i
+tifi	2	但他们却	100	pre	o
+tifio	2	但他们却	100	pre	e
+tifioe	2	但他们却	100	pre	-
+tkw	2	但它可以	100	pre	i
+tkw	2	但她可以	100	pre	i
+tkw	2	但他可以	100	pre	i
+tkwi	2	但它可以	100	pre	o
+tkwi	2	但她可以	100	pre	a
+tkwi	2	但他可以	100	pre	i
+tkwia	2	但她可以	100	pre	e
+tkwiae	2	但她可以	100	pre	-
+tkwii	2	但他可以	100	pre	e
+tkwiie	2	但他可以	100	pre	-
+tkwio	2	但它可以	100	pre	e
+tkwioe	2	但它可以	100	pre	-
+tm	0	但同	1111	pre	i
+tm	1	但他们	9999	pre	-
+tm	1	但她们	7777	pre	-
+tmd	2	但它们的	5555	pre	-
+tmdho	2	但它们的	5555	pre	i
+tmdhoi	2	但它们的	5555	pre	-
+tmf	2	但他们却	100	pre	-
+tmfvi	2	但他们却	100	pre	i
+tmfvii	2	但他们却	100	pre	-
+tmi	0	但同	1111	pre	a
+tmi	1	但他们	9999	pre	o
+tmi	1	但她们	7777	pre	o
+tmia	0	但同	1111	pre	e
+tmiae	0	但同	1111	pre	o
+tmiaeo	0	但同	1111	pre	-
+tmio	1	但他们	9999	pre	i
+tmio	1	但她们	7777	pre	a
+tmioa	1	但她们	7777	pre	u
+tmioau	1	但她们	7777	pre	-
+tmioi	1	但他们	9999	pre	a
+tmioia	1	但他们	9999	pre	-
+tmv	1	但同时	82315	pre	i
+tmvi	1	但同时	82315	pre	i
+tmvii	1	但同时	82315	pre	o
+tmviio	1	但同时	82315	pre	-
+tob	2	但他并不	100	pre	i
+tobi	2	但他并不	100	pre	u
+tobiu	2	但他并不	100	pre	e
+tobiue	2	但他并不	100	pre	-
+torc	3	但天意如此	100	pre	e
+torce	3	但天意如此	100	pre	i
+torcei	3	但天意如此	100	pre	-
+tow	2	但同时又	100	pre	i
+towi	2	但同时又	100	pre	i
+towii	2	但同时又	100	pre	a
+towiia	2	但同时又	100	pre	-
+tq	0	但听	20375	pre	o
+tqo	0	但听	20375	pre	u
+tqou	0	但听	20375	pre	u
+tqouu	0	但听	20375	pre	e
+tqouue	0	但听	20375	pre	-
+tr	1	但他仍	100	pre	i
+tri	1	但他仍	100	pre	a
+tria	1	但他仍	100	pre	i
+triai	1	但他仍	100	pre	a
+triaia	1	但他仍	100	pre	-
+tv	1	但同时	82315	pre	o
+tvo	1	但同时	82315	pre	i
+tvoi	1	但同时	82315	pre	i
+tvoii	1	但同时	82315	pre	a
+tvoiia	1	但同时	82315	pre	-
+tvw	2	但同时又	100	pre	-
+tvwyi	2	但同时又	100	pre	o
+tvwyio	2	但同时又	100	pre	-
+tw	1	但他也	100	pre	a
+twa	1	但他也	100	pre	i
+twai	1	但他也	100	pre	i
+twaii	1	但他也	100	pre	a
+twaiia	1	但他也	100	pre	-
+twrco	3	但天意如此	100	pre	i
+twrcoi	3	但天意如此	100	pre	-
+v	0	但是	502944	pre	i
+v	0	但使	21480	pre	i
+v	0	但说	17735	pre	o
+v	0	但书	3890	pre	u
+v	0	但伤	1395	pre	-
+vag	2	但是经过	7720	pre	o
+vago	2	但是经过	7720	pre	a
+vagoa	2	但是经过	7720	pre	e
+vagoae	2	但是经过	7720	pre	-
+val	2	但是没了	100	pre	o
+valo	2	但是没了	100	pre	u
+valou	2	但是没了	100	pre	a
+valoua	2	但是没了	100	pre	-
+vap	2	但是没牌	100	pre	o
+vapo	2	但是没牌	100	pre	u
+vapou	2	但是没牌	100	pre	u
+vapouu	2	但是没牌	100	pre	-
+vaw	2	但是没有	105	pre	o
+vawo	2	但是没有	105	pre	u
+vawou	2	但是没有	105	pre	e
+vawoue	2	但是没有	105	pre	-
+vb	1	但是被	6666	pre	o
+vbn	2	但是不能	362	pre	-
+vbnjo	2	但是不能	362	pre	e
+vbnjoe	2	但是不能	362	pre	-
+vbo	1	但是被	6666	pre	a
+vboa	1	但是被	6666	pre	o
+vboao	1	但是被	6666	pre	i
+vboaoi	1	但是被	6666	pre	-
+vbsde	3	但是不知道	100	pre	o
+vbsdeo	3	但是不知道	100	pre	-
+vbv	2	但是不是	156	pre	i
+vbvi	2	但是不是	156	pre	o
+vbvio	2	但是不是	156	pre	e
+vbvioe	2	但是不是	156	pre	-
+vbw	2	但是不要	206	pre	-
+vbw	2	但是不用	100	pre	-
+vbwko	2	但是不要	206	pre	e
+vbwkoe	2	但是不要	206	pre	-
+vbwmo	2	但是不用	100	pre	e
+vbwmoe	2	但是不用	100	pre	-
+vc	1	但是从	44630	pre	i
+vcf	1	但双方	7715	pre	-
+vcfna	1	但双方	7715	pre	o
+vcfnao	1	但双方	7715	pre	-
+vci	1	但是从	44630	pre	i
+vcii	1	但是从	44630	pre	o
+vciio	1	但是从	44630	pre	i
+vciioi	1	但是从	44630	pre	-
+vcy	2	但谁曾想	100	pre	-
+vcyco	2	但谁曾想	100	pre	o
+vcycoo	2	但谁曾想	100	pre	-
+vd	1	但是当	35080	pre	i
+vdi	1	但是当	35080	pre	o
+vdio	1	但是当	35080	pre	o
+vdioo	1	但是当	35080	pre	i
+vdiooi	1	但是当	35080	pre	-
+vdj	2	但是大家	10565	pre	-
+vdjbo	2	但是大家	10565	pre	e
+vdjboe	2	但是大家	10565	pre	-
+vdv	2	但是但是	100	pre	i
+vdvi	2	但是但是	100	pre	o
+vdvio	2	但是但是	100	pre	i
+vdvioi	2	但是但是	100	pre	-
+vef	2	但是政府	2425	pre	o
+vef	2	但说无妨	980	pre	o
+vefo	2	但是政府	2425	pre	i
+vefo	2	但说无妨	980	pre	e
+vefoe	2	但说无妨	980	pre	a
+vefoea	2	但说无妨	980	pre	-
+vefoi	2	但是政府	2425	pre	o
+vefoio	2	但是政府	2425	pre	-
+vej	2	但是大家	10565	pre	o
+vej	2	但是感觉	100	pre	o
+vejj	3	但使愿无违	3	pre	i
+vejji	3	但使愿无违	3	pre	e
+vejjie	3	但使愿无违	3	pre	-
+vejo	2	但是大家	10565	pre	u
+vejo	2	但是感觉	100	pre	u
+vejou	2	但是大家	10565	pre	o
+vejou	2	但是感觉	100	pre	o
+vejouo	2	但是大家	10565	pre	-
+vejouo	2	但是感觉	100	pre	-
+ven	2	但是不能	362	pre	o
+veno	2	但是不能	362	pre	u
+venou	2	但是不能	362	pre	a
+venoua	2	但是不能	362	pre	-
+vesd	3	但是不知道	100	pre	o
+vesdo	3	但是不知道	100	pre	o
+vesdoo	3	但是不知道	100	pre	-
+vev	2	但是不是	156	pre	o
+vev	2	但实在是	100	pre	o
+vevo	2	但是不是	156	pre	u
+vevo	2	但实在是	100	pre	u
+vevou	2	但是不是	156	pre	o
+vevou	2	但实在是	100	pre	o
+vevouo	2	但是不是	156	pre	-
+vevouo	2	但实在是	100	pre	-
+vew	1	但谁也	100	pre	-
+vew	2	但是不要	206	pre	o
+vew	2	但是不用	100	pre	o
+vew	2	但是可以	69	pre	o
+vewh	1	但谁也	100	pre	o
+vewho	1	但谁也	100	pre	a
+vewhoa	1	但谁也	100	pre	-
+vewj	3	但事与愿违	100	pre	e
+vewje	3	但事与愿违	100	pre	e
+vewjee	3	但事与愿违	100	pre	-
+vewo	2	但是不要	206	pre	u
+vewo	2	但是不用	100	pre	u
+vewo	2	但是可以	69	pre	o
+vewoo	2	但是可以	69	pre	a
+vewooa	2	但是可以	69	pre	-
+vewou	2	但是不要	206	pre	e
+vewou	2	但是不用	100	pre	u
+vewoue	2	但是不要	206	pre	-
+vewouu	2	但是不用	100	pre	-
+vez	2	但是现在	63935	pre	o
+vezo	2	但是现在	63935	pre	e
+vezoe	2	但是现在	63935	pre	e
+vezoee	2	但是现在	63935	pre	-
+vf	1	但双方	7715	pre	o
+vfo	1	但双方	7715	pre	e
+vfoe	1	但双方	7715	pre	a
+vfoea	1	但双方	7715	pre	o
+vfoeao	1	但双方	7715	pre	-
+vgj	2	但是感觉	100	pre	-
+vgjvo	2	但是感觉	100	pre	e
+vgjvoe	2	但是感觉	100	pre	-
+vgn	2	但是国内	3155	pre	e
+vgne	2	但是国内	3155	pre	o
+vgneo	2	但是国内	3155	pre	i
+vgneoi	2	但是国内	3155	pre	-
+vgq	2	但是公司	3680	pre	i
+vgqi	2	但是公司	3680	pre	o
+vgqio	2	但是公司	3680	pre	u
+vgqiou	2	但是公司	3680	pre	-
+vh	1	但事后	85	pre	u
+vhu	1	但事后	85	pre	u
+vhuu	1	但事后	85	pre	e
+vhuue	1	但事后	85	pre	i
+vhuuei	1	但事后	85	pre	-
+vi	0	但是	502944	pre	o
+vi	0	但使	21480	pre	i
+vib	1	但是被	6666	pre	e
+vibe	1	但是被	6666	pre	o
+vibeo	1	但是被	6666	pre	o
+vibeoo	1	但是被	6666	pre	-
+vic	1	但是从	44630	pre	-
+vicm	1	但是从	44630	pre	o
+vicmo	1	但是从	44630	pre	i
+vicmoi	1	但是从	44630	pre	-
+vid	1	但是当	35080	pre	-
+vidn	1	但是当	35080	pre	o
+vidno	1	但是当	35080	pre	i
+vidnoi	1	但是当	35080	pre	-
+vig	2	但是价格	6380	pre	o
+vigo	2	但是价格	6380	pre	i
+vigoi	2	但是价格	6380	pre	e
+vigoie	2	但是价格	6380	pre	-
+vih	1	但事后	85	pre	-
+vihy	1	但事后	85	pre	e
+vihye	1	但事后	85	pre	u
+vihyeu	1	但事后	85	pre	-
+vii	0	但使	21480	pre	e
+viie	0	但使	21480	pre	i
+viiei	0	但使	21480	pre	a
+viieia	0	但使	21480	pre	-
+vij	1	但实际	96390	pre	i
+vij	1	但是我	100	pre	o
+vij	2	但是因为	29110	pre	-
+viji	1	但实际	96390	pre	o
+vijio	1	但实际	96390	pre	a
+vijioa	1	但实际	96390	pre	-
+vijo	1	但是我	100	pre	o
+vijo	2	但是因为	29110	pre	a
+vijoa	2	但是因为	29110	pre	o
+vijoao	2	但是因为	29110	pre	-
+vijoo	1	但是我	100	pre	u
+vijoou	1	但是我	100	pre	-
+vim	2	但是你们	5780	pre	o
+vim	2	但是他们	223	pre	o
+vimo	2	但是你们	5780	pre	u
+vimo	2	但是他们	223	pre	a
+vimoa	2	但是他们	223	pre	i
+vimoai	2	但是他们	223	pre	-
+vimou	2	但是你们	5780	pre	i
+vimoui	2	但是你们	5780	pre	-
+vimw	3	但是你没有	100	pre	o
+vimwo	3	但是你没有	100	pre	e
+vimwoe	3	但是你没有	100	pre	-
+vin	1	但是你	71290	pre	i
+vin	1	但是呢	100	pre	-
+vin	2	但是国内	3155	pre	o
+vinh	1	但是呢	100	pre	o
+vinho	1	但是呢	100	pre	o
+vinhoo	1	但是呢	100	pre	-
+vini	1	但是你	71290	pre	o
+vinio	1	但是你	71290	pre	i
+vinioi	1	但是你	71290	pre	-
+vino	2	但是国内	3155	pre	a
+vinoa	2	但是国内	3155	pre	i
+vinoai	2	但是国内	3155	pre	-
+vio	0	但是	502944	pre	i
+vioi	0	但是	502944	pre	e
+vioie	0	但是	502944	pre	i
+vioiei	0	但是	502944	pre	-
+vis	1	但始终	14695	pre	-
+vism	1	但始终	14695	pre	a
+visma	1	但始终	14695	pre	a
+vismaa	1	但始终	14695	pre	-
+vit	1	但是他	107350	pre	a
+vit	1	但是她	41395	pre	a
+vit	1	但是它	95	pre	a
+vit	2	但是今天	11050	pre	o
+vita	1	但是他	107350	pre	o
+vita	1	但是她	41395	pre	o
+vita	1	但是它	95	pre	o
+vitao	1	但是他	107350	pre	i
+vitao	1	但是她	41395	pre	a
+vitao	1	但是它	95	pre	o
+vitaoa	1	但是她	41395	pre	-
+vitaoi	1	但是他	107350	pre	-
+vitaoo	1	但是它	95	pre	-
+vito	2	但是今天	11050	pre	o
+vitoo	2	但是今天	11050	pre	e
+vitooe	2	但是今天	11050	pre	-
+viv	1	但事实	100	pre	i
+viv	2	但是但是	100	pre	o
+vivi	1	但事实	100	pre	e
+vivie	1	但事实	100	pre	o
+vivieo	1	但事实	100	pre	-
+vivo	2	但是但是	100	pre	o
+vivoo	2	但是但是	100	pre	o
+vivooo	2	但是但是	100	pre	-
+viw	1	但是有	54470	pre	-
+viw	1	但是要	44520	pre	-
+viw	1	但是由	3975	pre	-
+viw	1	但是呀	100	pre	a
+viwa	1	但是呀	100	pre	o
+viwao	1	但是呀	100	pre	o
+viwaoo	1	但是呀	100	pre	-
+viwk	1	但是要	44520	pre	o
+viwko	1	但是要	44520	pre	e
+viwkoe	1	但是要	44520	pre	-
+viwy	1	但是有	54470	pre	o
+viwy	1	但是由	3975	pre	o
+viwyo	1	但是有	54470	pre	e
+viwyo	1	但是由	3975	pre	i
+viwyoe	1	但是有	54470	pre	-
+viwyoi	1	但是由	3975	pre	-
+vix	1	但市场	18850	pre	-
+vixn	1	但市场	18850	pre	o
+vixno	1	但市场	18850	pre	e
+vixnoe	1	但市场	18850	pre	-
+viz	1	但是在	210595	pre	-
+vizf	1	但是在	210595	pre	o
+vizfo	1	但是在	210595	pre	e
+vizfoe	1	但是在	210595	pre	-
+vj	1	但实际	96390	pre	a
+vj	1	但尚未	22260	pre	e
+vj	1	但是我	100	pre	u
+vja	1	但实际	96390	pre	i
+vjai	1	但实际	96390	pre	o
+vjaio	1	但实际	96390	pre	o
+vjaioo	1	但实际	96390	pre	-
+vje	1	但尚未	22260	pre	e
+vjee	1	但尚未	22260	pre	i
+vjeei	1	但尚未	22260	pre	o
+vjeeio	1	但尚未	22260	pre	-
+vjf	2	但说无妨	980	pre	-
+vjfno	2	但说无妨	980	pre	e
+vjfnoe	2	但说无妨	980	pre	-
+vjg	2	但是经过	7720	pre	o
+vjg	2	但是价格	6380	pre	-
+vjgho	2	但是价格	6380	pre	i
+vjghoi	2	但是价格	6380	pre	-
+vjgo	2	但是经过	7720	pre	o
+vjgoo	2	但是经过	7720	pre	a
+vjgooa	2	但是经过	7720	pre	-
+vjjdu	3	但是我觉得	100	pre	u
+vjjduu	3	但是我觉得	100	pre	-
+vjl	2	但是为了	21300	pre	-
+vjlho	2	但是为了	21300	pre	o
+vjlhoo	2	但是为了	21300	pre	-
+vjm	2	但是我没	100	pre	e
+vjme	2	但是我没	100	pre	o
+vjmeo	2	但是我没	100	pre	u
+vjmeou	2	但是我没	100	pre	-
+vjmwu	3	但是我没有	100	pre	e
+vjmwue	3	但是我没有	100	pre	-
+vjmyu	3	但是我没啊	100	pre	o
+vjmyuo	3	但是我没啊	100	pre	-
+vjs	2	但是记者	2525	pre	-
+vjsho	2	但是记者	2525	pre	o
+vjshoo	2	但是记者	2525	pre	-
+vjt	2	但是今天	11050	pre	-
+vjtso	2	但是今天	11050	pre	i
+vjtsoi	2	但是今天	11050	pre	-
+vju	1	但是我	100	pre	e
+vjue	1	但是我	100	pre	o
+vjueo	1	但是我	100	pre	i
+vjueoi	1	但是我	100	pre	-
+vjw	2	但是我有	100	pre	-
+vjwyo	2	但是我有	100	pre	u
+vjwyou	2	但是我有	100	pre	-
+vjwyu	3	但是我有啊	100	pre	o
+vjwyuo	3	但是我有啊	100	pre	-
+vjyyu	3	但是我相信	100	pre	i
+vjyyui	3	但是我相信	100	pre	-
+vkw	2	但是可以	69	pre	i
+vkwi	2	但是可以	69	pre	o
+vkwio	2	但是可以	69	pre	e
+vkwioe	2	但是可以	69	pre	-
+vml	2	但是没了	100	pre	-
+vmlho	2	但是没了	100	pre	a
+vmlhoa	2	但是没了	100	pre	-
+vmp	2	但是没牌	100	pre	-
+vmpfo	2	但是没牌	100	pre	a
+vmpfoa	2	但是没牌	100	pre	-
+vmw	2	但是没有	105	pre	-
+vmwyo	2	但是没有	105	pre	a
+vmwyoa	2	但是没有	105	pre	-
+vn	0	但伤	1395	pre	i
+vn	1	但是你	71290	pre	-
+vn	1	但是呢	100	pre	o
+vni	0	但伤	1395	pre	u
+vni	1	但是你	71290	pre	-
+vniu	0	但伤	1395	pre	e
+vniu	1	但是你	71290	pre	o
+vniue	0	但伤	1395	pre	a
+vniuea	0	但伤	1395	pre	-
+vniuo	1	但是你	71290	pre	i
+vniuoi	1	但是你	71290	pre	-
+vnj	1	但尚未	22260	pre	e
+vnje	1	但尚未	22260	pre	i
+vnjei	1	但尚未	22260	pre	e
+vnjeie	1	但尚未	22260	pre	-
+vnm	2	但是你们	5780	pre	-
+vnmdo	2	但是你们	5780	pre	i
+vnmdoi	2	但是你们	5780	pre	-
+vnmwi	3	但是你没有	100	pre	e
+vnmwie	3	但是你没有	100	pre	-
+vno	1	但是呢	100	pre	a
+vnoa	1	但是呢	100	pre	o
+vnoao	1	但是呢	100	pre	i
+vnoaoi	1	但是呢	100	pre	-
+vo	0	但说	17735	pre	o
+vog	2	但是这个	346	pre	o
+vogo	2	但是这个	346	pre	e
+vogoe	2	但是这个	346	pre	i
+vogoei	2	但是这个	346	pre	-
+voh	2	但说实话	100	pre	o
+voho	2	但说实话	100	pre	o
+vohoo	2	但说实话	100	pre	o
+vohooo	2	但说实话	100	pre	-
+voj	2	但是最近	5490	pre	o
+vojo	2	但是最近	5490	pre	i
+vojoi	2	但是最近	5490	pre	u
+vojoiu	2	但是最近	5490	pre	-
+vol	2	但是为了	21300	pre	o
+volo	2	但是为了	21300	pre	u
+volou	2	但是为了	21300	pre	a
+voloua	2	但是为了	21300	pre	-
+voo	0	但说	17735	pre	a
+vooa	0	但说	17735	pre	o
+vooao	0	但说	17735	pre	u
+vooaou	0	但说	17735	pre	-
+vos	2	但是记者	2525	pre	o
+vosm	3	但事实证明	100	pre	e
+vosme	3	但事实证明	100	pre	o
+vosmeo	3	但事实证明	100	pre	-
+voso	2	但是记者	2525	pre	a
+vosoa	2	但是记者	2525	pre	u
+vosoau	2	但是记者	2525	pre	-
+vot	2	但是昨天	1420	pre	o
+voto	2	但是昨天	1420	pre	i
+votoi	2	但是昨天	1420	pre	e
+votoie	2	但是昨天	1420	pre	-
+vov	2	但事实上	35750	pre	e
+vove	2	但事实上	35750	pre	o
+voveo	2	但事实上	35750	pre	i
+voveoi	2	但事实上	35750	pre	-
+vow	2	但是这样	16160	pre	o
+vow	2	但是只有	100	pre	o
+vowo	2	但是这样	16160	pre	e
+vowo	2	但是只有	100	pre	u
+vowoe	2	但是这样	16160	pre	e
+vowoee	2	但是这样	16160	pre	-
+vowou	2	但是只有	100	pre	e
+vowoue	2	但是只有	100	pre	-
+vox	2	但是市场	4670	pre	o
+voxo	2	但是市场	4670	pre	e
+voxoe	2	但是市场	4670	pre	e
+voxoee	2	但是市场	4670	pre	-
+voy	2	但谁曾想	100	pre	o
+voyo	2	但谁曾想	100	pre	u
+voyou	2	但谁曾想	100	pre	e
+voyoue	2	但谁曾想	100	pre	-
+vs	1	但始终	14695	pre	a
+vsa	1	但始终	14695	pre	a
+vsaa	1	但始终	14695	pre	a
+vsaaa	1	但始终	14695	pre	u
+vsaaau	1	但始终	14695	pre	-
+vsf	2	但是政府	2425	pre	u
+vsfu	2	但是政府	2425	pre	o
+vsfuo	2	但是政府	2425	pre	e
+vsfuoe	2	但是政府	2425	pre	-
+vsg	2	但是这个	346	pre	-
+vsgho	2	但是这个	346	pre	o
+vsghoo	2	但是这个	346	pre	-
+vsv	2	但实质上	100	pre	-
+vsvno	2	但实质上	100	pre	u
+vsvnou	2	但实质上	100	pre	-
+vsw	2	但是这样	16160	pre	-
+vsw	2	但是只有	100	pre	-
+vswno	2	但是这样	16160	pre	o
+vswnoo	2	但是这样	16160	pre	-
+vswyo	2	但是只有	100	pre	o
+vswyoo	2	但是只有	100	pre	-
+vt	1	但是他	107350	pre	i
+vt	1	但是她	41395	pre	a
+vt	1	但是它	95	pre	o
+vta	1	但是她	41395	pre	u
+vtau	1	但是她	41395	pre	o
+vtauo	1	但是她	41395	pre	i
+vtauoi	1	但是她	41395	pre	-
+vti	1	但是他	107350	pre	a
+vtia	1	但是他	107350	pre	o
+vtiao	1	但是他	107350	pre	i
+vtiaoi	1	但是他	107350	pre	-
+vtm	2	但是他们	223	pre	-
+vtmdo	2	但是他们	223	pre	i
+vtmdoi	2	但是他们	223	pre	-
+vto	1	但是它	95	pre	o
+vtoo	1	但是它	95	pre	o
+vtooo	1	但是它	95	pre	i
+vtoooi	1	但是它	95	pre	-
+vu	0	但书	3890	pre	a
+vua	0	但书	3890	pre	a
+vuaa	0	但书	3890	pre	i
+vuaai	0	但书	3890	pre	o
+vuaaio	0	但书	3890	pre	-
+vujd	3	但是我觉得	100	pre	o
+vujdo	3	但是我觉得	100	pre	u
+vujdou	3	但是我觉得	100	pre	-
+vum	2	但是我没	100	pre	o
+vumo	2	但是我没	100	pre	e
+vumoe	2	但是我没	100	pre	a
+vumoea	2	但是我没	100	pre	-
+vumw	3	但是我没有	100	pre	o
+vumwo	3	但是我没有	100	pre	e
+vumwoe	3	但是我没有	100	pre	-
+vumy	3	但是我没啊	100	pre	o
+vumyo	3	但是我没啊	100	pre	o
+vumyoo	3	但是我没啊	100	pre	-
+vuq	2	但是公司	3680	pre	o
+vuqo	2	但是公司	3680	pre	o
+vuqoo	2	但是公司	3680	pre	a
+vuqooa	2	但是公司	3680	pre	-
+vuv	2	但实质上	100	pre	o
+vuvo	2	但实质上	100	pre	u
+vuvou	2	但实质上	100	pre	i
+vuvoui	2	但实质上	100	pre	-
+vuw	2	但是我有	100	pre	o
+vuwo	2	但是我有	100	pre	e
+vuwoe	2	但是我有	100	pre	e
+vuwoee	2	但是我有	100	pre	-
+vuwy	3	但是我有啊	100	pre	o
+vuwyo	3	但是我有啊	100	pre	o
+vuwyoo	3	但是我有啊	100	pre	-
+vuyy	3	但是我相信	100	pre	o
+vuyyo	3	但是我相信	100	pre	i
+vuyyoi	3	但是我相信	100	pre	-
+vv	1	但事实	100	pre	o
+vvh	2	但说实话	100	pre	-
+vvhso	2	但说实话	100	pre	o
+vvhsoo	2	但说实话	100	pre	-
+vvo	1	但事实	100	pre	o
+vvoo	1	但事实	100	pre	e
+vvooe	1	但事实	100	pre	i
+vvooei	1	但事实	100	pre	-
+vvsmo	3	但事实证明	100	pre	o
+vvsmoo	3	但事实证明	100	pre	-
+vvv	2	但事实上	35750	pre	-
+vvvne	2	但事实上	35750	pre	o
+vvvneo	2	但事实上	35750	pre	-
+vvx	2	但是市场	4670	pre	-
+vvxno	2	但是市场	4670	pre	o
+vvxnoo	2	但是市场	4670	pre	-
+vw	1	但是有	54470	pre	e
+vw	1	但是要	44520	pre	e
+vw	1	但是由	3975	pre	i
+vw	1	但谁也	100	pre	a
+vw	1	但是呀	100	pre	o
+vwa	1	但谁也	100	pre	i
+vwai	1	但谁也	100	pre	o
+vwaio	1	但谁也	100	pre	a
+vwaioa	1	但谁也	100	pre	-
+vwe	1	但是有	54470	pre	u
+vwe	1	但是要	44520	pre	i
+vwei	1	但是要	44520	pre	o
+vweio	1	但是要	44520	pre	i
+vweioi	1	但是要	44520	pre	-
+vweu	1	但是有	54470	pre	o
+vweuo	1	但是有	54470	pre	i
+vweuoi	1	但是有	54470	pre	-
+vwi	1	但是由	3975	pre	a
+vwia	1	但是由	3975	pre	o
+vwiao	1	但是由	3975	pre	i
+vwiaoi	1	但是由	3975	pre	-
+vwj	2	但是因为	29110	pre	e
+vwje	2	但是因为	29110	pre	o
+vwjeo	2	但是因为	29110	pre	i
+vwjeoi	2	但是因为	29110	pre	-
+vwjje	3	但使愿无违	3	pre	e
+vwjjee	3	但使愿无违	3	pre	-
+vwo	1	但是呀	100	pre	e
+vwoe	1	但是呀	100	pre	o
+vwoeo	1	但是呀	100	pre	i
+vwoeoi	1	但是呀	100	pre	-
+vwwje	3	但事与愿违	100	pre	e
+vwwjee	3	但事与愿违	100	pre	-
+vx	1	但市场	18850	pre	e
+vxe	1	但市场	18850	pre	o
+vxeo	1	但市场	18850	pre	o
+vxeoo	1	但市场	18850	pre	e
+vxeooe	1	但市场	18850	pre	-
+vyz	2	但是现在	63935	pre	-
+vyzfo	2	但是现在	63935	pre	e
+vyzfoe	2	但是现在	63935	pre	-
+vz	1	但是在	210595	pre	e
+vze	1	但是在	210595	pre	u
+vzeu	1	但是在	210595	pre	o
+vzeuo	1	但是在	210595	pre	i
+vzeuoi	1	但是在	210595	pre	-
+vzj	2	但是最近	5490	pre	-
+vzjro	2	但是最近	5490	pre	o
+vzjroo	2	但是最近	5490	pre	-
+vzt	2	但是昨天	1420	pre	-
+vztso	2	但是昨天	1420	pre	o
+vztsoo	2	但是昨天	1420	pre	-
+vzv	2	但实在是	100	pre	i
+vzvi	2	但实在是	100	pre	o
+vzvio	2	但实在是	100	pre	e
+vzvioe	2	但实在是	100	pre	-
+w	0	但也	331335	pre	-
+w	0	但有	178135	pre	-
+w	0	但要	155720	pre	-
+w	0	但又	144050	pre	-
+w	0	但因	80385	pre	-
+w	0	但愿	79535	pre	-
+wac	2	但愿如此	2190	pre	e
+wace	2	但愿如此	2190	pre	u
+waceu	2	但愿如此	2190	pre	i
+waceui	2	但愿如此	2190	pre	-
+wam	2	但已经没	100	pre	a
+wama	2	但已经没	100	pre	a
+wamaa	2	但已经没	100	pre	a
+wamaaa	2	但已经没	100	pre	-
+waw	2	但要注意	21660	pre	e
+waw	2	但也没有	100	pre	a
+wawa	2	但也没有	100	pre	u
+wawau	2	但也没有	100	pre	e
+wawaue	2	但也没有	100	pre	-
+wawe	2	但要注意	21660	pre	o
+waweo	2	但要注意	21660	pre	o
+waweoo	2	但要注意	21660	pre	-
+wb	1	但愿吧	470	pre	o
+wbj	2	但也毕竟	100	pre	-
+wbjqa	2	但也毕竟	100	pre	e
+wbjqae	2	但也毕竟	100	pre	-
+wbjve	3	但也毕竟是	100	pre	o
+wbjveo	3	但也毕竟是	100	pre	-
+wbn	2	但也不能	100	pre	-
+wbnja	2	但也不能	100	pre	e
+wbnjae	2	但也不能	100	pre	-
+wbo	1	但愿吧	470	pre	a
+wboa	1	但愿吧	470	pre	e
+wboae	1	但愿吧	470	pre	u
+wboaeu	1	但愿吧	470	pre	-
+wbsde	3	但又不知道	100	pre	o
+wbsdeo	3	但又不知道	100	pre	-
+wbv	2	但愿不是	100	pre	i
+wbv	2	但也不是	100	pre	i
+wbvi	2	但愿不是	100	pre	e
+wbvi	2	但也不是	100	pre	a
+wbvia	2	但也不是	100	pre	e
+wbviae	2	但也不是	100	pre	-
+wbvie	2	但愿不是	100	pre	e
+wbviee	2	但愿不是	100	pre	-
+wc	1	但与此	10425	pre	i
+wc	1	但一次	100	pre	o
+wci	1	但与此	10425	pre	e
+wcie	1	但与此	10425	pre	e
+wciee	1	但与此	10425	pre	a
+wcieea	1	但与此	10425	pre	-
+wco	1	但一次	100	pre	e
+wcoe	1	但一次	100	pre	e
+wcoee	1	但一次	100	pre	e
+wcoeee	1	但一次	100	pre	-
+wcz	2	但也存在	63	pre	-
+wczfa	2	但也存在	63	pre	e
+wczfae	2	但也存在	63	pre	-
+wd	1	但一定	100	pre	o
+wdbwo	3	但一定不要	100	pre	e
+wdbwoe	3	但一定不要	100	pre	-
+wdo	1	但一定	100	pre	o
+wdoo	1	但一定	100	pre	e
+wdooe	1	但一定	100	pre	e
+wdooee	1	但一定	100	pre	-
+wdw	2	但一定要	100	pre	e
+wdwe	2	但一定要	100	pre	o
+wdweo	2	但一定要	100	pre	-
+wdwke	2	但一定要	100	pre	o
+wdwkeo	2	但一定要	100	pre	-
+wed	2	但有一点	100	pre	e
+wede	2	但有一点	100	pre	-
+wej	2	但也毕竟	100	pre	a
+weja	2	但也毕竟	100	pre	a
+wejaa	2	但也毕竟	100	pre	o
+wejaao	2	但也毕竟	100	pre	-
+wejv	3	但也毕竟是	100	pre	a
+wejva	3	但也毕竟是	100	pre	o
+wejvao	3	但也毕竟是	100	pre	-
+wen	2	但也不能	100	pre	a
+wena	2	但也不能	100	pre	u
+wenau	2	但也不能	100	pre	a
+wenaua	2	但也不能	100	pre	-
+wesd	3	但又不知道	100	pre	a
+wesda	3	但又不知道	100	pre	o
+wesdao	3	但又不知道	100	pre	-
+wev	2	但愿不是	100	pre	e
+wev	2	但以理书	100	pre	a
+wev	2	但也不是	100	pre	a
+weva	2	但以理书	100	pre	e
+weva	2	但也不是	100	pre	u
+wevae	2	但以理书	100	pre	a
+wevaea	2	但以理书	100	pre	-
+wevau	2	但也不是	100	pre	o
+wevauo	2	但也不是	100	pre	-
+weve	2	但愿不是	100	pre	u
+weveu	2	但愿不是	100	pre	o
+weveuo	2	但愿不是	100	pre	-
+weyr	3	但愿天下人	1	pre	e
+weyre	3	但愿天下人	1	pre	i
+weyrei	3	但愿天下人	1	pre	-
+wez	2	但也存在	63	pre	a
+weza	2	但也存在	63	pre	u
+wezau	2	但也存在	63	pre	e
+wezaue	2	但也存在	63	pre	-
+wg	1	但原告	1720	pre	u
+wg	1	但应该	100	pre	o
+wgo	1	但应该	100	pre	a
+wgoa	1	但应该	100	pre	o
+wgoao	1	但应该	100	pre	e
+wgoaoe	1	但应该	100	pre	-
+wgu	1	但原告	1720	pre	e
+wgue	1	但原告	1720	pre	e
+wguee	1	但原告	1720	pre	u
+wgueeu	1	但原告	1720	pre	-
+wh	0	但也	331335	pre	a
+wha	0	但也	331335	pre	i
+whai	0	但也	331335	pre	a
+whaia	0	但也	331335	pre	a
+whaiaa	0	但也	331335	pre	-
+whm	1	但也没	100	pre	e
+whme	1	但也没	100	pre	a
+whmea	1	但也没	100	pre	a
+whmeaa	1	但也没	100	pre	-
+whv	1	但也是	100	pre	i
+whvi	1	但也是	100	pre	a
+whvia	1	但也是	100	pre	o
+whviao	1	但也是	100	pre	-
+whw	1	但也有	59230	pre	-
+whw	1	但也要	73	pre	-
+whwka	1	但也要	73	pre	e
+whwkae	1	但也要	73	pre	-
+whwya	1	但也有	59230	pre	e
+whwyae	1	但也有	59230	pre	-
+wi	0	但以	49910	pre	a
+wi	0	但已	46855	pre	a
+wia	0	但以	49910	pre	o
+wia	0	但已	46855	pre	e
+wiae	0	但已	46855	pre	a
+wiaea	0	但已	46855	pre	a
+wiaeaa	0	但已	46855	pre	-
+wiao	0	但以	49910	pre	i
+wiaoi	0	但以	49910	pre	i
+wiaoii	0	但以	49910	pre	-
+wic	1	但一次	100	pre	i
+wici	1	但一次	100	pre	e
+wicie	1	但一次	100	pre	o
+wicieo	1	但一次	100	pre	-
+wid	1	但一定	100	pre	-
+widq	1	但一定	100	pre	e
+widqe	1	但一定	100	pre	o
+widqeo	1	但一定	100	pre	-
+wij	1	但已经	100	pre	-
+wijq	1	但已经	100	pre	a
+wijqa	1	但已经	100	pre	a
+wijqaa	1	但已经	100	pre	-
+wil	1	但以理	100	pre	i
+wili	1	但以理	100	pre	a
+wilia	1	但以理	100	pre	e
+wiliae	1	但以理	100	pre	-
+wir	1	但依然	18420	pre	-
+wirl	1	但依然	18420	pre	i
+wirli	1	但依然	18420	pre	u
+wirliu	1	但依然	18420	pre	-
+wit	1	但依托	100	pre	o
+wito	1	但依托	100	pre	i
+witoi	1	但依托	100	pre	i
+witoii	1	但依托	100	pre	-
+wixj	3	但愿人长久	5250	pre	e
+wixje	3	但愿人长久	5250	pre	u
+wixjeu	3	但愿人长久	5250	pre	-
+wj	1	但因为	56080	pre	o
+wj	1	但已经	100	pre	a
+wja	1	但已经	100	pre	a
+wjaa	1	但已经	100	pre	a
+wjaaa	1	但已经	100	pre	e
+wjaaae	1	但已经	100	pre	-
+wjm	2	但愿我们	3250	pre	-
+wjm	2	但已经没	100	pre	e
+wjmde	2	但愿我们	3250	pre	u
+wjmdeu	2	但愿我们	3250	pre	-
+wjme	2	但已经没	100	pre	a
+wjmea	2	但已经没	100	pre	a
+wjmeaa	2	但已经没	100	pre	-
+wjo	1	但因为	56080	pre	u
+wjou	1	但因为	56080	pre	i
+wjoui	1	但因为	56080	pre	a
+wjouia	1	但因为	56080	pre	-
+wk	0	但要	155720	pre	e
+wke	0	但要	155720	pre	i
+wkei	0	但要	155720	pre	a
+wkeia	0	但要	155720	pre	u
+wkeiau	0	但要	155720	pre	-
+wl	1	但以理	100	pre	e
+wle	1	但以理	100	pre	e
+wlee	1	但以理	100	pre	a
+wleea	1	但以理	100	pre	o
+wleeao	1	但以理	100	pre	-
+wlv	2	但以理书	100	pre	u
+wlvu	2	但以理书	100	pre	a
+wlvua	2	但以理书	100	pre	e
+wlvuae	2	但以理书	100	pre	-
+wm	0	但用	21615	pre	u
+wm	1	但也没	100	pre	a
+wm	1	但欲寐	9	pre	o
+wma	1	但也没	100	pre	u
+wmau	1	但也没	100	pre	a
+wmaua	1	但也没	100	pre	i
+wmauai	1	但也没	100	pre	-
+wmo	1	但欲寐	9	pre	o
+wmoo	1	但欲寐	9	pre	u
+wmoou	1	但欲寐	9	pre	o
+wmoouo	1	但欲寐	9	pre	-
+wmsdo	3	但又明知道	100	pre	o
+wmsdoo	3	但又明知道	100	pre	-
+wmu	0	但用	21615	pre	a
+wmua	0	但用	21615	pre	e
+wmuae	0	但用	21615	pre	e
+wmuaee	0	但用	21615	pre	-
+wmw	2	但也没有	100	pre	-
+wmwya	2	但也没有	100	pre	a
+wmwyaa	2	但也没有	100	pre	-
+wn	1	但愿那	490	pre	a
+wn	1	但愿你	100	pre	i
+wna	1	但愿那	490	pre	e
+wnae	1	但愿那	490	pre	e
+wnaee	1	但愿那	490	pre	u
+wnaeeu	1	但愿那	490	pre	-
+wni	1	但愿你	100	pre	u
+wniu	1	但愿你	100	pre	e
+wniue	1	但愿你	100	pre	u
+wniueu	1	但愿你	100	pre	-
+wobw	3	但一定不要	100	pre	e
+wobwe	3	但一定不要	100	pre	e
+wobwee	3	但一定不要	100	pre	-
+woh	2	但有时候	6630	pre	e
+wohe	2	但有时候	6630	pre	i
+wohei	2	但有时候	6630	pre	i
+woheii	2	但有时候	6630	pre	-
+wom	2	但也证明	100	pre	a
+woma	2	但也证明	100	pre	a
+womaa	2	但也证明	100	pre	o
+womaao	2	但也证明	100	pre	-
+worq	3	但欲遏人算	100	pre	u
+worqu	3	但欲遏人算	100	pre	u
+worquu	3	但欲遏人算	100	pre	-
+wosd	3	但又明知道	100	pre	a
+wosda	3	但又明知道	100	pre	o
+wosdao	3	但又明知道	100	pre	-
+wov	2	但也只是	371	pre	a
+wova	2	但也只是	371	pre	u
+wovau	2	但也只是	371	pre	o
+wovauo	2	但也只是	371	pre	-
+wow	2	但一定要	100	pre	e
+wowe	2	但一定要	100	pre	o
+woweo	2	但一定要	100	pre	e
+woweoe	2	但一定要	100	pre	-
+wp	0	但与	65825	pre	e
+wpc	1	但与此	10425	pre	i
+wpci	1	但与此	10425	pre	e
+wpcie	1	但与此	10425	pre	i
+wpciei	1	但与此	10425	pre	-
+wpe	0	但与	65825	pre	a
+wpea	0	但与	65825	pre	e
+wpeae	0	但与	65825	pre	e
+wpeaee	0	但与	65825	pre	-
+wpm	1	但欲寐	9	pre	e
+wpme	1	但欲寐	9	pre	u
+wpmeu	1	但欲寐	9	pre	o
+wpmeuo	1	但欲寐	9	pre	-
+wq	0	但应	52035	pre	o
+wqg	1	但应该	100	pre	-
+wqgfo	1	但应该	100	pre	o
+wqgfoo	1	但应该	100	pre	-
+wqo	0	但应	52035	pre	e
+wqoe	0	但应	52035	pre	o
+wqoeo	0	但应	52035	pre	o
+wqoeoo	0	但应	52035	pre	-
+wr	0	但因	80385	pre	i
+wr	1	但依然	18420	pre	u
+wr	1	但愿人	255	pre	-
+wrc	2	但愿如此	2190	pre	ei
+wrce	2	但愿如此	2190	pre	a
+wrcea	2	但愿如此	2190	pre	-
+wrci	2	但愿如此	2190	pre	e
+wrcie	2	但愿如此	2190	pre	a
+wrciea	2	但愿如此	2190	pre	-
+wri	0	但因	80385	pre	a
+wri	1	但愿人	255	pre	i
+wria	0	但因	80385	pre	e
+wriae	0	但因	80385	pre	u
+wriaeu	0	但因	80385	pre	-
+wrii	1	但愿人	255	pre	e
+wriie	1	但愿人	255	pre	u
+wriieu	1	但愿人	255	pre	-
+wrj	1	但因为	56080	pre	e
+wrje	1	但因为	56080	pre	i
+wrjei	1	但因为	56080	pre	o
+wrjeio	1	但因为	56080	pre	-
+wru	1	但依然	18420	pre	a
+wrua	1	但依然	18420	pre	i
+wruai	1	但依然	18420	pre	o
+wruaio	1	但依然	18420	pre	-
+wrxji	3	但愿人长久	5250	pre	u
+wrxjiu	3	但愿人长久	5250	pre	-
+wsm	2	但也证明	100	pre	-
+wsmqa	2	但也证明	100	pre	o
+wsmqao	2	但也证明	100	pre	-
+wsv	2	但也只是	371	pre	i
+wsvi	2	但也只是	371	pre	a
+wsvia	2	但也只是	371	pre	o
+wsviao	2	但也只是	371	pre	-
+wsw	2	但要注意	21660	pre	ei
+wswe	2	但要注意	21660	pre	a
+wswea	2	但要注意	21660	pre	-
+wswi	2	但要注意	21660	pre	e
+wswie	2	但要注意	21660	pre	a
+wswiea	2	但要注意	21660	pre	-
+wswyu	3	但压制一下	100	pre	e
+wswyue	3	但压制一下	100	pre	-
+wt	0	但愿	79535	pre	e
+wt	1	但依托	100	pre	i
+wtb	1	但愿吧	470	pre	a
+wtba	1	但愿吧	470	pre	e
+wtbae	1	但愿吧	470	pre	o
+wtbaeo	1	但愿吧	470	pre	-
+wte	0	但愿	79535	pre	u
+wteu	0	但愿	79535	pre	o
+wteuo	0	但愿	79535	pre	a
+wteuoa	0	但愿	79535	pre	-
+wtg	1	但原告	1720	pre	-
+wtgke	1	但原告	1720	pre	u
+wtgkeu	1	但原告	1720	pre	-
+wti	1	但依托	100	pre	u
+wtiu	1	但依托	100	pre	i
+wtiui	1	但依托	100	pre	o
+wtiuio	1	但依托	100	pre	-
+wtn	1	但愿那	490	pre	a
+wtn	1	但愿你	100	pre	i
+wtna	1	但愿那	490	pre	e
+wtnae	1	但愿那	490	pre	a
+wtnaea	1	但愿那	490	pre	-
+wtni	1	但愿你	100	pre	e
+wtnie	1	但愿你	100	pre	i
+wtniei	1	但愿你	100	pre	-
+wtr	1	但愿人	255	pre	-
+wtrde	1	但愿人	255	pre	i
+wtrdei	1	但愿人	255	pre	-
+wtyre	3	但愿天下人	1	pre	i
+wtyrei	3	但愿天下人	1	pre	-
+wum	2	但愿我们	3250	pre	e
+wume	2	但愿我们	3250	pre	e
+wumee	2	但愿我们	3250	pre	i
+wumeei	2	但愿我们	3250	pre	-
+wuwy	3	但压制一下	100	pre	e
+wuwye	3	但压制一下	100	pre	e
+wuwyee	3	但压制一下	100	pre	-
+wv	1	但有时	25800	pre	o
+wv	1	但又是	12900	pre	o
+wv	1	但也是	100	pre	o
+wvh	2	但有时候	6630	pre	-
+wvhye	2	但有时候	6630	pre	o
+wvhyeo	2	但有时候	6630	pre	-
+wvo	1	但有时	25800	pre	i
+wvo	1	但又是	12900	pre	i
+wvo	1	但也是	100	pre	i
+wvoi	1	但有时	25800	pre	e
+wvoi	1	但又是	12900	pre	a
+wvoi	1	但也是	100	pre	a
+wvoia	1	但又是	12900	pre	o
+wvoia	1	但也是	100	pre	i
+wvoiai	1	但也是	100	pre	-
+wvoiao	1	但又是	12900	pre	-
+wvoie	1	但有时	25800	pre	u
+wvoieu	1	但有时	25800	pre	-
+ww	1	但由于	287225	pre	e
+ww	1	但也有	59230	pre	e
+ww	1	但有用	100	pre	u
+ww	1	但也要	73	pre	e
+wwd	2	但有一点	100	pre	-
+wwdse	2	但有一点	100	pre	e
+wwdsee	2	但有一点	100	pre	-
+wwe	1	但由于	287225	pre	e
+wwe	1	但也有	59230	pre	u
+wwe	1	但也要	73	pre	i
+wwee	1	但由于	287225	pre	i
+wweei	1	但由于	287225	pre	a
+wweeia	1	但由于	287225	pre	-
+wwei	1	但也要	73	pre	a
+wweia	1	但也要	73	pre	i
+wweiai	1	但也要	73	pre	-
+wweu	1	但也有	59230	pre	a
+wweua	1	但也有	59230	pre	i
+wweuai	1	但也有	59230	pre	-
+wwu	1	但有用	100	pre	a
+wwua	1	但有用	100	pre	e
+wwuae	1	但有用	100	pre	u
+wwuaeu	1	但有用	100	pre	-
+wy	0	但有	178135	pre	e
+wy	0	但又	144050	pre	a
+wy	1	但有些	32995	pre	i
+wya	0	但又	144050	pre	o
+wyao	0	但又	144050	pre	o
+wyaoo	0	但又	144050	pre	-
+wye	0	但有	178135	pre	u
+wyeu	0	但有	178135	pre	u
+wyeuu	0	但有	178135	pre	u
+wyeuuu	0	但有	178135	pre	-
+wyi	1	但有些	32995	pre	e
+wyie	1	但有些	32995	pre	e
+wyiee	1	但有些	32995	pre	u
+wyieeu	1	但有些	32995	pre	-
+wyrqo	3	但欲遏人算	100	pre	u
+wyrqou	3	但欲遏人算	100	pre	-
+wyv	1	但有时	25800	pre	i
+wyv	1	但又是	12900	pre	i
+wyvi	1	但有时	25800	pre	e
+wyvi	1	但又是	12900	pre	a
+wyvia	1	但又是	12900	pre	o
+wyviao	1	但又是	12900	pre	-
+wyvie	1	但有时	25800	pre	o
+wyvieo	1	但有时	25800	pre	-
+wyw	1	但由于	287225	pre	-
+wyw	1	但有用	100	pre	-
+wywme	1	但有用	100	pre	u
+wywmeu	1	但有用	100	pre	-
+wywpi	1	但由于	287225	pre	e
+wywpie	1	但由于	287225	pre	-
+wyy	1	但有些	32995	pre	-
+wyyze	1	但有些	32995	pre	i
+wyyzei	1	但有些	32995	pre	-
+xef	2	但查无妨	100	pre	e
+xefe	2	但查无妨	100	pre	e
+xefee	2	但查无妨	100	pre	a
+xefeea	2	但查无妨	100	pre	-
+xjf	2	但查无妨	100	pre	-
+xjfne	2	但查无妨	100	pre	e
+xjfnee	2	但查无妨	100	pre	-
+xuy	1	但出现	15180	pre	-
+xuys	1	但出现	15180	pre	a
+xuysa	1	但出现	15180	pre	e
+xuysae	1	但出现	15180	pre	-
+xy	1	但出现	15180	pre	e
+xye	1	但出现	15180	pre	e
+xyee	1	但出现	15180	pre	a
+xyeea	1	但出现	15180	pre	i
+xyeeai	1	但出现	15180	pre	-
+y	0	但需	39150	pre	-
+y	0	但须	15800	pre	-
+y	0	但爱	7315	pre	-
+y	0	但想	1180	pre	-
+yav	2	但行好事	205	pre	u
+yavu	2	但行好事	205	pre	u
+yavuu	2	但行好事	205	pre	e
+yavuue	2	但行好事	205	pre	-
+yaw	2	但需注意	1940	pre	e
+yawe	2	但需注意	1940	pre	o
+yaweo	2	但需注意	1940	pre	o
+yaweoo	2	但需注意	1940	pre	-
+yb	1	但想必	100	pre	o
+ybo	1	但想必	100	pre	a
+yboa	1	但想必	100	pre	e
+yboae	1	但想必	100	pre	i
+yboaei	1	但想必	100	pre	-
+ybwwe	3	但瑕不掩瑜	100	pre	e
+ybwwee	3	但瑕不掩瑜	100	pre	-
+yc	0	但想	1180	pre	e
+ycb	1	但想必	100	pre	i
+ycbi	1	但想必	100	pre	e
+ycbie	1	但想必	100	pre	o
+ycbieo	1	但想必	100	pre	-
+yce	0	但想	1180	pre	i
+ycei	0	但想	1180	pre	o
+yceio	0	但想	1180	pre	a
+yceioa	0	但想	1180	pre	-
+yebt	3	但想想不妥	100	pre	e
+yebte	3	但想想不妥	100	pre	u
+yebteu	3	但想想不妥	100	pre	-
+yed	2	但现在的	100	pre	e
+yede	2	但现在的	100	pre	u
+yedeu	2	但现在的	100	pre	u
+yedeuu	2	但现在的	100	pre	-
+yerx	3	但惜夏日长	1	pre	o
+yerxo	3	但惜夏日长	1	pre	u
+yerxou	3	但惜夏日长	1	pre	-
+yeww	3	但瑕不掩瑜	100	pre	e
+yewwe	3	但瑕不掩瑜	100	pre	e
+yewwee	3	但瑕不掩瑜	100	pre	-
+yf	0	但爱	7315	pre	u
+yfu	0	但爱	7315	pre	o
+yfuo	0	但爱	7315	pre	e
+yfuoe	0	但爱	7315	pre	u
+yfuoeu	0	但爱	7315	pre	-
+yfv	1	但爱是	100	pre	i
+yfvi	1	但爱是	100	pre	u
+yfviu	1	但爱是	100	pre	o
+yfviuo	1	但爱是	100	pre	-
+yfw	1	但碍于	100	pre	-
+yfwpe	1	但碍于	100	pre	e
+yfwpee	1	但碍于	100	pre	-
+yhv	2	但行好事	205	pre	i
+yhvi	2	但行好事	205	pre	u
+yhviu	2	但行好事	205	pre	a
+yhviua	2	但行好事	205	pre	-
+yij	2	但相信我	255	pre	e
+yije	2	但相信我	255	pre	o
+yijeo	2	但相信我	255	pre	u
+yijeou	2	但相信我	255	pre	-
+yim	2	但嫌冒昧	100	pre	a
+yima	2	但嫌冒昧	100	pre	a
+yimaa	2	但嫌冒昧	100	pre	o
+yimaao	2	但嫌冒昧	100	pre	-
+ylwmu	3	但爱鲈鱼美	17	pre	o
+ylwmuo	3	但爱鲈鱼美	17	pre	-
+ymm	2	但嫌冒昧	100	pre	e
+ymme	2	但嫌冒昧	100	pre	a
+ymmea	2	但嫌冒昧	100	pre	i
+ymmeai	2	但嫌冒昧	100	pre	-
+yos	2	但现实中	100	pre	e
+yose	2	但现实中	100	pre	o
+yoseo	2	但现实中	100	pre	i
+yoseoi	2	但现实中	100	pre	-
+yp	0	但需	39150	pre	e
+yp	0	但须	15800	pre	u
+ype	0	但需	39150	pre	o
+ypeo	0	但需	39150	pre	e
+ypeoe	0	但需	39150	pre	u
+ypeoeu	0	但需	39150	pre	-
+ypu	0	但须	15800	pre	u
+ypuu	0	但须	15800	pre	e
+ypuue	0	但须	15800	pre	u
+ypuueu	0	但须	15800	pre	-
+ysw	2	但需注意	1940	pre	ei
+yswe	2	但需注意	1940	pre	a
+yswea	2	但需注意	1940	pre	-
+yswi	2	但需注意	1940	pre	e
+yswie	2	但需注意	1940	pre	a
+yswiea	2	但需注意	1940	pre	-
+ysz	1	但现在	115175	pre	-
+yszfe	1	但现在	115175	pre	e
+yszfee	1	但现在	115175	pre	-
+yuwm	3	但爱鲈鱼美	17	pre	u
+yuwmu	3	但爱鲈鱼美	17	pre	o
+yuwmuo	3	但爱鲈鱼美	17	pre	-
+yv	1	但爱是	100	pre	o
+yvo	1	但爱是	100	pre	i
+yvoi	1	但爱是	100	pre	u
+yvoiu	1	但爱是	100	pre	o
+yvoiuo	1	但爱是	100	pre	-
+yvs	2	但现实中	100	pre	e
+yvse	2	但现实中	100	pre	o
+yvseo	2	但现实中	100	pre	-
+yvsme	2	但现实中	100	pre	o
+yvsmeo	2	但现实中	100	pre	-
+yw	1	但碍于	100	pre	e
+ywe	1	但碍于	100	pre	e
+ywee	1	但碍于	100	pre	e
+yweee	1	但碍于	100	pre	u
+yweeeu	1	但碍于	100	pre	-
+yybte	3	但想想不妥	100	pre	u
+yybteu	3	但想想不妥	100	pre	-
+yyj	2	但相信我	255	pre	o
+yyjo	2	但相信我	255	pre	e
+yyjoe	2	但相信我	255	pre	i
+yyjoei	2	但相信我	255	pre	-
+yyrxe	3	但惜夏日长	1	pre	u
+yyrxeu	3	但惜夏日长	1	pre	-
+yz	1	但现在	115175	pre	e
+yzd	2	但现在的	100	pre	-
+yzdhe	2	但现在的	100	pre	e
+yzdhee	2	但现在的	100	pre	-
+yze	1	但现在	115175	pre	u
+yzeu	1	但现在	115175	pre	e
+yzeue	1	但现在	115175	pre	e
+yzeuee	1	但现在	115175	pre	-
+z	0	但在	500325	pre	-
+z	0	但总	48070	pre	-
+z	0	但做	9999	pre	o
+z	0	但走	3333	pre	-
+zc	1	但自从	8545	pre	i
+zci	1	但自从	8545	pre	i
+zcii	1	但自从	8545	pre	u
+zciiu	1	但自从	8545	pre	i
+zciiui	1	但自从	8545	pre	-
+zd	1	但遭到	4965	pre	e
+zd	1	但走到	666	pre	e
+zde	1	但遭到	4965	pre	a
+zde	1	但走到	666	pre	a
+zdea	1	但遭到	4965	pre	e
+zdea	1	但走到	666	pre	e
+zdeae	1	但遭到	4965	pre	i
+zdeae	1	但走到	666	pre	o
+zdeaei	1	但遭到	4965	pre	-
+zdeaeo	1	但走到	666	pre	-
+zdzhe	3	但走到最后	3333	pre	u
+zdzheu	3	但走到最后	3333	pre	-
+zel	2	但做起来	1111	pre	i
+zeli	2	但做起来	1111	pre	o
+zelio	2	但做起来	1111	pre	e
+zelioe	2	但做起来	1111	pre	-
+zevs	3	但在现实中	100	pre	e
+zevse	3	但在现实中	100	pre	i
+zevsei	3	但在现实中	100	pre	-
+zeyf	3	但奏无弦琴	2	pre	e
+zeyfe	3	但奏无弦琴	2	pre	e
+zeyfee	3	但奏无弦琴	2	pre	-
+zezh	3	但走到最后	3333	pre	e
+zezhe	3	但走到最后	3333	pre	u
+zezheu	3	但走到最后	3333	pre	-
+zf	0	但在	500325	pre	e
+zfe	0	但在	500325	pre	u
+zfeu	0	但在	500325	pre	e
+zfeue	0	但在	500325	pre	o
+zfeueo	0	但在	500325	pre	-
+zfl	2	但做起来	1111	pre	-
+zflfi	2	但做起来	1111	pre	e
+zflfie	2	但做起来	1111	pre	-
+zic	1	但自从	8545	pre	-
+zicm	1	但自从	8545	pre	u
+zicmu	1	但自从	8545	pre	i
+zicmui	1	但自从	8545	pre	-
+zij	1	但自己	100	pre	i
+ziji	1	但自己	100	pre	u
+zijiu	1	但自己	100	pre	a
+zijiua	1	但自己	100	pre	-
+zj	1	但自己	100	pre	a
+zja	1	但自己	100	pre	e
+zjae	1	但自己	100	pre	u
+zjaeu	1	但自己	100	pre	i
+zjaeui	1	但自己	100	pre	-
+zjyfe	3	但奏无弦琴	2	pre	e
+zjyfee	3	但奏无弦琴	2	pre	-
+zkd	1	但遭到	4965	pre	-
+zkdke	1	但遭到	4965	pre	e
+zkdkee	1	但遭到	4965	pre	-
+zm	0	但总	48070	pre	o
+zmb	2	但怎么把	100	pre	a
+zmba	2	但怎么把	100	pre	u
+zmbau	2	但怎么把	100	pre	u
+zmbauu	2	但怎么把	100	pre	-
+zmo	0	但总	48070	pre	u
+zmou	0	但总	48070	pre	o
+zmouo	0	但总	48070	pre	a
+zmouoa	0	但总	48070	pre	-
+zmt	1	但总体	21130	pre	i
+zmti	1	但总体	21130	pre	o
+zmtio	1	但总体	21130	pre	i
+zmtioi	1	但总体	21130	pre	-
+zo	0	但做	9999	pre	i
+zoi	0	但做	9999	pre	u
+zoiu	0	但做	9999	pre	o
+zoiuo	0	但做	9999	pre	o
+zoiuoo	0	但做	9999	pre	-
+zps	1	但最终	37940	pre	-
+zpsmo	1	但最终	37940	pre	a
+zpsmoa	1	但最终	37940	pre	-
+zs	1	但最终	37940	pre	a
+zsa	1	但最终	37940	pre	a
+zsaa	1	但最终	37940	pre	o
+zsaao	1	但最终	37940	pre	i
+zsaaoi	1	但最终	37940	pre	-
+zt	1	但总体	21130	pre	i
+zti	1	但总体	21130	pre	e
+ztie	1	但总体	21130	pre	o
+ztieo	1	但总体	21130	pre	u
+ztieou	1	但总体	21130	pre	-
+zub	2	但怎么把	100	pre	u
+zubu	2	但怎么把	100	pre	a
+zubua	2	但怎么把	100	pre	i
+zubuai	2	但怎么把	100	pre	-
+zy	0	但走	3333	pre	e
+zyd	1	但走到	666	pre	-
+zydke	1	但走到	666	pre	e
+zydkee	1	但走到	666	pre	-
+zye	0	但走	3333	pre	o
+zyeo	0	但走	3333	pre	i
+zyeoi	0	但走	3333	pre	e
+zyeoie	0	但走	3333	pre	-
+zyvse	3	但在现实中	100	pre	i
+zyvsei	3	但在现实中	100	pre	-

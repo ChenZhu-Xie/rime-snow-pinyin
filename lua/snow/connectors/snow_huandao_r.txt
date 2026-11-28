@@ -1,4271 +1,4271 @@
-# input	tier	text	weight	direction
-b	0	而不	500350	pre
-b	0	而被	151490	pre
-b	0	仍不	112380	pre
-b	0	而变	55820	pre
-b	0	而把	54020	pre
-b	0	仍被	14300	pre
-ba	0	而变	55820	pre
-bah	1	而变化	31520	pre
-bahf	1	而变化	31520	pre
-bahfi	1	而变化	31520	pre
-bahfio	1	而变化	31520	pre
-bal	2	仍不满意	100	pre
-bale	2	仍不满意	100	pre
-balei	2	仍不满意	100	pre
-baleio	2	仍不满意	100	pre
-bao	0	而变	55820	pre
-baoe	0	而变	55820	pre
-baoea	0	而变	55820	pre
-baoeao	0	而变	55820	pre
-bas	1	而伴随	845	pre
-base	1	而伴随	845	pre
-basea	1	而伴随	845	pre
-baseai	1	而伴随	845	pre
-baxx	3	而不能至者	1	pre
-baxxe	3	而不能至者	1	pre
-baxxeu	3	而不能至者	1	pre
-baz	2	仍不满足	100	pre
-baze	2	仍不满足	100	pre
-bazei	2	仍不满足	100	pre
-bazeio	2	仍不满足	100	pre
-bb	1	而不必	24990	pre
-bbe	1	而不必	24990	pre
-bbeu	1	而不必	24990	pre
-bbeuo	1	而不必	24990	pre
-bbeuoa	1	而不必	24990	pre
-bd	1	仍不到	380	pre
-bde	1	仍不到	380	pre
-bdeu	1	仍不到	380	pre
-bdeue	1	仍不到	380	pre
-bdeuea	1	仍不到	380	pre
-bed	2	仍不确定	100	pre
-bede	2	仍不确定	100	pre
-bedeu	2	仍不确定	100	pre
-bedeuo	2	仍不确定	100	pre
-bel	2	而不需要	11430	pre
-bele	2	而不需要	11430	pre
-beleo	2	而不需要	11430	pre
-beleoe	2	而不需要	11430	pre
-bev	2	仍不成熟	100	pre
-beve	2	仍不成熟	100	pre
-beveu	2	仍不成熟	100	pre
-beveuo	2	仍不成熟	100	pre
-bey	2	仍不死心	100	pre
-beye	2	仍不死心	100	pre
-beyeu	2	仍不死心	100	pre
-beyeuo	2	仍不死心	100	pre
-bf	1	而并非	13560	pre
-bfo	1	而并非	13560	pre
-bfou	1	而并非	13560	pre
-bfoui	1	而并非	13560	pre
-bfouie	1	而并非	13560	pre
-bfq	2	仍不放弃	100	pre
-bfqke	2	仍不放弃	100	pre
-bfqkeo	2	仍不放弃	100	pre
-bg	1	而不管	152	pre
-bg	1	仍不高	100	pre
-bg	1	仍不够	68	pre
-bge	1	而不管	152	pre
-bge	1	仍不高	100	pre
-bge	1	仍不够	68	pre
-bgeu	1	而不管	152	pre
-bgeu	1	仍不高	100	pre
-bgeu	1	仍不够	68	pre
-bgeuo	1	仍不高	100	pre
-bgeuoe	1	仍不高	100	pre
-bgeuu	1	而不管	152	pre
-bgeuu	1	仍不够	68	pre
-bgeuua	1	仍不够	68	pre
-bgeuue	1	而不管	152	pre
-bgh	2	仍不归还	100	pre
-bghi	2	仍不归还	100	pre
-bghie	2	仍不归还	100	pre
-bghiei	2	仍不归还	100	pre
-bh	0	而不	500350	pre
-bh	0	仍不	112380	pre
-bh	1	而不会	33610	pre
-bh	1	而变化	31520	pre
-bhb	1	而不必	24990	pre
-bhbko	1	而不必	24990	pre
-bhbkoe	1	而不必	24990	pre
-bhd	1	仍不到	380	pre
-bhdge	1	仍不到	380	pre
-bhdgee	1	仍不到	380	pre
-bhe	0	而不	500350	pre
-bhe	0	仍不	112380	pre
-bhe	1	而不会	33610	pre
-bheu	0	而不	500350	pre
-bheu	0	仍不	112380	pre
-bheu	1	而不会	33610	pre
-bheui	0	而不	500350	pre
-bheui	0	仍不	112380	pre
-bheui	1	而不会	33610	pre
-bheuie	1	而不会	33610	pre
-bheuio	0	而不	500350	pre
-bheuio	0	仍不	112380	pre
-bhg	1	而不管	152	pre
-bhg	1	仍不高	100	pre
-bhg	1	仍不够	68	pre
-bhgbo	1	仍不高	100	pre
-bhgboe	1	仍不高	100	pre
-bhgdu	1	仍不够	68	pre
-bhgdue	1	仍不够	68	pre
-bhgi	1	而不管	152	pre
-bhgiu	1	而不管	152	pre
-bhgiue	1	而不管	152	pre
-bhh	1	而不会	33610	pre
-bhhsi	1	而不会	33610	pre
-bhhsie	1	而不会	33610	pre
-bhk	1	而不可	100	pre
-bhkwe	1	而不可	100	pre
-bhkwee	1	而不可	100	pre
-bhl	1	而不应	11745	pre
-bhl	1	而不要	100	pre
-bhl	1	而不用	100	pre
-bhl	1	而不愿	100	pre
-bhl	1	仍不愿	100	pre
-bhla	1	而不愿	100	pre
-bhla	1	仍不愿	100	pre
-bhlae	1	而不愿	100	pre
-bhlae	1	仍不愿	100	pre
-bhlaee	1	而不愿	100	pre
-bhlaee	1	仍不愿	100	pre
-bhlfu	1	而不用	100	pre
-bhlfue	1	而不用	100	pre
-bhlge	1	而不要	100	pre
-bhlgee	1	而不要	100	pre
-bhlno	1	而不应	11745	pre
-bhlnoe	1	而不应	11745	pre
-bhn	1	而不能	106445	pre
-bhn	1	仍不能	41685	pre
-bhnra	1	而不能	106445	pre
-bhnra	1	仍不能	41685	pre
-bhnrae	1	而不能	106445	pre
-bhnrae	1	仍不能	41685	pre
-bho	1	而变化	31520	pre
-bhoe	1	而变化	31520	pre
-bhoei	1	而变化	31520	pre
-bhoeiu	1	而变化	31520	pre
-bhp	1	而不为	100	pre
-bhpe	1	而不为	100	pre
-bhpeo	1	而不为	100	pre
-bhpeoe	1	而不为	100	pre
-bhs	1	仍不思	100	pre
-bhszi	1	仍不思	100	pre
-bhszie	1	仍不思	100	pre
-bhv	1	而不是	500339	pre
-bhv	1	而不伤	100	pre
-bhv	1	仍不失	100	pre
-bhv	1	而不失	2	pre
-bhvko	1	而不是	500339	pre
-bhvkoe	1	而不是	500339	pre
-bhvxi	1	而不伤	100	pre
-bhvxie	1	而不伤	100	pre
-bhvzu	1	仍不失	100	pre
-bhvzu	1	而不失	2	pre
-bhvzue	1	仍不失	100	pre
-bhvzue	1	而不失	2	pre
-bhx	1	而不只	2345	pre
-bhxzo	1	而不只	2345	pre
-bhxzoe	1	而不只	2345	pre
-bhy	1	而不需	14835	pre
-bhy	1	而不像	6440	pre
-bhysi	1	而不像	6440	pre
-bhysie	1	而不像	6440	pre
-bhyve	1	而不需	14835	pre
-bhyvee	1	而不需	14835	pre
-bhz	1	仍不足	100	pre
-bhzu	1	仍不足	100	pre
-bhzuo	1	仍不足	100	pre
-bhzuoe	1	仍不足	100	pre
-bih	2	仍不归还	100	pre
-bihe	2	仍不归还	100	pre
-biheu	2	仍不归还	100	pre
-biheue	2	仍不归还	100	pre
-bij	2	而不仅仅	8555	pre
-bije	2	而不仅仅	8555	pre
-bijea	2	而不仅仅	8555	pre
-bijeai	2	而不仅仅	8555	pre
-bily	3	而不见舆薪	4	pre
-bilye	3	而不见舆薪	4	pre
-bilyei	3	而不见舆薪	4	pre
-biqy	3	而不见其形	1	pre
-biqye	3	而不见其形	1	pre
-biqyee	3	而不见其形	1	pre
-bivt	3	而不伤身体	100	pre
-bivte	3	而不伤身体	100	pre
-bivtei	3	而不伤身体	100	pre
-bjj	2	而不仅仅	8555	pre
-bjjpe	2	而不仅仅	8555	pre
-bjjpei	2	而不仅仅	8555	pre
-bjlyi	3	而不见舆薪	4	pre
-bjlyiu	3	而不见舆薪	4	pre
-bjqyi	3	而不见其形	1	pre
-bjqyie	3	而不见其形	1	pre
-bk	0	而必	7795	pre
-bk	1	而不可	100	pre
-bke	1	而不可	100	pre
-bkeu	1	而不可	100	pre
-bkeue	1	而不可	100	pre
-bkeueo	1	而不可	100	pre
-bko	0	而必	7795	pre
-bkoa	0	而必	7795	pre
-bkoao	0	而必	7795	pre
-bkoaou	0	而必	7795	pre
-bl	1	而不应	11745	pre
-bl	1	而不要	100	pre
-bl	1	而不用	100	pre
-bl	1	而不愿	100	pre
-bl	1	仍不愿	100	pre
-ble	1	而不应	11745	pre
-ble	1	而不要	100	pre
-ble	1	而不用	100	pre
-ble	1	而不愿	100	pre
-ble	1	仍不愿	100	pre
-bleu	1	而不应	11745	pre
-bleu	1	而不要	100	pre
-bleu	1	而不用	100	pre
-bleu	1	而不愿	100	pre
-bleu	1	仍不愿	100	pre
-bleue	1	而不要	100	pre
-bleue	1	而不愿	100	pre
-bleue	1	仍不愿	100	pre
-bleuei	1	而不要	100	pre
-bleueu	1	而不愿	100	pre
-bleueu	1	仍不愿	100	pre
-bleuo	1	而不应	11745	pre
-bleuoe	1	而不应	11745	pre
-bleuu	1	而不用	100	pre
-bleuua	1	而不用	100	pre
-blf	1	而并非	13560	pre
-blfxi	1	而并非	13560	pre
-blfxio	1	而并非	13560	pre
-blg	2	而不应该	6220	pre
-blgve	2	而不应该	6220	pre
-blgveo	2	而不应该	6220	pre
-bly	2	而不影响	4425	pre
-blye	2	而不影响	4425	pre
-blyee	2	而不影响	4425	pre
-blyeeo	2	而不影响	4425	pre
-bml	2	仍不满意	100	pre
-bmlke	2	仍不满意	100	pre
-bmlkea	2	仍不满意	100	pre
-bmw	2	仍不明朗	100	pre
-bmwe	2	仍不明朗	100	pre
-bmwee	2	仍不明朗	100	pre
-bmweeo	2	仍不明朗	100	pre
-bmz	2	仍不满足	100	pre
-bmzu	2	仍不满足	100	pre
-bmzue	2	仍不满足	100	pre
-bmzuea	2	仍不满足	100	pre
-bn	1	而不能	106445	pre
-bn	1	仍不能	41685	pre
-bne	1	而不能	106445	pre
-bne	1	仍不能	41685	pre
-bneu	1	而不能	106445	pre
-bneu	1	仍不能	41685	pre
-bneua	1	而不能	106445	pre
-bneua	1	仍不能	41685	pre
-bneuao	1	而不能	106445	pre
-bneuao	1	仍不能	41685	pre
-bnxxa	3	而不能至者	1	pre
-bnxxae	3	而不能至者	1	pre
-bobq	3	仍不离不弃	100	pre
-bobqe	3	仍不离不弃	100	pre
-bobqeo	3	仍不离不弃	100	pre
-bog	2	而不应该	6220	pre
-boge	2	而不应该	6220	pre
-bogee	2	而不应该	6220	pre
-bogeeo	2	而不应该	6220	pre
-bolf	3	而编之以发	1	pre
-bolfa	3	而编之以发	1	pre
-bolfaa	3	而编之以发	1	pre
-bop	2	而不是我	2505	pre
-bope	2	而不是我	2505	pre
-bopei	2	而不是我	2505	pre
-bopeiu	2	而不是我	2505	pre
-boq	2	仍不放弃	100	pre
-boqe	2	仍不放弃	100	pre
-boqee	2	仍不放弃	100	pre
-boqeeo	2	仍不放弃	100	pre
-bow	2	仍不明朗	100	pre
-bowe	2	仍不明朗	100	pre
-bowei	2	仍不明朗	100	pre
-boweio	2	仍不明朗	100	pre
-boy	2	而不影响	4425	pre
-boye	2	而不影响	4425	pre
-boyei	2	而不影响	4425	pre
-boyeio	2	而不影响	4425	pre
-bp	0	而把	54020	pre
-bp	1	而不为	100	pre
-bpd	2	仍不稳定	100	pre
-bpdle	2	仍不稳定	100	pre
-bpdleu	2	仍不稳定	100	pre
-bpe	1	而不为	100	pre
-bpeu	1	而不为	100	pre
-bpeuo	1	而不为	100	pre
-bpeuou	1	而不为	100	pre
-bpi	0	而把	54020	pre
-bpiu	0	而把	54020	pre
-bpiua	0	而把	54020	pre
-bpiuai	0	而把	54020	pre
-bqd	2	仍不确定	100	pre
-bqdle	2	仍不确定	100	pre
-bqdlee	2	仍不确定	100	pre
-bqs	1	仍保持	201	pre
-bqso	1	仍保持	201	pre
-bqsoi	1	仍保持	201	pre
-bqsoii	1	仍保持	201	pre
-bqv	1	仍表示	1475	pre
-bqvke	1	仍表示	1475	pre
-bqvkee	1	仍表示	1475	pre
-bqw	1	仍保留	100	pre
-bqwtu	1	仍保留	100	pre
-bqwtui	1	仍保留	100	pre
-bs	0	而被	151490	pre
-bs	0	仍被	14300	pre
-bs	1	而伴随	845	pre
-bs	1	仍保持	201	pre
-bs	1	仍不思	100	pre
-bse	1	仍不思	100	pre
-bseu	1	仍不思	100	pre
-bseui	1	仍不思	100	pre
-bseuia	1	仍不思	100	pre
-bsi	1	而伴随	845	pre
-bsi	1	仍保持	201	pre
-bsio	1	而伴随	845	pre
-bsio	1	仍保持	201	pre
-bsioa	1	而伴随	845	pre
-bsioai	1	而伴随	845	pre
-bsioi	1	仍保持	201	pre
-bsioiu	1	仍保持	201	pre
-bso	0	而被	151490	pre
-bso	0	仍被	14300	pre
-bsoa	0	而被	151490	pre
-bsoa	0	仍被	14300	pre
-bsoaa	0	而被	151490	pre
-bsoaa	0	仍被	14300	pre
-bsoaau	0	而被	151490	pre
-bsoaau	0	仍被	14300	pre
-bsv	2	仍不成熟	100	pre
-bsvte	2	仍不成熟	100	pre
-bsvtee	2	仍不成熟	100	pre
-bsy	2	仍不死心	100	pre
-bsyce	2	仍不死心	100	pre
-bsycee	2	仍不死心	100	pre
-bud	2	仍不稳定	100	pre
-bude	2	仍不稳定	100	pre
-budee	2	仍不稳定	100	pre
-budeeo	2	仍不稳定	100	pre
-buhm	3	而不失豪芒	1	pre
-buhme	3	而不失豪芒	1	pre
-buhmei	3	而不失豪芒	1	pre
-buxl	3	而不自知也	1	pre
-buxle	3	而不自知也	1	pre
-buxlea	3	而不自知也	1	pre
-bv	1	而不是	500339	pre
-bv	1	仍表示	1475	pre
-bv	1	而不伤	100	pre
-bv	1	仍不失	100	pre
-bv	1	而不失	2	pre
-bve	1	而不是	500339	pre
-bve	1	仍表示	1475	pre
-bve	1	而不伤	100	pre
-bve	1	仍不失	100	pre
-bve	1	而不失	2	pre
-bvee	1	仍表示	1475	pre
-bveee	1	仍表示	1475	pre
-bveeee	1	仍表示	1475	pre
-bveu	1	而不是	500339	pre
-bveu	1	而不伤	100	pre
-bveu	1	仍不失	100	pre
-bveu	1	而不失	2	pre
-bveui	1	而不伤	100	pre
-bveuiu	1	而不伤	100	pre
-bveuo	1	而不是	500339	pre
-bveuoi	1	而不是	500339	pre
-bveuu	1	仍不失	100	pre
-bveuu	1	而不失	2	pre
-bveuue	1	仍不失	100	pre
-bveuue	1	而不失	2	pre
-bvhmu	3	而不失豪芒	1	pre
-bvhmuo	3	而不失豪芒	1	pre
-bvp	2	而不是我	2505	pre
-bvpo	2	而不是我	2505	pre
-bvpoe	2	而不是我	2505	pre
-bvpoeo	2	而不是我	2505	pre
-bvvti	3	而不伤身体	100	pre
-bvvtiu	3	而不伤身体	100	pre
-bw	0	而别	9865	pre
-bw	1	仍保留	100	pre
-bwbqo	3	仍不离不弃	100	pre
-bwbqoe	3	仍不离不弃	100	pre
-bwi	1	仍保留	100	pre
-bwio	1	仍保留	100	pre
-bwiou	1	仍保留	100	pre
-bwioua	1	仍保留	100	pre
-bwo	0	而别	9865	pre
-bwoa	0	而别	9865	pre
-bwoai	0	而别	9865	pre
-bwoaii	0	而别	9865	pre
-bx	1	而不只	2345	pre
-bxe	1	而不只	2345	pre
-bxeu	1	而不只	2345	pre
-bxeuo	1	而不只	2345	pre
-bxeuou	1	而不只	2345	pre
-bxlfo	3	而编之以发	1	pre
-bxlfoa	3	而编之以发	1	pre
-by	1	而不需	14835	pre
-by	1	而不像	6440	pre
-bye	1	而不需	14835	pre
-bye	1	而不像	6440	pre
-byeu	1	而不需	14835	pre
-byeu	1	而不像	6440	pre
-byeue	1	而不需	14835	pre
-byeueo	1	而不需	14835	pre
-byeui	1	而不像	6440	pre
-byeuiu	1	而不像	6440	pre
-byl	2	而不需要	11430	pre
-bylge	2	而不需要	11430	pre
-bylgee	2	而不需要	11430	pre
-bz	1	仍不足	100	pre
-bze	1	仍不足	100	pre
-bzeu	1	仍不足	100	pre
-bzeuo	1	仍不足	100	pre
-bzeuoi	1	仍不足	100	pre
-bzxlu	3	而不自知也	1	pre
-bzxluu	3	而不自知也	1	pre
-c	0	而从	77550	pre
-c	0	仍存	32610	pre
-cc	1	而此次	13225	pre
-cci	1	而此次	13225	pre
-ccie	1	而此次	13225	pre
-ccieo	1	而此次	13225	pre
-ccieoe	1	而此次	13225	pre
-ced	2	而存在的	100	pre
-cede	2	而存在的	100	pre
-cedeu	2	而存在的	100	pre
-cedeuu	2	而存在的	100	pre
-cept	3	仍存在问题	100	pre
-cepte	3	仍存在问题	100	pre
-cepteo	3	仍存在问题	100	pre
-ck	1	而此刻	6125	pre
-cki	1	而此刻	6125	pre
-ckie	1	而此刻	6125	pre
-ckieo	1	而此刻	6125	pre
-ckieoe	1	而此刻	6125	pre
-cl	1	仍采用	201	pre
-clu	1	仍采用	201	pre
-cluo	1	仍采用	201	pre
-cluou	1	仍采用	201	pre
-cluoua	1	仍采用	201	pre
-coc	1	而此次	13225	pre
-cock	1	而此次	13225	pre
-cocko	1	而此次	13225	pre
-cockoi	1	而此次	13225	pre
-cok	1	而此刻	6125	pre
-cokj	1	而此刻	6125	pre
-cokjo	1	而此刻	6125	pre
-cokjoi	1	而此刻	6125	pre
-cov	1	而此时	41140	pre
-covo	1	而此时	41140	pre
-covoo	1	而此时	41140	pre
-covooi	1	而此时	41140	pre
-cp	0	而从	77550	pre
-cpi	0	而从	77550	pre
-cpii	0	而从	77550	pre
-cpiii	0	而从	77550	pre
-cul	1	仍采用	201	pre
-culf	1	仍采用	201	pre
-culfu	1	仍采用	201	pre
-culfuu	1	仍采用	201	pre
-cv	1	而此时	41140	pre
-cvi	1	而此时	41140	pre
-cvie	1	而此时	41140	pre
-cvieo	1	而此时	41140	pre
-cvieoi	1	而此时	41140	pre
-cy	0	仍存	32610	pre
-cye	0	仍存	32610	pre
-cyeu	0	仍存	32610	pre
-cyeua	0	仍存	32610	pre
-cyeuai	0	仍存	32610	pre
-cyz	1	而存在	100	pre
-cyzhe	1	而存在	100	pre
-cyzhee	1	而存在	100	pre
-cz	1	而存在	100	pre
-czd	2	而存在的	100	pre
-czdne	2	而存在的	100	pre
-czdnee	2	而存在的	100	pre
-cze	1	而存在	100	pre
-czeu	1	而存在	100	pre
-czeue	1	而存在	100	pre
-czeueu	1	而存在	100	pre
-czpte	3	仍存在问题	100	pre
-czpteo	3	仍存在问题	100	pre
-d	0	而对	159225	pre
-d	0	而当	99620	pre
-d	0	而到	36685	pre
-d	0	而动	27030	pre
-d	0	而得	3333	pre
-d	0	仍到	1705	pre
-dbx	2	仍挡不住	330	pre
-dbxhi	2	仍挡不住	330	pre
-dbxhie	2	仍挡不住	330	pre
-dd	1	而等到	100	pre
-ddu	1	而等到	100	pre
-ddue	1	而等到	100	pre
-dduee	1	而等到	100	pre
-ddueea	1	而等到	100	pre
-ddx	1	而斗争	7575	pre
-ddxnu	1	而斗争	7575	pre
-ddxnuo	1	而斗争	7575	pre
-dex	2	仍挡不住	330	pre
-dexi	2	仍挡不住	330	pre
-dexiu	2	仍挡不住	330	pre
-dexiui	2	仍挡不住	330	pre
-df	0	而动	27030	pre
-dfe	0	而动	27030	pre
-dfee	0	而动	27030	pre
-dfeea	0	而动	27030	pre
-dfeeau	0	而动	27030	pre
-dg	0	而到	36685	pre
-dg	0	仍到	1705	pre
-dge	0	而到	36685	pre
-dge	0	仍到	1705	pre
-dgea	0	而到	36685	pre
-dgea	0	仍到	1705	pre
-dgeai	0	而到	36685	pre
-dgeai	0	仍到	1705	pre
-dgeaii	0	而到	36685	pre
-dgeaii	0	仍到	1705	pre
-dl	0	而定	1462	pre
-dl	1	而对于	118450	pre
-dl	1	而得意	1555	pre
-dla	1	而对于	118450	pre
-dlao	1	而对于	118450	pre
-dlaoe	1	而对于	118450	pre
-dlaoee	1	而对于	118450	pre
-dlo	0	而定	1462	pre
-dloo	0	而定	1462	pre
-dlooe	0	而定	1462	pre
-dlooei	0	而定	1462	pre
-dlu	1	而得意	1555	pre
-dluu	1	而得意	1555	pre
-dluuo	1	而得意	1555	pre
-dluuoe	1	而得意	1555	pre
-dm	1	而得名	47205	pre
-dmu	1	而得名	47205	pre
-dmuu	1	而得名	47205	pre
-dmuuu	1	而得名	47205	pre
-dmuuua	1	而得名	47205	pre
-dn	1	而等你	9999	pre
-dnu	1	而等你	9999	pre
-dnue	1	而等你	9999	pre
-dnuei	1	而等你	9999	pre
-dnueiu	1	而等你	9999	pre
-drd	1	而等到	100	pre
-drdge	1	而等到	100	pre
-drdgeu	1	而等到	100	pre
-drn	1	而等你	9999	pre
-drno	1	而等你	9999	pre
-drnoi	1	而等你	9999	pre
-drnoiu	1	而等你	9999	pre
-ds	0	而对	159225	pre
-dsa	0	而对	159225	pre
-dsao	0	而对	159225	pre
-dsaoe	0	而对	159225	pre
-dsaoei	0	而对	159225	pre
-dsl	1	而对于	118450	pre
-dslu	1	而对于	118450	pre
-dslue	1	而对于	118450	pre
-dsluea	1	而对于	118450	pre
-dw	0	而得	3333	pre
-dwl	1	而得意	1555	pre
-dwlko	1	而得意	1555	pre
-dwlkou	1	而得意	1555	pre
-dwm	1	而得名	47205	pre
-dwmru	1	而得名	47205	pre
-dwmruu	1	而得名	47205	pre
-dwu	0	而得	3333	pre
-dwuu	0	而得	3333	pre
-dwuuo	0	而得	3333	pre
-dwuuoi	0	而得	3333	pre
-dx	0	而当	99620	pre
-dx	1	而斗争	7575	pre
-dxi	0	而当	99620	pre
-dxio	0	而当	99620	pre
-dxioa	0	而当	99620	pre
-dxioae	0	而当	99620	pre
-dxo	1	而斗争	7575	pre
-dxoo	1	而斗争	7575	pre
-dxoou	1	而斗争	7575	pre
-dxooua	1	而斗争	7575	pre
-f	0	而非	194550	pre
-f	0	而发	93950	pre
-f	0	而复	16745	pre
-f	0	而飞	7305	pre
-f	0	而返	4850	pre
-f	0	而废	2500	pre
-fb	1	而分别	100	pre
-fbu	1	而分别	100	pre
-fbuo	1	而分别	100	pre
-fbuoo	1	而分别	100	pre
-fbuooa	1	而分别	100	pre
-fc	0	而发	93950	pre
-fca	0	而发	93950	pre
-fcau	0	而发	93950	pre
-fcaua	0	而发	93950	pre
-fcauao	0	而发	93950	pre
-fck	1	而发狂	355	pre
-fcke	1	而发狂	355	pre
-fckeu	1	而发狂	355	pre
-fckeua	1	而发狂	355	pre
-fd	1	而奋斗	45680	pre
-fde	1	而奋斗	45680	pre
-fdeu	1	而奋斗	45680	pre
-fdeuo	1	而奋斗	45680	pre
-fdeuoo	1	而奋斗	45680	pre
-fdw	2	而费德勒	65	pre
-fdwja	2	而费德勒	65	pre
-fdwjau	2	而费德勒	65	pre
-fh	0	而复	16745	pre
-fhu	0	而复	16745	pre
-fhue	0	而复	16745	pre
-fhueo	0	而复	16745	pre
-fhueoi	0	而复	16745	pre
-fi	0	而返	4850	pre
-fim	1	而反目	100	pre
-fimh	1	而反目	100	pre
-fimhi	1	而反目	100	pre
-fimhiu	1	而反目	100	pre
-fin	1	而烦恼	100	pre
-finq	1	而烦恼	100	pre
-finqo	1	而烦恼	100	pre
-finqoo	1	而烦恼	100	pre
-fiu	0	而返	4850	pre
-fiuu	0	而返	4850	pre
-fiuuo	0	而返	4850	pre
-fiuuoa	0	而返	4850	pre
-fk	1	而发狂	355	pre
-fka	1	而发狂	355	pre
-fkau	1	而发狂	355	pre
-fkauu	1	而发狂	355	pre
-fkauua	1	而发狂	355	pre
-fld	1	而奋斗	45680	pre
-flddo	1	而奋斗	45680	pre
-flddoe	1	而奋斗	45680	pre
-fm	1	而反目	100	pre
-fmb	1	而分别	100	pre
-fmbwo	1	而分别	100	pre
-fmbwou	1	而分别	100	pre
-fmu	1	而反目	100	pre
-fmuu	1	而反目	100	pre
-fmuui	1	而反目	100	pre
-fmuuia	1	而反目	100	pre
-fn	1	而烦恼	100	pre
-fno	1	而烦恼	100	pre
-fnou	1	而烦恼	100	pre
-fnouo	1	而烦恼	100	pre
-fnouoo	1	而烦恼	100	pre
-fs	0	而废	2500	pre
-fso	0	而废	2500	pre
-fsoe	0	而废	2500	pre
-fsoea	0	而废	2500	pre
-fsoeau	0	而废	2500	pre
-fuw	2	而费德勒	65	pre
-fuwa	2	而费德勒	65	pre
-fuwau	2	而费德勒	65	pre
-fuwaue	2	而费德勒	65	pre
-fx	0	而非	194550	pre
-fx	0	而飞	7305	pre
-fxa	0	而飞	7305	pre
-fxau	0	而飞	7305	pre
-fxauo	0	而飞	7305	pre
-fxauoo	0	而飞	7305	pre
-fxi	0	而非	194550	pre
-fxie	0	而非	194550	pre
-fxiei	0	而非	194550	pre
-fxieie	0	而非	194550	pre
-g	0	而过	87655	pre
-g	0	而更	62450	pre
-g	0	而归	29670	pre
-g	0	而歌	11111	pre
-g	0	而光	4885	pre
-g	0	而跟	4345	pre
-gb	1	而改变	100	pre
-gba	1	而改变	100	pre
-gbae	1	而改变	100	pre
-gbaeo	1	而改变	100	pre
-gbaeoe	1	而改变	100	pre
-gby	1	而高兴	986	pre
-gbylo	1	而高兴	986	pre
-gbyloo	1	而高兴	986	pre
-gd	1	而感到	100	pre
-gde	1	而感到	100	pre
-gdeu	1	而感到	100	pre
-gdeue	1	而感到	100	pre
-gdeuea	1	而感到	100	pre
-geyh	3	而果其贤乎	1	pre
-geyhi	3	而果其贤乎	1	pre
-geyhiu	3	而果其贤乎	1	pre
-ggx	1	而告终	100	pre
-ggxca	1	而告终	100	pre
-ggxcau	1	而告终	100	pre
-gid	1	而感到	100	pre
-gidg	1	而感到	100	pre
-gidge	1	而感到	100	pre
-gidgee	1	而感到	100	pre
-gk	0	而过	87655	pre
-gke	0	而过	87655	pre
-gkei	0	而过	87655	pre
-gkeio	0	而过	87655	pre
-gkeioa	0	而过	87655	pre
-gl	0	而更	62450	pre
-gle	0	而更	62450	pre
-glei	0	而更	62450	pre
-gleia	0	而更	62450	pre
-gleiae	0	而更	62450	pre
-gm	0	而跟	4345	pre
-gmo	0	而跟	4345	pre
-gmoi	0	而跟	4345	pre
-gmoia	0	而跟	4345	pre
-gmoiae	0	而跟	4345	pre
-gn	0	而歌	11111	pre
-gn	1	而国内	100	pre
-gne	0	而歌	11111	pre
-gneo	0	而歌	11111	pre
-gneou	0	而歌	11111	pre
-gneoua	0	而歌	11111	pre
-gni	1	而国内	100	pre
-gnia	1	而国内	100	pre
-gniai	1	而国内	100	pre
-gniaia	1	而国内	100	pre
-gon	1	而国内	100	pre
-gons	1	而国内	100	pre
-gonsi	1	而国内	100	pre
-gonsii	1	而国内	100	pre
-gqyhe	3	而果其贤乎	1	pre
-gqyhei	3	而果其贤乎	1	pre
-gub	1	而改变	100	pre
-guba	1	而改变	100	pre
-gubao	1	而改变	100	pre
-gubaoa	1	而改变	100	pre
-gx	0	而归	29670	pre
-gx	0	而光	4885	pre
-gx	1	而告终	100	pre
-gxi	0	而归	29670	pre
-gxi	0	而光	4885	pre
-gxio	0	而光	4885	pre
-gxiou	0	而光	4885	pre
-gxioua	0	而光	4885	pre
-gxiu	0	而归	29670	pre
-gxiua	0	而归	29670	pre
-gxiuae	0	而归	29670	pre
-gxu	1	而告终	100	pre
-gxue	1	而告终	100	pre
-gxuea	1	而告终	100	pre
-gxueaa	1	而告终	100	pre
-gy	1	而高兴	986	pre
-gyo	1	而高兴	986	pre
-gyoe	1	而高兴	986	pre
-gyoeo	1	而高兴	986	pre
-gyoeoo	1	而高兴	986	pre
-h	0	而后	171340	pre
-h	0	仍会	40190	pre
-h	0	而会	10565	pre
-h	0	而合	7390	pre
-h	0	而获	5555	pre
-h	0	而回	3245	pre
-hay	2	仍会继续	100	pre
-hayi	2	仍会继续	100	pre
-hayia	2	仍会继续	100	pre
-hayiaa	2	仍会继续	100	pre
-hbj	2	而患不均	100	pre
-hbjci	2	而患不均	100	pre
-hbjcie	2	而患不均	100	pre
-hby	2	而祸不息	100	pre
-hbyzo	2	而祸不息	100	pre
-hbyzoe	2	而祸不息	100	pre
-hcd	1	而轰动	665	pre
-hcdfe	1	而轰动	665	pre
-hcdfee	1	而轰动	665	pre
-hd	0	而后	171340	pre
-hd	1	而轰动	665	pre
-hd	1	仍很大	100	pre
-hde	1	而轰动	665	pre
-hdea	1	而轰动	665	pre
-hdeae	1	而轰动	665	pre
-hdeaee	1	而轰动	665	pre
-hdl	1	而后又	5180	pre
-hdlda	1	而后又	5180	pre
-hdldau	1	而后又	5180	pre
-hdu	0	而后	171340	pre
-hdu	1	仍很大	100	pre
-hduu	0	而后	171340	pre
-hduu	1	仍很大	100	pre
-hduue	1	仍很大	100	pre
-hduueu	1	仍很大	100	pre
-hduuo	0	而后	171340	pre
-hduuoo	0	而后	171340	pre
-hdx	1	而后者	27350	pre
-hdxwu	1	而后者	27350	pre
-hdxwuu	1	而后者	27350	pre
-hdz	2	仍回荡在	100	pre
-hdzhi	2	仍回荡在	100	pre
-hdzhii	2	仍回荡在	100	pre
-he	0	而回	3245	pre
-hei	0	而回	3245	pre
-heia	0	而回	3245	pre
-heiao	0	而回	3245	pre
-heiaoo	0	而回	3245	pre
-hej	2	而患不均	100	pre
-heji	2	而患不均	100	pre
-hejiu	2	而患不均	100	pre
-hejiue	2	而患不均	100	pre
-hey	2	而祸不息	100	pre
-heyo	2	而祸不息	100	pre
-heyou	2	而祸不息	100	pre
-heyouu	2	而祸不息	100	pre
-hihx	3	而后人毁之	4	pre
-hihxu	3	而后人毁之	4	pre
-hihxuo	3	而后人毁之	4	pre
-hirx	3	而后人哀之	34	pre
-hirxu	3	而后人哀之	34	pre
-hirxuo	3	而后人哀之	34	pre
-hiy	2	仍会持续	100	pre
-hiyi	2	仍会持续	100	pre
-hiyiu	2	仍会持续	100	pre
-hiyiua	2	仍会持续	100	pre
-hiz	2	仍回荡在	100	pre
-hizi	2	仍回荡在	100	pre
-hizii	2	仍回荡在	100	pre
-hiziie	2	仍回荡在	100	pre
-hjy	2	仍会继续	100	pre
-hjyhi	2	仍会继续	100	pre
-hjyhia	2	仍会继续	100	pre
-hk	0	而获	5555	pre
-hk	0	而或	1560	pre
-hke	0	而或	1560	pre
-hkeo	0	而或	1560	pre
-hkeoe	0	而或	1560	pre
-hkeoea	0	而或	1560	pre
-hki	0	而获	5555	pre
-hkii	0	而获	5555	pre
-hkiiu	0	而获	5555	pre
-hkiiua	0	而获	5555	pre
-hkw	1	而获利	1395	pre
-hkwku	1	而获利	1395	pre
-hkwkui	1	而获利	1395	pre
-hl	1	而后又	5180	pre
-hlu	1	而后又	5180	pre
-hluu	1	而后又	5180	pre
-hluua	1	而后又	5180	pre
-hluuao	1	而后又	5180	pre
-ho	0	而活	11	pre
-hoa	0	而活	11	pre
-hoau	0	而活	11	pre
-hoaue	0	而活	11	pre
-hoauei	0	而活	11	pre
-hrhxi	3	而后人毁之	4	pre
-hrhxiu	3	而后人毁之	4	pre
-hrrxi	3	而后人哀之	34	pre
-hrrxio	3	而后人哀之	34	pre
-hs	0	仍会	40190	pre
-hs	0	而会	10565	pre
-hsi	0	仍会	40190	pre
-hsi	0	而会	10565	pre
-hsie	0	仍会	40190	pre
-hsie	0	而会	10565	pre
-hsiee	0	仍会	40190	pre
-hsiee	0	而会	10565	pre
-hsieea	0	仍会	40190	pre
-hsieea	0	而会	10565	pre
-hsy	2	仍会持续	100	pre
-hsyhi	2	仍会持续	100	pre
-hsyhii	2	仍会持续	100	pre
-huz	2	而后者则	100	pre
-huzu	2	而后者则	100	pre
-huzuo	2	而后者则	100	pre
-huzuoa	2	而后者则	100	pre
-hv	1	而忽视	34615	pre
-hvu	1	而忽视	34615	pre
-hvua	1	而忽视	34615	pre
-hvuao	1	而忽视	34615	pre
-hvuaoa	1	而忽视	34615	pre
-hvv	1	而忽视	34615	pre
-hvvko	1	而忽视	34615	pre
-hvvkou	1	而忽视	34615	pre
-hvw	1	而忽略	26575	pre
-hvwji	1	而忽略	26575	pre
-hvwjiu	1	而忽略	26575	pre
-hw	0	而合	7390	pre
-hw	1	而忽略	26575	pre
-hw	1	而获利	1395	pre
-hwi	0	而合	7390	pre
-hwi	1	而获利	1395	pre
-hwie	0	而合	7390	pre
-hwieo	0	而合	7390	pre
-hwieoo	0	而合	7390	pre
-hwii	1	而获利	1395	pre
-hwiiu	1	而获利	1395	pre
-hwiiue	1	而获利	1395	pre
-hwu	1	而忽略	26575	pre
-hwua	1	而忽略	26575	pre
-hwuai	1	而忽略	26575	pre
-hwuaia	1	而忽略	26575	pre
-hx	1	而后者	27350	pre
-hxu	1	而后者	27350	pre
-hxuu	1	而后者	27350	pre
-hxuuu	1	而后者	27350	pre
-hxuuuo	1	而后者	27350	pre
-hxz	2	而后者则	100	pre
-hxzwu	2	而后者则	100	pre
-hxzwuu	2	而后者则	100	pre
-hyd	1	仍很大	100	pre
-hydfe	1	仍很大	100	pre
-hydfeu	1	仍很大	100	pre
-j	0	仍将	102680	pre
-j	0	而今	91815	pre
-j	0	仍旧	86390	pre
-j	0	而进	63215	pre
-j	0	而将	55700	pre
-j	0	而建	42810	pre
-ja	0	而建	42810	pre
-jaa	0	而建	42810	pre
-jaae	0	而建	42810	pre
-jaaea	0	而建	42810	pre
-jaaeao	0	而建	42810	pre
-jal	2	仍将承压	100	pre
-jalo	2	仍将承压	100	pre
-jaloi	2	仍将承压	100	pre
-jaloie	2	仍将承压	100	pre
-jas	2	仍旧如常	100	pre
-jas	2	仍将维持	100	pre
-jasi	2	仍旧如常	100	pre
-jasiu	2	仍旧如常	100	pre
-jasiui	2	仍旧如常	100	pre
-jaso	2	仍将维持	100	pre
-jasoa	2	仍将维持	100	pre
-jasoai	2	仍将维持	100	pre
-jay	2	仍将继续	100	pre
-jayo	2	仍将继续	100	pre
-jayoa	2	仍将继续	100	pre
-jayoaa	2	仍将继续	100	pre
-jbk	2	仍旧不可	100	pre
-jbkle	3	仍旧不可以	100	pre
-jbklee	3	仍旧不可以	100	pre
-jbkwi	2	仍旧不可	100	pre
-jbkwie	2	仍旧不可	100	pre
-jbn	2	仍旧不能	100	pre
-jbnri	2	仍旧不能	100	pre
-jbnrie	2	仍旧不能	100	pre
-jbs	2	仍将保持	100	pre
-jbso	2	仍将保持	100	pre
-jbsoo	2	仍将保持	100	pre
-jbsooi	2	仍将保持	100	pre
-jc	0	而今	91815	pre
-jci	0	而今	91815	pre
-jcio	0	而今	91815	pre
-jcioa	0	而今	91815	pre
-jcioaa	0	而今	91815	pre
-jct	1	而今天	100	pre
-jctme	1	而今天	100	pre
-jctmei	1	而今天	100	pre
-jd	0	仍旧	86390	pre
-jd	0	而就	17415	pre
-jd	1	而降低	12745	pre
-jd	1	而激动	3400	pre
-jd	1	而忌妒	410	pre
-jd	1	仍记得	100	pre
-jd	1	而嫉妒	51	pre
-jda	1	而降低	12745	pre
-jda	1	而激动	3400	pre
-jda	1	而忌妒	410	pre
-jda	1	而嫉妒	51	pre
-jdae	1	而忌妒	410	pre
-jdaea	1	而忌妒	410	pre
-jdaeau	1	而忌妒	410	pre
-jdai	1	而降低	12745	pre
-jdaii	1	而降低	12745	pre
-jdaiiu	1	而降低	12745	pre
-jdau	1	而激动	3400	pre
-jdau	1	而嫉妒	51	pre
-jdaua	1	而嫉妒	51	pre
-jdauau	1	而嫉妒	51	pre
-jdaue	1	而激动	3400	pre
-jdauee	1	而激动	3400	pre
-jdh	1	仍旧会	1620	pre
-jdhsi	1	仍旧会	1620	pre
-jdhsii	1	仍旧会	1620	pre
-jdi	0	仍旧	86390	pre
-jdio	0	仍旧	86390	pre
-jdioi	0	仍旧	86390	pre
-jdioii	0	仍旧	86390	pre
-jdl	1	仍旧有	2155	pre
-jdlte	1	仍旧有	2155	pre
-jdltei	1	仍旧有	2155	pre
-jdo	0	而就	17415	pre
-jdo	1	仍记得	100	pre
-jdoa	1	仍记得	100	pre
-jdoau	1	仍记得	100	pre
-jdoauu	1	仍记得	100	pre
-jdoe	0	而就	17415	pre
-jdoee	0	而就	17415	pre
-jdoeeu	0	而就	17415	pre
-jdv	1	仍旧是	15030	pre
-jdv	2	仍旧单身	100	pre
-jdvko	1	仍旧是	15030	pre
-jdvkoi	1	仍旧是	15030	pre
-jdvmi	2	仍旧单身	100	pre
-jdvmio	2	仍旧单身	100	pre
-jdz	1	而就在	12865	pre
-jdz	1	仍旧在	4080	pre
-jdzhe	1	而就在	12865	pre
-jdzhe	1	仍旧在	4080	pre
-jdzhei	1	仍旧在	4080	pre
-jdzheo	1	而就在	12865	pre
-jef	2	仍旧无法	100	pre
-jefi	2	仍旧无法	100	pre
-jefie	2	仍旧无法	100	pre
-jefiea	2	仍旧无法	100	pre
-jeh	2	而今而后	570	pre
-jehi	2	而今而后	570	pre
-jehiu	2	而今而后	570	pre
-jehiuu	2	而今而后	570	pre
-jek	2	仍旧不可	100	pre
-jeki	2	仍旧不可	100	pre
-jekiu	2	仍旧不可	100	pre
-jekiue	2	仍旧不可	100	pre
-jekl	3	仍旧不可以	100	pre
-jekli	3	仍旧不可以	100	pre
-jeklia	3	仍旧不可以	100	pre
-jen	2	仍旧不能	100	pre
-jeni	2	仍旧不能	100	pre
-jeniu	2	仍旧不能	100	pre
-jeniua	2	仍旧不能	100	pre
-jeww	3	而集于栗林	1	pre
-jewwi	3	而集于栗林	1	pre
-jewwie	3	而集于栗林	1	pre
-jf	0	而进	63215	pre
-jf	0	而近	18010	pre
-jf	0	而尽	6325	pre
-jfa	0	而尽	6325	pre
-jfae	0	而尽	6325	pre
-jfaeo	0	而尽	6325	pre
-jfaeoo	0	而尽	6325	pre
-jfe	0	而进	63215	pre
-jfee	0	而进	63215	pre
-jfeeo	0	而进	63215	pre
-jfeeoa	0	而进	63215	pre
-jfu	0	而近	18010	pre
-jfuu	0	而近	18010	pre
-jfuuo	0	而近	18010	pre
-jfuuoa	0	而近	18010	pre
-jg	1	仍居高	100	pre
-jga	1	仍居高	100	pre
-jgae	1	仍居高	100	pre
-jgaeo	1	仍居高	100	pre
-jgaeoe	1	仍居高	100	pre
-jh	0	而据	1245	pre
-jh	1	仍旧会	1620	pre
-jhi	0	而据	1245	pre
-jhi	1	仍旧会	1620	pre
-jhio	1	仍旧会	1620	pre
-jhioi	1	仍旧会	1620	pre
-jhioie	1	仍旧会	1620	pre
-jhiu	0	而据	1245	pre
-jhiua	0	而据	1245	pre
-jhiuae	0	而据	1245	pre
-jinx	3	而君畏匿之	1	pre
-jinxa	3	而君畏匿之	1	pre
-jinxao	3	而君畏匿之	1	pre
-jis	2	仍将保持	100	pre
-jiso	2	仍将保持	100	pre
-jisoo	2	仍将保持	100	pre
-jisooi	2	仍将保持	100	pre
-jiv	1	而减少	12940	pre
-jivq	1	而减少	12940	pre
-jivqi	1	而减少	12940	pre
-jivqio	1	而减少	12940	pre
-jj	1	而仅仅	11415	pre
-jji	1	而仅仅	11415	pre
-jjia	1	而仅仅	11415	pre
-jjiai	1	而仅仅	11415	pre
-jjiaia	1	而仅仅	11415	pre
-jjy	2	仍将继续	100	pre
-jjyho	2	仍将继续	100	pre
-jjyhoa	2	仍将继续	100	pre
-jkd	1	而忌妒	410	pre
-jkd	1	仍记得	100	pre
-jkdha	1	而忌妒	410	pre
-jkdhaa	1	而忌妒	410	pre
-jkdnu	1	仍记得	100	pre
-jkdnuo	1	仍记得	100	pre
-jky	1	仍继续	10950	pre
-jkyha	1	仍继续	10950	pre
-jkyhaa	1	仍继续	10950	pre
-jl	1	仍旧有	2155	pre
-jli	1	仍旧有	2155	pre
-jlio	1	仍旧有	2155	pre
-jlioe	1	仍旧有	2155	pre
-jlioeu	1	仍旧有	2155	pre
-jllyo	3	仍记忆犹新	100	pre
-jllyou	3	仍记忆犹新	100	pre
-jlwwe	3	而集于栗林	1	pre
-jlwwee	3	而集于栗林	1	pre
-jms	1	仍坚持	100	pre
-jmso	1	仍坚持	100	pre
-jmsoi	1	仍坚持	100	pre
-jmsoii	1	仍坚持	100	pre
-jod	1	而嫉妒	51	pre
-jodh	1	而嫉妒	51	pre
-jodha	1	而嫉妒	51	pre
-jodhaa	1	而嫉妒	51	pre
-jogq	3	而君为贵戚	1	pre
-jogqa	3	而君为贵戚	1	pre
-jogqae	3	而君为贵戚	1	pre
-joly	3	仍记忆犹新	100	pre
-jolyo	3	仍记忆犹新	100	pre
-jolyoo	3	仍记忆犹新	100	pre
-jonl	3	仍旧是那样	100	pre
-jonli	3	仍旧是那样	100	pre
-jonlie	3	仍旧是那样	100	pre
-jov	2	仍旧单身	100	pre
-jovi	2	仍旧单身	100	pre
-joviu	2	仍旧单身	100	pre
-joviuu	2	仍旧单身	100	pre
-jozz	3	而今安在哉	14	pre
-jozzi	3	而今安在哉	14	pre
-jozziu	3	而今安在哉	14	pre
-jpf	2	仍旧无法	100	pre
-jpfpi	2	仍旧无法	100	pre
-jpfpie	2	仍旧无法	100	pre
-jpgqo	3	而君为贵戚	1	pre
-jpgqoi	3	而君为贵戚	1	pre
-jpj	1	而仅仅	11415	pre
-jpjpi	1	而仅仅	11415	pre
-jpjpii	1	而仅仅	11415	pre
-jpnxi	3	而君畏匿之	1	pre
-jpnxie	3	而君畏匿之	1	pre
-jps	2	仍将维持	100	pre
-jpso	2	仍将维持	100	pre
-jpsoo	2	仍将维持	100	pre
-jpsooa	2	仍将维持	100	pre
-jrh	2	而今而后	570	pre
-jrhdi	2	而今而后	570	pre
-jrhdie	2	而今而后	570	pre
-jrs	2	仍旧如常	100	pre
-jrse	2	仍旧如常	100	pre
-jrsei	2	仍旧如常	100	pre
-jrseia	2	仍旧如常	100	pre
-jrzzo	3	而今安在哉	14	pre
-jrzzoe	3	而今安在哉	14	pre
-js	0	而降	8330	pre
-js	1	仍坚持	100	pre
-jsa	0	而降	8330	pre
-jsai	0	而降	8330	pre
-jsaiu	0	而降	8330	pre
-jsaiua	0	而降	8330	pre
-jsd	1	而降低	12745	pre
-jsdzi	1	而降低	12745	pre
-jsdzia	1	而降低	12745	pre
-jsi	1	仍坚持	100	pre
-jsii	1	仍坚持	100	pre
-jsiii	1	仍坚持	100	pre
-jsiiiu	1	仍坚持	100	pre
-jsj	2	而计算机	2410	pre
-jsjzo	2	而计算机	2410	pre
-jsjzou	2	而计算机	2410	pre
-jsl	2	仍将承压	100	pre
-jslco	2	仍将承压	100	pre
-jslcoa	2	仍将承压	100	pre
-jt	1	而今天	100	pre
-jti	1	而今天	100	pre
-jtio	1	而今天	100	pre
-jtioe	1	而今天	100	pre
-jtioee	1	而今天	100	pre
-juj	2	而计算机	2410	pre
-jujo	2	而计算机	2410	pre
-jujoe	2	而计算机	2410	pre
-jujoee	2	而计算机	2410	pre
-jv	0	而居	626	pre
-jv	1	仍旧是	15030	pre
-jv	1	而减少	12940	pre
-jva	0	而居	626	pre
-jvae	0	而居	626	pre
-jvaeu	0	而居	626	pre
-jvaeuo	0	而居	626	pre
-jvg	1	仍居高	100	pre
-jvgbo	1	仍居高	100	pre
-jvgboa	1	仍居高	100	pre
-jvi	1	仍旧是	15030	pre
-jvio	1	仍旧是	15030	pre
-jvioo	1	仍旧是	15030	pre
-jviooi	1	仍旧是	15030	pre
-jvnlo	3	仍旧是那样	100	pre
-jvnloa	3	仍旧是那样	100	pre
-jvo	1	而减少	12940	pre
-jvoe	1	而减少	12940	pre
-jvoei	1	而减少	12940	pre
-jvoeiu	1	而减少	12940	pre
-jw	0	而解	4845	pre
-jwu	0	而解	4845	pre
-jwua	0	而解	4845	pre
-jwuaa	0	而解	4845	pre
-jwuaau	0	而解	4845	pre
-jx	0	仍将	102680	pre
-jx	0	而将	55700	pre
-jxo	0	仍将	102680	pre
-jxo	0	而将	55700	pre
-jxoe	0	仍将	102680	pre
-jxoe	0	而将	55700	pre
-jxoeu	0	仍将	102680	pre
-jxoeu	0	而将	55700	pre
-jxoeua	0	仍将	102680	pre
-jxoeua	0	而将	55700	pre
-jy	1	仍继续	10950	pre
-jya	1	仍继续	10950	pre
-jyaa	1	仍继续	10950	pre
-jyaaa	1	仍继续	10950	pre
-jyaaaa	1	仍继续	10950	pre
-jz	1	而就在	12865	pre
-jz	1	仍旧在	4080	pre
-jzd	1	而激动	3400	pre
-jzdfe	1	而激动	3400	pre
-jzdfea	1	而激动	3400	pre
-jzi	1	仍旧在	4080	pre
-jzio	1	仍旧在	4080	pre
-jzioe	1	仍旧在	4080	pre
-jzioeu	1	仍旧在	4080	pre
-jzo	1	而就在	12865	pre
-jzoe	1	而就在	12865	pre
-jzoee	1	而就在	12865	pre
-jzoeeu	1	而就在	12865	pre
-k	0	仍可	48595	pre
-k	0	而哭	5770	pre
-k	0	而况	999	pre
-kah	1	仍看好	100	pre
-kahq	1	仍看好	100	pre
-kahqa	1	仍看好	100	pre
-kahqai	1	仍看好	100	pre
-kdvle	3	而可大受也	1	pre
-kdvleu	3	而可大受也	1	pre
-kevl	3	而可大受也	1	pre
-kevle	3	而可大受也	1	pre
-kevlea	3	而可大受也	1	pre
-kh	1	仍看好	100	pre
-khi	1	仍看好	100	pre
-khiu	1	仍看好	100	pre
-khiua	1	仍看好	100	pre
-khiuau	1	仍看好	100	pre
-kixl	3	而可小知也	1	pre
-kixle	3	而可小知也	1	pre
-kixlea	3	而可小知也	1	pre
-kjx	1	而克制	100	pre
-kjxku	1	而克制	100	pre
-kjxkuu	1	而克制	100	pre
-kl	1	仍可以	14070	pre
-kle	1	仍可以	14070	pre
-kleo	1	仍可以	14070	pre
-kleoa	1	仍可以	14070	pre
-kleoao	1	仍可以	14070	pre
-kn	1	而苦恼	12155	pre
-kn	1	仍可能	5620	pre
-kne	1	仍可能	5620	pre
-kneo	1	仍可能	5620	pre
-kneoa	1	仍可能	5620	pre
-kneoao	1	仍可能	5620	pre
-kni	1	而苦恼	12155	pre
-knii	1	而苦恼	12155	pre
-kniio	1	而苦恼	12155	pre
-kniioo	1	而苦恼	12155	pre
-kq	1	而哭泣	3750	pre
-kqo	1	而哭泣	3750	pre
-kqoo	1	而哭泣	3750	pre
-kqooa	1	而哭泣	3750	pre
-kqooao	1	而哭泣	3750	pre
-ks	0	而况	999	pre
-kso	0	而况	999	pre
-ksoe	0	而况	999	pre
-ksoeo	0	而况	999	pre
-ksoeou	0	而况	999	pre
-kun	1	而苦恼	12155	pre
-kunq	1	而苦恼	12155	pre
-kunqo	1	而苦恼	12155	pre
-kunqoi	1	而苦恼	12155	pre
-kv	0	而哭	5770	pre
-kvo	0	而哭	5770	pre
-kvoo	0	而哭	5770	pre
-kvooe	0	而哭	5770	pre
-kvooeu	0	而哭	5770	pre
-kvq	1	而哭泣	3750	pre
-kvqka	1	而哭泣	3750	pre
-kvqkao	1	而哭泣	3750	pre
-kw	0	仍可	48595	pre
-kwe	0	仍可	48595	pre
-kweo	0	仍可	48595	pre
-kweoi	0	仍可	48595	pre
-kweoii	0	仍可	48595	pre
-kwl	1	仍可以	14070	pre
-kwlo	1	仍可以	14070	pre
-kwloa	1	仍可以	14070	pre
-kwloae	1	仍可以	14070	pre
-kwn	1	仍可能	5620	pre
-kwnra	1	仍可能	5620	pre
-kwnrae	1	仍可能	5620	pre
-kx	1	而克制	100	pre
-kxu	1	而克制	100	pre
-kxuo	1	而克制	100	pre
-kxuou	1	而克制	100	pre
-kxuoue	1	而克制	100	pre
-kyxli	3	而可小知也	1	pre
-kyxliu	3	而可小知也	1	pre
-l	0	而言	500460	pre
-l	0	而已	500312	pre
-l	0	而又	353210	pre
-l	0	仍有	223460	pre
-l	0	而有	188395	pre
-l	0	而要	78870	pre
-lay	2	仍要继续	100	pre
-laye	2	仍要继续	100	pre
-layea	2	仍要继续	100	pre
-layeaa	2	仍要继续	100	pre
-lb	0	而忧	3820	pre
-lbo	0	而忧	3820	pre
-lboo	0	而忧	3820	pre
-lbooe	0	而忧	3820	pre
-lbooeu	0	而忧	3820	pre
-lbv	2	仍有不少	100	pre
-lbvqe	2	仍有不少	100	pre
-lbvqee	2	仍有不少	100	pre
-lc	1	而与此	11040	pre
-lce	1	而与此	11040	pre
-lcea	1	而与此	11040	pre
-lceai	1	而与此	11040	pre
-lceaie	1	而与此	11040	pre
-lctvi	3	而与此同时	100	pre
-lctvii	3	而与此同时	100	pre
-ld	0	而又	353210	pre
-ld	1	而一旦	24650	pre
-lda	0	而又	353210	pre
-ldao	0	而又	353210	pre
-ldaoo	0	而又	353210	pre
-lde	1	而一旦	24650	pre
-ldee	1	而一旦	24650	pre
-ldeeo	1	而一旦	24650	pre
-ldeeoi	1	而一旦	24650	pre
-ldgsu	3	仍有待观察	100	pre
-ldgsua	3	仍有待观察	100	pre
-ldr	2	而有的人	100	pre
-ldrye	2	而有的人	100	pre
-ldryeu	2	而有的人	100	pre
-ldrzu	3	而有的人则	100	pre
-ldrzui	3	而有的人则	100	pre
-leh	2	仍有机会	100	pre
-lehe	2	仍有机会	100	pre
-leheu	2	仍有机会	100	pre
-leheui	2	仍有机会	100	pre
-lejl	3	而有斯疾也	1	pre
-lejle	3	而有斯疾也	1	pre
-lejlea	3	而有斯疾也	1	pre
-len	2	仍有可能	100	pre
-lene	2	仍有可能	100	pre
-leneo	2	仍有可能	100	pre
-leneoa	2	仍有可能	100	pre
-lev	2	仍有不少	100	pre
-leve	2	仍有不少	100	pre
-leveu	2	仍有不少	100	pre
-leveui	2	仍有不少	100	pre
-lf	0	而用	45520	pre
-lf	0	仍用	6115	pre
-lfqxu	3	而已反其真	1	pre
-lfqxue	3	而已反其真	1	pre
-lfu	0	而用	45520	pre
-lfu	0	仍用	6115	pre
-lfua	0	而用	45520	pre
-lfua	0	仍用	6115	pre
-lfuae	0	而用	45520	pre
-lfuae	0	仍用	6115	pre
-lfuaee	0	而用	45520	pre
-lfuaee	0	仍用	6115	pre
-lfx	1	而用之	100	pre
-lfxzo	1	而用之	100	pre
-lfxzou	1	而用之	100	pre
-lg	0	而要	78870	pre
-lg	0	仍要	23745	pre
-lge	0	而要	78870	pre
-lge	0	仍要	23745	pre
-lgei	0	而要	78870	pre
-lgei	0	仍要	23745	pre
-lgeia	0	而要	78870	pre
-lgeia	0	仍要	23745	pre
-lgeiau	0	而要	78870	pre
-lgeiau	0	仍要	23745	pre
-lgk	1	而要靠	995	pre
-lgkgu	1	而要靠	995	pre
-lgkgue	1	而要靠	995	pre
-lhyhi	3	而又何羡乎	1	pre
-lhyhio	3	而又何羡乎	1	pre
-li	0	而言	500460	pre
-li	0	而延	3630	pre
-li	0	而演	3305	pre
-li	0	而沿	805	pre
-lia	0	而演	3305	pre
-lia	0	而沿	805	pre
-liao	0	而演	3305	pre
-liaoo	0	而演	3305	pre
-liaooa	0	而演	3305	pre
-liau	0	而沿	805	pre
-liaua	0	而沿	805	pre
-liauao	0	而沿	805	pre
-lihz	3	而由人乎哉	4	pre
-lihzi	3	而由人乎哉	4	pre
-lihziu	3	而由人乎哉	4	pre
-lio	0	而言	500460	pre
-lioe	0	而言	500460	pre
-lioee	0	而言	500460	pre
-lioeee	0	而言	500460	pre
-lirq	3	而有些人却	100	pre
-lirqe	3	而有些人却	100	pre
-lirqee	3	而有些人却	100	pre
-litv	3	而与此同时	100	pre
-litve	3	而与此同时	100	pre
-litveo	3	而与此同时	100	pre
-liu	0	而延	3630	pre
-liui	0	而延	3630	pre
-liuia	0	而延	3630	pre
-liuiao	0	而延	3630	pre
-liw	2	仍有余力	100	pre
-liwe	2	仍有余力	100	pre
-liwee	2	仍有余力	100	pre
-liweea	2	仍有余力	100	pre
-liy	2	仍有信心	100	pre
-liye	2	仍有信心	100	pre
-liyeo	2	仍有信心	100	pre
-liyeoo	2	仍有信心	100	pre
-liyh	3	而又何羡乎	1	pre
-liyha	3	而又何羡乎	1	pre
-liyhau	3	而又何羡乎	1	pre
-ljh	2	仍有机会	100	pre
-ljhse	2	仍有机会	100	pre
-ljhsee	2	仍有机会	100	pre
-ljy	2	仍要继续	100	pre
-ljyhe	2	仍要继续	100	pre
-ljyhea	2	仍要继续	100	pre
-lk	0	而异	27565	pre
-lk	1	而要靠	995	pre
-lka	0	而异	27565	pre
-lkae	0	而异	27565	pre
-lkaee	0	而异	27565	pre
-lkaeeu	0	而异	27565	pre
-lke	1	而要靠	995	pre
-lkei	1	而要靠	995	pre
-lkeiu	1	而要靠	995	pre
-lkeiue	1	而要靠	995	pre
-lkj	2	仍有空间	100	pre
-lkjme	2	仍有空间	100	pre
-lkjmeo	2	仍有空间	100	pre
-lkn	2	仍有可能	100	pre
-lknre	2	仍有可能	100	pre
-lknree	2	仍有可能	100	pre
-ll	0	而应	68170	pre
-ll	0	仍应	24260	pre
-ll	1	而已矣	100	pre
-lla	1	而已矣	100	pre
-llae	1	而已矣	100	pre
-llaea	1	而已矣	100	pre
-llaeao	1	而已矣	100	pre
-llo	0	而应	68170	pre
-llo	0	仍应	24260	pre
-lloe	0	而应	68170	pre
-lloe	0	仍应	24260	pre
-lloeo	0	而应	68170	pre
-lloeo	0	仍应	24260	pre
-lloeoo	0	而应	68170	pre
-lloeoo	0	仍应	24260	pre
-llw	2	仍有余力	100	pre
-llwke	2	仍有余力	100	pre
-llwkei	2	仍有余力	100	pre
-lm	1	而已嘛	2000	pre
-lma	1	而已嘛	2000	pre
-lmae	1	而已嘛	2000	pre
-lmaeo	1	而已嘛	2000	pre
-lmaeoo	1	而已嘛	2000	pre
-lo	0	而已	500312	pre
-lo	0	而以	64525	pre
-lo	0	仍以	41695	pre
-loa	0	而已	500312	pre
-loa	0	而以	64525	pre
-loa	0	仍以	41695	pre
-loae	0	而已	500312	pre
-loaea	0	而已	500312	pre
-loaeaa	0	而已	500312	pre
-loao	0	而以	64525	pre
-loao	0	仍以	41695	pre
-loaoi	0	而以	64525	pre
-loaoi	0	仍以	41695	pre
-loaoii	0	而以	64525	pre
-loaoii	0	仍以	41695	pre
-loj	2	仍有空间	100	pre
-loj	2	仍有时间	100	pre
-loje	2	仍有空间	100	pre
-loje	2	仍有时间	100	pre
-lojei	2	仍有时间	100	pre
-lojeio	2	仍有时间	100	pre
-lojeo	2	仍有空间	100	pre
-lojeoo	2	仍有空间	100	pre
-lol	1	而已矣	100	pre
-lolo	1	而已矣	100	pre
-loloa	1	而已矣	100	pre
-loloaa	1	而已矣	100	pre
-lom	1	而已嘛	2000	pre
-lomc	1	而已嘛	2000	pre
-lomco	1	而已嘛	2000	pre
-lomcoa	1	而已嘛	2000	pre
-low	1	而已啦	185	pre
-lowc	1	而已啦	185	pre
-lowco	1	而已啦	185	pre
-lowcoa	1	而已啦	185	pre
-lp	0	而饮	5555	pre
-lpq	1	而引起	91080	pre
-lpqo	1	而引起	91080	pre
-lpqoe	1	而引起	91080	pre
-lpqoea	1	而引起	91080	pre
-lpu	0	而饮	5555	pre
-lpua	0	而饮	5555	pre
-lpuau	0	而饮	5555	pre
-lpuaua	0	而饮	5555	pre
-lq	1	而引起	91080	pre
-lqa	1	而引起	91080	pre
-lqae	1	而引起	91080	pre
-lqaee	1	而引起	91080	pre
-lqaeeo	1	而引起	91080	pre
-lrhzi	3	而由人乎哉	4	pre
-lrhziu	3	而由人乎哉	4	pre
-lrl	2	仍有爱意	100	pre
-lrlke	2	仍有爱意	100	pre
-lrlkeu	2	仍有爱意	100	pre
-lsjle	3	而有斯疾也	1	pre
-lsjleo	3	而有斯疾也	1	pre
-lt	0	仍有	223460	pre
-lt	0	而有	188395	pre
-lt	0	而由	47005	pre
-lt	0	仍由	15110	pre
-lte	0	仍有	223460	pre
-lte	0	而有	188395	pre
-lteu	0	仍有	223460	pre
-lteu	0	而有	188395	pre
-lteuu	0	仍有	223460	pre
-lteuu	0	而有	188395	pre
-lteuuu	0	仍有	223460	pre
-lteuuu	0	而有	188395	pre
-lti	0	而由	47005	pre
-lti	0	仍由	15110	pre
-ltia	0	而由	47005	pre
-ltia	0	仍由	15110	pre
-ltiae	0	而由	47005	pre
-ltiae	0	仍由	15110	pre
-ltiaei	0	而由	47005	pre
-ltiaei	0	仍由	15110	pre
-ltw	1	而有力	8575	pre
-ltwka	1	而有力	8575	pre
-ltwkae	1	而有力	8575	pre
-lu	0	而与	55460	pre
-lu	0	而于	9330	pre
-luc	1	而与此	11040	pre
-luco	1	而与此	11040	pre
-lucoi	1	而与此	11040	pre
-lucoie	1	而与此	11040	pre
-lue	0	而与	55460	pre
-lue	0	而于	9330	pre
-luea	0	而与	55460	pre
-lueae	0	而与	55460	pre
-lueaee	0	而与	55460	pre
-luee	0	而于	9330	pre
-lueei	0	而于	9330	pre
-lueeii	0	而于	9330	pre
-lugs	3	仍有待观察	100	pre
-lugse	3	仍有待观察	100	pre
-lugseo	3	仍有待观察	100	pre
-lul	2	仍有爱意	100	pre
-lul	2	仍有争议	100	pre
-lule	2	仍有爱意	100	pre
-lule	2	仍有争议	100	pre
-lulea	2	仍有争议	100	pre
-luleao	2	仍有争议	100	pre
-luleo	2	仍有爱意	100	pre
-luleoo	2	仍有爱意	100	pre
-lup	2	仍有希望	100	pre
-lupe	2	仍有希望	100	pre
-lupeo	2	仍有希望	100	pre
-lupeoo	2	仍有希望	100	pre
-luqx	3	而已反其真	1	pre
-luqxa	3	而已反其真	1	pre
-luqxau	3	而已反其真	1	pre
-lur	2	而有的人	100	pre
-lure	2	而有的人	100	pre
-lurei	2	而有的人	100	pre
-lureii	2	而有的人	100	pre
-lurz	3	而有的人则	100	pre
-lurze	3	而有的人则	100	pre
-lurzea	3	而有的人则	100	pre
-lus	2	仍有支撑	100	pre
-luse	2	仍有支撑	100	pre
-luseo	2	仍有支撑	100	pre
-luseoi	2	仍有支撑	100	pre
-lux	1	而与之	6435	pre
-luxz	1	而与之	6435	pre
-luxzo	1	而与之	6435	pre
-luxzoe	1	而与之	6435	pre
-lvj	2	仍有时间	100	pre
-lvjme	2	仍有时间	100	pre
-lvjmeo	2	仍有时间	100	pre
-lw	1	而有力	8575	pre
-lw	1	而已啦	185	pre
-lwa	1	而已啦	185	pre
-lwae	1	而已啦	185	pre
-lwaeo	1	而已啦	185	pre
-lwaeoi	1	而已啦	185	pre
-lwe	1	而有力	8575	pre
-lweu	1	而有力	8575	pre
-lweua	1	而有力	8575	pre
-lweuau	1	而有力	8575	pre
-lx	1	而与之	6435	pre
-lx	1	而用之	100	pre
-lxe	1	而与之	6435	pre
-lxea	1	而与之	6435	pre
-lxeao	1	而与之	6435	pre
-lxeaoa	1	而与之	6435	pre
-lxl	2	仍有争议	100	pre
-lxlke	2	仍有争议	100	pre
-lxlkeu	2	仍有争议	100	pre
-lxs	2	仍有支撑	100	pre
-lxsne	2	仍有支撑	100	pre
-lxsneu	2	仍有支撑	100	pre
-lxu	1	而用之	100	pre
-lxua	1	而用之	100	pre
-lxuao	1	而用之	100	pre
-lxuaoa	1	而用之	100	pre
-lyp	2	仍有希望	100	pre
-lypse	2	仍有希望	100	pre
-lypseu	2	仍有希望	100	pre
-lyrqi	3	而有些人却	100	pre
-lyrqii	3	而有些人却	100	pre
-lyy	2	仍有信心	100	pre
-lyyce	2	仍有信心	100	pre
-lyycei	2	仍有信心	100	pre
-lzd	1	而一旦	24650	pre
-lzda	1	而一旦	24650	pre
-lzdao	1	而一旦	24650	pre
-lzdaoe	1	而一旦	24650	pre
-m	0	而没	9999	pre
-me	0	而没	9999	pre
-mea	0	而没	9999	pre
-meau	0	而没	9999	pre
-meaua	0	而没	9999	pre
-meauaa	0	而没	9999	pre
-mel	1	仍没有	20905	pre
-mel	1	而没有	100	pre
-melt	1	仍没有	20905	pre
-melt	1	而没有	100	pre
-melte	1	仍没有	20905	pre
-melte	1	而没有	100	pre
-meltea	1	仍没有	20905	pre
-meltea	1	而没有	100	pre
-mhq	1	而目前	100	pre
-mhqi	1	而目前	100	pre
-mhqio	1	而目前	100	pre
-mhqioi	1	而目前	100	pre
-ml	1	仍没有	20905	pre
-ml	1	而没有	100	pre
-mla	1	仍没有	20905	pre
-mla	1	而没有	100	pre
-mlau	1	仍没有	20905	pre
-mlau	1	而没有	100	pre
-mlaue	1	仍没有	20905	pre
-mlaue	1	而没有	100	pre
-mlaueu	1	仍没有	20905	pre
-mlaueu	1	而没有	100	pre
-mokw	3	而目前看来	100	pre
-mokwi	3	而目前看来	100	pre
-mokwie	3	而目前看来	100	pre
-mq	1	而目前	100	pre
-mqi	1	而目前	100	pre
-mqia	1	而目前	100	pre
-mqiao	1	而目前	100	pre
-mqiaou	1	而目前	100	pre
-mqkwo	3	而目前看来	100	pre
-mqkwoi	3	而目前看来	100	pre
-mry	1	而明显	100	pre
-mryi	1	而明显	100	pre
-mryio	1	而明显	100	pre
-mryioo	1	而明显	100	pre
-my	1	而明显	100	pre
-myo	1	而明显	100	pre
-myoi	1	而明显	100	pre
-myoio	1	而明显	100	pre
-myoioi	1	而明显	100	pre
-n	0	而你	104035	pre
-n	0	仍能	44830	pre
-n	0	而能	31040	pre
-nfg	1	而那个	100	pre
-nfgji	1	而那个	100	pre
-nfgjia	1	而那个	100	pre
-nfy	1	而那些	5278	pre
-nfyni	1	而那些	5278	pre
-nfynia	1	而那些	5278	pre
-ng	1	而那个	100	pre
-nga	1	而那个	100	pre
-ngae	1	而那个	100	pre
-ngaei	1	而那个	100	pre
-ngaeii	1	而那个	100	pre
-nibp	3	仍念念不忘	100	pre
-nibpi	3	仍念念不忘	100	pre
-nibpio	3	仍念念不忘	100	pre
-nn	1	而你呢	100	pre
-nnbpi	3	仍念念不忘	100	pre
-nnbpie	3	仍念念不忘	100	pre
-nni	1	而你呢	100	pre
-nniu	1	而你呢	100	pre
-nniuo	1	而你呢	100	pre
-nniuoa	1	而你呢	100	pre
-no	0	而你	104035	pre
-noi	0	而你	104035	pre
-noiu	0	而你	104035	pre
-noiua	0	而你	104035	pre
-noiuai	0	而你	104035	pre
-non	1	而你呢	100	pre
-nonn	1	而你呢	100	pre
-nonno	1	而你呢	100	pre
-nonnoi	1	而你呢	100	pre
-noq	1	而你却	9565	pre
-noqj	1	而你却	9565	pre
-noqje	1	而你却	9565	pre
-noqjei	1	而你却	9565	pre
-npq	1	而您却	100	pre
-npqje	1	而您却	100	pre
-npqjei	1	而您却	100	pre
-nq	1	而你却	9565	pre
-nq	1	而您却	100	pre
-nqi	1	而你却	9565	pre
-nqi	1	而您却	100	pre
-nqiu	1	而你却	9565	pre
-nqiu	1	而您却	100	pre
-nqiue	1	而你却	9565	pre
-nqiue	1	而您却	100	pre
-nqiueo	1	而你却	9565	pre
-nqiueo	1	而您却	100	pre
-nr	0	仍能	44830	pre
-nr	0	而能	31040	pre
-nra	0	仍能	44830	pre
-nra	0	而能	31040	pre
-nrao	0	仍能	44830	pre
-nrao	0	而能	31040	pre
-nraou	0	仍能	44830	pre
-nraou	0	而能	31040	pre
-nraoua	0	仍能	44830	pre
-nraoua	0	而能	31040	pre
-nuw	1	而努力	76940	pre
-nuwk	1	而努力	76940	pre
-nuwka	1	而努力	76940	pre
-nuwkaa	1	而努力	76940	pre
-nw	1	而努力	76940	pre
-nwa	1	而努力	76940	pre
-nwau	1	而努力	76940	pre
-nwaua	1	而努力	76940	pre
-nwauau	1	而努力	76940	pre
-ny	1	而那些	5278	pre
-nya	1	而那些	5278	pre
-nyae	1	而那些	5278	pre
-nyaei	1	而那些	5278	pre
-nyaeie	1	而那些	5278	pre
-p	0	而我	281800	pre
-p	0	而无	134445	pre
-p	0	仍未	106865	pre
-p	0	而为	81980	pre
-p	0	而未	73365	pre
-p	0	仍为	38785	pre
-papv	3	而位居我上	2	pre
-papvi	3	而位居我上	2	pre
-papvii	3	而位居我上	2	pre
-pav	2	仍未结束	100	pre
-pave	2	仍未结束	100	pre
-pavea	2	仍未结束	100	pre
-paveae	2	仍未结束	100	pre
-pbt	2	仍未摆脱	905	pre
-pbtze	2	仍未摆脱	905	pre
-pbtzei	2	仍未摆脱	905	pre
-pd	1	而伟大	100	pre
-pdi	1	而伟大	100	pre
-pdie	1	而伟大	100	pre
-pdiee	1	而伟大	100	pre
-pdieeu	1	而伟大	100	pre
-pdmju	3	而我独迷见	1	pre
-pdmjuo	3	而我独迷见	1	pre
-pe	0	而为	81980	pre
-pe	0	而亡	19390	pre
-ped	1	而伟大	100	pre
-ped	2	而唯一的	100	pre
-ped	2	仍未确定	100	pre
-pede	2	仍未确定	100	pre
-pedeu	2	仍未确定	100	pre
-pedeuo	2	仍未确定	100	pre
-pedf	1	而伟大	100	pre
-pedfe	1	而伟大	100	pre
-pedfei	1	而伟大	100	pre
-pedo	2	而唯一的	100	pre
-pel	1	而唯一	100	pre
-pelz	1	而唯一	100	pre
-pelze	1	而唯一	100	pre
-pelzeo	1	而唯一	100	pre
-pemy	3	而无车马喧	48	pre
-pemye	3	而无车马喧	48	pre
-pemyeo	3	而无车马喧	48	pre
-peo	0	而为	81980	pre
-peo	0	而亡	19390	pre
-peoe	0	而亡	19390	pre
-peoea	0	而亡	19390	pre
-peoeaa	0	而亡	19390	pre
-peou	0	而为	81980	pre
-peoua	0	而为	81980	pre
-peouao	0	而为	81980	pre
-pex	1	而为之	100	pre
-pexn	3	而我却只能	100	pre
-pexnu	3	而我却只能	100	pre
-pexnua	3	而我却只能	100	pre
-pexz	1	而为之	100	pre
-pexzo	1	而为之	100	pre
-pexzoo	1	而为之	100	pre
-pez	2	而我还在	100	pre
-pezu	2	而我还在	100	pre
-pezuu	2	而我还在	100	pre
-pezuue	2	而我还在	100	pre
-pf	1	仍无法	17155	pre
-pfe	1	仍无法	17155	pre
-pfee	1	仍无法	17155	pre
-pfeea	1	仍无法	17155	pre
-pfeeae	1	仍无法	17155	pre
-ph	0	而外	28325	pre
-ph	1	而无悔	100	pre
-phe	1	而无悔	100	pre
-phee	1	而无悔	100	pre
-pheeo	1	而无悔	100	pre
-pheeoo	1	而无悔	100	pre
-phu	0	而外	28325	pre
-phua	0	而外	28325	pre
-phuai	0	而外	28325	pre
-phuaio	0	而外	28325	pre
-phz	2	而我还在	100	pre
-phzhu	2	而我还在	100	pre
-phzhue	2	而我还在	100	pre
-pid	2	仍未看到	100	pre
-pid	2	仍未找到	100	pre
-pide	2	仍未看到	100	pre
-pide	2	仍未找到	100	pre
-pideu	2	仍未看到	100	pre
-pideu	2	仍未找到	100	pre
-pideue	2	仍未看到	100	pre
-pideue	2	仍未找到	100	pre
-pipl	3	而未尝往也	1	pre
-piple	3	而未尝往也	1	pre
-piplea	3	而未尝往也	1	pre
-pisx	3	而为人所知	100	pre
-pisxo	3	而为人所知	100	pre
-pisxou	3	而为人所知	100	pre
-pit	2	仍未摆脱	905	pre
-pite	2	仍未摆脱	905	pre
-piteu	2	仍未摆脱	905	pre
-piteuu	2	仍未摆脱	905	pre
-pjj	2	仍未解决	100	pre
-pjjwe	2	仍未解决	100	pre
-pjjweu	2	仍未解决	100	pre
-pjpva	3	而位居我上	2	pre
-pjpvau	3	而位居我上	2	pre
-pjv	2	仍未结束	100	pre
-pjvhe	2	仍未结束	100	pre
-pjvhea	2	仍未结束	100	pre
-pk	0	而卧	4520	pre
-pkd	2	仍未看到	100	pre
-pkdge	2	仍未看到	100	pre
-pkdgei	2	仍未看到	100	pre
-pke	0	而卧	4520	pre
-pkei	0	而卧	4520	pre
-pkeii	0	而卧	4520	pre
-pkeiio	0	而卧	4520	pre
-pl	1	而唯一	100	pre
-pld	2	而唯一的	100	pre
-pldno	2	而唯一的	100	pre
-pldnoe	2	而唯一的	100	pre
-plo	1	而唯一	100	pre
-ploi	1	而唯一	100	pre
-ploie	1	而唯一	100	pre
-ploiee	1	而唯一	100	pre
-pm	1	而我们	102810	pre
-pm	1	而闻名	34625	pre
-pmo	1	而闻名	34625	pre
-pmoi	1	而闻名	34625	pre
-pmoiu	1	而闻名	34625	pre
-pmoiua	1	而闻名	34625	pre
-pmu	1	而我们	102810	pre
-pmue	1	而我们	102810	pre
-pmuei	1	而我们	102810	pre
-pmueio	1	而我们	102810	pre
-po	0	而我	281800	pre
-pom	1	而我们	102810	pre
-pomm	1	而我们	102810	pre
-pommi	1	而我们	102810	pre
-pommiu	1	而我们	102810	pre
-pon	2	而我只能	100	pre
-ponu	2	而我只能	100	pre
-ponuu	2	而我只能	100	pre
-ponuua	2	而我只能	100	pre
-poq	1	而我却	20055	pre
-poqj	1	而我却	20055	pre
-poqje	1	而我却	20055	pre
-poqjeu	1	而我却	20055	pre
-pos	2	仍未完成	100	pre
-pose	2	仍未完成	100	pre
-poseo	2	仍未完成	100	pre
-poseoe	2	仍未完成	100	pre
-pou	0	而我	281800	pre
-poue	0	而我	281800	pre
-pouei	0	而我	281800	pre
-poueie	0	而我	281800	pre
-pps	2	仍未完成	100	pre
-ppsre	2	仍未完成	100	pre
-ppsreo	2	仍未完成	100	pre
-pq	1	而我却	20055	pre
-pqd	2	仍未确定	100	pre
-pqdle	2	仍未确定	100	pre
-pqdlee	2	仍未确定	100	pre
-pqu	1	而我却	20055	pre
-pque	1	而我却	20055	pre
-pquee	1	而我却	20055	pre
-pqueeo	1	而我却	20055	pre
-pqxne	3	而我却只能	100	pre
-pqxneo	3	而我却只能	100	pre
-prsxi	3	而为人所知	100	pre
-prsxiu	3	而为人所知	100	pre
-ps	0	仍未	106865	pre
-ps	0	而未	73365	pre
-ps	0	仍为	38785	pre
-ps	0	而忘	11635	pre
-pse	0	仍未	106865	pre
-pse	0	而未	73365	pre
-psee	0	仍未	106865	pre
-psee	0	而未	73365	pre
-pseei	0	仍未	106865	pre
-pseei	0	而未	73365	pre
-pseeiu	0	仍未	106865	pre
-pseeiu	0	而未	73365	pre
-psmye	3	而无车马喧	48	pre
-psmyea	3	而无车马喧	48	pre
-pso	0	仍为	38785	pre
-pso	0	而忘	11635	pre
-psoe	0	而忘	11635	pre
-psoeo	0	而忘	11635	pre
-psoeoa	0	而忘	11635	pre
-psou	0	仍为	38785	pre
-psoua	0	仍为	38785	pre
-psouao	0	仍为	38785	pre
-pspli	3	而未尝往也	1	pre
-pspliu	3	而未尝往也	1	pre
-psw	1	而为了	14300	pre
-pswna	1	而为了	14300	pre
-pswnao	1	而为了	14300	pre
-pu	0	而无	134445	pre
-pu	0	仍无	16615	pre
-pud	2	而我知道	100	pre
-pudu	2	而我知道	100	pre
-pudue	2	而我知道	100	pre
-pudueo	2	而我知道	100	pre
-pue	0	而无	134445	pre
-pue	0	仍无	16615	pre
-puee	0	而无	134445	pre
-puee	0	仍无	16615	pre
-pueeu	0	而无	134445	pre
-pueeu	0	仍无	16615	pre
-pueeua	0	而无	134445	pre
-pueeua	0	仍无	16615	pre
-puf	1	仍无法	17155	pre
-pufp	1	仍无法	17155	pre
-pufpa	1	仍无法	17155	pre
-pufpae	1	仍无法	17155	pre
-puh	1	而无悔	100	pre
-puhe	1	而无悔	100	pre
-puheo	1	而无悔	100	pre
-puheoe	1	而无悔	100	pre
-puj	2	仍未解决	100	pre
-puje	2	仍未解决	100	pre
-pujea	2	仍未解决	100	pre
-pujeao	2	仍未解决	100	pre
-pumj	3	而我独迷见	1	pre
-pumju	3	而我独迷见	1	pre
-pumjui	3	而我独迷见	1	pre
-puy	1	而无需	16535	pre
-puyv	1	而无需	16535	pre
-puyve	1	而无需	16535	pre
-puyvee	1	而无需	16535	pre
-pw	1	而为了	14300	pre
-pwo	1	而为了	14300	pre
-pwou	1	而为了	14300	pre
-pwoua	1	而为了	14300	pre
-pwouai	1	而为了	14300	pre
-px	1	而为之	100	pre
-pxd	2	而我知道	100	pre
-pxd	2	仍未找到	100	pre
-pxdge	2	仍未找到	100	pre
-pxdgei	2	仍未找到	100	pre
-pxdgu	2	而我知道	100	pre
-pxdguu	2	而我知道	100	pre
-pxn	2	而我只能	100	pre
-pxnru	2	而我只能	100	pre
-pxnruo	2	而我只能	100	pre
-pxo	1	而为之	100	pre
-pxou	1	而为之	100	pre
-pxouo	1	而为之	100	pre
-pxouoa	1	而为之	100	pre
-py	1	而无需	16535	pre
-pye	1	而无需	16535	pre
-pyee	1	而无需	16535	pre
-pyeee	1	而无需	16535	pre
-pyeeeo	1	而无需	16535	pre
-pym	1	而闻名	34625	pre
-pymru	1	而闻名	34625	pre
-pymruo	1	而闻名	34625	pre
-q	0	而且	502223	pre
-q	0	而去	202465	pre
-q	0	而其	135180	pre
-q	0	而起	69840	pre
-q	0	而泣	4065	pre
-qak	2	而且也可	100	pre
-qaki	2	而且也可	100	pre
-qakii	2	而且也可	100	pre
-qakiie	2	而且也可	100	pre
-qakl	3	而且也可以	100	pre
-qakli	3	而且也可以	100	pre
-qaklia	3	而且也可以	100	pre
-qam	2	而且也没	100	pre
-qami	2	而且也没	100	pre
-qamii	2	而且也没	100	pre
-qamiia	2	而且也没	100	pre
-qaml	3	而且也没有	100	pre
-qamli	3	而且也没有	100	pre
-qamlie	3	而且也没有	100	pre
-qb	1	而且不	100	pre
-qbi	1	而且不	100	pre
-qbia	1	而且不	100	pre
-qbiae	1	而且不	100	pre
-qbiaeu	1	而且不	100	pre
-qbn	2	而且不能	100	pre
-qbnri	2	而且不能	100	pre
-qbnrie	2	而且不能	100	pre
-qbv	2	而且不是	267	pre
-qbvki	2	而且不是	267	pre
-qbvkie	2	而且不是	267	pre
-qc	1	而憔悴	835	pre
-qco	1	而憔悴	835	pre
-qcoo	1	而憔悴	835	pre
-qcooo	1	而憔悴	835	pre
-qcoooo	1	而憔悴	835	pre
-qd	1	而且都	14485	pre
-qdi	1	而且都	14485	pre
-qdia	1	而且都	14485	pre
-qdiau	1	而且都	14485	pre
-qdiauo	1	而且都	14485	pre
-qeb	2	而且还不	100	pre
-qebi	2	而且还不	100	pre
-qebiu	2	而且还不	100	pre
-qebiue	2	而且还不	100	pre
-qebv	3	而且还不是	100	pre
-qebvi	3	而且还不是	100	pre
-qebvio	3	而且还不是	100	pre
-qeh	2	而且还会	20185	pre
-qehi	2	而且还会	20185	pre
-qehiu	2	而且还会	20185	pre
-qehiui	2	而且还会	20185	pre
-qej	2	而且更加	4420	pre
-qeji	2	而且更加	4420	pre
-qejii	2	而且更加	4420	pre
-qejiia	2	而且更加	4420	pre
-qel	2	而且还要	31245	pre
-qeli	2	而且还要	31245	pre
-qeliu	2	而且还要	31245	pre
-qeliue	2	而且还要	31245	pre
-qen	2	而且不能	100	pre
-qeni	2	而且不能	100	pre
-qeniu	2	而且不能	100	pre
-qeniua	2	而且不能	100	pre
-qev	2	而且还是	31275	pre
-qev	2	而且不是	267	pre
-qevi	2	而且还是	31275	pre
-qevi	2	而且不是	267	pre
-qeviu	2	而且还是	31275	pre
-qeviu	2	而且不是	267	pre
-qeviuo	2	而且还是	31275	pre
-qeviuo	2	而且不是	267	pre
-qfq	1	而恰恰	7385	pre
-qfqfo	1	而恰恰	7385	pre
-qfqfoo	1	而恰恰	7385	pre
-qgj	2	而且更加	4420	pre
-qgjci	2	而且更加	4420	pre
-qgjcie	2	而且更加	4420	pre
-qh	0	而去	202465	pre
-qh	1	而且会	32355	pre
-qh	1	而且还	100	pre
-qhb	2	而且还不	100	pre
-qhbhi	2	而且还不	100	pre
-qhbhie	2	而且还不	100	pre
-qhbve	3	而且还不是	100	pre
-qhbvee	3	而且还不是	100	pre
-qhe	0	而去	202465	pre
-qheo	0	而去	202465	pre
-qheoa	0	而去	202465	pre
-qheoao	0	而去	202465	pre
-qhh	2	而且还会	20185	pre
-qhhsi	2	而且还会	20185	pre
-qhhsie	2	而且还会	20185	pre
-qhi	1	而且会	32355	pre
-qhi	1	而且还	100	pre
-qhia	1	而且会	32355	pre
-qhia	1	而且还	100	pre
-qhiae	1	而且还	100	pre
-qhiaeu	1	而且还	100	pre
-qhiai	1	而且会	32355	pre
-qhiaie	1	而且会	32355	pre
-qhl	2	而且还要	31245	pre
-qhlgi	2	而且还要	31245	pre
-qhlgie	2	而且还要	31245	pre
-qhn	1	而去年	10870	pre
-qhni	1	而去年	10870	pre
-qhniu	1	而去年	10870	pre
-qhniue	1	而去年	10870	pre
-qhv	2	而且还是	31275	pre
-qhvki	2	而且还是	31275	pre
-qhvkie	2	而且还是	31275	pre
-qig	2	仍其旧贯	100	pre
-qige	2	仍其旧贯	100	pre
-qigeo	2	仍其旧贯	100	pre
-qigeoa	2	仍其旧贯	100	pre
-qilq	3	而其见愈奇	2	pre
-qilqe	3	而其见愈奇	2	pre
-qilqee	3	而其见愈奇	2	pre
-qj	1	而且家	565	pre
-qj	1	而且界	35	pre
-qjg	2	仍其旧贯	100	pre
-qjga	2	仍其旧贯	100	pre
-qjgae	2	仍其旧贯	100	pre
-qjgaei	2	仍其旧贯	100	pre
-qji	1	而且家	565	pre
-qji	1	而且界	35	pre
-qjia	1	而且家	565	pre
-qjia	1	而且界	35	pre
-qjiai	1	而且界	35	pre
-qjiaia	1	而且界	35	pre
-qjiao	1	而且家	565	pre
-qjiaoo	1	而且家	565	pre
-qjlqi	3	而其见愈奇	2	pre
-qjlqii	3	而其见愈奇	2	pre
-qk	0	而泣	4065	pre
-qka	0	而泣	4065	pre
-qkao	0	而泣	4065	pre
-qkaoe	0	而泣	4065	pre
-qkaoeo	0	而泣	4065	pre
-ql	1	而且有	67620	pre
-ql	1	而且要	100	pre
-ql	1	而且又	100	pre
-ql	1	而且也	100	pre
-qli	1	而且有	67620	pre
-qli	1	而且要	100	pre
-qli	1	而且又	100	pre
-qli	1	而且也	100	pre
-qlia	1	而且有	67620	pre
-qlia	1	而且要	100	pre
-qlia	1	而且又	100	pre
-qlia	1	而且也	100	pre
-qliaa	1	而且又	100	pre
-qliaa	1	而且也	100	pre
-qliaai	1	而且也	100	pre
-qliaao	1	而且又	100	pre
-qliae	1	而且有	67620	pre
-qliae	1	而且要	100	pre
-qliaei	1	而且要	100	pre
-qliaeu	1	而且有	67620	pre
-qlk	2	而且也可	100	pre
-qlkla	3	而且也可以	100	pre
-qlklae	3	而且也可以	100	pre
-qlkwi	2	而且也可	100	pre
-qlkwia	2	而且也可	100	pre
-qlm	2	而且也没	100	pre
-qlme	2	而且也没	100	pre
-qlmei	2	而且也没	100	pre
-qlmeia	2	而且也没	100	pre
-qlmla	3	而且也没有	100	pre
-qlmlaa	3	而且也没有	100	pre
-qn	1	而且能	30805	pre
-qn	1	而去年	10870	pre
-qne	1	而去年	10870	pre
-qneo	1	而去年	10870	pre
-qneou	1	而去年	10870	pre
-qneoue	1	而去年	10870	pre
-qni	1	而且能	30805	pre
-qnia	1	而且能	30805	pre
-qniaa	1	而且能	30805	pre
-qniaao	1	而且能	30805	pre
-qo	0	而其	135180	pre
-qo	0	而起	69840	pre
-qobd	3	而七首不动	1	pre
-qobde	3	而七首不动	1	pre
-qobdee	3	而七首不动	1	pre
-qoe	0	而其	135180	pre
-qoe	0	而起	69840	pre
-qoei	0	而其	135180	pre
-qoeiu	0	而其	135180	pre
-qoeiuo	0	而其	135180	pre
-qoeo	0	而起	69840	pre
-qoeoa	0	而起	69840	pre
-qoeoae	0	而起	69840	pre
-qog	2	而且这个	105	pre
-qogi	2	而且这个	105	pre
-qogie	2	而且这个	105	pre
-qogiei	2	而且这个	105	pre
-qom	2	而且这么	100	pre
-qomi	2	而且这么	100	pre
-qomie	2	而且这么	100	pre
-qomieu	2	而且这么	100	pre
-qot	1	而其他	65	pre
-qotc	1	而其他	65	pre
-qotci	1	而其他	65	pre
-qotcie	1	而其他	65	pre
-qow	1	而起来	135	pre
-qowu	1	而起来	135	pre
-qowue	1	而起来	135	pre
-qowuee	1	而起来	135	pre
-qoxh	3	而且最终会	100	pre
-qoxhi	3	而且最终会	100	pre
-qoxhii	3	而且最终会	100	pre
-qq	1	而恰恰	7385	pre
-qqc	1	而憔悴	835	pre
-qqcso	1	而憔悴	835	pre
-qqcsoo	1	而憔悴	835	pre
-qqo	1	而恰恰	7385	pre
-qqoo	1	而恰恰	7385	pre
-qqooo	1	而恰恰	7385	pre
-qqoooo	1	而恰恰	7385	pre
-qt	1	而其他	65	pre
-qte	1	而其他	65	pre
-qtei	1	而其他	65	pre
-qteii	1	而其他	65	pre
-qteiia	1	而其他	65	pre
-qv	1	而且是	160460	pre
-qvbdo	3	而七首不动	1	pre
-qvbdoe	3	而七首不动	1	pre
-qvi	1	而且是	160460	pre
-qvia	1	而且是	160460	pre
-qviao	1	而且是	160460	pre
-qviaoi	1	而且是	160460	pre
-qw	0	而且	502223	pre
-qw	1	而起来	135	pre
-qwb	1	而且不	100	pre
-qwbhe	1	而且不	100	pre
-qwbhei	1	而且不	100	pre
-qwd	1	而且都	14485	pre
-qwdbu	1	而且都	14485	pre
-qwdbui	1	而且都	14485	pre
-qwe	1	而起来	135	pre
-qweo	1	而起来	135	pre
-qweoe	1	而起来	135	pre
-qweoeo	1	而起来	135	pre
-qwh	1	而且会	32355	pre
-qwh	1	而且还	100	pre
-qwhsi	1	而且会	32355	pre
-qwhsii	1	而且会	32355	pre
-qwhu	1	而且还	100	pre
-qwhue	1	而且还	100	pre
-qwhuei	1	而且还	100	pre
-qwi	0	而且	502223	pre
-qwia	0	而且	502223	pre
-qwiae	0	而且	502223	pre
-qwiaee	0	而且	502223	pre
-qwj	1	而且家	565	pre
-qwj	1	而且界	35	pre
-qwjco	1	而且家	565	pre
-qwjcoi	1	而且家	565	pre
-qwjji	1	而且界	35	pre
-qwjjii	1	而且界	35	pre
-qwl	1	而且有	67620	pre
-qwl	1	而且要	100	pre
-qwl	1	而且又	100	pre
-qwl	1	而且也	100	pre
-qwlda	1	而且又	100	pre
-qwldai	1	而且又	100	pre
-qwlge	1	而且要	100	pre
-qwlgei	1	而且要	100	pre
-qwlte	1	而且有	67620	pre
-qwltei	1	而且有	67620	pre
-qwlwa	1	而且也	100	pre
-qwlwai	1	而且也	100	pre
-qwn	1	而且能	30805	pre
-qwnra	1	而且能	30805	pre
-qwnrai	1	而且能	30805	pre
-qwv	1	而且是	160460	pre
-qwvko	1	而且是	160460	pre
-qwvkoi	1	而且是	160460	pre
-qwz	1	而且在	150380	pre
-qwzhe	1	而且在	150380	pre
-qwzhei	1	而且在	150380	pre
-qxg	2	而且这个	105	pre
-qxgji	2	而且这个	105	pre
-qxgjio	2	而且这个	105	pre
-qxm	2	而且这么	100	pre
-qxmni	2	而且这么	100	pre
-qxmnio	2	而且这么	100	pre
-qz	1	而且在	150380	pre
-qzi	1	而且在	150380	pre
-qzia	1	而且在	150380	pre
-qziae	1	而且在	150380	pre
-qziaeu	1	而且在	150380	pre
-qzxho	3	而且最终会	100	pre
-qzxhoa	3	而且最终会	100	pre
-r	0	仍然	500491	pre
-r	0	而让	44455	pre
-r	0	而入	29735	pre
-r	0	仍按	25425	pre
-ra	0	仍按	25425	pre
-rac	2	仍然如此	100	pre
-racu	2	仍然如此	100	pre
-racuu	2	仍然如此	100	pre
-racuui	2	仍然如此	100	pre
-rai	0	仍按	25425	pre
-raiu	0	仍按	25425	pre
-raiuo	0	仍按	25425	pre
-raiuoo	0	仍按	25425	pre
-raj	2	仍然强劲	100	pre
-raju	2	仍然强劲	100	pre
-rajue	2	仍然强劲	100	pre
-rajuea	2	仍然强劲	100	pre
-ral	2	仍然没有	100	pre
-ralu	2	仍然没有	100	pre
-raluu	2	仍然没有	100	pre
-raluue	2	仍然没有	100	pre
-ram	2	仍然缓慢	100	pre
-ramu	2	仍然缓慢	100	pre
-ramua	2	仍然缓慢	100	pre
-ramuao	2	仍然缓慢	100	pre
-ras	2	仍然维持	100	pre
-ras	2	仍然异常	100	pre
-rasu	2	仍然维持	100	pre
-rasu	2	仍然异常	100	pre
-rasua	2	仍然维持	100	pre
-rasuai	2	仍然维持	100	pre
-rasue	2	仍然异常	100	pre
-rasuei	2	仍然异常	100	pre
-rax	2	仍然活着	100	pre
-raxu	2	仍然活着	100	pre
-raxuu	2	仍然活着	100	pre
-raxuuo	2	仍然活着	100	pre
-ray	2	仍然继续	100	pre
-rayu	2	仍然继续	100	pre
-rayua	2	仍然继续	100	pre
-rayuaa	2	仍然继续	100	pre
-rbb	2	仍然不变	100	pre
-rbba	2	仍然不变	100	pre
-rbbau	2	仍然不变	100	pre
-rbbaue	2	仍然不变	100	pre
-rbd	2	仍然不断	100	pre
-rbda	2	仍然不断	100	pre
-rbdau	2	仍然不断	100	pre
-rbdaue	2	仍然不断	100	pre
-rbg	2	仍然不够	100	pre
-rbgdu	2	仍然不够	100	pre
-rbgdue	2	仍然不够	100	pre
-rbk	2	仍然不可	100	pre
-rbkwu	2	仍然不可	100	pre
-rbkwue	2	仍然不可	100	pre
-rbn	2	仍然不能	13950	pre
-rbnru	2	仍然不能	13950	pre
-rbnrue	2	仍然不能	13950	pre
-rbqde	3	仍然不确定	100	pre
-rbqdee	3	仍然不确定	100	pre
-rbw	2	仍然保留	100	pre
-rbwtu	2	仍然保留	100	pre
-rbwtui	2	仍然保留	100	pre
-rbxde	3	仍然不知道	100	pre
-rbxdeu	3	仍然不知道	100	pre
-rby	2	仍然不想	100	pre
-rbye	2	仍然不想	100	pre
-rbyeu	2	仍然不想	100	pre
-rbyeue	2	仍然不想	100	pre
-rc	1	而如此	100	pre
-rca	1	而如此	100	pre
-rcau	1	而如此	100	pre
-rcaui	1	而如此	100	pre
-rcauie	1	而如此	100	pre
-rcz	2	仍然存在	74	pre
-rczhu	2	仍然存在	74	pre
-rczhue	2	仍然存在	74	pre
-rdv	2	仍然单身	100	pre
-rdvmu	2	仍然单身	100	pre
-rdvmuo	2	仍然单身	100	pre
-reb	2	仍然不变	100	pre
-rebu	2	仍然不变	100	pre
-rebuu	2	仍然不变	100	pre
-rebuuo	2	仍然不变	100	pre
-red	2	仍按规定	405	pre
-red	2	仍然不断	100	pre
-redi	2	仍按规定	405	pre
-redie	2	仍按规定	405	pre
-redieo	2	仍按规定	405	pre
-redu	2	仍然不断	100	pre
-reduu	2	仍然不断	100	pre
-reduuo	2	仍然不断	100	pre
-reg	2	仍然不够	100	pre
-regu	2	仍然不够	100	pre
-reguu	2	仍然不够	100	pre
-reguuu	2	仍然不够	100	pre
-reh	2	仍然喜欢	100	pre
-rehu	2	仍然喜欢	100	pre
-rehuo	2	仍然喜欢	100	pre
-rehuoa	2	仍然喜欢	100	pre
-rej	2	仍然严峻	100	pre
-rejh	3	仍然有机会	100	pre
-rejhu	3	仍然有机会	100	pre
-rejhui	3	仍然有机会	100	pre
-reju	2	仍然严峻	100	pre
-rejui	2	仍然严峻	100	pre
-rejuii	2	仍然严峻	100	pre
-rek	2	仍然不可	100	pre
-rekn	3	仍然有可能	100	pre
-reknu	3	仍然有可能	100	pre
-reknua	3	仍然有可能	100	pre
-reku	2	仍然不可	100	pre
-rekuu	2	仍然不可	100	pre
-rekuue	2	仍然不可	100	pre
-relq	3	仍然在一起	100	pre
-relqu	3	仍然在一起	100	pre
-relque	3	仍然在一起	100	pre
-ren	2	仍然不能	13950	pre
-renu	2	仍然不能	13950	pre
-renuu	2	仍然不能	13950	pre
-renuua	2	仍然不能	13950	pre
-repx	3	仍然期盼着	100	pre
-repxu	3	仍然期盼着	100	pre
-repxuo	3	仍然期盼着	100	pre
-reqd	3	仍然不确定	100	pre
-reqdu	3	仍然不确定	100	pre
-reqduo	3	仍然不确定	100	pre
-rewl	3	仍然致力于	100	pre
-rewlu	3	仍然致力于	100	pre
-rewlue	3	仍然致力于	100	pre
-rex	2	仍然专注	100	pre
-rexd	3	仍然不知道	100	pre
-rexdu	3	仍然不知道	100	pre
-rexduo	3	仍然不知道	100	pre
-rexu	2	仍然专注	100	pre
-rexue	2	仍然专注	100	pre
-rexuea	2	仍然专注	100	pre
-rey	2	仍然有效	9515	pre
-rey	2	仍然运行	100	pre
-rey	2	仍然相信	100	pre
-rey	2	仍然不想	100	pre
-reyu	2	仍然有效	9515	pre
-reyu	2	仍然运行	100	pre
-reyu	2	仍然相信	100	pre
-reyu	2	仍然不想	100	pre
-reyue	2	仍然运行	100	pre
-reyueu	2	仍然运行	100	pre
-reyui	2	仍然相信	100	pre
-reyuii	2	仍然相信	100	pre
-reyuu	2	仍然有效	9515	pre
-reyuu	2	仍然不想	100	pre
-reyuue	2	仍然不想	100	pre
-reyuuo	2	仍然有效	9515	pre
-rez	2	仍然存在	74	pre
-rezu	2	仍然存在	74	pre
-rezuu	2	仍然存在	74	pre
-rezuue	2	仍然存在	74	pre
-rgb	2	仍然关闭	100	pre
-rgbku	2	仍然关闭	100	pre
-rgbkuo	2	仍然关闭	100	pre
-rgd	2	仍按规定	405	pre
-rgdli	2	仍按规定	405	pre
-rgdlie	2	仍按规定	405	pre
-rgl	2	仍然够用	100	pre
-rglfu	2	仍然够用	100	pre
-rglfuu	2	仍然够用	100	pre
-rh	0	而入	29735	pre
-rh	1	仍然会	23930	pre
-rhd	2	仍然很大	100	pre
-rhd	2	仍然很低	100	pre
-rhdfu	2	仍然很大	100	pre
-rhdfuu	2	仍然很大	100	pre
-rhdzu	2	仍然很低	100	pre
-rhdzuu	2	仍然很低	100	pre
-rhg	2	仍然很高	100	pre
-rhgbu	2	仍然很高	100	pre
-rhgbuu	2	仍然很高	100	pre
-rhh	2	仍然很好	100	pre
-rhhqu	2	仍然很好	100	pre
-rhhquu	2	仍然很好	100	pre
-rhm	2	仍然缓慢	100	pre
-rhma	2	仍然缓慢	100	pre
-rhmau	2	仍然缓慢	100	pre
-rhmaua	2	仍然缓慢	100	pre
-rhn	2	仍然很难	100	pre
-rhni	2	仍然很难	100	pre
-rhniu	2	仍然很难	100	pre
-rhniuu	2	仍然很难	100	pre
-rhu	0	而入	29735	pre
-rhu	1	仍然会	23930	pre
-rhua	1	仍然会	23930	pre
-rhuai	1	仍然会	23930	pre
-rhuaie	1	仍然会	23930	pre
-rhuo	0	而入	29735	pre
-rhuoo	0	而入	29735	pre
-rhx	2	仍然活着	100	pre
-rhxnu	2	仍然活着	100	pre
-rhxnua	2	仍然活着	100	pre
-ri	0	仍然	500491	pre
-rih	1	仍然会	23930	pre
-rih	2	仍然看好	100	pre
-rihs	1	仍然会	23930	pre
-rihsi	1	仍然会	23930	pre
-rihsiu	1	仍然会	23930	pre
-rihu	2	仍然看好	100	pre
-rihuu	2	仍然看好	100	pre
-rihuua	2	仍然看好	100	pre
-rik	2	仍然健康	100	pre
-riku	2	仍然健康	100	pre
-rikua	2	仍然健康	100	pre
-rikuao	2	仍然健康	100	pre
-ril	1	仍然有	268	pre
-rilt	1	仍然有	268	pre
-rilte	1	仍然有	268	pre
-rilteu	1	仍然有	268	pre
-rim	1	仍然没	100	pre
-rime	1	仍然没	100	pre
-rimea	1	仍然没	100	pre
-rimeau	1	仍然没	100	pre
-rir	1	仍然爱	100	pre
-rirh	1	仍然爱	100	pre
-rirhu	1	仍然爱	100	pre
-rirhuu	1	仍然爱	100	pre
-ris	2	仍然坚持	100	pre
-risu	2	仍然坚持	100	pre
-risui	2	仍然坚持	100	pre
-risuii	2	仍然坚持	100	pre
-risz	3	仍然坚持在	100	pre
-riszu	3	仍然坚持在	100	pre
-riszue	3	仍然坚持在	100	pre
-rit	2	仍然坚挺	100	pre
-ritu	2	仍然坚挺	100	pre
-ritui	2	仍然坚挺	100	pre
-rituii	2	仍然坚挺	100	pre
-riu	0	仍然	500491	pre
-riua	0	仍然	500491	pre
-riuao	0	仍然	500491	pre
-riuaoo	0	仍然	500491	pre
-riv	1	仍然是	183615	pre
-rivk	1	仍然是	183615	pre
-rivko	1	仍然是	183615	pre
-rivkou	1	仍然是	183615	pre
-riw	2	仍然保留	100	pre
-riwu	2	仍然保留	100	pre
-riwuo	2	仍然保留	100	pre
-riwuou	2	仍然保留	100	pre
-rix	2	仍然紧张	100	pre
-rix	2	仍然看涨	100	pre
-rixu	2	仍然紧张	100	pre
-rixu	2	仍然看涨	100	pre
-rixui	2	仍然紧张	100	pre
-rixuia	2	仍然紧张	100	pre
-rixuu	2	仍然看涨	100	pre
-rixuua	2	仍然看涨	100	pre
-riy	2	仍然持续	100	pre
-riyu	2	仍然持续	100	pre
-riyuu	2	仍然持续	100	pre
-riyuua	2	仍然持续	100	pre
-riz	1	仍然在	41575	pre
-rizh	1	仍然在	41575	pre
-rizhe	1	仍然在	41575	pre
-rizheu	1	仍然在	41575	pre
-rj	1	而如今	19410	pre
-rja	1	而如今	19410	pre
-rjau	1	而如今	19410	pre
-rjaui	1	而如今	19410	pre
-rjauio	1	而如今	19410	pre
-rjd	2	仍然记得	100	pre
-rjd	2	仍然觉得	100	pre
-rjdnu	2	仍然记得	100	pre
-rjdnu	2	仍然觉得	100	pre
-rjdnuo	2	仍然记得	100	pre
-rjdnuo	2	仍然觉得	100	pre
-rjk	2	仍然健康	100	pre
-rjkxu	2	仍然健康	100	pre
-rjkxui	2	仍然健康	100	pre
-rjs	2	仍然坚持	100	pre
-rjso	2	仍然坚持	100	pre
-rjsou	2	仍然坚持	100	pre
-rjsoui	2	仍然坚持	100	pre
-rjszi	3	仍然坚持在	100	pre
-rjszii	3	仍然坚持在	100	pre
-rjt	2	仍然坚挺	100	pre
-rjtru	2	仍然坚挺	100	pre
-rjtrui	2	仍然坚挺	100	pre
-rjx	2	仍然紧张	100	pre
-rjxxu	2	仍然紧张	100	pre
-rjxxui	2	仍然紧张	100	pre
-rjy	2	仍然继续	100	pre
-rjyhu	2	仍然继续	100	pre
-rjyhua	2	仍然继续	100	pre
-rkh	2	仍然看好	100	pre
-rkhqu	2	仍然看好	100	pre
-rkhqui	2	仍然看好	100	pre
-rkx	2	仍然看涨	100	pre
-rkxe	2	仍然看涨	100	pre
-rkxeu	2	仍然看涨	100	pre
-rkxeui	2	仍然看涨	100	pre
-rl	1	仍然有	268	pre
-rlj	2	仍然严峻	100	pre
-rljfu	2	仍然严峻	100	pre
-rljfue	2	仍然严峻	100	pre
-rljhe	3	仍然有机会	100	pre
-rljhee	3	仍然有机会	100	pre
-rlkne	3	仍然有可能	100	pre
-rlknee	3	仍然有可能	100	pre
-rls	2	仍然异常	100	pre
-rlse	2	仍然异常	100	pre
-rlseu	2	仍然异常	100	pre
-rlseua	2	仍然异常	100	pre
-rlu	1	仍然有	268	pre
-rlua	1	仍然有	268	pre
-rluae	1	仍然有	268	pre
-rluaeu	1	仍然有	268	pre
-rly	2	仍然有效	9515	pre
-rly	2	仍然运行	100	pre
-rlygu	2	仍然有效	9515	pre
-rlygue	2	仍然有效	9515	pre
-rlyru	2	仍然运行	100	pre
-rlyrue	2	仍然运行	100	pre
-rm	1	仍然没	100	pre
-rml	2	仍然没有	100	pre
-rmltu	2	仍然没有	100	pre
-rmltua	2	仍然没有	100	pre
-rmu	1	仍然没	100	pre
-rmua	1	仍然没	100	pre
-rmuaa	1	仍然没	100	pre
-rmuaau	1	仍然没	100	pre
-rnq	2	仍然年轻	100	pre
-rnqnu	2	仍然年轻	100	pre
-rnqnuu	2	仍然年轻	100	pre
-rob	2	仍然关闭	100	pre
-robu	2	仍然关闭	100	pre
-robuu	2	仍然关闭	100	pre
-robuuo	2	仍然关闭	100	pre
-rod	2	仍然记得	100	pre
-rod	2	仍然觉得	100	pre
-rodu	2	仍然记得	100	pre
-rodu	2	仍然觉得	100	pre
-rodua	2	仍然记得	100	pre
-roduau	2	仍然记得	100	pre
-roduo	2	仍然觉得	100	pre
-roduou	2	仍然觉得	100	pre
-rogm	3	仍然是个谜	100	pre
-rogmu	3	仍然是个谜	100	pre
-rogmuo	3	仍然是个谜	100	pre
-roh	2	仍然良好	100	pre
-rohu	2	仍然良好	100	pre
-rohua	2	仍然良好	100	pre
-rohuaa	2	仍然良好	100	pre
-rol	2	仍然这样	385	pre
-rolu	2	仍然这样	385	pre
-rolue	2	仍然这样	385	pre
-roluee	2	仍然这样	385	pre
-ron	2	仍然是你	100	pre
-ron	2	仍爱着你	35	pre
-ronu	2	仍然是你	100	pre
-ronu	2	仍爱着你	35	pre
-ronui	2	仍然是你	100	pre
-ronuii	2	仍然是你	100	pre
-ronuu	2	仍爱着你	35	pre
-ronuui	2	仍爱着你	35	pre
-ropl	3	仍然是朋友	100	pre
-roplu	3	仍然是朋友	100	pre
-roplue	3	仍然是朋友	100	pre
-rov	2	仍然显示	100	pre
-rov	2	仍然单身	100	pre
-rovu	2	仍然显示	100	pre
-rovu	2	仍然单身	100	pre
-rovui	2	仍然显示	100	pre
-rovuie	2	仍然显示	100	pre
-rovuu	2	仍然单身	100	pre
-rovuuu	2	仍然单身	100	pre
-rps	2	仍然维持	100	pre
-rpso	2	仍然维持	100	pre
-rpsou	2	仍然维持	100	pre
-rpsoua	2	仍然维持	100	pre
-rqf	2	仍然缺乏	100	pre
-rqfpu	2	仍然缺乏	100	pre
-rqfpuu	2	仍然缺乏	100	pre
-rqj	2	仍然强劲	100	pre
-rqjlu	2	仍然强劲	100	pre
-rqjlua	2	仍然强劲	100	pre
-rqpxe	3	仍然期盼着	100	pre
-rqpxei	3	仍然期盼着	100	pre
-rr	1	仍然爱	100	pre
-rrc	2	仍然如此	100	pre
-rrco	2	仍然如此	100	pre
-rrcou	2	仍然如此	100	pre
-rrcoua	2	仍然如此	100	pre
-rrn	2	仍然爱你	100	pre
-rrno	2	仍然爱你	100	pre
-rrnou	2	仍然爱你	100	pre
-rrnouu	2	仍然爱你	100	pre
-rru	1	仍然爱	100	pre
-rrua	1	仍然爱	100	pre
-rruau	1	仍然爱	100	pre
-rruauo	1	仍然爱	100	pre
-rs	0	而让	44455	pre
-rs	1	仍如常	100	pre
-rsa	1	仍如常	100	pre
-rsau	1	仍如常	100	pre
-rsaui	1	仍如常	100	pre
-rsauio	1	仍如常	100	pre
-rso	0	而让	44455	pre
-rsoa	0	而让	44455	pre
-rsoai	0	而让	44455	pre
-rsoaie	0	而让	44455	pre
-rsy	2	仍然持续	100	pre
-rsyhu	2	仍然持续	100	pre
-rsyhui	2	仍然持续	100	pre
-ruc	1	而如此	100	pre
-ruco	1	而如此	100	pre
-rucoi	1	而如此	100	pre
-rucoia	1	而如此	100	pre
-rud	2	仍然很大	100	pre
-rud	2	仍然很低	100	pre
-rudl	3	仍任重道远	100	pre
-rudli	3	仍任重道远	100	pre
-rudlie	3	仍任重道远	100	pre
-rudu	2	仍然很大	100	pre
-rudu	2	仍然很低	100	pre
-ruduu	2	仍然很大	100	pre
-ruduu	2	仍然很低	100	pre
-ruduue	2	仍然很大	100	pre
-ruduui	2	仍然很低	100	pre
-ruf	2	仍然缺乏	100	pre
-rufu	2	仍然缺乏	100	pre
-rufue	2	仍然缺乏	100	pre
-rufueu	2	仍然缺乏	100	pre
-rug	2	仍然很高	100	pre
-rug	2	仍然乐观	100	pre
-rugu	2	仍然很高	100	pre
-rugu	2	仍然乐观	100	pre
-rugua	2	仍然乐观	100	pre
-ruguaa	2	仍然乐观	100	pre
-ruguu	2	仍然很高	100	pre
-ruguuo	2	仍然很高	100	pre
-ruh	2	仍然很好	100	pre
-ruhu	2	仍然很好	100	pre
-ruhuu	2	仍然很好	100	pre
-ruhuua	2	仍然很好	100	pre
-ruj	1	而如今	19410	pre
-rujc	1	而如今	19410	pre
-rujci	1	而如今	19410	pre
-rujcia	1	而如今	19410	pre
-rul	2	仍然够用	100	pre
-rulu	2	仍然够用	100	pre
-rulua	2	仍然够用	100	pre
-ruluau	2	仍然够用	100	pre
-run	2	仍然爱你	100	pre
-run	2	仍然很难	100	pre
-runu	2	仍然爱你	100	pre
-runu	2	仍然很难	100	pre
-runuo	2	仍然爱你	100	pre
-runuoi	2	仍然爱你	100	pre
-runuu	2	仍然很难	100	pre
-runuua	2	仍然很难	100	pre
-rup	2	仍然希望	100	pre
-rupu	2	仍然希望	100	pre
-rupuo	2	仍然希望	100	pre
-rupuoo	2	仍然希望	100	pre
-ruq	2	仍然年轻	100	pre
-ruqu	2	仍然年轻	100	pre
-ruque	2	仍然年轻	100	pre
-ruquee	2	仍然年轻	100	pre
-rus	1	仍如常	100	pre
-ruse	1	仍如常	100	pre
-rusei	1	仍如常	100	pre
-ruseia	1	仍如常	100	pre
-rv	1	仍然是	183615	pre
-rvgmo	3	仍然是个谜	100	pre
-rvgmoi	3	仍然是个谜	100	pre
-rvn	2	仍然是你	100	pre
-rvno	2	仍然是你	100	pre
-rvnou	2	仍然是你	100	pre
-rvnouo	2	仍然是你	100	pre
-rvplo	3	仍然是朋友	100	pre
-rvplou	3	仍然是朋友	100	pre
-rvu	1	仍然是	183615	pre
-rvua	1	仍然是	183615	pre
-rvuao	1	仍然是	183615	pre
-rvuaoi	1	仍然是	183615	pre
-rwg	2	仍然乐观	100	pre
-rwgmu	2	仍然乐观	100	pre
-rwgmuu	2	仍然乐观	100	pre
-rwh	2	仍然良好	100	pre
-rwhqu	2	仍然良好	100	pre
-rwhquo	2	仍然良好	100	pre
-rxdlu	3	仍任重道远	100	pre
-rxdluo	3	仍任重道远	100	pre
-rxl	2	仍然这样	385	pre
-rxlsu	2	仍然这样	385	pre
-rxlsuo	2	仍然这样	385	pre
-rxn	2	仍爱着你	35	pre
-rxno	2	仍爱着你	35	pre
-rxnou	2	仍爱着你	35	pre
-rxnouo	2	仍爱着你	35	pre
-rxwle	3	仍然致力于	100	pre
-rxwlea	3	仍然致力于	100	pre
-rxx	2	仍然专注	100	pre
-rxxhu	2	仍然专注	100	pre
-rxxhue	2	仍然专注	100	pre
-ryh	2	仍然喜欢	100	pre
-ryhmu	2	仍然喜欢	100	pre
-ryhmue	2	仍然喜欢	100	pre
-ryp	2	仍然希望	100	pre
-rypsu	2	仍然希望	100	pre
-rypsuu	2	仍然希望	100	pre
-ryv	2	仍然显示	100	pre
-ryvku	2	仍然显示	100	pre
-ryvkuo	2	仍然显示	100	pre
-ryy	2	仍然相信	100	pre
-ryyfu	2	仍然相信	100	pre
-ryyfue	2	仍然相信	100	pre
-rz	1	仍然在	41575	pre
-rzlqe	3	仍然在一起	100	pre
-rzlqee	3	仍然在一起	100	pre
-rzu	1	仍然在	41575	pre
-rzua	1	仍然在	41575	pre
-rzuae	1	仍然在	41575	pre
-rzuaeu	1	仍然在	41575	pre
-s	0	而成	497365	pre
-s	0	而出	127045	pre
-s	0	而死	71875	pre
-s	0	而创	3333	pre
-s	0	仍称	2990	pre
-sd	1	而成的	100	pre
-sde	1	而成的	100	pre
-sdeu	1	而成的	100	pre
-sdeuu	1	而成的	100	pre
-sdeuui	1	而成的	100	pre
-sedp	3	仍处于低位	100	pre
-sedpu	3	仍处于低位	100	pre
-sedpui	3	仍处于低位	100	pre
-sex	1	而随着	29350	pre
-sexn	1	而随着	29350	pre
-sexno	1	而随着	29350	pre
-sexnoa	1	而随着	29350	pre
-sin	2	仍似少女	100	pre
-sini	2	仍似少女	100	pre
-siniu	2	仍似少女	100	pre
-siniua	2	仍似少女	100	pre
-siv	1	而产生	132525	pre
-sivn	1	而产生	132525	pre
-sivnu	1	而产生	132525	pre
-sivnuo	1	而产生	132525	pre
-siyx	3	而蟾蜍衔之	1	pre
-siyxi	3	而蟾蜍衔之	1	pre
-siyxio	3	而蟾蜍衔之	1	pre
-sl	1	仍处于	100	pre
-sldpe	3	仍处于低位	100	pre
-sldpei	3	仍处于低位	100	pre
-slu	1	仍处于	100	pre
-slua	1	仍处于	100	pre
-sluae	1	仍处于	100	pre
-sluaee	1	仍处于	100	pre
-sm	1	而出名	5045	pre
-sma	1	而出名	5045	pre
-smai	1	而出名	5045	pre
-smaiu	1	而出名	5045	pre
-smaiua	1	而出名	5045	pre
-smxpu	3	而驰名中外	100	pre
-smxpui	3	而驰名中外	100	pre
-sn	0	仍称	2990	pre
-snu	0	仍称	2990	pre
-snue	0	仍称	2990	pre
-snueu	0	仍称	2990	pre
-snueua	0	仍称	2990	pre
-so	0	而死	71875	pre
-soe	0	而死	71875	pre
-soeu	0	而死	71875	pre
-soeuu	0	而死	71875	pre
-soeuua	0	而死	71875	pre
-sop	1	而死亡	17120	pre
-sop	1	而所谓	11355	pre
-sope	1	而死亡	17120	pre
-sopeo	1	而死亡	17120	pre
-sopeoe	1	而死亡	17120	pre
-sops	1	而所谓	11355	pre
-sopso	1	而所谓	11355	pre
-sopsou	1	而所谓	11355	pre
-soy	1	仍持续	100	pre
-soyh	1	仍持续	100	pre
-soyha	1	仍持续	100	pre
-soyhai	1	仍持续	100	pre
-sp	1	而死亡	17120	pre
-sp	1	而所谓	11355	pre
-spe	1	而死亡	17120	pre
-speu	1	而死亡	17120	pre
-speuo	1	而死亡	17120	pre
-speuoe	1	而死亡	17120	pre
-spu	1	而所谓	11355	pre
-spuu	1	而所谓	11355	pre
-spuuo	1	而所谓	11355	pre
-spuuoa	1	而所谓	11355	pre
-sr	0	而成	497365	pre
-srd	1	而成的	100	pre
-srdnu	1	而成的	100	pre
-srdnue	1	而成的	100	pre
-sre	0	而成	497365	pre
-sreu	0	而成	497365	pre
-sreua	0	而成	497365	pre
-sreuaa	0	而成	497365	pre
-ss	0	而创	3333	pre
-ssi	0	而创	3333	pre
-ssia	0	而创	3333	pre
-ssiai	0	而创	3333	pre
-ssiaii	0	而创	3333	pre
-ssyxi	3	而蟾蜍衔之	1	pre
-ssyxiu	3	而蟾蜍衔之	1	pre
-ssz	1	而创造	1111	pre
-sszgu	1	而创造	1111	pre
-sszgui	1	而创造	1111	pre
-sul	1	仍处于	100	pre
-sulu	1	仍处于	100	pre
-sulue	1	仍处于	100	pre
-sulueu	1	仍处于	100	pre
-suxp	3	而驰名中外	100	pre
-suxpa	3	而驰名中外	100	pre
-suxpau	3	而驰名中外	100	pre
-sv	0	而出	127045	pre
-sv	1	而产生	132525	pre
-sva	0	而出	127045	pre
-svai	0	而出	127045	pre
-svaii	0	而出	127045	pre
-svaiia	0	而出	127045	pre
-svm	1	而出名	5045	pre
-svmru	1	而出名	5045	pre
-svmrua	1	而出名	5045	pre
-svn	2	仍似少女	100	pre
-svnu	2	仍似少女	100	pre
-svnui	2	仍似少女	100	pre
-svnuii	2	仍似少女	100	pre
-svo	1	而产生	132525	pre
-svoe	1	而产生	132525	pre
-svoeu	1	而产生	132525	pre
-svoeue	1	而产生	132525	pre
-svy	1	而出现	42100	pre
-svya	1	而出现	42100	pre
-svyae	1	而出现	42100	pre
-svyaea	1	而出现	42100	pre
-sx	1	而随着	29350	pre
-sxa	1	而随着	29350	pre
-sxai	1	而随着	29350	pre
-sxaio	1	而随着	29350	pre
-sxaiou	1	而随着	29350	pre
-sy	1	而出现	42100	pre
-sy	1	仍持续	100	pre
-sya	1	而出现	42100	pre
-syai	1	而出现	42100	pre
-syaie	1	而出现	42100	pre
-syaiee	1	而出现	42100	pre
-syi	1	仍持续	100	pre
-syiu	1	仍持续	100	pre
-syiua	1	仍持续	100	pre
-syiuaa	1	仍持续	100	pre
-sz	1	而创造	1111	pre
-szi	1	而创造	1111	pre
-szia	1	而创造	1111	pre
-sziau	1	而创造	1111	pre
-sziaue	1	而创造	1111	pre
-t	0	而他	182475	pre
-t	0	而她	78075	pre
-t	0	而它	42645	pre
-t	0	而逃	16585	pre
-t	0	而退	13680	pre
-t	0	而谈	3925	pre
-tc	0	而他	182475	pre
-tc	0	而她	78075	pre
-tc	0	而它	42645	pre
-tca	0	而她	78075	pre
-tcau	0	而她	78075	pre
-tcaua	0	而她	78075	pre
-tcauai	0	而她	78075	pre
-tci	0	而他	182475	pre
-tcia	0	而他	182475	pre
-tciai	0	而他	182475	pre
-tciaia	0	而他	182475	pre
-tco	0	而它	42645	pre
-tcoo	0	而它	42645	pre
-tcoou	0	而它	42645	pre
-tcooua	0	而它	42645	pre
-tcq	1	而他却	7450	pre
-tcq	1	而她却	4190	pre
-tcqje	1	而他却	7450	pre
-tcqje	1	而她却	4190	pre
-tcqjea	1	而她却	4190	pre
-tcqjei	1	而他却	7450	pre
-tedx	3	而天下大治	2	pre
-tedxe	3	而天下大治	2	pre
-tedxea	3	而天下大治	2	pre
-tegx	3	而天下归之	5	pre
-tegxe	3	而天下归之	5	pre
-tegxeo	3	而天下归之	5	pre
-texl	3	而天下治矣	1	pre
-texle	3	而天下治矣	1	pre
-texlea	3	而天下治矣	1	pre
-tfk	1	而痛苦	7565	pre
-tfku	1	而痛苦	7565	pre
-tfkui	1	而痛苦	7565	pre
-tfkuio	1	而痛苦	7565	pre
-tg	1	而提供	10290	pre
-tgi	1	而提供	10290	pre
-tgiu	1	而提供	10290	pre
-tgiui	1	而提供	10290	pre
-tgiuie	1	而提供	10290	pre
-ti	0	而谈	3925	pre
-tio	0	而谈	3925	pre
-tioa	0	而谈	3925	pre
-tioao	0	而谈	3925	pre
-tioaou	0	而谈	3925	pre
-tipy	3	而太山为小	1	pre
-tipye	3	而太山为小	1	pre
-tipyei	3	而太山为小	1	pre
-tk	1	而痛苦	7565	pre
-tko	1	而痛苦	7565	pre
-tkoe	1	而痛苦	7565	pre
-tkoei	1	而痛苦	7565	pre
-tkoeii	1	而痛苦	7565	pre
-tog	1	而提供	10290	pre
-togc	1	而提供	10290	pre
-togci	1	而提供	10290	pre
-togcii	1	而提供	10290	pre
-tpq	1	而同期	8555	pre
-tpqze	1	而同期	8555	pre
-tpqzei	1	而同期	8555	pre
-tq	0	而逃	16585	pre
-tq	1	而同期	8555	pre
-tq	1	而他却	7450	pre
-tq	1	而她却	4190	pre
-tqa	1	而她却	4190	pre
-tqau	1	而她却	4190	pre
-tqaue	1	而她却	4190	pre
-tqaueo	1	而她却	4190	pre
-tqi	1	而同期	8555	pre
-tqi	1	而他却	7450	pre
-tqia	1	而同期	8555	pre
-tqia	1	而他却	7450	pre
-tqiae	1	而同期	8555	pre
-tqiae	1	而他却	7450	pre
-tqiaei	1	而同期	8555	pre
-tqiaeo	1	而他却	7450	pre
-tqu	0	而逃	16585	pre
-tquo	0	而逃	16585	pre
-tquoo	0	而逃	16585	pre
-tquooa	0	而逃	16585	pre
-tqz	1	而逃走	270	pre
-tqzte	1	而逃走	270	pre
-tqzteu	1	而逃走	270	pre
-trw	1	仍停留	100	pre
-trwtu	1	仍停留	100	pre
-trwtui	1	仍停留	100	pre
-ts	0	而退	13680	pre
-tsa	0	而退	13680	pre
-tsae	0	而退	13680	pre
-tsaeo	0	而退	13680	pre
-tsaeoa	0	而退	13680	pre
-tujq	3	而他自己却	100	pre
-tujqi	3	而他自己却	100	pre
-tujqie	3	而他自己却	100	pre
-tuz	2	仍停留在	5230	pre
-tuzi	2	仍停留在	5230	pre
-tuzia	2	仍停留在	5230	pre
-tuziae	2	仍停留在	5230	pre
-tvpyi	3	而太山为小	1	pre
-tvpyio	3	而太山为小	1	pre
-tw	1	仍停留	100	pre
-twi	1	仍停留	100	pre
-twio	1	仍停留	100	pre
-twiou	1	仍停留	100	pre
-twioua	1	仍停留	100	pre
-twz	2	仍停留在	5230	pre
-twzhi	2	仍停留在	5230	pre
-twzhiu	2	仍停留在	5230	pre
-tydxe	3	而天下大治	2	pre
-tydxee	3	而天下大治	2	pre
-tygxe	3	而天下归之	5	pre
-tygxei	3	而天下归之	5	pre
-tyxle	3	而天下治矣	1	pre
-tyxlea	3	而天下治矣	1	pre
-tz	1	而逃走	270	pre
-tzjqu	3	而他自己却	100	pre
-tzjqua	3	而他自己却	100	pre
-tzu	1	而逃走	270	pre
-tzuo	1	而逃走	270	pre
-tzuoe	1	而逃走	270	pre
-tzuoeo	1	而逃走	270	pre
-v	0	而是	500769	pre
-v	0	仍是	225250	pre
-v	0	而使	127690	pre
-v	0	而生	90080	pre
-v	0	而受	57425	pre
-v	0	而设	36880	pre
-val	2	仍是那样	100	pre
-valo	2	仍是那样	100	pre
-valoe	2	仍是那样	100	pre
-valoee	2	仍是那样	100	pre
-vav	2	而实际上	100	pre
-vavo	2	而实际上	100	pre
-vavoi	2	而实际上	100	pre
-vavoii	2	而实际上	100	pre
-vb	0	而收	5150	pre
-vb	1	而是把	15920	pre
-vba	0	而收	5150	pre
-vbai	0	而收	5150	pre
-vbaiu	0	而收	5150	pre
-vbaiue	0	而收	5150	pre
-vbo	1	而是把	15920	pre
-vboi	1	而是把	15920	pre
-vboii	1	而是把	15920	pre
-vboiiu	1	而是把	15920	pre
-vc	1	而生存	5055	pre
-vcu	1	而生存	5055	pre
-vcue	1	而生存	5055	pre
-vcuee	1	而生存	5055	pre
-vcueeu	1	而生存	5055	pre
-vd	0	而受	57425	pre
-vdu	0	而受	57425	pre
-vduo	0	而受	57425	pre
-vduoa	0	而受	57425	pre
-vduoao	0	而受	57425	pre
-ve	0	而谁	3020	pre
-ved	2	而是开端	100	pre
-vedo	2	而是开端	100	pre
-vedoe	2	而是开端	100	pre
-vedoeo	2	而是开端	100	pre
-veg	2	而是一个	843	pre
-vego	2	而是一个	843	pre
-veo	0	而谁	3020	pre
-veoa	0	而谁	3020	pre
-veoai	0	而谁	3020	pre
-veoaio	0	而谁	3020	pre
-vew	2	而胜于蓝	100	pre
-vewu	2	而胜于蓝	100	pre
-vewue	2	而胜于蓝	100	pre
-vewuei	2	而胜于蓝	100	pre
-vex	2	而是一种	32860	pre
-vexo	2	而是一种	32860	pre
-vh	1	而是会	100	pre
-vho	1	而是会	100	pre
-vhoi	1	而是会	100	pre
-vhoii	1	而是会	100	pre
-vhoiie	1	而是会	100	pre
-vin	2	仍是少年	187	pre
-vino	2	仍是少年	187	pre
-vinou	2	仍是少年	187	pre
-vinouu	2	仍是少年	187	pre
-vip	2	而是因为	37740	pre
-vipo	2	而是因为	37740	pre
-vipoa	2	而是因为	37740	pre
-vipoao	2	而是因为	37740	pre
-vj	0	而设	36880	pre
-vjo	0	而设	36880	pre
-vjoa	0	而设	36880	pre
-vjoau	0	而设	36880	pre
-vjoaua	0	而设	36880	pre
-vjv	2	而实际上	100	pre
-vjvso	2	而实际上	100	pre
-vjvsoa	2	而实际上	100	pre
-vk	0	而是	500769	pre
-vk	0	仍是	225250	pre
-vkb	1	而是把	15920	pre
-vkbpi	1	而是把	15920	pre
-vkbpio	1	而是把	15920	pre
-vkd	2	而是开端	100	pre
-vkdmo	2	而是开端	100	pre
-vkdmoe	2	而是开端	100	pre
-vkh	1	而是会	100	pre
-vkhsi	1	而是会	100	pre
-vkhsio	1	而是会	100	pre
-vkl	1	而是要	49990	pre
-vkl	1	而是由	18725	pre
-vkl	1	而是有	11590	pre
-vkl	1	而事业	845	pre
-vklge	1	而是要	49990	pre
-vklgeo	1	而是要	49990	pre
-vklji	1	而事业	845	pre
-vkljie	1	而事业	845	pre
-vklte	1	而是有	11590	pre
-vklteo	1	而是有	11590	pre
-vklti	1	而是由	18725	pre
-vkltio	1	而是由	18725	pre
-vkn	1	仍是你	100	pre
-vkno	1	仍是你	100	pre
-vknoi	1	仍是你	100	pre
-vknoio	1	仍是你	100	pre
-vko	0	而是	500769	pre
-vko	0	仍是	225250	pre
-vkoi	0	而是	500769	pre
-vkoi	0	仍是	225250	pre
-vkoie	0	而是	500769	pre
-vkoie	0	仍是	225250	pre
-vkoiei	0	而是	500769	pre
-vkoiei	0	仍是	225250	pre
-vkp	1	而是怕	100	pre
-vkpfo	1	而是怕	100	pre
-vkpfoo	1	而是怕	100	pre
-vkt	1	而是他	10265	pre
-vkt	1	而是她	3645	pre
-vktca	1	而是她	3645	pre
-vktcao	1	而是她	3645	pre
-vktci	1	而是他	10265	pre
-vktcio	1	而是他	10265	pre
-vkv	1	而是说	10330	pre
-vkvzo	1	而是说	10330	pre
-vkvzoo	1	而是说	10330	pre
-vkx	1	而是指	9999	pre
-vkxo	1	而是指	9999	pre
-vkxoi	1	而是指	9999	pre
-vkxoio	1	而是指	9999	pre
-vkz	1	而是在	100	pre
-vkzhe	1	而是在	100	pre
-vkzheo	1	而是在	100	pre
-vl	1	而是要	49990	pre
-vl	1	而是由	18725	pre
-vl	1	而是有	11590	pre
-vl	1	而失业	1165	pre
-vl	1	而事业	845	pre
-vle	1	而事业	845	pre
-vlei	1	而事业	845	pre
-vleii	1	而事业	845	pre
-vleiii	1	而事业	845	pre
-vlg	2	而是一个	843	pre
-vlgjo	2	而是一个	843	pre
-vlgjoe	2	而是一个	843	pre
-vlo	1	而是要	49990	pre
-vlo	1	而是由	18725	pre
-vlo	1	而是有	11590	pre
-vloi	1	而是要	49990	pre
-vloi	1	而是由	18725	pre
-vloi	1	而是有	11590	pre
-vloie	1	而是要	49990	pre
-vloie	1	而是有	11590	pre
-vloiei	1	而是要	49990	pre
-vloieu	1	而是有	11590	pre
-vloii	1	而是由	18725	pre
-vloiia	1	而是由	18725	pre
-vlp	2	而是因为	37740	pre
-vlpso	2	而是因为	37740	pre
-vlpsoi	2	而是因为	37740	pre
-vlu	1	而失业	1165	pre
-vlue	1	而失业	1165	pre
-vluei	1	而失业	1165	pre
-vlueii	1	而失业	1165	pre
-vlw	2	而胜于蓝	100	pre
-vlwi	2	而胜于蓝	100	pre
-vlwiu	2	而胜于蓝	100	pre
-vlwiue	2	而胜于蓝	100	pre
-vlx	2	而是一种	32860	pre
-vlxpo	2	而是一种	32860	pre
-vlxpoe	2	而是一种	32860	pre
-vm	1	而神秘	100	pre
-vmdzu	3	而声名大噪	100	pre
-vmdzue	3	而声名大噪	100	pre
-vmo	1	而神秘	100	pre
-vmoa	1	而神秘	100	pre
-vmoau	1	而神秘	100	pre
-vmoaue	1	而神秘	100	pre
-vmzdo	3	而神明自得	3	pre
-vmzdou	3	而神明自得	3	pre
-vn	0	而生	90080	pre
-vn	1	仍是你	100	pre
-vnc	1	而生存	5055	pre
-vncye	1	而生存	5055	pre
-vncyeu	1	而生存	5055	pre
-vnl	2	仍是那样	100	pre
-vnlso	2	仍是那样	100	pre
-vnlsoa	2	仍是那样	100	pre
-vno	1	仍是你	100	pre
-vnoi	1	仍是你	100	pre
-vnoii	1	仍是你	100	pre
-vnoiiu	1	仍是你	100	pre
-vnq	1	而生气	2435	pre
-vnqku	1	而生气	2435	pre
-vnqkuu	1	而生气	2435	pre
-vns	1	而生产	9140	pre
-vnsi	1	而生产	9140	pre
-vnsio	1	而生产	9140	pre
-vnsiou	1	而生产	9140	pre
-vnu	0	而生	90080	pre
-vnue	0	而生	90080	pre
-vnuee	0	而生	90080	pre
-vnueei	0	而生	90080	pre
-vo	0	而使	127690	pre
-voi	0	而使	127690	pre
-voie	0	而使	127690	pre
-voiei	0	而使	127690	pre
-voieia	0	而使	127690	pre
-voqp	3	而世之奇伟	1	pre
-voqpe	3	而世之奇伟	1	pre
-voqpei	3	而世之奇伟	1	pre
-vos	1	而时常	100	pre
-vose	1	而时常	100	pre
-vosei	1	而时常	100	pre
-voseio	1	而时常	100	pre
-vov	2	而事实上	100	pre
-vove	2	而事实上	100	pre
-voveo	2	而事实上	100	pre
-voveoi	2	而事实上	100	pre
-vow	2	而是为了	21935	pre
-vowo	2	而是为了	21935	pre
-vowou	2	而是为了	21935	pre
-vowoua	2	而是为了	21935	pre
-vozd	3	而神明自得	3	pre
-vozdo	3	而神明自得	3	pre
-vozdou	3	而神明自得	3	pre
-vp	1	而是怕	100	pre
-vpl	2	仍是朋友	100	pre
-vplto	2	仍是朋友	100	pre
-vpltou	2	仍是朋友	100	pre
-vpo	1	而是怕	100	pre
-vpoi	1	而是怕	100	pre
-vpoio	1	而是怕	100	pre
-vpoioo	1	而是怕	100	pre
-vpw	2	而是为了	21935	pre
-vpwno	2	而是为了	21935	pre
-vpwnoo	2	而是为了	21935	pre
-vq	1	而生气	2435	pre
-vq	1	而上去	100	pre
-vqi	1	而上去	100	pre
-vqie	1	而上去	100	pre
-vqiee	1	而上去	100	pre
-vqieeo	1	而上去	100	pre
-vqu	1	而生气	2435	pre
-vque	1	而生气	2435	pre
-vqueu	1	而生气	2435	pre
-vqueue	1	而生气	2435	pre
-vrn	2	仍深爱你	100	pre
-vrno	2	仍深爱你	100	pre
-vrnoa	2	仍深爱你	100	pre
-vrnoau	2	仍深爱你	100	pre
-vs	0	而上	9999	pre
-vs	0	而睡	4280	pre
-vs	1	而生产	9140	pre
-vs	1	而时常	100	pre
-vsi	0	而上	9999	pre
-vsi	0	而睡	4280	pre
-vsia	0	而睡	4280	pre
-vsiau	0	而睡	4280	pre
-vsiaue	0	而睡	4280	pre
-vsie	0	而上	9999	pre
-vsiee	0	而上	9999	pre
-vsieee	0	而上	9999	pre
-vso	1	而时常	100	pre
-vsoi	1	而时常	100	pre
-vsoii	1	而时常	100	pre
-vsoiio	1	而时常	100	pre
-vsq	1	而上去	100	pre
-vsqhe	1	而上去	100	pre
-vsqhei	1	而上去	100	pre
-vsu	1	而生产	9140	pre
-vsue	1	而生产	9140	pre
-vsueo	1	而生产	9140	pre
-vsueoe	1	而生产	9140	pre
-vsw	1	而上来	100	pre
-vswu	1	而上来	100	pre
-vswue	1	而上来	100	pre
-vswuei	1	而上来	100	pre
-vt	1	而是他	10265	pre
-vt	1	而是她	3645	pre
-vto	1	而是他	10265	pre
-vto	1	而是她	3645	pre
-vtoi	1	而是他	10265	pre
-vtoi	1	而是她	3645	pre
-vtoia	1	而是她	3645	pre
-vtoiau	1	而是她	3645	pre
-vtoii	1	而是他	10265	pre
-vtoiia	1	而是他	10265	pre
-vu	0	仍属	18310	pre
-vua	0	仍属	18310	pre
-vuae	0	仍属	18310	pre
-vuaeu	0	仍属	18310	pre
-vuaeui	0	仍属	18310	pre
-vudz	3	而声名大噪	100	pre
-vudze	3	而声名大噪	100	pre
-vudzeo	3	而声名大噪	100	pre
-vul	2	仍是朋友	100	pre
-vulo	2	仍是朋友	100	pre
-vulou	2	仍是朋友	100	pre
-vuloue	2	仍是朋友	100	pre
-vun	2	仍深爱你	100	pre
-vuna	2	仍深爱你	100	pre
-vunao	2	仍深爱你	100	pre
-vunaoi	2	仍深爱你	100	pre
-vv	1	而是说	10330	pre
-vvn	2	仍是少年	187	pre
-vvni	2	仍是少年	187	pre
-vvnio	2	仍是少年	187	pre
-vvnioi	2	仍是少年	187	pre
-vvo	1	而是说	10330	pre
-vvoi	1	而是说	10330	pre
-vvoio	1	而是说	10330	pre
-vvoioa	1	而是说	10330	pre
-vvv	2	而事实上	100	pre
-vvvse	2	而事实上	100	pre
-vvvseo	2	而事实上	100	pre
-vw	1	而上来	100	pre
-vwi	1	而上来	100	pre
-vwie	1	而上来	100	pre
-vwiee	1	而上来	100	pre
-vwieeo	1	而上来	100	pre
-vx	1	而是指	9999	pre
-vxo	1	而是指	9999	pre
-vxoi	1	而是指	9999	pre
-vxoii	1	而是指	9999	pre
-vxoiiu	1	而是指	9999	pre
-vxqpo	3	而世之奇伟	1	pre
-vxqpoe	3	而世之奇伟	1	pre
-vym	1	而神秘	100	pre
-vymku	1	而神秘	100	pre
-vymkuo	1	而神秘	100	pre
-vz	0	而说	17175	pre
-vz	1	而是在	100	pre
-vzl	1	而失业	1165	pre
-vzlji	1	而失业	1165	pre
-vzljiu	1	而失业	1165	pre
-vzo	0	而说	17175	pre
-vzo	1	而是在	100	pre
-vzoa	0	而说	17175	pre
-vzoao	0	而说	17175	pre
-vzoaou	0	而说	17175	pre
-vzoi	1	而是在	100	pre
-vzoie	1	而是在	100	pre
-vzoieu	1	而是在	100	pre
-w	0	而来	329240	pre
-w	0	而立	39930	pre
-w	0	而论	25825	pre
-w	0	而乐	6330	pre
-w	0	而令	3333	pre
-w	0	而落	111	pre
-walm	3	而六马仰秣	1	pre
-walmo	3	而六马仰秣	1	pre
-walmou	3	而六马仰秣	1	pre
-wd	1	而来的	100	pre
-wde	1	而来的	100	pre
-wdeo	1	而来的	100	pre
-wdeou	1	而来的	100	pre
-wdeoui	1	而来的	100	pre
-weg	2	而另一个	11575	pre
-wego	2	而另一个	11575	pre
-wej	2	仍陋袭简	100	pre
-weja	2	仍陋袭简	100	pre
-wejau	2	仍陋袭简	100	pre
-wejauu	2	仍陋袭简	100	pre
-wevr	3	而霖雨十日	1	pre
-wevre	3	而霖雨十日	1	pre
-wevreo	3	而霖雨十日	1	pre
-wex	2	而另一种	3910	pre
-wexo	2	而另一种	3910	pre
-wezm	3	仍历历在目	100	pre
-wezme	3	仍历历在目	100	pre
-wezmei	3	仍历历在目	100	pre
-wf	1	而立法	735	pre
-wfo	1	而立法	735	pre
-wfoe	1	而立法	735	pre
-wfoea	1	而立法	735	pre
-wfoeae	1	而立法	735	pre
-wgyvu	3	仍怜故乡水	1180	pre
-wgyvua	3	仍怜故乡水	1180	pre
-wj	0	而乐	6330	pre
-wju	0	而乐	6330	pre
-wjua	0	而乐	6330	pre
-wjuai	0	而乐	6330	pre
-wjuaiu	0	而乐	6330	pre
-wk	0	而立	39930	pre
-wk	0	而落	111	pre
-wkf	1	而立法	735	pre
-wkfpa	1	而立法	735	pre
-wkfpao	1	而立法	735	pre
-wki	0	而落	111	pre
-wkii	0	而落	111	pre
-wkiia	0	而落	111	pre
-wkiiau	0	而落	111	pre
-wko	0	而立	39930	pre
-wkoe	0	而立	39930	pre
-wkoeo	0	而立	39930	pre
-wkoeou	0	而立	39930	pre
-wkw	1	而莉莉	100	pre
-wkwzi	1	而莉莉	100	pre
-wkwzii	1	而莉莉	100	pre
-wl	0	而论	25825	pre
-wl	0	而令	3333	pre
-wl	1	而另一	32590	pre
-wl	1	而另有	100	pre
-wlg	2	而另一个	11575	pre
-wlgjo	2	而另一个	11575	pre
-wlgjoe	2	而另一个	11575	pre
-wli	0	而令	3333	pre
-wlio	0	而令	3333	pre
-wlioa	0	而令	3333	pre
-wlioao	0	而令	3333	pre
-wll	1	而另一	32590	pre
-wll	1	而另有	100	pre
-wllte	1	而另有	100	pre
-wllteo	1	而另有	100	pre
-wllze	1	而另一	32590	pre
-wllzeo	1	而另一	32590	pre
-wlo	0	而论	25825	pre
-wlo	1	而另一	32590	pre
-wlo	1	而另有	100	pre
-wloa	0	而论	25825	pre
-wloa	1	而另一	32590	pre
-wloa	1	而另有	100	pre
-wloae	1	而另一	32590	pre
-wloae	1	而另有	100	pre
-wloaee	1	而另一	32590	pre
-wloaeu	1	而另有	100	pre
-wloai	0	而论	25825	pre
-wloaiu	0	而论	25825	pre
-wlvre	3	而霖雨十日	1	pre
-wlvreu	3	而霖雨十日	1	pre
-wlx	2	而另一种	3910	pre
-wlxpo	2	而另一种	3910	pre
-wlxpoe	2	而另一种	3910	pre
-wmlma	3	而六马仰秣	1	pre
-wmlmai	3	而六马仰秣	1	pre
-won	2	而立之年	7280	pre
-wono	2	而立之年	7280	pre
-wonoa	2	而立之年	7280	pre
-wonoau	2	而立之年	7280	pre
-ws	1	而累死	100	pre
-wsi	1	而累死	100	pre
-wsia	1	而累死	100	pre
-wsiae	1	而累死	100	pre
-wsiaeu	1	而累死	100	pre
-wss	1	而累死	100	pre
-wsso	1	而累死	100	pre
-wssoe	1	而累死	100	pre
-wssoei	1	而累死	100	pre
-wu	0	而来	329240	pre
-wud	1	而来的	100	pre
-wudn	1	而来的	100	pre
-wudnu	1	而来的	100	pre
-wudnue	1	而来的	100	pre
-wue	0	而来	329240	pre
-wueo	0	而来	329240	pre
-wueou	0	而来	329240	pre
-wueoue	0	而来	329240	pre
-wuyv	3	仍怜故乡水	1180	pre
-wuyvo	3	仍怜故乡水	1180	pre
-wuyvoa	3	仍怜故乡水	1180	pre
-ww	1	而莉莉	100	pre
-wwi	1	而莉莉	100	pre
-wwii	1	而莉莉	100	pre
-wwiii	1	而莉莉	100	pre
-wwiiii	1	而莉莉	100	pre
-wwzme	3	仍历历在目	100	pre
-wwzmee	3	仍历历在目	100	pre
-wxn	2	而立之年	7280	pre
-wxni	2	而立之年	7280	pre
-wxnio	2	而立之年	7280	pre
-wxnioo	2	而立之年	7280	pre
-wyj	2	仍陋袭简	100	pre
-wyji	2	仍陋袭简	100	pre
-wyjia	2	仍陋袭简	100	pre
-wyjiae	2	仍陋袭简	100	pre
-x	0	而这	270265	pre
-x	0	而只	89665	pre
-x	0	而至	56430	pre
-x	0	而致	25885	pre
-x	0	而战	23255	pre
-x	0	而知	18250	pre
-xa	0	而战	23255	pre
-xad	1	而战斗	3290	pre
-xadd	1	而战斗	3290	pre
-xaddo	1	而战斗	3290	pre
-xaddoi	1	而战斗	3290	pre
-xai	0	而战	23255	pre
-xaie	0	而战	23255	pre
-xaiee	0	而战	23255	pre
-xaieea	0	而战	23255	pre
-xal	2	仍致力于	100	pre
-xale	2	仍致力于	100	pre
-xaleu	2	仍致力于	100	pre
-xaleue	2	仍致力于	100	pre
-xapl	3	而知也无涯	28	pre
-xaplu	3	而知也无涯	28	pre
-xaplua	3	而知也无涯	28	pre
-xc	0	而终	13730	pre
-xc	1	而这次	18575	pre
-xca	0	而终	13730	pre
-xcaa	0	而终	13730	pre
-xcaau	0	而终	13730	pre
-xcaaua	0	而终	13730	pre
-xco	1	而这次	18575	pre
-xcoe	1	而这次	18575	pre
-xcoeo	1	而这次	18575	pre
-xcoeoe	1	而这次	18575	pre
-xd	1	而战斗	3290	pre
-xdbco	3	而中道崩殂	6	pre
-xdbcoi	3	而中道崩殂	6	pre
-xdi	1	而战斗	3290	pre
-xdie	1	而战斗	3290	pre
-xdieo	1	而战斗	3290	pre
-xdieoo	1	而战斗	3290	pre
-xec	2	而这一次	5335	pre
-xeco	2	而这一次	5335	pre
-xeq	2	而这一切	16575	pre
-xeqo	2	而这一切	16575	pre
-xg	0	仍照	1330	pre
-xgo	0	仍照	1330	pre
-xgoi	0	仍照	1330	pre
-xgoio	0	仍照	1330	pre
-xgoioo	0	仍照	1330	pre
-xhm	1	而著名	5865	pre
-xhmru	1	而著名	5865	pre
-xhmrui	1	而著名	5865	pre
-xhs	1	而著称	22270	pre
-xhsnu	1	而著称	22270	pre
-xhsnui	1	而著称	22270	pre
-xil	1	而转移	2880	pre
-xilo	1	而转移	2880	pre
-xilou	1	而转移	2880	pre
-xiloue	1	而转移	2880	pre
-xj	0	而这	270265	pre
-xjc	1	而这次	18575	pre
-xjcko	1	而这次	18575	pre
-xjckoo	1	而这次	18575	pre
-xjl	1	而这样	100	pre
-xjlse	1	而这样	100	pre
-xjlseo	1	而这样	100	pre
-xjo	0	而这	270265	pre
-xjoe	0	而这	270265	pre
-xjoeo	0	而这	270265	pre
-xjoeoa	0	而这	270265	pre
-xjv	1	而这时	100	pre
-xjvo	1	而这时	100	pre
-xjvoo	1	而这时	100	pre
-xjvooo	1	而这时	100	pre
-xjy	1	而这些	117370	pre
-xjyni	1	而这些	117370	pre
-xjynio	1	而这些	117370	pre
-xk	0	而至	56430	pre
-xk	0	而致	25885	pre
-xke	0	而至	56430	pre
-xke	0	而致	25885	pre
-xkea	0	而至	56430	pre
-xkea	0	而致	25885	pre
-xkeae	0	而至	56430	pre
-xkeaeo	0	而至	56430	pre
-xkeau	0	而致	25885	pre
-xkeaue	0	而致	25885	pre
-xl	1	而转移	2880	pre
-xl	1	而这样	100	pre
-xlc	2	而这一次	5335	pre
-xlcko	2	而这一次	5335	pre
-xlckoe	2	而这一次	5335	pre
-xle	1	而转移	2880	pre
-xlea	1	而转移	2880	pre
-xleau	1	而转移	2880	pre
-xleaue	1	而转移	2880	pre
-xlo	1	而这样	100	pre
-xloe	1	而这样	100	pre
-xloee	1	而这样	100	pre
-xloeeo	1	而这样	100	pre
-xlpla	3	而知也无涯	28	pre
-xlplae	3	而知也无涯	28	pre
-xlq	2	而这一切	16575	pre
-xlqjo	2	而这一切	16575	pre
-xlqjoe	2	而这一切	16575	pre
-xm	1	而著名	5865	pre
-xmi	1	而著名	5865	pre
-xmii	1	而著名	5865	pre
-xmiiu	1	而著名	5865	pre
-xmiiua	1	而著名	5865	pre
-xo	0	而止	17340	pre
-xobc	3	而中道崩殂	6	pre
-xobci	3	而中道崩殂	6	pre
-xobcie	3	而中道崩殂	6	pre
-xogx	3	而众星共之	37	pre
-xogxi	3	而众星共之	37	pre
-xogxio	3	而众星共之	37	pre
-xoi	0	而止	17340	pre
-xoie	0	而止	17340	pre
-xoiei	0	而止	17340	pre
-xoieie	0	而止	17340	pre
-xpy	2	仍驻我心	100	pre
-xpyca	2	仍驻我心	100	pre
-xpycau	2	仍驻我心	100	pre
-xs	1	而著称	22270	pre
-xsi	1	而著称	22270	pre
-xsii	1	而著称	22270	pre
-xsiiu	1	而著称	22270	pre
-xsiiue	1	而著称	22270	pre
-xuww	3	而这种力量	100	pre
-xuwwo	3	而这种力量	100	pre
-xuwwoo	3	而这种力量	100	pre
-xuy	2	仍驻我心	100	pre
-xuya	2	仍驻我心	100	pre
-xuyae	2	仍驻我心	100	pre
-xuyaeo	2	仍驻我心	100	pre
-xv	1	而这时	100	pre
-xvo	1	而这时	100	pre
-xvoe	1	而这时	100	pre
-xvoeo	1	而这时	100	pre
-xvoeoi	1	而这时	100	pre
-xwl	2	仍致力于	100	pre
-xwlu	2	仍致力于	100	pre
-xwlue	2	仍致力于	100	pre
-xwluea	2	仍致力于	100	pre
-xxwwu	3	而这种力量	100	pre
-xxwwua	3	而这种力量	100	pre
-xy	1	而这些	117370	pre
-xygxo	3	而众星共之	37	pre
-xygxoe	3	而众星共之	37	pre
-xyo	1	而这些	117370	pre
-xyoe	1	而这些	117370	pre
-xyoei	1	而这些	117370	pre
-xyoeie	1	而这些	117370	pre
-xz	0	而只	89665	pre
-xz	0	而知	18250	pre
-xzo	0	而只	89665	pre
-xzou	0	而只	89665	pre
-xzouo	0	而只	89665	pre
-xzouoo	0	而只	89665	pre
-xzu	0	而知	18250	pre
-xzue	0	而知	18250	pre
-xzueo	0	而知	18250	pre
-xzueoo	0	而知	18250	pre
-y	0	而下	86135	pre
-y	0	而行	72215	pre
-y	0	仍需	38195	pre
-y	0	而新	31480	pre
-y	0	而向	20075	pre
-y	0	而显	16130	pre
-yal	2	仍需注意	100	pre
-yale	2	仍需注意	100	pre
-yaleo	2	仍需注意	100	pre
-yaleoo	2	仍需注意	100	pre
-yas	2	仍需观察	100	pre
-yase	2	仍需观察	100	pre
-yaseo	2	仍需观察	100	pre
-yaseoo	2	仍需观察	100	pre
-yaw	2	仍须努力	875	pre
-yaw	2	仍需努力	100	pre
-yawe	2	仍需努力	100	pre
-yaweu	2	仍需努力	100	pre
-yaweua	2	仍需努力	100	pre
-yawu	2	仍须努力	875	pre
-yawuu	2	仍须努力	875	pre
-yawuua	2	仍须努力	875	pre
-yaz	1	而现在	108315	pre
-yazh	1	而现在	108315	pre
-yazhe	1	而现在	108315	pre
-yazhee	1	而现在	108315	pre
-ybh	2	仍学不会	222	pre
-ybhso	2	仍学不会	222	pre
-ybhsoe	2	仍学不会	222	pre
-ybk	1	而羞愧	100	pre
-ybkso	1	而羞愧	100	pre
-ybksoo	1	而羞愧	100	pre
-yc	0	而新	31480	pre
-yco	0	而新	31480	pre
-ycoe	0	而新	31480	pre
-ycoeu	0	而新	31480	pre
-ycoeuu	0	而新	31480	pre
-ydd	2	仍需等待	100	pre
-yddhe	2	仍需等待	100	pre
-yddheu	2	仍需等待	100	pre
-yeh	2	仍学不会	222	pre
-yeho	2	仍学不会	222	pre
-yehou	2	仍学不会	222	pre
-yehoui	2	仍学不会	222	pre
-yelj	3	仍心有余悸	100	pre
-yeljo	3	仍心有余悸	100	pre
-yeljoo	3	仍心有余悸	100	pre
-yepj	3	仍悬而未决	100	pre
-yepji	3	仍悬而未决	100	pre
-yepjio	3	仍悬而未决	100	pre
-yevj	3	仍需要时间	100	pre
-yevje	3	仍需要时间	100	pre
-yevjeo	3	仍需要时间	100	pre
-yf	0	而下	86135	pre
-yfe	0	而下	86135	pre
-yfei	0	而下	86135	pre
-yfeio	0	而下	86135	pre
-yfeioo	0	而下	86135	pre
-yfj	1	而下降	4065	pre
-yfjsa	1	而下降	4065	pre
-yfjsae	1	而下降	4065	pre
-yfq	1	而下去	100	pre
-yfqhe	1	而下去	100	pre
-yfqhee	1	而下去	100	pre
-yfw	1	而下来	100	pre
-yfwu	1	而下来	100	pre
-yfwue	1	而下来	100	pre
-yfwuee	1	而下来	100	pre
-yg	0	而笑	11255	pre
-ygs	2	仍需观察	100	pre
-ygspe	2	仍需观察	100	pre
-ygspea	2	仍需观察	100	pre
-ygu	0	而笑	11255	pre
-ygue	0	而笑	11255	pre
-ygueu	0	而笑	11255	pre
-ygueue	0	而笑	11255	pre
-ygx	2	仍需关注	100	pre
-ygxhe	2	仍需关注	100	pre
-ygxheo	2	仍需关注	100	pre
-yhy	1	而旭旭	100	pre
-yhyhu	1	而旭旭	100	pre
-yhyhuu	1	而旭旭	100	pre
-yi	0	而显	16130	pre
-yi	0	而选	2222	pre
-yin	2	仍想念你	1	pre
-yine	2	仍想念你	1	pre
-yineo	2	仍想念你	1	pre
-yineoi	2	仍想念你	1	pre
-yio	0	而显	16130	pre
-yioi	0	而显	16130	pre
-yioii	0	而显	16130	pre
-yioiii	0	而显	16130	pre
-yit	2	仍需警惕	100	pre
-yite	2	仍需警惕	100	pre
-yitei	2	仍需警惕	100	pre
-yiteio	2	仍需警惕	100	pre
-yiu	0	而选	2222	pre
-yiue	0	而选	2222	pre
-yiueo	0	而选	2222	pre
-yiueoa	0	而选	2222	pre
-yj	1	而下降	4065	pre
-yje	1	而下降	4065	pre
-yjei	1	而下降	4065	pre
-yjeia	1	而下降	4065	pre
-yjeiai	1	而下降	4065	pre
-yjt	2	仍需警惕	100	pre
-yjtke	2	仍需警惕	100	pre
-yjtkei	2	仍需警惕	100	pre
-yjv	2	仍需谨慎	100	pre
-yjvle	2	仍需谨慎	100	pre
-yjvleo	2	仍需谨慎	100	pre
-yk	1	而羞愧	100	pre
-yko	1	而羞愧	100	pre
-ykou	1	而羞愧	100	pre
-ykouo	1	而羞愧	100	pre
-ykouoo	1	而羞愧	100	pre
-yl	1	仍需要	10885	pre
-yle	1	仍需要	10885	pre
-yleo	1	仍需要	10885	pre
-yleoe	1	仍需要	10885	pre
-yleoei	1	仍需要	10885	pre
-yllje	3	仍心有余悸	100	pre
-ylljei	3	仍心有余悸	100	pre
-ylvje	3	仍需要时间	100	pre
-ylvjeo	3	仍需要时间	100	pre
-ynn	2	仍想念你	1	pre
-ynno	2	仍想念你	1	pre
-ynnoe	2	仍想念你	1	pre
-ynnoei	2	仍想念你	1	pre
-ynw	2	仍须努力	875	pre
-ynw	2	仍需努力	100	pre
-ynwke	2	仍需努力	100	pre
-ynwkea	2	仍需努力	100	pre
-ynwku	2	仍须努力	875	pre
-ynwkua	2	仍须努力	875	pre
-yoj	2	仍需时间	100	pre
-yoje	2	仍需时间	100	pre
-yojei	2	仍需时间	100	pre
-yojeio	2	仍需时间	100	pre
-yor	2	仍需时日	100	pre
-yore	2	仍需时日	100	pre
-yorei	2	仍需时日	100	pre
-yoreio	2	仍需时日	100	pre
-yov	2	仍需谨慎	100	pre
-yove	2	仍需谨慎	100	pre
-yovea	2	仍需谨慎	100	pre
-yoveao	2	仍需谨慎	100	pre
-yox	2	仍需关注	100	pre
-yoxe	2	仍需关注	100	pre
-yoxeu	2	仍需关注	100	pre
-yoxeua	2	仍需关注	100	pre
-yq	1	而下去	100	pre
-yqe	1	而下去	100	pre
-yqei	1	而下去	100	pre
-yqeie	1	而下去	100	pre
-yqeieo	1	而下去	100	pre
-yr	0	而行	72215	pre
-yrpje	3	仍悬而未决	100	pre
-yrpjee	3	仍悬而未决	100	pre
-yrs	1	而形成	3093	pre
-yrsre	1	而形成	3093	pre
-yrsree	1	而形成	3093	pre
-yru	0	而行	72215	pre
-yruu	0	而行	72215	pre
-yruue	0	而行	72215	pre
-yruuee	0	而行	72215	pre
-yrv	1	而行事	100	pre
-yrvke	1	而行事	100	pre
-yrvkeu	1	而行事	100	pre
-yrx	1	而行之	4555	pre
-yrxzo	1	而行之	4555	pre
-yrxzou	1	而行之	4555	pre
-ys	0	而向	20075	pre
-ys	1	而形成	3093	pre
-yse	1	而形成	3093	pre
-ysee	1	而形成	3093	pre
-yseee	1	而形成	3093	pre
-yseeeu	1	而形成	3093	pre
-ysu	0	而向	20075	pre
-ysui	0	而向	20075	pre
-ysuio	0	而向	20075	pre
-ysuioo	0	而向	20075	pre
-yud	2	仍需等待	100	pre
-yude	2	仍需等待	100	pre
-yudee	2	仍需等待	100	pre
-yudeeu	2	仍需等待	100	pre
-yv	0	仍需	38195	pre
-yv	0	仍须	10120	pre
-yv	1	而行事	100	pre
-yve	0	仍需	38195	pre
-yveo	0	仍需	38195	pre
-yveoe	0	仍需	38195	pre
-yveoeu	0	仍需	38195	pre
-yvj	2	仍需时间	100	pre
-yvjme	2	仍需时间	100	pre
-yvjmeo	2	仍需时间	100	pre
-yvl	1	仍需要	10885	pre
-yvlge	1	仍需要	10885	pre
-yvlgee	1	仍需要	10885	pre
-yvr	2	仍需时日	100	pre
-yvrke	2	仍需时日	100	pre
-yvrkeo	2	仍需时日	100	pre
-yvu	0	仍须	10120	pre
-yvu	1	而行事	100	pre
-yvuu	0	仍须	10120	pre
-yvuu	1	而行事	100	pre
-yvuue	0	仍须	10120	pre
-yvuue	1	而行事	100	pre
-yvuuei	1	而行事	100	pre
-yvuueu	0	仍须	10120	pre
-yw	0	而写	15435	pre
-yw	0	仍学	222	pre
-yw	1	而下来	100	pre
-ywe	1	而下来	100	pre
-ywei	1	而下来	100	pre
-yweie	1	而下来	100	pre
-yweieo	1	而下来	100	pre
-ywo	0	而写	15435	pre
-ywo	0	仍学	222	pre
-ywoa	0	而写	15435	pre
-ywoae	0	而写	15435	pre
-ywoaea	0	而写	15435	pre
-ywoo	0	仍学	222	pre
-ywooa	0	仍学	222	pre
-ywooai	0	仍学	222	pre
-yx	1	而行之	4555	pre
-yxl	2	仍需注意	100	pre
-yxlke	2	仍需注意	100	pre
-yxlkea	2	仍需注意	100	pre
-yxu	1	而行之	4555	pre
-yxuu	1	而行之	4555	pre
-yxuuo	1	而行之	4555	pre
-yxuuoa	1	而行之	4555	pre
-yy	1	而旭旭	100	pre
-yyu	1	而旭旭	100	pre
-yyua	1	而旭旭	100	pre
-yyuau	1	而旭旭	100	pre
-yyuaua	1	而旭旭	100	pre
-yz	1	而现在	108315	pre
-yze	1	而现在	108315	pre
-yzee	1	而现在	108315	pre
-yzeee	1	而现在	108315	pre
-yzeeeu	1	而现在	108315	pre
-z	0	而在	500313	pre
-z	0	仍在	183325	pre
-z	0	而做	83280	pre
-z	0	而走	24415	pre
-z	0	而坐	21885	pre
-z	0	而遭	20390	pre
-zahs	3	而子桑户死	1	pre
-zahsa	3	而子桑户死	1	pre
-zahsae	3	而子桑户死	1	pre
-zap	2	仍在观望	100	pre
-zape	2	仍在观望	100	pre
-zapeo	2	仍在观望	100	pre
-zapeoo	2	仍在观望	100	pre
-zaq	2	而自己却	100	pre
-zaqu	2	而自己却	100	pre
-zaque	2	而自己却	100	pre
-zaquee	2	而自己却	100	pre
-zas	2	仍在加速	100	pre
-zase	2	仍在加速	100	pre
-zaseu	2	仍在加速	100	pre
-zaseue	2	仍在加速	100	pre
-zav	2	仍在测试	100	pre
-zave	2	仍在测试	100	pre
-zavea	2	仍在测试	100	pre
-zaveao	2	仍在测试	100	pre
-zavv	3	而自己手上	100	pre
-zavvu	3	而自己手上	100	pre
-zavvui	3	而自己手上	100	pre
-zavx	3	仍在建设中	100	pre
-zavxe	3	仍在建设中	100	pre
-zavxei	3	仍在建设中	100	pre
-zaw	2	仍在努力	100	pre
-zawe	2	仍在努力	100	pre
-zaweu	2	仍在努力	100	pre
-zaweua	2	仍在努力	100	pre
-zay	2	仍在继续	100	pre
-zaye	2	仍在继续	100	pre
-zayea	2	仍在继续	100	pre
-zayeaa	2	仍在继续	100	pre
-zb	0	而遭	20390	pre
-zbe	0	而遭	20390	pre
-zbei	0	而遭	20390	pre
-zbeio	0	而遭	20390	pre
-zbeioa	0	而遭	20390	pre
-zc	1	而在此	10435	pre
-zce	1	而在此	10435	pre
-zceu	1	而在此	10435	pre
-zceui	1	而在此	10435	pre
-zceuie	1	而在此	10435	pre
-zcv	2	仍在测试	100	pre
-zcvke	2	仍在测试	100	pre
-zcvkea	2	仍在测试	100	pre
-zdd	2	仍在等待	100	pre
-zddhe	2	仍在等待	100	pre
-zddheu	2	仍在等待	100	pre
-zds	2	仍在调查	100	pre
-zdspe	2	仍在调查	100	pre
-zdspeo	2	仍在调查	100	pre
-zdsxo	3	仍在调查中	100	pre
-zdsxoe	3	仍在调查中	100	pre
-zeh	2	仍在下滑	100	pre
-zehe	2	仍在下滑	100	pre
-zehei	2	仍在下滑	100	pre
-zeheia	2	仍在下滑	100	pre
-zej	2	仍在研究	100	pre
-zeje	2	仍在研究	100	pre
-zejeu	2	仍在研究	100	pre
-zejeuo	2	仍在研究	100	pre
-zeyx	3	仍在进行中	100	pre
-zeyxe	3	仍在进行中	100	pre
-zeyxei	3	仍在进行中	100	pre
-zez	2	仍在工作	100	pre
-zeze	2	仍在工作	100	pre
-zezei	2	仍在工作	100	pre
-zezeii	2	仍在工作	100	pre
-zgp	2	仍在观望	100	pre
-zgpse	2	仍在观望	100	pre
-zgpsea	2	仍在观望	100	pre
-zgz	2	仍在工作	100	pre
-zgzke	2	仍在工作	100	pre
-zgzkee	2	仍在工作	100	pre
-zh	0	而在	500313	pre
-zh	0	仍在	183325	pre
-zh	0	而再	7995	pre
-zh	1	而自豪	12515	pre
-zhc	1	而在此	10435	pre
-zhco	1	而在此	10435	pre
-zhcoi	1	而在此	10435	pre
-zhcoie	1	而在此	10435	pre
-zhe	0	而在	500313	pre
-zhe	0	仍在	183325	pre
-zhe	0	而再	7995	pre
-zhei	0	而再	7995	pre
-zheia	0	而再	7995	pre
-zheiai	0	而再	7995	pre
-zheu	0	而在	500313	pre
-zheu	0	仍在	183325	pre
-zheue	0	而在	500313	pre
-zheue	0	仍在	183325	pre
-zheueo	0	而在	500313	pre
-zheueo	0	仍在	183325	pre
-zhl	1	而在于	39155	pre
-zhl	1	仍在院	100	pre
-zhla	1	仍在院	100	pre
-zhlaa	1	仍在院	100	pre
-zhlaae	1	仍在院	100	pre
-zhlu	1	而在于	39155	pre
-zhlue	1	而在于	39155	pre
-zhluee	1	而在于	39155	pre
-zhu	1	而自豪	12515	pre
-zhui	1	而自豪	12515	pre
-zhuio	1	而自豪	12515	pre
-zhuioe	1	而自豪	12515	pre
-zhx	1	而在这	13570	pre
-zhxjo	1	而在这	13570	pre
-zhxjoe	1	而在这	13570	pre
-zhy	1	仍在线	100	pre
-zhya	1	仍在线	100	pre
-zhyaa	1	仍在线	100	pre
-zhyaae	1	仍在线	100	pre
-zij	2	仍在推进	100	pre
-zije	2	仍在推进	100	pre
-zijeu	2	仍在推进	100	pre
-zijeue	2	仍在推进	100	pre
-zil	2	仍在使用	100	pre
-zile	2	仍在使用	100	pre
-zilee	2	仍在使用	100	pre
-zileeu	2	仍在使用	100	pre
-zis	2	仍在探索	100	pre
-zis	2	仍在坚持	100	pre
-zise	2	仍在探索	100	pre
-zise	2	仍在坚持	100	pre
-zisei	2	仍在坚持	100	pre
-ziseii	2	仍在坚持	100	pre
-ziseu	2	仍在探索	100	pre
-ziseuu	2	仍在探索	100	pre
-ziv	2	仍在坚守	100	pre
-zive	2	仍在坚守	100	pre
-zivei	2	仍在坚守	100	pre
-ziveio	2	仍在坚守	100	pre
-ziy	2	仍在持续	100	pre
-ziye	2	仍在持续	100	pre
-ziyeu	2	仍在持续	100	pre
-ziyeua	2	仍在持续	100	pre
-zjq	2	而自己却	100	pre
-zjqju	2	而自己却	100	pre
-zjqjua	2	而自己却	100	pre
-zjs	2	仍在坚持	100	pre
-zjs	2	仍在加速	100	pre
-zjshe	2	仍在加速	100	pre
-zjshea	2	仍在加速	100	pre
-zjso	2	仍在坚持	100	pre
-zjsoe	2	仍在坚持	100	pre
-zjsoei	2	仍在坚持	100	pre
-zjv	2	仍在坚守	100	pre
-zjvte	2	仍在坚守	100	pre
-zjvtei	2	仍在坚守	100	pre
-zjvva	3	而自己手上	100	pre
-zjvvai	3	而自己手上	100	pre
-zjvxa	3	仍在建设中	100	pre
-zjvxao	3	仍在建设中	100	pre
-zjy	2	仍在继续	100	pre
-zjyhe	2	仍在继续	100	pre
-zjyhea	2	仍在继续	100	pre
-zjyxe	3	仍在进行中	100	pre
-zjyxeu	3	仍在进行中	100	pre
-zk	0	而做	83280	pre
-zk	0	而坐	21885	pre
-zkh	1	而自豪	12515	pre
-zkhqo	1	而自豪	12515	pre
-zkhqou	1	而自豪	12515	pre
-zki	0	而做	83280	pre
-zki	0	而坐	21885	pre
-zkii	0	而坐	21885	pre
-zkiie	0	而坐	21885	pre
-zkiieo	0	而坐	21885	pre
-zkiu	0	而做	83280	pre
-zkiuo	0	而做	83280	pre
-zkiuoo	0	而做	83280	pre
-zks	1	而做出	1111	pre
-zksva	1	而做出	1111	pre
-zksvai	1	而做出	1111	pre
-zl	1	而在于	39155	pre
-zl	1	仍在院	100	pre
-zle	1	而在于	39155	pre
-zle	1	仍在院	100	pre
-zleu	1	而在于	39155	pre
-zleu	1	仍在院	100	pre
-zleua	1	仍在院	100	pre
-zleuai	1	仍在院	100	pre
-zleue	1	而在于	39155	pre
-zleuee	1	而在于	39155	pre
-zlj	2	仍在研究	100	pre
-zljbe	2	仍在研究	100	pre
-zljbee	2	仍在研究	100	pre
-znw	2	仍在努力	100	pre
-znwke	2	仍在努力	100	pre
-znwkea	2	仍在努力	100	pre
-zog	2	仍在评估	100	pre
-zoge	2	仍在评估	100	pre
-zogea	2	仍在评估	100	pre
-zogeai	2	仍在评估	100	pre
-zos	2	仍在调查	100	pre
-zose	2	仍在调查	100	pre
-zosea	2	仍在调查	100	pre
-zoseae	2	仍在调查	100	pre
-zosx	3	仍在调查中	100	pre
-zosxe	3	仍在调查中	100	pre
-zosxei	3	仍在调查中	100	pre
-zpg	2	仍在评估	100	pre
-zpgve	2	仍在评估	100	pre
-zpgveo	2	仍在评估	100	pre
-zr	1	而最让	2430	pre
-zro	1	而最让	2430	pre
-zroi	1	而最让	2430	pre
-zroio	1	而最让	2430	pre
-zroioa	1	而最让	2430	pre
-zs	1	而做出	1111	pre
-zshsa	3	而子桑户死	1	pre
-zshsao	3	而子桑户死	1	pre
-zsi	1	而做出	1111	pre
-zsiu	1	而做出	1111	pre
-zsiua	1	而做出	1111	pre
-zsiuai	1	而做出	1111	pre
-zsr	1	而最让	2430	pre
-zsrso	1	而最让	2430	pre
-zsrsoo	1	而最让	2430	pre
-zsw	2	仍在处理	100	pre
-zswo	2	仍在处理	100	pre
-zswoe	2	仍在处理	100	pre
-zswoeu	2	仍在处理	100	pre
-zsy	2	仍在持续	100	pre
-zsyhe	2	仍在持续	100	pre
-zsyhei	2	仍在持续	100	pre
-zt	0	而走	24415	pre
-zte	0	而走	24415	pre
-zteo	0	而走	24415	pre
-zteoi	0	而走	24415	pre
-zteoie	0	而走	24415	pre
-ztj	2	仍在推进	100	pre
-ztjfe	2	仍在推进	100	pre
-ztjfei	2	仍在推进	100	pre
-zts	2	仍在探索	100	pre
-ztso	2	仍在探索	100	pre
-ztsoe	2	仍在探索	100	pre
-ztsoei	2	仍在探索	100	pre
-zud	2	仍在等待	100	pre
-zude	2	仍在等待	100	pre
-zudee	2	仍在等待	100	pre
-zudeeu	2	仍在等待	100	pre
-zus	2	仍在生产	100	pre
-zuse	2	仍在生产	100	pre
-zusee	2	仍在生产	100	pre
-zuseeo	2	仍在生产	100	pre
-zuw	2	仍在处理	100	pre
-zuwe	2	仍在处理	100	pre
-zuwea	2	仍在处理	100	pre
-zuweae	2	仍在处理	100	pre
-zvl	2	仍在使用	100	pre
-zvlfe	2	仍在使用	100	pre
-zvlfei	2	仍在使用	100	pre
-zvs	2	仍在生产	100	pre
-zvsi	2	仍在生产	100	pre
-zvsie	2	仍在生产	100	pre
-zvsieu	2	仍在生产	100	pre
-zx	1	而在这	13570	pre
-zxe	1	而在这	13570	pre
-zxeu	1	而在这	13570	pre
-zxeuo	1	而在这	13570	pre
-zxeuoe	1	而在这	13570	pre
-zy	1	仍在线	100	pre
-zye	1	仍在线	100	pre
-zyeu	1	仍在线	100	pre
-zyeua	1	仍在线	100	pre
-zyeuaa	1	仍在线	100	pre
-zyh	2	仍在下滑	100	pre
-zyhpe	2	仍在下滑	100	pre
-zyhpee	2	仍在下滑	100	pre
+# input	tier	text	weight	direction	next_keys
+b	0	而不	500350	pre	-
+b	0	而被	151490	pre	-
+b	0	仍不	112380	pre	-
+b	0	而变	55820	pre	a
+b	0	而把	54020	pre	-
+b	0	仍被	14300	pre	-
+ba	0	而变	55820	pre	o
+bah	1	而变化	31520	pre	-
+bahf	1	而变化	31520	pre	i
+bahfi	1	而变化	31520	pre	o
+bahfio	1	而变化	31520	pre	-
+bal	2	仍不满意	100	pre	e
+bale	2	仍不满意	100	pre	i
+balei	2	仍不满意	100	pre	o
+baleio	2	仍不满意	100	pre	-
+bao	0	而变	55820	pre	e
+baoe	0	而变	55820	pre	a
+baoea	0	而变	55820	pre	o
+baoeao	0	而变	55820	pre	-
+bas	1	而伴随	845	pre	e
+base	1	而伴随	845	pre	a
+basea	1	而伴随	845	pre	i
+baseai	1	而伴随	845	pre	-
+baxx	3	而不能至者	1	pre	e
+baxxe	3	而不能至者	1	pre	u
+baxxeu	3	而不能至者	1	pre	-
+baz	2	仍不满足	100	pre	e
+baze	2	仍不满足	100	pre	i
+bazei	2	仍不满足	100	pre	o
+bazeio	2	仍不满足	100	pre	-
+bb	1	而不必	24990	pre	e
+bbe	1	而不必	24990	pre	u
+bbeu	1	而不必	24990	pre	o
+bbeuo	1	而不必	24990	pre	a
+bbeuoa	1	而不必	24990	pre	-
+bd	1	仍不到	380	pre	e
+bde	1	仍不到	380	pre	u
+bdeu	1	仍不到	380	pre	e
+bdeue	1	仍不到	380	pre	a
+bdeuea	1	仍不到	380	pre	-
+bed	2	仍不确定	100	pre	e
+bede	2	仍不确定	100	pre	u
+bedeu	2	仍不确定	100	pre	o
+bedeuo	2	仍不确定	100	pre	-
+bel	2	而不需要	11430	pre	e
+bele	2	而不需要	11430	pre	o
+beleo	2	而不需要	11430	pre	e
+beleoe	2	而不需要	11430	pre	-
+bev	2	仍不成熟	100	pre	e
+beve	2	仍不成熟	100	pre	u
+beveu	2	仍不成熟	100	pre	o
+beveuo	2	仍不成熟	100	pre	-
+bey	2	仍不死心	100	pre	e
+beye	2	仍不死心	100	pre	u
+beyeu	2	仍不死心	100	pre	o
+beyeuo	2	仍不死心	100	pre	-
+bf	1	而并非	13560	pre	o
+bfo	1	而并非	13560	pre	u
+bfou	1	而并非	13560	pre	i
+bfoui	1	而并非	13560	pre	e
+bfouie	1	而并非	13560	pre	-
+bfq	2	仍不放弃	100	pre	-
+bfqke	2	仍不放弃	100	pre	o
+bfqkeo	2	仍不放弃	100	pre	-
+bg	1	而不管	152	pre	e
+bg	1	仍不高	100	pre	e
+bg	1	仍不够	68	pre	e
+bge	1	而不管	152	pre	u
+bge	1	仍不高	100	pre	u
+bge	1	仍不够	68	pre	u
+bgeu	1	而不管	152	pre	u
+bgeu	1	仍不高	100	pre	o
+bgeu	1	仍不够	68	pre	u
+bgeuo	1	仍不高	100	pre	e
+bgeuoe	1	仍不高	100	pre	-
+bgeuu	1	而不管	152	pre	e
+bgeuu	1	仍不够	68	pre	a
+bgeuua	1	仍不够	68	pre	-
+bgeuue	1	而不管	152	pre	-
+bgh	2	仍不归还	100	pre	i
+bghi	2	仍不归还	100	pre	e
+bghie	2	仍不归还	100	pre	i
+bghiei	2	仍不归还	100	pre	-
+bh	0	而不	500350	pre	e
+bh	0	仍不	112380	pre	e
+bh	1	而不会	33610	pre	-
+bh	1	而变化	31520	pre	o
+bhb	1	而不必	24990	pre	-
+bhbko	1	而不必	24990	pre	e
+bhbkoe	1	而不必	24990	pre	-
+bhd	1	仍不到	380	pre	-
+bhdge	1	仍不到	380	pre	e
+bhdgee	1	仍不到	380	pre	-
+bhe	0	而不	500350	pre	u
+bhe	0	仍不	112380	pre	u
+bhe	1	而不会	33610	pre	-
+bheu	0	而不	500350	pre	i
+bheu	0	仍不	112380	pre	i
+bheu	1	而不会	33610	pre	-
+bheui	0	而不	500350	pre	o
+bheui	0	仍不	112380	pre	o
+bheui	1	而不会	33610	pre	e
+bheuie	1	而不会	33610	pre	-
+bheuio	0	而不	500350	pre	-
+bheuio	0	仍不	112380	pre	-
+bhg	1	而不管	152	pre	i
+bhg	1	仍不高	100	pre	-
+bhg	1	仍不够	68	pre	-
+bhgbo	1	仍不高	100	pre	e
+bhgboe	1	仍不高	100	pre	-
+bhgdu	1	仍不够	68	pre	e
+bhgdue	1	仍不够	68	pre	-
+bhgi	1	而不管	152	pre	u
+bhgiu	1	而不管	152	pre	e
+bhgiue	1	而不管	152	pre	-
+bhh	1	而不会	33610	pre	-
+bhhsi	1	而不会	33610	pre	e
+bhhsie	1	而不会	33610	pre	-
+bhk	1	而不可	100	pre	-
+bhkwe	1	而不可	100	pre	e
+bhkwee	1	而不可	100	pre	-
+bhl	1	而不应	11745	pre	-
+bhl	1	而不要	100	pre	-
+bhl	1	而不用	100	pre	-
+bhl	1	而不愿	100	pre	a
+bhl	1	仍不愿	100	pre	a
+bhla	1	而不愿	100	pre	e
+bhla	1	仍不愿	100	pre	e
+bhlae	1	而不愿	100	pre	e
+bhlae	1	仍不愿	100	pre	e
+bhlaee	1	而不愿	100	pre	-
+bhlaee	1	仍不愿	100	pre	-
+bhlfu	1	而不用	100	pre	e
+bhlfue	1	而不用	100	pre	-
+bhlge	1	而不要	100	pre	e
+bhlgee	1	而不要	100	pre	-
+bhlno	1	而不应	11745	pre	e
+bhlnoe	1	而不应	11745	pre	-
+bhn	1	而不能	106445	pre	-
+bhn	1	仍不能	41685	pre	-
+bhnra	1	而不能	106445	pre	e
+bhnra	1	仍不能	41685	pre	e
+bhnrae	1	而不能	106445	pre	-
+bhnrae	1	仍不能	41685	pre	-
+bho	1	而变化	31520	pre	e
+bhoe	1	而变化	31520	pre	i
+bhoei	1	而变化	31520	pre	u
+bhoeiu	1	而变化	31520	pre	-
+bhp	1	而不为	100	pre	e
+bhpe	1	而不为	100	pre	o
+bhpeo	1	而不为	100	pre	e
+bhpeoe	1	而不为	100	pre	-
+bhs	1	仍不思	100	pre	-
+bhszi	1	仍不思	100	pre	e
+bhszie	1	仍不思	100	pre	-
+bhv	1	而不是	500339	pre	-
+bhv	1	而不伤	100	pre	-
+bhv	1	仍不失	100	pre	-
+bhv	1	而不失	2	pre	-
+bhvko	1	而不是	500339	pre	e
+bhvkoe	1	而不是	500339	pre	-
+bhvxi	1	而不伤	100	pre	e
+bhvxie	1	而不伤	100	pre	-
+bhvzu	1	仍不失	100	pre	e
+bhvzu	1	而不失	2	pre	e
+bhvzue	1	仍不失	100	pre	-
+bhvzue	1	而不失	2	pre	-
+bhx	1	而不只	2345	pre	-
+bhxzo	1	而不只	2345	pre	e
+bhxzoe	1	而不只	2345	pre	-
+bhy	1	而不需	14835	pre	-
+bhy	1	而不像	6440	pre	-
+bhysi	1	而不像	6440	pre	e
+bhysie	1	而不像	6440	pre	-
+bhyve	1	而不需	14835	pre	e
+bhyvee	1	而不需	14835	pre	-
+bhz	1	仍不足	100	pre	u
+bhzu	1	仍不足	100	pre	o
+bhzuo	1	仍不足	100	pre	e
+bhzuoe	1	仍不足	100	pre	-
+bih	2	仍不归还	100	pre	e
+bihe	2	仍不归还	100	pre	u
+biheu	2	仍不归还	100	pre	e
+biheue	2	仍不归还	100	pre	-
+bij	2	而不仅仅	8555	pre	e
+bije	2	而不仅仅	8555	pre	a
+bijea	2	而不仅仅	8555	pre	i
+bijeai	2	而不仅仅	8555	pre	-
+bily	3	而不见舆薪	4	pre	e
+bilye	3	而不见舆薪	4	pre	i
+bilyei	3	而不见舆薪	4	pre	-
+biqy	3	而不见其形	1	pre	e
+biqye	3	而不见其形	1	pre	e
+biqyee	3	而不见其形	1	pre	-
+bivt	3	而不伤身体	100	pre	e
+bivte	3	而不伤身体	100	pre	i
+bivtei	3	而不伤身体	100	pre	-
+bjj	2	而不仅仅	8555	pre	-
+bjjpe	2	而不仅仅	8555	pre	i
+bjjpei	2	而不仅仅	8555	pre	-
+bjlyi	3	而不见舆薪	4	pre	u
+bjlyiu	3	而不见舆薪	4	pre	-
+bjqyi	3	而不见其形	1	pre	e
+bjqyie	3	而不见其形	1	pre	-
+bk	0	而必	7795	pre	o
+bk	1	而不可	100	pre	e
+bke	1	而不可	100	pre	u
+bkeu	1	而不可	100	pre	e
+bkeue	1	而不可	100	pre	o
+bkeueo	1	而不可	100	pre	-
+bko	0	而必	7795	pre	a
+bkoa	0	而必	7795	pre	o
+bkoao	0	而必	7795	pre	u
+bkoaou	0	而必	7795	pre	-
+bl	1	而不应	11745	pre	e
+bl	1	而不要	100	pre	e
+bl	1	而不用	100	pre	e
+bl	1	而不愿	100	pre	e
+bl	1	仍不愿	100	pre	e
+ble	1	而不应	11745	pre	u
+ble	1	而不要	100	pre	u
+ble	1	而不用	100	pre	u
+ble	1	而不愿	100	pre	u
+ble	1	仍不愿	100	pre	u
+bleu	1	而不应	11745	pre	o
+bleu	1	而不要	100	pre	e
+bleu	1	而不用	100	pre	u
+bleu	1	而不愿	100	pre	e
+bleu	1	仍不愿	100	pre	e
+bleue	1	而不要	100	pre	i
+bleue	1	而不愿	100	pre	u
+bleue	1	仍不愿	100	pre	u
+bleuei	1	而不要	100	pre	-
+bleueu	1	而不愿	100	pre	-
+bleueu	1	仍不愿	100	pre	-
+bleuo	1	而不应	11745	pre	e
+bleuoe	1	而不应	11745	pre	-
+bleuu	1	而不用	100	pre	a
+bleuua	1	而不用	100	pre	-
+blf	1	而并非	13560	pre	-
+blfxi	1	而并非	13560	pre	o
+blfxio	1	而并非	13560	pre	-
+blg	2	而不应该	6220	pre	-
+blgve	2	而不应该	6220	pre	o
+blgveo	2	而不应该	6220	pre	-
+bly	2	而不影响	4425	pre	e
+blye	2	而不影响	4425	pre	e
+blyee	2	而不影响	4425	pre	o
+blyeeo	2	而不影响	4425	pre	-
+bml	2	仍不满意	100	pre	-
+bmlke	2	仍不满意	100	pre	a
+bmlkea	2	仍不满意	100	pre	-
+bmw	2	仍不明朗	100	pre	e
+bmwe	2	仍不明朗	100	pre	e
+bmwee	2	仍不明朗	100	pre	o
+bmweeo	2	仍不明朗	100	pre	-
+bmz	2	仍不满足	100	pre	u
+bmzu	2	仍不满足	100	pre	e
+bmzue	2	仍不满足	100	pre	a
+bmzuea	2	仍不满足	100	pre	-
+bn	1	而不能	106445	pre	e
+bn	1	仍不能	41685	pre	e
+bne	1	而不能	106445	pre	u
+bne	1	仍不能	41685	pre	u
+bneu	1	而不能	106445	pre	a
+bneu	1	仍不能	41685	pre	a
+bneua	1	而不能	106445	pre	o
+bneua	1	仍不能	41685	pre	o
+bneuao	1	而不能	106445	pre	-
+bneuao	1	仍不能	41685	pre	-
+bnxxa	3	而不能至者	1	pre	e
+bnxxae	3	而不能至者	1	pre	-
+bobq	3	仍不离不弃	100	pre	e
+bobqe	3	仍不离不弃	100	pre	o
+bobqeo	3	仍不离不弃	100	pre	-
+bog	2	而不应该	6220	pre	e
+boge	2	而不应该	6220	pre	e
+bogee	2	而不应该	6220	pre	o
+bogeeo	2	而不应该	6220	pre	-
+bolf	3	而编之以发	1	pre	a
+bolfa	3	而编之以发	1	pre	a
+bolfaa	3	而编之以发	1	pre	-
+bop	2	而不是我	2505	pre	e
+bope	2	而不是我	2505	pre	i
+bopei	2	而不是我	2505	pre	u
+bopeiu	2	而不是我	2505	pre	-
+boq	2	仍不放弃	100	pre	e
+boqe	2	仍不放弃	100	pre	e
+boqee	2	仍不放弃	100	pre	o
+boqeeo	2	仍不放弃	100	pre	-
+bow	2	仍不明朗	100	pre	e
+bowe	2	仍不明朗	100	pre	i
+bowei	2	仍不明朗	100	pre	o
+boweio	2	仍不明朗	100	pre	-
+boy	2	而不影响	4425	pre	e
+boye	2	而不影响	4425	pre	i
+boyei	2	而不影响	4425	pre	o
+boyeio	2	而不影响	4425	pre	-
+bp	0	而把	54020	pre	i
+bp	1	而不为	100	pre	e
+bpd	2	仍不稳定	100	pre	-
+bpdle	2	仍不稳定	100	pre	u
+bpdleu	2	仍不稳定	100	pre	-
+bpe	1	而不为	100	pre	u
+bpeu	1	而不为	100	pre	o
+bpeuo	1	而不为	100	pre	u
+bpeuou	1	而不为	100	pre	-
+bpi	0	而把	54020	pre	u
+bpiu	0	而把	54020	pre	a
+bpiua	0	而把	54020	pre	i
+bpiuai	0	而把	54020	pre	-
+bqd	2	仍不确定	100	pre	-
+bqdle	2	仍不确定	100	pre	e
+bqdlee	2	仍不确定	100	pre	-
+bqs	1	仍保持	201	pre	o
+bqso	1	仍保持	201	pre	i
+bqsoi	1	仍保持	201	pre	i
+bqsoii	1	仍保持	201	pre	-
+bqv	1	仍表示	1475	pre	-
+bqvke	1	仍表示	1475	pre	e
+bqvkee	1	仍表示	1475	pre	-
+bqw	1	仍保留	100	pre	-
+bqwtu	1	仍保留	100	pre	i
+bqwtui	1	仍保留	100	pre	-
+bs	0	而被	151490	pre	o
+bs	0	仍被	14300	pre	o
+bs	1	而伴随	845	pre	i
+bs	1	仍保持	201	pre	i
+bs	1	仍不思	100	pre	e
+bse	1	仍不思	100	pre	u
+bseu	1	仍不思	100	pre	i
+bseui	1	仍不思	100	pre	a
+bseuia	1	仍不思	100	pre	-
+bsi	1	而伴随	845	pre	o
+bsi	1	仍保持	201	pre	o
+bsio	1	而伴随	845	pre	a
+bsio	1	仍保持	201	pre	i
+bsioa	1	而伴随	845	pre	i
+bsioai	1	而伴随	845	pre	-
+bsioi	1	仍保持	201	pre	u
+bsioiu	1	仍保持	201	pre	-
+bso	0	而被	151490	pre	a
+bso	0	仍被	14300	pre	a
+bsoa	0	而被	151490	pre	a
+bsoa	0	仍被	14300	pre	a
+bsoaa	0	而被	151490	pre	u
+bsoaa	0	仍被	14300	pre	u
+bsoaau	0	而被	151490	pre	-
+bsoaau	0	仍被	14300	pre	-
+bsv	2	仍不成熟	100	pre	-
+bsvte	2	仍不成熟	100	pre	e
+bsvtee	2	仍不成熟	100	pre	-
+bsy	2	仍不死心	100	pre	-
+bsyce	2	仍不死心	100	pre	e
+bsycee	2	仍不死心	100	pre	-
+bud	2	仍不稳定	100	pre	e
+bude	2	仍不稳定	100	pre	e
+budee	2	仍不稳定	100	pre	o
+budeeo	2	仍不稳定	100	pre	-
+buhm	3	而不失豪芒	1	pre	e
+buhme	3	而不失豪芒	1	pre	i
+buhmei	3	而不失豪芒	1	pre	-
+buxl	3	而不自知也	1	pre	e
+buxle	3	而不自知也	1	pre	a
+buxlea	3	而不自知也	1	pre	-
+bv	1	而不是	500339	pre	e
+bv	1	仍表示	1475	pre	e
+bv	1	而不伤	100	pre	e
+bv	1	仍不失	100	pre	e
+bv	1	而不失	2	pre	e
+bve	1	而不是	500339	pre	u
+bve	1	仍表示	1475	pre	e
+bve	1	而不伤	100	pre	u
+bve	1	仍不失	100	pre	u
+bve	1	而不失	2	pre	u
+bvee	1	仍表示	1475	pre	e
+bveee	1	仍表示	1475	pre	e
+bveeee	1	仍表示	1475	pre	-
+bveu	1	而不是	500339	pre	o
+bveu	1	而不伤	100	pre	i
+bveu	1	仍不失	100	pre	u
+bveu	1	而不失	2	pre	u
+bveui	1	而不伤	100	pre	u
+bveuiu	1	而不伤	100	pre	-
+bveuo	1	而不是	500339	pre	i
+bveuoi	1	而不是	500339	pre	-
+bveuu	1	仍不失	100	pre	e
+bveuu	1	而不失	2	pre	e
+bveuue	1	仍不失	100	pre	-
+bveuue	1	而不失	2	pre	-
+bvhmu	3	而不失豪芒	1	pre	o
+bvhmuo	3	而不失豪芒	1	pre	-
+bvp	2	而不是我	2505	pre	o
+bvpo	2	而不是我	2505	pre	e
+bvpoe	2	而不是我	2505	pre	o
+bvpoeo	2	而不是我	2505	pre	-
+bvvti	3	而不伤身体	100	pre	u
+bvvtiu	3	而不伤身体	100	pre	-
+bw	0	而别	9865	pre	o
+bw	1	仍保留	100	pre	i
+bwbqo	3	仍不离不弃	100	pre	e
+bwbqoe	3	仍不离不弃	100	pre	-
+bwi	1	仍保留	100	pre	o
+bwio	1	仍保留	100	pre	u
+bwiou	1	仍保留	100	pre	a
+bwioua	1	仍保留	100	pre	-
+bwo	0	而别	9865	pre	a
+bwoa	0	而别	9865	pre	i
+bwoai	0	而别	9865	pre	i
+bwoaii	0	而别	9865	pre	-
+bx	1	而不只	2345	pre	e
+bxe	1	而不只	2345	pre	u
+bxeu	1	而不只	2345	pre	o
+bxeuo	1	而不只	2345	pre	u
+bxeuou	1	而不只	2345	pre	-
+bxlfo	3	而编之以发	1	pre	a
+bxlfoa	3	而编之以发	1	pre	-
+by	1	而不需	14835	pre	e
+by	1	而不像	6440	pre	e
+bye	1	而不需	14835	pre	u
+bye	1	而不像	6440	pre	u
+byeu	1	而不需	14835	pre	e
+byeu	1	而不像	6440	pre	i
+byeue	1	而不需	14835	pre	o
+byeueo	1	而不需	14835	pre	-
+byeui	1	而不像	6440	pre	u
+byeuiu	1	而不像	6440	pre	-
+byl	2	而不需要	11430	pre	-
+bylge	2	而不需要	11430	pre	e
+bylgee	2	而不需要	11430	pre	-
+bz	1	仍不足	100	pre	e
+bze	1	仍不足	100	pre	u
+bzeu	1	仍不足	100	pre	o
+bzeuo	1	仍不足	100	pre	i
+bzeuoi	1	仍不足	100	pre	-
+bzxlu	3	而不自知也	1	pre	u
+bzxluu	3	而不自知也	1	pre	-
+c	0	而从	77550	pre	-
+c	0	仍存	32610	pre	-
+cc	1	而此次	13225	pre	i
+cci	1	而此次	13225	pre	e
+ccie	1	而此次	13225	pre	o
+ccieo	1	而此次	13225	pre	e
+ccieoe	1	而此次	13225	pre	-
+ced	2	而存在的	100	pre	e
+cede	2	而存在的	100	pre	u
+cedeu	2	而存在的	100	pre	u
+cedeuu	2	而存在的	100	pre	-
+cept	3	仍存在问题	100	pre	e
+cepte	3	仍存在问题	100	pre	o
+cepteo	3	仍存在问题	100	pre	-
+ck	1	而此刻	6125	pre	i
+cki	1	而此刻	6125	pre	e
+ckie	1	而此刻	6125	pre	o
+ckieo	1	而此刻	6125	pre	e
+ckieoe	1	而此刻	6125	pre	-
+cl	1	仍采用	201	pre	u
+clu	1	仍采用	201	pre	o
+cluo	1	仍采用	201	pre	u
+cluou	1	仍采用	201	pre	a
+cluoua	1	仍采用	201	pre	-
+coc	1	而此次	13225	pre	-
+cock	1	而此次	13225	pre	o
+cocko	1	而此次	13225	pre	i
+cockoi	1	而此次	13225	pre	-
+cok	1	而此刻	6125	pre	-
+cokj	1	而此刻	6125	pre	o
+cokjo	1	而此刻	6125	pre	i
+cokjoi	1	而此刻	6125	pre	-
+cov	1	而此时	41140	pre	o
+covo	1	而此时	41140	pre	o
+covoo	1	而此时	41140	pre	i
+covooi	1	而此时	41140	pre	-
+cp	0	而从	77550	pre	i
+cpi	0	而从	77550	pre	i
+cpii	0	而从	77550	pre	i
+cpiii	0	而从	77550	pre	-
+cul	1	仍采用	201	pre	-
+culf	1	仍采用	201	pre	u
+culfu	1	仍采用	201	pre	u
+culfuu	1	仍采用	201	pre	-
+cv	1	而此时	41140	pre	i
+cvi	1	而此时	41140	pre	e
+cvie	1	而此时	41140	pre	o
+cvieo	1	而此时	41140	pre	i
+cvieoi	1	而此时	41140	pre	-
+cy	0	仍存	32610	pre	e
+cye	0	仍存	32610	pre	u
+cyeu	0	仍存	32610	pre	a
+cyeua	0	仍存	32610	pre	i
+cyeuai	0	仍存	32610	pre	-
+cyz	1	而存在	100	pre	-
+cyzhe	1	而存在	100	pre	e
+cyzhee	1	而存在	100	pre	-
+cz	1	而存在	100	pre	e
+czd	2	而存在的	100	pre	-
+czdne	2	而存在的	100	pre	e
+czdnee	2	而存在的	100	pre	-
+cze	1	而存在	100	pre	u
+czeu	1	而存在	100	pre	e
+czeue	1	而存在	100	pre	u
+czeueu	1	而存在	100	pre	-
+czpte	3	仍存在问题	100	pre	o
+czpteo	3	仍存在问题	100	pre	-
+d	0	而对	159225	pre	-
+d	0	而当	99620	pre	-
+d	0	而到	36685	pre	-
+d	0	而动	27030	pre	-
+d	0	而得	3333	pre	-
+d	0	仍到	1705	pre	-
+dbx	2	仍挡不住	330	pre	-
+dbxhi	2	仍挡不住	330	pre	e
+dbxhie	2	仍挡不住	330	pre	-
+dd	1	而等到	100	pre	u
+ddu	1	而等到	100	pre	e
+ddue	1	而等到	100	pre	e
+dduee	1	而等到	100	pre	a
+ddueea	1	而等到	100	pre	-
+ddx	1	而斗争	7575	pre	-
+ddxnu	1	而斗争	7575	pre	o
+ddxnuo	1	而斗争	7575	pre	-
+dex	2	仍挡不住	330	pre	i
+dexi	2	仍挡不住	330	pre	u
+dexiu	2	仍挡不住	330	pre	i
+dexiui	2	仍挡不住	330	pre	-
+df	0	而动	27030	pre	e
+dfe	0	而动	27030	pre	e
+dfee	0	而动	27030	pre	a
+dfeea	0	而动	27030	pre	u
+dfeeau	0	而动	27030	pre	-
+dg	0	而到	36685	pre	e
+dg	0	仍到	1705	pre	e
+dge	0	而到	36685	pre	a
+dge	0	仍到	1705	pre	a
+dgea	0	而到	36685	pre	i
+dgea	0	仍到	1705	pre	i
+dgeai	0	而到	36685	pre	i
+dgeai	0	仍到	1705	pre	i
+dgeaii	0	而到	36685	pre	-
+dgeaii	0	仍到	1705	pre	-
+dl	0	而定	1462	pre	o
+dl	1	而对于	118450	pre	a
+dl	1	而得意	1555	pre	u
+dla	1	而对于	118450	pre	o
+dlao	1	而对于	118450	pre	e
+dlaoe	1	而对于	118450	pre	e
+dlaoee	1	而对于	118450	pre	-
+dlo	0	而定	1462	pre	o
+dloo	0	而定	1462	pre	e
+dlooe	0	而定	1462	pre	i
+dlooei	0	而定	1462	pre	-
+dlu	1	而得意	1555	pre	u
+dluu	1	而得意	1555	pre	o
+dluuo	1	而得意	1555	pre	e
+dluuoe	1	而得意	1555	pre	-
+dm	1	而得名	47205	pre	u
+dmu	1	而得名	47205	pre	u
+dmuu	1	而得名	47205	pre	u
+dmuuu	1	而得名	47205	pre	a
+dmuuua	1	而得名	47205	pre	-
+dn	1	而等你	9999	pre	u
+dnu	1	而等你	9999	pre	e
+dnue	1	而等你	9999	pre	i
+dnuei	1	而等你	9999	pre	u
+dnueiu	1	而等你	9999	pre	-
+drd	1	而等到	100	pre	-
+drdge	1	而等到	100	pre	u
+drdgeu	1	而等到	100	pre	-
+drn	1	而等你	9999	pre	o
+drno	1	而等你	9999	pre	i
+drnoi	1	而等你	9999	pre	u
+drnoiu	1	而等你	9999	pre	-
+ds	0	而对	159225	pre	a
+dsa	0	而对	159225	pre	o
+dsao	0	而对	159225	pre	e
+dsaoe	0	而对	159225	pre	i
+dsaoei	0	而对	159225	pre	-
+dsl	1	而对于	118450	pre	u
+dslu	1	而对于	118450	pre	e
+dslue	1	而对于	118450	pre	a
+dsluea	1	而对于	118450	pre	-
+dw	0	而得	3333	pre	u
+dwl	1	而得意	1555	pre	-
+dwlko	1	而得意	1555	pre	u
+dwlkou	1	而得意	1555	pre	-
+dwm	1	而得名	47205	pre	-
+dwmru	1	而得名	47205	pre	u
+dwmruu	1	而得名	47205	pre	-
+dwu	0	而得	3333	pre	u
+dwuu	0	而得	3333	pre	o
+dwuuo	0	而得	3333	pre	i
+dwuuoi	0	而得	3333	pre	-
+dx	0	而当	99620	pre	i
+dx	1	而斗争	7575	pre	o
+dxi	0	而当	99620	pre	o
+dxio	0	而当	99620	pre	a
+dxioa	0	而当	99620	pre	e
+dxioae	0	而当	99620	pre	-
+dxo	1	而斗争	7575	pre	o
+dxoo	1	而斗争	7575	pre	u
+dxoou	1	而斗争	7575	pre	a
+dxooua	1	而斗争	7575	pre	-
+f	0	而非	194550	pre	-
+f	0	而发	93950	pre	-
+f	0	而复	16745	pre	-
+f	0	而飞	7305	pre	-
+f	0	而返	4850	pre	i
+f	0	而废	2500	pre	-
+fb	1	而分别	100	pre	u
+fbu	1	而分别	100	pre	o
+fbuo	1	而分别	100	pre	o
+fbuoo	1	而分别	100	pre	a
+fbuooa	1	而分别	100	pre	-
+fc	0	而发	93950	pre	a
+fca	0	而发	93950	pre	u
+fcau	0	而发	93950	pre	a
+fcaua	0	而发	93950	pre	o
+fcauao	0	而发	93950	pre	-
+fck	1	而发狂	355	pre	e
+fcke	1	而发狂	355	pre	u
+fckeu	1	而发狂	355	pre	a
+fckeua	1	而发狂	355	pre	-
+fd	1	而奋斗	45680	pre	e
+fde	1	而奋斗	45680	pre	u
+fdeu	1	而奋斗	45680	pre	o
+fdeuo	1	而奋斗	45680	pre	o
+fdeuoo	1	而奋斗	45680	pre	-
+fdw	2	而费德勒	65	pre	-
+fdwja	2	而费德勒	65	pre	u
+fdwjau	2	而费德勒	65	pre	-
+fh	0	而复	16745	pre	u
+fhu	0	而复	16745	pre	e
+fhue	0	而复	16745	pre	o
+fhueo	0	而复	16745	pre	i
+fhueoi	0	而复	16745	pre	-
+fi	0	而返	4850	pre	u
+fim	1	而反目	100	pre	-
+fimh	1	而反目	100	pre	i
+fimhi	1	而反目	100	pre	u
+fimhiu	1	而反目	100	pre	-
+fin	1	而烦恼	100	pre	-
+finq	1	而烦恼	100	pre	o
+finqo	1	而烦恼	100	pre	o
+finqoo	1	而烦恼	100	pre	-
+fiu	0	而返	4850	pre	u
+fiuu	0	而返	4850	pre	o
+fiuuo	0	而返	4850	pre	a
+fiuuoa	0	而返	4850	pre	-
+fk	1	而发狂	355	pre	a
+fka	1	而发狂	355	pre	u
+fkau	1	而发狂	355	pre	u
+fkauu	1	而发狂	355	pre	a
+fkauua	1	而发狂	355	pre	-
+fld	1	而奋斗	45680	pre	-
+flddo	1	而奋斗	45680	pre	e
+flddoe	1	而奋斗	45680	pre	-
+fm	1	而反目	100	pre	u
+fmb	1	而分别	100	pre	-
+fmbwo	1	而分别	100	pre	u
+fmbwou	1	而分别	100	pre	-
+fmu	1	而反目	100	pre	u
+fmuu	1	而反目	100	pre	i
+fmuui	1	而反目	100	pre	a
+fmuuia	1	而反目	100	pre	-
+fn	1	而烦恼	100	pre	o
+fno	1	而烦恼	100	pre	u
+fnou	1	而烦恼	100	pre	o
+fnouo	1	而烦恼	100	pre	o
+fnouoo	1	而烦恼	100	pre	-
+fs	0	而废	2500	pre	o
+fso	0	而废	2500	pre	e
+fsoe	0	而废	2500	pre	a
+fsoea	0	而废	2500	pre	u
+fsoeau	0	而废	2500	pre	-
+fuw	2	而费德勒	65	pre	a
+fuwa	2	而费德勒	65	pre	u
+fuwau	2	而费德勒	65	pre	e
+fuwaue	2	而费德勒	65	pre	-
+fx	0	而非	194550	pre	i
+fx	0	而飞	7305	pre	a
+fxa	0	而飞	7305	pre	u
+fxau	0	而飞	7305	pre	o
+fxauo	0	而飞	7305	pre	o
+fxauoo	0	而飞	7305	pre	-
+fxi	0	而非	194550	pre	e
+fxie	0	而非	194550	pre	i
+fxiei	0	而非	194550	pre	e
+fxieie	0	而非	194550	pre	-
+g	0	而过	87655	pre	-
+g	0	而更	62450	pre	-
+g	0	而归	29670	pre	-
+g	0	而歌	11111	pre	-
+g	0	而光	4885	pre	-
+g	0	而跟	4345	pre	-
+gb	1	而改变	100	pre	a
+gba	1	而改变	100	pre	e
+gbae	1	而改变	100	pre	o
+gbaeo	1	而改变	100	pre	e
+gbaeoe	1	而改变	100	pre	-
+gby	1	而高兴	986	pre	-
+gbylo	1	而高兴	986	pre	o
+gbyloo	1	而高兴	986	pre	-
+gd	1	而感到	100	pre	e
+gde	1	而感到	100	pre	u
+gdeu	1	而感到	100	pre	e
+gdeue	1	而感到	100	pre	a
+gdeuea	1	而感到	100	pre	-
+geyh	3	而果其贤乎	1	pre	i
+geyhi	3	而果其贤乎	1	pre	u
+geyhiu	3	而果其贤乎	1	pre	-
+ggx	1	而告终	100	pre	-
+ggxca	1	而告终	100	pre	u
+ggxcau	1	而告终	100	pre	-
+gid	1	而感到	100	pre	-
+gidg	1	而感到	100	pre	e
+gidge	1	而感到	100	pre	e
+gidgee	1	而感到	100	pre	-
+gk	0	而过	87655	pre	e
+gke	0	而过	87655	pre	i
+gkei	0	而过	87655	pre	o
+gkeio	0	而过	87655	pre	a
+gkeioa	0	而过	87655	pre	-
+gl	0	而更	62450	pre	e
+gle	0	而更	62450	pre	i
+glei	0	而更	62450	pre	a
+gleia	0	而更	62450	pre	e
+gleiae	0	而更	62450	pre	-
+gm	0	而跟	4345	pre	o
+gmo	0	而跟	4345	pre	i
+gmoi	0	而跟	4345	pre	a
+gmoia	0	而跟	4345	pre	e
+gmoiae	0	而跟	4345	pre	-
+gn	0	而歌	11111	pre	e
+gn	1	而国内	100	pre	i
+gne	0	而歌	11111	pre	o
+gneo	0	而歌	11111	pre	u
+gneou	0	而歌	11111	pre	a
+gneoua	0	而歌	11111	pre	-
+gni	1	而国内	100	pre	a
+gnia	1	而国内	100	pre	i
+gniai	1	而国内	100	pre	a
+gniaia	1	而国内	100	pre	-
+gon	1	而国内	100	pre	-
+gons	1	而国内	100	pre	i
+gonsi	1	而国内	100	pre	i
+gonsii	1	而国内	100	pre	-
+gqyhe	3	而果其贤乎	1	pre	i
+gqyhei	3	而果其贤乎	1	pre	-
+gub	1	而改变	100	pre	a
+guba	1	而改变	100	pre	o
+gubao	1	而改变	100	pre	a
+gubaoa	1	而改变	100	pre	-
+gx	0	而归	29670	pre	i
+gx	0	而光	4885	pre	i
+gx	1	而告终	100	pre	u
+gxi	0	而归	29670	pre	u
+gxi	0	而光	4885	pre	o
+gxio	0	而光	4885	pre	u
+gxiou	0	而光	4885	pre	a
+gxioua	0	而光	4885	pre	-
+gxiu	0	而归	29670	pre	a
+gxiua	0	而归	29670	pre	e
+gxiuae	0	而归	29670	pre	-
+gxu	1	而告终	100	pre	e
+gxue	1	而告终	100	pre	a
+gxuea	1	而告终	100	pre	a
+gxueaa	1	而告终	100	pre	-
+gy	1	而高兴	986	pre	o
+gyo	1	而高兴	986	pre	e
+gyoe	1	而高兴	986	pre	o
+gyoeo	1	而高兴	986	pre	o
+gyoeoo	1	而高兴	986	pre	-
+h	0	而后	171340	pre	-
+h	0	仍会	40190	pre	-
+h	0	而会	10565	pre	-
+h	0	而合	7390	pre	-
+h	0	而获	5555	pre	-
+h	0	而回	3245	pre	e
+hay	2	仍会继续	100	pre	i
+hayi	2	仍会继续	100	pre	a
+hayia	2	仍会继续	100	pre	a
+hayiaa	2	仍会继续	100	pre	-
+hbj	2	而患不均	100	pre	-
+hbjci	2	而患不均	100	pre	e
+hbjcie	2	而患不均	100	pre	-
+hby	2	而祸不息	100	pre	-
+hbyzo	2	而祸不息	100	pre	e
+hbyzoe	2	而祸不息	100	pre	-
+hcd	1	而轰动	665	pre	-
+hcdfe	1	而轰动	665	pre	e
+hcdfee	1	而轰动	665	pre	-
+hd	0	而后	171340	pre	u
+hd	1	而轰动	665	pre	e
+hd	1	仍很大	100	pre	-
+hde	1	而轰动	665	pre	a
+hdea	1	而轰动	665	pre	e
+hdeae	1	而轰动	665	pre	e
+hdeaee	1	而轰动	665	pre	-
+hdl	1	而后又	5180	pre	-
+hdlda	1	而后又	5180	pre	u
+hdldau	1	而后又	5180	pre	-
+hdu	0	而后	171340	pre	u
+hdu	1	仍很大	100	pre	-
+hduu	0	而后	171340	pre	o
+hduu	1	仍很大	100	pre	e
+hduue	1	仍很大	100	pre	u
+hduueu	1	仍很大	100	pre	-
+hduuo	0	而后	171340	pre	o
+hduuoo	0	而后	171340	pre	-
+hdx	1	而后者	27350	pre	-
+hdxwu	1	而后者	27350	pre	u
+hdxwuu	1	而后者	27350	pre	-
+hdz	2	仍回荡在	100	pre	-
+hdzhi	2	仍回荡在	100	pre	i
+hdzhii	2	仍回荡在	100	pre	-
+he	0	而回	3245	pre	i
+hei	0	而回	3245	pre	a
+heia	0	而回	3245	pre	o
+heiao	0	而回	3245	pre	o
+heiaoo	0	而回	3245	pre	-
+hej	2	而患不均	100	pre	i
+heji	2	而患不均	100	pre	u
+hejiu	2	而患不均	100	pre	e
+hejiue	2	而患不均	100	pre	-
+hey	2	而祸不息	100	pre	o
+heyo	2	而祸不息	100	pre	u
+heyou	2	而祸不息	100	pre	u
+heyouu	2	而祸不息	100	pre	-
+hihx	3	而后人毁之	4	pre	u
+hihxu	3	而后人毁之	4	pre	o
+hihxuo	3	而后人毁之	4	pre	-
+hirx	3	而后人哀之	34	pre	u
+hirxu	3	而后人哀之	34	pre	o
+hirxuo	3	而后人哀之	34	pre	-
+hiy	2	仍会持续	100	pre	i
+hiyi	2	仍会持续	100	pre	u
+hiyiu	2	仍会持续	100	pre	a
+hiyiua	2	仍会持续	100	pre	-
+hiz	2	仍回荡在	100	pre	i
+hizi	2	仍回荡在	100	pre	i
+hizii	2	仍回荡在	100	pre	e
+hiziie	2	仍回荡在	100	pre	-
+hjy	2	仍会继续	100	pre	-
+hjyhi	2	仍会继续	100	pre	a
+hjyhia	2	仍会继续	100	pre	-
+hk	0	而获	5555	pre	i
+hk	0	而或	1560	pre	e
+hke	0	而或	1560	pre	o
+hkeo	0	而或	1560	pre	e
+hkeoe	0	而或	1560	pre	a
+hkeoea	0	而或	1560	pre	-
+hki	0	而获	5555	pre	i
+hkii	0	而获	5555	pre	u
+hkiiu	0	而获	5555	pre	a
+hkiiua	0	而获	5555	pre	-
+hkw	1	而获利	1395	pre	-
+hkwku	1	而获利	1395	pre	i
+hkwkui	1	而获利	1395	pre	-
+hl	1	而后又	5180	pre	u
+hlu	1	而后又	5180	pre	u
+hluu	1	而后又	5180	pre	a
+hluua	1	而后又	5180	pre	o
+hluuao	1	而后又	5180	pre	-
+ho	0	而活	11	pre	a
+hoa	0	而活	11	pre	u
+hoau	0	而活	11	pre	e
+hoaue	0	而活	11	pre	i
+hoauei	0	而活	11	pre	-
+hrhxi	3	而后人毁之	4	pre	u
+hrhxiu	3	而后人毁之	4	pre	-
+hrrxi	3	而后人哀之	34	pre	o
+hrrxio	3	而后人哀之	34	pre	-
+hs	0	仍会	40190	pre	i
+hs	0	而会	10565	pre	i
+hsi	0	仍会	40190	pre	e
+hsi	0	而会	10565	pre	e
+hsie	0	仍会	40190	pre	e
+hsie	0	而会	10565	pre	e
+hsiee	0	仍会	40190	pre	a
+hsiee	0	而会	10565	pre	a
+hsieea	0	仍会	40190	pre	-
+hsieea	0	而会	10565	pre	-
+hsy	2	仍会持续	100	pre	-
+hsyhi	2	仍会持续	100	pre	i
+hsyhii	2	仍会持续	100	pre	-
+huz	2	而后者则	100	pre	u
+huzu	2	而后者则	100	pre	o
+huzuo	2	而后者则	100	pre	a
+huzuoa	2	而后者则	100	pre	-
+hv	1	而忽视	34615	pre	u
+hvu	1	而忽视	34615	pre	a
+hvua	1	而忽视	34615	pre	o
+hvuao	1	而忽视	34615	pre	a
+hvuaoa	1	而忽视	34615	pre	-
+hvv	1	而忽视	34615	pre	-
+hvvko	1	而忽视	34615	pre	u
+hvvkou	1	而忽视	34615	pre	-
+hvw	1	而忽略	26575	pre	-
+hvwji	1	而忽略	26575	pre	u
+hvwjiu	1	而忽略	26575	pre	-
+hw	0	而合	7390	pre	i
+hw	1	而忽略	26575	pre	u
+hw	1	而获利	1395	pre	-
+hwi	0	而合	7390	pre	e
+hwi	1	而获利	1395	pre	i
+hwie	0	而合	7390	pre	o
+hwieo	0	而合	7390	pre	o
+hwieoo	0	而合	7390	pre	-
+hwii	1	而获利	1395	pre	u
+hwiiu	1	而获利	1395	pre	e
+hwiiue	1	而获利	1395	pre	-
+hwu	1	而忽略	26575	pre	a
+hwua	1	而忽略	26575	pre	i
+hwuai	1	而忽略	26575	pre	a
+hwuaia	1	而忽略	26575	pre	-
+hx	1	而后者	27350	pre	u
+hxu	1	而后者	27350	pre	u
+hxuu	1	而后者	27350	pre	u
+hxuuu	1	而后者	27350	pre	o
+hxuuuo	1	而后者	27350	pre	-
+hxz	2	而后者则	100	pre	-
+hxzwu	2	而后者则	100	pre	u
+hxzwuu	2	而后者则	100	pre	-
+hyd	1	仍很大	100	pre	-
+hydfe	1	仍很大	100	pre	u
+hydfeu	1	仍很大	100	pre	-
+j	0	仍将	102680	pre	-
+j	0	而今	91815	pre	-
+j	0	仍旧	86390	pre	-
+j	0	而进	63215	pre	-
+j	0	而将	55700	pre	-
+j	0	而建	42810	pre	a
+ja	0	而建	42810	pre	a
+jaa	0	而建	42810	pre	e
+jaae	0	而建	42810	pre	a
+jaaea	0	而建	42810	pre	o
+jaaeao	0	而建	42810	pre	-
+jal	2	仍将承压	100	pre	o
+jalo	2	仍将承压	100	pre	i
+jaloi	2	仍将承压	100	pre	e
+jaloie	2	仍将承压	100	pre	-
+jas	2	仍旧如常	100	pre	i
+jas	2	仍将维持	100	pre	o
+jasi	2	仍旧如常	100	pre	u
+jasiu	2	仍旧如常	100	pre	i
+jasiui	2	仍旧如常	100	pre	-
+jaso	2	仍将维持	100	pre	a
+jasoa	2	仍将维持	100	pre	i
+jasoai	2	仍将维持	100	pre	-
+jay	2	仍将继续	100	pre	o
+jayo	2	仍将继续	100	pre	a
+jayoa	2	仍将继续	100	pre	a
+jayoaa	2	仍将继续	100	pre	-
+jbk	2	仍旧不可	100	pre	-
+jbkle	3	仍旧不可以	100	pre	e
+jbklee	3	仍旧不可以	100	pre	-
+jbkwi	2	仍旧不可	100	pre	e
+jbkwie	2	仍旧不可	100	pre	-
+jbn	2	仍旧不能	100	pre	-
+jbnri	2	仍旧不能	100	pre	e
+jbnrie	2	仍旧不能	100	pre	-
+jbs	2	仍将保持	100	pre	o
+jbso	2	仍将保持	100	pre	o
+jbsoo	2	仍将保持	100	pre	i
+jbsooi	2	仍将保持	100	pre	-
+jc	0	而今	91815	pre	i
+jci	0	而今	91815	pre	o
+jcio	0	而今	91815	pre	a
+jcioa	0	而今	91815	pre	a
+jcioaa	0	而今	91815	pre	-
+jct	1	而今天	100	pre	-
+jctme	1	而今天	100	pre	i
+jctmei	1	而今天	100	pre	-
+jd	0	仍旧	86390	pre	i
+jd	0	而就	17415	pre	o
+jd	1	而降低	12745	pre	a
+jd	1	而激动	3400	pre	a
+jd	1	而忌妒	410	pre	a
+jd	1	仍记得	100	pre	-
+jd	1	而嫉妒	51	pre	a
+jda	1	而降低	12745	pre	i
+jda	1	而激动	3400	pre	u
+jda	1	而忌妒	410	pre	e
+jda	1	而嫉妒	51	pre	u
+jdae	1	而忌妒	410	pre	a
+jdaea	1	而忌妒	410	pre	u
+jdaeau	1	而忌妒	410	pre	-
+jdai	1	而降低	12745	pre	i
+jdaii	1	而降低	12745	pre	u
+jdaiiu	1	而降低	12745	pre	-
+jdau	1	而激动	3400	pre	e
+jdau	1	而嫉妒	51	pre	a
+jdaua	1	而嫉妒	51	pre	u
+jdauau	1	而嫉妒	51	pre	-
+jdaue	1	而激动	3400	pre	e
+jdauee	1	而激动	3400	pre	-
+jdh	1	仍旧会	1620	pre	-
+jdhsi	1	仍旧会	1620	pre	i
+jdhsii	1	仍旧会	1620	pre	-
+jdi	0	仍旧	86390	pre	o
+jdio	0	仍旧	86390	pre	i
+jdioi	0	仍旧	86390	pre	i
+jdioii	0	仍旧	86390	pre	-
+jdl	1	仍旧有	2155	pre	-
+jdlte	1	仍旧有	2155	pre	i
+jdltei	1	仍旧有	2155	pre	-
+jdo	0	而就	17415	pre	e
+jdo	1	仍记得	100	pre	a
+jdoa	1	仍记得	100	pre	u
+jdoau	1	仍记得	100	pre	u
+jdoauu	1	仍记得	100	pre	-
+jdoe	0	而就	17415	pre	e
+jdoee	0	而就	17415	pre	u
+jdoeeu	0	而就	17415	pre	-
+jdv	1	仍旧是	15030	pre	-
+jdv	2	仍旧单身	100	pre	-
+jdvko	1	仍旧是	15030	pre	i
+jdvkoi	1	仍旧是	15030	pre	-
+jdvmi	2	仍旧单身	100	pre	o
+jdvmio	2	仍旧单身	100	pre	-
+jdz	1	而就在	12865	pre	-
+jdz	1	仍旧在	4080	pre	-
+jdzhe	1	而就在	12865	pre	o
+jdzhe	1	仍旧在	4080	pre	i
+jdzhei	1	仍旧在	4080	pre	-
+jdzheo	1	而就在	12865	pre	-
+jef	2	仍旧无法	100	pre	i
+jefi	2	仍旧无法	100	pre	e
+jefie	2	仍旧无法	100	pre	a
+jefiea	2	仍旧无法	100	pre	-
+jeh	2	而今而后	570	pre	i
+jehi	2	而今而后	570	pre	u
+jehiu	2	而今而后	570	pre	u
+jehiuu	2	而今而后	570	pre	-
+jek	2	仍旧不可	100	pre	i
+jeki	2	仍旧不可	100	pre	u
+jekiu	2	仍旧不可	100	pre	e
+jekiue	2	仍旧不可	100	pre	-
+jekl	3	仍旧不可以	100	pre	i
+jekli	3	仍旧不可以	100	pre	a
+jeklia	3	仍旧不可以	100	pre	-
+jen	2	仍旧不能	100	pre	i
+jeni	2	仍旧不能	100	pre	u
+jeniu	2	仍旧不能	100	pre	a
+jeniua	2	仍旧不能	100	pre	-
+jeww	3	而集于栗林	1	pre	i
+jewwi	3	而集于栗林	1	pre	e
+jewwie	3	而集于栗林	1	pre	-
+jf	0	而进	63215	pre	e
+jf	0	而近	18010	pre	u
+jf	0	而尽	6325	pre	a
+jfa	0	而尽	6325	pre	e
+jfae	0	而尽	6325	pre	o
+jfaeo	0	而尽	6325	pre	o
+jfaeoo	0	而尽	6325	pre	-
+jfe	0	而进	63215	pre	e
+jfee	0	而进	63215	pre	o
+jfeeo	0	而进	63215	pre	a
+jfeeoa	0	而进	63215	pre	-
+jfu	0	而近	18010	pre	u
+jfuu	0	而近	18010	pre	o
+jfuuo	0	而近	18010	pre	a
+jfuuoa	0	而近	18010	pre	-
+jg	1	仍居高	100	pre	a
+jga	1	仍居高	100	pre	e
+jgae	1	仍居高	100	pre	o
+jgaeo	1	仍居高	100	pre	e
+jgaeoe	1	仍居高	100	pre	-
+jh	0	而据	1245	pre	i
+jh	1	仍旧会	1620	pre	-
+jhi	0	而据	1245	pre	u
+jhi	1	仍旧会	1620	pre	o
+jhio	1	仍旧会	1620	pre	i
+jhioi	1	仍旧会	1620	pre	e
+jhioie	1	仍旧会	1620	pre	-
+jhiu	0	而据	1245	pre	a
+jhiua	0	而据	1245	pre	e
+jhiuae	0	而据	1245	pre	-
+jinx	3	而君畏匿之	1	pre	a
+jinxa	3	而君畏匿之	1	pre	o
+jinxao	3	而君畏匿之	1	pre	-
+jis	2	仍将保持	100	pre	o
+jiso	2	仍将保持	100	pre	o
+jisoo	2	仍将保持	100	pre	i
+jisooi	2	仍将保持	100	pre	-
+jiv	1	而减少	12940	pre	-
+jivq	1	而减少	12940	pre	i
+jivqi	1	而减少	12940	pre	o
+jivqio	1	而减少	12940	pre	-
+jj	1	而仅仅	11415	pre	i
+jji	1	而仅仅	11415	pre	a
+jjia	1	而仅仅	11415	pre	i
+jjiai	1	而仅仅	11415	pre	a
+jjiaia	1	而仅仅	11415	pre	-
+jjy	2	仍将继续	100	pre	-
+jjyho	2	仍将继续	100	pre	a
+jjyhoa	2	仍将继续	100	pre	-
+jkd	1	而忌妒	410	pre	-
+jkd	1	仍记得	100	pre	-
+jkdha	1	而忌妒	410	pre	a
+jkdhaa	1	而忌妒	410	pre	-
+jkdnu	1	仍记得	100	pre	o
+jkdnuo	1	仍记得	100	pre	-
+jky	1	仍继续	10950	pre	-
+jkyha	1	仍继续	10950	pre	a
+jkyhaa	1	仍继续	10950	pre	-
+jl	1	仍旧有	2155	pre	i
+jli	1	仍旧有	2155	pre	o
+jlio	1	仍旧有	2155	pre	e
+jlioe	1	仍旧有	2155	pre	u
+jlioeu	1	仍旧有	2155	pre	-
+jllyo	3	仍记忆犹新	100	pre	u
+jllyou	3	仍记忆犹新	100	pre	-
+jlwwe	3	而集于栗林	1	pre	e
+jlwwee	3	而集于栗林	1	pre	-
+jms	1	仍坚持	100	pre	o
+jmso	1	仍坚持	100	pre	i
+jmsoi	1	仍坚持	100	pre	i
+jmsoii	1	仍坚持	100	pre	-
+jod	1	而嫉妒	51	pre	-
+jodh	1	而嫉妒	51	pre	a
+jodha	1	而嫉妒	51	pre	a
+jodhaa	1	而嫉妒	51	pre	-
+jogq	3	而君为贵戚	1	pre	a
+jogqa	3	而君为贵戚	1	pre	e
+jogqae	3	而君为贵戚	1	pre	-
+joly	3	仍记忆犹新	100	pre	o
+jolyo	3	仍记忆犹新	100	pre	o
+jolyoo	3	仍记忆犹新	100	pre	-
+jonl	3	仍旧是那样	100	pre	i
+jonli	3	仍旧是那样	100	pre	e
+jonlie	3	仍旧是那样	100	pre	-
+jov	2	仍旧单身	100	pre	i
+jovi	2	仍旧单身	100	pre	u
+joviu	2	仍旧单身	100	pre	u
+joviuu	2	仍旧单身	100	pre	-
+jozz	3	而今安在哉	14	pre	i
+jozzi	3	而今安在哉	14	pre	u
+jozziu	3	而今安在哉	14	pre	-
+jpf	2	仍旧无法	100	pre	-
+jpfpi	2	仍旧无法	100	pre	e
+jpfpie	2	仍旧无法	100	pre	-
+jpgqo	3	而君为贵戚	1	pre	i
+jpgqoi	3	而君为贵戚	1	pre	-
+jpj	1	而仅仅	11415	pre	-
+jpjpi	1	而仅仅	11415	pre	i
+jpjpii	1	而仅仅	11415	pre	-
+jpnxi	3	而君畏匿之	1	pre	e
+jpnxie	3	而君畏匿之	1	pre	-
+jps	2	仍将维持	100	pre	o
+jpso	2	仍将维持	100	pre	o
+jpsoo	2	仍将维持	100	pre	a
+jpsooa	2	仍将维持	100	pre	-
+jrh	2	而今而后	570	pre	-
+jrhdi	2	而今而后	570	pre	e
+jrhdie	2	而今而后	570	pre	-
+jrs	2	仍旧如常	100	pre	e
+jrse	2	仍旧如常	100	pre	i
+jrsei	2	仍旧如常	100	pre	a
+jrseia	2	仍旧如常	100	pre	-
+jrzzo	3	而今安在哉	14	pre	e
+jrzzoe	3	而今安在哉	14	pre	-
+js	0	而降	8330	pre	a
+js	1	仍坚持	100	pre	i
+jsa	0	而降	8330	pre	i
+jsai	0	而降	8330	pre	u
+jsaiu	0	而降	8330	pre	a
+jsaiua	0	而降	8330	pre	-
+jsd	1	而降低	12745	pre	-
+jsdzi	1	而降低	12745	pre	a
+jsdzia	1	而降低	12745	pre	-
+jsi	1	仍坚持	100	pre	i
+jsii	1	仍坚持	100	pre	i
+jsiii	1	仍坚持	100	pre	u
+jsiiiu	1	仍坚持	100	pre	-
+jsj	2	而计算机	2410	pre	-
+jsjzo	2	而计算机	2410	pre	u
+jsjzou	2	而计算机	2410	pre	-
+jsl	2	仍将承压	100	pre	-
+jslco	2	仍将承压	100	pre	a
+jslcoa	2	仍将承压	100	pre	-
+jt	1	而今天	100	pre	i
+jti	1	而今天	100	pre	o
+jtio	1	而今天	100	pre	e
+jtioe	1	而今天	100	pre	e
+jtioee	1	而今天	100	pre	-
+juj	2	而计算机	2410	pre	o
+jujo	2	而计算机	2410	pre	e
+jujoe	2	而计算机	2410	pre	e
+jujoee	2	而计算机	2410	pre	-
+jv	0	而居	626	pre	a
+jv	1	仍旧是	15030	pre	i
+jv	1	而减少	12940	pre	o
+jva	0	而居	626	pre	e
+jvae	0	而居	626	pre	u
+jvaeu	0	而居	626	pre	o
+jvaeuo	0	而居	626	pre	-
+jvg	1	仍居高	100	pre	-
+jvgbo	1	仍居高	100	pre	a
+jvgboa	1	仍居高	100	pre	-
+jvi	1	仍旧是	15030	pre	o
+jvio	1	仍旧是	15030	pre	o
+jvioo	1	仍旧是	15030	pre	i
+jviooi	1	仍旧是	15030	pre	-
+jvnlo	3	仍旧是那样	100	pre	a
+jvnloa	3	仍旧是那样	100	pre	-
+jvo	1	而减少	12940	pre	e
+jvoe	1	而减少	12940	pre	i
+jvoei	1	而减少	12940	pre	u
+jvoeiu	1	而减少	12940	pre	-
+jw	0	而解	4845	pre	u
+jwu	0	而解	4845	pre	a
+jwua	0	而解	4845	pre	a
+jwuaa	0	而解	4845	pre	u
+jwuaau	0	而解	4845	pre	-
+jx	0	仍将	102680	pre	o
+jx	0	而将	55700	pre	o
+jxo	0	仍将	102680	pre	e
+jxo	0	而将	55700	pre	e
+jxoe	0	仍将	102680	pre	u
+jxoe	0	而将	55700	pre	u
+jxoeu	0	仍将	102680	pre	a
+jxoeu	0	而将	55700	pre	a
+jxoeua	0	仍将	102680	pre	-
+jxoeua	0	而将	55700	pre	-
+jy	1	仍继续	10950	pre	a
+jya	1	仍继续	10950	pre	a
+jyaa	1	仍继续	10950	pre	a
+jyaaa	1	仍继续	10950	pre	a
+jyaaaa	1	仍继续	10950	pre	-
+jz	1	而就在	12865	pre	o
+jz	1	仍旧在	4080	pre	i
+jzd	1	而激动	3400	pre	-
+jzdfe	1	而激动	3400	pre	a
+jzdfea	1	而激动	3400	pre	-
+jzi	1	仍旧在	4080	pre	o
+jzio	1	仍旧在	4080	pre	e
+jzioe	1	仍旧在	4080	pre	u
+jzioeu	1	仍旧在	4080	pre	-
+jzo	1	而就在	12865	pre	e
+jzoe	1	而就在	12865	pre	e
+jzoee	1	而就在	12865	pre	u
+jzoeeu	1	而就在	12865	pre	-
+k	0	仍可	48595	pre	-
+k	0	而哭	5770	pre	-
+k	0	而况	999	pre	-
+kah	1	仍看好	100	pre	-
+kahq	1	仍看好	100	pre	a
+kahqa	1	仍看好	100	pre	i
+kahqai	1	仍看好	100	pre	-
+kdvle	3	而可大受也	1	pre	u
+kdvleu	3	而可大受也	1	pre	-
+kevl	3	而可大受也	1	pre	e
+kevle	3	而可大受也	1	pre	a
+kevlea	3	而可大受也	1	pre	-
+kh	1	仍看好	100	pre	i
+khi	1	仍看好	100	pre	u
+khiu	1	仍看好	100	pre	a
+khiua	1	仍看好	100	pre	u
+khiuau	1	仍看好	100	pre	-
+kixl	3	而可小知也	1	pre	e
+kixle	3	而可小知也	1	pre	a
+kixlea	3	而可小知也	1	pre	-
+kjx	1	而克制	100	pre	-
+kjxku	1	而克制	100	pre	u
+kjxkuu	1	而克制	100	pre	-
+kl	1	仍可以	14070	pre	e
+kle	1	仍可以	14070	pre	o
+kleo	1	仍可以	14070	pre	a
+kleoa	1	仍可以	14070	pre	o
+kleoao	1	仍可以	14070	pre	-
+kn	1	而苦恼	12155	pre	i
+kn	1	仍可能	5620	pre	e
+kne	1	仍可能	5620	pre	o
+kneo	1	仍可能	5620	pre	a
+kneoa	1	仍可能	5620	pre	o
+kneoao	1	仍可能	5620	pre	-
+kni	1	而苦恼	12155	pre	i
+knii	1	而苦恼	12155	pre	o
+kniio	1	而苦恼	12155	pre	o
+kniioo	1	而苦恼	12155	pre	-
+kq	1	而哭泣	3750	pre	o
+kqo	1	而哭泣	3750	pre	o
+kqoo	1	而哭泣	3750	pre	a
+kqooa	1	而哭泣	3750	pre	o
+kqooao	1	而哭泣	3750	pre	-
+ks	0	而况	999	pre	o
+kso	0	而况	999	pre	e
+ksoe	0	而况	999	pre	o
+ksoeo	0	而况	999	pre	u
+ksoeou	0	而况	999	pre	-
+kun	1	而苦恼	12155	pre	-
+kunq	1	而苦恼	12155	pre	o
+kunqo	1	而苦恼	12155	pre	i
+kunqoi	1	而苦恼	12155	pre	-
+kv	0	而哭	5770	pre	o
+kvo	0	而哭	5770	pre	o
+kvoo	0	而哭	5770	pre	e
+kvooe	0	而哭	5770	pre	u
+kvooeu	0	而哭	5770	pre	-
+kvq	1	而哭泣	3750	pre	-
+kvqka	1	而哭泣	3750	pre	o
+kvqkao	1	而哭泣	3750	pre	-
+kw	0	仍可	48595	pre	e
+kwe	0	仍可	48595	pre	o
+kweo	0	仍可	48595	pre	i
+kweoi	0	仍可	48595	pre	i
+kweoii	0	仍可	48595	pre	-
+kwl	1	仍可以	14070	pre	o
+kwlo	1	仍可以	14070	pre	a
+kwloa	1	仍可以	14070	pre	e
+kwloae	1	仍可以	14070	pre	-
+kwn	1	仍可能	5620	pre	-
+kwnra	1	仍可能	5620	pre	e
+kwnrae	1	仍可能	5620	pre	-
+kx	1	而克制	100	pre	u
+kxu	1	而克制	100	pre	o
+kxuo	1	而克制	100	pre	u
+kxuou	1	而克制	100	pre	e
+kxuoue	1	而克制	100	pre	-
+kyxli	3	而可小知也	1	pre	u
+kyxliu	3	而可小知也	1	pre	-
+l	0	而言	500460	pre	i
+l	0	而已	500312	pre	o
+l	0	而又	353210	pre	-
+l	0	仍有	223460	pre	-
+l	0	而有	188395	pre	-
+l	0	而要	78870	pre	-
+lay	2	仍要继续	100	pre	e
+laye	2	仍要继续	100	pre	a
+layea	2	仍要继续	100	pre	a
+layeaa	2	仍要继续	100	pre	-
+lb	0	而忧	3820	pre	o
+lbo	0	而忧	3820	pre	o
+lboo	0	而忧	3820	pre	e
+lbooe	0	而忧	3820	pre	u
+lbooeu	0	而忧	3820	pre	-
+lbv	2	仍有不少	100	pre	-
+lbvqe	2	仍有不少	100	pre	e
+lbvqee	2	仍有不少	100	pre	-
+lc	1	而与此	11040	pre	e
+lce	1	而与此	11040	pre	a
+lcea	1	而与此	11040	pre	i
+lceai	1	而与此	11040	pre	e
+lceaie	1	而与此	11040	pre	-
+lctvi	3	而与此同时	100	pre	i
+lctvii	3	而与此同时	100	pre	-
+ld	0	而又	353210	pre	a
+ld	1	而一旦	24650	pre	e
+lda	0	而又	353210	pre	o
+ldao	0	而又	353210	pre	o
+ldaoo	0	而又	353210	pre	-
+lde	1	而一旦	24650	pre	e
+ldee	1	而一旦	24650	pre	o
+ldeeo	1	而一旦	24650	pre	i
+ldeeoi	1	而一旦	24650	pre	-
+ldgsu	3	仍有待观察	100	pre	a
+ldgsua	3	仍有待观察	100	pre	-
+ldr	2	而有的人	100	pre	-
+ldrye	2	而有的人	100	pre	u
+ldryeu	2	而有的人	100	pre	-
+ldrzu	3	而有的人则	100	pre	i
+ldrzui	3	而有的人则	100	pre	-
+leh	2	仍有机会	100	pre	e
+lehe	2	仍有机会	100	pre	u
+leheu	2	仍有机会	100	pre	i
+leheui	2	仍有机会	100	pre	-
+lejl	3	而有斯疾也	1	pre	e
+lejle	3	而有斯疾也	1	pre	a
+lejlea	3	而有斯疾也	1	pre	-
+len	2	仍有可能	100	pre	e
+lene	2	仍有可能	100	pre	o
+leneo	2	仍有可能	100	pre	a
+leneoa	2	仍有可能	100	pre	-
+lev	2	仍有不少	100	pre	e
+leve	2	仍有不少	100	pre	u
+leveu	2	仍有不少	100	pre	i
+leveui	2	仍有不少	100	pre	-
+lf	0	而用	45520	pre	u
+lf	0	仍用	6115	pre	u
+lfqxu	3	而已反其真	1	pre	e
+lfqxue	3	而已反其真	1	pre	-
+lfu	0	而用	45520	pre	a
+lfu	0	仍用	6115	pre	a
+lfua	0	而用	45520	pre	e
+lfua	0	仍用	6115	pre	e
+lfuae	0	而用	45520	pre	e
+lfuae	0	仍用	6115	pre	e
+lfuaee	0	而用	45520	pre	-
+lfuaee	0	仍用	6115	pre	-
+lfx	1	而用之	100	pre	-
+lfxzo	1	而用之	100	pre	u
+lfxzou	1	而用之	100	pre	-
+lg	0	而要	78870	pre	e
+lg	0	仍要	23745	pre	e
+lge	0	而要	78870	pre	i
+lge	0	仍要	23745	pre	i
+lgei	0	而要	78870	pre	a
+lgei	0	仍要	23745	pre	a
+lgeia	0	而要	78870	pre	u
+lgeia	0	仍要	23745	pre	u
+lgeiau	0	而要	78870	pre	-
+lgeiau	0	仍要	23745	pre	-
+lgk	1	而要靠	995	pre	-
+lgkgu	1	而要靠	995	pre	e
+lgkgue	1	而要靠	995	pre	-
+lhyhi	3	而又何羡乎	1	pre	o
+lhyhio	3	而又何羡乎	1	pre	-
+li	0	而言	500460	pre	o
+li	0	而延	3630	pre	u
+li	0	而演	3305	pre	a
+li	0	而沿	805	pre	a
+lia	0	而演	3305	pre	o
+lia	0	而沿	805	pre	u
+liao	0	而演	3305	pre	o
+liaoo	0	而演	3305	pre	a
+liaooa	0	而演	3305	pre	-
+liau	0	而沿	805	pre	a
+liaua	0	而沿	805	pre	o
+liauao	0	而沿	805	pre	-
+lihz	3	而由人乎哉	4	pre	i
+lihzi	3	而由人乎哉	4	pre	u
+lihziu	3	而由人乎哉	4	pre	-
+lio	0	而言	500460	pre	e
+lioe	0	而言	500460	pre	e
+lioee	0	而言	500460	pre	e
+lioeee	0	而言	500460	pre	-
+lirq	3	而有些人却	100	pre	e
+lirqe	3	而有些人却	100	pre	e
+lirqee	3	而有些人却	100	pre	-
+litv	3	而与此同时	100	pre	e
+litve	3	而与此同时	100	pre	o
+litveo	3	而与此同时	100	pre	-
+liu	0	而延	3630	pre	i
+liui	0	而延	3630	pre	a
+liuia	0	而延	3630	pre	o
+liuiao	0	而延	3630	pre	-
+liw	2	仍有余力	100	pre	e
+liwe	2	仍有余力	100	pre	e
+liwee	2	仍有余力	100	pre	a
+liweea	2	仍有余力	100	pre	-
+liy	2	仍有信心	100	pre	e
+liye	2	仍有信心	100	pre	o
+liyeo	2	仍有信心	100	pre	o
+liyeoo	2	仍有信心	100	pre	-
+liyh	3	而又何羡乎	1	pre	a
+liyha	3	而又何羡乎	1	pre	u
+liyhau	3	而又何羡乎	1	pre	-
+ljh	2	仍有机会	100	pre	-
+ljhse	2	仍有机会	100	pre	e
+ljhsee	2	仍有机会	100	pre	-
+ljy	2	仍要继续	100	pre	-
+ljyhe	2	仍要继续	100	pre	a
+ljyhea	2	仍要继续	100	pre	-
+lk	0	而异	27565	pre	a
+lk	1	而要靠	995	pre	e
+lka	0	而异	27565	pre	e
+lkae	0	而异	27565	pre	e
+lkaee	0	而异	27565	pre	u
+lkaeeu	0	而异	27565	pre	-
+lke	1	而要靠	995	pre	i
+lkei	1	而要靠	995	pre	u
+lkeiu	1	而要靠	995	pre	e
+lkeiue	1	而要靠	995	pre	-
+lkj	2	仍有空间	100	pre	-
+lkjme	2	仍有空间	100	pre	o
+lkjmeo	2	仍有空间	100	pre	-
+lkn	2	仍有可能	100	pre	-
+lknre	2	仍有可能	100	pre	e
+lknree	2	仍有可能	100	pre	-
+ll	0	而应	68170	pre	o
+ll	0	仍应	24260	pre	o
+ll	1	而已矣	100	pre	a
+lla	1	而已矣	100	pre	e
+llae	1	而已矣	100	pre	a
+llaea	1	而已矣	100	pre	o
+llaeao	1	而已矣	100	pre	-
+llo	0	而应	68170	pre	e
+llo	0	仍应	24260	pre	e
+lloe	0	而应	68170	pre	o
+lloe	0	仍应	24260	pre	o
+lloeo	0	而应	68170	pre	o
+lloeo	0	仍应	24260	pre	o
+lloeoo	0	而应	68170	pre	-
+lloeoo	0	仍应	24260	pre	-
+llw	2	仍有余力	100	pre	-
+llwke	2	仍有余力	100	pre	i
+llwkei	2	仍有余力	100	pre	-
+lm	1	而已嘛	2000	pre	a
+lma	1	而已嘛	2000	pre	e
+lmae	1	而已嘛	2000	pre	o
+lmaeo	1	而已嘛	2000	pre	o
+lmaeoo	1	而已嘛	2000	pre	-
+lo	0	而已	500312	pre	a
+lo	0	而以	64525	pre	a
+lo	0	仍以	41695	pre	a
+loa	0	而已	500312	pre	e
+loa	0	而以	64525	pre	o
+loa	0	仍以	41695	pre	o
+loae	0	而已	500312	pre	a
+loaea	0	而已	500312	pre	a
+loaeaa	0	而已	500312	pre	-
+loao	0	而以	64525	pre	i
+loao	0	仍以	41695	pre	i
+loaoi	0	而以	64525	pre	i
+loaoi	0	仍以	41695	pre	i
+loaoii	0	而以	64525	pre	-
+loaoii	0	仍以	41695	pre	-
+loj	2	仍有空间	100	pre	e
+loj	2	仍有时间	100	pre	e
+loje	2	仍有空间	100	pre	o
+loje	2	仍有时间	100	pre	i
+lojei	2	仍有时间	100	pre	o
+lojeio	2	仍有时间	100	pre	-
+lojeo	2	仍有空间	100	pre	o
+lojeoo	2	仍有空间	100	pre	-
+lol	1	而已矣	100	pre	o
+lolo	1	而已矣	100	pre	a
+loloa	1	而已矣	100	pre	a
+loloaa	1	而已矣	100	pre	-
+lom	1	而已嘛	2000	pre	-
+lomc	1	而已嘛	2000	pre	o
+lomco	1	而已嘛	2000	pre	a
+lomcoa	1	而已嘛	2000	pre	-
+low	1	而已啦	185	pre	-
+lowc	1	而已啦	185	pre	o
+lowco	1	而已啦	185	pre	a
+lowcoa	1	而已啦	185	pre	-
+lp	0	而饮	5555	pre	u
+lpq	1	而引起	91080	pre	o
+lpqo	1	而引起	91080	pre	e
+lpqoe	1	而引起	91080	pre	a
+lpqoea	1	而引起	91080	pre	-
+lpu	0	而饮	5555	pre	a
+lpua	0	而饮	5555	pre	u
+lpuau	0	而饮	5555	pre	a
+lpuaua	0	而饮	5555	pre	-
+lq	1	而引起	91080	pre	a
+lqa	1	而引起	91080	pre	e
+lqae	1	而引起	91080	pre	e
+lqaee	1	而引起	91080	pre	o
+lqaeeo	1	而引起	91080	pre	-
+lrhzi	3	而由人乎哉	4	pre	u
+lrhziu	3	而由人乎哉	4	pre	-
+lrl	2	仍有爱意	100	pre	-
+lrlke	2	仍有爱意	100	pre	u
+lrlkeu	2	仍有爱意	100	pre	-
+lsjle	3	而有斯疾也	1	pre	o
+lsjleo	3	而有斯疾也	1	pre	-
+lt	0	仍有	223460	pre	e
+lt	0	而有	188395	pre	e
+lt	0	而由	47005	pre	i
+lt	0	仍由	15110	pre	i
+lte	0	仍有	223460	pre	u
+lte	0	而有	188395	pre	u
+lteu	0	仍有	223460	pre	u
+lteu	0	而有	188395	pre	u
+lteuu	0	仍有	223460	pre	u
+lteuu	0	而有	188395	pre	u
+lteuuu	0	仍有	223460	pre	-
+lteuuu	0	而有	188395	pre	-
+lti	0	而由	47005	pre	a
+lti	0	仍由	15110	pre	a
+ltia	0	而由	47005	pre	e
+ltia	0	仍由	15110	pre	e
+ltiae	0	而由	47005	pre	i
+ltiae	0	仍由	15110	pre	i
+ltiaei	0	而由	47005	pre	-
+ltiaei	0	仍由	15110	pre	-
+ltw	1	而有力	8575	pre	-
+ltwka	1	而有力	8575	pre	e
+ltwkae	1	而有力	8575	pre	-
+lu	0	而与	55460	pre	e
+lu	0	而于	9330	pre	e
+luc	1	而与此	11040	pre	o
+luco	1	而与此	11040	pre	i
+lucoi	1	而与此	11040	pre	e
+lucoie	1	而与此	11040	pre	-
+lue	0	而与	55460	pre	a
+lue	0	而于	9330	pre	e
+luea	0	而与	55460	pre	e
+lueae	0	而与	55460	pre	e
+lueaee	0	而与	55460	pre	-
+luee	0	而于	9330	pre	i
+lueei	0	而于	9330	pre	i
+lueeii	0	而于	9330	pre	-
+lugs	3	仍有待观察	100	pre	e
+lugse	3	仍有待观察	100	pre	o
+lugseo	3	仍有待观察	100	pre	-
+lul	2	仍有爱意	100	pre	e
+lul	2	仍有争议	100	pre	e
+lule	2	仍有爱意	100	pre	o
+lule	2	仍有争议	100	pre	a
+lulea	2	仍有争议	100	pre	o
+luleao	2	仍有争议	100	pre	-
+luleo	2	仍有爱意	100	pre	o
+luleoo	2	仍有爱意	100	pre	-
+lup	2	仍有希望	100	pre	e
+lupe	2	仍有希望	100	pre	o
+lupeo	2	仍有希望	100	pre	o
+lupeoo	2	仍有希望	100	pre	-
+luqx	3	而已反其真	1	pre	a
+luqxa	3	而已反其真	1	pre	u
+luqxau	3	而已反其真	1	pre	-
+lur	2	而有的人	100	pre	e
+lure	2	而有的人	100	pre	i
+lurei	2	而有的人	100	pre	i
+lureii	2	而有的人	100	pre	-
+lurz	3	而有的人则	100	pre	e
+lurze	3	而有的人则	100	pre	a
+lurzea	3	而有的人则	100	pre	-
+lus	2	仍有支撑	100	pre	e
+luse	2	仍有支撑	100	pre	o
+luseo	2	仍有支撑	100	pre	i
+luseoi	2	仍有支撑	100	pre	-
+lux	1	而与之	6435	pre	-
+luxz	1	而与之	6435	pre	o
+luxzo	1	而与之	6435	pre	e
+luxzoe	1	而与之	6435	pre	-
+lvj	2	仍有时间	100	pre	-
+lvjme	2	仍有时间	100	pre	o
+lvjmeo	2	仍有时间	100	pre	-
+lw	1	而有力	8575	pre	e
+lw	1	而已啦	185	pre	a
+lwa	1	而已啦	185	pre	e
+lwae	1	而已啦	185	pre	o
+lwaeo	1	而已啦	185	pre	i
+lwaeoi	1	而已啦	185	pre	-
+lwe	1	而有力	8575	pre	u
+lweu	1	而有力	8575	pre	a
+lweua	1	而有力	8575	pre	u
+lweuau	1	而有力	8575	pre	-
+lx	1	而与之	6435	pre	e
+lx	1	而用之	100	pre	u
+lxe	1	而与之	6435	pre	a
+lxea	1	而与之	6435	pre	o
+lxeao	1	而与之	6435	pre	a
+lxeaoa	1	而与之	6435	pre	-
+lxl	2	仍有争议	100	pre	-
+lxlke	2	仍有争议	100	pre	u
+lxlkeu	2	仍有争议	100	pre	-
+lxs	2	仍有支撑	100	pre	-
+lxsne	2	仍有支撑	100	pre	u
+lxsneu	2	仍有支撑	100	pre	-
+lxu	1	而用之	100	pre	a
+lxua	1	而用之	100	pre	o
+lxuao	1	而用之	100	pre	a
+lxuaoa	1	而用之	100	pre	-
+lyp	2	仍有希望	100	pre	-
+lypse	2	仍有希望	100	pre	u
+lypseu	2	仍有希望	100	pre	-
+lyrqi	3	而有些人却	100	pre	i
+lyrqii	3	而有些人却	100	pre	-
+lyy	2	仍有信心	100	pre	-
+lyyce	2	仍有信心	100	pre	i
+lyycei	2	仍有信心	100	pre	-
+lzd	1	而一旦	24650	pre	a
+lzda	1	而一旦	24650	pre	o
+lzdao	1	而一旦	24650	pre	e
+lzdaoe	1	而一旦	24650	pre	-
+m	0	而没	9999	pre	e
+me	0	而没	9999	pre	a
+mea	0	而没	9999	pre	u
+meau	0	而没	9999	pre	a
+meaua	0	而没	9999	pre	a
+meauaa	0	而没	9999	pre	-
+mel	1	仍没有	20905	pre	-
+mel	1	而没有	100	pre	-
+melt	1	仍没有	20905	pre	e
+melt	1	而没有	100	pre	e
+melte	1	仍没有	20905	pre	a
+melte	1	而没有	100	pre	a
+meltea	1	仍没有	20905	pre	-
+meltea	1	而没有	100	pre	-
+mhq	1	而目前	100	pre	i
+mhqi	1	而目前	100	pre	o
+mhqio	1	而目前	100	pre	i
+mhqioi	1	而目前	100	pre	-
+ml	1	仍没有	20905	pre	a
+ml	1	而没有	100	pre	a
+mla	1	仍没有	20905	pre	u
+mla	1	而没有	100	pre	u
+mlau	1	仍没有	20905	pre	e
+mlau	1	而没有	100	pre	e
+mlaue	1	仍没有	20905	pre	u
+mlaue	1	而没有	100	pre	u
+mlaueu	1	仍没有	20905	pre	-
+mlaueu	1	而没有	100	pre	-
+mokw	3	而目前看来	100	pre	i
+mokwi	3	而目前看来	100	pre	e
+mokwie	3	而目前看来	100	pre	-
+mq	1	而目前	100	pre	i
+mqi	1	而目前	100	pre	a
+mqia	1	而目前	100	pre	o
+mqiao	1	而目前	100	pre	u
+mqiaou	1	而目前	100	pre	-
+mqkwo	3	而目前看来	100	pre	i
+mqkwoi	3	而目前看来	100	pre	-
+mry	1	而明显	100	pre	i
+mryi	1	而明显	100	pre	o
+mryio	1	而明显	100	pre	o
+mryioo	1	而明显	100	pre	-
+my	1	而明显	100	pre	o
+myo	1	而明显	100	pre	i
+myoi	1	而明显	100	pre	o
+myoio	1	而明显	100	pre	i
+myoioi	1	而明显	100	pre	-
+n	0	而你	104035	pre	o
+n	0	仍能	44830	pre	-
+n	0	而能	31040	pre	-
+nfg	1	而那个	100	pre	-
+nfgji	1	而那个	100	pre	a
+nfgjia	1	而那个	100	pre	-
+nfy	1	而那些	5278	pre	-
+nfyni	1	而那些	5278	pre	a
+nfynia	1	而那些	5278	pre	-
+ng	1	而那个	100	pre	a
+nga	1	而那个	100	pre	e
+ngae	1	而那个	100	pre	i
+ngaei	1	而那个	100	pre	i
+ngaeii	1	而那个	100	pre	-
+nibp	3	仍念念不忘	100	pre	i
+nibpi	3	仍念念不忘	100	pre	o
+nibpio	3	仍念念不忘	100	pre	-
+nn	1	而你呢	100	pre	i
+nnbpi	3	仍念念不忘	100	pre	e
+nnbpie	3	仍念念不忘	100	pre	-
+nni	1	而你呢	100	pre	u
+nniu	1	而你呢	100	pre	o
+nniuo	1	而你呢	100	pre	a
+nniuoa	1	而你呢	100	pre	-
+no	0	而你	104035	pre	i
+noi	0	而你	104035	pre	u
+noiu	0	而你	104035	pre	a
+noiua	0	而你	104035	pre	i
+noiuai	0	而你	104035	pre	-
+non	1	而你呢	100	pre	-
+nonn	1	而你呢	100	pre	o
+nonno	1	而你呢	100	pre	i
+nonnoi	1	而你呢	100	pre	-
+noq	1	而你却	9565	pre	-
+noqj	1	而你却	9565	pre	e
+noqje	1	而你却	9565	pre	i
+noqjei	1	而你却	9565	pre	-
+npq	1	而您却	100	pre	-
+npqje	1	而您却	100	pre	i
+npqjei	1	而您却	100	pre	-
+nq	1	而你却	9565	pre	i
+nq	1	而您却	100	pre	i
+nqi	1	而你却	9565	pre	u
+nqi	1	而您却	100	pre	u
+nqiu	1	而你却	9565	pre	e
+nqiu	1	而您却	100	pre	e
+nqiue	1	而你却	9565	pre	o
+nqiue	1	而您却	100	pre	o
+nqiueo	1	而你却	9565	pre	-
+nqiueo	1	而您却	100	pre	-
+nr	0	仍能	44830	pre	a
+nr	0	而能	31040	pre	a
+nra	0	仍能	44830	pre	o
+nra	0	而能	31040	pre	o
+nrao	0	仍能	44830	pre	u
+nrao	0	而能	31040	pre	u
+nraou	0	仍能	44830	pre	a
+nraou	0	而能	31040	pre	a
+nraoua	0	仍能	44830	pre	-
+nraoua	0	而能	31040	pre	-
+nuw	1	而努力	76940	pre	-
+nuwk	1	而努力	76940	pre	a
+nuwka	1	而努力	76940	pre	a
+nuwkaa	1	而努力	76940	pre	-
+nw	1	而努力	76940	pre	a
+nwa	1	而努力	76940	pre	u
+nwau	1	而努力	76940	pre	a
+nwaua	1	而努力	76940	pre	u
+nwauau	1	而努力	76940	pre	-
+ny	1	而那些	5278	pre	a
+nya	1	而那些	5278	pre	e
+nyae	1	而那些	5278	pre	i
+nyaei	1	而那些	5278	pre	e
+nyaeie	1	而那些	5278	pre	-
+p	0	而我	281800	pre	o
+p	0	而无	134445	pre	u
+p	0	仍未	106865	pre	-
+p	0	而为	81980	pre	e
+p	0	而未	73365	pre	-
+p	0	仍为	38785	pre	-
+papv	3	而位居我上	2	pre	i
+papvi	3	而位居我上	2	pre	i
+papvii	3	而位居我上	2	pre	-
+pav	2	仍未结束	100	pre	e
+pave	2	仍未结束	100	pre	a
+pavea	2	仍未结束	100	pre	e
+paveae	2	仍未结束	100	pre	-
+pbt	2	仍未摆脱	905	pre	-
+pbtze	2	仍未摆脱	905	pre	i
+pbtzei	2	仍未摆脱	905	pre	-
+pd	1	而伟大	100	pre	i
+pdi	1	而伟大	100	pre	e
+pdie	1	而伟大	100	pre	e
+pdiee	1	而伟大	100	pre	u
+pdieeu	1	而伟大	100	pre	-
+pdmju	3	而我独迷见	1	pre	o
+pdmjuo	3	而我独迷见	1	pre	-
+pe	0	而为	81980	pre	o
+pe	0	而亡	19390	pre	o
+ped	1	而伟大	100	pre	-
+ped	2	而唯一的	100	pre	o
+ped	2	仍未确定	100	pre	e
+pede	2	仍未确定	100	pre	u
+pedeu	2	仍未确定	100	pre	o
+pedeuo	2	仍未确定	100	pre	-
+pedf	1	而伟大	100	pre	e
+pedfe	1	而伟大	100	pre	i
+pedfei	1	而伟大	100	pre	-
+pedo	2	而唯一的	100	pre	-
+pel	1	而唯一	100	pre	-
+pelz	1	而唯一	100	pre	e
+pelze	1	而唯一	100	pre	o
+pelzeo	1	而唯一	100	pre	-
+pemy	3	而无车马喧	48	pre	e
+pemye	3	而无车马喧	48	pre	o
+pemyeo	3	而无车马喧	48	pre	-
+peo	0	而为	81980	pre	u
+peo	0	而亡	19390	pre	e
+peoe	0	而亡	19390	pre	a
+peoea	0	而亡	19390	pre	a
+peoeaa	0	而亡	19390	pre	-
+peou	0	而为	81980	pre	a
+peoua	0	而为	81980	pre	o
+peouao	0	而为	81980	pre	-
+pex	1	而为之	100	pre	-
+pexn	3	而我却只能	100	pre	u
+pexnu	3	而我却只能	100	pre	a
+pexnua	3	而我却只能	100	pre	-
+pexz	1	而为之	100	pre	o
+pexzo	1	而为之	100	pre	o
+pexzoo	1	而为之	100	pre	-
+pez	2	而我还在	100	pre	u
+pezu	2	而我还在	100	pre	u
+pezuu	2	而我还在	100	pre	e
+pezuue	2	而我还在	100	pre	-
+pf	1	仍无法	17155	pre	e
+pfe	1	仍无法	17155	pre	e
+pfee	1	仍无法	17155	pre	a
+pfeea	1	仍无法	17155	pre	e
+pfeeae	1	仍无法	17155	pre	-
+ph	0	而外	28325	pre	u
+ph	1	而无悔	100	pre	e
+phe	1	而无悔	100	pre	e
+phee	1	而无悔	100	pre	o
+pheeo	1	而无悔	100	pre	o
+pheeoo	1	而无悔	100	pre	-
+phu	0	而外	28325	pre	a
+phua	0	而外	28325	pre	i
+phuai	0	而外	28325	pre	o
+phuaio	0	而外	28325	pre	-
+phz	2	而我还在	100	pre	-
+phzhu	2	而我还在	100	pre	e
+phzhue	2	而我还在	100	pre	-
+pid	2	仍未看到	100	pre	e
+pid	2	仍未找到	100	pre	e
+pide	2	仍未看到	100	pre	u
+pide	2	仍未找到	100	pre	u
+pideu	2	仍未看到	100	pre	e
+pideu	2	仍未找到	100	pre	e
+pideue	2	仍未看到	100	pre	-
+pideue	2	仍未找到	100	pre	-
+pipl	3	而未尝往也	1	pre	e
+piple	3	而未尝往也	1	pre	a
+piplea	3	而未尝往也	1	pre	-
+pisx	3	而为人所知	100	pre	o
+pisxo	3	而为人所知	100	pre	u
+pisxou	3	而为人所知	100	pre	-
+pit	2	仍未摆脱	905	pre	e
+pite	2	仍未摆脱	905	pre	u
+piteu	2	仍未摆脱	905	pre	u
+piteuu	2	仍未摆脱	905	pre	-
+pjj	2	仍未解决	100	pre	-
+pjjwe	2	仍未解决	100	pre	u
+pjjweu	2	仍未解决	100	pre	-
+pjpva	3	而位居我上	2	pre	u
+pjpvau	3	而位居我上	2	pre	-
+pjv	2	仍未结束	100	pre	-
+pjvhe	2	仍未结束	100	pre	a
+pjvhea	2	仍未结束	100	pre	-
+pk	0	而卧	4520	pre	e
+pkd	2	仍未看到	100	pre	-
+pkdge	2	仍未看到	100	pre	i
+pkdgei	2	仍未看到	100	pre	-
+pke	0	而卧	4520	pre	i
+pkei	0	而卧	4520	pre	i
+pkeii	0	而卧	4520	pre	o
+pkeiio	0	而卧	4520	pre	-
+pl	1	而唯一	100	pre	o
+pld	2	而唯一的	100	pre	-
+pldno	2	而唯一的	100	pre	e
+pldnoe	2	而唯一的	100	pre	-
+plo	1	而唯一	100	pre	i
+ploi	1	而唯一	100	pre	e
+ploie	1	而唯一	100	pre	e
+ploiee	1	而唯一	100	pre	-
+pm	1	而我们	102810	pre	u
+pm	1	而闻名	34625	pre	o
+pmo	1	而闻名	34625	pre	i
+pmoi	1	而闻名	34625	pre	u
+pmoiu	1	而闻名	34625	pre	a
+pmoiua	1	而闻名	34625	pre	-
+pmu	1	而我们	102810	pre	e
+pmue	1	而我们	102810	pre	i
+pmuei	1	而我们	102810	pre	o
+pmueio	1	而我们	102810	pre	-
+po	0	而我	281800	pre	u
+pom	1	而我们	102810	pre	-
+pomm	1	而我们	102810	pre	i
+pommi	1	而我们	102810	pre	u
+pommiu	1	而我们	102810	pre	-
+pon	2	而我只能	100	pre	u
+ponu	2	而我只能	100	pre	u
+ponuu	2	而我只能	100	pre	a
+ponuua	2	而我只能	100	pre	-
+poq	1	而我却	20055	pre	-
+poqj	1	而我却	20055	pre	e
+poqje	1	而我却	20055	pre	u
+poqjeu	1	而我却	20055	pre	-
+pos	2	仍未完成	100	pre	e
+pose	2	仍未完成	100	pre	o
+poseo	2	仍未完成	100	pre	e
+poseoe	2	仍未完成	100	pre	-
+pou	0	而我	281800	pre	e
+poue	0	而我	281800	pre	i
+pouei	0	而我	281800	pre	e
+poueie	0	而我	281800	pre	-
+pps	2	仍未完成	100	pre	-
+ppsre	2	仍未完成	100	pre	o
+ppsreo	2	仍未完成	100	pre	-
+pq	1	而我却	20055	pre	u
+pqd	2	仍未确定	100	pre	-
+pqdle	2	仍未确定	100	pre	e
+pqdlee	2	仍未确定	100	pre	-
+pqu	1	而我却	20055	pre	e
+pque	1	而我却	20055	pre	e
+pquee	1	而我却	20055	pre	o
+pqueeo	1	而我却	20055	pre	-
+pqxne	3	而我却只能	100	pre	o
+pqxneo	3	而我却只能	100	pre	-
+prsxi	3	而为人所知	100	pre	u
+prsxiu	3	而为人所知	100	pre	-
+ps	0	仍未	106865	pre	e
+ps	0	而未	73365	pre	e
+ps	0	仍为	38785	pre	o
+ps	0	而忘	11635	pre	o
+pse	0	仍未	106865	pre	e
+pse	0	而未	73365	pre	e
+psee	0	仍未	106865	pre	i
+psee	0	而未	73365	pre	i
+pseei	0	仍未	106865	pre	u
+pseei	0	而未	73365	pre	u
+pseeiu	0	仍未	106865	pre	-
+pseeiu	0	而未	73365	pre	-
+psmye	3	而无车马喧	48	pre	a
+psmyea	3	而无车马喧	48	pre	-
+pso	0	仍为	38785	pre	u
+pso	0	而忘	11635	pre	e
+psoe	0	而忘	11635	pre	o
+psoeo	0	而忘	11635	pre	a
+psoeoa	0	而忘	11635	pre	-
+psou	0	仍为	38785	pre	a
+psoua	0	仍为	38785	pre	o
+psouao	0	仍为	38785	pre	-
+pspli	3	而未尝往也	1	pre	u
+pspliu	3	而未尝往也	1	pre	-
+psw	1	而为了	14300	pre	-
+pswna	1	而为了	14300	pre	o
+pswnao	1	而为了	14300	pre	-
+pu	0	而无	134445	pre	e
+pu	0	仍无	16615	pre	e
+pud	2	而我知道	100	pre	u
+pudu	2	而我知道	100	pre	e
+pudue	2	而我知道	100	pre	o
+pudueo	2	而我知道	100	pre	-
+pue	0	而无	134445	pre	e
+pue	0	仍无	16615	pre	e
+puee	0	而无	134445	pre	u
+puee	0	仍无	16615	pre	u
+pueeu	0	而无	134445	pre	a
+pueeu	0	仍无	16615	pre	a
+pueeua	0	而无	134445	pre	-
+pueeua	0	仍无	16615	pre	-
+puf	1	仍无法	17155	pre	-
+pufp	1	仍无法	17155	pre	a
+pufpa	1	仍无法	17155	pre	e
+pufpae	1	仍无法	17155	pre	-
+puh	1	而无悔	100	pre	e
+puhe	1	而无悔	100	pre	o
+puheo	1	而无悔	100	pre	e
+puheoe	1	而无悔	100	pre	-
+puj	2	仍未解决	100	pre	e
+puje	2	仍未解决	100	pre	a
+pujea	2	仍未解决	100	pre	o
+pujeao	2	仍未解决	100	pre	-
+pumj	3	而我独迷见	1	pre	u
+pumju	3	而我独迷见	1	pre	i
+pumjui	3	而我独迷见	1	pre	-
+puy	1	而无需	16535	pre	-
+puyv	1	而无需	16535	pre	e
+puyve	1	而无需	16535	pre	e
+puyvee	1	而无需	16535	pre	-
+pw	1	而为了	14300	pre	o
+pwo	1	而为了	14300	pre	u
+pwou	1	而为了	14300	pre	a
+pwoua	1	而为了	14300	pre	i
+pwouai	1	而为了	14300	pre	-
+px	1	而为之	100	pre	o
+pxd	2	而我知道	100	pre	-
+pxd	2	仍未找到	100	pre	-
+pxdge	2	仍未找到	100	pre	i
+pxdgei	2	仍未找到	100	pre	-
+pxdgu	2	而我知道	100	pre	u
+pxdguu	2	而我知道	100	pre	-
+pxn	2	而我只能	100	pre	-
+pxnru	2	而我只能	100	pre	o
+pxnruo	2	而我只能	100	pre	-
+pxo	1	而为之	100	pre	u
+pxou	1	而为之	100	pre	o
+pxouo	1	而为之	100	pre	a
+pxouoa	1	而为之	100	pre	-
+py	1	而无需	16535	pre	e
+pye	1	而无需	16535	pre	e
+pyee	1	而无需	16535	pre	e
+pyeee	1	而无需	16535	pre	o
+pyeeeo	1	而无需	16535	pre	-
+pym	1	而闻名	34625	pre	-
+pymru	1	而闻名	34625	pre	o
+pymruo	1	而闻名	34625	pre	-
+q	0	而且	502223	pre	-
+q	0	而去	202465	pre	-
+q	0	而其	135180	pre	o
+q	0	而起	69840	pre	o
+q	0	而泣	4065	pre	-
+qak	2	而且也可	100	pre	i
+qaki	2	而且也可	100	pre	i
+qakii	2	而且也可	100	pre	e
+qakiie	2	而且也可	100	pre	-
+qakl	3	而且也可以	100	pre	i
+qakli	3	而且也可以	100	pre	a
+qaklia	3	而且也可以	100	pre	-
+qam	2	而且也没	100	pre	i
+qami	2	而且也没	100	pre	i
+qamii	2	而且也没	100	pre	a
+qamiia	2	而且也没	100	pre	-
+qaml	3	而且也没有	100	pre	i
+qamli	3	而且也没有	100	pre	e
+qamlie	3	而且也没有	100	pre	-
+qb	1	而且不	100	pre	i
+qbi	1	而且不	100	pre	a
+qbia	1	而且不	100	pre	e
+qbiae	1	而且不	100	pre	u
+qbiaeu	1	而且不	100	pre	-
+qbn	2	而且不能	100	pre	-
+qbnri	2	而且不能	100	pre	e
+qbnrie	2	而且不能	100	pre	-
+qbv	2	而且不是	267	pre	-
+qbvki	2	而且不是	267	pre	e
+qbvkie	2	而且不是	267	pre	-
+qc	1	而憔悴	835	pre	o
+qco	1	而憔悴	835	pre	o
+qcoo	1	而憔悴	835	pre	o
+qcooo	1	而憔悴	835	pre	o
+qcoooo	1	而憔悴	835	pre	-
+qd	1	而且都	14485	pre	i
+qdi	1	而且都	14485	pre	a
+qdia	1	而且都	14485	pre	u
+qdiau	1	而且都	14485	pre	o
+qdiauo	1	而且都	14485	pre	-
+qeb	2	而且还不	100	pre	i
+qebi	2	而且还不	100	pre	u
+qebiu	2	而且还不	100	pre	e
+qebiue	2	而且还不	100	pre	-
+qebv	3	而且还不是	100	pre	i
+qebvi	3	而且还不是	100	pre	o
+qebvio	3	而且还不是	100	pre	-
+qeh	2	而且还会	20185	pre	i
+qehi	2	而且还会	20185	pre	u
+qehiu	2	而且还会	20185	pre	i
+qehiui	2	而且还会	20185	pre	-
+qej	2	而且更加	4420	pre	i
+qeji	2	而且更加	4420	pre	i
+qejii	2	而且更加	4420	pre	a
+qejiia	2	而且更加	4420	pre	-
+qel	2	而且还要	31245	pre	i
+qeli	2	而且还要	31245	pre	u
+qeliu	2	而且还要	31245	pre	e
+qeliue	2	而且还要	31245	pre	-
+qen	2	而且不能	100	pre	i
+qeni	2	而且不能	100	pre	u
+qeniu	2	而且不能	100	pre	a
+qeniua	2	而且不能	100	pre	-
+qev	2	而且还是	31275	pre	i
+qev	2	而且不是	267	pre	i
+qevi	2	而且还是	31275	pre	u
+qevi	2	而且不是	267	pre	u
+qeviu	2	而且还是	31275	pre	o
+qeviu	2	而且不是	267	pre	o
+qeviuo	2	而且还是	31275	pre	-
+qeviuo	2	而且不是	267	pre	-
+qfq	1	而恰恰	7385	pre	-
+qfqfo	1	而恰恰	7385	pre	o
+qfqfoo	1	而恰恰	7385	pre	-
+qgj	2	而且更加	4420	pre	-
+qgjci	2	而且更加	4420	pre	e
+qgjcie	2	而且更加	4420	pre	-
+qh	0	而去	202465	pre	e
+qh	1	而且会	32355	pre	i
+qh	1	而且还	100	pre	i
+qhb	2	而且还不	100	pre	-
+qhbhi	2	而且还不	100	pre	e
+qhbhie	2	而且还不	100	pre	-
+qhbve	3	而且还不是	100	pre	e
+qhbvee	3	而且还不是	100	pre	-
+qhe	0	而去	202465	pre	o
+qheo	0	而去	202465	pre	a
+qheoa	0	而去	202465	pre	o
+qheoao	0	而去	202465	pre	-
+qhh	2	而且还会	20185	pre	-
+qhhsi	2	而且还会	20185	pre	e
+qhhsie	2	而且还会	20185	pre	-
+qhi	1	而且会	32355	pre	a
+qhi	1	而且还	100	pre	a
+qhia	1	而且会	32355	pre	i
+qhia	1	而且还	100	pre	e
+qhiae	1	而且还	100	pre	u
+qhiaeu	1	而且还	100	pre	-
+qhiai	1	而且会	32355	pre	e
+qhiaie	1	而且会	32355	pre	-
+qhl	2	而且还要	31245	pre	-
+qhlgi	2	而且还要	31245	pre	e
+qhlgie	2	而且还要	31245	pre	-
+qhn	1	而去年	10870	pre	i
+qhni	1	而去年	10870	pre	u
+qhniu	1	而去年	10870	pre	e
+qhniue	1	而去年	10870	pre	-
+qhv	2	而且还是	31275	pre	-
+qhvki	2	而且还是	31275	pre	e
+qhvkie	2	而且还是	31275	pre	-
+qig	2	仍其旧贯	100	pre	e
+qige	2	仍其旧贯	100	pre	o
+qigeo	2	仍其旧贯	100	pre	a
+qigeoa	2	仍其旧贯	100	pre	-
+qilq	3	而其见愈奇	2	pre	e
+qilqe	3	而其见愈奇	2	pre	e
+qilqee	3	而其见愈奇	2	pre	-
+qj	1	而且家	565	pre	i
+qj	1	而且界	35	pre	i
+qjg	2	仍其旧贯	100	pre	a
+qjga	2	仍其旧贯	100	pre	e
+qjgae	2	仍其旧贯	100	pre	i
+qjgaei	2	仍其旧贯	100	pre	-
+qji	1	而且家	565	pre	a
+qji	1	而且界	35	pre	a
+qjia	1	而且家	565	pre	o
+qjia	1	而且界	35	pre	i
+qjiai	1	而且界	35	pre	a
+qjiaia	1	而且界	35	pre	-
+qjiao	1	而且家	565	pre	o
+qjiaoo	1	而且家	565	pre	-
+qjlqi	3	而其见愈奇	2	pre	i
+qjlqii	3	而其见愈奇	2	pre	-
+qk	0	而泣	4065	pre	a
+qka	0	而泣	4065	pre	o
+qkao	0	而泣	4065	pre	e
+qkaoe	0	而泣	4065	pre	o
+qkaoeo	0	而泣	4065	pre	-
+ql	1	而且有	67620	pre	i
+ql	1	而且要	100	pre	i
+ql	1	而且又	100	pre	i
+ql	1	而且也	100	pre	i
+qli	1	而且有	67620	pre	a
+qli	1	而且要	100	pre	a
+qli	1	而且又	100	pre	a
+qli	1	而且也	100	pre	a
+qlia	1	而且有	67620	pre	e
+qlia	1	而且要	100	pre	e
+qlia	1	而且又	100	pre	a
+qlia	1	而且也	100	pre	a
+qliaa	1	而且又	100	pre	o
+qliaa	1	而且也	100	pre	i
+qliaai	1	而且也	100	pre	-
+qliaao	1	而且又	100	pre	-
+qliae	1	而且有	67620	pre	u
+qliae	1	而且要	100	pre	i
+qliaei	1	而且要	100	pre	-
+qliaeu	1	而且有	67620	pre	-
+qlk	2	而且也可	100	pre	-
+qlkla	3	而且也可以	100	pre	e
+qlklae	3	而且也可以	100	pre	-
+qlkwi	2	而且也可	100	pre	a
+qlkwia	2	而且也可	100	pre	-
+qlm	2	而且也没	100	pre	e
+qlme	2	而且也没	100	pre	i
+qlmei	2	而且也没	100	pre	a
+qlmeia	2	而且也没	100	pre	-
+qlmla	3	而且也没有	100	pre	a
+qlmlaa	3	而且也没有	100	pre	-
+qn	1	而且能	30805	pre	i
+qn	1	而去年	10870	pre	e
+qne	1	而去年	10870	pre	o
+qneo	1	而去年	10870	pre	u
+qneou	1	而去年	10870	pre	e
+qneoue	1	而去年	10870	pre	-
+qni	1	而且能	30805	pre	a
+qnia	1	而且能	30805	pre	a
+qniaa	1	而且能	30805	pre	o
+qniaao	1	而且能	30805	pre	-
+qo	0	而其	135180	pre	e
+qo	0	而起	69840	pre	e
+qobd	3	而七首不动	1	pre	e
+qobde	3	而七首不动	1	pre	e
+qobdee	3	而七首不动	1	pre	-
+qoe	0	而其	135180	pre	i
+qoe	0	而起	69840	pre	o
+qoei	0	而其	135180	pre	u
+qoeiu	0	而其	135180	pre	o
+qoeiuo	0	而其	135180	pre	-
+qoeo	0	而起	69840	pre	a
+qoeoa	0	而起	69840	pre	e
+qoeoae	0	而起	69840	pre	-
+qog	2	而且这个	105	pre	i
+qogi	2	而且这个	105	pre	e
+qogie	2	而且这个	105	pre	i
+qogiei	2	而且这个	105	pre	-
+qom	2	而且这么	100	pre	i
+qomi	2	而且这么	100	pre	e
+qomie	2	而且这么	100	pre	u
+qomieu	2	而且这么	100	pre	-
+qot	1	而其他	65	pre	-
+qotc	1	而其他	65	pre	i
+qotci	1	而其他	65	pre	e
+qotcie	1	而其他	65	pre	-
+qow	1	而起来	135	pre	u
+qowu	1	而起来	135	pre	e
+qowue	1	而起来	135	pre	e
+qowuee	1	而起来	135	pre	-
+qoxh	3	而且最终会	100	pre	i
+qoxhi	3	而且最终会	100	pre	i
+qoxhii	3	而且最终会	100	pre	-
+qq	1	而恰恰	7385	pre	o
+qqc	1	而憔悴	835	pre	-
+qqcso	1	而憔悴	835	pre	o
+qqcsoo	1	而憔悴	835	pre	-
+qqo	1	而恰恰	7385	pre	o
+qqoo	1	而恰恰	7385	pre	o
+qqooo	1	而恰恰	7385	pre	o
+qqoooo	1	而恰恰	7385	pre	-
+qt	1	而其他	65	pre	e
+qte	1	而其他	65	pre	i
+qtei	1	而其他	65	pre	i
+qteii	1	而其他	65	pre	a
+qteiia	1	而其他	65	pre	-
+qv	1	而且是	160460	pre	i
+qvbdo	3	而七首不动	1	pre	e
+qvbdoe	3	而七首不动	1	pre	-
+qvi	1	而且是	160460	pre	a
+qvia	1	而且是	160460	pre	o
+qviao	1	而且是	160460	pre	i
+qviaoi	1	而且是	160460	pre	-
+qw	0	而且	502223	pre	i
+qw	1	而起来	135	pre	e
+qwb	1	而且不	100	pre	-
+qwbhe	1	而且不	100	pre	i
+qwbhei	1	而且不	100	pre	-
+qwd	1	而且都	14485	pre	-
+qwdbu	1	而且都	14485	pre	i
+qwdbui	1	而且都	14485	pre	-
+qwe	1	而起来	135	pre	o
+qweo	1	而起来	135	pre	e
+qweoe	1	而起来	135	pre	o
+qweoeo	1	而起来	135	pre	-
+qwh	1	而且会	32355	pre	-
+qwh	1	而且还	100	pre	u
+qwhsi	1	而且会	32355	pre	i
+qwhsii	1	而且会	32355	pre	-
+qwhu	1	而且还	100	pre	e
+qwhue	1	而且还	100	pre	i
+qwhuei	1	而且还	100	pre	-
+qwi	0	而且	502223	pre	a
+qwia	0	而且	502223	pre	e
+qwiae	0	而且	502223	pre	e
+qwiaee	0	而且	502223	pre	-
+qwj	1	而且家	565	pre	-
+qwj	1	而且界	35	pre	-
+qwjco	1	而且家	565	pre	i
+qwjcoi	1	而且家	565	pre	-
+qwjji	1	而且界	35	pre	i
+qwjjii	1	而且界	35	pre	-
+qwl	1	而且有	67620	pre	-
+qwl	1	而且要	100	pre	-
+qwl	1	而且又	100	pre	-
+qwl	1	而且也	100	pre	-
+qwlda	1	而且又	100	pre	i
+qwldai	1	而且又	100	pre	-
+qwlge	1	而且要	100	pre	i
+qwlgei	1	而且要	100	pre	-
+qwlte	1	而且有	67620	pre	i
+qwltei	1	而且有	67620	pre	-
+qwlwa	1	而且也	100	pre	i
+qwlwai	1	而且也	100	pre	-
+qwn	1	而且能	30805	pre	-
+qwnra	1	而且能	30805	pre	i
+qwnrai	1	而且能	30805	pre	-
+qwv	1	而且是	160460	pre	-
+qwvko	1	而且是	160460	pre	i
+qwvkoi	1	而且是	160460	pre	-
+qwz	1	而且在	150380	pre	-
+qwzhe	1	而且在	150380	pre	i
+qwzhei	1	而且在	150380	pre	-
+qxg	2	而且这个	105	pre	-
+qxgji	2	而且这个	105	pre	o
+qxgjio	2	而且这个	105	pre	-
+qxm	2	而且这么	100	pre	-
+qxmni	2	而且这么	100	pre	o
+qxmnio	2	而且这么	100	pre	-
+qz	1	而且在	150380	pre	i
+qzi	1	而且在	150380	pre	a
+qzia	1	而且在	150380	pre	e
+qziae	1	而且在	150380	pre	u
+qziaeu	1	而且在	150380	pre	-
+qzxho	3	而且最终会	100	pre	a
+qzxhoa	3	而且最终会	100	pre	-
+r	0	仍然	500491	pre	i
+r	0	而让	44455	pre	-
+r	0	而入	29735	pre	-
+r	0	仍按	25425	pre	a
+ra	0	仍按	25425	pre	i
+rac	2	仍然如此	100	pre	u
+racu	2	仍然如此	100	pre	u
+racuu	2	仍然如此	100	pre	i
+racuui	2	仍然如此	100	pre	-
+rai	0	仍按	25425	pre	u
+raiu	0	仍按	25425	pre	o
+raiuo	0	仍按	25425	pre	o
+raiuoo	0	仍按	25425	pre	-
+raj	2	仍然强劲	100	pre	u
+raju	2	仍然强劲	100	pre	e
+rajue	2	仍然强劲	100	pre	a
+rajuea	2	仍然强劲	100	pre	-
+ral	2	仍然没有	100	pre	u
+ralu	2	仍然没有	100	pre	u
+raluu	2	仍然没有	100	pre	e
+raluue	2	仍然没有	100	pre	-
+ram	2	仍然缓慢	100	pre	u
+ramu	2	仍然缓慢	100	pre	a
+ramua	2	仍然缓慢	100	pre	o
+ramuao	2	仍然缓慢	100	pre	-
+ras	2	仍然维持	100	pre	u
+ras	2	仍然异常	100	pre	u
+rasu	2	仍然维持	100	pre	a
+rasu	2	仍然异常	100	pre	e
+rasua	2	仍然维持	100	pre	i
+rasuai	2	仍然维持	100	pre	-
+rasue	2	仍然异常	100	pre	i
+rasuei	2	仍然异常	100	pre	-
+rax	2	仍然活着	100	pre	u
+raxu	2	仍然活着	100	pre	u
+raxuu	2	仍然活着	100	pre	o
+raxuuo	2	仍然活着	100	pre	-
+ray	2	仍然继续	100	pre	u
+rayu	2	仍然继续	100	pre	a
+rayua	2	仍然继续	100	pre	a
+rayuaa	2	仍然继续	100	pre	-
+rbb	2	仍然不变	100	pre	a
+rbba	2	仍然不变	100	pre	u
+rbbau	2	仍然不变	100	pre	e
+rbbaue	2	仍然不变	100	pre	-
+rbd	2	仍然不断	100	pre	a
+rbda	2	仍然不断	100	pre	u
+rbdau	2	仍然不断	100	pre	e
+rbdaue	2	仍然不断	100	pre	-
+rbg	2	仍然不够	100	pre	-
+rbgdu	2	仍然不够	100	pre	e
+rbgdue	2	仍然不够	100	pre	-
+rbk	2	仍然不可	100	pre	-
+rbkwu	2	仍然不可	100	pre	e
+rbkwue	2	仍然不可	100	pre	-
+rbn	2	仍然不能	13950	pre	-
+rbnru	2	仍然不能	13950	pre	e
+rbnrue	2	仍然不能	13950	pre	-
+rbqde	3	仍然不确定	100	pre	e
+rbqdee	3	仍然不确定	100	pre	-
+rbw	2	仍然保留	100	pre	-
+rbwtu	2	仍然保留	100	pre	i
+rbwtui	2	仍然保留	100	pre	-
+rbxde	3	仍然不知道	100	pre	u
+rbxdeu	3	仍然不知道	100	pre	-
+rby	2	仍然不想	100	pre	e
+rbye	2	仍然不想	100	pre	u
+rbyeu	2	仍然不想	100	pre	e
+rbyeue	2	仍然不想	100	pre	-
+rc	1	而如此	100	pre	a
+rca	1	而如此	100	pre	u
+rcau	1	而如此	100	pre	i
+rcaui	1	而如此	100	pre	e
+rcauie	1	而如此	100	pre	-
+rcz	2	仍然存在	74	pre	-
+rczhu	2	仍然存在	74	pre	e
+rczhue	2	仍然存在	74	pre	-
+rdv	2	仍然单身	100	pre	-
+rdvmu	2	仍然单身	100	pre	o
+rdvmuo	2	仍然单身	100	pre	-
+reb	2	仍然不变	100	pre	u
+rebu	2	仍然不变	100	pre	u
+rebuu	2	仍然不变	100	pre	o
+rebuuo	2	仍然不变	100	pre	-
+red	2	仍按规定	405	pre	i
+red	2	仍然不断	100	pre	u
+redi	2	仍按规定	405	pre	e
+redie	2	仍按规定	405	pre	o
+redieo	2	仍按规定	405	pre	-
+redu	2	仍然不断	100	pre	u
+reduu	2	仍然不断	100	pre	o
+reduuo	2	仍然不断	100	pre	-
+reg	2	仍然不够	100	pre	u
+regu	2	仍然不够	100	pre	u
+reguu	2	仍然不够	100	pre	u
+reguuu	2	仍然不够	100	pre	-
+reh	2	仍然喜欢	100	pre	u
+rehu	2	仍然喜欢	100	pre	o
+rehuo	2	仍然喜欢	100	pre	a
+rehuoa	2	仍然喜欢	100	pre	-
+rej	2	仍然严峻	100	pre	u
+rejh	3	仍然有机会	100	pre	u
+rejhu	3	仍然有机会	100	pre	i
+rejhui	3	仍然有机会	100	pre	-
+reju	2	仍然严峻	100	pre	i
+rejui	2	仍然严峻	100	pre	i
+rejuii	2	仍然严峻	100	pre	-
+rek	2	仍然不可	100	pre	u
+rekn	3	仍然有可能	100	pre	u
+reknu	3	仍然有可能	100	pre	a
+reknua	3	仍然有可能	100	pre	-
+reku	2	仍然不可	100	pre	u
+rekuu	2	仍然不可	100	pre	e
+rekuue	2	仍然不可	100	pre	-
+relq	3	仍然在一起	100	pre	u
+relqu	3	仍然在一起	100	pre	e
+relque	3	仍然在一起	100	pre	-
+ren	2	仍然不能	13950	pre	u
+renu	2	仍然不能	13950	pre	u
+renuu	2	仍然不能	13950	pre	a
+renuua	2	仍然不能	13950	pre	-
+repx	3	仍然期盼着	100	pre	u
+repxu	3	仍然期盼着	100	pre	o
+repxuo	3	仍然期盼着	100	pre	-
+reqd	3	仍然不确定	100	pre	u
+reqdu	3	仍然不确定	100	pre	o
+reqduo	3	仍然不确定	100	pre	-
+rewl	3	仍然致力于	100	pre	u
+rewlu	3	仍然致力于	100	pre	e
+rewlue	3	仍然致力于	100	pre	-
+rex	2	仍然专注	100	pre	u
+rexd	3	仍然不知道	100	pre	u
+rexdu	3	仍然不知道	100	pre	o
+rexduo	3	仍然不知道	100	pre	-
+rexu	2	仍然专注	100	pre	e
+rexue	2	仍然专注	100	pre	a
+rexuea	2	仍然专注	100	pre	-
+rey	2	仍然有效	9515	pre	u
+rey	2	仍然运行	100	pre	u
+rey	2	仍然相信	100	pre	u
+rey	2	仍然不想	100	pre	u
+reyu	2	仍然有效	9515	pre	u
+reyu	2	仍然运行	100	pre	e
+reyu	2	仍然相信	100	pre	i
+reyu	2	仍然不想	100	pre	u
+reyue	2	仍然运行	100	pre	u
+reyueu	2	仍然运行	100	pre	-
+reyui	2	仍然相信	100	pre	i
+reyuii	2	仍然相信	100	pre	-
+reyuu	2	仍然有效	9515	pre	o
+reyuu	2	仍然不想	100	pre	e
+reyuue	2	仍然不想	100	pre	-
+reyuuo	2	仍然有效	9515	pre	-
+rez	2	仍然存在	74	pre	u
+rezu	2	仍然存在	74	pre	u
+rezuu	2	仍然存在	74	pre	e
+rezuue	2	仍然存在	74	pre	-
+rgb	2	仍然关闭	100	pre	-
+rgbku	2	仍然关闭	100	pre	o
+rgbkuo	2	仍然关闭	100	pre	-
+rgd	2	仍按规定	405	pre	-
+rgdli	2	仍按规定	405	pre	e
+rgdlie	2	仍按规定	405	pre	-
+rgl	2	仍然够用	100	pre	-
+rglfu	2	仍然够用	100	pre	u
+rglfuu	2	仍然够用	100	pre	-
+rh	0	而入	29735	pre	u
+rh	1	仍然会	23930	pre	-
+rhd	2	仍然很大	100	pre	-
+rhd	2	仍然很低	100	pre	-
+rhdfu	2	仍然很大	100	pre	u
+rhdfuu	2	仍然很大	100	pre	-
+rhdzu	2	仍然很低	100	pre	u
+rhdzuu	2	仍然很低	100	pre	-
+rhg	2	仍然很高	100	pre	-
+rhgbu	2	仍然很高	100	pre	u
+rhgbuu	2	仍然很高	100	pre	-
+rhh	2	仍然很好	100	pre	-
+rhhqu	2	仍然很好	100	pre	u
+rhhquu	2	仍然很好	100	pre	-
+rhm	2	仍然缓慢	100	pre	a
+rhma	2	仍然缓慢	100	pre	u
+rhmau	2	仍然缓慢	100	pre	a
+rhmaua	2	仍然缓慢	100	pre	-
+rhn	2	仍然很难	100	pre	i
+rhni	2	仍然很难	100	pre	u
+rhniu	2	仍然很难	100	pre	u
+rhniuu	2	仍然很难	100	pre	-
+rhu	0	而入	29735	pre	o
+rhu	1	仍然会	23930	pre	a
+rhua	1	仍然会	23930	pre	i
+rhuai	1	仍然会	23930	pre	e
+rhuaie	1	仍然会	23930	pre	-
+rhuo	0	而入	29735	pre	o
+rhuoo	0	而入	29735	pre	-
+rhx	2	仍然活着	100	pre	-
+rhxnu	2	仍然活着	100	pre	a
+rhxnua	2	仍然活着	100	pre	-
+ri	0	仍然	500491	pre	u
+rih	1	仍然会	23930	pre	-
+rih	2	仍然看好	100	pre	u
+rihs	1	仍然会	23930	pre	i
+rihsi	1	仍然会	23930	pre	u
+rihsiu	1	仍然会	23930	pre	-
+rihu	2	仍然看好	100	pre	u
+rihuu	2	仍然看好	100	pre	a
+rihuua	2	仍然看好	100	pre	-
+rik	2	仍然健康	100	pre	u
+riku	2	仍然健康	100	pre	a
+rikua	2	仍然健康	100	pre	o
+rikuao	2	仍然健康	100	pre	-
+ril	1	仍然有	268	pre	-
+rilt	1	仍然有	268	pre	e
+rilte	1	仍然有	268	pre	u
+rilteu	1	仍然有	268	pre	-
+rim	1	仍然没	100	pre	e
+rime	1	仍然没	100	pre	a
+rimea	1	仍然没	100	pre	u
+rimeau	1	仍然没	100	pre	-
+rir	1	仍然爱	100	pre	-
+rirh	1	仍然爱	100	pre	u
+rirhu	1	仍然爱	100	pre	u
+rirhuu	1	仍然爱	100	pre	-
+ris	2	仍然坚持	100	pre	u
+risu	2	仍然坚持	100	pre	i
+risui	2	仍然坚持	100	pre	i
+risuii	2	仍然坚持	100	pre	-
+risz	3	仍然坚持在	100	pre	u
+riszu	3	仍然坚持在	100	pre	e
+riszue	3	仍然坚持在	100	pre	-
+rit	2	仍然坚挺	100	pre	u
+ritu	2	仍然坚挺	100	pre	i
+ritui	2	仍然坚挺	100	pre	i
+rituii	2	仍然坚挺	100	pre	-
+riu	0	仍然	500491	pre	a
+riua	0	仍然	500491	pre	o
+riuao	0	仍然	500491	pre	o
+riuaoo	0	仍然	500491	pre	-
+riv	1	仍然是	183615	pre	-
+rivk	1	仍然是	183615	pre	o
+rivko	1	仍然是	183615	pre	u
+rivkou	1	仍然是	183615	pre	-
+riw	2	仍然保留	100	pre	u
+riwu	2	仍然保留	100	pre	o
+riwuo	2	仍然保留	100	pre	u
+riwuou	2	仍然保留	100	pre	-
+rix	2	仍然紧张	100	pre	u
+rix	2	仍然看涨	100	pre	u
+rixu	2	仍然紧张	100	pre	i
+rixu	2	仍然看涨	100	pre	u
+rixui	2	仍然紧张	100	pre	a
+rixuia	2	仍然紧张	100	pre	-
+rixuu	2	仍然看涨	100	pre	a
+rixuua	2	仍然看涨	100	pre	-
+riy	2	仍然持续	100	pre	u
+riyu	2	仍然持续	100	pre	u
+riyuu	2	仍然持续	100	pre	a
+riyuua	2	仍然持续	100	pre	-
+riz	1	仍然在	41575	pre	-
+rizh	1	仍然在	41575	pre	e
+rizhe	1	仍然在	41575	pre	u
+rizheu	1	仍然在	41575	pre	-
+rj	1	而如今	19410	pre	a
+rja	1	而如今	19410	pre	u
+rjau	1	而如今	19410	pre	i
+rjaui	1	而如今	19410	pre	o
+rjauio	1	而如今	19410	pre	-
+rjd	2	仍然记得	100	pre	-
+rjd	2	仍然觉得	100	pre	-
+rjdnu	2	仍然记得	100	pre	o
+rjdnu	2	仍然觉得	100	pre	o
+rjdnuo	2	仍然记得	100	pre	-
+rjdnuo	2	仍然觉得	100	pre	-
+rjk	2	仍然健康	100	pre	-
+rjkxu	2	仍然健康	100	pre	i
+rjkxui	2	仍然健康	100	pre	-
+rjs	2	仍然坚持	100	pre	o
+rjso	2	仍然坚持	100	pre	u
+rjsou	2	仍然坚持	100	pre	i
+rjsoui	2	仍然坚持	100	pre	-
+rjszi	3	仍然坚持在	100	pre	i
+rjszii	3	仍然坚持在	100	pre	-
+rjt	2	仍然坚挺	100	pre	-
+rjtru	2	仍然坚挺	100	pre	i
+rjtrui	2	仍然坚挺	100	pre	-
+rjx	2	仍然紧张	100	pre	-
+rjxxu	2	仍然紧张	100	pre	i
+rjxxui	2	仍然紧张	100	pre	-
+rjy	2	仍然继续	100	pre	-
+rjyhu	2	仍然继续	100	pre	a
+rjyhua	2	仍然继续	100	pre	-
+rkh	2	仍然看好	100	pre	-
+rkhqu	2	仍然看好	100	pre	i
+rkhqui	2	仍然看好	100	pre	-
+rkx	2	仍然看涨	100	pre	e
+rkxe	2	仍然看涨	100	pre	u
+rkxeu	2	仍然看涨	100	pre	i
+rkxeui	2	仍然看涨	100	pre	-
+rl	1	仍然有	268	pre	u
+rlj	2	仍然严峻	100	pre	-
+rljfu	2	仍然严峻	100	pre	e
+rljfue	2	仍然严峻	100	pre	-
+rljhe	3	仍然有机会	100	pre	e
+rljhee	3	仍然有机会	100	pre	-
+rlkne	3	仍然有可能	100	pre	e
+rlknee	3	仍然有可能	100	pre	-
+rls	2	仍然异常	100	pre	e
+rlse	2	仍然异常	100	pre	u
+rlseu	2	仍然异常	100	pre	a
+rlseua	2	仍然异常	100	pre	-
+rlu	1	仍然有	268	pre	a
+rlua	1	仍然有	268	pre	e
+rluae	1	仍然有	268	pre	u
+rluaeu	1	仍然有	268	pre	-
+rly	2	仍然有效	9515	pre	-
+rly	2	仍然运行	100	pre	-
+rlygu	2	仍然有效	9515	pre	e
+rlygue	2	仍然有效	9515	pre	-
+rlyru	2	仍然运行	100	pre	e
+rlyrue	2	仍然运行	100	pre	-
+rm	1	仍然没	100	pre	u
+rml	2	仍然没有	100	pre	-
+rmltu	2	仍然没有	100	pre	a
+rmltua	2	仍然没有	100	pre	-
+rmu	1	仍然没	100	pre	a
+rmua	1	仍然没	100	pre	a
+rmuaa	1	仍然没	100	pre	u
+rmuaau	1	仍然没	100	pre	-
+rnq	2	仍然年轻	100	pre	-
+rnqnu	2	仍然年轻	100	pre	u
+rnqnuu	2	仍然年轻	100	pre	-
+rob	2	仍然关闭	100	pre	u
+robu	2	仍然关闭	100	pre	u
+robuu	2	仍然关闭	100	pre	o
+robuuo	2	仍然关闭	100	pre	-
+rod	2	仍然记得	100	pre	u
+rod	2	仍然觉得	100	pre	u
+rodu	2	仍然记得	100	pre	a
+rodu	2	仍然觉得	100	pre	o
+rodua	2	仍然记得	100	pre	u
+roduau	2	仍然记得	100	pre	-
+roduo	2	仍然觉得	100	pre	u
+roduou	2	仍然觉得	100	pre	-
+rogm	3	仍然是个谜	100	pre	u
+rogmu	3	仍然是个谜	100	pre	o
+rogmuo	3	仍然是个谜	100	pre	-
+roh	2	仍然良好	100	pre	u
+rohu	2	仍然良好	100	pre	a
+rohua	2	仍然良好	100	pre	a
+rohuaa	2	仍然良好	100	pre	-
+rol	2	仍然这样	385	pre	u
+rolu	2	仍然这样	385	pre	e
+rolue	2	仍然这样	385	pre	e
+roluee	2	仍然这样	385	pre	-
+ron	2	仍然是你	100	pre	u
+ron	2	仍爱着你	35	pre	u
+ronu	2	仍然是你	100	pre	i
+ronu	2	仍爱着你	35	pre	u
+ronui	2	仍然是你	100	pre	i
+ronuii	2	仍然是你	100	pre	-
+ronuu	2	仍爱着你	35	pre	i
+ronuui	2	仍爱着你	35	pre	-
+ropl	3	仍然是朋友	100	pre	u
+roplu	3	仍然是朋友	100	pre	e
+roplue	3	仍然是朋友	100	pre	-
+rov	2	仍然显示	100	pre	u
+rov	2	仍然单身	100	pre	u
+rovu	2	仍然显示	100	pre	i
+rovu	2	仍然单身	100	pre	u
+rovui	2	仍然显示	100	pre	e
+rovuie	2	仍然显示	100	pre	-
+rovuu	2	仍然单身	100	pre	u
+rovuuu	2	仍然单身	100	pre	-
+rps	2	仍然维持	100	pre	o
+rpso	2	仍然维持	100	pre	u
+rpsou	2	仍然维持	100	pre	a
+rpsoua	2	仍然维持	100	pre	-
+rqf	2	仍然缺乏	100	pre	-
+rqfpu	2	仍然缺乏	100	pre	u
+rqfpuu	2	仍然缺乏	100	pre	-
+rqj	2	仍然强劲	100	pre	-
+rqjlu	2	仍然强劲	100	pre	a
+rqjlua	2	仍然强劲	100	pre	-
+rqpxe	3	仍然期盼着	100	pre	i
+rqpxei	3	仍然期盼着	100	pre	-
+rr	1	仍然爱	100	pre	u
+rrc	2	仍然如此	100	pre	o
+rrco	2	仍然如此	100	pre	u
+rrcou	2	仍然如此	100	pre	a
+rrcoua	2	仍然如此	100	pre	-
+rrn	2	仍然爱你	100	pre	o
+rrno	2	仍然爱你	100	pre	u
+rrnou	2	仍然爱你	100	pre	u
+rrnouu	2	仍然爱你	100	pre	-
+rru	1	仍然爱	100	pre	a
+rrua	1	仍然爱	100	pre	u
+rruau	1	仍然爱	100	pre	o
+rruauo	1	仍然爱	100	pre	-
+rs	0	而让	44455	pre	o
+rs	1	仍如常	100	pre	a
+rsa	1	仍如常	100	pre	u
+rsau	1	仍如常	100	pre	i
+rsaui	1	仍如常	100	pre	o
+rsauio	1	仍如常	100	pre	-
+rso	0	而让	44455	pre	a
+rsoa	0	而让	44455	pre	i
+rsoai	0	而让	44455	pre	e
+rsoaie	0	而让	44455	pre	-
+rsy	2	仍然持续	100	pre	-
+rsyhu	2	仍然持续	100	pre	i
+rsyhui	2	仍然持续	100	pre	-
+ruc	1	而如此	100	pre	o
+ruco	1	而如此	100	pre	i
+rucoi	1	而如此	100	pre	a
+rucoia	1	而如此	100	pre	-
+rud	2	仍然很大	100	pre	u
+rud	2	仍然很低	100	pre	u
+rudl	3	仍任重道远	100	pre	i
+rudli	3	仍任重道远	100	pre	e
+rudlie	3	仍任重道远	100	pre	-
+rudu	2	仍然很大	100	pre	u
+rudu	2	仍然很低	100	pre	u
+ruduu	2	仍然很大	100	pre	e
+ruduu	2	仍然很低	100	pre	i
+ruduue	2	仍然很大	100	pre	-
+ruduui	2	仍然很低	100	pre	-
+ruf	2	仍然缺乏	100	pre	u
+rufu	2	仍然缺乏	100	pre	e
+rufue	2	仍然缺乏	100	pre	u
+rufueu	2	仍然缺乏	100	pre	-
+rug	2	仍然很高	100	pre	u
+rug	2	仍然乐观	100	pre	u
+rugu	2	仍然很高	100	pre	u
+rugu	2	仍然乐观	100	pre	a
+rugua	2	仍然乐观	100	pre	a
+ruguaa	2	仍然乐观	100	pre	-
+ruguu	2	仍然很高	100	pre	o
+ruguuo	2	仍然很高	100	pre	-
+ruh	2	仍然很好	100	pre	u
+ruhu	2	仍然很好	100	pre	u
+ruhuu	2	仍然很好	100	pre	a
+ruhuua	2	仍然很好	100	pre	-
+ruj	1	而如今	19410	pre	-
+rujc	1	而如今	19410	pre	i
+rujci	1	而如今	19410	pre	a
+rujcia	1	而如今	19410	pre	-
+rul	2	仍然够用	100	pre	u
+rulu	2	仍然够用	100	pre	a
+rulua	2	仍然够用	100	pre	u
+ruluau	2	仍然够用	100	pre	-
+run	2	仍然爱你	100	pre	u
+run	2	仍然很难	100	pre	u
+runu	2	仍然爱你	100	pre	o
+runu	2	仍然很难	100	pre	u
+runuo	2	仍然爱你	100	pre	i
+runuoi	2	仍然爱你	100	pre	-
+runuu	2	仍然很难	100	pre	a
+runuua	2	仍然很难	100	pre	-
+rup	2	仍然希望	100	pre	u
+rupu	2	仍然希望	100	pre	o
+rupuo	2	仍然希望	100	pre	o
+rupuoo	2	仍然希望	100	pre	-
+ruq	2	仍然年轻	100	pre	u
+ruqu	2	仍然年轻	100	pre	e
+ruque	2	仍然年轻	100	pre	e
+ruquee	2	仍然年轻	100	pre	-
+rus	1	仍如常	100	pre	e
+ruse	1	仍如常	100	pre	i
+rusei	1	仍如常	100	pre	a
+ruseia	1	仍如常	100	pre	-
+rv	1	仍然是	183615	pre	u
+rvgmo	3	仍然是个谜	100	pre	i
+rvgmoi	3	仍然是个谜	100	pre	-
+rvn	2	仍然是你	100	pre	o
+rvno	2	仍然是你	100	pre	u
+rvnou	2	仍然是你	100	pre	o
+rvnouo	2	仍然是你	100	pre	-
+rvplo	3	仍然是朋友	100	pre	u
+rvplou	3	仍然是朋友	100	pre	-
+rvu	1	仍然是	183615	pre	a
+rvua	1	仍然是	183615	pre	o
+rvuao	1	仍然是	183615	pre	i
+rvuaoi	1	仍然是	183615	pre	-
+rwg	2	仍然乐观	100	pre	-
+rwgmu	2	仍然乐观	100	pre	u
+rwgmuu	2	仍然乐观	100	pre	-
+rwh	2	仍然良好	100	pre	-
+rwhqu	2	仍然良好	100	pre	o
+rwhquo	2	仍然良好	100	pre	-
+rxdlu	3	仍任重道远	100	pre	o
+rxdluo	3	仍任重道远	100	pre	-
+rxl	2	仍然这样	385	pre	-
+rxlsu	2	仍然这样	385	pre	o
+rxlsuo	2	仍然这样	385	pre	-
+rxn	2	仍爱着你	35	pre	o
+rxno	2	仍爱着你	35	pre	u
+rxnou	2	仍爱着你	35	pre	o
+rxnouo	2	仍爱着你	35	pre	-
+rxwle	3	仍然致力于	100	pre	a
+rxwlea	3	仍然致力于	100	pre	-
+rxx	2	仍然专注	100	pre	-
+rxxhu	2	仍然专注	100	pre	e
+rxxhue	2	仍然专注	100	pre	-
+ryh	2	仍然喜欢	100	pre	-
+ryhmu	2	仍然喜欢	100	pre	e
+ryhmue	2	仍然喜欢	100	pre	-
+ryp	2	仍然希望	100	pre	-
+rypsu	2	仍然希望	100	pre	u
+rypsuu	2	仍然希望	100	pre	-
+ryv	2	仍然显示	100	pre	-
+ryvku	2	仍然显示	100	pre	o
+ryvkuo	2	仍然显示	100	pre	-
+ryy	2	仍然相信	100	pre	-
+ryyfu	2	仍然相信	100	pre	e
+ryyfue	2	仍然相信	100	pre	-
+rz	1	仍然在	41575	pre	u
+rzlqe	3	仍然在一起	100	pre	e
+rzlqee	3	仍然在一起	100	pre	-
+rzu	1	仍然在	41575	pre	a
+rzua	1	仍然在	41575	pre	e
+rzuae	1	仍然在	41575	pre	u
+rzuaeu	1	仍然在	41575	pre	-
+s	0	而成	497365	pre	-
+s	0	而出	127045	pre	-
+s	0	而死	71875	pre	o
+s	0	而创	3333	pre	-
+s	0	仍称	2990	pre	-
+sd	1	而成的	100	pre	e
+sde	1	而成的	100	pre	u
+sdeu	1	而成的	100	pre	u
+sdeuu	1	而成的	100	pre	i
+sdeuui	1	而成的	100	pre	-
+sedp	3	仍处于低位	100	pre	u
+sedpu	3	仍处于低位	100	pre	i
+sedpui	3	仍处于低位	100	pre	-
+sex	1	而随着	29350	pre	-
+sexn	1	而随着	29350	pre	o
+sexno	1	而随着	29350	pre	a
+sexnoa	1	而随着	29350	pre	-
+sin	2	仍似少女	100	pre	i
+sini	2	仍似少女	100	pre	u
+siniu	2	仍似少女	100	pre	a
+siniua	2	仍似少女	100	pre	-
+siv	1	而产生	132525	pre	-
+sivn	1	而产生	132525	pre	u
+sivnu	1	而产生	132525	pre	o
+sivnuo	1	而产生	132525	pre	-
+siyx	3	而蟾蜍衔之	1	pre	i
+siyxi	3	而蟾蜍衔之	1	pre	o
+siyxio	3	而蟾蜍衔之	1	pre	-
+sl	1	仍处于	100	pre	u
+sldpe	3	仍处于低位	100	pre	i
+sldpei	3	仍处于低位	100	pre	-
+slu	1	仍处于	100	pre	a
+slua	1	仍处于	100	pre	e
+sluae	1	仍处于	100	pre	e
+sluaee	1	仍处于	100	pre	-
+sm	1	而出名	5045	pre	a
+sma	1	而出名	5045	pre	i
+smai	1	而出名	5045	pre	u
+smaiu	1	而出名	5045	pre	a
+smaiua	1	而出名	5045	pre	-
+smxpu	3	而驰名中外	100	pre	i
+smxpui	3	而驰名中外	100	pre	-
+sn	0	仍称	2990	pre	u
+snu	0	仍称	2990	pre	e
+snue	0	仍称	2990	pre	u
+snueu	0	仍称	2990	pre	a
+snueua	0	仍称	2990	pre	-
+so	0	而死	71875	pre	e
+soe	0	而死	71875	pre	u
+soeu	0	而死	71875	pre	u
+soeuu	0	而死	71875	pre	a
+soeuua	0	而死	71875	pre	-
+sop	1	而死亡	17120	pre	e
+sop	1	而所谓	11355	pre	-
+sope	1	而死亡	17120	pre	o
+sopeo	1	而死亡	17120	pre	e
+sopeoe	1	而死亡	17120	pre	-
+sops	1	而所谓	11355	pre	o
+sopso	1	而所谓	11355	pre	u
+sopsou	1	而所谓	11355	pre	-
+soy	1	仍持续	100	pre	-
+soyh	1	仍持续	100	pre	a
+soyha	1	仍持续	100	pre	i
+soyhai	1	仍持续	100	pre	-
+sp	1	而死亡	17120	pre	e
+sp	1	而所谓	11355	pre	u
+spe	1	而死亡	17120	pre	u
+speu	1	而死亡	17120	pre	o
+speuo	1	而死亡	17120	pre	e
+speuoe	1	而死亡	17120	pre	-
+spu	1	而所谓	11355	pre	u
+spuu	1	而所谓	11355	pre	o
+spuuo	1	而所谓	11355	pre	a
+spuuoa	1	而所谓	11355	pre	-
+sr	0	而成	497365	pre	e
+srd	1	而成的	100	pre	-
+srdnu	1	而成的	100	pre	e
+srdnue	1	而成的	100	pre	-
+sre	0	而成	497365	pre	u
+sreu	0	而成	497365	pre	a
+sreua	0	而成	497365	pre	a
+sreuaa	0	而成	497365	pre	-
+ss	0	而创	3333	pre	i
+ssi	0	而创	3333	pre	a
+ssia	0	而创	3333	pre	i
+ssiai	0	而创	3333	pre	i
+ssiaii	0	而创	3333	pre	-
+ssyxi	3	而蟾蜍衔之	1	pre	u
+ssyxiu	3	而蟾蜍衔之	1	pre	-
+ssz	1	而创造	1111	pre	-
+sszgu	1	而创造	1111	pre	i
+sszgui	1	而创造	1111	pre	-
+sul	1	仍处于	100	pre	u
+sulu	1	仍处于	100	pre	e
+sulue	1	仍处于	100	pre	u
+sulueu	1	仍处于	100	pre	-
+suxp	3	而驰名中外	100	pre	a
+suxpa	3	而驰名中外	100	pre	u
+suxpau	3	而驰名中外	100	pre	-
+sv	0	而出	127045	pre	a
+sv	1	而产生	132525	pre	o
+sva	0	而出	127045	pre	i
+svai	0	而出	127045	pre	i
+svaii	0	而出	127045	pre	a
+svaiia	0	而出	127045	pre	-
+svm	1	而出名	5045	pre	-
+svmru	1	而出名	5045	pre	a
+svmrua	1	而出名	5045	pre	-
+svn	2	仍似少女	100	pre	u
+svnu	2	仍似少女	100	pre	i
+svnui	2	仍似少女	100	pre	i
+svnuii	2	仍似少女	100	pre	-
+svo	1	而产生	132525	pre	e
+svoe	1	而产生	132525	pre	u
+svoeu	1	而产生	132525	pre	e
+svoeue	1	而产生	132525	pre	-
+svy	1	而出现	42100	pre	a
+svya	1	而出现	42100	pre	e
+svyae	1	而出现	42100	pre	a
+svyaea	1	而出现	42100	pre	-
+sx	1	而随着	29350	pre	a
+sxa	1	而随着	29350	pre	i
+sxai	1	而随着	29350	pre	o
+sxaio	1	而随着	29350	pre	u
+sxaiou	1	而随着	29350	pre	-
+sy	1	而出现	42100	pre	a
+sy	1	仍持续	100	pre	i
+sya	1	而出现	42100	pre	i
+syai	1	而出现	42100	pre	e
+syaie	1	而出现	42100	pre	e
+syaiee	1	而出现	42100	pre	-
+syi	1	仍持续	100	pre	u
+syiu	1	仍持续	100	pre	a
+syiua	1	仍持续	100	pre	a
+syiuaa	1	仍持续	100	pre	-
+sz	1	而创造	1111	pre	i
+szi	1	而创造	1111	pre	a
+szia	1	而创造	1111	pre	u
+sziau	1	而创造	1111	pre	e
+sziaue	1	而创造	1111	pre	-
+t	0	而他	182475	pre	-
+t	0	而她	78075	pre	-
+t	0	而它	42645	pre	-
+t	0	而逃	16585	pre	-
+t	0	而退	13680	pre	-
+t	0	而谈	3925	pre	i
+tc	0	而他	182475	pre	i
+tc	0	而她	78075	pre	a
+tc	0	而它	42645	pre	o
+tca	0	而她	78075	pre	u
+tcau	0	而她	78075	pre	a
+tcaua	0	而她	78075	pre	i
+tcauai	0	而她	78075	pre	-
+tci	0	而他	182475	pre	a
+tcia	0	而他	182475	pre	i
+tciai	0	而他	182475	pre	a
+tciaia	0	而他	182475	pre	-
+tco	0	而它	42645	pre	o
+tcoo	0	而它	42645	pre	u
+tcoou	0	而它	42645	pre	a
+tcooua	0	而它	42645	pre	-
+tcq	1	而他却	7450	pre	-
+tcq	1	而她却	4190	pre	-
+tcqje	1	而他却	7450	pre	i
+tcqje	1	而她却	4190	pre	a
+tcqjea	1	而她却	4190	pre	-
+tcqjei	1	而他却	7450	pre	-
+tedx	3	而天下大治	2	pre	e
+tedxe	3	而天下大治	2	pre	a
+tedxea	3	而天下大治	2	pre	-
+tegx	3	而天下归之	5	pre	e
+tegxe	3	而天下归之	5	pre	o
+tegxeo	3	而天下归之	5	pre	-
+texl	3	而天下治矣	1	pre	e
+texle	3	而天下治矣	1	pre	a
+texlea	3	而天下治矣	1	pre	-
+tfk	1	而痛苦	7565	pre	u
+tfku	1	而痛苦	7565	pre	i
+tfkui	1	而痛苦	7565	pre	o
+tfkuio	1	而痛苦	7565	pre	-
+tg	1	而提供	10290	pre	i
+tgi	1	而提供	10290	pre	u
+tgiu	1	而提供	10290	pre	i
+tgiui	1	而提供	10290	pre	e
+tgiuie	1	而提供	10290	pre	-
+ti	0	而谈	3925	pre	o
+tio	0	而谈	3925	pre	a
+tioa	0	而谈	3925	pre	o
+tioao	0	而谈	3925	pre	u
+tioaou	0	而谈	3925	pre	-
+tipy	3	而太山为小	1	pre	e
+tipye	3	而太山为小	1	pre	i
+tipyei	3	而太山为小	1	pre	-
+tk	1	而痛苦	7565	pre	o
+tko	1	而痛苦	7565	pre	e
+tkoe	1	而痛苦	7565	pre	i
+tkoei	1	而痛苦	7565	pre	i
+tkoeii	1	而痛苦	7565	pre	-
+tog	1	而提供	10290	pre	-
+togc	1	而提供	10290	pre	i
+togci	1	而提供	10290	pre	i
+togcii	1	而提供	10290	pre	-
+tpq	1	而同期	8555	pre	-
+tpqze	1	而同期	8555	pre	i
+tpqzei	1	而同期	8555	pre	-
+tq	0	而逃	16585	pre	u
+tq	1	而同期	8555	pre	i
+tq	1	而他却	7450	pre	i
+tq	1	而她却	4190	pre	a
+tqa	1	而她却	4190	pre	u
+tqau	1	而她却	4190	pre	e
+tqaue	1	而她却	4190	pre	o
+tqaueo	1	而她却	4190	pre	-
+tqi	1	而同期	8555	pre	a
+tqi	1	而他却	7450	pre	a
+tqia	1	而同期	8555	pre	e
+tqia	1	而他却	7450	pre	e
+tqiae	1	而同期	8555	pre	i
+tqiae	1	而他却	7450	pre	o
+tqiaei	1	而同期	8555	pre	-
+tqiaeo	1	而他却	7450	pre	-
+tqu	0	而逃	16585	pre	o
+tquo	0	而逃	16585	pre	o
+tquoo	0	而逃	16585	pre	a
+tquooa	0	而逃	16585	pre	-
+tqz	1	而逃走	270	pre	-
+tqzte	1	而逃走	270	pre	u
+tqzteu	1	而逃走	270	pre	-
+trw	1	仍停留	100	pre	-
+trwtu	1	仍停留	100	pre	i
+trwtui	1	仍停留	100	pre	-
+ts	0	而退	13680	pre	a
+tsa	0	而退	13680	pre	e
+tsae	0	而退	13680	pre	o
+tsaeo	0	而退	13680	pre	a
+tsaeoa	0	而退	13680	pre	-
+tujq	3	而他自己却	100	pre	i
+tujqi	3	而他自己却	100	pre	e
+tujqie	3	而他自己却	100	pre	-
+tuz	2	仍停留在	5230	pre	i
+tuzi	2	仍停留在	5230	pre	a
+tuzia	2	仍停留在	5230	pre	e
+tuziae	2	仍停留在	5230	pre	-
+tvpyi	3	而太山为小	1	pre	o
+tvpyio	3	而太山为小	1	pre	-
+tw	1	仍停留	100	pre	i
+twi	1	仍停留	100	pre	o
+twio	1	仍停留	100	pre	u
+twiou	1	仍停留	100	pre	a
+twioua	1	仍停留	100	pre	-
+twz	2	仍停留在	5230	pre	-
+twzhi	2	仍停留在	5230	pre	u
+twzhiu	2	仍停留在	5230	pre	-
+tydxe	3	而天下大治	2	pre	e
+tydxee	3	而天下大治	2	pre	-
+tygxe	3	而天下归之	5	pre	i
+tygxei	3	而天下归之	5	pre	-
+tyxle	3	而天下治矣	1	pre	a
+tyxlea	3	而天下治矣	1	pre	-
+tz	1	而逃走	270	pre	u
+tzjqu	3	而他自己却	100	pre	a
+tzjqua	3	而他自己却	100	pre	-
+tzu	1	而逃走	270	pre	o
+tzuo	1	而逃走	270	pre	e
+tzuoe	1	而逃走	270	pre	o
+tzuoeo	1	而逃走	270	pre	-
+v	0	而是	500769	pre	-
+v	0	仍是	225250	pre	-
+v	0	而使	127690	pre	o
+v	0	而生	90080	pre	-
+v	0	而受	57425	pre	-
+v	0	而设	36880	pre	-
+val	2	仍是那样	100	pre	o
+valo	2	仍是那样	100	pre	e
+valoe	2	仍是那样	100	pre	e
+valoee	2	仍是那样	100	pre	-
+vav	2	而实际上	100	pre	o
+vavo	2	而实际上	100	pre	i
+vavoi	2	而实际上	100	pre	i
+vavoii	2	而实际上	100	pre	-
+vb	0	而收	5150	pre	a
+vb	1	而是把	15920	pre	o
+vba	0	而收	5150	pre	i
+vbai	0	而收	5150	pre	u
+vbaiu	0	而收	5150	pre	e
+vbaiue	0	而收	5150	pre	-
+vbo	1	而是把	15920	pre	i
+vboi	1	而是把	15920	pre	i
+vboii	1	而是把	15920	pre	u
+vboiiu	1	而是把	15920	pre	-
+vc	1	而生存	5055	pre	u
+vcu	1	而生存	5055	pre	e
+vcue	1	而生存	5055	pre	e
+vcuee	1	而生存	5055	pre	u
+vcueeu	1	而生存	5055	pre	-
+vd	0	而受	57425	pre	u
+vdu	0	而受	57425	pre	o
+vduo	0	而受	57425	pre	a
+vduoa	0	而受	57425	pre	o
+vduoao	0	而受	57425	pre	-
+ve	0	而谁	3020	pre	o
+ved	2	而是开端	100	pre	o
+vedo	2	而是开端	100	pre	e
+vedoe	2	而是开端	100	pre	o
+vedoeo	2	而是开端	100	pre	-
+veg	2	而是一个	843	pre	o
+vego	2	而是一个	843	pre	-
+veo	0	而谁	3020	pre	a
+veoa	0	而谁	3020	pre	i
+veoai	0	而谁	3020	pre	o
+veoaio	0	而谁	3020	pre	-
+vew	2	而胜于蓝	100	pre	u
+vewu	2	而胜于蓝	100	pre	e
+vewue	2	而胜于蓝	100	pre	i
+vewuei	2	而胜于蓝	100	pre	-
+vex	2	而是一种	32860	pre	o
+vexo	2	而是一种	32860	pre	-
+vh	1	而是会	100	pre	o
+vho	1	而是会	100	pre	i
+vhoi	1	而是会	100	pre	i
+vhoii	1	而是会	100	pre	e
+vhoiie	1	而是会	100	pre	-
+vin	2	仍是少年	187	pre	o
+vino	2	仍是少年	187	pre	u
+vinou	2	仍是少年	187	pre	u
+vinouu	2	仍是少年	187	pre	-
+vip	2	而是因为	37740	pre	o
+vipo	2	而是因为	37740	pre	a
+vipoa	2	而是因为	37740	pre	o
+vipoao	2	而是因为	37740	pre	-
+vj	0	而设	36880	pre	o
+vjo	0	而设	36880	pre	a
+vjoa	0	而设	36880	pre	u
+vjoau	0	而设	36880	pre	a
+vjoaua	0	而设	36880	pre	-
+vjv	2	而实际上	100	pre	-
+vjvso	2	而实际上	100	pre	a
+vjvsoa	2	而实际上	100	pre	-
+vk	0	而是	500769	pre	o
+vk	0	仍是	225250	pre	o
+vkb	1	而是把	15920	pre	-
+vkbpi	1	而是把	15920	pre	o
+vkbpio	1	而是把	15920	pre	-
+vkd	2	而是开端	100	pre	-
+vkdmo	2	而是开端	100	pre	e
+vkdmoe	2	而是开端	100	pre	-
+vkh	1	而是会	100	pre	-
+vkhsi	1	而是会	100	pre	o
+vkhsio	1	而是会	100	pre	-
+vkl	1	而是要	49990	pre	-
+vkl	1	而是由	18725	pre	-
+vkl	1	而是有	11590	pre	-
+vkl	1	而事业	845	pre	-
+vklge	1	而是要	49990	pre	o
+vklgeo	1	而是要	49990	pre	-
+vklji	1	而事业	845	pre	e
+vkljie	1	而事业	845	pre	-
+vklte	1	而是有	11590	pre	o
+vklteo	1	而是有	11590	pre	-
+vklti	1	而是由	18725	pre	o
+vkltio	1	而是由	18725	pre	-
+vkn	1	仍是你	100	pre	o
+vkno	1	仍是你	100	pre	i
+vknoi	1	仍是你	100	pre	o
+vknoio	1	仍是你	100	pre	-
+vko	0	而是	500769	pre	i
+vko	0	仍是	225250	pre	i
+vkoi	0	而是	500769	pre	e
+vkoi	0	仍是	225250	pre	e
+vkoie	0	而是	500769	pre	i
+vkoie	0	仍是	225250	pre	i
+vkoiei	0	而是	500769	pre	-
+vkoiei	0	仍是	225250	pre	-
+vkp	1	而是怕	100	pre	-
+vkpfo	1	而是怕	100	pre	o
+vkpfoo	1	而是怕	100	pre	-
+vkt	1	而是他	10265	pre	-
+vkt	1	而是她	3645	pre	-
+vktca	1	而是她	3645	pre	o
+vktcao	1	而是她	3645	pre	-
+vktci	1	而是他	10265	pre	o
+vktcio	1	而是他	10265	pre	-
+vkv	1	而是说	10330	pre	-
+vkvzo	1	而是说	10330	pre	o
+vkvzoo	1	而是说	10330	pre	-
+vkx	1	而是指	9999	pre	o
+vkxo	1	而是指	9999	pre	i
+vkxoi	1	而是指	9999	pre	o
+vkxoio	1	而是指	9999	pre	-
+vkz	1	而是在	100	pre	-
+vkzhe	1	而是在	100	pre	o
+vkzheo	1	而是在	100	pre	-
+vl	1	而是要	49990	pre	o
+vl	1	而是由	18725	pre	o
+vl	1	而是有	11590	pre	o
+vl	1	而失业	1165	pre	u
+vl	1	而事业	845	pre	e
+vle	1	而事业	845	pre	i
+vlei	1	而事业	845	pre	i
+vleii	1	而事业	845	pre	i
+vleiii	1	而事业	845	pre	-
+vlg	2	而是一个	843	pre	-
+vlgjo	2	而是一个	843	pre	e
+vlgjoe	2	而是一个	843	pre	-
+vlo	1	而是要	49990	pre	i
+vlo	1	而是由	18725	pre	i
+vlo	1	而是有	11590	pre	i
+vloi	1	而是要	49990	pre	e
+vloi	1	而是由	18725	pre	i
+vloi	1	而是有	11590	pre	e
+vloie	1	而是要	49990	pre	i
+vloie	1	而是有	11590	pre	u
+vloiei	1	而是要	49990	pre	-
+vloieu	1	而是有	11590	pre	-
+vloii	1	而是由	18725	pre	a
+vloiia	1	而是由	18725	pre	-
+vlp	2	而是因为	37740	pre	-
+vlpso	2	而是因为	37740	pre	i
+vlpsoi	2	而是因为	37740	pre	-
+vlu	1	而失业	1165	pre	e
+vlue	1	而失业	1165	pre	i
+vluei	1	而失业	1165	pre	i
+vlueii	1	而失业	1165	pre	-
+vlw	2	而胜于蓝	100	pre	i
+vlwi	2	而胜于蓝	100	pre	u
+vlwiu	2	而胜于蓝	100	pre	e
+vlwiue	2	而胜于蓝	100	pre	-
+vlx	2	而是一种	32860	pre	-
+vlxpo	2	而是一种	32860	pre	e
+vlxpoe	2	而是一种	32860	pre	-
+vm	1	而神秘	100	pre	o
+vmdzu	3	而声名大噪	100	pre	e
+vmdzue	3	而声名大噪	100	pre	-
+vmo	1	而神秘	100	pre	a
+vmoa	1	而神秘	100	pre	u
+vmoau	1	而神秘	100	pre	e
+vmoaue	1	而神秘	100	pre	-
+vmzdo	3	而神明自得	3	pre	u
+vmzdou	3	而神明自得	3	pre	-
+vn	0	而生	90080	pre	u
+vn	1	仍是你	100	pre	o
+vnc	1	而生存	5055	pre	-
+vncye	1	而生存	5055	pre	u
+vncyeu	1	而生存	5055	pre	-
+vnl	2	仍是那样	100	pre	-
+vnlso	2	仍是那样	100	pre	a
+vnlsoa	2	仍是那样	100	pre	-
+vno	1	仍是你	100	pre	i
+vnoi	1	仍是你	100	pre	i
+vnoii	1	仍是你	100	pre	u
+vnoiiu	1	仍是你	100	pre	-
+vnq	1	而生气	2435	pre	-
+vnqku	1	而生气	2435	pre	u
+vnqkuu	1	而生气	2435	pre	-
+vns	1	而生产	9140	pre	i
+vnsi	1	而生产	9140	pre	o
+vnsio	1	而生产	9140	pre	u
+vnsiou	1	而生产	9140	pre	-
+vnu	0	而生	90080	pre	e
+vnue	0	而生	90080	pre	e
+vnuee	0	而生	90080	pre	i
+vnueei	0	而生	90080	pre	-
+vo	0	而使	127690	pre	i
+voi	0	而使	127690	pre	e
+voie	0	而使	127690	pre	i
+voiei	0	而使	127690	pre	a
+voieia	0	而使	127690	pre	-
+voqp	3	而世之奇伟	1	pre	e
+voqpe	3	而世之奇伟	1	pre	i
+voqpei	3	而世之奇伟	1	pre	-
+vos	1	而时常	100	pre	e
+vose	1	而时常	100	pre	i
+vosei	1	而时常	100	pre	o
+voseio	1	而时常	100	pre	-
+vov	2	而事实上	100	pre	e
+vove	2	而事实上	100	pre	o
+voveo	2	而事实上	100	pre	i
+voveoi	2	而事实上	100	pre	-
+vow	2	而是为了	21935	pre	o
+vowo	2	而是为了	21935	pre	u
+vowou	2	而是为了	21935	pre	a
+vowoua	2	而是为了	21935	pre	-
+vozd	3	而神明自得	3	pre	o
+vozdo	3	而神明自得	3	pre	u
+vozdou	3	而神明自得	3	pre	-
+vp	1	而是怕	100	pre	o
+vpl	2	仍是朋友	100	pre	-
+vplto	2	仍是朋友	100	pre	u
+vpltou	2	仍是朋友	100	pre	-
+vpo	1	而是怕	100	pre	i
+vpoi	1	而是怕	100	pre	o
+vpoio	1	而是怕	100	pre	o
+vpoioo	1	而是怕	100	pre	-
+vpw	2	而是为了	21935	pre	-
+vpwno	2	而是为了	21935	pre	o
+vpwnoo	2	而是为了	21935	pre	-
+vq	1	而生气	2435	pre	u
+vq	1	而上去	100	pre	i
+vqi	1	而上去	100	pre	e
+vqie	1	而上去	100	pre	e
+vqiee	1	而上去	100	pre	o
+vqieeo	1	而上去	100	pre	-
+vqu	1	而生气	2435	pre	e
+vque	1	而生气	2435	pre	u
+vqueu	1	而生气	2435	pre	e
+vqueue	1	而生气	2435	pre	-
+vrn	2	仍深爱你	100	pre	o
+vrno	2	仍深爱你	100	pre	a
+vrnoa	2	仍深爱你	100	pre	u
+vrnoau	2	仍深爱你	100	pre	-
+vs	0	而上	9999	pre	i
+vs	0	而睡	4280	pre	i
+vs	1	而生产	9140	pre	u
+vs	1	而时常	100	pre	o
+vsi	0	而上	9999	pre	e
+vsi	0	而睡	4280	pre	a
+vsia	0	而睡	4280	pre	u
+vsiau	0	而睡	4280	pre	e
+vsiaue	0	而睡	4280	pre	-
+vsie	0	而上	9999	pre	e
+vsiee	0	而上	9999	pre	e
+vsieee	0	而上	9999	pre	-
+vso	1	而时常	100	pre	i
+vsoi	1	而时常	100	pre	i
+vsoii	1	而时常	100	pre	o
+vsoiio	1	而时常	100	pre	-
+vsq	1	而上去	100	pre	-
+vsqhe	1	而上去	100	pre	i
+vsqhei	1	而上去	100	pre	-
+vsu	1	而生产	9140	pre	e
+vsue	1	而生产	9140	pre	o
+vsueo	1	而生产	9140	pre	e
+vsueoe	1	而生产	9140	pre	-
+vsw	1	而上来	100	pre	u
+vswu	1	而上来	100	pre	e
+vswue	1	而上来	100	pre	i
+vswuei	1	而上来	100	pre	-
+vt	1	而是他	10265	pre	o
+vt	1	而是她	3645	pre	o
+vto	1	而是他	10265	pre	i
+vto	1	而是她	3645	pre	i
+vtoi	1	而是他	10265	pre	i
+vtoi	1	而是她	3645	pre	a
+vtoia	1	而是她	3645	pre	u
+vtoiau	1	而是她	3645	pre	-
+vtoii	1	而是他	10265	pre	a
+vtoiia	1	而是他	10265	pre	-
+vu	0	仍属	18310	pre	a
+vua	0	仍属	18310	pre	e
+vuae	0	仍属	18310	pre	u
+vuaeu	0	仍属	18310	pre	i
+vuaeui	0	仍属	18310	pre	-
+vudz	3	而声名大噪	100	pre	e
+vudze	3	而声名大噪	100	pre	o
+vudzeo	3	而声名大噪	100	pre	-
+vul	2	仍是朋友	100	pre	o
+vulo	2	仍是朋友	100	pre	u
+vulou	2	仍是朋友	100	pre	e
+vuloue	2	仍是朋友	100	pre	-
+vun	2	仍深爱你	100	pre	a
+vuna	2	仍深爱你	100	pre	o
+vunao	2	仍深爱你	100	pre	i
+vunaoi	2	仍深爱你	100	pre	-
+vv	1	而是说	10330	pre	o
+vvn	2	仍是少年	187	pre	i
+vvni	2	仍是少年	187	pre	o
+vvnio	2	仍是少年	187	pre	i
+vvnioi	2	仍是少年	187	pre	-
+vvo	1	而是说	10330	pre	i
+vvoi	1	而是说	10330	pre	o
+vvoio	1	而是说	10330	pre	a
+vvoioa	1	而是说	10330	pre	-
+vvv	2	而事实上	100	pre	-
+vvvse	2	而事实上	100	pre	o
+vvvseo	2	而事实上	100	pre	-
+vw	1	而上来	100	pre	i
+vwi	1	而上来	100	pre	e
+vwie	1	而上来	100	pre	e
+vwiee	1	而上来	100	pre	o
+vwieeo	1	而上来	100	pre	-
+vx	1	而是指	9999	pre	o
+vxo	1	而是指	9999	pre	i
+vxoi	1	而是指	9999	pre	i
+vxoii	1	而是指	9999	pre	u
+vxoiiu	1	而是指	9999	pre	-
+vxqpo	3	而世之奇伟	1	pre	e
+vxqpoe	3	而世之奇伟	1	pre	-
+vym	1	而神秘	100	pre	-
+vymku	1	而神秘	100	pre	o
+vymkuo	1	而神秘	100	pre	-
+vz	0	而说	17175	pre	o
+vz	1	而是在	100	pre	-
+vzl	1	而失业	1165	pre	-
+vzlji	1	而失业	1165	pre	u
+vzljiu	1	而失业	1165	pre	-
+vzo	0	而说	17175	pre	a
+vzo	1	而是在	100	pre	i
+vzoa	0	而说	17175	pre	o
+vzoao	0	而说	17175	pre	u
+vzoaou	0	而说	17175	pre	-
+vzoi	1	而是在	100	pre	e
+vzoie	1	而是在	100	pre	u
+vzoieu	1	而是在	100	pre	-
+w	0	而来	329240	pre	u
+w	0	而立	39930	pre	-
+w	0	而论	25825	pre	-
+w	0	而乐	6330	pre	-
+w	0	而令	3333	pre	-
+w	0	而落	111	pre	-
+walm	3	而六马仰秣	1	pre	o
+walmo	3	而六马仰秣	1	pre	u
+walmou	3	而六马仰秣	1	pre	-
+wd	1	而来的	100	pre	e
+wde	1	而来的	100	pre	o
+wdeo	1	而来的	100	pre	u
+wdeou	1	而来的	100	pre	i
+wdeoui	1	而来的	100	pre	-
+weg	2	而另一个	11575	pre	o
+wego	2	而另一个	11575	pre	-
+wej	2	仍陋袭简	100	pre	a
+weja	2	仍陋袭简	100	pre	u
+wejau	2	仍陋袭简	100	pre	u
+wejauu	2	仍陋袭简	100	pre	-
+wevr	3	而霖雨十日	1	pre	e
+wevre	3	而霖雨十日	1	pre	o
+wevreo	3	而霖雨十日	1	pre	-
+wex	2	而另一种	3910	pre	o
+wexo	2	而另一种	3910	pre	-
+wezm	3	仍历历在目	100	pre	e
+wezme	3	仍历历在目	100	pre	i
+wezmei	3	仍历历在目	100	pre	-
+wf	1	而立法	735	pre	o
+wfo	1	而立法	735	pre	e
+wfoe	1	而立法	735	pre	a
+wfoea	1	而立法	735	pre	e
+wfoeae	1	而立法	735	pre	-
+wgyvu	3	仍怜故乡水	1180	pre	a
+wgyvua	3	仍怜故乡水	1180	pre	-
+wj	0	而乐	6330	pre	u
+wju	0	而乐	6330	pre	a
+wjua	0	而乐	6330	pre	i
+wjuai	0	而乐	6330	pre	u
+wjuaiu	0	而乐	6330	pre	-
+wk	0	而立	39930	pre	o
+wk	0	而落	111	pre	i
+wkf	1	而立法	735	pre	-
+wkfpa	1	而立法	735	pre	o
+wkfpao	1	而立法	735	pre	-
+wki	0	而落	111	pre	i
+wkii	0	而落	111	pre	a
+wkiia	0	而落	111	pre	u
+wkiiau	0	而落	111	pre	-
+wko	0	而立	39930	pre	e
+wkoe	0	而立	39930	pre	o
+wkoeo	0	而立	39930	pre	u
+wkoeou	0	而立	39930	pre	-
+wkw	1	而莉莉	100	pre	-
+wkwzi	1	而莉莉	100	pre	i
+wkwzii	1	而莉莉	100	pre	-
+wl	0	而论	25825	pre	o
+wl	0	而令	3333	pre	i
+wl	1	而另一	32590	pre	-
+wl	1	而另有	100	pre	-
+wlg	2	而另一个	11575	pre	-
+wlgjo	2	而另一个	11575	pre	e
+wlgjoe	2	而另一个	11575	pre	-
+wli	0	而令	3333	pre	o
+wlio	0	而令	3333	pre	a
+wlioa	0	而令	3333	pre	o
+wlioao	0	而令	3333	pre	-
+wll	1	而另一	32590	pre	-
+wll	1	而另有	100	pre	-
+wllte	1	而另有	100	pre	o
+wllteo	1	而另有	100	pre	-
+wllze	1	而另一	32590	pre	o
+wllzeo	1	而另一	32590	pre	-
+wlo	0	而论	25825	pre	a
+wlo	1	而另一	32590	pre	-
+wlo	1	而另有	100	pre	-
+wloa	0	而论	25825	pre	i
+wloa	1	而另一	32590	pre	e
+wloa	1	而另有	100	pre	e
+wloae	1	而另一	32590	pre	e
+wloae	1	而另有	100	pre	u
+wloaee	1	而另一	32590	pre	-
+wloaeu	1	而另有	100	pre	-
+wloai	0	而论	25825	pre	u
+wloaiu	0	而论	25825	pre	-
+wlvre	3	而霖雨十日	1	pre	u
+wlvreu	3	而霖雨十日	1	pre	-
+wlx	2	而另一种	3910	pre	-
+wlxpo	2	而另一种	3910	pre	e
+wlxpoe	2	而另一种	3910	pre	-
+wmlma	3	而六马仰秣	1	pre	i
+wmlmai	3	而六马仰秣	1	pre	-
+won	2	而立之年	7280	pre	o
+wono	2	而立之年	7280	pre	a
+wonoa	2	而立之年	7280	pre	u
+wonoau	2	而立之年	7280	pre	-
+ws	1	而累死	100	pre	i
+wsi	1	而累死	100	pre	a
+wsia	1	而累死	100	pre	e
+wsiae	1	而累死	100	pre	u
+wsiaeu	1	而累死	100	pre	-
+wss	1	而累死	100	pre	o
+wsso	1	而累死	100	pre	e
+wssoe	1	而累死	100	pre	i
+wssoei	1	而累死	100	pre	-
+wu	0	而来	329240	pre	e
+wud	1	而来的	100	pre	-
+wudn	1	而来的	100	pre	u
+wudnu	1	而来的	100	pre	e
+wudnue	1	而来的	100	pre	-
+wue	0	而来	329240	pre	o
+wueo	0	而来	329240	pre	u
+wueou	0	而来	329240	pre	e
+wueoue	0	而来	329240	pre	-
+wuyv	3	仍怜故乡水	1180	pre	o
+wuyvo	3	仍怜故乡水	1180	pre	a
+wuyvoa	3	仍怜故乡水	1180	pre	-
+ww	1	而莉莉	100	pre	i
+wwi	1	而莉莉	100	pre	i
+wwii	1	而莉莉	100	pre	i
+wwiii	1	而莉莉	100	pre	i
+wwiiii	1	而莉莉	100	pre	-
+wwzme	3	仍历历在目	100	pre	e
+wwzmee	3	仍历历在目	100	pre	-
+wxn	2	而立之年	7280	pre	i
+wxni	2	而立之年	7280	pre	o
+wxnio	2	而立之年	7280	pre	o
+wxnioo	2	而立之年	7280	pre	-
+wyj	2	仍陋袭简	100	pre	i
+wyji	2	仍陋袭简	100	pre	a
+wyjia	2	仍陋袭简	100	pre	e
+wyjiae	2	仍陋袭简	100	pre	-
+x	0	而这	270265	pre	-
+x	0	而只	89665	pre	-
+x	0	而至	56430	pre	-
+x	0	而致	25885	pre	-
+x	0	而战	23255	pre	a
+x	0	而知	18250	pre	-
+xa	0	而战	23255	pre	i
+xad	1	而战斗	3290	pre	-
+xadd	1	而战斗	3290	pre	o
+xaddo	1	而战斗	3290	pre	i
+xaddoi	1	而战斗	3290	pre	-
+xai	0	而战	23255	pre	e
+xaie	0	而战	23255	pre	e
+xaiee	0	而战	23255	pre	a
+xaieea	0	而战	23255	pre	-
+xal	2	仍致力于	100	pre	e
+xale	2	仍致力于	100	pre	u
+xaleu	2	仍致力于	100	pre	e
+xaleue	2	仍致力于	100	pre	-
+xapl	3	而知也无涯	28	pre	u
+xaplu	3	而知也无涯	28	pre	a
+xaplua	3	而知也无涯	28	pre	-
+xc	0	而终	13730	pre	a
+xc	1	而这次	18575	pre	o
+xca	0	而终	13730	pre	a
+xcaa	0	而终	13730	pre	u
+xcaau	0	而终	13730	pre	a
+xcaaua	0	而终	13730	pre	-
+xco	1	而这次	18575	pre	e
+xcoe	1	而这次	18575	pre	o
+xcoeo	1	而这次	18575	pre	e
+xcoeoe	1	而这次	18575	pre	-
+xd	1	而战斗	3290	pre	i
+xdbco	3	而中道崩殂	6	pre	i
+xdbcoi	3	而中道崩殂	6	pre	-
+xdi	1	而战斗	3290	pre	e
+xdie	1	而战斗	3290	pre	o
+xdieo	1	而战斗	3290	pre	o
+xdieoo	1	而战斗	3290	pre	-
+xec	2	而这一次	5335	pre	o
+xeco	2	而这一次	5335	pre	-
+xeq	2	而这一切	16575	pre	o
+xeqo	2	而这一切	16575	pre	-
+xg	0	仍照	1330	pre	o
+xgo	0	仍照	1330	pre	i
+xgoi	0	仍照	1330	pre	o
+xgoio	0	仍照	1330	pre	o
+xgoioo	0	仍照	1330	pre	-
+xhm	1	而著名	5865	pre	-
+xhmru	1	而著名	5865	pre	i
+xhmrui	1	而著名	5865	pre	-
+xhs	1	而著称	22270	pre	-
+xhsnu	1	而著称	22270	pre	i
+xhsnui	1	而著称	22270	pre	-
+xil	1	而转移	2880	pre	o
+xilo	1	而转移	2880	pre	u
+xilou	1	而转移	2880	pre	e
+xiloue	1	而转移	2880	pre	-
+xj	0	而这	270265	pre	o
+xjc	1	而这次	18575	pre	-
+xjcko	1	而这次	18575	pre	o
+xjckoo	1	而这次	18575	pre	-
+xjl	1	而这样	100	pre	-
+xjlse	1	而这样	100	pre	o
+xjlseo	1	而这样	100	pre	-
+xjo	0	而这	270265	pre	e
+xjoe	0	而这	270265	pre	o
+xjoeo	0	而这	270265	pre	a
+xjoeoa	0	而这	270265	pre	-
+xjv	1	而这时	100	pre	o
+xjvo	1	而这时	100	pre	o
+xjvoo	1	而这时	100	pre	o
+xjvooo	1	而这时	100	pre	-
+xjy	1	而这些	117370	pre	-
+xjyni	1	而这些	117370	pre	o
+xjynio	1	而这些	117370	pre	-
+xk	0	而至	56430	pre	e
+xk	0	而致	25885	pre	e
+xke	0	而至	56430	pre	a
+xke	0	而致	25885	pre	a
+xkea	0	而至	56430	pre	e
+xkea	0	而致	25885	pre	u
+xkeae	0	而至	56430	pre	o
+xkeaeo	0	而至	56430	pre	-
+xkeau	0	而致	25885	pre	e
+xkeaue	0	而致	25885	pre	-
+xl	1	而转移	2880	pre	e
+xl	1	而这样	100	pre	o
+xlc	2	而这一次	5335	pre	-
+xlcko	2	而这一次	5335	pre	e
+xlckoe	2	而这一次	5335	pre	-
+xle	1	而转移	2880	pre	a
+xlea	1	而转移	2880	pre	u
+xleau	1	而转移	2880	pre	e
+xleaue	1	而转移	2880	pre	-
+xlo	1	而这样	100	pre	e
+xloe	1	而这样	100	pre	e
+xloee	1	而这样	100	pre	o
+xloeeo	1	而这样	100	pre	-
+xlpla	3	而知也无涯	28	pre	e
+xlplae	3	而知也无涯	28	pre	-
+xlq	2	而这一切	16575	pre	-
+xlqjo	2	而这一切	16575	pre	e
+xlqjoe	2	而这一切	16575	pre	-
+xm	1	而著名	5865	pre	i
+xmi	1	而著名	5865	pre	i
+xmii	1	而著名	5865	pre	u
+xmiiu	1	而著名	5865	pre	a
+xmiiua	1	而著名	5865	pre	-
+xo	0	而止	17340	pre	i
+xobc	3	而中道崩殂	6	pre	i
+xobci	3	而中道崩殂	6	pre	e
+xobcie	3	而中道崩殂	6	pre	-
+xogx	3	而众星共之	37	pre	i
+xogxi	3	而众星共之	37	pre	o
+xogxio	3	而众星共之	37	pre	-
+xoi	0	而止	17340	pre	e
+xoie	0	而止	17340	pre	i
+xoiei	0	而止	17340	pre	e
+xoieie	0	而止	17340	pre	-
+xpy	2	仍驻我心	100	pre	-
+xpyca	2	仍驻我心	100	pre	u
+xpycau	2	仍驻我心	100	pre	-
+xs	1	而著称	22270	pre	i
+xsi	1	而著称	22270	pre	i
+xsii	1	而著称	22270	pre	u
+xsiiu	1	而著称	22270	pre	e
+xsiiue	1	而著称	22270	pre	-
+xuww	3	而这种力量	100	pre	o
+xuwwo	3	而这种力量	100	pre	o
+xuwwoo	3	而这种力量	100	pre	-
+xuy	2	仍驻我心	100	pre	a
+xuya	2	仍驻我心	100	pre	e
+xuyae	2	仍驻我心	100	pre	o
+xuyaeo	2	仍驻我心	100	pre	-
+xv	1	而这时	100	pre	o
+xvo	1	而这时	100	pre	e
+xvoe	1	而这时	100	pre	o
+xvoeo	1	而这时	100	pre	i
+xvoeoi	1	而这时	100	pre	-
+xwl	2	仍致力于	100	pre	u
+xwlu	2	仍致力于	100	pre	e
+xwlue	2	仍致力于	100	pre	a
+xwluea	2	仍致力于	100	pre	-
+xxwwu	3	而这种力量	100	pre	a
+xxwwua	3	而这种力量	100	pre	-
+xy	1	而这些	117370	pre	o
+xygxo	3	而众星共之	37	pre	e
+xygxoe	3	而众星共之	37	pre	-
+xyo	1	而这些	117370	pre	e
+xyoe	1	而这些	117370	pre	i
+xyoei	1	而这些	117370	pre	e
+xyoeie	1	而这些	117370	pre	-
+xz	0	而只	89665	pre	o
+xz	0	而知	18250	pre	u
+xzo	0	而只	89665	pre	u
+xzou	0	而只	89665	pre	o
+xzouo	0	而只	89665	pre	o
+xzouoo	0	而只	89665	pre	-
+xzu	0	而知	18250	pre	e
+xzue	0	而知	18250	pre	o
+xzueo	0	而知	18250	pre	o
+xzueoo	0	而知	18250	pre	-
+y	0	而下	86135	pre	-
+y	0	而行	72215	pre	-
+y	0	仍需	38195	pre	-
+y	0	而新	31480	pre	-
+y	0	而向	20075	pre	-
+y	0	而显	16130	pre	i
+yal	2	仍需注意	100	pre	e
+yale	2	仍需注意	100	pre	o
+yaleo	2	仍需注意	100	pre	o
+yaleoo	2	仍需注意	100	pre	-
+yas	2	仍需观察	100	pre	e
+yase	2	仍需观察	100	pre	o
+yaseo	2	仍需观察	100	pre	o
+yaseoo	2	仍需观察	100	pre	-
+yaw	2	仍须努力	875	pre	u
+yaw	2	仍需努力	100	pre	e
+yawe	2	仍需努力	100	pre	u
+yaweu	2	仍需努力	100	pre	a
+yaweua	2	仍需努力	100	pre	-
+yawu	2	仍须努力	875	pre	u
+yawuu	2	仍须努力	875	pre	a
+yawuua	2	仍须努力	875	pre	-
+yaz	1	而现在	108315	pre	-
+yazh	1	而现在	108315	pre	e
+yazhe	1	而现在	108315	pre	e
+yazhee	1	而现在	108315	pre	-
+ybh	2	仍学不会	222	pre	-
+ybhso	2	仍学不会	222	pre	e
+ybhsoe	2	仍学不会	222	pre	-
+ybk	1	而羞愧	100	pre	-
+ybkso	1	而羞愧	100	pre	o
+ybksoo	1	而羞愧	100	pre	-
+yc	0	而新	31480	pre	o
+yco	0	而新	31480	pre	e
+ycoe	0	而新	31480	pre	u
+ycoeu	0	而新	31480	pre	u
+ycoeuu	0	而新	31480	pre	-
+ydd	2	仍需等待	100	pre	-
+yddhe	2	仍需等待	100	pre	u
+yddheu	2	仍需等待	100	pre	-
+yeh	2	仍学不会	222	pre	o
+yeho	2	仍学不会	222	pre	u
+yehou	2	仍学不会	222	pre	i
+yehoui	2	仍学不会	222	pre	-
+yelj	3	仍心有余悸	100	pre	o
+yeljo	3	仍心有余悸	100	pre	o
+yeljoo	3	仍心有余悸	100	pre	-
+yepj	3	仍悬而未决	100	pre	i
+yepji	3	仍悬而未决	100	pre	o
+yepjio	3	仍悬而未决	100	pre	-
+yevj	3	仍需要时间	100	pre	e
+yevje	3	仍需要时间	100	pre	o
+yevjeo	3	仍需要时间	100	pre	-
+yf	0	而下	86135	pre	e
+yfe	0	而下	86135	pre	i
+yfei	0	而下	86135	pre	o
+yfeio	0	而下	86135	pre	o
+yfeioo	0	而下	86135	pre	-
+yfj	1	而下降	4065	pre	-
+yfjsa	1	而下降	4065	pre	e
+yfjsae	1	而下降	4065	pre	-
+yfq	1	而下去	100	pre	-
+yfqhe	1	而下去	100	pre	e
+yfqhee	1	而下去	100	pre	-
+yfw	1	而下来	100	pre	u
+yfwu	1	而下来	100	pre	e
+yfwue	1	而下来	100	pre	e
+yfwuee	1	而下来	100	pre	-
+yg	0	而笑	11255	pre	u
+ygs	2	仍需观察	100	pre	-
+ygspe	2	仍需观察	100	pre	a
+ygspea	2	仍需观察	100	pre	-
+ygu	0	而笑	11255	pre	e
+ygue	0	而笑	11255	pre	u
+ygueu	0	而笑	11255	pre	e
+ygueue	0	而笑	11255	pre	-
+ygx	2	仍需关注	100	pre	-
+ygxhe	2	仍需关注	100	pre	o
+ygxheo	2	仍需关注	100	pre	-
+yhy	1	而旭旭	100	pre	-
+yhyhu	1	而旭旭	100	pre	u
+yhyhuu	1	而旭旭	100	pre	-
+yi	0	而显	16130	pre	o
+yi	0	而选	2222	pre	u
+yin	2	仍想念你	1	pre	e
+yine	2	仍想念你	1	pre	o
+yineo	2	仍想念你	1	pre	i
+yineoi	2	仍想念你	1	pre	-
+yio	0	而显	16130	pre	i
+yioi	0	而显	16130	pre	i
+yioii	0	而显	16130	pre	i
+yioiii	0	而显	16130	pre	-
+yit	2	仍需警惕	100	pre	e
+yite	2	仍需警惕	100	pre	i
+yitei	2	仍需警惕	100	pre	o
+yiteio	2	仍需警惕	100	pre	-
+yiu	0	而选	2222	pre	e
+yiue	0	而选	2222	pre	o
+yiueo	0	而选	2222	pre	a
+yiueoa	0	而选	2222	pre	-
+yj	1	而下降	4065	pre	e
+yje	1	而下降	4065	pre	i
+yjei	1	而下降	4065	pre	a
+yjeia	1	而下降	4065	pre	i
+yjeiai	1	而下降	4065	pre	-
+yjt	2	仍需警惕	100	pre	-
+yjtke	2	仍需警惕	100	pre	i
+yjtkei	2	仍需警惕	100	pre	-
+yjv	2	仍需谨慎	100	pre	-
+yjvle	2	仍需谨慎	100	pre	o
+yjvleo	2	仍需谨慎	100	pre	-
+yk	1	而羞愧	100	pre	o
+yko	1	而羞愧	100	pre	u
+ykou	1	而羞愧	100	pre	o
+ykouo	1	而羞愧	100	pre	o
+ykouoo	1	而羞愧	100	pre	-
+yl	1	仍需要	10885	pre	e
+yle	1	仍需要	10885	pre	o
+yleo	1	仍需要	10885	pre	e
+yleoe	1	仍需要	10885	pre	i
+yleoei	1	仍需要	10885	pre	-
+yllje	3	仍心有余悸	100	pre	i
+ylljei	3	仍心有余悸	100	pre	-
+ylvje	3	仍需要时间	100	pre	o
+ylvjeo	3	仍需要时间	100	pre	-
+ynn	2	仍想念你	1	pre	o
+ynno	2	仍想念你	1	pre	e
+ynnoe	2	仍想念你	1	pre	i
+ynnoei	2	仍想念你	1	pre	-
+ynw	2	仍须努力	875	pre	-
+ynw	2	仍需努力	100	pre	-
+ynwke	2	仍需努力	100	pre	a
+ynwkea	2	仍需努力	100	pre	-
+ynwku	2	仍须努力	875	pre	a
+ynwkua	2	仍须努力	875	pre	-
+yoj	2	仍需时间	100	pre	e
+yoje	2	仍需时间	100	pre	i
+yojei	2	仍需时间	100	pre	o
+yojeio	2	仍需时间	100	pre	-
+yor	2	仍需时日	100	pre	e
+yore	2	仍需时日	100	pre	i
+yorei	2	仍需时日	100	pre	o
+yoreio	2	仍需时日	100	pre	-
+yov	2	仍需谨慎	100	pre	e
+yove	2	仍需谨慎	100	pre	a
+yovea	2	仍需谨慎	100	pre	o
+yoveao	2	仍需谨慎	100	pre	-
+yox	2	仍需关注	100	pre	e
+yoxe	2	仍需关注	100	pre	u
+yoxeu	2	仍需关注	100	pre	a
+yoxeua	2	仍需关注	100	pre	-
+yq	1	而下去	100	pre	e
+yqe	1	而下去	100	pre	i
+yqei	1	而下去	100	pre	e
+yqeie	1	而下去	100	pre	o
+yqeieo	1	而下去	100	pre	-
+yr	0	而行	72215	pre	u
+yrpje	3	仍悬而未决	100	pre	e
+yrpjee	3	仍悬而未决	100	pre	-
+yrs	1	而形成	3093	pre	-
+yrsre	1	而形成	3093	pre	e
+yrsree	1	而形成	3093	pre	-
+yru	0	而行	72215	pre	u
+yruu	0	而行	72215	pre	e
+yruue	0	而行	72215	pre	e
+yruuee	0	而行	72215	pre	-
+yrv	1	而行事	100	pre	-
+yrvke	1	而行事	100	pre	u
+yrvkeu	1	而行事	100	pre	-
+yrx	1	而行之	4555	pre	-
+yrxzo	1	而行之	4555	pre	u
+yrxzou	1	而行之	4555	pre	-
+ys	0	而向	20075	pre	u
+ys	1	而形成	3093	pre	e
+yse	1	而形成	3093	pre	e
+ysee	1	而形成	3093	pre	e
+yseee	1	而形成	3093	pre	u
+yseeeu	1	而形成	3093	pre	-
+ysu	0	而向	20075	pre	i
+ysui	0	而向	20075	pre	o
+ysuio	0	而向	20075	pre	o
+ysuioo	0	而向	20075	pre	-
+yud	2	仍需等待	100	pre	e
+yude	2	仍需等待	100	pre	e
+yudee	2	仍需等待	100	pre	u
+yudeeu	2	仍需等待	100	pre	-
+yv	0	仍需	38195	pre	e
+yv	0	仍须	10120	pre	u
+yv	1	而行事	100	pre	-
+yve	0	仍需	38195	pre	o
+yveo	0	仍需	38195	pre	e
+yveoe	0	仍需	38195	pre	u
+yveoeu	0	仍需	38195	pre	-
+yvj	2	仍需时间	100	pre	-
+yvjme	2	仍需时间	100	pre	o
+yvjmeo	2	仍需时间	100	pre	-
+yvl	1	仍需要	10885	pre	-
+yvlge	1	仍需要	10885	pre	e
+yvlgee	1	仍需要	10885	pre	-
+yvr	2	仍需时日	100	pre	-
+yvrke	2	仍需时日	100	pre	o
+yvrkeo	2	仍需时日	100	pre	-
+yvu	0	仍须	10120	pre	u
+yvu	1	而行事	100	pre	-
+yvuu	0	仍须	10120	pre	e
+yvuu	1	而行事	100	pre	-
+yvuue	0	仍须	10120	pre	u
+yvuue	1	而行事	100	pre	i
+yvuuei	1	而行事	100	pre	-
+yvuueu	0	仍须	10120	pre	-
+yw	0	而写	15435	pre	o
+yw	0	仍学	222	pre	o
+yw	1	而下来	100	pre	e
+ywe	1	而下来	100	pre	i
+ywei	1	而下来	100	pre	e
+yweie	1	而下来	100	pre	o
+yweieo	1	而下来	100	pre	-
+ywo	0	而写	15435	pre	a
+ywo	0	仍学	222	pre	o
+ywoa	0	而写	15435	pre	e
+ywoae	0	而写	15435	pre	a
+ywoaea	0	而写	15435	pre	-
+ywoo	0	仍学	222	pre	a
+ywooa	0	仍学	222	pre	i
+ywooai	0	仍学	222	pre	-
+yx	1	而行之	4555	pre	u
+yxl	2	仍需注意	100	pre	-
+yxlke	2	仍需注意	100	pre	a
+yxlkea	2	仍需注意	100	pre	-
+yxu	1	而行之	4555	pre	u
+yxuu	1	而行之	4555	pre	o
+yxuuo	1	而行之	4555	pre	a
+yxuuoa	1	而行之	4555	pre	-
+yy	1	而旭旭	100	pre	u
+yyu	1	而旭旭	100	pre	a
+yyua	1	而旭旭	100	pre	u
+yyuau	1	而旭旭	100	pre	a
+yyuaua	1	而旭旭	100	pre	-
+yz	1	而现在	108315	pre	e
+yze	1	而现在	108315	pre	e
+yzee	1	而现在	108315	pre	e
+yzeee	1	而现在	108315	pre	u
+yzeeeu	1	而现在	108315	pre	-
+z	0	而在	500313	pre	-
+z	0	仍在	183325	pre	-
+z	0	而做	83280	pre	-
+z	0	而走	24415	pre	-
+z	0	而坐	21885	pre	-
+z	0	而遭	20390	pre	-
+zahs	3	而子桑户死	1	pre	a
+zahsa	3	而子桑户死	1	pre	e
+zahsae	3	而子桑户死	1	pre	-
+zap	2	仍在观望	100	pre	e
+zape	2	仍在观望	100	pre	o
+zapeo	2	仍在观望	100	pre	o
+zapeoo	2	仍在观望	100	pre	-
+zaq	2	而自己却	100	pre	u
+zaqu	2	而自己却	100	pre	e
+zaque	2	而自己却	100	pre	e
+zaquee	2	而自己却	100	pre	-
+zas	2	仍在加速	100	pre	e
+zase	2	仍在加速	100	pre	u
+zaseu	2	仍在加速	100	pre	e
+zaseue	2	仍在加速	100	pre	-
+zav	2	仍在测试	100	pre	e
+zave	2	仍在测试	100	pre	a
+zavea	2	仍在测试	100	pre	o
+zaveao	2	仍在测试	100	pre	-
+zavv	3	而自己手上	100	pre	u
+zavvu	3	而自己手上	100	pre	i
+zavvui	3	而自己手上	100	pre	-
+zavx	3	仍在建设中	100	pre	e
+zavxe	3	仍在建设中	100	pre	i
+zavxei	3	仍在建设中	100	pre	-
+zaw	2	仍在努力	100	pre	e
+zawe	2	仍在努力	100	pre	u
+zaweu	2	仍在努力	100	pre	a
+zaweua	2	仍在努力	100	pre	-
+zay	2	仍在继续	100	pre	e
+zaye	2	仍在继续	100	pre	a
+zayea	2	仍在继续	100	pre	a
+zayeaa	2	仍在继续	100	pre	-
+zb	0	而遭	20390	pre	e
+zbe	0	而遭	20390	pre	i
+zbei	0	而遭	20390	pre	o
+zbeio	0	而遭	20390	pre	a
+zbeioa	0	而遭	20390	pre	-
+zc	1	而在此	10435	pre	e
+zce	1	而在此	10435	pre	u
+zceu	1	而在此	10435	pre	i
+zceui	1	而在此	10435	pre	e
+zceuie	1	而在此	10435	pre	-
+zcv	2	仍在测试	100	pre	-
+zcvke	2	仍在测试	100	pre	a
+zcvkea	2	仍在测试	100	pre	-
+zdd	2	仍在等待	100	pre	-
+zddhe	2	仍在等待	100	pre	u
+zddheu	2	仍在等待	100	pre	-
+zds	2	仍在调查	100	pre	-
+zdspe	2	仍在调查	100	pre	o
+zdspeo	2	仍在调查	100	pre	-
+zdsxo	3	仍在调查中	100	pre	e
+zdsxoe	3	仍在调查中	100	pre	-
+zeh	2	仍在下滑	100	pre	e
+zehe	2	仍在下滑	100	pre	i
+zehei	2	仍在下滑	100	pre	a
+zeheia	2	仍在下滑	100	pre	-
+zej	2	仍在研究	100	pre	e
+zeje	2	仍在研究	100	pre	u
+zejeu	2	仍在研究	100	pre	o
+zejeuo	2	仍在研究	100	pre	-
+zeyx	3	仍在进行中	100	pre	e
+zeyxe	3	仍在进行中	100	pre	i
+zeyxei	3	仍在进行中	100	pre	-
+zez	2	仍在工作	100	pre	e
+zeze	2	仍在工作	100	pre	i
+zezei	2	仍在工作	100	pre	i
+zezeii	2	仍在工作	100	pre	-
+zgp	2	仍在观望	100	pre	-
+zgpse	2	仍在观望	100	pre	a
+zgpsea	2	仍在观望	100	pre	-
+zgz	2	仍在工作	100	pre	-
+zgzke	2	仍在工作	100	pre	e
+zgzkee	2	仍在工作	100	pre	-
+zh	0	而在	500313	pre	e
+zh	0	仍在	183325	pre	e
+zh	0	而再	7995	pre	e
+zh	1	而自豪	12515	pre	u
+zhc	1	而在此	10435	pre	o
+zhco	1	而在此	10435	pre	i
+zhcoi	1	而在此	10435	pre	e
+zhcoie	1	而在此	10435	pre	-
+zhe	0	而在	500313	pre	u
+zhe	0	仍在	183325	pre	u
+zhe	0	而再	7995	pre	i
+zhei	0	而再	7995	pre	a
+zheia	0	而再	7995	pre	i
+zheiai	0	而再	7995	pre	-
+zheu	0	而在	500313	pre	e
+zheu	0	仍在	183325	pre	e
+zheue	0	而在	500313	pre	o
+zheue	0	仍在	183325	pre	o
+zheueo	0	而在	500313	pre	-
+zheueo	0	仍在	183325	pre	-
+zhl	1	而在于	39155	pre	u
+zhl	1	仍在院	100	pre	a
+zhla	1	仍在院	100	pre	a
+zhlaa	1	仍在院	100	pre	e
+zhlaae	1	仍在院	100	pre	-
+zhlu	1	而在于	39155	pre	e
+zhlue	1	而在于	39155	pre	e
+zhluee	1	而在于	39155	pre	-
+zhu	1	而自豪	12515	pre	i
+zhui	1	而自豪	12515	pre	o
+zhuio	1	而自豪	12515	pre	e
+zhuioe	1	而自豪	12515	pre	-
+zhx	1	而在这	13570	pre	-
+zhxjo	1	而在这	13570	pre	e
+zhxjoe	1	而在这	13570	pre	-
+zhy	1	仍在线	100	pre	a
+zhya	1	仍在线	100	pre	a
+zhyaa	1	仍在线	100	pre	e
+zhyaae	1	仍在线	100	pre	-
+zij	2	仍在推进	100	pre	e
+zije	2	仍在推进	100	pre	u
+zijeu	2	仍在推进	100	pre	e
+zijeue	2	仍在推进	100	pre	-
+zil	2	仍在使用	100	pre	e
+zile	2	仍在使用	100	pre	e
+zilee	2	仍在使用	100	pre	u
+zileeu	2	仍在使用	100	pre	-
+zis	2	仍在探索	100	pre	e
+zis	2	仍在坚持	100	pre	e
+zise	2	仍在探索	100	pre	u
+zise	2	仍在坚持	100	pre	i
+zisei	2	仍在坚持	100	pre	i
+ziseii	2	仍在坚持	100	pre	-
+ziseu	2	仍在探索	100	pre	u
+ziseuu	2	仍在探索	100	pre	-
+ziv	2	仍在坚守	100	pre	e
+zive	2	仍在坚守	100	pre	i
+zivei	2	仍在坚守	100	pre	o
+ziveio	2	仍在坚守	100	pre	-
+ziy	2	仍在持续	100	pre	e
+ziye	2	仍在持续	100	pre	u
+ziyeu	2	仍在持续	100	pre	a
+ziyeua	2	仍在持续	100	pre	-
+zjq	2	而自己却	100	pre	-
+zjqju	2	而自己却	100	pre	a
+zjqjua	2	而自己却	100	pre	-
+zjs	2	仍在坚持	100	pre	o
+zjs	2	仍在加速	100	pre	-
+zjshe	2	仍在加速	100	pre	a
+zjshea	2	仍在加速	100	pre	-
+zjso	2	仍在坚持	100	pre	e
+zjsoe	2	仍在坚持	100	pre	i
+zjsoei	2	仍在坚持	100	pre	-
+zjv	2	仍在坚守	100	pre	-
+zjvte	2	仍在坚守	100	pre	i
+zjvtei	2	仍在坚守	100	pre	-
+zjvva	3	而自己手上	100	pre	i
+zjvvai	3	而自己手上	100	pre	-
+zjvxa	3	仍在建设中	100	pre	o
+zjvxao	3	仍在建设中	100	pre	-
+zjy	2	仍在继续	100	pre	-
+zjyhe	2	仍在继续	100	pre	a
+zjyhea	2	仍在继续	100	pre	-
+zjyxe	3	仍在进行中	100	pre	u
+zjyxeu	3	仍在进行中	100	pre	-
+zk	0	而做	83280	pre	i
+zk	0	而坐	21885	pre	i
+zkh	1	而自豪	12515	pre	-
+zkhqo	1	而自豪	12515	pre	u
+zkhqou	1	而自豪	12515	pre	-
+zki	0	而做	83280	pre	u
+zki	0	而坐	21885	pre	i
+zkii	0	而坐	21885	pre	e
+zkiie	0	而坐	21885	pre	o
+zkiieo	0	而坐	21885	pre	-
+zkiu	0	而做	83280	pre	o
+zkiuo	0	而做	83280	pre	o
+zkiuoo	0	而做	83280	pre	-
+zks	1	而做出	1111	pre	-
+zksva	1	而做出	1111	pre	i
+zksvai	1	而做出	1111	pre	-
+zl	1	而在于	39155	pre	e
+zl	1	仍在院	100	pre	e
+zle	1	而在于	39155	pre	u
+zle	1	仍在院	100	pre	u
+zleu	1	而在于	39155	pre	e
+zleu	1	仍在院	100	pre	a
+zleua	1	仍在院	100	pre	i
+zleuai	1	仍在院	100	pre	-
+zleue	1	而在于	39155	pre	e
+zleuee	1	而在于	39155	pre	-
+zlj	2	仍在研究	100	pre	-
+zljbe	2	仍在研究	100	pre	e
+zljbee	2	仍在研究	100	pre	-
+znw	2	仍在努力	100	pre	-
+znwke	2	仍在努力	100	pre	a
+znwkea	2	仍在努力	100	pre	-
+zog	2	仍在评估	100	pre	e
+zoge	2	仍在评估	100	pre	a
+zogea	2	仍在评估	100	pre	i
+zogeai	2	仍在评估	100	pre	-
+zos	2	仍在调查	100	pre	e
+zose	2	仍在调查	100	pre	a
+zosea	2	仍在调查	100	pre	e
+zoseae	2	仍在调查	100	pre	-
+zosx	3	仍在调查中	100	pre	e
+zosxe	3	仍在调查中	100	pre	i
+zosxei	3	仍在调查中	100	pre	-
+zpg	2	仍在评估	100	pre	-
+zpgve	2	仍在评估	100	pre	o
+zpgveo	2	仍在评估	100	pre	-
+zr	1	而最让	2430	pre	o
+zro	1	而最让	2430	pre	i
+zroi	1	而最让	2430	pre	o
+zroio	1	而最让	2430	pre	a
+zroioa	1	而最让	2430	pre	-
+zs	1	而做出	1111	pre	i
+zshsa	3	而子桑户死	1	pre	o
+zshsao	3	而子桑户死	1	pre	-
+zsi	1	而做出	1111	pre	u
+zsiu	1	而做出	1111	pre	a
+zsiua	1	而做出	1111	pre	i
+zsiuai	1	而做出	1111	pre	-
+zsr	1	而最让	2430	pre	-
+zsrso	1	而最让	2430	pre	o
+zsrsoo	1	而最让	2430	pre	-
+zsw	2	仍在处理	100	pre	o
+zswo	2	仍在处理	100	pre	e
+zswoe	2	仍在处理	100	pre	u
+zswoeu	2	仍在处理	100	pre	-
+zsy	2	仍在持续	100	pre	-
+zsyhe	2	仍在持续	100	pre	i
+zsyhei	2	仍在持续	100	pre	-
+zt	0	而走	24415	pre	e
+zte	0	而走	24415	pre	o
+zteo	0	而走	24415	pre	i
+zteoi	0	而走	24415	pre	e
+zteoie	0	而走	24415	pre	-
+ztj	2	仍在推进	100	pre	-
+ztjfe	2	仍在推进	100	pre	i
+ztjfei	2	仍在推进	100	pre	-
+zts	2	仍在探索	100	pre	o
+ztso	2	仍在探索	100	pre	e
+ztsoe	2	仍在探索	100	pre	i
+ztsoei	2	仍在探索	100	pre	-
+zud	2	仍在等待	100	pre	e
+zude	2	仍在等待	100	pre	e
+zudee	2	仍在等待	100	pre	u
+zudeeu	2	仍在等待	100	pre	-
+zus	2	仍在生产	100	pre	e
+zuse	2	仍在生产	100	pre	e
+zusee	2	仍在生产	100	pre	o
+zuseeo	2	仍在生产	100	pre	-
+zuw	2	仍在处理	100	pre	e
+zuwe	2	仍在处理	100	pre	a
+zuwea	2	仍在处理	100	pre	e
+zuweae	2	仍在处理	100	pre	-
+zvl	2	仍在使用	100	pre	-
+zvlfe	2	仍在使用	100	pre	i
+zvlfei	2	仍在使用	100	pre	-
+zvs	2	仍在生产	100	pre	i
+zvsi	2	仍在生产	100	pre	e
+zvsie	2	仍在生产	100	pre	u
+zvsieu	2	仍在生产	100	pre	-
+zx	1	而在这	13570	pre	e
+zxe	1	而在这	13570	pre	u
+zxeu	1	而在这	13570	pre	o
+zxeuo	1	而在这	13570	pre	e
+zxeuoe	1	而在这	13570	pre	-
+zy	1	仍在线	100	pre	e
+zye	1	仍在线	100	pre	u
+zyeu	1	仍在线	100	pre	a
+zyeua	1	仍在线	100	pre	a
+zyeuaa	1	仍在线	100	pre	-
+zyh	2	仍在下滑	100	pre	-
+zyhpe	2	仍在下滑	100	pre	e
+zyhpee	2	仍在下滑	100	pre	-

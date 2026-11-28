@@ -105,6 +105,27 @@ export function connectionCodes(
 	];
 }
 type Entry = { word: string; weight: number; tier: number; side: string };
+// Match the runtime tier gate and bounded menu, not merely the existence of a longer code.
+export function nextKeys(
+	bucket: Map<string, Entry[]>,
+	code: string,
+	entry: Entry,
+): string {
+	return [..."aeuio"]
+		.filter((key) => {
+			const next = bucket.get(code + key);
+			return (
+				next?.[0]?.tier === entry.tier &&
+				next.some(
+					(value) =>
+						value.tier === entry.tier &&
+						value.word === entry.word &&
+						value.side === entry.side,
+				)
+			);
+		})
+		.join("");
+}
 export function insertCandidate(
 	list: Entry[],
 	entry: Entry,
@@ -210,12 +231,14 @@ if (import.meta.main) {
 		}
 		let total = 0;
 		for (const [key, bucket] of buckets) {
-			const lines = ["# input\ttier\ttext\tweight\tdirection"];
+			const lines = ["# input\ttier\ttext\tweight\tdirection\tnext_keys"];
 			for (const [code, values] of [...bucket].sort(([a], [b]) =>
 				a < b ? -1 : a > b ? 1 : 0,
 			))
 				for (const v of values)
-					lines.push(`${code}\t${v.tier}\t${v.word}\t${v.weight}\t${v.side}`);
+					lines.push(
+						`${code}\t${v.tier}\t${v.word}\t${v.weight}\t${v.side}\t${nextKeys(bucket, code, v) || "-"}`,
+					);
 			write(
 				`lua/snow/connectors/${schema}_${key}.txt`,
 				lines.join("\n") + "\n",

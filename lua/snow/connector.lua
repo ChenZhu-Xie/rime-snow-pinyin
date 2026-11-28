@@ -17,6 +17,7 @@ local defaults = require "snow.connector_config"
 ---@field text string
 ---@field tier integer
 ---@field side string
+---@field next_keys string
 
 ---@class ConnectorFilterEnv: Env
 ---@field connector_defaults table<string, string>
@@ -27,6 +28,7 @@ local defaults = require "snow.connector_config"
 local processor = {}
 local filter = {}
 local property = "snow_connector"
+local base_property = "snow_connector_base"
 local initials = "bpmfdtnlgkhjqwvxrzcsy"
 
 ---@param input string
@@ -47,6 +49,7 @@ end
 ---@param context Context
 local function reset(context)
   context:set_property(property, "")
+  context:set_property(base_property, "")
 end
 
 ---@param context Context
@@ -124,9 +127,15 @@ function processor.func(key_event, env)
     return snow.kNoop
   end
   if active and key_event.keycode == snow.kBackSpace then
+    local base = context:get_property(base_property)
+    if editable(context) and base ~= "" and context.input:sub(1, #base) == base
+        and context.input:sub(#base + 1):match("^[aeuio]+$") then
+      context:pop_input(1)
+      return snow.kAccepted
+    end
     reset(context)
     context:refresh_non_confirmed_composition()
-    -- No candidate text is trimmed: the original raw core, including later auxiliaries, survives.
+    -- Later refinements have all been undone; now remove the connector binding.
     local segment = context.composition:toSegmentation():back()
     if segment and env.connector_selection then segment.selected_index = env.connector_selection end
     env.connector_selection = nil
@@ -146,7 +155,10 @@ function processor.func(key_event, env)
       if not active then
         local segment = context.composition:toSegmentation():back()
         env.connector_selection = segment and segment.selected_index or nil
+      else
+        env.connector_selection = nil
       end
+      context:set_property(base_property, context.input)
       context:set_property(property, incoming:lower())
       context:refresh_non_confirmed_composition()
       return snow.kAccepted
@@ -157,7 +169,6 @@ function processor.func(key_event, env)
   if not active then return snow.kNoop end
   if incoming:match("^[aeuio]$") then
     if legal(context.input .. incoming, env.connector_long_single) then
-      env.connector_selection = nil
       context:push_input(incoming)
     end
     return snow.kAccepted
@@ -231,14 +242,27 @@ local function lookup(index, input)
   while position do
     local ending = index:find("\n", position + 1, true) or (#index + 1)
     local line = index:sub(position + #marker, ending - 1):gsub("\r$", "")
-    local tier, text, side = line:match("^(%d+)\t([^\t]+)\t[^\t]+\t(%a+)$")
+    local tier, text, side, next_keys = line:match("^(%d+)\t([^\t]+)\t[^\t]+\t(%a+)\t([aeuio%-]+)$")
+    if next_keys == "-" then next_keys = "" end
     if tier and text and (side == "pre" or side == "post") then
-      table.insert(entries, { text = text, tier = tonumber(tier) or 0, side = side })
+      table.insert(entries, { text = text, tier = tonumber(tier) or 0, side = side, next_keys = next_keys or "" })
     end
     -- Generated records for an input are contiguous; never scan subsequent buckets.
     position = index:sub(ending, ending + #marker - 1) == marker and ending or nil
   end
   return entries
+end
+
+---@param context Context
+---@param key string
+---@return string
+local function preedit(context, key)
+  local input = context.input
+  local base = context:get_property(base_property)
+  if base ~= "" and input:sub(1, #base) == base and #input > #base then
+    return base .. "·" .. key:upper() .. " 续[" .. input:sub(#base + 1) .. "]"
+  end
+  return input .. "·" .. key:upper()
 end
 
 ---@param text string
@@ -266,16 +290,23 @@ function filter.func(translation, env)
       if entry.tier ~= tier then break end
       local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
         or "__" .. snow.sub(entry.text, -1, -1)
+      if entry.next_keys ~= "" then
+        comment = comment .. "〔续 " .. entry.next_keys:gsub(".", "%0/"):sub(1, -2) .. "〕"
+      end
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
-      candidate.preedit = input .. "·" .. key:upper()
+      candidate.preedit = preedit(context, key)
       yield(candidate)
     end
   else
     local count = 0
     for core in translation:iter() do
       if core._end == #input and han(core.text) then
-        local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, "__" .. tail)
-        candidate.preedit = input .. "·" .. key:upper()
+        local comment = "__" .. tail .. (core.comment or "")
+        local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, comment)
+        candidate.preedit = preedit(context, key)
+        if core.preedit and core.preedit ~= "" and core.preedit ~= input then
+          candidate.preedit = candidate.preedit .. "〔" .. core.preedit .. "〕"
+        end
         yield(candidate)
         count = count + 1
         if count == 6 then break end

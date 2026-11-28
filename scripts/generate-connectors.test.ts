@@ -4,7 +4,19 @@ import {
 	connectionCodes,
 	insertCandidate,
 	legalCore,
+	nextKeys,
 } from "./generate-connectors";
+test("next-key hints respect parse gates, direction and bounded candidate survival", () => {
+	const entry = { word: "就可以", tier: 1, weight: 9, side: "pre" };
+	const bucket = new Map([
+		["xe", [entry]],
+		["xa", [{ ...entry, tier: 0 }, entry]],
+		["xu", [{ ...entry, side: "post" }]],
+		["xi", [{ ...entry, word: "其他" }]],
+	]);
+	expect(nextKeys(bucket, "x", entry)).toBe("e");
+	expect(nextKeys(bucket, "xe", entry)).toBe("");
+});
 test("21x26 connector grammar preserves long-word and SBS boundaries", () => {
 	for (const q of [
 		"x",

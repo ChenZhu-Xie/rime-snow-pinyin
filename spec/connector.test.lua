@@ -29,6 +29,7 @@ function ctx:get_option(k) return self.options[k] or false end
 function ctx:set_option(k, v) self.options[k] = v end
 function ctx:refresh_non_confirmed_composition() self.refreshes = (self.refreshes or 0) + 1 end
 function ctx:push_input(s) self.input = self.input .. s; self.caret_pos = #self.input; segment._end = #self.input end
+function ctx:pop_input(n) self.input = self.input:sub(1, #self.input - n); self.caret_pos = #self.input; segment._end = #self.input end
 function ctx:clear() self.input = ""; self.caret_pos = 0; segment._end = 0 end
 function ctx:get_selected_candidate() return self.selection end
 local output, forwarded = {}, {}
@@ -48,7 +49,9 @@ assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #outpu
 connector.processor.func(key("a"), env)
 assert(ctx.input == "xa" and #output == 0)
 connector.processor.func(key(snow.kBackSpace), env)
-assert(ctx.input == "xa" and ctx:get_property("snow_connector") == "" and #output == 0)
+assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
+connector.processor.func(key(snow.kBackSpace), env)
+assert(ctx.input == "x" and ctx:get_property("snow_connector") == "" and #output == 0)
 connector.processor.func(key("J"), env)
 ctx.selection = { text = "连接结果", get_genuine = function() return { type = "connector_match" } end }
 connector.processor.func(key("b"), env)
@@ -77,6 +80,27 @@ assert(not connector.legal("xnaaaaa"))
 assert(connector.legal("xnaaaaa", true))
 assert(not connector.legal("xxxaaaa", true))
 assert(not connector.legal("xxxxJ", true))
+for letter in ("bpmfdtnlgkhjqwvxrzcsy"):gmatch(".") do
+  ctx.input = "khwi";ctx.caret_pos = 4;segment._end = 4
+  connector.processor.func(key("J"), env)
+  connector.processor.func(key("e"), env)
+  connector.processor.func(key("a"), env)
+  connector.processor.func(key(snow.kBackSpace), env)
+  assert(ctx.input == "khwie" and ctx:get_property("snow_connector") == "j")
+  ctx.selection = { text = "就可以", get_genuine = function() return { type = "connector_match" } end }
+  local n = #output
+  connector.processor.func(key(letter), env)
+  assert(#output == n + 1 and output[#output] == "就可以" and forwarded[#forwarded] == letter:byte())
+end
+ctx.input = "khwi";ctx.caret_pos = 4;segment._end = 4
+connector.processor.func(key("J"), env)
+connector.processor.func(key("e"), env)
+connector.processor.func(key("K"), env)
+connector.processor.func(key("a"), env)
+connector.processor.func(key(snow.kBackSpace), env)
+assert(ctx.input == "khwie" and ctx:get_property("snow_connector") == "k")
+connector.processor.func(key(snow.kBackSpace), env)
+assert(ctx.input == "khwie" and ctx:get_property("snow_connector") == "", "replacement binds at the current core")
 connector.processor.fini(env)
 -- Both true and false persist, independently of other schemas and raw composition.
 ctx.options.connector_mode = true
@@ -117,16 +141,23 @@ ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connec
 local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
-assert(candidates[1].text == "经常" and candidates[1].comment == "经_")
-assert(candidates[2].text == "除外" and candidates[2].comment == "__外")
+assert(candidates[1].text == "经常" and candidates[1].comment:find("经_", 1, true) == 1)
+assert(candidates[2].comment:find("〔续 u〕", 1, true), "next keys come from the static index")
+assert(candidates[2].text == "除外" and candidates[2].comment:find("__外", 1, true) == 1)
+ctx.input = "khwie";ctx:set_property("snow_connector_base", "khwi");candidates = {}
+connector.filter.func(empty, fenv)
+assert(candidates[1].text == "就可以" and candidates[1].preedit == "khwi·J 续[e]")
+assert(candidates[1].comment:find("〔续 a〕", 1, true))
+ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")
 local yielded = false
 connector.filter.func({ iter = function() return function()
-  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1 }
+  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1, comment = "〔形 e〕", preedit = "x 形[a]" }
 end end }, fenv)
 assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
-assert(candidates[1].comment == "__让", "position markers stay outside committed candidate text")
+assert(candidates[1].comment == "__让〔形 e〕", "fallback preserves native auxiliary hints")
+assert(candidates[1].preedit == "x·R〔x 形[a]〕")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
 print("connector: preview, refinement, undo, commit, empty state, grammar and generated-index checks passed")
