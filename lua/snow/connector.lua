@@ -1,0 +1,252 @@
+-- 可撤销连接处理器与过滤器
+-- 普通核心编码与大写连接绑定分离；仅在明确确认或下一词顶屏时提交。
+
+local snow = require "snow.snow"
+local defaults = require "snow.connector_config"
+
+---@class ConnectorProcessorEnv: Env
+---@field connector_defaults table<string, string>
+---@field connector_selection integer|nil
+---@field option_connection Connection
+---@field update_connection Connection
+
+---@class ConnectorEntry
+---@field text string
+---@field tier integer
+---@field side string
+
+---@class ConnectorFilterEnv: Env
+---@field connector_defaults table<string, string>
+---@field connector_schema string
+---@field connector_key string|nil
+---@field connector_index table<string, ConnectorEntry[]>
+
+local processor = {}
+local filter = {}
+local property = "snow_connector"
+local initials = "bpmfdtnlgkhjqwvxrzcsy"
+
+---@param input string
+---@return boolean
+local function legal(input)
+  if input:match("^[bpmfdtnlgkhjqwvxrzcsy]$") then return true end
+  if input:match("^[bpmfdtnlgkhjqwvxrzcsy][a-z][bpmfdtnlgkhjqwvxrzcsy]$") then return true end
+  return #input >= 2 and #input <= 6
+    and input:match("^[bpmfdtnlgkhjqwvxrzcsy][a-z][aeuio]*$") ~= nil
+end
+
+---@param context Context
+local function reset(context)
+  context:set_property(property, "")
+end
+
+---@param context Context
+---@return boolean
+local function editable(context)
+  local segment = context.composition:toSegmentation():back()
+  return segment ~= nil and segment.start == 0 and segment._end == #context.input
+    and segment:has_tag("abc") and context.caret_pos == #context.input
+    and context:get_property("shape_input") == "" and not context:get_option("buffered")
+end
+
+---@param env ConnectorProcessorEnv
+function processor.init(env)
+  local id = env.engine.schema.schema_id
+  env.connector_defaults = defaults[id] or {}
+  local context = env.engine.context
+  reset(context)
+  env.option_connection = context.option_update_notifier:connect(function(ctx, name)
+    if name == "connector_mode" or name == "ascii_mode" or name == "buffered" then
+      reset(ctx)
+      ctx:refresh_non_confirmed_composition()
+    end
+  end)
+  env.update_connection = context.update_notifier:connect(function(ctx)
+    if ctx.input == "" then reset(ctx) end
+  end)
+end
+
+---@param env ConnectorProcessorEnv
+---@param key_event KeyEvent|nil
+---@return integer
+local function commit(env, key_event)
+  local context = env.engine.context
+  local selected = context:get_selected_candidate()
+  if not selected or not selected:get_genuine().type:match("^connector_") then return snow.kAccepted end
+  local text = selected.text
+  if key_event then snow.handover = 1 end
+  snow.commit_text(env.engine, text)
+  context:clear()
+  reset(context)
+  snow.handover = nil
+  if key_event then
+    snow.redispatching = true
+    env.engine:process_key(key_event)
+    snow.redispatching = false
+  end
+  return snow.kAccepted
+end
+
+---@param key_event KeyEvent
+---@param env ConnectorProcessorEnv
+function processor.func(key_event, env)
+  local context = env.engine.context
+  if snow.redispatching or key_event:release() then return snow.kNoop end
+  if not context:get_option("connector_mode") or context:get_option("ascii_mode") then return snow.kNoop end
+  local active = context:get_property(property) ~= ""
+  if key_event:ctrl() or key_event:alt() or key_event:super() or key_event:caps() then
+    if active then reset(context); context:refresh_non_confirmed_composition() end
+    return snow.kNoop
+  end
+  if active and key_event.keycode == snow.kBackSpace then
+    reset(context)
+    context:refresh_non_confirmed_composition()
+    -- No candidate text is trimmed: the original raw core, including later auxiliaries, survives.
+    local segment = context.composition:toSegmentation():back()
+    if segment and env.connector_selection then segment.selected_index = env.connector_selection end
+    env.connector_selection = nil
+    return snow.kAccepted
+  end
+  if active and key_event.keycode == snow.kEscape then
+    reset(context); context:clear()
+    return snow.kAccepted
+  end
+  if not editable(context) then
+    if active then reset(context); context:refresh_non_confirmed_composition() end
+    return snow.kNoop
+  end
+  local incoming = utf8.char(key_event.keycode)
+  if incoming:match("^[A-Z]$") and env.connector_defaults[incoming:lower()] then
+    if legal(context.input) then
+      if not active then
+        local segment = context.composition:toSegmentation():back()
+        env.connector_selection = segment and segment.selected_index or nil
+      end
+      context:set_property(property, incoming:lower())
+      context:refresh_non_confirmed_composition()
+      return snow.kAccepted
+    end
+    -- Preserve ordinary four-main-key long-word continuation.
+    return snow.kNoop
+  end
+  if not active then return snow.kNoop end
+  if incoming:match("^[aeuio]$") then
+    if legal(context.input .. incoming) then
+      env.connector_selection = nil
+      context:push_input(incoming)
+    end
+    return snow.kAccepted
+  end
+  if incoming:match("^[a-z]$") and initials:find(incoming, 1, true) then return commit(env, key_event) end
+  if key_event.keycode == snow.kSpace then return commit(env, nil) end
+  if key_event.keycode == snow.kReturn then return commit(env, nil) end
+  -- These are the schema's explicit candidate selectors, not ordinary next-word input.
+  local digit = incoming:match("^[23890]$") and (incoming == "0" and 5 or ({ ["2"] = 1, ["3"] = 2, ["8"] = 3, ["9"] = 4 })[incoming])
+  if digit then
+    local segment = context.composition:toSegmentation():back()
+    if segment and segment.menu then
+      local page = math.floor(segment.selected_index / 6)
+      local index = page * 6 + digit
+      if segment.menu:get_candidate_at(index) then segment.selected_index = index; return commit(env, nil) end
+    end
+    return snow.kAccepted
+  end
+  if incoming:match("^[0-9A-Z]$") then return snow.kAccepted end
+  if incoming:match("^[,%.;:/!?%[%]，。]$") then return commit(env, key_event) end
+  -- Navigation remains native; left/right edits cancel the binding before editing the raw core.
+  if key_event.keycode == 0xff51 or key_event.keycode == 0xff53
+      or key_event.keycode == 0xffff or key_event.keycode == 0xff50 or key_event.keycode == 0xff57 then
+    reset(context); context:refresh_non_confirmed_composition()
+  end
+  return snow.kNoop
+end
+
+---@param env ConnectorProcessorEnv
+function processor.fini(env)
+  env.option_connection:disconnect()
+  env.update_connection:disconnect()
+end
+
+---@param env ConnectorFilterEnv
+function filter.init(env)
+  env.connector_schema = env.engine.schema.schema_id
+  env.connector_defaults = defaults[env.connector_schema] or {}
+  env.connector_index = {}
+end
+
+---@param segment Segment
+---@param env ConnectorFilterEnv
+function filter.tags_match(segment, env)
+  local ctx = env.engine.context
+  return segment:has_tag("abc") and ctx:get_option("connector_mode")
+    and ctx:get_property(property) ~= "" and editable(ctx)
+end
+
+---@param env ConnectorFilterEnv
+---@param key string
+local function load_index(env, key)
+  if env.connector_key == key then return end
+  -- One key at a time: never retain all 21 dictionaries in the Lua heap.
+  env.connector_key = key
+  env.connector_index = {}
+  local path = rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. env.connector_schema .. "_" .. key .. ".txt"
+  local file = io.open(path, "r")
+  if not file then return end
+  for line in file:lines() do
+    local code, tier, text, side = line:match("^([a-z]+)\t(%d+)\t([^\t]+)\t[^\t]+\t(%a+)$")
+    if code and tier and text and (side == "pre" or side == "post") then
+      env.connector_index[code] = env.connector_index[code] or {}
+      table.insert(env.connector_index[code], { text = text, tier = tonumber(tier) or 0, side = side })
+    end
+  end
+  file:close()
+end
+
+---@param text string
+local function han(text)
+  if text == "" then return false end
+  for _, c in utf8.codes(text) do
+    if not (c >= 0x3400 and c <= 0x9fff or c >= 0x20000 and c <= 0x323af) then return false end
+  end
+  return true
+end
+
+---@param translation Translation
+---@param env ConnectorFilterEnv
+function filter.func(translation, env)
+  local context = env.engine.context
+  local key = context:get_property(property)
+  local tail = env.connector_defaults[key]
+  if not tail then for candidate in translation:iter() do yield(candidate) end; return end
+  load_index(env, key)
+  local input = context.input
+  local entries = env.connector_index[input]
+  if entries and #entries > 0 then
+    local tier = entries[1].tier
+    for _, entry in ipairs(entries) do
+      if entry.tier ~= tier then break end
+      local comment = entry.side == "pre" and "〔前接·待确认〕" or "〔后接·待确认〕"
+      local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
+      candidate.preedit = input .. "·" .. key:upper()
+      yield(candidate)
+    end
+  else
+    local count = 0
+    for core in translation:iter() do
+      if core._end == #input and han(core.text) then
+        local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, "〔追加·待确认〕")
+        candidate.preedit = input .. "·" .. key:upper()
+        yield(candidate)
+        count = count + 1
+        if count == 6 then break end
+      end
+    end
+  end
+end
+
+---@param env ConnectorFilterEnv
+function filter.fini(env)
+  env.connector_index = {}
+end
+
+return { processor = processor, filter = filter, legal = legal }

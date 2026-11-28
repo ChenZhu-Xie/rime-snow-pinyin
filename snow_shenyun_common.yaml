@@ -7,6 +7,7 @@ engine:
   processors:
     - lua_processor@*snow.statistics*processor
     - ascii_composer
+    - lua_processor@*snow.connector*processor
     - lua_processor@*snow.abbreviation
     - lua_processor@*snow.select_character
     - lua_processor@*snow.select_word_length
@@ -55,6 +56,7 @@ engine:
     - lua_filter@*snow.fix
     - lua_filter@*snow.learned_priority
     - lua_filter@*snow.postpone
+    - lua_filter@*snow.connector*filter
     - simplifier
     - uniquifier
     - lua_filter@*snow.shenyun_hint
@@ -277,6 +279,9 @@ switches:
     reset: 0
   - name: add
     states: [结束, 加词中]
+    reset: 0
+  - name: connector_mode
+    states: [大写略码, 连接试用]
     reset: 0
 
 menu:

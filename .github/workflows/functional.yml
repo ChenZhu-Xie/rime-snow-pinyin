@@ -69,6 +69,7 @@ jobs:
           lua5.4 spec/select_word_length.test.lua
           lua5.4 spec/select_character.test.lua
           lua5.4 spec/append_shi.test.lua
+          lua5.4 spec/connector.test.lua
           lua5.4 spec/vacancy.test.lua
           lua5.4 spec/length_balance.test.lua
           lua5.4 spec/candidate_priority.test.lua
@@ -82,6 +83,8 @@ jobs:
           lua5.4 spec/keymap.test.lua
           bun scripts/generate-append-shi.ts --check
           bun test ./scripts/generate-append-shi.test.ts
+          bun scripts/generate-connectors.ts --check
+          bun test ./scripts/generate-connectors.test.ts
 
   validate-shenyun:
     name: 核验神韵双拼映射

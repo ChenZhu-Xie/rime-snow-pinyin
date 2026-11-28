@@ -55,6 +55,24 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  connector_trial:
+    patch:
+      switches/@7/reset: 1
+    tests:
+      - send: "xJ"
+        assert: cand[1].text == "除外" and commit == nil
+      - send: "xJ{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("待确认", 1, true)
+      - send: "xJ{Escape}"
+        assert: commit == nil and #cand == 0
+      - send: "xnJ"
+        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
+      - send: "xJb"
+        assert: commit == "除外"
+      - send: "xJ "
+        assert: commit == "除外"
+      - send: "xJ1"
+        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
   sbs:
     tests:
       - send: rug

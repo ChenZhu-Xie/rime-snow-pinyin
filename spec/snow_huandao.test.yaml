@@ -30,6 +30,26 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  connector_trial:
+    patch:
+      switches/@7/reset: 1
+    tests:
+      - send: "sJ"
+        assert: cand[1].text == "经常" and commit == nil
+      - send: "sJ{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("待确认", 1, true)
+      - send: "sJ{Escape}"
+        assert: commit == nil and #cand == 0
+      - send: "seJ"
+        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
+      - send: "sJb"
+        assert: commit == "经常"
+      - send: "sJ "
+        assert: commit == "经常"
+      - send: "sJ1"
+        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
+      - send: "sJe"
+        assert: cand[1].text == "经常" and commit == nil
   sbs:
     tests:
       - send: rug

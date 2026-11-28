@@ -1,0 +1,79 @@
+package.path = "./lua/?.lua;" .. package.path
+local snow = require "snow.snow"
+local connector = require "snow.connector"
+local callbacks = {}
+local function notifier()
+  return { connect = function(_, fn)
+    callbacks[#callbacks + 1] = fn
+    return { disconnect = function() end }
+  end }
+end
+local segment = { start = 0, _end = 1, selected_index = 0, has_tag = function(_, tag) return tag == "abc" end }
+local ctx = { input = "x", caret_pos = 1, properties = {}, options = { connector_mode = true },
+  option_update_notifier = notifier(), update_notifier = notifier() }
+ctx.composition = { toSegmentation = function() return { back = function() return segment end } end }
+function ctx:get_property(k) return self.properties[k] or "" end
+function ctx:set_property(k, v) self.properties[k] = v end
+function ctx:get_option(k) return self.options[k] or false end
+function ctx:refresh_non_confirmed_composition() self.refreshes = (self.refreshes or 0) + 1 end
+function ctx:push_input(s) self.input = self.input .. s; self.caret_pos = #self.input; segment._end = #self.input end
+function ctx:clear() self.input = ""; self.caret_pos = 0; segment._end = 0 end
+function ctx:get_selected_candidate() return self.selection end
+local output, forwarded = {}, {}
+local env = { engine = { schema = { schema_id = "snow_hedao" }, context = ctx,
+  commit_text = function(_, s) output[#output + 1] = s end,
+  process_key = function(_, key) forwarded[#forwarded + 1] = key.keycode end } }
+local function key(code)
+  return { keycode = type(code) == "string" and string.byte(code) or code,
+    release = function() return false end, ctrl = function() return false end,
+    alt = function() return false end, super = function() return false end, caps = function() return false end }
+end
+connector.processor.init(env)
+assert(connector.processor.func(key("J"), env) == snow.kAccepted)
+assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
+connector.processor.func(key("a"), env)
+assert(ctx.input == "xa" and #output == 0)
+connector.processor.func(key(snow.kBackSpace), env)
+assert(ctx.input == "xa" and ctx:get_property("snow_connector") == "" and #output == 0)
+connector.processor.func(key("J"), env)
+ctx.selection = { text = "连接结果", get_genuine = function() return { type = "connector_match" } end }
+connector.processor.func(key("b"), env)
+assert(#output == 1 and output[1] == "连接结果" and #forwarded == 1 and forwarded[1] == string.byte("b"))
+assert(not snow.redispatching and snow.handover == nil)
+ctx.input = "xas";ctx.caret_pos = 3;segment._end = 3
+connector.processor.func(key("J"), env)
+connector.processor.func(key("a"), env)
+assert(ctx.input == "xas", "SBS must not acquire undefined auxiliary routes")
+ctx.selection = nil
+connector.processor.func(key("b"), env)
+assert(#output == 1 and #forwarded == 1, "empty result must not commit stale text")
+connector.processor.func(key(snow.kEscape), env)
+assert(ctx.input == "" and ctx:get_property("snow_connector") == "")
+ctx.input = "xxxx";ctx.caret_pos = 4;segment._end = 4
+assert(connector.processor.func(key("J"), env) == snow.kNoop)
+assert(ctx:get_property("snow_connector") == "", "four-main long-word continuation preserved")
+connector.processor.fini(env)
+
+-- Filter uses the generated real index; no Rime deployment is invoked.
+_G.rime_api = { get_user_data_dir = function() return "." end }
+_G.Candidate = function(t, start, ending, text, comment)
+  return { type = t, start = start, _end = ending, text = text, comment = comment }
+end
+local candidates = {}
+_G.yield = function(c) candidates[#candidates + 1] = c end
+local fenv = { engine = env.engine }
+connector.filter.init(fenv)
+ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "j")
+local empty = { iter = function() return function() return nil end end }
+connector.filter.func(empty, fenv)
+assert(#candidates > 0 and candidates[1].type == "connector_match")
+local old_index = fenv.connector_index
+candidates = {};ctx:set_property("snow_connector", "r")
+local yielded = false
+connector.filter.func({ iter = function() return function()
+  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1 }
+end end }, fenv)
+assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
+assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
+connector.filter.fini(fenv)
+print("connector: preview, refinement, undo, commit, empty state, grammar and generated-index checks passed")

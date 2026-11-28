@@ -40,6 +40,7 @@ local partial_lookup = {
 ---@param env AbbreviationEnv
 function processor.func(key_event, env)
   local context = env.engine.context
+  if context:get_option("connector_mode") and not key_event:alt() then return snow.kNoop end
   local segment = context.composition:toSegmentation():back()
   if not segment or not segment:has_tag("abc") then
     return snow.kNoop
