@@ -256,7 +256,8 @@ function filter.func(translation, env)
     local tier = entries[1].tier
     for _, entry in ipairs(entries) do
       if entry.tier ~= tier then break end
-      local comment = entry.side == "pre" and "〔前接·待确认〕" or "〔后接·待确认〕"
+      local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
+        or "__" .. snow.sub(entry.text, -1, -1)
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
       candidate.preedit = input .. "·" .. key:upper()
       yield(candidate)
@@ -265,7 +266,7 @@ function filter.func(translation, env)
     local count = 0
     for core in translation:iter() do
       if core._end == #input and han(core.text) then
-        local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, "〔追加·待确认〕")
+        local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, "__" .. tail)
         candidate.preedit = input .. "·" .. key:upper()
         yield(candidate)
         count = count + 1

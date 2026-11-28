@@ -105,6 +105,8 @@ ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connec
 local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
+assert(candidates[1].text == "经常" and candidates[1].comment == "经_")
+assert(candidates[2].text == "除外" and candidates[2].comment == "__外")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")
 local yielded = false
@@ -112,6 +114,7 @@ connector.filter.func({ iter = function() return function()
   if yielded then return nil end;yielded = true;return { text = "核心", _end = 1 }
 end end }, fenv)
 assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
+assert(candidates[1].comment == "__让", "position markers stay outside committed candidate text")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
 print("connector: preview, refinement, undo, commit, empty state, grammar and generated-index checks passed")

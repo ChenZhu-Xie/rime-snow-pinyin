@@ -37,17 +37,17 @@ deploy:
       - send: "sJ"
         assert: cand[1].text == "经常" and commit == nil
       - send: "sJ{BackSpace}"
-        assert: commit == nil and not cand[1].comment:find("待确认", 1, true)
+        assert: commit == nil and not cand[1].comment:find("_", 1, true)
       - send: "sJ{Escape}"
         assert: commit == nil and tostring(#cand) == "0"
       - send: "seJ"
-        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
+        assert: commit == nil and cand[1].comment == "经_"
       - send: "sJb"
         assert: commit == "经常"
       - send: "sJ "
         assert: commit == "经常"
       - send: "sJ1"
-        assert: commit == nil and cand[1].comment:find("待确认", 1, true)
+        assert: commit == nil and cand[1].comment == "经_"
       - send: "sJe"
         assert: cand[1].text == "经常" and commit == nil
   sbs:

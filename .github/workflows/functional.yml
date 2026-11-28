@@ -29,6 +29,7 @@ permissions:
 
 jobs:
   dictionary:
+    if: inputs.deploy == ''
     name: 脚本、词典与版本检查
     runs-on: ubuntu-24.04
     steps:
@@ -87,6 +88,7 @@ jobs:
           bun test ./scripts/generate-connectors.test.ts
 
   validate-shenyun:
+    if: inputs.deploy == ''
     name: 核验神韵双拼映射
     runs-on: ubuntu-24.04
     steps:
@@ -119,6 +121,7 @@ jobs:
           bun scripts/验证神韵双拼.ts
 
   keymaps:
+    if: inputs.deploy == ''
     name: 键位图桌面 helper 与移动皮肤（${{ matrix.os }}）
     strategy:
       fail-fast: false
@@ -197,6 +200,7 @@ jobs:
   test:
     name: ${{ matrix.scheme.name }} / librime ${{ matrix.runtime.version }}
     needs: [dictionary, validate-shenyun]
+    if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
