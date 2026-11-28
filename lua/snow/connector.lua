@@ -19,7 +19,7 @@ local defaults = require "snow.connector_config"
 ---@field connector_defaults table<string, string>
 ---@field connector_schema string
 ---@field connector_key string|nil
----@field connector_index table<string, ConnectorEntry[]>
+---@field connector_index string
 
 local processor = {}
 local filter = {}
@@ -171,7 +171,7 @@ end
 function filter.init(env)
   env.connector_schema = env.engine.schema.schema_id
   env.connector_defaults = defaults[env.connector_schema] or {}
-  env.connector_index = {}
+  env.connector_index = ""
 end
 
 ---@param segment Segment
@@ -188,18 +188,32 @@ local function load_index(env, key)
   if env.connector_key == key then return end
   -- One key at a time: never retain all 21 dictionaries in the Lua heap.
   env.connector_key = key
-  env.connector_index = {}
+  env.connector_index = ""
   local path = rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. env.connector_schema .. "_" .. key .. ".txt"
   local file = io.open(path, "r")
   if not file then return end
-  for line in file:lines() do
-    local code, tier, text, side = line:match("^([a-z]+)\t(%d+)\t([^\t]+)\t[^\t]+\t(%a+)$")
-    if code and tier and text and (side == "pre" or side == "post") then
-      env.connector_index[code] = env.connector_index[code] or {}
-      table.insert(env.connector_index[code], { text = text, tier = tonumber(tier) or 0, side = side })
-    end
-  end
+  env.connector_index = file:read("*a") or ""
   file:close()
+end
+
+---@param index string
+---@param input string
+---@return ConnectorEntry[]
+local function lookup(index, input)
+  local entries = {}
+  local marker = "\n" .. input .. "\t"
+  local position = index:find(marker, 1, true)
+  while position do
+    local ending = index:find("\n", position + 1, true) or (#index + 1)
+    local line = index:sub(position + #marker, ending - 1):gsub("\r$", "")
+    local tier, text, side = line:match("^(%d+)\t([^\t]+)\t[^\t]+\t(%a+)$")
+    if tier and text and (side == "pre" or side == "post") then
+      table.insert(entries, { text = text, tier = tonumber(tier) or 0, side = side })
+    end
+    -- Generated records for an input are contiguous; never scan subsequent buckets.
+    position = index:sub(ending, ending + #marker - 1) == marker and ending or nil
+  end
+  return entries
 end
 
 ---@param text string
@@ -220,8 +234,8 @@ function filter.func(translation, env)
   if not tail then for candidate in translation:iter() do yield(candidate) end; return end
   load_index(env, key)
   local input = context.input
-  local entries = env.connector_index[input]
-  if entries and #entries > 0 then
+  local entries = lookup(env.connector_index, input)
+  if #entries > 0 then
     local tier = entries[1].tier
     for _, entry in ipairs(entries) do
       if entry.tier ~= tier then break end
@@ -246,7 +260,7 @@ end
 
 ---@param env ConnectorFilterEnv
 function filter.fini(env)
-  env.connector_index = {}
+  env.connector_index = ""
 end
 
 return { processor = processor, filter = filter, legal = legal }

@@ -30,6 +30,8 @@
 
 `scripts/generate-connectors.ts` 从四份系统词库及三套当前布局生成索引；不使用用户私有 userdb，也不依赖忽略目录里的研究 SQLite。每个方案按 21 键分片，每个输入／解析层级保留六项，运行时仅缓存当前一个键。所有生成文件约 22 MiB，最大单键约 1 MiB；这是磁盘大小，不是实测 Lua 常驻内存。首次换键会读入相应分片，实际响应延迟仍应在设备上观察。
 
+分片以原始字符串缓存，仅展开当前编码的少量候选。Windows 上的独立 Lua 5.4 模拟查询中，三套较大键分片首次加载约 1～2 ms CPU，保留 Lua 堆约 0.78～1.00 MiB；不包含 Rime 查询、IPC 或界面绘制，也不是延迟分位数或完整进程内存测量。
+
 ## 验证与复现
 
 `bun scripts/generate-connectors.ts` 生成，`--check` 验证一致性；`bun test scripts/generate-connectors.test.ts` 验证合法路由、方向竞争和生成索引；Lua 5.4 运行 `spec/connector.test.lua` 验证状态机与索引回退。真实候选测试在三个方案的 `connector_trial` 独立部署，由 GitHub Actions 的两版 Mira 执行，不在本机运行 Mira。
