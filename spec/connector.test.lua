@@ -41,6 +41,7 @@ local function key(code)
     alt = function() return false end, super = function() return false end, caps = function() return false end }
 end
 connector.processor.init(env)
+assert(ctx.options.connector_mode == true, "new schema defaults to connectors")
 ctx.options.connector_mode = true
 assert(connector.processor.func(key("J"), env) == snow.kAccepted)
 assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
@@ -94,7 +95,7 @@ connector.processor.fini(env)
 env.engine.schema.schema_id = "snow_hepin"
 ctx.options.connector_mode = true
 connector.processor.init(env)
-assert(ctx.options.connector_mode == false, "unset schema must not inherit another schema's mode")
+assert(ctx.options.connector_mode == true, "unset schema defaults to connectors independently of another schema")
 ctx.options.connector_mode = true
 callbacks[7](ctx, "connector_mode")
 connector.processor.fini(env)

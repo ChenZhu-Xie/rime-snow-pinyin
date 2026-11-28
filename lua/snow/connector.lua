@@ -70,7 +70,7 @@ function processor.init(env)
   local preferences = Config()
   preferences:load_from_file(env.connector_preference_path)
   local saved = preferences:get_bool(env.connector_preference_key)
-  context:set_option("connector_mode", saved == true)
+  context:set_option("connector_mode", saved ~= false)
   env.option_connection = context.option_update_notifier:connect(function(ctx, name)
     if name == "connector_mode" then
       -- Reload before saving so a second session cannot overwrite another schema's preference.

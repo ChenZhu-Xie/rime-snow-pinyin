@@ -56,8 +56,6 @@ script: |
   end
 deploy:
   connector_trial:
-    patch:
-      switches/@7/reset: 1
     tests:
       - send: "xJ"
         assert: cand[1].text == "除外" and commit == nil

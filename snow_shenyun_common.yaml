@@ -281,7 +281,7 @@ switches:
     states: [结束, 加词中]
     reset: 0
   - name: connector_mode
-    states: [大写略码, 连接试用]
+    states: [大写略码, 大写连接]
 
 menu:
   alternative_select_keys: "_23890"
