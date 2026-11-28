@@ -56,7 +56,7 @@ assert(not snow.redispatching and snow.handover == nil)
 ctx.input = "xas";ctx.caret_pos = 3;segment._end = 3
 connector.processor.func(key("J"), env)
 connector.processor.func(key("a"), env)
-assert(ctx.input == "xas", "SBS must not acquire undefined auxiliary routes")
+assert(ctx.input == "xasa", "SBS auxiliary refinement stays pending")
 ctx.selection = nil
 connector.processor.func(key("b"), env)
 assert(#output == 1 and #forwarded == 1, "empty result must not commit stale text")
@@ -65,6 +65,17 @@ assert(ctx.input == "" and ctx:get_property("snow_connector") == "")
 ctx.input = "xxxx";ctx.caret_pos = 4;segment._end = 4
 assert(connector.processor.func(key("J"), env) == snow.kNoop)
 assert(ctx:get_property("snow_connector") == "", "four-main long-word continuation preserved")
+for _, input in ipairs({ "xxxa", "xxxaa", "xxxaaa", "xasa", "xasaa", "xasaaa", "xasx", "xasxa", "xasxaa", "xxxxa", "xxxxaa" }) do
+  ctx.input = input;ctx.caret_pos = #input;segment._end = #input
+  assert(connector.processor.func(key("J"), env) == snow.kAccepted, input)
+  assert(ctx:get_property("snow_connector") == "j", input)
+  connector.processor.func(key(snow.kBackSpace), env)
+  assert(ctx.input == input and ctx:get_property("snow_connector") == "", input)
+end
+assert(not connector.legal("xnaaaaa"))
+assert(connector.legal("xnaaaaa", true))
+assert(not connector.legal("xxxaaaa", true))
+assert(not connector.legal("xxxxJ", true))
 connector.processor.fini(env)
 -- Both true and false persist, independently of other schemas and raw composition.
 ctx.options.connector_mode = true

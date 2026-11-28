@@ -50,6 +50,56 @@ deploy:
         assert: commit == nil and cand[1].comment == "经_"
       - send: "sJe"
         assert: cand[1].text == "经常" and commit == nil
+      # SSSB: 完整连接保留在候选区。
+      - send: "kwloJ"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+      # SSSBB: 完整连接保留在候选区。
+      - send: "kwloaJ"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+      # SSSBBB: 完整连接保留在候选区。
+      - send: "kwloaeJ"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+      - send: "kwloaJe"
+        assert: commit == nil and cand[1].text == "就可以" and cand[1].comment == "就_"
+      - send: "kwloaeJ{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("_", 1, true)
+      # SBSB: 完整连接保留在候选区。
+      - send: "xidoZ"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      # SBSBB: 完整连接保留在候选区。
+      - send: "xidoaZ"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      # SBSBBB: 完整连接保留在候选区。
+      - send: "xidoauZ"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      - send: "xidoaZu"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      - send: "xidoauZ{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("_", 1, true)
+      # SBSS: 完整连接保留在候选区。
+      - send: "lijfH"
+        assert: commit == nil and cand[1].text == "会员价" and cand[1].comment == "会_"
+      # SBSSB: 完整连接保留在候选区。
+      - send: "lijfiH"
+        assert: commit == nil and cand[1].text == "会员价" and cand[1].comment == "会_"
+      # SBSSBB: 完整连接保留在候选区。
+      - send: "lijfioH"
+        assert: commit == nil and cand[1].text == "会员价" and cand[1].comment == "会_"
+      - send: "lijfiHo"
+        assert: commit == nil and cand[1].text == "会员价" and cand[1].comment == "会_"
+      - send: "lijfioH{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("_", 1, true)
+      # SSSSB: 完整连接保留在候选区。
+      - send: "xwdnoZ"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      # SSSSBB: 完整连接保留在候选区。
+      - send: "xwdnoiZ"
+        assert: commit == nil and cand[1].text == "在这里的" and cand[1].comment == "在_"
+      # four-character-core: 完整连接保留在候选区。
+      - send: "safxK"
+        assert: commit == nil and cand[1].text == "可持续发展" and cand[1].comment == "可_"
+      - send: "kyfxG"
+        assert: commit == nil and cand[1].text == "科学发展观"
   sbs:
     tests:
       - send: rug

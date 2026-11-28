@@ -11,6 +11,7 @@ local defaults = require "snow.connector_config"
 ---@field update_connection Connection
 ---@field connector_preference_path string
 ---@field connector_preference_key string
+---@field connector_long_single boolean
 
 ---@class ConnectorEntry
 ---@field text string
@@ -29,12 +30,18 @@ local property = "snow_connector"
 local initials = "bpmfdtnlgkhjqwvxrzcsy"
 
 ---@param input string
+---@param long_single? boolean
 ---@return boolean
-local function legal(input)
+local function legal(input, long_single)
+  local S, B = "[bpmfdtnlgkhjqwvxrzcsy]", "[aeuio]"
+  if input:match("^" .. S:rep(4) .. "$") then return false end
   if input:match("^[bpmfdtnlgkhjqwvxrzcsy]$") then return true end
   if input:match("^[bpmfdtnlgkhjqwvxrzcsy][a-z][bpmfdtnlgkhjqwvxrzcsy]$") then return true end
-  return #input >= 2 and #input <= 6
-    and input:match("^[bpmfdtnlgkhjqwvxrzcsy][a-z][aeuio]*$") ~= nil
+  if (long_single or #input <= 6) and input:match("^" .. S .. "[a-z]" .. B .. "*$") then return true end
+  if #input > 6 then return false end
+  return input:match("^" .. S .. "[a-z]" .. S .. "[a-z]" .. B .. "*$") ~= nil
+    or input:match("^" .. S:rep(3) .. B .. "+$") ~= nil
+    or input:match("^" .. S .. B .. S .. B .. "*$") ~= nil
 end
 
 ---@param context Context
@@ -55,6 +62,7 @@ end
 function processor.init(env)
   local id = env.engine.schema.schema_id
   env.connector_defaults = defaults[id] or {}
+  env.connector_long_single = id == "snow_hepin"
   local context = env.engine.context
   reset(context)
   env.connector_preference_path = rime_api.get_user_data_dir() .. "/snow_connector_preferences.yaml"
@@ -134,7 +142,7 @@ function processor.func(key_event, env)
   end
   local incoming = utf8.char(key_event.keycode)
   if incoming:match("^[A-Z]$") and env.connector_defaults[incoming:lower()] then
-    if legal(context.input) then
+    if legal(context.input, env.connector_long_single) then
       if not active then
         local segment = context.composition:toSegmentation():back()
         env.connector_selection = segment and segment.selected_index or nil
@@ -148,7 +156,7 @@ function processor.func(key_event, env)
   end
   if not active then return snow.kNoop end
   if incoming:match("^[aeuio]$") then
-    if legal(context.input .. incoming) then
+    if legal(context.input .. incoming, env.connector_long_single) then
       env.connector_selection = nil
       context:push_input(incoming)
     end

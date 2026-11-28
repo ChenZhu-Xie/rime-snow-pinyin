@@ -26,12 +26,37 @@ type Settings = {
 const settings: Settings = JSON.parse(
 	readFileSync(rootPath("config/connector-trial.json"), "utf8"),
 );
-export function legalCore(code: string): boolean {
-	const S = "[bpmfdtnlgkhjqwvxrzcsy]",
-		B = "[aeuio]";
-	return new RegExp(
-		`^(?:${S}|${S}[a-z]${B}{0,4}|${S}${S}${B}{0,4}|${S}[a-z]${S})$`,
-	).test(code);
+const S = "[bpmfdtnlgkhjqwvxrzcsy]",
+	B = "[aeuio]";
+const longWordCore = new RegExp(`^${S}{4}$`);
+const corePatterns = [false, true].map(
+	(longSingle) =>
+		new RegExp(
+			`^(?:${S}|${S}[a-z]${B}${longSingle ? "*" : "{0,4}"}|${S}[a-z]${S}|${S}[a-z]${S}[a-z]${B}{0,2}|${S}{3}${B}{1,3}|${S}${B}${S}${B}{0,3})$`,
+		),
+);
+export function legalCore(code: string, longSingle = false): boolean {
+	return (
+		!longWordCore.test(code) && corePatterns[longSingle ? 1 : 0].test(code)
+	);
+}
+
+const occupiedSounds = new Map<BenchmarkSchemeId, Set<string>>();
+function occupied(id: BenchmarkSchemeId): Set<string> {
+	let result = occupiedSounds.get(id);
+	if (result) return result;
+	result = new Set();
+	for (const line of readFileSync(
+		rootPath("snow_pinyin.dict.yaml"),
+		"utf8",
+	).split(/\r?\n/)) {
+		const [char, reading, weight] = line.split("\t");
+		if (!reading || [...char].length !== 1 || Number(weight) <= 1) continue;
+		for (const c of pronunciationCodes(id, char, [reading]))
+			if (c.mainLength === 2 && c.auxiliaryLength === 0) result.add(c.code);
+	}
+	occupiedSounds.set(id, result);
+	return result;
 }
 export function connectionCodes(
 	id: BenchmarkSchemeId,
@@ -44,27 +69,40 @@ export function connectionCodes(
 		pronunciationCodes(id, chars[i], [syllables[i]]).find(
 			(c) => c.mainLength === 2 && c.auxiliaryLength === 0,
 		)?.code ?? "";
-	let codes: string[] = [];
-	if (chars.length === 1)
-		codes = pronunciationCodes(id, word, syllables).map((c) => c.code);
+	if (chars.length < 1 || chars.length > 4) return [];
+	const ordinary = pronunciationCodes(id, word, syllables, {
+		singleAuxiliaryLimit: id === "rc26-tone" ? Infinity : 4,
+	});
+	let codes: string[] = ordinary.map((c) => c.code);
 	if (chars.length === 2) {
 		const a = sound(0),
 			b = sound(1);
-		codes = initialPairCodes(id, word, syllables, undefined, new Set()).map(
-			(c) => c.code,
+		codes.push(
+			...initialPairCodes(id, word, syllables, undefined, new Set()).map(
+				(c) => c.code,
+			),
 		);
 		if (a && b) codes.push(a + b[0]);
 	}
 	if (chars.length === 3) {
 		const sounds = syllables.map((_, i) => sound(i));
 		if (sounds.every(Boolean)) codes.push(sounds.map((s) => s[0]).join(""));
+		// AAA+B only exists when the last initial plus the first auxiliary is vacant.
+		for (const c of ordinary) {
+			if (c.mainLength !== 4 || c.auxiliaryLength === 0) continue;
+			const prefix = sounds.map((s) => s[0]).join("");
+			const suffix = c.code.slice(4);
+			if (!occupied(id).has(prefix[2] + suffix[0])) codes.push(prefix + suffix);
+		}
 		codes.push(
 			...sbsCodes(id, word, syllables)
 				.filter((c) => c.code.length === 3)
 				.map((c) => c.code),
 		);
 	}
-	return [...new Set(codes.filter(legalCore))];
+	return [
+		...new Set(codes.filter((code) => legalCore(code, id === "rc26-tone"))),
+	];
 }
 type Entry = { word: string; weight: number; tier: number; side: string };
 export function insertCandidate(
@@ -139,7 +177,7 @@ if (import.meta.main) {
 					syllables = reading.split(" ");
 				if (
 					chars.length < 2 ||
-					chars.length > 4 ||
+					chars.length > 5 ||
 					syllables.length !== chars.length ||
 					!/^\p{Script=Han}+$/u.test(word)
 				)

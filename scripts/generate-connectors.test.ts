@@ -16,10 +16,33 @@ test("21x26 connector grammar preserves long-word and SBS boundaries", () => {
 		"xns",
 		"xas",
 		"xxx",
+		"xxxa",
+		"xxxaa",
+		"xxxaaa",
+		"xasa",
+		"xasaa",
+		"xasaaa",
+		"xasx",
+		"xasxa",
+		"xasxaa",
+		"xxxxa",
+		"xxxxaa",
 	])
 		expect(legalCore(q)).toBe(true);
-	for (const q of ["", "a", "xnsx", "xasa", "xxxx", "xnaaaaa", "xJ", "x1"])
+	for (const q of [
+		"",
+		"a",
+		"xnsx",
+		"xxxx",
+		"xnaaaaa",
+		"xxxaaaa",
+		"xasxaaa",
+		"xJ",
+		"x1",
+	])
 		expect(legalCore(q)).toBe(false);
+	expect(legalCore("xnaaaaa", true)).toBe(true);
+	expect(legalCore("xxxaaaa", true)).toBe(false);
 });
 test("single-core and pair/triple routes use actual current schemes", () => {
 	expect(connectionCodes("rc26-shape", "常", ["chang2"])).toContain("xn");
@@ -49,6 +72,30 @@ test("direction has no priority, but full core parse tier does", () => {
 	);
 	expect(list.map((x) => x.word)).toEqual(["前乙", "甲后", "丙丁后"]);
 });
+test("complete words, SBS auxiliaries, vacant third syllables and long tone strokes remain connectable", () => {
+	for (const id of ["rc26-shape", "rc26-tone", "zhudao"] as const) {
+		const core = connectionCodes(id, "持续发展", [
+			"chi2",
+			"xu4",
+			"fa1",
+			"zhan3",
+		]);
+		expect(core).toContain(id === "zhudao" ? "safx" : "xafs");
+		expect(core.every((q) => !/^[bpmfdtnlgkhjqwvxrzcsy]{4}$/.test(q))).toBe(
+			true,
+		);
+	}
+	expect(connectionCodes("rc26-shape", "可以", ["ke3", "yi3"])).toEqual(
+		expect.arrayContaining(["khwi", "khwie", "khwiea"]),
+	);
+	expect(
+		connectionCodes("rc26-tone", "这里的", ["zhe4", "li3", "de5"]),
+	).toEqual(expect.arrayContaining(["suda", "sudai", "sudaio"]));
+	expect(
+		connectionCodes("rc26-tone", "新中国", ["xin1", "zhong1", "guo2"]),
+	).toContain("ysgi");
+	expect(connectionCodes("rc26-tone", "法", ["fa3"])).toContain("fauooee");
+});
 test("generated index agrees with frozen mixed trial key and reserves 的了是", () => {
 	const config = JSON.parse(
 		readFileSync("config/connector-trial.json", "utf8"),
@@ -67,7 +114,7 @@ test("generated index agrees with frozen mixed trial key and reserves 的了是"
 			const counts = new Map<string, number>();
 			for (const line of lines) {
 				const [q, tier, word, , side] = line.split("\t");
-				expect(legalCore(q)).toBe(true);
+				expect(legalCore(q, schema === "snow_hepin")).toBe(true);
 				expect(
 					c.roles.some(
 						(r: any) =>
@@ -83,4 +130,4 @@ test("generated index agrees with frozen mixed trial key and reserves 的了是"
 			}
 		}
 	}
-});
+}, 30_000);
