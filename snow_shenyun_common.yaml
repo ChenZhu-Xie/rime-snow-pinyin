@@ -282,7 +282,6 @@ switches:
     reset: 0
   - name: connector_mode
     states: [大写略码, 连接试用]
-    reset: 0
 
 menu:
   alternative_select_keys: "_23890"

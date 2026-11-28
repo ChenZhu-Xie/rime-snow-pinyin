@@ -1,6 +1,17 @@
 package.path = "./lua/?.lua;" .. package.path
 local snow = require "snow.snow"
 local connector = require "snow.connector"
+local preferences = {}
+_G.rime_api = { get_user_data_dir = function() return "." end }
+_G.Config = function()
+  local values = {}
+  return {
+    load_from_file = function() for k,v in pairs(preferences) do values[k]=v end;return true end,
+    get_bool = function(_, k) return values[k] end,
+    set_bool = function(_, k, v) values[k]=v end,
+    save_to_file = function() preferences=values;return true end,
+  }
+end
 local callbacks = {}
 local function notifier()
   return { connect = function(_, fn)
@@ -15,6 +26,7 @@ ctx.composition = { toSegmentation = function() return { back = function() retur
 function ctx:get_property(k) return self.properties[k] or "" end
 function ctx:set_property(k, v) self.properties[k] = v end
 function ctx:get_option(k) return self.options[k] or false end
+function ctx:set_option(k, v) self.options[k] = v end
 function ctx:refresh_non_confirmed_composition() self.refreshes = (self.refreshes or 0) + 1 end
 function ctx:push_input(s) self.input = self.input .. s; self.caret_pos = #self.input; segment._end = #self.input end
 function ctx:clear() self.input = ""; self.caret_pos = 0; segment._end = 0 end
@@ -29,6 +41,7 @@ local function key(code)
     alt = function() return false end, super = function() return false end, caps = function() return false end }
 end
 connector.processor.init(env)
+ctx.options.connector_mode = true
 assert(connector.processor.func(key("J"), env) == snow.kAccepted)
 assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
 connector.processor.func(key("a"), env)
@@ -52,6 +65,31 @@ assert(ctx.input == "" and ctx:get_property("snow_connector") == "")
 ctx.input = "xxxx";ctx.caret_pos = 4;segment._end = 4
 assert(connector.processor.func(key("J"), env) == snow.kNoop)
 assert(ctx:get_property("snow_connector") == "", "four-main long-word continuation preserved")
+connector.processor.fini(env)
+-- Both true and false persist, independently of other schemas and raw composition.
+ctx.options.connector_mode = true
+callbacks[1](ctx, "connector_mode")
+ctx.options.connector_mode = false
+connector.processor.init(env)
+assert(ctx.options.connector_mode == true)
+ctx.options.connector_mode = false
+callbacks[3](ctx, "connector_mode")
+connector.processor.fini(env)
+ctx.options.connector_mode = true
+connector.processor.init(env)
+assert(ctx.options.connector_mode == false)
+assert(preferences["schemas/snow_hedao/enabled"] == false)
+connector.processor.fini(env)
+env.engine.schema.schema_id = "snow_hepin"
+ctx.options.connector_mode = true
+connector.processor.init(env)
+assert(ctx.options.connector_mode == false, "unset schema must not inherit another schema's mode")
+ctx.options.connector_mode = true
+callbacks[7](ctx, "connector_mode")
+connector.processor.fini(env)
+env.engine.schema.schema_id = "snow_hedao"
+connector.processor.init(env)
+assert(ctx.options.connector_mode == false and preferences["schemas/snow_hepin/enabled"] == true)
 connector.processor.fini(env)
 
 -- Filter uses the generated real index; no Rime deployment is invoked.
