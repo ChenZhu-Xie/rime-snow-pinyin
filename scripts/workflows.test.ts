@@ -3,13 +3,16 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "./lib/paths";
 
-const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
+const read = (file: string) =>
+	readFileSync(join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
 
 test("指定部署的回归跳过无关全量任务，但仍运行候选测试", () => {
 	const workflow = read(".github/workflows/functional.yml");
 	for (const job of ["dictionary", "validate-shenyun", "keymaps"])
 		expect(workflow).toContain(`${job}:\n    if: inputs.deploy == ''`);
-	expect(workflow).toContain("needs: [dictionary, validate-shenyun]\n    if: ${{ !cancelled() && !failure() }}");
+	expect(workflow).toContain(
+		"needs: [dictionary, validate-shenyun]\n    if: ${{ !cancelled() && !failure() }}",
+	);
 });
 
 test("发布同时依赖本地功能、性能和键位图门禁", () => {
