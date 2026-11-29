@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
 	connectionCodes,
+	compactSingleCodes,
 	insertCandidate,
 	legalCore,
 	nextKeys,
@@ -176,3 +177,14 @@ test("generated index agrees with configured roles and single-only bracket", () 
 		}
 	}
 }, 30_000);
+
+test("single-code compression preserves exactly the accepted prefixes", () => {
+	const codes = new Set(["b", "bu", "bua", "bue", "d", "dj"]);
+	const leaves = "\n" + compactSingleCodes(codes).join("\n") + "\n";
+	for (const code of codes) expect(leaves.includes("\n" + code)).toBe(true);
+	for (const code of ["u", "ua", "buaa", "bui", "dja", "db"])
+		expect(leaves.includes("\n" + code)).toBe(false);
+	expect(() => compactSingleCodes(new Set(["b", "bua"]))).toThrow(
+		"Missing single-code prefix",
+	);
+});

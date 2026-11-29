@@ -191,4 +191,27 @@ assert(candidates[1].comment == "__让〔形 e〕", "fallback preserves native a
 assert(candidates[1].preedit == "x·R〔x 形[a]〕")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
+-- All three 21x26 schemas share roles, but load their own legal codes and index.
+for _, id in ipairs({ "snow_hepin", "snow_huandao" }) do
+  local fenv = { engine = env.engine }
+  env.engine.schema.schema_id = id
+  connector.processor.init(env)
+  ctx.options.connector_mode = true
+  ctx.input = "b";ctx.caret_pos = 1;segment._end = 1
+  local commits = #output
+  assert(connector.processor.func(key("]"), env) == snow.kAccepted)
+  assert(ctx:get_property("snow_connector") == "]" and #output == commits)
+  connector.filter.init(fenv);candidates = {}
+  connector.filter.func(empty, fenv)
+  assert(candidates[1].text == "不是" and candidates[1].comment:find("__是", 1, true) == 1)
+  if id == "snow_hepin" then
+    connector.processor.func(key("u"), env)
+    assert(ctx.input == "bu" and #output == commits)
+    connector.processor.func(key(snow.kBackSpace), env)
+    assert(ctx.input == "b" and ctx:get_property("snow_connector") == "]")
+  end
+  connector.processor.func(key(snow.kBackSpace), env)
+  assert(ctx:get_property("snow_connector") == "" and ctx.input == "b")
+  connector.processor.fini(env);connector.filter.fini(fenv)
+end
 print("connector: preview, refinement, undo, commit, empty state, grammar and generated-index checks passed")

@@ -35,7 +35,7 @@ local initials = "bpmfdtnlgkhjqwvxrzcsy"
 ---@param env ConnectorProcessorEnv
 ---@param input string
 local function single_legal(env, input)
-  return env.connector_singles:find("\n" .. input .. "\n", 1, true) ~= nil
+  return input ~= "" and env.connector_singles:find("\n" .. input, 1, true) ~= nil
 end
 
 ---@param input string

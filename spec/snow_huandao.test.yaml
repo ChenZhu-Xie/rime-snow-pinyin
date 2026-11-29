@@ -32,6 +32,20 @@ script: |
 deploy:
   connector_trial:
     tests:
+      - send: "bu]"
+        assert: commit == nil and cand[1].text == "摆上" and cand[1].comment:find("__上", 1, true) == 1
+      - send: "bV"
+        assert: commit == nil and cand[1].text == "不时" and cand[1].comment:find("__时", 1, true) == 1
+      - send: "bh]e{BackSpace}"
+        assert: commit == nil and cand[1].text == "不是" and cand[1].comment:find("__是", 1, true) == 1
+      - send: "b]"
+        assert: commit == nil and cand[1].text == "不是" and cand[1].comment:find("__是", 1, true) == 1
+      - send: "b]b"
+        assert: commit == "不是"
+      - send: "b]{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("__", 1, true)
+      - send: "b] "
+        assert: commit == "不是"
       - send: "sJ"
         assert: cand[1].text == "经常" and commit == nil
       - send: "sJ{BackSpace}"
@@ -137,7 +151,9 @@ deploy:
       - send: "dj"
         assert: cand[1].text == "大家"
       - send: "dj]"
-        assert: commit == "家"
+        assert: commit == nil and utf8.len(cand[1].text) == 2 and cand[1].comment:find("__是", 1, true) == 1
+      - send: "rexnia]"
+        assert: commit == "能"
   adaptive_append_readonly:
     tests:
       - send: "bhvk"
@@ -151,14 +167,14 @@ deploy:
   adaptive_append_shi:
     tests:
       - send: "b]"
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
       - send: "bh]"
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
   short_shape_and_stroke_sources:
     tests:
-      # 单字 ] 追加「是」，[ 仍重复单字。
+      # 单字 ] 预览连接候选，[ 仍重复单字。
       - send: "b]"
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
       - send: "b["
         assert: commit == "不不"
       - send: jouaa

@@ -46,6 +46,16 @@ export function legalCore(code: string, longSingle = false): boolean {
 	);
 }
 
+// Single-character codes are prefix-closed; retain only leaves for literal prefix lookup.
+export function compactSingleCodes(codes: Set<string>): string[] {
+	const sorted = [...codes].sort();
+	for (const code of sorted) {
+		if (code.length > 1 && !codes.has(code.slice(0, -1)))
+			throw new Error(`Missing single-code prefix: ${code}`);
+	}
+	return sorted.filter((code, i) => !sorted[i + 1]?.startsWith(code));
+}
+
 const occupiedSounds = new Map<BenchmarkSchemeId, Set<string>>();
 function occupied(id: BenchmarkSchemeId): Set<string> {
 	let result = occupiedSounds.get(id);
@@ -226,7 +236,7 @@ if (import.meta.main) {
 			}
 			write(
 				`lua/snow/connectors/${schema}_single.txt`,
-				"\n" + [...singles].sort().join("\n") + "\n",
+				"\n" + compactSingleCodes(singles).join("\n") + "\n",
 			);
 		}
 		for (const dict of ["base", "ext", "tencent", "user"]) {

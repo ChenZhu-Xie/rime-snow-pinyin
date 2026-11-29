@@ -525,7 +525,9 @@ for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 	cases.push({
 		id: "adaptive-append-shi",
 		keys: schema === "snow_yipin" ? `${chord("wj")}]` : "b]",
-		...(schema === "snow_hedao" ? { page: "不是" } : { commit: "不是" }),
+		...(["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)
+			? { page: "不是" }
+			: { commit: "不是" }),
 		source: "docs/adaptive-append-shi.md",
 	});
 }
@@ -550,3 +552,29 @@ LATENCY_CASES.snow_hedao.push(
 		source: "docs/connector-trial.md",
 	},
 );
+
+for (const [schema, second, word] of [
+	["snow_hepin", "ba]", "坝上"],
+	["snow_huandao", "bu]", "摆上"],
+]) {
+	LATENCY_CASES[schema].push(
+		{
+			id: "pending-bracket-next",
+			keys: "b]b",
+			commit: "不是",
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-bracket-second-bucket",
+			keys: second,
+			page: word,
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-ordered-V",
+			keys: "bV",
+			page: "不时",
+			source: "docs/connector-trial.md",
+		},
+	);
+}
