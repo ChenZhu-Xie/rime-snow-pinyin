@@ -15,7 +15,12 @@ import {
 } from "./lib/benchmark-schemes";
 
 type Role = { char: string; side: "pre" | "post"; readings: string[] };
-type Key = { default: string; roles: Role[] };
+type Key = {
+	default: string;
+	roles: Role[];
+	ordered?: boolean;
+	singleOnly?: boolean;
+};
 type Settings = {
 	candidateLimit: number;
 	schemas: Record<
@@ -104,7 +109,13 @@ export function connectionCodes(
 		...new Set(codes.filter((code) => legalCore(code, id === "rc26-tone"))),
 	];
 }
-type Entry = { word: string; weight: number; tier: number; side: string };
+type Entry = {
+	word: string;
+	weight: number;
+	tier: number;
+	side: string;
+	priority?: number;
+};
 // Match the runtime tier gate and bounded menu, not merely the existence of a longer code.
 export function nextKeys(
 	bucket: Map<string, Entry[]>,
@@ -142,17 +153,25 @@ export function insertCandidate(
 	list.sort(
 		(a, b) =>
 			a.tier - b.tier ||
+			(a.priority ?? 0) - (b.priority ?? 0) ||
 			b.weight - a.weight ||
 			(a.word < b.word ? 1 : a.word > b.word ? -1 : 0),
 	);
 	// Keep each parse tier separately: shorter-core matches gate longer-core ones at runtime.
 	return list.filter(
 		(e, i, all) =>
+			(e.priority ?? 0) ===
+				(all.find((x) => x.tier === e.tier)?.priority ?? 0) &&
 			all.slice(0, i).filter((x) => x.tier === e.tier).length < limit,
 	);
 }
 if (import.meta.main) {
 	const check = process.argv.includes("--check");
+	const onlySchema = process.argv
+		.find((arg) => arg.startsWith("--schema="))
+		?.slice(9);
+	if (onlySchema && !settings.schemas[onlySchema])
+		throw new Error(`Unknown schema ${onlySchema}`);
 	const write = (path: string, content: string) => {
 		if (check) {
 			if (
@@ -169,15 +188,21 @@ if (import.meta.main) {
 		const byChar = new Map<string, { key: string; role: Role }[]>();
 		lua.push(`  ${schema} = {`);
 		for (const [key, c] of Object.entries(config.keys)) {
-			if (!/^[bpmfdtnlgkhjqwvxrzcsy]$/.test(key)) throw new Error(key);
+			if (
+				!/^[bpmfdtnlgkhjqwvxrzcsy]$/.test(key) &&
+				!(key === "]" && c.singleOnly)
+			)
+				throw new Error(key);
 			buckets.set(key, new Map());
-			lua.push(`    ${key} = ${JSON.stringify(c.default)},`);
+			lua.push(
+				`    ${key === "]" ? `[${JSON.stringify(key)}]` : key} = ${JSON.stringify(c.default)},`,
+			);
 			for (const role of c.roles) {
 				for (const reading of role.readings) {
 					const main = pronunciationCodes(config.benchmark, role.char, [
 						reading,
 					]).find((c) => c.mainLength === 2 && c.auxiliaryLength === 0)?.code;
-					if (main?.[0] !== key)
+					if (key !== "]" && main?.[0] !== key)
 						throw new Error(`Initial mismatch ${schema}/${key}/${role.char}`);
 				}
 				const values = byChar.get(role.char) ?? [];
@@ -186,6 +211,24 @@ if (import.meta.main) {
 			}
 		}
 		lua.push("  },");
+		if (onlySchema && schema !== onlySchema) continue;
+		if (config.keys["]"]?.singleOnly) {
+			const singles = new Set<string>();
+			for (const line of readFileSync(
+				rootPath("snow_pinyin.dict.yaml"),
+				"utf8",
+			).split(/\r?\n/)) {
+				const [char, reading] = line.split("\t");
+				if ([...char].length !== 1 || !/^[a-zê]+[1-5]$/.test(reading ?? ""))
+					continue;
+				for (const code of connectionCodes(config.benchmark, char, [reading]))
+					singles.add(code);
+			}
+			write(
+				`lua/snow/connectors/${schema}_single.txt`,
+				"\n" + [...singles].sort().join("\n") + "\n",
+			);
+		}
 		for (const dict of ["base", "ext", "tencent", "user"]) {
 			for await (const line of createInterface({
 				input: createReadStream(rootPath(`snow_pinyin.${dict}.dict.yaml`)),
@@ -207,6 +250,9 @@ if (import.meta.main) {
 				for (const side of ["post", "pre"] as const) {
 					const at = side === "post" ? chars.length - 1 : 0;
 					for (const { key, role } of byChar.get(chars[at]) ?? []) {
+						const keyConfig = config.keys[key];
+						if (keyConfig.singleOnly && (chars.length !== 2 || side !== "post"))
+							continue;
 						if (role.side !== side || !role.readings.includes(syllables[at]))
 							continue;
 						const core = (
@@ -220,7 +266,15 @@ if (import.meta.main) {
 								code,
 								insertCandidate(
 									bucket.get(code) ?? [],
-									{ word, weight, tier: chars.length - 2, side },
+									{
+										word,
+										weight,
+										tier: chars.length - 2,
+										side,
+										priority: keyConfig.ordered
+											? keyConfig.roles.indexOf(role)
+											: 0,
+									},
 									settings.candidateLimit,
 								),
 							);

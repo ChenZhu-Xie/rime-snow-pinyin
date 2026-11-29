@@ -44,6 +44,18 @@ script: |
 deploy:
   connector_trial:
     tests:
+      - send: "q]"
+        assert: commit == nil and cand[1].text == "三是" and cand[1].comment:find("__是", 1, true) == 1
+      - send: "q]b"
+        assert: commit == "三是"
+      - send: "q]{BackSpace}"
+        assert: commit == nil and cand[1].text == "三" and not cand[1].comment:find("__", 1, true)
+      - send: "q]a{BackSpace}"
+        assert: commit == nil and cand[1].text == "三是"
+      - send: "ba]"
+        assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true) == 1
+      - send: "qV"
+        assert: commit == nil and cand[1].text == "随时" and cand[1].comment:find("__时", 1, true) == 1
       - send: "xJ"
         assert: cand[1].text == "经常" and commit == nil
       - send: "xJ{BackSpace}"
@@ -144,8 +156,10 @@ deploy:
   adaptive_append_shi:
     tests:
       - send: "b]"
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
       - send: "bu]"
+        assert: commit == nil and cand[1].text == "不是"
+      - send: "bu] "
         assert: commit == "不是"
   short_shape_and_stroke_sources:
     tests:
@@ -256,11 +270,11 @@ deploy:
       # 占用桶保留汉字首选，字母固定为大写第 2、小写第 3。
       - send: bn
         assert: cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b"
-      # 单字定字：[ 重复该字，] 在该字后追加「是」
+      # 单字定字：[ 重复该字，] 进入可撤销的后置连接候选。
       - send: "j["
         assert: commit == "我我"
       - send: "j]"
-        assert: (commit == "就是") or error("adaptive commit=" .. tostring(commit))
+        assert: commit == nil and cand[1].text == "就是"
       - send: r
         assert: cand[1].text == "人"
       - send: z

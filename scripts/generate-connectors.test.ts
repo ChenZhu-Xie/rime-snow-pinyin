@@ -6,6 +6,30 @@ import {
 	legalCore,
 	nextKeys,
 } from "./generate-connectors";
+test("ordered suffix buckets protect the first nonempty character within a parse tier", () => {
+	let entries = insertCandidate(
+		[],
+		{ word: "送上", tier: 0, weight: 999, side: "post", priority: 1 },
+		6,
+	);
+	entries = insertCandidate(
+		entries,
+		{ word: "算是", tier: 0, weight: 1, side: "post", priority: 0 },
+		6,
+	);
+	entries = insertCandidate(
+		entries,
+		{ word: "写上", tier: 0, weight: 1000, side: "post", priority: 1 },
+		6,
+	);
+	expect(entries.map((x) => x.word)).toEqual(["算是"]);
+	entries = insertCandidate(
+		entries,
+		{ word: "完成时", tier: 1, weight: 5000, side: "post", priority: 0 },
+		6,
+	);
+	expect(entries.map((x) => x.word)).toEqual(["算是", "完成时"]);
+});
 test("next-key hints respect parse gates, direction and bounded candidate survival", () => {
 	const entry = { word: "就可以", tier: 1, weight: 9, side: "pre" };
 	const bucket = new Map([
@@ -108,14 +132,18 @@ test("complete words, SBS auxiliaries, vacant third syllables and long tone stro
 	).toContain("ysgi");
 	expect(connectionCodes("rc26-tone", "法", ["fa3"])).toContain("fauooee");
 });
-test("generated index agrees with frozen mixed trial key and reserves 的了是", () => {
+test("generated index agrees with configured roles and single-only bracket", () => {
 	const config = JSON.parse(
 		readFileSync("config/connector-trial.json", "utf8"),
 	);
 	for (const [schema, value] of Object.entries(config.schemas) as any) {
-		expect(Object.keys(value.keys)).toHaveLength(21);
+		expect(Object.keys(value.keys).filter((key) => key !== "]")).toHaveLength(
+			21,
+		);
 		for (const [key, c] of Object.entries(value.keys) as any) {
-			expect("的了是她".includes(c.default)).toBe(false);
+			expect((key === "]" ? "的了她" : "的了是她").includes(c.default)).toBe(
+				false,
+			);
 			const lines = readFileSync(
 				`lua/snow/connectors/${schema}_${key}.txt`,
 				"utf8",
@@ -126,6 +154,11 @@ test("generated index agrees with frozen mixed trial key and reserves 的了是"
 			const counts = new Map<string, number>();
 			for (const line of lines) {
 				const [q, tier, word, , side] = line.split("\t");
+				if (key === "]") {
+					expect([...word]).toHaveLength(2);
+					expect(tier).toBe("0");
+					expect(side).toBe("post");
+				}
 				expect(legalCore(q, schema === "snow_hepin")).toBe(true);
 				expect(
 					c.roles.some(

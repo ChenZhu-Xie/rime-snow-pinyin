@@ -297,13 +297,21 @@
           ]
         },
         "v": {
-          "default": "上",
+          "default": "时",
+          "ordered": true,
           "roles": [
             {
-              "char": "上",
+              "char": "时",
               "side": "post",
               "readings": [
-                "shang4"
+                "shi2"
+              ]
+            },
+            {
+              "char": "是",
+              "side": "post",
+              "readings": [
+                "shi4"
               ]
             }
           ]
@@ -380,6 +388,27 @@
               "side": "pre",
               "readings": [
                 "zui4"
+              ]
+            }
+          ]
+        },
+        "]": {
+          "default": "是",
+          "ordered": true,
+          "singleOnly": true,
+          "roles": [
+            {
+              "char": "是",
+              "side": "post",
+              "readings": [
+                "shi4"
+              ]
+            },
+            {
+              "char": "上",
+              "side": "post",
+              "readings": [
+                "shang4"
               ]
             }
           ]
