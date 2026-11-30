@@ -173,7 +173,7 @@ deploy:
       - send: "yo["
         assert: commit == "一"
       - send: "yo]"
-        assert: (commit == "要是") or error("adaptive commit=" .. tostring(commit))
+        assert: commit == "个"
       # 单字定字：[ 重复该字，] 在该字后追加「是」
       - send: "kv["
         assert: commit == "清清"

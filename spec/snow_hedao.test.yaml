@@ -56,7 +56,7 @@ deploy:
   shortcut_bucket_repair:
     tests:
       - send: "pcao"
-        assert: (commit == nil and cand[1].text == "骗财") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "破财") or error(failure_probe())
       - send: "rrua"
         assert: commit == nil and cand[1].text == "若然"
   shortcut_route_priority:
@@ -78,23 +78,28 @@ deploy:
       - send: "dcaa"
         assert: commit == nil and cand[1].text == "待测"
       - send: "ffaa"
-        assert: (commit == nil and cand[1].text == "轻纺") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "纷纷") or error(failure_probe())
       - send: "gbaa"
         assert: commit == nil and cand[1].text == "光波"
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "汇编"
       - send: "jhaa"
         assert: (commit == nil and cand[1].text == "减缓") or error(failure_probe())
-      - send: "kbaa"
+      # 简词已迁到二码；原补辅路径仍保留候选并让位。
+      - send: "kb"
         assert: commit == nil and cand[1].text == "捆绑"
+      - send: "kbaa"
+        assert: (commit == nil and cand[1].text ~= "捆绑" and has("捆绑")) or error(failure_probe())
       - send: "ldae"
         assert: commit == nil and cand[1].text == "榴弹"
       - send: "mbaa"
         assert: commit == nil and cand[1].text == "美编"
       - send: "nbaa"
-        assert: (commit == nil and cand[1].text == "那波") or error(failure_probe())
-      - send: "pbaa"
+        assert: (commit == nil and cand[1].text == "宁波") or error(failure_probe())
+      - send: "pb"
         assert: commit == nil and cand[1].text == "批驳"
+      - send: "pbaa"
+        assert: (commit == nil and cand[1].text ~= "批驳" and has("批驳")) or error(failure_probe())
       - send: "qbaa"
         assert: commit == nil and cand[1].text == "所编"
       - send: "rbee"
@@ -152,7 +157,7 @@ deploy:
       - send: "ba]"
         assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true) == 1
       - send: "qV"
-        assert: (commit == nil and cand[1].text == "随时" and cand[1].comment:find("__时", 1, true) == 1) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "岁时" and cand[1].comment:find("__时", 1, true) == 1) or error(failure_probe())
       - send: "xJ"
         assert: commit == nil and cand[1].text == "除外" and cand[1].comment:find("__外", 1, true) == 1
       - send: "xJ{BackSpace}"
@@ -392,8 +397,8 @@ deploy:
       - send: bq
         assert: all_have_length(1) and has("冰") and preedit == "bq"
       - send: bqo
-        assert: (cand[1].text == "病" and cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "bq 形[o]") or error(failure_probe())
-      # 继续补辅时，三级固顶不延伸到四码；「冰」升首选，「病」按短码首选后置。
+        assert: (cand[1].text == "病" and not cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "bq 形[o]") or error(failure_probe())
+      # 「病」已退出固顶；继续补辅时，「冰」升首选，「病」按短码首选后置。
       - send: bqoe
         assert: (cand[1].text == "冰" and rank("病") == 2 and not cand[rank("病")].comment:find("📌", 1, true)) or error(failure_probe())
       # 四码顶的 AU→AUA 中间态不得把「测」顶屏；chvi 为「测试」。

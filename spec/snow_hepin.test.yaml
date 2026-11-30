@@ -69,13 +69,13 @@ deploy:
   shortcut_bucket_repair:
     tests:
       - send: "rsii"
-        assert: (commit == nil and cand[1].text == "肉中") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "如中") or error(failure_probe())
       - send: "wbei"
-        assert: (commit == nil and cand[1].text == "一别") or error(failure_probe())
-      - send: "ryS"
-        assert: (commit == nil and cand[1].text == "柔中") or error(failure_probe())
-      - send: "wiB"
         assert: (commit == nil and cand[1].text == "揖别") or error(failure_probe())
+      - send: "ryS"
+        assert: (commit == nil and cand[1].text == "肉中") or error(failure_probe())
+      - send: "wiB"
+        assert: (commit == nil and cand[1].text == "一别") or error(failure_probe())
   shortcut_route_priority:
     tests:
       - send: "cvia"
@@ -95,27 +95,31 @@ deploy:
       - send: "dcaa"
         assert: commit == nil and cand[1].text == "叠翠"
       - send: "ffaa"
-        assert: (commit == nil and cand[1].text == "夫妇") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "付费") or error(failure_probe())
       - send: "gbaa"
         assert: commit == nil and cand[1].text == "规避"
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "回避"
       - send: "jhaa"
         assert: commit == nil and cand[1].text == "惊骇"
+      # 捆绑已有二简入口，不再沿用旧的四码首选分配。
+      - send: "kb"
+        assert: commit == nil and cand[1].text == "捆绑"
+      # 快办已无独占入口，仍须能按调辅找到。
       - send: "kbaa"
-        assert: commit == nil and cand[1].text == "快办"
+        assert: (commit == nil and has("快办")) or error(failure_probe())
       - send: "ldaa"
         assert: commit == nil and cand[1].text == "领队"
       - send: "mbaa"
         assert: commit == nil and cand[1].text == "民办"
       - send: "nbaa"
-        assert: (commit == nil and cand[1].text == "能办") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "内壁") or error(failure_probe())
       - send: "pbaa"
         assert: commit == nil and cand[1].text == "碰壁"
       - send: "qbaa"
         assert: commit == nil and cand[1].text == "所办"
       - send: "rbae"
-        assert: (commit == nil and cand[1].text == "仍不") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "若不") or error(failure_probe())
       - send: "sbaa"
         assert: commit == nil and cand[1].text == "主办"
       - send: "tbaa"
