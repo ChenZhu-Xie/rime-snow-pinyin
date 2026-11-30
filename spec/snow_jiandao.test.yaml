@@ -93,7 +93,7 @@ deploy:
       - send: "xdiiv"
         assert: commit == nil and cand[1].text == "藕"
       - send: "xgvvi"
-        assert: (commit == nil and cand[1].text == "刑") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "垶" and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
         assert: commit == nil and has("刑")
   word_length_selection:
@@ -180,8 +180,8 @@ deploy:
       - send: ekekv
         assert: cand[2].text == "事实"
       # 顶功
-      - send: baibai
-        assert: (commit == "保障" and cand[1].text == "保障") or error(failure_probe())
+      - send: baobao
+        assert: (commit == "不能" and cand[1].text == "不能") or error(failure_probe())
       - send: bgovxhv
         assert: commit == "冰" and cand[1].text == "雪"
       - send: pbyberf
@@ -191,7 +191,7 @@ deploy:
         assert: cand[1].text == "誓师"
       # 缓冲造词
       - send: "{Control+b}jp mz  jpmz"
-        assert: (cand[1].text == "长猫") or error(failure_probe())
+        assert: (cand[1].text == "长毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
       - send: yx

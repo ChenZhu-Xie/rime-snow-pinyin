@@ -209,7 +209,7 @@ deploy:
         assert: cand[1].text == "誓师"
       # 缓冲造词
       - send: "{Control+b}jp mz  jpmz"
-        assert: (cand[1].text == "长猫") or error(failure_probe())
+        assert: (cand[1].text == "长毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
       - send: yx

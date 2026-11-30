@@ -361,25 +361,25 @@ for (const schema of ["snow_hedao", "snow_hepin"]) {
 		{
 			id: "single-initial",
 			keys: "s",
-			page: "支持",
+			page: schema === "snow_hedao" ? "招标" : "注意",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "many-vacant-buckets",
 			keys: "b",
-			page: "必须",
+			page: schema === "snow_hedao" ? "报告" : "标题",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
 			keys: "s{Page_Down}{Page_Up}",
-			page: "支持",
+			page: schema === "snow_hedao" ? "招标" : "注意",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "double",
 			keys: "cv",
-			page: "测试",
+			page: schema === "snow_hedao" ? "措施" : "次数",
 			source: `spec/${schema}.test.yaml`,
 		},
 	];

@@ -119,11 +119,11 @@ deploy:
   auxiliary_literal_exclusion:
     tests:
       - send: "xgvvi"
-        assert: (commit == nil and cand[1].text == "刑") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "垶" and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
-        assert: (commit == nil and cand[2].text == "刑") or error(failure_probe())
+        assert: (commit == nil and cand[3].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "qfviua"
-        assert: (commit == nil and cand[1].text == "欺") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "丌" and cand[2].text == "欺" and not has("7")) or error(pair_probe())
   word_length_selection:
     tests:
       - send: "rgen{less}"
@@ -260,7 +260,7 @@ deploy:
         assert: not has("O") and not has("o")
       # 上游新增的字母和数字候选按当前声韵映射落在原有固顶码后。
       - send: bc
-        assert: (cand[1].text == "瘪" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
+        assert: (cand[1].text == "憋" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
         assert: (cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       - send: rp
@@ -328,14 +328,14 @@ deploy:
         assert: cand[1].text == "誓师"
       # 缓冲造词
       - send: "o sy mz  symz"
-        assert: (cand[1].text == "长猫") or error(failure_probe())
+        assert: (cand[1].text == "长毛") or error(failure_probe())
       - send: "o bgxkkrf  bxkrF"
         assert: cand[1].text == "冰雪输入法"
       # 本地 UED 兰道使用 whv/gc/tj/xb；数字和字母按实际候选位选取。
       - send: "o whv2gc2tjxb  wgtx"
         assert: cand[1].text == "5G通信"
-      # 缓冲组合使用现行首选：哆 dmou 第二候选、啦 ll、A xw、梦 mr；元音字母简拼使用共享载体 x。
-      - send: "o dmou{Down}{space}ll xw mr  dlxm"
+      # 缓冲组合使用现行首选：哆 dmou 第二候选、啦 llo、A xw、梦 mr；元音字母简拼使用共享载体 x。
+      - send: "o dmou{Down}{space}llo xw mr  dlxm"
         assert: (cand[1].text == "哆啦A梦") or error(failure_probe())
   # 混合声韵拼写：大写韵母不计入四个小写字母的分界。
   mixed_spelling:

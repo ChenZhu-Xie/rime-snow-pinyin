@@ -33,3 +33,11 @@ local rows = {{text="因为",type="initial_pair",quality=42},{text="因而",type
 context.key = ""
 order.protect(rows, function(candidate) return filter.needs_postponing(candidate,"wjoo",context,data) end,"∅")
 assert(rows[1].text == "因而" and rows[2].text == "因为" and rows[1].quality == 41)
+-- 首选让位只能重排自由候选，英数字母固定位不能被挪到首位。
+local pinned_rows = {
+  {text="别", comment=""}, {text="B", comment="📌"},
+  {text="b", comment="📌"}, {text="憋", comment=""},
+}
+order.protect(pinned_rows, function(candidate) return candidate.text == "别" end, "∅")
+assert(pinned_rows[1].text == "憋" and pinned_rows[2].text == "B"
+  and pinned_rows[3].text == "b" and pinned_rows[4].text == "别", "固定候选位置必须保留")

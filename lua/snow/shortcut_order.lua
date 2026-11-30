@@ -35,12 +35,22 @@ end
 ---@param blocked fun(candidate: Candidate): boolean
 ---@param placeholder string
 function order.protect(candidates, blocked, placeholder)
-  if not candidates[1] or not blocked(candidates[1]) then return end
+  local function pinned(candidate)
+    local comment = candidate.comment or ""
+    return comment:find("📌", 1, true) or comment:find("📍", 1, true)
+  end
+  if not candidates[1] or pinned(candidates[1]) or not blocked(candidates[1]) then return end
   for index = 2, #candidates do
     local candidate = candidates[index]
-    if candidate.text ~= placeholder and not blocked(candidate) then
-      table.remove(candidates, index)
-      table.insert(candidates, 1, candidate)
+    if candidate.text ~= placeholder and not pinned(candidate) and not blocked(candidate) then
+      -- 只在自由槽之间轮转，不能改变固定英数字母的候选位置。
+      local previous = candidates[1]
+      candidates[1] = candidate
+      for slot = 2, index do
+        if not pinned(candidates[slot]) then
+          previous, candidates[slot] = candidates[slot], previous
+        end
+      end
       return
     end
   end
