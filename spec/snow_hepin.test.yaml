@@ -428,10 +428,10 @@ deploy:
         assert: has("才睡") and commit == nil
   initial_pair_learning:
     tests:
-      # 先证明确实需要学习，再从四辅全码上屏，确认下一次短辅码首选前移。
+      # 先证明确实需要学习，再从四辅全码上屏，确认下一次短辅码在固定首选后前移。
       - send: cva
-        assert: (cand[1].text ~= "才睡") or error(pair_probe())
+        assert: (rank("才睡") > 2) or error(pair_probe())
       - send: cvaiee
         assert: (cand[1].text == "才睡") or error(pair_probe())
       - send: "cvaiee cva"
-        assert: (cand[1].text == "才睡") or error(pair_probe())
+        assert: (cand[1].text == "从事" and cand[2].text == "才睡") or error(pair_probe())
