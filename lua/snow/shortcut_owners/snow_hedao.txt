@@ -3959,7 +3959,7 @@ pC	跑从	3
 pca	评测	3
 pcaa	叵测	4
 pcae	皮层	4
-pcao	破财	4
+pcao	骗财	4
 pce	片材	3
 pcei	拼刺	4
 pci	泡菜	3
@@ -4133,6 +4133,7 @@ pN	颇能	3
 pn]	旁上	3
 po]	坡上	3
 pob	破冰	4
+poc	破财	4
 pod	坡度	4
 pof	迫切	4
 pog	破格	4
@@ -4831,7 +4832,7 @@ rom	若木	4
 ron	若您	4
 roN	弱能	4
 roq	弱酸	4
-ror	若然	4
+ror	若人	4
 ros	弱者	4
 rot	若她	4
 roT	若他	4
@@ -4880,6 +4881,7 @@ rroi	人日	4
 rroo	热容	4
 rrou	热熔	4
 rru	仍然	3
+rrua	若然	4
 rruo	溶入	4
 rs	日至	3
 rS	人中	3

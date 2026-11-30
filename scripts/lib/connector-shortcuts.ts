@@ -1,3 +1,4 @@
+import { allocateUnique } from "./shortcut-allocation";
 import { shortcutScore } from "./shortcut-preference";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
@@ -91,38 +92,23 @@ export function allocateShortcuts(
 	pools: ReadonlyMap<string, Shortcut[]>,
 	covered: ReadonlySet<string>,
 ): Shortcut[] {
-	const used = new Set(covered);
-	const selected: Shortcut[] = [];
-	// Shorter physical paths first; scarce buckets first within the same cost.
-	const codes = [...pools.keys()].sort((a, b) => {
-		const aa = pools.get(a)!;
-		const bb = pools.get(b)!;
-		return (
-			aa[0].cost - bb[0].cost ||
-			Number(bb[0].route === "connector") -
-				Number(aa[0].route === "connector") ||
-			aa.length - bb.length ||
-			a.localeCompare(b)
-		);
-	});
-	for (const code of codes) {
-		const choice = [...pools.get(code)!]
-			.sort(
-				(a, b) =>
-					(a.rank !== undefined && b.rank !== undefined
-						? a.rank - b.rank
-						: shortcutScore(b.word, b.weight) -
-							shortcutScore(a.word, a.weight)) ||
-					b.weight - a.weight ||
-					(a.word < b.word ? -1 : 1),
-			)
-			.find((entry) => !used.has(entry.word));
-		if (choice) {
-			selected.push(choice);
-			used.add(choice.word);
-		}
-	}
-	return selected.sort((a, b) => a.code.localeCompare(b.code));
+	return [
+		...allocateUnique(
+			pools,
+			(code) => pools.get(code)![0].cost,
+			(a, b) =>
+				(a.rank !== undefined && b.rank !== undefined
+					? a.rank - b.rank
+					: shortcutScore(b.word, b.weight) -
+						shortcutScore(a.word, a.weight)) ||
+				b.weight - a.weight ||
+				(a.word < b.word ? -1 : a.word > b.word ? 1 : 0),
+			covered,
+			(a, b) =>
+				Number(pools.get(b)![0].route === "connector") -
+				Number(pools.get(a)![0].route === "connector"),
+		).values(),
+	].sort((a, b) => a.code.localeCompare(b.code));
 }
 
 const cache = new Map<string, ShortcutPlan>();

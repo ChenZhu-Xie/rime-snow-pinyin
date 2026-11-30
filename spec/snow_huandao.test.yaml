@@ -30,6 +30,12 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shortcut_bucket_repair:
+    tests:
+      - send: "fuZ"
+        assert: commit == nil and cand[1].text == "浮在"
+      - send: "fzie"
+        assert: commit == nil and cand[1].text == "伏在"
   shortcut_route_priority:
     tests:
       - send: "yyoa"

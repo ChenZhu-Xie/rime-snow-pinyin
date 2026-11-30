@@ -4554,6 +4554,7 @@ rseu	热值	4
 rsi	认真	3
 rsia	肉粥	4
 rsie	如真	4
+rsii	肉中	4
 rsio	人之	4
 rsiu	认知	4
 rso	绕着	3
@@ -4662,7 +4663,7 @@ rxue	入场	4
 rxuo	日产	4
 rY	然而	3
 ryD	肉多	4
-ryS	肉中	4
+ryS	柔中	4
 rz	仍在	3
 rZ	人再	3
 rza	人在	3
@@ -5862,6 +5863,7 @@ wbao	已被	4
 wbau	银币	4
 wbe	也别	3
 wbee	渊博	4
+wbei	一别	4
 wbeu	鸭脖	4
 wbi	一般	3
 wbia	一边	4
@@ -5969,7 +5971,7 @@ whW	也要	4
 whY	也想	4
 wi]	一是	3
 wib	一部	4
-wiB	一别	4
+wiB	揖别	4
 wic	以此	4
 wid	移动	4
 wiD	一多	4

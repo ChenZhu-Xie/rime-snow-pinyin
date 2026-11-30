@@ -55,6 +55,16 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shortcut_bucket_repair:
+    tests:
+      - send: "rsii"
+        assert: commit == nil and cand[1].text == "肉中"
+      - send: "wbei"
+        assert: commit == nil and cand[1].text == "一别"
+      - send: "ryS"
+        assert: commit == nil and cand[1].text == "柔中"
+      - send: "wiB"
+        assert: commit == nil and cand[1].text == "揖别"
   shortcut_route_priority:
     tests:
       - send: "cvia"

@@ -1093,7 +1093,7 @@ fuW	福来	4
 fux	服装	4
 fuy	浮现	4
 fuz	浮躁	4
-fuZ	伏在	4
+fuZ	浮在	4
 fV	分时	3
 fv]	敷上	3
 fvG	敷过	4
@@ -1154,7 +1154,7 @@ fzei	覆在	4
 fzeo	副总	4
 fzi	佛祖	3
 fzia	罚则	4
-fzie	非做	4
+fzie	伏在	4
 fzii	芳踪	4
 fzio	仿造	4
 fziu	份子	4

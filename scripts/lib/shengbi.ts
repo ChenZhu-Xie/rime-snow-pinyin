@@ -1,3 +1,4 @@
+import { allocateUnique } from "./shortcut-allocation";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
 import { loadAuxiliarySemantics } from "./auxiliary-semantics";
@@ -276,17 +277,14 @@ export function migrateShengbiFixed(
 		pools.set(code, values);
 	}
 	const shortcuts = new Map(shengbi);
-	for (const code of [...pools.keys()].sort(
-		(a, b) => pools.get(a)!.length - pools.get(b)!.length || a.localeCompare(b),
+	for (const [code, candidate] of allocateUnique(
+		pools,
+		() => 3,
+		(a, b) => b.weight - a.weight || compareText(a.word, b.word),
+		used,
 	)) {
-		const candidate = pools
-			.get(code)!
-			.sort((a, b) => b.weight - a.weight || compareText(a.word, b.word))
-			.find((entry) => !used.has(entry.word));
-		if (candidate) {
-			shortcuts.set(code, candidate.word);
-			used.add(candidate.word);
-		}
+		shortcuts.set(code, candidate.word);
+		used.add(candidate.word);
 	}
 	const initials = "bpmfdtnlgkhjqxzcsrywe";
 	shengbiAudit.set(schema, {
