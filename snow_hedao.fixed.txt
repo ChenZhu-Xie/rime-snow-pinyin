@@ -2471,7 +2471,6 @@ pca	评测
 pce	片材
 pci	泡菜
 pco	批次
-pcu	偏辞
 pga	批改
 pge	皮革
 pgi	苹果

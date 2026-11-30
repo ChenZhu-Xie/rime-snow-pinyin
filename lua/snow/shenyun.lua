@@ -633,6 +633,7 @@ function translator.func(input, segment, env)
     if not seen[candidate.text] then
       seen[candidate.text] = true
       candidate._end = segment._end
+      if stream.route.family == "AUA" then candidate.type = "short_pair" end
       -- 内部菜单只消费文本、类型、质量和读音；展示文本不参与排序。
       -- 声声类型仍须保留，供下游识别标准候选语义。
       if internal_query then

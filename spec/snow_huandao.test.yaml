@@ -30,6 +30,36 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shortcut_route_priority:
+    tests:
+      - send: "yyoa"
+        assert: commit == nil and cand[1].text == "心想" and not cand[1].comment:find("📍", 1, true)
+      - send: "yyoab"
+        assert: commit == "心想"
+      - send: "bdaa"
+        assert: commit == nil and cand[1].text == "编导" and not cand[1].comment:find("📍", 1, true)
+      - send: "bdaab"
+        assert: commit == "编导"
+      - send: "lcps"
+        assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
+      - send: "lcpsoi"
+        assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
+      - send: "bdaa"
+        assert: commit == nil and cand[1].text == "编导"
+      - send: "cwaa"
+        assert: commit == nil and cand[1].text == "测力"
+      - send: "fgae"
+        assert: commit == nil and cand[1].text == "法官"
+      - send: "jyaa"
+        assert: commit == nil and cand[1].text == "绩效"
+      - send: "kzee"
+        assert: commit == nil and cand[1].text == "开凿"
+      - send: "lyaa"
+        assert: commit == nil and cand[1].text == "涌现"
+      - send: "qyaa"
+        assert: commit == nil and cand[1].text == "骑行"
+      - send: "yyaa"
+        assert: commit == nil and cand[1].text == "细心"
   connector_shortcut_dedup:
     tests:
       - send: "yy"

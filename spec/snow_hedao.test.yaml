@@ -42,6 +42,60 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shortcut_route_priority:
+    tests:
+      - send: "cvoa"
+        assert: commit == nil and cand[1].text == "曾说" and not cand[1].comment:find("📍", 1, true)
+      - send: "cvoab"
+        assert: commit == "曾说"
+      - send: "wrJ"
+        assert: commit == nil and cand[1].text == "引为" and not cand[1].comment:find("📍", 1, true)
+      - send: "wrje"
+        assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
+      - send: "wrjeio"
+        assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
+      - send: "bbaa"
+        assert: commit == nil and cand[1].text == "碧波"
+      - send: "cbaa"
+        assert: commit == nil and cand[1].text == "草编"
+      - send: "dcaa"
+        assert: commit == nil and cand[1].text == "待测"
+      - send: "ffaa"
+        assert: commit == nil and cand[1].text == "轻纺"
+      - send: "gbaa"
+        assert: commit == nil and cand[1].text == "光波"
+      - send: "hbaa"
+        assert: commit == nil and cand[1].text == "汇编"
+      - send: "jhaa"
+        assert: commit == nil and cand[1].text == "减缓"
+      - send: "kbaa"
+        assert: commit == nil and cand[1].text == "捆绑"
+      - send: "ldae"
+        assert: commit == nil and cand[1].text == "榴弹"
+      - send: "mbaa"
+        assert: commit == nil and cand[1].text == "美编"
+      - send: "nbaa"
+        assert: commit == nil and cand[1].text == "那波"
+      - send: "pbaa"
+        assert: commit == nil and cand[1].text == "批驳"
+      - send: "qbaa"
+        assert: commit == nil and cand[1].text == "所编"
+      - send: "rbee"
+        assert: commit == nil and cand[1].text == "肉棒"
+      - send: "sbaa"
+        assert: commit == nil and cand[1].text == "主编"
+      - send: "tbaa"
+        assert: commit == nil and cand[1].text == "统编"
+      - send: "vbaa"
+        assert: commit == nil and cand[1].text == "声波"
+      - send: "wbaa"
+        assert: commit == nil and cand[1].text == "邮编"
+      - send: "xbaa"
+        assert: commit == nil and cand[1].text == "缠绑"
+      - send: "yjaa"
+        assert: commit == nil and cand[1].text == "纤维"
+      - send: "zbaa"
+        assert: commit == nil and cand[1].text == "责编"
   bracket_shortcut_dedup:
     tests:
       - send: "ma]"

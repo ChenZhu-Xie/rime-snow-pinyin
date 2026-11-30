@@ -6,6 +6,7 @@ package.loaded["snow.snow"] = {
   get_dictionary_path = function() return "unused-fixed" end,
   read_dictionary = function() return {} end,
 }
+package.loaded["snow.shortcut_priority"] = { load = function() return nil end, needs_postponing = function() return false end }
 rime_api = { regex_match = function() return false end }
 Candidate = function(kind, start, finish, text, comment)
   return { type = kind, _start = start, _end = finish, text = text, comment = comment }

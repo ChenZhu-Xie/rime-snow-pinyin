@@ -28,7 +28,8 @@ export type Shortcut = {
 	code: string;
 	word: string;
 	weight: number;
-	route: "SS" | "SSB" | "SBS";
+	route: "SS" | "SSB" | "SSBB" | "SBS" | "connector";
+	rank?: number;
 	cost: number;
 };
 export type ShortcutPlan = {
@@ -97,14 +98,21 @@ export function allocateShortcuts(
 		const aa = pools.get(a)!;
 		const bb = pools.get(b)!;
 		return (
-			aa[0].cost - bb[0].cost || aa.length - bb.length || a.localeCompare(b)
+			aa[0].cost - bb[0].cost ||
+			Number(bb[0].route === "connector") -
+				Number(aa[0].route === "connector") ||
+			aa.length - bb.length ||
+			a.localeCompare(b)
 		);
 	});
 	for (const code of codes) {
 		const choice = [...pools.get(code)!]
 			.sort(
 				(a, b) =>
-					shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
+					(a.rank !== undefined && b.rank !== undefined
+						? a.rank - b.rank
+						: shortcutScore(b.word, b.weight) -
+							shortcutScore(a.word, a.weight)) ||
 					b.weight - a.weight ||
 					(a.word < b.word ? -1 : 1),
 			)
@@ -166,10 +174,7 @@ export function connectorShortcutPlan(
 		route: Shortcut["route"],
 	) => {
 		if (reservedCodes.has(code)) return;
-		if (route === "SBS") {
-			zeroGainSbs.add(code);
-			return;
-		}
+		if (route === "SBS") zeroGainSbs.add(code);
 		const pool = pools.get(code) ?? new Map<string, Shortcut>();
 		const old = pool.get(word);
 		if (!old || weight > old.weight)
@@ -178,7 +183,7 @@ export function connectorShortcutPlan(
 				word,
 				weight,
 				route,
-				cost: 3,
+				cost: route === "SSBB" || route === "SBS" ? 4 : 3,
 			});
 		pools.set(code, pool);
 	};
@@ -189,9 +194,8 @@ export function connectorShortcutPlan(
 			const weight = Number(rawWeight);
 			if (
 				!reading ||
-				weight <= 1 ||
+				weight < 1000 ||
 				!/^\p{Script=Han}{2}$/u.test(word) ||
-				covered.has(word) ||
 				isDirectlyComposableFixedWord(word) ||
 				rejectedFixedWords.has(word)
 			)
@@ -210,12 +214,16 @@ export function connectorShortcutPlan(
 					undefined,
 					occupied,
 				)) {
-					if (candidate.code.length <= 3)
+					if (candidate.code.length <= 4)
 						add(
 							candidate.code,
 							word,
 							weight,
-							candidate.code.length === 2 ? "SS" : "SSB",
+							candidate.code.length === 2
+								? "SS"
+								: candidate.code.length === 3
+									? "SSB"
+									: "SSBB",
 						);
 				}
 			}
@@ -223,14 +231,55 @@ export function connectorShortcutPlan(
 				add(codes[0] + codes[1][0], word, weight, "SBS");
 		}
 	}
-	// SBS needs confirmation: three code letters + Space equals the ordinary four-key word.
-	// Do not displace the shared three-word route for zero physical-key gain.
-	const beneficial = new Map(
-		[...pools].filter(([, pool]) => [...pool.values()][0].cost < 4),
-	);
+	// Connections participate at their real physical cost. Respect the existing hard tier wall.
+	const settings = JSON.parse(
+		readFileSync(rootPath("config/connector-trial.json"), "utf8"),
+	).schemas[schema];
+	for (const [key, setting] of Object.entries(settings.keys) as [
+		string,
+		{ default: string },
+	][]) {
+		const tiers = new Map<string, string>();
+		for (const line of dictionaryLines(
+			`lua/snow/connectors/${schema}_${key}.txt`,
+		)) {
+			const [core, tier, word, rawWeight] = line.split("\t");
+			if (!/^[a-z]{1,2}$/u.test(core)) continue;
+			if (!tiers.has(core)) tiers.set(core, tier);
+			if (tiers.get(core) !== tier || [...word].length !== 2) continue;
+			const code = core + key.toUpperCase();
+			const pool = pools.get(code) ?? new Map<string, Shortcut>();
+			if (!pool.has(word))
+				pool.set(word, {
+					code,
+					word,
+					weight: Number(rawWeight),
+					route: "connector",
+					cost: core.length + (key === "]" ? 1 : 2),
+					rank: pool.size,
+				});
+			pools.set(code, pool);
+		}
+		if (key !== "]")
+			for (const core of initials) {
+				if (tiers.has(core) || !ones.has(core)) continue;
+				const code = core + key.toUpperCase(),
+					word = ones.get(core)! + setting.default;
+				pools.set(
+					code,
+					new Map([
+						[
+							word,
+							{ code, word, weight: 0, route: "connector", cost: 3, rank: 0 },
+						],
+					]),
+				);
+			}
+	}
+	const beneficial = pools;
 	const selected = allocateShortcuts(
-		new Map([...beneficial].map(([code, pool]) => [code, [...pool.values()]])),
-		new Set(covered.keys()),
+		new Map([...pools].map(([code, pool]) => [code, [...pool.values()]])),
+		new Set(),
 	);
 	const used = new Set(selected.map((entry) => entry.code));
 	const result = {

@@ -63,6 +63,15 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 			expect(coverage.get("早上")).toBe("zk]");
 			if (schema === "snow_hedao") expect(coverage.get("马上")).toBe("ma]");
 		}
+		const owners = new Map(
+			readFileSync(`lua/snow/shortcut_owners/${schema}.txt`, "utf8")
+				.trim()
+				.split(/\r?\n/u)
+				.map((line) => {
+					const [owner, text] = line.split("\t");
+					return [text, owner];
+				}),
+		);
 		let section = "";
 		const seen = new Set<string>();
 		for (const line of readFileSync(`${schema}.fixed.txt`, "utf8").split(
@@ -75,7 +84,8 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 			if (!["二简词", "声声辅简词"].includes(section) || !line.includes("\t"))
 				continue;
 			const [code, word] = line.split("\t");
-			expect(coverage.has(word), `${schema}/${code}/${word}`).toBe(false);
+
+			expect(owners.get(word), `${schema}/${code}/${word}`).toBe(code);
 			expect(seen.has(word), `${schema}/${code}/${word}`).toBe(false);
 			seen.add(word);
 		}
@@ -133,4 +143,48 @@ test("logical vocabulary wins bounded frequency tradeoffs, rare terms do not", (
 			new Set(["否则"]),
 		)[0].word,
 	).toBe("市场");
+});
+
+test("all generated nonstandard owners are unique and have physical costs at most four", () => {
+	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+		const words = new Set<string>(),
+			codes = new Set<string>();
+		for (const line of readFileSync(
+			`lua/snow/shortcut_owners/${schema}.txt`,
+			"utf8",
+		)
+			.trim()
+			.split(/\r?\n/u)) {
+			const [code, word, cost] = line.split("\t");
+			expect(words.has(word), schema + word).toBe(false);
+			expect(codes.has(code), schema + code).toBe(false);
+			expect(Number(cost)).toBeLessThanOrEqual(4);
+			words.add(word);
+			codes.add(code);
+		}
+	}
+});
+test("shorter routes win, connections take equal cost before ordinary abbreviations", () => {
+	const e = (
+		code: string,
+		word: string,
+		cost: number,
+		route: Shortcut["route"],
+	): Shortcut => ({ code, word, cost, route, weight: 500000 });
+	const result = allocateShortcuts(
+		new Map([
+			["xyi", [e("xyi", "因为", 3, "SSB")]],
+			[
+				"xxJ",
+				[e("xxJ", "因为", 4, "connector"), e("xxJ", "因此", 4, "connector")],
+			],
+			["xyii", [e("xyii", "因此", 4, "SSBB"), e("xyii", "因而", 4, "SSBB")]],
+		]),
+		new Set(),
+	);
+	expect(Object.fromEntries(result.map((e) => [e.code, e.word]))).toEqual({
+		xyi: "因为",
+		xxJ: "因此",
+		xyii: "因而",
+	});
 });

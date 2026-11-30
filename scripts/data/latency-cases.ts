@@ -657,3 +657,15 @@ for (const [schema, ss, word, ssb, extended] of [
 		},
 	);
 }
+
+for (const [schema, code, word] of [
+	["snow_hedao", "cvoa", "曾说"],
+	["snow_hepin", "cvia", "丛书"],
+	["snow_huandao", "yyoa", "心想"],
+])
+	LATENCY_CASES[schema].push({
+		id: "dedup-shortcut-four",
+		keys: code,
+		page: word,
+		source: "docs/connector-shortcuts.md",
+	});

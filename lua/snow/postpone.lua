@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local short_character = require "snow.short_character"
+local shortcut_priority = require "snow.shortcut_priority"
 
 local filter = {}
 
@@ -10,6 +11,7 @@ local filter = {}
 ---@field known_candidates table<string, number>
 ---@field disable string
 ---@field long_word_pattern string|nil
+---@field shortcut_owners ShortcutOwners|nil
 ---@field hard_short_codes table<string, string>|nil
 
 ---@param env PostponeEnv
@@ -21,6 +23,7 @@ function filter.init(env)
     env.hard_short_codes = short_character.load_codes(env)
   end
   if config:get_string("word_length/layout") == "21x26" then
+    env.shortcut_owners = shortcut_priority.load(env.engine.schema.schema_id)
     local initials = config:get_string("speller/initials") or ""
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]+$"
   end
@@ -107,6 +110,16 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
       local candidate = final_table[index]
       if candidate.text ~= snow.placeholder and not short_character.needs_postponing(
           candidate, input, env.engine.context, env.hard_short_codes) then
+        table.remove(final_table, index)
+        table.insert(final_table, 1, candidate)
+        break
+      end
+    end
+  end
+  if shortcut_priority.needs_postponing(final_table[1], input, env.engine.context, env.shortcut_owners) then
+    for index = 2, #final_table do
+      local candidate = final_table[index]
+      if candidate.text ~= snow.placeholder and not shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners) then
         table.remove(final_table, index)
         table.insert(final_table, 1, candidate)
         break

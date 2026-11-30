@@ -14,3 +14,9 @@ cold-storage *args:
 shengbi *args:
     bun scripts/align-fixed-with-sipin.ts {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
+
+# 21×26 非标准二字词首选统一分配；--check 验证全部产物。
+connector-shortcuts *args:
+    bun scripts/align-fixed-with-sipin.ts {{args}}
+    bun scripts/generate-shortcut-owners.ts {{args}}
+    bun scripts/generate-shenyun-hints.ts {{args}}

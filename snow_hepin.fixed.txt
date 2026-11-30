@@ -536,7 +536,6 @@ zz	早在
 bba	并不
 bbe	辨别
 bbi	背包
-bbo	爆吧
 bbu	版本
 bca	不错
 bce	保存
@@ -628,7 +627,6 @@ dvu	多少
 ffa	反复
 ffe	全球
 ffi	父亲
-ffo	屈戌
 ffu	方法
 fha	强化
 fhe	返回
@@ -649,7 +647,6 @@ gru	感染
 gva	故事
 gve	共识
 gvi	工商
-gvo	刮匙
 gvu	歌手
 gwa	工业
 gwe	关于
@@ -791,7 +788,6 @@ phi	盆花
 phu	平缓
 pma	屏幕
 pme	排名
-pmi	排摸
 pmo	骗吗
 pmu	平米
 ppa	匹配
@@ -862,7 +858,6 @@ rfe	热情
 rfi	日期
 rfu	燃起
 rqa	染色
-rqe	任随
 rqi	乳酸
 rqu	人死
 rra	融入
@@ -880,7 +875,6 @@ rvu	入手
 rwa	日益
 rwe	人员
 rwi	人因
-rwo	热呀
 rwu	人与
 rxa	人畜
 rxe	日常

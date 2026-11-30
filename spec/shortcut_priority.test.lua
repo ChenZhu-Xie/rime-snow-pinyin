@@ -1,0 +1,29 @@
+package.path = "./lua/?.lua;" .. package.path
+package.loaded["snow.snow"] = { current = function(ctx) return ctx.input end }
+local filter = require "snow.shortcut_priority"
+local context = { input = "", key = "", get_property = function(self, name) return name == "snow_connector" and self.key or "" end }
+local data = {words = {["因为"]="wjo", ["因而"]="wjoo", ["因此"]="wrJ"}, codes = {wjo="因为", wjoo="因而", wrJ="因此"}, costs = {["因为"]=3,["因而"]=4,["因此"]=4}}
+local env = {engine={context=context},shortcut_owners=data}
+local function run(code, kind, words, key)
+ context.input, context.key = code, key or ""
+ local output, index = {}, 0
+ yield = function(candidate) output[#output+1] = candidate.text; assert(candidate.quality==42) end
+ filter.func({iter=function() return function()
+  index=index+1; if words[index] then return {text=words[index],type=kind,quality=42} end
+ end end},env)
+ return table.concat(output,"|")
+end
+assert(run("wjo","initial_pair",{"因为","因而"})=="因为|因而")
+assert(run("wjoo","initial_pair",{"因为","因而","因此"})=="因而|因为|因此")
+assert(run("wjooa","initial_pair",{"因为","因而","引进"})=="引进|因为|因而")
+assert(run("wrjw","phrase",{"因为","因此"})=="因为|因此", "标准四码不让位")
+assert(run("wrjwe","phrase",{"因为","因此"})=="因为|因此", "标准四码补辅不让位")
+assert(run("wrj","short_pair",{"因为","引进"})=="引进|因为", "SBS 的二字简拼让位")
+assert(run("wrj","phrase",{"我认为","因为"})=="我认为|因为", "三字词不受影响")
+assert(run("wr","connector_match",{"因为","因此"},"j")=="因此|因为")
+assert(run("wr","phrase",{"因为","因此"},"j")=="因为|因此", "连接前的底层翻译不重排")
+assert(run("wjoo","initial_pair",{"因为"})=="因为", "无替代项仍可输入")
+local words={}; for i=1,101 do words[i]="因为" end; words[102]="因而"
+assert(run("wjoo","initial_pair",words):sub(1,#"因为")=="因为", "扫描预算耗尽保留原序")
+assert(not filter.needs_postponing({text="因为",type="initial_pair"},"wjo",context,nil))
+print("shortcut_priority.test.lua: passed")
