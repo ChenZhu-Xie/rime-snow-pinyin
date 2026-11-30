@@ -166,6 +166,7 @@ buW	不有	4
 buY	不先	4
 bv	八十	3
 bV	不时	3
+bve	表示	3
 bvi	不少	3
 bvu	本身	3
 bvuo	百十	4
@@ -260,10 +261,11 @@ cS	从中	3
 cT	从他	3
 cuj	促进	4
 cuL	粗来	4
-cv	次数	3
+cv	措施	3
 cV	此时	3
 cvi	促使	3
 cvo	测试	3
+cvou	次数	4
 cw	次要	3
 cW	才有	3
 cwe	参与	3
@@ -511,6 +513,7 @@ fh	取回	3
 fH	其后	3
 fhi	返回	3
 fhia	放回	4
+fhie	符合	4
 fhu	前后	3
 fi]	岂是	3
 fib	七八	4
@@ -947,11 +950,12 @@ hV	何时	3
 hva	回收	3
 hvi	火上	3
 hvu	合适	3
-hw	回应	3
+hw	怀疑	3
 hW	还有	3
 hwa	何以	3
 hwo	回忆	3
-hwu	怀疑	3
+hwoe	回应	4
+hwu	欢迎	3
 hx	何处	3
 hX	化除	3
 hY	好些	3
@@ -1027,8 +1031,10 @@ jgW	均有	4
 jh	维护	3
 jH	今后	3
 jha	较好	3
+jhaa	减缓	4
 jhe	计划	3
 jhi	为何	3
+jhii	问候	4
 jhu	几乎	3
 ji]	既是	3
 jib	基本	4
@@ -1210,6 +1216,7 @@ jyei	五项	4
 jyi	较小	3
 jyo	无效	3
 jyoa	决心	4
+jyoo	晚安	4
 jyu	无须	3
 jZ	我最	3
 jz]	皆是	3
@@ -1229,6 +1236,7 @@ k]	可是	2
 ka]	卡上	3
 kaD	卡多	4
 kaT	卡他	4
+kb	捆绑	3
 kB	可别	3
 kC	看从	3
 kc]	框上	3
@@ -1561,6 +1569,7 @@ muW	木有	4
 mv	没事	3
 mV	忙时	3
 mve	描述	3
+mvi	美食	3
 mW	没有	3
 mX	免除	3
 mx]	瞄上	3
@@ -1613,6 +1622,7 @@ ngu	能够	3
 nH	年后	3
 ni]	你是	3
 niG	你过	4
+nih	你好	4
 niJ	你为	4
 niL	你来	4
 niS	泥中	4
@@ -1680,6 +1690,7 @@ paG	爬过	4
 paL	爬来	4
 paT	怕他	4
 paW	怕有	4
+pb	批驳	3
 pB	判别	3
 pC	跑从	3
 pD	颇多	3
@@ -2092,6 +2103,7 @@ stY	转而	4
 su]	住上	3
 sud	主动	4
 suD	诸多	4
+suf	祝福	4
 sug	主观	4
 suG	住过	4
 suj	逐渐	4
@@ -2143,7 +2155,8 @@ tB	特别	3
 tC	他从	3
 td	同等	3
 tD	他多	3
-tda	推导	3
+tda	团队	3
+tdae	推导	4
 tde	听到	3
 tdi	特点	3
 tdo	态度	3
@@ -2496,6 +2509,7 @@ wdi	应当	3
 wdie	有点	4
 wdo	一定	3
 wdoe	月底	4
+wdoo	约定	4
 wdu	一段	3
 wf	一起	3
 wF	眼前	3
@@ -2939,6 +2953,7 @@ yiS	戏中	4
 yiV	昔时	4
 yiW	稀有	4
 yiX	吸除	4
+yiy	细心	4
 yj	行为	3
 yJ	额外	3
 yje	安静	3
@@ -3180,11 +3195,11 @@ zuJ	组外	4
 zuL	租来	4
 zuW	足有	4
 zuY	祖先	4
-zv	总数	3
-zV	走时	3
+zv	最少	3
+zV	暂时	3
 zve	做事	3
-zvi	最少	3
-zvo	暂时	3
+zvi	走势	3
+zvo	总数	3
 zvu	自身	3
 zw	足以	3
 zW	自愿	3
@@ -3204,4 +3219,5 @@ zyG	奏过	4
 zyH	走后	4
 zyL	走来	4
 zyT	揍他	4
+zyV	走时	4
 zZ	最最	3

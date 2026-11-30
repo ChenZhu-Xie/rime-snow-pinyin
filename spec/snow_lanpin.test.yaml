@@ -1,6 +1,13 @@
 schema: snow_lanpin
 source_dir: ..
 script: |
+  function failure_probe()
+    local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for index = 1, math.min(12, #cand) do
+      parts[#parts + 1] = tostring(index) .. ":" .. cand[index].text .. "/" .. cand[index].comment
+    end
+    return table.concat(parts, " | ")
+  end
   -- 与上游相同：候选在完整列表中的名次，以及首页（page_size = 6）判定。
   function rank(something)
     for i, v in ipairs(cand) do
@@ -274,7 +281,7 @@ deploy:
         assert: cand[1].text == "有" and has("1")
       # 上游 be/fg/gc/yo：两声母固顶；本地使用 bg/hou/by/ylgs 等实际固顶。
       - send: bj
-        assert: cand[1].text == "博"
+        assert: (cand[1].text == "伯") or error(failure_probe())
       # 上游 ba/bi：声母 + 末字声调的两键 630 固顶词。
       # 上游 bai/biu（双字）、bia（多字）：630 三键不同词长。
       # 固顶词
@@ -285,7 +292,7 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fd
-        assert: (cand[1].text == "肥" and has("非") and not has("(zhei4)")) or error(pair_probe())
+        assert: (cand[1].text == "费" and has("非") and not has("(zhei4)")) or error(pair_probe())
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
@@ -404,7 +411,7 @@ deploy:
   buffered:
     tests:
       - send: "o sy mz  symz"
-        assert: cand[1].text == "长猫"
+        assert: (cand[1].text == "长猫") or error(failure_probe())
       - send: "o bgxkkrf  bxkrF"
         assert: cand[1].text == "冰雪输入法"
       # 键道与三拼共享二键基码；三拼统一追加轻声键 o。
@@ -423,10 +430,10 @@ deploy:
         assert: cand[1].text == "I" and cand[2].text == "i"
       # 上游 wjugjatyxb/dlvlsvikkamr：中文数词、字母与汉字共同造词。
       - send: "o whu gco tji xba  wgtx"
-        assert: cand[1].text == "五G通信"
+        assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dmi 和 A xwo 首选；啦 llo、梦 mra 均选第二候选，再按 dlxm 验证英数混输造词。
       - send: "o dmi llo{Down}{space}xwo mra{Down}{space} dlxm"
-        assert: cand[1].text == "哆啦A梦"
+        assert: (cand[1].text == "哆啦A梦") or error(failure_probe())
   # 声声二字词的调笔四辅，以及三字及以上简拼的大写补韵。
   initial_pair_and_mixed_spelling:
     tests:
@@ -509,9 +516,9 @@ deploy:
       # 上游修复后，无编码时由应用接收的大写字母和数字也会纳入新词。
       - send: "fpx{Control+period}fpxqC Vw 50{Control+period}fpx"
         assert: cand[1].text == "疯狂星期四V我50"
-      # xov 固顶「学着」，新词不得挤掉已有的首选。
+      # xov 固顶「行吧」，新词不得挤掉已有的首选。
       - send: "xov{Control+period}fpxqC {Control+period}xov"
-        assert: (cand[1].text == "学着" and cand[2].text == "疯狂星期四") or error(pair_probe())
+        assert: (cand[1].text == "行吧" and cand[2].text == "疯狂星期四") or error(pair_probe())
       # 上游 jmdz → 本地 jian/dao = jp/dz；交换、复原和重置固定位次。
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"

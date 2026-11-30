@@ -236,6 +236,7 @@ lw	也
 lz	一 1
 lzo	哟
 ma	面
+mb	猫
 mc	妈
 me	每
 meo	忙
@@ -245,7 +246,7 @@ mh	木
 mhu	卖
 mi	满
 mk	末
-ml	命
+ml	梦
 mn	么
 mo	无
 mp	吗
@@ -534,7 +535,7 @@ fz	复杂
 jy	较小
 ly	有些
 qy	七项
-yy	详细
+yy	学习
 # 声声辅简词
 bde	不但
 bdo	必定
@@ -568,7 +569,7 @@ qyo	情绪
 yya	消息
 yye	现象
 yyi	信息
-yyo	学习
+yyo	学校
 # 数字
 wre	零 0
 bcu	八 8

@@ -1076,3 +1076,6 @@ jvl	九十六
 jvq	九十七
 jvb	九十八
 jvj	九十九
+nh	你好
+kr	可爱
+mm	慢慢

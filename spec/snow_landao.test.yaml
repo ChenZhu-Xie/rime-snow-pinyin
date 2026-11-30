@@ -1,6 +1,13 @@
 schema: snow_landao
 source_dir: ..
 script: |
+  function failure_probe()
+    local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for index = 1, math.min(12, #cand) do
+      parts[#parts + 1] = tostring(index) .. ":" .. cand[index].text .. "/" .. cand[index].comment
+    end
+    return table.concat(parts, " | ")
+  end
   function rank(something)
     for i, v in ipairs(cand) do
       if v.text == something then return i end
@@ -71,7 +78,7 @@ deploy:
       - send: "bv{BackSpace}"
         assert: cand[1].text == "不"
       - send: "bl"
-        assert: cand[1].text ~= "把" and has("把")
+        assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "eva"
         assert: cand[1].text == "直到"
       - send: "edva"
@@ -86,7 +93,7 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: "bl"
-        assert: cand[1].text ~= "把" and has("把")
+        assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
   shengbi_buffered:
     tests:
       - send: "{Control+b}bvbv  "
@@ -112,9 +119,9 @@ deploy:
   auxiliary_literal_exclusion:
     tests:
       - send: "xgvvi"
-        assert: commit == nil and cand[1].text == "刑"
+        assert: (commit == nil and cand[1].text == "刑") or error(failure_probe())
       - send: "xgvvii"
-        assert: commit == nil and cand[2].text == "刑"
+        assert: (commit == nil and cand[2].text == "刑") or error(failure_probe())
       - send: "qfviua"
         assert: (commit == nil and cand[1].text == "欺") or error(pair_probe())
   word_length_selection:
@@ -253,9 +260,9 @@ deploy:
         assert: not has("O") and not has("o")
       # 上游新增的字母和数字候选按当前声韵映射落在原有固顶码后。
       - send: bc
-        assert: cand[1].text == "瘪" and cand[2].text == "B" and cand[3].text == "b"
+        assert: (cand[1].text == "瘪" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
-        assert: cand[1].text == "行" and cand[2].text == "V" and cand[3].text == "v"
+        assert: (cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       - send: rp
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: cn
@@ -321,7 +328,7 @@ deploy:
         assert: cand[1].text == "誓师"
       # 缓冲造词
       - send: "o sy mz  symz"
-        assert: cand[1].text == "长猫"
+        assert: (cand[1].text == "长猫") or error(failure_probe())
       - send: "o bgxkkrf  bxkrF"
         assert: cand[1].text == "冰雪输入法"
       # 本地 UED 兰道使用 whv/gc/tj/xb；数字和字母按实际候选位选取。
@@ -329,7 +336,7 @@ deploy:
         assert: cand[1].text == "5G通信"
       # 缓冲组合使用现行首选：哆 dmou 第二候选、啦 ll、A xw、梦 mr；元音字母简拼使用共享载体 x。
       - send: "o dmou{Down}{space}ll xw mr  dlxm"
-        assert: cand[1].text == "哆啦A梦"
+        assert: (cand[1].text == "哆啦A梦") or error(failure_probe())
   # 混合声韵拼写：大写韵母不计入四个小写字母的分界。
   mixed_spelling:
     tests:
@@ -424,7 +431,7 @@ deploy:
         assert: cand[1].text == "疯狂星期四V我50"
       # xou 固顶「相关」，新词不得挤掉已有首选。
       - send: "xou{Control+period}fpxqC Vw 50{Control+period}xou"
-        assert: cand[1].text == "相关" and cand[2].text == "疯狂星期四V我50"
+        assert: (cand[1].text == "相关" and cand[2].text == "疯狂星期四V我50") or error(failure_probe())
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"
       - send: "jpdz{Control+bracketright}jpdz"

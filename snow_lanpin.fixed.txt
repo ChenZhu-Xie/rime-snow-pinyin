@@ -46,7 +46,7 @@ wz	文字
 xh	喜欢
 xm	下面
 xw	希望
-xx	信息
+xx	学校
 xy	相应
 xz	现在
 yc	因此
@@ -81,6 +81,7 @@ wx	无须
 xs	形成
 ym	以免
 yp	用品
+jm	见面
 # 630
 ba	边
 baa	不过
@@ -109,7 +110,7 @@ cai	参与
 cau	所谓
 cav	随后
 ci	此
-cia	四周
+cia	措施
 cii	参加
 civ	随之
 co	次
@@ -180,6 +181,7 @@ fuv	防止
 fv	夫
 fva	范围
 fvu	反而
+fvv	符合
 ga	给
 gaa	各自
 gai	根据
@@ -216,7 +218,7 @@ huu	很好
 huv	孩子
 hv	还
 hva	后来
-hvi	忽然
+hvi	欢迎
 hvv	回答
 ja	经
 jaa	借助
@@ -432,7 +434,7 @@ wv	无
 wva	为何
 wvu	五年
 xa	线
-xaa	现象
+xaa	限制
 xai	相对
 xau	显示
 xav	形式
@@ -822,6 +824,7 @@ zl	扎
 dy	挡
 hy	行
 lj	亮
+mr	梦
 # 字母
 bco	B b
 pco	P p

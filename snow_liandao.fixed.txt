@@ -217,7 +217,7 @@ mp	末
 mq	慢
 mr	骂
 ms	吗
-mt	帽
+mt	梦
 mw	妹
 mx	妈
 my	卖
@@ -740,7 +740,7 @@ mav	免费
 mi	明
 mia	每回
 mii	每个
-mio	没错
+mio	美食
 miv	马上
 mo	门
 moi	明显
@@ -784,6 +784,7 @@ nvo	那样
 nvu	能否
 nvv	难于
 pa	皮
+paa	捆绑
 pai	排除
 pao	可以
 pau	开始
@@ -801,6 +802,7 @@ pou	判断
 pov	开放
 pu	看
 pua	快乐
+puo	可爱
 puu	看待
 puv	控制
 pv	可
@@ -884,7 +886,7 @@ svo	出来
 svu	持有
 svv	处理
 ta	她
-tai	退出
+tai	团队
 tau	添加
 tav	推导
 ti	同
@@ -961,7 +963,7 @@ xuv	学生
 xv	下
 xva	相比
 xvi	需要
-xvo	下来
+xvo	学校
 xvu	现在
 xvv	显示
 ya	也
@@ -1027,7 +1029,7 @@ zvv	昨天
 # 字母
 bc	包 B b
 pc	坑 P p
-mc	∅ M m
+mc	猫 M m
 fc	风 F f
 dc	刀 D d
 tc	挑 T t

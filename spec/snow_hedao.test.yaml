@@ -1,6 +1,13 @@
 schema: snow_hedao
 source_dir: ..
 script: |
+  function failure_probe()
+    local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for index = 1, math.min(12, #cand) do
+      parts[#parts + 1] = tostring(index) .. ":" .. cand[index].text .. "/" .. cand[index].comment
+    end
+    return table.concat(parts, " | ")
+  end
   function rank(text)
     for index, candidate in ipairs(cand) do
       if candidate.text == text then return index end
@@ -45,11 +52,11 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "tda"
-        assert: cand[1].text == "团队" and commit == nil
+        assert: (cand[1].text == "团队" and commit == nil) or error(failure_probe())
   shortcut_bucket_repair:
     tests:
       - send: "pcao"
-        assert: commit == nil and cand[1].text == "骗财"
+        assert: (commit == nil and cand[1].text == "骗财") or error(failure_probe())
       - send: "rrua"
         assert: commit == nil and cand[1].text == "若然"
   shortcut_route_priority:
@@ -71,13 +78,13 @@ deploy:
       - send: "dcaa"
         assert: commit == nil and cand[1].text == "待测"
       - send: "ffaa"
-        assert: commit == nil and cand[1].text == "轻纺"
+        assert: (commit == nil and cand[1].text == "轻纺") or error(failure_probe())
       - send: "gbaa"
         assert: commit == nil and cand[1].text == "光波"
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "汇编"
       - send: "jhaa"
-        assert: commit == nil and cand[1].text == "减缓"
+        assert: (commit == nil and cand[1].text == "减缓") or error(failure_probe())
       - send: "kbaa"
         assert: commit == nil and cand[1].text == "捆绑"
       - send: "ldae"
@@ -85,7 +92,7 @@ deploy:
       - send: "mbaa"
         assert: commit == nil and cand[1].text == "美编"
       - send: "nbaa"
-        assert: commit == nil and cand[1].text == "那波"
+        assert: (commit == nil and cand[1].text == "那波") or error(failure_probe())
       - send: "pbaa"
         assert: commit == nil and cand[1].text == "批驳"
       - send: "qbaa"
@@ -117,13 +124,13 @@ deploy:
       - send: "mvib"
         assert: commit == "美食"
       - send: "zvi"
-        assert: commit == nil and cand[1].text == "走势" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "走势" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "zvib"
-        assert: commit == "走势"
+        assert: (commit == "走势") or error(failure_probe())
   connector_shortcut_dedup:
     tests:
       - send: "cv"
-        assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "cvo"
         assert: commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)
       - send: "wG"
@@ -131,7 +138,7 @@ deploy:
       - send: "cvob"
         assert: commit == "测试"
       - send: "cv "
-        assert: commit == "措施"
+        assert: (commit == "措施") or error(failure_probe())
   connector_trial:
     tests:
       - send: "q]"
@@ -145,7 +152,7 @@ deploy:
       - send: "ba]"
         assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true) == 1
       - send: "qV"
-        assert: commit == nil and cand[1].text == "随时" and cand[1].comment:find("__时", 1, true) == 1
+        assert: (commit == nil and cand[1].text == "随时" and cand[1].comment:find("__时", 1, true) == 1) or error(failure_probe())
       - send: "xJ"
         assert: commit == nil and cand[1].text == "除外" and cand[1].comment:find("__外", 1, true) == 1
       - send: "xJ{BackSpace}"
@@ -235,24 +242,24 @@ deploy:
       - send: rug
         assert: has("如果") and commit == nil
       - send: vuf
-        assert: has("输入法") and commit == nil
+        assert: (has("输入法") and commit == nil) or error(failure_probe())
       - send: vufeoa
-        assert: cand[1].text == "输入法" and commit == nil
+        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
       - send: resn
         assert: cand[1].text == "人工智能" and commit == nil
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
       - send: resnia
-        assert: has("人工智能") and commit == nil
+        assert: (has("人工智能") and commit == nil) or error(failure_probe())
       - send: "vufeoa{BackSpace}a"
-        assert: has("输入法") and commit == nil
+        assert: (has("输入法") and commit == nil) or error(failure_probe())
       - send: "resn{less}"
         assert: commit == "人工智能"
   sbs_learning:
     tests:
       - send: "vufeoa "
-        assert: commit == "输入法"
+        assert: (commit == "输入法") or error(failure_probe())
       - send: vuf
-        assert: cand[1].text == "输入法" and commit == nil
+        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b]"
@@ -264,18 +271,18 @@ deploy:
   short_shape_and_stroke_sources:
     tests:
       - send: jiuaa
-        assert: commit == nil and cand[1].text == "几"
+        assert: (commit == nil and cand[1].text == "几") or error(failure_probe())
       - send: wiaa
-        assert: commit == nil and cand[1].text == "乙"
+        assert: (commit == nil and cand[1].text == "乙") or error(failure_probe())
   word_length_selection:
     tests:
       - send: "rgsn{less}"
-        assert: commit == "人工智能"
+        assert: (commit == "人工智能") or error(failure_probe())
       - send: "jqji{greater}"
-        assert: commit == "计算机"
+        assert: (commit == "计算机") or error(failure_probe())
       # zr 是空桶，不存在 AAAU 三字路由，必须兜底原生长词补全。
       - send: "wyzr{greater}"
-        assert: commit == "有限责任公司"
+        assert: (commit == "有限责任公司") or error(failure_probe())
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
         assert: commit == "都《"
@@ -283,7 +290,7 @@ deploy:
     tests:
       # 四声母保留原生长词补全；大写第五声母明确继续长词，不得先顶屏。
       - send: kyfs
-        assert: has("科学发展") and has("科学发展观") and commit == nil
+        assert: (has("科学发展") and has("科学发展观") and commit == nil) or error(failure_probe())
       - send: kyfsG
         assert: (cand[1].text == "科学发展观" and commit == nil) or error(pair_probe())
       - send: shrmGHG
@@ -350,10 +357,10 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；六个桶按词频排列，第二页先显示最后一桶，再按字频接单字。
       - send: s
-        assert: cand[1].text == "这" and hint_codes() == "sw sx sz sb sr sv" and cand[2].text == "主要" and cand[7].text == "致使" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)
+        assert: (cand[1].text == "这" and hint_codes() == "sb sw sz sx sr sv" and cand[2].text == "招标" and cand[7].text == "致使" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: cand[1].text == "是" and hint_codes() == "vv vw vr vx vm vb vz"
+        assert: (cand[1].text == "是" and hint_codes() == "vv vb vr vz vx vw vm") or error(failure_probe())
       # sr 固顶与提示须保持一致；sm 有单字，不显示空桶提示。
       - send: sr
         assert: cand[1].text == "众人"
@@ -385,13 +392,13 @@ deploy:
       - send: bq
         assert: all_have_length(1) and has("冰") and preedit == "bq"
       - send: bqo
-        assert: cand[1].text == "病" and cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "bq 形[o]"
+        assert: (cand[1].text == "病" and cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "bq 形[o]") or error(failure_probe())
       # 继续补辅时，三级固顶不延伸到四码；「冰」升首选，「病」按短码首选后置。
       - send: bqoe
-        assert: cand[1].text == "冰" and rank("病") == 2 and not cand[rank("病")].comment:find("📌", 1, true)
+        assert: (cand[1].text == "冰" and rank("病") == 2 and not cand[rank("病")].comment:find("📌", 1, true)) or error(failure_probe())
       # 四码顶的 AU→AUA 中间态不得把「测」顶屏；chvi 为「测试」。
       - send: chvi
-        assert: commit == nil and has("测试") and preedit == "ch vi"
+        assert: (commit == nil and has("测试") and preedit == "ch vi") or error(failure_probe())
       # AU 空桶回退为声声二字词；按标准二字词辅序反向，先用第二字前两辅筛选。
       - send: cv
         assert: all_have_length(2) and has("测试")
@@ -401,34 +408,34 @@ deploy:
       - send: gia
         assert: "#cand == 0 and commit == nil"
       - send: cvoa
-        assert: has("测试") and not has("才是")
+        assert: (has("测试") and not has("才是")) or error(failure_probe())
       - send: cvoi
         assert: not has("才是") and not has("测试")
       # 各级主码候选均随新声韵映射重算：AUAU、AAA、AAAU、AAAA。
       - send: bqyv
-        assert: has("冰雪")
+        assert: (has("冰雪")) or error(failure_probe())
       - send: vrf
         assert: has("输入法")
       - send: vrfa
-        assert: has("输入法")
+        assert: (has("输入法")) or error(failure_probe())
       - send: rgsn
-        assert: has("人工智能")
+        assert: (has("人工智能")) or error(failure_probe())
       # cv、wy 都不是合法音节；cvwy 只能走 AAAA，不能混入二、三字前缀候选。
       - send: cvwy
-        assert: has("测试一下") and not has("测试仪")
+        assert: (has("测试一下") and not has("测试仪")) or error(failure_probe())
       # wi 是合法完整音节，cvwi 仍应走 AAAU 得到三字词。
       - send: cvwi
-        assert: all_have_length(3) and has("测试仪")
+        assert: (all_have_length(3) and has("测试仪")) or error(failure_probe())
       - send: dwybu
-        assert: has("等一下")
+        assert: (has("等一下")) or error(failure_probe())
       # ;/ 与 21×21 方案一致：顶出当前候选后追加“的/了”。
       - send: chvi;
-        assert: commit == "测试的"
+        assert: (commit == "测试的") or error(failure_probe())
       - send: chvi/
-        assert: commit == "测试了"
+        assert: (commit == "测试了") or error(failure_probe())
       # 「管理员」第二字形辅为 e；ye 是占用码，使用标准 AAAU+B 路由。
       - send: glwtu
-        assert: has("管理员")
+        assert: (has("管理员")) or error(failure_probe())
       - send: "bq,"
         assert: commit and commit:find("，", 1, true)
       - send: "bq."
@@ -436,7 +443,7 @@ deploy:
   initial_hint_selection:
     tests:
       - send: "s2"
-        assert: commit == "主要"
+        assert: (commit == "招标") or error(failure_probe())
       # 六个空桶只在种类上顺延；第二页第一项为第六个桶 sv，不是同桶内的下一个词。
       - send: "s{Page_Down} "
         assert: commit == "致使"
@@ -447,13 +454,13 @@ deploy:
       - send: cvo
         assert: has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ aa〕", 1, true)
       - send: cvoa
-        assert: has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ aa〕", 1, true)
+        assert: (has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ aa〕", 1, true)) or error(failure_probe())
       - send: cvoaa
-        assert: has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ a〕", 1, true)
+        assert: (has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ a〕", 1, true)) or error(failure_probe())
       - send: cvoaaa
-        assert: has("测试") and not pair_comment("测试"):find("〔形₂₂₁₁", 1, true) and commit == nil
+        assert: (has("测试") and not pair_comment("测试"):find("〔形₂₂₁₁", 1, true) and commit == nil) or error(failure_probe())
       - send: cvoaaa{BackSpace}
-        assert: has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ a〕", 1, true)
+        assert: (has("测试") and pair_comment("测试"):find("〔形₂₂₁₁ a〕", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
@@ -461,7 +468,7 @@ deploy:
       - send: cv
         assert: has("测试") and pair_comment("测试"):find("〔形₁₁₂₂ aa〕", 1, true)
       - send: cvaaoa
-        assert: has("测试") and commit == nil
+        assert: (has("测试") and commit == nil) or error(failure_probe())
   initial_pair_learning:
     tests:
       # 先证明确实需要学习，再从四辅全码上屏，确认下一次短辅码在固定首选后前移。

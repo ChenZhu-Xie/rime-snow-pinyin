@@ -77,7 +77,7 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 		{
 			id: "vacant-paging",
 			keys: "f{Page_Down}{Page_Up}",
-			page: "负责",
+			page: "复杂",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/zhudao.md" },

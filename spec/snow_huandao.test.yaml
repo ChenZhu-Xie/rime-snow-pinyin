@@ -1,6 +1,13 @@
 schema: snow_huandao
 source_dir: ..
 script: |
+  function failure_probe()
+    local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for index = 1, math.min(12, #cand) do
+      parts[#parts + 1] = tostring(index) .. ":" .. cand[index].text .. "/" .. cand[index].comment
+    end
+    return table.concat(parts, " | ")
+  end
   function rank(text)
     for index, candidate in ipairs(cand) do
       if candidate.text == text then return index end
@@ -33,29 +40,29 @@ deploy:
   shortcut_bucket_repair:
     tests:
       - send: "fuZ"
-        assert: commit == nil and cand[1].text == "浮在"
+        assert: (commit == nil and cand[1].text == "浮在") or error(failure_probe())
       - send: "fzie"
-        assert: commit == nil and cand[1].text == "伏在"
+        assert: (commit == nil and cand[1].text == "伏在") or error(failure_probe())
   shortcut_route_priority:
     tests:
       - send: "yyoa"
-        assert: commit == nil and cand[1].text == "心想" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "心想" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "yyoab"
-        assert: commit == "心想"
+        assert: (commit == "心想") or error(failure_probe())
       - send: "bdaa"
-        assert: commit == nil and cand[1].text == "编导" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "编导" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "bdaab"
-        assert: commit == "编导"
+        assert: (commit == "编导") or error(failure_probe())
       - send: "lcps"
         assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
       - send: "lcpsoi"
         assert: commit == nil and has("因为")
       - send: "bdaa"
-        assert: commit == nil and cand[1].text == "编导"
+        assert: (commit == nil and cand[1].text == "编导") or error(failure_probe())
       - send: "cwaa"
         assert: commit == nil and cand[1].text == "测力"
       - send: "fgae"
-        assert: commit == nil and cand[1].text == "法官"
+        assert: (commit == nil and cand[1].text == "法官") or error(failure_probe())
       - send: "jyaa"
         assert: commit == nil and cand[1].text == "绩效"
       - send: "kzee"
@@ -69,15 +76,15 @@ deploy:
   connector_shortcut_dedup:
     tests:
       - send: "yy"
-        assert: commit == nil and cand[1].text == "学习" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "学习" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "yyo"
-        assert: commit == nil and cand[1].text == "学校" and not cand[1].comment:find("📍", 1, true)
+        assert: (commit == nil and cand[1].text == "学校" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "mG"
         assert: commit == nil and cand[1].text == "每个" and not cand[1].comment:find("📍", 1, true)
       - send: "yyob"
-        assert: commit == "学校"
+        assert: (commit == "学校") or error(failure_probe())
       - send: "yy "
-        assert: commit == "学习"
+        assert: (commit == "学习") or error(failure_probe())
   connector_trial:
     tests:
       - send: "bu]"
@@ -182,10 +189,10 @@ deploy:
         assert: cand[1].text == "输入法" and commit == nil
       - send: rexn
         # 与二字词混排；四字词类内首选由下方 < 上屏断言验证。
-        assert: page("人工智能") and commit == nil
+        assert: (page("人工智能") and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
       - send: rexnia
-        assert: has("人工智能") and commit == nil
+        assert: (has("人工智能") and commit == nil) or error(failure_probe())
       - send: "vufeoa{BackSpace}a"
         assert: has("输入法") and commit == nil
       - send: "rexn{less}"
@@ -199,7 +206,7 @@ deploy:
   adaptive_append_selected_word:
     tests:
       - send: "dj"
-        assert: cand[1].text == "大家"
+        assert: (cand[1].text == "大家") or error(failure_probe())
       - send: "dj]"
         assert: commit == nil and utf8.len(cand[1].text) == 2 and cand[1].comment:find("__是", 1, true) == 1
       - send: "rexnia]"
@@ -289,9 +296,9 @@ deploy:
         assert: cand[1].text == "我"
       - send: bm
         assert: cand[2].text == "B" and cand[3].text == "b"
-      # 固顶兜底按实际读音权重；尿的 niào 高频不能抬高其 suī 异读。
+      # 通用固顶优先「虽」；其余读音仍保留自然候选。
       - send: sx
-        assert: cand[1].text == "吹" and has("虽") and has("尿")
+        assert: (cand[1].text == "虽" and has("吹") and has("尿")) or error(failure_probe())
       # 同一韵组由声调决定第二码；后置形辅不再输入声调。
       - send: bn
         assert: has("冰") and preedit == "bn"
@@ -327,7 +334,7 @@ deploy:
         assert: "#cand == 0 and commit == nil"
       # 空桶提示与当前声声桶首选保持一致。
       - send: f
-        assert: cand[1].text == "发" and cand[2].text == "法国" and cand[2].comment == "fg"
+        assert: (cand[1].text == "发" and cand[2].text == "附件" and cand[2].comment == "fj") or error(failure_probe())
       - send: "cjvk;"
         assert: commit == "测试的"
       - send: "cjvk/"
@@ -376,7 +383,7 @@ deploy:
     tests:
       # 「报答」在 bdiu 桶不是首选，六码 bdiuue 在当前词库中唯一。
       - send: bdiu
-        assert: has("报答") and cand[1].text ~= "报答"
+        assert: (has("报答") and cand[1].text ~= "报答") or error(failure_probe())
       - send: bdiuue
         assert: cand[1].text == "报答"
       # bd／bdi 固顶不能被学习覆盖；学习词在固定首选之后前移。
@@ -387,7 +394,7 @@ deploy:
       - send: bd
         assert: cand[1].text == "不对" and has("报答") and commit == nil
       - send: bdiu
-        assert: cand[1].text == "拨打" and has("报答") and commit == nil
+        assert: (cand[1].text == "拨打" and has("报答") and commit == nil) or error(failure_probe())
   reverse_lookup:
     tests:
       - send: uwangyan

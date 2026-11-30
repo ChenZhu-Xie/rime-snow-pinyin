@@ -84,7 +84,7 @@ lu	做
 l;	子
 l,	意
 l.	那 L l
-l/	0 零
+l/	∅ 0 零
 ga	后
 go	所
 ge	个
@@ -110,7 +110,7 @@ h;	点
 h,	业
 h.	先 H h
 h/	种
-ja	9 九
+ja	∅ 9 九
 jo	说
 je	多
 ji	以
@@ -492,7 +492,7 @@ mx,	象
 mzi	名字
 mco	没错
 mc,	厂
-msi	水
+msi	水 巳
 ms,	马上
 mri	旧
 mwa	瓦
@@ -1899,3 +1899,9 @@ ysyn	胸
 yrlg	零
 ywlh	雾
 ywyn	脑
+fhe	符合
+nho	你好
+zx	筑
+rri	昌
+kvna	泽
+rrri	晶

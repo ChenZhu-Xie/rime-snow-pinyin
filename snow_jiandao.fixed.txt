@@ -40,7 +40,7 @@ je	产生
 qe	其实
 qz	正在
 wm	我们
-be	不少
+be	表示
 hk	何况
 jz	记载
 km	快慢
@@ -95,7 +95,7 @@ co	次
 coa	测试
 coi	此时
 cou	材料
-cov	此次
+cov	措施
 cu	错
 cua	此外
 cuu	此后
@@ -265,6 +265,7 @@ jvo	均可
 jvu	均有
 jvv	基于
 ka	孔
+kaa	捆绑
 kai	看出
 kao	可以
 kau	开始
@@ -320,7 +321,7 @@ mav	免费
 mi	明
 mia	每回
 mii	每个
-mio	没错
+mio	美食
 miv	马上
 mo	门
 moi	每日
@@ -364,6 +365,7 @@ nvo	那样
 nvu	能否
 nvv	难于
 pa	皮
+paa	批驳
 pai	排除
 pau	譬如
 pi	品
@@ -442,10 +444,11 @@ suv	三年
 sv	死
 sva	三万
 svi	四五
+svo	随地
 svu	所有
 svv	三天
 ta	她
-tai	退出
+tai	团队
 tau	添加
 tav	推导
 ti	同
@@ -522,7 +525,7 @@ xuv	学生
 xv	下
 xva	相比
 xvi	需要
-xvo	下来
+xvo	学校
 xvu	现在
 xvv	显示
 ya	也
@@ -905,6 +908,7 @@ dp	挡
 hp	行
 jw	春
 ly	弄
+mr	梦
 bc	表 B b
 pc	票 P p
 mc	秒 M m
@@ -966,6 +970,7 @@ mhu	卖
 msa	妈
 mso	骂
 mwa	妹
+mzu	猫
 neo	呢
 qgo	情
 qrv	正

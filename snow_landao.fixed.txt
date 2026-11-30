@@ -40,7 +40,7 @@ ws	完成
 wt	问题
 wz	文字
 xm	下面
-xx	信息
+xx	学校
 xy	相应
 xz	现在
 ye	一直
@@ -73,6 +73,7 @@ wx	无须
 xs	形成
 ym	以免
 yp	用品
+jm	见面
 fc	发送 F f
 zc	再次 Z z
 cc	从此 C c
@@ -122,7 +123,7 @@ co	次
 coa	所谓
 coi	此时
 cou	随着
-cov	层次
+cov	措施
 cu	所
 cua	虽然
 cuo	三十
@@ -344,7 +345,7 @@ mav	免费
 mi	明
 mia	每回
 mii	每个
-mio	没错
+mio	美食
 miv	马上
 mo	门
 moi	每日
@@ -387,6 +388,7 @@ nvo	那样
 nvu	能否
 nvv	难于
 pa	皮
+paa	捆绑
 pai	排除
 pao	可以
 pau	开始
@@ -404,6 +406,7 @@ pou	判断
 pov	开放
 pu	看
 pua	快乐
+puo	可爱
 puu	看待
 puv	控制
 pv	可
@@ -519,6 +522,7 @@ wiv	为何
 wo	为
 woa	无论
 woi	五日
+woo	晚安
 wou	完善
 wov	文章
 wu	外
@@ -941,6 +945,7 @@ zl	扎
 dy	挡
 hy	行
 lj	亮
+mr	梦
 bc	∅ B b
 pc	块 P p
 mc	∅ M m
@@ -998,6 +1003,7 @@ mda	妹
 mku	卖
 mla	妈
 mlo	骂
+mzu	猫
 nso	呢
 phi	苦
 pkv	开

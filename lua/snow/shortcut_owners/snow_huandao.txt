@@ -554,6 +554,7 @@ fsW	放来	4
 fu]	抚上	3
 fuD	浮多	4
 fuG	服过	4
+fuh	符合	4
 fuH	服后	4
 fuP	扶我	4
 fuW	福来	4
@@ -924,6 +925,7 @@ jaH	见后	4
 jaj	间接	4
 jal	建议	4
 jaL	建有	4
+jam	见面	4
 jaN	键能	4
 jaP	见我	4
 jaW	卷来	4
@@ -995,6 +997,7 @@ jhZ	聚在	4
 ji]	卷上	3
 jid	简单	4
 jiG	剪过	4
+jih	减缓	4
 jil	检验	4
 jiL	简要	4
 jiP	减为	4
@@ -1479,6 +1482,7 @@ lX	有中	3
 ly	有些	3
 lY	一些	3
 lya	也许	3
+lyaa	涌现	4
 lyao	允许	4
 lye	一下	3
 lyee	一项	4
@@ -1523,7 +1527,7 @@ mep	每晚	4
 meP	忙为	4
 mer	每日	4
 met	每天	4
-mev	没事	4
+mev	美食	4
 meV	每时	4
 meW	没来	4
 mex	每周	4
@@ -1676,6 +1680,7 @@ nnP	捏我	4
 no]	你是	3
 noB	你别	4
 noG	你过	4
+noh	你好	4
 noL	你有	4
 noP	你为	4
 noW	你来	4
@@ -1799,6 +1804,7 @@ piH	盘后	4
 piN	皖能	4
 piP	玩我	4
 piq	完全	4
+pir	晚安	4
 pis	完成	4
 piv	完善	4
 piW	晚来	4
@@ -2488,6 +2494,7 @@ thP	太为	4
 thW	泰来	4
 ti]	填上	3
 tiB	谈不	4
+tid	团队	4
 tiD	痰多	4
 tiG	谈过	4
 tiJ	坛经	4
@@ -3197,6 +3204,7 @@ yeP	想为	4
 yeS	想除	4
 yev	享受	4
 yeW	想来	4
+yey	详细	4
 yeY	想些	4
 yeZ	想在	4
 yF	西非	3
@@ -3333,16 +3341,18 @@ yxL	镶有	4
 yxN	相能	4
 yxS	相除	4
 yxZ	镶在	4
-yy	详细	3
+yy	学习	3
 yY	险些	3
 yya	消息	3
+yyaa	细心	4
 yye	现象	3
 yyei	相信	4
 yyi	信息	3
 yyie	休息	4
 yyio	信心	4
 yyiu	小心	4
-yyo	学习	3
+yyo	学校	3
+yyoa	心想	4
 yZ	现在	3
 yz]	膝上	3
 yzB	惜别	4

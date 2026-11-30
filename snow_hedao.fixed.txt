@@ -241,7 +241,9 @@ mea	妹
 mf	买
 mfu	卖
 mh	么
+mj	梦
 mk	毛
+mku	猫
 ml	满
 mo	末
 mq	明
@@ -467,7 +469,7 @@ bw	便于
 by	不行
 cb	从不
 cc	层次
-cv	次数
+cv	措施
 cw	次要
 cx	此处
 cz	存在
@@ -480,11 +482,12 @@ gr	个人
 gw	关于
 hb	何必
 hr	忽然
-hw	回应
+hw	怀疑
 hx	何处
 jh	维护
 jk	均可
 jy	进行
+kb	捆绑
 kr	客人
 kv	开始
 kw	可以
@@ -494,6 +497,7 @@ mg	每个
 mt	明天
 mv	没事
 ng	哪个
+pb	批驳
 ph	配合
 pt	普通
 pv	平时
@@ -543,7 +547,7 @@ zb	左边
 zc	自此
 zq	总算
 zr	做人
-zv	总数
+zv	最少
 zw	足以
 zx	早晨
 # 声声辅简词
@@ -565,6 +569,7 @@ bmu	避免
 bte	白天
 bti	不同
 bto	标题
+bve	表示
 bvi	不少
 bvu	本身
 bwe	必要
@@ -610,7 +615,7 @@ hvi	火上
 hvu	合适
 hwa	何以
 hwo	回忆
-hwu	怀疑
+hwu	欢迎
 hza	孩子
 hzi	合作
 jha	较好
@@ -631,6 +636,7 @@ mci	没错
 mco	每次
 mte	每天
 mve	描述
+mvi	美食
 nba	那边
 nbo	内部
 nge	难过
@@ -671,7 +677,7 @@ sxa	支出
 sxi	支持
 sza	桌子
 sze	正在
-tda	推导
+tda	团队
 tde	听到
 tdi	特点
 tdo	态度
@@ -754,8 +760,8 @@ zsi	阻止
 zso	总之
 zsu	作者
 zve	做事
-zvi	最少
-zvo	暂时
+zvi	走势
+zvo	总数
 zvu	自身
 zwa	早已
 zwe	怎样

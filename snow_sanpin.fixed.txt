@@ -48,7 +48,7 @@ je	产生
 qe	其实
 qz	正在
 wm	我们
-be	不少
+be	表示
 hk	何况
 jz	记载
 km	快慢
@@ -88,6 +88,7 @@ cai	参与
 cau	此外
 cav	材料
 ci	此
+cia	措施
 cii	参加
 co	次
 cu	错
@@ -195,7 +196,7 @@ huu	很好
 huv	孩子
 hv	还
 hva	后来
-hvi	忽然
+hvi	欢迎
 hvv	回答
 ja	经
 jaa	继续
@@ -299,6 +300,7 @@ po	怕
 pu	片
 pv	平
 pva	配合
+pvi	批驳
 pvv	排除
 qa	展
 qaa	注意
@@ -399,7 +401,7 @@ xa	线
 xaa	现在
 xai	相应
 xau	显示
-xav	形式
+xav	学校
 xi	小
 xia	信息
 xii	相关
@@ -787,6 +789,7 @@ dp	挡
 hp	行
 jw	春
 ly	弄
+mr	梦
 # 字母
 bco	B b
 pco	P p

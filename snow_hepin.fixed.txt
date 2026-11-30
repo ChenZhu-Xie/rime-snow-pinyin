@@ -176,6 +176,7 @@ md	门
 me	每
 mf	买
 mh	么
+mj	梦
 mk	毛
 ml	满
 mo	末
@@ -377,11 +378,12 @@ gz	工作
 hb	伙伴
 hr	忽然
 hv	火上
-hw	回应
+hw	怀疑
 hx	何处
 jh	维护
 jk	均可
 jy	无效
+kb	捆绑
 kr	客人
 kv	开始
 kw	可以
@@ -390,8 +392,9 @@ ld	两点
 mc	每次
 mg	每个
 mt	明天
-mv	描述
+mv	没事
 ng	能够
+pb	批驳
 ph	配合
 pt	普通
 pv	平时
@@ -416,7 +419,7 @@ sv	致使
 sw	注意
 sx	正常
 tb	特别
-td	态度
+td	团队
 tr	他人
 tv	听说
 tw	同意
@@ -444,7 +447,7 @@ zb	左边
 zq	总算
 zr	做人
 zs	总之
-zv	做事
+zv	走势
 zw	作用
 zx	最初
 # 声声辅简词
@@ -465,6 +468,7 @@ bmi	爸妈
 bmu	避免
 bte	不同
 bti	白天
+bva	表示
 bve	八十
 bvi	本身
 bvu	不少
@@ -478,6 +482,7 @@ cca	此次
 ccu	从此
 cva	测试
 cve	此时
+cvi	措施
 cvu	促使
 cwa	参与
 cwu	词语
@@ -507,7 +512,7 @@ hbo	好吧
 hva	合适
 hvi	回收
 hwa	回忆
-hwe	怀疑
+hwe	欢迎
 hwu	何以
 hza	合作
 hzu	孩子
@@ -526,7 +531,8 @@ mbe	明白
 mbi	目标
 mca	没错
 mti	每天
-mva	没事
+mva	描述
+mve	美食
 nba	内部
 nbi	那边
 nga	那个

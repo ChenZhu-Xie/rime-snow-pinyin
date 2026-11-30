@@ -73,6 +73,14 @@ test("补位合并同名段，重复物理码按运行时最后一行生效", ()
 	assert.equal(normalizeFixedSections(normalized), normalized);
 });
 
+test("数字入口在删除首字及重复生成后仍固定第二、三候选", () => {
+	for (const source of ["ja\t痂 9 九\nl/\t㗊 0 零\n", "ja\t9 九\nl/\t0 零\n"]) {
+		const output = filterGeneralFixedContent(source);
+		assert.equal(output, "ja\t∅ 9 九\nl/\t∅ 0 零\n");
+		assert.equal(filterGeneralFixedContent(output), output);
+	}
+});
+
 test("全部生产固顶及备用简词候选都采用审阅后的通用字词", () => {
 	for (const file of readdirSync(rootPath()).filter((name) =>
 		/^snow_.*\.fixed(?:\.\d+)?\.txt$/u.test(name),

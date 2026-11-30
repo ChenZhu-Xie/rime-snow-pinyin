@@ -55,6 +55,9 @@ export function filterGeneralFixedContent(source: string): string {
 				/^[a-z]$/u.test(values[1] ?? "")
 			)
 				values.unshift("∅");
+			// 数字与字母一样有固定的第二、三候选契约；也修复已被旧过滤器压缩的行。
+			if (code.length === 2 && /^[0-9]$/u.test(values[0] ?? ""))
+				values.unshift("∅");
 			return values.length ? [`${code}\t${values.join(" ")}`] : [];
 		})
 		.join("\n");
