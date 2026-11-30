@@ -64,7 +64,7 @@ deploy:
   connector_shortcut_dedup:
     tests:
       - send: "cv"
-        assert: commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)
+        assert: commit == nil and cand[1].text == "从事" and not cand[1].comment:find("📍", 1, true)
       - send: "cvi"
         assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
       - send: "wG"
@@ -72,7 +72,7 @@ deploy:
       - send: "cvib"
         assert: commit == "措施"
       - send: "cv "
-        assert: commit == "测试"
+        assert: commit == "从事"
   connector_trial:
     tests:
       - send: "ba]"
@@ -308,7 +308,7 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；六个桶按词频排列，第二页先显示最后一桶，再按字频接单字。
       - send: s
-        assert: cand[1].text == "这" and hint_codes() == "sx sw sz sv sb sr" and cand[2].text == "章程" and cand[7].text == "众人" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)
+        assert: cand[1].text == "这" and hint_codes() == "sx sw sz sb sr sv" and cand[2].text == "章程" and cand[7].text == "致使" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
         assert: cand[1].text == "是" and hint_codes() == "vx vw vr vv vm vb vz"
@@ -409,7 +409,7 @@ deploy:
       - send: "s2"
         assert: commit == "章程"
       - send: "s{Page_Down} "
-        assert: commit == "众人"
+        assert: commit == "致使"
   initial_pair_four_aux:
     tests:
       - send: cv
@@ -440,4 +440,4 @@ deploy:
       - send: cvaiee
         assert: (cand[1].text == "才睡") or error(pair_probe())
       - send: "cvaiee cva"
-        assert: (cand[1].text == "从事" and cand[2].text == "才睡") or error(pair_probe())
+        assert: (cand[1].text == "测试" and cand[2].text == "才睡") or error(pair_probe())

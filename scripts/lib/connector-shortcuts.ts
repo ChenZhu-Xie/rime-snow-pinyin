@@ -1,3 +1,4 @@
+import { shortcutScore } from "./shortcut-preference";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
@@ -101,7 +102,12 @@ export function allocateShortcuts(
 	});
 	for (const code of codes) {
 		const choice = [...pools.get(code)!]
-			.sort((a, b) => b.weight - a.weight || (a.word < b.word ? -1 : 1))
+			.sort(
+				(a, b) =>
+					shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
+					b.weight - a.weight ||
+					(a.word < b.word ? -1 : 1),
+			)
 			.find((entry) => !used.has(entry.word));
 		if (choice) {
 			selected.push(choice);

@@ -104,3 +104,33 @@ test("append-enabled schemes do not reserve 的 or 了 as one-key first choices"
 	}
 	expect(readFileSync("snow_landao.fixed.txt", "utf8")).toMatch(/^l\t来\r?$/mu);
 });
+
+test("logical vocabulary wins bounded frequency tradeoffs, rare terms do not", () => {
+	const candidate = (word: string, weight: number): Shortcut => ({
+		code: "xx",
+		word,
+		weight,
+		route: "SS",
+		cost: 3,
+	});
+	const choose = (...entries: Shortcut[]) =>
+		allocateShortcuts(new Map([["xx", entries]]), new Set())[0].word;
+	expect(choose(candidate("市场", 500000), candidate("否则", 100000))).toBe(
+		"否则",
+	);
+	expect(choose(candidate("市场", 500000), candidate("否则", 9000))).toBe(
+		"市场",
+	);
+	expect(choose(candidate("市场", 500000), candidate("否则", 50000))).toBe(
+		"市场",
+	);
+	expect(choose(candidate("市场", 500000), candidate("帮忙", 300000))).toBe(
+		"帮忙",
+	);
+	expect(
+		allocateShortcuts(
+			new Map([["xx", [candidate("否则", 500000), candidate("市场", 500000)]]]),
+			new Set(["否则"]),
+		)[0].word,
+	).toBe("市场");
+});
