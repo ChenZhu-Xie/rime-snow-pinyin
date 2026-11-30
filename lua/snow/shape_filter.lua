@@ -418,6 +418,13 @@ end
 ---@param candidate? Candidate
 function filter.handle_candidate(text, shape_input, env, state, candidate)
   state = state or current_state(env)
+  -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
+  if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
+      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")
+      and utf8.len(text) == 1 and candidate
+      and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
+    return true, " 首笔[" .. state.current:sub(2) .. "]", nil
+  end
   -- 声笔字的第二码是首笔，不是部件或声调；固顶表已验证该 105 字的首笔。
   if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")
@@ -520,7 +527,13 @@ function filter.func(translation, env)
     end
     if show then
       if comment then snow.comment(candidate, comment) end
-      if prompt then candidate.preedit = candidate.preedit .. prompt end
+      if prompt then
+        if prompt:sub(1, #" 首笔[") == " 首笔[" then
+          candidate.preedit = state.current:sub(1, 1) .. prompt
+        else
+          candidate.preedit = candidate.preedit .. prompt
+        end
+      end
       has_match = true
       yield(candidate)
     end

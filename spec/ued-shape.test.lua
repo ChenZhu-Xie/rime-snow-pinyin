@@ -58,3 +58,11 @@ for _, case in ipairs({
   assert(table.concat(actual, ",") == table.concat(case[4], ","), case[1] .. " " .. case[2])
 end
 print("UED：兰道 12/231/23 形辅过滤及兰道、兰拼字位导航通过")
+
+for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
+  for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
+    local accepted, prompt = filter.handle_candidate("把", "", env,
+      { id = id, current = "b" .. key }, { comment = "📌" })
+    assert(accepted and prompt == " 首笔[" .. key .. "]", id .. ": embedded " .. key)
+  end
+end
