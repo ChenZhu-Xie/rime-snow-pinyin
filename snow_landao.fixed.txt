@@ -736,7 +736,7 @@ leo	六 6
 lgv	零 0
 lh	路
 lm	落
-ln	懒
+ln	蓝
 lp	连
 lq	聊
 lr	冷
@@ -872,7 +872,7 @@ zs	则
 zw	走
 zx	嘴
 zz	早
-bj	伯
+bj	博
 bz	抱
 cb	存
 ce	森
@@ -882,7 +882,7 @@ ck	猜
 cl	擦
 ct	算
 cx	岁
-cz	草
+cz	扫
 dg	定
 dw	读
 ej	终
@@ -896,9 +896,9 @@ gh	谷
 gm	果
 gs	歌
 gw	够
-hh	户
+hh	湖
 hk	海
-hs	喝
+hs	合
 hx	灰
 hz	耗
 je	救
@@ -912,7 +912,7 @@ ky	尚
 lf	理
 lg	领
 ll	拉
-lt	绿
+lt	乱
 mp	棉
 mz	毛
 nf	泥
@@ -921,10 +921,10 @@ pb	困
 pd	赔
 pf	批
 pl	怕
-pp	篇
-ps	客
+pp	片
+ps	渴
 pz	靠
-qk	确
+qk	缺
 rz	绕
 sb	春
 sn	单
@@ -979,10 +979,12 @@ efo	之
 esu	者
 gka	改
 gna	敢
+gwu	狗
 heo	恨
 hma	活
 hmo	火
 hqi	花
+hso	喝
 jbu	近
 jca	姐
 jfu	急
@@ -998,7 +1000,6 @@ kxi	睡
 ldi	累
 lpu	脸
 lsa	了
-ltu	乱
 mda	妹
 mku	卖
 mla	妈

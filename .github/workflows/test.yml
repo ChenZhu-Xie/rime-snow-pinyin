@@ -27,7 +27,6 @@ on:
       - 'scripts/align-fixed-with-sipin.ts'
       - 'scripts/data/tygf-pinyin.tsv'
       - 'scripts/data/general-fixed-vocabulary.txt'
-      - 'scripts/generate-general-fixed.ts'
       - 'scripts/audit-fixed-vocabulary.ts'
       - 'scripts/lib/**'
       - 'scripts/benchmark-latency*.ts'

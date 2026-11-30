@@ -1,6 +1,7 @@
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import {
 	filterGeneralFixedContent,
+	generalCharacterPriority,
 	isGeneralFixedWord,
 	normalizeFixedSections,
 } from "./lib/fixed-vocabulary";
@@ -429,6 +430,12 @@ function baseReferences(
 		});
 	}
 	const codeByWord = new Map<string, string>();
+	for (const candidates of candidatesByCode.values()) {
+		candidates.sort(
+			(a, b) =>
+				generalCharacterPriority(b.word) - generalCharacterPriority(a.word),
+		);
+	}
 	for (const word of reservedWords) codeByWord.set(word, "");
 	const preferred = new Map<string, string>();
 	function assign(code: string, visitedCodes: Set<string>): boolean {

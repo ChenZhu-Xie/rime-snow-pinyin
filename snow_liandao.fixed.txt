@@ -26,14 +26,14 @@ bb	波
 bd	北
 be	并
 bf	比
-bg	伯
+bg	博
 bh	白
 bj	补
 bk	板
 bl	表
 bm	班
 bn	宾
-bp	薄
+bp	部
 bq	办
 br	爸
 bs	本
@@ -87,7 +87,7 @@ ed	者
 ef	只
 eg	浊
 eh	宅
-ej	术
+ej	主
 ek	转
 el	找
 em	真
@@ -112,7 +112,7 @@ fq	饭
 fs	法
 fw	费
 fy	放
-gd	盖
+gd	格
 ge	够
 gg	果
 gh	改
@@ -182,7 +182,7 @@ kr	试
 ks	手
 kt	少
 kw	设
-kx	沙
+kx	刷
 ky	尚
 kz	摔
 ld	累
@@ -193,7 +193,7 @@ lg	零
 lgv	零 0
 lh	凉
 lj	林
-lk	懒
+lk	连
 ll	老
 ln	了
 lp	落
@@ -210,7 +210,7 @@ me	命
 mh	忙
 mj	母
 mk	满
-ml	秒
+ml	毛
 mm	们
 mn	么
 mp	末
@@ -234,7 +234,7 @@ nr	泥
 ns	拿
 nt	闹
 pb	批
-pd	赔
+pd	渴
 pe	困
 pf	匹
 pg	瓶
@@ -242,13 +242,13 @@ ph	排
 pj	苦
 pk	盘
 pl	考
-pm	篇
+pm	宽
 pn	哭
 pp	破
 pq	片
 pr	跨
 ps	肯
-pt	靠
+pt	碰
 pw	客
 px	夸
 py	块
@@ -264,13 +264,13 @@ qk	钱
 ql	取
 qm	秋
 qn	切
-qq	劝
+qq	欠
 qr	气
 qs	求
 qw	确
 qz	清
 rb	噢
-rd	恶
+rd	额
 re	肉
 rg	哦
 rh	昂
@@ -293,8 +293,8 @@ sf	尺
 sh	长
 sj	重
 sk	传
-sl	吵
-sm	春
+sl	城
+sm	穿
 sn	车
 sp	处
 sq	串
@@ -303,7 +303,7 @@ ss	丑
 sy	唱
 sz	拆
 tb	踢
-td	铁
+td	腿
 te	透
 tf	提
 tg	停
@@ -370,7 +370,7 @@ yw	越
 yx	压
 yy	样
 yz	应
-zb	资
+zb	作
 zd	则
 zf	紫
 zg	左
@@ -404,6 +404,7 @@ ezo	装
 fso	粉
 gka	敢
 gmo	跟
+gsu	狗
 gzo	该
 heo	恨
 hgo	火
@@ -423,30 +424,27 @@ keo	瘦
 keu	受
 kma	收
 kwi	睡
-kxa	刷
 lku	脸
-lkv	连
 llo	冷
 llv	聊
 lpo	路
 lsv	楼
 lyo	亮
 mha	买
-mlu	毛
+mlu	秒
 msv	某
 nka	难
 pro	怕
 psu	爬
+ptu	靠
 pyu	胖
 pzv	开
 qgo	情
-rdo	额
 rki	俺
 rlu	儿
 rsi	偶
 rwu	饿
 ryo	唉
-tdu	腿
 tpo	痛
 tto	跳
 wko	完
@@ -1047,7 +1045,7 @@ sc	称 S s
 rc	∅ R r
 wc	∅ W w
 yc	腰 Y y
-ec	朝 E e
+ec	争 E e
 xg	醒 V v
 xl	许 I i
 xh	降 U u

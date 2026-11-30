@@ -21,9 +21,8 @@ connector-shortcuts *args:
     bun scripts/generate-shortcut-owners.ts {{args}}
     bun scripts/generate-shenyun-hints.ts {{args}}
 
-# 十一套生产固顶先筛通用字词，再按本地编码补位并同步所有派生产物。
+# 八套双拼固顶先筛通用字词，再按本地编码补位并同步派生产物。
 general-fixed *args:
-    bun scripts/generate-general-fixed.ts {{args}}
     bun scripts/align-fixed-with-sipin.ts {{args}}
     bun scripts/生成三拼简词.ts {{args}}
     bun scripts/generate-shortcut-owners.ts {{args}}

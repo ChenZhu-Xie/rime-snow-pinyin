@@ -1,6 +1,19 @@
 import { readFileSync } from "node:fs";
 import { rootPath } from "./paths";
 
+export function isGeneralFixedFile(name: string): boolean {
+	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao)\.fixed(?:\.\d+)?\.txt$/u.test(
+		name,
+	);
+}
+
+// 用户审阅的跨场景单字优先级；仅在本方案同一合法声韵桶内比较，
+// 不改读音、声调、声笔槽位，也不裁剪自然候选。
+const broadCharacters = new Set(["毛", "够", "话", "数"]);
+export function generalCharacterPriority(word: string): number {
+	return broadCharacters.has(word) ? 1 : 0;
+}
+
 // 白名单只决定固顶资格；不裁剪词典、自然候选或用户学习。
 const characters = new Set<string>();
 const words = new Set<string>();

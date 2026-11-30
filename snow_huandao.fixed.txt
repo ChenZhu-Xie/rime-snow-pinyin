@@ -117,7 +117,7 @@ gd	够
 ge	给
 gf	挂
 gg	告
-gh	估
+gh	盖
 gi	管
 gia	敢
 gj	各
@@ -131,10 +131,10 @@ gq	搞
 gr	颈
 gs	逛
 gsi	贵
-gu	谷
-gua	改
+gt	狗
+gu	改
 gv	该
-gw	盖
+gw	格
 gx	光
 ha	换
 hc	花
@@ -250,8 +250,8 @@ ml	梦
 mn	么
 mo	无
 mp	吗
-mq	秒
-mqu	毛
+mq	毛
+mqu	秒
 mr	明
 ms	妹
 mt	某
@@ -277,11 +277,9 @@ nr	能
 ns	内
 nu	乃
 nw	哪
-pa	片
-pae	万
+pa	万
 pc	哇
-pe	赔
-peu	往
+pe	往
 pf	怕
 pg	票
 ph	铺
@@ -290,7 +288,7 @@ pio	完
 pk	破
 pl	碰
 plo	问
-po	皮
+po	匹
 pp	品
 ppu	爬
 pq	跑
@@ -301,10 +299,10 @@ psu	胖
 pu	五 5
 pv	拍
 px	危
-py	盆
+py	文
 pz	批
 pzo	喔
-qa	劝
+qa	欠
 qb	敲
 qc	亲
 qe	强
@@ -348,8 +346,7 @@ rs	让
 rt	偶
 ru	如
 rv	哎
-rw	恶
-rwo	额
+rw	额
 ry	任
 rz	噢
 sa	算
@@ -413,9 +410,10 @@ ve	谁
 vea	水
 vf	刷
 vg	少
-vh	数
+vh	树
 vj	设
-vk	事
+vk	数
+vke	事
 vl	顺
 vn	生
 vo	时
@@ -437,10 +435,8 @@ we	累
 wee	两
 wf	辣
 wg	料
-wh	绿
-who	路
-wi	懒
-wie	连
+wh	路
+wi	连
 wiu	脸
 wj	乐
 wk	力
@@ -473,7 +469,7 @@ xo	只
 xoa	纸
 xp	种
 xs	幢
-xu	宅
+xu	主
 xw	者
 xx	张
 xxo	装
@@ -524,7 +520,7 @@ zt	走
 zu	足
 zw	则
 zy	怎
-zz	资
+zz	作
 # 二简词
 bd	不对
 bt	标题
@@ -590,7 +586,7 @@ lm	∅ L l
 mm	们 M m
 nm	∅ N n
 xt	∅ O o
-pm	篇 P p
+pm	片 P p
 qm	千 Q q
 rm	恩 R r
 sm	三 S s 3

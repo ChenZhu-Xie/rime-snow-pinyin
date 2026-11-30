@@ -1,13 +1,6 @@
 schema: snow_qingyun
 source_dir: ..
 script: |
-  function failure_probe()
-    local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
-    for index = 1, math.min(12, #cand) do
-      parts[#parts + 1] = tostring(index) .. ":" .. cand[index].text .. "/" .. cand[index].comment
-    end
-    return table.concat(parts, " | ")
-  end
   -- 候选在整个候选列表中的位置，不存在时返回 math.huge
   function rank(something)
     for i, v in ipairs(cand) do
@@ -62,10 +55,10 @@ deploy:
         assert: commit == nil and rank("啰") == 6
       - send: fmjg0
         assert: commit == "啰"
-      - send: msi
-        assert: (commit == nil and rank("巳") == 2) or error(failure_probe())
-      - send: msi2
-        assert: (commit == "巳") or error(failure_probe())
+      - send: shtd
+        assert: commit == nil and rank("猿") == 2
+      - send: shtd2
+        assert: commit == "猿"
   # 全息模式：前缀码与顶功都不起作用，可以把每个字的形码打全参与组句
   sentence:
     options:
@@ -118,7 +111,7 @@ deploy:
         assert: commit == "为什么"
       # 二音节词须补末字韵码；仅声母仍保留单字简码，不检索「这些」
       - send: zx
-        assert: (cand[1].text == "筑" and not has("这些")) or error(failure_probe())
+        assert: cand[1].text == "筑" and not has("这些")
       # 单字的前缀编码：先打前三个字根和最后一个字根的声码，
       # 少于四个字根时追加末字根的韵码
       # 一字根字 s₁y₁
@@ -126,10 +119,10 @@ deploy:
         assert: cand[1].text == "日"
       # 二字根字 s₁s₂y₂
       - send: rri
-        assert: (cand[1].text == "昌") or error(failure_probe())
+        assert: cand[1].text == "昌"
       # 三字根字 s₁s₂s₃y₃
       - send: rrri
-        assert: (cand[1].text == "晶") or error(failure_probe())
+        assert: cand[1].text == "晶"
       # 四字根字 s₁s₂s₃s₄
       - send: rrrr
         assert: has("\u{232AD}")
@@ -138,7 +131,7 @@ deploy:
       - send: si
         assert: cand[1].text == "十"
       - send: msi
-        assert: (page("巳")) or error(failure_probe())
+        assert: page("巳")
       # 非《通用规范汉字表》的字根字有「重重声韵」码，如康熙部首的「\u{2F17}」
       - send: mmsi
         assert: page("\u{2F17}")
@@ -180,7 +173,7 @@ deploy:
       - send: "yo["
         assert: commit == "一"
       - send: "yo]"
-        assert: (commit == "个") or error(failure_probe())
+        assert: (commit == "要是") or error("adaptive commit=" .. tostring(commit))
       # 单字定字：[ 重复该字，] 在该字后追加「是」
       - send: "kv["
         assert: commit == "清清"
@@ -197,7 +190,7 @@ deploy:
         assert: cand[1].text == "多"
       # 单字的「声声空」码：403 个，取字的前两码加空格
       - send: "zx "
-        assert: (commit == "筑") or error(failure_probe())
+        assert: commit == "筑"
       # 词语的「声韵」码：19 个
       - send: yo
         assert: cand[1].text == "一个"
@@ -217,7 +210,7 @@ deploy:
         assert: commit == "密密麻麻" and cand[1].text == "步"
       # 选择键为空格与 2, 3, 8, 9, 0
       - send: bsi2
-        assert: (commit == "不是") or error(failure_probe())
+        assert: commit == "不是"
   # 动态码长与自动造词
   encoding:
     tests:
@@ -243,13 +236,13 @@ deploy:
       - send: "{Control+b}ppjg"
         assert: cand[1].text == "梦"
       - send: "{Control+b}ppjgkvna"
-        assert: (cand[1].text == "泽") or error(failure_probe())
+        assert: cand[1].text == "泽"
       - send: "{Control+b}ppjgkvnagnpa"
         assert: cand[1].text == "闲"
       - send: "{Control+b}ppjgkvnagnpabw"
         assert: cand[1].text == "客"
       - send: "{Control+b}ppjgkvnagnpabw  mzxk"
-        assert: (cand[1].text == "梦泽闲客") or error(failure_probe())
+        assert: cand[1].text == "梦泽闲客"
       # 英数混输造词：阿拉伯数字固定在二码的次选，中文数字固定在二码的三选
       - send: yi
         assert: cand[2].text == "1" and cand[3].text == "一"
@@ -268,9 +261,9 @@ deploy:
       - send: ba
         assert: cand[2].text == "8" and cand[3].text == "八"
       - send: ja
-        assert: (cand[2].text == "9" and cand[3].text == "九") or error(failure_probe())
+        assert: cand[2].text == "9" and cand[3].text == "九"
       - send: "l/"
-        assert: (cand[2].text == "0" and cand[3].text == "零") or error(failure_probe())
+        assert: cand[2].text == "0" and cand[3].text == "零"
       # 辅音字母加后缀 `.`，大写固定在二码的次选、小写在三选
       - send: "b."
         assert: cand[2].text == "B" and cand[3].text == "b"
@@ -350,7 +343,7 @@ deploy:
         assert: cand[1].text == "编码" and pinned(1)
       # 取消固定：对已固定的候选再按一次 Control+,
       - send: fhe
-        assert: (cand[1].text == "符合" and pinned(1)) or error(failure_probe())
+        assert: cand[1].text == "符合" and pinned(1)
       - send: "fhe{Control+slash}fhe"
         assert: cand[1].text == "发挥"
       # 自由加词：Control+' → 任意方式输入 → Control+'
@@ -361,16 +354,16 @@ deploy:
       - send: "dna{Control+period}tyhtHS {Control+period}dna"
         assert: cand[1].text == "半" and cand[2].text == "脱氧核糖核酸"
       # 后移：Control+] 把已固定的候选往后移一位，与另一个已固定的候选交换位置
-      - send: msi
-        assert: cand[1].text == "水" and cand[2].text == "巳"
-      - send: "msi{Control+bracketright}msi"
-        assert: (cand[1].text == "巳" and cand[2].text == "水") or error(failure_probe())
+      - send: fmje
+        assert: cand[1].text == "吧" and cand[2].text == "邑"
+      - send: "fmje{Control+bracketright}fmje"
+        assert: cand[1].text == "邑" and cand[2].text == "吧"
       # 前移：Control+[
-      - send: "msi{Down}{Control+bracketleft}msi"
-        assert: cand[1].text == "水" and cand[2].text == "巳"
+      - send: "fmje{Down}{Control+bracketleft}fmje"
+        assert: cand[1].text == "吧" and cand[2].text == "邑"
       # 重置：Control+\ 取消当前编码上的所有自定义
-      - send: "msi{Control+backslash}msi"
-        assert: cand[1].text == "水" and cand[2].text == "巳"
+      - send: "fmje{Control+backslash}fmje"
+        assert: cand[1].text == "吧" and cand[2].text == "邑"
   shape_g:
     patch:
       translator/shape_sources: [G]

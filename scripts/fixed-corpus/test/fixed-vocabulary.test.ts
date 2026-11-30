@@ -3,11 +3,44 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import {
 	filterGeneralFixedContent,
+	generalCharacterPriority,
+	isGeneralFixedFile,
 	isGeneralFixedWord,
 	normalizeFixedSections,
 } from "../../lib/fixed-vocabulary";
 import { selectThreeKeyFixed } from "../../lib/three-key-fixed";
 import { rootPath } from "../../lib/paths";
+
+test("同音桶短码优先广泛用字，具体名词仍可使用补辅码", () => {
+	for (const [general, concrete] of [
+		["毛", "猫"],
+		["够", "狗"],
+		["话", "花"],
+		["数", "树"],
+	]) {
+		assert.ok(
+			generalCharacterPriority(general) > generalCharacterPriority(concrete),
+		);
+		assert.ok(isGeneralFixedWord(concrete));
+	}
+});
+
+test("通用固顶清理仅覆盖八套双拼及其备用表", () => {
+	for (const schema of ["sipin", "qingyun", "yipin"])
+		assert.equal(isGeneralFixedFile(`snow_${schema}.fixed.txt`), false);
+	for (const schema of [
+		"landao",
+		"lanpin",
+		"jiandao",
+		"sanpin",
+		"hedao",
+		"hepin",
+		"huandao",
+		"liandao",
+	])
+		assert.equal(isGeneralFixedFile(`snow_${schema}.fixed.txt`), true);
+	assert.equal(isGeneralFixedFile("snow_lanpin.fixed.630.txt"), true);
+});
 
 test("专业词、专名和未经审阅的语料词不能因高频获准固顶", () => {
 	for (const word of [
@@ -81,10 +114,8 @@ test("数字入口在删除首字及重复生成后仍固定第二、三候选",
 	}
 });
 
-test("全部生产固顶及备用简词候选都采用审阅后的通用字词", () => {
-	for (const file of readdirSync(rootPath()).filter((name) =>
-		/^snow_.*\.fixed(?:\.\d+)?\.txt$/u.test(name),
-	)) {
+test("八套双拼固顶及备用简词候选都采用审阅后的通用字词", () => {
+	for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile)) {
 		for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/u)) {
 			if (line.startsWith("#") || !line.includes("\t")) continue;
 			for (const word of line.split("\t")[1].split(" ").filter(Boolean))

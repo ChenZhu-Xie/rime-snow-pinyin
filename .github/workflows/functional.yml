@@ -51,9 +51,8 @@ jobs:
         run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts
       - name: 检查九个方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
-      - name: 检查全部默认固顶的通用字词资格
+      - name: 检查八套双拼固顶的通用字词资格
         run: |
-          bun scripts/generate-general-fixed.ts --check
           bun scripts/audit-fixed-vocabulary.ts --check
           bun test ./scripts/fixed-corpus/test/fixed-vocabulary.test.ts
       - name: 检查声声二字词辅序与提示

@@ -34,7 +34,7 @@ bi	比
 bk	抱
 bku	包
 bl	办
-bo	伯
+bo	博
 bq	并
 br	宾
 bs	变
@@ -102,10 +102,9 @@ fqo	情
 fr	亲
 fs	前
 fsi	钱
-ft	劝
-fti	全
+ft	全
 fu	负
-fv	确
+fv	缺
 fw	求
 fx	瞧
 fz	切
@@ -128,13 +127,15 @@ gs	挂
 gt	管
 gu	谷
 gy	够
+gyu	狗
 ha	哈
 hc	黄
 hd	很
 hdo	恨
 he	黑
 hf	还
-hh	喝
+hh	合
+hho	喝
 hj	哼
 hk	好
 hl	喊
@@ -149,7 +150,7 @@ hs	话
 hse	画
 hsi	花
 ht	换
-hu	户
+hu	湖
 hy	后
 ja	哇
 jb	加
@@ -182,7 +183,7 @@ jt	卷
 ju	五 5
 jue	无
 jv	觉
-jw	救
+jw	九 9
 jwo	就
 jx	叫
 jxu	教
@@ -217,7 +218,7 @@ lia	力
 lio	离
 lj	冷
 lk	老
-ll	懒
+ll	蓝
 lm	弄
 lo	落
 lp	绿
@@ -277,13 +278,13 @@ pau	爬
 pd	盆
 pe	赔
 pf	拍
-pi	皮
+pi	批
 pj	碰
 pl	盘
 po	破
 pq	瓶
 pr	品
-ps	篇
+ps	片
 pu	铺
 px	票
 qd	森
@@ -417,8 +418,8 @@ yeu	儿
 yf	爱
 yfo	哎
 yg	旬
-yh	恶
-yho	额
+yh	额
+yho	呃
 yhu	饿
 yi	系
 yia	洗
@@ -773,7 +774,6 @@ zxo	最初
 # 数字
 lwo	六 6
 bau	八 8
-jwu	九 9
 viu	十 10
 # 字母
 xq	∅ A a

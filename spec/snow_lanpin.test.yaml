@@ -281,7 +281,7 @@ deploy:
         assert: cand[1].text == "有" and has("1")
       # 上游 be/fg/gc/yo：两声母固顶；本地使用 bg/hou/by/ylgs 等实际固顶。
       - send: bj
-        assert: (cand[1].text == "伯") or error(failure_probe())
+        assert: (cand[1].text == "博") or error(failure_probe())
       # 上游 ba/bi：声母 + 末字声调的两键 630 固顶词。
       # 上游 bai/biu（双字）、bia（多字）：630 三键不同词长。
       # 固顶词
