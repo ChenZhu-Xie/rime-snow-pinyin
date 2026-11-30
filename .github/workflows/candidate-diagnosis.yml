@@ -1,5 +1,8 @@
 name: 候选回归对照（诊断，不作门禁）
 on:
+  push:
+    paths:
+      - '.github/workflows/candidate-diagnosis.yml'
   workflow_dispatch:
     inputs:
       baseline:
@@ -26,13 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.baseline }}
+          ref: ${{ inputs.baseline || '6ef3cb9560eb74c8c61feb9fba01cab6a1e2f876' }}
           fetch-depth: 0
           submodules: true
       - name: 组合基线与待诊断资源
         env:
-          TARGET: ${{ inputs.target }}
-          SCHEMA: ${{ inputs.schema }}
+          TARGET: ${{ inputs.target || '42f5b2c019ac61248523ed7aaa120c33fa1b70bc' }}
+          SCHEMA: ${{ inputs.schema || 'snow_sipin' }}
           VARIANT: ${{ matrix.variant }}
         run: |
           python3 - <<'PY'
@@ -66,7 +69,7 @@ jobs:
           chmod +x mira
       - name: 记录候选断言结果（允许预期的诊断失败）
         env:
-          SCHEMA: ${{ inputs.schema }}
+          SCHEMA: ${{ inputs.schema || 'snow_sipin' }}
           VARIANT: ${{ matrix.variant }}
         run: |
           set +e
