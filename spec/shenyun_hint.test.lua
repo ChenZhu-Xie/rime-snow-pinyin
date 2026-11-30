@@ -48,3 +48,16 @@ current = "s"
 assert(collect({ "这", "中", "着" }) == "这 支持 中 着", "其他单键的提示位置及自然候选顺序不变")
 assert(collect({}) == "", "空翻译不生成提示")
 print("shenyun fixed-prefix hints: ok")
+
+local active_connector = ""
+env.engine.context.get_property = function(_, key)
+  return key == "snow_connector" and active_connector or ""
+end
+local segment = { has_tag = function(_, tag) return tag == "abc" end }
+assert(filter.tags_match(segment, env))
+for _, key in ipairs({ "j", "r", "]" }) do
+  active_connector = key
+  assert(not filter.tags_match(segment, env), "connector candidates must not contain ordinary empty-bucket hints")
+end
+active_connector = ""
+assert(filter.tags_match(segment, env), "undo restores ordinary initial hints")

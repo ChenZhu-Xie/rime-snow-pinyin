@@ -24,6 +24,7 @@ function filter.tags_match(segment, env)
   local input = snow.current(env.engine.context) or ""
   local shape_input = env.engine.context:get_property("shape_input") or ""
   return segment:has_tag("abc") and input:len() == 1 and shape_input == ""
+      and env.engine.context:get_property("snow_connector") == ""
       and env.initial_keys:find(input, 1, true) ~= nil
 end
 

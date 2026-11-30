@@ -174,6 +174,9 @@ connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
 assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1, true) == 1)
 assert(candidates[1].comment:find("〔续 u〕", 1, true), "next keys come from the static index")
+ctx.input = "b";candidates = {}
+connector.filter.func(empty, fenv)
+assert(candidates[1].text == "比较" and candidates[2].text == "并未", "mixed bucket preserves generated frequency order")
 ctx.input = "hfmee";ctx:set_property("snow_connector_base", "hfme");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "还没有" and candidates[1].preedit == "hfme·W 续[e]")
