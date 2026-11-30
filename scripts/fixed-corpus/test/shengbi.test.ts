@@ -140,3 +140,24 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			assert.equal(rows.has(code), false, code);
 	});
 }
+
+test("经典飞键的兼容拼写不占规范桶；全部派生声母的三键词均参与去重", () => {
+	for (const schema of ["snow_jiandao", "snow_sanpin"]) {
+		const projection = new SpellingAlgebra(
+			rootPath(`${schema}.schema.yaml`),
+			"vacancy/canonical_format",
+		);
+		assert.equal(projection.apply("zhuang1").slice(0, 2), "fm");
+		assert.equal(projection.apply("zhe4").slice(0, 2), "qe");
+		const covered = audit.schemas[schema].coveredWithinThreeKeys;
+		const selected = new Set(Object.values(audit.schemas[schema].words));
+		for (const word of ["这些", "方式", "科学", "好像", "随着", "微信"]) {
+			assert.ok(covered[word], `${schema} ${word} 已由 Actions 验证有三键首选`);
+			assert.equal(
+				selected.has(word),
+				false,
+				`${schema} ${word} 不得再次占声辅辅`,
+			);
+		}
+	}
+});

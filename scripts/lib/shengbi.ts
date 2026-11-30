@@ -4,7 +4,6 @@ import { loadAuxiliarySemantics } from "./auxiliary-semantics";
 import { rootPath } from "./paths";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { shortcutScore } from "./shortcut-preference";
-import { initialPairCodes, type BenchmarkSchemeId } from "./benchmark-schemes";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -156,13 +155,6 @@ export function migrateShengbiFixed(
 				covered.set(text.split(" ")[0], code);
 		}
 	}
-	const schemeIds: Record<string, BenchmarkSchemeId> = {
-		snow_landao: "oc21-shape",
-		snow_lanpin: "oc21-tone",
-		snow_jiandao: "classic-shape",
-		snow_sanpin: "classic-tone",
-		snow_liandao: "liandao",
-	};
 	// 空桶的 SS 与 SSB 也是简词入口：按原生词频确定首选，显式固顶优先；
 	// 补辅时让出 SS 首选，不能把同一词的另一条路径重复计作收益。
 	const pairPools = new Map<string, Map<string, number>>();
@@ -172,29 +164,63 @@ export function migrateShengbiFixed(
 	const reservedPairs = reservedPattern
 		? new RegExp(reservedPattern)
 		: undefined;
-	const fallback =
-		schema === "snow_liandao" ? loadVacancyFallbackSyllables() : undefined;
+	const fallback = loadVacancyFallbackSyllables();
+	// Rime Projection 逐项改写 derive；规范占桶取最终分支，不能把只接受
+	// 旧拼写的其他分支也算作占桶。词语查询则必须覆盖所有 derive 声母。
+	const projection = new SpellingAlgebra(
+		rootPath(`${schema}.schema.yaml`),
+		"vacancy/canonical_format",
+	);
+	const spellings = new SpellingAlgebra(
+		rootPath(`${schema}.schema.yaml`),
+		"speller/algebra",
+	);
+	const initialOptions = new Map<string, string[]>();
+	const initialsFor = (reading: string) => {
+		let options = initialOptions.get(reading);
+		if (!options) {
+			options = [
+				...new Set(
+					spellings
+						.applyAll(reading)
+						.filter((code) => /^[bpmfdtnlgkhjqxzcsrywe][a-z]+$/u.test(code))
+						.map((code) => code[0]),
+				),
+			];
+			initialOptions.set(reading, options);
+		}
+		return options;
+	};
 	const occupied = new Set(
 		characters
-			.filter((entry) =>
-				fallback
-					? !fallback.has(entry.syllables[0].replace(/[1-5]$/u, ""))
-					: entry.weight > 1,
+			.filter(
+				(entry) => !fallback.has(entry.syllables[0].replace(/[1-5]$/u, "")),
 			)
-			.map((entry) => algebra.apply(entry.syllables[0]).slice(0, 2)),
+			.map((entry) => projection.apply(entry.syllables[0]).slice(0, 2)),
 	);
+	const firstAuxiliaryPosition = schema === "snow_liandao" ? 0 : 1;
 	for (const entry of coverageWords) {
-		for (const { code } of initialPairCodes(
-			schemeIds[schema],
-			entry.word,
-			entry.syllables,
-			undefined,
-			occupied,
-		)) {
-			if (code.length > 3 || reservedPairs?.test(code.slice(0, 2))) continue;
-			const pool = pairPools.get(code) ?? new Map<string, number>();
-			pool.set(entry.word, Math.max(pool.get(entry.word) ?? 0, entry.weight));
-			pairPools.set(code, pool);
+		const firstAuxiliary =
+			auxiliary === "shape"
+				? shapes.get([...entry.word][firstAuxiliaryPosition])?.[0]
+				: semantics.toneKeysByTone[
+						Number(toneOf(entry.syllables[firstAuxiliaryPosition])) - 1
+					];
+		for (const first of initialsFor(entry.syllables[0])) {
+			for (const second of initialsFor(entry.syllables[1])) {
+				const main = first + second;
+				if (occupied.has(main) || reservedPairs?.test(main)) continue;
+				for (const code of firstAuxiliary
+					? [main, main + firstAuxiliary]
+					: [main]) {
+					const pool = pairPools.get(code) ?? new Map<string, number>();
+					pool.set(
+						entry.word,
+						Math.max(pool.get(entry.word) ?? 0, entry.weight),
+					);
+					pairPools.set(code, pool);
+				}
+			}
 		}
 	}
 	const fixedRows = new Map(
@@ -208,8 +234,11 @@ export function migrateShengbiFixed(
 	for (const [code, pool] of [...pairPools].sort(
 		([a], [b]) => a.length - b.length || a.localeCompare(b),
 	)) {
+		// 空桶路径在 shape_filter 中只保留二字词；旧兼容音码上的单字固顶
+		// 也会被过滤，不能把它当作拦住简词的首选。
+		const fixed = fixedRows.get(code);
 		const choice =
-			fixedRows.get(code) ??
+			(fixed && /^\p{Script=Han}{2}$/u.test(fixed) ? fixed : undefined) ??
 			[...pool]
 				.sort((a, b) => b[1] - a[1] || compareText(a[0], b[0]))
 				.find(
