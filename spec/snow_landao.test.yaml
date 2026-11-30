@@ -94,7 +94,7 @@ deploy:
       - send: "xgvvii"
         assert: commit == nil and cand[2].text == "刑"
       - send: "qfviua"
-        assert: commit == nil and cand[1].text == "欺"
+        assert: (commit == nil and cand[1].text == "欺") or error(pair_probe())
   word_length_selection:
     tests:
       - send: "rgen{less}"
@@ -212,7 +212,7 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fdi
-        assert: cand[1].text == "菲" and has("非") and not has("(zhei4)")
+        assert: (cand[1].text == "菲" and has("非") and not has("(zhei4)")) or error(pair_probe())
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
@@ -402,7 +402,7 @@ deploy:
         assert: cand[1].text == "疯狂星期四V我50"
       # UED 兰道 xou 固顶“行叭”且没有下级固顶前缀：新词不得挤掉已有首选。
       - send: "xou{Control+period}fpxqC Vw 50{Control+period}xou"
-        assert: cand[1].text == "行叭" and cand[2].text == "疯狂星期四V我50"
+        assert: (cand[1].text == "行叭" and cand[2].text == "疯狂星期四V我50") or error(pair_probe())
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"
       - send: "jpdz{Control+bracketright}jpdz"

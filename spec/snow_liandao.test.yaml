@@ -39,12 +39,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "bs"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "kao"
-        assert: cand[1].text == "收购"
-      - send: "kgai"
-        assert: cand[1].text ~= "收购" and has("收购")
-      - send: "kmge"
-        assert: has("收购")
+      - send: "sia"
+        assert: cand[1].text == "成果"
+      - send: "sgvu"
+        assert: cand[1].text ~= "成果" and has("成果")
+      - send: "slgg"
+        assert: has("成果")
   shengbi_sentence:
     options:
       popping: false
@@ -72,9 +72,9 @@ deploy:
       - send: "b["
         assert: commit == "不不"
       - send: psoo
-        assert: commit == nil and cand[1].text == "口"
+        assert: (commit == nil and cand[1].text == "口") or error(probe())
       - send: ynoii
-        assert: commit == nil and cand[1].text == "曰"
+        assert: (commit == nil and cand[1].text == "曰") or error(probe())
   word_length_selection:
     tests:
       - send: "rgen{less}"

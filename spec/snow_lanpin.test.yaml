@@ -271,7 +271,7 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fd
-        assert: cand[1].text == "肥" and has("非") and not has("(zhei4)")
+        assert: (cand[1].text == "肥" and has("非") and not has("(zhei4)")) or error(pair_probe())
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
@@ -292,7 +292,7 @@ deploy:
       - send: cfa
         assert: cand[1].text == "四" and cand[2].text == "4"
       - send: qj
-        assert: cand[1].text == "抢" and has("强") and not has("2")
+        assert: (cand[1].text == "抢" and has("强") and not has("2")) or error(pair_probe())
       - send: sd
         assert: not has("(chei1)") and not has("(chei2)") and not has("(chei3)") and not has("(chei4)")
       - send: cd
@@ -381,11 +381,11 @@ deploy:
   encoding_popping:
     tests:
       - send: "bgcfia{Down}{space}{Down}b{Escape}bgcf"
-        assert: cand[1].text == "冰四"
+        assert: (cand[1].text == "冰四") or error(pair_probe())
   encoding_buffered:
     tests:
       - send: "o bgcfia{Down}{space}{Down}{space}{space}bgcf"
-        assert: cand[1].text == "冰四"
+        assert: (cand[1].text == "冰四") or error(pair_probe())
   # 上游 buffered：分片组词、字母候选与英数混输；本地选择 o 命令切换缓冲。
   buffered:
     tests:
@@ -497,7 +497,7 @@ deploy:
         assert: cand[1].text == "疯狂星期四V我50"
       # UED 兰拼 xov 固顶“行叭”：新词不得挤掉已有的首选。
       - send: "xov{Control+period}fpxqC {Control+period}xov"
-        assert: cand[1].text == "行叭" and cand[2].text == "疯狂星期四"
+        assert: (cand[1].text == "行叭" and cand[2].text == "疯狂星期四") or error(pair_probe())
       # 上游 jmdz → 本地 jian/dao = jp/dz；交换、复原和重置固定位次。
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"

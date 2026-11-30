@@ -36,19 +36,26 @@ function filter.func(translation, env)
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-  if is_abb and not env.abb_codes[input] then return end
   ---@type Candidate[]
   local postponed = {}
+  local promoted = false
   for candidate in translation:iter() do
-    if not is_abb or utf8.len(candidate.text) == 2 then
+    -- 生产词表只分配二字词；用户手动固顶仍可覆盖默认词长与空槽。
+    local pinned = candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)
+    if not is_abb or pinned or env.abb_codes[input] and utf8.len(candidate.text) == 2 then
       local code = env.short_codes[candidate.text]
       local pair = context:get_property("shape_status") == "initial_pair"
           or candidate.type == "initial_pair"
-      if code and code ~= input and (utf8.len(candidate.text) == 1
+      if not promoted and code and code ~= input and (utf8.len(candidate.text) == 1
           or (pair and input:len() >= 4)) then
         postponed[#postponed + 1] = candidate
       else
         yield(candidate)
+        if not promoted then
+          promoted = true
+          for _, previous in ipairs(postponed) do yield(previous) end
+          postponed = {}
+        end
       end
     end
   end

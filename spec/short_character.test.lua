@@ -10,7 +10,7 @@ local properties = {}
 local context = { input = "", get_property = function(_, key) return properties[key] or "" end }
 local env = { engine = { context = context } }
 filter.init(env)
-local function run(input, shape, status, texts)
+local function run(input, shape, status, texts, pinned)
   context.input = input
   properties.shape_input, properties.shape_status = shape, status
   local output = {}
@@ -18,16 +18,18 @@ local function run(input, shape, status, texts)
   local i = 0
   filter.func({ iter = function() return function()
     i = i + 1
-    if texts[i] then return { text = texts[i], type = "phrase", comment = "📌" } end
+    if texts[i] then return { text = texts[i], type = "phrase", comment = pinned and "📌" or "" } end
   end end }, env)
   return table.concat(output, "|")
 end
 assert(run("b", "", "", {"不", "比"}) == "不|比")
-assert(run("b", "v", "", {"本", "不", "比"}) == "本|比|不")
+assert(run("b", "v", "", {"本", "不", "比"}) == "本|不|比")
 assert(run("bn", "", "", {"本", "奔", "不"}) == "奔|本|不")
 assert(run("bn", "v", "", {"本", "奔"}) == "奔|本")
 assert(run("b", "va", "", {"不过", "本"}) == "不过")
 assert(run("b", "vi", "", {"不存在", "本"}) == "", "未分配的调辅槽保持空桶")
+assert(run("b", "va", "", {"风平浪静"}, true) == "风平浪静", "手动固顶可覆盖默认二字词")
+assert(run("b", "vi", "", {"风平浪静"}, true) == "风平浪静", "手动固顶可使用空槽")
 assert(run("bg", "va", "initial_pair", {"不过", "变革"}) == "变革|不过")
 assert(run("bg", "vau", "initial_pair", {"不过", "变革"}) == "变革|不过")
 assert(run("bhgg", "", "", {"不过", "变革"}) == "不过|变革", "标准四码不能避让简词")

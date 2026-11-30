@@ -268,7 +268,7 @@ jobs:
             ./mira -C build spec/${{ matrix.scheme.schema }}.test.yaml
           fi
       - name: 审计声辅辅与全部三键简词入口的真实碰撞
-        if: inputs.deploy == '' && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        if: always() && !cancelled() && inputs.deploy == '' && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
         run: |
           bun scripts/generate-shengbi-candidate-audit.ts ${{ matrix.scheme.schema }} output/shengbi-collision.test.yaml
           ./mira -C build output/shengbi-collision.test.yaml
