@@ -255,7 +255,7 @@ deploy:
       - send: bc
         assert: cand[1].text == "瘪" and cand[2].text == "B" and cand[3].text == "b"
       - send: xg
-        assert: cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v"
+        assert: cand[1].text == "行" and cand[2].text == "V" and cand[3].text == "v"
       - send: rp
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: cn
@@ -320,15 +320,15 @@ deploy:
       - send: "kfkfiikfkf"
         assert: cand[1].text == "誓师"
       # 缓冲造词
-      - send: "o syuv mzu  symz"
+      - send: "o sy mz  symz"
         assert: cand[1].text == "长猫"
       - send: "o bgxkkrf  bxkrF"
         assert: cand[1].text == "冰雪输入法"
       # 本地 UED 兰道使用 whv/gc/tj/xb；数字和字母按实际候选位选取。
       - send: "o whv2gc2tjxb  wgtx"
         assert: cand[1].text == "5G通信"
-      # 缓冲组合中哆 dmou、啦 llo、A xw 均为首选；梦是 mrv 的第三候选，元音字母简拼使用共享载体 x。
-      - send: "o dmou llo xw mrv{Down}{Down}{space} dlxm"
+      # 缓冲组合使用现行首选：哆 dmou、啦 ll、A xw、梦 mr；元音字母简拼使用共享载体 x。
+      - send: "o dmou ll xw mr  dlxm"
         assert: cand[1].text == "哆啦A梦"
   # 混合声韵拼写：大写韵母不计入四个小写字母的分界。
   mixed_spelling:

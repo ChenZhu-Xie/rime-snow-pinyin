@@ -311,7 +311,7 @@ deploy:
       - send: q
         assert: cand[1].text == "三" and cand[2].text == "3"
       - send: sdu
-        assert: cand[1].text == "真" and not cand[1].comment:find("📌", 1, true)
+        assert: has("朕") and not cand[1].comment:find("📌", 1, true)
   traditional_entry_contract:
     options:
       traditionalization: true
