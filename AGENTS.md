@@ -46,6 +46,9 @@
 
 ## Rime integration tests
 
+- 日常 CI 按改动及依赖范围验证，禁止为局部修复默认重跑全量。仅修改候选测试时只运行涉及方案的两个 Mira 版本；排查时进一步指定部署，保留同一部署内的学习前置步骤。纯文档不跑 Rime；不相关的性能、皮肤、生成任务应跳过。共享运行时代码、词典、映射或依赖变更须先确定受影响方案，无法可靠界定时扩大验证范围并说明原因；发布仍须通过完整功能与性能门禁。
+- 环境故障优先补跑失败任务，不重跑已通过任务。自动范围选择见 `scripts/ci-scope.ts`：目前覆盖纯候选测试及文档变更，其余代码变更保守走完整门禁；扩展分类须覆盖依赖与漏测回归。
+
 - Do not run Mira locally on this machine, including native Windows, WSL, or Docker environments; they are not the verification environment for this repository's real Rime candidate tests.
 - Run local static, generation, and corpus checks first, then push the branch. Run all Mira-based schema and candidate verification only through GitHub Actions after the push.
 

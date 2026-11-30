@@ -3,6 +3,14 @@ name: 功能与词典检查
 on:
   workflow_call:
     inputs:
+      schemes:
+        description: 已按变更范围选择的方案矩阵（JSON）
+        type: string
+        default: ''
+      tests_only:
+        description: 仅验证候选，不运行无关生成、皮肤和碰撞审计
+        type: boolean
+        default: false
       schema:
         description: 只测试指定 schema_id；留空则测试全部方案
         required: false
@@ -29,7 +37,7 @@ permissions:
 
 jobs:
   dictionary:
-    if: inputs.deploy == ''
+    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only
     name: 脚本、词典与版本检查
     runs-on: ubuntu-24.04
     steps:
@@ -46,7 +54,7 @@ jobs:
       - name: 核对全部版本号
         run: bun scripts/version.ts --check
       - name: 检查发布脚本
-        run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts
+        run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts scripts/ci-scope.test.ts
       - name: 检查方案菜单覆盖与快捷键
         run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts
       - name: 检查九个方案的全部拼音音节编码
@@ -94,7 +102,7 @@ jobs:
           bun test ./scripts/generate-connectors.test.ts
 
   validate-shenyun:
-    if: inputs.deploy == ''
+    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only
     name: 核验神韵双拼映射
     runs-on: ubuntu-24.04
     steps:
@@ -131,7 +139,7 @@ jobs:
           bun scripts/验证神韵双拼.ts
 
   keymaps:
-    if: inputs.deploy == ''
+    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only
     name: 键位图桌面 helper 与移动皮肤（${{ matrix.os }}）
     strategy:
       fail-fast: false
@@ -220,29 +228,7 @@ jobs:
             asset: mira-rime1.13.1
           - version: '1.17'
             asset: mira-rime1.17
-        scheme:
-          - name: 冰雪四拼
-            schema: snow_sipin
-          - name: 冰雪兰拼
-            schema: snow_lanpin
-          - name: 冰雪一拼
-            schema: snow_yipin
-          - name: 冰雪兰道
-            schema: snow_landao
-          - name: 冰雪清韵
-            schema: snow_qingyun
-          - name: 冰雪鹤道
-            schema: snow_hedao
-          - name: 冰雪鹤拼
-            schema: snow_hepin
-          - name: 冰雪键道
-            schema: snow_jiandao
-          - name: 冰雪三拼
-            schema: snow_sanpin
-          - name: 冰雪莲道
-            schema: snow_liandao
-          - name: 冰雪鹮道
-            schema: snow_huandao
+        scheme: ${{ fromJSON(inputs.schemes || (inputs.schema != '' && format('[{{"schema":"{0}","name":"{0}"}}]', inputs.schema)) || '[{"name":"冰雪四拼","schema":"snow_sipin"},{"name":"冰雪兰拼","schema":"snow_lanpin"},{"name":"冰雪一拼","schema":"snow_yipin"},{"name":"冰雪兰道","schema":"snow_landao"},{"name":"冰雪清韵","schema":"snow_qingyun"},{"name":"冰雪鹤道","schema":"snow_hedao"},{"name":"冰雪鹤拼","schema":"snow_hepin"},{"name":"冰雪键道","schema":"snow_jiandao"},{"name":"冰雪三拼","schema":"snow_sanpin"},{"name":"冰雪莲道","schema":"snow_liandao"},{"name":"冰雪鹮道","schema":"snow_huandao"}]') }}
     steps:
       - name: 获取代码
         if: inputs.schema == '' || inputs.schema == matrix.scheme.schema
@@ -275,12 +261,12 @@ jobs:
             ./mira -C build spec/${{ matrix.scheme.schema }}.test.yaml
           fi
       - name: 安装声笔碰撞审计运行时
-        if: always() && !cancelled() && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
       - name: 审计声辅辅与全部三键简词入口的真实碰撞
-        if: always() && !cancelled() && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
         run: |
           bun scripts/generate-shengbi-candidate-audit.ts ${{ matrix.scheme.schema }} output/shengbi-collision.test.yaml
           ./mira -C build output/shengbi-collision.test.yaml

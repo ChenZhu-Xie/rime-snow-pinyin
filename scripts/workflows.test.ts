@@ -47,7 +47,7 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 		"snow_liandao",
 		"snow_huandao",
 	])
-		expect(functional).toContain(`schema: ${schema}`);
+		expect(functional).toContain(`"schema":"${schema}"`);
 	expect(functional).toContain("asset: mira-rime1.13.1");
 	expect(functional).toContain("asset: mira-rime1.17");
 });
