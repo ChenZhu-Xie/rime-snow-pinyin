@@ -27,3 +27,9 @@ local words={}; for i=1,101 do words[i]="因为" end; words[102]="因而"
 assert(run("wjoo","initial_pair",words):sub(1,#"因为")=="因为", "扫描预算耗尽保留原序")
 assert(not filter.needs_postponing({text="因为",type="initial_pair"},"wjo",context,nil))
 print("shortcut_priority.test.lua: passed")
+
+local order = require "snow.shortcut_order"
+local rows = {{text="因为",type="initial_pair",quality=42},{text="因而",type="initial_pair",quality=41}}
+context.key = ""
+order.protect(rows, function(candidate) return filter.needs_postponing(candidate,"wjoo",context,data) end,"∅")
+assert(rows[1].text == "因而" and rows[2].text == "因为" and rows[1].quality == 41)

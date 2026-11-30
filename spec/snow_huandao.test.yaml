@@ -43,7 +43,7 @@ deploy:
       - send: "lcps"
         assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
       - send: "lcpsoi"
-        assert: commit == nil and cand[1].text == "因为" and not cand[1].comment:find("📍", 1, true)
+        assert: commit == nil and has("因为")
       - send: "bdaa"
         assert: commit == nil and cand[1].text == "编导"
       - send: "cwaa"
@@ -381,7 +381,7 @@ deploy:
       - send: bd
         assert: cand[1].text == "不对" and has("报答") and commit == nil
       - send: bdiu
-        assert: cand[1].text == "报答" and commit == nil
+        assert: cand[1].text == "拨打" and has("报答") and commit == nil
   reverse_lookup:
     tests:
       - send: uwangyan

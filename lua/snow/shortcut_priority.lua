@@ -2,6 +2,7 @@
 -- 仅重排非标准路径；标准声韵二字词及补辅原样通过，不修改候选权重。
 
 local snow = require "snow.snow"
+local order = require "snow.shortcut_order"
 local filter = {}
 
 ---@class ShortcutOwners
@@ -73,26 +74,9 @@ end
 function filter.func(translation, env)
   local context = env.engine.context
   local input = snow.current(context) or ""
-  local pending = {}
-  local emitted = false
-  for candidate in translation:iter() do
-    if not emitted and #pending < 100 and filter.needs_postponing(candidate, input, context, env.shortcut_owners) then
-      pending[#pending + 1] = candidate
-    else
-      if not emitted and #pending == 100 then
-        -- 不为找替代首选无界扫描；缺少替代候选时保持可输入，并保留原序。
-        for _, previous in ipairs(pending) do yield(previous) end
-        pending = {}
-      end
-      yield(candidate)
-      if not emitted then
-        emitted = true
-        for _, previous in ipairs(pending) do yield(previous) end
-        pending = {}
-      end
-    end
-  end
-  for _, candidate in ipairs(pending) do yield(candidate) end
+  order.stream(translation, function(candidate)
+    return filter.needs_postponing(candidate, input, context, env.shortcut_owners)
+  end)
 end
 
 return filter

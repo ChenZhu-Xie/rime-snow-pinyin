@@ -55,3 +55,7 @@ postpone.finalize({ { text = "变革", type = "phrase" } }, { { text = "不过",
 assert(table.concat(reordered, "|") == "变革|不过", "历史后置不能把已有简词重新推回首位")
 assert(history_env.known_candidates["变革"] == 4, "记录实际展示首选")
 print("short_character.test.lua: passed")
+
+assert(run("bhgg", "va", "", {"不过", "变革"}) == "不过|变革", "标准四码补辅不因简词归属让位")
+local repeated = {}; for i = 1, 101 do repeated[i] = "不过" end; repeated[102] = "变革"
+assert(run("bg", "va", "initial_pair", repeated):sub(1, #"不过") == "不过", "21×21 同样有扫描上限，耗尽时保留原序")

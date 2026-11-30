@@ -4,6 +4,7 @@
 local snow = require "snow.snow"
 local short_character = require "snow.short_character"
 local shortcut_priority = require "snow.shortcut_priority"
+local shortcut_order = require "snow.shortcut_order"
 
 local filter = {}
 
@@ -104,28 +105,11 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
   end
   -- 历史首选的重排也不能把声笔字或声辅辅简词重新推回禁用路径的首位；
   -- 先确定实际展示首选，再记录码长，避免下一次补辅沿用错误的首选历史。
-  if env.hard_short_codes and short_character.needs_postponing(
-      final_table[1], input, env.engine.context, env.hard_short_codes) then
-    for index = 2, #final_table do
-      local candidate = final_table[index]
-      if candidate.text ~= snow.placeholder and not short_character.needs_postponing(
-          candidate, input, env.engine.context, env.hard_short_codes) then
-        table.remove(final_table, index)
-        table.insert(final_table, 1, candidate)
-        break
-      end
-    end
-  end
-  if shortcut_priority.needs_postponing(final_table[1], input, env.engine.context, env.shortcut_owners) then
-    for index = 2, #final_table do
-      local candidate = final_table[index]
-      if candidate.text ~= snow.placeholder and not shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners) then
-        table.remove(final_table, index)
-        table.insert(final_table, 1, candidate)
-        break
-      end
-    end
-  end
+  shortcut_order.protect(final_table, function(candidate)
+    return env.hard_short_codes ~= nil and short_character.needs_postponing(
+      candidate, input, env.engine.context, env.hard_short_codes)
+      or shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners)
+  end, snow.placeholder)
   local first = final_table[1]
   if not rime_api.regex_match(input, env.disable) then
     env.known_candidates[first.text] = input:len()

@@ -2,6 +2,7 @@
 -- 一简字和声笔字在自己的短码上优先，其他路径让出单字位置并保留候选。
 
 local snow = require "snow.snow"
+local order = require "snow.shortcut_order"
 
 ---@class ShortCharacterEnv: Env
 ---@field short_codes table<string, string>
@@ -58,26 +59,13 @@ function filter.func(translation, env)
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-  ---@type Candidate[]
-  local postponed = {}
-  local promoted = false
-  for candidate in translation:iter() do
-    -- 生产词表只分配二字词；用户手动固顶仍可覆盖默认词长与空槽。
+  order.stream(translation, function(candidate)
+    return filter.needs_postponing(candidate, input, context, env.short_codes)
+  end, function(candidate)
+    -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
     local pinned = candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)
-    if not is_abb or pinned or env.abb_codes[input] and utf8.len(candidate.text) == 2 then
-      if not promoted and filter.needs_postponing(candidate, input, context, env.short_codes) then
-        postponed[#postponed + 1] = candidate
-      else
-        yield(candidate)
-        if not promoted then
-          promoted = true
-          for _, previous in ipairs(postponed) do yield(previous) end
-          postponed = {}
-        end
-      end
-    end
-  end
-  for _, candidate in ipairs(postponed) do yield(candidate) end
+    return not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2
+  end)
 end
 
 return filter
