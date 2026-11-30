@@ -4,14 +4,15 @@
 local order = {}
 order.limit = 100
 
----@param translation Translation
----@param blocked fun(candidate: Candidate): boolean
----@param allowed? fun(candidate: Candidate): boolean
+---@param candidate Candidate
 local function pinned(candidate)
   local comment = candidate.comment or ""
   return comment:find("📌", 1, true) or comment:find("📍", 1, true)
 end
 
+---@param translation Translation
+---@param blocked fun(candidate: Candidate): boolean
+---@param allowed? fun(candidate: Candidate): boolean
 function order.stream(translation, blocked, allowed)
   local pending = {}
   local emitted = false
@@ -41,7 +42,7 @@ end
 
 ---@param candidates Candidate[]
 ---@param blocked fun(candidate: Candidate): boolean
----@param placeholder string
+---@param placeholder string|nil
 function order.protect(candidates, blocked, placeholder)
   if not candidates[1] or pinned(candidates[1]) or not blocked(candidates[1]) then return end
   for index = 2, #candidates do
