@@ -1,0 +1,82 @@
+name: 候选回归对照（诊断，不作门禁）
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: 已通过测试的基线提交
+        required: true
+        default: '6ef3cb9560eb74c8c61feb9fba01cab6a1e2f876'
+      target:
+        description: 待诊断提交
+        required: true
+        default: '42f5b2c019ac61248523ed7aaa120c33fa1b70bc'
+      schema:
+        description: 单个方案 ID
+        required: true
+        default: snow_sipin
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, fixed, lua, target]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.baseline }}
+          fetch-depth: 0
+          submodules: true
+      - name: 组合基线与待诊断资源
+        env:
+          TARGET: ${{ inputs.target }}
+          SCHEMA: ${{ inputs.schema }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+          schema = os.environ['SCHEMA']
+          target = os.environ['TARGET']
+          variant = os.environ['VARIANT']
+          assert re.fullmatch(r'snow_[a-z]+', schema)
+          assert re.fullmatch(r'[0-9a-f]{40}', target)
+          paths = []
+          if variant in ('fixed', 'target'):
+              paths.append(schema + '.fixed.txt')
+          if variant in ('lua', 'target'):
+              paths += subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', target, 'lua/snow']).decode().splitlines()
+          if variant == 'target':
+              paths.append(schema + '.schema.yaml')
+          for name in paths:
+              path = Path(name)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(subprocess.check_output(['git', 'show', target + ':' + name]))
+          # 全部组合运行同一份基线断言，避免测试迁移混入因果对照。
+          print('baseline:', subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip())
+          print('target:', target, 'variant:', variant, 'schema:', schema)
+          PY
+          cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
+      - name: 固定本轮对照的 Mira 二进制
+        run: |
+          curl -fL --retry 3 https://github.com/rimeinn/mira/releases/download/latest/mira-rime1.13.1 -o mira
+          echo 'f34343088419f4888f238ce705f1abbb4f9c807f6811a2e3bda51c66689413b5  mira' | sha256sum -c -
+          chmod +x mira
+      - name: 记录候选断言结果（允许预期的诊断失败）
+        env:
+          SCHEMA: ${{ inputs.schema }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set +e
+          ./mira -C build "spec/$SCHEMA.test.yaml" > diagnosis.log 2>&1
+          result=$?
+          set -e
+          echo "$result" > diagnosis-exit-code.txt
+          cat diagnosis.log
+          printf '组合：%s；Mira 退出码：%s。此任务只记录对照证据，不是通过门禁。\n' "$VARIANT" "$result" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnosis-${{ matrix.variant }}
+          path: diagnosis*
