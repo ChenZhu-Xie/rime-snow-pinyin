@@ -114,16 +114,23 @@ test("兰道和莲道重新生成时恢复 d→都 和按四拼重映射的 p→
 	for (const schema of ["snow_landao", "snow_liandao"]) {
 		const filename = `${schema}.fixed.txt`;
 		const fixed = readFileSync(rootPath(filename), "utf8");
-		const previous = fixed
+		let previous = fixed
 			.replace(/^d\t都\r?$/mu, "d\t的")
 			.replace(/^p\t跑\r?$/mu, "p\t配");
+		if (schema === "snow_landao")
+			previous = previous.replace(/^rr\t.*$/mu, "rr\t扔") + "\nrri\t仍\n";
 		const regenerated = alignFixedContent(filename, previous);
 		assert.match(regenerated, /^d\t都$/mu, schema);
 		assert.match(regenerated, /^p\t跑$/mu, schema);
+		if (schema === "snow_landao") {
+			assert.match(regenerated, /^rr\t仍(?: |$)/mu);
+			assert.doesNotMatch(regenerated, /^rri\t仍(?: |$)/mu);
+			assert.doesNotMatch(regenerated, /^ns\t讷(?: |$)/mu);
+		}
 	}
 });
 
-test("三级固顶优先参考四拼短码，未被四拼固顶的字仍可用读音权重补位", () => {
+test("三级固顶采用有界搭配偏好，旧四拼层级不能压过常用度", () => {
 	const candidates = [
 		{ code: "bqo", word: "冰", reading: "bing1", weight: 90_000 },
 		{
@@ -139,10 +146,18 @@ test("三级固顶优先参考四拼短码，未被四拼固顶的字仍可用�
 	];
 	for (const rows of [candidates, [...candidates].reverse()]) {
 		const selected = selectThreeKeyFixed(rows, ["并"]);
-		assert.equal(selected.get("bqo"), "病");
+		assert.equal(selected.get("bqo"), "冰");
 		assert.equal(selected.get("rno"), "额");
 	}
-	assert.equal(selectThreeKeyFixed(candidates, []).get("bqo"), "并");
+	assert.equal(selectThreeKeyFixed(candidates, []).get("bqo"), "冰");
+	assert.equal(
+		selectThreeKeyFixed(
+			[{ code: "sdu", word: "朕", reading: "zhen4", weight: 1710 }],
+			[],
+			10000,
+		).size,
+		0,
+	);
 });
 
 test("三级固顶按当前读音比较权重，并避免多音字在多个槽位重复", () => {
@@ -201,7 +216,7 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 					code.length === 3 && /^\p{Script=Han}$/u.test(words.split(" ")[0]),
 			)
 			.map(([code, words]) => [code, words.split(" ")[0]]);
-		assert.equal(triples.length, expectedCount, schema);
+		assert.ok(triples.length > 0 && triples.length <= expectedCount, schema);
 		assert.equal(new Set(rows.map(([code]) => code)).size, rows.length, schema);
 		assert.equal(
 			new Set(triples.map(([, word]) => word)).size,

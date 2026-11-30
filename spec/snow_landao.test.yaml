@@ -49,6 +49,14 @@ deploy:
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
         assert: cand[1].text == "得" and commit == nil
+  standard_base_promotion:
+    tests:
+      - send: "rr"
+        assert: cand[1].text == "仍"
+      - send: "wd"
+        assert: cand[1].text == "未"
+      - send: "xp"
+        assert: cand[1].text == "先"
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
@@ -122,9 +130,9 @@ deploy:
         assert: commit == "都《"
   entry_contract:
     tests:
-      # 生僻字补桶须为真实词典候选，不能只由 fixed 兜底造出同名候选。
+      # 生僻字退出三级固顶后仍可通过合法音形码找到。
       - send: sso
-        assert: cand[1].text == "㬚" and cand[1].comment:find("📌", 1, true)
+        assert: has("㬚")
   traditional_entry_contract:
     options:
       traditionalization: true

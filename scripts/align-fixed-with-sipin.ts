@@ -1,5 +1,9 @@
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
-import { migrateShengbiFixed, shengbiAudit } from "./lib/shengbi";
+import {
+	migrateShengbiFixed,
+	shengbiAudit,
+	shengbiCharacters,
+} from "./lib/shengbi";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -586,6 +590,7 @@ function render21x21(
 				code !== "d" &&
 				code !== "l" &&
 				originalCode !== undefined &&
+				originalCode.length <= code.length &&
 				originalCode !== code
 			) {
 				replacement = undefined;
@@ -651,9 +656,10 @@ function render21x21(
 function threeKeyShapeReferences(
 	algebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
+	kind: Target["kind"] = "21x26",
 ): Map<string, string> {
 	const sourceSemantics = loadAuxiliarySemantics("21x21");
-	const targetSemantics = loadAuxiliarySemantics("21x26");
+	const targetSemantics = loadAuxiliarySemantics(kind);
 	const shapeKeyMap = new Map(
 		[...sourceSemantics.shapeKeysByMeaning].map((key, index) => [
 			key,
@@ -685,7 +691,57 @@ function threeKeyShapeReferences(
 			sipinLevel: sipinLevels.get(`${word}\t${reading}`),
 		});
 	}
-	return selectThreeKeyFixed(candidates, reservedWords);
+	return selectThreeKeyFixed(candidates, reservedWords, 10_000);
+}
+
+function refreshShapeThirds(
+	source: string,
+	target: Target,
+	algebra: SpellingAlgebra,
+): string {
+	if (target.kind !== "21x21" || target.auxiliary !== "shape") return source;
+	const rows = source.trimEnd().split("\n");
+	const reserved = new Set<string>();
+	const protectedCodes = new Set<string>();
+	const isThird = (code: string) => /^[a-z][^aviuo][aviuo]$/u.test(code);
+	for (const row of rows) {
+		if (row.startsWith("#") || !row.includes("\t")) continue;
+		const [code, text] = row.split("\t");
+		if (isThird(code) && /[A-Za-z0-9]/u.test(text)) protectedCodes.add(code);
+		if (code.length <= 2 || (isThird(code) && /[A-Za-z0-9]/u.test(text)))
+			for (const word of text.split(" "))
+				if (/^\p{Script=Han}$/u.test(word)) reserved.add(word);
+	}
+	const chosen = threeKeyShapeReferences(algebra, reserved, "21x21");
+	for (const code of protectedCodes) chosen.delete(code);
+	const promoted = new Set(chosen.values());
+	const output: string[] = [];
+	for (const row of rows) {
+		if (row.startsWith("#") || !row.includes("\t")) {
+			output.push(row);
+			continue;
+		}
+		const [code, text] = row.split("\t");
+		if (
+			isThird(code) &&
+			!/[A-Za-z0-9]/u.test(text) &&
+			text.split(" ").every((w) => /^\p{Script=Han}$/u.test(w))
+		)
+			continue;
+		if (code.length > 3) {
+			const values = text.split(" ").filter((w) => !promoted.has(w));
+			if (values.length) output.push(`${code}\t${values.join(" ")}`);
+		} else output.push(row);
+	}
+	while (output.at(-1) === "# 单字" || output.at(-1) === "") output.pop();
+	return (
+		output
+			.concat(
+				"# 单字",
+				[...chosen].sort().map(([code, word]) => `${code}\t${word}`),
+			)
+			.join("\n") + "\n"
+	);
 }
 
 function render21x26(
@@ -744,7 +800,7 @@ function render21x26(
 		"# 五辅扩展位继续由冰雪鹤道、冰雪鹤拼各自的形辅／声调语义决定。",
 		...(auxiliary === "shape"
 			? [
-					"# 三级单字取两码主码＋第一形辅；参考四拼单字偏好，读音权重仅作兜底，详见 docs/fixed-candidates.md。",
+					"# 三级单字取两码主码＋第一形辅；按当前读音常用度与有限搭配偏好选择，低频桶不强填，详见 docs/fixed-candidates.md。",
 				]
 			: []),
 		"# 一级简码",
@@ -795,6 +851,16 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 			if (numberWord) reservedOneKeyWords.add(numberWord);
 		}
 	}
+	// Freeze short character assignments before allocating standard bases.
+	// A longer auxiliary-code assignment must never reserve a word against its base.
+	if (target.kind === "21x21") {
+		for (const word of shengbiCharacters(algebra, [
+			...ones.values(),
+			"的",
+			"了",
+		]).values())
+			reservedOneKeyWords.add(word);
+	}
 	const bases = baseReferences(algebra, reservedOneKeyWords);
 	const phrases =
 		target.kind === "21x26"
@@ -833,11 +899,15 @@ export function alignFixedContent(fixed: string, source: string): string {
 		{ derive: false },
 	);
 	if (fixed === "snow_liandao.fixed.txt")
-		return migrateShengbiFixed(
-			renderTonedFixed(target, algebra),
+		return refreshShapeThirds(
+			migrateShengbiFixed(
+				renderTonedFixed(target, algebra),
+				algebra,
+				target.auxiliary,
+				target.schema.replace(".schema.yaml", ""),
+			),
+			target,
 			algebra,
-			target.auxiliary,
-			target.schema.replace(".schema.yaml", ""),
 		);
 	if (target.kind === "21x26") {
 		// 数字每次从稳定的汉字表重算，不把旧布局数字行反向当作选字依据。
@@ -915,7 +985,7 @@ export function alignFixedContent(fixed: string, source: string): string {
 			target.auxiliary,
 			target.schema.replace(".schema.yaml", ""),
 		);
-		if (next === rendered) return next;
+		if (next === rendered) return refreshShapeThirds(next, target, algebra);
 		rendered = next;
 	}
 	throw new Error(`${fixed} 的固顶优先级对齐未能在 10 轮内收敛`);
@@ -950,7 +1020,10 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 		{ derive: false },
 	);
 	const ones = oneKeyReferences(algebra);
-	const bases = baseReferences(algebra, ones.values());
+	const bases = baseReferences(algebra, [
+		...ones.values(),
+		...shengbiCharacters(algebra, [...ones.values(), "的", "了"]).values(),
+	]);
 	const phrases = phraseReferences(algebra, loadVacancyFallbackSyllables());
 	const sections = new Map<string, string[]>();
 	let section = "";

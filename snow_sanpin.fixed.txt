@@ -620,7 +620,7 @@ zvv	足球
 b	不
 bb	宾
 bc	表
-bd	憋
+bd	瘪
 bf	办
 bg	并
 bh	白
@@ -632,17 +632,17 @@ bn	本
 bp	帮
 br	蹦
 bs	吧
-bw	呗
+bw	北
 bz	爆
 c	从
 cb	催
 cd	凑
 ce	测
 cf	惨
-ch	猜
+ch	菜
 cj	粗
-ck	词
-cl	搓
+ck	刺
+cl	挫
 cn	岑
 cp	藏
 cr	曾
@@ -693,7 +693,7 @@ ez	少
 f	这
 fb	追
 fd	周
-fe	折
+fe	浙
 ff	饭
 fj	负
 fk	只
@@ -703,11 +703,11 @@ fn	分
 fp	放
 fq	抓
 fr	风
-fs	渣
+fs	珐
 ft	转
 fw	非
 fx	装
-fy	肿
+fy	种
 fz	找
 g	个
 gb	贵
@@ -717,7 +717,7 @@ gf	干
 gg	怪
 gh	该
 gj	故
-gl	郭
+gl	锅
 gm	光
 gn	跟
 gp	刚
@@ -764,7 +764,7 @@ jm	贱
 jn	趁
 jp	长
 jq	久
-jr	城
+jr	乘
 js	加
 jt	卷
 jw	均
@@ -800,7 +800,7 @@ lf	蓝
 lg	另
 lh	略
 lj	路
-lk	李
+lk	哩
 ll	率
 lm	连
 lp	浪
@@ -846,7 +846,7 @@ nm	念
 nn	嫩
 nq	牛
 nr	能
-ns	拿
+ns	呐
 nt	暖
 nw	馁
 nx	娘
@@ -934,13 +934,13 @@ th	太
 tj	吐
 tk	替
 tl	拓
-tm	舔
+tm	填
 tp	躺
 tr	疼
-ts	它
+ts	踏
 tt	团
 tw	臀
-ty	痛
+ty	通
 tz	套
 w	我
 wb	吹
@@ -950,7 +950,7 @@ wf	玩
 wg	踹
 wh	歪
 wj	勿
-wk	迟
+wk	赤
 wl	握
 wm	床
 wn	问
@@ -958,7 +958,7 @@ wp	往
 wr	嗡
 ws	差
 wt	传
-ww	微
+ww	未
 wx	床
 wy	重
 wz	超
@@ -987,7 +987,7 @@ xz	凹
 y	有 1
 yb	印
 yd	又
-ye	耶
+ye	夜
 yf	演
 yg	应
 yh	越
@@ -1003,7 +1003,7 @@ z	在
 zb	嘴
 zd	走
 ze	则
-zh	宰
+zh	仔
 zj	足
 zk	字
 zl	做

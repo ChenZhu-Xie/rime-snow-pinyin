@@ -1,3 +1,5 @@
+import { shortcutScore } from "./shortcut-preference";
+
 export interface ThreeKeyFixedCandidate {
 	code: string;
 	word: string;
@@ -6,14 +8,15 @@ export interface ThreeKeyFixedCandidate {
 	sipinLevel?: number;
 }
 
-// 四拼短码是选字偏好，权重仍属于当前读音；不将其称为一字词频。
+// 使用当前读音权重及有限搭配偏好；四拼层级只作同分参考，不冒充独立使用频率。
 function compareCandidates(
 	a: ThreeKeyFixedCandidate,
 	b: ThreeKeyFixedCandidate,
 ) {
 	return (
-		(a.sipinLevel ?? 100) - (b.sipinLevel ?? 100) ||
+		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
 		b.weight - a.weight ||
+		(a.sipinLevel ?? 100) - (b.sipinLevel ?? 100) ||
 		a.word.localeCompare(b.word, "zh-CN") ||
 		a.reading.localeCompare(b.reading)
 	);
@@ -22,11 +25,13 @@ function compareCandidates(
 export function selectThreeKeyFixed(
 	candidates: readonly ThreeKeyFixedCandidate[],
 	reservedWords: Iterable<string>,
+	minimumWeight = 0,
 ): Map<string, string> {
 	const pools = new Map<string, ThreeKeyFixedCandidate[]>();
 	const usedWords = new Set(reservedWords);
 	for (const candidate of candidates) {
-		if (usedWords.has(candidate.word)) continue;
+		if (usedWords.has(candidate.word) || candidate.weight < minimumWeight)
+			continue;
 		const pool = pools.get(candidate.code) ?? [];
 		pool.push(candidate);
 		pools.set(candidate.code, pool);

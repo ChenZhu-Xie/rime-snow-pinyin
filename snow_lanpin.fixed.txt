@@ -628,8 +628,8 @@ zvv	足球
 # 单字
 b	不
 bb	宾
-bc	憋
-bd	呗
+bc	瘪
+bd	北
 be	本
 bf	比
 bg	并
@@ -647,10 +647,10 @@ c	从
 cb	寸
 cd	𤭢
 ce	岑
-cf	死
+cf	刺
 ch	粗
 cj	葱
-ck	猜
+ck	菜
 cl	飒
 cm	错
 cn	三 3
@@ -698,7 +698,7 @@ en	站
 ep	装
 eq	爪
 er	整
-es	者
+es	浙
 et	转
 ew	周
 ex	追
@@ -724,7 +724,7 @@ gh	故
 gj	共
 gk	该
 gl	尬
-gm	郭
+gm	锅
 gn	干
 gp	光
 gq	挂
@@ -795,7 +795,7 @@ lb	论
 lc	咧
 ld	类
 le	留
-lf	李
+lf	哩
 lg	另
 lh	路
 lj	龙
@@ -840,7 +840,7 @@ ng	拧
 nh	怒
 nj	弄
 nk	乃
-nl	拿
+nl	呐
 nm	诺
 nn	难
 np	念
@@ -869,7 +869,7 @@ pq	跨
 pr	坑
 ps	课
 pt	宽
-pw	扣
+pw	剖
 px	亏
 py	胖
 pz	泡
@@ -921,7 +921,7 @@ sm	啜
 sn	馋
 sp	床
 sq	抓
-sr	城
+sr	乘
 ss	撤
 st	传
 sw	抽
@@ -935,12 +935,12 @@ td	忒
 tf	替
 tg	听
 th	吐
-tj	痛
+tj	通
 tk	太
-tl	它
+tl	踏
 tm	拓
 tn	谈
-tp	舔
+tp	填
 tq	跳
 tr	疼
 ts	特
@@ -950,7 +950,7 @@ tx	腿
 ty	躺
 tz	套
 w	我
-wd	微
+wd	未
 we	问
 wh	勿
 wj	握
@@ -979,12 +979,12 @@ yb	印
 yd	云
 yf	以
 yg	应
-yj	哟
+yj	唷
 yk	越
 yl	压
 yn	演
 yr	元
-ys	耶
+ys	夜
 yt	与
 yw	又
 yy	养
@@ -996,7 +996,7 @@ ze	怎
 zf	字
 zh	足
 zj	粽
-zk	宰
+zk	仔
 zl	杂
 zm	做
 zn	赞
