@@ -69,7 +69,7 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: bv
-        assert: cand[1].text == "把"
+        assert: cand[1].text == "把" and preedit == "b 首笔[v]"
       - send: bvb
         assert: commit == "把" and cand[1].text == "不"
       - send: "bv."

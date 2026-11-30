@@ -33,6 +33,14 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao" }) do
   -- 无形码的汉字仍按既有合同放行，不能把修复扩大到全部未知字符。
   assert(filter.handle_candidate("𠮷", "v", env, state))
 end
+-- 声笔放行分支须保留物理辅键提示，且不按普通形码重新过滤。
+for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpin", "snow_sanpin" }) do
+  for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
+    local accepted, prompt = filter.handle_candidate("把", key, env,
+      { id = id, current = "b" }, { comment = "📌" })
+    assert(accepted and prompt == " 首笔[" .. key .. "]", id .. ": " .. key)
+  end
+end
 state.id = "snow_landao"
 state.current = "krf"
 assert(filter.handle_candidate("输入法", "uav", env, state))

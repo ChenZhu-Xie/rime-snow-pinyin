@@ -425,7 +425,7 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       and shape_input:match("^[aviuo]$") and utf8.len(text) == 1
       and candidate and (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then
-    return true, nil, nil
+    return true, " 首笔[" .. shape_input .. "]", nil
   end
   -- 明确加辅时，只保留完整输入码上显式固顶的英数。
   if shape_input ~= "" and text:match("^[A-Za-z0-9]+$") then
