@@ -30,10 +30,10 @@ use windows_sys::Win32::Graphics::Gdi::{CreateRoundRectRgn, DeleteObject, SetWin
 use windows_sys::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
 #[cfg(target_os = "windows")]
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GWL_STYLE, GetWindowLongPtrW, STYLESTRUCT, SWP_FRAMECHANGED, SWP_NOACTIVATE,
-    SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos, WM_NCACTIVATE,
-    WM_NCCALCSIZE, WM_NCDESTROY, WM_NCPAINT, WM_STYLECHANGING, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_TOOLWINDOW, WS_MAXIMIZEBOX, WS_MINIMIZEBOX, WS_SYSMENU, WS_THICKFRAME,
+    GWL_EXSTYLE, GWL_STYLE, GetWindowLongPtrW, HWND_TOPMOST, STYLESTRUCT, SWP_FRAMECHANGED,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos,
+    WM_NCACTIVATE, WM_NCCALCSIZE, WM_NCDESTROY, WM_NCPAINT, WM_STYLECHANGING, WS_CAPTION,
+    WS_EX_APPWINDOW, WS_EX_TOOLWINDOW, WS_MAXIMIZEBOX, WS_MINIMIZEBOX, WS_SYSMENU, WS_THICKFRAME,
 };
 #[cfg(target_os = "windows")]
 use winit::platform::windows::WindowAttributesExtWindows;
@@ -176,6 +176,35 @@ fn mark_as_tool_window(window: &Window) -> Result<(), String> {
                 GetLastError()
             ));
         }
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "windows")]
+fn raise_without_activation(window: &Window) -> Result<(), String> {
+    let handle = window.window_handle().map_err(|error| error.to_string())?;
+    let RawWindowHandle::Win32(handle) = handle.as_raw() else {
+        return Err("键位图窗口没有 Win32 句柄".to_owned());
+    };
+    // winit caches AlwaysOnTop: setting the same level again does not call Win32.
+    // Raise on every show, including above other topmost windows and after native
+    // demotion, while keeping keyboard input in the window that invoked the keymap.
+    // SAFETY: this live HWND belongs to the calling event-loop thread.
+    if unsafe {
+        SetWindowPos(
+            handle.hwnd.get() as HWND,
+            HWND_TOPMOST,
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+        )
+    } == 0
+    {
+        return Err(format!("无法置顶键位图窗口：系统错误 {}", unsafe {
+            GetLastError()
+        }));
     }
     Ok(())
 }
@@ -854,6 +883,10 @@ impl App {
             self.place_centered(event_loop, focused_area);
         }
         window.set_visible(true);
+        #[cfg(target_os = "windows")]
+        if let Err(error) = raise_without_activation(&window) {
+            eprintln!("{error}");
+        }
         window.request_redraw();
         self.visible = true;
         trace("shown");
@@ -1331,12 +1364,13 @@ mod tests {
     #[cfg(target_os = "windows")]
     #[test]
     #[allow(deprecated)]
-    fn borderless_tool_window_survives_native_moves_style_rewrites_and_cached_reopen() {
+    fn tool_window_preserves_borderless_geometry_and_restores_topmost_on_show() {
         use windows_sys::Win32::Foundation::{POINT, RECT};
         use windows_sys::Win32::Graphics::Gdi::{ClientToScreen, GetDC, GetPixel, ReleaseDC};
         use windows_sys::Win32::UI::WindowsAndMessaging::{
-            GetClientRect, GetWindowRect, NCCALCSIZE_PARAMS, SendMessageW, WINDOWPOS,
-            WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE,
+            GW_HWNDPREV, GetClientRect, GetForegroundWindow, GetWindow, GetWindowRect,
+            HWND_NOTOPMOST, HWND_TOPMOST, NCCALCSIZE_PARAMS, SendMessageW, WINDOWPOS,
+            WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE, WS_EX_TOPMOST,
         };
         use winit::event::Event;
         use winit::platform::pump_events::EventLoopExtPumpEvents;
@@ -1440,6 +1474,38 @@ mod tests {
 
         let path =
             Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow/keymaps/snow_sipin.svg");
+        // Match production's cached AlwaysOnTop flag. A native demotion must not be
+        // hidden by winit's cached state, and an already-topmost host can still cover us.
+        window.set_window_level(WindowLevel::AlwaysOnTop);
+        let reference = event_loop
+            .create_window(
+                WindowAttributes::default()
+                    .with_visible(false)
+                    .with_active(false)
+                    .with_inner_size(PhysicalSize::new(100, 100))
+                    .with_window_level(WindowLevel::AlwaysOnTop),
+            )
+            .unwrap();
+        let RawWindowHandle::Win32(reference_handle) = reference.window_handle().unwrap().as_raw()
+        else {
+            panic!("expected a Win32 reference window");
+        };
+        let reference_hwnd = reference_handle.hwnd.get() as HWND;
+        let check_stacking = || {
+            // SAFETY: both test windows are live on this thread. GetWindow only reads
+            // the native Z order; checking the style alone cannot prove visibility.
+            unsafe {
+                assert_ne!(
+                    GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & WS_EX_TOPMOST as isize,
+                    0
+                );
+                let mut above = GetWindow(reference_hwnd, GW_HWNDPREV);
+                while !above.is_null() && above != hwnd {
+                    above = GetWindow(above, GW_HWNDPREV);
+                }
+                assert_eq!(above, hwnd, "keymap must be above an already-topmost host");
+            }
+        };
         let mut app = App::new();
         app.window = Some(window.clone());
         let context = Context::new(window.clone()).unwrap();
@@ -1459,7 +1525,26 @@ mod tests {
                 size: PhysicalSize::new(1600, 1000),
             };
             app.initial_focused_area = Some(target);
+            reference.set_visible(true);
+            // SAFETY: this thread owns the reference window; preserve input focus.
+            unsafe {
+                assert_ne!(
+                    SetWindowPos(
+                        reference_hwnd,
+                        HWND_TOPMOST,
+                        0,
+                        0,
+                        0,
+                        0,
+                        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                    ),
+                    0
+                );
+            }
+            let foreground = unsafe { GetForegroundWindow() };
             app.show_command(active, command("open"));
+            check_stacking();
+            assert_eq!(unsafe { GetForegroundWindow() }, foreground);
             let expected = window.inner_size();
             assert_eq!(
                 window.outer_position().unwrap(),
@@ -1468,12 +1553,54 @@ mod tests {
             );
             assert!(app.initial_focused_area.is_none());
             app.hide();
+            // Simulate an external window manager changing the cached window's level.
+            unsafe {
+                assert_ne!(
+                    SetWindowPos(
+                        hwnd,
+                        HWND_NOTOPMOST,
+                        0,
+                        0,
+                        0,
+                        0,
+                        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                    ),
+                    0
+                );
+            }
             let cached_image = app.image.as_ref().unwrap().pixels.as_ptr();
             let _ = window.request_inner_size(PhysicalSize::new(1704, 52));
             assert_ne!(window.inner_size(), expected);
             app.show_command(active, command("reopen"));
+            check_stacking();
+            assert_eq!(unsafe { GetForegroundWindow() }, foreground);
             assert_eq!(window.inner_size(), expected);
             assert_eq!(app.image.as_ref().unwrap().pixels.as_ptr(), cached_image);
+            // A visible schema-follow command must restore native stacking too,
+            // even when winit still believes the window is already AlwaysOnTop.
+            unsafe {
+                assert_ne!(
+                    SetWindowPos(
+                        hwnd,
+                        HWND_NOTOPMOST,
+                        0,
+                        0,
+                        0,
+                        0,
+                        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                    ),
+                    0
+                );
+            }
+            app.show_command(
+                active,
+                Command {
+                    action: CommandAction::Follow,
+                    ..command("follow")
+                },
+            );
+            check_stacking();
+            assert_eq!(unsafe { GetForegroundWindow() }, foreground);
             check_style();
             check_client_area();
             app.redraw();
