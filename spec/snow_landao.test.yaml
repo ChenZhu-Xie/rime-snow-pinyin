@@ -80,19 +80,7 @@ deploy:
         assert: has("表明")
   shengbi_sentence:
     options:
-      buffer_path_probe:
-    tests:
-      - send: "dmou"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "ll"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "xw"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "mr"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "o dmou ll xw mr  dlxm"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-  popping: false
+      popping: false
     patch:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
@@ -193,6 +181,18 @@ deploy:
     tests:
       - send: bgxkpbyb
         assert: cand[1].text == "冰雪拼音"
+  buffer_path_probe:
+    tests:
+      - send: "dmou"
+        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
+      - send: "ll"
+        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
+      - send: "xw"
+        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
+      - send: "mr"
+        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
+      - send: "o dmou ll xw mr  dlxm"
+        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
   popping:
     tests:
       # r5 不应占用单键 r，仍能查询其他 r 声母的字
