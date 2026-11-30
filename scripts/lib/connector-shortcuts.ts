@@ -37,7 +37,8 @@ export type ShortcutPlan = {
 	zeroGainSbs: number;
 };
 
-// Only the first visible result is a three-physical-key shortcut (S + Shift + key).
+// First visible uppercase results cost three physical keys (S + Shift + key).
+// Bracket first choices cost two or three keys for one- or two-letter single cores.
 // A nonempty higher parse tier blocks fallback too; never infer fallback from an empty tier 0 alone.
 export function connectorCoverage(
 	schema: string,
@@ -51,7 +52,7 @@ export function connectorCoverage(
 		string,
 		{ default: string },
 	][]) {
-		if (key === "]") continue;
+		const bracket = key === "]";
 		const first = new Map<string, string>();
 		for (const line of readFileSync(
 			rootPath(`lua/snow/connectors/${schema}_${key}.txt`),
@@ -59,12 +60,20 @@ export function connectorCoverage(
 		).split(/\r?\n/u)) {
 			const [code, , word] = line.split("\t");
 			if (
-				code?.length === 1 &&
-				initials.includes(code) &&
+				(bracket
+					? /^[a-z]{1,2}$/u.test(code)
+					: code?.length === 1 && initials.includes(code)) &&
 				word &&
 				!first.has(code)
 			)
 				first.set(code, word);
+		}
+		if (bracket) {
+			for (const [code, word] of first) {
+				if ([...word].length === 2 && !covered.has(word))
+					covered.set(word, code + "]");
+			}
+			continue;
 		}
 		for (const code of initials) {
 			const base = ones.get(code);

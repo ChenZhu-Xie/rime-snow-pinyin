@@ -528,7 +528,7 @@ zc	自从
 zq	紫色
 zr	昨日
 zs	增长
-zv	早上
+zv	再说
 zw	左右
 zx	组成
 zz	早在

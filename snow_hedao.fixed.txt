@@ -2449,7 +2449,7 @@ mto	命题
 mtu	模特
 mva	没收
 mve	模式
-mvi	马上
+mvi	美食
 mvo	面试
 mvu	民生
 nba	宁波
@@ -2809,7 +2809,7 @@ zso	在这
 zsu	作者
 zva	资深
 zve	钻石
-zvi	早上
+zvi	走势
 zvo	遵守
 zvu	自身
 zwa	资源

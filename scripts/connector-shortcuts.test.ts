@@ -52,12 +52,16 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 		const coverage = connectorCoverage(schema, ones);
 		expect(coverage.get("不让")).toBe("bR");
 		expect(
-			[...coverage.values()].every((code) => /^[a-z][A-Z]$/u.test(code)),
+			[...coverage.values()].every((code) =>
+				/^(?:[a-z][A-Z]|[a-z]{1,2}\])$/u.test(code),
+			),
 		).toBe(true);
 		if (schema !== "snow_huandao") {
 			expect(coverage.get("应该")).toBe("wG");
 			expect(coverage.get("比较")).toBe("bJ");
 			expect(coverage.has("并未")).toBe(false);
+			expect(coverage.get("早上")).toBe("zk]");
+			if (schema === "snow_hedao") expect(coverage.get("马上")).toBe("ma]");
 		}
 		let section = "";
 		const seen = new Set<string>();

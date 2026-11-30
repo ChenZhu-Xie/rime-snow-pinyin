@@ -42,6 +42,20 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  bracket_shortcut_dedup:
+    tests:
+      - send: "ma]"
+        assert: commit == nil and cand[1].text == "马上" and not cand[1].comment:find("📍", 1, true)
+      - send: "zk]"
+        assert: commit == nil and cand[1].text == "早上" and not cand[1].comment:find("📍", 1, true)
+      - send: "mvi"
+        assert: commit == nil and cand[1].text == "美食" and not cand[1].comment:find("📍", 1, true)
+      - send: "mvib"
+        assert: commit == "美食"
+      - send: "zvi"
+        assert: commit == nil and cand[1].text == "走势" and not cand[1].comment:find("📍", 1, true)
+      - send: "zvib"
+        assert: commit == "走势"
   connector_shortcut_dedup:
     tests:
       - send: "cv"

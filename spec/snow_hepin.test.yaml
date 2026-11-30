@@ -55,6 +55,12 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  bracket_shortcut_dedup:
+    tests:
+      - send: "zk]"
+        assert: commit == nil and cand[1].text == "早上" and not cand[1].comment:find("📍", 1, true)
+      - send: "zv"
+        assert: commit == nil and cand[1].text == "再说" and not cand[1].comment:find("📍", 1, true)
   connector_shortcut_dedup:
     tests:
       - send: "cv"
