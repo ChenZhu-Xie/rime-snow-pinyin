@@ -79,7 +79,6 @@ wm	我们
 ba	边
 baa	不过
 bai	包括
-bao	吧务
 bau	比较
 bav	博客
 bi	别
@@ -567,7 +566,6 @@ xuv	而且
 xv	而
 xva	爱情
 xvi	相同
-xvo	啊嗷
 xvu	小于
 xvv	学习
 ya	也
@@ -608,7 +606,6 @@ ziu	总之
 ziv	择优
 zo	总
 zoa	坐着
-zoi	扎着
 zou	走吧
 zu	自
 zua	自己

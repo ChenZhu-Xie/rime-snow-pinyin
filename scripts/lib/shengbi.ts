@@ -228,7 +228,8 @@ export function migrateShengbiFixed(
 	};
 	const pools = new Map<string, Array<{ word: string; weight: number }>>();
 	for (const entry of words) {
-		if (used.has(entry.word) || entry.weight <= 1) continue;
+		// 不为填槽采用「啊嗷／吧务」等低频项；沿用原调辅简词的千频门槛。
+		if (used.has(entry.word) || entry.weight < 1_000) continue;
 		const first = initial(entry.syllables[0]);
 		const suffix =
 			auxiliary === "shape"

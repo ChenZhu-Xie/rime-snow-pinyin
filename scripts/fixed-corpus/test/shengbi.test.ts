@@ -31,6 +31,17 @@ for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
 	strokes.set(word, values);
 }
 const readings = new Map<string, string[]>();
+const wordWeights = new Map<string, number>();
+for (const file of ["base", "ext", "user"]) {
+	for (const line of read(`snow_pinyin.${file}.dict.yaml`).split(/\r?\n/u)) {
+		const [word, , weight] = line.split("\t");
+		if (/^\p{Script=Han}{2}$/u.test(word) && Number.isFinite(Number(weight)))
+			wordWeights.set(
+				word,
+				Math.max(wordWeights.get(word) ?? 0, Number(weight)),
+			);
+	}
+}
 for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
 	const [word, reading, weight] = line.split("\t");
 	if (!reading || Number(weight) <= 2) continue;
@@ -110,6 +121,10 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			Object.keys(data.words).length,
 		);
 		for (const [code, word] of Object.entries(data.words)) {
+			assert.ok(
+				(wordWeights.get(word) ?? 0) >= 1000,
+				`${code} ${word} 不应为填槽使用低频项`,
+			);
 			assert.match(word, /^\p{Script=Han}{2}$/u);
 			assert.equal(rows.get(code)?.[0], word);
 			assert.equal(

@@ -84,7 +84,6 @@ zq	增强
 ba	边
 baa	不过
 bai	包括
-bao	吧务
 bau	比较
 bav	博客
 bi	别
@@ -474,7 +473,6 @@ ruv	儿子
 rv	而
 rva	任何
 rvi	安排
-rvo	啊嗷
 rvu	乳房
 rvv	如何
 sa	除
@@ -615,7 +613,6 @@ ziu	总之
 ziv	昨天
 zo	总
 zoa	坐着
-zoi	扎着
 zou	怎么
 zov	咱们
 zu	自

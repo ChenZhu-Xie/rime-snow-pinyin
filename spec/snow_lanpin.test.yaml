@@ -57,12 +57,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "blu"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "bao"
-        assert: cand[1].text == "吧务"
-      - send: "bwau"
-        assert: cand[1].text ~= "吧务" and has("吧务")
-      - send: "blwh"
-        assert: has("吧务")
+      - send: "biv"
+        assert: cand[1].text == "白天"
+      - send: "btiv"
+        assert: cand[1].text ~= "白天" and has("白天")
+      - send: "bktp"
+        assert: has("白天")
   shengbi_sentence:
     options:
       popping: false

@@ -22,7 +22,9 @@ const words = Object.values(audit.words);
 const initials = "bpmfdtnlgkhjqxzcsrywe";
 const codes = [...initials].flatMap((first) => [
 	first,
-	...[...initials].flatMap((second) => ["", ..."aviuo"].map((aux) => first + second + aux)),
+	...[...initials].flatMap((second) =>
+		["", ..."aviuo"].map((aux) => first + second + aux),
+	),
 ]);
 const spec = {
 	schema,
@@ -36,7 +38,8 @@ const spec = {
 			},
 			tests: codes.map((code) => ({
 				send: code,
-				assert: '(cand[1] == nil or not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
+				assert:
+					'(cand[1] == nil or not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
 			})),
 		},
 	},
