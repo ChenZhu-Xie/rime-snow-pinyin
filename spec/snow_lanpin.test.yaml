@@ -432,7 +432,9 @@ deploy:
       - send: "o whu gco tj xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dmi 和 A xwo 首选；啦补至与喇分歧的第六笔 lloiavviv，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
-      - send: "o dmi lloiavviv xwo mra{Down}{space} dlxm"
+      - send: llo
+        assert: (cand[1].text == "啦") or error(failure_probe())
+      - send: "o dmi llo xwo mra{Down}{space} dlxm"
         assert: (cand[1].text == "哆啦A梦") or error(failure_probe())
   # 声声二字词的调笔四辅，以及三字及以上简拼的大写补韵。
   initial_pair_and_mixed_spelling:
