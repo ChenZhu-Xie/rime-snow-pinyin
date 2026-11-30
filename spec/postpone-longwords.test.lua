@@ -3,6 +3,8 @@ local current_calls = 0
 package.loaded["snow.snow"] = {
   current = function(context) current_calls = current_calls + 1; return context.input end,
   placeholder = "<placeholder>",
+  get_dictionary_path = function() return "unused-fixed" end,
+  read_dictionary = function() return {} end,
 }
 rime_api = { regex_match = function() return false end }
 Candidate = function(kind, start, finish, text, comment)
