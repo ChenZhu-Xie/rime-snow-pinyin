@@ -1,7 +1,6 @@
 // 只生成探针；真实候选审计由 GitHub Actions 的 Mira 执行。
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { dump } from "js-yaml";
 import { rootPath } from "./lib/paths";
 
 const [schema, destination] = process.argv.slice(2);
@@ -31,12 +30,13 @@ const spec = {
 			},
 			tests: codes.map((code) => ({
 				send: code,
-				assert: "cand[1] ~= nil and not short_words[cand[1].text]",
+				assert: '(cand[1] ~= nil and not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
 			})),
 		},
 	},
 };
 const path = resolve(destination);
 mkdirSync(dirname(path), { recursive: true });
-writeFileSync(path, dump(spec, { lineWidth: -1 }), "utf8");
+// JSON 是 YAML 的子集，避免候选矩阵为生成探针安装整套脚本依赖。
+writeFileSync(path, `${JSON.stringify(spec, null, 2)}\n`, "utf8");
 console.log(`${schema}：生成 ${codes.length} 个三键内入口的跨路径碰撞探针。`);

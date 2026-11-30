@@ -377,14 +377,14 @@ deploy:
         assert: commit == nil
       - send: "o bgxkkrf  krf "
         assert: commit == "冰雪输入法输入法"
-  # 六码首选「冰次」，先选第二候选的分片「冰」，再选同音码下第二候选「四」；第二字由下一个词顶屏并完成造词。
+  # 六码首选「冰次」，先选第二候选的分片「冰」，剩余同音码下「四」现为首选；第二字由下一个词顶屏并完成造词。
   encoding_popping:
     tests:
-      - send: "bgcfia{Down}{space}{Down}b{Escape}bgcf"
+      - send: "bgcfia{Down}{space}b{Escape}bgcf"
         assert: (cand[1].text == "冰四") or error(pair_probe())
   encoding_buffered:
     tests:
-      - send: "o bgcfia{Down}{space}{Down}{space}{space}bgcf"
+      - send: "o bgcfia{Down}{space}{space}{space}bgcf"
         assert: (cand[1].text == "冰四") or error(pair_probe())
   # 上游 buffered：分片组词、字母候选与英数混输；本地选择 o 命令切换缓冲。
   buffered:
@@ -497,7 +497,7 @@ deploy:
         assert: cand[1].text == "疯狂星期四V我50"
       # UED 兰拼 xov 固顶“行叭”：新词不得挤掉已有的首选。
       - send: "xov{Control+period}fpxqC {Control+period}xov"
-        assert: (cand[1].text == "行叭" and cand[2].text == "疯狂星期四") or error(pair_probe())
+        assert: (cand[1].text == "学着" and cand[2].text == "疯狂星期四") or error(pair_probe())
       # 上游 jmdz → 本地 jian/dao = jp/dz；交换、复原和重置固定位次。
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"

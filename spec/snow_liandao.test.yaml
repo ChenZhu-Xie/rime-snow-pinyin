@@ -42,7 +42,7 @@ deploy:
       - send: "sia"
         assert: cand[1].text == "成果"
       - send: "sgvu"
-        assert: cand[1].text ~= "成果" and has("成果")
+        assert: (cand[1].text ~= "成果" and has("成果")) or error(probe())
       - send: "slgg"
         assert: has("成果")
   shengbi_sentence:
@@ -72,9 +72,9 @@ deploy:
       - send: "b["
         assert: commit == "不不"
       - send: psoo
-        assert: (commit == nil and cand[1].text == "口") or error(probe())
+        assert: commit == nil and cand[1].text == "悃" and cand[2].text == "口"
       - send: ynoii
-        assert: (commit == nil and cand[1].text == "曰") or error(probe())
+        assert: commit == nil and cand[1].text == "奫" and cand[2].text == "曰"
   word_length_selection:
     tests:
       - send: "rgen{less}"

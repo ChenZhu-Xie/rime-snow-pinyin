@@ -2,6 +2,7 @@
 -- 本过滤器记录码长较短时已出现在首选的字词，当码长较长时将这些字词后置，以便提高编码的利用效率
 
 local snow = require "snow.snow"
+local short_character = require "snow.short_character"
 
 local filter = {}
 
@@ -9,12 +10,16 @@ local filter = {}
 ---@field known_candidates table<string, number>
 ---@field disable string
 ---@field long_word_pattern string|nil
+---@field hard_short_codes table<string, string>|nil
 
 ---@param env PostponeEnv
 function filter.init(env)
   env.known_candidates = {}
   env.disable = env.engine.schema.config:get_string("translator/disable_postpone_pattern") or ""
   local config = env.engine.schema.config
+  if config:get_string("word_length/layout") == "21x21" then
+    env.hard_short_codes = short_character.load_codes(env)
+  end
   if config:get_string("word_length/layout") == "21x26" then
     local initials = config:get_string("speller/initials") or ""
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]+$"
@@ -92,6 +97,20 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
     if final_table[i].text == snow.placeholder and merged_index <= #merged_candidates then
       final_table[i] = merged_candidates[merged_index]
       merged_index = merged_index + 1
+    end
+  end
+  -- 历史首选的重排也不能把声笔字或声辅辅简词重新推回禁用路径的首位；
+  -- 先确定实际展示首选，再记录码长，避免下一次补辅沿用错误的首选历史。
+  if env.hard_short_codes and short_character.needs_postponing(
+      final_table[1], input, env.engine.context, env.hard_short_codes) then
+    for index = 2, #final_table do
+      local candidate = final_table[index]
+      if candidate.text ~= snow.placeholder and not short_character.needs_postponing(
+          candidate, input, env.engine.context, env.hard_short_codes) then
+        table.remove(final_table, index)
+        table.insert(final_table, 1, candidate)
+        break
+      end
     end
   end
   local first = final_table[1]
