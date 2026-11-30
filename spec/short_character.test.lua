@@ -1,0 +1,38 @@
+-- 真实过滤器：简码字全路径让位；简词只在声声补辅桶让位，标准四码保留。
+package.path = "./lua/?.lua;" .. package.path
+package.loaded["snow.snow"] = {
+  current = function(context) return context.input end,
+  get_dictionary_path = function() return "fixed" end,
+  read_dictionary = function() return { b = { "不" }, bv = { "本" }, bva = { "不过" } } end,
+}
+local filter = require "snow.short_character"
+local properties = {}
+local context = { input = "", get_property = function(_, key) return properties[key] or "" end }
+local env = { engine = { context = context } }
+filter.init(env)
+local function run(input, shape, status, texts)
+  context.input = input
+  properties.shape_input, properties.shape_status = shape, status
+  local output = {}
+  yield = function(candidate) output[#output + 1] = candidate.text end
+  local i = 0
+  filter.func({ iter = function() return function()
+    i = i + 1
+    if texts[i] then return { text = texts[i], type = "phrase", comment = "📌" } end
+  end end }, env)
+  return table.concat(output, "|")
+end
+assert(run("b", "", "", {"不", "比"}) == "不|比")
+assert(run("b", "v", "", {"本", "不", "比"}) == "本|比|不")
+assert(run("bn", "", "", {"本", "奔", "不"}) == "奔|本|不")
+assert(run("bn", "v", "", {"本", "奔"}) == "奔|本")
+assert(run("b", "va", "", {"不过", "本"}) == "不过")
+assert(run("b", "vi", "", {"不存在", "本"}) == "", "未分配的调辅槽保持空桶")
+assert(run("bg", "va", "initial_pair", {"不过", "变革"}) == "变革|不过")
+assert(run("bg", "vau", "initial_pair", {"不过", "变革"}) == "变革|不过")
+assert(run("bhgg", "", "", {"不过", "变革"}) == "不过|变革", "标准四码不能避让简词")
+assert(run("bg", "v", "initial_pair", {"不过", "变革"}) == "不过|变革", "三码入口不额外后置")
+assert(run("bn", "", "", {"本"}) == "本", "只有简码字时仍可选择")
+assert(filter.tags_match({ has_tag = function(_, tag) return tag == "abc" end }, env))
+assert(not filter.tags_match({ has_tag = function() return false end }, env))
+print("short_character.test.lua: passed")

@@ -1,0 +1,42 @@
+// 只生成探针；真实候选审计由 GitHub Actions 的 Mira 执行。
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { dump } from "js-yaml";
+import { rootPath } from "./lib/paths";
+
+const [schema, destination] = process.argv.slice(2);
+const audit = JSON.parse(
+	readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"),
+).schemas[schema] as
+	| {
+			words: Record<string, string>;
+			coveredWithinThreeKeys: Record<string, string>;
+	  }
+	| undefined;
+if (!audit || !destination)
+	throw new Error(
+		"用法：bun scripts/generate-shengbi-candidate-audit.ts <21×21 schema_id> <输出文件>",
+	);
+const words = Object.values(audit.words);
+const codes = [...new Set(Object.values(audit.coveredWithinThreeKeys))].sort();
+const spec = {
+	schema,
+	source_dir: rootPath(),
+	script: `short_words = {\n${words.map((word) => `  [${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
+	deploy: {
+		three_key_collision: {
+			patch: {
+				"translator/enable_user_dict": false,
+				"translator/enable_schema_user_dict": false,
+			},
+			tests: codes.map((code) => ({
+				send: code,
+				assert: "cand[1] ~= nil and not short_words[cand[1].text]",
+			})),
+		},
+	},
+};
+const path = resolve(destination);
+mkdirSync(dirname(path), { recursive: true });
+writeFileSync(path, dump(spec, { lineWidth: -1 }), "utf8");
+console.log(`${schema}：生成 ${codes.length} 个三键内入口的跨路径碰撞探针。`);

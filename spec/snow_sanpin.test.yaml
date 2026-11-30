@@ -29,6 +29,40 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shengbi_shortcuts:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: bv
+        assert: cand[1].text == "把"
+      - send: bvb
+        assert: commit == "把" and cand[1].text == "不"
+      - send: "bv."
+        assert: commit == "把。"
+      - send: "bv{BackSpace}"
+        assert: cand[1].text == "不"
+      - send: "bsu"
+        assert: cand[1].text ~= "把" and has("把")
+      - send: "biv"
+        assert: cand[1].text == "白天"
+      - send: "btiv"
+        assert: cand[1].text ~= "白天" and has("白天")
+      - send: "bhtm"
+        assert: has("白天")
+  shengbi_sentence:
+    options:
+      popping: false
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "bsu"
+        assert: cand[1].text ~= "把" and has("把")
+  shengbi_buffered:
+    tests:
+      - send: "{Control+b}bvbv  "
+        assert: commit == "把把"
   adaptive_append_shi:
     tests:
       - send: "b]"
@@ -125,10 +159,6 @@ deploy:
         assert: cand[1].text == "学"
       - send: be
         assert: cand[1].text == "表示"
-      - send: ya
-        assert: cand[1].text == "一个"
-      - send: coo
-        assert: cand[1].text == "存着呢"
       # 字母全码沿用冰雪键道二键基码，并追加现行 21×21 轻声键 o。
       - send: bco
         assert: cand[1].text == "B" and cand[2].text == "b"
@@ -147,8 +177,8 @@ deploy:
       - send: ekeka
         assert: cand[2].text == "事实"
       # 顶功
-      - send: yaya
-        assert: commit == "一个" and cand[1].text == "一个"
+      - send: bivbiv
+        assert: commit == "白天" and cand[1].text == "白天"
       - send: bgixhu
         assert: commit == "冰" and cand[1].text == "雪"
       - send: pbyberf

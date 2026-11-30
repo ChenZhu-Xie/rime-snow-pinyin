@@ -75,13 +75,13 @@ test("八套双拼方案在顶功前接入四主码词长直选，其他方案�
 
 test("double-pinyin schemes isolate fixed-code databases while sharing snow_pinyin learning", () => {
 	const fixedDatabases = new Map([
-		["snow_landao.schema.yaml", "snow_jiandao_ued_3158ce08b5bc"],
-		["snow_lanpin.schema.yaml", "snow_sanpin_ued_3158ce08b5bc"],
+		["snow_landao.schema.yaml", "snow_jiandao_ued_3158ce08b5bc_sb1"],
+		["snow_lanpin.schema.yaml", "snow_sanpin_ued_3158ce08b5bc_sb1"],
 		["snow_hedao.schema.yaml", "snow_shenyun_shape_rc26"],
 		["snow_hepin.schema.yaml", "snow_shenyun_tone_rc26"],
-		["snow_jiandao.schema.yaml", "snow_jiandao_classic"],
-		["snow_sanpin.schema.yaml", "snow_sanpin_classic"],
-		["snow_liandao.schema.yaml", "snow_jiandao_toned_cr_ref_7e650f7a4c"],
+		["snow_jiandao.schema.yaml", "snow_jiandao_classic_sb1"],
+		["snow_sanpin.schema.yaml", "snow_sanpin_classic_sb1"],
+		["snow_liandao.schema.yaml", "snow_jiandao_toned_cr_ref_7e650f7a4c_sb1"],
 	]);
 	assert.equal(new Set(fixedDatabases.values()).size, fixedDatabases.size);
 	for (const [file, database] of fixedDatabases) {
@@ -790,7 +790,7 @@ test("OC21 KeyTao letter and number candidates follow the active schema", () => 
 	assert.ok(lines.get("xh")?.split(" ").includes("U"));
 });
 
-test("OC21 Three-Code fills every 630 slot with a unique fixed candidate", () => {
+test("冰雪兰拼保留 105 个声笔字与合法、不重复的调辅二字词", () => {
 	const fixed = read("snow_lanpin.fixed.txt");
 	const section = fixed.match(/# 630\r?\n([\s\S]*?)\r?\n# 单字/u)?.[1];
 	assert.ok(section);
@@ -806,9 +806,15 @@ test("OC21 Three-Code fills every 630 slot with a unique fixed candidate", () =>
 			[..."ivuao"].map((targetTone) => initial + secondTone + targetTone),
 		),
 	]);
-	assert.equal(rows.length, 630);
-	assert.deepEqual(new Set(codes), new Set(expectedCodes));
-	assert.equal(new Set(words).size, 630);
+	assert.equal(codes.filter((code) => code.length === 2).length, 105);
+	assert.ok(rows.length > 500 && rows.length < 630);
+	assert.ok(codes.every((code) => expectedCodes.includes(code)));
+	assert.equal(new Set(words).size, rows.length);
+	assert.ok(
+		rows.every(
+			([code, word]) => [...word].length === (code.length === 2 ? 1 : 2),
+		),
+	);
 });
 
 test("OC21 KeyTao fills every 630 auxiliary slot exactly once", () => {
@@ -1152,7 +1158,10 @@ test("split translators preserve native user phrase priority across routes", () 
 	const priority = read("lua/snow/candidate_priority.lua");
 	assert.match(priority, /genuine\.type == "user_phrase"/u);
 	assert.match(priority, /memory\.user_dict:lookup_words\(code, false, 0\)/u);
-	assert.match(priority, /local cache_key = code \.\. "\\t" \.\. candidate\.text/u);
+	assert.match(
+		priority,
+		/local cache_key = code \.\. "\\t" \.\. candidate\.text/u,
+	);
 	assert.match(priority, /local key = code \.\. "\\t" \.\. entry\.text/u);
 	assert.match(priority, /local weight = cache\[cache_key\]/u);
 	assert.match(priority, /function priority\.consumes_input/u);

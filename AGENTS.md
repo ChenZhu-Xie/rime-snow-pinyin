@@ -29,6 +29,8 @@
 
 ## 五辅键语义
 
+- 五套 21×21 方案的「声辅」统一为 105 个声笔单字，按实际声母和首笔选取；「声辅辅」仅取不重复的二字词，不得与其他三键内简词交集。一简字及声笔字在其他单字路径让位；简词仅在声声空桶四码及更长补辅路径让位，标准四码二字词及其补辅保留。生成、选词、空槽与字表见 [docs/shengbi.md](docs/shengbi.md)。
+
 - 机器可读映射必须分开命名：`shapeKeysByMeaning` 始终按“折、横、撇、竖、点”排列，`toneKeysByTone` 始终按“一、二、三、四、轻”排列；禁止使用无语义的 `slotKeys`，也不要用 `auxiliaryKeys` 表示有序映射。
 - 两个序列必须互相映射，并满足“按折横撇竖点观察声调”为 `42310`。标准 21×26 是 `AEUIO` ↔ `IEUAO`，标准 21×21 是 `AVUIO` ↔ `IVUAO`。
 - 上游 benchmark 的 `entry.tone` 是 `toneKeysByTone`。`snowshape` 的抽象符号必须通过 `scripts/research/auxiliary_semantics.js` 转成物理形辅键，不能把 `entry.tone` 的字面顺序当作折横撇竖点。
@@ -393,6 +395,7 @@ echo '{"diagnostics.groupFileStatus":{"strict":"Any","strong":"Any"},"diagnostic
     - reverse_lookup_filter@lookup_<方案>  # 冰雪一拼、冰雪清韵无
     - lua_filter@*snow.fix
     - lua_filter@*snow.shape_filter       # 冰雪清韵用 *snow.qingyun 占这个位置
+    - lua_filter@*snow.short_character    # 仅五套 21×21，位于 learned_priority 之后
     - lua_filter@*snow.postpone           # 冰雪一拼无
     - uniquifier                          # 冰雪清韵无
     - simplifier                          # 冰雪清韵无

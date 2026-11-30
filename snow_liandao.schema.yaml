@@ -112,7 +112,7 @@ __patch:
 
 patch:
   translator/prism: snow_liandao
-  translator/user_dict_name: snow_jiandao_toned_cr_ref_7e650f7a4c
+  translator/user_dict_name: snow_jiandao_toned_cr_ref_7e650f7a4c_sb1
   translator/word_auxiliary_order: "21"
   translator/three_word_auxiliary_order: "231"
   translator/four_word_auxiliary_order: "14"

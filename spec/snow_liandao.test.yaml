@@ -24,6 +24,40 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shengbi_shortcuts:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: bv
+        assert: cand[1].text == "把"
+      - send: bvb
+        assert: commit == "把" and cand[1].text == "不"
+      - send: "bv."
+        assert: commit == "把。"
+      - send: "bv{BackSpace}"
+        assert: cand[1].text == "不"
+      - send: "bs"
+        assert: cand[1].text ~= "把" and has("把")
+      - send: "kao"
+        assert: cand[1].text == "收购"
+      - send: "kgai"
+        assert: cand[1].text ~= "收购" and has("收购")
+      - send: "kmge"
+        assert: has("收购")
+  shengbi_sentence:
+    options:
+      popping: false
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "bs"
+        assert: cand[1].text ~= "把" and has("把")
+  shengbi_buffered:
+    tests:
+      - send: "{Control+b}bvbv  "
+        assert: commit == "把把"
   adaptive_append_shi:
     tests:
       - send: "b]"
@@ -101,8 +135,6 @@ deploy:
       - send: xdvoava
         assert: has("雪") and not preedit:find("voava", 1, true)
       # 630 按新声母重映射兰道；每类固顶仅选一例。
-      - send: ba
-        assert: cand[1].text == "不能"
       - send: p
         assert: cand[1].text == "跑"
   learned_postponement:

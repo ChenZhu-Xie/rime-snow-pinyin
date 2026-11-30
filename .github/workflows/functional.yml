@@ -56,6 +56,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes lua5.4
           lua5.4 spec/initial_pair_aux.test.lua
+          lua5.4 spec/short_character.test.lua
           lua5.4 spec/initial_pair_query.test.lua
           lua5.4 spec/zhudao-navigation.test.lua
           lua5.4 spec/code_navigator.test.lua
@@ -113,6 +114,8 @@ jobs:
           bun test --cwd scripts fixed-corpus/test/character-reading-priorities.test.ts
           bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --zhudao --check
           bun scripts/align-fixed-with-sipin.ts --check
+          bun scripts/generate-shengbi-doc.ts --check
+          bun test --cwd scripts fixed-corpus/test/shengbi.test.ts
           bun scripts/生成神韵映射.ts --check
           bun test --cwd scripts fixed-corpus/test/ued-layout.test.ts
           bun scripts/生成神韵固顶词.ts --check
@@ -264,3 +267,8 @@ jobs:
           else
             ./mira -C build spec/${{ matrix.scheme.schema }}.test.yaml
           fi
+      - name: 审计声辅辅与全部三键简词入口的真实碰撞
+        if: inputs.deploy == '' && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        run: |
+          bun scripts/generate-shengbi-candidate-audit.ts ${{ matrix.scheme.schema }} output/shengbi-collision.test.yaml
+          ./mira -C build output/shengbi-collision.test.yaml

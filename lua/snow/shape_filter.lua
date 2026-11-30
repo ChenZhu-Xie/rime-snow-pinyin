@@ -418,6 +418,15 @@ end
 ---@param candidate? Candidate
 function filter.handle_candidate(text, shape_input, env, state, candidate)
   state = state or current_state(env)
+  -- 声笔字的第二码是首笔，不是部件或声调；固顶表已验证该 105 字的首笔。
+  if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
+      or state.id == "snow_lanpin" or state.id == "snow_sanpin")
+      and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]$")
+      and shape_input:match("^[aviuo]$") and utf8.len(text) == 1
+      and candidate and (candidate.comment:find("📌", 1, true)
+        or candidate.comment:find("📍", 1, true)) then
+    return true, nil, nil
+  end
   -- 明确加辅时，只保留完整输入码上显式固顶的英数。
   if shape_input ~= "" and text:match("^[A-Za-z0-9]+$") then
     if not candidate or not (candidate.comment:find("📌", 1, true)

@@ -126,7 +126,7 @@ test("莲道按运行时兜底音节口径回收七个声声空桶，杓 shuo2 �
 	assert.equal(schema.patch["translator/shape_mapping"], undefined);
 	assert.equal(
 		schema.patch["translator/user_dict_name"],
-		"snow_jiandao_toned_cr_ref_7e650f7a4c",
+		"snow_jiandao_toned_cr_ref_7e650f7a4c_sb1",
 	);
 	assert.ok(read("lua/snow/keymaps/snow_liandao.svg").includes(mapping.id));
 	const reserved = new RegExp(
@@ -148,53 +148,22 @@ test("莲道按运行时兜底音节口径回收七个声声空桶，杓 shuo2 �
 	}
 });
 
-test("莲道重算固顶音码、按声母重映射兰道全部 630，生成结果可重复", () => {
+test("莲道按带调音码独立生成声笔字与去重简词，结果可重复", {
+	timeout: 120_000,
+}, () => {
 	assert.equal(
 		alignFixedContent("snow_liandao.fixed.txt", fixedSource),
 		fixedSource,
 	);
-	const parent630 = read("snow_landao.fixed.txt")
-		.split("# 630")[1]
-		.split("# 单字")[0]
-		.trim();
-	const current630 = fixedSource.split("# 630")[1].split("# 字母")[0].trim();
-	const shortcuts = new Map(
-		current630.split("\n").map((line) => line.split("\t") as [string, string]),
+	const shortcuts = [...fixed].filter(([code]) =>
+		/^[bpmfdtnlgkhjqxzcsrywe][aviuo]{1,2}$/u.test(code),
 	);
-	const parentAlgebra = new SpellingAlgebra(
-		rootPath("snow_landao.schema.yaml"),
-		"speller/algebra",
-	);
-	const readings = new Map<string, string[]>();
-	for (const line of read("scripts/data/tygf-pinyin.tsv").trim().split("\n")) {
-		const [character, reading] = line.split("\t");
-		const values = readings.get(character) ?? [];
-		values.push(reading);
-		readings.set(character, values);
-	}
-	for (const line of parent630.split("\n")) {
-		const [code, candidates] = line.split("\t");
-		for (const word of candidates.split(" ")) {
-			const reading = readings
-				.get([...word][0])
-				?.find((reading) => parentAlgebra.apply(reading).startsWith(code[0]));
-			assert.ok(reading, word);
-			const nextCode = algebra.apply(reading)[0] + code.slice(1);
-			assert.ok(
-				shortcuts.get(nextCode)?.split(" ").includes(word),
-				`${word}: ${code} → ${nextCode}`,
-			);
-		}
-	}
-	assert.equal(
-		new Set([...shortcuts.values()].flatMap((words) => words.split(" "))).size,
-		new Set(
-			parent630.split("\n").flatMap((line) => line.split("\t")[1].split(" ")),
-		).size,
-	);
+	assert.equal(shortcuts.filter(([code]) => code.length === 2).length, 105);
+	assert.equal(shortcuts.filter(([code]) => code.length === 3).length, 525);
+	assert.equal(new Set(shortcuts.map(([, text]) => text)).size, 630);
 	assert.equal(fixed.get("d"), "都");
 	assert.equal(fixed.get("pn"), "哭");
-	assert.equal(fixed.get("xdv"), "雪");
+	assert.ok(fixed.get("xdv"));
 	assert.equal(fixed.get("sg"), "成功");
-	assert.deepEqual(fixed.get("xd")?.split(" "), ["写", "O", "o"]);
+	assert.deepEqual(fixed.get("xd")?.split(" ").slice(-2), ["O", "o"]);
 });

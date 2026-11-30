@@ -705,6 +705,27 @@ export function pronunciationCodes(
 		return productionCharacterCodes(id, word, syllables[0]);
 	const scheme = schemeById(id);
 	const result = new Map<string, BenchmarkCode>();
+	if (scheme.capacity === "21x21" && syllables.length === 1) {
+		let shortcuts = shengbiFixedCodes.get(scheme.schemaId);
+		if (!shortcuts) {
+			shortcuts = new Map(
+				readFileSync(rootPath(scheme.fixedFile), "utf8")
+					.split(/\r?\n/u)
+					.filter((line) => /^[bpmfdtnlgkhjqxzcsrywe][aviuo]\t/u.test(line))
+					.map((line) => {
+						const [code, text] = line.split("\t");
+						return [text.split(" ")[0], code];
+					}),
+			);
+			shengbiFixedCodes.set(scheme.schemaId, shortcuts);
+		}
+		const code = shortcuts.get(word);
+		if (
+			code &&
+			soundCodes(scheme, syllables[0]).some((sound) => sound[0] === code[0])
+		)
+			result.set(code, { code, mainLength: 1, auxiliaryLength: 1 });
+	}
 	let soundCombinations: string[][] = [[]];
 	for (const syllable of syllables) {
 		const alternatives = soundCodes(scheme, syllable);
@@ -783,6 +804,7 @@ export function pronunciationCodes(
 }
 
 const singleSpellingAlgebras = new Map<BenchmarkSchemeId, SpellingAlgebra>();
+const shengbiFixedCodes = new Map<string, Map<string, string>>();
 const singleSpellings = new Map<string, string[]>();
 const singleInitials = new Map<string, string[]>();
 

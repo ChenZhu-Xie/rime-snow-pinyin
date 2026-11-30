@@ -1,0 +1,127 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { SpellingAlgebra } from "../../lib/algebra";
+import { rootPath } from "../../lib/paths";
+import {
+	ALL_BENCHMARK_SCHEMES,
+	pronunciationCodes,
+} from "../../lib/benchmark-schemes";
+
+const read = (file: string) => readFileSync(rootPath(file), "utf8");
+const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
+	schemas: Record<
+		string,
+		{
+			characters: Record<string, string>;
+			words: Record<string, string>;
+			coveredWithinThreeKeys: Record<string, string>;
+			vacantWordCodes: string[];
+		}
+	>;
+};
+const strokes = new Map<string, Set<string>>();
+for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
+	const [word, code] = line.split("\t");
+	if (!code) continue;
+	const tags = code.replace(/[1-5]/gu, "");
+	if (tags && !tags.includes("G")) continue;
+	const values = strokes.get(word) ?? new Set<string>();
+	values.add(code[0]);
+	strokes.set(word, values);
+}
+const readings = new Map<string, string[]>();
+for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
+	const [word, reading, weight] = line.split("\t");
+	if (!reading || Number(weight) <= 2) continue;
+	const values = readings.get(word) ?? [];
+	values.push(reading);
+	readings.set(word, values);
+}
+for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
+	(scheme) => scheme.capacity === "21x21",
+)) {
+	const rows = new Map(
+		read(scheme.fixedFile)
+			.split(/\r?\n/u)
+			.filter((line) => !line.startsWith("#") && line.includes("\t"))
+			.map((line) => {
+				const [code, text] = line.split("\t");
+				return [code, text.split(" ")];
+			}),
+	);
+	const data = audit.schemas[scheme.schemaId];
+	test(`${scheme.schemaId}：105 个声笔字覆盖真实声母与首笔，和一简字、长码固顶无重复`, () => {
+		const ones = new Set(
+			[...rows]
+				.filter(([code]) => code.length === 1)
+				.map(([, words]) => words[0]),
+		);
+		const algebra = new SpellingAlgebra(
+			rootPath(`${scheme.schemaId}.schema.yaml`),
+			"speller/algebra",
+			{ derive: false },
+		);
+		assert.equal(Object.keys(data.characters).length, 105);
+		assert.equal(new Set(Object.values(data.characters)).size, 105);
+		const digits: Record<string, string> = {
+			v: "1",
+			i: "2",
+			u: "3",
+			o: "4",
+			a: "5",
+		};
+		for (const [code, word] of Object.entries(data.characters)) {
+			assert.equal(ones.has(word), false, `${code} ${word}`);
+			assert.ok(
+				strokes.get(word)?.has(digits[code[1]]),
+				`${code} ${word} 首笔`,
+			);
+			assert.ok(
+				readings
+					.get(word)
+					?.some((reading) => algebra.apply(reading)[0] === code[0]),
+				`${code} ${word} 真实声母`,
+			);
+			assert.equal(rows.get(code)?.[0], word);
+			assert.deepEqual(
+				[...rows].filter(
+					([other, words]) => other !== code && words.includes(word),
+				),
+				[],
+				`${code} ${word} 更长固顶应让位`,
+			);
+			assert.ok(
+				(readings.get(word) ?? []).some((reading) =>
+					pronunciationCodes(scheme.id, word, [reading]).some(
+						(entry) => entry.code === code,
+					),
+				),
+			);
+		}
+	});
+	test(`${scheme.schemaId}：声辅辅只占二字词，与其他三键简词完全去重，空桶不造词`, () => {
+		assert.equal(
+			Object.keys(data.words).length + data.vacantWordCodes.length,
+			525,
+		);
+		assert.equal(
+			new Set(Object.values(data.words)).size,
+			Object.keys(data.words).length,
+		);
+		for (const [code, word] of Object.entries(data.words)) {
+			assert.match(word, /^\p{Script=Han}{2}$/u);
+			assert.equal(rows.get(code)?.[0], word);
+			assert.equal(
+				data.coveredWithinThreeKeys[word],
+				undefined,
+				`${code} ${word} 已有更短入口`,
+			);
+			for (const [other, words] of rows)
+				if (other.length <= 3 && other !== code)
+					assert.notEqual(words[0], word, `${code} ${other}`);
+		}
+		for (const code of data.vacantWordCodes)
+			assert.equal(rows.has(code), false, code);
+	});
+}

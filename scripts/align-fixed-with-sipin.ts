@@ -1,5 +1,6 @@
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
-import { readFileSync, writeFileSync } from "node:fs";
+import { migrateShengbiFixed, shengbiAudit } from "./lib/shengbi";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SpellingAlgebra } from "./lib/algebra";
@@ -832,7 +833,12 @@ export function alignFixedContent(fixed: string, source: string): string {
 		{ derive: false },
 	);
 	if (fixed === "snow_liandao.fixed.txt")
-		return renderTonedFixed(target, algebra);
+		return migrateShengbiFixed(
+			renderTonedFixed(target, algebra),
+			algebra,
+			target.auxiliary,
+			target.schema.replace(".schema.yaml", ""),
+		);
 	if (target.kind === "21x26") {
 		// 数字每次从稳定的汉字表重算，不把旧布局数字行反向当作选字依据。
 		const withoutDigits = source
@@ -903,7 +909,12 @@ export function alignFixedContent(fixed: string, source: string): string {
 	}
 	let rendered = `${rows.filter(Boolean).join("\n")}\n`;
 	for (let iteration = 0; iteration < 10; iteration += 1) {
-		const next = alignFixedContentOnce(fixed, rendered);
+		const next = migrateShengbiFixed(
+			alignFixedContentOnce(fixed, rendered),
+			algebra,
+			target.auxiliary,
+			target.schema.replace(".schema.yaml", ""),
+		);
 		if (next === rendered) return next;
 		rendered = next;
 	}
@@ -1011,7 +1022,7 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 	}
 	return [
 		"# 冰雪莲道 CR-REF-7e650f7a4c；由 scripts/align-fixed-with-sipin.ts 生成。",
-		"# 按现行声母重映射冰雪兰道 630；单字、数字及二简词按带调音码重算，字母大写第二、小写第三。",
+		"# 单字、数字及二简词按带调音码重算；声笔字与声辅辅独立去重，字母大写第二、小写第三。",
 		"# 一级简码",
 		...[...ones].sort().map(([code, word]) => `${code}\t${word}`),
 		"# 单字",
@@ -1042,7 +1053,7 @@ function main() {
 	const numberCodes = new Map<string, string[]>();
 	for (const target of targets) {
 		// Release transient dictionary expansions before the next independent schema.
-		Bun.gc(true);
+		if (typeof Bun !== "undefined") Bun.gc(true);
 		const source = read(target.fixed);
 		const rendered = alignFixedContent(target.fixed, source);
 		if (target.kind === "21x26")
@@ -1091,6 +1102,22 @@ function main() {
 			stale = true;
 		}
 	} else writeFileSync(resolve(root, path), serialized, "utf8");
+	const auditPath = "config/shengbi-shortcuts.json";
+	const audit = `${JSON.stringify({ id: "SNOW-21X21-SHENGBI-V1", strokeKeysByDigit: { 1: "v", 2: "i", 3: "u", 4: "o", 5: "a" }, schemas: Object.fromEntries([...shengbiAudit].sort()) }, null, 2)}\n`;
+	const auditOutput = process.argv
+		.find((value) => value.startsWith("--audit-output="))
+		?.slice("--audit-output=".length);
+	if (auditOutput) {
+		const destination = resolve(auditOutput);
+		mkdirSync(dirname(destination), { recursive: true });
+		writeFileSync(destination, audit, "utf8");
+	}
+	if (process.argv.includes("--check")) {
+		if (read(auditPath) !== audit) {
+			console.error(`${auditPath} 未同步`);
+			stale = true;
+		}
+	} else writeFileSync(resolve(root, auditPath), audit, "utf8");
 
 	if (stale) process.exitCode = 1;
 }

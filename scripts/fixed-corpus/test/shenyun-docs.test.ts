@@ -306,7 +306,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		includes(readme, "| `A` | `R` | `E` | `R` | `O` | `R` |");
 		includes(readme, "142 个 `AU` 空码，其中 129 个为 `AA`、13 个为 `AB`");
 		includes(readme, "87 个 `AA` 空码，包含保留码 `qz`、`zq`");
-		includes(readme, "两个方案的 630 固顶区都完整覆盖 630 个码位且词项不重复");
+		includes(readme, "五套 21×21 方案的声辅区均改为 105 个声笔字");
 		includes(readme, "### 固顶、空桶与逐级简码");
 		includes(
 			readme,
@@ -321,6 +321,6 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 			readme,
 			"以 360 个二码单字和 81 个二简词完整覆盖 441 个 `AA` 位置",
 		);
-		includes(readme, "由 105 个二码位与 525 个三码位组成");
+		includes(readme, "由 105 个二码单字位与至多 525 个三码二字词位组成");
 	}
 });

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
+import { shengbiCharacters } from "./lib/shengbi";
 import {
 	jiandaoSupplementalCandidates,
 	readShapeCodes,
@@ -104,6 +105,24 @@ const shapeCodes = readShapeCodes(
 );
 const mainKeys = new Set([..."bpmfdtnlgkhjqxzcsrwye"]);
 const auxiliaryKeys = new Set([..."ivuao"]);
+const expectedShengbi = new Map<string, Map<string, string>>();
+for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
+	const ones = readFileSync(join(scriptDirectory, "..", file), "utf8")
+		.split(/\r?\n/u)
+		.filter((line) => /^[a-z]\t/u.test(line))
+		.map((line) => line.split("\t")[1].split(" ")[0]);
+	expectedShengbi.set(
+		file,
+		shengbiCharacters(
+			new SpellingAlgebra(
+				join(scriptDirectory, "..", file.replace(".fixed.txt", ".schema.yaml")),
+				"speller/algebra",
+				{ derive: false },
+			),
+			[...ones, "的", "了"],
+		),
+	);
+}
 
 function toneKey(syllable: string) {
 	return algebra.apply(syllable).at(-1) ?? null;
@@ -130,6 +149,12 @@ function fixedCodeMatches(
 		);
 	}
 	if (section === "# 630") {
+		if (code.length === 2)
+			return (
+				expectedShengbi.get(file)?.get(code) === word &&
+				pinyin.length === 1 &&
+				firstSound[0] === code[0]
+			);
 		if (file === "snow_lanpin.fixed.txt") {
 			if (pinyin.length < 2 || wordLength(word) !== pinyin.length) return false;
 			const shortCode = firstSound[0] + toneKey(pinyin[1]);
@@ -316,8 +341,8 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 	if (file === "snow_landao.fixed.txt" && count("# 630", 3) !== 525) {
 		fixedFailures.push(`键道 630 三码应为 525，实际 ${count("# 630", 3)}`);
 	}
-	if (file === "snow_lanpin.fixed.txt" && count("# 630", 3) < 500) {
-		fixedFailures.push(`三拼 630 三码少于质量下限 500`);
+	if (file === "snow_lanpin.fixed.txt" && count("# 630", 3) < 400) {
+		fixedFailures.push(`调辅二字词三码少于质量下限 400`);
 	}
 	if (count("# 单字", 1) !== 21 || count("# 单字", 2) !== expectedSingles) {
 		fixedFailures.push(

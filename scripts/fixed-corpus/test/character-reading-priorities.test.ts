@@ -196,7 +196,10 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 				.flatMap(([, words]) => words.split(" ")),
 		);
 		const triples = rows
-			.filter(([code]) => code.length === 3)
+			.filter(
+				([code, words]) =>
+					code.length === 3 && /^\p{Script=Han}$/u.test(words.split(" ")[0]),
+			)
 			.map(([code, words]) => [code, words.split(" ")[0]]);
 		assert.equal(triples.length, expectedCount, schema);
 		assert.equal(new Set(rows.map(([code]) => code)).size, rows.length, schema);
@@ -231,7 +234,10 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 		.filter((line) => !line.startsWith("#") && line.includes("\t"));
 	assert.ok(
 		toneRows.every(
-			(line) => line.split("\t")[0].length <= 2 || / \d+$/u.test(line),
+			(line) =>
+				line.split("\t")[0].length <= 2 ||
+				/ \d+$/u.test(line) ||
+				/^\p{Script=Han}{2}$/u.test(line.split("\t")[1]),
 		),
 		"冰雪鹤拼仅允许数字别名使用三级码，不扩展普通三级单字固顶",
 	);

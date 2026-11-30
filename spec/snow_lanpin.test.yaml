@@ -42,6 +42,40 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shengbi_shortcuts:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: bv
+        assert: cand[1].text == "把"
+      - send: bvb
+        assert: commit == "把" and cand[1].text == "不"
+      - send: "bv."
+        assert: commit == "把。"
+      - send: "bv{BackSpace}"
+        assert: cand[1].text == "不"
+      - send: "blu"
+        assert: cand[1].text ~= "把" and has("把")
+      - send: "bao"
+        assert: cand[1].text == "吧务"
+      - send: "bwau"
+        assert: cand[1].text ~= "吧务" and has("吧务")
+      - send: "blwh"
+        assert: has("吧务")
+  shengbi_sentence:
+    options:
+      popping: false
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "blu"
+        assert: cand[1].text ~= "把" and has("把")
+  shengbi_buffered:
+    tests:
+      - send: "{Control+b}bvbv  "
+        assert: commit == "把把"
   adaptive_append_shi:
     tests:
       - send: "b]"
@@ -228,19 +262,7 @@ deploy:
       - send: bj
         assert: cand[1].text == "博"
       # 上游 ba/bi：声母 + 末字声调的两键 630 固顶词。
-      - send: ba
-        assert: cand[1].text == "毕竟"
-      - send: bi
-        assert: cand[1].text == "北京"
       # 上游 bai/biu（双字）、bia（多字）：630 三键不同词长。
-      - send: bai
-        assert: cand[1].text == "帮助"
-      - send: biu
-        assert: cand[1].text == "本身"
-      - send: bui
-        assert: cand[1].text == "保险公司"
-      - send: coo
-        assert: cand[1].text == "藏着呢"
       # 固顶词
       - send: p
         assert: cand[1].text == "跑"
@@ -249,13 +271,13 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fd
-        assert: cand[1].text == "非" and not has("(zhei4)")
+        assert: cand[1].text == "肥" and has("非") and not has("(zhei4)")
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
         assert: not has("(sei3)")
       - send: gd
-        assert: cand[1].text == "给"
+        assert: cand[1].text ~= "给" and has("给")
       # 字母入口与键道共享 c 列，三拼统一追加轻声键 o。
       - send: gq
         assert: cand[1].text == "挂" and not has("G") and not has("g")
@@ -270,25 +292,15 @@ deploy:
       - send: cfa
         assert: cand[1].text == "四" and cand[2].text == "4"
       - send: qj
-        assert: cand[1].text == "强" and not has("2")
+        assert: cand[1].text == "抢" and has("强") and not has("2")
       - send: sd
         assert: not has("(chei1)") and not has("(chei2)") and not has("(chei3)") and not has("(chei4)")
       - send: cd
         assert: not has("四但")
       - send: rc
         assert: not has("人从")
-      - send: ja
-        assert: cand[1].text == "骄傲"
-      - send: yv
-        assert: cand[1].text == "以及"
       - send: hzbl
         assert: cand[1].text == "好吧"
-      - send: ho
-        assert: cand[1].text == "好的吧"
-      - send: xo
-        assert: cand[1].text == "行吧"
-      - send: xov
-        assert: cand[1].text == "行叭"
       - send: yfgs
         assert: cand[1].text == "一个"
       # 以词定字：[ 取词首，] 取词尾

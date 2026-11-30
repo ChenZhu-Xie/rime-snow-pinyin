@@ -9,3 +9,8 @@ benchmark-heatmaps *args:
 # 冷存地址查询与清单核验；只读，--full 重读文件哈希。
 cold-storage *args:
     bun scripts/cold-storage.ts {{args}}
+
+# 五套 21×21 声笔字、去重简词及字表；--check 只校验。
+shengbi *args:
+    bun scripts/align-fixed-with-sipin.ts {{args}}
+    bun scripts/generate-shengbi-doc.ts {{args}}

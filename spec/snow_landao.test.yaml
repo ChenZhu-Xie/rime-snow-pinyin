@@ -35,6 +35,40 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shengbi_shortcuts:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: bv
+        assert: cand[1].text == "把"
+      - send: bvb
+        assert: commit == "把" and cand[1].text == "不"
+      - send: "bv."
+        assert: commit == "把。"
+      - send: "bv{BackSpace}"
+        assert: cand[1].text == "不"
+      - send: "bl"
+        assert: cand[1].text ~= "把" and has("把")
+      - send: "boi"
+        assert: cand[1].text == "表明"
+      - send: "bmoi"
+        assert: cand[1].text ~= "表明" and has("表明")
+      - send: "bqmg"
+        assert: has("表明")
+  shengbi_sentence:
+    options:
+      popping: false
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "bl"
+        assert: cand[1].text ~= "把" and has("把")
+  shengbi_buffered:
+    tests:
+      - send: "{Control+b}bvbv  "
+        assert: commit == "把把"
   suffix_shortcut_dedup:
     tests:
       - send: "l"
@@ -81,7 +115,7 @@ deploy:
     options:
       traditionalization: true
     tests:
-      - send: lk
+      - send: l
         assert: cand[1].text == "來"
   schema_menu:
     tests:
@@ -178,13 +212,13 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fdi
-        assert: cand[1].text == "非" and not has("(zhei4)")
+        assert: cand[1].text == "菲" and has("非") and not has("(zhei4)")
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
         assert: not has("(sei3)")
       - send: gd
-        assert: cand[1].text == "给"
+        assert: cand[1].text ~= "给" and has("给")
       # 辅音字母使用共享 c 列；三拼在同一基码后追加轻声键 o。
       - send: gc
         assert: cand[1].text == "怪" and has("G") and has("g")
@@ -197,7 +231,7 @@ deploy:
         assert: not has("O") and not has("o")
       # 上游新增的字母和数字候选按当前声韵映射落在原有固顶码后。
       - send: bc
-        assert: cand[1].text == "别" and cand[2].text == "B" and cand[3].text == "b"
+        assert: cand[1].text == "瘪" and cand[2].text == "B" and cand[3].text == "b"
       - send: xg
         assert: cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v"
       - send: rp
@@ -216,14 +250,6 @@ deploy:
         assert: not has("四但")
       - send: rc
         assert: not has("人从")
-      - send: yu
-        assert: cand[1].text == "以及"
-      - send: ho
-        assert: cand[1].text == "好吧"
-      - send: xo
-        assert: cand[1].text == "行吧"
-      - send: xou
-        assert: cand[1].text == "行叭"
       - send: yfgs
         assert: cand[1].text == "一个"
       # 以词定字：[ 取词首，] 取词尾
@@ -236,8 +262,6 @@ deploy:
         assert: commit == "跑跑"
       - send: "p]"
         assert: (commit == "可是") or error("adaptive commit=" .. tostring(commit))
-      - send: nv
-        assert: cand[1].text == "那样"
       # 首选后置
       - send: kfkf
         assert: cand[1].text == "事实"

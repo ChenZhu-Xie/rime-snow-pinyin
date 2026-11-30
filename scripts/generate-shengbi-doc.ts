@@ -1,0 +1,91 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { rootPath } from "./lib/paths";
+
+const audit = JSON.parse(
+	readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"),
+) as {
+	schemas: Record<
+		string,
+		{
+			characters: Record<string, string>;
+			words: Record<string, string>;
+			vacantWordCodes: string[];
+		}
+	>;
+};
+const groups = [
+	["冰雪兰道、冰雪兰拼", "snow_landao"],
+	["冰雪键道、冰雪三拼", "snow_jiandao"],
+	["冰雪莲道", "snow_liandao"],
+] as const;
+const names: Record<string, string> = {
+	snow_landao: "冰雪兰道",
+	snow_lanpin: "冰雪兰拼",
+	snow_jiandao: "冰雪键道",
+	snow_sanpin: "冰雪三拼",
+	snow_liandao: "冰雪莲道",
+};
+const lines = [
+	"# 21×21 声笔字与声辅辅简词",
+	"",
+	"本页由 `bun scripts/generate-shengbi-doc.ts` 生成；字词表及排除依据见 [机器可读审计](../config/shengbi-shortcuts.json)。",
+	"",
+	"参考用户指定的[声笔飞单教程](https://ding.tansongchen.com/tutorial/collection/second/sbfd)，将声笔字独立占用声辅位；本仓库保留其标准单字候选，采用让位实现出简让全。",
+	"",
+	"五套 21×21 方案将原 630 区的 105 个「声辅」位改为单字，取本方案的实际声母与汉字首笔；五辅按横、竖、撇、点、折映射为 `v/i/u/o/a`。冰雪兰拼、冰雪三拼的这 105 个入口也取首笔，不能按声调解读。声韵映射、21×21 的音节碰撞和空桶判定均不改变。",
+	"",
+	"选字排除本方案所有一简字以及已有独立键的「的／了」，以用户提供的声笔飞单 11.0 单字词频为主要参考，对明确列出的连词、介词、副词等给予最多两倍偏好；只采用本仓库权重大于 2 的真实读音与 G／通用字形首笔。冻结词频位于 `scripts/data/shengbi-character-frequency.tsv`，文件头记录原词典 SHA-256，不依赖本机 Rime 目录，也不照搬声笔飞单的键位或选字。",
+	"",
+	"一简字和声笔字采用同一让位规则：本身简码保持优先；其他单字路径即使直接输入完整编码、改走另一读音、处于整句模式或经历退格，都让位于普通候选，原候选保留。如果只有该字可选，仍能输入。更长固顶不再重复占用这些字，英数字母入口保留。笔画与拼音反查继续按原规则显示。",
+	"",
+	"「声辅辅」只固定二字词，优先高频逻辑连接、介词、副词，再考虑日常词。形辅方案仍取末字前两形辅，调辅方案仍取第二字声调、第一字声调。逻辑词最多获得八倍、日常词最多两倍词典权重偏好，低于一万权重不加分；不为填满码位塞入三字词、四字词或没有合法读音的词。",
+	"",
+	"分配前统一排除其他三键内的二字简词，包括显式固顶、声声空桶和声声辅的系统首选，以及叠字、追加「是／的／了」等快捷组合。声声空桶首选按空用户词典的词频模型推导，机器审计逐词列出原入口；个人后续调频不作为生成输入。已分配的简词在声声空桶继续补辅到四码及更长时后置并保留；普通「两字各取声韵」标准四码二字词及其标准补辅路径保持原有排序，允许继续这样输入同一个词。",
+	"",
+	"简码沿用现有顶功：声笔字后接声母可以顶出前字，标点也可以顶屏。声辅辅的第二个辅键继续细化简词，不会顶出声笔字。固定编码用户词典名称加 `_sb1`，旧库保留，避免旧二码词记录污染新单字入口；普通 `snow_pinyin` 词频学习沿用原库。",
+	"",
+	"## 空间审计",
+	"",
+	"旧版五套方案的声辅区均为 105 个二字简词位。新版完整分配 105 个声笔字且与一简字无交集；三个形辅方案仍可填满 525 个声辅辅二字词位，两个调辅方案无合适二字词的槽位留空。历史 `# 630` 段名保留供读取器使用，不再宣称调辅区完整分配 630 个词。",
+	"",
+	"| 方案 | 声笔单字 | 声辅辅二字词 | 空置声辅辅 |",
+	"| --- | ---: | ---: | ---: |",
+	...Object.entries(audit.schemas).map(
+		([schema, data]) =>
+			`| ${names[schema]} | ${Object.keys(data.characters).length} | ${Object.keys(data.words).length} | ${data.vacantWordCodes.length} |`,
+	),
+	"",
+];
+for (const [title, schema] of groups) {
+	lines.push(
+		`## ${title}声笔字`,
+		"",
+		"| 首码 | 横 v | 竖 i | 撇 u | 点 o | 折 a |",
+		"| --- | --- | --- | --- | --- | --- |",
+	);
+	for (const first of [..."bpmfdtnlgkhjqxzcsrywe"].sort())
+		lines.push(
+			`| ${first} | ${[..."viuoa"].map((second) => audit.schemas[schema].characters[first + second]).join(" | ")} |`,
+		);
+	lines.push("");
+}
+lines.push(
+	"## 生成与验证",
+	"",
+	"```powershell",
+	"just shengbi",
+	"just shengbi --check",
+	"bun scripts/生成神韵固顶词.ts --check",
+	"bun scripts/验证神韵双拼.ts",
+	"bun run --cwd scripts test:corpus",
+	"```",
+	"",
+	"本机仅运行静态、生成、语料及纯 Lua 检查。真实候选、顶功、标准四码不让位与缓冲组词由推送后的 GitHub Actions 在两个 librime 版本验证；不在本机运行 Mira。",
+	"",
+);
+const output = lines.join("\n");
+const path = rootPath("docs/shengbi.md");
+if (process.argv.includes("--check")) {
+	if (readFileSync(path, "utf8").replace(/\r\n/gu, "\n") !== output)
+		throw new Error("docs/shengbi.md 未同步");
+} else writeFileSync(path, output, "utf8");

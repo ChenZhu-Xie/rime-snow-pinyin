@@ -23,6 +23,40 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  shengbi_shortcuts:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: bv
+        assert: cand[1].text == "把"
+      - send: bvb
+        assert: commit == "把" and cand[1].text == "不"
+      - send: "bv."
+        assert: commit == "把。"
+      - send: "bv{BackSpace}"
+        assert: cand[1].text == "不"
+      - send: "bs"
+        assert: cand[1].text ~= "把" and has("把")
+      - send: "bai"
+        assert: cand[1].text == "保障"
+      - send: "bqai"
+        assert: cand[1].text ~= "保障" and has("保障")
+      - send: "bzqp"
+        assert: has("保障")
+  shengbi_sentence:
+    options:
+      popping: false
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "bs"
+        assert: cand[1].text ~= "把" and has("把")
+  shengbi_buffered:
+    tests:
+      - send: "{Control+b}bvbv  "
+        assert: commit == "把把"
   adaptive_append_shi:
     tests:
       - send: "b]"
@@ -107,8 +141,6 @@ deploy:
         assert: cand[1].text == "冰"
       - send: be
         assert: cand[1].text == "表示"
-      - send: yi
-        assert: cand[1].text == "一个"
       # 字母与冰雪三拼共享二键基码；保留原汉字首选，大写、小写随后。
       - send: bc
         assert: cand[1].text == "表" and cand[2].text == "B" and cand[3].text == "b"
@@ -127,8 +159,8 @@ deploy:
       - send: ekekv
         assert: cand[2].text == "事实"
       # 顶功
-      - send: yiyi
-        assert: commit == "一个" and cand[1].text == "一个"
+      - send: baibai
+        assert: commit == "保障" and cand[1].text == "保障"
       - send: bgovxhv
         assert: commit == "冰" and cand[1].text == "雪"
       - send: pbyberf

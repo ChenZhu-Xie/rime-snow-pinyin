@@ -931,12 +931,6 @@ for (const [file, output] of outputs) {
 	}
 }
 
-const sanpinThreeKey = [...sanpin630.keys()].filter(
-	(code) => code.length === 3,
-).length;
-const jiandaoThreeKeySingles = [...jiandaoSingles.keys()].filter(
-	(code) => code.length === 3,
-).length;
 const uniqueRejections = new Map(
 	optimizationRejections.map((value) => [
 		`${value.scope}\t${value.code}\t${value.word}`,
@@ -951,6 +945,14 @@ const rejectionSummary = [...uniqueRejections.values()].reduce(
 	},
 	{} as Record<string, number>,
 );
+const shortCounts = [...outputs].map(([file, content]) => {
+	const rows = content
+		.split("# 630")[1]
+		.split("#")[0]
+		.split("\n")
+		.filter((line) => line.includes("\t"));
+	return `${file}：${rows.filter((line) => line.split("\t")[0].length === 2).length} 声笔字＋${rows.filter((line) => line.split("\t")[0].length === 3).length} 二字简词`;
+});
 console.log(
-	`神韵固顶${checkOnly ? "核验" : "生成"}完成：二简 ${targetErjianCount}；AA 单字 ${expectedTwoKeySingles}；三拼 630 为 105+${sanpinThreeKey}；键道 630 为 105+525；键道三码单字 ${jiandaoThreeKeySingles}；等长或更短替代筛选 ${JSON.stringify(rejectionSummary)}。`,
+	`神韵固顶${checkOnly ? "核验" : "生成"}完成：二简 ${targetErjianCount}；AA 单字 ${expectedTwoKeySingles}；${shortCounts.join("；")}；替代筛选 ${JSON.stringify(rejectionSummary)}。`,
 );

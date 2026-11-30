@@ -613,6 +613,24 @@ for (const [schema, core, key, aux, word, mixed, mixedWord] of [
 	);
 }
 
+for (const schema of [
+	"snow_landao",
+	"snow_lanpin",
+	"snow_jiandao",
+	"snow_sanpin",
+	"snow_liandao",
+]) {
+	LATENCY_CASES[schema].push(
+		{ id: "shengbi", keys: "bv", page: "把", source: "docs/shengbi.md" },
+		{
+			id: "shengbi-popping",
+			keys: "bvb",
+			commit: "把",
+			source: "docs/shengbi.md",
+		},
+	);
+}
+
 for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "措施", "cvo", "测试"],
 	["snow_hepin", "cv", "从事", "cvi", "措施"],
