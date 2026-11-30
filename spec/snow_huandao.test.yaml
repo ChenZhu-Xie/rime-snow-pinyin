@@ -80,8 +80,6 @@ deploy:
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "besuaLu"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
-      - send: "besuauL{BackSpace}"
-        assert: commit == nil and not cand[1].comment:find("_", 1, true)
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "melzG"
         assert: commit == nil and cand[1].text == "每一个" and cand[1].comment:find("__个", 1, true) == 1
@@ -122,6 +120,10 @@ deploy:
         assert: commit == nil and cand[1].text == "比过" and cand[2].text == "比个"
       - send: "rsP"
         assert: commit == nil and cand[1].text == "让我"
+  connector_buckets:
+    tests:
+      - send: "besuauL{BackSpace}"
+        assert: (commit == nil and not cand[1].comment:find("_", 1, true)) or error(pair_probe())
   sbs:
     tests:
       - send: rug

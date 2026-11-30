@@ -105,8 +105,6 @@ deploy:
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "bequeWu"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
-      - send: "bequeuW{BackSpace}"
-        assert: commit == nil and not cand[1].comment:find("_", 1, true)
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "goxjS"
         assert: commit == nil and cand[1].text == "过程中" and cand[1].comment:find("__中", 1, true) == 1
@@ -154,10 +152,14 @@ deploy:
       - send: "bR"
         assert: commit == nil and cand[1].text == "不让" and cand[1].comment:find("__让", 1, true) == 1
       # 同桶按词频竞争；首桶为空才进入后桶。
-      - send: "bJ"
-        assert: commit == nil and cand[1].text == "比较" and cand[2].text == "并未"
       - send: "hM"
         assert: commit == nil and cand[1].text == "还没"
+  connector_buckets:
+    tests:
+      - send: "bequeuW{BackSpace}"
+        assert: (commit == nil and not cand[1].comment:find("_", 1, true)) or error(pair_probe())
+      - send: "bJ"
+        assert: (commit == nil and cand[1].text == "比较" and cand[2].text == "并未") or error(pair_probe())
   sbs:
     tests:
       - send: rug
