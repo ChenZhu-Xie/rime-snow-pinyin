@@ -32,13 +32,17 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "该" and commit == nil
+        assert: cand[1].text == "高" and commit == nil
       - send: "yv"
-        assert: cand[1].text == "于" and commit == nil
+        assert: cand[1].text == "一" and commit == nil
       - send: "qaa"
-        assert: cand[1].text == "注意" and commit == nil
+        assert: cand[1].text == "证券" and commit == nil
       - send: "qaab"
-        assert: commit == "注意"
+        assert: commit == "证券"
+      - send: "yu"
+        assert: cand[1].text == "用" and commit == nil
+      - send: "du"
+        assert: cand[1].text == "得" and commit == nil
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false

@@ -115,7 +115,7 @@ test("append-enabled schemes do not reserve 的 or 了 as one-key first choices"
 	expect(readFileSync("snow_landao.fixed.txt", "utf8")).toMatch(/^l\t来\r?$/mu);
 });
 
-test("functional vocabulary has categorical priority above its frequency floor", () => {
+test("common vocabulary has bounded frequency preference", () => {
 	const candidate = (word: string, weight: number): Shortcut => ({
 		code: "xx",
 		word,
@@ -125,16 +125,16 @@ test("functional vocabulary has categorical priority above its frequency floor",
 	});
 	const choose = (...entries: Shortcut[]) =>
 		allocateShortcuts(new Map([["xx", entries]]), new Set())[0].word;
-	expect(choose(candidate("市场", 500000), candidate("否则", 100000))).toBe(
+	expect(choose(candidate("市场", 500000), candidate("否则", 300000))).toBe(
 		"否则",
 	);
 	expect(choose(candidate("市场", 500000), candidate("否则", 9000))).toBe(
 		"市场",
 	);
 	expect(choose(candidate("市场", 500000), candidate("否则", 50000))).toBe(
-		"否则",
+		"市场",
 	);
-	expect(choose(candidate("市场", 500000), candidate("帮忙", 300000))).toBe(
+	expect(choose(candidate("市场", 500000), candidate("帮忙", 450000))).toBe(
 		"帮忙",
 	);
 	expect(
@@ -189,7 +189,7 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 	});
 });
 
-test("common logical alternatives beat arbitrarily large domain weights", () => {
+test("logical preference cannot override arbitrarily large frequency gaps", () => {
 	const c = (word: string, weight: number): Shortcut => ({
 		code: "xx",
 		word,
@@ -201,5 +201,5 @@ test("common logical alternatives beat arbitrarily large domain weights", () => 
 		new Map([["xx", [c("证券", 1e12), c("总之", 10000)]]]),
 		new Set(),
 	);
-	expect(result[0].word).toBe("总之");
+	expect(result[0].word).toBe("证券");
 });

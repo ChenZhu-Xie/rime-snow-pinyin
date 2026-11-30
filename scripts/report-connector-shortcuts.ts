@@ -45,7 +45,7 @@ for (const [schema, name] of [
 		selected: plan.selected.map((entry) => ({
 			...entry,
 			category: shortcutPreference(entry.word),
-			tier: functionalTier(entry.word, entry.weight),
+			functionalLabel: functionalTier(entry.word, entry.weight),
 			score: shortcutScore(entry.word, entry.weight),
 		})),
 		empty: plan.empty,

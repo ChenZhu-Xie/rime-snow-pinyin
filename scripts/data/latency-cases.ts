@@ -679,8 +679,8 @@ for (const schema of [
 ]) {
 	LATENCY_CASES[schema].push({
 		id: "functional-character",
-		keys: "go",
-		page: "该",
+		keys: "yu",
+		page: "用",
 		source: "docs/shengbi.md",
 	});
 }

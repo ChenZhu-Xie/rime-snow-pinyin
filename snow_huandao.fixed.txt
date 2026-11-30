@@ -2548,14 +2548,14 @@ fw	分离
 fz	复杂
 jy	就像
 kz	靠在
-ly	一下
+ly	游戏
 qy	权限
 yy	学习
 # 声声辅简词
 bda	波动
 bde	不但
 bdi	报道
-bdo	必定
+bdo	病毒
 bdu	八大
 bta	波特
 bte	不同
@@ -2608,7 +2608,7 @@ kzi	看作
 kzo	裤子
 kzu	筷子
 lya	也许
-lye	一向
+lye	一下
 lyi	优秀
 lyo	影响
 lyu	印象
