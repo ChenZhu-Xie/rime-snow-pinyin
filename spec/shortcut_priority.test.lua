@@ -41,3 +41,13 @@ local pinned_rows = {
 order.protect(pinned_rows, function(candidate) return candidate.text == "别" end, "∅")
 assert(pinned_rows[1].text == "憋" and pinned_rows[2].text == "B"
   and pinned_rows[3].text == "b" and pinned_rows[4].text == "别", "固定候选位置必须保留")
+local stream_rows = {
+  {text="别",comment=""}, {text="B",comment="📌"},
+  {text="b",comment="📌"}, {text="憋",comment=""},
+}
+local stream_output, stream_index = {}, 0
+yield = function(candidate) stream_output[#stream_output+1] = candidate.text end
+order.stream({iter=function() return function()
+  stream_index=stream_index+1; return stream_rows[stream_index]
+end end}, function(candidate) return candidate.text == "别" end)
+assert(table.concat(stream_output,"|") == "憋|B|b|别", "流式让位也必须保留固定位")

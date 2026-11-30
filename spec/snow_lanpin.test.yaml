@@ -431,8 +431,8 @@ deploy:
       # 上游 wjugjatyxb/dlvlsvikkamr：中文数词、字母与汉字共同造词。
       - send: "o whu gco tj xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
-      # 哆 dmi 和 A xwo 首选；啦补首笔竖 lloi，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
-      - send: "o dmi lloi xwo mra{Down}{space} dlxm"
+      # 哆 dmi 和 A xwo 首选；啦补至与喇分歧的第六笔 lloiavviv，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
+      - send: "o dmi lloiavviv xwo mra{Down}{space} dlxm"
         assert: (cand[1].text == "哆啦A梦") or error(failure_probe())
   # 声声二字词的调笔四辅，以及三字及以上简拼的大写补韵。
   initial_pair_and_mixed_spelling:

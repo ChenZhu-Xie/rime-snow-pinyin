@@ -218,8 +218,9 @@ deploy:
         assert: commit == "冰雪" and cand[1].text == "冰雪"
       - send: krfuavbzxd
         assert: commit == "输入法" and cand[1].text == "冰雪"
-      - send: xdvoavpn
-        assert: (commit == "雪" and cand[1].text == "哭") or error(failure_probe())
+      # xdv 当前首选为鞋；后续 pn 顶屏该字，再显示哭。
+      - send: xdvpn
+        assert: (commit == "鞋" and cand[1].text == "哭") or error(failure_probe())
       - send: bzxd;
         assert: commit == "冰雪的"
       - send: bzxd/

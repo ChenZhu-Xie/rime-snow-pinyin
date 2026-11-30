@@ -7,24 +7,32 @@ order.limit = 100
 ---@param translation Translation
 ---@param blocked fun(candidate: Candidate): boolean
 ---@param allowed? fun(candidate: Candidate): boolean
+local function pinned(candidate)
+  local comment = candidate.comment or ""
+  return comment:find("📌", 1, true) or comment:find("📍", 1, true)
+end
+
 function order.stream(translation, blocked, allowed)
   local pending = {}
   local emitted = false
   for candidate in translation:iter() do
     if not allowed or allowed(candidate) then
-      if not emitted and #pending < order.limit and blocked(candidate) then
+      if emitted then
+        yield(candidate)
+      elseif #pending >= order.limit then
+        for _, previous in ipairs(pending) do yield(previous) end
+        pending = {}
+        yield(candidate)
+        emitted = true
+      elseif not pinned(candidate) and blocked(candidate)
+          or #pending > 0 and pinned(candidate) then
         pending[#pending + 1] = candidate
       else
-        if not emitted and #pending == order.limit then
-          for _, previous in ipairs(pending) do yield(previous) end
-          pending = {}
-        end
-        yield(candidate)
-        if not emitted then
-          emitted = true
-          for _, previous in ipairs(pending) do yield(previous) end
-          pending = {}
-        end
+        pending[#pending + 1] = candidate
+        order.protect(pending, blocked, nil)
+        for _, previous in ipairs(pending) do yield(previous) end
+        pending = {}
+        emitted = true
       end
     end
   end
@@ -35,10 +43,6 @@ end
 ---@param blocked fun(candidate: Candidate): boolean
 ---@param placeholder string
 function order.protect(candidates, blocked, placeholder)
-  local function pinned(candidate)
-    local comment = candidate.comment or ""
-    return comment:find("📌", 1, true) or comment:find("📍", 1, true)
-  end
   if not candidates[1] or pinned(candidates[1]) or not blocked(candidates[1]) then return end
   for index = 2, #candidates do
     local candidate = candidates[index]
