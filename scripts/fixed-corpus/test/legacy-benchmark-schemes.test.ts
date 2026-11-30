@@ -31,7 +31,7 @@ function fixedSections(file: string) {
 	let current: Array<[string, string[]]> | undefined;
 	for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/u)) {
 		if (line.startsWith("#")) {
-			current = [];
+			current = sections.get(line) ?? [];
 			sections.set(line, current);
 			continue;
 		}
@@ -386,7 +386,14 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		"经典冰雪键道应覆盖全部 21×5 个二码位与 21×5×5 个三码位",
 	);
 	assert.equal(words(jiandao.get("# 630") ?? []).size, 630);
-	assert.ok(words(jiandao.get("# 单字") ?? []).size >= 1800);
+	const jiandaoSingles = jiandao.get("# 单字") ?? [];
+	assert.ok(jiandaoSingles.some(([code]) => code.length === 2));
+	assert.ok(jiandaoSingles.some(([code]) => code.length === 3));
+	assert.equal(
+		new Set(jiandaoSingles.map(([code]) => code)).size,
+		jiandaoSingles.length,
+		"两码单字与按常用度重建的三级固顶不能重复占码",
+	);
 	assert.ok((sanpin.get("# 630")?.length ?? 0) > 500);
 	const sanpin630Codes = (sanpin.get("# 630") ?? []).map(([code]) => code);
 	assert.equal(sanpin630Codes.filter((code) => code.length === 2).length, 105);

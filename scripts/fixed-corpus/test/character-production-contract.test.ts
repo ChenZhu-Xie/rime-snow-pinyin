@@ -110,7 +110,7 @@ test("拼系也有数字别名的三码固顶，不能按方案类型丢弃", ()
 	assert.match(text, /^fii\t七 7\r?$/mu);
 	const shape = readFileSync(rootPath("snow_hedao.fixed.txt"), "utf8");
 	assert.match(shape, /^dki\t倒\r?$/mu);
-	assert.match(shape, /^dku\t岛\r?$/mu);
+	assert.match(shape, /^dko\t道\r?$/mu);
 });
 
 test("倒的两个声调都有独立读音，不能只以最高频读音构造筛选路径", () => {

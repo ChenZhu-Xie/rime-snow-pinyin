@@ -163,7 +163,8 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 	assert.equal(new Set(shortcuts.map(([, text]) => text)).size, 630);
 	assert.equal(fixed.get("d"), "都");
 	assert.equal(fixed.get("pn"), "哭");
-	assert.ok(fixed.get("xdv"));
+	assert.equal(fixed.has("xdv"), false, "低频三级固顶撤回后不强填");
+	assert.equal(fixed.get("xdo"), "学");
 	assert.equal(fixed.get("sg"), "成功");
 	assert.deepEqual(fixed.get("xd")?.split(" ").slice(-2), ["O", "o"]);
 });
