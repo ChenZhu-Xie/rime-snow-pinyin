@@ -313,14 +313,8 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 			"### Fixed candidates, vacant buckets, and staged abbreviations",
 		);
 		includes(readme, "### 固頂、空桶與逐級簡碼");
-		includes(
-			readme,
-			"各含 21 个一级简码、378 个二码单字、104 个二简词和 26 个字母入口",
-		);
-		includes(
-			readme,
-			"以 360 个二码单字和 81 个二简词完整覆盖 441 个 `AA` 位置",
-		);
-		includes(readme, "由 105 个二码单字位与至多 525 个三码二字词位组成");
+		includes(readme, "保留 21 个一级简码和 26 个字母入口");
+		includes(readme, "在 441 个 `AA` 码位中选择合格的单字和二简词，不强求满表");
+		includes(readme, "由 105 个声笔单字位与至多 525 个三码二字词位组成");
 	}
 });

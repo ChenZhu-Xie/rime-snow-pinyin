@@ -1,5 +1,6 @@
 import { allocateUnique } from "./shortcut-allocation";
 import { shortcutScore } from "./shortcut-preference";
+import { isGeneralFixedWord } from "./fixed-vocabulary";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
@@ -180,6 +181,7 @@ export function connectorShortcutPlan(
 			const weight = Number(rawWeight);
 			if (
 				!reading ||
+				!isGeneralFixedWord(word) ||
 				weight < 1000 ||
 				!/^\p{Script=Han}{2}$/u.test(word) ||
 				isDirectlyComposableFixedWord(word) ||

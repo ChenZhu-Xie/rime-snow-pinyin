@@ -344,10 +344,12 @@
 
 ### 固顶、空桶与逐级简码
 
-- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、378 个二码单字、104 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
-- 冰雪鹤道另有 1,648 个三级单字固顶，冰雪鹮道另有 2,022 个，均为两码主码加第一形辅，与短码固定单字不重复；参考四拼单字偏好，现有读音权重只作兜底，见[选字原则](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼以 360 个二码单字和 81 个二简词完整覆盖 441 个 `AA` 位置。两方案的简码区由 105 个二码单字位与至多 525 个三码二字词位组成；一简字与声笔字在其他单字路径让位，三码简词在声声补辅长码让位，普通标准四码二字词保留。
+- 十一套方案的默认固顶先通过[通用字词白名单](scripts/data/general-fixed-vocabulary.txt)，再按常用度和有限搭配偏好分配；器官专用字、专名及领域术语不参与补位。逻辑连接、指代、判断、时序及日常表达优先，无合格候选时留空。当前全表数量见[通用固顶审计](reports/通用固顶词汇审计.md)。
+- 冰雪鹤道、冰雪鹤拼保留 21 个一级简码和 26 个字母入口；二简词只占不与单字音节冲突的码位。冰雪鹤道、冰雪鹮道的三级单字为两码主码加第一形辅，不重复占用短码字，见[选字原则](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼在 441 个 `AA` 码位中选择合格的单字和二简词，不强求满表。简码区由 105 个声笔单字位与至多 525 个三码二字词位组成；一简字与声笔字在其他单字路径让位，三码简词在声声补辅长码让位，普通标准四码二字词保留。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
+
+本轮固顶调整后的全路径节键数据尚未重新评测；下方旧全路径结果不代表本轮成绩。冻结声韵映射的纯双拼布局指标不受选词调整影响。
 
 ### 现行双拼与原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) benchmark
 
@@ -864,10 +866,12 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
-- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 378 two-key characters, 104 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
-- 冰雪鹤道 additionally fixes 1,648 characters at three keys, and 冰雪鹮道 fixes 2,022. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection follows 四拼 character preferences with reading weights as fallback; see the [selection policy](docs/fixed-candidates.md).
-- 冰雪兰道 and 冰雪兰拼 cover all 441 `AA` positions with 360 two-key characters and 81 two-key word abbreviations. Each shortcut section has 105 two-key characters and up to 525 three-key two-character words. Short-code characters yield on other character routes; short words yield only on longer initial-pair auxiliary routes, while standard four-key words retain their normal behavior.
+- Default fixed candidates in all eleven schemes must pass the [reviewed general vocabulary](scripts/data/general-fixed-vocabulary.txt). Logical, referential, temporal and everyday expressions are preferred; organ-specific characters, proper names and specialist terms cannot fill vacant slots. See the [current audit](reports/通用固顶词汇审计.md) for counts.
+- 冰雪鹤道/冰雪鹤拼 retain 21 one-key abbreviations and 26 letter entries. Word abbreviations use codes without single-character syllables. Three-key characters in 冰雪鹤道/冰雪鹮道 use the main code plus the first shape auxiliary and do not repeat shorter fixed characters; see the [selection policy](docs/fixed-candidates.md).
+- 冰雪兰道 and 冰雪兰拼 allocate qualified characters and words within 441 `AA` positions, leaving unsuitable slots empty. Each shortcut section has 105 stroke characters and up to 525 three-key words. Short-code characters yield on other character routes; short words yield on longer initial-pair auxiliary routes, while standard four-key words retain their behavior.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
+
+Full-path key counts have not been recomputed after this fixed-vocabulary change. Earlier full-path results do not describe this revision; pure double-pinyin layout metrics retain their frozen mappings.
 
 ### Current double-pinyin layouts versus KeyTao [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and Shoudao [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)
 
@@ -1282,10 +1286,12 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ### 固頂、空桶與逐級簡碼
 
-- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、378 個二碼單字、104 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
-- 冰雪鶴道另有 1,648 個三級單字固頂，冰雪鹮道另有 2,022 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；參考四拼單字偏好，現有讀音權重只作兜底，見[選字原則](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼以 360 個二碼單字和 81 個二簡詞完整覆蓋 441 個 `AA` 位置。兩方案的簡碼區由 105 個二碼單字位與至多 525 個三碼二字詞位組成；一簡字與聲筆字在其他單字路徑讓位，三碼簡詞在聲聲補輔長碼讓位，普通標準四碼二字詞保留。
+- 十一套方案的預設固頂先通過[通用字詞白名單](scripts/data/general-fixed-vocabulary.txt)，再按常用度和有限搭配偏好分配；器官專用字、專名與領域術語不參與補位。邏輯連接、指代、判斷、時序與日常表達優先，無合格候選時留空。數量見[通用固頂審計](reports/通用固顶词汇审计.md)。
+- 冰雪鶴道、冰雪鹤拼保留 21 個一級簡碼和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位。冰雪鶴道、冰雪鹮道的三級單字為兩碼主碼加第一形輔，不重複占用短碼字，見[選字原則](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼在 441 個 `AA` 碼位中選擇合格單字和二簡詞，不強求滿表。簡碼區由 105 個聲筆單字位與至多 525 個三碼二字詞位組成；一簡字與聲筆字在其他單字路徑讓位，三碼簡詞在聲聲補輔長碼讓位，普通標準四碼二字詞保留。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
+
+本輪固頂調整後的全路徑節鍵資料尚未重新評測；下方舊全路徑結果不代表本輪成績。凍結聲韻映射的純雙拼布局指標不受選詞調整影響。
 
 ### 現行雙拼與原鍵道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) benchmark
 

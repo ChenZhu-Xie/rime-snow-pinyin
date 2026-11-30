@@ -5,6 +5,7 @@ import { loadAuxiliarySemantics } from "./auxiliary-semantics";
 import { rootPath } from "./paths";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { compareFunctional } from "./shortcut-preference";
+import { isGeneralFixedWord } from "./fixed-vocabulary";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -46,7 +47,7 @@ const shapes = readShapeCodes(
 	rootPath("snow_landao_chaifen.dict.yaml"),
 	elementKeys,
 );
-const words = ["base", "ext", "user"]
+const allWords = ["base", "ext", "user"]
 	.flatMap((name) => readDictionary(rootPath(`snow_pinyin.${name}.dict.yaml`)))
 	.filter(
 		(entry) =>
@@ -55,9 +56,10 @@ const words = ["base", "ext", "user"]
 			!rejectedFixedWords.has(entry.word) &&
 			!isDirectlyComposableFixedWord(entry.word),
 	);
+const words = allWords.filter((entry) => isGeneralFixedWord(entry.word));
 // 空桶首选必须覆盖全部发布词典；候选选词仍优先基本、扩展与用户词库。
 const coverageWords = [
-	...words,
+	...allWords,
 	...readDictionary(rootPath("snow_pinyin.tencent.dict.yaml")).filter(
 		(entry) =>
 			/^\p{Script=Han}{2}$/u.test(entry.word) &&
@@ -85,6 +87,7 @@ export function shengbiCharacters(
 	for (const entry of characters) {
 		if (
 			entry.weight <= 2 ||
+			!isGeneralFixedWord(entry.word) ||
 			used.has(entry.word) ||
 			!/^\p{Script=Han}$/u.test(entry.word)
 		)
@@ -113,7 +116,16 @@ export function shengbiCharacters(
 		used.add(selected.word);
 	}
 	if (result.size !== 105)
-		throw new Error(`声笔码必须覆盖 105 桶，实际 ${result.size}`);
+		throw new Error(
+			`声笔码必须覆盖 105 桶，实际 ${result.size}；空桶：${[
+				..."bpmfdtnlgkhjqxzcsrywe",
+			]
+				.flatMap((initial) =>
+					[...semantics.shapeKeysByMeaning].map((key) => initial + key),
+				)
+				.filter((code) => !result.has(code))
+				.join("、")}`,
+		);
 	return result;
 }
 
@@ -321,7 +333,11 @@ export function migrateShengbiFixed(
 	);
 	const singles = new Map<string, Array<{ word: string; weight: number }>>();
 	for (const entry of characters) {
-		if (shortWords.has(entry.word) || !/^\p{Script=Han}$/u.test(entry.word))
+		if (
+			!isGeneralFixedWord(entry.word) ||
+			shortWords.has(entry.word) ||
+			!/^\p{Script=Han}$/u.test(entry.word)
+		)
 			continue;
 		const sound = algebra.apply(entry.syllables[0]).slice(0, 2);
 		if (sound.length !== 2) continue;

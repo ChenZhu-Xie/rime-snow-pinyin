@@ -31,9 +31,9 @@ deploy:
       - send: "yv"
         assert: cand[1].text == "有" and commit == nil
       - send: "eou"
-        assert: cand[1].text == "证券" and commit == nil
+        assert: cand[1].text == "之前" and commit == nil
       - send: "eoub"
-        assert: commit == "证券"
+        assert: commit == "之前"
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
@@ -53,12 +53,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "bs"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "sia"
-        assert: cand[1].text == "成果"
-      - send: "sgvu"
-        assert: (cand[1].text ~= "成果" and has("成果")) or error(probe())
-      - send: "slgg"
-        assert: has("成果")
+      - send: "hav"
+        assert: cand[1].text == "合法"
+      - send: "hfiv"
+        assert: (cand[1].text ~= "合法" and has("合法")) or error(probe())
+      - send: "hdfs"
+        assert: has("合法")
   shengbi_sentence:
     options:
       popping: false

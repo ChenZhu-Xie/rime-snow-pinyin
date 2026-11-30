@@ -49,9 +49,9 @@ deploy:
       - send: "yv"
         assert: cand[1].text == "一" and commit == nil
       - send: "eaa"
-        assert: cand[1].text == "证券" and commit == nil
+        assert: cand[1].text == "这样" and commit == nil
       - send: "eaab"
-        assert: commit == "证券"
+        assert: commit == "这样"
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
@@ -71,12 +71,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "blu"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "biv"
-        assert: cand[1].text == "白天"
-      - send: "btiv"
-        assert: cand[1].text ~= "白天" and has("白天")
-      - send: "bktp"
-        assert: has("白天")
+      - send: "eav"
+        assert: cand[1].text == "直到"
+      - send: "edav"
+        assert: cand[1].text ~= "直到" and has("直到")
+      - send: "efdz"
+        assert: has("直到")
   shengbi_sentence:
     options:
       popping: false
@@ -126,9 +126,9 @@ deploy:
         assert: commit == "都《"
   entry_contract:
     tests:
-      # 生僻字补桶须为真实词典候选，不能只由 fixed 兜底造出同名候选。
+      # 生僻字移出默认固顶，词典输入路径仍保留。
       - send: ce
-        assert: cand[1].text == "岑" and cand[1].comment:find("📌", 1, true)
+        assert: has("岑") and not cand[rank("岑")].comment:find("📌", 1, true)
   traditional_entry_contract:
     options:
       traditionalization: true

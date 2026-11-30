@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
 import {
 	mergeDictionaries,
 	plainSyllable,
@@ -52,6 +53,7 @@ const entries = mergeDictionaries(
 ).filter(
 	(entry) =>
 		wordLength(entry.word) === 2 &&
+		isGeneralFixedWord(entry.word) &&
 		entry.syllables.length === 2 &&
 		/^\p{Script=Han}{2}$/u.test(entry.word),
 );

@@ -807,7 +807,7 @@ test("冰雪兰拼保留 105 个声笔字与合法、不重复的调辅二字词
 		),
 	]);
 	assert.equal(codes.filter((code) => code.length === 2).length, 105);
-	assert.ok(rows.length > 500 && rows.length < 630);
+	assert.ok(rows.length > 105 && rows.length <= 630);
 	assert.ok(codes.every((code) => expectedCodes.includes(code)));
 	assert.equal(new Set(words).size, rows.length);
 	assert.ok(
@@ -817,7 +817,7 @@ test("冰雪兰拼保留 105 个声笔字与合法、不重复的调辅二字词
 	);
 });
 
-test("OC21 KeyTao fills every 630 auxiliary slot exactly once", () => {
+test("冰雪兰道的声笔字完整、声辅辅码合法且去重，通用词不足时留空", () => {
 	const section = read("snow_landao.fixed.txt")
 		.split(/^# 630\r?$/mu)[1]
 		?.split(/^#/mu)[0];
@@ -834,8 +834,10 @@ test("OC21 KeyTao fills every 630 auxiliary slot exactly once", () => {
 			),
 		),
 	]);
-	assert.equal(codes.length, 630);
-	assert.deepEqual(new Set(codes), new Set(expected));
+	assert.equal(codes.filter((code) => code.length === 2).length, 105);
+	assert.ok(codes.length <= 630);
+	assert.equal(new Set(codes).size, codes.length);
+	assert.ok(codes.every((code) => expected.includes(code)));
 });
 
 test("OC21 KeyTao and Three-Code keep letters and numbers on semantic codes", () => {

@@ -1,4 +1,5 @@
 import { shortcutScore } from "./shortcut-preference";
+import { isGeneralFixedWord } from "./fixed-vocabulary";
 
 export interface ThreeKeyFixedCandidate {
 	code: string;
@@ -30,7 +31,11 @@ export function selectThreeKeyFixed(
 	const pools = new Map<string, ThreeKeyFixedCandidate[]>();
 	const usedWords = new Set(reservedWords);
 	for (const candidate of candidates) {
-		if (usedWords.has(candidate.word) || candidate.weight < minimumWeight)
+		if (
+			!isGeneralFixedWord(candidate.word) ||
+			usedWords.has(candidate.word) ||
+			candidate.weight < minimumWeight
+		)
 			continue;
 		const pool = pools.get(candidate.code) ?? [];
 		pool.push(candidate);

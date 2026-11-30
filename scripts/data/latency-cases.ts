@@ -71,7 +71,7 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 		{
 			id: "single-initial",
 			keys: "f",
-			page: "负责",
+			page: "复杂",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{

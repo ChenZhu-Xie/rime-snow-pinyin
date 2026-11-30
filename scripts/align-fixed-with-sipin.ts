@@ -1,5 +1,11 @@
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import {
+	filterGeneralFixedContent,
+	isGeneralFixedWord,
+	normalizeFixedSections,
+} from "./lib/fixed-vocabulary";
+import { compareFunctional } from "./lib/shortcut-preference";
+import {
 	migrateShengbiFixed,
 	shengbiAudit,
 	shengbiCharacters,
@@ -143,7 +149,9 @@ const sipinAlgebra = new SpellingAlgebra(
 	resolve(root, "snow_sipin.schema.yaml"),
 	"speller/algebra",
 );
-const sipinLines = read("snow_sipin.fixed.txt").split("\n");
+const sipinLines = filterGeneralFixedContent(
+	read("snow_sipin.fixed.txt"),
+).split("\n");
 const shenyunLetters = JSON.parse(
 	read("config/shenyun-21x26-letter-buckets.json"),
 ) as {
@@ -396,7 +404,7 @@ function baseReferences(
 	const candidatesByCode = new Map<string, Priority[]>();
 	let fallbackOrder = 1_000_000;
 	function add(code: string, priority: Priority) {
-		if (code.length !== 2) return;
+		if (code.length !== 2 || !isGeneralFixedWord(priority.word)) return;
 		const candidates = candidatesByCode.get(code) ?? [];
 		if (!candidates.some((entry) => entry.word === priority.word)) {
 			candidates.push(priority);
@@ -489,6 +497,30 @@ function phraseReferences(
 ): Map<string, string> {
 	const occupied = occupiedBases(targetAlgebra, fallbackSyllables);
 	const result = new Map<string, string>();
+	const used = new Set<string>();
+	for (const entry of replacementDictionaryEntries()
+		.filter(
+			(entry) =>
+				entry.syllables.length === 2 &&
+				/^\p{Script=Han}{2}$/u.test(entry.word) &&
+				isGeneralFixedWord(entry.word) &&
+				!isDirectlyComposableFixedWord(entry.word) &&
+				entry.weight >= 1000,
+		)
+		.sort(compareFunctional)) {
+		const code = entry.syllables
+			.map((reading) => targetAlgebra.apply(reading)[0])
+			.join("");
+		if (
+			code.length === 2 &&
+			!occupied.has(code) &&
+			!result.has(code) &&
+			!used.has(entry.word)
+		) {
+			result.set(code, entry.word);
+			used.add(entry.word);
+		}
+	}
 	let phraseSection = false;
 	for (const line of sipinLines) {
 		if (line.startsWith("# 数量搭配")) phraseSection = true;
@@ -509,8 +541,14 @@ function phraseReferences(
 			targetCode.push(targetAlgebra.apply(reading).slice(0, 1));
 		}
 		const code = targetCode.join("");
-		if (code.length === 2 && !occupied.has(code) && !result.has(code)) {
+		if (
+			code.length === 2 &&
+			!occupied.has(code) &&
+			!result.has(code) &&
+			!used.has(word)
+		) {
 			result.set(code, word);
+			used.add(word);
 		}
 	}
 	return result;
@@ -519,7 +557,9 @@ function phraseReferences(
 function mergeFirst(candidates: string, word: string): string {
 	const suffixes = candidates
 		.split(" ")
-		.filter((value) => value && !/^\p{Script=Han}+$/u.test(value));
+		.filter(
+			(value) => value && value !== "∅" && !/^\p{Script=Han}+$/u.test(value),
+		);
 	return [word, ...suffixes].join(" ");
 }
 
@@ -539,7 +579,11 @@ function render21x21(
 			sourceSection = line.slice(1).trim();
 			continue;
 		}
-		if (sourceSection !== "二简词" && line.includes("\t")) {
+		if (
+			sourceSection !== "二简词" &&
+			line.includes("\t") &&
+			line.split("\t")[0].length <= 2
+		) {
 			reservedPhraseWords.add(firstWord(line.split("\t")[1]));
 		}
 		if (sourceSection === "单字" && line.includes("\t")) {
@@ -576,6 +620,13 @@ function render21x21(
 			const digits = candidates
 				.split(" ")
 				.find((value) => numberWordByDigits.has(value));
+			if (
+				code.length === 2 &&
+				!digits &&
+				!bases.has(code) &&
+				!(keytao && keytaoLetterByCode.has(code))
+			)
+				continue;
 			replacement =
 				code.length === 1
 					? ones.get(code)
@@ -587,6 +638,7 @@ function render21x21(
 				: undefined;
 			// 一级简码允许提升原二码字，避免「的／了」与独立尾字键重复。
 			if (
+				code.length > 2 &&
 				code !== "d" &&
 				code !== "l" &&
 				originalCode !== undefined &&
@@ -607,6 +659,51 @@ function render21x21(
 			renderedCandidates += ` ${letter.toUpperCase()} ${letter}`;
 		}
 		output.push(`${code}\t${renderedCandidates}`);
+	}
+	// 白名单清理会留下空码位；按当前音码补回合格的两码字，不继承旧表占位。
+	const present = new Set(output.map((line) => line.split("\t")[0]));
+	const additions = [...ones, ...bases].filter(([code]) => !present.has(code));
+	if (additions.length) {
+		output.push(
+			"# 单字",
+			...additions.sort().map(([code, word]) => `${code}\t${word}`),
+		);
+	}
+	const missingPhrases = [...phrases].filter(
+		([code, word]) => !present.has(code) && !reservedPhraseWords.has(word),
+	);
+	if (missingPhrases.length)
+		output.push(
+			"# 二简词",
+			...missingPhrases.sort().map(([code, word]) => `${code}\t${word}`),
+		);
+	if (keytao) {
+		const previous = new Map(
+			output
+				.filter((line) => line.includes("\t") && !line.startsWith("#"))
+				.map((line) => line.split("\t") as [string, string]),
+		);
+		const rest = output.filter(
+			(line) =>
+				!line.includes("\t") ||
+				line.startsWith("#") ||
+				!keytaoLetterByCode.has(line.split("\t")[0]),
+		);
+		output.splice(
+			0,
+			output.length,
+			...rest,
+			...[...keytaoLetterByCode].flatMap(([code, letter]) => {
+				const digits = (previous.get(code) ?? "")
+					.split(" ")
+					.filter((value) => /^\d+$/u.test(value));
+				const word = bases.get(code) ?? phrases.get(code) ?? "∅";
+				return [
+					[...word].length === 2 ? "# 二简词" : "# 单字",
+					`${code}\t${[word, letter.toUpperCase(), letter, ...digits].join(" ")}`,
+				];
+			}),
+		);
 	}
 	let singleSection = false;
 	const singleLines: Array<{
@@ -650,7 +747,9 @@ function render21x21(
 		for (const word of words) usedWords.add(word);
 		output[entry.index] = `${entry.code}\t${candidates.join(" ")}`;
 	}
-	return `${output.filter((_, index) => !removed.has(index)).join("\n")}\n`;
+	return normalizeFixedSections(
+		`${output.filter((_, index) => !removed.has(index)).join("\n")}\n`,
+	);
 }
 
 function threeKeyShapeReferences(
@@ -868,13 +967,7 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 			: phraseReferences(algebra);
 	const rendered =
 		target.kind === "21x21"
-			? render21x21(
-					source,
-					ones,
-					bases,
-					phrases,
-					target.fixed.includes("jiandao"),
-				)
+			? render21x21(source, ones, bases, phrases, target.auxiliary === "shape")
 			: render21x26(
 					target.schema.replace(".schema.yaml", ""),
 					source,
@@ -891,6 +984,17 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 }
 
 export function alignFixedContent(fixed: string, source: string): string {
+	return normalizeFixedSections(
+		filterGeneralFixedContent(
+			alignEligibleFixedContent(
+				fixed,
+				normalizeFixedSections(filterGeneralFixedContent(source)),
+			),
+		),
+	);
+}
+
+function alignEligibleFixedContent(fixed: string, source: string): string {
 	const target = targets.find((entry) => entry.fixed === fixed);
 	if (!target) throw new Error(`不支持对齐固顶文件：${fixed}`);
 	const algebra = new SpellingAlgebra(

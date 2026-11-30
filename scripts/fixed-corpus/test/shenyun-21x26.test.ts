@@ -325,7 +325,7 @@ test("21×26 字母启用映射只使用有汉字首选的占用桶", () => {
 				}),
 		);
 		for (const { letter, code } of letterBuckets.letters) {
-			assert.match(actual[code]?.[0] ?? "", /^\p{Script=Han}$/u, code);
+			assert.match(actual[code]?.[0] ?? "", /^(?:\p{Script=Han}|∅)$/u, code);
 			assert.deepEqual(
 				actual[code]?.slice(1),
 				[letter.toUpperCase(), letter],

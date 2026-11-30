@@ -1,0 +1,89 @@
+import { readFileSync } from "node:fs";
+import { rootPath } from "./paths";
+
+// 白名单只决定固顶资格；不裁剪词典、自然候选或用户学习。
+const characters = new Set<string>();
+const words = new Set<string>();
+let section = "";
+for (const raw of readFileSync(
+	rootPath("scripts/data/general-fixed-vocabulary.txt"),
+	"utf8",
+).split(/\r?\n/u)) {
+	const line = raw.trim();
+	if (!line || line.startsWith("#")) continue;
+	if (line.startsWith("[")) {
+		section = line;
+		continue;
+	}
+	for (const value of section === "[characters]"
+		? [...line.replace(/\s/gu, "")]
+		: line.split(/\s+/u)) {
+		(section === "[characters]" ? characters : words).add(value);
+	}
+}
+
+export function isGeneralFixedWord(word: string): boolean {
+	if (!/\p{Script=Han}/u.test(word)) return true;
+	if ([...word].length === 1) return characters.has(word);
+	if (words.has(word)) return true;
+	// 数字及日期数量表达具有生产性，不逐项手写一到九十九。
+	return /^(第?[零一二两三四五六七八九十百千万亿]+[年月日天周次个份项件位点分秒岁]?|星期[一二三四五六日天]|周[一二三四五六日天])$/u.test(
+		word,
+	);
+}
+
+export function filterGeneralFixedContent(source: string): string {
+	return source
+		.replace(/\r\n/gu, "\n")
+		.split("\n")
+		.flatMap((line) => {
+			if (line.startsWith("#") || !line.includes("\t")) return [line];
+			const [code, text] = line.split("\t");
+			const values = text
+				.split(" ")
+				.filter((word) => word && isGeneralFixedWord(word));
+			if (
+				code.length === 3 &&
+				values[0] === "∅" &&
+				/^[A-Z]$/u.test(values[1] ?? "")
+			)
+				values.shift();
+			if (
+				code.length === 2 &&
+				/\p{Script=Han}/u.test(text) &&
+				/^[A-Z]$/u.test(values[0] ?? "") &&
+				/^[a-z]$/u.test(values[1] ?? "")
+			)
+				values.unshift("∅");
+			return values.length ? [`${code}\t${values.join(" ")}`] : [];
+		})
+		.join("\n");
+}
+
+// 多轮补位共用同名段，避免追加空段或因读取最后一个「单字」段漏项。
+export function normalizeFixedSections(source: string): string {
+	const groups = new Map<string, Map<string, string>>();
+	const owners = new Map<string, string>();
+	let header = "";
+	for (const line of source.trimEnd().split("\n")) {
+		if (!line) continue;
+		if (line.startsWith("#")) header = line;
+		const rows = groups.get(header) ?? new Map<string, string>();
+		if (!line.startsWith("#")) {
+			const code = line.split("\t")[0];
+			rows.set(code, line);
+			owners.set(code, header);
+		}
+		groups.set(header, rows);
+	}
+	return (
+		[...groups]
+			.flatMap(([name, rows]) => [
+				...(name ? [name] : []),
+				...[...rows]
+					.filter(([code]) => owners.get(code) === name)
+					.map(([, line]) => line),
+			])
+			.join("\n") + "\n"
+	);
+}

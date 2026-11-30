@@ -30,9 +30,9 @@ deploy:
       - send: "yv"
         assert: cand[1].text == "一" and commit == nil
       - send: "cvi"
-        assert: cand[1].text == "从事" and commit == nil
+        assert: cand[1].text == "次要" and commit == nil
       - send: "cvib"
-        assert: commit == "从事"
+        assert: commit == "次要"
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
@@ -52,12 +52,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "bs"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "bai"
-        assert: cand[1].text == "保障"
-      - send: "bqai"
-        assert: cand[1].text ~= "保障" and has("保障")
-      - send: "bzqp"
-        assert: has("保障")
+      - send: "bvv"
+        assert: cand[1].text == "便于"
+      - send: "byvv"
+        assert: cand[1].text ~= "便于" and has("便于")
+      - send: "bmyl"
+        assert: has("便于")
   shengbi_sentence:
     options:
       popping: false

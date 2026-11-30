@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
 import { shengbiCharacters } from "./lib/shengbi";
+import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
+import { initialPairCodes } from "./lib/benchmark-schemes";
 import {
 	jiandaoSupplementalCandidates,
 	readShapeCodes,
@@ -145,7 +147,12 @@ function fixedCodeMatches(
 		return (
 			pinyin.length === 2 &&
 			wordLength(word) === 2 &&
-			firstSound[0] + secondSound[0] === code
+			firstSound[0] + secondSound[0] === code &&
+			initialPairCodes(
+				file === "snow_landao.fixed.txt" ? "oc21-shape" : "oc21-tone",
+				word,
+				pinyin,
+			).some((entry) => entry.code === code)
 		);
 	}
 	if (section === "# 630") {
@@ -281,6 +288,9 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 			(sectionLengths.get(`${section}:${code.length}`) ?? 0) + 1,
 		);
 		for (const word of words) {
+			if (word === "∅") continue; // 透传原生首选的占位，不是固定汉字。
+			if (!isGeneralFixedWord(word))
+				fixedFailures.push(`${code}→${word} 未通过通用固顶资格筛选`);
 			if (isSupplementalCandidate(file, section, code, word)) {
 				entries.push({ section, code, word });
 				checkedWords += 1;
@@ -330,23 +340,16 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 	}
 	const count = (name: string, length: number) =>
 		sectionLengths.get(`${name}:${length}`) ?? 0;
-	const expectedErjian = Math.max(64, fixture.extendedSummary.vacantCodes);
-	const expectedSingles = 441 - expectedErjian;
-	if (count("# 二简词", 2) !== expectedErjian)
-		fixedFailures.push(
-			`二简应为 ${expectedErjian}，实际 ${count("# 二简词", 2)}`,
-		);
+	if (count("# 二简词", 2) > 441)
+		fixedFailures.push(`二简超过主码空间，实际 ${count("# 二简词", 2)}`);
 	if (count("# 630", 2) !== 105)
 		fixedFailures.push(`630 二码应为 105，实际 ${count("# 630", 2)}`);
-	if (file === "snow_landao.fixed.txt" && count("# 630", 3) !== 525) {
-		fixedFailures.push(`键道 630 三码应为 525，实际 ${count("# 630", 3)}`);
+	if (count("# 630", 3) > 525) {
+		fixedFailures.push(`声辅辅超过 525 槽，实际 ${count("# 630", 3)}`);
 	}
-	if (file === "snow_lanpin.fixed.txt" && count("# 630", 3) < 400) {
-		fixedFailures.push(`调辅二字词三码少于质量下限 400`);
-	}
-	if (count("# 单字", 1) !== 21 || count("# 单字", 2) !== expectedSingles) {
+	if (count("# 单字", 1) !== 21 || count("# 单字", 2) > 441) {
 		fixedFailures.push(
-			`单字空间应为 21 个一码和 ${expectedSingles} 个二码，实际 ${count("# 单字", 1)}/${count("# 单字", 2)}`,
+			`单字空间应为 21 个一码、至多 441 个二码，实际 ${count("# 单字", 1)}/${count("# 单字", 2)}`,
 		);
 	}
 	const allocatedMainPairs = new Set(
@@ -358,8 +361,7 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 			)
 			.map((entry) => entry.code),
 	);
-	if (allocatedMainPairs.size !== 441)
-		fixedFailures.push(`AA 空间未完整覆盖 441 槽`);
+	if (allocatedMainPairs.size > 441) fixedFailures.push(`AA 固顶超过 441 槽`);
 	if (fixedFailures.length > 0) {
 		throw new Error(`${file} 批量核验失败：\n${fixedFailures.join("\n")}`);
 	}

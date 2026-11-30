@@ -35,7 +35,7 @@ test("多音字的兜底优先级使用实际读音权重，不借用同字高�
 	}
 });
 
-test("鹮道 sx 的读音兜底保留虽和尿的权重，固顶尊重四拼的吹", () => {
+test("鹮道 sx 保留词典读音权重，固顶只从通用候选中选择虽", () => {
 	const algebra = new SpellingAlgebra(
 		rootPath("snow_huandao.schema.yaml"),
 		"speller/algebra",
@@ -58,7 +58,7 @@ test("鹮道 sx 的读音兜底保留虽和尿的权重，固顶尊重四拼的�
 			.filter((l) => l.includes("\t") && !l.startsWith("#"))
 			.map((l) => l.split("\t") as [string, string]),
 	);
-	assert.equal(fixed.get("sx"), "吹");
+	assert.equal(fixed.get("sx"), "虽");
 	assert.equal(algebra.apply("niao4"), "ng");
 	assert.equal(algebra.apply("sui1"), "sx");
 });
@@ -162,19 +162,19 @@ test("三级固顶采用有界搭配偏好，旧四拼层级不能压过常用�
 
 test("三级固顶按当前读音比较权重，并避免多音字在多个槽位重复", () => {
 	const candidates = [
-		{ code: "ngo", word: "尿", reading: "niao4", weight: 9771 },
-		{ code: "sxo", word: "尿", reading: "sui1", weight: 199 },
+		{ code: "ngo", word: "还", reading: "huan2", weight: 9771 },
+		{ code: "sxo", word: "还", reading: "hai2", weight: 199 },
 		{ code: "sxo", word: "虽", reading: "sui1", weight: 2532 },
 		{ code: "sxo", word: "谁", reading: "shei2", weight: 10 },
 	];
 	assert.deepEqual(
 		selectThreeKeyFixed(candidates, ["虽"]),
 		new Map([
-			["ngo", "尿"],
+			["ngo", "还"],
 			["sxo", "谁"],
 		]),
 	);
-	assert.equal(selectThreeKeyFixed(candidates, ["尿"]).get("sxo"), "虽");
+	assert.equal(selectThreeKeyFixed(candidates, ["还"]).get("sxo"), "虽");
 	assert.equal(
 		selectThreeKeyFixed(
 			candidates.filter(({ code }) => code === "sxo"),

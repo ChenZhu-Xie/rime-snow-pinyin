@@ -51,7 +51,13 @@ test("重排后的提示逐桶采用本方案固顶，六桶提示继续跨页�
 				}),
 		);
 		for (const entry of entries)
-			assert.equal(entry.text, fixed.get(entry.code));
+			if (fixed.has(entry.code))
+				assert.equal(entry.text, fixed.get(entry.code));
+			else
+				assert.ok(
+					entry.weight > 0,
+					`${entry.code} 采用词典自然代表词，不补专业固顶`,
+				);
 		assert.equal(
 			entries.filter((entry) => entry.code.startsWith("s")).length,
 			6,

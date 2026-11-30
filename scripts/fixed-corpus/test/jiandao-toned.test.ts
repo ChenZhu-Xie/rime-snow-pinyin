@@ -159,8 +159,11 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 		/^[bpmfdtnlgkhjqxzcsrywe][aviuo]{1,2}$/u.test(code),
 	);
 	assert.equal(shortcuts.filter(([code]) => code.length === 2).length, 105);
-	assert.equal(shortcuts.filter(([code]) => code.length === 3).length, 525);
-	assert.equal(new Set(shortcuts.map(([, text]) => text)).size, 630);
+	assert.ok(shortcuts.filter(([code]) => code.length === 3).length <= 525);
+	assert.equal(
+		new Set(shortcuts.map(([, text]) => text)).size,
+		shortcuts.length,
+	);
 	assert.equal(fixed.get("d"), "都");
 	assert.equal(fixed.get("pn"), "哭");
 	assert.equal(fixed.has("xdv"), false, "低频三级固顶撤回后不强填");

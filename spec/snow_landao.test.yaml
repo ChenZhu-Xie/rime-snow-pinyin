@@ -42,9 +42,9 @@ deploy:
       - send: "yv"
         assert: cand[1].text == "一" and commit == nil
       - send: "eou"
-        assert: cand[1].text == "证券" and commit == nil
+        assert: cand[1].text == "之前" and commit == nil
       - send: "eoub"
-        assert: commit == "证券"
+        assert: commit == "之前"
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
@@ -72,12 +72,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "bl"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "boi"
-        assert: cand[1].text == "表明"
-      - send: "bmoi"
-        assert: (cand[1].text ~= "表明" and has("表明")) or error(pair_probe())
-      - send: "bqmg"
-        assert: has("表明")
+      - send: "eva"
+        assert: cand[1].text == "直到"
+      - send: "edva"
+        assert: (cand[1].text ~= "直到" and has("直到")) or error(pair_probe())
+      - send: "efdz"
+        assert: has("直到")
   shengbi_sentence:
     options:
       popping: false
