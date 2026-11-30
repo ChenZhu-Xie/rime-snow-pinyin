@@ -578,3 +578,37 @@ for (const [schema, second, word] of [
 		},
 	);
 }
+
+// Suffix-only mixed buckets, hard fallback and auxiliary editing use the same runtime index.
+for (const [schema, core, key, aux, word, mixed, mixedWord] of [
+	["snow_hedao", "hfme", "W", "ea", "还没有", "wG", "应该"],
+	["snow_hepin", "hfme", "W", "ee", "还没有", "wG", "应该"],
+	["snow_huandao", "blme", "L", "ao", "并没有", "mG", "每个"],
+]) {
+	LATENCY_CASES[schema].push(
+		{
+			id: "pending-mixed-suffix",
+			keys: mixed,
+			page: mixedWord,
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-suffix-aux",
+			keys: core + key + aux + "{BackSpace}",
+			page: word,
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-suffix-next",
+			keys: core + key + "b",
+			commit: word,
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-default-only",
+			keys: "bR",
+			page: "不让",
+			source: "docs/connector-trial.md",
+		},
+	);
+}

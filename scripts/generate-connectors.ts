@@ -19,8 +19,26 @@ type Key = {
 	default: string;
 	roles: Role[];
 	ordered?: boolean;
+	buckets?: string[][];
 	singleOnly?: boolean;
 };
+export function rolePriority(key: Key, role: Role): number {
+	if (key.buckets)
+		return key.buckets.findIndex((bucket) => bucket.includes(role.char));
+	return key.ordered ? key.roles.indexOf(role) : 0;
+}
+export function validateBuckets(key: Key): void {
+	if (!key.buckets) return;
+	const chars = key.buckets.flat();
+	if (
+		key.ordered ||
+		key.buckets.some((bucket) => bucket.length === 0) ||
+		new Set(chars).size !== chars.length ||
+		chars.length !== key.roles.length ||
+		key.roles.some((role) => role.side !== "post" || !chars.includes(role.char))
+	)
+		throw new Error("Invalid connector buckets");
+}
 type Settings = {
 	candidateLimit: number;
 	schemas: Record<
@@ -203,6 +221,7 @@ if (import.meta.main) {
 				!(key === "]" && c.singleOnly)
 			)
 				throw new Error(key);
+			validateBuckets(c);
 			buckets.set(key, new Map());
 			lua.push(
 				`    ${key === "]" ? `[${JSON.stringify(key)}]` : key} = ${JSON.stringify(c.default)},`,
@@ -281,9 +300,7 @@ if (import.meta.main) {
 										weight,
 										tier: chars.length - 2,
 										side,
-										priority: keyConfig.ordered
-											? keyConfig.roles.indexOf(role)
-											: 0,
+										priority: rolePriority(keyConfig, role),
 									},
 									settings.candidateLimit,
 								),

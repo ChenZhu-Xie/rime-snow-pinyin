@@ -172,12 +172,11 @@ ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connec
 local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
-assert(candidates[1].text == "经常" and candidates[1].comment:find("经_", 1, true) == 1)
-assert(candidates[2].comment:find("〔续 u〕", 1, true), "next keys come from the static index")
-assert(candidates[2].text == "除外" and candidates[2].comment:find("__外", 1, true) == 1)
-ctx.input = "khwie";ctx:set_property("snow_connector_base", "khwi");candidates = {}
+assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1, true) == 1)
+assert(candidates[1].comment:find("〔续 u〕", 1, true), "next keys come from the static index")
+ctx.input = "hfmee";ctx:set_property("snow_connector_base", "hfme");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "就可以" and candidates[1].preedit == "khwi·J 续[e]")
+assert(candidates[1].text == "还没有" and candidates[1].preedit == "hfme·W 续[e]")
 assert(candidates[1].comment:find("〔续 a〕", 1, true))
 ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index

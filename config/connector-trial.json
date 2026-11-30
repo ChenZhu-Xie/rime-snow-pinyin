@@ -1,1260 +1,872 @@
 {
-  "version": 1,
-  "candidateLimit": 6,
-  "schemas": {
-    "snow_hedao": {
-      "benchmark": "rc26-shape",
-      "keys": {
-        "b": {
-          "default": "并",
-          "roles": [
-            {
-              "char": "吧",
-              "side": "post",
-              "readings": [
-                "ba5"
-              ]
-            },
-            {
-              "char": "并",
-              "side": "pre",
-              "readings": [
-                "bing4"
-              ]
-            },
-            {
-              "char": "被",
-              "side": "pre",
-              "readings": [
-                "bei4"
-              ]
-            }
-          ]
-        },
-        "c": {
-          "default": "从",
-          "roles": [
-            {
-              "char": "才",
-              "side": "pre",
-              "readings": [
-                "cai2"
-              ]
-            },
-            {
-              "char": "曾",
-              "side": "pre",
-              "readings": [
-                "ceng2"
-              ]
-            }
-          ]
-        },
-        "d": {
-          "default": "到",
-          "roles": [
-            {
-              "char": "但",
-              "side": "pre",
-              "readings": [
-                "dan4"
-              ]
-            }
-          ]
-        },
-        "f": {
-          "default": "前",
-          "roles": [
-            {
-              "char": "前",
-              "side": "post",
-              "readings": [
-                "qian2"
-              ]
-            },
-            {
-              "char": "非",
-              "side": "pre",
-              "readings": [
-                "fei1"
-              ]
-            }
-          ]
-        },
-        "g": {
-          "default": "更",
-          "roles": [
-            {
-              "char": "个",
-              "side": "post",
-              "readings": [
-                "ge4",
-                "ge5"
-              ]
-            },
-            {
-              "char": "更",
-              "side": "pre",
-              "readings": [
-                "geng4"
-              ]
-            },
-            {
-              "char": "该",
-              "side": "pre",
-              "readings": [
-                "gai1"
-              ]
-            },
-            {
-              "char": "过",
-              "side": "post",
-              "readings": [
-                "guo4",
-                "guo5"
-              ]
-            }
-          ]
-        },
-        "h": {
-          "default": "后",
-          "roles": [
-            {
-              "char": "后",
-              "side": "post",
-              "readings": [
-                "hou4"
-              ]
-            },
-            {
-              "char": "很",
-              "side": "pre",
-              "readings": [
-                "hen3"
-              ]
-            }
-          ]
-        },
-        "j": {
-          "default": "为",
-          "roles": [
-            {
-              "char": "外",
-              "side": "post",
-              "readings": [
-                "wai4"
-              ]
-            },
-            {
-              "char": "就",
-              "side": "pre",
-              "readings": [
-                "jiu4"
-              ]
-            },
-            {
-              "char": "经",
-              "side": "pre",
-              "readings": [
-                "jing1"
-              ]
-            }
-          ]
-        },
-        "k": {
-          "default": "可",
-          "roles": [
-            {
-              "char": "可",
-              "side": "pre",
-              "readings": [
-                "ke3"
-              ]
-            }
-          ]
-        },
-        "l": {
-          "default": "来",
-          "roles": [
-            {
-              "char": "来",
-              "side": "post",
-              "readings": [
-                "lai2"
-              ]
-            },
-            {
-              "char": "来",
-              "side": "pre",
-              "readings": [
-                "lai2"
-              ]
-            }
-          ]
-        },
-        "m": {
-          "default": "每",
-          "roles": [
-            {
-              "char": "们",
-              "side": "post",
-              "readings": [
-                "men5"
-              ]
-            },
-            {
-              "char": "某",
-              "side": "pre",
-              "readings": [
-                "mou3"
-              ]
-            },
-            {
-              "char": "每",
-              "side": "pre",
-              "readings": [
-                "mei3"
-              ]
-            }
-          ]
-        },
-        "n": {
-          "default": "呢",
-          "roles": [
-            {
-              "char": "能",
-              "side": "pre",
-              "readings": [
-                "neng2"
-              ]
-            }
-          ]
-        },
-        "p": {
-          "default": "凭",
-          "roles": [
-            {
-              "char": "凭",
-              "side": "pre",
-              "readings": [
-                "ping2"
-              ]
-            }
-          ]
-        },
-        "q": {
-          "default": "所",
-          "roles": [
-            {
-              "char": "所",
-              "side": "pre",
-              "readings": [
-                "suo3"
-              ]
-            }
-          ]
-        },
-        "r": {
-          "default": "让",
-          "roles": []
-        },
-        "s": {
-          "default": "中",
-          "roles": [
-            {
-              "char": "中",
-              "side": "post",
-              "readings": [
-                "zhong1"
-              ]
-            },
-            {
-              "char": "只",
-              "side": "pre",
-              "readings": [
-                "zhi3"
-              ]
-            }
-          ]
-        },
-        "t": {
-          "default": "他",
-          "roles": [
-            {
-              "char": "他",
-              "side": "post",
-              "readings": [
-                "ta1"
-              ]
-            },
-            {
-              "char": "它",
-              "side": "pre",
-              "readings": [
-                "ta1"
-              ]
-            }
-          ]
-        },
-        "v": {
-          "default": "时",
-          "ordered": true,
-          "roles": [
-            {
-              "char": "时",
-              "side": "post",
-              "readings": [
-                "shi2"
-              ]
-            },
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            }
-          ]
-        },
-        "w": {
-          "default": "一",
-          "roles": [
-            {
-              "char": "与",
-              "side": "pre",
-              "readings": [
-                "yu3"
-              ]
-            },
-            {
-              "char": "又",
-              "side": "pre",
-              "readings": [
-                "you4"
-              ]
-            }
-          ]
-        },
-        "x": {
-          "default": "超",
-          "roles": [
-            {
-              "char": "超",
-              "side": "pre",
-              "readings": [
-                "chao1"
-              ]
-            },
-            {
-              "char": "除",
-              "side": "pre",
-              "readings": [
-                "chu2"
-              ]
-            }
-          ]
-        },
-        "y": {
-          "default": "下",
-          "roles": [
-            {
-              "char": "些",
-              "side": "post",
-              "readings": [
-                "xie1"
-              ]
-            },
-            {
-              "char": "向",
-              "side": "pre",
-              "readings": [
-                "xiang4"
-              ]
-            },
-            {
-              "char": "而",
-              "side": "pre",
-              "readings": [
-                "er2"
-              ]
-            }
-          ]
-        },
-        "z": {
-          "default": "在",
-          "roles": [
-            {
-              "char": "最",
-              "side": "pre",
-              "readings": [
-                "zui4"
-              ]
-            }
-          ]
-        },
-        "]": {
-          "default": "是",
-          "ordered": true,
-          "singleOnly": true,
-          "roles": [
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            },
-            {
-              "char": "上",
-              "side": "post",
-              "readings": [
-                "shang4"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    "snow_hepin": {
-      "benchmark": "rc26-tone",
-      "keys": {
-        "b": {
-          "default": "并",
-          "roles": [
-            {
-              "char": "吧",
-              "side": "post",
-              "readings": [
-                "ba5"
-              ]
-            },
-            {
-              "char": "并",
-              "side": "pre",
-              "readings": [
-                "bing4"
-              ]
-            },
-            {
-              "char": "被",
-              "side": "pre",
-              "readings": [
-                "bei4"
-              ]
-            }
-          ]
-        },
-        "c": {
-          "default": "从",
-          "roles": [
-            {
-              "char": "才",
-              "side": "pre",
-              "readings": [
-                "cai2"
-              ]
-            },
-            {
-              "char": "曾",
-              "side": "pre",
-              "readings": [
-                "ceng2"
-              ]
-            }
-          ]
-        },
-        "d": {
-          "default": "到",
-          "roles": [
-            {
-              "char": "但",
-              "side": "pre",
-              "readings": [
-                "dan4"
-              ]
-            }
-          ]
-        },
-        "f": {
-          "default": "前",
-          "roles": [
-            {
-              "char": "前",
-              "side": "post",
-              "readings": [
-                "qian2"
-              ]
-            },
-            {
-              "char": "非",
-              "side": "pre",
-              "readings": [
-                "fei1"
-              ]
-            }
-          ]
-        },
-        "g": {
-          "default": "个",
-          "roles": [
-            {
-              "char": "个",
-              "side": "post",
-              "readings": [
-                "ge4",
-                "ge5"
-              ]
-            },
-            {
-              "char": "更",
-              "side": "pre",
-              "readings": [
-                "geng4"
-              ]
-            },
-            {
-              "char": "该",
-              "side": "pre",
-              "readings": [
-                "gai1"
-              ]
-            },
-            {
-              "char": "过",
-              "side": "post",
-              "readings": [
-                "guo4",
-                "guo5"
-              ]
-            }
-          ]
-        },
-        "h": {
-          "default": "后",
-          "roles": [
-            {
-              "char": "后",
-              "side": "post",
-              "readings": [
-                "hou4"
-              ]
-            },
-            {
-              "char": "很",
-              "side": "pre",
-              "readings": [
-                "hen3"
-              ]
-            }
-          ]
-        },
-        "j": {
-          "default": "为",
-          "roles": [
-            {
-              "char": "外",
-              "side": "post",
-              "readings": [
-                "wai4"
-              ]
-            },
-            {
-              "char": "将",
-              "side": "pre",
-              "readings": [
-                "jiang1"
-              ]
-            },
-            {
-              "char": "就",
-              "side": "pre",
-              "readings": [
-                "jiu4"
-              ]
-            }
-          ]
-        },
-        "k": {
-          "default": "可",
-          "roles": [
-            {
-              "char": "可",
-              "side": "pre",
-              "readings": [
-                "ke3"
-              ]
-            }
-          ]
-        },
-        "l": {
-          "default": "来",
-          "roles": [
-            {
-              "char": "来",
-              "side": "post",
-              "readings": [
-                "lai2"
-              ]
-            },
-            {
-              "char": "来",
-              "side": "pre",
-              "readings": [
-                "lai2"
-              ]
-            }
-          ]
-        },
-        "m": {
-          "default": "每",
-          "roles": [
-            {
-              "char": "们",
-              "side": "post",
-              "readings": [
-                "men5"
-              ]
-            },
-            {
-              "char": "某",
-              "side": "pre",
-              "readings": [
-                "mou3"
-              ]
-            },
-            {
-              "char": "每",
-              "side": "pre",
-              "readings": [
-                "mei3"
-              ]
-            }
-          ]
-        },
-        "n": {
-          "default": "呢",
-          "roles": [
-            {
-              "char": "能",
-              "side": "pre",
-              "readings": [
-                "neng2"
-              ]
-            }
-          ]
-        },
-        "p": {
-          "default": "凭",
-          "roles": [
-            {
-              "char": "凭",
-              "side": "pre",
-              "readings": [
-                "ping2"
-              ]
-            }
-          ]
-        },
-        "q": {
-          "default": "所",
-          "roles": [
-            {
-              "char": "所",
-              "side": "pre",
-              "readings": [
-                "suo3"
-              ]
-            }
-          ]
-        },
-        "r": {
-          "default": "让",
-          "roles": []
-        },
-        "s": {
-          "default": "中",
-          "roles": [
-            {
-              "char": "中",
-              "side": "post",
-              "readings": [
-                "zhong1"
-              ]
-            },
-            {
-              "char": "正",
-              "side": "pre",
-              "readings": [
-                "zheng4"
-              ]
-            }
-          ]
-        },
-        "t": {
-          "default": "他",
-          "roles": [
-            {
-              "char": "他",
-              "side": "post",
-              "readings": [
-                "ta1"
-              ]
-            },
-            {
-              "char": "它",
-              "side": "pre",
-              "readings": [
-                "ta1"
-              ]
-            }
-          ]
-        },
-        "v": {
-          "default": "时",
-          "ordered": true,
-          "roles": [
-            {
-              "char": "时",
-              "side": "post",
-              "readings": [
-                "shi2"
-              ]
-            },
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            }
-          ]
-        },
-        "w": {
-          "default": "由",
-          "roles": [
-            {
-              "char": "与",
-              "side": "pre",
-              "readings": [
-                "yu3"
-              ]
-            },
-            {
-              "char": "又",
-              "side": "pre",
-              "readings": [
-                "you4"
-              ]
-            }
-          ]
-        },
-        "x": {
-          "default": "超",
-          "roles": [
-            {
-              "char": "超",
-              "side": "pre",
-              "readings": [
-                "chao1"
-              ]
-            },
-            {
-              "char": "除",
-              "side": "pre",
-              "readings": [
-                "chu2"
-              ]
-            }
-          ]
-        },
-        "y": {
-          "default": "向",
-          "roles": [
-            {
-              "char": "些",
-              "side": "post",
-              "readings": [
-                "xie1"
-              ]
-            },
-            {
-              "char": "向",
-              "side": "pre",
-              "readings": [
-                "xiang4"
-              ]
-            },
-            {
-              "char": "而",
-              "side": "pre",
-              "readings": [
-                "er2"
-              ]
-            }
-          ]
-        },
-        "z": {
-          "default": "在",
-          "roles": [
-            {
-              "char": "在",
-              "side": "pre",
-              "readings": [
-                "zai4"
-              ]
-            }
-          ]
-        },
-        "]": {
-          "default": "是",
-          "ordered": true,
-          "singleOnly": true,
-          "roles": [
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            },
-            {
-              "char": "上",
-              "side": "post",
-              "readings": [
-                "shang4"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    "snow_huandao": {
-      "benchmark": "zhudao",
-      "keys": {
-        "b": {
-          "default": "不",
-          "roles": [
-            {
-              "char": "吧",
-              "side": "post",
-              "readings": [
-                "ba5"
-              ]
-            },
-            {
-              "char": "并",
-              "side": "pre",
-              "readings": [
-                "bing4"
-              ]
-            },
-            {
-              "char": "被",
-              "side": "pre",
-              "readings": [
-                "bei4"
-              ]
-            }
-          ]
-        },
-        "c": {
-          "default": "从",
-          "roles": [
-            {
-              "char": "从",
-              "side": "pre",
-              "readings": [
-                "cong2"
-              ]
-            },
-            {
-              "char": "才",
-              "side": "pre",
-              "readings": [
-                "cai2"
-              ]
-            }
-          ]
-        },
-        "d": {
-          "default": "地",
-          "roles": [
-            {
-              "char": "但",
-              "side": "pre",
-              "readings": [
-                "dan4"
-              ]
-            }
-          ]
-        },
-        "f": {
-          "default": "非",
-          "roles": [
-            {
-              "char": "非",
-              "side": "pre",
-              "readings": [
-                "fei1"
-              ]
-            }
-          ]
-        },
-        "g": {
-          "default": "给",
-          "roles": [
-            {
-              "char": "个",
-              "side": "post",
-              "readings": [
-                "ge4",
-                "ge5"
-              ]
-            },
-            {
-              "char": "更",
-              "side": "pre",
-              "readings": [
-                "geng4"
-              ]
-            },
-            {
-              "char": "该",
-              "side": "pre",
-              "readings": [
-                "gai1"
-              ]
-            },
-            {
-              "char": "过",
-              "side": "post",
-              "readings": [
-                "guo4",
-                "guo5"
-              ]
-            }
-          ]
-        },
-        "h": {
-          "default": "后",
-          "roles": [
-            {
-              "char": "会",
-              "side": "pre",
-              "readings": [
-                "hui4"
-              ]
-            },
-            {
-              "char": "后",
-              "side": "post",
-              "readings": [
-                "hou4"
-              ]
-            },
-            {
-              "char": "很",
-              "side": "pre",
-              "readings": [
-                "hen3"
-              ]
-            }
-          ]
-        },
-        "j": {
-          "default": "几",
-          "roles": [
-            {
-              "char": "就",
-              "side": "pre",
-              "readings": [
-                "jiu4"
-              ]
-            },
-            {
-              "char": "经",
-              "side": "pre",
-              "readings": [
-                "jing1"
-              ]
-            }
-          ]
-        },
-        "k": {
-          "default": "可",
-          "roles": [
-            {
-              "char": "可",
-              "side": "pre",
-              "readings": [
-                "ke3"
-              ]
-            }
-          ]
-        },
-        "l": {
-          "default": "由",
-          "roles": [
-            {
-              "char": "已",
-              "side": "pre",
-              "readings": [
-                "yi3"
-              ]
-            },
-            {
-              "char": "由",
-              "side": "pre",
-              "readings": [
-                "you2"
-              ]
-            }
-          ]
-        },
-        "m": {
-          "default": "吗",
-          "roles": [
-            {
-              "char": "们",
-              "side": "post",
-              "readings": [
-                "men5"
-              ]
-            },
-            {
-              "char": "某",
-              "side": "pre",
-              "readings": [
-                "mou3"
-              ]
-            },
-            {
-              "char": "每",
-              "side": "pre",
-              "readings": [
-                "mei3"
-              ]
-            }
-          ]
-        },
-        "n": {
-          "default": "呢",
-          "roles": [
-            {
-              "char": "能",
-              "side": "pre",
-              "readings": [
-                "neng2"
-              ]
-            }
-          ]
-        },
-        "p": {
-          "default": "为",
-          "roles": [
-            {
-              "char": "外",
-              "side": "post",
-              "readings": [
-                "wai4"
-              ]
-            },
-            {
-              "char": "未",
-              "side": "pre",
-              "readings": [
-                "wei4"
-              ]
-            }
-          ]
-        },
-        "q": {
-          "default": "去",
-          "roles": [
-            {
-              "char": "且",
-              "side": "pre",
-              "readings": [
-                "qie3"
-              ]
-            },
-            {
-              "char": "前",
-              "side": "post",
-              "readings": [
-                "qian2"
-              ]
-            }
-          ]
-        },
-        "r": {
-          "default": "而",
-          "roles": [
-            {
-              "char": "仍",
-              "side": "pre",
-              "readings": [
-                "reng2"
-              ]
-            },
-            {
-              "char": "而",
-              "side": "pre",
-              "readings": [
-                "er2"
-              ]
-            }
-          ]
-        },
-        "s": {
-          "default": "所",
-          "roles": [
-            {
-              "char": "所",
-              "side": "pre",
-              "readings": [
-                "suo3"
-              ]
-            },
-            {
-              "char": "随",
-              "side": "pre",
-              "readings": [
-                "sui2"
-              ]
-            }
-          ]
-        },
-        "t": {
-          "default": "他",
-          "roles": [
-            {
-              "char": "他",
-              "side": "post",
-              "readings": [
-                "ta1"
-              ]
-            },
-            {
-              "char": "它",
-              "side": "pre",
-              "readings": [
-                "ta1"
-              ]
-            }
-          ]
-        },
-        "v": {
-          "default": "时",
-          "ordered": true,
-          "roles": [
-            {
-              "char": "时",
-              "side": "post",
-              "readings": [
-                "shi2"
-              ]
-            },
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            }
-          ]
-        },
-        "w": {
-          "default": "两",
-          "roles": [
-            {
-              "char": "来",
-              "side": "post",
-              "readings": [
-                "lai2"
-              ]
-            }
-          ]
-        },
-        "x": {
-          "default": "中",
-          "roles": [
-            {
-              "char": "中",
-              "side": "post",
-              "readings": [
-                "zhong1"
-              ]
-            },
-            {
-              "char": "只",
-              "side": "pre",
-              "readings": [
-                "zhi3"
-              ]
-            }
-          ]
-        },
-        "y": {
-          "default": "向",
-          "roles": [
-            {
-              "char": "些",
-              "side": "post",
-              "readings": [
-                "xie1"
-              ]
-            },
-            {
-              "char": "向",
-              "side": "pre",
-              "readings": [
-                "xiang4"
-              ]
-            }
-          ]
-        },
-        "z": {
-          "default": "在",
-          "roles": [
-            {
-              "char": "再",
-              "side": "pre",
-              "readings": [
-                "zai4"
-              ]
-            },
-            {
-              "char": "在",
-              "side": "pre",
-              "readings": [
-                "zai4"
-              ]
-            }
-          ]
-        },
-        "]": {
-          "default": "是",
-          "ordered": true,
-          "singleOnly": true,
-          "roles": [
-            {
-              "char": "是",
-              "side": "post",
-              "readings": [
-                "shi4"
-              ]
-            },
-            {
-              "char": "上",
-              "side": "post",
-              "readings": [
-                "shang4"
-              ]
-            }
-          ]
-        }
-      }
-    }
-  }
+	"version": 1,
+	"candidateLimit": 6,
+	"schemas": {
+		"snow_hedao": {
+			"benchmark": "rc26-shape",
+			"keys": {
+				"b": {
+					"default": "不",
+					"buckets": [["别"]],
+					"roles": [
+						{
+							"char": "别",
+							"side": "post",
+							"readings": ["bie2"]
+						}
+					]
+				},
+				"c": {
+					"default": "从",
+					"buckets": [],
+					"roles": []
+				},
+				"d": {
+					"default": "地",
+					"buckets": [["多"]],
+					"roles": [
+						{
+							"char": "多",
+							"side": "post",
+							"readings": ["duo1"]
+						}
+					]
+				},
+				"f": {
+					"default": "去",
+					"buckets": [["且", "前", "非"]],
+					"roles": [
+						{
+							"char": "且",
+							"side": "post",
+							"readings": ["qie3"]
+						},
+						{
+							"char": "前",
+							"side": "post",
+							"readings": ["qian2"]
+						},
+						{
+							"char": "非",
+							"side": "post",
+							"readings": ["fei1"]
+						}
+					]
+				},
+				"g": {
+					"default": "过",
+					"buckets": [["该", "过"]],
+					"roles": [
+						{
+							"char": "该",
+							"side": "post",
+							"readings": ["gai1"]
+						},
+						{
+							"char": "过",
+							"side": "post",
+							"readings": ["guo4", "guo5"]
+						}
+					]
+				},
+				"h": {
+					"default": "后",
+					"buckets": [["后"]],
+					"roles": [
+						{
+							"char": "后",
+							"side": "post",
+							"readings": ["hou4"]
+						}
+					]
+				},
+				"j": {
+					"default": "我",
+					"buckets": [["外", "未", "较"], ["为"]],
+					"roles": [
+						{
+							"char": "外",
+							"side": "post",
+							"readings": ["wai4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
+						{
+							"char": "较",
+							"side": "post",
+							"readings": ["jiao4"]
+						},
+						{
+							"char": "为",
+							"side": "post",
+							"readings": ["wei2", "wei4"]
+						}
+					]
+				},
+				"k": {
+					"default": "可",
+					"buckets": [],
+					"roles": []
+				},
+				"l": {
+					"default": "来",
+					"buckets": [["来"]],
+					"roles": [
+						{
+							"char": "来",
+							"side": "post",
+							"readings": ["lai2"]
+						}
+					]
+				},
+				"m": {
+					"default": "们",
+					"buckets": [],
+					"roles": []
+				},
+				"n": {
+					"default": "内",
+					"buckets": [["能"]],
+					"roles": [
+						{
+							"char": "能",
+							"side": "post",
+							"readings": ["neng2"]
+						}
+					]
+				},
+				"p": {
+					"default": "凭",
+					"buckets": [],
+					"roles": []
+				},
+				"q": {
+					"default": "所",
+					"buckets": [],
+					"roles": []
+				},
+				"r": {
+					"default": "让",
+					"buckets": [],
+					"roles": []
+				},
+				"s": {
+					"default": "中",
+					"buckets": [["中"]],
+					"roles": [
+						{
+							"char": "中",
+							"side": "post",
+							"readings": ["zhong1"]
+						}
+					]
+				},
+				"t": {
+					"default": "他",
+					"buckets": [["他"]],
+					"roles": [
+						{
+							"char": "他",
+							"side": "post",
+							"readings": ["ta1"]
+						}
+					]
+				},
+				"v": {
+					"default": "时",
+					"ordered": true,
+					"roles": [
+						{
+							"char": "时",
+							"side": "post",
+							"readings": ["shi2"]
+						},
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						}
+					]
+				},
+				"w": {
+					"default": "有",
+					"buckets": [["愿", "有"], ["要"]],
+					"roles": [
+						{
+							"char": "愿",
+							"side": "post",
+							"readings": ["yuan4"]
+						},
+						{
+							"char": "有",
+							"side": "post",
+							"readings": ["you3"]
+						},
+						{
+							"char": "要",
+							"side": "post",
+							"readings": ["yao4"]
+						}
+					]
+				},
+				"x": {
+					"default": "超",
+					"buckets": [["除"]],
+					"roles": [
+						{
+							"char": "除",
+							"side": "post",
+							"readings": ["chu2"]
+						}
+					]
+				},
+				"y": {
+					"default": "下",
+					"buckets": [["些", "先", "而"]],
+					"roles": [
+						{
+							"char": "些",
+							"side": "post",
+							"readings": ["xie1"]
+						},
+						{
+							"char": "先",
+							"side": "post",
+							"readings": ["xian1"]
+						},
+						{
+							"char": "而",
+							"side": "post",
+							"readings": ["er2"]
+						}
+					]
+				},
+				"z": {
+					"default": "再",
+					"buckets": [["最"]],
+					"roles": [
+						{
+							"char": "最",
+							"side": "post",
+							"readings": ["zui4"]
+						}
+					]
+				},
+				"]": {
+					"default": "是",
+					"ordered": true,
+					"singleOnly": true,
+					"roles": [
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						},
+						{
+							"char": "上",
+							"side": "post",
+							"readings": ["shang4"]
+						}
+					]
+				}
+			}
+		},
+		"snow_hepin": {
+			"benchmark": "rc26-tone",
+			"keys": {
+				"b": {
+					"default": "不",
+					"buckets": [["便", "别"]],
+					"roles": [
+						{
+							"char": "便",
+							"side": "post",
+							"readings": ["bian4"]
+						},
+						{
+							"char": "别",
+							"side": "post",
+							"readings": ["bie2"]
+						}
+					]
+				},
+				"c": {
+					"default": "从",
+					"buckets": [],
+					"roles": []
+				},
+				"d": {
+					"default": "到",
+					"buckets": [["多"]],
+					"roles": [
+						{
+							"char": "多",
+							"side": "post",
+							"readings": ["duo1"]
+						}
+					]
+				},
+				"f": {
+					"default": "去",
+					"buckets": [["且", "前", "非"]],
+					"roles": [
+						{
+							"char": "且",
+							"side": "post",
+							"readings": ["qie3"]
+						},
+						{
+							"char": "前",
+							"side": "post",
+							"readings": ["qian2"]
+						},
+						{
+							"char": "非",
+							"side": "post",
+							"readings": ["fei1"]
+						}
+					]
+				},
+				"g": {
+					"default": "过",
+					"buckets": [["该", "过"]],
+					"roles": [
+						{
+							"char": "该",
+							"side": "post",
+							"readings": ["gai1"]
+						},
+						{
+							"char": "过",
+							"side": "post",
+							"readings": ["guo4", "guo5"]
+						}
+					]
+				},
+				"h": {
+					"default": "后",
+					"buckets": [["后"]],
+					"roles": [
+						{
+							"char": "后",
+							"side": "post",
+							"readings": ["hou4"]
+						}
+					]
+				},
+				"j": {
+					"default": "我",
+					"buckets": [["外", "未", "较"]],
+					"roles": [
+						{
+							"char": "外",
+							"side": "post",
+							"readings": ["wai4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
+						{
+							"char": "较",
+							"side": "post",
+							"readings": ["jiao4"]
+						}
+					]
+				},
+				"k": {
+					"default": "可",
+					"buckets": [],
+					"roles": []
+				},
+				"l": {
+					"default": "来",
+					"buckets": [["来"]],
+					"roles": [
+						{
+							"char": "来",
+							"side": "post",
+							"readings": ["lai2"]
+						}
+					]
+				},
+				"m": {
+					"default": "吗",
+					"buckets": [["们"], ["没"]],
+					"roles": [
+						{
+							"char": "们",
+							"side": "post",
+							"readings": ["men5"]
+						},
+						{
+							"char": "没",
+							"side": "post",
+							"readings": ["mei2"]
+						}
+					]
+				},
+				"n": {
+					"default": "内",
+					"buckets": [["能"]],
+					"roles": [
+						{
+							"char": "能",
+							"side": "post",
+							"readings": ["neng2"]
+						}
+					]
+				},
+				"p": {
+					"default": "凭",
+					"buckets": [],
+					"roles": []
+				},
+				"q": {
+					"default": "所",
+					"buckets": [],
+					"roles": []
+				},
+				"r": {
+					"default": "让",
+					"buckets": [],
+					"roles": []
+				},
+				"s": {
+					"default": "中",
+					"buckets": [["中", "这"]],
+					"roles": [
+						{
+							"char": "中",
+							"side": "post",
+							"readings": ["zhong1"]
+						},
+						{
+							"char": "这",
+							"side": "post",
+							"readings": ["zhe4"]
+						}
+					]
+				},
+				"t": {
+					"default": "他",
+					"buckets": [["挺"], ["他"]],
+					"roles": [
+						{
+							"char": "挺",
+							"side": "post",
+							"readings": ["ting3"]
+						},
+						{
+							"char": "他",
+							"side": "post",
+							"readings": ["ta1"]
+						}
+					]
+				},
+				"v": {
+					"default": "时",
+					"ordered": true,
+					"roles": [
+						{
+							"char": "时",
+							"side": "post",
+							"readings": ["shi2"]
+						},
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						}
+					]
+				},
+				"w": {
+					"default": "有",
+					"buckets": [["有", "要"]],
+					"roles": [
+						{
+							"char": "有",
+							"side": "post",
+							"readings": ["you3"]
+						},
+						{
+							"char": "要",
+							"side": "post",
+							"readings": ["yao4"]
+						}
+					]
+				},
+				"x": {
+					"default": "超",
+					"buckets": [["除"]],
+					"roles": [
+						{
+							"char": "除",
+							"side": "post",
+							"readings": ["chu2"]
+						}
+					]
+				},
+				"y": {
+					"default": "下",
+					"buckets": [["些", "想", "而"]],
+					"roles": [
+						{
+							"char": "些",
+							"side": "post",
+							"readings": ["xie1"]
+						},
+						{
+							"char": "想",
+							"side": "post",
+							"readings": ["xiang3"]
+						},
+						{
+							"char": "而",
+							"side": "post",
+							"readings": ["er2"]
+						}
+					]
+				},
+				"z": {
+					"default": "再",
+					"buckets": [["最"]],
+					"roles": [
+						{
+							"char": "最",
+							"side": "post",
+							"readings": ["zui4"]
+						}
+					]
+				},
+				"]": {
+					"default": "是",
+					"ordered": true,
+					"singleOnly": true,
+					"roles": [
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						},
+						{
+							"char": "上",
+							"side": "post",
+							"readings": ["shang4"]
+						}
+					]
+				}
+			}
+		},
+		"snow_huandao": {
+			"benchmark": "zhudao",
+			"keys": {
+				"b": {
+					"default": "不",
+					"buckets": [["不", "别"]],
+					"roles": [
+						{
+							"char": "不",
+							"side": "post",
+							"readings": ["bu4"]
+						},
+						{
+							"char": "别",
+							"side": "post",
+							"readings": ["bie2"]
+						}
+					]
+				},
+				"c": {
+					"default": "从",
+					"buckets": [],
+					"roles": []
+				},
+				"d": {
+					"default": "到",
+					"buckets": [["多"]],
+					"roles": [
+						{
+							"char": "多",
+							"side": "post",
+							"readings": ["duo1"]
+						}
+					]
+				},
+				"f": {
+					"default": "非",
+					"buckets": [["非"]],
+					"roles": [
+						{
+							"char": "非",
+							"side": "post",
+							"readings": ["fei1"]
+						}
+					]
+				},
+				"g": {
+					"default": "过",
+					"buckets": [["个", "过"]],
+					"roles": [
+						{
+							"char": "个",
+							"side": "post",
+							"readings": ["ge4", "ge5"]
+						},
+						{
+							"char": "过",
+							"side": "post",
+							"readings": ["guo4", "guo5"]
+						}
+					]
+				},
+				"h": {
+					"default": "后",
+					"buckets": [["后"]],
+					"roles": [
+						{
+							"char": "后",
+							"side": "post",
+							"readings": ["hou4"]
+						}
+					]
+				},
+				"j": {
+					"default": "就",
+					"buckets": [["经", "较"]],
+					"roles": [
+						{
+							"char": "经",
+							"side": "post",
+							"readings": ["jing1"]
+						},
+						{
+							"char": "较",
+							"side": "post",
+							"readings": ["jiao4"]
+						}
+					]
+				},
+				"k": {
+					"default": "可",
+					"buckets": [],
+					"roles": []
+				},
+				"l": {
+					"default": "由",
+					"buckets": [["有", "由", "要"]],
+					"roles": [
+						{
+							"char": "有",
+							"side": "post",
+							"readings": ["you3"]
+						},
+						{
+							"char": "由",
+							"side": "post",
+							"readings": ["you2"]
+						},
+						{
+							"char": "要",
+							"side": "post",
+							"readings": ["yao4"]
+						}
+					]
+				},
+				"m": {
+					"default": "们",
+					"buckets": [["们"], ["没"]],
+					"roles": [
+						{
+							"char": "们",
+							"side": "post",
+							"readings": ["men5"]
+						},
+						{
+							"char": "没",
+							"side": "post",
+							"readings": ["mei2"]
+						}
+					]
+				},
+				"n": {
+					"default": "内",
+					"buckets": [["能"]],
+					"roles": [
+						{
+							"char": "能",
+							"side": "post",
+							"readings": ["neng2"]
+						}
+					]
+				},
+				"p": {
+					"default": "外",
+					"buckets": [["为", "未"], ["我"]],
+					"roles": [
+						{
+							"char": "为",
+							"side": "post",
+							"readings": ["wei2", "wei4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
+						{
+							"char": "我",
+							"side": "post",
+							"readings": ["wo3"]
+						}
+					]
+				},
+				"q": {
+					"default": "去",
+					"buckets": [["且", "前"]],
+					"roles": [
+						{
+							"char": "且",
+							"side": "post",
+							"readings": ["qie3"]
+						},
+						{
+							"char": "前",
+							"side": "post",
+							"readings": ["qian2"]
+						}
+					]
+				},
+				"r": {
+					"default": "让",
+					"buckets": [["而"]],
+					"roles": [
+						{
+							"char": "而",
+							"side": "post",
+							"readings": ["er2"]
+						}
+					]
+				},
+				"s": {
+					"default": "所",
+					"buckets": [["除"]],
+					"roles": [
+						{
+							"char": "除",
+							"side": "post",
+							"readings": ["chu2"]
+						}
+					]
+				},
+				"t": {
+					"default": "他",
+					"buckets": [["挺"]],
+					"roles": [
+						{
+							"char": "挺",
+							"side": "post",
+							"readings": ["ting3"]
+						}
+					]
+				},
+				"v": {
+					"default": "时",
+					"ordered": true,
+					"roles": [
+						{
+							"char": "时",
+							"side": "post",
+							"readings": ["shi2"]
+						},
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						}
+					]
+				},
+				"w": {
+					"default": "来",
+					"buckets": [["来"]],
+					"roles": [
+						{
+							"char": "来",
+							"side": "post",
+							"readings": ["lai2"]
+						}
+					]
+				},
+				"x": {
+					"default": "中",
+					"buckets": [["这"]],
+					"roles": [
+						{
+							"char": "这",
+							"side": "post",
+							"readings": ["zhe4"]
+						}
+					]
+				},
+				"y": {
+					"default": "想",
+					"buckets": [["些", "先", "须"]],
+					"roles": [
+						{
+							"char": "些",
+							"side": "post",
+							"readings": ["xie1"]
+						},
+						{
+							"char": "先",
+							"side": "post",
+							"readings": ["xian1"]
+						},
+						{
+							"char": "须",
+							"side": "post",
+							"readings": ["xu1"]
+						}
+					]
+				},
+				"z": {
+					"default": "在",
+					"buckets": [["再", "在"]],
+					"roles": [
+						{
+							"char": "再",
+							"side": "post",
+							"readings": ["zai4"]
+						},
+						{
+							"char": "在",
+							"side": "post",
+							"readings": ["zai4"]
+						}
+					]
+				},
+				"]": {
+					"default": "是",
+					"ordered": true,
+					"singleOnly": true,
+					"roles": [
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						},
+						{
+							"char": "上",
+							"side": "post",
+							"readings": ["shang4"]
+						}
+					]
+				}
+			}
+		}
+	}
 }

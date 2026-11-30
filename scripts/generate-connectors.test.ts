@@ -6,6 +6,8 @@ import {
 	insertCandidate,
 	legalCore,
 	nextKeys,
+	rolePriority,
+	validateBuckets,
 } from "./generate-connectors";
 test("ordered suffix buckets protect the first nonempty character within a parse tier", () => {
 	let entries = insertCandidate(
@@ -142,6 +144,8 @@ test("generated index agrees with configured roles and single-only bracket", () 
 			21,
 		);
 		for (const [key, c] of Object.entries(value.keys) as any) {
+			validateBuckets(c);
+			expect(c.roles.every((role: any) => role.side === "post")).toBe(true);
 			expect((key === "]" ? "的了她" : "的了是她").includes(c.default)).toBe(
 				false,
 			);
@@ -187,4 +191,41 @@ test("single-code compression preserves exactly the accepted prefixes", () => {
 	expect(() => compactSingleCodes(new Set(["b", "bua"]))).toThrow(
 		"Missing single-code prefix",
 	);
+});
+
+test("mixed suffix buckets compete by frequency before hard fallback", () => {
+	const roles = ["外", "未", "为"].map((char) => ({
+		char,
+		side: "post" as const,
+		readings: [],
+	}));
+	const key = { default: "我", roles, buckets: [["外", "未"], ["为"]] };
+	validateBuckets(key);
+	expect(roles.map((role) => rolePriority(key, role))).toEqual([0, 0, 1]);
+	let list: Parameters<typeof insertCandidate>[0] = [];
+	for (const [word, weight, role] of [
+		["成为", 1000, roles[2]],
+		["除外", 100, roles[0]],
+		["从未", 200, roles[1]],
+	] as const)
+		list = insertCandidate(
+			list,
+			{
+				word,
+				weight,
+				tier: 0,
+				side: "post",
+				priority: rolePriority(key, role),
+			},
+			6,
+		);
+	expect(list.map((entry) => entry.word)).toEqual(["从未", "除外"]);
+	expect(() =>
+		validateBuckets({ ...key, buckets: [["外"], ["外", "未"]] }),
+	).toThrow();
+	expect(() => validateBuckets({ ...key, buckets: [["外", "未"]] })).toThrow();
+	expect(() =>
+		validateBuckets({ ...key, buckets: [[], ["外", "未", "为"]] }),
+	).toThrow();
+	validateBuckets({ default: "让", roles: [], buckets: [] });
 });
