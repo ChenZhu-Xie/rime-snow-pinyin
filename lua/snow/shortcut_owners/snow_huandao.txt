@@ -115,7 +115,7 @@ bH	背后	3
 bhB	不不	4
 bhG	拜个	4
 bhJ	不经	4
-bhL	不由	4
+bhL	不要	4
 bhP	不为	4
 bhQ	不前	4
 bhY	不须	4
@@ -150,12 +150,12 @@ bkB	必不	4
 bkD	必多	4
 bkG	避过	4
 bkJ	必经	4
-bkL	必要	4
+bkL	必有	4
 bkN	必能	4
 bkW	必来	4
 bkY	必先	4
 bkZ	必再	4
-bL	不要	3
+bL	必要	3
 blG	并过	4
 blH	病后	4
 blJ	并经	4
@@ -400,13 +400,12 @@ cK	从可	3
 ck]	刺上	3
 ckB	刺不	4
 ckD	刺多	4
-ckL	次要	4
 ckM	错没	4
 ckP	赐我	4
 ckV	错时	4
 ckW	刺来	4
 ckZ	错在	4
-cL	才有	3
+cL	次要	3
 clP	蹭我	4
 cM	从没	3
 cm]	村上	3
@@ -465,7 +464,7 @@ cuj	采集	4
 cuJ	财经	4
 cuk	才可	4
 cul	采用	4
-cuL	才要	4
+cuL	才有	4
 cum	彩民	4
 cuM	才没	4
 cun	采纳	4
@@ -907,7 +906,7 @@ fhZ	附在	4
 fib	反驳	4
 fiB	反不	4
 fic	凡此	4
-fid	反对	4
+fid	反倒	4
 fif	反复	4
 fig	反光	4
 fiG	反过	4
@@ -1739,7 +1738,7 @@ jcG	加个	4
 jcJ	金经	4
 jcL	均有	4
 jcN	佳能	4
-jcP	加为	4
+jcP	均为	4
 jcV	加时	4
 jcY	均须	4
 jcZ	均在	4
@@ -1905,7 +1904,7 @@ jom	急忙	4
 jon	几年	4
 joN	即能	4
 jop	几位	4
-joP	极为	4
+joP	即为	4
 joq	极其	4
 jor	几人	4
 jos	集成	4
@@ -1920,7 +1919,7 @@ joy	极限	4
 joY	亟须	4
 joz	及早	4
 joZ	即在	4
-jP	均为	3
+jP	极为	3
 jp]	仅是	3
 jpB	迥别	4
 jpL	仅有	4
@@ -1989,7 +1988,7 @@ jX	将这	3
 jx]	将是	3
 jxB	将不	4
 jxG	将过	4
-jxL	将有	4
+jxL	将要	4
 jxM	将没	4
 jxN	将能	4
 jxP	将为	4
@@ -2238,7 +2237,7 @@ kzu	筷子	3
 kzua	馈赠	4
 kzue	靠左	4
 kzuo	克子	4
-l]	也是	2
+l]	于是	2
 la]	院上	3
 lab	院办	4
 lad	怨怼	4
@@ -2379,7 +2378,6 @@ lit	原帖	4
 liv	原始	4
 liV	延时	4
 liw	原理	4
-liW	原来	4
 lix	严重	4
 liy	圆形	4
 liY	原先	4
@@ -2461,7 +2459,7 @@ lot	以他	4
 lov	以上	4
 loV	疑是	4
 low	已撸	4
-loW	已来	4
+loW	以来	4
 lox	以致	4
 loy	以下	4
 loz	椅子	4
@@ -2505,7 +2503,6 @@ ltV	酉时	4
 ltW	由来	4
 ltY	有些	4
 ltZ	犹在	4
-lu]	于是	3
 lub	余部	4
 luc	于此	4
 lud	余地	4
@@ -2532,7 +2529,8 @@ lux	宇宙	4
 luy	余项	4
 luz	语族	4
 lV	有时	3
-lW	以来	3
+lW	原来	3
+lw]	也是	3
 lwB	也不	4
 lwD	也多	4
 lwF	也非	4
@@ -3537,7 +3535,7 @@ qzG	漆过	4
 qzH	期后	4
 qzQ	七前	4
 qzV	七时	4
-r]	而是	2
+r]	若是	2
 ra]	按上	3
 rab	岸边	4
 raB	按不	4
@@ -3642,7 +3640,6 @@ rjL	扼要	4
 rjN	热能	4
 rjV	饿时	4
 rK	人可	3
-rk]	若是	3
 rkB	若不	4
 rkF	若非	4
 rkH	日后	4
@@ -3667,6 +3664,7 @@ rN	若能	3
 rn]	扔上	3
 rnZ	扔在	4
 rP	认为	3
+rp]	而是	3
 rpB	而别	4
 rpG	而过	4
 rpH	而后	4
@@ -4889,7 +4887,7 @@ xcP	终未	4
 xcW	抓来	4
 xcY	终须	4
 xcZ	扎在	4
-xD	众多	3
+xD	至多	3
 xe]	掌上	3
 xeb	长辈	4
 xec	长残	4
@@ -4917,6 +4915,7 @@ xey	涨薪	4
 xez	长子	4
 xeZ	长在	4
 xF	中非	3
+xfD	众多	4
 xfL	重要	4
 xfZ	重在	4
 xG	这个	3
@@ -4967,7 +4966,7 @@ xjW	这来	4
 xjZ	这在	4
 xK	这可	3
 xk]	至上	3
-xkD	至多	4
+xkD	治多	4
 xkH	滞后	4
 xkJ	治经	4
 xkL	至要	4

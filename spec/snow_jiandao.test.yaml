@@ -23,6 +23,16 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  functional_shortcuts:
+    tests:
+      - send: "go"
+        assert: cand[1].text == "该" and commit == nil
+      - send: "yv"
+        assert: cand[1].text == "于" and commit == nil
+      - send: "cvi"
+        assert: cand[1].text == "次要" and commit == nil
+      - send: "cvib"
+        assert: commit == "次要"
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false

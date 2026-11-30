@@ -50,14 +50,14 @@ bbue	并把	4
 bbui	卑鄙	4
 bbuo	八宝	4
 bbuu	臂膀	4
-bc	不曾	3
+bc	保存	3
 bC	不从	3
 bca	不错	3
 bcae	白菜	4
 bcai	颁赐	4
 bcao	本次	4
 bcau	报错	4
-bce	保存	3
+bce	不曾	3
 bcea	表层	4
 bcee	板材	4
 bceo	白瓷	4
@@ -403,8 +403,8 @@ bvui	部署	4
 bvuo	保守	4
 bvuu	并使	4
 bw	不用	3
-bW	不要	3
-bwa	必要	3
+bW	必要	3
+bwa	不要	3
 bwaa	避孕	4
 bwae	不愿	4
 bwai	毕业	4
@@ -566,7 +566,6 @@ ciS	此中	4
 cit	此帖	4
 civ	次数	4
 ciw	此页	4
-ciW	次要	4
 cix	刺出	4
 ciy	此项	4
 ciz	词组	4
@@ -717,7 +716,7 @@ cvui	刺史	4
 cvuo	操守	4
 cvuu	才使	4
 cw	参与	3
-cW	才有	3
+cW	次要	3
 cwa	采用	3
 cwaa	测验	4
 cwae	采样	4
@@ -736,12 +735,12 @@ cwie	簇拥	4
 cwii	曾因	4
 cwio	苍鹰	4
 cwiu	次优	4
-cwu	餐饮	3
+cwu	才有	3
 cwua	赐予	4
 cwue	曾与	4
 cwui	刺眼	4
 cwuo	词语	4
-cwuu	聪颖	4
+cwuu	餐饮	4
 cx	存储	3
 cX	擦除	3
 cxa	此处	3
@@ -1536,12 +1535,12 @@ ghB	各别	4
 ghD	戈多	4
 ghG	割过	4
 ghH	歌后	4
-ghJ	格外	4
+ghJ	隔外	4
 ghL	各来	4
 ghS	搁这	4
 ghW	各有	4
 ghX	革除	4
-gJ	国外	3
+gJ	格外	3
 gjB	更别	4
 gjF	更前	4
 gjG	更该	4
@@ -1596,6 +1595,7 @@ goG	过过	4
 goh	过户	4
 goH	果后	4
 goj	国家	4
+goJ	国外	4
 gok	过客	4
 gol	过滤	4
 gom	国民	4
@@ -1683,7 +1683,6 @@ guw	故意	4
 guW	固有	4
 gux	古城	4
 guy	故乡	4
-guY	故而	4
 guz	故作	4
 gv	改善	3
 gV	过时	3
@@ -1762,7 +1761,7 @@ gxue	工厂	4
 gxui	滚齿	4
 gxuo	国产	4
 gxuu	共处	4
-gY	构想	3
+gY	故而	3
 gy]	勾上	3
 gyD	够多	4
 gyF	苟且	4
@@ -1772,6 +1771,7 @@ gyS	彀中	4
 gyT	够他	4
 gyW	购有	4
 gyX	勾除	4
+gyY	构想	4
 gz	工作	3
 gZ	个再	3
 gza	各自	3
@@ -1872,7 +1872,7 @@ hez	黑子	4
 hF	婚前	3
 hfD	还多	4
 hfG	还过	4
-hfJ	还未	4
+hfJ	海外	4
 hfL	还来	4
 hfS	海中	4
 hfV	亥时	4
@@ -1895,7 +1895,7 @@ hhS	河中	4
 hhT	和他	4
 hhV	合时	4
 hhY	喝些	4
-hJ	海外	3
+hJ	还未	3
 hj]	横是	3
 hjG	横过	4
 hK	和可	3
@@ -2162,7 +2162,7 @@ jax	挖出	4
 jaX	挖除	4
 jay	瓦尔	4
 jaz	袜子	4
-jB	级别	3
+jB	即便	3
 jb]	加上	3
 jbD	加多	4
 jbG	加过	4
@@ -2181,7 +2181,7 @@ jcM	将没	4
 jcN	将能	4
 jcS	将这	4
 jcT	将他	4
-jcW	将有	4
+jcW	将要	4
 jD	较多	3
 jd]	问上	3
 jdB	吻别	4
@@ -2221,7 +2221,7 @@ jeV	未时	4
 jew	位于	4
 jeW	唯有	4
 jex	维持	4
-jey	维修	4
+jey	微信	4
 jeY	未想	4
 jez	伪造	4
 jeZ	为最	4
@@ -2266,7 +2266,7 @@ jhuo	威海	4
 jhuu	家伙	4
 ji]	既是	3
 jib	基本	4
-jiB	即便	4
+jiB	级别	4
 jic	基层	4
 jid	记得	4
 jiD	几多	4
@@ -2490,7 +2490,7 @@ jxT	叫他	4
 jxW	较有	4
 jxX	剿除	4
 jxY	交些	4
-jy	微信	3
+jy	无需	3
 jY	我想	3
 jya	继续	3
 jyaa	无线	4
@@ -2506,10 +2506,10 @@ jyeo	教学	4
 jyeu	举行	4
 jyi	无须	3
 jyia	家乡	4
-jyie	无需	4
+jyie	江西	4
 jyii	卫星	4
 jyio	精心	4
-jyiu	据悉	4
+jyiu	维修	4
 jyo	我啊	3
 jyoi	进啊	4
 jyu	危险	3
@@ -4371,7 +4371,7 @@ qzu	孙子	3
 qzua	嗓子	4
 qzue	所载	4
 qzuo	三祖	4
-r]	人是	2
+r]	若是	2
 rb	如不	3
 rB	任便	3
 rba	日报	3
@@ -4409,6 +4409,7 @@ rciu	入仓	4
 rcu	如此	3
 rcui	若此	4
 rD	人多	3
+rd]	人是	3
 rdF	人前	4
 rdT	任他	4
 rdW	人有	4
@@ -4481,7 +4482,6 @@ rN	若能	3
 rnJ	攘外	4
 rnS	让这	4
 rnW	让有	4
-ro]	若是	3
 rob	若不	4
 roc	若错	4
 rod	弱点	4
@@ -4734,7 +4734,7 @@ sc]	装上	3
 scF	妆前	4
 scG	装过	4
 scW	装有	4
-sD	众多	3
+sD	至多	3
 sd]	真是	3
 sdD	真多	4
 sdF	阵前	4
@@ -4773,7 +4773,7 @@ shZ	这最	4
 sib	值班	4
 siB	之便	4
 sic	至此	4
-sid	制度	4
+sid	直到	4
 siD	之多	4
 sif	执法	4
 siF	支前	4
@@ -4831,6 +4831,7 @@ slX	斩除	4
 sM	真没	3
 sm]	终是	3
 smB	种别	4
+smD	众多	4
 smF	中非	4
 smG	种过	4
 smJ	中外	4
@@ -5126,11 +5127,11 @@ tcue	天草	4
 tcui	同此	4
 tcuo	太惨	4
 tcuu	体彩	4
-td	听到	3
+td	推导	3
 tD	太多	3
-tda	土豆	3
+tda	推断	3
 tdaa	团队	4
-tdae	推动	4
+tdae	听到	4
 tdai	停电	4
 tdao	态度	4
 tdau	替代	4
@@ -5148,7 +5149,7 @@ tdiu	太低	4
 tdo	突地	3
 tdoe	腾地	4
 tdu	同等	3
-tdua	推导	4
+tdua	太屌	4
 tdue	头顶	4
 tdui	特点	4
 tduo	听懂	4
@@ -5327,7 +5328,7 @@ ttS	团中	4
 tu]	图上	3
 tub	图表	4
 tuc	涂层	4
-tud	土地	4
+tud	土豆	4
 tuf	突发	4
 tug	涂改	4
 tuG	涂过	4
@@ -5825,7 +5826,7 @@ vzue	十载	4
 vzui	是早	4
 vzuo	始祖	4
 vzuu	少佐	4
-w]	也是	2
+w]	于是	2
 wa]	压上	3
 wab	哑巴	4
 wac	芽菜	4
@@ -5959,6 +5960,7 @@ wgL	运来	4
 wgN	运能	4
 wgS	云中	4
 wH	以后	3
+wh]	也是	3
 whD	也多	4
 whF	也非	4
 whG	也该	4
@@ -5979,13 +5981,13 @@ wif	一方	4
 wiF	亦非	4
 wig	一共	4
 wiG	已过	4
-wih	一会	4
+wih	抑或	4
 wiH	疫后	4
 wij	意见	4
 wiJ	以外	4
 wik	一块	4
 wil	医疗	4
-wiL	一来	4
+wiL	以来	4
 wim	以免	4
 win	一年	4
 wiN	异能	4
@@ -6002,7 +6004,7 @@ wiw	医药	4
 wiW	已有	4
 wix	乙醇	4
 wiy	一向	4
-wiY	一想	4
+wiY	一些	4
 wiz	已在	4
 wj	依据	3
 wJ	意外	3
@@ -6040,7 +6042,7 @@ wkN	要能	4
 wkT	要他	4
 wkW	要有	4
 wkY	要想	4
-wL	以来	3
+wL	原来	3
 wl]	掩上	3
 wlF	眼前	4
 wlG	演过	4
@@ -6070,7 +6072,7 @@ wnS	扬中	4
 wnT	养他	4
 woh	哟嗬	4
 wP	有凭	3
-wp]	于是	3
+wp]	愈是	3
 wpD	愈多	4
 wpF	与非	4
 wpG	与该	4
@@ -6080,7 +6082,6 @@ wpL	玉来	4
 wpN	愈能	4
 wpS	雨中	4
 wpT	与他	4
-wpV	愈是	4
 wpW	遇有	4
 wpY	预想	4
 wQ	有所	3
@@ -6104,7 +6105,6 @@ wrL	引来	4
 wrT	因他	4
 wrV	寅时	4
 wrW	印有	4
-wrY	因而	4
 ws	一致	3
 wS	眼中	3
 wsa	依照	3
@@ -6137,7 +6137,6 @@ wtF	远非	4
 wtG	原该	4
 wtH	院后	4
 wtJ	园外	4
-wtL	原来	4
 wtN	愿能	4
 wtS	园中	4
 wtT	愿他	4
@@ -6208,7 +6207,7 @@ wxue	原厂	4
 wxui	牙齿	4
 wxuo	原产	4
 wxuu	一铲	4
-wY	一些	3
+wY	因而	3
 wy]	又是	3
 wyB	有别	4
 wyD	有多	4
@@ -6920,7 +6919,7 @@ zbue	再把	4
 zbui	藏北	4
 zbuo	滋补	4
 zbuu	自保	4
-zc	自此	3
+zc	在此	3
 zC	在从	3
 zca	再次	3
 zcae	紫菜	4
@@ -6938,7 +6937,7 @@ zcie	早操	4
 zcii	佐餐	4
 zcio	增粗	4
 zciu	座舱	4
-zcu	在此	3
+zcu	自此	3
 zcue	杂草	4
 zcui	做此	4
 zcuo	最惨	4

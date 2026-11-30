@@ -4,7 +4,7 @@ import { SpellingAlgebra } from "./algebra";
 import { loadAuxiliarySemantics } from "./auxiliary-semantics";
 import { rootPath } from "./paths";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
-import { shortcutScore } from "./shortcut-preference";
+import { compareFunctional } from "./shortcut-preference";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -18,9 +18,6 @@ const strokeKeys = Object.fromEntries(
 		semantics.shapeKeysByMeaning[i],
 	]),
 );
-const logicalCharacters = new Set([
-	..."而且并或若如因故则但却仍乃及与于以由从向对为把被按据至自当虽即既只仅就才更最很太甚亦也又再还都全各每任无未非莫别勿能可须应该将会曾已正正在尚犹总常往渐越愈必竟便遂让使所之其此彼何怎哪谁几多少这那",
-]);
 const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 const characterFrequency = new Map(
 	read("scripts/data/shengbi-character-frequency.tsv")
@@ -99,9 +96,7 @@ export function shengbiCharacters(
 		const values = pools.get(code) ?? [];
 		values.push({
 			word: entry.word,
-			weight:
-				(characterFrequency.get(entry.word) ?? entry.weight) *
-				(logicalCharacters.has(entry.word) ? 2 : 1),
+			weight: characterFrequency.get(entry.word) ?? entry.weight,
 		});
 		pools.set(code, values);
 	}
@@ -111,7 +106,7 @@ export function shengbiCharacters(
 	)) {
 		const selected = pools
 			.get(code)!
-			.sort((a, b) => b.weight - a.weight || compareText(a.word, b.word))
+			.sort(compareFunctional)
 			.find((entry) => !used.has(entry.word));
 		if (!selected) throw new Error(`声笔码 ${code} 没有不重复的单字`);
 		result.set(code, selected.word);
@@ -272,7 +267,7 @@ export function migrateShengbiFixed(
 		const values = pools.get(code) ?? [];
 		values.push({
 			word: entry.word,
-			weight: shortcutScore(entry.word, entry.weight),
+			weight: entry.weight,
 		});
 		pools.set(code, values);
 	}
@@ -280,7 +275,7 @@ export function migrateShengbiFixed(
 	for (const [code, candidate] of allocateUnique(
 		pools,
 		() => 3,
-		(a, b) => b.weight - a.weight || compareText(a.word, b.word),
+		compareFunctional,
 		used,
 	)) {
 		shortcuts.set(code, candidate.word);

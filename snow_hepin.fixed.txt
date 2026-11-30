@@ -404,7 +404,7 @@ zu	足
 zy	走
 # 二简词
 bb	不必
-bc	不曾
+bc	保存
 bg	不够
 bh	保护
 bm	部门
@@ -442,7 +442,7 @@ hx	很长
 hz	还在
 jh	精华
 jk	进口
-jy	微信
+jy	无需
 kb	开办
 kr	宽容
 kv	开设
@@ -495,7 +495,7 @@ sx	章程
 sz	制作
 tb	图标
 tc	题材
-td	听到
+td	推导
 tr	投入
 tv	提升
 tw	同意
@@ -524,7 +524,7 @@ xx	超出
 xz	创作
 yj	新闻
 zb	则不
-zc	自此
+zc	在此
 zq	赠送
 zr	昨日
 zs	总之
@@ -538,7 +538,7 @@ bbe	辨别
 bbi	背包
 bbu	版本
 bca	不错
-bce	保存
+bce	不曾
 bci	本村
 bcu	彼此
 bga	报告
@@ -566,7 +566,7 @@ bva	表示
 bve	宝石
 bvi	本身
 bvu	不少
-bwa	必要
+bwa	不要
 bwe	便于
 bwi	不应
 bwo	别呀
@@ -604,7 +604,7 @@ cvu	促使
 cwa	采用
 cwe	草原
 cwi	从优
-cwu	餐饮
+cwu	才有
 cxa	此处
 cxe	促成
 cxi	才出
@@ -918,7 +918,7 @@ tca	探测
 tce	陶瓷
 tci	套餐
 tcu	特此
-tda	土豆
+tda	推断
 tde	听得
 tdi	他都
 tdo	突地
@@ -1047,7 +1047,7 @@ zbu	资本
 zca	再次
 zce	自从
 zci	早餐
-zcu	在此
+zcu	自此
 zqa	总算
 zqi	子孙
 zqu	作死

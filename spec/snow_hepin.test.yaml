@@ -55,6 +55,10 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  functional_shortcuts:
+    tests:
+      - send: "jy"
+        assert: cand[1].text == "无需" and commit == nil
   shortcut_bucket_repair:
     tests:
       - send: "rsii"

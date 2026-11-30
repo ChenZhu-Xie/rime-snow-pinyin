@@ -54,12 +54,37 @@ export function shortcutPreference(
 			: "other";
 }
 
-// Bounded preference: never trade more than 8x/2x dictionary weight for register.
+// Within-tier legacy score; compare functionalTier first for production allocation.
 // Very rare preferred terms receive no boost, preventing low-frequency slot filling.
 export function shortcutScore(word: string, weight: number): number {
 	if (weight < 10_000) return weight;
 	const category = shortcutPreference(word);
 	return (
 		weight * (category === "logical" ? 8 : category === "everyday" ? 2 : 1)
+	);
+}
+
+// Functional vocabulary is a priority class, not an unbounded frequency multiplier.
+export const functionalFrequencyFloor = 10_000;
+export const logicalCharacters = new Set([
+	..."而且并或若如因故则但却仍乃及与于以由从向对为把被按据至自当虽即既只仅就才更最很太甚亦也又再还都全各每任无未非莫别勿能可须应该将会曾已正尚犹总常往渐越愈必竟便遂让使所之其此彼何怎哪谁几多少这那不前后内外上下中除随经沿靠离比替给",
+]);
+export function functionalTier(word: string, weight: number): number {
+	return weight >= functionalFrequencyFloor &&
+		(word.length === 1
+			? logicalCharacters.has(word)
+			: logicalShortcutWords.has(word))
+		? 1
+		: 0;
+}
+export function compareFunctional(
+	a: { word: string; weight: number },
+	b: { word: string; weight: number },
+): number {
+	return (
+		functionalTier(b.word, b.weight) - functionalTier(a.word, a.weight) ||
+		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
+		b.weight - a.weight ||
+		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
 	);
 }

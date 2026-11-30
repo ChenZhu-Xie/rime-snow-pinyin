@@ -1,5 +1,5 @@
 import { allocateUnique } from "./shortcut-allocation";
-import { shortcutScore } from "./shortcut-preference";
+import { shortcutScore, functionalTier } from "./shortcut-preference";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
@@ -97,6 +97,7 @@ export function allocateShortcuts(
 			pools,
 			(code) => pools.get(code)![0].cost,
 			(a, b) =>
+				functionalTier(b.word, b.weight) - functionalTier(a.word, a.weight) ||
 				(a.rank !== undefined && b.rank !== undefined
 					? a.rank - b.rank
 					: shortcutScore(b.word, b.weight) -

@@ -118,7 +118,7 @@ cii	从业
 cio	存储
 ciu	操作
 civ	促使
-co	次
+co	曾
 coa	测试
 coi	此时
 coo	财富
@@ -132,7 +132,7 @@ cuu	此后
 cuv	财物
 cv	才
 cva	参与
-cvi	从事
+cvi	次要
 cvo	存款
 cvu	存在
 cvv	从未
@@ -144,7 +144,7 @@ dau	动力
 dav	登录
 di	当
 dia	德国
-dii	多个
+dii	等价
 dio	单位
 diu	多少
 div	大体
@@ -178,7 +178,7 @@ eii	时候
 eio	时常
 eiu	数据
 eiv	身体
-eo	说
+eo	谁
 eoa	设计
 eoi	说明
 eoo	设定
@@ -190,7 +190,7 @@ eui	手段
 euo	十分
 euu	使得
 euv	首先
-ev	事
+ev	甚
 eva	甚至
 evi	时期
 evo	市场
@@ -215,7 +215,7 @@ foo	专家
 fou	之前
 fov	制度
 fu	知
-fua	服务
+fua	至多
 fui	方向
 fuo	转载
 fuu	法律
@@ -238,7 +238,7 @@ gii	规范
 gio	概念
 giu	根据
 giv	观点
-go	高
+go	该
 goa	告诉
 goi	关闭
 goo	感觉
@@ -250,11 +250,11 @@ gui	各自
 guo	感受
 guu	公斤
 guv	各种
-gv	过
+gv	更
 gva	规划
-gvi	改革
+gvi	根本
 gvo	过去
-gvu	共有
+gvu	故而
 gvv	关于
 ha	好
 haa	合约
@@ -292,9 +292,9 @@ jai	军队
 jao	经济
 jau	假如
 jav	加强
-ji	见
+ji	常
 jia	结果
-jii	产业
+jii	假若
 jio	经常
 jiu	间接
 jiv	即使
@@ -310,10 +310,10 @@ jui	金币
 juo	解释
 juu	觉得
 juv	尽管
-jv	成
+jv	据
 jva	轿车
 jvi	极其
-jvo	检查
+jvo	除去
 jvu	机构
 jvv	处理
 ka	孔
@@ -334,7 +334,7 @@ koi	空间
 koo	肯定
 kou	看着
 kov	开放
-ku	科
+ku	靠
 kua	快乐
 kui	空白
 kuo	开采
@@ -358,17 +358,17 @@ lii	两个
 lio	萝卜
 liu	连接
 liv	联合
-lo	立
+lo	离
 loa	了吧
 loi	力量
 loo	落实
 lou	利益
-lov	楼主
+lov	理应
 lu	利
 lua	利用
 lui	来自
 luo	录入
-luu	流行
+luu	略微
 luv	两种
 lv	两
 lva	来到
@@ -394,13 +394,13 @@ moi	满足
 moo	名字
 mou	目前
 mov	母亲
-mu	名
+mu	每
 mua	面包
 mui	明白
 muo	买卖
 muu	免得
 muv	名称
-mv	面
+mv	莫
 mva	密切
 mvi	美丽
 mvo	描述
@@ -435,7 +435,7 @@ nva	乃至
 nvi	你要
 nvo	那样
 nvu	能否
-nvv	农村
+nvv	难于
 pa	陪
 paa	评级
 pai	排除
@@ -475,11 +475,11 @@ qav	逐渐
 qi	且
 qia	其他
 qii	企业
-qio	正常
+qio	迄今
 qiu	前提
 qiv	逐步
 qo	前
-qoa	确认
+qoa	起初
 qoi	期间
 qoo	确实
 qou	证券
@@ -514,7 +514,7 @@ roi	容易
 roo	认定
 rou	认为
 rov	任意
-ru	然
+ru	任
 rua	仍然
 rui	人身
 ruo	融入
@@ -526,7 +526,7 @@ rvi	人才
 rvo	人士
 rvu	人在
 rvv	若干
-sa	司
+sa	随
 saa	思维
 sai	孙子
 sao	所以
@@ -538,7 +538,7 @@ sii	三菱
 sio	搜集
 siu	损伤
 siv	随便
-so	送
+so	遂
 soa	所谓
 soi	随时
 soo	损害
@@ -561,7 +561,7 @@ taa	天津
 tai	帖子
 tao	台湾
 tau	添加
-tav	推迟
+tav	推导
 ti	同
 tia	题目
 tii	倘若
@@ -572,7 +572,7 @@ to	头
 toa	特别
 toi	同时
 too	特性
-tou	通道
+tou	推断
 tov	提高
 tu	体
 tua	体系
@@ -580,12 +580,12 @@ tui	图片
 tuo	投入
 tuu	途径
 tuv	同等
-tv	天
+tv	太
 tva	听到
 tvi	通过
 tvo	同样
 tvu	特殊
-tvv	推进
+tvv	同理
 wa	维
 waa	网络
 wai	我也
@@ -640,7 +640,7 @@ xui	信息
 xuo	下载
 xuu	相反
 xuv	学生
-xv	而
+xv	下
 xva	相比
 xvi	需要
 xvo	学校
@@ -658,19 +658,19 @@ yii	一个
 yio	应当
 yiu	依据
 yiv	以便
-yo	意
+yo	应
 yoa	应该
 yoi	一旦
 yoo	一定
 you	因为
 yov	依次
-yu	用
+yu	愈
 yua	以免
 yui	一向
 yuo	一直
 yuu	一般
 yuv	有利
-yv	一
+yv	于
 yva	一切
 yvi	尤其
 yvo	一起
@@ -826,7 +826,7 @@ cji	促
 cjo	蹴
 cju	簇
 cjv	醋
-ck	呲
+ck	次
 cka	赐
 cki	雌
 cko	词
@@ -843,7 +843,7 @@ cp	仓
 cpa	沧
 cpu	舱
 cpv	臧
-cr	曾
+cr	层
 cra	缯
 cri	嶒
 cro	蹭
@@ -1009,7 +1009,7 @@ eki	师
 eko	试
 eku	十 10
 ekv	式
-el	朔
+el	说
 ela	妁
 eli	铄
 elo	烁
@@ -1020,7 +1020,7 @@ en	深
 eni	伸
 eno	审
 enu	身
-env	甚
+env	砷
 ep	伤
 epa	汤
 epi	尚
@@ -1046,7 +1046,7 @@ et	涮
 eto	闩
 etu	腨
 etv	栓
-ew	谁
+ew	顺
 ewi	瞬
 ewo	吮
 ewu	舜
@@ -1189,7 +1189,7 @@ gfv	感
 gg	怪
 gga	夬
 ggi	拐
-gh	该
+gh	丐
 gha	改
 ghi	钙
 gho	盖
@@ -1200,7 +1200,7 @@ gja	姑
 gji	固
 gjo	雇
 gjv	顾
-gl	锅
+gl	过
 gla	涡
 gli	果
 glo	郭
@@ -1226,7 +1226,7 @@ gqi	括
 gqo	寡
 gqu	刮
 gqv	卦
-gr	更
+gr	羹
 gra	颈
 gro	庚
 gru	鲠
@@ -1414,12 +1414,12 @@ jki	技
 jko	记
 jku	急
 jkv	机
-jl	据
+jl	剧
 jla	居
 jlo	举
 jlu	句
 jlv	巨
-jm	贱
+jm	见
 jma	建
 jmo	减
 jmu	简
@@ -1432,7 +1432,7 @@ jnu	称
 jnv	臣
 jp	长
 jpa	娼
-jpi	常
+jpi	尝
 jpo	唱
 jpu	肠
 jpv	场
@@ -1442,7 +1442,7 @@ jqi	旧
 jqo	究
 jqu	九 9
 jqv	救
-jr	乘
+jr	成
 jra	承
 jri	撑
 jro	呈
@@ -1567,7 +1567,7 @@ ky	空
 kyi	控
 kyu	箜
 kyv	恐
-kz	靠
+kz	铐
 kza	尻
 kzi	拷
 kzo	烤
@@ -1618,7 +1618,7 @@ lji	卢
 ljo	炉
 lju	鲁
 ljv	露
-lk	离
+lk	李
 lka	沥
 lki	例
 lko	哩
@@ -1708,7 +1708,7 @@ mfi	瞒
 mfo	慢
 mfu	馒
 mfv	埋
-mg	冥
+mg	名
 mga	溟
 mgi	命
 mgv	酩
@@ -1730,11 +1730,11 @@ mku	秘
 mkv	醚
 ml	末
 mla	漠
-mli	莫
+mli	摸
 mlo	魔
 mlu	膜
 mlv	模
-mm	缅
+mm	面
 mma	绵
 mmi	眠
 mmo	黾
@@ -1764,7 +1764,7 @@ msi	抹
 mso	嘛
 msu	犸
 msv	码
-mw	每
+mw	枚
 mwa	妹
 mwi	嵋
 mwo	美
@@ -2087,7 +2087,7 @@ rl	蒻
 rla	弱
 rli	偌
 rlu	箬
-rn	任
+rn	刃
 rna	忍
 rni	仁
 rno	认
@@ -2119,7 +2119,7 @@ rzv	桡
 s	三 3
 sb	岁
 sba	隋
-sbo	遂
+sbo	燧
 sbu	穗
 sbv	碎
 sd	搜
@@ -2179,7 +2179,7 @@ sw	孙
 swi	损
 swu	笋
 swv	榫
-sy	怂
+sy	送
 sya	淞
 syi	耸
 syo	宋
@@ -2222,7 +2222,7 @@ tgi	停
 tgo	庭
 tgu	艇
 tgv	厅
-th	太
+th	泰
 tha	台
 thi	抬
 tho	跆
@@ -2244,7 +2244,7 @@ tli	拖
 tlo	唾
 tlu	脱
 tlv	椭
-tm	舔
+tm	天
 tma	添
 tmi	田
 tmo	恬
@@ -2510,7 +2510,7 @@ yfi	岩
 yfo	言
 yfu	延
 yfv	研
-yg	应
+yg	赢
 yga	盈
 ygi	英
 ygo	影
@@ -2532,7 +2532,7 @@ yla	预
 yli	余
 ylo	语
 ylu	鱼
-ylv	于
+ylv	雨
 yp	养
 ypa	洋
 ypi	扬
@@ -2556,7 +2556,7 @@ ywi	蕴
 ywo	晕
 ywu	匀
 ywv	运
-yy	蛹
+yy	用
 yya	勇
 yyi	拥
 yyo	永

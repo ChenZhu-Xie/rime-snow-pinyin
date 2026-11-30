@@ -106,12 +106,12 @@ buo	部分
 buu	本质
 buv	不管
 bv	把
-bva	版权
+bva	比较
 bvi	不过
 bvo	不可
 bvu	并不
 bvv	便于
-ca	司
+ca	随
 caa	曾经
 cai	孙子
 cao	所以
@@ -123,7 +123,7 @@ cii	从业
 cio	存储
 ciu	操作
 civ	促使
-co	次
+co	曾
 coa	所谓
 coi	此时
 coo	财富
@@ -137,7 +137,7 @@ cuu	随后
 cuv	损失
 cv	才
 cva	参与
-cvi	从事
+cvi	次要
 cvo	所需
 cvu	从而
 cvv	从未
@@ -149,7 +149,7 @@ dau	动力
 dav	登录
 di	当
 dia	德国
-dii	多个
+dii	等价
 dio	单位
 diu	大小
 div	大体
@@ -187,10 +187,10 @@ eo	之
 eoa	中心
 eoi	证明
 eoo	专家
-eou	证券
+eou	之前
 eov	注意
 eu	知
-eua	准备
+eua	至多
 eui	照片
 euo	转载
 euu	之后
@@ -212,7 +212,7 @@ fia	范围
 fii	房价
 fio	分钟
 fiu	发挥
-fiv	防止
+fiv	反倒
 fo	方
 foa	反之
 foi	访问
@@ -243,7 +243,7 @@ gii	工业
 gio	概念
 giu	根据
 giv	观点
-go	高
+go	该
 goa	告诉
 goi	关闭
 goo	感觉
@@ -255,11 +255,11 @@ gui	各自
 guo	贡献
 guu	公斤
 guv	各种
-gv	过
+gv	更
 gva	规划
 gvi	根本
 gvo	过去
-gvu	共有
+gvu	故而
 gvv	关于
 ha	好
 haa	合约
@@ -299,7 +299,7 @@ jau	假如
 jav	加强
 ji	见
 jia	结果
-jii	几个
+jii	假若
 jio	经常
 jiu	间接
 jiv	即使
@@ -315,7 +315,7 @@ jui	金币
 juo	解释
 juu	觉得
 juv	尽管
-jv	进
+jv	据
 jva	见到
 jvi	极其
 jvo	检查
@@ -333,7 +333,7 @@ kii	时候
 kio	时常
 kiu	数据
 kiv	身体
-ko	说
+ko	谁
 koa	申请
 koi	说明
 koo	设定
@@ -345,7 +345,7 @@ kui	手段
 kuo	十分
 kuu	使得
 kuv	首先
-kv	事
+kv	甚
 kva	甚至
 kvi	时期
 kvo	市场
@@ -363,12 +363,12 @@ lii	两个
 lio	理念
 liu	连接
 liv	联合
-lo	立
+lo	离
 loa	了吧
 loi	力量
 loo	落实
 lou	利益
-lov	楼主
+lov	理应
 lu	利
 lua	利用
 lui	来自
@@ -399,13 +399,13 @@ moi	满足
 moo	名字
 mou	目前
 mov	母亲
-mu	名
+mu	每
 mua	面包
 mui	明白
 muo	谋杀
 muu	免得
 muv	名称
-mv	面
+mv	莫
 mva	密切
 mvi	美丽
 mvo	描述
@@ -440,7 +440,7 @@ nva	乃至
 nvi	你要
 nvo	那样
 nvu	能否
-nvv	农村
+nvv	难于
 pa	陪
 paa	考验
 pai	排除
@@ -448,7 +448,7 @@ pao	可以
 pau	譬如
 pav	开展
 pi	口
-pia	苹果
+pia	况且
 pii	评价
 pio	课堂
 piu	科技
@@ -459,7 +459,7 @@ poi	空间
 poo	科学
 pou	判断
 pov	判决
-pu	看
+pu	靠
 pua	快乐
 pui	品牌
 puo	评分
@@ -480,11 +480,11 @@ qav	清洁
 qi	且
 qia	其他
 qii	群众
-qio	确保
+qio	迄今
 qiu	前提
 qiv	全体
 qo	前
-qoa	确认
+qoa	起初
 qoi	期间
 qoo	其实
 qou	渠道
@@ -519,7 +519,7 @@ roi	按照
 roo	认定
 rou	认为
 rov	安装
-ru	然
+ru	任
 rua	仍然
 rui	人身
 ruo	认真
@@ -566,7 +566,7 @@ taa	天津
 tai	帖子
 tao	台湾
 tau	添加
-tav	推迟
+tav	推导
 ti	同
 tia	体内
 tii	倘若
@@ -577,7 +577,7 @@ to	头
 toa	特别
 toi	同时
 too	同学
-tou	提前
+tou	推断
 tov	提高
 tu	体
 tua	体系
@@ -585,12 +585,12 @@ tui	图片
 tuo	投入
 tuu	头衔
 tuv	同等
-tv	天
+tv	太
 tva	听到
 tvi	通过
 tvo	同样
 tvu	特殊
-tvv	推进
+tvv	同理
 wa	维
 waa	网络
 wai	我也
@@ -663,19 +663,19 @@ yii	一个
 yio	应当
 yiu	依据
 yiv	以便
-yo	意
+yo	应
 yoa	应该
 yoi	一旦
 yoo	一定
 you	因为
 yov	依次
-yu	用
+yu	愈
 yua	以及
 yui	一向
 yuo	云南
 yuu	一般
 yuv	有利
-yv	一
+yv	于
 yva	一切
 yvi	尤其
 yvo	一起
@@ -818,7 +818,7 @@ cea	洒
 cei	岑
 ceu	䅟
 cev	森
-cf	似
+cf	次
 cfa	丝
 cfi	四 4
 cfo	词
@@ -860,7 +860,7 @@ cni	伞
 cno	糁
 cnu	馓
 cnv	残
-cr	曾
+cr	噌
 cra	层
 cri	僧
 cro	蹭
@@ -882,7 +882,7 @@ cwo	凑
 cwu	馊
 cwv	奏
 cx	催
-cxa	随
+cxa	隋
 cxi	崔
 cxo	虽
 cxu	脆
@@ -1204,7 +1204,7 @@ gji	供
 gjo	咣
 gju	公
 gjv	共
-gk	该
+gk	丐
 gka	改
 gki	钙
 gko	盖
@@ -1216,7 +1216,7 @@ gli	伽
 glo	咖
 glu	胳
 glv	尬
-gm	锅
+gm	过
 gma	活
 gmi	崞
 gmo	郭
@@ -1238,7 +1238,7 @@ gqi	括
 gqo	寡
 gqu	刮
 gqv	卦
-gr	更
+gr	羹
 gra	颈
 gro	庚
 gru	鲠
@@ -1465,9 +1465,9 @@ jri	倦
 jro	眷
 jru	身
 jrv	鄄
-jt	举
+jt	剧
 jta	局
-jti	据
+jti	具
 jto	距
 jtu	句
 jtv	巨
@@ -1483,13 +1483,13 @@ kca	缞
 kci	摔
 kco	率
 kcu	甩
-kd	谁
+kd	誰
 ke	神
 kea	深
 kei	伸
 keo	审
 keu	矧
-kev	甚
+kev	砷
 kf	时
 kfa	始
 kfi	师
@@ -1512,7 +1512,7 @@ kli	傻
 klo	啥
 klu	杀
 klv	厦
-km	朔
+km	说
 kma	妁
 kmi	铄
 kmo	烁
@@ -1594,7 +1594,7 @@ lei	镏
 leo	刘 6
 leu	留
 lev	柳
-lf	离
+lf	李
 lfa	沥
 lfi	位
 lfo	哩
@@ -1699,7 +1699,7 @@ mca	乜
 mci	蔑
 mco	咩
 mcu	篾
-md	每
+md	枚
 mda	妹
 mdi	墨
 mdo	美
@@ -1716,7 +1716,7 @@ mfi	眯
 mfo	密
 mfu	觅
 mfv	醚
-mg	鸣
+mg	名
 mga	溟
 mgi	命
 mgo	暝
@@ -1729,7 +1729,7 @@ mhu	牧
 mhv	木
 mj	魔
 mja	陌
-mji	莫
+mji	摸
 mjo	昧
 mju	膜
 mjv	万
@@ -1751,7 +1751,7 @@ mni	瞒
 mno	慢
 mnu	馒
 mnv	埋
-mp	缅
+mp	面
 mpa	绵
 mpi	眠
 mpo	冥
@@ -2008,7 +2008,7 @@ pz	泡
 pza	尻
 pzi	抛
 pzo	烤
-pzu	靠
+pzu	考
 pzv	栲
 q	去
 qb	亲
@@ -2097,7 +2097,7 @@ rb	润
 rbo	闰
 rd	诶
 rda	欸
-re	任
+re	摁
 rea	忍
 rei	恩
 reo	认
@@ -2328,7 +2328,7 @@ tka	台
 tki	抬
 tko	跆
 tku	胎
-tkv	太
+tkv	态
 tl	塔
 tla	沓
 tli	挞
@@ -2347,7 +2347,7 @@ tni	探
 tno	叹
 tnu	毯
 tnv	檀
-tp	舔
+tp	天
 tpa	添
 tpi	田
 tpo	恬
@@ -2525,7 +2525,7 @@ xri	悬
 xro	宣
 xru	狻
 xrv	璇
-xt	于
+xt	嘘
 xta	续
 xti	虚
 xto	许
@@ -2550,13 +2550,13 @@ yfi	依
 yfo	亦
 yfu	疑
 yfv	医
-yg	应
+yg	赢
 yga	盈
 ygi	央
 ygo	影
 ygu	迎
 ygv	硬
-yj	哟
+yj	用
 yja	勇
 yji	拥
 yjo	永

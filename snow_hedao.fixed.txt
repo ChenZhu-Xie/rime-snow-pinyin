@@ -2068,7 +2068,7 @@ cq	厕所
 cr	从容
 cs	从这
 cv	措施
-cw	餐饮
+cw	参与
 cx	仓储
 cz	曾在
 dc	档次
@@ -2173,7 +2173,7 @@ xx	出处
 xz	出租
 yj	行为
 zb	则不
-zc	在此
+zc	自此
 zq	紫色
 zr	载入
 zs	组织
@@ -2263,7 +2263,7 @@ cvi	促使
 cvo	测试
 cvu	财税
 cwa	测验
-cwe	参与
+cwe	次要
 cwi	从业
 cwo	词语
 cwu	采用
@@ -2641,10 +2641,10 @@ tce	题材
 tci	套餐
 tco	陶瓷
 tcu	体彩
-tda	团队
+tda	推导
 tde	土豆
 tdi	特点
-tdo	态度
+tdo	推断
 tdu	同等
 tra	体弱
 tre	土壤

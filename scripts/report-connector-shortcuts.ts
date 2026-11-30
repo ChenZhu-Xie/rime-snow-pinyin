@@ -1,4 +1,8 @@
-import { shortcutPreference, shortcutScore } from "./lib/shortcut-preference";
+import {
+	shortcutPreference,
+	shortcutScore,
+	functionalTier,
+} from "./lib/shortcut-preference";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { rootPath } from "./lib/paths";
@@ -41,6 +45,7 @@ for (const [schema, name] of [
 		selected: plan.selected.map((entry) => ({
 			...entry,
 			category: shortcutPreference(entry.word),
+			tier: functionalTier(entry.word, entry.weight),
 			score: shortcutScore(entry.word, entry.weight),
 		})),
 		empty: plan.empty,

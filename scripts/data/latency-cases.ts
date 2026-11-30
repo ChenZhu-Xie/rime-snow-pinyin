@@ -669,3 +669,18 @@ for (const [schema, code, word] of [
 		page: word,
 		source: "docs/connector-shortcuts.md",
 	});
+
+for (const schema of [
+	"snow_jiandao",
+	"snow_landao",
+	"snow_lanpin",
+	"snow_liandao",
+	"snow_sanpin",
+]) {
+	LATENCY_CASES[schema].push({
+		id: "functional-character",
+		keys: "go",
+		page: "该",
+		source: "docs/shengbi.md",
+	});
+}

@@ -100,7 +100,8 @@ cca	骚
 cci	僧
 cco	糙
 ccu	臊
-cd	随
+cd	髓
+cda	隋
 cdv	璀
 ce	凑
 cf	词
@@ -121,7 +122,7 @@ cki	伞
 cko	糁
 cku	馓
 ckv	残
-cl	曾
+cl	槽
 cla	层
 cli	扫
 clv	曹
@@ -142,7 +143,7 @@ cpv	醋
 cq	窜
 cqi	蒜
 cqu	算
-cr	似
+cr	次
 cri	四 4
 cru	脎
 crv	卅
@@ -399,7 +400,7 @@ gni	供
 gno	割
 gnu	公
 gnv	规
-gp	共
+gp	过
 gpi	固
 gpo	雇
 gpv	顾
@@ -411,7 +412,7 @@ gs	寡
 gsa	尕
 gso	衮
 gsu	鲧
-gt	更
+gt	郜
 gtu	告
 gw	贵
 gx	刮
@@ -539,7 +540,7 @@ jni	金
 jno	军
 jnu	龟
 jnv	坰
-jp	俊
+jp	进
 jpa	尽
 jpi	峻
 jpu	近
@@ -559,6 +560,7 @@ jsi	甲
 jsu	九 9
 jsv	夹
 jt	句
+jti	具
 jto	距
 jtv	较
 jw	借
@@ -571,18 +573,18 @@ jyv	匠
 jz	精
 jzi	睛
 jzu	鳉
-kb	诗
+kb	说
 kbi	师
 kco	烧
 kcu	稍
 kcv	声
-kd	谁
+kd	蛇
 kda	水
 kdi	舍
 ke	顺
 kei	瞬
 keu	受
-kev	甚
+kev	寿
 kf	时
 kfa	始
 kfo	实
@@ -596,7 +598,7 @@ kl	省
 km	删
 kma	深
 kmi	伸
-kmv	珊
+kmv	砷
 kn	书
 kna	淑
 kni	叔
@@ -642,7 +644,7 @@ ldv	雷
 le	六
 lea	漏
 leo	六 6
-lf	离
+lf	李
 lfu	梨
 lfv	理
 lg	零
@@ -708,7 +710,7 @@ lyv	辆
 lz	啷
 mb	咪
 mbi	眯
-md	每
+md	枚
 mdo	美
 mdv	梅
 me	命
@@ -752,7 +754,7 @@ mpa	陌
 mpi	目
 mpu	牧
 mpv	木
-mq	曼
+mq	面
 mqa	缦
 mqo	慢
 mr	骂
@@ -907,7 +909,6 @@ pso	啃
 psu	盆
 psv	琶
 pt	泡
-ptu	靠
 ptv	碰
 pw	课
 pwa	沛
@@ -994,7 +995,7 @@ rb	噢
 rd	惹
 rda	欸
 rdo	额
-re	任
+re	肉
 reo	闰
 rev	韧
 rg	哦
@@ -1154,7 +1155,7 @@ tli	藤
 tlo	誊
 tlu	笤
 tlv	髫
-tm	贪
+tm	天
 tma	添
 tmi	偷
 tmo	暾
@@ -1182,7 +1183,8 @@ twi	铽
 two	褪
 twv	餮
 tx	它
-ty	太
+ty	烫
+tyv	态
 tz	听
 tzu	胎
 tzv	厅
@@ -1334,7 +1336,7 @@ yni	拥
 yno	音
 ynu	臃
 ynv	墉
-yp	运
+yp	用
 ypi	蕴
 ypo	韵
 ypu	印
@@ -1359,7 +1361,7 @@ yx	压
 yxi	押
 yxo	丫
 yy	样
-yz	应
+yz	嘤
 zb	兹
 zba	缁
 zco	憎
@@ -1457,12 +1459,12 @@ buo	部分
 buu	必须
 buv	不管
 bv	把
-bva	版权
+bva	比较
 bvi	不过
 bvo	不可
 bvu	并不
 bvv	便于
-ca	司
+ca	随
 caa	曾经
 cai	孙子
 cao	所以
@@ -1474,7 +1476,7 @@ cii	三个
 cio	存储
 ciu	操作
 civ	从此
-co	次
+co	曾
 coa	所谓
 coi	此时
 coo	财富
@@ -1488,7 +1490,7 @@ cuu	随后
 cuv	损失
 cv	才
 cva	参与
-cvi	从事
+cvi	次要
 cvo	存款
 cvu	从而
 cvv	从未
@@ -1500,7 +1502,7 @@ dau	动力
 dav	登录
 di	当
 dia	德国
-dii	多个
+dii	等价
 dio	单位
 diu	大小
 div	大体
@@ -1538,10 +1540,10 @@ eo	之
 eoa	中心
 eoi	证明
 eoo	专家
-eou	证券
-eov	制度
+eou	之前
+eov	注意
 eu	知
-eua	准备
+eua	至多
 eui	照片
 euo	转载
 euu	之后
@@ -1563,7 +1565,7 @@ fia	范围
 fii	房价
 fio	非常
 fiu	发挥
-fiv	防止
+fiv	反倒
 fo	方
 foa	反之
 foi	访问
@@ -1594,7 +1596,7 @@ gii	工业
 gio	概念
 giu	根据
 giv	观点
-go	高
+go	该
 goa	告诉
 goi	关闭
 goo	感觉
@@ -1606,11 +1608,11 @@ gui	各自
 guo	贡献
 guu	公斤
 guv	各种
-gv	过
+gv	更
 gva	规划
-gvi	改革
+gvi	根本
 gvo	过去
-gvu	共有
+gvu	故而
 gvv	关于
 ha	好
 haa	合约
@@ -1650,7 +1652,7 @@ jau	假如
 jav	加强
 ji	见
 jia	结果
-jii	经营
+jii	假若
 jio	经常
 jiu	间接
 jiv	即使
@@ -1666,7 +1668,7 @@ jui	金币
 juo	解释
 juu	觉得
 juv	尽管
-jv	进
+jv	据
 jva	轿车
 jvi	极其
 jvo	检查
@@ -1684,7 +1686,7 @@ kii	时候
 kio	时常
 kiu	数据
 kiv	身体
-ko	说
+ko	谁
 koa	设计
 koi	说明
 koo	设定
@@ -1696,7 +1698,7 @@ kui	手段
 kuo	十分
 kuu	使得
 kuv	首先
-kv	事
+kv	甚
 kva	甚至
 kvi	时期
 kvo	市场
@@ -1714,17 +1716,17 @@ lii	两个
 lio	理念
 liu	连接
 liv	联合
-lo	立
+lo	离
 loa	了吧
 loi	力量
 loo	落实
 lou	利益
-lov	楼主
+lov	理应
 lu	利
 lua	利用
 lui	来自
 luo	录入
-luu	流行
+luu	略微
 luv	两种
 lv	两
 lva	来到
@@ -1750,13 +1752,13 @@ moi	明显
 moo	名字
 mou	目前
 mov	母亲
-mu	名
+mu	每
 mua	面包
 mui	明白
 muo	买卖
 muu	免得
 muv	名称
-mv	面
+mv	莫
 mva	密切
 mvi	美丽
 mvo	描述
@@ -1791,7 +1793,7 @@ nva	乃至
 nvi	你要
 nvo	那样
 nvu	能否
-nvv	农村
+nvv	难于
 pa	陪
 paa	考验
 pai	排除
@@ -1799,7 +1801,7 @@ pao	可以
 pau	譬如
 pav	开展
 pi	口
-pia	苹果
+pia	况且
 pii	评价
 pio	课堂
 piu	科技
@@ -1810,7 +1812,7 @@ poi	空间
 poo	科学
 pou	判断
 pov	判决
-pu	看
+pu	靠
 pua	快乐
 pui	品牌
 puo	评分
@@ -1831,11 +1833,11 @@ qav	清洁
 qi	且
 qia	其他
 qii	企业
-qio	确保
+qio	迄今
 qiu	前提
 qiv	全体
 qo	前
-qoa	确认
+qoa	起初
 qoi	期间
 qoo	其实
 qou	渠道
@@ -1870,7 +1872,7 @@ roi	按照
 roo	爱情
 rou	认为
 rov	安装
-ru	然
+ru	任
 rua	仍然
 rui	人身
 ruo	认真
@@ -1917,7 +1919,7 @@ taa	天津
 tai	帖子
 tao	台湾
 tau	添加
-tav	拓展
+tav	推导
 ti	同
 tia	体内
 tii	倘若
@@ -1928,7 +1930,7 @@ to	头
 toa	特别
 toi	同时
 too	同学
-tou	提前
+tou	推断
 tov	提高
 tu	体
 tua	体系
@@ -1936,12 +1938,12 @@ tui	图片
 tuo	投入
 tuu	头衔
 tuv	同等
-tv	天
+tv	太
 tva	听到
 tvi	通过
 tvo	同样
 tvu	特殊
-tvv	推进
+tvv	同理
 wa	维
 waa	网络
 wai	我也
@@ -2014,19 +2016,19 @@ yii	一个
 yio	应当
 yiu	依据
 yiv	因此
-yo	意
+yo	应
 yoa	应该
 yoi	一旦
 yoo	一定
 you	因为
 yov	依次
-yu	用
+yu	愈
 yua	以及
 yui	一向
 yuo	一直
 yuu	一般
 yuv	有利
-yv	有
+yv	于
 yva	一切
 yvi	尤其
 yvo	一起
@@ -2071,10 +2073,10 @@ dc	刀 D d
 tc	挑 T t
 nc	孬 N n
 lc	捞 L l
-gc	糕 G g
+gc	高 G g
 kc	生 K k
 hc	哼 H h
-jc	据 J j
+jc	居 J j
 qc	区 Q q
 xc	需 X x
 zc	增 Z z

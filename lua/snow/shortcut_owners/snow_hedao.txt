@@ -629,7 +629,6 @@ ciS	此中	4
 cit	此帖	4
 civ	次数	4
 ciw	此页	4
-ciW	次要	4
 cix	磁场	4
 ciy	此项	4
 ciz	次子	4
@@ -799,14 +798,14 @@ cvue	催生	4
 cvui	侧身	4
 cvuo	刺杀	4
 cvuu	惨胜	4
-cw	餐饮	3
+cw	参与	3
 cW	才有	3
 cwa	测验	3
 cwaa	此约	4
 cwae	财源	4
 cwai	菜油	4
 cwao	赐予	4
-cwe	参与	3
+cwe	次要	3
 cwea	曾与	4
 cwee	财运	4
 cwei	从严	4
@@ -824,7 +823,7 @@ cwoi	参阅	4
 cwoo	瓷窑	4
 cwou	词义	4
 cwu	采用	3
-cwua	彩印	4
+cwua	餐饮	4
 cwuo	菜肴	4
 cwuu	次月	4
 cx	仓储	3
@@ -1648,12 +1647,12 @@ ghB	各别	4
 ghD	戈多	4
 ghG	割过	4
 ghH	歌后	4
-ghJ	格外	4
+ghJ	隔外	4
 ghL	各来	4
 ghS	歌中	4
 ghW	各有	4
 ghX	革除	4
-gJ	国外	3
+gJ	格外	3
 gjB	更别	4
 gjF	更前	4
 gjG	更该	4
@@ -1707,6 +1706,7 @@ goG	过过	4
 goh	过户	4
 goH	果后	4
 goj	国家	4
+goJ	国外	4
 gok	过客	4
 gol	过滤	4
 gom	国民	4
@@ -2013,7 +2013,7 @@ hez	黑子	4
 hF	婚前	3
 hfD	还多	4
 hfG	还过	4
-hfJ	还未	4
+hfJ	海外	4
 hfL	还来	4
 hfS	海中	4
 hfT	害他	4
@@ -2034,7 +2034,7 @@ hhN	核能	4
 hhS	河中	4
 hhV	合时	4
 hhY	喝些	4
-hJ	海外	3
+hJ	还未	3
 hj]	横是	3
 hjG	横过	4
 hK	和可	3
@@ -4698,7 +4698,7 @@ qzu	塑造	3
 qzue	所造	4
 qzui	私自	4
 qzuo	所载	4
-r]	人是	2
+r]	若是	2
 rb	若不	3
 rB	人不	3
 rba	入编	3
@@ -4739,6 +4739,7 @@ rcoe	如次	4
 rcou	仁慈	4
 rcu	入册	3
 rD	人多	3
+rd]	人是	3
 rdF	人前	4
 rdJ	认为	4
 rdT	任他	4
@@ -4817,7 +4818,6 @@ rmW	溶有	4
 rN	若能	3
 rnJ	攘外	4
 rnW	让有	4
-ro]	若是	3
 roc	若错	4
 rod	弱点	4
 rof	若其	4
@@ -5110,7 +5110,7 @@ sc]	装上	3
 scF	妆前	4
 scG	装过	4
 scW	装有	4
-sD	众多	3
+sD	至多	3
 sd]	真是	3
 sdD	真多	4
 sdF	阵前	4
@@ -5150,7 +5150,7 @@ shZ	这最	4
 sib	值班	4
 siB	之别	4
 sic	至此	4
-sid	制度	4
+sid	直到	4
 siD	之多	4
 sif	执法	4
 siF	支前	4
@@ -5210,6 +5210,7 @@ slY	占先	4
 sM	这们	3
 sm]	终是	3
 smB	种别	4
+smD	众多	4
 smF	中非	4
 smG	种过	4
 smJ	中外	4
@@ -5537,9 +5538,9 @@ tcue	推辞	4
 tcuo	体裁	4
 td	听到	3
 tD	太多	3
-tda	团队	3
-tdae	推导	4
-tdai	铁蛋	4
+tda	推导	3
+tdae	投弹	4
+tdai	团队	4
 tdao	他对	4
 tdau	剃刀	4
 tde	土豆	3
@@ -5554,9 +5555,9 @@ tdie	替代	4
 tdii	坦荡	4
 tdio	妥当	4
 tdiu	太低	4
-tdo	态度	3
+tdo	推断	3
 tdoa	退订	4
-tdoe	梯度	4
+tdoe	态度	4
 tdoi	塔吊	4
 tdoo	特定	4
 tdou	通道	4
@@ -6285,7 +6286,7 @@ vzu	擅自	3
 vzue	深造	4
 vzui	上自	4
 vzuo	肾脏	4
-w]	也是	2
+w]	于是	2
 wa]	压上	3
 wab	崖壁	4
 wac	芽菜	4
@@ -6441,6 +6442,7 @@ wgL	运来	4
 wgN	运能	4
 wgS	云中	4
 wH	以后	3
+wh]	也是	3
 whD	也多	4
 whF	也非	4
 whG	也该	4
@@ -6460,13 +6462,13 @@ wif	一方	4
 wiF	亦非	4
 wig	一共	4
 wiG	已过	4
-wih	一会	4
+wih	抑或	4
 wiH	疫后	4
 wij	一家	4
 wiJ	以外	4
 wik	一块	4
 wil	医疗	4
-wiL	一来	4
+wiL	以来	4
 wim	以免	4
 win	一年	4
 wiN	异能	4
@@ -6483,7 +6485,7 @@ wiw	医药	4
 wiW	已有	4
 wix	遗传	4
 wiy	一向	4
-wiY	已而	4
+wiY	一些	4
 wiz	已在	4
 wj	意味	3
 wJ	意外	3
@@ -6527,7 +6529,7 @@ wkN	要能	4
 wkT	要他	4
 wkW	要有	4
 wkY	要先	4
-wL	以来	3
+wL	原来	3
 wl]	掩上	3
 wlF	眼前	4
 wlG	演过	4
@@ -6556,7 +6558,7 @@ wnS	扬中	4
 wnT	养他	4
 woh	哟嗬	4
 wP	有凭	3
-wp]	于是	3
+wp]	愈是	3
 wpD	愈多	4
 wpF	与非	4
 wpG	与该	4
@@ -6566,7 +6568,6 @@ wpL	玉来	4
 wpN	愈能	4
 wpS	雨中	4
 wpT	于他	4
-wpV	愈是	4
 wpW	遇有	4
 wpY	预先	4
 wQ	有所	3
@@ -6592,7 +6593,6 @@ wrL	引来	4
 wrT	因他	4
 wrV	寅时	4
 wrW	印有	4
-wrY	因而	4
 ws	以致	3
 wS	眼中	3
 wsa	一张	3
@@ -6631,7 +6631,6 @@ wtF	远非	4
 wtG	原该	4
 wtH	院后	4
 wtJ	园外	4
-wtL	原来	4
 wtN	愿能	4
 wtS	园中	4
 wtT	愿他	4
@@ -6711,7 +6710,7 @@ wxue	远程	4
 wxui	银川	4
 wxuo	一朝	4
 wxuu	渔船	4
-wY	一些	3
+wY	因而	3
 wy]	又是	3
 wyB	有别	4
 wyD	有多	4
@@ -7470,7 +7469,7 @@ zbua	自备	4
 zbue	最笨	4
 zbui	自卑	4
 zbuo	咱爸	4
-zc	在此	3
+zc	自此	3
 zC	在从	3
 zca	自测	3
 zcae	子层	4
@@ -7481,7 +7480,7 @@ zcei	子才	4
 zceu	自残	4
 zci	自从	3
 zcia	左侧	4
-zcie	自此	4
+zcie	在此	4
 zcii	再从	4
 zcio	做错	4
 zciu	早操	4
