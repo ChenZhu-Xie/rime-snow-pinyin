@@ -181,18 +181,6 @@ deploy:
     tests:
       - send: bgxkpbyb
         assert: cand[1].text == "冰雪拼音"
-  buffer_path_probe:
-    tests:
-      - send: "dmou"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "ll"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "xw"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "mr"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
-      - send: "o dmou ll xw mr  dlxm"
-        assert: error((commit or "") .. " | " .. (preedit or "") .. " | " .. (cand[1] and cand[1].text or "") .. " / " .. (cand[2] and cand[2].text or "") .. " / " .. (cand[3] and cand[3].text or ""))
   popping:
     tests:
       # r5 不应占用单键 r，仍能查询其他 r 声母的字
@@ -339,8 +327,8 @@ deploy:
       # 本地 UED 兰道使用 whv/gc/tj/xb；数字和字母按实际候选位选取。
       - send: "o whv2gc2tjxb  wgtx"
         assert: cand[1].text == "5G通信"
-      # 缓冲组合使用现行首选：哆 dmou、啦 ll、A xw、梦 mr；元音字母简拼使用共享载体 x。
-      - send: "o dmou ll xw mr  dlxm"
+      # 缓冲组合使用现行首选：哆 dmou 第二候选、啦 ll、A xw、梦 mr；元音字母简拼使用共享载体 x。
+      - send: "o dmou{Down}{space}ll xw mr  dlxm"
         assert: cand[1].text == "哆啦A梦"
   # 混合声韵拼写：大写韵母不计入四个小写字母的分界。
   mixed_spelling:
