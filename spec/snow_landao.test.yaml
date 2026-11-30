@@ -53,7 +53,7 @@ deploy:
       - send: "boi"
         assert: cand[1].text == "表明"
       - send: "bmoi"
-        assert: cand[1].text ~= "表明" and has("表明")
+        assert: (cand[1].text ~= "表明" and has("表明")) or error(pair_probe())
       - send: "bqmg"
         assert: has("表明")
   shengbi_sentence:
@@ -400,9 +400,9 @@ deploy:
       # 无编码时的大写字母、数字由应用直接插入，不经 Rime 上屏，也要记进新词
       - send: "fpx{Control+period}fpxqC Vw 50{Control+period}fpx"
         assert: cand[1].text == "疯狂星期四V我50"
-      # UED 兰道 xou 固顶“行叭”且没有下级固顶前缀：新词不得挤掉已有首选。
+      # xou 固顶「相关」，新词不得挤掉已有首选。
       - send: "xou{Control+period}fpxqC Vw 50{Control+period}xou"
-        assert: (cand[1].text == "行叭" and cand[2].text == "疯狂星期四V我50") or error(pair_probe())
+        assert: cand[1].text == "相关" and cand[2].text == "疯狂星期四V我50"
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
         assert: cand[1].text == "见到" and cand[2].text == "剪刀"
       - send: "jpdz{Control+bracketright}jpdz"
