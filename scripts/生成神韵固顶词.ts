@@ -197,7 +197,7 @@ const seedOneKeyWords = new Map<string, string>([
 	["h", "和"],
 	["j", "就"],
 	["k", "这"],
-	["l", "了"],
+	["l", "来"],
 	["m", "没"],
 	["n", "你"],
 	["p", "平"],

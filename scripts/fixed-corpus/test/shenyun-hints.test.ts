@@ -39,22 +39,23 @@ test("21×26 单键提示覆盖全部 129 个声声空桶，每桶只保留首�
 	}
 });
 
-test("有固顶的桶沿用实际首选，无固顶的桶补入系统高频首选，超过五桶继续顺延", () => {
-	for (const entries of Object.values(data.hints)) {
-		assert.deepEqual(
-			entries
-				.filter(({ code }) => code[0] === "s")
-				.map(({ code, text }) => [code, text]),
-			[
-				["sx", "支持"],
-				["sw", "这样"],
-				["sz", "正在"],
-				["sv", "这时"],
-				["sr", "转让"],
-				["sb", "这边"],
-			],
+test("重排后的提示逐桶采用本方案固顶，六桶提示继续跨页保留", () => {
+	for (const [schema, entries] of Object.entries(data.hints)) {
+		const fixed = new Map(
+			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
+				.split(/\r?\n/u)
+				.filter((line) => line.includes("\t") && !line.startsWith("#"))
+				.map((line) => {
+					const [code, value] = line.split("\t");
+					return [code, value.split(" ")[0]];
+				}),
 		);
-		assert.equal(entries.find(({ code }) => code === "cw")?.text, "采用");
+		for (const entry of entries)
+			assert.equal(entry.text, fixed.get(entry.code));
+		assert.equal(
+			entries.filter((entry) => entry.code.startsWith("s")).length,
+			6,
+		);
 	}
 });
 

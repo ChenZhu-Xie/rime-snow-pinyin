@@ -1,0 +1,229 @@
+import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
+import { readFileSync } from "node:fs";
+import { SpellingAlgebra } from "./algebra";
+import { initialPairCodes, type BenchmarkSchemeId } from "./benchmark-schemes";
+import { rootPath } from "./paths";
+import { isDirectlyComposableFixedWord } from "../固顶替代";
+import { rejectedFixedWords } from "../固顶选优策略";
+
+function* dictionaryLines(file: string): Generator<string> {
+	const text = readFileSync(rootPath(file), "utf8");
+	for (const match of text.matchAll(/[^\r\n]+/gu)) yield match[0];
+}
+
+const initials = "bpmfdtnlgkhjqwvxrzcsy";
+const schemaIds: Record<string, BenchmarkSchemeId> = {
+	snow_hedao: "rc26-shape",
+	snow_hepin: "rc26-tone",
+	snow_huandao: "zhudao",
+};
+const dictionaries = [
+	"snow_pinyin.base.dict.yaml",
+	"snow_pinyin.ext.dict.yaml",
+	"snow_pinyin.tencent.dict.yaml",
+	"snow_pinyin.user.dict.yaml",
+];
+export type Shortcut = {
+	code: string;
+	word: string;
+	weight: number;
+	route: "SS" | "SSB" | "SBS";
+	cost: number;
+};
+export type ShortcutPlan = {
+	covered: Map<string, string>;
+	selected: Shortcut[];
+	empty: string[];
+	zeroGainSbs: number;
+};
+
+// Only the first visible result is a three-physical-key shortcut (S + Shift + key).
+// A nonempty higher parse tier blocks fallback too; never infer fallback from an empty tier 0 alone.
+export function connectorCoverage(
+	schema: string,
+	ones: ReadonlyMap<string, string>,
+): Map<string, string> {
+	const config = JSON.parse(
+		readFileSync(rootPath("config/connector-trial.json"), "utf8"),
+	).schemas[schema];
+	const covered = new Map<string, string>();
+	for (const [key, setting] of Object.entries(config.keys) as [
+		string,
+		{ default: string },
+	][]) {
+		if (key === "]") continue;
+		const first = new Map<string, string>();
+		for (const line of readFileSync(
+			rootPath(`lua/snow/connectors/${schema}_${key}.txt`),
+			"utf8",
+		).split(/\r?\n/u)) {
+			const [code, , word] = line.split("\t");
+			if (
+				code?.length === 1 &&
+				initials.includes(code) &&
+				word &&
+				!first.has(code)
+			)
+				first.set(code, word);
+		}
+		for (const code of initials) {
+			const base = ones.get(code);
+			const word = first.get(code) ?? (base ? base + setting.default : "");
+			if ([...word].length === 2 && !covered.has(word))
+				covered.set(word, `${code}${key.toUpperCase()}`);
+		}
+	}
+	return covered;
+}
+
+export function allocateShortcuts(
+	pools: ReadonlyMap<string, Shortcut[]>,
+	covered: ReadonlySet<string>,
+): Shortcut[] {
+	const used = new Set(covered);
+	const selected: Shortcut[] = [];
+	// Shorter physical paths first; scarce buckets first within the same cost.
+	const codes = [...pools.keys()].sort((a, b) => {
+		const aa = pools.get(a)!;
+		const bb = pools.get(b)!;
+		return (
+			aa[0].cost - bb[0].cost || aa.length - bb.length || a.localeCompare(b)
+		);
+	});
+	for (const code of codes) {
+		const choice = [...pools.get(code)!]
+			.sort((a, b) => b.weight - a.weight || (a.word < b.word ? -1 : 1))
+			.find((entry) => !used.has(entry.word));
+		if (choice) {
+			selected.push(choice);
+			used.add(choice.word);
+		}
+	}
+	return selected.sort((a, b) => a.code.localeCompare(b.code));
+}
+
+const cache = new Map<string, ShortcutPlan>();
+export function connectorShortcutPlan(
+	schema: string,
+	ones: ReadonlyMap<string, string>,
+	reservedCodes: ReadonlySet<string>,
+): ShortcutPlan {
+	const cacheKey = JSON.stringify([
+		schema,
+		[...ones],
+		[...reservedCodes].sort(),
+	]);
+	const previous = cache.get(cacheKey);
+	if (previous) return previous;
+	const id = schemaIds[schema];
+	if (!id) throw new Error(`Unsupported connector shortcut schema: ${schema}`);
+	const algebra = new SpellingAlgebra(
+		rootPath(`${schema}.schema.yaml`),
+		"speller/algebra",
+		{ derive: false },
+	);
+	const sounds = new Map<string, string>();
+	const encode = (reading: string) => {
+		if (!sounds.has(reading)) sounds.set(reading, algebra.apply(reading));
+		return sounds.get(reading)!;
+	};
+	const occupied = new Set<string>();
+	const fallbacks = loadVacancyFallbackSyllables();
+	for (const file of ["snow_pinyin.dict.yaml", ...dictionaries]) {
+		for (const line of dictionaryLines(file)) {
+			const [word, reading] = line.split("\t");
+			if (
+				reading &&
+				[...word].length === 1 &&
+				!reading.startsWith("~") &&
+				!fallbacks.has(reading.replace(/[0-9]$/u, ""))
+			)
+				occupied.add(encode(reading));
+		}
+	}
+	const covered = connectorCoverage(schema, ones);
+	const pools = new Map<string, Map<string, Shortcut>>();
+	const zeroGainSbs = new Set<string>();
+	const add = (
+		code: string,
+		word: string,
+		weight: number,
+		route: Shortcut["route"],
+	) => {
+		if (reservedCodes.has(code)) return;
+		if (route === "SBS") {
+			zeroGainSbs.add(code);
+			return;
+		}
+		const pool = pools.get(code) ?? new Map<string, Shortcut>();
+		const old = pool.get(word);
+		if (!old || weight > old.weight)
+			pool.set(word, {
+				code,
+				word,
+				weight,
+				route,
+				cost: 3,
+			});
+		pools.set(code, pool);
+	};
+	for (const file of dictionaries) {
+		// Process one dictionary at a time; retain only eligible two-character candidates.
+		for (const line of dictionaryLines(file)) {
+			const [word, reading, rawWeight] = line.split("\t");
+			const weight = Number(rawWeight);
+			if (
+				!reading ||
+				weight <= 1 ||
+				!/^\p{Script=Han}{2}$/u.test(word) ||
+				covered.has(word) ||
+				isDirectlyComposableFixedWord(word) ||
+				rejectedFixedWords.has(word)
+			)
+				continue;
+			const syllables = reading.split(" ");
+			if (syllables.length !== 2) continue;
+			const codes = syllables.map(encode);
+			if (codes.some((code) => !/^[bpmfdtnlgkhjqwvxrzcsy][a-z]$/u.test(code)))
+				continue;
+			const ss = codes[0][0] + codes[1][0];
+			if (!occupied.has(ss)) {
+				for (const candidate of initialPairCodes(
+					id,
+					word,
+					syllables,
+					undefined,
+					occupied,
+				)) {
+					if (candidate.code.length <= 3)
+						add(
+							candidate.code,
+							word,
+							weight,
+							candidate.code.length === 2 ? "SS" : "SSB",
+						);
+				}
+			}
+			if ("aeuio".includes(codes[0][1]))
+				add(codes[0] + codes[1][0], word, weight, "SBS");
+		}
+	}
+	// SBS needs confirmation: three code letters + Space equals the ordinary four-key word.
+	// Do not displace the shared three-word route for zero physical-key gain.
+	const beneficial = new Map(
+		[...pools].filter(([, pool]) => [...pool.values()][0].cost < 4),
+	);
+	const selected = allocateShortcuts(
+		new Map([...beneficial].map(([code, pool]) => [code, [...pool.values()]])),
+		new Set(covered.keys()),
+	);
+	const used = new Set(selected.map((entry) => entry.code));
+	const result = {
+		covered,
+		selected,
+		empty: [...beneficial.keys()].filter((code) => !used.has(code)).sort(),
+		zeroGainSbs: zeroGainSbs.size,
+	};
+	cache.set(cacheKey, result);
+	return result;
+}

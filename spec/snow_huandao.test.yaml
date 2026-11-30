@@ -30,6 +30,18 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  connector_shortcut_dedup:
+    tests:
+      - send: "yy"
+        assert: commit == nil and cand[1].text == "学习" and not cand[1].comment:find("📍", 1, true)
+      - send: "yyo"
+        assert: commit == nil and cand[1].text == "学校" and not cand[1].comment:find("📍", 1, true)
+      - send: "mG"
+        assert: commit == nil and cand[1].text == "每个" and not cand[1].comment:find("📍", 1, true)
+      - send: "yyob"
+        assert: commit == "学校"
+      - send: "yy "
+        assert: commit == "学习"
   connector_trial:
     tests:
       - send: "bu]"

@@ -1,0 +1,102 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import {
+	allocateShortcuts,
+	connectorCoverage,
+	type Shortcut,
+} from "./lib/connector-shortcuts";
+
+test("shortcuts exclude connector coverage and never duplicate another allocated word", () => {
+	const entry = (
+		code: string,
+		word: string,
+		weight: number,
+		cost = 3,
+	): Shortcut => ({
+		code,
+		word,
+		weight,
+		cost,
+		route: code.length === 2 ? "SS" : "SSB",
+	});
+	const pools = new Map([
+		[
+			"xx",
+			[
+				entry("xx", "应该", 9999),
+				entry("xx", "甲乙", 100),
+				entry("xx", "丙丁", 80),
+			],
+		],
+		["xxa", [entry("xxa", "甲乙", 100)]],
+		["xxx", [entry("xxx", "丙丁", 80, 4), entry("xxx", "戊己", 60, 4)]],
+	]);
+	const result = allocateShortcuts(pools, new Set(["应该"]));
+	expect(result.map((entry) => entry.word).sort()).toEqual(
+		["丙丁", "戊己", "甲乙"].sort(),
+	);
+	expect(result.find((entry) => entry.code === "xxa")?.word).toBe("甲乙");
+});
+
+test("real connector coverage counts only S+Shift+key first choices and independent fallback", () => {
+	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+		const ones = new Map(
+			readFileSync(`${schema}.fixed.txt`, "utf8")
+				.split(/\r?\n/u)
+				.filter((line) => /^[a-z]\t/u.test(line))
+				.map((line) => {
+					const [code, value] = line.split("\t");
+					return [code, value.split(" ")[0]];
+				}),
+		);
+		const coverage = connectorCoverage(schema, ones);
+		expect(coverage.get("不让")).toBe("bR");
+		expect(
+			[...coverage.values()].every((code) => /^[a-z][A-Z]$/u.test(code)),
+		).toBe(true);
+		if (schema !== "snow_huandao") {
+			expect(coverage.get("应该")).toBe("wG");
+			expect(coverage.get("比较")).toBe("bJ");
+			expect(coverage.has("并未")).toBe(false);
+		}
+		let section = "";
+		const seen = new Set<string>();
+		for (const line of readFileSync(`${schema}.fixed.txt`, "utf8").split(
+			/\r?\n/u,
+		)) {
+			if (line.startsWith("#")) {
+				section = line.slice(1).trim();
+				continue;
+			}
+			if (!["二简词", "声声辅简词"].includes(section) || !line.includes("\t"))
+				continue;
+			const [code, word] = line.split("\t");
+			expect(coverage.has(word), `${schema}/${code}/${word}`).toBe(false);
+			expect(seen.has(word), `${schema}/${code}/${word}`).toBe(false);
+			seen.add(word);
+		}
+	}
+});
+
+test("append-enabled schemes do not reserve 的 or 了 as one-key first choices", () => {
+	for (const schema of [
+		"snow_sipin",
+		"snow_landao",
+		"snow_lanpin",
+		"snow_jiandao",
+		"snow_sanpin",
+		"snow_liandao",
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+	]) {
+		for (const line of readFileSync(`${schema}.fixed.txt`, "utf8").split(
+			/\r?\n/u,
+		)) {
+			if (!/^[a-z]\t/u.test(line)) continue;
+			const word = line.split("\t")[1].split(" ")[0];
+			expect(["的", "了"].includes(word), schema + "/" + line).toBe(false);
+		}
+	}
+	expect(readFileSync("snow_landao.fixed.txt", "utf8")).toMatch(/^l\t来\r?$/mu);
+});

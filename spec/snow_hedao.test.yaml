@@ -42,6 +42,18 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  connector_shortcut_dedup:
+    tests:
+      - send: "cv"
+        assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
+      - send: "cvo"
+        assert: commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)
+      - send: "wG"
+        assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
+      - send: "cvob"
+        assert: commit == "测试"
+      - send: "cv "
+        assert: commit == "措施"
   connector_trial:
     tests:
       - send: "q]"
@@ -258,13 +270,13 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；六个桶按词频排列，第二页先显示最后一桶，再按字频接单字。
       - send: s
-        assert: cand[1].text == "这" and hint_codes() == "sx sw sz sv sr sb" and cand[2].text == "支持" and cand[7].text == "这边" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)
+        assert: cand[1].text == "这" and hint_codes() == "sw sx sz sv sb sr" and cand[2].text == "主要" and cand[7].text == "众人" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: cand[1].text == "是" and hint_codes() == "vv vw vr vm vz vx vb"
-      # sr 未设固顶项，提示须与声声桶本身的首选一致；sm 有单字，不显示空桶提示。
+        assert: cand[1].text == "是" and hint_codes() == "vv vw vr vx vm vb vz"
+      # sr 固顶与提示须保持一致；sm 有单字，不显示空桶提示。
       - send: sr
-        assert: cand[1].text == "转让"
+        assert: cand[1].text == "众人"
       - send: sm
         assert: cand[1].text == "中" and all_have_length(1)
       # 输入统计沿用公共 lua 前缀 o。
@@ -344,10 +356,10 @@ deploy:
   initial_hint_selection:
     tests:
       - send: "s2"
-        assert: commit == "支持"
-      # 六个空桶只在种类上顺延；第二页第一项为第六个桶 sb，不是同桶内的下一个词。
+        assert: commit == "主要"
+      # 六个空桶只在种类上顺延；第二页第一项为第六个桶 sr，不是同桶内的下一个词。
       - send: "s{Page_Down} "
-        assert: commit == "这边"
+        assert: commit == "众人"
   initial_pair_four_aux:
     tests:
       - send: cv

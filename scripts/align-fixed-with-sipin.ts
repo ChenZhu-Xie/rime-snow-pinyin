@@ -1,3 +1,4 @@
+import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -579,8 +580,13 @@ function render21x21(
 			const originalCode = replacement
 				? originalSingleCodeByWord.get(replacement)
 				: undefined;
-			// d 统一首选「都」，允许从原有二码固顶提升为一级简码。
-			if (code !== "d" && originalCode !== undefined && originalCode !== code) {
+			// 一级简码允许提升原二码字，避免「的／了」与独立尾字键重复。
+			if (
+				code !== "d" &&
+				code !== "l" &&
+				originalCode !== undefined &&
+				originalCode !== code
+			) {
 				replacement = undefined;
 			}
 		}
@@ -682,6 +688,7 @@ function threeKeyShapeReferences(
 }
 
 function render21x26(
+	schema: string,
 	source: string,
 	ones: Map<string, string>,
 	bases: Map<string, string>,
@@ -720,8 +727,18 @@ function render21x26(
 		auxiliary === "shape"
 			? threeKeyShapeReferences(targetAlgebra, reservedWords)
 			: new Map<string, string>();
+	const plan = connectorShortcutPlan(
+		schema,
+		ones,
+		new Set([...bases.keys(), ...threeKeySingles.keys(), ...letterCodes]),
+	);
+	phrases = new Map(
+		plan.selected
+			.filter((entry) => entry.route === "SS")
+			.map((entry) => [entry.code, entry.word]),
+	);
 	const output = [
-		"# 冰雪神韵 21×26 固顶候选；单字与二简词优先级参考冰雪四拼并按本方案物理码重映射。",
+		"# 冰雪神韵 21×26 固顶候选；单字参考冰雪四拼，二字词短码与大写连接联合去重。",
 		"# 一级简码只固定首选；二简词只占用无单字音节的空槽；字母保持大写第 2、小写第 3。",
 		"# 五辅扩展位继续由冰雪鹤道、冰雪鹤拼各自的形辅／声调语义决定。",
 		...(auxiliary === "shape"
@@ -740,6 +757,10 @@ function render21x26(
 			.map(([code, word]) => `${code}\t${mergeOriginal(code, word)}`),
 		"# 二简词",
 		...[...phrases].sort().map(([code, word]) => `${code}\t${word}`),
+		"# 声声辅简词",
+		...plan.selected
+			.filter((entry) => entry.route === "SSB")
+			.map((entry) => `${entry.code}\t${entry.word}`),
 		"# 字母",
 		...letters.letters.map(({ code }) => {
 			const entry = letterByCode.get(code);
@@ -774,7 +795,10 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 		}
 	}
 	const bases = baseReferences(algebra, reservedOneKeyWords);
-	const phrases = phraseReferences(algebra);
+	const phrases =
+		target.kind === "21x26"
+			? new Map<string, string>()
+			: phraseReferences(algebra);
 	const rendered =
 		target.kind === "21x21"
 			? render21x21(
@@ -785,6 +809,7 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 					target.fixed.includes("jiandao"),
 				)
 			: render21x26(
+					target.schema.replace(".schema.yaml", ""),
 					source,
 					ones,
 					bases,
@@ -1016,6 +1041,8 @@ function main() {
 	let stale = false;
 	const numberCodes = new Map<string, string[]>();
 	for (const target of targets) {
+		// Release transient dictionary expansions before the next independent schema.
+		Bun.gc(true);
 		const source = read(target.fixed);
 		const rendered = alignFixedContent(target.fixed, source);
 		if (target.kind === "21x26")

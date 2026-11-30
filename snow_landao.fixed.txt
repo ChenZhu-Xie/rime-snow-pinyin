@@ -1569,7 +1569,7 @@ kzi	招
 kzo	烧
 kzu	稍
 kzv	梢
-l	了
+l	来
 lb	论
 lba	淋
 lbi	临
@@ -1618,9 +1618,9 @@ lji	拢
 ljo	咙
 lju	笼
 ljv	两
-lk	来
+lk	略
 lka	濑
-lki	略
+lki	莱
 lko	癞
 lku	籁
 lkv	赖
@@ -1657,7 +1657,7 @@ lr	冷
 lri	崚
 lro	愣
 lrv	棱
-ls	乐
+ls	了
 lsa	泐
 lsi	仂
 lso	嘞
@@ -1681,10 +1681,11 @@ lyi	螂
 lyo	踉
 lyu	稂
 lyv	琅
-lz	老
+lz	乐
 lza	姥
 lzi	劳
 lzo	唠
+lzu	老
 lzv	酪
 m	没
 mb	民

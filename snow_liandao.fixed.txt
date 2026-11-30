@@ -644,7 +644,7 @@ lgi	领
 lgu	鲮
 lgv	零 0
 lh	两
-lhi	螂
+lhi	莱
 lhu	稂
 lhv	琅
 lj	龙
@@ -688,7 +688,7 @@ lto	料
 ltv	酪
 lw	类
 lwa	泪
-lwi	略
+lwi	仂
 lwu	猎
 lwv	裂
 lx	啦

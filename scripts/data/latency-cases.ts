@@ -612,3 +612,30 @@ for (const [schema, core, key, aux, word, mixed, mixedWord] of [
 		},
 	);
 }
+
+for (const [schema, ss, word, ssb, extended] of [
+	["snow_hedao", "cv", "措施", "cvo", "测试"],
+	["snow_hepin", "cv", "测试", "cvi", "措施"],
+	["snow_huandao", "yy", "学习", "yyo", "学校"],
+]) {
+	LATENCY_CASES[schema].push(
+		{
+			id: "dedup-shortcut-ss",
+			keys: ss,
+			page: word,
+			source: "docs/connector-shortcuts.md",
+		},
+		{
+			id: "dedup-shortcut-ssb",
+			keys: ssb,
+			page: extended,
+			source: "docs/connector-shortcuts.md",
+		},
+		{
+			id: "dedup-shortcut-next",
+			keys: ssb + "b",
+			commit: extended,
+			source: "docs/connector-shortcuts.md",
+		},
+	);
+}

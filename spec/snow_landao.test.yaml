@@ -35,6 +35,14 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  suffix_shortcut_dedup:
+    tests:
+      - send: "l"
+        assert: cand[1].text == "来"
+      - send: "l/"
+        assert: commit == "来了"
+      - send: "d;"
+        assert: commit == "都的"
   adaptive_append_shi:
     tests:
       - send: "b]"

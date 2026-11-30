@@ -1,0 +1,64 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { connectorShortcutPlan } from "./lib/connector-shortcuts";
+import { rootPath } from "./lib/paths";
+
+const directory = rootPath("output/connector-shortcuts");
+mkdirSync(directory, { recursive: true });
+const report: string[] = [
+	"# 大写连接与二字词简码联合分配",
+	"",
+	"按实际按键计：大写连接 S+Shift+键为三键，SS+空格为三键，SSB 后由下一声母顶屏为三键；SBS+空格为四键，不计省键、不新增固顶。普通词典候选、全码与用户学习不删除。分配是确定性的稀缺桶优先贪心，不声称全局最优或真实语料收益。",
+	"",
+	"|方案|连接三键覆盖|SS 固顶|SSB 固顶|审计但不固顶的 SBS 桶|",
+	"|---|---:|---:|---:|---:|",
+];
+for (const [schema, name] of [
+	["snow_hedao", "冰雪鹤道"],
+	["snow_hepin", "冰雪鹤拼"],
+	["snow_huandao", "冰雪鹮道"],
+]) {
+	const ones = new Map<string, string>();
+	const reserved = new Set<string>();
+	let section = "";
+	for (const line of readFileSync(
+		rootPath(`${schema}.fixed.txt`),
+		"utf8",
+	).split(/\r?\n/u)) {
+		if (line.startsWith("#")) {
+			section = line.slice(1).trim();
+			continue;
+		}
+		if (!line.includes("\t")) continue;
+		const [code, value] = line.split("\t");
+		if (code.length === 1) ones.set(code, value.split(" ")[0]);
+		if (["单字", "字母"].includes(section)) reserved.add(code);
+	}
+	const plan = connectorShortcutPlan(schema, ones, reserved);
+	const payload = {
+		schema,
+		covered: Object.fromEntries(plan.covered),
+		selected: plan.selected,
+		empty: plan.empty,
+		zeroGainSbs: plan.zeroGainSbs,
+	};
+	writeFileSync(
+		`${directory}/${schema}.json`,
+		JSON.stringify(payload, null, 2) + "\n",
+	);
+	report.push(
+		`|${name}|${plan.covered.size}|${plan.selected.filter((entry) => entry.route === "SS").length}|${plan.selected.filter((entry) => entry.route === "SSB").length}|${plan.zeroGainSbs}|`,
+	);
+	writeFileSync(
+		`${directory}/${schema}.tsv`,
+		"code\tword\tweight\troute\tphysicalKeys\n" +
+			plan.selected
+				.map(
+					(entry) =>
+						`${entry.code}\t${entry.word}\t${entry.weight}\t${entry.route}\t${entry.cost}`,
+				)
+				.join("\n") +
+			"\n",
+	);
+	console.log(schema, plan.covered.size, plan.selected.length);
+}
+writeFileSync(`${directory}/report.md`, report.join("\n") + "\n");
