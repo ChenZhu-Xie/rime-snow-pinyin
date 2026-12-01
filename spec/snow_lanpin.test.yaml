@@ -61,6 +61,14 @@ deploy:
         assert: cand[1].text == tone_stroke_before
       - send: juo
         assert: cand[1].text == "讲"
+  neutral_word_readings:
+    tests:
+      - send: boa
+        assert: cand[1].text == "包子"
+      - send: bzzfiu
+        assert: cand[1].text == "包子"
+      - send: bzzfio
+        assert: cand[1].text == "包子"
   functional_shortcuts:
     tests:
       - send: "go"

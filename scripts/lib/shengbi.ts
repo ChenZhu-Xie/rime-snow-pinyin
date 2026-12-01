@@ -456,6 +456,16 @@ export function migrateShengbiFixed(
 		if (choice && /^\p{Script=Han}{2}$/u.test(choice))
 			covered.set(choice, code);
 	}
+	// 末轮补位把「揉搓」的自然三键首选迁到 rov，同码长不重复占位。
+	// short_character.lua 同步回收旧三键声声路径；已有二键入口和人工固顶不动。
+	if (
+		auxiliary === "tone" &&
+		covered.get("揉搓")?.length === 3 &&
+		![...fixedRows].some(
+			([code, word]) => code.length <= 3 && code !== "rov" && word === "揉搓",
+		)
+	)
+		covered.delete("揉搓");
 	for (const word of covered.keys()) used.add(word);
 	const soundCache = new Map<string, string>();
 	const initial = (reading: string) => {
@@ -495,11 +505,14 @@ export function migrateShengbiFixed(
 	// 仅为仍空的调笔槽补入可前置连接多种对象的「讲」，不占用已有两键入口。
 	const fallbackCharacters = new Map<string, string>();
 	if (auxiliary === "tone") {
-		const shorter = new Set(
-			lines
+		const shorter = new Set([
+			// ; 和 / 已提供一键尾字入口，不在字母固顶表中，也必须计入。
+			"的",
+			"了",
+			...lines
 				.filter((line) => /^[a-z]{1,2}\t/u.test(line))
 				.map((line) => line.split("\t")[1].split(" ")[0]),
-		);
+		]);
 		for (const entry of characters) {
 			if (
 				entry.word !== "讲" ||

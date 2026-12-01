@@ -262,6 +262,7 @@ cS	擦除	3
 cT	从他	3
 cuB	才不	4
 cuD	才多	4
+cuf	裁缝	4
 cuG	才过	4
 cuj	采集	4
 cuJ	财经	4
@@ -587,6 +588,7 @@ fuh	符合	4
 fuH	服后	4
 fuP	扶我	4
 fuW	福来	4
+fuz	斧子	4
 fuZ	伏在	4
 fV	分时	3
 fv]	敷上	3
@@ -609,9 +611,11 @@ fY	放些	3
 fyQ	坟前	4
 fz	复杂	3
 fZ	放在	3
+fza	贩子	3
 fze	否则	3
 fzo	房子	3
 fzoa	房租	4
+fzoe	疯子	4
 fzu	负责	3
 fzua	肥皂	4
 fzuo	分组	4
@@ -681,6 +685,7 @@ giL	敢要	4
 giP	敢为	4
 giq	感情	4
 giQ	赶前	4
+gir	感染	4
 giv	感受	4
 giW	赶来	4
 giy	感谢	4
@@ -1150,6 +1155,7 @@ juL	举要	4
 juP	举为	4
 jus	举出	4
 juw	举例	4
+juz	橘子	4
 jV	及时	3
 jv]	居上	3
 jvD	居多	4
@@ -1192,6 +1198,7 @@ kad	看到	4
 kaf	看法	4
 kaG	看个	4
 kaH	看后	4
+kam	看么	4
 kaP	看我	4
 kas	看出	4
 kaV	看时	4
@@ -1561,6 +1568,7 @@ maJ	面经	4
 maQ	面前	4
 mav	面试	4
 maY	慢些	4
+maz	面子	4
 mB	莫不	3
 mC	没从	3
 mD	买多	3
@@ -1925,6 +1933,7 @@ poL	我有	4
 pom	我没	4
 pon	我呢	4
 poN	我能	4
+poq	脾气	4
 poW	我来	4
 poy	皮鞋	4
 poY	我先	4
@@ -1988,6 +1997,7 @@ puV	无时	4
 puw	无论	4
 pux	五周	4
 puy	无效	4
+puz	牌子	4
 puZ	排在	4
 pV	平时	3
 pv]	铺上	3
@@ -2152,6 +2162,7 @@ quh	取回	4
 quP	取为	4
 qus	取出	4
 quW	取来	4
+quz	曲子	4
 qV	其时	3
 qvQ	趋前	4
 qvS	祛除	4
@@ -2372,6 +2383,7 @@ seV	长时	4
 seW	常来	4
 sex	随着	4
 seY	长些	4
+sez	嗓子	4
 seZ	常在	4
 sF	除非	3
 sf]	送上	3
@@ -3391,6 +3403,7 @@ ynV	兴时	4
 ynY	些须	4
 yo]	席上	3
 yoB	洗不	4
+yof	媳妇	4
 yoF	习非	4
 yog	习惯	4
 yoG	洗过	4
@@ -3499,6 +3512,7 @@ zD	最多	3
 zdG	奏过	4
 zdP	揍我	4
 ze]	嘴上	3
+zeb	嘴巴	4
 zF	在非	3
 zf]	纵是	3
 zfL	纵有	4

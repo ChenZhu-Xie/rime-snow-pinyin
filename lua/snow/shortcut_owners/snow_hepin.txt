@@ -179,6 +179,7 @@ bV	不时	3
 bva	表示	3
 bve	八十	3
 bvi	本身	3
+bvo	本事	3
 bvu	不少	3
 bw	不用	3
 bW	不要	3
@@ -238,6 +239,7 @@ cid	词典	4
 ciD	刺多	4
 cif	瓷器	4
 cih	词汇	4
+cij	刺猬	4
 cik	此刻	4
 ciL	此来	4
 ciN	磁能	4
@@ -297,6 +299,7 @@ cwae	才艺	4
 cwu	词语	3
 cX	擦除	3
 cxa	此处	3
+cxe	操持	3
 cxu	存储	3
 cY	从而	3
 cy]	凑上	3
@@ -306,6 +309,7 @@ cza	存在	3
 czu	村子	3
 d]	但是	2
 da]	搭上	3
+dab	打扮	4
 daB	搭便	4
 dad	达到	4
 daF	打非	4
@@ -549,6 +553,7 @@ ffe	请求	3
 ffee	番茄	4
 ffi	夫妻	3
 ffiu	区分	4
+ffo	亲戚	3
 ffu	方法	3
 fG	放过	3
 fgS	群中	4
@@ -831,8 +836,9 @@ gqG	拐过	4
 gqL	拐来	4
 gqT	怪他	4
 gqY	怪想	4
-gr	个人	3
 gR	个让	3
+gre	个人	3
+gru	感染	3
 gS	高中	3
 gs]	挂上	3
 gsG	刮过	4
@@ -1040,7 +1046,7 @@ hy]	后上	3
 hyW	后有	4
 hZ	和再	3
 hza	合作	3
-hzu	孩子	3
+hzo	孩子	3
 j]	就是	2
 jaD	瓦多	4
 jaG	挖过	4
@@ -1148,6 +1154,7 @@ jJ	境外	3
 jjS	瓮中	4
 jk	均可	3
 jK	我可	3
+jko	挖苦	3
 jL	未来	3
 jl]	晚上	3
 jlD	万多	4
@@ -1408,11 +1415,11 @@ ku]	哭上	3
 kuG	哭过	4
 kuS	库中	4
 kuY	苦想	4
-kv	款式	3
+kv	可使	3
 kV	课时	3
 kva	考试	3
+kvo	款式	3
 kvu	开始	3
-kvuu	可使	4
 kW	快要	3
 kwa	考验	3
 kwu	可以	3
@@ -1426,14 +1433,15 @@ kyF	口前	4
 kyG	扣过	4
 kyJ	口外	4
 kyS	口中	4
-kz	筷子	3
 kZ	孔最	3
 kza	看作	3
-kzu	裤子	3
+kzo	裤子	3
+kzu	筷子	3
 l]	老是	2
 la]	拉上	3
 laG	拉过	4
 laL	拉来	4
+lax	拉扯	4
 lB	类别	3
 lC	来从	3
 lc]	梁上	3
@@ -1542,6 +1550,7 @@ luG	录过	4
 luk	路口	4
 luS	路中	4
 luv	路上	4
+luz	路子	4
 lV	临时	3
 lvD	略多	4
 lvG	掠过	4
@@ -1848,6 +1857,7 @@ pfL	派来	4
 pfT	拍他	4
 pg	苹果	3
 pG	飘过	3
+pgo	屁股	3
 ph	配合	3
 pH	偏后	3
 phe	平衡	3
@@ -2013,6 +2023,7 @@ qsi	随之	3
 qsii	三只	4
 qsiu	三周	4
 qso	随着	3
+qsu	扫帚	3
 qT	送他	3
 qt]	算是	3
 qtD	算多	4
@@ -2021,6 +2032,7 @@ qtL	算来	4
 qtT	算他	4
 quB	宿便	4
 qud	速度	4
+quf	俗气	4
 quF	诉前	4
 quG	苏过	4
 qul	塑料	4
@@ -2044,12 +2056,14 @@ qx	算出	3
 qX	扫除	3
 qY	思想	3
 qyG	搜过	4
-qz	算作	3
 qZ	三再	3
+qza	算作	3
+qzo	嗓子	3
 r]	人是	2
 rB	任便	3
-rc	如此	3
 rC	人从	3
+rci	揉搓	3
+rcu	如此	3
 rD	人多	3
 rdF	人前	4
 rdT	任他	4
@@ -2142,6 +2156,7 @@ ryD	肉多	4
 ryS	肉中	4
 rz	日子	3
 rZ	人再	3
+rzo	褥子	3
 s]	只是	2
 saG	扎过	4
 sb	准备	3
@@ -2304,6 +2319,7 @@ swa	这样	3
 swae	重要	4
 swe	至于	3
 swi	周一	3
+swo	状元	3
 swu	只有	3
 sx	正常	3
 sX	摘除	3
@@ -2315,7 +2331,7 @@ sy]	轴上	3
 syS	舟中	4
 sZ	之最	3
 sza	正在	3
-szu	桌子	3
+szo	桌子	3
 t]	他是	2
 ta]	她是	3
 taB	她便	4
@@ -2343,6 +2359,8 @@ tD	他多	3
 tda	听到	3
 tdao	态度	4
 tdi	太多	3
+tdo	突地	3
+tdoe	腾地	4
 tdu	特点	3
 tdua	推导	4
 tduo	听懂	4
@@ -2464,6 +2482,7 @@ tup	图片	4
 tuS	图中	4
 tuT	图他	4
 tuW	徒有	4
+tuz	兔子	4
 tv	图书	3
 tV	天时	3
 tva	同事	3
@@ -2648,6 +2667,7 @@ vT	商挺	3
 vt]	拴上	3
 vu]	书上	3
 vuc	蔬菜	4
+vud	倏地	4
 vuF	术前	4
 vuG	数过	4
 vuH	术后	4
@@ -2684,6 +2704,7 @@ vyV	守时	4
 vyW	首要	4
 vz	勺子	3
 vZ	是最	3
+vzo	绳子	3
 w]	也是	2
 wa]	压上	3
 waF	亚非	4
@@ -2917,8 +2938,9 @@ wwu	拥有	3
 wwua	用以	4
 wwue	永远	4
 wwuo	言语	4
-wx	远处	3
 wX	移除	3
+wxa	远处	3
+wxe	应酬	3
 wY	一些	3
 wy]	又是	3
 wyB	有别	4
@@ -2934,10 +2956,10 @@ wyT	由他	4
 wyV	幼时	4
 wyW	又有	4
 wyY	有些	4
-wz	椅子	3
 wZ	也最	3
 wza	一再	3
 wze	原则	3
+wzo	椅子	3
 wzu	样子	3
 x]	常是	2
 xa]	插上	3
@@ -3075,6 +3097,7 @@ xV	超时	3
 xva	尝试	3
 xvi	产生	3
 xviu	车身	4
+xvo	差事	3
 xw	常用	3
 xW	常有	3
 xwa	差异	3
@@ -3091,6 +3114,7 @@ xyV	丑时	4
 xz	出自	3
 xZ	出再	3
 xza	乘坐	3
+xzo	虫子	3
 xzu	车子	3
 y]	而是	2
 ya]	啊是	3
@@ -3173,6 +3197,7 @@ yhW	扼要	4
 yhY	俄而	4
 yi]	席上	3
 yiB	惜别	4
+yif	媳妇	4
 yiF	西非	4
 yig	习惯	4
 yiG	洗过	4
@@ -3315,9 +3340,10 @@ zaD	杂多	4
 zaG	砸过	4
 zaL	咋来	4
 zaS	砸中	4
+zb	走吧	3
 zB	组别	3
 zbi	左边	3
-zbo	走吧	3
+zbo	嘴巴	3
 zC	在从	3
 zca	再次	3
 zce	自从	3

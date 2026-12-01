@@ -62,6 +62,12 @@ function filter.func(translation, env)
   order.stream(translation, function(candidate)
     return filter.needs_postponing(candidate, input, context, env.short_codes)
   end, function(candidate)
+    -- 同码长迁移：揉搓的三键简词归 rov；二键、标准四码与补辅不删候选。
+    local relocated_code = env.short_codes[candidate.text]
+    if candidate.text == "揉搓" and relocated_code == "rov" and input:len() == 3 and input ~= relocated_code
+        and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
+      return false
+    end
     -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
     local pinned = candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)
     return not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2

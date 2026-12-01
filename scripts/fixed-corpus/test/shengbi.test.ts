@@ -23,6 +23,19 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 		}
 	>;
 };
+
+test("五套 21×21 的 630 区全部占用，补位不再留下空桶", () => {
+	for (const [schema, data] of Object.entries(audit.schemas)) {
+		assert.equal(Object.keys(data.characters).length, 105, schema);
+		assert.deepEqual(data.vacantWordCodes, [], schema);
+		assert.equal(
+			Object.keys(data.words).length +
+				Object.keys(data.fallbackCharacters).length,
+			525,
+			schema,
+		);
+	}
+});
 const strokes = new Map<string, Set<string>>();
 for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
 	const [word, code] = line.split("\t");
@@ -211,6 +224,18 @@ test("拼系列声调笔仅在词语空桶补入可前置的讲，不重复较�
 	for (const schema of ["snow_lanpin", "snow_sanpin"]) {
 		const data = audit.schemas[schema];
 		assert.deepEqual(data.fallbackCharacters, { juo: "讲" });
+		// 专用尾字键虽不在 fixed.txt，也属于已有的一键入口。
+		const schemaText = read(`${schema}.schema.yaml`);
+		for (const [key, word] of [
+			[";", "的"],
+			["/", "了"],
+		]) {
+			assert.ok(schemaText.includes(`"${key}": ${word}`));
+			assert.equal(
+				Object.values(data.fallbackCharacters).includes(word),
+				false,
+			);
+		}
 		assert.equal(data.words.juo, undefined);
 		assert.equal(data.vacantWordCodes.includes("juo"), false);
 		const algebra = new SpellingAlgebra(

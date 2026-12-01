@@ -467,7 +467,7 @@ bh	包含
 bm	帮忙
 bp	被迫
 bt	八天
-bv	八十
+bv	本事
 bw	便于
 by	不行
 cc	层次
@@ -476,20 +476,19 @@ cr	从容
 cs	侧重
 cv	措施
 cw	次要
+cx	操持
 cz	词组
 dv	对手
 ff	夫妻
 fh	粉红
 fk	分开
 gb	关闭
-gr	个人
 gw	过于
 hb	何必
 hr	忽然
 hv	喝水
 hw	怀疑
 jh	维护
-jk	均可
 jy	进行
 kw	可以
 kz	筷子
@@ -501,7 +500,6 @@ mt	明天
 mv	没事
 ng	哪个
 pb	批驳
-pg	苹果
 pp	批评
 pw	配有
 qb	散步
@@ -511,7 +509,6 @@ qs	随之
 qv	四十
 qw	四月
 qx	算出
-qz	算作
 rc	如此
 rf	让其
 rv	人数
@@ -533,7 +530,7 @@ vr	收入
 vv	受伤
 vw	十月
 vx	输出
-vz	勺子
+vz	绳子
 wb	一步
 wc	依次
 wd	一旦
@@ -541,7 +538,6 @@ wf	一起
 wj	研究
 ws	一种
 ww	用于
-wx	远处
 wz	样子
 xb	吃吧
 xr	承认
@@ -549,7 +545,9 @@ xs	趁着
 xv	承受
 xw	持有
 xx	超出
+xz	虫子
 yj	行为
+zb	嘴巴
 zc	早餐
 zr	做人
 zs	坐着
@@ -623,6 +621,8 @@ gba	胳臂
 gbe	根本
 gbi	广播
 gbo	改变
+gra	感染
+gri	个人
 gvo	改善
 gvu	感受
 gwe	关于
@@ -654,6 +654,8 @@ jha	较好
 jhe	计划
 jhi	为何
 jhu	几乎
+jke	均可
+jki	挖苦
 jya	继续
 jye	无需
 jyi	较小
@@ -698,6 +700,8 @@ ngi	那个
 ngu	能够
 pba	旁边
 pbo	普遍
+pgi	苹果
+pgu	屁股
 phi	配合
 phu	平衡
 pme	平面
@@ -715,6 +719,7 @@ qco	四次
 qqi	四岁
 qro	三日
 qru	虽然
+qsa	扫帚
 qso	随着
 qsu	四周
 qvi	随手
@@ -725,6 +730,9 @@ qwe	所有
 qwi	三亿
 qwo	随意
 qwu	三月
+qza	嗓子
+qzi	算作
+rci	揉搓
 rfa	认清
 rfe	日期
 rfi	若非
@@ -742,6 +750,7 @@ rwe	若要
 rwo	日益
 rxa	认出
 rxi	日常
+rza	褥子
 sba	这边
 sbi	逐步
 sbu	准备
@@ -788,6 +797,7 @@ vwo	上衣
 vwu	使用
 vxa	删除
 vxi	时常
+vza	勺子
 wba	一边
 wbe	原本
 wbi	以便
@@ -820,6 +830,8 @@ wwe	由于
 wwi	原因
 wwo	意义
 wwu	有用
+wxe	应酬
+wxu	远处
 wza	原则
 wze	一再
 xba	成败
@@ -828,6 +840,7 @@ xbo	差别
 xsi	查找
 xso	穿着
 xsu	沉重
+xve	差事
 xvi	车上
 xvo	尝试
 xvu	产生

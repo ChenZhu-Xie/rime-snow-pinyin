@@ -55,7 +55,7 @@ cg	擦干
 cm	草莓
 gm	哥们
 px	平行
-pq	平整
+pq	脾气
 tn	头脑
 fc	这次 F f
 gc	刚才 G g
@@ -519,7 +519,7 @@ rvu	忍耐
 rvv	若干
 sa	随
 saa	思绪
-sai	算出
+sai	嗓子
 sao	所以
 sau	酸奶
 sav	随即

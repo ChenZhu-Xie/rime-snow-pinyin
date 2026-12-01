@@ -551,6 +551,7 @@ fqe	夫妻
 fqo	放弃
 fqu	番茄
 fwu	分量
+fza	贩子
 fze	否则
 fzo	房子
 fzu	负责

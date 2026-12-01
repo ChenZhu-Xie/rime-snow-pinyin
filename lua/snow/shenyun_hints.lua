@@ -16,14 +16,13 @@ local hints = {
       { code = "by", text = "不行", weight = 314220 },
       { code = "bm", text = "帮忙", weight = 307185 },
       { code = "bp", text = "被迫", weight = 163890 },
-      { code = "bv", text = "八十", weight = 75810 },
+      { code = "bv", text = "本事", weight = 94210 },
       { code = "bg", text = "悲观", weight = 50970 },
       { code = "bb", text = "八百", weight = 37055 },
       { code = "bt", text = "八天", weight = 10455 },
     },
     c = {
       { code = "cv", text = "措施", weight = 500742 },
-      { code = "cx", text = "财产", weight = 500334 },
       { code = "cc", text = "层次", weight = 500311 },
       { code = "cq", text = "参赛", weight = 264895 },
       { code = "cb", text = "从不", weight = 176865 },
@@ -31,6 +30,7 @@ local hints = {
       { code = "cs", text = "侧重", weight = 74785 },
       { code = "cz", text = "词组", weight = 49350 },
       { code = "cw", text = "次要", weight = 37675 },
+      { code = "cx", text = "操持", weight = 5665 },
     },
     d = {
       { code = "dr", text = "的人", weight = 502597 },
@@ -60,8 +60,8 @@ local hints = {
     },
     j = {
       { code = "jy", text = "进行", weight = 506223 },
+      { code = "jk", text = "健康", weight = 500982 },
       { code = "jh", text = "维护", weight = 500816 },
-      { code = "jk", text = "均可", weight = 435340 },
     },
     k = {
       { code = "kw", text = "可以", weight = 505814 },
@@ -100,6 +100,7 @@ local hints = {
     },
     q = {
       { code = "qr", text = "虽然", weight = 501774 },
+      { code = "qz", text = "所在", weight = 500471 },
       { code = "qc", text = "三次", weight = 244890 },
       { code = "qv", text = "四十", weight = 204370 },
       { code = "qs", text = "随之", weight = 199895 },
@@ -107,7 +108,6 @@ local hints = {
       { code = "qb", text = "散步", weight = 101880 },
       { code = "qq", text = "三岁", weight = 41440 },
       { code = "qx", text = "算出", weight = 32665 },
-      { code = "qz", text = "算作", weight = 17820 },
     },
     r = {
       { code = "rw", text = "人员", weight = 501851 },
@@ -144,9 +144,10 @@ local hints = {
       { code = "vw", text = "十月", weight = 159825 },
       { code = "vm", text = "是吗", weight = 108390 },
       { code = "vb", text = "书本", weight = 71010 },
-      { code = "vz", text = "勺子", weight = 16115 },
+      { code = "vz", text = "绳子", weight = 70385 },
     },
     w = {
+      { code = "wx", text = "用车", weight = 574181 },
       { code = "ws", text = "一种", weight = 502398 },
       { code = "wj", text = "研究", weight = 502125 },
       { code = "wf", text = "一起", weight = 500907 },
@@ -155,15 +156,14 @@ local hints = {
       { code = "wz", text = "样子", weight = 500347 },
       { code = "wb", text = "一步", weight = 437775 },
       { code = "wc", text = "依次", weight = 187645 },
-      { code = "wx", text = "远处", weight = 142255 },
     },
     x = {
-      { code = "xz", text = "创造", weight = 500567 },
       { code = "xw", text = "持有", weight = 497505 },
       { code = "xr", text = "承认", weight = 489895 },
       { code = "xv", text = "承受", weight = 260250 },
       { code = "xx", text = "超出", weight = 218645 },
       { code = "xs", text = "趁着", weight = 51125 },
+      { code = "xz", text = "虫子", weight = 46670 },
       { code = "xb", text = "吃吧", weight = 23370 },
     },
     y = {
@@ -171,7 +171,6 @@ local hints = {
     },
     z = {
       { code = "zz", text = "坐在", weight = 500324 },
-      { code = "zb", text = "资本", weight = 500278 },
       { code = "zq", text = "赠送", weight = 473365 },
       { code = "zw", text = "足以", weight = 300675 },
       { code = "zc", text = "早餐", weight = 272390 },
@@ -179,6 +178,7 @@ local hints = {
       { code = "zx", text = "早晨", weight = 189745 },
       { code = "zr", text = "做人", weight = 182380 },
       { code = "zs", text = "坐着", weight = 145710 },
+      { code = "zb", text = "嘴巴", weight = 121390 },
     },
   },
   snow_hepin = {
@@ -239,10 +239,10 @@ local hints = {
     k = {
       { code = "kw", text = "可以", weight = 505814 },
       { code = "kr", text = "客人", weight = 500378 },
+      { code = "kz", text = "可在", weight = 451280 },
       { code = "kx", text = "看出", weight = 246785 },
-      { code = "kv", text = "款式", weight = 238980 },
+      { code = "kv", text = "可使", weight = 195960 },
       { code = "kb", text = "课本", weight = 104570 },
-      { code = "kz", text = "筷子", weight = 76785 },
     },
     l = {
       { code = "ld", text = "零点", weight = 53865 },
@@ -273,6 +273,7 @@ local hints = {
     },
     q = {
       { code = "qr", text = "虽然", weight = 501774 },
+      { code = "qz", text = "所在", weight = 500471 },
       { code = "qv", text = "三十", weight = 340730 },
       { code = "qs", text = "四周", weight = 295070 },
       { code = "qc", text = "三次", weight = 244890 },
@@ -280,10 +281,9 @@ local hints = {
       { code = "qb", text = "散步", weight = 101880 },
       { code = "qq", text = "三岁", weight = 41440 },
       { code = "qx", text = "算出", weight = 32665 },
-      { code = "qz", text = "算作", weight = 17820 },
     },
     r = {
-      { code = "rc", text = "如此", weight = 500881 },
+      { code = "rc", text = "人才", weight = 501054 },
       { code = "rs", text = "认证", weight = 500664 },
       { code = "rw", text = "容易", weight = 500618 },
       { code = "rz", text = "日子", weight = 500313 },
@@ -320,6 +320,8 @@ local hints = {
       { code = "vz", text = "勺子", weight = 16115 },
     },
     w = {
+      { code = "wx", text = "用车", weight = 574181 },
+      { code = "wz", text = "原则", weight = 501014 },
       { code = "ww", text = "用于", weight = 500850 },
       { code = "wf", text = "引起", weight = 500698 },
       { code = "wj", text = "依据", weight = 500602 },
@@ -327,8 +329,6 @@ local hints = {
       { code = "wb", text = "一边", weight = 500405 },
       { code = "ws", text = "一致", weight = 458840 },
       { code = "wc", text = "依次", weight = 187645 },
-      { code = "wz", text = "椅子", weight = 155695 },
-      { code = "wx", text = "远处", weight = 142255 },
     },
     x = {
       { code = "xb", text = "承包", weight = 643225 },
@@ -346,12 +346,12 @@ local hints = {
       { code = "zw", text = "作用", weight = 501594 },
       { code = "zc", text = "再次", weight = 500577 },
       { code = "zz", text = "坐在", weight = 500324 },
-      { code = "zb", text = "资本", weight = 500278 },
       { code = "zq", text = "赠送", weight = 473365 },
       { code = "zs", text = "总之", weight = 385960 },
       { code = "zx", text = "最初", weight = 352770 },
       { code = "zv", text = "走势", weight = 250660 },
       { code = "zr", text = "做人", weight = 182380 },
+      { code = "zb", text = "走吧", weight = 87155 },
     },
   },
   snow_huandao = {
