@@ -24,7 +24,7 @@ c	c/si	ceng1 ceng2 ceng3 ceng4 cheng1 cheng2 cheng3 cheng4 cheng5 chong1 chong2 
 c	casi	ca1 ca3 ca4 cha1 cha2 cha3 cha4 chou1 chou2 chou3 chou4 chou5 chua1 chua2 chua3 chua4 cou1 cou2 cou3 cou4	0
 c	cesi	ce4 cei4 che1 che2 che3 che4 che5 chui1 chui2 chui3 chui4 cui1 cui3 cui4	0
 c	cisi	cai1 cai2 cai3 cai4 cai5 chai1 chai2 chai3 chai4 chi1 chi2 chi3 chi4 chi5 chuai1 chuai2 chuai3 chuai4 ci1 ci2 ci3 ci4 ci5	1
-c	cosi	cao1 cao2 cao3 cao4 chao1 chao2 chao3 chao4 chuo1 chuo4 cuo1 cuo2 cuo3 cuo4	0
+c	cosi	cao1 cao2 cao3 cao4 chao1 chao2 chao3 chao4 chuo1 chuo4 cuo1 cuo2 cuo3 cuo4 cuo5	0
 c	cusi	chu1 chu2 chu3 chu4 chu5 cu1 cu2 cu3 cu4	0
 c,	c,si	cang1 cang2 cang3 cang4 chang1 chang2 chang3 chang4 chang5 chuang1 chuang2 chuang3 chuang4	1
 c;	c;si	can1 can2 can3 can4 chan1 chan2 chan3 chan4 chan5 chuan1 chuan2 chuan3 chuan4 cuan1 cuan2 cuan3 cuan4	0
@@ -33,7 +33,7 @@ c/	c/si	ceng1 ceng2 ceng3 ceng4 cheng1 cheng2 cheng3 cheng4 cheng5 chong1 chong2
 ca	casi	ca1 ca3 ca4 cha1 cha2 cha3 cha4 chou1 chou2 chou3 chou4 chou5 chua1 chua2 chua3 chua4 cou1 cou2 cou3 cou4	0
 ce	cesi	ce4 cei4 che1 che2 che3 che4 che5 chui1 chui2 chui3 chui4 cui1 cui3 cui4	0
 ci	cisi	cai1 cai2 cai3 cai4 cai5 chai1 chai2 chai3 chai4 chi1 chi2 chi3 chi4 chi5 chuai1 chuai2 chuai3 chuai4 ci1 ci2 ci3 ci4 ci5	1
-co	cosi	cao1 cao2 cao3 cao4 chao1 chao2 chao3 chao4 chuo1 chuo4 cuo1 cuo2 cuo3 cuo4	0
+co	cosi	cao1 cao2 cao3 cao4 chao1 chao2 chao3 chao4 chuo1 chuo4 cuo1 cuo2 cuo3 cuo4 cuo5	0
 cu	cusi	chu1 chu2 chu3 chu4 chu5 cu1 cu2 cu3 cu4	0
 d	d,si	dang1 dang3 dang4 dang5	1
 d	d;si	dan1 dan2 dan3 dan4 dan5 dian1 dian2 dian3 dian4 duan1 duan3 duan4	1
@@ -56,7 +56,7 @@ du	dusi	du1 du2 du3 du4 du5	0
 f	f,si	fang1 fang2 fang3 fang4 fang5	0
 f	f;si	fan1 fan2 fan3 fan4 fan5	1
 f	f.si	fen1 fen2 fen3 fen4 fen5	0
-f	f/si	feng1 feng2 feng3 feng4	0
+f	f/si	feng1 feng2 feng3 feng4 feng5	0
 f	fasi	fa1 fa2 fa3 fa4 fa5 fou1 fou2 fou3 fou4	0
 f	fesi	fei1 fei2 fei3 fei4	0
 f	fosi	fiao4 fo2	0
@@ -64,7 +64,7 @@ f	fusi	fu1 fu2 fu3 fu4 fu5	0
 f,	f,si	fang1 fang2 fang3 fang4 fang5	0
 f;	f;si	fan1 fan2 fan3 fan4 fan5	1
 f.	f.si	fen1 fen2 fen3 fen4 fen5	0
-f/	f/si	feng1 feng2 feng3 feng4	0
+f/	f/si	feng1 feng2 feng3 feng4 feng5	0
 fa	fasi	fa1 fa2 fa3 fa4 fa5 fou1 fou2 fou3 fou4	0
 fe	fesi	fei1 fei2 fei3 fei4	0
 fo	fosi	fiao4 fo2	0
@@ -131,7 +131,7 @@ k	kasi	ka1 ka3 ka4 kou1 kou3 kou4 kou5 kua1 kua2 kua3 kua4	0
 k	kesi	ke1 ke2 ke3 ke4 ke5 kei1 kei4 kui1 kui2 kui3 kui4 kui5	1
 k	kisi	kai1 kai3 kai4 kuai1 kuai2 kuai3 kuai4 kuai5	0
 k	kosi	kao1 kao2 kao3 kao4 kuo4	0
-k	kusi	ku1 ku2 ku3 ku4	0
+k	kusi	ku1 ku2 ku3 ku4 ku5	0
 k,	k,si	kang1 kang2 kang3 kang4 kuang1 kuang2 kuang3 kuang4	0
 k;	k;si	kan1 kan3 kan4 kuan1 kuan3 kuan4	1
 k.	k.si	ken1 ken3 ken4 kun1 kun3 kun4	0
@@ -140,7 +140,7 @@ ka	kasi	ka1 ka3 ka4 kou1 kou3 kou4 kou5 kua1 kua2 kua3 kua4	0
 ke	kesi	ke1 ke2 ke3 ke4 ke5 kei1 kei4 kui1 kui2 kui3 kui4 kui5	1
 ki	kisi	kai1 kai3 kai4 kuai1 kuai2 kuai3 kuai4 kuai5	0
 ko	kosi	kao1 kao2 kao3 kao4 kuo4	0
-ku	kusi	ku1 ku2 ku3 ku4	0
+ku	kusi	ku1 ku2 ku3 ku4 ku5	0
 l	l,si	lang1 lang2 lang3 lang4 liang1 liang2 liang3 liang4 liang5	0
 l	l;si	lan2 lan3 lan4 lan5 lian1 lian2 lian3 lian4 lian5 luan2 luan3 luan4 lvan2 lvan3	0
 l	l.si	len2 len4 lin1 lin2 lin3 lin4 lun1 lun2 lun3 lun4	0

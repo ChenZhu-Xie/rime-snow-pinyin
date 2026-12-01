@@ -71,7 +71,7 @@ c	cuvk	cai2 cai3 cu2 cu3	1
 c	cvvk	cai1 cai5 cu1	0
 c	cxvk	cang1 cui1	0
 c	cyvk	cen2 cen3 cun2 cun3	0
-c	czvk	ci1 ci5 cuo1	0
+c	czvk	ci1 ci5 cuo1 cuo5	0
 ca	cavk	can4 cuan4	0
 cb	cbvk	cao1 cou1	0
 cc	ccvk	ca1 cong1	0
@@ -96,7 +96,7 @@ cu	cuvk	cai2 cai3 cu2 cu3	1
 cv	cvvk	cai1 cai5 cu1	0
 cx	cxvk	cang1 cui1	0
 cy	cyvk	cen2 cen3 cun2 cun3	0
-cz	czvk	ci1 ci5 cuo1	0
+cz	czvk	ci1 ci5 cuo1 cuo5	0
 d	davk	dan4 dian4 duan4	1
 d	dbvk	dao1 dao5 diao1 diu1 dou1	1
 d	dcvk	da1 da5 dia1 dong1	0
@@ -160,7 +160,7 @@ f	fhvk	fu4	0
 f	fivk	fan2 fan3	1
 f	flvk	fen4 feng4	0
 f	fmvk	fan1 fan5 fen1 fen5	0
-f	fnvk	feng1	0
+f	fnvk	feng1 feng5	0
 f	fovk	fo2	0
 f	fpvk	fa2 fa3	0
 f	frvk	feng2 feng3	0
@@ -181,7 +181,7 @@ fh	fhvk	fu4	0
 fi	fivk	fan2 fan3	1
 fl	flvk	fen4 feng4	0
 fm	fmvk	fan1 fan5 fen1 fen5	0
-fn	fnvk	feng1	0
+fn	fnvk	feng1 feng5	0
 fo	fovk	fo2	0
 fp	fpvk	fa2 fa3	0
 fr	frvk	feng2 feng3	0
@@ -365,7 +365,7 @@ k	krvk	keng3	0
 k	ksvk	kang4 kei4 kuang4 kui4	0
 k	ktvk	kou3	0
 k	kuvk	kai3 ku2 ku3 kuai2 kuai3	0
-k	kvvk	kai1 ku1 kuai1 kuai5	0
+k	kvvk	kai1 ku1 ku5 kuai1 kuai5	0
 k	kwvk	ke2 ke3	1
 k	kxvk	kang1 kei1 kuang1 kui1 kui5	0
 k	kyvk	ken3 kun3	0
@@ -389,7 +389,7 @@ kr	krvk	keng3	0
 ks	ksvk	kang4 kei4 kuang4 kui4	0
 kt	ktvk	kou3	0
 ku	kuvk	kai3 ku2 ku3 kuai2 kuai3	0
-kv	kvvk	kai1 ku1 kuai1 kuai5	0
+kv	kvvk	kai1 ku1 ku5 kuai1 kuai5	0
 kw	kwvk	ke2 ke3	1
 kx	kxvk	kang1 kei1 kuang1 kui1 kui5	0
 ky	kyvk	ken3 kun3	0

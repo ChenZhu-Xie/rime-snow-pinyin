@@ -42,7 +42,7 @@ c	cfek	can1 can2 can3 can4	0
 c	chek	cai1 cai2 cai3 cai4 cai5	1
 c	cjek	cu1 cu2 cu3 cu4	0
 c	ckek	ci1 ci2 ci3 ci4 ci5	0
-c	clek	cuo1 cuo2 cuo3 cuo4	0
+c	clek	cuo1 cuo2 cuo3 cuo4 cuo5	0
 c	cnek	cen1 cen2 cen3	0
 c	cpek	cang1 cang2 cang3 cang4	0
 c	crek	ceng1 ceng2 ceng3 ceng4	1
@@ -58,7 +58,7 @@ cf	cfek	can1 can2 can3 can4	0
 ch	chek	cai1 cai2 cai3 cai4 cai5	1
 cj	cjek	cu1 cu2 cu3 cu4	0
 ck	ckek	ci1 ci2 ci3 ci4 ci5	0
-cl	clek	cuo1 cuo2 cuo3 cuo4	0
+cl	clek	cuo1 cuo2 cuo3 cuo4 cuo5	0
 cn	cnek	cen1 cen2 cen3	0
 cp	cpek	cang1 cang2 cang3 cang4	0
 cr	crek	ceng1 ceng2 ceng3 ceng4	1
@@ -159,7 +159,7 @@ f	fmek	zhuang1 zhuang3 zhuang4	0
 f	fnek	fen1 fen2 fen3 fen4 fen5	0
 f	fpek	fang1 fang2 fang3 fang4 fang5	0
 f	fqek	zhua1 zhua3 zhua4	0
-f	frek	feng1 feng2 feng3 feng4	0
+f	frek	feng1 feng2 feng3 feng4 feng5	0
 f	fsek	fa1 fa2 fa3 fa4 fa5 zha1 zha2 zha3 zha4 zha5	0
 f	ftek	zhuan1 zhuan3 zhuan4	0
 f	fwek	fei1 fei2 fei3 fei4	0
@@ -180,7 +180,7 @@ fm	fmek	zhuang1 zhuang3 zhuang4	0
 fn	fnek	fen1 fen2 fen3 fen4 fen5	0
 fp	fpek	fang1 fang2 fang3 fang4 fang5	0
 fq	fqek	zhua1 zhua3 zhua4	0
-fr	frek	feng1 feng2 feng3 feng4	0
+fr	frek	feng1 feng2 feng3 feng4 feng5	0
 fs	fsek	fa1 fa2 fa3 fa4 fa5 zha1 zha2 zha3 zha4 zha5	0
 ft	ftek	zhuan1 zhuan3 zhuan4	0
 fw	fwek	fei1 fei2 fei3 fei4	0
@@ -311,7 +311,7 @@ k	keek	ke1 ke2 ke3 ke4 ke5	1
 k	kfek	kan1 kan3 kan4	1
 k	kgek	kuai1 kuai2 kuai3 kuai4 kuai5	0
 k	khek	kai1 kai3 kai4	0
-k	kjek	ku1 ku2 ku3 ku4	0
+k	kjek	ku1 ku2 ku3 ku4 ku5	0
 k	klek	kuo4	0
 k	kmek	kuang1 kuang2 kuang3 kuang4	0
 k	knek	ken1 ken3 ken4	0
@@ -330,7 +330,7 @@ ke	keek	ke1 ke2 ke3 ke4 ke5	1
 kf	kfek	kan1 kan3 kan4	1
 kg	kgek	kuai1 kuai2 kuai3 kuai4 kuai5	0
 kh	khek	kai1 kai3 kai4	0
-kj	kjek	ku1 ku2 ku3 ku4	0
+kj	kjek	ku1 ku2 ku3 ku4 ku5	0
 kl	klek	kuo4	0
 km	kmek	kuang1 kuang2 kuang3 kuang4	0
 kn	knek	ken1 ken3 ken4	0

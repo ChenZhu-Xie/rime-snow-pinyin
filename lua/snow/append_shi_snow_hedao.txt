@@ -47,7 +47,7 @@ c	ckvi	cao1 cao2 cao3 cao4	0
 c	clvi	can1 can2 can3 can4	0
 c	cmvi	cong1 cong2 cong3 cong4	0
 c	cnvi	cang1 cang2 cang3 cang4	0
-c	covi	cuo1 cuo2 cuo3 cuo4	0
+c	covi	cuo1 cuo2 cuo3 cuo4 cuo5	0
 c	cpvi	cui1 cui3 cui4	0
 c	ctvi	cuan1 cuan2 cuan3 cuan4	0
 c	cuvi	cu1 cu2 cu3 cu4	0
@@ -64,7 +64,7 @@ ck	ckvi	cao1 cao2 cao3 cao4	0
 cl	clvi	can1 can2 can3 can4	0
 cm	cmvi	cong1 cong2 cong3 cong4	0
 cn	cnvi	cang1 cang2 cang3 cang4	0
-co	covi	cuo1 cuo2 cuo3 cuo4	0
+co	covi	cuo1 cuo2 cuo3 cuo4 cuo5	0
 cp	cpvi	cui1 cui3 cui4	0
 ct	ctvi	cuan1 cuan2 cuan3 cuan4	0
 cu	cuvi	cu1 cu2 cu3 cu4	0
@@ -124,7 +124,7 @@ f	fdvi	fen1 fen2 fen3 fen4 fen5	0
 f	fevi	fei1 fei2 fei3 fei4	0
 f	fgvi	qun1 qun2 qun3 qun4	0
 f	fivi	qi1 qi2 qi3 qi4 qi5	1
-f	fjvi	feng1 feng2 feng3 feng4	0
+f	fjvi	feng1 feng2 feng3 feng4 feng5	0
 f	flvi	fan1 fan2 fan3 fan4 fan5	1
 f	fmvi	qiong1 qiong2 qiong3 qiong4	0
 f	fnvi	fang1 fang2 fang3 fang4 fang5	0
@@ -147,7 +147,7 @@ fd	fdvi	fen1 fen2 fen3 fen4 fen5	0
 fe	fevi	fei1 fei2 fei3 fei4	0
 fg	fgvi	qun1 qun2 qun3 qun4	0
 fi	fivi	qi1 qi2 qi3 qi4 qi5	1
-fj	fjvi	feng1 feng2 feng3 feng4	0
+fj	fjvi	feng1 feng2 feng3 feng4 feng5	0
 fl	flvi	fan1 fan2 fan3 fan4 fan5	1
 fm	fmvi	qiong1 qiong2 qiong3 qiong4	0
 fn	fnvi	fang1 fang2 fang3 fang4 fang5	0
@@ -304,7 +304,7 @@ k	kpvi	kui1 kui2 kui3 kui4 kui5	0
 k	kqvi	kuai1 kuai2 kuai3 kuai4 kuai5	0
 k	ksvi	kua1 kua2 kua3 kua4	0
 k	ktvi	kuan1 kuan3 kuan4	0
-k	kuvi	ku1 ku2 ku3 ku4	0
+k	kuvi	ku1 ku2 ku3 ku4 ku5	0
 k	kyvi	kou1 kou3 kou4 kou5	0
 ka	kavi	ka1 ka3 ka4	0
 kc	kcvi	kuang1 kuang2 kuang3 kuang4	0
@@ -323,7 +323,7 @@ kp	kpvi	kui1 kui2 kui3 kui4 kui5	0
 kq	kqvi	kuai1 kuai2 kuai3 kuai4 kuai5	0
 ks	ksvi	kua1 kua2 kua3 kua4	0
 kt	ktvi	kuan1 kuan3 kuan4	0
-ku	kuvi	ku1 ku2 ku3 ku4	0
+ku	kuvi	ku1 ku2 ku3 ku4 ku5	0
 ky	kyvi	kou1 kou3 kou4 kou5	0
 l	lavi	la1 la2 la3 la4 la5	0
 l	lbvi	lia1 lia2 lia3	0

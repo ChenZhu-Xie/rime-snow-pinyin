@@ -369,7 +369,7 @@ c	cuenwsjq	cun1 cun5	0
 c	cuenxsjq	cun3	0
 c	cuenysjq	cun2	0
 c	cueqsjq	cuo4	0
-c	cuewsjq	cuo1	0
+c	cuewsjq	cuo1 cuo5	0
 c	cuexsjq	cuo3	0
 c	cueysjq	cuo2	0
 c	cuqsjq	cu4	0
@@ -807,7 +807,7 @@ cu	cuenwsjq	cun1 cun5	0
 cu	cuenxsjq	cun3	0
 cu	cuenysjq	cun2	0
 cu	cueqsjq	cuo4	0
-cu	cuewsjq	cuo1	0
+cu	cuewsjq	cuo1 cuo5	0
 cu	cuexsjq	cuo3	0
 cu	cueysjq	cuo2	0
 cu	cuqsjq	cu4	0
@@ -838,7 +838,7 @@ cue	cuenwsjq	cun1 cun5	0
 cue	cuenxsjq	cun3	0
 cue	cuenysjq	cun2	0
 cue	cueqsjq	cuo4	0
-cue	cuewsjq	cuo1	0
+cue	cuewsjq	cuo1 cuo5	0
 cue	cuexsjq	cuo3	0
 cue	cueysjq	cuo2	0
 cuei	cueiqsjq	cui4	0
@@ -868,7 +868,7 @@ cuenw	cuenwsjq	cun1 cun5	0
 cuenx	cuenxsjq	cun3	0
 cueny	cuenysjq	cun2	0
 cueq	cueqsjq	cuo4	0
-cuew	cuewsjq	cuo1	0
+cuew	cuewsjq	cuo1 cuo5	0
 cuex	cuexsjq	cuo3	0
 cuey	cueysjq	cuo2	0
 cuq	cuqsjq	cu4	0
@@ -1228,7 +1228,7 @@ f	feiwsjq	fei1	0
 f	feixsjq	fei3	0
 f	feiysjq	fei2	0
 f	fengqsjq	feng4	0
-f	fengwsjq	feng1	0
+f	fengwsjq	feng1 feng5	0
 f	fengxsjq	feng3	0
 f	fengysjq	feng2	0
 f	fenqsjq	fen4	0
@@ -1286,7 +1286,7 @@ fe	feiwsjq	fei1	0
 fe	feixsjq	fei3	0
 fe	feiysjq	fei2	0
 fe	fengqsjq	feng4	0
-fe	fengwsjq	feng1	0
+fe	fengwsjq	feng1 feng5	0
 fe	fengxsjq	feng3	0
 fe	fengysjq	feng2	0
 fe	fenqsjq	fen4	0
@@ -1303,7 +1303,7 @@ feiw	feiwsjq	fei1	0
 feix	feixsjq	fei3	0
 feiy	feiysjq	fei2	0
 fen	fengqsjq	feng4	0
-fen	fengwsjq	feng1	0
+fen	fengwsjq	feng1 feng5	0
 fen	fengxsjq	feng3	0
 fen	fengysjq	feng2	0
 fen	fenqsjq	fen4	0
@@ -1311,11 +1311,11 @@ fen	fenwsjq	fen1 fen5	0
 fen	fenxsjq	fen3	0
 fen	fenysjq	fen2	0
 feng	fengqsjq	feng4	0
-feng	fengwsjq	feng1	0
+feng	fengwsjq	feng1 feng5	0
 feng	fengxsjq	feng3	0
 feng	fengysjq	feng2	0
 fengq	fengqsjq	feng4	0
-fengw	fengwsjq	feng1	0
+fengw	fengwsjq	feng1 feng5	0
 fengx	fengxsjq	feng3	0
 fengy	fengysjq	feng2	0
 fenq	fenqsjq	fen4	0
@@ -2516,7 +2516,7 @@ k	kuenwsjq	kun1	0
 k	kuenxsjq	kun3	0
 k	kueqsjq	kuo4	0
 k	kuqsjq	ku4	0
-k	kuwsjq	ku1	0
+k	kuwsjq	ku1 ku5	0
 k	kuxsjq	ku3	0
 k	kuysjq	ku2	0
 k	kvanqsjq	quan4	0
@@ -2793,7 +2793,7 @@ ku	kuenwsjq	kun1	0
 ku	kuenxsjq	kun3	0
 ku	kueqsjq	kuo4	0
 ku	kuqsjq	ku4	0
-ku	kuwsjq	ku1	0
+ku	kuwsjq	ku1 ku5	0
 ku	kuxsjq	ku3	0
 ku	kuysjq	ku2	0
 kua	kuaiqsjq	kuai4	0
@@ -2877,7 +2877,7 @@ kuenw	kuenwsjq	kun1	0
 kuenx	kuenxsjq	kun3	0
 kueq	kueqsjq	kuo4	0
 kuq	kuqsjq	ku4	0
-kuw	kuwsjq	ku1	0
+kuw	kuwsjq	ku1 ku5	0
 kux	kuxsjq	ku3	0
 kuy	kuysjq	ku2	0
 kv	kvanqsjq	quan4	0

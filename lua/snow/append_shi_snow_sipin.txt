@@ -95,7 +95,7 @@ buue	buuvia	biao2	0
 buui	buuvia	biao1	0
 buuo	buuvia	bu3	0
 buuu	buuvia	biao3	0
-c	cvia	ca1 ca3 ca4 cai1 cai2 cai3 cai4 cai5 can1 can2 can3 can4 cang1 cang2 cang3 cang4 cao1 cao2 cao3 cao4 ce4 cei4 cen1 cen2 cen3 ceng1 ceng2 ceng3 ceng4 ci1 ci2 ci3 ci4 ci5 cong1 cong2 cong3 cong4 cou1 cou2 cou3 cou4 cu1 cu2 cu3 cu4 cuan1 cuan2 cuan3 cuan4 cui1 cui3 cui4 cun1 cun2 cun3 cun4 cun5 cuo1 cuo2 cuo3 cuo4	1
+c	cvia	ca1 ca3 ca4 cai1 cai2 cai3 cai4 cai5 can1 can2 can3 can4 cang1 cang2 cang3 cang4 cao1 cao2 cao3 cao4 ce4 cei4 cen1 cen2 cen3 ceng1 ceng2 ceng3 ceng4 ci1 ci2 ci3 ci4 ci5 cong1 cong2 cong3 cong4 cou1 cou2 cou3 cou4 cu1 cu2 cu3 cu4 cuan1 cuan2 cuan3 cuan4 cui1 cui3 cui4 cun1 cun2 cun3 cun4 cun5 cuo1 cuo2 cuo3 cuo4 cuo5	1
 ca	cavia	ca1 ca3 ca4 cai1 cai2 cai3 cai4 cai5 can1 can2 can3 can4 cang1 cang2 cang3 cang4 cao1 cao2 cao3 cao4	1
 caa	caavia	ca4	0
 caao	caavia	ca4	0
@@ -150,7 +150,7 @@ cioo	ciovia	ci5	0
 ciou	ciovia	cuan3	0
 ciu	ciuvia	ci3	0
 ciuo	ciuvia	ci3	0
-co	covia	cong1 cong2 cong3 cong4 cou1 cou2 cou3 cou4 cuo1 cuo2 cuo3 cuo4	0
+co	covia	cong1 cong2 cong3 cong4 cou1 cou2 cou3 cou4 cuo1 cuo2 cuo3 cuo4 cuo5	0
 coa	coavia	cuo4	0
 coao	coavia	cuo4	0
 coe	coevia	cong1 cong2 cong3 cong4 cuo2	0
@@ -161,6 +161,8 @@ coeo	coevia	cuo2	0
 coeu	coevia	cong3	0
 coi	coivia	cuo1	0
 coio	coivia	cuo1	0
+coo	coovia	cuo5	0
+cooo	coovia	cuo5	0
 cou	couvia	cou1 cou2 cou3 cou4 cuo3	0
 coua	couvia	cou4	0
 coue	couvia	cou2	0
@@ -286,7 +288,7 @@ duua	duuvia	diao4	0
 duui	duuvia	diao1	0
 duuo	duuvia	dia3 du3	0
 duuu	duuvia	diao3	0
-f	fvia	fa1 fa2 fa3 fa4 fa5 fan1 fan2 fan3 fan4 fan5 fang1 fang2 fang3 fang4 fang5 fei1 fei2 fei3 fei4 fen1 fen2 fen3 fen4 fen5 feng1 feng2 feng3 feng4 fiao4 fo2 fou1 fou2 fou3 fou4 fu1 fu2 fu3 fu4 fu5 ya1 ya2 ya3 ya4 ya5 yai2 yan1 yan2 yan3 yan4 yang1 yang2 yang3 yang4 yang5 yao1 yao2 yao3 yao4 ye1 ye2 ye3 ye4 ye5 yi1 yi2 yi3 yi4 yi5 yin1 yin2 yin3 yin4 ying1 ying2 ying3 ying4 ying5 yo1 yo2 yo3 yo5 yong1 yong2 yong3 yong4 yong5 you1 you2 you3 you4 you5	1
+f	fvia	fa1 fa2 fa3 fa4 fa5 fan1 fan2 fan3 fan4 fan5 fang1 fang2 fang3 fang4 fang5 fei1 fei2 fei3 fei4 fen1 fen2 fen3 fen4 fen5 feng1 feng2 feng3 feng4 feng5 fiao4 fo2 fou1 fou2 fou3 fou4 fu1 fu2 fu3 fu4 fu5 ya1 ya2 ya3 ya4 ya5 yai2 yan1 yan2 yan3 yan4 yang1 yang2 yang3 yang4 yang5 yao1 yao2 yao3 yao4 ye1 ye2 ye3 ye4 ye5 yi1 yi2 yi3 yi4 yi5 yin1 yin2 yin3 yin4 ying1 ying2 ying3 ying4 ying5 yo1 yo2 yo3 yo5 yong1 yong2 yong3 yong4 yong5 you1 you2 you3 you4 you5	1
 fa	favia	fa1 fa2 fa3 fa4 fa5 fan1 fan2 fan3 fan4 fan5 fang1 fang2 fang3 fang4 fang5	1
 faa	faavia	fa4	0
 faao	faavia	fa4	0
@@ -306,14 +308,14 @@ faoo	faovia	fa5 fan5	0
 faou	faovia	fan3	0
 fau	fauvia	fa3	0
 fauo	fauvia	fa3	0
-fe	fevia	fei1 fei2 fei3 fei4 fen1 fen2 fen3 fen4 fen5 feng1 feng2 feng3 feng4 ye1 ye2 ye3 ye4 ye5	1
+fe	fevia	fei1 fei2 fei3 fei4 fen1 fen2 fen3 fen4 fen5 feng1 feng2 feng3 feng4 feng5 ye1 ye2 ye3 ye4 ye5	1
 fea	feavia	ye4	0
 feao	feavia	ye4	0
-fee	feevia	feng1 feng2 feng3 feng4 ye2	0
+fee	feevia	feng1 feng2 feng3 feng4 feng5 ye2	0
 feea	feevia	feng4	0
 feee	feevia	feng2	0
 feei	feevia	feng1	0
-feeo	feevia	ye2	0
+feeo	feevia	feng5 ye2	0
 feeu	feevia	feng3	0
 fei	feivia	fei1 fei2 fei3 fei4 ye1	0
 feia	feivia	fei4	0
@@ -680,7 +682,7 @@ juue	juuvia	jiao2	0
 juui	juuvia	jiao1	0
 juuo	juuvia	jia3	0
 juuu	juuvia	jiao3	0
-k	kvia	ka1 ka3 ka4 kai1 kai3 kai4 kan1 kan3 kan4 kang1 kang2 kang3 kang4 kao1 kao2 kao3 kao4 ke1 ke2 ke3 ke4 ke5 kei1 kei4 ken1 ken3 ken4 keng1 keng3 kong1 kong3 kong4 kou1 kou3 kou4 kou5 ku1 ku2 ku3 ku4 kua1 kua2 kua3 kua4 kuai1 kuai2 kuai3 kuai4 kuai5 kuan1 kuan3 kuan4 kuang1 kuang2 kuang3 kuang4 kui1 kui2 kui3 kui4 kui5 kun1 kun3 kun4 kuo4 yu1 yu2 yu3 yu4 yuan1 yuan2 yuan3 yuan4 yuan5 yue1 yue2 yue3 yue4 yue5 yun1 yun2 yun3 yun4	1
+k	kvia	ka1 ka3 ka4 kai1 kai3 kai4 kan1 kan3 kan4 kang1 kang2 kang3 kang4 kao1 kao2 kao3 kao4 ke1 ke2 ke3 ke4 ke5 kei1 kei4 ken1 ken3 ken4 keng1 keng3 kong1 kong3 kong4 kou1 kou3 kou4 kou5 ku1 ku2 ku3 ku4 ku5 kua1 kua2 kua3 kua4 kuai1 kuai2 kuai3 kuai4 kuai5 kuan1 kuan3 kuan4 kuang1 kuang2 kuang3 kuang4 kui1 kui2 kui3 kui4 kui5 kun1 kun3 kun4 kuo4 yu1 yu2 yu3 yu4 yuan1 yuan2 yuan3 yuan4 yuan5 yue1 yue2 yue3 yue4 yue5 yun1 yun2 yun3 yun4	1
 ka	kavia	ka1 ka3 ka4 kai1 kai3 kai4 kan1 kan3 kan4 kang1 kang2 kang3 kang4 kao1 kao2 kao3 kao4 yu1 yu2 yu3 yu4 yun1 yun2 yun3 yun4	1
 kaa	kaavia	ka4 yu4	1
 kaao	kaavia	ka4 yu4	1
@@ -766,7 +768,7 @@ koua	kouvia	kou4	0
 koui	kouvia	kou1	0
 kouo	kouvia	kou5 yue3	0
 kouu	kouvia	kou3	0
-ku	kuvia	ku1 ku2 ku3 ku4 kui1 kui2 kui3 kui4 kui5 kun1 kun3 kun4	0
+ku	kuvia	ku1 ku2 ku3 ku4 ku5 kui1 kui2 kui3 kui4 kui5 kun1 kun3 kun4	0
 kua	kuavia	ku4	0
 kuao	kuavia	ku4	0
 kue	kuevia	ku2	0
@@ -777,9 +779,10 @@ kuie	kuivia	kui2	0
 kuii	kuivia	kui1	0
 kuio	kuivia	ku1 kui5	0
 kuiu	kuivia	kui3	0
-kuo	kuovia	kun1 kun3 kun4	0
+kuo	kuovia	ku5 kun1 kun3 kun4	0
 kuoa	kuovia	kun4	0
 kuoi	kuovia	kun1	0
+kuoo	kuovia	ku5	0
 kuou	kuovia	kun3	0
 kuu	kuuvia	ku3	0
 kuuo	kuuvia	ku3	0

@@ -39,7 +39,7 @@ c	chkf	cu1 cu2 cu3 cu4 su1 su2 su3 su4 su5	0
 c	cjkf	cong1 cong2 cong3 cong4 song1 song2 song3 song4	0
 c	ckkf	cai1 cai2 cai3 cai4 cai5 sai1 sai2 sai3 sai4	1
 c	clkf	ca1 ca3 ca4 sa1 sa3 sa4 sa5	0
-c	cmkf	cuo1 cuo2 cuo3 cuo4 suo1 suo2 suo3 suo4 suo5	0
+c	cmkf	cuo1 cuo2 cuo3 cuo4 cuo5 suo1 suo2 suo3 suo4 suo5	0
 c	cnkf	can1 can2 can3 can4 san1 san3 san4 san5	1
 c	crkf	ceng1 ceng2 ceng3 ceng4 seng1 seng4	1
 c	cskf	ce4 se1 se4	0
@@ -56,7 +56,7 @@ ch	chkf	cu1 cu2 cu3 cu4 su1 su2 su3 su4 su5	0
 cj	cjkf	cong1 cong2 cong3 cong4 song1 song2 song3 song4	0
 ck	ckkf	cai1 cai2 cai3 cai4 cai5 sai1 sai2 sai3 sai4	1
 cl	clkf	ca1 ca3 ca4 sa1 sa3 sa4 sa5	0
-cm	cmkf	cuo1 cuo2 cuo3 cuo4 suo1 suo2 suo3 suo4 suo5	0
+cm	cmkf	cuo1 cuo2 cuo3 cuo4 cuo5 suo1 suo2 suo3 suo4 suo5	0
 cn	cnkf	can1 can2 can3 can4 san1 san3 san4 san5	1
 cr	crkf	ceng1 ceng2 ceng3 ceng4 seng1 seng4	1
 cs	cskf	ce4 se1 se4	0
@@ -154,7 +154,7 @@ f	fjkf	fo2	0
 f	flkf	fa1 fa2 fa3 fa4 fa5	0
 f	fnkf	fan1 fan2 fan3 fan4 fan5	1
 f	fqkf	fiao4	0
-f	frkf	feng1 feng2 feng3 feng4	0
+f	frkf	feng1 feng2 feng3 feng4 feng5	0
 f	fwkf	fou1 fou2 fou3 fou4	0
 f	fykf	fang1 fang2 fang3 fang4 fang5	0
 fd	fdkf	fei1 fei2 fei3 fei4	0
@@ -164,7 +164,7 @@ fj	fjkf	fo2	0
 fl	flkf	fa1 fa2 fa3 fa4 fa5	0
 fn	fnkf	fan1 fan2 fan3 fan4 fan5	1
 fq	fqkf	fiao4	0
-fr	frkf	feng1 feng2 feng3 feng4	0
+fr	frkf	feng1 feng2 feng3 feng4 feng5	0
 fw	fwkf	fou1 fou2 fou3 fou4	0
 fy	fykf	fang1 fang2 fang3 fang4 fang5	0
 g	gbkf	gun1 gun3 gun4	0
@@ -433,7 +433,7 @@ p	pdkf	kei1 kei4 pei1 pei2 pei3 pei4	0
 p	pekf	ken1 ken3 ken4 pen1 pen2 pen3 pen4	0
 p	pfkf	pi1 pi2 pi3 pi4 pi5	0
 p	pgkf	ping1 ping2 ping3 ping4	0
-p	phkf	ku1 ku2 ku3 ku4 pu1 pu2 pu3 pu4 pu5	0
+p	phkf	ku1 ku2 ku3 ku4 ku5 pu1 pu2 pu3 pu4 pu5	0
 p	pjkf	kong1 kong3 kong4 po1 po2 po3 po4 po5	1
 p	pkkf	kai1 kai3 kai4 pai1 pai2 pai3 pai4	0
 p	plkf	ka1 ka3 ka4 pa1 pa2 pa3 pa4 pa5 pia1 pia4	1
@@ -454,7 +454,7 @@ pd	pdkf	kei1 kei4 pei1 pei2 pei3 pei4	0
 pe	pekf	ken1 ken3 ken4 pen1 pen2 pen3 pen4	0
 pf	pfkf	pi1 pi2 pi3 pi4 pi5	0
 pg	pgkf	ping1 ping2 ping3 ping4	0
-ph	phkf	ku1 ku2 ku3 ku4 pu1 pu2 pu3 pu4 pu5	0
+ph	phkf	ku1 ku2 ku3 ku4 ku5 pu1 pu2 pu3 pu4 pu5	0
 pj	pjkf	kong1 kong3 kong4 po1 po2 po3 po4 po5	1
 pk	pkkf	kai1 kai3 kai4 pai1 pai2 pai3 pai4	0
 pl	plkf	ka1 ka3 ka4 pa1 pa2 pa3 pa4 pa5 pia1 pia4	1
