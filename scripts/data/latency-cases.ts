@@ -620,11 +620,12 @@ for (const schema of [
 	"snow_sanpin",
 	"snow_liandao",
 ]) {
+	const code = schema === "snow_lanpin" || schema === "snow_sanpin" ? "bu" : "bi";
 	LATENCY_CASES[schema].push(
-		{ id: "shengbi", keys: "bv", page: "把", source: "docs/shengbi.md" },
+		{ id: "shengbi", keys: code, page: "把", source: "docs/shengbi.md" },
 		{
 			id: "shengbi-popping",
-			keys: "bvb",
+			keys: code + "b",
 			commit: "把",
 			source: "docs/shengbi.md",
 		},
@@ -633,7 +634,7 @@ for (const schema of [
 
 for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "措施", "cvo", "测试"],
-	["snow_hepin", "cv", "从事", "cvi", "措施"],
+	["snow_hepin", "cv", "次数", "cvi", "措施"],
 	["snow_huandao", "yy", "学习", "yyo", "学校"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -680,7 +681,7 @@ for (const schema of [
 	LATENCY_CASES[schema].push({
 		id: "functional-character",
 		keys: "yu",
-		page: "用",
+		page: schema === "snow_lanpin" || schema === "snow_sanpin" ? "以" : "用",
 		source: "docs/shengbi.md",
 	});
 }
