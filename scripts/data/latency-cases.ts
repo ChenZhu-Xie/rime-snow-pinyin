@@ -620,7 +620,8 @@ for (const schema of [
 	"snow_sanpin",
 	"snow_liandao",
 ]) {
-	const code = schema === "snow_lanpin" || schema === "snow_sanpin" ? "bu" : "bi";
+	const code =
+		schema === "snow_lanpin" || schema === "snow_sanpin" ? "bu" : "bi";
 	LATENCY_CASES[schema].push(
 		{ id: "shengbi", keys: code, page: "把", source: "docs/shengbi.md" },
 		{
