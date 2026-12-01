@@ -33,7 +33,7 @@ for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile).sort()) {
 }
 lines.push(
 	"",
-	"冰雪兰道 `fd` 固定「费」，不再固定「肥／肺」。各方案保留声韵与五辅映射；三键词位没有合格候选时留空，105 个声笔字仍按实际声母与首笔逐桶检查。",
+	"冰雪兰道 `fd` 固定「费」，不再固定「肥／肺」。各方案保留声韵与五辅映射；三键词位没有合格候选时留空，105 个声辅字按实际声母及本槽的声调或首笔逐槽检查。",
 	"",
 );
 const output = lines.join("\n");

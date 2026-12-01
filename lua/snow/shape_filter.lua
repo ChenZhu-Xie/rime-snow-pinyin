@@ -411,6 +411,15 @@ function filter.init(env)
   env.jiandao_shape_cache = {}
 end
 
+local function short_character_prompt(id, code)
+  local key = code:sub(2)
+  if (id == "snow_lanpin" or id == "snow_sanpin") and key ~= "o"
+      and not (id == "snow_sanpin" and (code == "kv" or code == "ri")) then
+    return " 声调[" .. key .. "]"
+  end
+  return " 首笔[" .. key .. "]"
+end
+
 ---@param text string
 ---@param shape_input string
 ---@param env ShapeFilterEnv
@@ -423,16 +432,16 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")
       and utf8.len(text) == 1 and candidate
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
-    return true, " 首笔[" .. state.current:sub(2) .. "]", nil
+    return true, short_character_prompt(state.id, state.current), nil
   end
-  -- 声笔字的第二码是首笔，不是部件或声调；固顶表已验证该 105 字的首笔。
+  -- 固顶生成时已按本方案的读音或首笔验证声辅字。
   if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]$")
       and shape_input:match("^[aviuo]$") and utf8.len(text) == 1
       and candidate and (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then
-    return true, " 首笔[" .. shape_input .. "]", nil
+    return true, short_character_prompt(state.id, state.current .. shape_input), nil
   end
   -- 明确加辅时，只保留完整输入码上显式固顶的英数。
   if shape_input ~= "" and text:match("^[A-Za-z0-9]+$") then
@@ -528,7 +537,7 @@ function filter.func(translation, env)
     if show then
       if comment then snow.comment(candidate, comment) end
       if prompt then
-        if prompt:sub(1, #" 首笔[") == " 首笔[" then
+        if prompt:match("^ 首笔%[") or prompt:match("^ 声调%[") then
           candidate.preedit = state.current:sub(1, 1) .. prompt
         else
           candidate.preedit = candidate.preedit .. prompt

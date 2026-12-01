@@ -38,7 +38,8 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpi
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", key, env,
       { id = id, current = "b" }, { comment = "📌" })
-    assert(accepted and prompt == " 首笔[" .. key .. "]", id .. ": " .. key)
+    local tone = (id == "snow_lanpin" or id == "snow_sanpin") and key ~= "o"
+    assert(accepted and prompt == (tone and " 声调[" or " 首笔[") .. key .. "]", id .. ": " .. key)
   end
 end
 state.id = "snow_landao"
@@ -63,6 +64,6 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", "", env,
       { id = id, current = "b" .. key }, { comment = "📌" })
-    assert(accepted and prompt == " 首笔[" .. key .. "]", id .. ": embedded " .. key)
+    assert(accepted and prompt == (key == "o" and " 首笔[" or " 声调[") .. key .. "]", id .. ": embedded " .. key)
   end
 end

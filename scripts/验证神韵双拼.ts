@@ -122,6 +122,7 @@ for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
 				{ derive: false },
 			),
 			[...ones, "的", "了"],
+			file.includes("lanpin") ? "tone" : "shape",
 		),
 	);
 }

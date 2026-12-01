@@ -720,8 +720,18 @@ export function pronunciationCodes(
 			shengbiFixedCodes.set(scheme.schemaId, shortcuts);
 		}
 		const code = shortcuts.get(word);
+		const usesTone =
+			code &&
+			scheme.auxiliaryMode === "tone" &&
+			code[1] !== "o" &&
+			!(scheme.schemaId === "snow_sanpin" && (code === "kv" || code === "ri"));
 		if (
 			code &&
+			(!usesTone ||
+				code[1] ===
+					semantics["21x21"].toneKeysByTone[
+						Number(toneOf(syllables[0])) - 1
+					]) &&
 			soundCodes(scheme, syllables[0]).some((sound) => sound[0] === code[0])
 		)
 			result.set(code, { code, mainLength: 1, auxiliaryLength: 1 });

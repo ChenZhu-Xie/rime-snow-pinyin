@@ -81,9 +81,20 @@ export const shengbiAudit = new Map<
 export function shengbiCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
+	auxiliary: "shape" | "tone",
 ) {
 	const used = new Set(reserved);
-	const pools = new Map<string, Array<{ word: string; weight: number }>>();
+	type Choice = { word: string; weight: number };
+	const strokePools = new Map<string, Choice[]>();
+	const tones = new Map<string, Choice[]>();
+	const maxReadingWeight = new Map<string, number>();
+	if (auxiliary === "tone") {
+		for (const entry of characters)
+			maxReadingWeight.set(
+				entry.word,
+				Math.max(entry.weight, maxReadingWeight.get(entry.word) ?? 0),
+			);
+	}
 	for (const entry of characters) {
 		if (
 			entry.weight <= 2 ||
@@ -94,26 +105,41 @@ export function shengbiCharacters(
 			continue;
 		const stroke = strokes.get(entry.word);
 		const first = algebra.apply(entry.syllables[0])[0];
-		if (!stroke || !first) continue;
+		if (!first) continue;
+		const weight = characterFrequency.get(entry.word) ?? entry.weight;
+		const tone = toneOf(entry.syllables[0]);
+		if (auxiliary === "tone" && tone && Number(tone) <= 4) {
+			const code = first + semantics.toneKeysByTone[Number(tone) - 1];
+			const values = tones.get(code) ?? [];
+			values.push({
+				word: entry.word,
+				weight: weight * (entry.weight / maxReadingWeight.get(entry.word)!),
+			});
+			tones.set(code, values);
+		}
+		if (!stroke) continue;
 		const code = first + strokeKeys[stroke];
-		const values = pools.get(code) ?? [];
+		const values = strokePools.get(code) ?? [];
 		values.push({
 			word: entry.word,
-			weight: characterFrequency.get(entry.word) ?? entry.weight,
+			weight,
 		});
-		pools.set(code, values);
+		strokePools.set(code, values);
 	}
 	const result = new Map<string, string>();
-	for (const code of [...pools.keys()].sort(
-		(a, b) => pools.get(a)!.length - pools.get(b)!.length || a.localeCompare(b),
-	)) {
-		const selected = pools
-			.get(code)!
-			.sort(compareFunctional)
-			.find((entry) => !used.has(entry.word));
-		if (!selected) throw new Error(`声笔码 ${code} 没有不重复的单字`);
-		result.set(code, selected.word);
-		used.add(selected.word);
+	for (const pool of [tones, strokePools]) {
+		for (const code of [...pool.keys()].sort(
+			(a, b) => pool.get(a)!.length - pool.get(b)!.length || a.localeCompare(b),
+		)) {
+			if (result.has(code)) continue;
+			const selected = pool
+				.get(code)!
+				.sort(compareFunctional)
+				.find((entry) => !used.has(entry.word));
+			if (!selected) continue;
+			result.set(code, selected.word);
+			used.add(selected.word);
+		}
 	}
 	if (result.size !== 105)
 		throw new Error(
@@ -145,7 +171,11 @@ export function migrateShengbiFixed(
 				return [code, text.split(" ")[0]];
 			}),
 	);
-	const shengbi = shengbiCharacters(algebra, [...ones.values(), "的", "了"]);
+	const shengbi = shengbiCharacters(
+		algebra,
+		[...ones.values(), "的", "了"],
+		auxiliary,
+	);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();

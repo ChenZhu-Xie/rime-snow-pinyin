@@ -62,7 +62,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			}),
 	);
 	const data = audit.schemas[scheme.schemaId];
-	test(`${scheme.schemaId}：105 个声笔字覆盖真实声母与首笔，和一简字、长码固顶无重复`, () => {
+	test(`${scheme.schemaId}：105 个声辅字覆盖真实声母与本槽调辅或首笔，和一简字、长码固顶无重复`, () => {
 		const ones = new Set(
 			[...rows]
 				.filter(([code]) => code.length === 1)
@@ -84,10 +84,28 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 		};
 		for (const [code, word] of Object.entries(data.characters)) {
 			assert.equal(ones.has(word), false, `${code} ${word}`);
-			assert.ok(
-				strokes.get(word)?.has(digits[code[1]]),
-				`${code} ${word} 首笔`,
-			);
+			const toneLayout =
+				scheme.schemaId === "snow_lanpin" || scheme.schemaId === "snow_sanpin";
+			const strokeSlot =
+				!toneLayout ||
+				code[1] === "o" ||
+				(scheme.schemaId === "snow_sanpin" && ["kv", "ri"].includes(code));
+			if (strokeSlot)
+				assert.ok(
+					strokes.get(word)?.has(digits[code[1]]),
+					`${code} ${word} 首笔`,
+				);
+			else
+				assert.ok(
+					readings
+						.get(word)
+						?.some(
+							(reading) =>
+								algebra.apply(reading)[0] === code[0] &&
+								"ivua"[Number(reading.at(-1)) - 1] === code[1],
+						),
+					`${code} ${word} 声调`,
+				);
 			assert.ok(
 				readings
 					.get(word)

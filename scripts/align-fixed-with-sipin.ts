@@ -960,11 +960,11 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 	// Freeze short character assignments before allocating standard bases.
 	// A longer auxiliary-code assignment must never reserve a word against its base.
 	if (target.kind === "21x21") {
-		for (const word of shengbiCharacters(algebra, [
-			...ones.values(),
-			"的",
-			"了",
-		]).values())
+		for (const word of shengbiCharacters(
+			algebra,
+			[...ones.values(), "的", "了"],
+			target.auxiliary,
+		).values())
 			reservedOneKeyWords.add(word);
 	}
 	const bases = baseReferences(algebra, reservedOneKeyWords);
@@ -1133,7 +1133,11 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 	const ones = oneKeyReferences(algebra);
 	const bases = baseReferences(algebra, [
 		...ones.values(),
-		...shengbiCharacters(algebra, [...ones.values(), "的", "了"]).values(),
+		...shengbiCharacters(
+			algebra,
+			[...ones.values(), "的", "了"],
+			target.auxiliary,
+		).values(),
 	]);
 	const phrases = phraseReferences(algebra, loadVacancyFallbackSyllables());
 	const sections = new Map<string, string[]>();
