@@ -19,7 +19,8 @@ const tree = (dir: string) => {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const path = join(dir, entry.name);
 		if (entry.isDirectory() && entry.name !== ".git") tree(path);
-		else if (entry.isFile() && /\.(lua|txt|yaml)$/.test(entry.name)) add(path);
+		else if (entry.isFile() && /\.(lua|txt|yaml|ts|json)$/.test(entry.name))
+			add(path);
 	}
 };
 for (const name of readdirSync(ROOT))
@@ -27,6 +28,14 @@ for (const name of readdirSync(ROOT))
 		add(rootPath(name));
 tree(rootPath("lua/snow"));
 tree(rootPath("deps/rime-radical-pinyin"));
+tree(rootPath("scripts/lib"));
+tree(rootPath("config"));
+for (const name of [
+	"generate_full_benchmark_reports.ts",
+	"exact_500_articles.ts",
+	"experiments/benchmark-long-corpus.ts",
+])
+	add(rootPath("scripts", name));
 add(rootPath("output/append-generalization/corpora.json"));
 if (process.env.RIME_DLL) add(process.env.RIME_DLL);
 if (process.env.RIME_SHARED_DATA)
@@ -34,6 +43,11 @@ if (process.env.RIME_SHARED_DATA)
 const target = join(output, "production-inputs.json");
 if (existsSync(target)) {
 	const previous = JSON.parse(readFileSync(target, "utf8"));
+	assert.deepEqual(
+		Object.keys(files).sort(),
+		Object.keys(previous.files).sort(),
+		"输入文件清单变化，请另选输出目录",
+	);
 	for (const [path, hash] of Object.entries(previous.files))
 		assert.equal(
 			createHash("sha256")

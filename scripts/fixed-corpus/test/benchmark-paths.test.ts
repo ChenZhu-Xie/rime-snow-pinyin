@@ -4,6 +4,7 @@ import {
 	type BenchmarkAlternative,
 	optimizeBenchmarkLine,
 	preferredRankedCodes,
+	shortestBenchmarkLine,
 } from "../../lib/benchmark-paths";
 import {
 	rankBenchmarkCodes,
@@ -47,6 +48,41 @@ function alternative(
 		...options,
 	};
 }
+
+test("最短按键保留不同后继首键，并计算句末确认", () => {
+	const alternatives = new Map([
+		["甲", [alternative("甲", "q", { popBefore: "b" })]],
+		[
+			"乙",
+			[
+				alternative("乙", "a", { instant: true }),
+				alternative("乙", "b", { instant: true }),
+			],
+		],
+	]);
+	assert.equal(shortestBenchmarkLine("甲", alternatives).keys, 2);
+	const result = shortestBenchmarkLine("甲乙", alternatives);
+	assert.equal(result.keys, 2);
+	assert.equal(result.tokens[1].displayCode, "b");
+	assert.equal(result.tokens[0].separator, false);
+});
+
+test("最短按键允许选重短码胜过较长首选", () => {
+	const result = shortestBenchmarkLine(
+		"甲",
+		new Map([
+			[
+				"甲",
+				[
+					alternative("甲", "abcd"),
+					alternative("甲", "q2", { instant: true, selectionCount: 1 }),
+				],
+			],
+		]),
+	);
+	assert.equal(result.keys, 2);
+	assert.equal(result.selectionCount, 1);
+});
 
 test("有首选编码时排除同字词的二三选短码，保留首选路径供实际键数比较", () => {
 	const actual = preferredRankedCodes([

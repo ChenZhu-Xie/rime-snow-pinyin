@@ -44,6 +44,7 @@ type SourceKind =
 	| "二简词"
 	| "630"
 	| "普通码"
+	| "大写连接"
 	| "结构略码"
 	| "尾字键"
 	| "词长直选"
@@ -108,6 +109,7 @@ function compareAlternative(a: Alternative, b: Alternative) {
 		二简单字: 1,
 		二简词: 2,
 		"630": 3,
+		大写连接: 4,
 		结构略码: 4,
 		尾字键: 5,
 		普通码: 6,
@@ -137,6 +139,7 @@ interface DictEntry {
 }
 
 interface BenchmarkCorpus {
+	lines?: string[];
 	targetWords: Set<string>;
 	characterOccurrences: Map<string, number>;
 	targetEntries: Map<string, DictEntry>;
@@ -179,6 +182,7 @@ export function buildBenchmarkCorpus(allLines: string[]): BenchmarkCorpus {
 		`词典索引完成：目标读音 ${targetEntries.size} 条，单字读音 ${singleCharacterEntries.length} 条。`,
 	);
 	return {
+		lines: allLines,
 		targetWords,
 		characterOccurrences,
 		targetEntries,
@@ -191,6 +195,7 @@ export function buildAlternatives(
 	scheme: SchemeId,
 	candidateOracle: (code: string) => readonly string[],
 	commitOracle?: (code: string) => string,
+	verifyBoundary?: (input: string, key: string, word: string) => boolean,
 ) {
 	const {
 		targetWords,
@@ -213,6 +218,28 @@ export function buildAlternatives(
 				.replace(/[⇧?]/gu, "")
 				.replace(/\[([1-9])\]/gu, "$1");
 			if (commitOracle(input) !== alternative.word) return;
+		}
+		if (
+			process.env.BENCHMARK_SHORTEST === "1" &&
+			commitOracle &&
+			alternative.source !== "大写连接"
+		) {
+			const input = alternative.displayCode
+				.replace(/[⇧?]/gu, "")
+				.replace(/\[([0-9])\]/gu, "$1");
+			const committed = commitOracle(input);
+			if (committed === alternative.word)
+				alternative = { ...alternative, instant: true, popppable: false };
+			else if (committed || commitOracle(input + " ") !== alternative.word)
+				return;
+			else {
+				const word = alternative.word;
+				alternative = {
+					...alternative,
+					instant: false,
+					canPopBefore: (next) => verifyBoundary?.(input, next, word) ?? false,
+				};
+			}
 		}
 		const normalized =
 			scheme === "qingyun"
@@ -260,7 +287,10 @@ export function buildAlternatives(
 		fixed,
 		candidateOracle,
 	);
-	for (const ranked of preferredRankedCodes(rankedCodes)) {
+	for (const ranked of preferredRankedCodes(
+		rankedCodes,
+		process.env.BENCHMARK_SHORTEST === "1" ? 6 : 3,
+	)) {
 		const isFirst = ranked.rank === 1;
 		const upper = countUpper(ranked.code);
 		add({
@@ -404,6 +434,69 @@ export function buildAlternatives(
 		}
 	}
 
+	if (process.env.BENCHMARK_SHORTEST === "1" && commitOracle) {
+		const config = JSON.parse(
+			readFileSync(join(root, "config/connector-trial.json"), "utf8"),
+		).schemas[schemeConfig.schemaId];
+		if (config) {
+			const inputs = new Set<string>();
+			for (const [key, settings] of Object.entries(config.keys) as [
+				string,
+				{ default: string },
+			][]) {
+				const trigger = key.toUpperCase();
+				for (const [word, paths] of alternatives) {
+					if (!targetWords.has(word + settings.default)) continue;
+					for (const p of paths)
+						if (/^[a-z]+$/.test(p.displayCode))
+							inputs.add(p.displayCode + trigger);
+				}
+				const index = readFileSync(
+					join(
+						root,
+						"lua/snow/connectors",
+						schemeConfig.schemaId + "_" + key + ".txt",
+					),
+					"utf8",
+				);
+				for (const line of index.split(/\r?\n/)) {
+					const [core, , word] = line.split("\t");
+					if (!targetWords.has(word)) continue;
+					inputs.add(core + trigger);
+					for (
+						let cut = core.length - 1;
+						cut > 0 && /^[aeuio]+$/.test(core.slice(cut));
+						cut--
+					)
+						inputs.add(core.slice(0, cut) + trigger + core.slice(cut));
+				}
+			}
+			for (const input of inputs) {
+				const candidates = candidateOracle(input);
+				for (const [i, word] of candidates.slice(0, 6).entries()) {
+					if (!targetWords.has(word)) continue;
+					const select = [" ", "2", "3", "8", "9", "0"][i];
+					if (commitOracle(input + select) !== word) continue;
+					const shift = countUpper(input);
+					// Connector previews accept and redispatch a following lowercase initial (connector.lua).
+					const canPopBefore = (key: string) =>
+						i === 0 && (verifyBoundary?.(input, key, word) ?? false);
+					add({
+						word,
+						rawCode: input,
+						displayCode: input + snowSelectionReplay(i + 1),
+						shift,
+						keyCost: input.length + shift + Number(i > 0),
+						instant: i > 0,
+						popppable: false,
+						canPopBefore,
+						source: "大写连接",
+						selectionCount: Number(i > 0),
+					});
+				}
+			}
+		}
+	}
 	const tailSnapshot = new Map(
 		[...alternatives].map(([word, values]) => [word, [...values]]),
 	);
@@ -431,12 +524,17 @@ export function buildAlternatives(
 		commitOracle &&
 		!process.argv.includes("--without-word-length-selection")
 	) {
-		const codes = wordLengthProbeCodes(scheme, targetEntries.values(), (word) =>
-			Math.min(
-				...(alternatives.get(word) ?? [])
-					.filter((v) => v.selectionCount === 0)
-					.map((v) => v.keyCost + Number(!v.instant && !v.popppable)),
-			),
+		const codes = wordLengthProbeCodes(
+			scheme,
+			targetEntries.values(),
+			(word) =>
+				process.env.BENCHMARK_SHORTEST === "1"
+					? Number.POSITIVE_INFINITY
+					: Math.min(
+							...(alternatives.get(word) ?? [])
+								.filter((v) => v.selectionCount === 0)
+								.map((v) => v.keyCost + Number(!v.instant && !v.popppable)),
+						),
 		);
 		console.log(
 			`词长直选探针：${codes.length} 个编码 × 两种选择键；每次选择键计 Shift＋标点共两键。`,
@@ -447,6 +545,38 @@ export function buildAlternatives(
 			commitOracle,
 		))
 			add(alternative);
+	}
+	if (process.env.BENCHMARK_SHORTEST === "1") {
+		// Probe only successor keys that occur after this word in the corpus, before closing the schema.
+		const nextKeys = new Map<string, Set<string>>();
+		for (const line of corpus.lines ?? []) {
+			const chars = [...line];
+			const starts = chars.map((c, i) => {
+				const keys = new Set<string>();
+				if (!/\p{Script=Han}/u.test(c))
+					keys.add(c === "，" ? "," : c === "。" ? "." : c === "、" ? "\\" : c);
+				for (let j = i + 1; j <= Math.min(i + 12, chars.length); j++)
+					for (const a of alternatives.get(chars.slice(i, j).join("")) ?? [])
+						keys.add(a.displayCode.replace(/^[⇧?]/u, "")[0]);
+				return keys;
+			});
+			for (let i = 0; i < chars.length; i++)
+				for (let j = i + 1; j < chars.length && j <= i + 12; j++) {
+					const word = chars.slice(i, j).join("");
+					if (!alternatives.has(word)) continue;
+					const keys = nextKeys.get(word) ?? new Set<string>();
+					for (const k of starts[j]) keys.add(k);
+					nextKeys.set(word, keys);
+				}
+		}
+		for (const [word, paths] of alternatives)
+			for (const a of paths)
+				if (a.canPopBefore) {
+					a.popBefore = [...(nextKeys.get(word) ?? [])]
+						.filter((k) => a.canPopBefore!(k))
+						.join("");
+					delete a.canPopBefore;
+				}
 	}
 	return { alternatives, singleCharacterFirstChoiceAudit };
 }
@@ -607,6 +737,7 @@ function analyzePaths(
 		二简词: 0,
 		"630": 0,
 		普通码: 0,
+		大写连接: 0,
 		结构略码: 0,
 		尾字键: 0,
 		次选: 0,
@@ -852,6 +983,7 @@ async function run() {
 				scheme.id,
 				(code) => oracle.candidates(code),
 				(code) => oracle.committedText(code),
+				(input, key, word) => oracle.boundaryMatches(input, key, word),
 			);
 			oracle.auditCachedQueries(
 				scheme.id === "liandao"
@@ -890,7 +1022,10 @@ async function run() {
 			stats: schemeRecord((scheme) => analyzePaths(article, paths[scheme])),
 		};
 	});
-	const resultContract = "current-ten-scheme-benchmark-v4-rime-oracle";
+	const resultContract =
+		process.env.BENCHMARK_SHORTEST === "1"
+			? "shortest-physical-v1"
+			: "current-ten-scheme-benchmark-v4-rime-oracle";
 	writeBenchmarkReplayCache(
 		join(root, "output", "benchmark-replays", "internal.json"),
 		{

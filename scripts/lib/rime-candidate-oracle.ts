@@ -118,7 +118,12 @@ function prepareData(
 		if (/^snow_.*\.(?:yaml|txt)$/u.test(name) && !name.endsWith(".custom.yaml"))
 			cpSync(join(source, name), join(destination, name));
 	}
-	cpSync(join(source, "lua"), join(destination, "lua"), { recursive: true });
+	// 桌面键位图使用跨会话命令文件；评测副本不携带 GUI 助手，避免切换前台窗口。
+	const helperDirectory = join(source, "lua", "snow", "bin");
+	cpSync(join(source, "lua"), join(destination, "lua"), {
+		recursive: true,
+		filter: (file) => resolve(file) !== resolve(helperDirectory),
+	});
 	cpSync(
 		join(source, "spec", "fixtures", "default.yaml"),
 		join(destination, "default.yaml"),
@@ -239,27 +244,6 @@ function prepareSbxhData(
 
 const CACHE_FORMAT =
 	"rime-candidate-oracle-v3-terminal-commit-shift-punctuation";
-const BENCHMARK_DATA_PREFIXES = [
-	"snow_bihua.",
-	"snow_bushou.",
-	"snow_landao",
-	"snow_pinyin.",
-	"snow_lanpin",
-	"snow_shenyun_",
-	"snow_sipin.",
-	"snow_qingyun",
-	"snow_huandao.",
-	"snow_xingpang.",
-] as const;
-
-function affectsBenchmarkCandidates(relativePath: string): boolean {
-	const name = relativePath.replaceAll("\\", "/");
-	return (
-		!name.startsWith("snow_") ||
-		BENCHMARK_DATA_PREFIXES.some((prefix) => name.startsWith(prefix))
-	);
-}
-
 function dataFingerprint(dataDirectory: string, dll: string): string {
 	const hash = new Bun.CryptoHasher("sha256");
 	const add = (base: string, relativePath: string): void => {
@@ -279,8 +263,7 @@ function dataFingerprint(dataDirectory: string, dll: string): string {
 	hash.update(readFileSync(join(ROOT, "scripts/lib/rime-candidate-query.ts")));
 	for (const name of readdirSync(dataDirectory).sort()) {
 		// 方案清单只控制部署入口，不改变被选方案的候选；忽略后可复用单方案预热结果。
-		if (name === "default.custom.yaml" || !affectsBenchmarkCandidates(name))
-			continue;
+		if (name === "default.custom.yaml") continue;
 		add(dataDirectory, name);
 	}
 	add(dirname(dll), basename(dll));
@@ -461,6 +444,54 @@ export class RimeCandidateOracle {
 		return result.completed ? result.commit : "";
 	}
 
+	/** 连续回放全部按键，累计每次上屏，不在首次提交处截断。 */
+	replayCommittedText(code: string): string {
+		this.library.symbols.RimeClearComposition(this.session);
+		if (this.takeCommit()) throw new Error("Unconsumed commit before replay");
+		let committed = "";
+		for (const character of code) {
+			this.library.symbols.RimeProcessKey(
+				this.session,
+				character === "<"
+					? 44
+					: character === ">"
+						? 46
+						: character.codePointAt(0)!,
+				/[A-Z<>]/u.test(character) ? 1 : 0,
+			);
+			this.readCandidates();
+			committed += this.takeCommit();
+		}
+		return committed;
+	}
+
+	/** 顶屏后必须留下与后继首键独立输入相同的状态。 */
+	boundaryMatches(input: string, key: string, word: string): boolean {
+		const state = () => {
+			const context = new Uint8Array(88);
+			new DataView(context.buffer).setInt32(0, 84, true);
+			if (!this.library.symbols.RimeGetContext(this.session, context))
+				throw Error("无法读取边界状态");
+			try {
+				const preedit = read.ptr(ptr(context), 24);
+				return JSON.stringify([
+					new DataView(context.buffer).getInt32(8, true),
+					preedit ? String(new CString(preedit)) : "",
+					this.readCandidates(),
+				]);
+			} finally {
+				this.library.symbols.RimeFreeContext(context);
+			}
+		};
+		const start = this.observeUncached(key);
+		const expected = state();
+		const end = this.observeUncached(input + key);
+		return (
+			end.completed &&
+			end.commit === word + start.commit &&
+			state() === expected
+		);
+	}
 	private query(code: string): Omit<PersistentCacheRecord, "code"> {
 		const key = `${this.schema}\t${code}`;
 		const cached = this.cache.get(key);

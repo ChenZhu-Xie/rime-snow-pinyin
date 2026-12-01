@@ -173,6 +173,10 @@ export function preferredFlypyCodes(
 	ranked: readonly FlypyRankedCode[],
 	maximumFallbackRank = 5,
 ): FlypyRankedCode[] {
+	if (process.env.BENCHMARK_SHORTEST === "1")
+		return ranked.filter(
+			(item) => item.rank >= 1 && item.rank <= maximumFallbackRank,
+		);
 	const byWord = new Map<string, FlypyRankedCode[]>();
 	for (const item of ranked) {
 		const values = byWord.get(item.word) ?? [];

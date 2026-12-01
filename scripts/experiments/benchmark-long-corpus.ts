@@ -78,8 +78,36 @@ if (scheme) {
 				return oracle.candidates(code);
 			},
 			(code) => oracle.committedText(code),
+			(input, key, word) => oracle.boundaryMatches(input, key, word),
 		);
 		alternatives = result.alternatives;
+		if (process.env.BENCHMARK_SHORTEST === "1") {
+			for (const group of groups) {
+				for (const text of group.segments) {
+					let path;
+					try {
+						path = optimizeBenchmarkLine(text, alternatives);
+					} catch (error) {
+						if (!String(error).includes("无法求得最优路径")) throw error;
+						continue;
+					}
+					const input = path.tokens
+						.map(
+							(token) =>
+								token.displayCode
+									.replace(/[⇧?]/gu, "")
+									.replace(/\[([0-9])\]/gu, "$1") +
+								(token.separator ? " " : ""),
+						)
+						.join("");
+					assert.equal(
+						oracle.replayCommittedText(input),
+						text,
+						`${scheme.schemaId}/${input}`,
+					);
+				}
+			}
+		}
 		oracle.auditCachedQueries();
 		evidence = {
 			cache: oracle.cacheDirectory(),
@@ -176,7 +204,10 @@ writeFileSync(
 				scheme?.shortName ??
 				(id === "sbxh" ? "声笔小鹤" : "小鹤音形（清风版）"),
 			definition:
-				"已枚举路径内先最少选重再最少按键；纯汉字段；标点分界且最长80字；空词典关闭学习；缺测片段明确排除",
+				(process.env.BENCHMARK_SHORTEST === "1"
+					? "已枚举路径内先最少按键再最少选重"
+					: "已枚举路径内先最少选重再最少按键") +
+				"；纯汉字段；标点分界且最长80字；空词典关闭学习；缺测片段明确排除",
 			sampleSha256: createHash("sha256")
 				.update(JSON.stringify(groups))
 				.digest("hex"),

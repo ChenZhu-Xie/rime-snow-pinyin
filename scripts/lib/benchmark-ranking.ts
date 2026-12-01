@@ -288,9 +288,11 @@ export function rankBenchmarkCodes(
 				(left, right) => left - right,
 			)) {
 				// 分隔空格最多一键；超过最小物理成本一键的路径不可能更优。
-				if (cost > firstCost + 1) break;
+				if (process.env.BENCHMARK_SHORTEST !== "1" && cost > firstCost + 1)
+					break;
 				const routesAtCost = (byCost.get(cost) ?? []).filter((route) => {
-					if (cost <= firstCost) return true;
+					if (process.env.BENCHMARK_SHORTEST === "1" || cost <= firstCost)
+						return true;
 					// 多花一键只能与「最小成本＋Space」打平；还须能顶屏且标准码不更长。
 					return (
 						!minimumFirstChoices.some((choice) => choice.popppable) &&
@@ -318,7 +320,10 @@ export function rankBenchmarkCodes(
 						path: route.path,
 					};
 					if (ranked.rank === 1) firstChoices.push(ranked);
-					else if (ranked.rank === 2 || ranked.rank === 3)
+					else if (
+						ranked.rank >= 2 &&
+						ranked.rank <= (process.env.BENCHMARK_SHORTEST === "1" ? 6 : 3)
+					)
 						fallback.push(ranked);
 				}
 				if (firstChoices.length > 0) {
@@ -327,7 +332,8 @@ export function rankBenchmarkCodes(
 					firstCost = Math.min(firstCost, cost);
 				}
 			}
-			if (!Number.isFinite(firstCost)) result.push(...fallback);
+			if (process.env.BENCHMARK_SHORTEST === "1" || !Number.isFinite(firstCost))
+				result.push(...fallback);
 		}
 		return result;
 	}

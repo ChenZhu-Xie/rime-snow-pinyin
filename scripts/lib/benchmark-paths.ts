@@ -11,6 +11,8 @@ export interface BenchmarkAlternative<Source extends string = string> {
 	shift: number;
 	selectionCount: number;
 	punctuationNeedsSeparator?: boolean;
+	popBefore?: string;
+	canPopBefore?: (key: string) => boolean;
 }
 
 export interface BenchmarkToken<Source extends string = string>
@@ -35,6 +37,8 @@ const fixedSources = new Set(["一简", "二简单字", "二简词", "630"]);
 export function preferredRankedCodes<
 	T extends Pick<RankedBenchmarkCode, "word" | "code" | "rank">,
 >(codes: T[], maximumFallbackRank = 3): T[] {
+	if (process.env.BENCHMARK_SHORTEST === "1")
+		return codes.filter((c) => c.rank >= 1 && c.rank <= maximumFallbackRank);
 	const byWord = new Map<string, T[]>();
 	for (const code of codes) {
 		const values = byWord.get(code.word) ?? [];
@@ -69,6 +73,8 @@ export function optimizeBenchmarkLine<Source extends string>(
 	text: string,
 	alternatives: Map<string, BenchmarkAlternative<Source>[]>,
 ): BenchmarkPathResult<Source> {
+	if (process.env.BENCHMARK_SHORTEST === "1")
+		return shortestBenchmarkLine(text, alternatives);
 	const characters = [...text];
 	const best: Array<BenchmarkPathResult<Source> | undefined> = new Array(
 		characters.length + 1,
@@ -167,4 +173,87 @@ function isBetter<Source extends string>(
 	if (candidate.spaces !== current.spaces)
 		return candidate.spaces < current.spaces;
 	return candidate.shifts < current.shifts;
+}
+
+/** Each suffix retains a winner per first physical input, since a preceding preview can consume a separator. */
+export function shortestBenchmarkLine<S extends string>(
+	text: string,
+	alternatives: Map<string, BenchmarkAlternative<S>[]>,
+): BenchmarkPathResult<S> {
+	const chars = [...text];
+	const suffix = Array.from(
+		{ length: chars.length + 1 },
+		() => new Map<string, BenchmarkPathResult<S>>(),
+	);
+	suffix[chars.length].set("", {
+		tokens: [],
+		keys: 0,
+		spaces: 0,
+		shifts: 0,
+		fixedCount: 0,
+		selectionCount: 0,
+		codeLength: 0,
+	});
+	function better(a: BenchmarkPathResult<S>, b: BenchmarkPathResult<S>) {
+		return a.keys !== b.keys ? a.keys < b.keys : isBetter(a, b);
+	}
+	for (let i = chars.length - 1; i >= 0; i--) {
+		const han = /\p{Script=Han}/u.test(chars[i]);
+		for (let end = i + 1; end <= chars.length; end++) {
+			if (han && !/\p{Script=Han}/u.test(chars[end - 1])) break;
+			const word = chars.slice(i, end).join("");
+			const opts: BenchmarkAlternative<S>[] = han
+				? (alternatives.get(word) ?? [])
+				: [
+						{
+							word,
+							displayCode: punctuationCode(word),
+							rawCode: word,
+							keyCost: 1,
+							instant: true,
+							popppable: false,
+							source: "普通码" as S,
+							shift: 0,
+							selectionCount: 0,
+						},
+					];
+			for (const a of opts)
+				for (const [next, rest] of suffix[end]) {
+					const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+					const punct =
+						end < chars.length && !/\p{Script=Han}/u.test(chars[end]);
+					const auto = a.canPopBefore
+						? a.canPopBefore(next)
+						: a.popBefore !== undefined
+							? !!next && a.popBefore.includes(next)
+							: a.popppable && /^[a-z]$/u.test(next);
+					const sep =
+						!a.instant &&
+						!auto &&
+						(!punct ||
+							a.popBefore !== undefined ||
+							a.canPopBefore !== undefined ||
+							a.punctuationNeedsSeparator === true);
+					const keys = a.keyCost + Number(sep) + rest.keys;
+					const prev = suffix[i].get(first);
+					if (prev && prev.keys < keys) continue;
+					const res = {
+						tokens: [{ ...a, start: i, end, separator: sep }, ...rest.tokens],
+						keys,
+						spaces: rest.spaces + Number(sep),
+						shifts: rest.shifts + a.shift,
+						selectionCount: rest.selectionCount + a.selectionCount,
+						codeLength: rest.codeLength + a.rawCode.length,
+						fixedCount: rest.fixedCount + Number(fixedSources.has(a.source)),
+					};
+					if (!prev || better(res, prev)) suffix[i].set(first, res);
+				}
+			if (!han) break;
+		}
+	}
+	const result = [...suffix[0].values()].reduce<
+		BenchmarkPathResult<S> | undefined
+	>((a, b) => (!a || better(b, a) ? b : a), undefined);
+	if (!result) throw Error("无法求得最优路径: " + text);
+	return result;
 }
