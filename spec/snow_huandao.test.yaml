@@ -336,7 +336,7 @@ deploy:
         assert: "#cand == 0 and commit == nil"
       # 空桶提示与当前声声桶首选保持一致。
       - send: f
-        assert: (cand[1].text == "发" and cand[2].text == "附件" and cand[2].comment == "fj") or error(failure_probe())
+        assert: (cand[1].text == "发" and cand[2].text == "父亲" and cand[2].comment == "fq") or error(failure_probe())
       - send: "cjvk;"
         assert: commit == "测试的"
       - send: "cjvk/"
