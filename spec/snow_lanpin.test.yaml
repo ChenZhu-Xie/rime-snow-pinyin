@@ -55,10 +55,10 @@ deploy:
         assert: cand[1].text == "关" and commit == nil
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
-      - send: "eao"
-        assert: cand[1].text == "注意" and commit == nil
-      - send: "eaob"
-        assert: commit == "注意"
+      - send: "muo"
+        assert: cand[1].text == "没法" and commit == nil
+      - send: "muob"
+        assert: commit == "没法"
       - send: "yu"
         assert: cand[1].text == "以" and commit == nil
       - send: "du"

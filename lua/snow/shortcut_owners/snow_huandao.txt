@@ -2,6 +2,7 @@ b]	不是	2
 ba]	便是	3
 baB	辨别	4
 baD	变多	4
+baf	办法	4
 baG	半个	4
 bah	变化	4
 baH	便后	4
@@ -155,7 +156,7 @@ bup	百万	4
 buq	百千	4
 buQ	白前	4
 bur	百日	4
-bus	白色	4
+bus	补充	4
 buv	百十	4
 buV	补时	4
 buw	百两	4
@@ -435,6 +436,7 @@ duJ	读经	4
 duL	独有	4
 duW	读来	4
 dux	读者	4
+duz	独自	4
 duZ	堵在	4
 dV	当时	3
 dvG	呆过	4
@@ -467,6 +469,7 @@ dzW	多来	4
 dzZ	多在	4
 f]	凡是	2
 fa]	犯上	3
+fac	饭菜	4
 faG	犯过	4
 faL	犯有	4
 faN	饭能	4
@@ -480,6 +483,7 @@ fcY	发些	4
 fcZ	发在	4
 fD	繁多	3
 fe]	房上	3
+fed	房东	4
 feH	房后	4
 feQ	房前	4
 feS	防除	4
@@ -504,6 +508,7 @@ fih	返回	4
 fil	反应	4
 fiL	凡有	4
 fiM	凡没	4
+fin	烦恼	4
 fiN	凡能	4
 fiP	凡未	4
 fix	反正	4
@@ -537,8 +542,10 @@ fP	分为	3
 fpG	罚过	4
 fpJ	法经	4
 fpP	罚我	4
-fq	放弃	3
 fQ	饭前	3
+fqe	夫妻	3
+fqo	放弃	3
+fqu	番茄	3
 fR	反而	3
 fr]	缝上	3
 frJ	唪经	4
@@ -587,6 +594,7 @@ g]	更是	2
 ga]	灌上	3
 gaG	灌个	4
 gaL	惯有	4
+gam	干嘛	4
 gB	个别	3
 gb]	勾上	3
 gbB	高不	4
@@ -778,12 +786,15 @@ hdP	后为	4
 hdZ	候在	4
 he]	皇上	3
 hed	回答	4
+heg	黄瓜	4
 heG	回过	4
+hej	回家	4
 heJ	黄经	4
 hel	回忆	4
 heP	回我	4
 heq	回去	4
 hes	黄色	4
+het	回头	4
 hev	回收	4
 hew	回来	4
 heW	晃来	4
@@ -1351,6 +1362,7 @@ lis	颜色	4
 liV	延时	4
 liw	原谅	4
 liW	原来	4
+lix	沿着	4
 liY	原先	4
 liz	原则	4
 liZ	远在	4
@@ -1518,6 +1530,7 @@ me]	没上	3
 meB	忙不	4
 mec	每次	4
 meD	没多	4
+mef	没法	4
 meG	没个	4
 meh	每回	4
 mel	每月	4
@@ -1609,6 +1622,7 @@ mud	买到	4
 muG	买个	4
 muH	母后	4
 mul	模样	4
+muq	母亲	4
 muQ	买前	4
 muY	买些	4
 muZ	买在	4
@@ -1652,18 +1666,23 @@ ni]	撵上	3
 niB	难不	4
 nid	年底	4
 niD	南多	4
-nig	难过	4
-niG	碾过	4
+nig	南瓜	4
+niG	难过	4
+nih	男孩	4
 niH	南后	4
+nij	年纪	4
 niJ	难经	4
 nil	难以	4
 niL	难有	4
 nim	难免	4
 niN	难能	4
 niP	难为	4
+niq	年轻	4
 nis	年初	4
-niv	难受	4
+nit	难题	4
+niv	男生	4
 niV	年时	4
+niw	年龄	4
 niW	南来	4
 niY	捻须	4
 niZ	难在	4
@@ -1682,6 +1701,7 @@ noB	你别	4
 noG	你过	4
 noh	你好	4
 noL	你有	4
+non	你呢	4
 noP	你为	4
 noW	你来	4
 noY	你先	4
@@ -1721,6 +1741,8 @@ nsZ	内在	4
 nT	你他	3
 ntG	扭过	4
 nu]	乃是	3
+nuh	女孩	4
+nuv	女生	4
 nuw	努力	4
 nux	乃至	4
 nV	那时	3
@@ -1761,6 +1783,7 @@ pcW	挖来	4
 pcZ	趴在	4
 pD	万多	3
 pe]	网上	3
+peb	旁边	4
 peD	维多	4
 pef	往返	4
 peG	赔个	4
@@ -1801,6 +1824,7 @@ pib	完毕	4
 piB	玩不	4
 piG	玩过	4
 piH	盘后	4
+pil	便宜	4
 piN	皖能	4
 piP	玩我	4
 piq	完全	4
@@ -1810,6 +1834,7 @@ piv	完善	4
 piW	晚来	4
 pix	完整	4
 piY	玩些	4
+piz	盘子	4
 piZ	盘在	4
 pJ	未经	3
 pK	我可	3
@@ -1838,10 +1863,13 @@ pmZ	喷在	4
 pN	未能	3
 poB	我别	4
 poD	我多	4
+poj	啤酒	4
 poJ	我经	4
 poL	我有	4
+pon	我呢	4
 poN	我能	4
 poW	我来	4
+poy	皮鞋	4
 poY	我先	4
 poZ	我再	4
 pP	我为	3
@@ -2064,6 +2092,7 @@ qud	取得	4
 quG	取个	4
 quh	取回	4
 quP	取为	4
+qus	取出	4
 quW	取来	4
 qV	其时	3
 qvQ	趋前	4
@@ -2079,10 +2108,11 @@ qwN	且能	4
 qwP	且未	4
 qwY	且须	4
 qX	瞧这	3
-qy	七项	3
+qy	清洗	3
 qY	请先	3
 qya	清晰	3
 qye	取消	3
+qyea	七项	4
 qyo	情绪	3
 qZ	请在	3
 qz]	漆上	3
@@ -2201,10 +2231,12 @@ ruF	如非	4
 rug	如果	4
 ruG	矮个	4
 ruh	如何	4
+ruj	如今	4
 ruL	如要	4
 ruN	如能	4
 ruP	如未	4
 ruQ	如前	4
+rut	如同	4
 ruW	如来	4
 ruZ	如在	4
 rV	按时	3
@@ -2230,6 +2262,7 @@ sa]	算是	3
 saD	算多	4
 saG	算个	4
 saP	算我	4
+sas	算出	4
 saW	算来	4
 saz	算作	4
 saZ	算在	4
@@ -2471,6 +2504,7 @@ teL	倘有	4
 teN	倘能	4
 teQ	堂前	4
 ter	倘若	4
+tex	躺着	4
 teZ	躺在	4
 tF	他非	3
 tf]	踏上	3
@@ -2587,7 +2621,9 @@ tuL	徒有	4
 tuM	吐没	4
 tuP	图我	4
 tuQ	台前	4
+tut	抬头	4
 tuW	抬来	4
+tux	途中	4
 tuZ	涂在	4
 tV	同时	3
 tvW	突来	4
@@ -2747,7 +2783,7 @@ vot	十天	4
 voV	时时	4
 vow	十六	4
 voW	十来	4
-vox	十周	4
+vox	始终	4
 voy	实现	4
 vP	尚未	3
 vp]	啥是	3
@@ -2872,6 +2908,7 @@ whP	赖我	4
 whQ	路前	4
 whZ	路在	4
 wi]	脸上	3
+wid	懒得	4
 wiD	兰多	4
 wiG	连个	4
 wiL	连有	4
@@ -2911,6 +2948,7 @@ wnG	了个	4
 wnP	了我	4
 wnX	了这	4
 wnY	了些	4
+wob	萝卜	4
 woB	离别	4
 woG	离过	4
 woh	理会	4
@@ -2971,6 +3009,7 @@ wuD	来多	4
 wuG	来个	4
 wuh	来回	4
 wuH	吕后	4
+wul	来源	4
 wuL	来由	4
 wuP	来为	4
 wuQ	炉前	4
@@ -3239,6 +3278,7 @@ yiR	显而	4
 yiv	显示	4
 yiV	闲时	4
 yiW	闲来	4
+yix	闲着	4
 yiz	选择	4
 yiZ	悬在	4
 yJ	须经	3
@@ -3368,6 +3408,7 @@ zaB	暂不	4
 zaG	钻过	4
 zaP	暂未	4
 zaQ	暂且	4
+zat	暂停	4
 zB	则不	3
 zbG	遭过	4
 zC	在从	3

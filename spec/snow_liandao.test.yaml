@@ -37,10 +37,10 @@ deploy:
         assert: cand[1].text == "高" and commit == nil
       - send: "yv"
         assert: cand[1].text == "有" and commit == nil
-      - send: "eou"
-        assert: cand[1].text == "之前" and commit == nil
-      - send: "eoub"
-        assert: commit == "之前"
+      - send: "caa"
+        assert: cand[1].text == "曾经" and commit == nil
+      - send: "caab"
+        assert: commit == "曾经"
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"

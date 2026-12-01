@@ -102,8 +102,8 @@ deploy:
         assert: commit == nil and cand[1].text == "回避"
       - send: "jhaa"
         assert: commit == nil and cand[1].text == "惊骇"
-      # 捆绑已有二简入口，不再沿用旧的四码首选分配。
-      - send: "kb"
+      # 捆绑已有三码入口，不再沿用旧的四码首选分配。
+      - send: "kbu"
         assert: commit == nil and cand[1].text == "捆绑"
       # 快办已无独占入口，仍须能按调辅找到。
       - send: "kbaa"
@@ -393,7 +393,7 @@ deploy:
         assert: (cand[1].text == "是" and hint_codes() == "vv vr vz vx vw vm vb") or error(failure_probe())
       # sr 固顶与提示须保持一致；sm 有单字，不显示空桶提示。
       - send: sr
-        assert: cand[1].text == "众人"
+        assert: cand[1].text == "主人"
       - send: sm
         assert: cand[1].text == "中" and all_have_length(1)
       # 输入统计沿用公共 lua 前缀 o。

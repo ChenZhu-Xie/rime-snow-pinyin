@@ -85,8 +85,8 @@ deploy:
         assert: commit == nil and cand[1].text == "汇编"
       - send: "jhaa"
         assert: (commit == nil and cand[1].text == "减缓") or error(failure_probe())
-      # 简词已迁到二码；原补辅路径仍保留候选并让位。
-      - send: "kb"
+      # 简词占用三码；原四码补辅路径仍保留候选并让位。
+      - send: "kba"
         assert: commit == nil and cand[1].text == "捆绑"
       - send: "kbaa"
         assert: (commit == nil and cand[1].text ~= "捆绑" and has("捆绑")) or error(failure_probe())
@@ -96,7 +96,7 @@ deploy:
         assert: commit == nil and cand[1].text == "美编"
       - send: "nbaa"
         assert: (commit == nil and cand[1].text == "宁波") or error(failure_probe())
-      - send: "pb"
+      - send: "pba"
         assert: commit == nil and cand[1].text == "批驳"
       - send: "pbaa"
         assert: (commit == nil and cand[1].text ~= "批驳" and has("批驳")) or error(failure_probe())

@@ -525,12 +525,11 @@ zz	作
 bd	不对
 bt	标题
 fg	分给
-fq	放弃
 fw	分量
 fz	复杂
 jy	较小
 ly	有些
-qy	七项
+qy	清洗
 yy	学习
 # 声声辅简词
 bde	不但
@@ -545,6 +544,9 @@ fjo	房间
 fki	付款
 fko	放开
 fku	分开
+fqe	夫妻
+fqo	放弃
+fqu	番茄
 fwu	反例
 fze	否则
 fzo	房子
