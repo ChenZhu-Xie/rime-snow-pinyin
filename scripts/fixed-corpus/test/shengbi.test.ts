@@ -220,10 +220,10 @@ test("声韵与声辅联合最大化频率乘积，已占字可沿多个声位�
 	});
 });
 
-test("拼系列声调笔仅在词语空桶补入可前置的讲，不重复较短固顶", () => {
+test("拼系列 juo 使用精准，525 桶均为二字词，无单字补位", () => {
 	for (const schema of ["snow_lanpin", "snow_sanpin"]) {
 		const data = audit.schemas[schema];
-		assert.deepEqual(data.fallbackCharacters, { juo: "讲" });
+		assert.deepEqual(data.fallbackCharacters, {});
 		// 专用尾字键虽不在 fixed.txt，也属于已有的一键入口。
 		const schemaText = read(`${schema}.schema.yaml`);
 		for (const [key, word] of [
@@ -236,18 +236,18 @@ test("拼系列声调笔仅在词语空桶补入可前置的讲，不重复较�
 				false,
 			);
 		}
-		assert.equal(data.words.juo, undefined);
+		assert.equal(data.words.juo, "精准");
 		assert.equal(data.vacantWordCodes.includes("juo"), false);
 		const algebra = new SpellingAlgebra(
 			rootPath(`${schema}.schema.yaml`),
 			"speller/algebra",
 			{ derive: false },
 		);
-		assert.equal(algebra.apply("jiang3")[0], "j");
-		assert.ok(strokes.get("讲")?.has("4"));
+		assert.equal(algebra.apply("jing1")[0], "j");
+		assert.ok(strokes.get("准")?.has("4"));
 		const entries = read(`${schema}.fixed.txt`)
 			.split(/\r?\n/u)
-			.filter((line) => line.split("\t")[1]?.split(" ").includes("讲"));
-		assert.deepEqual(entries, ["juo\t讲"]);
+			.filter((line) => line.split("\t")[1]?.split(" ").includes("精准"));
+		assert.deepEqual(entries, ["juo\t精准"]);
 	}
 });

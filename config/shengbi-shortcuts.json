@@ -2303,9 +2303,7 @@
         "zu": "子",
         "zv": "足"
       },
-      "fallbackCharacters": {
-        "juo": "讲"
-      },
+      "fallbackCharacters": {},
       "words": {
         "baa": "不对",
         "bai": "帮助",
@@ -2499,6 +2497,7 @@
         "jov": "姐夫",
         "jua": "交给",
         "jui": "结果",
+        "juo": "精准",
         "juu": "尽管",
         "juv": "均可",
         "jva": "假如",
@@ -4111,9 +4110,7 @@
         "zu": "子",
         "zv": "足"
       },
-      "fallbackCharacters": {
-        "juo": "讲"
-      },
+      "fallbackCharacters": {},
       "words": {
         "baa": "不对",
         "bai": "帮助",
@@ -4307,6 +4304,7 @@
         "jov": "姐夫",
         "jua": "交给",
         "jui": "结果",
+        "juo": "精准",
         "juu": "尽管",
         "juv": "均可",
         "jva": "假如",
