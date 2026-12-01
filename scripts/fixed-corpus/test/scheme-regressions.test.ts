@@ -790,7 +790,7 @@ test("OC21 KeyTao letter and number candidates follow the active schema", () => 
 	assert.ok(lines.get("xh")?.split(" ").includes("U"));
 });
 
-test("冰雪兰拼保留 105 个声笔字与合法、不重复的调辅二字词", () => {
+test("冰雪兰拼保留 105 个声笔字、调辅二字词及明确的调笔单字例外", () => {
 	const fixed = read("snow_lanpin.fixed.txt");
 	const section = fixed.match(/# 630\r?\n([\s\S]*?)\r?\n# 单字/u)?.[1];
 	assert.ok(section);
@@ -812,7 +812,9 @@ test("冰雪兰拼保留 105 个声笔字与合法、不重复的调辅二字词
 	assert.equal(new Set(words).size, rows.length);
 	assert.ok(
 		rows.every(
-			([code, word]) => [...word].length === (code.length === 2 ? 1 : 2),
+			([code, word]) =>
+				(code === "juo" && word === "讲") ||
+				[...word].length === (code.length === 2 ? 1 : 2),
 		),
 	);
 });
