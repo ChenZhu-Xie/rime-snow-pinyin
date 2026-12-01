@@ -52,24 +52,26 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "该" and commit == nil
+        assert: cand[1].text == "关" and commit == nil
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
-      - send: "eaa"
-        assert: cand[1].text == "这样" and commit == nil
-      - send: "eaab"
-        assert: commit == "这样"
+      - send: "eao"
+        assert: cand[1].text == "注意" and commit == nil
+      - send: "eaob"
+        assert: commit == "注意"
       - send: "yu"
-        assert: cand[1].text == "也" and commit == nil
+        assert: cand[1].text == "以" and commit == nil
       - send: "du"
-        assert: cand[1].text == "等" and commit == nil
+        assert: cand[1].text == "打" and commit == nil
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      - send: mo
+        assert: cand[1].text == "们" and preedit == "m 声调[o]"
       - send: bo
-        assert: cand[1].text == "并" and preedit == "b 首笔[o]"
+        assert: cand[1].text == "被" and preedit == "b 首笔[o]"
       - send: bu
         assert: (cand[1].text == "把" and preedit == "b 声调[u]") or error(failure_probe())
       - send: bub
@@ -80,12 +82,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "blu"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "eav"
-        assert: cand[1].text == "直到"
-      - send: "edav"
-        assert: cand[1].text ~= "直到" and has("直到")
-      - send: "efdz"
-        assert: has("直到")
+      - send: "biv"
+        assert: cand[1].text == "白天"
+      - send: "btiv"
+        assert: cand[1].text ~= "白天" and has("白天")
+      - send: "bktp"
+        assert: has("白天")
   shengbi_sentence:
     options:
       popping: false
@@ -195,7 +197,7 @@ deploy:
         assert: has("兒")
       # 组词规则
       - send: bgi
-        assert: (cand[1].text == "兵") or error(failure_probe())
+        assert: (cand[1].text == "冰") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bg
         assert: has("冰") and comment("冰"):find("〔调 i〕", 1, true)
@@ -254,7 +256,7 @@ deploy:
         assert: has("中华人民共和国")
       # 上游 p/xh/bg：单字 1、2、3 键构词（并：bg→bd，宾：bb→bg）。
       - send: bg
-        assert: cand[1].text == "冰"
+        assert: cand[1].text == "并"
       - send: bb
         assert: cand[1].text == "宾"
       # 双字简码（4/5）与全码（6），声调按第一字、第二字排列。
@@ -283,14 +285,14 @@ deploy:
         assert: cand[1].text == "有" and has("1")
       # 上游 be/fg/gc/yo：两声母固顶；本地使用 bg/hou/by/ylgs 等实际固顶。
       - send: bj
-        assert: (cand[1].text == "博") or error(failure_probe())
+        assert: (cand[1].text == "波") or error(failure_probe())
       # 上游 ba/bi：声母 + 末字声调的两键 630 固顶词。
       # 上游 bai/biu（双字）、bia（多字）：630 三键不同词长。
       # 固顶词
       - send: p
         assert: cand[1].text == "跑"
       - send: xk
-        assert: cand[1].text == "血"
+        assert: cand[1].text == "学"
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fd
@@ -311,7 +313,7 @@ deploy:
       - send: rp
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: cn
-        assert: cand[1].text == "散" and cand[2].text == "3"
+        assert: cand[1].text == "三" and cand[2].text == "3"
       - send: cfa
         assert: cand[1].text == "四" and cand[2].text == "4"
       - send: qj
@@ -350,7 +352,7 @@ deploy:
       - send: yfgsyfgs
         assert: commit == "一个" and cand[1].text == "一个"
       - send: bgixku
-        assert: (commit == "兵" and cand[1].text == "雪") or error(failure_probe())
+        assert: (commit == "冰" and cand[1].text == "雪") or error(failure_probe())
       - send: pbybkrf
         assert: commit == "拼音" and cand[1].text == "输入法"
       # 强制上屏尾字；原 d/l 一码仍然保留
@@ -368,7 +370,7 @@ deploy:
       - send: xkbg
         assert: commit == nil or commit == ""
       - send: "xk "
-        assert: commit == "血"
+        assert: commit == "学"
       - send: krfb
         assert: commit == nil or commit == ""
       - send: "krf "

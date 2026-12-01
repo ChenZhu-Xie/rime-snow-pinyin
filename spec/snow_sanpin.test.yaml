@@ -39,28 +39,30 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "该" and commit == nil
+        assert: cand[1].text == "关" and commit == nil
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
       - send: "qaa"
-        assert: cand[1].text == "注意" and commit == nil
+        assert: cand[1].text == "针对" and commit == nil
       - send: "qaab"
-        assert: commit == "注意"
+        assert: commit == "针对"
       - send: "yu"
-        assert: cand[1].text == "也" and commit == nil
+        assert: cand[1].text == "以" and commit == nil
       - send: "du"
-        assert: cand[1].text == "等" and commit == nil
+        assert: cand[1].text == "打" and commit == nil
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
       - send: kv
-        assert: cand[1].text == "苦" and preedit == "k 首笔[v]"
+        assert: cand[1].text == "考" and preedit == "k 首笔[v]"
       - send: ri
-        assert: cand[1].text == "肉" and preedit == "r 首笔[i]"
+        assert: cand[1].text == "日" and preedit == "r 首笔[i]"
+      - send: mo
+        assert: cand[1].text == "们" and preedit == "m 声调[o]"
       - send: bo
-        assert: cand[1].text == "并" and preedit == "b 首笔[o]"
+        assert: cand[1].text == "必" and preedit == "b 首笔[o]"
       - send: bu
         assert: (cand[1].text == "把" and preedit == "b 声调[u]") or error(failure_probe())
       - send: bub
@@ -71,12 +73,12 @@ deploy:
         assert: cand[1].text == "不"
       - send: "bsu"
         assert: cand[1].text ~= "把" and has("把")
-      - send: "ria"
-        assert: cand[1].text == "若干"
-      - send: "rgiv"
-        assert: cand[1].text ~= "若干" and has("若干")
-      - send: "rlgf"
-        assert: has("若干")
+      - send: "biv"
+        assert: cand[1].text == "白天"
+      - send: "btiv"
+        assert: cand[1].text ~= "白天" and has("白天")
+      - send: "bhtm"
+        assert: has("白天")
   shengbi_sentence:
     options:
       popping: false
@@ -137,7 +139,7 @@ deploy:
     tests:
       # 组词规则
       - send: bgi
-        assert: (cand[1].text == "兵") or error(failure_probe())
+        assert: (cand[1].text == "冰") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bg
         assert: has("冰") and comment("冰"):find("〔调 i〕", 1, true)
@@ -183,7 +185,7 @@ deploy:
       - send: "p]"
         assert: (commit == "怕是") or error("adaptive commit=" .. tostring(commit))
       - send: xh
-        assert: cand[1].text == "爱"
+        assert: cand[1].text == "学"
       - send: be
         assert: (cand[1].text == "表示") or error(failure_probe())
       # 字母全码沿用冰雪键道二键基码，并追加现行 21×21 轻声键 o。
@@ -207,7 +209,7 @@ deploy:
       - send: bivbiv
         assert: commit == "白天" and cand[1].text == "白天"
       - send: bgixhu
-        assert: (commit == "兵" and cand[1].text == "雪") or error(failure_probe())
+        assert: (commit == "冰" and cand[1].text == "雪") or error(failure_probe())
       - send: pbyberf
         assert: commit == "拼音" and cand[1].text == "输入法"
       # 动态码长

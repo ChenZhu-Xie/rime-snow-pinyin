@@ -723,8 +723,7 @@ export function pronunciationCodes(
 		const usesTone =
 			code &&
 			scheme.auxiliaryMode === "tone" &&
-			code[1] !== "o" &&
-			!(scheme.schemaId === "snow_sanpin" && (code === "kv" || code === "ri"));
+			!shortcutStrokeCodes[scheme.schemaId]?.has(code);
 		if (
 			code &&
 			(!usesTone ||
@@ -814,6 +813,12 @@ export function pronunciationCodes(
 }
 
 const singleSpellingAlgebras = new Map<BenchmarkSchemeId, SpellingAlgebra>();
+const shortcutStrokeCodes: Record<string, Set<string>> = Object.fromEntries(
+	Object.entries(
+		JSON.parse(readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"))
+			.schemas as Record<string, { strokeCodes?: string[] }>,
+	).map(([schema, d]) => [schema, new Set(d.strokeCodes)]),
+);
 const shengbiFixedCodes = new Map<string, Map<string, string>>();
 const singleSpellings = new Map<string, string[]>();
 const singleInitials = new Map<string, string[]>();

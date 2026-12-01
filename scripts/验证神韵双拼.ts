@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
-import { shengbiCharacters } from "./lib/shengbi";
+import { firstStrokeKey, shengbiCharacters } from "./lib/shengbi";
 import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
 import { initialPairCodes } from "./lib/benchmark-schemes";
 import {
@@ -123,6 +123,7 @@ for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
 			),
 			[...ones, "的", "了"],
 			file.includes("lanpin") ? "tone" : "shape",
+			readFileSync(join(scriptDirectory, "..", file), "utf8"),
 		),
 	);
 }
@@ -164,11 +165,12 @@ function fixedCodeMatches(
 				firstSound[0] === code[0]
 			);
 		if (file === "snow_lanpin.fixed.txt") {
-			if (pinyin.length < 2 || wordLength(word) !== pinyin.length) return false;
-			const shortCode = firstSound[0] + toneKey(pinyin[1]);
-			if (code.length === 2) return code === shortCode;
-			const target = pinyin.length === 2 ? pinyin[0] : pinyin[2];
-			return code === shortCode + toneKey(target);
+			return (
+				pinyin.length === 2 &&
+				wordLength(word) === 2 &&
+				code ===
+					firstSound[0] + toneKey(pinyin[1]) + firstStrokeKey([...word][1])
+			);
 		}
 		if (pinyin.length !== 2 || wordLength(word) !== 2) return false;
 		const secondCharacter = [...word][1];

@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { firstStrokeKey } from "./lib/shengbi";
 import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
 import {
 	mergeDictionaries,
@@ -62,24 +63,22 @@ for (const entry of entries) {
 	const [firstSyllable, secondSyllable] = entry.syllables;
 	const firstSound = mapping.codes[plainSyllable(firstSyllable)];
 	const secondSound = mapping.codes[plainSyllable(secondSyllable)];
-	const firstTone = toneKeys[firstSyllable.match(/[1-5]$/)?.[0] ?? ""];
+	const stroke = firstStrokeKey([...entry.word][1]);
 	const secondTone = toneKeys[secondSyllable.match(/[1-5]$/)?.[0] ?? ""];
-	if (!firstSound || !secondSound || !firstTone || !secondTone) continue;
+	if (!firstSound || !secondSound || !stroke || !secondTone) continue;
 	const candidate = { word: entry.word, weight: entry.weight };
-	addCandidate(firstSound[0] + secondTone, candidate);
-	addCandidate(firstSound[0] + secondTone + firstTone, candidate);
+	addCandidate(firstSound[0] + secondTone + stroke, candidate);
 }
 
 const codes = [
-	...mainKeys.flatMap((main) => auxiliaryKeys.map((tone) => main + tone)),
 	...mainKeys.flatMap((main) =>
 		auxiliaryKeys.flatMap((secondTone) =>
-			auxiliaryKeys.map((firstTone) => main + secondTone + firstTone),
+			auxiliaryKeys.map((stroke) => main + secondTone + stroke),
 		),
 	),
 ];
 const lines = [
-	`# ${mapping.scheme} 三拼二字词二、三码候选（每码最多 ${maximumWordsPerCode} 项）`,
+	`# ${mapping.scheme} 三拼二字词三码候选（每码最多 ${maximumWordsPerCode} 项）`,
 ];
 let populatedCodes = 0;
 for (const code of codes) {
@@ -103,6 +102,6 @@ if (process.argv.includes("--check")) {
 } else {
 	writeFileSync(outputPath, output, "utf8");
 	console.log(
-		`三拼二字词各级简码生成完成：${populatedCodes}/${codes.length} 个码位有候选（二码 ${mainKeys.length * auxiliaryKeys.length}，三码 ${mainKeys.length * auxiliaryKeys.length ** 2}）。`,
+		`三拼二字词各级简码生成完成：${populatedCodes}/${codes.length} 个码位有候选（末字调辅、首笔）。`,
 	);
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { maximumProduct } from "../../lib/shengbi";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
 import {
@@ -14,6 +15,7 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 		string,
 		{
 			characters: Record<string, string>;
+			strokeCodes?: string[];
 			words: Record<string, string>;
 			coveredWithinThreeKeys: Record<string, string>;
 			vacantWordCodes: string[];
@@ -86,10 +88,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			assert.equal(ones.has(word), false, `${code} ${word}`);
 			const toneLayout =
 				scheme.schemaId === "snow_lanpin" || scheme.schemaId === "snow_sanpin";
-			const strokeSlot =
-				!toneLayout ||
-				code[1] === "o" ||
-				(scheme.schemaId === "snow_sanpin" && ["kv", "ri"].includes(code));
+			const strokeSlot = !toneLayout || data.strokeCodes?.includes(code);
 			if (strokeSlot)
 				assert.ok(
 					strokes.get(word)?.has(digits[code[1]]),
@@ -102,7 +101,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 						?.some(
 							(reading) =>
 								algebra.apply(reading)[0] === code[0] &&
-								"ivua"[Number(reading.at(-1)) - 1] === code[1],
+								"ivuao"[Number(reading.at(-1)) - 1] === code[1],
 						),
 					`${code} ${word} 声调`,
 				);
@@ -178,4 +177,28 @@ test("经典飞键的兼容拼写不占规范桶；全部派生声母的三键�
 			);
 		}
 	}
+});
+
+test("声韵与声辅联合最大化频率乘积，已占字可沿多个声位重分配", () => {
+	const pools = new Map(
+		Object.entries({
+			bl: { 甲: 100, 乙: 70 },
+			bo: { 甲: 95, 丙: 20 },
+			bu: { 乙: 80, 丙: 60 },
+		}).map(([code, weights]) => [
+			code,
+			new Map(
+				Object.entries(weights).map(([word, weight]) => [
+					word,
+					Math.log(weight),
+				]),
+			),
+		]),
+	);
+	const result = maximumProduct(pools);
+	assert.deepEqual(Object.fromEntries(result), {
+		bl: "乙",
+		bo: "甲",
+		bu: "丙",
+	});
 });

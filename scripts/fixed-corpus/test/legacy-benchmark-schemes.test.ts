@@ -13,6 +13,7 @@ import {
 	type BenchmarkDictionaryEntry,
 	rankBenchmarkCodes,
 } from "../../lib/benchmark-ranking";
+import { firstStrokeKey } from "../../lib/shengbi";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
 import { readShapeCodes } from "../../固顶编译器";
@@ -304,14 +305,12 @@ test("经典 630 首选均符合经典声码与 CKT v5.1 辅码语义", () => {
 		const length = [...word].length;
 		assert.ok(
 			(readings.get(word) ?? []).some((syllables) => {
-				if (length < 2 || syllables.length !== length) return false;
-				const prefix = code[0] + toneKey(syllables[1]);
-				if (code.length === 2)
-					return initials(syllables[0]).has(code[0]) && code === prefix;
-				const target = length === 2 ? syllables[0] : syllables[2];
 				return (
+					length === 2 &&
+					syllables.length === 2 &&
 					initials(syllables[0]).has(code[0]) &&
-					code === prefix + toneKey(target)
+					code ===
+						code[0] + toneKey(syllables[1]) + firstStrokeKey([...word][1])
 				);
 			}),
 			`${code}\t${word}`,

@@ -411,10 +411,11 @@ function filter.init(env)
   env.jiandao_shape_cache = {}
 end
 
+local short_character_strokes = require "snow.short_character_strokes"
+
 local function short_character_prompt(id, code)
   local key = code:sub(2)
-  if (id == "snow_lanpin" or id == "snow_sanpin") and key ~= "o"
-      and not (id == "snow_sanpin" and (code == "kv" or code == "ri")) then
+  if short_character_strokes[id] and not short_character_strokes[id][code] then
     return " 声调[" .. key .. "]"
   end
   return " 首笔[" .. key .. "]"
