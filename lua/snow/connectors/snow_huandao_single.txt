@@ -1655,6 +1655,7 @@ fmuoao
 fmuoau
 fmuoia
 fmuuao
+fnaaua
 fnaeee
 fnauau
 fneeei
@@ -4364,6 +4365,7 @@ kveuoo
 kveuue
 kviaia
 kviauo
+kviiuo
 kviooi
 kviuae
 kviuea
@@ -5017,6 +5019,7 @@ lmauia
 lmauoi
 lmauou
 lmeaua
+lmeeua
 lmeiai
 lmeiea
 lmeioo
@@ -6248,6 +6251,7 @@ nuoaue
 nuueau
 nvauau
 nvauee
+nveuei
 nwaeai
 nwoaee
 nwoaeu
@@ -10218,6 +10222,7 @@ wauaei
 waueaa
 wbaoeu
 wbauao
+wbeoue
 wbiaou
 wbiiao
 wbiueu
@@ -11621,6 +11626,7 @@ xxeeoe
 xxeioe
 xxeoeo
 xxeoeu
+xxeuoo
 xxiaoe
 xxiiio
 xxioee

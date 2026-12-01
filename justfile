@@ -25,6 +25,7 @@ connector-shortcuts *args:
 general-fixed *args:
     bun scripts/generate-neutral-readings.ts {{args}}
     bun scripts/generate-append-shi.ts {{args}}
+    bun scripts/generate-connectors.ts {{args}}
     bun scripts/align-fixed-with-sipin.ts {{args}}
     bun scripts/生成三拼简词.ts {{args}}
     bun scripts/generate-shortcut-owners.ts {{args}}
