@@ -433,7 +433,7 @@ deploy:
       - send: xlo
         assert: cand[1].text == "I" and cand[2].text == "i"
       # 上游 wjugjatyxb/dlvlsvikkamr：中文数词、字母与汉字共同造词。
-      - send: "o whu gco tji xba  wgtx"
+      - send: "o whu gco ti xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dmi、啦 llo 和 A xwo 取首选，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
       - send: llo
@@ -522,8 +522,8 @@ deploy:
       # 上游修复后，无编码时由应用接收的大写字母和数字也会纳入新词。
       - send: "fpx{Control+period}fpxqC Vw 50{Control+period}fpx"
         assert: cand[1].text == "疯狂星期四V我50"
-      # xov 固顶「行吧」，新词不得挤掉已有的首选。
-      - send: "xov{Control+period}fpxqC {Control+period}xov"
+      # xoi 固顶「行吧」，新词不得挤掉已有的首选。
+      - send: "xoi{Control+period}fpxqC {Control+period}xoi"
         assert: (cand[1].text == "行吧" and cand[2].text == "疯狂星期四") or error(pair_probe())
       # 上游 jmdz → 本地 jian/dao = jp/dz；交换、复原和重置固定位次。
       - send: "jpdz{Control+slash}{Down}{Control+slash}{Up}"
