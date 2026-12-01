@@ -184,7 +184,7 @@ function filter.func(translation, env)
     seen_candidates = seen_candidates + 1
     -- 固定项都已找到、空位也已有候选可填时，顺序已经完全确定。
     -- 立即输出，避免为了固定首选仍然预取满 100 项才弹出候选框。
-    if seen_candidates >= env.page_size and unresolved_fixed == 0
+    if unresolved_fixed == 0
         and #free_candidates >= placeholder_count then
       filter.finalize(fixed_candidates, free_candidates)
       finalized = true

@@ -686,3 +686,19 @@ for (const schema of [
 		source: "docs/shengbi.md",
 	});
 }
+
+// 逐键对比声辅与声辅辅，覆盖用户报告的 doa 空桶及第三键延迟。
+for (const schema of ["snow_lanpin", "snow_sanpin"]) {
+	for (const [id, keys, page] of [
+		["short-aux-two", "bu", "把"],
+		["short-aux-three", "juo", "精准"],
+		["short-aux-neutral", "doa", "肚子"],
+	]) {
+		LATENCY_CASES[schema].push({
+			id,
+			keys,
+			page,
+			source: `spec/${schema}.test.yaml`,
+		});
+	}
+}

@@ -55,6 +55,8 @@ deploy:
         assert: cand[1].text == "精准"
   neutral_word_readings:
     tests:
+      - send: doa
+        assert: cand[1].text == "肚子"
       - send: boa
         assert: cand[1].text == "包子"
       - send: bzzfiu
@@ -81,11 +83,11 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: mo
-        assert: cand[1].text == "们" and preedit == "m 声调[o]"
+        assert: cand[1].text == "们" and preedit == "m 调[o]"
       - send: bo
-        assert: cand[1].text == "被" and preedit == "b 首笔[o]"
+        assert: cand[1].text == "被" and preedit == "b 笔[o]"
       - send: bu
-        assert: (cand[1].text == "把" and preedit == "b 声调[u]") or error(failure_probe())
+        assert: (cand[1].text == "把" and preedit == "b 调[u]") or error(failure_probe())
       - send: bub
         assert: commit == "把" and cand[1].text == "不"
       - send: "bu."

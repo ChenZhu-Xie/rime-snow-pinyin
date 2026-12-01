@@ -74,15 +74,15 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: kv
-        assert: cand[1].text == "考" and preedit == "k 首笔[v]"
+        assert: cand[1].text == "考" and preedit == "k 笔[v]"
       - send: ri
-        assert: cand[1].text == "日" and preedit == "r 首笔[i]"
+        assert: cand[1].text == "日" and preedit == "r 笔[i]"
       - send: mo
-        assert: cand[1].text == "们" and preedit == "m 声调[o]"
+        assert: cand[1].text == "们" and preedit == "m 调[o]"
       - send: bo
-        assert: cand[1].text == "必" and preedit == "b 首笔[o]"
+        assert: cand[1].text == "必" and preedit == "b 笔[o]"
       - send: bu
-        assert: (cand[1].text == "把" and preedit == "b 声调[u]") or error(failure_probe())
+        assert: (cand[1].text == "把" and preedit == "b 调[u]") or error(failure_probe())
       - send: bub
         assert: commit == "把" and cand[1].text == "不"
       - send: "bu."

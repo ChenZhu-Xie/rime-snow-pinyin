@@ -99,3 +99,21 @@ fixed_env.dict = { jju = { "讲" } }
 isolated, emitted = {}, false
 fix.func({ iter = function() return function() if not emitted then emitted = true; return phrase end end end }, fixed_env)
 assert(isolated[1] == phrase and isolated[1].learning_entry == "jiang3")
+
+-- 首选固顶已匹配且没有占位时，不为凑满一页预取后续昂贵候选。
+local reads, first_yield_reads = 0, nil
+context.input = "juo"
+fixed_env.dict = { juo = { "精准" } }
+local native_word = { type = "phrase", _start = 0, _end = 3, text = "精准", comment = "", learning_entry = "jing1 zhun3" }
+yield = function(candidate)
+  if not first_yield_reads then
+    first_yield_reads = reads
+    assert(candidate == native_word, "二字词必须保留原生学习身份")
+  end
+end
+fix.func({ iter = function() return function()
+  reads = reads + 1
+  if reads == 1 then return native_word end
+  if reads <= 6 then return { type = "phrase", _start = 0, _end = 3, text = "其他", comment = "" } end
+end end }, fixed_env)
+assert(first_yield_reads == 1, "首选已确定后应立即输出，不能预取一页")
