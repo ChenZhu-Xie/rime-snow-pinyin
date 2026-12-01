@@ -165,6 +165,10 @@ function fixedCodeMatches(
 				firstSound[0] === code[0]
 			);
 		if (file === "snow_lanpin.fixed.txt") {
+			if (word === "讲" && pinyin.length === 1 && pinyin[0] === "jiang3")
+				return (
+					code === firstSound[0] + toneKey(pinyin[0]) + firstStrokeKey(word)
+				);
 			return (
 				pinyin.length === 2 &&
 				wordLength(word) === 2 &&
