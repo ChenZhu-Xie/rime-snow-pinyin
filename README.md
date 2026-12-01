@@ -224,7 +224,7 @@
 
 - [Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) 形成 351 个唯一码和 48 个双音节重码桶，静态键域有 90 个空码；按当前系统词典的实际占用口径运行时有 87 个 `AA` 空码，包含保留码 `qz`、`zq`。
 - 冰雪兰道使用形辅键 `A/V/U/I/O = 折/横/撇/竖/点`，冰雪兰拼使用调辅键 `I/V/U/A/O = 一/二/三/四/轻`；`j/q/x` 后的 ü 系按 `v/van/ve/vn` 统一编码。
-- 五套 21×21 方案的声辅区均改为 105 个声辅字。道系列取首笔，拼系列取四声，轻声键优先常用轻声字，也与同键点起笔字比较，缺调槽取同键首笔。声辅辅只留去重二字词；三码简词空槽不强填，规则与字表见[声辅字](docs/shengbi.md)；大写补韵、动态空桶和多字词辅码按各方案文件中的现行规则运行。
+- 五套 21×21 方案的声辅区均改为 105 个声辅字。道系列取首位形辅，拼系列取四声，轻声键优先常用轻声字，也与同键点起笔字比较，缺调槽取同键首笔。声辅辅只留去重二字词；三码简词空槽不强填，规则与字表见[声辅字](docs/shengbi.md)；大写补韵、动态空桶和多字词辅码按各方案文件中的现行规则运行。
 
 #### 英数入口
 
@@ -746,7 +746,7 @@ Finals use these second keys; `v/van/ve/vn` denote the ü series:
 
 - [Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) forms 351 unique codes and 48 two-syllable collision buckets. The static domain has 90 vacant codes; the current system-dictionary occupancy rule leaves 94 runtime-vacant `AA` codes, including reserved `qz` and `zq`.
 - 冰雪兰道 maps shape auxiliaries as `A/V/U/I/O = bend/horizontal/left-falling/vertical/dot`; 冰雪兰拼 maps tone auxiliaries as `I/V/U/A/O = 1/2/3/4/neutral`. The ü series after `j/q/x` is normalized to `v/van/ve/vn`.
-- All five 21×21 schemes use 105 two-key character shortcuts. The Dao schemes use the first stroke. The Pin schemes use tones 1–4, compare common neutral-tone and dot-initial characters for the neutral key, and fill missing-tone slots by first stroke. All five use deduplicated two-character words in the three-key slots. Unusable three-key word slots stay empty; see [the rules and character tables](docs/shengbi.md). Uppercase final completion, dynamic vacant buckets, and multi-character auxiliary routes follow the current rules in each schema.
+- All five 21×21 schemes use 105 two-key character shortcuts. The Dao schemes use the first shape auxiliary. The Pin schemes use tones 1–4, compare common neutral-tone and dot-initial characters for the neutral key, and fill missing-tone slots by first stroke. All five use deduplicated two-character words in the three-key slots. Unusable three-key word slots stay empty; see [the rules and character tables](docs/shengbi.md). Uppercase final completion, dynamic vacant buckets, and multi-character auxiliary routes follow the current rules in each schema.
 
 #### Letter and number entry
 
@@ -1166,7 +1166,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 - [Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) 形成 351 個唯一碼和 48 個雙音節重碼桶，靜態鍵域有 90 個空碼；按目前系統詞典的實際占用口徑執行時有 87 個 `AA` 空碼，包含保留碼 `qz`、`zq`。
 - 冰雪兰道使用形輔鍵 `A/V/U/I/O = 折/橫/撇/豎/點`，冰雪兰拼使用調輔鍵 `I/V/U/A/O = 一/二/三/四/輕`；`j/q/x` 後的 ü 系按 `v/van/ve/vn` 統一編碼。
-- 五套 21×21 方案的聲輔區均改為 105 個聲輔字。道系列取首筆，拼系列取四聲，輕聲鍵比較常用輕聲字和點起筆字，缺調槽取同鍵首筆。聲輔輔只留去重二字詞；三碼簡詞空槽不強填，規則與字表見[聲輔字](docs/shengbi.md)；大寫補韻、動態空桶和多字詞輔碼按各方案檔案中的現行規則執行。
+- 五套 21×21 方案的聲輔區均改為 105 個聲輔字。道系列取首位形輔，拼系列取四聲，輕聲鍵比較常用輕聲字和點起筆字，缺調槽取同鍵首筆。聲輔輔只留去重二字詞；三碼簡詞空槽不強填，規則與字表見[聲輔字](docs/shengbi.md)；大寫補韻、動態空桶和多字詞輔碼按各方案檔案中的現行規則執行。
 
 #### 英數入口
 

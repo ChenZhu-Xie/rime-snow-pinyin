@@ -25,9 +25,9 @@ z	在
 bb	波
 bd	北
 be	并
-bf	比
+bf	笔
 bg	博
-bh	白
+bh	百
 bj	补
 bk	板
 bl	表
@@ -38,7 +38,7 @@ bq	办
 br	爸
 bs	本
 bt	抱
-bw	背
+bw	别
 bx	吧
 bxu	八 8
 by	败
@@ -54,7 +54,7 @@ cm	三 3
 cn	粗
 cp	错
 cq	算
-cr	四
+cr	次
 cri	四 4
 cs	存
 ct	扫
@@ -130,7 +130,7 @@ gw	贵
 gy	逛
 gz	光
 hd	合
-he	后
+he	恨
 hg	活
 hh	黄
 hj	湖
@@ -184,7 +184,7 @@ kt	少
 kw	设
 kx	刷
 ky	尚
-kz	摔
+kz	双
 ld	累
 le	六
 leo	六 6
@@ -194,7 +194,7 @@ lgv	零 0
 lh	凉
 lj	林
 lk	连
-ll	老
+ll	冷
 ln	了
 lp	落
 lq	乱
@@ -206,7 +206,6 @@ lx	拉
 ly	浪
 mb	摸
 md	每
-me	命
 mh	忙
 mj	母
 mk	满
@@ -221,18 +220,19 @@ mt	梦
 mw	妹
 mx	妈
 my	卖
-nd	哪
+ne	宁
 nf	呢
 nh	乃
 nj	您
 nk	暖
 nl	能
 nn	捏
-np	弄
+np	怒
 nq	念
 nr	泥
 ns	拿
 nt	闹
+nx	南
 pb	批
 pd	渴
 pe	困
@@ -245,13 +245,13 @@ pl	考
 pm	宽
 pn	哭
 pp	破
-pq	片
+pq	盼
 pr	跨
 ps	肯
 pt	碰
 pw	客
 px	夸
-py	块
+py	快
 pz	拍
 qb	七
 qbv	七 7
@@ -265,7 +265,7 @@ ql	取
 qm	秋
 qn	切
 qq	欠
-qr	气
+qr	器
 qs	求
 qw	确
 qz	清
@@ -280,11 +280,11 @@ rm	恩
 rn	呃
 rp	入
 rq	按
-rs	任
+rs	偶
 rt	二 2
 rw	热
 rx	啊
-ry	爱
+ry	让
 rz	哎
 sb	吃
 sd	捶
@@ -305,7 +305,7 @@ sz	拆
 tb	踢
 td	腿
 te	透
-tf	提
+tf	体
 tg	停
 th	躺
 tj	图
@@ -317,7 +317,7 @@ tp	通
 tr	踏
 ts	投
 tt	套
-tw	特
+tw	退
 tx	它
 ty	太
 tz	听
@@ -329,7 +329,7 @@ wj	五
 wjv	五 5
 wk	玩
 wm	弯
-wn	危
+wn	屋
 wp	握
 wq	万
 wr	袜
@@ -346,7 +346,7 @@ xk	选
 xm	先
 xn	些
 xp	信
-xq	现
+xq	线
 xr	系
 xt	笑
 xy	像
@@ -370,11 +370,11 @@ yw	越
 yx	压
 yy	样
 yz	应
-zb	作
+zb	资
 zd	则
 zf	紫
 zg	左
-zj	足
+zj	总
 zk	咱
 zl	早
 zp	做
@@ -384,6 +384,7 @@ zs	怎
 zt	赠
 zx	扎
 zy	藏
+bqi	便
 bqo	变
 cfv	死
 cpo	送
@@ -406,7 +407,7 @@ gka	敢
 gmo	跟
 gsu	狗
 gzo	该
-heo	恨
+hdi	回
 hgo	火
 hja	红
 hrv	画
@@ -419,32 +420,32 @@ jqi	件
 jsi	假
 jto	叫
 jxo	家
-kda	水
 keo	瘦
 keu	受
 kma	收
 kwi	睡
 lku	脸
-llo	冷
 llv	聊
 lpo	路
 lsv	楼
 lyo	亮
 mha	买
 mlu	秒
+mso	门
 msv	某
 nka	难
 pro	怕
 psu	爬
 ptu	靠
 pyu	胖
+pyv	块
 pzv	开
 qgo	情
 rki	俺
 rlu	儿
-rsi	偶
 rwu	饿
 ryo	唉
+ryu	爱
 tpo	痛
 tto	跳
 wko	完
@@ -471,7 +472,7 @@ wf	无法
 ba	边
 bao	不能
 bau	比如
-bi	别
+bi	把
 bia	不同
 bii	八个
 bio	包含
@@ -483,13 +484,13 @@ boi	表明
 boo	表情
 bou	不断
 bov	毕竟
-bu	便
+bu	白
 bua	必然
 bui	本身
 buo	部分
 buu	必须
 buv	不管
-bv	把
+bv	比
 bva	比较
 bvi	不过
 bvo	不可
@@ -505,7 +506,7 @@ cii	三个
 cio	四位
 ciu	随手
 civ	从此
-co	次
+co	虽
 coa	所谓
 coi	此时
 cou	随着
@@ -629,7 +630,7 @@ hai	孩子
 hao	何以
 hau	很好
 hav	合法
-hi	回
+hi	会
 hio	伙伴
 hiu	好像
 hiv	好些
@@ -638,7 +639,7 @@ hoa	或许
 hoo	回忆
 hou	合并
 hov	何况
-hu	会
+hu	后
 hua	很多
 huo	或者
 huv	回答
@@ -676,7 +677,7 @@ jvi	极其
 jvo	均可
 jvu	均有
 jvv	基于
-ka	双
+ka	水
 kai	实际
 kao	谁能
 kau	生活
@@ -692,7 +693,7 @@ koa	说话
 koi	说明
 koo	设定
 kov	双方
-ku	使
+ku	生
 kua	什么
 kuo	十分
 kuu	使得
@@ -719,7 +720,7 @@ lo	离
 loi	六日
 lou	留着
 lov	立刻
-lu	利
+lu	老
 lua	利用
 lui	来自
 luo	六十
@@ -735,12 +736,12 @@ ma	民
 mai	卖出
 mao	面对
 mav	免费
-mi	明
+mi	命
 mia	每回
 mii	每个
 mio	美食
 miv	马上
-mo	门
+mo	明
 moi	明显
 moo	名字
 mou	目前
@@ -766,7 +767,7 @@ nii	那个
 nio	你们
 niu	那份
 niv	那些
-no	宁
+no	哪
 noa	年初
 noo	内容
 nou	那类
@@ -775,7 +776,7 @@ nu	年
 nua	那么
 nuo	难受
 nuv	那种
-nv	南
+nv	弄
 nva	乃至
 nvi	难过
 nvo	那样
@@ -787,18 +788,18 @@ pai	排除
 pao	可以
 pau	开始
 pav	看法
-pi	口
+pi	看
 pia	可见
 pio	平常
 piu	看作
 piv	考虑
-po	快
+po	口
 poa	开心
 poi	平时
 poo	恐怕
 pou	判断
 pov	开放
-pu	看
+pu	片
 pua	快乐
 puo	可爱
 puu	看待
@@ -811,7 +812,7 @@ qa	强
 qaa	情绪
 qai	取消
 qao	却又
-qi	器
+qi	全
 qia	其他
 qii	七个
 qio	确保
@@ -822,7 +823,7 @@ qoa	确认
 qoi	期间
 qoo	其实
 qov	全部
-qu	全
+qu	气
 qua	钱包
 quo	区分
 quu	取得
@@ -836,13 +837,13 @@ qvv	清楚
 ra	如
 rai	日子
 rau	容忍
-ri	日
+ri	任
 ria	如果
 rii	二个
 rio	人们
 riu	安排
 riv	任何
-ro	让
+ro	日
 roa	人员
 roi	按照
 roo	人家
@@ -899,7 +900,7 @@ toi	同时
 too	同学
 tou	提前
 tov	提高
-tu	体
+tu	特
 tua	突然
 tuu	特征
 tuv	通知
@@ -909,10 +910,10 @@ tvi	通过
 tvo	同样
 tvu	特殊
 tvv	同理
-wa	屋
+wa	温
 wai	屋子
 wao	外观
-wi	晚
+wi	位
 wia	位置
 wii	五个
 wio	我们
@@ -935,7 +936,7 @@ wvi	完整
 wvo	未来
 wvu	完成
 wvv	五天
-xa	线
+xa	消
 xaa	详细
 xai	小孩
 xao	相对
@@ -1000,13 +1001,13 @@ zai	做出
 zao	足以
 zau	增加
 zav	早已
-zi	最
+zi	作
 zia	自由
 zii	自从
 zio	咱们
 ziu	责任
 ziv	总体
-zo	总
+zo	最
 zoa	总之
 zoi	暂时
 zoo	作品
@@ -1034,7 +1035,7 @@ tc	挑 T t
 nc	∅ N n
 lc	∅ L l
 gc	更 G g
-kc	生 K k
+kc	声 K k
 hc	哼 H h
 jc	居 J j
 qc	区 Q q

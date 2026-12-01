@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { maximumProduct } from "../../lib/shengbi";
+import { firstShapeKey, maximumProduct } from "../../lib/shengbi";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
 import {
@@ -64,7 +64,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			}),
 	);
 	const data = audit.schemas[scheme.schemaId];
-	test(`${scheme.schemaId}：105 个声辅字覆盖真实声母与本槽调辅或首笔，和一简字、长码固顶无重复`, () => {
+	test(`${scheme.schemaId}：105 个声辅字覆盖真实声母与本槽形辅、调辅或首笔，和一简字、长码固顶无重复`, () => {
 		const ones = new Set(
 			[...rows]
 				.filter(([code]) => code.length === 1)
@@ -88,8 +88,9 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			assert.equal(ones.has(word), false, `${code} ${word}`);
 			const toneLayout =
 				scheme.schemaId === "snow_lanpin" || scheme.schemaId === "snow_sanpin";
-			const strokeSlot = !toneLayout || data.strokeCodes?.includes(code);
-			if (strokeSlot)
+			const strokeSlot = data.strokeCodes?.includes(code);
+			if (!toneLayout) assert.equal(firstShapeKey(word), code[1]);
+			else if (strokeSlot)
 				assert.ok(
 					strokes.get(word)?.has(digits[code[1]]),
 					`${code} ${word} 首笔`,

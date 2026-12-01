@@ -415,6 +415,7 @@ local short_character_strokes = require "snow.short_character_strokes"
 
 local function short_character_prompt(id, code)
   local key = code:sub(2)
+  if not short_character_strokes[id] then return " 形辅[" .. key .. "]" end
   if short_character_strokes[id] and not short_character_strokes[id][code] then
     return " 声调[" .. key .. "]"
   end
@@ -538,7 +539,7 @@ function filter.func(translation, env)
     if show then
       if comment then snow.comment(candidate, comment) end
       if prompt then
-        if prompt:match("^ 首笔%[") or prompt:match("^ 声调%[") then
+        if prompt:match("^ 形辅%[") or prompt:match("^ 首笔%[") or prompt:match("^ 声调%[") then
           candidate.preedit = state.current:sub(1, 1) .. prompt
         else
           candidate.preedit = candidate.preedit .. prompt

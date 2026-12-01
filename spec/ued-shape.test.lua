@@ -39,7 +39,7 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpi
     local accepted, prompt = filter.handle_candidate("把", key, env,
       { id = id, current = "b" }, { comment = "📌" })
     local tone = (id == "snow_lanpin" or id == "snow_sanpin") and key ~= "o"
-    assert(accepted and prompt == (tone and " 声调[" or " 首笔[") .. key .. "]", id .. ": " .. key)
+    assert(accepted and prompt == (tone and " 声调[" or ((id == "snow_lanpin" or id == "snow_sanpin") and " 首笔[" or " 形辅[")) .. key .. "]", id .. ": " .. key)
   end
 end
 state.id = "snow_landao"

@@ -55,6 +55,9 @@ const shapes = readShapeCodes(
 	rootPath("snow_landao_chaifen.dict.yaml"),
 	elementKeys,
 );
+export function firstShapeKey(word: string) {
+	return shapes.get(word)?.[0];
+}
 const allWords = ["base", "ext", "user"]
 	.flatMap((name) => readDictionary(rootPath(`snow_pinyin.${name}.dict.yaml`)))
 	.filter(
@@ -281,12 +284,12 @@ export function shengbiCharacters(
 			!/^\p{Script=Han}$/u.test(entry.word)
 		)
 			continue;
-		const stroke = strokes.get(entry.word);
+		const stroke = shapes.get(entry.word)?.[0];
 		const first = algebra.apply(entry.syllables[0])[0];
 		if (!first) continue;
 		const weight = characterFrequency.get(entry.word) ?? entry.weight;
 		if (!stroke) continue;
-		const code = first + strokeKeys[stroke];
+		const code = first + stroke;
 		const values = pool.get(code) ?? [];
 		values.push({
 			word: entry.word,

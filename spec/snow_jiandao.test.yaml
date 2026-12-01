@@ -49,13 +49,13 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
-      - send: bv
-        assert: cand[1].text == "把" and preedit == "b 首笔[v]"
-      - send: bvb
+      - send: bi
+        assert: cand[1].text == "把" and preedit == "b 形辅[i]"
+      - send: bib
         assert: commit == "把" and cand[1].text == "不"
-      - send: "bv."
+      - send: "bi."
         assert: commit == "把。"
-      - send: "bv{BackSpace}"
+      - send: "bi{BackSpace}"
         assert: cand[1].text == "不"
       - send: "bs"
         assert: cand[1].text ~= "把" and has("把")
@@ -76,7 +76,7 @@ deploy:
         assert: cand[1].text ~= "把" and has("把")
   shengbi_buffered:
     tests:
-      - send: "{Control+b}bvbv  "
+      - send: "{Control+b}bibi  "
         assert: commit == "把把"
   adaptive_append_shi:
     tests:
