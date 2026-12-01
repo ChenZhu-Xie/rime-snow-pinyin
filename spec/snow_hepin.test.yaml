@@ -129,7 +129,7 @@ deploy:
       - send: "wbaa"
         assert: commit == nil and cand[1].text == "已办"
       - send: "xbaa"
-        assert: commit == nil and cand[1].text == "创办"
+        assert: (commit == nil and cand[1].text == "创办") or error(failure_probe())
       - send: "yjaa"
         assert: (commit == nil and cand[1].text == "安慰") or error(failure_probe())
       - send: "zbaa"

@@ -830,7 +830,7 @@ nvo	那样
 nvu	能否
 nvv	难于
 pa	皮
-paa	捆绑
+paa	考验
 pai	排除
 pao	可以
 pau	开始
@@ -890,7 +890,7 @@ qvo	起来
 qvu	全面
 qvv	清楚
 ra	如
-raa	让给
+raa	容纳
 rai	儿子
 rao	而又
 rau	爱好
@@ -1011,7 +1011,7 @@ wvu	完成
 wvv	五天
 xa	消
 xaa	详细
-xai	小孩
+xai	消除
 xao	相对
 xau	幸好
 xav	修改

@@ -80,6 +80,7 @@ bio	包装
 biu	八千
 biv	白天
 bo	必
+boi	别啊
 boo	帮着
 bou	变得
 bu	把
@@ -95,6 +96,7 @@ bvo	表情
 bvu	包含
 bvv	便于
 ca	次
+caa	采纳
 cai	参照
 cao	测试
 cau	此外
@@ -106,6 +108,7 @@ cio	措施
 ciu	侧身
 civ	餐厅
 co	曾
+coi	擦吧
 coo	踩着
 cu	采
 cua	村子
@@ -188,6 +191,7 @@ fio	之间
 fiu	至今
 fiv	直接
 fo	着
+foi	着呢
 foo	指着
 fou	这么
 fu	只
@@ -215,6 +219,7 @@ gio	关心
 giu	更多
 giv	广播
 go	关
+goa	胳臂
 goi	干嘛
 goo	跟着
 gu	给
@@ -243,6 +248,7 @@ hiv	火车
 ho	话
 hoi	好吧
 hoo	怀着
+hov	忽地
 hu	火
 hua	很好
 hui	很少
@@ -268,6 +274,7 @@ jio	即将
 jiu	几乎
 jiv	间接
 jo	将
+joi	进吧
 joo	接着
 jou	觉得
 ju	几
@@ -283,6 +290,7 @@ jvo	极为
 jvu	既然
 jvv	极其
 ka	块
+kaa	考验
 kai	考虑
 kao	考试
 kau	控制
@@ -291,6 +299,7 @@ ki	开
 kia	客观
 kii	咖啡
 kio	开关
+kiu	可供
 kiv	开车
 ko	刻
 koi	看吧
@@ -299,6 +308,7 @@ ku	可
 kua	可以
 kui	况且
 kuo	看法
+kuu	可使
 kuv	可否
 kv	考
 kva	可能
@@ -347,8 +357,10 @@ mio	母亲
 miu	面包
 miv	目标
 mo	们
+moi	买呗
 moo	忙着
 mou	免得
+mov	猛地
 mu	每
 mua	美好
 mui	门口
@@ -363,6 +375,7 @@ mvu	明白
 mvv	买来
 na	内
 naa	能力
+nai	年内
 nao	那就
 nau	能够
 nav	那样
@@ -397,15 +410,18 @@ pav	屏幕
 pi	批
 pia	旁边
 pii	爬山
+pio	配方
 piu	皮肤
 piv	平均
 po	评
+poi	跑吧
 poo	陪着
 pu	品
 pua	瓶子
 pui	苹果
 puo	啤酒
 puu	平等
+puv	配有
 pv	凭
 pva	排除
 pvi	平常
@@ -440,6 +456,7 @@ qvo	确实
 qvu	取得
 qvv	起来
 ra	认
+raa	容纳
 rai	容易
 rao	日益
 rau	软件
@@ -457,6 +474,7 @@ rou	认得
 ru	忍
 rua	日子
 rui	入口
+ruo	容许
 ruu	让我
 ruv	认可
 rv	如
@@ -464,6 +482,7 @@ rva	若能
 rvi	如同
 rvo	认为
 rvu	仍然
+rvv	让其
 sa	色
 saa	思绪
 sai	思路
@@ -472,18 +491,23 @@ sau	随后
 sav	四项
 si	思
 sia	算出
+sii	三只
 sio	随之
 siu	四周
 siv	三天
 so	送
+soi	算啦
+soo	锁着
 su	死
 sua	所以
 sui	三点
+suo	算法
 suu	随手
 suv	所有
 sv	随
 sva	随即
 svi	随时
+svo	丝毫
 svu	虽然
 svv	三十
 ta	替
@@ -499,6 +523,7 @@ tio	提高
 tiu	提供
 tiv	特殊
 to	它
+toi	听吧
 too	躺着
 tou	他们
 tu	体
@@ -590,6 +615,7 @@ yuo	允许
 yuu	一种
 yuv	一起
 yv	于
+yva	也能
 yvi	有时
 yvo	以前
 yvu	一条
@@ -602,6 +628,7 @@ zau	最后
 zav	怎样
 zi	资
 zia	最终
+zii	做些
 zio	总之
 ziu	自身
 ziv	再三
@@ -613,6 +640,7 @@ zua	早已
 zui	作品
 zuo	做法
 zuu	总体
+zuv	座椅
 zv	足
 zva	总结
 zvi	自由

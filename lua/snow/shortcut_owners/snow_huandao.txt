@@ -268,6 +268,7 @@ cuJ	财经	4
 cul	才艺	4
 cuL	才要	4
 cuM	才没	4
+cun	采纳	4
 cup	财物	4
 cuP	才为	4
 cuq	采取	4
@@ -1660,6 +1661,7 @@ mT	没他	3
 mtG	某个	4
 mtV	某时	4
 mu]	买上	3
+mub	买呗	4
 muB	买不	4
 muc	买菜	4
 mud	买到	4
@@ -1719,6 +1721,7 @@ niJ	难经	4
 nil	难以	4
 niL	难有	4
 nim	难免	4
+nin	年内	4
 niN	难能	4
 niP	难为	4
 niq	年轻	4
@@ -1728,6 +1731,7 @@ niv	男生	4
 niV	年时	4
 niw	年龄	4
 niW	南来	4
+nix	年中	4
 niY	捻须	4
 niZ	难在	4
 nJ	念经	3
@@ -2319,10 +2323,11 @@ s]	三是	2
 sa]	算是	3
 sab	散步	4
 saD	算多	4
+saf	算法	4
 saG	算个	4
 saP	算我	4
 sas	算出	4
-saw	散落	4
+saw	算啦	4
 saW	算来	4
 saz	算作	4
 saZ	算在	4
@@ -2449,6 +2454,7 @@ soP	所为	4
 soQ	死前	4
 soV	死时	4
 soW	迟来	4
+sox	锁着	4
 soy	持续	4
 soY	迟些	4
 soz	迟早	4
@@ -3105,6 +3111,7 @@ xaQ	站前	4
 xaV	战时	4
 xaW	赚来	4
 xax	站着	4
+xay	撰写	4
 xaY	占先	4
 xaZ	站在	4
 xB	这不	3

@@ -470,7 +470,6 @@ bt	八天
 bv	八十
 bw	便于
 by	不行
-cb	从不
 cc	层次
 cq	参赛
 cr	从容
@@ -504,6 +503,7 @@ ng	哪个
 pb	批驳
 pg	苹果
 pp	批评
+pw	配有
 qb	散步
 qc	三次
 qq	三岁
@@ -513,6 +513,7 @@ qw	四月
 qx	算出
 qz	算作
 rc	如此
+rf	让其
 rv	人数
 rw	人员
 rz	日子
@@ -520,6 +521,7 @@ sr	众人
 sv	致使
 sw	主要
 sx	正常
+tb	听吧
 tc	套餐
 td	同等
 tr	突然
@@ -581,7 +583,10 @@ bwe	必要
 bwi	百亿
 bwu	不用
 bye	表现
+byo	别啊
 byu	必须
+cbe	从不
+cbo	擦吧
 cci	从此
 cco	此次
 csi	从中
@@ -614,6 +619,7 @@ fhi	返回
 fhu	前后
 fke	付款
 fko	情况
+gba	胳臂
 gbe	根本
 gbi	广播
 gbo	改变
@@ -661,7 +667,9 @@ kri	客人
 kru	考入
 kva	开始
 kve	款式
+kvi	可使
 kvo	考试
+kwa	考验
 kxa	看出
 kxe	开车
 kxi	宽敞

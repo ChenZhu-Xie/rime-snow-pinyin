@@ -89,12 +89,12 @@ local hints = {
     },
     p = {
       { code = "pg", text = "苹果", weight = 1143881 },
-      { code = "pw", text = "朋友", weight = 501446 },
       { code = "pt", text = "普通", weight = 500957 },
       { code = "ph", text = "配合", weight = 500461 },
       { code = "pv", text = "拍摄", weight = 500400 },
       { code = "pm", text = "排名", weight = 500359 },
       { code = "pp", text = "批评", weight = 404630 },
+      { code = "pw", text = "配有", weight = 142875 },
       { code = "pc", text = "评测", weight = 137090 },
       { code = "pb", text = "批驳", weight = 9165 },
     },
@@ -111,7 +111,6 @@ local hints = {
     },
     r = {
       { code = "rw", text = "人员", weight = 501851 },
-      { code = "rf", text = "日期", weight = 501327 },
       { code = "rc", text = "如此", weight = 500881 },
       { code = "rs", text = "认证", weight = 500664 },
       { code = "rr", text = "让人", weight = 500554 },
@@ -120,6 +119,7 @@ local hints = {
       { code = "rx", text = "日常", weight = 435275 },
       { code = "rb", text = "日报", weight = 216065 },
       { code = "rq", text = "人所", weight = 150740 },
+      { code = "rf", text = "让其", weight = 75465 },
     },
     s = {
       { code = "sb", text = "招标", weight = 1024560 },
@@ -130,12 +130,12 @@ local hints = {
       { code = "sv", text = "致使", weight = 284405 },
     },
     t = {
-      { code = "tb", text = "特别", weight = 501036 },
       { code = "tr", text = "突然", weight = 500676 },
       { code = "tv", text = "同事", weight = 417790 },
       { code = "tw", text = "他又", weight = 225055 },
       { code = "tc", text = "套餐", weight = 181690 },
       { code = "td", text = "同等", weight = 161310 },
+      { code = "tb", text = "听吧", weight = 10295 },
     },
     v = {
       { code = "vr", text = "收入", weight = 500716 },
@@ -262,13 +262,13 @@ local hints = {
     },
     p = {
       { code = "pg", text = "苹果", weight = 1143881 },
-      { code = "pw", text = "朋友", weight = 501446 },
       { code = "pt", text = "普通", weight = 500957 },
       { code = "ph", text = "配合", weight = 500461 },
       { code = "pv", text = "拍摄", weight = 500400 },
       { code = "pb", text = "普遍", weight = 500369 },
       { code = "pm", text = "屏幕", weight = 463725 },
       { code = "pp", text = "批评", weight = 404630 },
+      { code = "pw", text = "配有", weight = 142875 },
       { code = "pc", text = "评测", weight = 137090 },
     },
     q = {
@@ -283,7 +283,6 @@ local hints = {
       { code = "qz", text = "算作", weight = 17820 },
     },
     r = {
-      { code = "rf", text = "日期", weight = 501327 },
       { code = "rc", text = "如此", weight = 500881 },
       { code = "rs", text = "认证", weight = 500664 },
       { code = "rw", text = "容易", weight = 500618 },
@@ -293,6 +292,7 @@ local hints = {
       { code = "rq", text = "人所", weight = 150740 },
       { code = "rv", text = "忍受", weight = 100060 },
       { code = "rr", text = "容忍", weight = 62245 },
+      { code = "rf", text = "若非", weight = 33855 },
     },
     s = {
       { code = "sw", text = "注意", weight = 501084 },

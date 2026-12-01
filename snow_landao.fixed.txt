@@ -446,7 +446,7 @@ nvo	那样
 nvu	能否
 nvv	难于
 pa	皮
-paa	捆绑
+paa	考验
 pai	排除
 pao	可以
 pau	开始
@@ -506,7 +506,7 @@ qvo	起来
 qvu	轻松
 qvv	秋天
 ra	如
-raa	让给
+raa	容纳
 rai	儿子
 rao	而又
 rau	爱好
@@ -604,7 +604,7 @@ wav	误导
 wi	位
 wia	位置
 wii	五个
-wio	五位
+wio	往常
 wiu	文件
 wiv	为何
 wo	为

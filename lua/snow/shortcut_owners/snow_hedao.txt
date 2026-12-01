@@ -194,6 +194,7 @@ bY	必先	3
 bye	表现	3
 byei	百项	4
 byeo	必需	4
+byo	别啊	3
 byu	必须	3
 bZ	不再	3
 bz]	别是	3
@@ -207,8 +208,9 @@ ca]	擦上	3
 cag	擦干	4
 caG	擦过	4
 cas	擦着	4
-cb	从不	3
 cB	辞别	3
+cbe	从不	3
+cbo	擦吧	3
 cc	层次	3
 cC	从从	3
 cci	从此	3
@@ -569,6 +571,7 @@ fin	七年	4
 fiN	岂能	4
 fiq	七岁	4
 fir	七日	4
+fis	骑着	4
 fiS	期中	4
 fit	七天	4
 fiv	其实	4
@@ -663,6 +666,7 @@ ftT	劝他	4
 ftV	权时	4
 ftW	全有	4
 fu]	附上	3
+fub	付吧	4
 fuD	浮多	4
 fuG	服过	4
 fuH	附后	4
@@ -709,6 +713,7 @@ fzX	切除	4
 g]	更是	2
 gb	关闭	3
 gB	个别	3
+gba	胳臂	3
 gbe	根本	3
 gbi	广播	3
 gbo	改变	3
@@ -984,6 +989,7 @@ htS	环中	4
 htT	换他	4
 htW	患有	4
 hu]	沪上	3
+hud	忽地	4
 huF	护前	4
 huJ	户外	4
 huL	胡来	4
@@ -1382,9 +1388,11 @@ kuS	库中	4
 kV	课时	3
 kva	开始	3
 kve	款式	3
+kvi	可使	3
 kvo	考试	3
 kw	可以	3
 kW	可有	3
+kwa	考验	3
 kX	扣除	3
 kxa	看出	3
 kxe	开车	3
@@ -1550,6 +1558,7 @@ mb	面包	3
 mB	没不	3
 mbe	目标	3
 mbo	弥补	3
+mboa	买呗	4
 mbu	明白	3
 mc	摩擦	3
 mC	没从	3
@@ -1785,11 +1794,13 @@ pb	批驳	3
 pB	判别	3
 pba	旁边	3
 pbo	普遍	3
+pboa	跑吧	4
 pC	跑从	3
 pD	颇多	3
 pd]	喷上	3
 pdS	盆中	4
 pe]	配上	3
+pef	配方	4
 peG	陪过	4
 pej	配件	4
 pes	陪着	4
@@ -1840,7 +1851,6 @@ pN	颇能	3
 pn]	旁上	3
 po]	坡上	3
 poJ	颇为	4
-poW	颇有	4
 poX	破除	4
 pp	批评	3
 pP	跑凭	3
@@ -1873,7 +1883,8 @@ puW	铺有	4
 pV	片时	3
 pvi	爬山	3
 pvo	平时	3
-pW	配有	3
+pw	配有	3
+pW	颇有	3
 pwe	朋友	3
 pwo	便宜	3
 pX	排除	3
@@ -1909,6 +1920,7 @@ qif	四千	4
 qiF	死前	4
 qig	四个	4
 qiG	死过	4
+qih	丝毫	4
 qiH	死后	4
 qij	四五	4
 qiJ	四外	4
@@ -1940,6 +1952,7 @@ qoG	所过	4
 qoj	所谓	4
 qoJ	所为	4
 qoL	所来	4
+qos	锁着	4
 qoS	所中	4
 qoW	所愿	4
 qoy	索性	4
@@ -1962,6 +1975,7 @@ qru	虽然	3
 qs	随之	3
 qS	三中	3
 qso	随着	3
+qsou	三只	4
 qsu	四周	3
 qsua	三周	4
 qT	送他	3
@@ -2008,6 +2022,7 @@ rdF	人前	4
 rdJ	认为	4
 rdT	任他	4
 rdW	人有	4
+rf	让其	3
 rF	日前	3
 rfa	认清	3
 rfe	日期	3
@@ -2043,6 +2058,7 @@ rnJ	攘外	4
 rnW	让有	4
 ro]	若是	3
 rog	若干	4
+roj	若无	4
 roJ	若未	4
 roN	弱能	4
 roT	若他	4
@@ -2280,6 +2296,7 @@ taV	它是	4
 taW	他有	4
 taY	她先	4
 taZ	她最	4
+tb	听吧	3
 tB	特别	3
 tc	套餐	3
 tC	他从	3
@@ -3321,7 +3338,7 @@ zm]	纵是	3
 zmG	总该	4
 zmH	总后	4
 zmN	总能	4
-zmW	总有	4
+zmW	纵有	4
 zN	最能	3
 zo]	坐上	3
 zoB	作别	4
@@ -3339,7 +3356,9 @@ zos	做着	4
 zoS	左中	4
 zot	昨天	4
 zoT	做他	4
-zoY	做些	4
+zow	左右	4
+zoy	做些	4
+zoY	作些	4
 zoZ	做最	4
 zP	在凭	3
 zp]	最是	3
@@ -3384,7 +3403,8 @@ zw	足以	3
 zW	自愿	3
 zwa	早已	3
 zwe	怎样	3
-zweu	左右	4
+zwee	座椅	4
+zweu	总有	4
 zwi	自由	3
 zwu	作用	3
 zx	早晨	3

@@ -195,6 +195,7 @@ bya	表现	3
 byae	百项	4
 bye	不行	3
 byi	必须	3
+byo	别啊	3
 bZ	不再	3
 bz]	别是	3
 bzG	别过	4
@@ -207,8 +208,9 @@ ca]	擦上	3
 cag	擦干	4
 caG	擦过	4
 cas	擦着	4
-cb	从不	3
 cB	辞别	3
+cba	从不	3
+cbo	擦吧	3
 cc	层次	3
 cC	从从	3
 cca	此次	3
@@ -575,6 +577,7 @@ fin	七年	4
 fiN	岂能	4
 fiq	七岁	4
 fir	七日	4
+fis	骑着	4
 fiS	期中	4
 fit	七天	4
 fiv	其实	4
@@ -670,6 +673,7 @@ ftT	劝他	4
 ftV	权时	4
 ftW	全有	4
 fu]	附上	3
+fub	付吧	4
 fuD	浮多	4
 fuf	付费	4
 fuG	服过	4
@@ -722,6 +726,7 @@ gb	关闭	3
 gB	个别	3
 gba	改变	3
 gbi	广播	3
+gbo	胳臂	3
 gbu	根本	3
 gC	个从	3
 gc]	光是	3
@@ -1004,6 +1009,7 @@ htS	环中	4
 htT	换他	4
 htW	患有	4
 hu]	沪上	3
+hud	忽地	4
 huF	护前	4
 huJ	户外	4
 huL	胡来	4
@@ -1406,8 +1412,10 @@ kv	款式	3
 kV	课时	3
 kva	考试	3
 kvu	开始	3
-kw	可以	3
+kvuu	可使	4
 kW	快要	3
+kwa	考验	3
+kwu	可以	3
 kx	看出	3
 kX	扣除	3
 kxi	开车	3
@@ -1577,6 +1585,7 @@ mb	目标	3
 mB	没不	3
 mbe	明白	3
 mbi	面包	3
+mbo	买呗	3
 mbu	弥补	3
 mc	没错	3
 mC	没从	3
@@ -1820,11 +1829,13 @@ pB	判别	3
 pba	普遍	3
 pbe	批驳	3
 pbi	旁边	3
+pbo	跑吧	3
 pC	跑从	3
 pD	颇多	3
 pd]	喷上	3
 pdS	盆中	4
 pe]	配上	3
+pef	配方	4
 peG	陪过	4
 pej	配件	4
 pes	陪着	4
@@ -1872,7 +1883,6 @@ pma	平面	3
 pN	颇能	3
 pn]	旁上	3
 po]	坡上	3
-poW	颇有	4
 poX	破除	4
 pp	批评	3
 pP	跑凭	3
@@ -1903,7 +1913,8 @@ puW	铺有	4
 pV	片时	3
 pve	平时	3
 pvi	爬山	3
-pW	配有	3
+pw	配有	3
+pW	颇有	3
 pwe	便宜	3
 pwu	朋友	3
 pX	排除	3
@@ -1939,6 +1950,7 @@ qif	四千	4
 qiF	死前	4
 qig	四个	4
 qiG	死过	4
+qih	丝毫	4
 qiH	死后	4
 qij	四五	4
 qiJ	四外	4
@@ -1973,6 +1985,7 @@ qo]	锁上	3
 qoG	所过	4
 qoj	所谓	4
 qoL	所来	4
+qos	锁着	4
 qoS	所中	4
 qoW	所要	4
 qoy	索性	4
@@ -1997,6 +2010,7 @@ qre	虽然	3
 qs	四周	3
 qS	三中	3
 qsi	随之	3
+qsii	三只	4
 qsiu	三周	4
 qso	随着	3
 qT	送他	3
@@ -2040,9 +2054,10 @@ rD	人多	3
 rdF	人前	4
 rdT	任他	4
 rdW	人有	4
-rf	日期	3
+rf	若非	3
 rF	日前	3
-rfi	若非	3
+rfe	让其	3
+rfi	日期	3
 rfio	认清	4
 rG	绕过	3
 rH	然后	3
@@ -2075,6 +2090,7 @@ rnS	让这	4
 rnW	让有	4
 ro]	若是	3
 rog	若干	4
+roj	若无	4
 roJ	若未	4
 roN	弱能	4
 roT	若他	4
@@ -2317,8 +2333,9 @@ taw	他又	4
 taW	他有	4
 taY	她想	4
 taZ	她最	4
-tb	特别	3
 tB	他便	3
+tbe	特别	3
+tbo	听吧	3
 tc	套餐	3
 tC	他从	3
 td	团队	3
@@ -3367,7 +3384,7 @@ zm]	纵是	3
 zmG	总该	4
 zmH	总后	4
 zmN	总能	4
-zmW	总有	4
+zmW	总要	4
 zmY	总想	4
 zN	最能	3
 zo]	坐上	3
@@ -3386,8 +3403,9 @@ zoS	左中	4
 zot	昨天	4
 zoT	做他	4
 zov	做事	4
-zow	左右	4
-zoY	做些	4
+zow	座椅	4
+zoy	做些	4
+zoY	作些	4
 zoZ	做最	4
 zP	在凭	3
 zp]	最是	3
@@ -3434,8 +3452,10 @@ zvu	最少	3
 zw	作用	3
 zW	最有	3
 zwa	怎样	3
+zwae	左右	4
 zwe	自由	3
 zwu	早已	3
+zwue	总有	4
 zx	最初	3
 zX	在超	3
 zxe	造成	3

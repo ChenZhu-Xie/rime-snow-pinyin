@@ -98,6 +98,7 @@ bio	包装
 biu	本身
 biv	白天
 bo	被
+boi	别啊
 boo	帮着
 bou	变得
 bu	把
@@ -113,7 +114,7 @@ bvo	表情
 bvu	包含
 bvv	便于
 ca	似
-caa	思绪
+caa	采纳
 cai	思路
 cao	所谓
 cau	此外
@@ -125,11 +126,12 @@ cio	措施
 ciu	四周
 civ	餐厅
 co	次
+coi	算啦
 coo	随着
 cu	死
 cua	所以
 cui	从小
-cuo	词语
+cuo	算法
 cuu	促使
 cuv	所有
 cv	才
@@ -179,11 +181,13 @@ eio	之间
 eiu	至今
 eiv	直接
 eo	着
+eoi	着呢
 eoo	指着
 eou	这么
 eu	只
 eua	只好
 eui	这里
+euo	撰写
 euu	致使
 euv	只有
 ev	直
@@ -205,7 +209,9 @@ fio	房间
 fiu	分钟
 fiv	夫妻
 fo	方
+foi	付吧
 foo	放着
+fou	分得
 fu	访
 fua	发展
 fui	防止
@@ -231,12 +237,14 @@ gio	关心
 giu	更多
 giv	广播
 go	关
+goa	胳臂
 goi	干嘛
 goo	跟着
 gou	哥们
 gu	给
 gua	更好
 gui	观点
+guo	共享
 guu	各种
 guv	根本
 gv	国
@@ -260,6 +268,7 @@ hiv	互相
 ho	话
 hoi	好吧
 hoo	怀着
+hov	忽地
 hu	火
 hua	很好
 hui	很少
@@ -285,6 +294,7 @@ jio	即将
 jiu	降低
 jiv	间接
 jo	将
+joi	进吧
 joo	接着
 jou	觉得
 ju	几
@@ -368,8 +378,10 @@ mio	母亲
 miu	面包
 miv	目标
 mo	们
+moi	买呗
 moo	忙着
 mou	免得
+mov	猛地
 mu	美
 mua	美好
 mui	门口
@@ -384,11 +396,13 @@ mvu	明白
 mvv	买来
 na	内
 naa	能力
+nai	年内
 nao	那就
 nau	能够
 nav	那样
 ni	那
 nia	拿出
+nii	年中
 nio	年初
 niu	女生
 niv	年轻
@@ -409,7 +423,7 @@ nvo	内容
 nvu	那儿
 nvv	难于
 pa	靠
-paa	排队
+paa	考验
 pai	考虑
 pao	判断
 pau	控制
@@ -449,6 +463,7 @@ qiu	其他
 qiv	轻松
 qo	清
 qoi	去吧
+qoo	骑着
 qu	起
 qua	恰好
 qui	七点
@@ -480,6 +495,7 @@ rou	人们
 ru	忍
 rua	而已
 rui	入口
+ruo	爱美
 ruu	偶尔
 ruv	认可
 rv	而
@@ -503,6 +519,7 @@ siv	春天
 so	穿
 soi	吃吧
 soo	穿着
+sou	掺和
 su	场
 sua	车子
 sui	产品
@@ -510,6 +527,7 @@ suo	充满
 suu	长短
 suv	处理
 sv	常
+sva	超级
 svi	差别
 svo	成为
 svu	场合
@@ -565,6 +583,7 @@ wuu	往返
 wuv	完整
 wv	为
 wva	未能
+wvi	往常
 wvo	我没
 wvu	为何
 wvv	未来
@@ -591,6 +610,7 @@ xuo	想法
 xuu	相反
 xuv	相比
 xv	行
+xva	消除
 xvi	相同
 xvo	心情
 xvu	显然
@@ -630,6 +650,7 @@ zau	最后
 zav	怎样
 zi	资
 zia	最终
+zii	做些
 zio	总之
 ziu	自身
 ziv	昨天

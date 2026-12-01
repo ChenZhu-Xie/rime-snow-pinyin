@@ -308,7 +308,7 @@ jvo	均可
 jvu	均有
 jvv	基于
 ka	孔
-kaa	捆绑
+kaa	考验
 kai	看出
 kao	可以
 kau	开始
@@ -444,7 +444,7 @@ poa	普遍
 poi	拍照
 poo	便宜
 pou	判断
-pov	盼望
+pov	配方
 pu	片
 pua	平凡
 pui	片段
@@ -488,7 +488,7 @@ qvo	起来
 qvu	全面
 qvv	主动
 ra	如
-raa	让给
+raa	容纳
 rai	日子
 rao	乳液
 rau	容忍
@@ -586,7 +586,7 @@ wav	无法
 wi	位
 wia	位置
 wii	五个
-wio	五位
+wio	往常
 wiu	文件
 wiv	为何
 wo	为

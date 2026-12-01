@@ -358,7 +358,6 @@ bt	标题
 bv	百十
 bw	不用
 by	必需
-cb	从不
 cc	层次
 cq	参赛
 cr	从容
@@ -387,7 +386,6 @@ jk	均可
 jy	无效
 kb	课本
 kv	款式
-kw	可以
 kx	看出
 kz	筷子
 ld	零点
@@ -400,6 +398,7 @@ pg	苹果
 ph	配合
 pm	屏幕
 pp	批评
+pw	配有
 qb	散步
 qc	三次
 qq	三岁
@@ -409,7 +408,7 @@ qw	三月
 qx	算出
 qz	算作
 rc	如此
-rf	日期
+rf	若非
 rr	容忍
 rv	忍受
 rw	容易
@@ -419,7 +418,6 @@ sr	主人
 sv	致使
 sw	注意
 sx	正常
-tb	特别
 tc	套餐
 td	团队
 tr	他人
@@ -482,6 +480,9 @@ bwi	八一
 bya	表现
 bye	不行
 byi	必须
+byo	别啊
+cba	从不
+cbo	擦吧
 cca	此次
 ccu	从此
 csa	参照
@@ -515,6 +516,7 @@ fki	分开
 fku	付款
 gba	改变
 gbi	广播
+gbo	胳臂
 gbu	根本
 gva	感受
 gwe	过于
@@ -552,6 +554,8 @@ kra	考入
 kre	客人
 kva	考试
 kvu	开始
+kwa	考验
+kwu	可以
 kxi	开车
 kxu	宽敞
 kza	看作
@@ -561,6 +565,7 @@ ldo	懒得
 ldu	两点
 mbe	明白
 mbi	面包
+mbo	买呗
 mbu	弥补
 mca	每次
 mci	摩擦
@@ -579,6 +584,7 @@ ngi	南瓜
 pba	普遍
 pbe	批驳
 pbi	旁边
+pbo	跑吧
 phe	平衡
 pma	平面
 pte	葡萄
@@ -603,7 +609,8 @@ qwa	随意
 qwe	随缘
 qwi	三一
 qwu	所以
-rfi	若非
+rfe	让其
+rfi	日期
 rra	如若
 rre	仍然
 rru	柔软
@@ -632,6 +639,8 @@ sxe	支持
 sxi	支出
 sza	正在
 szu	桌子
+tbe	特别
+tbo	听吧
 tda	听到
 tdi	太多
 tdu	特点
