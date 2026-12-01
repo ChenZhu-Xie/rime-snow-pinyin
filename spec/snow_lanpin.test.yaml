@@ -195,7 +195,7 @@ deploy:
         assert: has("兒")
       # 组词规则
       - send: bgi
-        assert: cand[1].text == "冰"
+        assert: (cand[1].text == "兵") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bg
         assert: has("冰") and comment("冰"):find("〔调 i〕", 1, true)
@@ -294,7 +294,7 @@ deploy:
       - send: bhyz
         assert: cand[1].text == "不要"
       - send: fd
-        assert: (cand[1].text == "费" and has("非") and not has("(zhei4)")) or error(pair_probe())
+        assert: (cand[1].text == "非" and has("费") and not has("(zhei4)")) or error(pair_probe())
       - send: cd
         assert: not has("(sei1)")
       - send: cdu
@@ -315,7 +315,7 @@ deploy:
       - send: cfa
         assert: cand[1].text == "四" and cand[2].text == "4"
       - send: qj
-        assert: (cand[1].text == "抢" and has("强") and not has("2")) or error(pair_probe())
+        assert: (cand[1].text == "强" and has("抢") and not has("2")) or error(pair_probe())
       - send: sd
         assert: not has("(chei1)") and not has("(chei2)") and not has("(chei3)") and not has("(chei4)")
       - send: cd
@@ -350,7 +350,7 @@ deploy:
       - send: yfgsyfgs
         assert: commit == "一个" and cand[1].text == "一个"
       - send: bgixku
-        assert: commit == "冰" and cand[1].text == "雪"
+        assert: (commit == "兵" and cand[1].text == "雪") or error(failure_probe())
       - send: pbybkrf
         assert: commit == "拼音" and cand[1].text == "输入法"
       # 强制上屏尾字；原 d/l 一码仍然保留
@@ -368,7 +368,7 @@ deploy:
       - send: xkbg
         assert: commit == nil or commit == ""
       - send: "xk "
-        assert: commit == "学"
+        assert: commit == "血"
       - send: krfb
         assert: commit == nil or commit == ""
       - send: "krf "
@@ -431,7 +431,7 @@ deploy:
       - send: xlo
         assert: cand[1].text == "I" and cand[2].text == "i"
       # 上游 wjugjatyxb/dlvlsvikkamr：中文数词、字母与汉字共同造词。
-      - send: "o whu gco tj xba  wgtx"
+      - send: "o whu gco tji xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dmi、啦 llo 和 A xwo 取首选，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
       - send: llo

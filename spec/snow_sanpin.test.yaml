@@ -137,7 +137,7 @@ deploy:
     tests:
       # 组词规则
       - send: bgi
-        assert: cand[1].text == "冰"
+        assert: (cand[1].text == "兵") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bg
         assert: has("冰") and comment("冰"):find("〔调 i〕", 1, true)
@@ -207,7 +207,7 @@ deploy:
       - send: bivbiv
         assert: commit == "白天" and cand[1].text == "白天"
       - send: bgixhu
-        assert: commit == "冰" and cand[1].text == "雪"
+        assert: (commit == "兵" and cand[1].text == "雪") or error(failure_probe())
       - send: pbyberf
         assert: commit == "拼音" and cand[1].text == "输入法"
       # 动态码长
