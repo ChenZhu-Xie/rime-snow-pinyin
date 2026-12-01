@@ -96,7 +96,7 @@ deploy:
         assert: commit == nil and cand[1].text == "美编"
       - send: "nbaa"
         assert: (commit == nil and cand[1].text == "宁波") or error(failure_probe())
-      - send: "pba"
+      - send: "pb"
         assert: commit == nil and cand[1].text == "批驳"
       - send: "pbaa"
         assert: (commit == nil and cand[1].text ~= "批驳" and has("批驳")) or error(failure_probe())

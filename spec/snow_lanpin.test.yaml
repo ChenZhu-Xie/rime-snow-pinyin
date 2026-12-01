@@ -56,9 +56,9 @@ deploy:
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
       - send: "muo"
-        assert: cand[1].text == "没法" and commit == nil
+        assert: cand[1].text == "弥补" and commit == nil
       - send: "muob"
-        assert: commit == "没法"
+        assert: commit == "弥补"
       - send: "yu"
         assert: cand[1].text == "以" and commit == nil
       - send: "du"

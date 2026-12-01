@@ -43,7 +43,7 @@ wm	我们
 be	表示
 hk	何况
 jz	记载
-km	快慢
+km	开门
 ln	两年
 sm	三秒
 sq	三七
@@ -55,6 +55,8 @@ cg	擦干
 cm	草莓
 gm	干嘛
 px	皮鞋
+pq	平整
+tn	头脑
 fc	这次 F f
 gc	刚才 G g
 zc	再次 Z z
@@ -63,7 +65,7 @@ sc	三次 S s
 rc	如此 R r
 wc	为此 W w
 yc	因此 Y y
-ec	数次 E e
+ec	蔬菜 E e
 # 630
 ba	边
 baa	步骤
@@ -86,7 +88,7 @@ bov	毕竟
 bu	白
 bua	必然
 buo	部分
-buu	本质
+buu	变得
 buv	不管
 bv	比
 bva	比较
@@ -96,8 +98,10 @@ bvu	并不
 bvv	便于
 ca	层
 caa	曾经
+cai	村子
 cao	才能
 cau	参加
+cav	词汇
 ci	此
 cia	从中
 ciu	从小
@@ -119,7 +123,9 @@ cvu	存在
 cvv	促进
 da	对
 daa	大约
-dao	得以
+dai	电子
+dao	都能
+dav	登录
 di	当
 dia	第四
 dii	段落
@@ -127,7 +133,7 @@ dio	地位
 diu	多少
 div	地上
 do	道
-doa	担心
+doa	电话
 doi	当时
 doo	大家
 dou	当前
@@ -135,7 +141,7 @@ dov	到底
 du	得
 dua	当然
 dui	独自
-duo	读者
+duo	电脑
 duu	等待
 duv	打算
 dv	到
@@ -151,13 +157,13 @@ eao	谁能
 eau	生活
 eav	收费
 ei	上
-eia	收回
+eia	上网
 eii	时候
 eio	时常
 eiu	事件
 eiv	身上
 eo	说
-eoa	说话
+eoa	申请
 eoi	说明
 eoo	设定
 eou	试卷
@@ -194,6 +200,7 @@ fov	反应
 fu	知
 fua	费用
 fui	方向
+fuo	放入
 fuu	附近
 fuv	反复
 fv	至
@@ -206,7 +213,7 @@ ga	给
 gaa	供给
 gao	沟通
 gau	更加
-gav	更改
+gav	公司
 gi	国
 gia	共同
 gii	观众
@@ -223,6 +230,7 @@ gu	各
 gua	更多
 gui	各自
 guo	感受
+guu	公斤
 guv	各种
 gv	过
 gva	赶到
@@ -231,11 +239,13 @@ gvo	过去
 gvu	更大
 gvv	关于
 ha	好
+haa	活泼
 hai	孩子
-hao	何以
+hao	很难
 hau	很好
 hav	合法
 hi	会
+hia	花园
 hii	喝茶
 hio	伙伴
 hiu	合作
@@ -248,10 +258,12 @@ hou	合并
 hov	回应
 hu	后
 hua	很多
+hui	黑白
 huo	或者
-huu	黄瓜
+huu	还得
 huv	恢复
 hv	还
+hva	回到
 hvi	回想
 hvo	环境
 hvu	还有
@@ -276,6 +288,7 @@ jou	均为
 jov	即将
 ju	几
 jua	既然
+jui	健身
 juo	解释
 juu	觉得
 juv	尽管
@@ -313,6 +326,7 @@ kva	看到
 kvi	课本
 kvo	看来
 kvu	客厅
+kvv	款式
 la	力
 laa	老婆
 lai	例子
@@ -326,9 +340,10 @@ lio	萝卜
 liu	零件
 liv	路上
 lo	离
+loa	来说
 loi	六日
 loo	厉害
-lou	留着
+lou	厘米
 lov	立刻
 lu	老
 lua	利用
@@ -343,21 +358,24 @@ lvo	立场
 lvu	里面
 lvv	离开
 ma	民
+maa	卖给
 mai	卖出
 mao	面对
+mau	美好
 mav	免费
 mi	命
-mia	每回
+mia	毛巾
 mii	每个
-mio	美食
+mio	目光
 miv	马上
 mo	明
+moa	面试
 moi	每日
 moo	名字
 mou	目前
 mov	母亲
 mu	名
-mua	每周
+mua	面包
 mui	明白
 muo	满分
 muu	矛盾
@@ -366,7 +384,7 @@ mv	面
 mva	买到
 mvi	没事
 mvo	描述
-mvu	明确
+mvu	密码
 mvv	目标
 na	那
 naa	年纪
@@ -388,6 +406,7 @@ nou	那类
 nov	那就
 nu	年
 nua	那么
+nui	内向
 nuo	难受
 nuu	南瓜
 nuv	那种
@@ -400,22 +419,31 @@ nvv	难于
 pa	皮
 paa	批驳
 pai	排除
+pao	平淡
 pau	旁边
 pav	啤酒
 pi	排
 pia	苹果
+pii	评价
 pio	平常
+piu	配件
 piv	配合
 po	怕
+poa	普遍
+poi	拍照
 poo	便宜
 pou	判断
 pov	盼望
 pu	片
 pua	平凡
+pui	片段
 puo	偏爱
-puv	频繁
+puv	皮肤
 pv	平
 pva	碰到
+pvi	皮带
+pvo	平均
+pvu	排列
 pvv	平静
 qa	展
 qaa	情绪
@@ -425,7 +453,7 @@ qau	正如
 qav	逐渐
 qi	全
 qia	其他
-qii	七个
+qii	整个
 qio	正常
 qiu	前提
 qiv	逐步
@@ -442,7 +470,7 @@ quo	区分
 quu	取得
 quv	全程
 qv	起
-qva	千万
+qva	汽车
 qvi	主要
 qvo	起来
 qvu	全面
@@ -454,7 +482,9 @@ rau	容忍
 rav	认清
 ri	任
 ria	如同
+rii	日落
 rio	如今
+riu	软件
 riv	若非
 ro	日
 roa	人员
@@ -474,6 +504,7 @@ rvv	若干
 sa	随
 sai	算出
 sao	所以
+sau	酸奶
 sav	随即
 si	四
 sia	三岁
@@ -487,16 +518,18 @@ soo	索性
 sov	速度
 su	所
 sua	虽然
+sui	碎片
 suo	思考
 suu	随后
 suv	三年
 sv	死
 sva	三万
 svi	四五
-svo	随地
+svo	扫地
 svu	所有
 svv	三天
 ta	她
+taa	体验
 tai	团队
 tau	添加
 tav	推迟
@@ -514,6 +547,7 @@ tou	推断
 tov	提高
 tu	特
 tua	突然
+tui	图片
 tuv	通知
 tv	天
 tva	听到
@@ -522,7 +556,8 @@ tvo	同样
 tvu	特殊
 tvv	同理
 wa	温
-wai	尾巴
+waa	网络
+wai	充满
 wao	未能
 wav	无法
 wi	位
@@ -538,19 +573,20 @@ woo	物品
 wou	传递
 wov	重新
 wu	外
-wua	五周
+wua	吃饭
+wui	温泉
 wuo	充分
 wuu	无须
 wuv	五年
 wv	无
 wva	完毕
-wvi	五项
+wvi	车票
 wvo	未来
 wvu	完成
 wvv	五天
 xa	消
 xaa	详细
-xai	小孩
+xai	儿子
 xao	相对
 xau	爱好
 xav	而已
