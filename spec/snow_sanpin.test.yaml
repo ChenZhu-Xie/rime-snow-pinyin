@@ -216,7 +216,7 @@ deploy:
       - send: "ekekaiekek"
         assert: cand[1].text == "誓师"
       # 缓冲造词
-      - send: "{Control+b}jpvu mz  jpmz"
+      - send: "{Control+b}jpvuvao mz  jpmz"
         assert: (cand[1].text == "长毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
