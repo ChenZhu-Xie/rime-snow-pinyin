@@ -260,7 +260,7 @@ deploy:
         assert: not has("O") and not has("o")
       # 上游新增的字母和数字候选按当前声韵映射落在原有固顶码后。
       - send: bc
-        assert: (cand[1].text == "憋" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
+        assert: (cand[1].text == "别" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
         assert: (cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       - send: rp
