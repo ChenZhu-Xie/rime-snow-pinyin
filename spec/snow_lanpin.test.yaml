@@ -433,7 +433,7 @@ deploy:
       - send: xlo
         assert: cand[1].text == "I" and cand[2].text == "i"
       # 上游 wjugjatyxb/dlvlsvikkamr：中文数词、字母与汉字共同造词。
-      - send: "o whu gco tjiaoia xba  wgtx"
+      - send: "o whu gco tjiaoia{Down} xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dmi、啦 llo 和 A xwo 取首选，梦 mra 选第二候选，再按 dlxm 验证英数混输造词。
       - send: llo
