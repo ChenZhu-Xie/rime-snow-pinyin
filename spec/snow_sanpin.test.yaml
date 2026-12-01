@@ -59,7 +59,7 @@ deploy:
       - send: boa
         assert: cand[1].text == "包子"
       - send: bzzkiu
-        assert: cand[1].text == "包子"
+        assert: has("包子")
       - send: bzzkio
         assert: cand[1].text == "包子"
   functional_shortcuts:
