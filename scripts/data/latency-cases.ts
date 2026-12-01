@@ -367,7 +367,7 @@ for (const schema of ["snow_hedao", "snow_hepin"]) {
 		{
 			id: "many-vacant-buckets",
 			keys: "b",
-			page: schema === "snow_hedao" ? "报告" : "标题",
+			page: schema === "snow_hedao" ? "不错" : "标题",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{

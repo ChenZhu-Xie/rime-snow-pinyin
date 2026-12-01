@@ -113,6 +113,7 @@ bvo	表情
 bvu	包含
 bvv	便于
 ca	似
+caa	思绪
 cai	思路
 cao	所谓
 cau	此外
@@ -166,6 +167,7 @@ dvo	当前
 dvu	当然
 dvv	对于
 ea	至
+eaa	直线
 eai	逐步
 eao	注意
 eau	之后
@@ -177,6 +179,7 @@ eio	之间
 eiu	至今
 eiv	直接
 eo	着
+eoo	指着
 eou	这么
 eu	只
 eua	只好
@@ -202,6 +205,7 @@ fio	房间
 fiu	分钟
 fiv	夫妻
 fo	方
+foo	放着
 fu	访
 fua	发展
 fui	防止
@@ -215,7 +219,7 @@ fvo	发言
 fvu	复杂
 fvv	反而
 ga	过
-gaa	归纳
+gaa	故障
 gai	关照
 gao	改变
 gau	各自
@@ -228,6 +232,8 @@ giu	更多
 giv	广播
 go	关
 goi	干嘛
+goo	跟着
+gou	哥们
 gu	给
 gua	更好
 gui	观点
@@ -253,6 +259,7 @@ hiu	很多
 hiv	互相
 ho	话
 hoi	好吧
+hoo	怀着
 hu	火
 hua	很好
 hui	很少
@@ -283,6 +290,7 @@ jou	觉得
 ju	几
 jua	交给
 jui	结果
+juo	讲
 juu	尽管
 juv	均可
 jv	及
@@ -360,6 +368,7 @@ mio	母亲
 miu	面包
 miv	目标
 mo	们
+moo	忙着
 mou	免得
 mu	美
 mua	美好
@@ -385,6 +394,7 @@ niu	女生
 niv	年轻
 no	宁
 noi	你呢
+noo	拿着
 nou	那么
 nu	哪
 nua	难以
@@ -411,7 +421,8 @@ pio	开心
 piu	皮肤
 piv	平均
 po	客
-poo	凭着
+poi	看吧
+poo	看着
 pu	可
 pua	可以
 pui	苹果
@@ -437,6 +448,7 @@ qio	期间
 qiu	其他
 qiv	轻松
 qo	清
+qoi	去吧
 qu	起
 qua	恰好
 qui	七点
@@ -462,6 +474,8 @@ rio	人家
 riu	如今
 riv	认真
 ro	认
+roi	人呢
+roo	忍着
 rou	人们
 ru	忍
 rua	而已
@@ -487,7 +501,8 @@ sio	重新
 siu	产生
 siv	春天
 so	穿
-soo	趁着
+soi	吃吧
+soo	穿着
 su	场
 sua	车子
 sui	产品
@@ -512,6 +527,7 @@ tio	提高
 tiu	提供
 tiv	特殊
 to	它
+toi	天啊
 too	躺着
 tou	他们
 tu	体
@@ -540,15 +556,16 @@ wiu	万分
 wiv	无需
 wo	文
 woi	我呢
+woo	望着
 wu	往
-wua	屋子
+wua	误导
 wui	五点
 wuo	为主
 wuu	往返
 wuv	完整
 wv	为
 wva	未能
-wvo	未曾
+wvo	我没
 wvu	为何
 wvv	未来
 xa	向
@@ -616,7 +633,8 @@ zio	总之
 ziu	自身
 ziv	昨天
 zo	总
-zoi	在吗
+zoi	走吧
+zoo	坐着
 zou	怎么
 zu	子
 zua	早已

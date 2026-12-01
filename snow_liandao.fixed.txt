@@ -508,13 +508,13 @@ cav	随即
 ci	此
 cia	从中
 cii	三个
-cio	四位
+cio	存储
 ciu	从小
 civ	从此
 co	虽
 coa	所谓
 coi	此时
-coo	索性
+coo	参赛
 cou	随着
 cov	速度
 cu	所
@@ -533,6 +533,7 @@ da	对
 daa	大约
 dai	电子
 dao	都能
+dau	动力
 dav	登录
 di	当
 dia	第四
@@ -559,6 +560,7 @@ dvo	带来
 dvu	的确
 dvv	对于
 ea	展
+eaa	直线
 eai	支出
 eao	针对
 eau	只好
@@ -578,6 +580,7 @@ eov	注意
 eu	知
 eua	准备
 eui	照片
+euo	指南
 euu	之后
 euv	这种
 ev	正
@@ -618,6 +621,7 @@ fvu	反而
 fvv	方式
 ga	给
 gaa	供给
+gai	故障
 gao	沟通
 gau	更加
 gav	公司
@@ -725,6 +729,7 @@ kou	试卷
 kov	双方
 ku	生
 kua	什么
+kui	手段
 kuo	十分
 kuu	使得
 kuv	首先
@@ -774,6 +779,7 @@ mi	命
 mia	毛巾
 mii	每个
 mio	目光
+miu	模拟
 miv	马上
 mo	明
 moa	面试
@@ -809,7 +815,7 @@ no	哪
 noa	年初
 noi	难题
 noo	内容
-nou	那类
+nou	拿着
 nov	那就
 nu	年
 nua	那么
@@ -845,7 +851,7 @@ pu	片
 pua	快乐
 pui	空白
 puo	可爱
-puu	看待
+puu	平衡
 puv	控制
 pv	可
 pva	看到
@@ -873,7 +879,7 @@ qou	清单
 qov	全部
 qu	气
 qua	钱包
-qui	亲自
+qui	全身
 quo	区分
 quu	取得
 quv	全程
@@ -903,9 +909,10 @@ rou	认为
 rov	儿童
 ru	然
 rua	仍然
+rui	暗自
 ruo	认真
 ruu	然后
-ruv	二年
+ruv	让我
 rv	而
 rva	柔软
 rvi	日期
@@ -915,6 +922,7 @@ rvv	若干
 sa	除
 saa	持续
 sai	充满
+sao	畅通
 sau	出发
 sav	差异
 si	常
@@ -944,6 +952,7 @@ svv	处理
 ta	她
 taa	体验
 tai	团队
+tao	团购
 tau	添加
 tav	推迟
 ti	同
@@ -961,7 +970,7 @@ tov	提高
 tu	特
 tua	突然
 tui	图片
-tuo	头脑
+tuo	投入
 tuu	特征
 tuv	通知
 tv	天
@@ -974,6 +983,8 @@ wa	温
 waa	网络
 wai	尾巴
 wao	未能
+wau	我没
+wav	误导
 wi	位
 wia	位置
 wii	五个

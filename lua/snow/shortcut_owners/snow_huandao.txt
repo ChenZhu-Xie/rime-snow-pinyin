@@ -206,6 +206,7 @@ cd]	凑上	3
 cdZ	凑在	4
 ceJ	藏经	4
 ceL	藏有	4
+cev	藏身	4
 ceZ	藏在	4
 cF	错非	3
 cG	错过	3
@@ -240,8 +241,10 @@ col	词语	4
 coN	磁能	4
 cop	此外	4
 coP	此为	4
+coq	瓷器	4
 cos	此处	4
 coW	此来	4
+cox	此种	4
 coz	词组	4
 cP	从未	3
 cp]	从上	3
@@ -260,15 +263,21 @@ cT	从他	3
 cuB	才不	4
 cuD	才多	4
 cuG	才过	4
+cuj	采集	4
 cuJ	财经	4
+cul	才艺	4
 cuL	才要	4
 cuM	才没	4
+cup	财物	4
 cuP	才为	4
 cuq	采取	4
 cuW	采来	4
+cux	踩着	4
+cuy	彩信	4
 cuZ	才在	4
 cV	此时	3
 cvW	粗来	4
+cw	村落	3
 cW	才来	3
 cwe	材料	3
 cwi	从来	3
@@ -508,6 +517,7 @@ fhN	赋能	4
 fhP	负我	4
 fhW	复来	4
 fhZ	附在	4
+fib	反驳	4
 fiB	反不	4
 fid	反对	4
 fif	反复	4
@@ -603,6 +613,7 @@ fzo	房子	3
 fzoa	房租	4
 fzu	负责	3
 fzua	肥皂	4
+fzuo	分组	4
 g]	更是	2
 ga]	灌上	3
 gaG	灌个	4
@@ -634,6 +645,7 @@ geB	给不	4
 geG	给过	4
 geP	广为	4
 geQ	港前	4
+ges	给出	4
 geY	给些	4
 gF	个非	3
 gf]	挂上	3
@@ -916,6 +928,7 @@ huL	还要	4
 huP	还为	4
 huQ	湖前	4
 huW	还来	4
+hux	怀着	4
 huY	还须	4
 huz	孩子	4
 huZ	还再	4
@@ -1172,6 +1185,7 @@ jzL	机要	4
 jzN	机能	4
 k]	可是	2
 ka]	看是	3
+kab	看吧	4
 kaB	看不	4
 kad	看到	4
 kaf	看法	4
@@ -1180,6 +1194,7 @@ kaH	看后	4
 kaP	看我	4
 kas	看出	4
 kaV	看时	4
+kax	看着	4
 kaY	看些	4
 kaZ	看在	4
 kB	可不	3
@@ -1611,9 +1626,11 @@ mmZ	闷在	4
 mN	没能	3
 mo]	抹上	3
 mob	弥补	4
+moc	摩擦	4
 mof	模仿	4
 moG	抹过	4
 moh	模糊	4
+mon	模拟	4
 moP	米未	4
 moS	抹除	4
 moZ	抹在	4
@@ -1820,6 +1837,7 @@ peH	往后	4
 peJ	伪经	4
 peL	唯有	4
 peP	枉为	4
+peq	委屈	4
 peQ	网前	4
 per	围绕	4
 pes	维持	4
@@ -1900,6 +1918,7 @@ pof	皮肤	4
 poj	啤酒	4
 poJ	我经	4
 poL	我有	4
+pom	我没	4
 pon	我呢	4
 poN	我能	4
 poW	我来	4
@@ -2050,6 +2069,7 @@ qiN	全能	4
 qiP	全为	4
 qis	全程	4
 qit	全体	4
+qiv	全身	4
 qiV	权时	4
 qiW	前来	4
 qiY	前些	4
@@ -2165,6 +2185,7 @@ raP	按我	4
 raQ	案前	4
 rax	按照	4
 raX	按这	4
+raz	暗自	4
 raZ	按在	4
 rB	而不	3
 rC	人从	3
@@ -2267,6 +2288,7 @@ rug	如果	4
 ruG	矮个	4
 ruh	如何	4
 ruj	如今	4
+rul	乳液	4
 ruL	如要	4
 ruN	如能	4
 ruP	如未	4
@@ -2300,6 +2322,7 @@ saD	算多	4
 saG	算个	4
 saP	算我	4
 sas	算出	4
+saw	散落	4
 saW	算来	4
 saz	算作	4
 saZ	算在	4
@@ -2568,6 +2591,7 @@ ti]	填上	3
 tiB	谈不	4
 tid	团队	4
 tiD	痰多	4
+tig	团购	4
 tiG	谈过	4
 tiJ	坛经	4
 tiL	填有	4
@@ -2654,6 +2678,7 @@ ttZ	投在	4
 tu]	台上	3
 tuG	图个	4
 tuH	台后	4
+tuj	途径	4
 tuJ	图经	4
 tuL	徒有	4
 tuM	吐没	4
@@ -3045,6 +3070,7 @@ wtW	流来	4
 wtY	留些	4
 wtZ	搂在	4
 wu]	来上	3
+wub	来吧	4
 wuB	来不	4
 wuD	来多	4
 wuG	来个	4
@@ -3078,6 +3104,7 @@ xaP	占为	4
 xaQ	站前	4
 xaV	战时	4
 xaW	赚来	4
+xax	站着	4
 xaY	占先	4
 xaZ	站在	4
 xB	这不	3
@@ -3119,6 +3146,7 @@ xiG	转过	4
 xij	转交	4
 xiL	转由	4
 xiP	转为	4
+xir	转入	4
 xiS	斩除	4
 xiW	转来	4
 xJ	正经	3
@@ -3171,9 +3199,11 @@ xoh	只好	4
 xoj	直接	4
 xol	只有	4
 xoL	只要	4
+xon	指南	4
 xoN	职能	4
 xoP	值为	4
 xox	直至	4
+xoy	直线	4
 xoY	直须	4
 xoZ	旨在	4
 xP	只为	3

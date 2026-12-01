@@ -15,6 +15,7 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 		string,
 		{
 			characters: Record<string, string>;
+			fallbackCharacters: Record<string, string>;
 			strokeCodes?: string[];
 			words: Record<string, string>;
 			coveredWithinThreeKeys: Record<string, string>;
@@ -131,7 +132,9 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 	});
 	test(`${scheme.schemaId}：声辅辅只占二字词，与其他三键简词完全去重，空桶不造词`, () => {
 		assert.equal(
-			Object.keys(data.words).length + data.vacantWordCodes.length,
+			Object.keys(data.words).length +
+				Object.keys(data.fallbackCharacters).length +
+				data.vacantWordCodes.length,
 			525,
 		);
 		assert.equal(
@@ -202,4 +205,24 @@ test("声韵与声辅联合最大化频率乘积，已占字可沿多个声位�
 		bo: "甲",
 		bu: "丙",
 	});
+});
+
+test("拼系列声调笔仅在词语空桶补入可前置的讲，不重复较短固顶", () => {
+	for (const schema of ["snow_lanpin", "snow_sanpin"]) {
+		const data = audit.schemas[schema];
+		assert.deepEqual(data.fallbackCharacters, { juo: "讲" });
+		assert.equal(data.words.juo, undefined);
+		assert.equal(data.vacantWordCodes.includes("juo"), false);
+		const algebra = new SpellingAlgebra(
+			rootPath(`${schema}.schema.yaml`),
+			"speller/algebra",
+			{ derive: false },
+		);
+		assert.equal(algebra.apply("jiang3")[0], "j");
+		assert.ok(strokes.get("讲")?.has("4"));
+		const entries = read(`${schema}.fixed.txt`)
+			.split(/\r?\n/u)
+			.filter((line) => line.split("\t")[1]?.split(" ").includes("讲"));
+		assert.deepEqual(entries, ["juo\t讲"]);
+	}
 });

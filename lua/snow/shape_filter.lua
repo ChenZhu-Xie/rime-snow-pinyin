@@ -436,6 +436,11 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
     return true, short_character_prompt(state.id, state.current), nil
   end
+  if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
+      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$")
+      and utf8.len(text) == 1 and candidate and candidate.type == "fixed" then
+    return true, " 声调[" .. state.current:sub(2, 2) .. "] 首笔[" .. state.current:sub(3) .. "]", nil
+  end
   -- 固顶生成时已按本方案的读音或首笔验证声辅字。
   if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")

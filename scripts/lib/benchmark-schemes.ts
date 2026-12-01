@@ -711,7 +711,9 @@ export function pronunciationCodes(
 			shortcuts = new Map(
 				readFileSync(rootPath(scheme.fixedFile), "utf8")
 					.split(/\r?\n/u)
-					.filter((line) => /^[bpmfdtnlgkhjqxzcsrywe][aviuo]\t/u.test(line))
+					.filter((line) =>
+						/^[bpmfdtnlgkhjqxzcsrywe][aviuo]{1,2}\t/u.test(line),
+					)
 					.map((line) => {
 						const [code, text] = line.split("\t");
 						return [text.split(" ")[0], code];
@@ -733,7 +735,11 @@ export function pronunciationCodes(
 					]) &&
 			soundCodes(scheme, syllables[0]).some((sound) => sound[0] === code[0])
 		)
-			result.set(code, { code, mainLength: 1, auxiliaryLength: 1 });
+			result.set(code, {
+				code,
+				mainLength: 1,
+				auxiliaryLength: code.length - 1,
+			});
 	}
 	let soundCombinations: string[][] = [[]];
 	for (const syllable of syllables) {

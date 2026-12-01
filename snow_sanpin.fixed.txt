@@ -62,8 +62,8 @@ zx	遵循
 ec	蔬菜
 cg	擦干
 cm	草莓
-gm	干嘛
-px	皮鞋
+gm	哥们
+px	平行
 pq	平整
 tn	头脑
 # 630
@@ -103,8 +103,10 @@ ci	猜
 cia	曾经
 cii	从中
 cio	措施
+ciu	侧身
 civ	餐厅
 co	曾
+coo	踩着
 cu	采
 cua	村子
 cui	词典
@@ -115,7 +117,7 @@ cv	才
 cva	才能
 cvi	此时
 cvo	从前
-cvu	凑合
+cvu	采集
 cvv	从来
 da	到
 daa	登录
@@ -186,6 +188,7 @@ fio	之间
 fiu	至今
 fiv	直接
 fo	着
+foo	指着
 fou	这么
 fu	只
 fua	发展
@@ -200,7 +203,7 @@ fvo	之前
 fvu	复杂
 fvv	至于
 ga	过
-gaa	归纳
+gaa	故障
 gai	关照
 gao	改变
 gau	各自
@@ -212,6 +215,8 @@ gio	关心
 giu	更多
 giv	广播
 go	关
+goi	干嘛
+goo	跟着
 gu	给
 gua	更改
 gui	观点
@@ -237,6 +242,7 @@ hiu	很多
 hiv	火车
 ho	话
 hoi	好吧
+hoo	怀着
 hu	火
 hua	很好
 hui	很少
@@ -267,6 +273,7 @@ jou	觉得
 ju	几
 jua	交给
 jui	结果
+juo	讲
 juu	尽管
 juv	均可
 jv	及
@@ -286,6 +293,8 @@ kii	咖啡
 kio	开关
 kiv	开车
 ko	刻
+koi	看吧
+koo	看着
 ku	可
 kua	可以
 kui	况且
@@ -338,6 +347,7 @@ mio	母亲
 miu	面包
 miv	目标
 mo	们
+moo	忙着
 mou	免得
 mu	每
 mua	美好
@@ -364,6 +374,7 @@ niu	女生
 niv	年轻
 no	宁
 noi	你呢
+noo	拿着
 nou	那么
 nu	女
 nua	难以
@@ -389,6 +400,7 @@ pii	爬山
 piu	皮肤
 piv	平均
 po	评
+poo	陪着
 pu	品
 pua	瓶子
 pui	苹果
@@ -413,6 +425,8 @@ qio	期间
 qiu	其他
 qiv	汽车
 qo	主
+qoi	去吧
+qoo	站着
 qu	起
 qua	正好
 qui	七点
@@ -429,7 +443,7 @@ ra	认
 rai	容易
 rao	日益
 rau	软件
-rav	忍耐
+rav	若要
 ri	日
 ria	认出
 rii	若非
@@ -437,16 +451,21 @@ rio	人家
 riu	如今
 riv	若干
 ro	让
+roi	人呢
+roo	忍着
 rou	认得
 ru	忍
 rua	日子
 rui	入口
+ruu	让我
 ruv	认可
 rv	如
+rva	若能
 rvi	如同
 rvo	认为
 rvu	仍然
 sa	色
+saa	思绪
 sai	思路
 sao	所谓
 sau	随后
@@ -508,6 +527,7 @@ wiu	无须
 wiv	无需
 wo	为
 woi	我呢
+woo	望着
 wu	往
 wua	车子
 wui	窗口
@@ -517,7 +537,7 @@ wuv	完整
 wv	文
 wva	未能
 wvi	问题
-wvo	未曾
+wvo	我没
 wvu	为何
 wvv	完成
 xa	向
@@ -586,7 +606,8 @@ zio	总之
 ziu	自身
 ziv	再三
 zo	总
-zoi	在吗
+zoi	走吧
+zoo	做着
 zu	子
 zua	早已
 zui	作品

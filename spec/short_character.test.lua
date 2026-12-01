@@ -4,7 +4,7 @@ package.loaded["snow.snow"] = {
   placeholder = "∅",
   current = function(context) return context.input end,
   get_dictionary_path = function() return "fixed" end,
-  read_dictionary = function() return { b = { "不" }, bv = { "本" }, bva = { "不过" } } end,
+  read_dictionary = function() return { b = { "不" }, bv = { "本" }, bva = { "不过" }, juo = { "讲" } } end,
 }
 local filter = require "snow.short_character"
 local properties = {}
@@ -59,3 +59,35 @@ print("short_character.test.lua: passed")
 assert(run("bhgg", "va", "", {"不过", "变革"}) == "不过|变革", "标准四码补辅不因简词归属让位")
 local repeated = {}; for i = 1, 101 do repeated[i] = "不过" end; repeated[102] = "变革"
 assert(run("bg", "va", "initial_pair", repeated):sub(1, #"不过") == "不过", "21×21 同样有扫描上限，耗尽时保留原序")
+
+-- 调笔单字固顶与同文字的原生 Phrase 隔离，不能把其学习身份带到其他音码桶。
+local snow_mock = package.loaded["snow.snow"]
+snow_mock.fixed_notfound_symbol = "📍"
+snow_mock.fixed_symbol = "📌"
+snow_mock.comment = function(candidate, comment) candidate.comment = comment end
+Candidate = function(kind, start, finish, text, comment)
+  return { type = kind, _start = start, _end = finish, text = text, comment = comment }
+end
+local fix = require "snow.fix"
+local phrase = { type = "phrase", _start = 0, _end = 3, text = "讲", comment = "", learning_entry = "jiang3" }
+context.input = "juo"
+properties.shape_input = ""
+context.composition = { toSegmentation = function() return { back = function() return { start = 0, _end = 3 } end } end }
+assert(env.short_codes["讲"] == "juo" and env.abb_codes.juo == nil)
+assert(run("juo", "", "", { "讲" }, true) == "讲")
+assert(run("jju", "", "", { "讲", "奖" }) == "奖|讲")
+context.input = "juo"
+local fixed_env = { engine = { context = context, schema = { schema_id = "snow_lanpin" } }, dict = { juo = { "讲" } }, page_size = 6 }
+local isolated = {}
+yield = function(candidate) isolated[#isolated + 1] = candidate end
+local emitted = false
+fix.func({ iter = function() return function() if not emitted then emitted = true; return phrase end end end }, fixed_env)
+assert(#isolated == 1 and isolated[1].text == "讲")
+assert(isolated[1] ~= phrase and isolated[1].type == "fixed" and isolated[1].learning_entry == nil,
+  "声调笔单字不得复用原生 Phrase 或携带其他桶的学习条目")
+-- 同一文字在普通音码仍使用原生候选，隔离仅作用于声调笔入口。
+context.input = "jju"
+fixed_env.dict = { jju = { "讲" } }
+isolated, emitted = {}, false
+fix.func({ iter = function() return function() if not emitted then emitted = true; return phrase end end end }, fixed_env)
+assert(isolated[1] == phrase and isolated[1].learning_entry == "jiang3")

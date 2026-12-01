@@ -123,6 +123,10 @@ function filter.func(translation, env)
     end
     return
   end
+  -- 调笔单字使用独立 Candidate，绝不继承原生 Phrase 的词典条目与学习信息。
+  local id = env.engine.schema.schema_id
+  local isolated_single = (id == "snow_lanpin" or id == "snow_sanpin")
+      and full_input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
   -- 生成固定候选
   ---@type Candidate[]
   local fixed_candidates = {}
@@ -163,7 +167,9 @@ function filter.func(translation, env)
     for j = 1, #fixed_candidates do
       if candidate.text == fixed_candidates[j].text then
         snow.comment(candidate, snow.fixed_symbol)
-        fixed_candidates[j] = candidate
+        if not (isolated_single and utf8.len(candidate.text) == 1) then
+          fixed_candidates[j] = candidate
+        end
         if not fixed_resolved[j] then
           fixed_resolved[j] = true
           unresolved_fixed = unresolved_fixed - 1

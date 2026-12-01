@@ -83,6 +83,7 @@ export const shengbiAudit = new Map<
 	string,
 	{
 		characters: Record<string, string>;
+		fallbackCharacters: Record<string, string>;
 		strokeCodes?: string[];
 		words: Record<string, string>;
 		coveredWithinThreeKeys: Record<string, string>;
@@ -491,12 +492,41 @@ export function migrateShengbiFixed(
 		shortcuts.set(code, candidate.word);
 		used.add(candidate.word);
 	}
+	// 仅为仍空的调笔槽补入可前置连接多种对象的「讲」，不占用已有两键入口。
+	const fallbackCharacters = new Map<string, string>();
+	if (auxiliary === "tone") {
+		const shorter = new Set(
+			lines
+				.filter((line) => /^[a-z]{1,2}\t/u.test(line))
+				.map((line) => line.split("\t")[1].split(" ")[0]),
+		);
+		for (const entry of characters) {
+			if (
+				entry.word !== "讲" ||
+				entry.syllables[0] !== "jiang3" ||
+				shorter.has(entry.word) ||
+				shortWords.has(entry.word)
+			)
+				continue;
+			const code =
+				initial(entry.syllables[0]) +
+				semantics.toneKeysByTone[2] +
+				firstStrokeKey(entry.word);
+			if (code.length !== 3 || shortcuts.has(code)) continue;
+			shortcuts.set(code, entry.word);
+			fallbackCharacters.set(code, entry.word);
+			shortWords.add(entry.word);
+		}
+	}
 	const initials = "bpmfdtnlgkhjqxzcsrywe";
 	shengbiAudit.set(schema, {
 		...(joint && { strokeCodes: joint.strokeCodes }),
 		characters: Object.fromEntries([...shengbi].sort()),
+		fallbackCharacters: Object.fromEntries(fallbackCharacters),
 		words: Object.fromEntries(
-			[...shortcuts].filter(([code]) => code.length === 3).sort(),
+			[...shortcuts]
+				.filter(([code, word]) => code.length === 3 && [...word].length === 2)
+				.sort(),
 		),
 		coveredWithinThreeKeys: Object.fromEntries(
 			[...covered].sort(([a], [b]) => compareText(a, b)),

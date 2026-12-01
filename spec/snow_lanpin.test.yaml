@@ -49,6 +49,18 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  tone_stroke_single_learning:
+    tests:
+      - send: jju
+        assert: (function() tone_stroke_before = cand[1].text return true end)()
+      - send: juo
+        assert: cand[1].text == "讲"
+      - send: "juo juo juo "
+        assert: commit == "讲讲讲"
+      - send: jju
+        assert: cand[1].text == tone_stroke_before
+      - send: juo
+        assert: cand[1].text == "讲"
   functional_shortcuts:
     tests:
       - send: "go"

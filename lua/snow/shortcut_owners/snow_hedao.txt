@@ -19,6 +19,7 @@ bb	八百	3
 bB	辨别	3
 bbe	并不	3
 bbo	不必	3
+bbu	表白	3
 bc	不错	3
 bC	不从	3
 bce	保存	3
@@ -121,6 +122,7 @@ boG	播过	4
 boL	舶来	4
 boN	波能	4
 boX	剥除	4
+bp	被迫	3
 bP	不凭	3
 bQ	不所	3
 bq]	冰上	3
@@ -204,6 +206,7 @@ c]	才是	2
 ca]	擦上	3
 cag	擦干	4
 caG	擦过	4
+cas	擦着	4
 cb	从不	3
 cB	辞别	3
 cc	层次	3
@@ -228,6 +231,7 @@ chH	侧后	4
 ci]	刺上	3
 cid	词典	4
 ciD	刺多	4
+cif	瓷器	4
 cih	词汇	4
 cik	此刻	4
 ciL	此来	4
@@ -262,11 +266,16 @@ coj	错误	4
 coV	错时	4
 coW	撮要	4
 cP	从凭	3
+cq	参赛	3
 cQ	从所	3
+cr	从容	3
 cR	从让	3
+cs	侧重	3
 cS	村中	3
 csi	从中	3
 cso	参照	3
+csou	踩着	4
+csu	此种	3
 cT	从他	3
 cuj	促进	4
 cuL	粗来	4
@@ -275,12 +284,16 @@ cV	此时	3
 cvi	促使	3
 cvo	测试	3
 cvou	次数	4
+cvu	侧身	3
+cvui	藏身	4
 cw	次要	3
 cW	才有	3
 cwe	参与	3
+cwi	才艺	3
 cwo	词语	3
-cx	此处	3
 cX	擦除	3
+cxi	存储	3
+cxu	此处	3
 cY	从而	3
 cy]	凑上	3
 cz	词组	3
@@ -293,6 +306,7 @@ dad	达到	4
 daF	打非	4
 dag	大概	4
 daG	打过	4
+dah	大海	4
 daj	大家	4
 daJ	大外	4
 dak	打开	4
@@ -530,11 +544,11 @@ ffue	七千	4
 ffuo	区分	4
 fG	放过	3
 fgS	群中	4
-fh	取回	3
+fh	粉红	3
 fH	其后	3
 fha	恰好	3
 fhi	返回	3
-fhia	放回	4
+fhia	取回	4
 fhie	符合	4
 fhu	前后	3
 fi]	岂是	3
@@ -819,6 +833,7 @@ guL	古来	4
 gum	姑妈	4
 gun	姑娘	4
 guN	故能	4
+gus	故障	4
 guS	谷中	4
 guV	古时	4
 guW	固有	4
@@ -830,6 +845,7 @@ gW	共有	3
 gwe	关于	3
 gwi	公园	3
 gX	根除	3
+gxa	给出	3
 gxo	观察	3
 gxu	过程	3
 gY	故而	3
@@ -1037,6 +1053,7 @@ je]	为上	3
 jeb	未必	4
 jec	为此	4
 jeD	为多	4
+jef	委屈	4
 jeF	位非	4
 jeG	为该	4
 jeH	为后	4
@@ -1131,6 +1148,7 @@ joD	我多	4
 joG	我该	4
 joJ	我为	4
 joL	我来	4
+jom	我没	4
 jon	我呢	4
 joN	我能	4
 joS	窝中	4
@@ -1190,7 +1208,7 @@ jtX	蠲除	4
 ju]	无上	3
 jub	务必	4
 juc	五次	4
-jud	五点	4
+jud	误导	4
 juf	无法	4
 juF	无非	4
 jug	五个	4
@@ -1257,6 +1275,7 @@ jyo	无效	3
 jyoa	决心	4
 jyoo	晚安	4
 jyu	无须	3
+jyui	望向	4
 jZ	我最	3
 jz]	皆是	3
 jzB	界别	4
@@ -1279,6 +1298,7 @@ kaT	卡他	4
 kB	可别	3
 kba	捆绑	3
 kbe	课本	3
+kbo	看吧	3
 kbu	空白	3
 kC	看从	3
 kc]	框上	3
@@ -1348,8 +1368,9 @@ kqL	快来	4
 kqT	快他	4
 kqW	快有	4
 kqY	快些	4
-kr	客人	3
 kR	看让	3
+kri	客人	3
+kru	考入	3
 kS	空中	3
 ks]	跨上	3
 ksG	跨过	4
@@ -1530,9 +1551,10 @@ mB	没不	3
 mbe	目标	3
 mbo	弥补	3
 mbu	明白	3
-mc	买菜	3
+mc	摩擦	3
 mC	没从	3
 mci	没错	3
+mcii	买菜	4
 mco	每次	3
 mD	买多	3
 md]	门上	3
@@ -1601,6 +1623,7 @@ moG	摸过	4
 moh	模糊	4
 moH	末后	4
 moJ	莫为	4
+mon	模拟	4
 moN	莫能	4
 moT	摸他	4
 moW	莫要	4
@@ -1769,6 +1792,7 @@ pdS	盆中	4
 pe]	配上	3
 peG	陪过	4
 pej	配件	4
+pes	陪着	4
 pF	牌前	3
 pf]	派上	3
 pfB	派别	4
@@ -1778,8 +1802,9 @@ pfL	派来	4
 pfT	拍他	4
 pg	苹果	3
 pG	飘过	3
-ph	配合	3
 pH	偏后	3
+phi	配合	3
+phu	平衡	3
 pi]	披上	3
 pid	皮带	4
 pif	皮肤	4
@@ -1897,7 +1922,7 @@ qit	四天	4
 qiV	四时	4
 qiw	四一	4
 qiW	私有	4
-qiy	四项	4
+qiy	思绪	4
 qJ	虽未	3
 qK	三可	3
 qL	送来	3
@@ -1948,6 +1973,7 @@ qtT	算他	4
 qud	速度	4
 quF	诉前	4
 quG	苏过	4
+qul	塑料	4
 quL	素来	4
 quS	苏中	4
 quW	素有	4
@@ -1960,6 +1986,7 @@ qvui	随身	4
 qw	四月	3
 qW	虽有	3
 qwa	所以	3
+qwaa	随缘	4
 qwe	所有	3
 qwee	三一	4
 qwi	三亿	3
@@ -2028,8 +2055,9 @@ rra	容忍	3
 rre	柔软	3
 rri	如若	3
 rru	仍然	3
-rs	认真	3
 rS	人中	3
+rso	忍着	3
+rsu	认真	3
 rT	让他	3
 ru]	如是	3
 ruF	如前	4
@@ -2047,9 +2075,12 @@ rV	入时	3
 rva	热水	3
 rvo	认识	3
 rvu	忍受	3
-rw	日益	3
+rvui	热身	4
+rw	人员	3
 rW	如有	3
-rwo	人员	3
+rwa	乳液	3
+rwe	若要	3
+rwo	日益	3
 rwoe	任意	4
 rwoi	容易	4
 rX	攘除	3
@@ -2117,7 +2148,7 @@ sih	只好	4
 siH	滞后	4
 sij	直接	4
 siL	只来	4
-sin	之内	4
+sin	指南	4
 siN	智能	4
 sis	直至	4
 siS	职中	4
@@ -2186,6 +2217,7 @@ sR	这让	3
 sra	正如	3
 sri	主人	3
 sro	周日	3
+sru	转入	3
 sS	之中	3
 ss]	抓上	3
 ssG	抓过	4
@@ -2329,6 +2361,7 @@ toG	拖过	4
 toH	托后	4
 toJ	妥为	4
 toL	拖来	4
+top	托盘	4
 tow	拖延	4
 toX	脱除	4
 toy	拖鞋	4
@@ -2352,10 +2385,11 @@ tqN	挺能	4
 tqS	庭中	4
 tqW	挺有	4
 tqX	庭除	4
-tr	倘若	3
+tr	突然	3
 tR	他让	3
 tri	他人	3
-tru	突然	3
+trii	倘若	4
+tru	投入	3
 tS	途中	3
 ts]	天上	3
 tsG	舔过	4
@@ -2369,6 +2403,7 @@ tT	听他	3
 ttS	团中	4
 tu]	图上	3
 tuG	涂过	4
+tuj	途径	4
 tuL	突来	4
 tup	图片	4
 tuS	图中	4
@@ -2381,11 +2416,12 @@ tve	特殊	3
 tvi	同上	3
 tviu	太少	4
 tvo	听说	3
-tw	讨厌	3
+tw	他又	3
 tW	特有	3
 twa	体验	3
 twe	同样	3
 twee	统一	4
+tweu	讨厌	4
 two	同意	3
 twoa	提议	4
 twu	通用	3
@@ -2855,7 +2891,9 @@ xaj	差距	4
 xak	查看	4
 xat	插头	4
 xaY	差些	4
+xb	吃吧	3
 xB	长别	3
+xba	成败	3
 xbe	成本	3
 xbo	差别	3
 xC	出从	3
@@ -2891,6 +2929,7 @@ xiG	吃过	4
 xiH	吃后	4
 xiJ	池外	4
 xiL	迟来	4
+xis	吃着	4
 xiS	池中	4
 xiy	持续	4
 xiY	迟些	4
@@ -2948,9 +2987,10 @@ xpL	吹来	4
 xQ	出所	3
 xr	承认	3
 xR	出让	3
+xs	趁着	3
 xS	初中	3
 xsi	查找	3
-xso	趁着	3
+xso	穿着	3
 xsu	沉重	3
 xT	朝他	3
 xt]	穿上	3
@@ -2980,6 +3020,7 @@ xvui	车身	4
 xw	持有	3
 xW	常有	3
 xwa	差异	3
+xwao	出游	4
 xwe	出于	3
 xwu	常用	3
 xx	超出	3
@@ -3213,8 +3254,9 @@ zaD	杂多	4
 zaG	砸过	4
 zaL	咋来	4
 zaS	砸中	4
-zb	左边	3
 zB	组别	3
+zba	左边	3
+zbo	走吧	3
 zc	早餐	3
 zC	在从	3
 zci	自从	3
@@ -3293,6 +3335,7 @@ zoH	左后	4
 zoj	做完	4
 zoJ	作为	4
 zop	作品	4
+zos	做着	4
 zoS	左中	4
 zot	昨天	4
 zoT	做他	4
@@ -3313,10 +3356,12 @@ zr	做人	3
 zR	在让	3
 zri	责任	3
 zru	自然	3
+zs	坐着	3
 zS	族中	3
 zsa	最终	3
 zsi	阻止	3
 zso	总之	3
+zsou	走着	4
 zsu	作者	3
 zT	在他	3
 ztG	钻过	4
@@ -3328,10 +3373,11 @@ zuJ	组外	4
 zuL	租来	4
 zuW	足有	4
 zuY	祖先	4
-zv	最少	3
+zv	遭受	3
 zV	暂时	3
 zve	做事	3
 zvi	走势	3
+zviu	最少	4
 zvo	总数	3
 zvu	自身	3
 zw	足以	3

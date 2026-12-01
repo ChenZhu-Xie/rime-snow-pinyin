@@ -365,7 +365,7 @@ deploy:
         assert: (cand[1].text == "这" and hint_codes() == "sb sw sz sx sr sv" and cand[2].text == "招标" and cand[7].text == "致使" and cand[8].text == "中" and cand[9].text == "着" and cand[10].text == "真" and cand[11].text == "只" and cand[12].text == "找" and cand[8].comment:find("〔声韵 sm〕", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: (cand[1].text == "是" and hint_codes() == "vv vb vr vz vx vw vm") or error(failure_probe())
+        assert: (cand[1].text == "是" and hint_codes() == "vr vx vv vw vm vb vz") or error(failure_probe())
       # sr 固顶与提示须保持一致；sm 有单字，不显示空桶提示。
       - send: sr
         assert: cand[1].text == "众人"

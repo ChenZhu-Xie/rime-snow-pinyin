@@ -21,9 +21,9 @@ function filter.load_codes(env)
   for code, words in pairs(dictionary) do
     if code:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]*$") and code:len() <= 3 and words[1]
         and ((code:len() <= 2 and utf8.len(words[1]) == 1)
-          or (code:len() == 3 and utf8.len(words[1]) == 2)) then
+          or (code:len() == 3 and (utf8.len(words[1]) == 1 or utf8.len(words[1]) == 2))) then
       short_codes[words[1]] = code
-      if code:len() == 3 then abb_codes[code] = true end
+      if code:len() == 3 and utf8.len(words[1]) == 2 then abb_codes[code] = true end
     end
   end
   return short_codes, abb_codes

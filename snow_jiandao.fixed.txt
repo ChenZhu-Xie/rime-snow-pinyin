@@ -53,8 +53,8 @@ yn	一年
 zx	遵循
 cg	擦干
 cm	草莓
-gm	干嘛
-px	皮鞋
+gm	哥们
+px	平行
 pq	平整
 tn	头脑
 fc	这次 F f
@@ -87,6 +87,7 @@ bou	不断
 bov	毕竟
 bu	白
 bua	必然
+bui	被迫
 buo	部分
 buu	变得
 buv	不管
@@ -104,17 +105,22 @@ cau	参加
 cav	词汇
 ci	此
 cia	从中
+cii	村落
+cio	存储
 ciu	从小
 civ	促使
 co	次
 coa	测试
 coi	此时
+coo	参赛
 cou	材料
 cov	措施
 cu	采
 cua	此外
+cui	侧身
 cuo	参考
 cuu	此后
+cuv	财物
 cv	才
 cva	参与
 cvi	次要
@@ -125,6 +131,7 @@ da	对
 daa	大约
 dai	电子
 dao	都能
+dau	动力
 dav	登录
 di	当
 dia	第四
@@ -170,6 +177,7 @@ eou	试卷
 eov	双方
 eu	生
 eua	涉及
+eui	手段
 euo	十分
 euu	使得
 euv	首先
@@ -200,7 +208,7 @@ fov	反应
 fu	知
 fua	费用
 fui	方向
-fuo	放入
+fuo	指南
 fuu	附近
 fuv	反复
 fv	至
@@ -211,6 +219,7 @@ fvu	只有
 fvv	至于
 ga	给
 gaa	供给
+gai	故障
 gao	沟通
 gau	更加
 gav	公司
@@ -314,11 +323,12 @@ ko	口
 koa	考试
 koi	咖啡
 koo	恐怕
-kou	开关
+kou	看着
 kov	开放
 ku	靠
 kua	快乐
 kui	空白
+kuo	开支
 kuu	看待
 kuv	控制
 kv	可
@@ -367,6 +377,7 @@ mi	命
 mia	毛巾
 mii	每个
 mio	目光
+miu	模拟
 miv	马上
 mo	明
 moa	面试
@@ -402,7 +413,7 @@ no	哪
 noa	年初
 noi	难题
 noo	内容
-nou	那类
+nou	拿着
 nov	那就
 nu	年
 nua	那么
@@ -438,10 +449,11 @@ pu	片
 pua	平凡
 pui	片段
 puo	偏爱
+puu	平衡
 puv	皮肤
 pv	平
 pva	碰到
-pvi	皮带
+pvi	皮鞋
 pvo	平均
 pvu	排列
 pvv	平静
@@ -465,7 +477,7 @@ qou	清单
 qov	全部
 qu	气
 qua	准备
-qui	亲自
+qui	全身
 quo	区分
 quu	取得
 quv	全程
@@ -478,6 +490,7 @@ qvv	主动
 ra	如
 raa	让给
 rai	日子
+rao	乳液
 rau	容忍
 rav	认清
 ri	任
@@ -494,20 +507,25 @@ rou	认为
 rov	任意
 ru	然
 rua	仍然
+rui	热身
 ruo	忍受
 ruu	认得
+ruv	让我
 rv	软
 rva	柔软
+rvi	若要
 rvo	认可
 rvu	忍耐
 rvv	若干
 sa	随
+saa	思绪
 sai	算出
 sao	所以
 sau	酸奶
 sav	随即
 si	四
 sia	三岁
+sii	送花
 sio	四位
 siu	随手
 siv	随便
@@ -515,6 +533,7 @@ so	虽
 soa	所谓
 soi	随时
 soo	索性
+sou	塑料
 sov	速度
 su	所
 sua	虽然
@@ -531,6 +550,7 @@ svv	三天
 ta	她
 taa	体验
 tai	团队
+tao	团购
 tau	添加
 tav	推迟
 ti	同
@@ -548,6 +568,8 @@ tov	提高
 tu	特
 tua	突然
 tui	图片
+tuo	投入
+tuu	途径
 tuv	通知
 tv	天
 tva	听到
@@ -559,6 +581,7 @@ wa	温
 waa	网络
 wai	充满
 wao	未能
+wau	我没
 wav	无法
 wi	位
 wia	位置
@@ -665,6 +688,7 @@ zov	早就
 zu	自
 zua	作用
 zui	自身
+zuo	遭受
 zuu	最后
 zuv	总算
 zv	再
