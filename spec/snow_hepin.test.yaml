@@ -131,7 +131,7 @@ deploy:
       - send: "xbaa"
         assert: commit == nil and cand[1].text == "创办"
       - send: "yjaa"
-        assert: commit == nil and cand[1].text == "下降"
+        assert: (commit == nil and cand[1].text == "安慰") or error(failure_probe())
       - send: "zbaa"
         assert: commit == nil and cand[1].text == "自办"
   bracket_shortcut_dedup:
