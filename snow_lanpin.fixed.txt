@@ -575,6 +575,7 @@ xao	习惯
 xau	享受
 xav	显示
 xi	相
+xia	相约
 xii	相当
 xio	相关
 xiu	学生
