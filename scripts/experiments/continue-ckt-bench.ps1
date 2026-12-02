@@ -1,4 +1,4 @@
-param([int]$CollectorPid, [string]$OutputBase='output/ckt-v6-long-production')
+param([int]$CollectorPid, [string]$OutputBase='output/ckt-v6-long-production', [switch]$Publish)
 $ErrorActionPreference='Stop'
 $base=[IO.Path]::GetFullPath($OutputBase)
 $statePath=Join-Path $base 'continuation.json'
@@ -28,6 +28,10 @@ try {
  }
  Run-Checked 'ckt-word-length-evidence' 'python' @('scripts/experiments/analyze-ckt-long.py',$base)
  Save-State 'ready-for-bench-review-and-commit' 'passed'
+ if($Publish) {
+  Run-Checked 'publish-bench-then-ckt' 'python' @('scripts/experiments/finalize-ckt-bench.py',$base,'--publish')
+  Save-State 'complete' 'passed'
+ }
 } catch {
  Save-State $_.Exception.Message 'failed'
  throw
