@@ -56,7 +56,7 @@ fig.text(.5,.008,"两轨均含选重、翻页；单字流不可顶加空格，�
 fig.tight_layout(rect=[0,.12,1,.95])
 for ext in ["png","svg"]:fig.savefig(OUT/("top-n-curves."+ext),dpi=180)
 plt.close(fig)
-labels=["100", "500", "1000", "2000", "3000", "5000", "8000", "8105", "GB交集6638"]
+labels=["100", "500", "1000", "2000", "3000", "5000", "GB交集6638", "8000", "8105"]
 fig,axes=plt.subplots(2,2,figsize=(17,12))
 for ax,(metric,title) in zip(axes.flat,metrics):
     matrix=np.array([[next(x[metric] for x in records if x["schema"]==report["schema"] and x["set"]==label and x["strategy"]=="best") for label in labels] for report in REPORTS])
