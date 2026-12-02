@@ -5,7 +5,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
 import { rootPath } from "../lib/paths";
+import { physicalKeys } from "../lib/character-first-choice";
 const base = resolve(process.argv[2] ?? "output/single-repair-v4");
+const preserveLength = process.argv.includes("--preserve-length");
+const outputStem = preserveLength
+	? "route-allocation-preserve-length"
+	: "route-allocation";
 const read = (path: string) => readFileSync(path, "utf8");
 const json = (path: string) => JSON.parse(read(path));
 const input = json(join(base, "input.json"));
@@ -86,6 +91,12 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 				const code = route.slice(0, n),
 					o = observed.get(code);
 				if (!o) break;
+				if (
+					preserveLength &&
+					row.choice &&
+					physicalKeys(code) > row.choice.keys
+				)
+					break;
 				if (o.commit) {
 					if (o.completed && o.commit === row.text) codes.add(code);
 					break;
@@ -158,6 +169,14 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 	assert.ok(
 		rows.filter((r: any) => r.choice).every((r: any) => assigned.has(r.text)),
 	);
+	if (preserveLength)
+		assert.ok(
+			rows
+				.filter((r: any) => r.choice)
+				.every(
+					(r: any) => physicalKeys(assigned.get(r.text)!) <= r.choice.keys,
+				),
+		);
 	result.push({
 		name: scheme.shortName,
 		schema: scheme.schemaId,
@@ -171,9 +190,12 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 	});
 }
 const note =
+	(preserveLength
+		? "本轮额外约束：已有首选字的分配路径物理键数不得增加。"
+		: "") +
 	"路径分配只使用已观测候选，保留已有首选字的可分配性；不跨固顶或词语首位。观测仅首页，未找到分配不证明无解；找到分配也不证明生产首选后置、动态学习和固定全局排序能实现。全部读音包含罕见读音。不得把图分配结果计入实测覆盖。";
 writeFileSync(
-	join(base, "route-allocation.json"),
+	join(base, `${outputStem}.json`),
 	JSON.stringify({ note, result }, null, 2) + "\n",
 );
 const summary = [
@@ -188,7 +210,11 @@ const summary = [
 			`| ${r.name} | ${r.missing} | ${r.graphRecovered} | ${r.graphRemaining} | ${r.characters.filter((c: any) => !c.decomposition).length} |`,
 	),
 	"",
-	"逐字主读音取冻结字频表，未宣称为唯一规范读音。逐条末码及同码字、各前缀首选、固定槽和候选保存在 JSON；TSV 提供便于筛选的逐字摘要。图分配可能让高频字改走更长或罕见读音路径，不作为生产优化建议。",
+	"逐字主读音取冻结字频表，未宣称为唯一规范读音。逐条末码及同码字、各前缀首选、固定槽和候选保存在 JSON；TSV 提供便于筛选的逐字摘要。" +
+		(preserveLength
+			? "本轮禁止已有首选字增加物理键数，但仍可能改变读音路径。"
+			: "图分配可能让高频字改走更长或罕见读音路径。") +
+		"图分配不作为未经实测的生产优化建议。",
 	"",
 	"## 路径分配实例",
 	"",
@@ -202,7 +228,7 @@ const summary = [
 	]),
 	"",
 ];
-writeFileSync(join(base, "route-allocation.md"), summary.join("\n"));
+writeFileSync(join(base, `${outputStem}.md`), summary.join("\n"));
 const tsv = [
 	"方案\t字\t字频表主读音\t词典全部读音\t部件记录\t末码及枚举同码字\t各前缀首选\t图分配路径（非实测）",
 ];
@@ -234,7 +260,7 @@ for (const r of result)
 				c.graphAssigned ?? "NA",
 			].join("\t"),
 		);
-writeFileSync(join(base, "route-allocation.tsv"), tsv.join("\n") + "\n");
+writeFileSync(join(base, `${outputStem}.tsv`), tsv.join("\n") + "\n");
 console.log(note);
 for (const row of result)
 	console.log(

@@ -14,6 +14,8 @@
 
 继续清零的逐字核查见[道系列剩余路径审计](../reports/道系列剩余单字路径审计.md)：114 个方案—字案例都有部件记录及至少一条末码首页候选；候选图匹配仅用于估计重排潜力，不能冒充引擎覆盖。隔离提高扫描上限恢复了兰道两例、键道四例，均依赖罕见读音，未改生产上限。完整 CI 发现的兰拼、三拼短辅延迟已定位为单字前缀尾部的无效遍历，`5ac6357` 修复后两方案定向复测通过，详见[性能定位](short-aux-latency.md)；完整门禁仍须单独核验，单字首选覆盖改善不代表性能门禁通过。
 
+零选重探索新增 `bun scripts/experiments/audit-single-route-allocation.ts output/single-repair-v4 --preserve-length`：禁止已有首选字的分配路径增加物理键数，并保留已有首选字的可分配性。兰道、鹤道、莲道、鹮道、键道分别仍有 11、15、10、13、9 个新增分配；输出在同目录 `route-allocation-preserve-length.{json,md,tsv}`，不覆盖原宽松分配实验。该结果仍基于旧冻结观测、包含全部读音，未证明固定排序、首选后置及学习条件下可以同时实现，不计入生产覆盖率。下一阶段应在隔离部署逐键验证分配链及原有首选，不能仅按图匹配结果修改固顶后宣称清零。
+
 复测期间核查了两项既有 CI 失败：「改编」短入口及「光波」首选分工已在 `f1f6bb0` 删除，鹤道断言改为「改编」首选并保留「光波」候选，两个运行时的完整方案回归在 [46888889512](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46888889512) 通过；兰道 `yxo` 的候选正确，但 `dac3274` 的单字预编辑缩写误截二字词第二声母，`7016b44` 将缩写限定为单字，原 `popping` 部署在两个运行时的 [46891691785](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46891691785) 均通过。另有五项纯 Lua 预编辑用例及 38 项方案静态回归通过；完整门禁 [46891639121](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46891639121) 在记录时仍运行，不能将定向通过视为全量通过。
 
 本地定点诊断写入 `output/single-repair-probe/`；同步「尜」连字生成码表后的全量复测写入 `output/single-repair-v4/`，与旧指纹及 v3 中间观测分开。`audit-missing-single-routes.ts` 输出完整末码、同码单字、固顶位置及各前缀候选；`compare-single-repair.ts` 比较完整 8105 字和 GB2312 交集 6638 字，任何原首选丢失都会退出失败。原始逐键 DLL 验证在隔离目录执行，不携带桌面助手；真实候选功能测试仅通过 GitHub Actions，两个 Mira 版本都需验证。纯 Lua 排序契约用 `lua scripts/experiments/test-single-auxiliary-priority.lua` 检查。
