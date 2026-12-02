@@ -80,7 +80,7 @@ deploy:
       - send: "ffaa"
         assert: (commit == nil and cand[1].text == "纷纷") or error(failure_probe())
       - send: "gbaa"
-        assert: commit == nil and cand[1].text == "光波"
+        assert: (commit == nil and cand[1].text == "光波") or error(failure_probe())
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "汇编"
       - send: "jhaa"
