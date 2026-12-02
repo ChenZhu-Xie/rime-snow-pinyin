@@ -544,7 +544,8 @@ function filter.func(translation, env)
     if show then
       if comment then snow.comment(candidate, comment) end
       if prompt then
-        if prompt:match("^ 形%[") or prompt:match("^ 笔%[") or prompt:match("^ 调%[") then
+        if utf8.len(candidate.text) == 1
+            and (prompt:match("^ 形%[") or prompt:match("^ 笔%[") or prompt:match("^ 调%[")) then
           candidate.preedit = state.current:sub(1, 1) .. prompt
         else
           candidate.preedit = candidate.preedit .. prompt
