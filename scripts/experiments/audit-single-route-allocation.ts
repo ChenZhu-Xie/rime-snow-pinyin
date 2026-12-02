@@ -37,6 +37,7 @@ for (const line of read(rootPath("snow_pinyin.dict.yaml")).split(/\r?\n/)) {
 	readings.set(text, [...(readings.get(text) ?? []), reading]);
 }
 const result = [];
+const exportEdges = process.argv.includes("--export-edges");
 for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 	(s) => ["21x21", "21x26"].includes(s.capacity) && s.auxiliaryMode === "shape",
 )) {
@@ -178,6 +179,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 				),
 		);
 	result.push({
+		...(exportEdges ? { edges: Object.fromEntries(edges) } : {}),
 		name: scheme.shortName,
 		schema: scheme.schemaId,
 		fingerprint: manifest.fingerprint,

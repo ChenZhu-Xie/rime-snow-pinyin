@@ -1,0 +1,232 @@
+/** 逐键引擎约束的增广搜索：失败整链回滚，接受前保护原码长及所有已补齐字。 */
+import assert from "node:assert/strict";
+import { allocationProposals } from "../lib/single-allocation-search";
+import { writeFileSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { rootPath } from "../lib/paths";
+import { physicalKeys } from "../lib/character-first-choice";
+import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
+import {
+	prepareAllocationSource,
+	installAllocationFilter,
+	queryAllocation,
+	allocationOptions,
+} from "../lib/single-allocation-trial";
+
+const [schema] = process.argv.slice(2);
+const base = rootPath("output/single-repair-v4");
+const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const graph = read(
+	join(base, "route-allocation-preserve-length.json"),
+).result.find((r: any) => r.schema === schema);
+assert.ok(graph?.edges, "先生成 --preserve-length --export-edges 候选图");
+const rows = read(join(base, "run", schema, "audit.json")).results[0]
+	.characters;
+const input = read(join(base, "input.json")).schemas[schema];
+const original = new Map<string, string>(
+	rows.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.code]),
+);
+let assigned = new Map(original);
+const output = resolve("output/single-allocation-stateful", schema);
+const source = join(output, "source");
+prepareAllocationSource(source);
+const livePath = join(output, "owners.lua");
+writeFileSync(livePath, "return {}\n");
+installAllocationFilter(source, new Map(), livePath);
+const oracle = new RimeCandidateOracle([schema], {
+	sourceDirectory: source,
+	cacheRoot: join(output, "search-cache"),
+	compiledCacheRoot: rootPath("output/oracle-comparison/compiled"),
+});
+const overrides = (map: Map<string, string>) =>
+	new Map([...map].filter(([text, code]) => original.get(text) !== code));
+function publish(map: Map<string, string>) {
+	const changes = overrides(map);
+	assert.equal(new Set(map.values()).size, map.size);
+	writeFileSync(
+		livePath,
+		"return {\n" +
+			[...changes]
+				.map(
+					([text, code]) => `[${JSON.stringify(code)}]=${JSON.stringify(text)}`,
+				)
+				.join(",\n") +
+			"\n}\n",
+	);
+}
+// 不使用跨试案的观测缓存；每条查询重新清空输入、逐键运行真实 postpone。
+function validate(map: Map<string, string>) {
+	publish(map);
+	const changes = overrides(map);
+	const evidence: any[] = [];
+	for (const [text, code] of changes) {
+		const row = queryAllocation(oracle, text, code);
+		if (!row.choice)
+			return { ok: false, text, reason: "assigned-not-first", evidence: [row] };
+	}
+	const changedCodes = [...changes.values()];
+	const affected = rows.filter(
+		(r: any) =>
+			r.choice &&
+			(changes.has(r.text) ||
+				changedCodes.some((code) => r.choice.code.startsWith(code))),
+	);
+	for (const row of affected) {
+		const routes = [
+			row.choice.code,
+			...(changes.has(row.text) ? [changes.get(row.text)!] : []),
+		];
+		let best: any = null;
+		const observations: any[] = [];
+		const check = (code: string) => {
+			const result = queryAllocation(oracle, row.text, code);
+			observations.push(result);
+			if (result.choice && (!best || result.choice.keys < best.keys))
+				best = result.choice;
+		};
+		for (const route of routes) check(route);
+		if (!best || best.keys > row.choice.keys) {
+			// 原路线不再成立时，检查所有不长于原最短码的合法前缀，避免把可等长改道误判为退化。
+			const alternatives = new Set<string>();
+			for (const route of input.targets[row.text].routes) {
+				let prefix = "";
+				for (const key of route) {
+					if (physicalKeys(prefix + key) > row.choice.keys) break;
+					prefix += key;
+				}
+				if (prefix && !routes.includes(prefix)) alternatives.add(prefix);
+			}
+			for (const route of alternatives) {
+				check(route);
+				if (best && best.keys <= row.choice.keys) break;
+			}
+		}
+		evidence.push({ text: row.text, before: row.choice, after: best });
+		if (!best || best.keys > row.choice.keys)
+			return {
+				ok: false,
+				text: row.text,
+				reason: "prefix-state-regression",
+				evidence: observations,
+			};
+	}
+	return { ok: true, checked: affected.length, evidence };
+}
+const attempts: any[] = [];
+const accepted: any[] = [];
+const missing = rows.filter((r: any) => r.rank > 0 && !r.choice);
+const limit = 2000;
+try {
+	oracle.selectSchema(schema);
+	oracle.setOptions(allocationOptions);
+	// 重放上一轮完整图分配，保留已知失败的逐键反例，作为修正约束的回归证据。
+	const prior = new Map(original);
+	for (const w of graph.witnesses)
+		for (const c of w.changes) prior.set(c.text, c.after);
+	const priorValidation = validate(prior);
+	console.log(
+		JSON.stringify({
+			schema,
+			priorAccepted: priorValidation.ok,
+			priorFailure: priorValidation.text,
+		}),
+	);
+	let progress = true,
+		pass = 0;
+	const seenPlans = new Set<string>();
+	while (progress) {
+		progress = false;
+		pass++;
+		for (const row of missing.filter((r: any) => !assigned.has(r.text))) {
+			let examined = 0,
+				capped = false;
+			for (const next of allocationProposals(graph.edges, row.text, assigned)) {
+				if (examined++ >= limit) {
+					capped = true;
+					break;
+				}
+				const key = JSON.stringify(
+					[...overrides(next)].sort(([a], [b]) => a.localeCompare(b)),
+				);
+				if (seenPlans.has(key)) continue;
+				seenPlans.add(key);
+				const result = validate(next);
+				attempts.push({
+					target: row.text,
+					pass,
+					changes: [...overrides(next)],
+					...result,
+				});
+				if (result.ok) {
+					accepted.push({
+						text: row.text,
+						changes: [...next]
+							.filter(([t, c]) => assigned.get(t) !== c)
+							.map(([text, after]) => ({
+								text,
+								before: assigned.get(text) ?? null,
+								after,
+							})),
+					});
+					assigned = next;
+					progress = true;
+					console.log(
+						`${schema}: 接受 ${row.text}，累计 ${accepted.length}，受影响原字 ${result.checked}`,
+					);
+					break;
+				}
+			}
+			if (capped)
+				attempts.push({ target: row.text, pass, capped: true, limit });
+		}
+	}
+	publish(assigned);
+	const final = validate(assigned);
+	assert.ok(final.ok, "最终累计分配未通过前缀状态验证");
+	const report = {
+		schema,
+		contract:
+			"引擎逐键验证，原首选码长不增；首页候选边；每字每轮最多2000条增广链；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
+		priorValidation,
+		attempts,
+		final,
+		gained: accepted.map((r) => r.text),
+		remaining: missing
+			.filter((r: any) => !assigned.has(r.text))
+			.map((r: any) => r.text),
+	};
+	writeFileSync(
+		join(output, "search.json"),
+		JSON.stringify(report, null, 2) + "\n",
+	);
+	writeFileSync(
+		join(output, "plan.json"),
+		JSON.stringify(
+			{
+				result: [
+					{
+						schema,
+						witnesses: accepted,
+						retainedRoutes: Object.fromEntries(
+							(final.evidence ?? [])
+								.filter((r: any) => r.after)
+								.map((r: any) => [r.text, r.after.code]),
+						),
+					},
+				],
+			},
+			null,
+			2,
+		) + "\n",
+	);
+	console.log(
+		JSON.stringify({
+			schema,
+			gained: report.gained,
+			remaining: report.remaining,
+			attempts: attempts.length,
+		}),
+	);
+} finally {
+	oracle.close();
+}
