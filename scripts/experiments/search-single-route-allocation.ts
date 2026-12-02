@@ -116,6 +116,38 @@ const attempts: any[] = [];
 const accepted: any[] = [];
 const missing = rows.filter((r: any) => r.rank > 0 && !r.choice);
 const limit = 2000;
+// 引擎指出的退化字可能不在原增广链中；允许为它另找等长路径，再验证整个累计分配。
+function repairPrefixState(
+	map: Map<string, string>,
+	target: string,
+	pass: number,
+	seen: Set<string>,
+	budget: { remaining: number },
+	depth = 0,
+): { map: Map<string, string>; result: ReturnType<typeof validate> } | null {
+	const key = JSON.stringify(
+		[...overrides(map)].sort(([a], [b]) => a.localeCompare(b)),
+	);
+	if (seen.has(key) || budget.remaining <= 0) return null;
+	seen.add(key);
+	budget.remaining--;
+	const result = validate(map);
+	attempts.push({
+		target,
+		pass,
+		repairDepth: depth,
+		changes: [...overrides(map)],
+		...result,
+	});
+	if (result.ok) return { map, result };
+	if (depth >= 3 || !result.text) return null;
+	for (const next of allocationProposals(graph.edges, result.text, map)) {
+		const safe = repairPrefixState(next, target, pass, seen, budget, depth + 1);
+		if (safe) return safe;
+		if (budget.remaining <= 0) break;
+	}
+	return null;
+}
 try {
 	oracle.selectSchema(schema);
 	oracle.setOptions(allocationOptions);
@@ -140,27 +172,20 @@ try {
 		for (const row of missing.filter((r: any) => !assigned.has(r.text))) {
 			let examined = 0,
 				capped = false;
+			const budget = { remaining: limit };
 			for (const next of allocationProposals(graph.edges, row.text, assigned)) {
-				if (examined++ >= limit) {
+				if (examined++ >= limit || budget.remaining <= 0) {
 					capped = true;
 					break;
 				}
-				const key = JSON.stringify(
-					[...overrides(next)].sort(([a], [b]) => a.localeCompare(b)),
-				);
-				if (seenPlans.has(key)) continue;
-				seenPlans.add(key);
-				const result = validate(next);
-				attempts.push({
-					target: row.text,
-					pass,
-					changes: [...overrides(next)],
-					...result,
-				});
+				const safe = repairPrefixState(next, row.text, pass, seenPlans, budget);
+				if (!safe) continue;
+				const result = safe.result;
+				const safeMap = safe.map;
 				if (result.ok) {
 					accepted.push({
 						text: row.text,
-						changes: [...next]
+						changes: [...safeMap]
 							.filter(([t, c]) => assigned.get(t) !== c)
 							.map(([text, after]) => ({
 								text,
@@ -168,7 +193,7 @@ try {
 								after,
 							})),
 					});
-					assigned = next;
+					assigned = safeMap;
 					progress = true;
 					console.log(
 						`${schema}: 接受 ${row.text}，累计 ${accepted.length}，受影响原字 ${result.checked}`,
@@ -186,7 +211,7 @@ try {
 	const report = {
 		schema,
 		contract:
-			"引擎逐键验证，原首选码长不增；首页候选边；每字每轮最多2000条增广链；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
+			"引擎逐键验证，原首选码长不增；首页候选边；每字每轮最多2000条主链和2000次引擎试案，退化字连锁修复最多3层；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
 		priorValidation,
 		attempts,
 		final,

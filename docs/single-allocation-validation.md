@@ -39,3 +39,38 @@
 有异常的方案再执行 `bun scripts/experiments/check-allocation-alternatives.ts <schema_id>`，输出 `alternatives.json`；首轮 `report.json` 包含对照候选、分配路线逐键结果、全部原有字的前后码长、异常路径以及部署指纹。原始文件在 `output/single-allocation-verified/`，属于实验数据，不作为当前生产覆盖报告。
 
 本轮未验证词语排序、学习后的用户词典、两个 CI Mira 运行时和性能预算，因此兰道、键道也仅通过本轮单字隔离检查。生产接入前仍需相应回归。此前性能修复提交 `5ac6357` 的工作流 `46900645834` 中功能与性能任务已完成，无失败任务；macOS 15 helper 任务被取消，整个工作流不能记为全绿。
+
+## 前缀状态约束搜索
+
+`search-single-route-allocation.ts` 在冻结候选图上枚举增广链，每个试案都把累计分配交给真实引擎逐键验证，包含原首选后置。所有已补齐字必须仍有首选；对改动码位为其原路径前缀的旧字，以及被重新分配的旧字，必须找到不长于原最短码的首选。原路径失败时会检查已有合法读音路线的等长以内前缀。失败整链回滚，继续尝试其他码位，不保留半条分配链。
+
+引擎发现的退化字可以不在原增广链中。搜索也尝试为该字改道，最多递归修复三层；每字每轮最多枚举 2000 条主链并进行 2000 次引擎试案。一次成功后重试尚未补齐字，直到本轮搜索没有新增。这个有界过程不保证全局最优，未找到方案不等于证明无解。
+
+搜索时在隔离目录中使用动态分配表，每次查询清空输入且不使用跨试案候选缓存。搜索完成后，将分配表冻结到独立 Lua 模块，另建部署，用 `verify-single-route-allocation.ts` 复核全部原有首选、所有分配目标和计划中提供的替代路线；显式传入计划时，任何退化或分配失败都会在保存报告后返回失败。动态搜索本身不能替代这一步冻结验证。
+
+复现时先导出候选边，再逐方案串行搜索和验证；下例以冰雪鹤道为例，其他方案替换 `snow_hedao`：
+
+```powershell
+bun scripts/experiments/audit-single-route-allocation.ts output/single-repair-v4 --preserve-length --export-edges
+bun scripts/experiments/search-single-route-allocation.ts snow_hedao
+bun scripts/experiments/verify-single-route-allocation.ts snow_hedao output/single-allocation-stateful/snow_hedao/plan.json output/single-allocation-stateful-verified
+bun scripts/experiments/summarize-single-allocation.ts
+```
+
+最后的汇总命令需五套方案均已完成。`output/single-allocation-stateful/` 保存试案、被拒原因、最终计划及剩余码位瓶颈；`output/single-allocation-stateful-verified/` 保存冻结映射的完整验证。`observed-graph-capacity` 表示剩余字可达的冻结候选图码位全部被占且存在字数大于码位数的闭合分量，只能证明现有候选边内不能继续增广；`engine-state-or-search-bound` 表示图上仍有空码可达，但当前搜索没有通过引擎状态约束。两者都不代表完整引擎的最终极限。
+
+## 本轮冻结验证结果
+
+| 方案 | 8105 字原未获首选 | 安全新增 | 剩余 | 6638 交集剩余 | 原有首选退化 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 冰雪兰道 | 29 | 11 | 18 | 8 | 0 |
+| 冰雪鹤道 | 25 | 15 | 10 | 4 | 0 |
+| 冰雪莲道 | 14 | 10 | 4 | 2 | 0 |
+| 冰雪鹮道 | 16 | 11 | 5 | 2 | 0 |
+| 冰雪键道 | 30 | 9 | 21 | 9 | 0 |
+
+五套方案累计新增 56 个「方案—字」首选，40415 项原有首选全量复核通过，没有原有字增加码长或失去首选。四项搜索回归测试、脚本构建与格式检查通过。所有结果仍为隔离实验，未接入生产；未以本轮单字验证替代词语、学习、性能和双版本 Mira 回归。
+
+剩余 58 项中，56 项属于冻结首页候选图的容量瓶颈；另外两项为冰雪鹮道的「檗、𬀩」，图上仍有可达空码，但试案分别受「襞、炜」的前缀状态退化限制。本轮没有触及每字 2000 次试案上限；连锁修复深度仍限制为三层，不能据此宣称全局无解。
+
+下一轮应先补充这 56 项闭合分量的候选证据，查明首页之外是否存在有效的等长路径，再考虑扩大候选边；对「檗、𬀩」继续保留逐键状态约束。无需扩大生产候选扫描上限来执行这一步。全部读音参与的覆盖不等于常用读音加权性能，读音改道仍需单独审计。

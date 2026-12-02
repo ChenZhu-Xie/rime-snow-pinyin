@@ -67,3 +67,20 @@ test("成功增广后保护已补齐字，后续链可整体移动它", () => {
 		],
 	);
 });
+test("前缀退化字不在原增广链中时，可单独改道且保留新增字", () => {
+	const proposal = new Map([
+		["炜", "peou"],
+		["新增", "peoi"],
+	]);
+	const repairs = [
+		...allocationProposals(
+			{ 炜: ["peou", "peo"], 新增: ["peoi"] },
+			"炜",
+			proposal,
+		),
+	];
+	assert.equal(repairs.length, 1);
+	assert.equal(repairs[0].get("炜"), "peo");
+	assert.equal(repairs[0].get("新增"), "peoi");
+	assert.equal(proposal.get("炜"), "peou");
+});
