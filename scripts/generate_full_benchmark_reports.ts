@@ -548,10 +548,14 @@ export function buildAlternatives(
 		))
 			add(alternative);
 	}
-	if (process.env.BENCHMARK_SHORTEST === "1") {
+	if (
+		process.env.BENCHMARK_SHORTEST === "1" ||
+		process.env.BENCHMARK_PHYSICAL === "1"
+	) {
 		// Probe only successor keys that occur after this word in the corpus, before closing the schema.
-		for (const [word, paths] of alternatives)
-			alternatives.set(word, undominatedBenchmarkAlternatives(paths));
+		if (process.env.BENCHMARK_SHORTEST === "1")
+			for (const [word, paths] of alternatives)
+				alternatives.set(word, undominatedBenchmarkAlternatives(paths));
 		const nextKeys = new Map<string, Set<string>>();
 		for (const line of corpus.lines ?? []) {
 			const chars = [...line];
