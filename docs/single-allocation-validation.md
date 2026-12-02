@@ -137,3 +137,32 @@ bun scripts/experiments/verify-single-route-allocation.ts snow_liandao output/si
 四套搜索实际最多只用到一层修复，均未触及每字试案数量上限；本次收益来自显式保留原码位排序，并非扩大搜索深度。六项搜索回归测试、构建和格式检查通过。完整分配、保护目标和逐键验证在 `output/single-allocation-guarded/` 与 `output/single-allocation-guarded-verified/`。
 
 剩余 49 项在本轮已观测图内都存在容量瓶颈；这是受限候选图内的结论，不是完整引擎无解证明。下一步应补查新增冲突分量中尚未覆盖的合法路径与候选边，优先关注莲道「囹、罨」及鹮道「㮾、桹、罨」。生产尚未接入实验分配，读音改道、词语排序、学习、双版本 Mira 和性能仍需在生产接入前验证。
+
+## 新增分量闭包补查
+
+探查器新增可选参数 `<已有图> <最新汇总> <输出根目录>`，允许从上一轮已补充的图继续检查新进入分量的字，不再每次从最早候选图重建。针对莲道与鹮道的五项剩余，本轮分别补查 13 字的 21 条前缀、18 字的 24 条前缀；莲道新增「捋 lli（第 7 候选）、lwi（第 76 候选）」两条等长候选边，鹮道没有新增边。
+
+莲道「囹」通过新的连锁分配获得首选，正常展示页下全量复核 8093 项原有首选，退化为零。莲道规范字剩余由 2 降至 1，GB2312 与规范字的 6638 交集也只剩「罨」。其他四套分配不变并复用上轮验证，来源写在输出目录的 `reused-from.json`；累计安全新增为 66 项，剩余 48 项。
+
+| 方案 | 8105 字剩余 | 6638 交集剩余 | 本轮新增 |
+| --- | ---: | ---: | --- |
+| 冰雪兰道 | 16 | 7 | 无，复用 |
+| 冰雪鹤道 | 10 | 4 | 无，复用 |
+| 冰雪莲道 | 1 | 1 | 囹 |
+| 冰雪鹮道 | 3 | 1 | 无，补查未新增 |
+| 冰雪键道 | 18 | 7 | 无，复用 |
+
+`audit-single-allocation-capacity.ts` 将剩余分量的每个已枚举前缀分为图内边、增加原码长、固顶占用、未观察、未完整输入、词语首位或候选不可见等原因；出现无法解释的可见候选漏边会失败。莲道「罨」和鹮道「㮾、桹、罨」均无未观察的合规前缀，也没有不受固顶约束却因 100 项截断而不可见的目标。四个分量分别为 6 字、5 个可分配码位；除增加原最短码长的路径外，未纳入的合法前缀全部被其他固顶首选占用。
+
+这四项在「当前已枚举合法路径、固顶保持、原有字最短码长不增加」约束下有明确的容量缺口，单纯扩大同范围候选扫描或重新排序不能全部补齐。该结论不扩展为整个输入引擎无解：路径来源若仍有遗漏，或将来允许调整固顶／原码长约束，需重新计算。下一步应先核对路径来源是否完整，再讨论是否需要改变约束。
+
+复现示例：
+
+```powershell
+bun scripts/experiments/probe-single-allocation-candidates.ts snow_liandao output/single-allocation-expanded/snow_liandao/graph.json output/single-allocation-guarded/summary.json output/single-allocation-closure
+bun scripts/experiments/search-single-route-allocation.ts snow_liandao output/single-allocation-closure/snow_liandao/graph.json output/single-allocation-closure-search --guard-original
+bun scripts/experiments/verify-single-route-allocation.ts snow_liandao output/single-allocation-closure-search/snow_liandao/plan.json output/single-allocation-closure-verified --deep-control
+bun scripts/experiments/audit-single-allocation-capacity.ts snow_liandao output/single-allocation-closure-search/summary.json output/single-allocation-closure/snow_liandao/graph.json output/single-allocation-closure/snow_liandao/probe.json output/single-allocation-closure/snow_liandao/capacity.json
+```
+
+本阶段六项搜索回归测试、两个新增／修改脚本的构建和格式检查通过；实验仍未接入生产。

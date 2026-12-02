@@ -9,14 +9,20 @@ import {
 	allocationOptions,
 } from "../lib/single-allocation-trial";
 import { physicalKeys } from "../lib/character-first-choice";
-const schema = process.argv[2];
+const [schema, graphPath, summaryPath, outputRoot] = process.argv.slice(2);
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const base = rootPath("output/single-repair-v4");
-const graphFile = read(join(base, "route-allocation-preserve-length.json"));
+const graphFile = read(
+	graphPath
+		? resolve(graphPath)
+		: join(base, "route-allocation-preserve-length.json"),
+);
 const graph = graphFile.result.find((r: any) => r.schema === schema);
 assert.ok(graph);
 const summary = read(
-	rootPath("output/single-allocation-stateful/summary.json"),
+	summaryPath
+		? resolve(summaryPath)
+		: rootPath("output/single-allocation-stateful/summary.json"),
 ).results.find((r: any) => r.schema === schema);
 const rows = read(join(base, "run", schema, "audit.json")).results[0]
 	.characters;
@@ -24,7 +30,10 @@ const limits = new Map<string, number>(
 	rows.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.keys]),
 );
 const input = read(join(base, "input.json")).schemas[schema];
-const output = resolve("output/single-allocation-expanded", schema);
+const output = resolve(
+	outputRoot ?? "output/single-allocation-expanded",
+	schema,
+);
 const source = join(output, "source");
 prepareAllocationSource(source);
 const targets = new Set<string>(
