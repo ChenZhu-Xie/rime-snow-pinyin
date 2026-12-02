@@ -16,6 +16,10 @@ on:
         description: 记录前两次自适应上屏的分路线 CPU 耗时（诊断运行）
         type: boolean
         default: false
+      profile_short:
+        description: 记录短辅词长过滤的候选扫描量和包含上下游恢复执行的 CPU 耗时（诊断运行）
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -67,6 +71,7 @@ jobs:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_CASE: ${{ inputs.case }}
           SNOW_APPEND_PROFILE: ${{ inputs.profile_append && '1' || '' }}
+          SNOW_SHORT_PROFILE: ${{ inputs.profile_short && '1' || '' }}
         run: |
           args=(--ci)
           if [ "$TARGET_SCHEMA" = sbs ]; then
@@ -80,6 +85,10 @@ jobs:
       - name: 展示性能结果
         if: always()
         run: |
+          if [ '${{ inputs.profile_short }}' = 'true' ]; then
+            printf '短辅扫描诊断启用，不作为正式延迟门禁结果。\n' >> "$GITHUB_STEP_SUMMARY"
+            grep -Rh 'short_character profile' output/latency-ci/ | head -n 30 || true
+          fi
           if [ '${{ inputs.profile_append }}' = 'true' ]; then
             printf '诊断运行启用了分路线计时，不作为正式延迟结果。\n' >> "$GITHUB_STEP_SUMMARY"
             grep -R 'append_shi profile' output/latency-ci/ || true

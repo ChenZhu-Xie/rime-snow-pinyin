@@ -7,6 +7,7 @@ local order = require "snow.shortcut_order"
 ---@class ShortCharacterEnv: Env
 ---@field short_codes table<string, string>
 ---@field abb_codes table<string, boolean>
+---@field profile boolean
 
 local filter = {}
 
@@ -32,6 +33,7 @@ end
 ---@param env ShortCharacterEnv
 function filter.init(env)
   env.short_codes, env.abb_codes = filter.load_codes(env)
+  env.profile = os.getenv("SNOW_SHORT_PROFILE") == "1"
 end
 
 ---@param candidate Candidate
@@ -59,9 +61,12 @@ function filter.func(translation, env)
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+  local started = env.profile and os.clock() or 0
+  local examined, accepted = 0, 0
   order.stream(translation, function(candidate)
     return filter.needs_postponing(candidate, input, context, env.short_codes)
   end, function(candidate)
+    if env.profile then examined = examined + 1 end
     -- 同码长迁移：揉搓的三键简词归 rov；二键、标准四码与补辅不删候选。
     local relocated_code = env.short_codes[candidate.text]
     if candidate.text == "揉搓" and relocated_code == "rov" and input:len() == 3 and input ~= relocated_code
@@ -70,8 +75,14 @@ function filter.func(translation, env)
     end
     -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
     local pinned = candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)
-    return not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2
+    local allow = not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2
+    if env.profile and allow then accepted = accepted + 1 end
+    return allow
   end)
+  if env.profile then
+    io.stderr:write(string.format("short_character profile input=%s examined=%d accepted=%d cpu_ms=%.3f\n",
+      input, examined, accepted, (os.clock() - started) * 1000))
+  end
 end
 
 return filter
