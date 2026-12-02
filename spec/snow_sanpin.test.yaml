@@ -155,6 +155,11 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      - send: ekaviv
+        assert: cand[1].text == "士"
+      - send: gsvi
+        assert: cand[1].text == "尜"
       # 组词规则
       - send: bgi
         assert: (cand[1].text == "冰") or error(failure_probe())

@@ -54,6 +54,7 @@ engine:
     # 暂停简体原字优先排序；保留源码，取消注释即可恢复。
     # - lua_filter@*snow.simplified
     - lua_filter@*snow.fix
+    - lua_filter@*snow.single_auxiliary_priority
     - lua_filter@*snow.learned_priority
     - lua_filter@*snow.shortcut_priority
     - lua_filter@*snow.postpone

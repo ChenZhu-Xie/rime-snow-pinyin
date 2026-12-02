@@ -120,6 +120,9 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
+      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      - send: rmoi
+        assert: cand[1].text == "嗯"
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xkd
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil

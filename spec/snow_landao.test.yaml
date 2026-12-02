@@ -190,6 +190,9 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      - send: reoi
+        assert: cand[1].text == "嗯"
       # r5 不应占用单键 r，仍能查询其他 r 声母的字
       - send: r
         assert: page("人") and has("日")

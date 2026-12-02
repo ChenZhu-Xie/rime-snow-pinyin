@@ -189,6 +189,11 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      - send: kfaviv
+        assert: cand[1].text == "士"
+      - send: glvi
+        assert: cand[1].text == "尜"
       # u 前缀的独立笔画反查沿用三拼调键序：横竖撇点折 → ivuao。
       - send: ui
         assert: has("一")

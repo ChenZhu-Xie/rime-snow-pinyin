@@ -380,6 +380,11 @@ deploy:
         assert: commit == nil and preedit == nil
   popping:
     tests:
+      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      - send: viaeie
+        assert: cand[1].text == "士"
+      - send: gaei
+        assert: cand[1].text == "尜"
       # RC26 的 qz、zq 都是声声空桶，不能保留 UM40 的 zen→zq 单字路径。
       - send: qz
         assert: all_have_length(2) and commit == nil
