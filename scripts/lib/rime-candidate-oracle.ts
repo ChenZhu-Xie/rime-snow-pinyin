@@ -17,6 +17,10 @@ import { basename, dirname, join, resolve } from "node:path";
 import { copyRimeDependencies } from "./rime-dependencies";
 import { ROOT } from "./paths";
 import { queryRimeCandidates } from "./rime-candidate-query";
+import {
+	collectCandidatePages,
+	type CandidatePage,
+} from "./single-candidate-pages";
 
 const definitions = {
 	RimeSetup: { args: [FFIType.ptr], returns: FFIType.void },
@@ -558,6 +562,96 @@ export class RimeCandidateOracle {
 			},
 			observePrefix,
 		);
+	}
+
+	/** Normal-size menus, with real PageDown events; never alters page_size. */
+	observePages(code: string, maxPageKeys: number) {
+		const observation = this.observeUncached(code);
+		if (!observation.completed || observation.commit)
+			return { ...observation, pages: [] };
+		const pages = collectCandidatePages(
+			() => this.readCandidatePage(),
+			() => {
+				this.library.symbols.RimeProcessKey(this.session, 0xff56, 0);
+				if (this.takeCommit())
+					throw new Error("PageDown unexpectedly committed text");
+			},
+			maxPageKeys,
+		);
+		return { ...observation, pages };
+	}
+
+	/** Some schemas remap number keys before the selector; collect their actual output. */
+	observePageSelections(code: string, pageKeys: number) {
+		const menu = this.observePages(code, pageKeys).pages.at(-1);
+		if (!menu || menu.page !== pageKeys) return [];
+		const outputs: { key: string; text: string }[] = [];
+		for (const key of new Set([
+			" ",
+			...menu.selectKeys.replaceAll("_", ""),
+			..."1234567890",
+		])) {
+			this.observePages(code, pageKeys);
+			this.library.symbols.RimeProcessKey(this.session, key.codePointAt(0)!, 0);
+			this.readCandidates();
+			const text = this.takeCommit();
+			if (text) outputs.push({ key, text });
+		}
+		return outputs;
+	}
+
+	/** Validate the winning selected route, without assuming legacy selection keys. */
+	verifyPageSelection(
+		code: string,
+		pageKeys: number,
+		slot: number,
+		text: string,
+	): void {
+		const result = this.observePages(code, pageKeys);
+		const page = result.pages.at(-1);
+		if (!page || page.page !== pageKeys || page.candidates[slot] !== text)
+			throw new Error(
+				`Selected route changed: ${code}/${pageKeys}/${slot}/${text}`,
+			);
+		const key = slot === 0 ? " " : page.selectKeys[slot] || String(slot + 1);
+		this.library.symbols.RimeProcessKey(this.session, key.codePointAt(0)!, 0);
+		this.readCandidates();
+		const commit = this.takeCommit();
+		if (commit !== text)
+			throw new Error(
+				`Selection did not commit expected text: ${code}/${key}: ${commit} != ${text}`,
+			);
+	}
+
+	private readCandidatePage(): CandidatePage {
+		const context = new Uint8Array(88);
+		new DataView(context.buffer).setInt32(0, 84, true);
+		if (!this.library.symbols.RimeGetContext(this.session, context))
+			return {
+				page: 0,
+				pageSize: 0,
+				last: true,
+				candidates: [],
+				selectKeys: "",
+			};
+		try {
+			const p = ptr(context);
+			const count = read.i32(p, 48),
+				list = read.ptr(p, 56);
+			const candidates: string[] = [];
+			for (let i = 0; i < count; i++)
+				candidates.push(String(new CString(read.ptr(list, i * 24))));
+			const keys = read.ptr(p, 64);
+			return {
+				page: read.i32(p, 36),
+				pageSize: read.i32(p, 32),
+				last: !!read.i32(p, 40),
+				candidates,
+				selectKeys: keys ? String(new CString(keys)) : "",
+			};
+		} finally {
+			this.library.symbols.RimeFreeContext(context);
+		}
 	}
 
 	setOptions(options: Record<string, boolean>): void {

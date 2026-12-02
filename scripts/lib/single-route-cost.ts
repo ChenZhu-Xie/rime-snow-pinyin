@@ -40,3 +40,16 @@ export function bestSingleRoutes<T extends SingleRouteCost>(
 	}
 	return { encoding, stream };
 }
+
+/** 主结果优先无选重；全局最短仅作对照，不得抢占无选重路径。 */
+export function preferredSingleRoutes<T extends SingleRouteCost>(
+	routes: readonly T[],
+	policy: SingleCostPolicy = {},
+) {
+	const first = routes.filter((r) => r.selectionKeys === 0 && r.pageKeys === 0);
+	return {
+		preferred: bestSingleRoutes(first.length ? first : routes, policy),
+		global: bestSingleRoutes(routes, policy),
+		selectionFallback: first.length === 0 && routes.length > 0,
+	};
+}
