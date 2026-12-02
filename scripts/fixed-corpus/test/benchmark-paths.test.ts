@@ -5,6 +5,7 @@ import {
 	optimizeBenchmarkLine,
 	preferredRankedCodes,
 	shortestBenchmarkLine,
+	undominatedBenchmarkAlternatives,
 } from "../../lib/benchmark-paths";
 import {
 	rankBenchmarkCodes,
@@ -48,6 +49,39 @@ function alternative(
 		...options,
 	};
 }
+
+test("路径裁剪保留同成本和不同首键，只移除严格劣势路径", () => {
+	const paths = [
+		alternative("甲", "qa"),
+		alternative("甲", "qab"),
+		alternative("甲", "qabc"),
+		alternative("甲", "zabc"),
+	];
+	const kept = undominatedBenchmarkAlternatives(paths);
+	assert.deepEqual(
+		kept.map((p) => p.rawCode),
+		["qa", "qab", "zabc"],
+	);
+	for (const next of ["a", "b", "z"]) {
+		for (const path of paths) path.popBefore = next === "b" ? "a" : "b";
+		const tail = [alternative("乙", next, { instant: true })];
+		const full = shortestBenchmarkLine(
+			"甲乙",
+			new Map([
+				["甲", paths],
+				["乙", tail],
+			]),
+		);
+		const pruned = shortestBenchmarkLine(
+			"甲乙",
+			new Map([
+				["甲", kept],
+				["乙", tail],
+			]),
+		);
+		assert.equal(full.keys, pruned.keys);
+	}
+});
 
 test("最短按键保留不同后继首键，并计算句末确认", () => {
 	const alternatives = new Map([

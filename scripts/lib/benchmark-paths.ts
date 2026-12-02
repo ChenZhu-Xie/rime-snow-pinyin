@@ -34,6 +34,28 @@ export interface BenchmarkPathResult<Source extends string = string> {
 
 const fixedSources = new Set(["一简", "二简单字", "二简词", "630"]);
 
+/** 同字词、同首键时，显式确认成本仍严格更低的路径支配较长路径。 */
+export function undominatedBenchmarkAlternatives<
+	T extends BenchmarkAlternative,
+>(paths: T[]): T[] {
+	const bounds = new Map<string, number>();
+	for (const path of paths) {
+		const key = path.word + "\t" + path.displayCode.replace(/^[⇧?]/u, "")[0];
+		bounds.set(
+			key,
+			Math.min(
+				bounds.get(key) ?? Infinity,
+				path.keyCost + Number(!path.instant),
+			),
+		);
+	}
+	return paths.filter(
+		(path) =>
+			path.keyCost <=
+			bounds.get(path.word + "\t" + path.displayCode.replace(/^[⇧?]/u, "")[0])!,
+	);
+}
+
 export function preferredRankedCodes<
 	T extends Pick<RankedBenchmarkCode, "word" | "code" | "rank">,
 >(codes: T[], maximumFallbackRank = 3): T[] {

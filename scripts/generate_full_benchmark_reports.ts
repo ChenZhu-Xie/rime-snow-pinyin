@@ -13,6 +13,7 @@ import {
 	type BenchmarkToken,
 	optimizeBenchmarkLine,
 	preferredRankedCodes,
+	undominatedBenchmarkAlternatives,
 } from "./lib/benchmark-paths";
 import { rankBenchmarkCodes } from "./lib/benchmark-ranking";
 import {
@@ -548,6 +549,8 @@ export function buildAlternatives(
 	}
 	if (process.env.BENCHMARK_SHORTEST === "1") {
 		// Probe only successor keys that occur after this word in the corpus, before closing the schema.
+		for (const [word, paths] of alternatives)
+			alternatives.set(word, undominatedBenchmarkAlternatives(paths));
 		const nextKeys = new Map<string, Set<string>>();
 		for (const line of corpus.lines ?? []) {
 			const chars = [...line];
