@@ -13,11 +13,13 @@ import {
 	allocationOptions,
 } from "../lib/single-allocation-trial";
 
-const [schema] = process.argv.slice(2);
+const [schema, graphPath, outputRoot] = process.argv.slice(2);
 const base = rootPath("output/single-repair-v4");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const graph = read(
-	join(base, "route-allocation-preserve-length.json"),
+	graphPath
+		? resolve(graphPath)
+		: join(base, "route-allocation-preserve-length.json"),
 ).result.find((r: any) => r.schema === schema);
 assert.ok(graph?.edges, "先生成 --preserve-length --export-edges 候选图");
 const rows = read(join(base, "run", schema, "audit.json")).results[0]
@@ -27,7 +29,10 @@ const original = new Map<string, string>(
 	rows.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.code]),
 );
 let assigned = new Map(original);
-const output = resolve("output/single-allocation-stateful", schema);
+const output = resolve(
+	outputRoot ?? "output/single-allocation-stateful",
+	schema,
+);
 const source = join(output, "source");
 prepareAllocationSource(source);
 const livePath = join(output, "owners.lua");
@@ -211,7 +216,7 @@ try {
 	const report = {
 		schema,
 		contract:
-			"引擎逐键验证，原首选码长不增；首页候选边；每字每轮最多2000条主链和2000次引擎试案，退化字连锁修复最多3层；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
+			"引擎逐键验证，原首选码长不增；仅使用指定输入图的已观测候选边；每字每轮最多2000条主链和2000次引擎试案，退化字连锁修复最多3层；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
 		priorValidation,
 		attempts,
 		final,

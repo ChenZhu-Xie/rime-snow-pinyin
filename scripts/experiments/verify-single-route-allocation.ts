@@ -1,6 +1,6 @@
 /** 隔离验证受限分配；仅重排实际候选，不注入合成字、不修改生产文件。 */
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { rootPath } from "../lib/paths";
@@ -10,7 +10,7 @@ import {
 	queryAllocation,
 	allocationOptions,
 } from "../lib/single-allocation-trial";
-const [schema, planFile, outputRoot] = process.argv.slice(2);
+const [schema, planFile, outputRoot, controlPage] = process.argv.slice(2);
 const base = rootPath("output/single-repair-v4");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const plan = read(
@@ -32,6 +32,12 @@ const audit = read(join(base, "run", schema, "audit.json")).results[0]
 	.characters;
 for (const row of audit) {
 	if (changes.get(row.text) === row.choice?.code) changes.delete(row.text);
+}
+const schemaPath = join(source, `${schema}.schema.yaml`);
+const originalSchema = readFileSync(schemaPath, "utf8");
+if (controlPage === "--deep-control") {
+	assert.ok(!/^menu:/m.test(originalSchema));
+	appendFileSync(schemaPath, "\nmenu:\n  page_size: 100\n");
 }
 const control = new RimeCandidateOracle([schema], {
 	sourceDirectory: source,
@@ -57,6 +63,7 @@ try {
 } finally {
 	control.close();
 }
+writeFileSync(schemaPath, originalSchema);
 installAllocationFilter(source, changes);
 const oracle = new RimeCandidateOracle([schema], {
 	sourceDirectory: source,

@@ -4,6 +4,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { rootPath } from "../lib/paths";
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const [
+	searchRoot = "output/single-allocation-stateful",
+	verifiedRoot = "output/single-allocation-stateful-verified",
+	graphRoot,
+] = process.argv.slice(2);
 const base = rootPath("output/single-repair-v4");
 const graphs = read(join(base, "route-allocation-preserve-length.json")).result;
 const gb = new Set(
@@ -13,19 +18,16 @@ const gb = new Set(
 		.map((line) => line.split("\t")[0]),
 );
 const results = [];
-for (const graph of graphs) {
-	const schema = graph.schema;
-	const search = read(
-		rootPath(`output/single-allocation-stateful/${schema}/search.json`),
-	);
-	const plan = read(
-		rootPath(`output/single-allocation-stateful/${schema}/plan.json`),
-	).result[0];
-	const verified = read(
-		rootPath(
-			`output/single-allocation-stateful-verified/${schema}/report.json`,
-		),
-	);
+for (const originalGraph of graphs) {
+	const schema = originalGraph.schema;
+	const graph = graphRoot
+		? read(rootPath(`${graphRoot}/${schema}/graph.json`)).result.find(
+				(r: any) => r.schema === schema,
+			)
+		: originalGraph;
+	const search = read(rootPath(`${searchRoot}/${schema}/search.json`));
+	const plan = read(rootPath(`${searchRoot}/${schema}/plan.json`)).result[0];
+	const verified = read(rootPath(`${verifiedRoot}/${schema}/report.json`));
 	assert.equal(verified.regressions.length, 0);
 	assert.equal(verified.failed.length, 0);
 	assert.deepEqual(
@@ -108,10 +110,10 @@ for (const graph of graphs) {
 	);
 }
 writeFileSync(
-	rootPath("output/single-allocation-stateful/summary.json"),
+	rootPath(`${searchRoot}/summary.json`),
 	JSON.stringify(
 		{
-			note: "8105规范汉字及6638交集；全部词典读音。容量瓶颈仅对冻结首页候选图成立，不证明完整引擎无解。",
+			note: "8105规范汉字及6638交集；全部词典读音。容量瓶颈仅对冻结已观测候选图成立，不证明完整引擎无解。",
 			results,
 		},
 		null,

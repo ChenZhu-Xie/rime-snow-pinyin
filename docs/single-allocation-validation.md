@@ -74,3 +74,17 @@ bun scripts/experiments/summarize-single-allocation.ts
 剩余 58 项中，56 项属于冻结首页候选图的容量瓶颈；另外两项为冰雪鹮道的「檗、𬀩」，图上仍有可达空码，但试案分别受「襞、炜」的前缀状态退化限制。本轮没有触及每字 2000 次试案上限；连锁修复深度仍限制为三层，不能据此宣称全局无解。
 
 下一轮应先补充这 56 项闭合分量的候选证据，查明首页之外是否存在有效的等长路径，再考虑扩大候选边；对「檗、𬀩」继续保留逐键状态约束。无需扩大生产候选扫描上限来执行这一步。全部读音参与的覆盖不等于常用读音加权性能，读音改道仍需单独审计。
+
+## 首页外候选补查
+
+`probe-single-allocation-candidates.ts <schema_id>` 从上轮剩余字的闭合冲突分量出发，枚举这些字和码位占用者的合法路径；已有首选字只允许不长于原最短码。隔离方案的 `menu/page_size` 暂设为 100，逐条比较旧观测的上屏、完整性和首选，验证扩大展示页没有改变这些结果，再保存新候选边与实际候选位置。没有旧观测的路径另行保留证据，由正常展示页下的搜索和全量验证确认。
+
+候选探查不修改生产扫描上限。每条新增候选边仍受不跨固顶、不跨词语首位约束；原有实验前置过滤器的 100 项扫描限制也保留，最终必须通过真实逐键状态验证。`--deep-control` 只让验证器的候选存在性对照使用 100 项展示页，随后恢复原方案，再插入冻结分配并全量复核。
+
+```powershell
+bun scripts/experiments/probe-single-allocation-candidates.ts snow_liandao
+bun scripts/experiments/search-single-route-allocation.ts snow_liandao output/single-allocation-expanded/snow_liandao/graph.json output/single-allocation-expanded-search
+bun scripts/experiments/verify-single-route-allocation.ts snow_liandao output/single-allocation-expanded-search/snow_liandao/plan.json output/single-allocation-expanded-verified --deep-control
+```
+
+五套均完成后，用 `bun scripts/experiments/summarize-single-allocation.ts output/single-allocation-expanded-search output/single-allocation-expanded-verified output/single-allocation-expanded` 汇总。原始补查、搜索与正常展示页复核分别保存在以上三个 `output/` 目录。100 项展示也不是全部候选的穷举，不据此宣称绝对无解。
