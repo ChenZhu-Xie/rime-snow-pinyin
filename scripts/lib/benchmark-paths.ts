@@ -37,10 +37,15 @@ const fixedSources = new Set(["一简", "二简单字", "二简词", "630"]);
 /** 同字词、同首键时，显式确认成本仍严格更低的路径支配较长路径。 */
 export function undominatedBenchmarkAlternatives<
 	T extends BenchmarkAlternative,
->(paths: T[]): T[] {
+>(paths: T[], preserveSelectionPriority = false): T[] {
+	const groupKey = (path: T) =>
+		path.word +
+		"\t" +
+		path.displayCode.replace(/^[⇧?]/u, "")[0] +
+		(preserveSelectionPriority ? "\t" + path.selectionCount : "");
 	const bounds = new Map<string, number>();
 	for (const path of paths) {
-		const key = path.word + "\t" + path.displayCode.replace(/^[⇧?]/u, "")[0];
+		const key = groupKey(path);
 		bounds.set(
 			key,
 			Math.min(
@@ -49,11 +54,7 @@ export function undominatedBenchmarkAlternatives<
 			),
 		);
 	}
-	return paths.filter(
-		(path) =>
-			path.keyCost <=
-			bounds.get(path.word + "\t" + path.displayCode.replace(/^[⇧?]/u, "")[0])!,
-	);
+	return paths.filter((path) => path.keyCost <= bounds.get(groupKey(path))!);
 }
 
 export function preferredRankedCodes<

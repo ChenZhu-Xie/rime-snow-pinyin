@@ -224,6 +224,7 @@ export function rankBenchmarkCodes(
 	allEntries: Iterable<BenchmarkDictionaryEntry>,
 	fixed: ReadonlyMap<string, { word: string }>,
 	candidateOracle?: BenchmarkCandidateOracle,
+	commitOracle?: (code: string) => string,
 ): RankedBenchmarkCode[] {
 	const targets = [...targetEntries];
 	const entries = [...allEntries];
@@ -271,6 +272,11 @@ export function rankBenchmarkCodes(
 			routesByWord.set(route.word, wordRoutes);
 		}
 		const candidateCache = new Map<string, string[]>();
+		const commitCache = new Map<string, string>();
+		const commit = (code: string) => {
+			if (!commitCache.has(code)) commitCache.set(code, commitOracle!(code));
+			return commitCache.get(code)!;
+		};
 		const result: RankedBenchmarkCode[] = [];
 		for (const [word, wordRoutes] of routesByWord) {
 			const byCost = new Map<number, TargetRoute[]>();
@@ -282,6 +288,9 @@ export function rankBenchmarkCodes(
 				byCost.set(cost, routesAtCost);
 			}
 			const fallback: RankedBenchmarkCode[] = [];
+			// Same word and first key: verified explicit confirmation is an upper
+			// bound independent of the successor's popping behavior.
+			const verifiedUpper = new Map<string, number>();
 			let firstCost = Number.POSITIVE_INFINITY;
 			let minimumFirstChoices: RankedBenchmarkCode[] = [];
 			for (const cost of [...byCost.keys()].sort(
@@ -295,6 +304,10 @@ export function rankBenchmarkCodes(
 				)
 					break;
 				const routesAtCost = (byCost.get(cost) ?? []).filter((route) => {
+					if (process.env.BENCHMARK_PHYSICAL === "1" && commitOracle)
+						return (
+							cost <= (verifiedUpper.get(route.generated.code[0]) ?? Infinity)
+						);
 					if (
 						process.env.BENCHMARK_SHORTEST === "1" ||
 						process.env.BENCHMARK_PHYSICAL === "1" ||
@@ -327,8 +340,22 @@ export function rankBenchmarkCodes(
 						candidates: candidates.slice(0, 3),
 						path: route.path,
 					};
-					if (ranked.rank === 1) firstChoices.push(ranked);
-					else if (
+					if (ranked.rank === 1) {
+						if (process.env.BENCHMARK_PHYSICAL === "1" && commitOracle) {
+							const direct = commit(ranked.code);
+							if (
+								direct !== word &&
+								(direct !== "" || commit(ranked.code + " ") !== word)
+							)
+								continue;
+							const upper = cost + Number(direct !== word);
+							verifiedUpper.set(
+								ranked.code[0],
+								Math.min(verifiedUpper.get(ranked.code[0]) ?? Infinity, upper),
+							);
+						}
+						firstChoices.push(ranked);
+					} else if (
 						ranked.rank >= 2 &&
 						ranked.rank <=
 							(process.env.BENCHMARK_SHORTEST === "1" ||

@@ -288,6 +288,7 @@ export function buildAlternatives(
 		singleCharacterEntries,
 		fixed,
 		candidateOracle,
+		commitOracle,
 	);
 	for (const ranked of preferredRankedCodes(
 		rankedCodes,
@@ -561,9 +562,14 @@ export function buildAlternatives(
 		process.env.BENCHMARK_PHYSICAL === "1"
 	) {
 		// Probe only successor keys that occur after this word in the corpus, before closing the schema.
-		if (process.env.BENCHMARK_SHORTEST === "1")
-			for (const [word, paths] of alternatives)
-				alternatives.set(word, undominatedBenchmarkAlternatives(paths));
+		for (const [word, paths] of alternatives)
+			alternatives.set(
+				word,
+				undominatedBenchmarkAlternatives(
+					paths,
+					process.env.BENCHMARK_SHORTEST !== "1",
+				),
+			);
 		const nextKeys = new Map<string, Set<string>>();
 		for (const line of corpus.lines ?? []) {
 			const chars = [...line];

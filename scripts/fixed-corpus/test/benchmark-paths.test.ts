@@ -84,6 +84,12 @@ test("路径裁剪保留同成本和不同首键，只移除严格劣势路径",
 });
 
 test("最短按键保留不同后继首键，并计算句末确认", () => {
+	const priorityPaths = [
+		alternative("甲", "qa2", { instant: true, selectionCount: 1 }),
+		alternative("甲", "qabcdef"),
+	];
+	assert.equal(undominatedBenchmarkAlternatives(priorityPaths, true).length, 2);
+	assert.equal(undominatedBenchmarkAlternatives(priorityPaths).length, 1);
 	const alternatives = new Map([
 		["甲", [alternative("甲", "q", { popBefore: "b" })]],
 		[
@@ -202,6 +208,79 @@ test("实际 Shift 与分隔 Space 可使较长标准码更省键，候选查询
 	assert.equal(path.tokens[0].rawCode, unshifted.code);
 	assert.equal(path.keys, 6);
 	assert.equal(path.spaces, 0);
+});
+
+test("实际确认上界剪枝保留最优成本，不能用无法提交的首选剪枝", () => {
+	const previous = process.env.BENCHMARK_PHYSICAL;
+	process.env.BENCHMARK_PHYSICAL = "1";
+	try {
+		const entry = {
+			word: "输入法",
+			syllables: ["shu1", "ru4", "fa3"],
+			weight: 100,
+		};
+		let fullCalls = 0,
+			prunedCalls = 0;
+		const commit = (code: string) =>
+			code.endsWith(" ") && code.trim().length >= 5 ? entry.word : "";
+		const full = rankBenchmarkCodes(
+			"oc21-shape",
+			[entry],
+			[entry],
+			new Map(),
+			() => {
+				fullCalls++;
+				return [entry.word];
+			},
+		).filter((r) => commit(r.code + " ") === entry.word);
+		const pruned = rankBenchmarkCodes(
+			"oc21-shape",
+			[entry],
+			[entry],
+			new Map(),
+			() => {
+				prunedCalls++;
+				return [entry.word];
+			},
+			commit,
+		);
+		assert.ok(pruned.length > 0);
+		assert.ok(pruned.every((r) => r.code.length >= 5));
+		assert.ok(prunedCalls < fullCalls);
+		for (let mask = 0; mask < 16; mask++) {
+			const solve = (codes: RankedBenchmarkCode[]) =>
+				shortestBenchmarkLine(
+					"输入法甲",
+					new Map([
+						[
+							entry.word,
+							codes.map((r) =>
+								alternative(entry.word, r.code, {
+									keyCost:
+										r.code.length + (r.code.match(/[A-Z]/gu)?.length ?? 0),
+									popBefore:
+										mask & (1 << (r.code.charCodeAt(r.code.length - 1) % 4))
+											? "ab"
+											: "",
+								}),
+							),
+						],
+						[
+							"甲",
+							[
+								alternative("甲", "a", { instant: true }),
+								alternative("甲", "b", { instant: true }),
+							],
+						],
+					]),
+					true,
+				);
+			assert.equal(solve(pruned).keys, solve(full).keys);
+		}
+	} finally {
+		if (previous === undefined) delete process.env.BENCHMARK_PHYSICAL;
+		else process.env.BENCHMARK_PHYSICAL = previous;
+	}
 });
 
 test("完全没有首选编码时才保留二三选兜底", () => {
