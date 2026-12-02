@@ -34,6 +34,7 @@ local env = {
   pattern = "",
   pattern2 = "",
   preserve_t12_proxy_quality = false,
+  pair_standard_order = "12",
   engine = { context = context },
 }
 local segment = { start = 0, _end = 6 }

@@ -18,6 +18,7 @@ local initial_pair_aux = require "snow.initial_pair_aux"
 ---@field vacancy_cache table<string, boolean>
 ---@field pair_standard_order string
 ---@field pair_translator Translator
+---@field short_aux_complete_only boolean
 
 ---@param candidate Candidate
 ---@param proxy string
@@ -95,6 +96,8 @@ function t12.init(env)
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
   env.pair_translator = Component.Translator(env.engine, "jianpin", "script_translator")
   env.pair_standard_order = env.engine.schema.config:get_string("translator/word_auxiliary_order") or "12"
+  local id = env.engine.schema.schema_id
+  env.short_aux_complete_only = id == "snow_lanpin" or id == "snow_sanpin"
   env.pattern = env.engine.schema.config:get_string("translator/t1_pattern") or "^.+$"
   env.pattern2 = env.engine.schema.config:get_string("translator/t2_pattern") or "^.+$"
   env.preserve_t12_proxy_quality =
@@ -135,7 +138,11 @@ function t12.func(input, segment, env)
           env.vacancy_memory, env.vacancy_projection, env.vacancy_cache)
     -- 空桶只查一条完整双音节路径，避免原码和代理码重复遍历全部二字词及单字前缀。
     if not initial_pair_vacant then
-      translate(input, segment, env, env.preserve_t12_proxy_quality)
+      -- 声辅辅槽只接受完整三码。短于输入的单字前缀最终会被词长过滤丢弃，
+      -- 不应为补齐候选页穷举整个声母桶；完整候选和固顶仍由原链处理。
+      local complete_only = env.short_aux_complete_only and env.engine.context:get_option("popping")
+          and input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+      translate(input, segment, env, env.preserve_t12_proxy_quality, nil, complete_only)
     end
     if initial_pair_vacant then
       local groups = { input:sub(1, 1), input:sub(2) }
