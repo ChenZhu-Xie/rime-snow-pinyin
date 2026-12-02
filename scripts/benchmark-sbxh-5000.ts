@@ -274,7 +274,11 @@ try {
 	for (const [word, chains] of standardChains) {
 		const maximumLength = Math.max(...chains.map((chain) => chain.length + 3));
 		for (let length = 4; length <= maximumLength; length += 1) {
-			if (length > (firstLengthByWord.get(word) ?? Infinity)) break;
+			if (
+				process.env.BENCHMARK_PHYSICAL !== "1" &&
+				length > (firstLengthByWord.get(word) ?? Infinity)
+			)
+				break;
 			let firstAtLength = false;
 			const codesAtLength = new Set(
 				chains
@@ -290,7 +294,7 @@ try {
 			}
 			if (firstAtLength) {
 				firstLengthByWord.set(word, length);
-				break;
+				if (process.env.BENCHMARK_PHYSICAL !== "1") break;
 			}
 		}
 	}
