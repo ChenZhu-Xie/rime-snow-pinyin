@@ -1,5 +1,6 @@
 """留一语料检验词长权重；只检验按键代理，不声称校准了运动/认知毫秒。"""
 import json
+import hashlib
 import sys
 from pathlib import Path
 import numpy as np
@@ -7,6 +8,10 @@ import numpy as np
 base = Path(sys.argv[1] if len(sys.argv) > 1 else "output/ckt-v6-long-production")
 ids = ["sipin", "oc21-shape", "oc21-tone", "qingyun", "rc26-shape", "rc26-tone", "liandao", "zhudao", "classic-shape", "classic-tone", "sbxh", "flypy"]
 groups = ["original5500", "gsd", "pud", "hotel"]
+summaries = {s: json.loads((base / f"{s}-summary.json").read_text(encoding="utf-8")) for s in ids}
+assert len({s["sampleSha256"] for s in summaries.values()}) == 1, "语料摘要不一致"
+assert len({s["definition"] for s in summaries.values()}) == 1, "优化口径不一致"
+source_hashes = {s: hashlib.sha256((base / f"{s}-paths.jsonl").read_bytes()).hexdigest() for s in ids}
 raw = {s: [json.loads(x) for x in (base / f"{s}-paths.jsonl").read_text(encoding="utf-8").splitlines() if x] for s in ids}
 common = set.intersection(*[{(r["group"], r["index"]) for r in rows} for rows in raw.values()])
 # Each block: token count, character count, actual physical key count, for lengths 1..4 and 5+.
@@ -66,6 +71,8 @@ for (scheme, group), block in blocks.items():
     q = block[:4, 0] / block[:4, 0].sum()
     ratios.append({"scheme": scheme, "corpus": group, "tokenRatios1to4": q.tolist(), "fivePlusTokenMass": float(block[4, 0] / block[:, 0].sum()), "fivePlusCharacterMass": float(block[4, 1] / block[:, 1].sum()), "distanceToFixedRatios": {name: float(np.abs(q - np.array(w) / sum(w)).sum() / 2) for name, w in candidates.items()}})
 out = {
+    "sampleSha256": summaries[ids[0]]["sampleSha256"],
+    "sourcePathsSha256": source_hashes,
     "contract": "ckt-v6-weight-domain-holdout-v1",
     "definition": "Common segments; leave one corpus out; training-only mixture and per-scheme mean costs; no heldout outcomes in predictions. Not unseen-layout validation. Physical keys, not calibrated CKT milliseconds.",
     "limitations": ["四组语料数量有限且非随机代表全中文", "词长类别由方案最优切分产生，具有内生性", "测试方案成本来自该方案其他语料，不证明未知布局泛化", "同源词典与同族方案相关，十二方案不是十二独立样本", "未校准运动、认知、学习、纠错成本", "语料内分段相关，未把逐段当独立总体样本", "比较使用共同覆盖片段，排除造成的偏差须另报"],

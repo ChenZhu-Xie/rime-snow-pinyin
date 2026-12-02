@@ -1,5 +1,6 @@
 """从已验证的同批结果生成可审阅文字表；不自动发布、不将按键冒充时间。"""
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -11,6 +12,9 @@ results = summary["results"]
 assert len(results) == 12
 assert "真实边界" in summary["definition"]
 assert {r["sampleSha256"] for r in results} == {evidence["sampleSha256"]}
+assert generality["sampleSha256"] == evidence["sampleSha256"]
+for result in results:
+    assert hashlib.sha256((base / f'{result["id"]}-paths.jsonl').read_bytes()).hexdigest() == generality["sourcePathsSha256"][result["id"]], "权重分析的路径来源已变化"
 for result in results:
     if result["id"] == "flypy":
         continue
