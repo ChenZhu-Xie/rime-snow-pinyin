@@ -1,5 +1,6 @@
 /** 只生成逐键采集输入，不加载 Rime。 */
 import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
 import conflicts from "./data/character-first-choice-conflicts.json";
 import {
 	ALL_BENCHMARK_SCHEMES,
@@ -11,9 +12,18 @@ import {
 import { rootPath, writeOutput } from "./lib/paths";
 import { benchmarkCharacters } from "./lib/benchmark-characters";
 
-const allCharacters = process.argv.includes("--all-characters");
+const normative = process.argv.includes("--normative-8105");
+const allCharacters = normative || process.argv.includes("--all-characters");
 const extraIndex = process.argv.indexOf("--extra-characters");
 const extraCharacters = extraIndex < 0 ? [] : [...process.argv[extraIndex + 1]];
+const includeGb2312 = process.argv.includes("--gb2312");
+if (includeGb2312)
+	extraCharacters.push(
+		...readFileSync(rootPath("scripts/data/gb2312-hanzi.tsv"), "utf8")
+			.split(/\r?\n/u)
+			.filter((line) => line && !line.startsWith("#"))
+			.map((line) => line.split("\t")[0]),
+	);
 const expandUnknownShapes = process.argv.includes("--expand-unknown-shapes");
 const schemaIndex = process.argv.indexOf("--schema");
 const onlySchema = schemaIndex < 0 ? undefined : process.argv[schemaIndex + 1];
@@ -22,7 +32,20 @@ const characters = benchmarkCharacters(
 		rootPath("scripts/data/benchmark-character-frequency.tsv"),
 		"utf8",
 	),
+	normative ? 8105 : 8000,
+	normative,
 ).map(({ text }) => text);
+if (normative) {
+	assert.equal(characters.length, 8105);
+	const standard = new Set(
+		readFileSync(rootPath("scripts/data/tygf-pinyin.tsv"), "utf8")
+			.trim()
+			.split(/\r?\n/u)
+			.map((line) => line.split("\t")[0]),
+	);
+	assert.equal(new Set(characters).size, 8105);
+	assert.deepEqual(new Set(characters), standard);
+}
 
 const readings = readFileSync(rootPath("snow_pinyin.dict.yaml"), "utf8")
 	.split(/\r?\n/u)
@@ -64,6 +87,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 					rank: index + 1,
 					routes: new Set<string>(),
 				});
+			targets.get(text)!.rank = index + 1;
 		}
 	}
 	for (const text of extraCharacters)
@@ -138,7 +162,12 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 writeOutput(
 	process.argv[2] ?? rootPath("output/character-conflict-probes/input.json"),
 	JSON.stringify(
-		{ contract: "character-conflict-probes-v1", schemas },
+		{
+			contract: "character-conflict-probes-v1",
+			characterSet: normative ? "normative-8105" : "legacy-8000",
+			includeGb2312,
+			schemas,
+		},
 		null,
 		2,
 	) + "\n",
