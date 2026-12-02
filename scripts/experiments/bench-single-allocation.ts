@@ -14,6 +14,7 @@ import {
 import {
 	ALL_BENCHMARK_SCHEMES,
 	productionCharacterCodes,
+	qingyunReadingCodes,
 	directOutputCodes,
 } from "../lib/benchmark-schemes";
 const [schema, planArg, outputRoot = "output/single-bench-current"] =
@@ -24,8 +25,14 @@ assert.ok(scheme);
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const base = rootPath("output/single-repair-v4");
 const input = json(join(base, "input.json")).schemas[schema];
-const audit = json(join(base, "run", schema, "audit.json")).results[0]
-	.characters;
+const audit = json(
+	join(
+		base,
+		"run",
+		["snow_sipin", "snow_qingyun"].includes(schema) ? "snow_landao" : schema,
+		"audit.json",
+	),
+).results[0].characters;
 const output = resolve(outputRoot, schema),
 	source = join(output, "source");
 mkdirSync(output, { recursive: true });
@@ -88,6 +95,17 @@ for (const line of readFileSync(rootPath(scheme.fixedFile), "utf8").split(
 	if (code && texts) for (const text of texts.split(" ")) add(text, code);
 }
 for (const [text, code] of directOutputCodes(scheme.id)) add(text, code);
+if (schema === "snow_qingyun") {
+	for (const line of readFileSync(
+		rootPath("snow_qingyun.dict.yaml"),
+		"utf8",
+	).split(/\r?\n/)) {
+		const [text, reading] = line.split("\t");
+		if (!reading || !input.targets[text]) continue;
+		for (const { code } of qingyunReadingCodes(reading.split(" ")))
+			add(text, code);
+	}
+}
 const routeGaps: any[] = [];
 for (const [text, codes] of regenerated)
 	for (const code of codes)
@@ -123,7 +141,10 @@ function observe(code: string) {
 const rows: any[] = [];
 try {
 	oracle.selectSchema(schema);
-	oracle.setOptions(allocationOptions);
+	oracle.setOptions({
+		...allocationOptions,
+		character: schema === "snow_qingyun",
+	});
 	for (const row of audit.filter((r: any) => r.rank > 0)) {
 		const codes = new Set<string>();
 		for (const route of input.targets[row.text].routes)
