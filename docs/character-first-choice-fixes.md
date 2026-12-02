@@ -12,6 +12,8 @@
 
 八方案完整 8105 字复测及 6638 字交集结果见[修复复测报告](../reports/双拼单字修复复测.md)。兰拼、鹤拼、三拼均补齐首选；三个方案分别有 43、48、42 个原有首选字的码长增加，必须与覆盖改善一起评估，不把全读音最短路径当作日常平均单字码长。
 
+复测期间核查了两项既有 CI 失败：「改编」短入口及「光波」首选分工已在 `f1f6bb0` 删除，鹤道断言改为「改编」首选并保留「光波」候选，两个运行时的完整方案回归在 [46888889512](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46888889512) 通过；兰道 `yxo` 的候选正确，但 `dac3274` 的单字预编辑缩写误截二字词第二声母，`7016b44` 将缩写限定为单字，原 `popping` 部署在两个运行时的 [46891691785](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46891691785) 均通过。另有五项纯 Lua 预编辑用例及 38 项方案静态回归通过；完整门禁 [46891639121](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/46891639121) 在记录时仍运行，不能将定向通过视为全量通过。
+
 本地定点诊断写入 `output/single-repair-probe/`；同步「尜」连字生成码表后的全量复测写入 `output/single-repair-v4/`，与旧指纹及 v3 中间观测分开。`audit-missing-single-routes.ts` 输出完整末码、同码单字、固顶位置及各前缀候选；`compare-single-repair.ts` 比较完整 8105 字和 GB2312 交集 6638 字，任何原首选丢失都会退出失败。原始逐键 DLL 验证在隔离目录执行，不携带桌面助手；真实候选功能测试仅通过 GitHub Actions，两个 Mira 版本都需验证。纯 Lua 排序契约用 `lua scripts/experiments/test-single-auxiliary-priority.lua` 检查。
 
 本页所述 v2～v8 历史中间稿已在[第七批](cold-storage-round7.md)完整冷存，原路径保留为来源标识，使用 `just cold-storage find <旧路径>` 定位；重算前恢复副本，不覆盖冷盘原件。
