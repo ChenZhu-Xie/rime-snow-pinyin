@@ -6,11 +6,15 @@ import {
 	productionCharacterCodes,
 	qingyunReadingCodes,
 	directOutputCodes,
+	passesUnknownShape,
 } from "./lib/benchmark-schemes";
 import { rootPath, writeOutput } from "./lib/paths";
 import { benchmarkCharacters } from "./lib/benchmark-characters";
 
 const allCharacters = process.argv.includes("--all-characters");
+const extraIndex = process.argv.indexOf("--extra-characters");
+const extraCharacters = extraIndex < 0 ? [] : [...process.argv[extraIndex + 1]];
+const expandUnknownShapes = process.argv.includes("--expand-unknown-shapes");
 const schemaIndex = process.argv.indexOf("--schema");
 const onlySchema = schemaIndex < 0 ? undefined : process.argv[schemaIndex + 1];
 const characters = benchmarkCharacters(
@@ -32,6 +36,7 @@ const schemas: Record<
 	string,
 	{
 		codes: string[];
+		options?: { character: boolean };
 		targets: Record<
 			string,
 			{ routes: string[]; previousMinimum: string; userCode?: string }
@@ -61,11 +66,34 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 				});
 		}
 	}
+	for (const text of extraCharacters)
+		if (!targets.has(text))
+			targets.set(text, {
+				previousMinimum: "NA",
+				rank: 0,
+				routes: new Set<string>(),
+			});
 	for (const [text, reading] of readings) {
 		const target = targets.get(text);
 		if (!target) continue;
-		for (const { code } of productionCharacterCodes(scheme.id, text, reading))
+		for (const { code } of productionCharacterCodes(scheme.id, text, reading)) {
 			target.routes.add(code);
+			// 无部件记录时过滤器放行任意形辅，不能只查询裸音码。
+			// 穷举一至四辅；最终是否可输入仍由真实引擎逐键验证。
+			if (
+				expandUnknownShapes &&
+				code.length === 2 &&
+				passesUnknownShape(scheme.id, text)
+			) {
+				let frontier = [code];
+				for (let depth = 0; depth < 4; depth++) {
+					frontier = frontier.flatMap((prefix) =>
+						[..."aviuo"].map((key) => prefix + key),
+					);
+					for (const route of frontier) target.routes.add(route);
+				}
+			}
+		}
 	}
 	if (scheme.id === "qingyun")
 		for (const [text, reading] of shapes) {
@@ -93,6 +121,10 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 				codes.add(code.slice(0, length));
 	}
 	schemas[scheme.schemaId] = {
+		...(scheme.id === "qingyun" &&
+		process.argv.includes("--qingyun-character-mode")
+			? { options: { character: true } }
+			: {}),
 		codes: [...codes].sort(),
 		targets: Object.fromEntries(
 			[...targets].map(([text, value]) => [
