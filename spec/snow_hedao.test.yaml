@@ -79,8 +79,9 @@ deploy:
         assert: commit == nil and cand[1].text == "待测"
       - send: "ffaa"
         assert: (commit == nil and cand[1].text == "纷纷") or error(failure_probe())
+      # 改编已不占 gba 简码，声声补辅恢复词频首选；光波仍保留候选。
       - send: "gbaa"
-        assert: (commit == nil and cand[1].text == "光波") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "改编" and has("光波")) or error(failure_probe())
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "汇编"
       - send: "jhaa"
