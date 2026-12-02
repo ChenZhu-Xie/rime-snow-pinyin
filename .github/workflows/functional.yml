@@ -73,6 +73,7 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes lua5.4
           lua5.4 spec/initial_pair_aux.test.lua
           lua5.4 spec/short_character.test.lua
+          lua5.4 scripts/experiments/test-single-auxiliary-priority.lua
           lua5.4 spec/shortcut_priority.test.lua
           lua5.4 spec/initial_pair_query.test.lua
           lua5.4 spec/zhudao-navigation.test.lua
