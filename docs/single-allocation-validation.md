@@ -106,3 +106,18 @@ bun scripts/experiments/verify-single-route-allocation.ts snow_liandao output/si
 剩余 54 项中，49 项在本轮已观测图内仍有容量瓶颈；5 项图上有可达空码但未通过本轮状态搜索，分别是兰道「𫗧」、莲道「幪」、鹮道「檗、𬀩」、键道「嵇」。后续应优先对这 5 项做更完整的状态约束分析，再对新扩展分量补充候选边。当前只补查上轮冲突分量，且每条路径最多观察 100 候选，不能宣称其余字绝对无法清零。
 
 本轮仍为隔离实验，生产没有接入分配，也没有扩大生产扫描上限。格式检查、构建与四项搜索回归测试通过；Mira 双版本、词语排序、学习和性能仍属于生产接入前的验证范围。
+
+## 原码位排序保护
+
+五项有空码但失败的试案分别触发兰道「簌」、莲道「甍」、鹮道「襞、炜」、键道「笄」退化。原因是被分配到其他路径的字仍会在旧路径候选中出现；旧前缀首选变化后，它不再被后置，于是挤占后续码位。原搜索只尝试给退化字另找码位，没有表达「保留原码位，但在该处显式保护它的排序」。
+
+`search-single-route-allocation.ts` 的第四个参数 `--guard-original` 增加这类动作：当引擎指出某个原有字退化，且它仍分配在原码位时，将该码位的原字加入前置映射，再验证整组分配。排序保护同样不得跨固顶、词语或用户词，仍受前置过滤器 100 项上限约束；它不是无条件固定首选，随后仍运行真实首选后置。排序保护失败后继续尝试改道；保护模式将连锁修复深度限制为 12 层，每字每轮 2000 次引擎试案上限保持不变。
+
+原码位保护记录独立保存在计划的 `guards` 中，不能被「分配码位没变化」的差量计算丢掉；冻结验证器和汇总器都读取这份记录。新增加的回归测试覆盖未改码位的排序保护以及保护字后续改道。正常模式不启用这类动作。
+
+```powershell
+bun scripts/experiments/search-single-route-allocation.ts snow_liandao output/single-allocation-expanded/snow_liandao/graph.json output/single-allocation-guarded --guard-original
+bun scripts/experiments/verify-single-route-allocation.ts snow_liandao output/single-allocation-guarded/snow_liandao/plan.json output/single-allocation-guarded-verified --deep-control
+```
+
+本阶段只重新搜索涉及五项问题的四套方案；冰雪鹤道沿用上一轮已验证结果。所有新分配仍先在正常展示页下全量复核，不直接接入生产。

@@ -49,8 +49,9 @@ for (const originalGraph of graphs) {
 	const original = new Map<string, string>(
 		rows.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.code]),
 	);
+	const guards = new Set((plan.guards ?? []).map((g: any) => g.text));
 	const changed = [...assigned].filter(
-		([text, code]) => original.get(text) !== code,
+		([text, code]) => original.get(text) !== code || guards.has(text),
 	);
 	assert.deepEqual(
 		new Map(verified.chainRows.map((r: any) => [r.text, r.code])),

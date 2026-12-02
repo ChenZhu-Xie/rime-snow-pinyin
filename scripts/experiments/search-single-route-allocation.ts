@@ -1,6 +1,9 @@
 /** 逐键引擎约束的增广搜索：失败整链回滚，接受前保护原码长及所有已补齐字。 */
 import assert from "node:assert/strict";
-import { allocationProposals } from "../lib/single-allocation-search";
+import {
+	allocationProposals,
+	allocationOverrides,
+} from "../lib/single-allocation-search";
 import { writeFileSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { rootPath } from "../lib/paths";
@@ -13,7 +16,7 @@ import {
 	allocationOptions,
 } from "../lib/single-allocation-trial";
 
-const [schema, graphPath, outputRoot] = process.argv.slice(2);
+const [schema, graphPath, outputRoot, guardMode] = process.argv.slice(2);
 const base = rootPath("output/single-repair-v4");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const graph = read(
@@ -29,6 +32,7 @@ const original = new Map<string, string>(
 	rows.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.code]),
 );
 let assigned = new Map(original);
+let activeGuards = new Set<string>();
 const output = resolve(
 	outputRoot ?? "output/single-allocation-stateful",
 	schema,
@@ -43,10 +47,10 @@ const oracle = new RimeCandidateOracle([schema], {
 	cacheRoot: join(output, "search-cache"),
 	compiledCacheRoot: rootPath("output/oracle-comparison/compiled"),
 });
-const overrides = (map: Map<string, string>) =>
-	new Map([...map].filter(([text, code]) => original.get(text) !== code));
-function publish(map: Map<string, string>) {
-	const changes = overrides(map);
+const overrides = (map: Map<string, string>, guards = new Set<string>()) =>
+	allocationOverrides(original, map, guards);
+function publish(map: Map<string, string>, guards = new Set<string>()) {
+	const changes = overrides(map, guards);
 	assert.equal(new Set(map.values()).size, map.size);
 	writeFileSync(
 		livePath,
@@ -60,9 +64,9 @@ function publish(map: Map<string, string>) {
 	);
 }
 // 不使用跨试案的观测缓存；每条查询重新清空输入、逐键运行真实 postpone。
-function validate(map: Map<string, string>) {
-	publish(map);
-	const changes = overrides(map);
+function validate(map: Map<string, string>, guards = new Set<string>()) {
+	publish(map, guards);
+	const changes = overrides(map, guards);
 	const evidence: any[] = [];
 	for (const [text, code] of changes) {
 		const row = queryAllocation(oracle, text, code);
@@ -129,25 +133,57 @@ function repairPrefixState(
 	seen: Set<string>,
 	budget: { remaining: number },
 	depth = 0,
-): { map: Map<string, string>; result: ReturnType<typeof validate> } | null {
+	guards = activeGuards,
+): {
+	map: Map<string, string>;
+	guards: Set<string>;
+	result: ReturnType<typeof validate>;
+} | null {
 	const key = JSON.stringify(
-		[...overrides(map)].sort(([a], [b]) => a.localeCompare(b)),
+		[...overrides(map, guards)].sort(([a], [b]) => a.localeCompare(b)),
 	);
 	if (seen.has(key) || budget.remaining <= 0) return null;
 	seen.add(key);
 	budget.remaining--;
-	const result = validate(map);
+	const result = validate(map, guards);
 	attempts.push({
 		target,
 		pass,
 		repairDepth: depth,
-		changes: [...overrides(map)],
+		changes: [...overrides(map, guards)],
+		guards: [...guards],
 		...result,
 	});
-	if (result.ok) return { map, result };
-	if (depth >= 3 || !result.text) return null;
+	if (result.ok) return { map, guards, result };
+	if (depth >= (guardMode === "--guard-original" ? 12 : 3) || !result.text)
+		return null;
+	if (
+		guardMode === "--guard-original" &&
+		original.has(result.text) &&
+		map.get(result.text) === original.get(result.text) &&
+		!guards.has(result.text)
+	) {
+		const guarded = repairPrefixState(
+			map,
+			target,
+			pass,
+			seen,
+			budget,
+			depth + 1,
+			new Set(guards).add(result.text),
+		);
+		if (guarded) return guarded;
+	}
 	for (const next of allocationProposals(graph.edges, result.text, map)) {
-		const safe = repairPrefixState(next, target, pass, seen, budget, depth + 1);
+		const safe = repairPrefixState(
+			next,
+			target,
+			pass,
+			seen,
+			budget,
+			depth + 1,
+			guards,
+		);
 		if (safe) return safe;
 		if (budget.remaining <= 0) break;
 	}
@@ -199,6 +235,7 @@ try {
 							})),
 					});
 					assigned = safeMap;
+					activeGuards = safe.guards;
 					progress = true;
 					console.log(
 						`${schema}: 接受 ${row.text}，累计 ${accepted.length}，受影响原字 ${result.checked}`,
@@ -210,13 +247,16 @@ try {
 				attempts.push({ target: row.text, pass, capped: true, limit });
 		}
 	}
-	publish(assigned);
-	const final = validate(assigned);
+	publish(assigned, activeGuards);
+	const final = validate(assigned, activeGuards);
 	assert.ok(final.ok, "最终累计分配未通过前缀状态验证");
 	const report = {
 		schema,
+		guards: [...activeGuards],
+		guardMode: guardMode === "--guard-original",
+		maxRepairDepth: guardMode === "--guard-original" ? 12 : 3,
 		contract:
-			"引擎逐键验证，原首选码长不增；仅使用指定输入图的已观测候选边；每字每轮最多2000条主链和2000次引擎试案，退化字连锁修复最多3层；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
+			"引擎逐键验证，原首选码长不增；仅使用指定输入图的已观测候选边；每字每轮最多2000条主链和2000次引擎试案，默认连锁修复最多3层，原码位保护模式最多12层；非全局最优或无解证明。动态映射搜索后须冻结映射全量复核。",
 		priorValidation,
 		attempts,
 		final,
@@ -237,6 +277,10 @@ try {
 					{
 						schema,
 						witnesses: accepted,
+						guards: [...activeGuards].map((text) => ({
+							text,
+							code: assigned.get(text),
+						})),
 						retainedRoutes: Object.fromEntries(
 							(final.evidence ?? [])
 								.filter((r: any) => r.after)

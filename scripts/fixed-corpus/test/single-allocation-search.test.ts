@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { allocationProposals } from "../../lib/single-allocation-search";
+import {
+	allocationProposals,
+	allocationOverrides,
+} from "../../lib/single-allocation-search";
 
 test("拒绝第一条链后可继续寻找替代链，原分配不被修改", () => {
 	const original = new Map([
@@ -83,4 +86,33 @@ test("前缀退化字不在原增广链中时，可单独改道且保留新增�
 	assert.equal(repairs[0].get("炜"), "peo");
 	assert.equal(repairs[0].get("新增"), "peoi");
 	assert.equal(proposal.get("炜"), "peou");
+});
+
+test("保护原码位必须进入运行时差量，不能当成未修改而忽略", () => {
+	const original = new Map([
+		["甍", "mliiv"],
+		["萌", "mli"],
+	]);
+	const assigned = new Map(original);
+	assigned.set("幪", "mliai");
+	assert.deepEqual(
+		[...allocationOverrides(original, assigned)],
+		[["幪", "mliai"]],
+	);
+	assert.deepEqual(
+		[...allocationOverrides(original, assigned, new Set(["甍"]))],
+		[
+			["甍", "mliiv"],
+			["幪", "mliai"],
+		],
+	);
+	assert.equal(original.has("幪"), false);
+});
+test("保护字后来改道时，只在最终分配码位保留一个排序目标", () => {
+	const original = new Map([["甲", "ab"]]);
+	const assigned = new Map([["甲", "ac"]]);
+	assert.deepEqual(
+		[...allocationOverrides(original, assigned, new Set(["甲"]))],
+		[["甲", "ac"]],
+	);
 });

@@ -33,6 +33,7 @@ const audit = read(join(base, "run", schema, "audit.json")).results[0]
 for (const row of audit) {
 	if (changes.get(row.text) === row.choice?.code) changes.delete(row.text);
 }
+for (const guard of plan.guards ?? []) changes.set(guard.text, guard.code);
 const schemaPath = join(source, `${schema}.schema.yaml`);
 const originalSchema = readFileSync(schemaPath, "utf8");
 if (controlPage === "--deep-control") {

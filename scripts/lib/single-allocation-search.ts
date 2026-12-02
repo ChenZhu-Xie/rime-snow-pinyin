@@ -22,3 +22,16 @@ export function* allocationProposals(
 		}
 	}
 }
+
+/** 原码位的排序保护也是运行时改动，不能因码位未变而被差量映射省略。 */
+export function allocationOverrides(
+	original: Map<string, string>,
+	assigned: Map<string, string>,
+	guards = new Set<string>(),
+) {
+	return new Map(
+		[...assigned].filter(
+			([text, code]) => original.get(text) !== code || guards.has(text),
+		),
+	);
+}
