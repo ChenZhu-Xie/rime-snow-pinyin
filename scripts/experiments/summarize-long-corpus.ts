@@ -32,6 +32,11 @@ const results = ids.map((id) =>
 	JSON.parse(readFileSync(join(directory, `${id}-summary.json`), "utf8")),
 );
 assert.equal(new Set(results.map((r) => r.sampleSha256)).size, 1);
+assert.equal(
+	new Set(results.map((r) => r.definition)).size,
+	1,
+	"各方案的优化目标与统计口径必须一致",
+);
 const paths = new Map(
 	ids.map((id) => [
 		id,
@@ -73,6 +78,20 @@ const summaries = results.map((result) => {
 		};
 	});
 	const rows = paths.get(result.id)!;
+	const seenSegments = new Set<string>();
+	for (const row of rows) {
+		const segment = `${row.group}/${row.index}`;
+		assert.ok(!seenSegments.has(segment), `重复片段 ${result.id}/${segment}`);
+		seenSegments.add(segment);
+		assert.equal(row.tokens.map((token: any) => token.word).join(""), row.text);
+		const counts = countBenchmarkKeys(
+			row.tokens.map(
+				(token: any) => token.displayCode + (token.separator ? "_" : ""),
+			),
+		);
+		assert.equal(counts.keys, row.keys);
+		assert.equal(counts.selections, row.selectionCount);
+	}
 	for (const s of result.summaries) {
 		const subset = rows.filter((r) => r.group === s.group);
 		assert.equal(
