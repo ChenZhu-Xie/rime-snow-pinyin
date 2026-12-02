@@ -1,0 +1,2446 @@
+{
+  "contract": "character-first-choice-coverage-v1",
+  "revision": "fa6e739dc44644672f136d46075252c014e75d95",
+  "fingerprint": "e51aeac6b12d7ed279b2c5d42b6173c42882a9fb261e7fbc2d0979fd05a54dc8",
+  "sources": {
+    "snow_bihua.dict.yaml": "2b026f07140456729b2978c595a3f74ee47bcb9bc4c35a7488616046928df02d",
+    "snow_bihua.schema.yaml": "1e3f2dfe0fc1df570a1016033c5696909bed7ab259e649cfd6adb5a4c9c2f43d",
+    "snow_bushou.dict.yaml": "664eedf9f1768106144a993c0d51de513983973c0858bba834bc5dbb73882575",
+    "snow_bushou.schema.yaml": "10c1fb823442a70ac96597c80b40163374e344ffd8ef18a29c351cc3a4ceb164",
+    "snow_hedao.fixed.txt": "24ccf28d2b27c4b24411661e4dbbe051ef3a9e506dc058341fc3ba6200754b75",
+    "snow_hedao.schema.yaml": "6df3048e6627b934504b9a4fa8c0148faf0f7ace3f9942aef23a0c9148001f4b",
+    "snow_hepin.fixed.txt": "ad8c28dd32eecf9a071ab5e63a13c7ae5b7b2a4f36b663a88621f3ec63e45fb1",
+    "snow_hepin.schema.yaml": "fc4513faedff44469a9f1fb2f68ed9cf4431f23b3d5a2cf2e894d1542e24c78f",
+    "snow_huandao.fixed.txt": "ce9ccc93aa5b7ad6e1ed4dd06294ca26b0194b252801da3cbf5c6bd1c841d3d0",
+    "snow_huandao.schema.yaml": "96deacf9fe249f21bcbd44adc0fb562710e02c814fe69cc0b28943566101494b",
+    "snow_jiandao.fixed.txt": "42b444694fd5dccab4015ec4fb3b5229a7692b955fc2eca720b19f81486d6691",
+    "snow_jiandao.schema.yaml": "f62df0c37bc7da35731a61ba65f3529497dfca4ab15984d0dcb012d18ba65825",
+    "snow_jiandao_jianpin.schema.yaml": "b2d57444cac2aae20b4d23d1641d94f8ef31b6d88da608eb3f55fb9ca47da256",
+    "snow_landao.fixed.txt": "3729a45a304ada084918868a93b1f38ab1da995a860a94aa9d07d485e927a363",
+    "snow_landao.schema.yaml": "d1c68fc8d9dba58dabf869dc53e10024c015ea48e77f8430daafb0f6f86a4935",
+    "snow_landao_bihua.schema.yaml": "64a64d57c605f30a8664229db204f6aa446a069f9d88159de9320971873ff33e",
+    "snow_landao_chaifen.dict.yaml": "a8e50c8a4d81a32cf68f452158001c80a6d8f32c823e984e0774480704ccee95",
+    "snow_landao_chaifen.schema.yaml": "3e8bbfa9fccec8c9ecc42b1a2e03db4bec81e9708423a17f9963223afa1a3560",
+    "snow_landao_jianpin.schema.yaml": "6c50863411b24519f4ae3386cf21d2f7f108ff8a08851f89a1924ff9d4ea4966",
+    "snow_lanpin.fixed.txt": "2e66e719cf90e3f3cba1fb3845d34fac2aeba9e0acb0c4e1924b99d3e0856b3d",
+    "snow_lanpin.schema.yaml": "639c1f8ed1344ea588d04f33d54d54daaa1e26770bc608d364d5d18902a31a82",
+    "snow_lanpin_bihua.schema.yaml": "3bf0502e4d808d80a41a4834dbc89135f66197779f388130de01e04e48d45b9c",
+    "snow_liandao.fixed.txt": "6529abc60b1f16e9b95938e32c3000190610ea67676d42ded2c28f6eb7ecf7b8",
+    "snow_liandao.schema.yaml": "b097e7cd1fab73b2940b666cc5bc42803704618fee7657c9d780be2f2304be41",
+    "snow_liandao_common.yaml": "675cd2367592333a331474555cf84cc7d8d016a64ec87838fa36d9b0043a2460",
+    "snow_liandao_jianpin.schema.yaml": "1e5a59881a9087608813f4c41afdf0c801f3df5112491d58b0251e0fb65885d4",
+    "snow_lingpin.schema.yaml": "9ff60abef9686b238ddd46ba4aa3dce07c1c8d0367e7692005becefc92fd907e",
+    "snow_pinyin.base.dict.yaml": "2b78985e1fbc5448749d9da51a48fa05f4c60345caaec84cd2d4c1c493a6ca19",
+    "snow_pinyin.dict.yaml": "d5885049a126172f8f5a6648abac697a2538a04ffe152ba22e0b78d70659b767",
+    "snow_pinyin.ext.dict.yaml": "0f7a03f7c607dda580e3cc62e1126ce9dd23b4cfca197e4165b9ff54e8dfe0f2",
+    "snow_pinyin.schema.yaml": "dedda5125d1d99c1ca19688f49888ec07add658cd897e4f93fc1a98a65f31428",
+    "snow_pinyin.tencent.dict.yaml": "13f0f84d82444dde95c6252df0daef3de77e8c3c3447c3049b3e6c2d115aa707",
+    "snow_pinyin.user.dict.yaml": "d5d2694f4adb936691302120fbbd7dcb50d8d739ee2014be73fdd33f58180853",
+    "snow_qingyun.dict.yaml": "1e4e28ddfe3939f02f23997b3b1ad00324aff28ec83a0baba711042476029fec",
+    "snow_qingyun.fixed.txt": "f757efd70c6c66dd65e92d284938cc7501f331a03b6ab38c80db7325f67c3cd5",
+    "snow_qingyun.schema.yaml": "e2420ea529c13fe7baf8af29440808118f5f2f496b59ad1233cb4f2764e5756c",
+    "snow_qingyun_chaifen.dict.yaml": "e75b988876299d6eae7122dbe62711196e6b1cef89e72020a2de65796cd9ee21",
+    "snow_qingyun_chaifen.schema.yaml": "e2ea4cdc17ef615a01da27a8da02151f98c47bd3483661dc0d1bcc68a9526ca2",
+    "snow_qingyun_xingma.schema.yaml": "0d64d712e28087ba0517b3a38b1dd0067ddbb6a086edc1dae263603cb1f385f1",
+    "snow_sanpin.fixed.txt": "464a1f7f6bf308f40391733989dff43a9353132caead28626b88a584f8d68e07",
+    "snow_sanpin.schema.yaml": "8048e54e1f4619b8c0c765c445074b8d14463d66674efa91f0c0e4eb897f3b9a",
+    "snow_shenyun_common.yaml": "b926e0800af9acb422d5fa51a52a69b5a5e35715456a6b38c4d3382c214b0e4f",
+    "snow_sipin.fixed.txt": "06d1673a06274f13d9f54133abc192354e5a06af630f8639a90c1af5f108b518",
+    "snow_sipin.schema.yaml": "b879490030c69a0c78b6a77a1f5cea63c088efe252ca5f50c634bffd43eec1f0",
+    "snow_xingpang.dict.yaml": "78a60c4b8d056836fd8c64f6ccd060f338bb2d4b942074de0d38a6cbe5c5c84d",
+    "snow_xingpang.schema.yaml": "859e0d897b0c008a5b67f9304ba93e9f920989f7c852fd529f6f4a8f23a732d9",
+    "snow_yingpin.dict.yaml": "e5a5d2cac6a7101fa4300dacf25acdddc5cd98016d15bfcd79899543fb70bdd0",
+    "snow_yingpin.schema.yaml": "b1f112a1ac6ca6cc90eb810d7c498f1622ba17a1b0b432c2b25f7485a40e0388",
+    "snow_yipin.fixed.txt": "d4c1b2fcdacb8d8611bc380877d279adbfdbe3dd9b0ddc647de3858bd0ee7678",
+    "snow_yipin.schema.yaml": "c871ee3a2b0f9c269f306e1613208b29f67896b2c2010a4989b397f389f00b4d"
+  },
+  "inputSha256": "cb7ef0ec124ca5fc2553f1691e15d8b27befb562fd00ffcdf7eaa2f868a73c94",
+  "results": [
+    {
+      "name": "冰雪四拼",
+      "schema": "snow_sipin",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "90f6a11f8e5083912ef7098cd5e49bccc547ad7a4319cd567605d51644472659",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 3000,
+          "missing": []
+        },
+        {
+          "count": 4000,
+          "found": 4000,
+          "missing": []
+        },
+        {
+          "count": 5000,
+          "found": 5000,
+          "missing": []
+        },
+        {
+          "count": 6000,
+          "found": 6000,
+          "missing": []
+        },
+        {
+          "count": 8000,
+          "found": 8000,
+          "missing": []
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "cuoa",
+          "choice": {
+            "code": "cuoa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "xiaoeu",
+          "choice": {
+            "code": "xiaoeu",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "pua1v",
+          "choice": {
+            "code": "pua1v",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "wuu1du",
+          "choice": {
+            "code": "wuu1du",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "re",
+          "choice": {
+            "code": "re",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪兰道",
+      "schema": "snow_landao",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "a6f8d0233954bc1c2891de65d0314c119c864f475bb2b6bf8c8aefdc5b7aaa00",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 3000,
+          "missing": []
+        },
+        {
+          "count": 4000,
+          "found": 4000,
+          "missing": []
+        },
+        {
+          "count": 5000,
+          "found": 4993,
+          "missing": [
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5984,
+          "missing": [
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7958,
+          "missing": [
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯",
+            "𫗧"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "dwaa",
+          "choice": {
+            "code": "dwaa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪兰拼",
+      "schema": "snow_lanpin",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "d381e8646ddb93a1a901a7fae359928bc6fd748c9da54c54b2d8a66678b4c6a1",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "cbai",
+          "choice": {
+            "code": "cbai",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "xfavu",
+          "choice": {
+            "code": "xfavu",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "bzvvui",
+          "choice": {
+            "code": "bzvvui",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "reo",
+          "choice": {
+            "code": "reo",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪清韵",
+      "schema": "snow_qingyun",
+      "queryOptions": {
+        "character": true
+      },
+      "observationsSha256": "39d07cb943ff0cdd8d942c8a444e6c7fdafa3d8bbf2faf779e9ab08f0fd3c38a",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 998,
+          "missing": [
+            "猿",
+            "啰"
+          ]
+        },
+        {
+          "count": 1500,
+          "found": 1497,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉"
+          ]
+        },
+        {
+          "count": 2000,
+          "found": 1992,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮"
+          ]
+        },
+        {
+          "count": 3000,
+          "found": 2972,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3936,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4869,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃",
+            "艰",
+            "旻",
+            "珺",
+            "醨",
+            "鹾",
+            "绚",
+            "菂",
+            "铵",
+            "犇",
+            "祎",
+            "窸",
+            "羟",
+            "燊",
+            "玑",
+            "瞋",
+            "辍",
+            "匕",
+            "咇",
+            "辔",
+            "驯",
+            "缐",
+            "蝲",
+            "钆",
+            "鞘",
+            "柝",
+            "蒟",
+            "邑",
+            "鳉",
+            "鸲",
+            "屃",
+            "虺",
+            "邬",
+            "伺",
+            "咉",
+            "囟",
+            "徼",
+            "潽",
+            "荃",
+            "铟",
+            "骉",
+            "刖",
+            "垦",
+            "姮",
+            "婳",
+            "宦",
+            "忖",
+            "慬",
+            "氚",
+            "缟",
+            "蝤",
+            "叕",
+            "捩",
+            "毌",
+            "炣",
+            "焜",
+            "牤",
+            "甾",
+            "睑",
+            "绻",
+            "缢",
+            "缭",
+            "臼",
+            "苄",
+            "蛭",
+            "踞",
+            "郢",
+            "钒"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5756,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃",
+            "艰",
+            "旻",
+            "珺",
+            "醨",
+            "鹾",
+            "绚",
+            "菂",
+            "铵",
+            "犇",
+            "祎",
+            "窸",
+            "羟",
+            "燊",
+            "玑",
+            "瞋",
+            "辍",
+            "匕",
+            "咇",
+            "辔",
+            "驯",
+            "缐",
+            "蝲",
+            "钆",
+            "鞘",
+            "柝",
+            "蒟",
+            "邑",
+            "鳉",
+            "鸲",
+            "屃",
+            "虺",
+            "邬",
+            "伺",
+            "咉",
+            "囟",
+            "徼",
+            "潽",
+            "荃",
+            "铟",
+            "骉",
+            "刖",
+            "垦",
+            "姮",
+            "婳",
+            "宦",
+            "忖",
+            "慬",
+            "氚",
+            "缟",
+            "蝤",
+            "叕",
+            "捩",
+            "毌",
+            "炣",
+            "焜",
+            "牤",
+            "甾",
+            "睑",
+            "绻",
+            "缢",
+            "缭",
+            "臼",
+            "苄",
+            "蛭",
+            "踞",
+            "郢",
+            "钒",
+            "靬",
+            "鸩",
+            "鹬",
+            "䶮",
+            "呙",
+            "埼",
+            "妧",
+            "嫄",
+            "昳",
+            "椪",
+            "氙",
+            "烜",
+            "煋",
+            "燚",
+            "狒",
+            "瘳",
+            "皛",
+            "耋",
+            "肟",
+            "郤",
+            "隹",
+            "㸆",
+            "伈",
+            "叵",
+            "吣",
+            "哃",
+            "唢",
+            "坬",
+            "孓",
+            "屺",
+            "峣",
+            "嵝",
+            "巯",
+            "弋",
+            "徂",
+            "徛",
+            "愔",
+            "慥",
+            "搪",
+            "曈",
+            "杲",
+            "氕",
+            "泇",
+            "渼",
+            "炘",
+            "甦",
+            "畤",
+            "疔",
+            "瘼",
+            "矻",
+            "硗",
+            "稙",
+            "縢",
+            "缗",
+            "耑",
+            "脩",
+            "舻",
+            "虓",
+            "蜚",
+            "褯",
+            "踔",
+            "遒",
+            "邙",
+            "鄞",
+            "钬",
+            "驲",
+            "骠",
+            "麈",
+            "鼾",
+            "仉",
+            "仫",
+            "伥",
+            "佃",
+            "倬",
+            "咡",
+            "囵",
+            "垕",
+            "垟",
+            "堍",
+            "妘",
+            "屾",
+            "岠",
+            "徇",
+            "悒",
+            "揶",
+            "暵",
+            "沚",
+            "湟",
+            "瀔",
+            "烔",
+            "烺",
+            "烽",
+            "熇",
+            "牁",
+            "牂",
+            "猇",
+            "甡",
+            "畈",
+            "瘃",
+            "眬",
+            "睃",
+            "睥",
+            "碚",
+            "礌",
+            "祲",
+            "穄",
+            "竑",
+            "筦",
+            "纰",
+            "绔",
+            "缒",
+            "缣",
+            "缵"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7438,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃",
+            "艰",
+            "旻",
+            "珺",
+            "醨",
+            "鹾",
+            "绚",
+            "菂",
+            "铵",
+            "犇",
+            "祎",
+            "窸",
+            "羟",
+            "燊",
+            "玑",
+            "瞋",
+            "辍",
+            "匕",
+            "咇",
+            "辔",
+            "驯",
+            "缐",
+            "蝲",
+            "钆",
+            "鞘",
+            "柝",
+            "蒟",
+            "邑",
+            "鳉",
+            "鸲",
+            "屃",
+            "虺",
+            "邬",
+            "伺",
+            "咉",
+            "囟",
+            "徼",
+            "潽",
+            "荃",
+            "铟",
+            "骉",
+            "刖",
+            "垦",
+            "姮",
+            "婳",
+            "宦",
+            "忖",
+            "慬",
+            "氚",
+            "缟",
+            "蝤",
+            "叕",
+            "捩",
+            "毌",
+            "炣",
+            "焜",
+            "牤",
+            "甾",
+            "睑",
+            "绻",
+            "缢",
+            "缭",
+            "臼",
+            "苄",
+            "蛭",
+            "踞",
+            "郢",
+            "钒",
+            "靬",
+            "鸩",
+            "鹬",
+            "䶮",
+            "呙",
+            "埼",
+            "妧",
+            "嫄",
+            "昳",
+            "椪",
+            "氙",
+            "烜",
+            "煋",
+            "燚",
+            "狒",
+            "瘳",
+            "皛",
+            "耋",
+            "肟",
+            "郤",
+            "隹",
+            "㸆",
+            "伈",
+            "叵",
+            "吣",
+            "哃",
+            "唢",
+            "坬",
+            "孓",
+            "屺",
+            "峣",
+            "嵝",
+            "巯",
+            "弋",
+            "徂",
+            "徛",
+            "愔",
+            "慥",
+            "搪",
+            "曈",
+            "杲",
+            "氕",
+            "泇",
+            "渼",
+            "炘",
+            "甦",
+            "畤",
+            "疔",
+            "瘼",
+            "矻",
+            "硗",
+            "稙",
+            "縢",
+            "缗",
+            "耑",
+            "脩",
+            "舻",
+            "虓",
+            "蜚",
+            "褯",
+            "踔",
+            "遒",
+            "邙",
+            "鄞",
+            "钬",
+            "驲",
+            "骠",
+            "麈",
+            "鼾",
+            "仉",
+            "仫",
+            "伥",
+            "佃",
+            "倬",
+            "咡",
+            "囵",
+            "垕",
+            "垟",
+            "堍",
+            "妘",
+            "屾",
+            "岠",
+            "徇",
+            "悒",
+            "揶",
+            "暵",
+            "沚",
+            "湟",
+            "瀔",
+            "烔",
+            "烺",
+            "烽",
+            "熇",
+            "牁",
+            "牂",
+            "猇",
+            "甡",
+            "畈",
+            "瘃",
+            "眬",
+            "睃",
+            "睥",
+            "碚",
+            "礌",
+            "祲",
+            "穄",
+            "竑",
+            "筦",
+            "纰",
+            "绔",
+            "缒",
+            "缣",
+            "缵",
+            "羼",
+            "翃",
+            "翛",
+            "耏",
+            "苾",
+            "萩",
+            "虒",
+            "裈",
+            "觭",
+            "跂",
+            "蹾",
+            "郫",
+            "鄜",
+            "鄹",
+            "醭",
+            "锖",
+            "锜",
+            "锿",
+            "陞",
+            "陧",
+            "雹",
+            "骍",
+            "麑",
+            "黧",
+            "龢",
+            "𧿹",
+            "㑊",
+            "㙍",
+            "㛃",
+            "㛹",
+            "㟃",
+            "㬊",
+            "㶲",
+            "㸌",
+            "㺄",
+            "㿠",
+            "䂮",
+            "䃅",
+            "䌹",
+            "䏡",
+            "䗖",
+            "䗛",
+            "䗴",
+            "䝙",
+            "䢺",
+            "䢼",
+            "䲠",
+            "亹",
+            "佖",
+            "侂",
+            "俫",
+            "倻",
+            "凘",
+            "剕",
+            "勍",
+            "勚",
+            "匜",
+            "匼",
+            "咫",
+            "咺",
+            "哿",
+            "噇",
+            "嚭",
+            "圢",
+            "圲",
+            "坉",
+            "坋",
+            "坽",
+            "垎",
+            "垙",
+            "埫",
+            "堎",
+            "堧",
+            "堲",
+            "堼",
+            "墦",
+            "奭",
+            "姈",
+            "娀",
+            "婫",
+            "媓",
+            "孅",
+            "岞",
+            "岵",
+            "峃",
+            "嶍",
+            "嶓",
+            "幖",
+            "幪",
+            "廆",
+            "弸",
+            "忭",
+            "忳",
+            "忺",
+            "悈",
+            "悰",
+            "惔",
+            "憕",
+            "抃",
+            "挓",
+            "掭",
+            "摛",
+            "旰",
+            "旵",
+            "昄",
+            "昺",
+            "晐",
+            "暲",
+            "朏",
+            "朓",
+            "枨",
+            "柙",
+            "棐",
+            "棓",
+            "欂",
+            "毐",
+            "汈",
+            "汋",
+            "汜",
+            "汭",
+            "汴",
+            "沘",
+            "泙",
+            "洣",
+            "洮",
+            "淟",
+            "淯",
+            "湴",
+            "溠",
+            "滧",
+            "滫",
+            "炌",
+            "炟",
+            "炻",
+            "烠",
+            "烻",
+            "焆",
+            "焌",
+            "焞",
+            "煁",
+            "煓",
+            "煴",
+            "熛",
+            "熻",
+            "燋",
+            "爔",
+            "爟",
+            "犨",
+            "珋",
+            "琀",
+            "瑔",
+            "瑬",
+            "璬",
+            "瓀",
+            "瓘",
+            "瓻",
+            "疢",
+            "痓",
+            "瘵",
+            "皦",
+            "眊",
+            "眍",
+            "瞀",
+            "矰",
+            "砄",
+            "砘",
+            "砜",
+            "砫",
+            "砬",
+            "砮",
+            "硁",
+            "硖",
+            "硭",
+            "硿",
+            "碈",
+            "碏",
+            "碡",
+            "磻",
+            "礞",
+            "礵",
+            "祃",
+            "祏",
+            "祾",
+            "稌",
+            "稑",
+            "穙",
+            "穜",
+            "箓",
+            "篚",
+            "簝",
+            "簠",
+            "糵",
+            "綦",
+            "縠",
+            "繄",
+            "纴",
+            "罶",
+            "羓",
+            "羖",
+            "羝",
+            "羱",
+            "翈",
+            "翷",
+            "肭",
+            "肷",
+            "胈",
+            "臾",
+            "芏",
+            "茋",
+            "莿",
+            "蒄",
+            "蓊",
+            "薸",
+            "虸",
+            "蚆",
+            "蚲",
+            "蛃",
+            "蜐",
+            "蜣",
+            "蝘",
+            "蝣",
+            "蝥",
+            "蝼",
+            "蝾",
+            "螅",
+            "螠",
+            "蟏",
+            "蠋",
+            "蠖",
+            "袆",
+            "袗",
+            "襚",
+            "襫",
+            "觖",
+            "觟",
+            "訄",
+            "訚",
+            "讱",
+            "谼",
+            "豇",
+            "豮",
+            "赜",
+            "赪",
+            "跱",
+            "踒",
+            "踣",
+            "踶",
+            "蹐",
+            "蹒",
+            "蹢",
+            "轵",
+            "辿",
+            "邗",
+            "邘",
+            "邲",
+            "邾",
+            "邿",
+            "郿",
+            "鄃",
+            "鄑",
+            "鄫",
+            "酺",
+            "醑",
+            "锬",
+            "阂",
+            "隺",
+            "雊",
+            "雱",
+            "霅",
+            "鞁",
+            "颛",
+            "馝",
+            "馞",
+            "骙",
+            "髃",
+            "髢",
+            "魆",
+            "魋",
+            "鲝",
+            "鲿",
+            "鳑",
+            "鳚",
+            "鳤",
+            "鸤",
+            "鹁",
+            "鹒",
+            "鹖",
+            "鹙",
+            "鹚",
+            "麀",
+            "麖",
+            "齇",
+            "𠅤",
+            "𠳐",
+            "𥔲",
+            "𥕢",
+            "𦈡",
+            "𦒍",
+            "𦙶",
+            "𦝼",
+            "𦭜",
+            "𦰡",
+            "𨐈",
+            "𨟠",
+            "𨭉",
+            "𩽾",
+            "𪤗",
+            "𪾢",
+            "𫄧",
+            "𫍲",
+            "𫐄",
+            "𫖯",
+            "𫖳",
+            "𫗧",
+            "𫛭",
+            "𫠊",
+            "𫫇",
+            "𫷷"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "fc.",
+          "choice": {
+            "code": "fc.",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "dfjg",
+          "choice": {
+            "code": "dfjg",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "mmg",
+          "choice": {
+            "code": "mmg",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "f/",
+          "choice": {
+            "code": "f/",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪鹤道",
+      "schema": "snow_hedao",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "1c9d20ad6674cb6eefcc2038944d124b6a27aa462802b3c10b7d2035e46d6dc2",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 3000,
+          "missing": []
+        },
+        {
+          "count": 4000,
+          "found": 4000,
+          "missing": []
+        },
+        {
+          "count": 5000,
+          "found": 4996,
+          "missing": [
+            "瘐",
+            "奄",
+            "鹡",
+            "嬿"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5990,
+          "missing": [
+            "瘐",
+            "奄",
+            "鹡",
+            "嬿",
+            "墼",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "帼"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7976,
+          "missing": [
+            "瘐",
+            "奄",
+            "鹡",
+            "嬿",
+            "墼",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "帼",
+            "羕",
+            "䏡",
+            "厣",
+            "疫",
+            "罟",
+            "蒺",
+            "螠",
+            "闱",
+            "鱾",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "ydo",
+          "choice": {
+            "code": "ydo",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪鹤拼",
+      "schema": "snow_hepin",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "77749c8e014836fed5870c7e0807f5871a00a6a057c6cd4b1a7fe54cf99d2e46",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "cgai",
+          "choice": {
+            "code": "cgai",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "yiieui",
+          "choice": {
+            "code": "yiieui",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "pkaeu",
+          "choice": {
+            "code": "pkaeu",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "ydii",
+          "choice": {
+            "code": "ydii",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪莲道",
+      "schema": "snow_liandao",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "f1e691c51a2ee1dd950cabad04db997dbfdd0871dea2a9cc2aa530ba3a4f50fc",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "螈"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "螈"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4998,
+          "missing": [
+            "螈",
+            "雉"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5996,
+          "missing": [
+            "螈",
+            "雉",
+            "苜",
+            "畴"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7981,
+          "missing": [
+            "螈",
+            "雉",
+            "苜",
+            "畴",
+            "鹌",
+            "黼",
+            "㫰",
+            "囫",
+            "囹",
+            "幪",
+            "廪",
+            "犄",
+            "竫",
+            "罨",
+            "茆",
+            "踉",
+            "髃",
+            "黡",
+            "𫖯"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "deaa",
+          "choice": {
+            "code": "deaa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "ejaa",
+          "choice": {
+            "code": "ejaa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪鹮道",
+      "schema": "snow_huandao",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "52e0cf41e4951ca8023d0b7436fbbcb2a2d48383dee30c0c3d789ab02e0d9a6b",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "螈"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "螈"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4999,
+          "missing": [
+            "螈"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5996,
+          "missing": [
+            "螈",
+            "猡",
+            "苜",
+            "愫"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7985,
+          "missing": [
+            "螈",
+            "猡",
+            "苜",
+            "愫",
+            "黼",
+            "㫰",
+            "㮾",
+            "囫",
+            "廪",
+            "桹",
+            "檗",
+            "罨",
+            "螟",
+            "黡",
+            "𬀩"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "rmoi",
+          "choice": {
+            "code": "rmoi",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪键道",
+      "schema": "snow_jiandao",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "d1c0ef89af0c0a8927433c44882dadedbb4715bf404a2dfd4170bdda1ebeccad",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 1999,
+          "missing": [
+            "庄"
+          ]
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "庄"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "庄"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4992,
+          "missing": [
+            "庄",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5984,
+          "missing": [
+            "庄",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7958,
+          "missing": [
+            "庄",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "蝼",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "ddao",
+          "choice": {
+            "code": "ddao",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "xno",
+          "choice": {
+            "code": "xno",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    },
+    {
+      "name": "冰雪三拼",
+      "schema": "snow_sanpin",
+      "queryOptions": {
+        "character": false
+      },
+      "observationsSha256": "22f2c0163135adc8c2e0b2c282663a19765f7a47adf74af72d5ee899e705ee74",
+      "cohorts": [
+        {
+          "count": 500,
+          "found": 500,
+          "missing": []
+        },
+        {
+          "count": 1000,
+          "found": 1000,
+          "missing": []
+        },
+        {
+          "count": 1500,
+          "found": 1500,
+          "missing": []
+        },
+        {
+          "count": 2000,
+          "found": 2000,
+          "missing": []
+        },
+        {
+          "count": 3000,
+          "found": 2999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 4000,
+          "found": 3999,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "count": 5000,
+          "found": 4998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "count": 8000,
+          "found": 7998,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "text": "吋",
+          "rank": 0,
+          "previousMinimum": "cwai",
+          "choice": {
+            "code": "cwai",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "矽",
+          "rank": 0,
+          "previousMinimum": "xkavu",
+          "choice": {
+            "code": "xkavu",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "砲",
+          "rank": 0,
+          "previousMinimum": "pjavu",
+          "choice": {
+            "code": "pjavu",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "丶",
+          "rank": 0,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗯",
+          "rank": 0,
+          "previousMinimum": "xno",
+          "choice": {
+            "code": "xno",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        }
+      ]
+    }
+  ]
+}

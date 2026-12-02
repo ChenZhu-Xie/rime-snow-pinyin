@@ -1,5 +1,21 @@
 # 单字最短首选统计
 
+## 当前生产方案无选重复查
+
+最新首选覆盖率单独记录在 [单字首选覆盖率](../reports/单字首选覆盖率.md)，与下文历史含选重报告区分。固定使用 8000 字表，并把「吋、矽、砲、丶、嗯」作为额外字集；这五字不在原 8000 字中。未找到首选只说明已枚举的路径没有无选重结果，不能直接推出词库缺字。冰雪一拼尚未接入本评测器，声笔小鹤、小鹤音形本轮未复测。
+
+采集输入支持 `--extra-characters <字串>` 和 `--expand-unknown-shapes`。后者为兰道、键道、莲道没有部件记录的汉字，枚举裸音码后的一至四位任意形辅，再由实际引擎验证；不能只查该字本身的词典码。清韵沿用现有单字报告的持续单字模式，通过 `--qingyun-character-mode` 显式选择；其他方案保持默认字词模式。采集副本排除桌面键位图助手，不影响前台显隐。
+
+```powershell
+$base = 'output/character-current-no-selection'
+bun scripts/prepare-character-conflict-probes.ts "$base/input.json" --all-characters --extra-characters 吋矽砲丶嗯 --expand-unknown-shapes --qingyun-character-mode
+$schemas = @('snow_landao','snow_jiandao','snow_liandao','snow_huandao','snow_hedao','snow_lanpin','snow_hepin','snow_sanpin','snow_sipin','snow_qingyun')
+./scripts/experiments/benchmark-character-oracle.ps1 -Mode collect -Parallelism 1 -Schemas $schemas -InputPath "$base/input.json" -OutputBase "$base/run"
+bun scripts/experiments/summarize-character-coverage.ts $base
+```
+
+本地运行须配置带 librime-lua 的 `RIME_DLL` 及 `RIME_SHARED_DATA`。汇总器核对十方案的部署指纹、生产源文件哈希、提交、查询模式、完整字集和独立审计计数；输出 `coverage.md`、`coverage.json`、`characters.tsv` 与 `missing-first-choice.tsv`。生产来源变化时换输出目录，不能复用异版本缓存。本轮只评估独立单字的首选覆盖率，输入键数不含末尾确认空格，尚不能当作完整实际码长或长语料最优切分排名。
+
 本页的历史 oracle 比较和 v2～v8 中间稿已完成[第七批归档](cold-storage-round7.md)，旧地址通过 `just cold-storage find` 查询。重跑依赖中间稿的脚本前先恢复所需副本并显式指定输入／输出，不直接向冷盘归档写入。
 
 本页使用历史实验的原始 output 地址描述证据来源。[第六批冷存](cold-storage-round6.md)已将经典固顶 A/B、早期 CI／冲突探针和上游双方案对照迁到冷盘，查阅前用 `just cold-storage find <旧地址>` 定位；需要重跑时恢复副本，不直接向归档写入。正式评测、清韵补证和筛选器补证的六组源目录仍在热盘，并新增独立冷备份。具体范围和恢复方式见该批说明。
