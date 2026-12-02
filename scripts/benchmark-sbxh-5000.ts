@@ -225,6 +225,10 @@ console.log(
 
 const ranked: Pick<RankedBenchmarkCode, "word" | "code" | "rank">[] = [];
 const verifiedSelectionKeys = new Map<string, string>();
+const physicalRoutes = new Map<
+	string,
+	{ instant: boolean; popBefore: string }
+>();
 const sourceByWordCode = new Map<string, SourceKind>();
 const queriedCodes = new Map<string, string[]>();
 const firstLengthByWord = new Map<string, number>();
@@ -290,7 +294,10 @@ try {
 			}
 		}
 	}
-	if (process.env.BENCHMARK_ALTERNATIVES) {
+	if (
+		process.env.BENCHMARK_ALTERNATIVES ||
+		process.env.BENCHMARK_PHYSICAL === "1"
+	) {
 		if (!(oracle instanceof RimeCandidateOracle))
 			throw new Error(
 				"Long-corpus selection verification requires live oracle",
@@ -318,6 +325,69 @@ try {
 		}
 		console.log(
 			`Verified selection prefixes: ${byCode.size}; retained selected routes: ${verifiedSelectionKeys.size}`,
+		);
+	}
+	if (process.env.BENCHMARK_PHYSICAL === "1") {
+		if (!(oracle instanceof RimeCandidateOracle))
+			throw new Error("Physical boundaries require live oracle");
+		const firstKeys = new Map<string, Set<string>>();
+		for (const item of ranked) {
+			const keys = firstKeys.get(item.word) ?? new Set<string>();
+			keys.add(item.code[0]);
+			firstKeys.set(item.word, keys);
+		}
+		const successors = new Map<string, Set<string>>();
+		for (const line of allLines) {
+			const chars = [...line];
+			const starts = chars.map((c, i) => {
+				const keys = new Set<string>();
+				if (!/\p{Script=Han}/u.test(c))
+					keys.add(c === "，" ? "," : c === "。" ? "." : c === "、" ? "\\" : c);
+				for (let j = i + 1; j <= Math.min(i + 12, chars.length); j++)
+					for (const key of firstKeys.get(chars.slice(i, j).join("")) ?? [])
+						keys.add(key);
+				return keys;
+			});
+			for (let i = 0; i < chars.length; i++)
+				for (let j = i + 1; j < chars.length && j <= i + 12; j++) {
+					const word = chars.slice(i, j).join("");
+					if (!firstKeys.has(word)) continue;
+					const keys = successors.get(word) ?? new Set<string>();
+					for (const key of starts[j]) keys.add(key);
+					successors.set(word, keys);
+				}
+		}
+		let rejected = 0;
+		for (let i = ranked.length - 1; i >= 0; i--) {
+			const item = ranked[i];
+			if (item.rank !== 1) continue;
+			const key = `${item.word}\t${item.code}`;
+			if (physicalRoutes.has(key)) continue;
+			const direct = oracle.committedText(item.code);
+			const instant = direct === item.word;
+			if (
+				!instant &&
+				(direct !== "" || oracle.committedText(item.code + " ") !== item.word)
+			) {
+				ranked.splice(i, 1);
+				rejected++;
+				continue;
+			}
+			const popBefore = instant
+				? ""
+				: [...(successors.get(item.word) ?? [])]
+						.filter((next) =>
+							oracle.boundaryMatches(item.code, next, item.word),
+						)
+						.join("");
+			physicalRoutes.set(key, { instant, popBefore });
+			if (physicalRoutes.size % 500 === 0)
+				console.log(
+					`声笔真实边界：${physicalRoutes.size} 条；拒绝 ${rejected} 条。`,
+				);
+		}
+		console.log(
+			`声笔真实路径完成：${physicalRoutes.size} 条；拒绝 ${rejected} 条。`,
 		);
 	}
 	oracle.auditCachedQueries();
@@ -350,6 +420,7 @@ for (const item of preferredRankedCodes(ranked, 6)) {
 		source,
 		shift: 0,
 		selectionCount: Number(item.rank > 1),
+		...physicalRoutes.get(`${item.word}\t${item.code}`),
 	});
 	values.sort(
 		(a, b) =>
