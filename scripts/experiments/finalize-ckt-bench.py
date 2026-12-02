@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -69,8 +70,14 @@ try:
         assert mixed["sourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
     run("python", "scripts/experiments/analyze-ckt-long.py", str(base))
     run("python", "scripts/experiments/plot-ckt-long.py", str(base))
-    (root / "docs/long-corpus-current.md").write_text((base / "summary.md").read_text(encoding="utf-8") + "\n\n本批十一套 Rime 方案全部通过独立汉字段及正式混合文本回放；小鹤为官方码表模型。图表及明细保存在 `" + base.as_posix() + "`，不把纯汉字段与含标点总计混合比较。\n", encoding="utf-8")
-    allowed_bench = lambda p: p == "docs/long-corpus-current.md" or bool(re.fullmatch(r"docs/benchmark-[a-z0-9-]+-5500-keyboard-heat\.svg", p)) or (p.startswith("reports/") and any(s in p for s in ["5000", "5500", "500字", "十篇五百字", "十一场景"]))
+    chart_paths = []
+    for name in ["long-key-cost", "long-word-length-ratios"]:
+        for extension in ["png", "svg"]:
+            target = f"docs/benchmark-{name}.{extension}"
+            shutil.copyfile(base / "charts" / f"{name}.{extension}", root / target)
+            chart_paths.append(target)
+    (root / "docs/long-corpus-current.md").write_text((base / "summary.md").read_text(encoding="utf-8") + "\n\n本批十一套 Rime 方案全部通过独立汉字段及正式混合文本回放；小鹤为官方码表模型。明细保存在 `" + base.as_posix() + "`，不把纯汉字段与含标点总计混合比较。\n\n![共同片段均键](benchmark-long-key-cost.png)\n\n![词次数与覆盖字数比例](benchmark-long-word-length-ratios.png)\n", encoding="utf-8")
+    allowed_bench = lambda p: p == "docs/long-corpus-current.md" or p in chart_paths or bool(re.fullmatch(r"docs/benchmark-[a-z0-9-]+-5500-keyboard-heat\.svg", p)) or (p.startswith("reports/") and any(s in p for s in ["5000", "5500", "500字", "十篇五百字", "十一场景"]))
     if publish("bench: 核验十二方案5500与36235字真实路径并更新报告", allowed_bench):
         state("analyzing-ckt")
         run("python", "scripts/experiments/check-ckt-weight-generality.py", str(base))
