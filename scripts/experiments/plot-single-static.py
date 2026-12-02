@@ -69,9 +69,9 @@ for ax,(metric,title) in zip(axes.flat,metrics):
 fig.suptitle("前 N 字均码表：每列颜色越浅，均码越低",fontsize=18)
 fig.text(.5,.01,"GB交集6638 是标准集合，不是字频前6638；列间颜色不可比较。声笔缺1字；加权频率是冻结实验字频。",ha="center")
 fig.tight_layout(rect=[0,.04,1,.96])
-for ext in ["png","svg"]:fig.savefig(OUT/("top-n-table."+ext),dpi=180)
+for ext in ["png","svg"]:fig.savefig(OUT/("top-n-table-by-size."+ext),dpi=180)
 plt.close(fig)
-lines=["# 前 N 字静态单字比较", "", "前 N 按 bench 的冻结字频降序 rank，十二套使用相同字集和频率。主结果优先无选重；含选重全局最短对照保存于 CSV。GB2312∩通用规范 6638 是独立集合，不等于前6638。", "", "![曲线](top-n-curves.png)", "", "![数值表](top-n-table.png)", "", "## 前 N 字频覆盖", "", "| N | 累计频率占比 |", "| --- | ---: |"]
+lines=["# 前 N 字静态单字比较", "", "前 N 按 bench 的冻结字频降序 rank，十二套使用相同字集和频率。主结果优先无选重；含选重全局最短对照保存于 CSV。GB2312∩通用规范 6638 是独立集合，不等于前6638。", "", "![曲线](top-n-curves.png)", "", "![数值表](top-n-table-by-size.png)", "", "## 前 N 字频覆盖", "", "| N | 累计频率占比 |", "| --- | ---: |"]
 total=sum(r["frequency"] for r in reference)
 for n in N:lines.append(f"| {n} | {sum(r['frequency'] for r in reference[:n])/total:.4%} |")
 lines += ["", "全表 1832 字频率为零；加权均码不能反映这些字的难度，不能等同普遍中文或长文实际均码。各轨分别优化，所以两轨差值不严格等于某一固定打法的空格率。", "", "五套道系列使用隔离实验分配；其余使用各自冻结配置。小鹤为官方码表静态排序，其他为隔离 Rime 采集。声笔未覆盖「尢」，仅按覆盖子集求均值。", "", "来源指纹："]
