@@ -224,6 +224,7 @@ console.log(
 );
 
 const ranked: Pick<RankedBenchmarkCode, "word" | "code" | "rank">[] = [];
+const verifiedSelectionKeys = new Map<string, string>();
 const sourceByWordCode = new Map<string, SourceKind>();
 const queriedCodes = new Map<string, string[]>();
 const firstLengthByWord = new Map<string, number>();
@@ -289,6 +290,36 @@ try {
 			}
 		}
 	}
+	if (process.env.BENCHMARK_ALTERNATIVES) {
+		if (!(oracle instanceof RimeCandidateOracle))
+			throw new Error(
+				"Long-corpus selection verification requires live oracle",
+			);
+		const byCode = new Map<
+			string,
+			ReturnType<typeof oracle.observePageSelections>
+		>();
+		for (let i = ranked.length - 1; i >= 0; i--) {
+			const item = ranked[i];
+			if (item.rank === 1) continue;
+			let outputs = byCode.get(item.code);
+			if (!outputs) {
+				outputs = oracle.observePageSelections(item.code, 0);
+				byCode.set(item.code, outputs);
+			}
+			const selected = outputs.find(
+				(r) => r.text === item.word && /^[0-9]$/.test(r.key),
+			);
+			if (!selected) {
+				ranked.splice(i, 1);
+				continue;
+			}
+			verifiedSelectionKeys.set(`${item.word}\t${item.code}`, selected.key);
+		}
+		console.log(
+			`Verified selection prefixes: ${byCode.size}; retained selected routes: ${verifiedSelectionKeys.size}`,
+		);
+	}
 	oracle.auditCachedQueries();
 	const cache = oracle.cacheStats();
 	console.log(
@@ -308,7 +339,10 @@ for (const item of preferredRankedCodes(ranked, 6)) {
 	values.push({
 		word: item.word,
 		displayCode:
-			item.code + (item.rank > 1 ? `[${selectionKeys[item.rank]}]` : ""),
+			item.code +
+			(item.rank > 1
+				? `[${verifiedSelectionKeys.get(`${item.word}\t${item.code}`) ?? selectionKeys[item.rank]}]`
+				: ""),
 		rawCode: item.code,
 		keyCost: item.code.length + Number(item.rank > 1),
 		instant: item.rank > 1,
