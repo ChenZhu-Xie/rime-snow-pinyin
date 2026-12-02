@@ -118,6 +118,35 @@ test("最短按键允许选重短码胜过较长首选", () => {
 	assert.equal(result.selectionCount, 1);
 });
 
+test("真实路径模式在提交核验前保留选重兜底，优化仍优先无选重", () => {
+	const previous = process.env.BENCHMARK_PHYSICAL;
+	process.env.BENCHMARK_PHYSICAL = "1";
+	try {
+		const codes = preferredRankedCodes(
+			[ranked("甲", "abcd", 1), ranked("甲", "q", 2)],
+			6,
+		);
+		assert.equal(codes.length, 2);
+		const paths = [
+			alternative("甲", "abcd"),
+			alternative("甲", "q2", { instant: true, selectionCount: 1 }),
+		];
+		assert.equal(
+			optimizeBenchmarkLine("甲", new Map([["甲", paths]])).selectionCount,
+			0,
+		);
+		// If the nominal first choice fails actual submission, its fallback remains available.
+		assert.equal(
+			optimizeBenchmarkLine("甲", new Map([["甲", paths.slice(1)]]))
+				.selectionCount,
+			1,
+		);
+	} finally {
+		if (previous === undefined) delete process.env.BENCHMARK_PHYSICAL;
+		else process.env.BENCHMARK_PHYSICAL = previous;
+	}
+});
+
 test("有首选编码时排除同字词的二三选短码，保留首选路径供实际键数比较", () => {
 	const actual = preferredRankedCodes([
 		ranked("卷帘门", "jlm", 3),

@@ -288,10 +288,18 @@ export function rankBenchmarkCodes(
 				(left, right) => left - right,
 			)) {
 				// 分隔空格最多一键；超过最小物理成本一键的路径不可能更优。
-				if (process.env.BENCHMARK_SHORTEST !== "1" && cost > firstCost + 1)
+				if (
+					process.env.BENCHMARK_SHORTEST !== "1" &&
+					process.env.BENCHMARK_PHYSICAL !== "1" &&
+					cost > firstCost + 1
+				)
 					break;
 				const routesAtCost = (byCost.get(cost) ?? []).filter((route) => {
-					if (process.env.BENCHMARK_SHORTEST === "1" || cost <= firstCost)
+					if (
+						process.env.BENCHMARK_SHORTEST === "1" ||
+						process.env.BENCHMARK_PHYSICAL === "1" ||
+						cost <= firstCost
+					)
 						return true;
 					// 多花一键只能与「最小成本＋Space」打平；还须能顶屏且标准码不更长。
 					return (
@@ -322,7 +330,11 @@ export function rankBenchmarkCodes(
 					if (ranked.rank === 1) firstChoices.push(ranked);
 					else if (
 						ranked.rank >= 2 &&
-						ranked.rank <= (process.env.BENCHMARK_SHORTEST === "1" ? 6 : 3)
+						ranked.rank <=
+							(process.env.BENCHMARK_SHORTEST === "1" ||
+							process.env.BENCHMARK_PHYSICAL === "1"
+								? 6
+								: 3)
 					)
 						fallback.push(ranked);
 				}
@@ -332,7 +344,11 @@ export function rankBenchmarkCodes(
 					firstCost = Math.min(firstCost, cost);
 				}
 			}
-			if (process.env.BENCHMARK_SHORTEST === "1" || !Number.isFinite(firstCost))
+			if (
+				process.env.BENCHMARK_SHORTEST === "1" ||
+				process.env.BENCHMARK_PHYSICAL === "1" ||
+				!Number.isFinite(firstCost)
+			)
 				result.push(...fallback);
 		}
 		return result;

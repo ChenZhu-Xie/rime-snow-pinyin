@@ -59,7 +59,10 @@ export function undominatedBenchmarkAlternatives<
 export function preferredRankedCodes<
 	T extends Pick<RankedBenchmarkCode, "word" | "code" | "rank">,
 >(codes: T[], maximumFallbackRank = 3): T[] {
-	if (process.env.BENCHMARK_SHORTEST === "1")
+	if (
+		process.env.BENCHMARK_SHORTEST === "1" ||
+		process.env.BENCHMARK_PHYSICAL === "1"
+	)
 		return codes.filter((c) => c.rank >= 1 && c.rank <= maximumFallbackRank);
 	const byWord = new Map<string, T[]>();
 	for (const code of codes) {

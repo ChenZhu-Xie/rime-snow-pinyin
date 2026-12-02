@@ -125,8 +125,18 @@ if (scheme) {
 				const match = path.displayCode.match(
 					/^(.*?)(?:\{PageDown\})*\[(?:Space|[0-9])\]$/u,
 				);
-				if (!match)
-					throw new Error(`Unsupported selected route: ${path.displayCode}`);
+				if (!match) {
+					// A suffix shortcut may follow an already selected base word.
+					const input = path.displayCode
+						.replace(/[⇧?]/gu, "")
+						.replace(/\{PageDown\}/gu, "\uff56")
+						.replace(/\[Space\]/gu, " ")
+						.replace(/\[([0-9])\]/gu, "$1");
+					checkedSelections++;
+					if (oracle.committedText(input) === word) return true;
+					rejectedSelections++;
+					return false;
+				}
 				const code = match[1],
 					pages = (path.displayCode.match(/\{PageDown\}/gu) ?? []).length;
 				const cacheKey = code + "\t" + pages;

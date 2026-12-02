@@ -291,7 +291,10 @@ export function buildAlternatives(
 	);
 	for (const ranked of preferredRankedCodes(
 		rankedCodes,
-		process.env.BENCHMARK_SHORTEST === "1" ? 6 : 3,
+		process.env.BENCHMARK_SHORTEST === "1" ||
+			process.env.BENCHMARK_PHYSICAL === "1"
+			? 6
+			: 3,
 	)) {
 		const isFirst = ranked.rank === 1;
 		const upper = countUpper(ranked.code);
@@ -436,7 +439,11 @@ export function buildAlternatives(
 		}
 	}
 
-	if (process.env.BENCHMARK_SHORTEST === "1" && commitOracle) {
+	if (
+		(process.env.BENCHMARK_SHORTEST === "1" ||
+			process.env.BENCHMARK_PHYSICAL === "1") &&
+		commitOracle
+	) {
 		const config = JSON.parse(
 			readFileSync(join(root, "config/connector-trial.json"), "utf8"),
 		).schemas[schemeConfig.schemaId];
@@ -530,7 +537,8 @@ export function buildAlternatives(
 			scheme,
 			targetEntries.values(),
 			(word) =>
-				process.env.BENCHMARK_SHORTEST === "1"
+				process.env.BENCHMARK_SHORTEST === "1" ||
+				process.env.BENCHMARK_PHYSICAL === "1"
 					? Number.POSITIVE_INFINITY
 					: Math.min(
 							...(alternatives.get(word) ?? [])
