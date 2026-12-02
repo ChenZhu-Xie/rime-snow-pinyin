@@ -1,6 +1,9 @@
 {
   "contract": "character-first-choice-coverage-v1",
-  "revision": "fa6e739dc44644672f136d46075252c014e75d95",
+  "characterSet": "normative-8105",
+  "includeGb2312": false,
+  "gb2312SourceSha256": "f092fc87d31b1d745ef23ea34bdf3213d9a486dc6e9cb5ba2dc36d43d63ed213",
+  "revision": "4e9313f1aa9b3010d6197b5dd9015a8b40483430",
   "fingerprint": "e51aeac6b12d7ed279b2c5d42b6173c42882a9fb261e7fbc2d0979fd05a54dc8",
   "sources": {
     "snow_bihua.dict.yaml": "2b026f07140456729b2978c595a3f74ee47bcb9bc4c35a7488616046928df02d",
@@ -54,7 +57,7 @@
     "snow_yipin.fixed.txt": "d4c1b2fcdacb8d8611bc380877d279adbfdbe3dd9b0ddc647de3858bd0ee7678",
     "snow_yipin.schema.yaml": "c871ee3a2b0f9c269f306e1613208b29f67896b2c2010a4989b397f389f00b4d"
   },
-  "inputSha256": "cb7ef0ec124ca5fc2553f1691e15d8b27befb562fd00ffcdf7eaa2f868a73c94",
+  "inputSha256": "6b2d48a08f78e5e688c6cf9bfe9d3b18d5154a32bbf0900b0fb71fd76ed91a4e",
   "results": [
     {
       "name": "冰雪四拼",
@@ -62,7 +65,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "90f6a11f8e5083912ef7098cd5e49bccc547ad7a4319cd567605d51644472659",
+      "observationsSha256": "e93743af5fb675abc6cf798a0fdadfca0d5d8fcf69241302d6682577ea84caa4",
       "cohorts": [
         {
           "count": 500,
@@ -108,6 +111,156 @@
           "count": 8000,
           "found": 8000,
           "missing": []
+        },
+        {
+          "count": 8105,
+          "found": 8105,
+          "missing": []
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6638,
+          "missing": []
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8105,
+          "missing": []
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3752,
+          "missing": []
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2886,
+          "missing": []
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130679,
+        "coverage": 1,
+        "meanInputKeysAmongCovered": 1.6634832831238993,
+        "fullSetMeanInputKeys": 1.6634832831238993
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "re",
+          "choice": {
+            "code": "re",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "l1r",
+          "choice": {
+            "code": "l1r",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dei1ko",
+          "choice": {
+            "code": "dei1ko",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "r1qu",
+          "choice": {
+            "code": "r1qu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "reae",
+          "choice": {
+            "code": "reae",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "n1le",
+          "choice": {
+            "code": "n1le",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "keii",
+          "choice": {
+            "code": "keii",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "s1sua",
+          "choice": {
+            "code": "s1sua",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "reaa",
+          "choice": {
+            "code": "reaa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "deoa",
+          "choice": {
+            "code": "deoa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -154,17 +307,6 @@
           },
           "previousCodeActuallyFirst": true,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "re",
-          "choice": {
-            "code": "re",
-            "keys": 2
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -174,42 +316,57 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "a6f8d0233954bc1c2891de65d0314c119c864f475bb2b6bf8c8aefdc5b7aaa00",
+      "observationsSha256": "c2dc1ba822ce08a59c6deede01e99b91e8dcbc9e4a5f5c7ac743f940b8aec966",
       "cohorts": [
         {
           "count": 500,
-          "found": 500,
-          "missing": []
+          "found": 499,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 1000,
-          "found": 1000,
-          "missing": []
+          "found": 999,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 1500,
-          "found": 1500,
-          "missing": []
+          "found": 1499,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 2000,
-          "found": 2000,
-          "missing": []
+          "found": 1999,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 3000,
-          "found": 3000,
-          "missing": []
+          "found": 2999,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 4000,
-          "found": 4000,
-          "missing": []
+          "found": 3998,
+          "missing": [
+            "嗯",
+            "呒"
+          ]
         },
         {
           "count": 5000,
-          "found": 4993,
+          "found": 4991,
           "missing": [
+            "嗯",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -221,8 +378,10 @@
         },
         {
           "count": 6000,
-          "found": 5984,
+          "found": 5982,
           "missing": [
+            "嗯",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -243,8 +402,10 @@
         },
         {
           "count": 8000,
-          "found": 7958,
+          "found": 7956,
           "missing": [
+            "嗯",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -288,6 +449,295 @@
             "𫖯",
             "𫗧"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8060,
+          "missing": [
+            "嗯",
+            "呒",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯",
+            "𫗧",
+            "𬬮"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6613,
+          "missing": [
+            "狡",
+            "牲",
+            "奄",
+            "疫",
+            "厣",
+            "谧",
+            "郗",
+            "墼",
+            "苜",
+            "蒺",
+            "呒",
+            "嗯",
+            "帼",
+            "嵝",
+            "闱",
+            "犄",
+            "罟",
+            "雉",
+            "嵇",
+            "鹉",
+            "瘐",
+            "蜮",
+            "蠼",
+            "黝",
+            "黟"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8060,
+          "missing": [
+            "嗯",
+            "呒",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯",
+            "𫗧",
+            "𬬮"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3748,
+          "missing": [
+            "狡",
+            "牲",
+            "奄",
+            "疫"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2865,
+          "missing": [
+            "厣",
+            "谧",
+            "郗",
+            "墼",
+            "苜",
+            "蒺",
+            "呒",
+            "嗯",
+            "帼",
+            "嵝",
+            "闱",
+            "犄",
+            "罟",
+            "雉",
+            "嵇",
+            "鹉",
+            "瘐",
+            "蜮",
+            "蠼",
+            "黝",
+            "黟"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73070789,
+        "coverage": 0.999181055053516,
+        "meanInputKeysAmongCovered": 1.528982450155287,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lji",
+          "choice": {
+            "code": "lji",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dlou",
+          "choice": {
+            "code": "dlou",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "rd",
+          "choice": {
+            "code": "rd",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "nw",
+          "choice": {
+            "code": "nw",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "pduo",
+          "choice": {
+            "code": "pduo",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "wyvu",
+          "choice": {
+            "code": "wyvu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "mwoaao",
+          "choice": {
+            "code": "mwoaao",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dei",
+          "choice": {
+            "code": "dei",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -325,14 +775,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "NA",
-          "choice": null,
-          "previousCodeActuallyFirst": false,
-          "userRouteChoice": null
         }
       ]
     },
@@ -342,7 +784,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "d381e8646ddb93a1a901a7fae359928bc6fd748c9da54c54b2d8a66678b4c6a1",
+      "observationsSha256": "6bb507e75c5e42afaca2891814a0744a193530eea3027934a3e25ea0aef692f8",
       "cohorts": [
         {
           "count": 500,
@@ -401,6 +843,169 @@
             "士",
             "尜"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6636,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3751,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2885,
+          "missing": [
+            "尜"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130471,
+        "coverage": 0.9999971557764423,
+        "meanInputKeysAmongCovered": 1.544428395654665,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "reo",
+          "choice": {
+            "code": "reo",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lju",
+          "choice": {
+            "code": "lju",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dlu",
+          "choice": {
+            "code": "dlu",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "rd",
+          "choice": {
+            "code": "rd",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "mhvi",
+          "choice": {
+            "code": "mhvi",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "nw",
+          "choice": {
+            "code": "nw",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "pdiv",
+          "choice": {
+            "code": "pdiv",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "wyiv",
+          "choice": {
+            "code": "wyiv",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "mwviav",
+          "choice": {
+            "code": "mwviav",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dea",
+          "choice": {
+            "code": "dea",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -444,17 +1049,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "reo",
-          "choice": {
-            "code": "reo",
-            "keys": 3
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -464,7 +1058,7 @@
       "queryOptions": {
         "character": true
       },
-      "observationsSha256": "39d07cb943ff0cdd8d942c8a444e6c7fdafa3d8bbf2faf779e9ab08f0fd3c38a",
+      "observationsSha256": "2ed53a89dd3e3ac74843ebc8a29aae04723c162ed20eab24e1d44df4b28d22e8",
       "cohorts": [
         {
           "count": 500,
@@ -538,7 +1132,7 @@
         },
         {
           "count": 4000,
-          "found": 3936,
+          "found": 3935,
           "missing": [
             "猿",
             "啰",
@@ -574,6 +1168,7 @@
             "壬",
             "宓",
             "戈",
+            "呒",
             "睹",
             "掳",
             "瞭",
@@ -608,7 +1203,7 @@
         },
         {
           "count": 5000,
-          "found": 4869,
+          "found": 4870,
           "missing": [
             "猿",
             "啰",
@@ -644,6 +1239,143 @@
             "壬",
             "宓",
             "戈",
+            "呒",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃",
+            "艰",
+            "旻",
+            "珺",
+            "醨",
+            "鹾",
+            "绚",
+            "菂",
+            "铵",
+            "犇",
+            "祎",
+            "窸",
+            "羟",
+            "燊",
+            "玑",
+            "瞋",
+            "辍",
+            "匕",
+            "咇",
+            "辔",
+            "驯",
+            "缐",
+            "蝲",
+            "钆",
+            "鞘",
+            "柝",
+            "蒟",
+            "邑",
+            "鳉",
+            "鸲",
+            "屃",
+            "虺",
+            "邬",
+            "伺",
+            "咉",
+            "囟",
+            "徼",
+            "潽",
+            "荃",
+            "铟",
+            "骉",
+            "刖",
+            "垦",
+            "姮",
+            "婳",
+            "宦",
+            "忖",
+            "慬",
+            "氚",
+            "缟",
+            "蝤",
+            "叕",
+            "捩",
+            "毌",
+            "炣",
+            "焜",
+            "牤",
+            "甾",
+            "睑",
+            "绻",
+            "缢",
+            "缭",
+            "臼",
+            "苄",
+            "蛭",
+            "踞"
+          ]
+        },
+        {
+          "count": 6000,
+          "found": 5758,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "呒",
             "睹",
             "掳",
             "瞭",
@@ -740,12 +1472,122 @@
             "蛭",
             "踞",
             "郢",
-            "钒"
+            "钒",
+            "靬",
+            "鸩",
+            "鹬",
+            "䶮",
+            "呙",
+            "埼",
+            "妧",
+            "嫄",
+            "昳",
+            "椪",
+            "氙",
+            "烜",
+            "煋",
+            "燚",
+            "狒",
+            "瘳",
+            "皛",
+            "耋",
+            "肟",
+            "郤",
+            "隹",
+            "㸆",
+            "伈",
+            "叵",
+            "吣",
+            "哃",
+            "唢",
+            "坬",
+            "孓",
+            "屺",
+            "峣",
+            "嵝",
+            "巯",
+            "弋",
+            "徂",
+            "徛",
+            "愔",
+            "慥",
+            "搪",
+            "曈",
+            "杲",
+            "氕",
+            "泇",
+            "渼",
+            "炘",
+            "甦",
+            "畤",
+            "疔",
+            "瘼",
+            "矻",
+            "硗",
+            "稙",
+            "縢",
+            "缗",
+            "耑",
+            "脩",
+            "舻",
+            "虓",
+            "蜚",
+            "褯",
+            "踔",
+            "遒",
+            "邙",
+            "鄞",
+            "钬",
+            "驲",
+            "骠",
+            "麈",
+            "鼾",
+            "仉",
+            "仫",
+            "伥",
+            "佃",
+            "倬",
+            "咡",
+            "囵",
+            "垕",
+            "垟",
+            "堍",
+            "妘",
+            "屾",
+            "岠",
+            "徇",
+            "悒",
+            "揶",
+            "暵",
+            "沚",
+            "湟",
+            "瀔",
+            "烔",
+            "烺",
+            "烽",
+            "熇",
+            "牁",
+            "牂",
+            "猇",
+            "甡",
+            "畈",
+            "瘃",
+            "眬",
+            "睃",
+            "睥",
+            "碚",
+            "礌",
+            "祲",
+            "穄",
+            "竑",
+            "筦",
+            "纰",
+            "绔"
           ]
         },
         {
-          "count": 6000,
-          "found": 5756,
+          "count": 8000,
+          "found": 7438,
           "missing": [
             "猿",
             "啰",
@@ -781,6 +1623,7 @@
             "壬",
             "宓",
             "戈",
+            "呒",
             "睹",
             "掳",
             "瞭",
@@ -990,12 +1833,329 @@
             "绔",
             "缒",
             "缣",
-            "缵"
+            "缵",
+            "羼",
+            "翃",
+            "翛",
+            "耏",
+            "苾",
+            "萩",
+            "虒",
+            "裈",
+            "觭",
+            "跂",
+            "蹾",
+            "郫",
+            "鄜",
+            "鄹",
+            "醭",
+            "锖",
+            "锜",
+            "锿",
+            "陞",
+            "陧",
+            "雹",
+            "骍",
+            "麑",
+            "黧",
+            "龢",
+            "𧿹",
+            "㑊",
+            "㙍",
+            "㛃",
+            "㛹",
+            "㟃",
+            "㬊",
+            "㶲",
+            "㸌",
+            "㺄",
+            "㿠",
+            "䂮",
+            "䃅",
+            "䌹",
+            "䏡",
+            "䗖",
+            "䗛",
+            "䗴",
+            "䝙",
+            "䢺",
+            "䢼",
+            "䲠",
+            "亹",
+            "佖",
+            "侂",
+            "俫",
+            "倻",
+            "凘",
+            "剕",
+            "勍",
+            "勚",
+            "匜",
+            "匼",
+            "咫",
+            "咺",
+            "哿",
+            "噇",
+            "嚭",
+            "圢",
+            "圲",
+            "坉",
+            "坋",
+            "坽",
+            "垎",
+            "垙",
+            "埫",
+            "堎",
+            "堧",
+            "堲",
+            "堼",
+            "墦",
+            "奭",
+            "姈",
+            "娀",
+            "婫",
+            "媓",
+            "孅",
+            "岞",
+            "岵",
+            "峃",
+            "嶍",
+            "嶓",
+            "幖",
+            "幪",
+            "廆",
+            "弸",
+            "忭",
+            "忳",
+            "忺",
+            "悈",
+            "悰",
+            "惔",
+            "憕",
+            "抃",
+            "挓",
+            "掭",
+            "摛",
+            "旰",
+            "旵",
+            "昄",
+            "昺",
+            "晐",
+            "暲",
+            "朏",
+            "朓",
+            "枨",
+            "柙",
+            "棐",
+            "棓",
+            "欂",
+            "毐",
+            "汈",
+            "汋",
+            "汜",
+            "汭",
+            "汴",
+            "沘",
+            "泙",
+            "洣",
+            "洮",
+            "淟",
+            "淯",
+            "湴",
+            "溠",
+            "滧",
+            "滫",
+            "炌",
+            "炟",
+            "炻",
+            "烠",
+            "烻",
+            "焆",
+            "焌",
+            "焞",
+            "煁",
+            "煓",
+            "煴",
+            "熛",
+            "熻",
+            "燋",
+            "爔",
+            "爟",
+            "犨",
+            "珋",
+            "琀",
+            "瑔",
+            "瑬",
+            "璬",
+            "瓀",
+            "瓘",
+            "瓻",
+            "疢",
+            "痓",
+            "瘵",
+            "皦",
+            "眊",
+            "眍",
+            "瞀",
+            "矰",
+            "砄",
+            "砘",
+            "砜",
+            "砫",
+            "砬",
+            "砮",
+            "硁",
+            "硖",
+            "硭",
+            "硿",
+            "碈",
+            "碏",
+            "碡",
+            "磻",
+            "礞",
+            "礵",
+            "祃",
+            "祏",
+            "祾",
+            "稌",
+            "稑",
+            "穙",
+            "穜",
+            "箓",
+            "篚",
+            "簝",
+            "簠",
+            "糵",
+            "綦",
+            "縠",
+            "繄",
+            "纴",
+            "罶",
+            "羓",
+            "羖",
+            "羝",
+            "羱",
+            "翈",
+            "翷",
+            "肭",
+            "肷",
+            "胈",
+            "臾",
+            "芏",
+            "茋",
+            "莿",
+            "蒄",
+            "蓊",
+            "薸",
+            "虸",
+            "蚆",
+            "蚲",
+            "蛃",
+            "蜐",
+            "蜣",
+            "蝘",
+            "蝣",
+            "蝥",
+            "蝼",
+            "蝾",
+            "螅",
+            "螠",
+            "蟏",
+            "蠋",
+            "蠖",
+            "袆",
+            "袗",
+            "襚",
+            "襫",
+            "觖",
+            "觟",
+            "訄",
+            "訚",
+            "讱",
+            "谼",
+            "豇",
+            "豮",
+            "赜",
+            "赪",
+            "跱",
+            "踒",
+            "踣",
+            "踶",
+            "蹐",
+            "蹒",
+            "蹢",
+            "轵",
+            "辿",
+            "邗",
+            "邘",
+            "邲",
+            "邾",
+            "邿",
+            "郿",
+            "鄃",
+            "鄑",
+            "鄫",
+            "酺",
+            "醑",
+            "锬",
+            "阂",
+            "隺",
+            "雊",
+            "雱",
+            "霅",
+            "鞁",
+            "颛",
+            "馝",
+            "馞",
+            "骙",
+            "髃",
+            "髢",
+            "魆",
+            "魋",
+            "鲝",
+            "鲿",
+            "鳑",
+            "鳚",
+            "鳤",
+            "鸤",
+            "鹁",
+            "鹒",
+            "鹖",
+            "鹙",
+            "鹚",
+            "麀",
+            "麖",
+            "齇",
+            "𠅤",
+            "𠳐",
+            "𥔲",
+            "𥕢",
+            "𦈡",
+            "𦒍",
+            "𦙶",
+            "𦝼",
+            "𦭜",
+            "𦰡",
+            "𨐈",
+            "𨟠",
+            "𨭉",
+            "𩽾",
+            "𪤗",
+            "𪾢",
+            "𫄧",
+            "𫍲",
+            "𫐄",
+            "𫖯",
+            "𫖳",
+            "𫗧",
+            "𫛭",
+            "𫠊",
+            "𫫇"
           ]
         },
         {
-          "count": 8000,
-          "found": 7438,
+          "count": 8105,
+          "found": 7519,
           "missing": [
             "猿",
             "啰",
@@ -1031,6 +2191,7 @@
             "壬",
             "宓",
             "戈",
+            "呒",
             "睹",
             "掳",
             "瞭",
@@ -1558,8 +2719,1179 @@
             "𫛭",
             "𫠊",
             "𫫇",
-            "𫷷"
+            "𫷷",
+            "𬉼",
+            "𬊤",
+            "𬌗",
+            "𬒔",
+            "𬘘",
+            "𬘫",
+            "𬘬",
+            "𬙂",
+            "𬙋",
+            "𬜯",
+            "𬤝",
+            "𬨎",
+            "𬬹",
+            "𬱖",
+            "𬴂",
+            "𬴊",
+            "𬶨",
+            "𬶮",
+            "𬷕",
+            "𬸚",
+            "𬸣",
+            "𬸦",
+            "𬸪"
           ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6430,
+          "missing": [
+            "哀",
+            "雹",
+            "卞",
+            "磋",
+            "殆",
+            "佃",
+            "刁",
+            "睹",
+            "兑",
+            "钒",
+            "烽",
+            "戈",
+            "耿",
+            "阂",
+            "宦",
+            "卉",
+            "嘉",
+            "艰",
+            "臼",
+            "踞",
+            "垦",
+            "粱",
+            "晾",
+            "掳",
+            "靡",
+            "庙",
+            "亩",
+            "暮",
+            "鞘",
+            "囚",
+            "壬",
+            "叁",
+            "孰",
+            "伺",
+            "巳",
+            "搪",
+            "戌",
+            "绚",
+            "驯",
+            "邑",
+            "尹",
+            "猿",
+            "拄",
+            "孬",
+            "匕",
+            "囟",
+            "叵",
+            "赜",
+            "仉",
+            "仫",
+            "伥",
+            "倬",
+            "偃",
+            "陧",
+            "邗",
+            "邙",
+            "邬",
+            "邾",
+            "郢",
+            "郫",
+            "鄞",
+            "鄹",
+            "哿",
+            "巯",
+            "坳",
+            "堍",
+            "芏",
+            "苄",
+            "荃",
+            "蓊",
+            "蘼",
+            "掭",
+            "揶",
+            "捩",
+            "弋",
+            "吆",
+            "呒",
+            "呙",
+            "吣",
+            "唢",
+            "辔",
+            "囡",
+            "囵",
+            "屺",
+            "岵",
+            "嵝",
+            "徂",
+            "徇",
+            "徼",
+            "狒",
+            "忖",
+            "忭",
+            "悒",
+            "汜",
+            "汴",
+            "洮",
+            "湟",
+            "宓",
+            "遒",
+            "咫",
+            "羼",
+            "孑",
+            "孓",
+            "骓",
+            "骠",
+            "纰",
+            "绔",
+            "绗",
+            "绺",
+            "绻",
+            "缒",
+            "缗",
+            "缟",
+            "缢",
+            "缣",
+            "缭",
+            "缵",
+            "幺",
+            "甾",
+            "玑",
+            "枨",
+            "柙",
+            "柝",
+            "殁",
+            "轵",
+            "辍",
+            "旮",
+            "旰",
+            "杲",
+            "晖",
+            "氕",
+            "氙",
+            "氚",
+            "刖",
+            "肟",
+            "肭",
+            "肷",
+            "炻",
+            "砘",
+            "砜",
+            "砬",
+            "硭",
+            "硖",
+            "硗",
+            "碚",
+            "碡",
+            "礞",
+            "眍",
+            "睑",
+            "睃",
+            "睥",
+            "瞀",
+            "畈",
+            "钆",
+            "钬",
+            "铟",
+            "铵",
+            "锖",
+            "锬",
+            "锿",
+            "鸩",
+            "鸲",
+            "鹁",
+            "鹚",
+            "鹬",
+            "疔",
+            "瘃",
+            "瘼",
+            "瘵",
+            "瘳",
+            "耋",
+            "颛",
+            "虺",
+            "蛭",
+            "蜣",
+            "蜚",
+            "蝾",
+            "蝣",
+            "蝼",
+            "蝤",
+            "蝥",
+            "螅",
+            "蠖",
+            "舐",
+            "笕",
+            "篚",
+            "臾",
+            "舻",
+            "羝",
+            "羟",
+            "艮",
+            "綦",
+            "豇",
+            "醑",
+            "醭",
+            "鹾",
+            "踅",
+            "踔",
+            "踣",
+            "蹒",
+            "蹼",
+            "觖",
+            "霁",
+            "霏",
+            "隹",
+            "麈",
+            "黧",
+            "鼾"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 7519,
+          "missing": [
+            "猿",
+            "啰",
+            "嘉",
+            "晾",
+            "庙",
+            "哀",
+            "兑",
+            "暮",
+            "靡",
+            "吆",
+            "叁",
+            "吽",
+            "刁",
+            "幺",
+            "孬",
+            "拄",
+            "廋",
+            "尹",
+            "囡",
+            "嚄",
+            "炆",
+            "瘆",
+            "孰",
+            "霏",
+            "巳",
+            "蘼",
+            "孑",
+            "垚",
+            "唵",
+            "绗",
+            "亩",
+            "壬",
+            "宓",
+            "戈",
+            "呒",
+            "睹",
+            "掳",
+            "瞭",
+            "艮",
+            "甪",
+            "齉",
+            "耿",
+            "蹼",
+            "囚",
+            "磋",
+            "戌",
+            "卞",
+            "绺",
+            "殁",
+            "卉",
+            "旮",
+            "佺",
+            "霁",
+            "粱",
+            "舐",
+            "晖",
+            "䁖",
+            "踅",
+            "骓",
+            "乂",
+            "嫚",
+            "殆",
+            "坳",
+            "笕",
+            "偃",
+            "艰",
+            "旻",
+            "珺",
+            "醨",
+            "鹾",
+            "绚",
+            "菂",
+            "铵",
+            "犇",
+            "祎",
+            "窸",
+            "羟",
+            "燊",
+            "玑",
+            "瞋",
+            "辍",
+            "匕",
+            "咇",
+            "辔",
+            "驯",
+            "缐",
+            "蝲",
+            "钆",
+            "鞘",
+            "柝",
+            "蒟",
+            "邑",
+            "鳉",
+            "鸲",
+            "屃",
+            "虺",
+            "邬",
+            "伺",
+            "咉",
+            "囟",
+            "徼",
+            "潽",
+            "荃",
+            "铟",
+            "骉",
+            "刖",
+            "垦",
+            "姮",
+            "婳",
+            "宦",
+            "忖",
+            "慬",
+            "氚",
+            "缟",
+            "蝤",
+            "叕",
+            "捩",
+            "毌",
+            "炣",
+            "焜",
+            "牤",
+            "甾",
+            "睑",
+            "绻",
+            "缢",
+            "缭",
+            "臼",
+            "苄",
+            "蛭",
+            "踞",
+            "郢",
+            "钒",
+            "靬",
+            "鸩",
+            "鹬",
+            "䶮",
+            "呙",
+            "埼",
+            "妧",
+            "嫄",
+            "昳",
+            "椪",
+            "氙",
+            "烜",
+            "煋",
+            "燚",
+            "狒",
+            "瘳",
+            "皛",
+            "耋",
+            "肟",
+            "郤",
+            "隹",
+            "㸆",
+            "伈",
+            "叵",
+            "吣",
+            "哃",
+            "唢",
+            "坬",
+            "孓",
+            "屺",
+            "峣",
+            "嵝",
+            "巯",
+            "弋",
+            "徂",
+            "徛",
+            "愔",
+            "慥",
+            "搪",
+            "曈",
+            "杲",
+            "氕",
+            "泇",
+            "渼",
+            "炘",
+            "甦",
+            "畤",
+            "疔",
+            "瘼",
+            "矻",
+            "硗",
+            "稙",
+            "縢",
+            "缗",
+            "耑",
+            "脩",
+            "舻",
+            "虓",
+            "蜚",
+            "褯",
+            "踔",
+            "遒",
+            "邙",
+            "鄞",
+            "钬",
+            "驲",
+            "骠",
+            "麈",
+            "鼾",
+            "仉",
+            "仫",
+            "伥",
+            "佃",
+            "倬",
+            "咡",
+            "囵",
+            "垕",
+            "垟",
+            "堍",
+            "妘",
+            "屾",
+            "岠",
+            "徇",
+            "悒",
+            "揶",
+            "暵",
+            "沚",
+            "湟",
+            "瀔",
+            "烔",
+            "烺",
+            "烽",
+            "熇",
+            "牁",
+            "牂",
+            "猇",
+            "甡",
+            "畈",
+            "瘃",
+            "眬",
+            "睃",
+            "睥",
+            "碚",
+            "礌",
+            "祲",
+            "穄",
+            "竑",
+            "筦",
+            "纰",
+            "绔",
+            "缒",
+            "缣",
+            "缵",
+            "羼",
+            "翃",
+            "翛",
+            "耏",
+            "苾",
+            "萩",
+            "虒",
+            "裈",
+            "觭",
+            "跂",
+            "蹾",
+            "郫",
+            "鄜",
+            "鄹",
+            "醭",
+            "锖",
+            "锜",
+            "锿",
+            "陞",
+            "陧",
+            "雹",
+            "骍",
+            "麑",
+            "黧",
+            "龢",
+            "𧿹",
+            "㑊",
+            "㙍",
+            "㛃",
+            "㛹",
+            "㟃",
+            "㬊",
+            "㶲",
+            "㸌",
+            "㺄",
+            "㿠",
+            "䂮",
+            "䃅",
+            "䌹",
+            "䏡",
+            "䗖",
+            "䗛",
+            "䗴",
+            "䝙",
+            "䢺",
+            "䢼",
+            "䲠",
+            "亹",
+            "佖",
+            "侂",
+            "俫",
+            "倻",
+            "凘",
+            "剕",
+            "勍",
+            "勚",
+            "匜",
+            "匼",
+            "咫",
+            "咺",
+            "哿",
+            "噇",
+            "嚭",
+            "圢",
+            "圲",
+            "坉",
+            "坋",
+            "坽",
+            "垎",
+            "垙",
+            "埫",
+            "堎",
+            "堧",
+            "堲",
+            "堼",
+            "墦",
+            "奭",
+            "姈",
+            "娀",
+            "婫",
+            "媓",
+            "孅",
+            "岞",
+            "岵",
+            "峃",
+            "嶍",
+            "嶓",
+            "幖",
+            "幪",
+            "廆",
+            "弸",
+            "忭",
+            "忳",
+            "忺",
+            "悈",
+            "悰",
+            "惔",
+            "憕",
+            "抃",
+            "挓",
+            "掭",
+            "摛",
+            "旰",
+            "旵",
+            "昄",
+            "昺",
+            "晐",
+            "暲",
+            "朏",
+            "朓",
+            "枨",
+            "柙",
+            "棐",
+            "棓",
+            "欂",
+            "毐",
+            "汈",
+            "汋",
+            "汜",
+            "汭",
+            "汴",
+            "沘",
+            "泙",
+            "洣",
+            "洮",
+            "淟",
+            "淯",
+            "湴",
+            "溠",
+            "滧",
+            "滫",
+            "炌",
+            "炟",
+            "炻",
+            "烠",
+            "烻",
+            "焆",
+            "焌",
+            "焞",
+            "煁",
+            "煓",
+            "煴",
+            "熛",
+            "熻",
+            "燋",
+            "爔",
+            "爟",
+            "犨",
+            "珋",
+            "琀",
+            "瑔",
+            "瑬",
+            "璬",
+            "瓀",
+            "瓘",
+            "瓻",
+            "疢",
+            "痓",
+            "瘵",
+            "皦",
+            "眊",
+            "眍",
+            "瞀",
+            "矰",
+            "砄",
+            "砘",
+            "砜",
+            "砫",
+            "砬",
+            "砮",
+            "硁",
+            "硖",
+            "硭",
+            "硿",
+            "碈",
+            "碏",
+            "碡",
+            "磻",
+            "礞",
+            "礵",
+            "祃",
+            "祏",
+            "祾",
+            "稌",
+            "稑",
+            "穙",
+            "穜",
+            "箓",
+            "篚",
+            "簝",
+            "簠",
+            "糵",
+            "綦",
+            "縠",
+            "繄",
+            "纴",
+            "罶",
+            "羓",
+            "羖",
+            "羝",
+            "羱",
+            "翈",
+            "翷",
+            "肭",
+            "肷",
+            "胈",
+            "臾",
+            "芏",
+            "茋",
+            "莿",
+            "蒄",
+            "蓊",
+            "薸",
+            "虸",
+            "蚆",
+            "蚲",
+            "蛃",
+            "蜐",
+            "蜣",
+            "蝘",
+            "蝣",
+            "蝥",
+            "蝼",
+            "蝾",
+            "螅",
+            "螠",
+            "蟏",
+            "蠋",
+            "蠖",
+            "袆",
+            "袗",
+            "襚",
+            "襫",
+            "觖",
+            "觟",
+            "訄",
+            "訚",
+            "讱",
+            "谼",
+            "豇",
+            "豮",
+            "赜",
+            "赪",
+            "跱",
+            "踒",
+            "踣",
+            "踶",
+            "蹐",
+            "蹒",
+            "蹢",
+            "轵",
+            "辿",
+            "邗",
+            "邘",
+            "邲",
+            "邾",
+            "邿",
+            "郿",
+            "鄃",
+            "鄑",
+            "鄫",
+            "酺",
+            "醑",
+            "锬",
+            "阂",
+            "隺",
+            "雊",
+            "雱",
+            "霅",
+            "鞁",
+            "颛",
+            "馝",
+            "馞",
+            "骙",
+            "髃",
+            "髢",
+            "魆",
+            "魋",
+            "鲝",
+            "鲿",
+            "鳑",
+            "鳚",
+            "鳤",
+            "鸤",
+            "鹁",
+            "鹒",
+            "鹖",
+            "鹙",
+            "鹚",
+            "麀",
+            "麖",
+            "齇",
+            "𠅤",
+            "𠳐",
+            "𥔲",
+            "𥕢",
+            "𦈡",
+            "𦒍",
+            "𦙶",
+            "𦝼",
+            "𦭜",
+            "𦰡",
+            "𨐈",
+            "𨟠",
+            "𨭉",
+            "𩽾",
+            "𪤗",
+            "𪾢",
+            "𫄧",
+            "𫍲",
+            "𫐄",
+            "𫖯",
+            "𫖳",
+            "𫗧",
+            "𫛭",
+            "𫠊",
+            "𫫇",
+            "𫷷",
+            "𬉼",
+            "𬊤",
+            "𬌗",
+            "𬒔",
+            "𬘘",
+            "𬘫",
+            "𬘬",
+            "𬙂",
+            "𬙋",
+            "𬜯",
+            "𬤝",
+            "𬨎",
+            "𬬹",
+            "𬱖",
+            "𬴂",
+            "𬴊",
+            "𬶨",
+            "𬶮",
+            "𬷕",
+            "𬸚",
+            "𬸣",
+            "𬸦",
+            "𬸪"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3709,
+          "missing": [
+            "哀",
+            "雹",
+            "卞",
+            "磋",
+            "殆",
+            "佃",
+            "刁",
+            "睹",
+            "兑",
+            "钒",
+            "烽",
+            "戈",
+            "耿",
+            "阂",
+            "宦",
+            "卉",
+            "嘉",
+            "艰",
+            "臼",
+            "踞",
+            "垦",
+            "粱",
+            "晾",
+            "掳",
+            "靡",
+            "庙",
+            "亩",
+            "暮",
+            "鞘",
+            "囚",
+            "壬",
+            "叁",
+            "孰",
+            "伺",
+            "巳",
+            "搪",
+            "戌",
+            "绚",
+            "驯",
+            "邑",
+            "尹",
+            "猿",
+            "拄"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2721,
+          "missing": [
+            "孬",
+            "匕",
+            "囟",
+            "叵",
+            "赜",
+            "仉",
+            "仫",
+            "伥",
+            "倬",
+            "偃",
+            "陧",
+            "邗",
+            "邙",
+            "邬",
+            "邾",
+            "郢",
+            "郫",
+            "鄞",
+            "鄹",
+            "哿",
+            "巯",
+            "坳",
+            "堍",
+            "芏",
+            "苄",
+            "荃",
+            "蓊",
+            "蘼",
+            "掭",
+            "揶",
+            "捩",
+            "弋",
+            "吆",
+            "呒",
+            "呙",
+            "吣",
+            "唢",
+            "辔",
+            "囡",
+            "囵",
+            "屺",
+            "岵",
+            "嵝",
+            "徂",
+            "徇",
+            "徼",
+            "狒",
+            "忖",
+            "忭",
+            "悒",
+            "汜",
+            "汴",
+            "洮",
+            "湟",
+            "宓",
+            "遒",
+            "咫",
+            "羼",
+            "孑",
+            "孓",
+            "骓",
+            "骠",
+            "纰",
+            "绔",
+            "绗",
+            "绺",
+            "绻",
+            "缒",
+            "缗",
+            "缟",
+            "缢",
+            "缣",
+            "缭",
+            "缵",
+            "幺",
+            "甾",
+            "玑",
+            "枨",
+            "柙",
+            "柝",
+            "殁",
+            "轵",
+            "辍",
+            "旮",
+            "旰",
+            "杲",
+            "晖",
+            "氕",
+            "氙",
+            "氚",
+            "刖",
+            "肟",
+            "肭",
+            "肷",
+            "炻",
+            "砘",
+            "砜",
+            "砬",
+            "硭",
+            "硖",
+            "硗",
+            "碚",
+            "碡",
+            "礞",
+            "眍",
+            "睑",
+            "睃",
+            "睥",
+            "瞀",
+            "畈",
+            "钆",
+            "钬",
+            "铟",
+            "铵",
+            "锖",
+            "锬",
+            "锿",
+            "鸩",
+            "鸲",
+            "鹁",
+            "鹚",
+            "鹬",
+            "疔",
+            "瘃",
+            "瘼",
+            "瘵",
+            "瘳",
+            "耋",
+            "颛",
+            "虺",
+            "蛭",
+            "蜣",
+            "蜚",
+            "蝾",
+            "蝣",
+            "蝼",
+            "蝤",
+            "蝥",
+            "螅",
+            "蠖",
+            "舐",
+            "笕",
+            "篚",
+            "臾",
+            "舻",
+            "羝",
+            "羟",
+            "艮",
+            "綦",
+            "豇",
+            "醑",
+            "醭",
+            "鹾",
+            "踅",
+            "踔",
+            "踣",
+            "蹒",
+            "蹼",
+            "觖",
+            "霁",
+            "霏",
+            "隹",
+            "麈",
+            "黧",
+            "鼾"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73116138,
+        "coverage": 0.999801164159846,
+        "meanInputKeysAmongCovered": 1.5626622948821505,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "f/",
+          "choice": {
+            "code": "f/",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lkn",
+          "choice": {
+            "code": "lkn",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "fbyg",
+          "choice": {
+            "code": "fbyg",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "yzdb",
+          "choice": {
+            "code": "yzdb",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "spcc",
+          "choice": {
+            "code": "spcc",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "sxdo",
+          "choice": {
+            "code": "sxdo",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "qje",
+          "choice": {
+            "code": "qje",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "fjlg",
+          "choice": {
+            "code": "fjlg",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "nknj",
+          "choice": {
+            "code": "nknj",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -1603,17 +3935,6 @@
           },
           "previousCodeActuallyFirst": true,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "f/",
-          "choice": {
-            "code": "f/",
-            "keys": 2
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -1623,7 +3944,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "1c9d20ad6674cb6eefcc2038944d124b6a27aa462802b3c10b7d2035e46d6dc2",
+      "observationsSha256": "ee82d365525508b6efed4f3e47dfd4f085809c80aea69888f0e6e3c287503532",
       "cohorts": [
         {
           "count": 500,
@@ -1710,6 +4031,237 @@
             "𪨰",
             "𪾢"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8080,
+          "missing": [
+            "瘐",
+            "奄",
+            "鹡",
+            "嬿",
+            "墼",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "帼",
+            "羕",
+            "䏡",
+            "厣",
+            "疫",
+            "罟",
+            "蒺",
+            "螠",
+            "闱",
+            "鱾",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𬬮"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6625,
+          "missing": [
+            "奄",
+            "疫",
+            "厣",
+            "谧",
+            "墼",
+            "苜",
+            "蒺",
+            "帼",
+            "嵝",
+            "闱",
+            "罟",
+            "瘐",
+            "黟"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8080,
+          "missing": [
+            "瘐",
+            "奄",
+            "鹡",
+            "嬿",
+            "墼",
+            "嵝",
+            "碶",
+            "苜",
+            "谧",
+            "帼",
+            "羕",
+            "䏡",
+            "厣",
+            "疫",
+            "罟",
+            "蒺",
+            "螠",
+            "闱",
+            "鱾",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𬬮"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3750,
+          "missing": [
+            "奄",
+            "疫"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2875,
+          "missing": [
+            "厣",
+            "谧",
+            "墼",
+            "苜",
+            "蒺",
+            "帼",
+            "嵝",
+            "闱",
+            "罟",
+            "瘐",
+            "黟"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130633,
+        "coverage": 0.9999993709890209,
+        "meanInputKeysAmongCovered": 1.5725933481254017,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "ydo",
+          "choice": {
+            "code": "ydo",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lb",
+          "choice": {
+            "code": "lb",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "db",
+          "choice": {
+            "code": "db",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "yea",
+          "choice": {
+            "code": "yea",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "muoe",
+          "choice": {
+            "code": "muoe",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "ny",
+          "choice": {
+            "code": "ny",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "ke",
+          "choice": {
+            "code": "ke",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "jneu",
+          "choice": {
+            "code": "jneu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "myoaa",
+          "choice": {
+            "code": "myoaa",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dd",
+          "choice": {
+            "code": "dd",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -1744,17 +4296,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "ydo",
-          "choice": {
-            "code": "ydo",
-            "keys": 3
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -1764,7 +4305,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "77749c8e014836fed5870c7e0807f5871a00a6a057c6cd4b1a7fe54cf99d2e46",
+      "observationsSha256": "ab6b0e9b954ac6287092cd350abf88da52f4be70fb05dc5f21457c4a0c07e4e6",
       "cohorts": [
         {
           "count": 500,
@@ -1823,6 +4364,169 @@
             "士",
             "尜"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6636,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3751,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2885,
+          "missing": [
+            "尜"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130471,
+        "coverage": 0.9999971557764423,
+        "meanInputKeysAmongCovered": 1.5762346724117229,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "ydii",
+          "choice": {
+            "code": "ydii",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lb",
+          "choice": {
+            "code": "lb",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "db",
+          "choice": {
+            "code": "db",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "yeea",
+          "choice": {
+            "code": "yeea",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "muei",
+          "choice": {
+            "code": "muei",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "ny",
+          "choice": {
+            "code": "ny",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "ke",
+          "choice": {
+            "code": "ke",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "jnie",
+          "choice": {
+            "code": "jnie",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "myeiae",
+          "choice": {
+            "code": "myeiae",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dd",
+          "choice": {
+            "code": "dd",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -1866,17 +4570,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "ydii",
-          "choice": {
-            "code": "ydii",
-            "keys": 4
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -1886,55 +4579,70 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "f1e691c51a2ee1dd950cabad04db997dbfdd0871dea2a9cc2aa530ba3a4f50fc",
+      "observationsSha256": "284f5ce33e8d435bc9c3e3bfcd3ffa169f14e445df6e7f218aa18fe7a4323986",
       "cohorts": [
         {
           "count": 500,
-          "found": 500,
-          "missing": []
+          "found": 499,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 1000,
-          "found": 1000,
-          "missing": []
+          "found": 999,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 1500,
-          "found": 1500,
-          "missing": []
+          "found": 1499,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 2000,
-          "found": 2000,
-          "missing": []
+          "found": 1999,
+          "missing": [
+            "嗯"
+          ]
         },
         {
           "count": 3000,
-          "found": 2999,
+          "found": 2998,
           "missing": [
+            "嗯",
             "螈"
           ]
         },
         {
           "count": 4000,
-          "found": 3999,
+          "found": 3997,
           "missing": [
-            "螈"
+            "嗯",
+            "螈",
+            "呒"
           ]
         },
         {
           "count": 5000,
-          "found": 4998,
+          "found": 4996,
           "missing": [
+            "嗯",
             "螈",
+            "呒",
             "雉"
           ]
         },
         {
           "count": 6000,
-          "found": 5996,
+          "found": 5994,
           "missing": [
+            "嗯",
             "螈",
+            "呒",
             "雉",
             "苜",
             "畴"
@@ -1942,9 +4650,11 @@
         },
         {
           "count": 8000,
-          "found": 7981,
+          "found": 7979,
           "missing": [
+            "嗯",
             "螈",
+            "呒",
             "雉",
             "苜",
             "畴",
@@ -1964,6 +4674,229 @@
             "黡",
             "𫖯"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8083,
+          "missing": [
+            "嗯",
+            "螈",
+            "呒",
+            "雉",
+            "苜",
+            "畴",
+            "鹌",
+            "黼",
+            "㫰",
+            "囫",
+            "囹",
+            "幪",
+            "廪",
+            "犄",
+            "竫",
+            "罨",
+            "茆",
+            "踉",
+            "髃",
+            "黡",
+            "𫖯",
+            "𬬮"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6623,
+          "missing": [
+            "畴",
+            "苜",
+            "茆",
+            "呒",
+            "嗯",
+            "囫",
+            "囹",
+            "廪",
+            "犄",
+            "黼",
+            "罨",
+            "雉",
+            "鹌",
+            "螈",
+            "踉"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8083,
+          "missing": [
+            "嗯",
+            "螈",
+            "呒",
+            "雉",
+            "苜",
+            "畴",
+            "鹌",
+            "黼",
+            "㫰",
+            "囫",
+            "囹",
+            "幪",
+            "廪",
+            "犄",
+            "竫",
+            "罨",
+            "茆",
+            "踉",
+            "髃",
+            "黡",
+            "𫖯",
+            "𬬮"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3751,
+          "missing": [
+            "畴"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2872,
+          "missing": [
+            "苜",
+            "茆",
+            "呒",
+            "嗯",
+            "囫",
+            "囹",
+            "廪",
+            "犄",
+            "黼",
+            "罨",
+            "雉",
+            "鹌",
+            "螈",
+            "踉"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73070724,
+        "coverage": 0.9991801662336541,
+        "meanInputKeysAmongCovered": 1.5355542118345509,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lhi",
+          "choice": {
+            "code": "lhi",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dso",
+          "choice": {
+            "code": "dso",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "rda",
+          "choice": {
+            "code": "rda",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "nev",
+          "choice": {
+            "code": "nev",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "pnuo",
+          "choice": {
+            "code": "pnuo",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "wzv",
+          "choice": {
+            "code": "wzv",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "msoaao",
+          "choice": {
+            "code": "msoaao",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "deiu",
+          "choice": {
+            "code": "deiu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -2004,14 +4937,6 @@
           },
           "previousCodeActuallyFirst": true,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "NA",
-          "choice": null,
-          "previousCodeActuallyFirst": false,
-          "userRouteChoice": null
         }
       ]
     },
@@ -2021,7 +4946,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "52e0cf41e4951ca8023d0b7436fbbcb2a2d48383dee30c0c3d789ab02e0d9a6b",
+      "observationsSha256": "be31d2d03e4862a6e3c9d3d8047f61483a05337617d7d0481cf98b9e0278d81f",
       "cohorts": [
         {
           "count": 500,
@@ -2076,7 +5001,27 @@
         },
         {
           "count": 8000,
-          "found": 7985,
+          "found": 7986,
+          "missing": [
+            "螈",
+            "猡",
+            "苜",
+            "愫",
+            "黼",
+            "㫰",
+            "㮾",
+            "囫",
+            "廪",
+            "桹",
+            "檗",
+            "罨",
+            "螟",
+            "黡"
+          ]
+        },
+        {
+          "count": 8105,
+          "found": 8089,
           "missing": [
             "螈",
             "猡",
@@ -2092,8 +5037,194 @@
             "罨",
             "螟",
             "黡",
-            "𬀩"
+            "𬀩",
+            "𬬮"
           ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6628,
+          "missing": [
+            "螟",
+            "苜",
+            "囫",
+            "猡",
+            "廪",
+            "愫",
+            "檗",
+            "黼",
+            "罨",
+            "螈"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8089,
+          "missing": [
+            "螈",
+            "猡",
+            "苜",
+            "愫",
+            "黼",
+            "㫰",
+            "㮾",
+            "囫",
+            "廪",
+            "桹",
+            "檗",
+            "罨",
+            "螟",
+            "黡",
+            "𬀩",
+            "𬬮"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3751,
+          "missing": [
+            "螟"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2877,
+          "missing": [
+            "苜",
+            "囫",
+            "猡",
+            "廪",
+            "愫",
+            "檗",
+            "黼",
+            "罨",
+            "螈"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130542,
+        "coverage": 0.9999981266412145,
+        "meanInputKeysAmongCovered": 1.5184906601676766,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "rmoi",
+          "choice": {
+            "code": "rmoi",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "wei",
+          "choice": {
+            "code": "wei",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dpou",
+          "choice": {
+            "code": "dpou",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "rea",
+          "choice": {
+            "code": "rea",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "muoe",
+          "choice": {
+            "code": "muoe",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "nd",
+          "choice": {
+            "code": "nd",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "kjuo",
+          "choice": {
+            "code": "kjuo",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "pxeu",
+          "choice": {
+            "code": "pxeu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "mtoa",
+          "choice": {
+            "code": "mtoa",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dliu",
+          "choice": {
+            "code": "dliu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -2128,17 +5259,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "rmoi",
-          "choice": {
-            "code": "rmoi",
-            "keys": 4
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -2148,7 +5268,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "d1c0ef89af0c0a8927433c44882dadedbb4715bf404a2dfd4170bdda1ebeccad",
+      "observationsSha256": "a8b91a6ac4ce41386e523b5a32ad964917ecd8dade4bb7721f598445b430b73c",
       "cohorts": [
         {
           "count": 500,
@@ -2181,16 +5301,18 @@
         },
         {
           "count": 4000,
-          "found": 3999,
+          "found": 3998,
           "missing": [
-            "庄"
+            "庄",
+            "呒"
           ]
         },
         {
           "count": 5000,
-          "found": 4992,
+          "found": 4991,
           "missing": [
             "庄",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -2202,9 +5324,10 @@
         },
         {
           "count": 6000,
-          "found": 5984,
+          "found": 5983,
           "missing": [
             "庄",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -2224,9 +5347,10 @@
         },
         {
           "count": 8000,
-          "found": 7958,
+          "found": 7957,
           "missing": [
             "庄",
+            "呒",
             "瘐",
             "奄",
             "牲",
@@ -2269,6 +5393,296 @@
             "𪾢",
             "𫖯"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8061,
+          "missing": [
+            "庄",
+            "呒",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "蝼",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯",
+            "𬬮"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6613,
+          "missing": [
+            "狡",
+            "牲",
+            "奄",
+            "疫",
+            "庄",
+            "厣",
+            "谧",
+            "郗",
+            "墼",
+            "苜",
+            "蒺",
+            "呒",
+            "帼",
+            "闱",
+            "犄",
+            "罟",
+            "雉",
+            "嵇",
+            "鹉",
+            "瘐",
+            "蜮",
+            "蝼",
+            "蠼",
+            "黝",
+            "黟"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8061,
+          "missing": [
+            "庄",
+            "呒",
+            "瘐",
+            "奄",
+            "牲",
+            "狡",
+            "鹡",
+            "雉",
+            "嬿",
+            "黝",
+            "墼",
+            "嵇",
+            "碶",
+            "苜",
+            "谧",
+            "鹉",
+            "帼",
+            "羕",
+            "蜮",
+            "蠼",
+            "襜",
+            "郗",
+            "䏡",
+            "厣",
+            "廆",
+            "悆",
+            "扺",
+            "犄",
+            "疫",
+            "罟",
+            "茋",
+            "蒺",
+            "蝼",
+            "螠",
+            "闱",
+            "馧",
+            "髃",
+            "鳂",
+            "黟",
+            "黡",
+            "𪨰",
+            "𪾢",
+            "𫖯",
+            "𬬮"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3747,
+          "missing": [
+            "狡",
+            "牲",
+            "奄",
+            "疫",
+            "庄"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2866,
+          "missing": [
+            "厣",
+            "谧",
+            "郗",
+            "墼",
+            "苜",
+            "蒺",
+            "呒",
+            "帼",
+            "闱",
+            "犄",
+            "罟",
+            "雉",
+            "嵇",
+            "鹉",
+            "瘐",
+            "蜮",
+            "蝼",
+            "蠼",
+            "黝",
+            "黟"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130091,
+        "coverage": 0.999991959598789,
+        "meanInputKeysAmongCovered": 1.5437624575087703,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "xno",
+          "choice": {
+            "code": "xno",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lsi",
+          "choice": {
+            "code": "lsi",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dsou",
+          "choice": {
+            "code": "dsou",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "xha",
+          "choice": {
+            "code": "xha",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "NA",
+          "choice": null,
+          "previousCodeActuallyFirst": false,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "ndvv",
+          "choice": {
+            "code": "ndvv",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "kwu",
+          "choice": {
+            "code": "kwu",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "wpvu",
+          "choice": {
+            "code": "wpvu",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "mdoaao",
+          "choice": {
+            "code": "mdoaao",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dn",
+          "choice": {
+            "code": "dn",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -2306,17 +5720,6 @@
           "choice": null,
           "previousCodeActuallyFirst": false,
           "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "xno",
-          "choice": {
-            "code": "xno",
-            "keys": 3
-          },
-          "previousCodeActuallyFirst": true,
-          "userRouteChoice": null
         }
       ]
     },
@@ -2326,7 +5729,7 @@
       "queryOptions": {
         "character": false
       },
-      "observationsSha256": "22f2c0163135adc8c2e0b2c282663a19765f7a47adf74af72d5ee899e705ee74",
+      "observationsSha256": "64ba759f0e754e321e6f27f6e83c564f3418fdcc3bade09bc7a24b5174718036",
       "cohorts": [
         {
           "count": 500,
@@ -2385,6 +5788,169 @@
             "士",
             "尜"
           ]
+        },
+        {
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        }
+      ],
+      "standards": [
+        {
+          "name": "GB2312∩通用规范",
+          "count": 6638,
+          "found": 6636,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "通用规范",
+          "count": 8105,
+          "found": 8103,
+          "missing": [
+            "士",
+            "尜"
+          ]
+        },
+        {
+          "name": "GB2312一级∩规范",
+          "count": 3752,
+          "found": 3751,
+          "missing": [
+            "士"
+          ]
+        },
+        {
+          "name": "GB2312二级∩规范",
+          "count": 2886,
+          "found": 2885,
+          "missing": [
+            "尜"
+          ]
+        }
+      ],
+      "weighted": {
+        "totalFrequency": 73130679,
+        "coveredFrequency": 73130471,
+        "coverage": 0.9999971557764423,
+        "meanInputKeysAmongCovered": 1.5614596274103034,
+        "fullSetMeanInputKeys": null
+      },
+      "focus": [
+        {
+          "text": "嗯",
+          "rank": 110,
+          "previousMinimum": "xno",
+          "choice": {
+            "code": "xno",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "俩",
+          "rank": 220,
+          "previousMinimum": "lsu",
+          "choice": {
+            "code": "lsu",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "嗲",
+          "rank": 1185,
+          "previousMinimum": "dsu",
+          "choice": {
+            "code": "dsu",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "欸",
+          "rank": 1650,
+          "previousMinimum": "xwu",
+          "choice": {
+            "code": "xwu",
+            "keys": 3
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呒",
+          "rank": 3164,
+          "previousMinimum": "mjvi",
+          "choice": {
+            "code": "mjvi",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "耨",
+          "rank": 3354,
+          "previousMinimum": "ndavv",
+          "choice": {
+            "code": "ndavv",
+            "keys": 5
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "剋",
+          "rank": 3424,
+          "previousMinimum": "kwiv",
+          "choice": {
+            "code": "kwiv",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "尢",
+          "rank": 3526,
+          "previousMinimum": "wpiv",
+          "choice": {
+            "code": "wpiv",
+            "keys": 4
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "呣",
+          "rank": 4207,
+          "previousMinimum": "mdviav",
+          "choice": {
+            "code": "mdviav",
+            "keys": 6
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
+        },
+        {
+          "text": "扽",
+          "rank": 4289,
+          "previousMinimum": "dn",
+          "choice": {
+            "code": "dn",
+            "keys": 2
+          },
+          "previousCodeActuallyFirst": true,
+          "userRouteChoice": null
         }
       ],
       "extras": [
@@ -2427,17 +5993,6 @@
           "previousMinimum": "NA",
           "choice": null,
           "previousCodeActuallyFirst": false,
-          "userRouteChoice": null
-        },
-        {
-          "text": "嗯",
-          "rank": 0,
-          "previousMinimum": "xno",
-          "choice": {
-            "code": "xno",
-            "keys": 3
-          },
-          "previousCodeActuallyFirst": true,
           "userRouteChoice": null
         }
       ]

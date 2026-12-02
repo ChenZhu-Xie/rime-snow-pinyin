@@ -2,13 +2,19 @@
 
 ## 当前生产方案无选重复查
 
-最新首选覆盖率单独记录在 [单字首选覆盖率](../reports/单字首选覆盖率.md)，与下文历史含选重报告区分。固定使用 8000 字表，并把「吋、矽、砲、丶、嗯」作为额外字集；这五字不在原 8000 字中。未找到首选只说明已枚举的路径没有无选重结果，不能直接推出词库缺字。冰雪一拼尚未接入本评测器，声笔小鹤、小鹤音形本轮未复测。
+主要呈现 GB2312 与通用规范的 **6638 字交集**和完整 **8105 字规范集**，不再以整数 k 字作为主报告。GB2312 的一级 3755 字、二级 3008 字分别与规范表交集为 3752、2886 字，作为两项辅助统计；它们不是两个标准各自的同名分级。GB2312 全部 6763 字中另有 125 字不在规范字表，本轮没有完成这 125 字的扩展实测，不能把交集结果标为完整 GB2312 覆盖率。已采集的扩展缓存保留在 `output/character-standard-sets/`，当前报告只用完整通过审计的 `output/character-8105/`。
+
+GB2312 成员按 Python 严格 `gb2312` 编码器的 16～87 区导出，排除 55 区末五个空位，固定表在 `scripts/data/gb2312-hanzi.tsv`，保留字、区位、级别；运行 `python scripts/experiments/export-gb2312-hanzi.py --check` 可重建核对。数量和标准定位参见[国家标准委说明](https://www.sac.gov.cn/jdbnhbz/bzgs/art/2021/art_5e8ba919bec34784b55960ea23175ad3.html)。测试同时验证 6763、3755、3008、6638 四项数量及唯一性。若续跑完整 GB2312，给采集输入生成器增加 `--gb2312` 并使用独立输出目录；规范表外 125 字没有冻结频次，不能补零频来计算全 GB2312 的加权均键。
+
+最新首选覆盖率单独记录在 [单字首选覆盖率](../reports/单字首选覆盖率.md)，与下文历史含选重报告区分。主字集改为完整 8105 个通用规范汉字，逐字核对冻结频次表与 `tygf-pinyin.tsv` 一致，不再按旧 `common` 标记过滤或截断为 8000 字。「嗯、俩」等十字及原排名截掉的 95 字均纳入；「吋、矽、砲、丶」单列表外补查。未找到首选只说明已枚举的路径没有无选重结果，不能直接推出词库缺字。冰雪一拼尚未接入本评测器，声笔小鹤、小鹤音形本轮未复测。
+
+旧 8000 字结果保存在提交 `4e9313f` 和本地 `output/character-current-no-selection/`，只用于历史比较。新结果在 `output/character-8105/`；同部署指纹的旧观测经独立抽查后复用，新增路径串行补测共 64.68 秒。字频覆盖率以完整 8105 字冻结频次总和作分母；条件加权均键只对已获首选字求平均，未获首选字不按零键处理，存在缺测时完整字集均键为 null。冻结频次不是新采集的现代日常输入频率，输入键数也尚不含确认空格，不可据此发布实际单字码长排名。选重可达与最终上屏须另行补证，本轮未获首选仍标记待核实。
 
 采集输入支持 `--extra-characters <字串>` 和 `--expand-unknown-shapes`。后者为兰道、键道、莲道没有部件记录的汉字，枚举裸音码后的一至四位任意形辅，再由实际引擎验证；不能只查该字本身的词典码。清韵沿用现有单字报告的持续单字模式，通过 `--qingyun-character-mode` 显式选择；其他方案保持默认字词模式。采集副本排除桌面键位图助手，不影响前台显隐。
 
 ```powershell
-$base = 'output/character-current-no-selection'
-bun scripts/prepare-character-conflict-probes.ts "$base/input.json" --all-characters --extra-characters 吋矽砲丶嗯 --expand-unknown-shapes --qingyun-character-mode
+$base = 'output/character-8105'
+bun scripts/prepare-character-conflict-probes.ts "$base/input.json" --normative-8105 --extra-characters 吋矽砲丶 --expand-unknown-shapes --qingyun-character-mode
 $schemas = @('snow_landao','snow_jiandao','snow_liandao','snow_huandao','snow_hedao','snow_lanpin','snow_hepin','snow_sanpin','snow_sipin','snow_qingyun')
 ./scripts/experiments/benchmark-character-oracle.ps1 -Mode collect -Parallelism 1 -Schemas $schemas -InputPath "$base/input.json" -OutputBase "$base/run"
 bun scripts/experiments/summarize-character-coverage.ts $base
