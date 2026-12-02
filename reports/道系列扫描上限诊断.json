@@ -1,0 +1,1185 @@
+{
+  "note": "隔离副本诊断，不是生产覆盖率；单次整串耗时不是逐键性能门禁。",
+  "result": [
+    {
+      "schema": "snow_landao",
+      "limit": 100,
+      "fingerprint": "977ce312dc48a0b99270449ef8aee0cb10964e647b2c8043ec3a4faf84246e87",
+      "rows": [
+        {
+          "text": "嵇",
+          "code": "xfuvvu",
+          "candidates": [
+            "僁",
+            "儶",
+            "凞",
+            "卥",
+            "厀",
+            "吚"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xf",
+              "candidates": [
+                "系",
+                "洗",
+                "戏",
+                "细",
+                "西",
+                "习"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfu",
+              "candidates": [
+                "兮",
+                "系",
+                "希",
+                "稀",
+                "膝",
+                "息"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuv",
+              "candidates": [
+                "稀",
+                "膝",
+                "牺",
+                "僁",
+                "儶",
+                "凞"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuvv",
+              "candidates": [
+                "牺",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuvvu",
+              "candidates": [
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀",
+                "吚"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 115.04650000000038
+        },
+        {
+          "text": "茋",
+          "code": "efiiua",
+          "candidates": [
+            "呮",
+            "倁",
+            "巵",
+            "憄",
+            "戠",
+            "搘"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "e",
+              "candidates": [
+                "这",
+                "正",
+                "中",
+                "知",
+                "着",
+                "展"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "ef",
+              "candidates": [
+                "只",
+                "之",
+                "纸",
+                "指",
+                "致",
+                "直"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efi",
+              "candidates": [
+                "指",
+                "值",
+                "止",
+                "执",
+                "置",
+                "掷"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efii",
+              "candidates": [
+                "芝",
+                "芷",
+                "黹",
+                "𦭜",
+                "倁",
+                "呮"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efiiu",
+              "candidates": [
+                "倁",
+                "呮",
+                "巵",
+                "憄",
+                "戠",
+                "搘"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efiiua",
+              "candidates": [
+                "呮",
+                "倁",
+                "巵",
+                "憄",
+                "戠",
+                "搘"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 108.29960000000028
+        }
+      ]
+    },
+    {
+      "schema": "snow_landao",
+      "limit": 1000,
+      "fingerprint": "3f3765eb3e1b9020222a35585c0f53e304ff0a8e04238ae32ff807d2b91b79ad",
+      "rows": [
+        {
+          "text": "嵇",
+          "code": "xfuvvu",
+          "candidates": [
+            "嵇",
+            "僁",
+            "儶",
+            "凞",
+            "卥",
+            "厀"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xf",
+              "candidates": [
+                "系",
+                "洗",
+                "戏",
+                "细",
+                "西",
+                "习"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfu",
+              "candidates": [
+                "兮",
+                "系",
+                "希",
+                "稀",
+                "膝",
+                "息"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuv",
+              "candidates": [
+                "稀",
+                "膝",
+                "牺",
+                "僁",
+                "儶",
+                "凞"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuvv",
+              "candidates": [
+                "牺",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xfuvvu",
+              "candidates": [
+                "嵇",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "xfuvvu",
+          "elapsedMs": 103.79080000000022
+        },
+        {
+          "text": "茋",
+          "code": "efiiua",
+          "candidates": [
+            "倁",
+            "茋",
+            "呮",
+            "巵",
+            "憄",
+            "戠"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "e",
+              "candidates": [
+                "这",
+                "正",
+                "中",
+                "知",
+                "着",
+                "展"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "ef",
+              "candidates": [
+                "只",
+                "之",
+                "纸",
+                "指",
+                "致",
+                "直"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efi",
+              "candidates": [
+                "指",
+                "值",
+                "止",
+                "执",
+                "置",
+                "掷"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efii",
+              "candidates": [
+                "芝",
+                "芷",
+                "黹",
+                "𦭜",
+                "倁",
+                "呮"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efiiu",
+              "candidates": [
+                "茋",
+                "倁",
+                "呮",
+                "巵",
+                "憄",
+                "戠"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "efiiua",
+              "candidates": [
+                "倁",
+                "茋",
+                "呮",
+                "巵",
+                "憄",
+                "戠"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "efiiu",
+          "elapsedMs": 107.07909999999993
+        }
+      ]
+    },
+    {
+      "schema": "snow_jiandao",
+      "limit": 100,
+      "fingerprint": "977ce312dc48a0b99270449ef8aee0cb10964e647b2c8043ec3a4faf84246e87",
+      "rows": [
+        {
+          "text": "嵇",
+          "code": "xkuvvu",
+          "candidates": [
+            "僁",
+            "儶",
+            "凞",
+            "卥",
+            "厀",
+            "吚"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xk",
+              "candidates": [
+                "系",
+                "洗",
+                "戏",
+                "细",
+                "西",
+                "习"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xku",
+              "candidates": [
+                "兮",
+                "系",
+                "希",
+                "稀",
+                "膝",
+                "息"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuv",
+              "candidates": [
+                "稀",
+                "膝",
+                "牺",
+                "僁",
+                "儶",
+                "凞"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuvv",
+              "candidates": [
+                "牺",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuvvu",
+              "candidates": [
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀",
+                "吚"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 108.26040000000012
+        },
+        {
+          "text": "茋",
+          "code": "fkiiua",
+          "candidates": [
+            "呮",
+            "倁",
+            "巵",
+            "憄",
+            "戠",
+            "搘"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "f",
+              "candidates": [
+                "这",
+                "至",
+                "中",
+                "知",
+                "着",
+                "发"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fk",
+              "candidates": [
+                "只",
+                "之",
+                "纸",
+                "指",
+                "致",
+                "直"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fki",
+              "candidates": [
+                "指",
+                "值",
+                "止",
+                "执",
+                "置",
+                "掷"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkii",
+              "candidates": [
+                "芝",
+                "芷",
+                "黹",
+                "𦭜",
+                "倁",
+                "呮"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkiiu",
+              "candidates": [
+                "倁",
+                "呮",
+                "巵",
+                "憄",
+                "戠",
+                "搘"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkiiua",
+              "candidates": [
+                "呮",
+                "倁",
+                "巵",
+                "憄",
+                "戠",
+                "搘"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 91.63450000000012
+        },
+        {
+          "text": "髃",
+          "code": "xdiaia",
+          "candidates": [
+            "劦",
+            "儶",
+            "協",
+            "嗋",
+            "嚡",
+            "垥"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xd",
+              "candidates": [
+                "写",
+                "O",
+                "o",
+                "些",
+                "偶",
+                "谢"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdi",
+              "candidates": [
+                "些",
+                "偶",
+                "蝎",
+                "斜",
+                "携",
+                "藕"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdia",
+              "candidates": [
+                "蝎",
+                "儶",
+                "劦",
+                "協",
+                "嗋",
+                "嚡"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdiai",
+              "candidates": [
+                "儶",
+                "劦",
+                "協",
+                "嗋",
+                "嚡",
+                "垥"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdiaia",
+              "candidates": [
+                "劦",
+                "儶",
+                "協",
+                "嗋",
+                "嚡",
+                "垥"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 113.90430000000015
+        },
+        {
+          "text": "𫖯",
+          "code": "tcuovu",
+          "candidates": [
+            "晀",
+            "斢",
+            "宨",
+            "窱",
+            "罀",
+            "脁"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "t",
+              "candidates": [
+                "他",
+                "天",
+                "同",
+                "特",
+                "头",
+                "她"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tc",
+              "candidates": [
+                "跳",
+                "T",
+                "t",
+                "条",
+                "挑",
+                "调"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcu",
+              "candidates": [
+                "条",
+                "鲦",
+                "笤",
+                "朓",
+                "宨",
+                "斢"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuo",
+              "candidates": [
+                "宨",
+                "斢",
+                "晀",
+                "窱",
+                "罀",
+                "脁"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuov",
+              "candidates": [
+                "斢",
+                "宨",
+                "晀",
+                "窱",
+                "罀",
+                "脁"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuovu",
+              "candidates": [
+                "晀",
+                "斢",
+                "宨",
+                "窱",
+                "罀",
+                "脁"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": null,
+          "elapsedMs": 95.48570000000018
+        }
+      ]
+    },
+    {
+      "schema": "snow_jiandao",
+      "limit": 1000,
+      "fingerprint": "3f3765eb3e1b9020222a35585c0f53e304ff0a8e04238ae32ff807d2b91b79ad",
+      "rows": [
+        {
+          "text": "嵇",
+          "code": "xkuvvu",
+          "candidates": [
+            "嵇",
+            "僁",
+            "儶",
+            "凞",
+            "卥",
+            "厀"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xk",
+              "candidates": [
+                "系",
+                "洗",
+                "戏",
+                "细",
+                "西",
+                "习"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xku",
+              "candidates": [
+                "兮",
+                "系",
+                "希",
+                "稀",
+                "膝",
+                "息"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuv",
+              "candidates": [
+                "稀",
+                "膝",
+                "牺",
+                "僁",
+                "儶",
+                "凞"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuvv",
+              "candidates": [
+                "牺",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xkuvvu",
+              "candidates": [
+                "嵇",
+                "僁",
+                "儶",
+                "凞",
+                "卥",
+                "厀"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "xkuvvu",
+          "elapsedMs": 86.94260000000031
+        },
+        {
+          "text": "茋",
+          "code": "fkiiua",
+          "candidates": [
+            "倁",
+            "茋",
+            "呮",
+            "巵",
+            "憄",
+            "戠"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "f",
+              "candidates": [
+                "这",
+                "至",
+                "中",
+                "知",
+                "着",
+                "发"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fk",
+              "candidates": [
+                "只",
+                "之",
+                "纸",
+                "指",
+                "致",
+                "直"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fki",
+              "candidates": [
+                "指",
+                "值",
+                "止",
+                "执",
+                "置",
+                "掷"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkii",
+              "candidates": [
+                "芝",
+                "芷",
+                "黹",
+                "𦭜",
+                "倁",
+                "呮"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkiiu",
+              "candidates": [
+                "茋",
+                "倁",
+                "呮",
+                "巵",
+                "憄",
+                "戠"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "fkiiua",
+              "candidates": [
+                "倁",
+                "茋",
+                "呮",
+                "巵",
+                "憄",
+                "戠"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "fkiiu",
+          "elapsedMs": 94.5936999999999
+        },
+        {
+          "text": "髃",
+          "code": "xdiaia",
+          "candidates": [
+            "髃",
+            "儶",
+            "劦",
+            "協",
+            "嗋",
+            "嚡"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "x",
+              "candidates": [
+                "想",
+                "下",
+                "小",
+                "向",
+                "心",
+                "消"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xd",
+              "candidates": [
+                "写",
+                "O",
+                "o",
+                "些",
+                "偶",
+                "谢"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdi",
+              "candidates": [
+                "些",
+                "偶",
+                "蝎",
+                "斜",
+                "携",
+                "藕"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdia",
+              "candidates": [
+                "蝎",
+                "儶",
+                "劦",
+                "協",
+                "嗋",
+                "嚡"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdiai",
+              "candidates": [
+                "骱",
+                "儶",
+                "劦",
+                "協",
+                "嗋",
+                "嚡"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "xdiaia",
+              "candidates": [
+                "髃",
+                "儶",
+                "劦",
+                "協",
+                "嗋",
+                "嚡"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "xdiaia",
+          "elapsedMs": 93.06190000000015
+        },
+        {
+          "text": "𫖯",
+          "code": "tcuovu",
+          "candidates": [
+            "斢",
+            "宨",
+            "𫖯",
+            "晀",
+            "窱",
+            "罀"
+          ],
+          "commit": "",
+          "completed": true,
+          "prefixes": [
+            {
+              "code": "t",
+              "candidates": [
+                "他",
+                "天",
+                "同",
+                "特",
+                "头",
+                "她"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tc",
+              "candidates": [
+                "跳",
+                "T",
+                "t",
+                "条",
+                "挑",
+                "调"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcu",
+              "candidates": [
+                "条",
+                "鲦",
+                "笤",
+                "朓",
+                "宨",
+                "斢"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuo",
+              "candidates": [
+                "𫖯",
+                "宨",
+                "斢",
+                "晀",
+                "窱",
+                "罀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuov",
+              "candidates": [
+                "宨",
+                "𫖯",
+                "斢",
+                "晀",
+                "窱",
+                "罀"
+              ],
+              "commit": "",
+              "completed": true
+            },
+            {
+              "code": "tcuovu",
+              "candidates": [
+                "斢",
+                "宨",
+                "𫖯",
+                "晀",
+                "窱",
+                "罀"
+              ],
+              "commit": "",
+              "completed": true
+            }
+          ],
+          "firstRoute": "tcuo",
+          "elapsedMs": 100.84580000000005
+        }
+      ]
+    }
+  ]
+}
