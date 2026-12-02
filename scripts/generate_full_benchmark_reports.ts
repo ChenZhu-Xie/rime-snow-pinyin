@@ -221,7 +221,8 @@ export function buildAlternatives(
 			if (commitOracle(input) !== alternative.word) return;
 		}
 		if (
-			process.env.BENCHMARK_SHORTEST === "1" &&
+			(process.env.BENCHMARK_SHORTEST === "1" ||
+				process.env.BENCHMARK_PHYSICAL === "1") &&
 			commitOracle &&
 			alternative.source !== "大写连接"
 		) {

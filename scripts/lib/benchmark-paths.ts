@@ -95,8 +95,15 @@ export function optimizeBenchmarkLine<Source extends string>(
 	text: string,
 	alternatives: Map<string, BenchmarkAlternative<Source>[]>,
 ): BenchmarkPathResult<Source> {
-	if (process.env.BENCHMARK_SHORTEST === "1")
-		return shortestBenchmarkLine(text, alternatives);
+	if (
+		process.env.BENCHMARK_SHORTEST === "1" ||
+		process.env.BENCHMARK_PHYSICAL === "1"
+	)
+		return shortestBenchmarkLine(
+			text,
+			alternatives,
+			process.env.BENCHMARK_SHORTEST !== "1",
+		);
 	const characters = [...text];
 	const best: Array<BenchmarkPathResult<Source> | undefined> = new Array(
 		characters.length + 1,
@@ -201,6 +208,7 @@ function isBetter<Source extends string>(
 export function shortestBenchmarkLine<S extends string>(
 	text: string,
 	alternatives: Map<string, BenchmarkAlternative<S>[]>,
+	preferSelection = false,
 ): BenchmarkPathResult<S> {
 	const chars = [...text];
 	const suffix = Array.from(
@@ -217,7 +225,11 @@ export function shortestBenchmarkLine<S extends string>(
 		codeLength: 0,
 	});
 	function better(a: BenchmarkPathResult<S>, b: BenchmarkPathResult<S>) {
-		return a.keys !== b.keys ? a.keys < b.keys : isBetter(a, b);
+		return preferSelection
+			? isBetter(a, b)
+			: a.keys !== b.keys
+				? a.keys < b.keys
+				: isBetter(a, b);
 	}
 	for (let i = chars.length - 1; i >= 0; i--) {
 		const han = /\p{Script=Han}/u.test(chars[i]);
@@ -258,7 +270,7 @@ export function shortestBenchmarkLine<S extends string>(
 							a.punctuationNeedsSeparator === true);
 					const keys = a.keyCost + Number(sep) + rest.keys;
 					const prev = suffix[i].get(first);
-					if (prev && prev.keys < keys) continue;
+					if (!preferSelection && prev && prev.keys < keys) continue;
 					const res = {
 						tokens: [{ ...a, start: i, end, separator: sep }, ...rest.tokens],
 						keys,

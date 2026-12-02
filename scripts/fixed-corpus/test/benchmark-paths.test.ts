@@ -303,3 +303,42 @@ test("只有冰雪四拼、冰雪鹤道和冰雪鹤拼启用结构略码", () =>
 		assert.equal(supportsStructuralAbbreviations(scheme), true, scheme);
 	}
 });
+
+test("真实边界的少选重优先仍保留较长首选，并计段末确认", () => {
+	const paths = new Map([
+		[
+			"甲",
+			[
+				alternative("甲", "abcd", { popppable: true }),
+				alternative("甲", "x2", { selectionCount: 1, instant: true }),
+			],
+		],
+	]);
+	const result = shortestBenchmarkLine("甲", paths, true);
+	assert.equal(result.keys, 5);
+	assert.equal(result.selectionCount, 0);
+	assert.equal(result.tokens[0].separator, true);
+});
+test("少选重目标按后继实际首键决定分隔，不能套静态可顶标志", () => {
+	const paths = new Map([
+		[
+			"甲",
+			[
+				alternative("甲", "ab", {
+					popppable: true,
+					canPopBefore: (k) => k === "z",
+				}),
+			],
+		],
+		[
+			"乙",
+			[
+				alternative("乙", "c", { instant: true }),
+				alternative("乙", "z", { instant: true }),
+			],
+		],
+	]);
+	const result = shortestBenchmarkLine("甲乙", paths, true);
+	assert.equal(result.keys, 3);
+	assert.equal(result.tokens[1].rawCode, "z");
+});
