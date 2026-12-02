@@ -18,6 +18,7 @@ import {
 } from "../lib/benchmark-schemes";
 const [schema, planArg, outputRoot = "output/single-bench-current"] =
 	process.argv.slice(2);
+const planPath = planArg && planArg !== "-" ? resolve(planArg) : null;
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.schemaId === schema)!;
 assert.ok(scheme);
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -31,7 +32,7 @@ mkdirSync(output, { recursive: true });
 prepareAllocationSource(source);
 const plan =
 	planArg && planArg !== "-"
-		? json(resolve(planArg)).result.find((r: any) => r.schema === schema)
+		? json(planPath!).result.find((r: any) => r.schema === schema)
 		: null;
 if (plan) {
 	const original = new Map(
@@ -206,9 +207,7 @@ try {
 		fingerprint: oracle.cacheDirectory().split(/[\\/]/).at(-1),
 		planSha256:
 			planArg && plan
-				? createHash("sha256")
-						.update(readFileSync(resolve(planArg)))
-						.digest("hex")
+				? createHash("sha256").update(readFileSync(planPath!)).digest("hex")
 				: null,
 		executions,
 		observedCodes: observed.size,
