@@ -107,6 +107,44 @@ if (scheme) {
 			},
 		);
 		alternatives = result.alternatives;
+		// Do not infer physical selection keys from a legacy candidate slot map.
+		const selectionChecks = new Map<
+			string,
+			ReturnType<typeof oracle.observePageSelections>
+		>();
+		let checkedSelections = 0,
+			rejectedSelections = 0;
+		for (const [word, paths] of alternatives) {
+			const verified = paths.filter((path) => {
+				if (!path.selectionCount) return true;
+				const match = path.displayCode.match(
+					/^(.*?)(?:\{PageDown\})*\[(?:Space|[0-9])\]$/u,
+				);
+				if (!match)
+					throw new Error(`Unsupported selected route: ${path.displayCode}`);
+				const code = match[1],
+					pages = (path.displayCode.match(/\{PageDown\}/gu) ?? []).length;
+				const cacheKey = code + "\t" + pages;
+				let outputs = selectionChecks.get(cacheKey);
+				if (!outputs) {
+					outputs = oracle.observePageSelections(code, pages);
+					selectionChecks.set(cacheKey, outputs);
+				}
+				checkedSelections++;
+				const selected = outputs.find((item) => item.text === word);
+				if (!selected) {
+					rejectedSelections++;
+					return false;
+				}
+				path.displayCode =
+					code +
+					"{PageDown}".repeat(pages) +
+					`[${selected.key === " " ? "Space" : selected.key}]`;
+				return true;
+			});
+			alternatives.set(word, verified);
+		}
+		console.log(JSON.stringify({ id, checkedSelections, rejectedSelections }));
 		if (process.env.BENCHMARK_SHORTEST === "1") {
 			for (const group of groups) {
 				for (const text of group.segments) {
@@ -140,6 +178,8 @@ if (scheme) {
 			cache: oracle.cacheDirectory(),
 			stats: oracle.cacheStats(),
 			singleCharacterAudit: result.singleCharacterFirstChoiceAudit,
+			checkedSelections,
+			rejectedSelections,
 		};
 	} finally {
 		oracle.close();
