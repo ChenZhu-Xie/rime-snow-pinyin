@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+	readFileSync,
+	writeFileSync,
+	mkdirSync,
+	existsSync,
+	renameSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import {
 	buildAlternatives,
@@ -81,35 +87,84 @@ if (scheme) {
 			);
 		};
 		const boundaries = new Map<string, boolean>();
-		const result = buildAlternatives(
-			corpus,
-			scheme.id,
-			(code) => {
-				if (++calls % 2000 === 0) {
-					Bun.gc(true);
-					console.log(
-						JSON.stringify({
-							id,
-							calls,
-							seconds: (Date.now() - started) / 1000,
-							...oracle.cacheStats(),
-						}),
-					);
+		const checkpoint = join(output, `${id}-validated-alternatives.json`);
+		const checkpointContract = createHash("sha256")
+			.update(readFileSync(join(output, "production-inputs.json")))
+			.update(
+				JSON.stringify([
+					id,
+					oracle.cacheDirectory(),
+					process.env.BENCHMARK_PHYSICAL,
+					process.env.BENCHMARK_SHORTEST,
+				]),
+			)
+			.digest("hex");
+		const saved = existsSync(checkpoint)
+			? JSON.parse(readFileSync(checkpoint, "utf8"))
+			: undefined;
+		if (saved)
+			assert.equal(
+				saved.contract,
+				checkpointContract,
+				"候选检查点输入或口径变化",
+			);
+		const result = saved
+			? {
+					alternatives: new Map<string, BenchmarkAlternative[]>(
+						saved.alternatives,
+					),
+					singleCharacterFirstChoiceAudit:
+						saved.singleCharacterFirstChoiceAudit,
 				}
-				return oracle.candidates(code);
-			},
-			(code) => {
-				progress("commit");
-				return oracle.committedText(code);
-			},
-			(input, key, word) => {
-				const cacheKey = JSON.stringify([input, key, word]);
-				if (boundaries.has(cacheKey)) return boundaries.get(cacheKey)!;
-				progress("boundary");
-				const result = oracle.boundaryMatches(input, key, word);
-				boundaries.set(cacheKey, result);
-				return result;
-			},
+			: buildAlternatives(
+					corpus,
+					scheme.id,
+					(code) => {
+						if (++calls % 2000 === 0) {
+							Bun.gc(true);
+							console.log(
+								JSON.stringify({
+									id,
+									calls,
+									seconds: (Date.now() - started) / 1000,
+									...oracle.cacheStats(),
+								}),
+							);
+						}
+						return oracle.candidates(code);
+					},
+					(code) => {
+						progress("commit");
+						return oracle.committedText(code);
+					},
+					(input, key, word) => {
+						const cacheKey = JSON.stringify([input, key, word]);
+						if (boundaries.has(cacheKey)) return boundaries.get(cacheKey)!;
+						progress("boundary");
+						const result = oracle.boundaryMatches(input, key, word);
+						boundaries.set(cacheKey, result);
+						return result;
+					},
+				);
+		if (!saved) {
+			writeFileSync(
+				checkpoint + ".next",
+				JSON.stringify({
+					contract: checkpointContract,
+					alternatives: [...result.alternatives],
+					singleCharacterFirstChoiceAudit:
+						result.singleCharacterFirstChoiceAudit,
+				}),
+			);
+			renameSync(checkpoint + ".next", checkpoint);
+		}
+		console.log(
+			JSON.stringify({
+				id,
+				stage: "validated-alternatives",
+				restored: !!saved,
+				words: result.alternatives.size,
+			}),
 		);
 		alternatives = result.alternatives;
 		// Do not infer physical selection keys from a legacy candidate slot map.
@@ -122,6 +177,7 @@ if (scheme) {
 		for (const [word, paths] of alternatives) {
 			const verified = paths.filter((path) => {
 				if (!path.selectionCount) return true;
+				progress("selection");
 				const match = path.displayCode.match(
 					/^(.*?)(?:\{PageDown\})*\[(?:Space|[0-9])\]$/u,
 				);

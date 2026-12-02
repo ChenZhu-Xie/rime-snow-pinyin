@@ -38,6 +38,17 @@ const fixedSources = new Set(["一简", "二简单字", "二简词", "630"]);
 export function undominatedBenchmarkAlternatives<
 	T extends BenchmarkAlternative,
 >(paths: T[], preserveSelectionPriority = false): T[] {
+	if (preserveSelectionPriority) {
+		// Invoke only after actual route validation and all derived routes exist.
+		// Same word: fewer selections always wins, regardless of one separator.
+		const minimum = new Map<string, number>();
+		for (const p of paths)
+			minimum.set(
+				p.word,
+				Math.min(minimum.get(p.word) ?? Infinity, p.selectionCount),
+			);
+		paths = paths.filter((p) => p.selectionCount === minimum.get(p.word));
+	}
 	const groupKey = (path: T) =>
 		path.word +
 		"\t" +

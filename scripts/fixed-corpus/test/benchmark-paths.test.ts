@@ -88,7 +88,10 @@ test("最短按键保留不同后继首键，并计算句末确认", () => {
 		alternative("甲", "qa2", { instant: true, selectionCount: 1 }),
 		alternative("甲", "qabcdef"),
 	];
-	assert.equal(undominatedBenchmarkAlternatives(priorityPaths, true).length, 2);
+	assert.deepEqual(
+		undominatedBenchmarkAlternatives(priorityPaths, true).map((p) => p.rawCode),
+		["qabcdef"],
+	);
 	assert.equal(undominatedBenchmarkAlternatives(priorityPaths).length, 1);
 	const alternatives = new Map([
 		["甲", [alternative("甲", "q", { popBefore: "b" })]],
@@ -105,6 +108,40 @@ test("最短按键保留不同后继首键，并计算句末确认", () => {
 	assert.equal(result.keys, 2);
 	assert.equal(result.tokens[1].displayCode, "b");
 	assert.equal(result.tokens[0].separator, false);
+});
+
+test("已验证候选按最少选重裁剪与完整池的全句目标一致", () => {
+	for (let seed = 0; seed < 32; seed++) {
+		const pool = new Map<string, BenchmarkAlternative[]>();
+		for (const [i, word] of ["甲", "乙", "丙", "甲乙", "乙丙"].entries()) {
+			pool.set(
+				word,
+				Array.from({ length: 6 }, (_, j) =>
+					alternative(
+						word,
+						(j % 2 ? "z" : "a") + "b".repeat((seed + i + j) % 5),
+						{
+							selectionCount: (seed + i + j) % 3,
+							instant: j % 3 === 0,
+							popBefore: (seed + j) % 2 ? "a" : "z",
+						},
+					),
+				),
+			);
+		}
+		const full = shortestBenchmarkLine("甲乙丙", pool, true);
+		const kept = new Map(
+			[...pool].map(([word, paths]) => [
+				word,
+				undominatedBenchmarkAlternatives(paths, true),
+			]),
+		);
+		const reduced = shortestBenchmarkLine("甲乙丙", kept, true);
+		assert.deepEqual(
+			[reduced.selectionCount, reduced.keys],
+			[full.selectionCount, full.keys],
+		);
+	}
 });
 
 test("最短按键允许选重短码胜过较长首选", () => {
