@@ -46,6 +46,9 @@ try{
   }
   Start-Sleep -Milliseconds 500
  }
+}catch{
+ [IO.File]::WriteAllText((Join-Path $base 'failure.json'), (@{error=$_.Exception.Message;wallSeconds=$elapsedBefore+$timer.Elapsed.TotalSeconds;sampledPeakWorkerBytes=$peak;minimumFreeBytes=$minimumFree;active=@($active|ForEach-Object{$_.Scheme})}|ConvertTo-Json))
+ throw
 }finally{
  foreach($job in $active){if(!$job.Process.HasExited){Stop-Process -Id $job.Process.Id -Force}}
 }

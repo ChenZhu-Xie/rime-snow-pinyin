@@ -46,8 +46,12 @@ const started = Date.now();
 if (scheme) {
 	const corpus = buildBenchmarkCorpus(groups.flatMap((g) => g.segments));
 	const oracle = new RimeCandidateOracle([scheme.schemaId], {
-		cacheRoot: join(output, "cache", id),
-		compiledCacheRoot: join(output, "compiled", id),
+		cacheRoot: join(process.env.BENCHMARK_CACHE_BASE ?? output, "cache", id),
+		compiledCacheRoot: join(
+			process.env.BENCHMARK_CACHE_BASE ?? output,
+			"compiled",
+			id,
+		),
 	});
 	try {
 		oracle.selectSchema(scheme.schemaId);
@@ -60,6 +64,22 @@ if (scheme) {
 			traditionalization: false,
 		});
 		let calls = 0;
+		const operations: Record<string, number> = {};
+		const progress = (stage: string) => {
+			operations[stage] = (operations[stage] ?? 0) + 1;
+			if (operations[stage] % 1000 !== 0) return;
+			Bun.gc(true);
+			console.log(
+				JSON.stringify({
+					id,
+					stage,
+					operations: operations[stage],
+					seconds: (Date.now() - started) / 1000,
+					rss: process.memoryUsage().rss,
+					...oracle.cacheStats(),
+				}),
+			);
+		};
 		const result = buildAlternatives(
 			corpus,
 			scheme.id,
@@ -77,13 +97,20 @@ if (scheme) {
 				}
 				return oracle.candidates(code);
 			},
-			(code) => oracle.committedText(code),
-			(input, key, word) => oracle.boundaryMatches(input, key, word),
+			(code) => {
+				progress("commit");
+				return oracle.committedText(code);
+			},
+			(input, key, word) => {
+				progress("boundary");
+				return oracle.boundaryMatches(input, key, word);
+			},
 		);
 		alternatives = result.alternatives;
 		if (process.env.BENCHMARK_SHORTEST === "1") {
 			for (const group of groups) {
 				for (const text of group.segments) {
+					progress("replay");
 					let path;
 					try {
 						path = optimizeBenchmarkLine(text, alternatives);
