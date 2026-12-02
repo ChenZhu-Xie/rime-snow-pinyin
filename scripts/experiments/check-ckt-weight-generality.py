@@ -53,7 +53,13 @@ for heldout in groups:
             lengths = train[:, 1] / train[:, 0]
             predictions.append(float(mixture @ costs / (mixture @ lengths)))
         error = np.array(predictions) / actual - 1
-        folds.append({"heldout": heldout, "weight": name, "weights1to4": weights.tolist(), "trainingTailTokenMass": float(train_mix[4]), "mape": float(np.mean(np.abs(error))), "maxAbsoluteRelativeError": float(np.max(np.abs(error))), "spearman": spearman(predictions, actual), "schemes": [{"id": s, "actual": float(a), "predicted": float(p), "relativeError": float(e)} for s, a, p, e in zip(ids, actual, predictions, error)]})
+        reference_index = ids.index("classic-shape")
+        relative_predictions = np.array(predictions) / predictions[reference_index]
+        relative_actual = actual / actual[reference_index]
+        reference_error = relative_predictions / relative_actual - 1
+        inverted = sum((predictions[i]-predictions[j])*(actual[i]-actual[j]) < 0 for i in range(len(ids)) for j in range(i))
+        comparable = sum(actual[i] != actual[j] for i in range(len(ids)) for j in range(i))
+        folds.append({"heldout": heldout, "weight": name, "weights1to4": weights.tolist(), "trainingTailTokenMass": float(train_mix[4]), "mape": float(np.mean(np.abs(error))), "maxAbsoluteRelativeError": float(np.max(np.abs(error))), "spearman": spearman(predictions, actual), "reference": "classic-shape", "referenceNormalizedMAPE": float(np.mean(np.abs(reference_error))), "rankInversions": int(inverted), "comparablePairs": int(comparable), "schemes": [{"id": s, "actual": float(a), "predicted": float(p), "relativeError": float(e)} for s, a, p, e in zip(ids, actual, predictions, error)]})
 
 ratios = []
 for (scheme, group), block in blocks.items():
@@ -64,7 +70,7 @@ out = {
     "definition": "Common segments; leave one corpus out; training-only mixture and per-scheme mean costs; no heldout outcomes in predictions. Not unseen-layout validation. Physical keys, not calibrated CKT milliseconds.",
     "limitations": ["四组语料数量有限且非随机代表全中文", "词长类别由方案最优切分产生，具有内生性", "测试方案成本来自该方案其他语料，不证明未知布局泛化", "同源词典与同族方案相关，十二方案不是十二独立样本", "未校准运动、认知、学习、纠错成本", "语料内分段相关，未把逐段当独立总体样本", "比较使用共同覆盖片段，排除造成的偏差须另报"],
     "ratios": ratios, "folds": folds,
-    "aggregate": {name: {"meanMAPE": float(np.mean([f["mape"] for f in folds if f["weight"] == name])), "worstMAPE": max(f["mape"] for f in folds if f["weight"] == name), "minimumSpearman": min(f["spearman"] for f in folds if f["weight"] == name)} for name in [*candidates, "train-only-empirical"]},
+    "aggregate": {name: {"meanMAPE": float(np.mean([f["mape"] for f in folds if f["weight"] == name])), "worstMAPE": max(f["mape"] for f in folds if f["weight"] == name), "minimumSpearman": min(f["spearman"] for f in folds if f["weight"] == name), "meanReferenceNormalizedMAPE": float(np.mean([f["referenceNormalizedMAPE"] for f in folds if f["weight"] == name])), "worstRankInversions": max(f["rankInversions"] for f in folds if f["weight"] == name)} for name in [*candidates, "train-only-empirical"]},
 }
 (base / "ckt-v6-generality.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(out["aggregate"]))
