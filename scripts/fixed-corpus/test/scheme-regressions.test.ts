@@ -461,7 +461,7 @@ test("fixed-candidate filtering streams through codes without custom entries", (
 	assert.match(filter, /if #fixed_phrases == 0 then/u);
 	assert.match(
 		filter,
-		/if seen_candidates >= env\.page_size and unresolved_fixed == 0/u,
+		/if unresolved_fixed == 0\s+and #free_candidates >= placeholder_count then\s+filter\.finalize/u,
 	);
 	assert.doesNotMatch(filter, /collectgarbage\(\)/u);
 });
