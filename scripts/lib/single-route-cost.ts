@@ -1,29 +1,38 @@
-/** 两轨都计选重和翻页；只区分首选的上屏确认成本。 */
+/** 用户指定的静态两轨口径：选重翻页均计，可顶免空格，不可顶加一。 */
 export interface SingleRouteCost {
 	encodingKeys: number;
 	pageKeys: number;
 	selectionKeys: number;
-	/** 已由自动提交、选重或顶功提交则为0；否则为实测所需确认键数。 */
-	confirmationKeys: number;
+	canPop: boolean;
 }
-export function singleRouteCosts(route: SingleRouteCost) {
-	for (const [name, value] of Object.entries(route)) {
+export interface SingleCostPolicy {
+	/** 小鹤按约定每字加空格，不按实际自动上屏减免。 */
+	spaceEveryCharacter?: boolean;
+}
+export function singleRouteCosts(
+	route: SingleRouteCost,
+	policy: SingleCostPolicy = {},
+) {
+	for (const name of ["encodingKeys", "pageKeys", "selectionKeys"] as const) {
+		const value = route[name];
 		if (!Number.isInteger(value) || value < 0)
 			throw new Error(`无效按键成本 ${name}: ${value}`);
 	}
-	if (route.selectionKeys > 0 && route.confirmationKeys > 0)
-		throw new Error("选重已上屏，不能重复追加确认成本");
+	if (typeof route.canPop !== "boolean")
+		throw new Error("必须明确路径是否可顶");
 	const encoding = route.encodingKeys + route.pageKeys + route.selectionKeys;
-	return { encoding, stream: encoding + route.confirmationKeys };
+	const spaceKeys = policy.spaceEveryCharacter || !route.canPop ? 1 : 0;
+	return { encoding, stream: encoding + spaceKeys };
 }
 /** 两轨分别优化；两轨最优路线可能不同。 */
 export function bestSingleRoutes<T extends SingleRouteCost>(
 	routes: readonly T[],
+	policy: SingleCostPolicy = {},
 ) {
 	let encoding: { route: T; keys: number } | null = null,
 		stream: { route: T; keys: number } | null = null;
 	for (const route of routes) {
-		const costs = singleRouteCosts(route);
+		const costs = singleRouteCosts(route, policy);
 		if (!encoding || costs.encoding < encoding.keys)
 			encoding = { route, keys: costs.encoding };
 		if (!stream || costs.stream < stream.keys)

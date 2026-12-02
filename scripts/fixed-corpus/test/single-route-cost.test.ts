@@ -4,67 +4,64 @@ import {
 	singleRouteCosts,
 	bestSingleRoutes,
 } from "../../lib/single-route-cost";
-test("两轨都计翻页选重，选重确认不重复计费", () => {
+test("两轨均计选重翻页，不可顶再加空格", () => {
 	assert.deepEqual(
 		singleRouteCosts({
 			encodingKeys: 3,
 			pageKeys: 2,
 			selectionKeys: 1,
-			confirmationKeys: 0,
+			canPop: false,
 		}),
-		{ encoding: 6, stream: 6 },
-	);
-	assert.throws(() =>
-		singleRouteCosts({
-			encodingKeys: 3,
-			pageKeys: 0,
-			selectionKeys: 1,
-			confirmationKeys: 1,
-		}),
+		{ encoding: 6, stream: 7 },
 	);
 });
-test("首选空格只计入单字流轨，自动或顶功提交不重复收键", () => {
+test("可顶字免空格，无需具体后继字或末字修正", () => {
 	assert.deepEqual(
 		singleRouteCosts({
 			encodingKeys: 3,
 			pageKeys: 0,
 			selectionKeys: 0,
-			confirmationKeys: 1,
-		}),
-		{ encoding: 3, stream: 4 },
-	);
-	assert.deepEqual(
-		singleRouteCosts({
-			encodingKeys: 3,
-			pageKeys: 0,
-			selectionKeys: 0,
-			confirmationKeys: 0,
+			canPop: true,
 		}),
 		{ encoding: 3, stream: 3 },
 	);
 });
-test("有首选长码也必须比较短码选重", () => {
-	const result = bestSingleRoutes([
-		{ encodingKeys: 6, pageKeys: 0, selectionKeys: 0, confirmationKeys: 1 },
-		{ encodingKeys: 3, pageKeys: 0, selectionKeys: 1, confirmationKeys: 0 },
-	]);
-	assert.equal(result.encoding?.keys, 4);
-	assert.equal(result.stream?.keys, 4);
+test("小鹤每字加一，不因可顶或选重而豁免", () => {
+	for (const canPop of [true, false])
+		for (const selectionKeys of [0, 1]) {
+			const result = singleRouteCosts(
+				{ encodingKeys: 3, pageKeys: 0, selectionKeys, canPop },
+				{ spaceEveryCharacter: true },
+			);
+			assert.equal(result.stream - result.encoding, 1);
+		}
 });
-test("两轨可选择不同路线，末字确认不能强行免费", () => {
-	const a = {
-		encodingKeys: 3,
-		pageKeys: 0,
-		selectionKeys: 0,
-		confirmationKeys: 2,
-	};
-	const b = {
-		encodingKeys: 3,
-		pageKeys: 0,
-		selectionKeys: 1,
-		confirmationKeys: 0,
-	};
+test("短码选重参与优化，两轨可选不同路线", () => {
+	const a = { encodingKeys: 3, pageKeys: 0, selectionKeys: 1, canPop: false };
+	const b = { encodingKeys: 4, pageKeys: 0, selectionKeys: 0, canPop: true };
 	const result = bestSingleRoutes([a, b]);
 	assert.equal(result.encoding?.route, a);
 	assert.equal(result.stream?.route, b);
+	assert.equal(
+		bestSingleRoutes([a, b], { spaceEveryCharacter: true }).stream?.keys,
+		5,
+	);
+});
+test("拒绝未指定顶功资格和非法计数", () => {
+	assert.throws(() =>
+		singleRouteCosts({
+			encodingKeys: -1,
+			pageKeys: 0,
+			selectionKeys: 0,
+			canPop: false,
+		}),
+	);
+	assert.throws(() =>
+		singleRouteCosts({
+			encodingKeys: 1,
+			pageKeys: 0,
+			selectionKeys: 0,
+			canPop: undefined as any,
+		}),
+	);
 });
