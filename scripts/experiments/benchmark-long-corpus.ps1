@@ -1,4 +1,4 @@
-param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy'))
+param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy'),[string]$WorkerScript='scripts/experiments/benchmark-long-corpus.ts')
 $ErrorActionPreference='Stop'
 $root=(Get-Location).Path
 $base=[IO.Path]::GetFullPath($OutputBase)
@@ -30,7 +30,7 @@ try{
   foreach($job in @($active.ToArray())){if($job.Process.HasExited){if($job.Process.ExitCode -ne 0){throw "Worker failed: $($job.Scheme)"};$active.Remove($job)|Out-Null}}
   while($pending.Count -gt 0 -and $active.Count -lt $Parallelism){
    $scheme=$pending.Dequeue()
-   $arguments=@('scripts/experiments/benchmark-long-corpus.ts',$scheme,$base)
+   $arguments=@($WorkerScript,$scheme,$base)
    $quoted=($arguments|ForEach-Object {'"'+$_+'"'}) -join ' '
    $process=Start-Process bun -ArgumentList $quoted -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $base "$scheme.stdout.log") -RedirectStandardError (Join-Path $base "$scheme.stderr.log") -PassThru
    $process.PriorityClass='BelowNormal'
