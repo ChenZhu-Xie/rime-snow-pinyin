@@ -47,20 +47,12 @@ try {
   Archive-MemoryFailure
   $pending=@(Get-Pending)
   if(!$pending.Count){break}
-  # Require 30 seconds of recovery, then retain the collector's 9.5/8 GiB thresholds.
-  $stable=0
-  while($stable -lt 3){
-   $free=[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1024
-   if($free -gt 9.5GB){$stable++}else{$stable=0}
-   Save-State 'waiting-for-memory' @{freeBytes=$free;requiredBytes=9.5GB;stableSamples=$stable;pending=$pending}
-   Start-Sleep -Seconds 10
-  }
-  Save-State 'collecting' @{pending=$pending;parallelism=1}
+  Save-State 'collecting' @{pending=$pending;parallelism=1;workerLimitBytes=4GB;systemFreeMemoryGate=$false}
   try {
    & scripts/experiments/benchmark-long-corpus.ps1 -Parallelism 1 -OutputBase $base -Schemes $pending
    if($LASTEXITCODE -ne 0){throw 'Collector nonzero exit'}
   } catch {
-   # Only explicit system-memory interruptions are retryable. All other failures stop.
+   # Only historical system-memory interruptions are retryable. New worker-budget failures stop.
    if(!(Test-Path -LiteralPath (Join-Path $base 'failure.json'))){throw}
    Archive-MemoryFailure
   }

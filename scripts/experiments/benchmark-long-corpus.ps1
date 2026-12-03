@@ -1,6 +1,5 @@
 param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy'))
 $ErrorActionPreference='Stop'
-$startFree=if($Parallelism -eq 1){9.5GB}else{11GB}
 $root=(Get-Location).Path
 $base=[IO.Path]::GetFullPath($OutputBase)
 [IO.Directory]::CreateDirectory($base)|Out-Null
@@ -27,19 +26,15 @@ try{
   $usage=0L
   foreach($job in $active){$job.Process.Refresh();if(!$job.Process.HasExited){$usage+=$job.Process.WorkingSet64}}
   $peak=[Math]::Max($peak,$usage)
-  if(($active.Count -gt 0 -and $free -lt 8GB) -or $usage -gt 4GB){throw "Memory limit reached: free=$free workers=$usage"}
+  if($usage -gt 4GB){throw "Memory limit reached: free=$free workers=$usage"}
   foreach($job in @($active.ToArray())){if($job.Process.HasExited){if($job.Process.ExitCode -ne 0){throw "Worker failed: $($job.Scheme)"};$active.Remove($job)|Out-Null}}
-  while($pending.Count -gt 0 -and $active.Count -lt $Parallelism -and $free -gt $startFree){
+  while($pending.Count -gt 0 -and $active.Count -lt $Parallelism){
    $scheme=$pending.Dequeue()
    $arguments=@('scripts/experiments/benchmark-long-corpus.ts',$scheme,$base)
    $quoted=($arguments|ForEach-Object {'"'+$_+'"'}) -join ' '
    $process=Start-Process bun -ArgumentList $quoted -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $base "$scheme.stdout.log") -RedirectStandardError (Join-Path $base "$scheme.stderr.log") -PassThru
    $process.PriorityClass='BelowNormal'
    $active.Add(@{Process=$process;Scheme=$scheme})
-  }
-  if($active.Count -eq 0 -and $pending.Count -gt 0){
-   Write-Host "Waiting for memory before starting a worker: free=$free required>$startFree"
-   Start-Sleep -Seconds 5
   }
   $status=@{parallelism=$Parallelism;wallSeconds=$elapsedBefore+$timer.Elapsed.TotalSeconds;sampledPeakWorkerBytes=$peak;minimumFreeBytes=$minimumFree;active=@($active|ForEach-Object{$_.Scheme});pending=$pending.Count} | ConvertTo-Json
   $temporary=Join-Path $base 'resources.next.json'

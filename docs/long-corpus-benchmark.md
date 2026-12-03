@@ -6,7 +6,7 @@
 
 候选缓存以部署文件、DLL、查询实现的摘要隔离，并用排序后的显式开关摘要区分文件。清韵长文评测采用 `character=false` 的字词模式，不能混用单字报告的 `character=true` 观测。每次计算仍独立抽查缓存首尾样本。中断后的完整 JSONL 记录可复用，残缺末行跳过后重新采集；旧格式缓存只允许由显式审计过的只读入口使用。
 
-资源限制为工作进程合计工作集不超过 4 GiB、系统可用内存至少 8 GiB；双进程低于 11 GiB、单进程低于 9.5 GiB 时不启动新进程。每 500 ms 左右采样，属于采样保护而非操作系统硬限制。长文候选生成周期性请求垃圾回收。外部方案生成在同一工作进程执行，清风版官方码表导出工具的短时子进程不计入工作进程峰值，系统可用内存检查仍覆盖整机。可以用 `-Parallelism 1` 串行；用 `-Schemes` 指定重跑范围。失败时调度器终止本次其余工作进程并报错，不输出成功汇总，已写候选保留供续跑。
+资源限制仅为工作进程合计工作集超过 4 GiB 时中断；系统可用内存只记录，不作为启动或中断门限。每 500 ms 左右采样，属于采样保护而非操作系统硬限制。长文候选生成周期性请求垃圾回收。外部方案生成在同一工作进程执行，清风版官方码表导出工具的短时子进程不计入工作进程峰值，系统可用内存检查仍覆盖整机。可以用 `-Parallelism 1` 串行；用 `-Schemes` 指定重跑范围。失败时调度器终止本次其余工作进程并报错，不输出成功汇总，已写候选保留供续跑。
 
 ```powershell
 $env:RIME_DLL = 'F:/Input_method/Rime/weasel-0.17.4/rime.dll'
@@ -17,7 +17,7 @@ bun scripts/experiments/summarize-long-corpus.ts
 
 全部路径 TSV／JSONL、候选缓存、编译缓存、日志、资源记录和汇总写入已被 Git 忽略的 `output/corpus-benchmark-current/`，不提交大语料或详细切分。每个方案独立保存结果，可以按方案续跑。汇总必须集齐十二方案且语料摘要一致，验证字符覆盖与按键加总，再分别提供各方案覆盖和十二方案共同片段的成绩；排除片段完整保留。纯汉字连续片段以非汉字分界，最长 80 字；标点成本未纳入，因此 5500 字对照不等同于正式混合文本报告的总键数。
 
-自动资源恢复入口为 `pwsh -NoProfile -File scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v4 -Publish`。它独占批次锁，验证输入后跳过已有完整摘要和路径的方案；仅当系统可用内存低于 8 GiB 且工作进程未超过 4 GiB 时，将失败记录和日志归档到批次的 `resource-interruptions/`，等待可用内存连续三次十秒采样高于 9.5 GiB 后串行续跑。其他失败必须人工排查，不自动重试。进度见 `supervisor.json`；全部收集完成后进入独立回放、正式混合文本报告和 CKT 分析，`-Publish` 启用已有的分阶段核验、提交及双远端推送。可先用 `-ValidateOnly` 检查待跑名单；恢复逻辑回归用 `scripts/experiments/test-resume-long-bench.ps1`，不会操作真实批次数据。
+自动资源恢复入口为 `pwsh -NoProfile -File scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v4 -Publish`。它独占批次锁，验证输入后跳过已有完整摘要和路径的方案；对旧规则留下的系统可用内存不足记录（低于 8 GiB 且工作进程未超过 4 GiB），将失败记录和日志归档到批次的 `resource-interruptions/` 后串行续跑。新运行不等待系统空闲内存；工作进程合计工作集超过 4 GiB 或其他失败必须排查，不自动重试。进度见 `supervisor.json`；全部收集完成后进入独立回放、正式混合文本报告和 CKT 分析，`-Publish` 启用已有的分阶段核验、提交及双远端推送。可先用 `-ValidateOnly` 检查待跑名单；恢复逻辑回归用 `scripts/experiments/test-resume-long-bench.ps1`，不会操作真实批次数据。
 
 `mueaa/` 曾在冻结版本的「追加是」实验中出现首候选为「母」、实际提交「母a是」的反例。实验已剔除此路径并重算替代路径；这不是修改生产输入行为。普通评测的结构略码与尾字键均通过 `committedText(input) === word` 检查后才进入切分池；追加字反事实实验也必须保留最终实际提交验证，不能只凭前缀首候选放行。
 
