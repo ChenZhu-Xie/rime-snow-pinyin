@@ -1,3 +1,4 @@
+import { terminalConnectorDominated } from "./lib/terminal-connector-pruning";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import {
 	candidateSelection,
@@ -486,6 +487,21 @@ export function buildAlternatives(
 				for (const [i, word] of candidates.slice(0, 6).entries()) {
 					if (!targetWords.has(word)) continue;
 					const select = [" ", "2", "3", "8", "9", "0"][i];
+					// BEGIN terminal connector pruning
+					if (
+						terminalConnectorDominated(
+							alternatives.get(word) ?? [],
+							input,
+							Number(i > 0),
+							input.length + countUpper(input) + Number(i > 0),
+							[...suffixOutputCodes(scheme)].some(([tail]) =>
+								targetWords.has(word + tail),
+							),
+							process.env.BENCHMARK_SHORTEST !== "1",
+						)
+					)
+						continue;
+					// END terminal connector pruning
 					if (commitOracle(input + select) !== word) continue;
 					const shift = countUpper(input);
 					// Connector previews accept and redispatch a following lowercase initial (connector.lua).

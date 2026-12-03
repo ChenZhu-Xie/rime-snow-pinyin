@@ -5,6 +5,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { plugin } from "bun";
 import { exact500Articles } from "../exact_500_articles";
+import {
+	undominatedBenchmarkAlternatives,
+	type BenchmarkAlternative,
+} from "../lib/benchmark-paths";
 type Observation = {
 	code: string;
 	candidates: string[];
@@ -13,36 +17,36 @@ type Observation = {
 };
 const [cacheArg, outputArg, id = "rc26-shape"] = process.argv.slice(2);
 const optimized = process.argv.includes("--optimized");
-if (optimized)
-	plugin({
-		name: "offline-terminal-connector-pruning",
-		setup(builder) {
-			builder.onLoad(
-				{ filter: /generate_full_benchmark_reports\.ts$/ },
-				(args) => {
-					let contents = readFileSync(args.path, "utf8");
-					const marker = "if (commitOracle(input + select) !== word) continue;";
-					assert.equal(contents.split(marker).length, 2);
-					contents = contents.replace(
-						marker,
-						`
-    // 此路径不会再用于尾字派生；只删最终必被严格支配的连接路径。
-    if (![...suffixOutputCodes(scheme)].some(([tail]) => targetWords.has(word + tail))) {
-      const known = alternatives.get(word) ?? [];
-      const selections = Number(i > 0);
-      const lower = input.length + countUpper(input) + selections;
-      if (known.some(p =>
-        (process.env.BENCHMARK_SHORTEST !== "1" && p.selectionCount < selections) ||
-        (p.selectionCount === selections && p.displayCode.replace(/^[⇧?]/u, "")[0] === input[0] && p.keyCost + Number(!p.instant) < lower)
-      )) continue;
-    }
-    ${marker}`,
+
+plugin({
+	name: "offline-terminal-connector-pruning",
+	setup(builder) {
+		builder.onLoad(
+			{ filter: /generate_full_benchmark_reports\.ts$/ },
+			(args) => {
+				let contents = readFileSync(args.path, "utf8");
+				const capture =
+					"const alternatives = new Map<string, Alternative[]>();";
+				assert.equal(contents.split(capture).length, 2);
+				contents = contents.replace(
+					capture,
+					capture + "\n globalThis.__benchAuditAlternatives = alternatives;",
+				);
+				if (!optimized) {
+					const start = contents.indexOf(
+						"\t\t\t\t\t// BEGIN terminal connector pruning",
 					);
-					return { contents, loader: "ts" };
-				},
-			);
-		},
-	});
+					const endMarker = "\t\t\t\t\t// END terminal connector pruning\n";
+					const end = contents.indexOf(endMarker, start);
+					assert.ok(start >= 0 && end > start);
+					contents =
+						contents.slice(0, start) + contents.slice(end + endMarker.length);
+				}
+				return { contents, loader: "ts" };
+			},
+		);
+	},
+});
 const { buildAlternatives, buildBenchmarkCorpus } = await import(
 	"../generate_full_benchmark_reports"
 );
@@ -97,6 +101,7 @@ const allSeen = new Set<string>();
 let stop =
 	"completed candidate generation (boundary checks intentionally not profiled)";
 let resultSha256: string | null = null;
+let missingInput: string | null = null;
 const lookup = (code: string, kind: string) => {
 	const caller =
 		new Error().stack
@@ -119,8 +124,10 @@ const lookup = (code: string, kind: string) => {
 	stats.uniqueInputs.add(code);
 	calls.set(key, stats);
 	const row = observations.get(code);
-	if (!row)
+	if (!row) {
+		missingInput = code;
 		throw new Error(`cache frontier at ${key}: ${JSON.stringify(code)}`);
+	}
 	return row;
 };
 try {
@@ -148,6 +155,22 @@ const report = {
 	createdAt: new Date().toISOString(),
 	optimized,
 	resultSha256,
+	missingInput,
+	partialFrontierSha256: createHash("sha256")
+		.update(
+			JSON.stringify(
+				[
+					...((globalThis as any).__benchAuditAlternatives as Map<
+						string,
+						BenchmarkAlternative[]
+					>),
+				].map(([word, paths]) => [
+					word,
+					undominatedBenchmarkAlternatives(paths, true),
+				]),
+			),
+		)
+		.digest("hex"),
 	cache: resolve(cacheArg),
 	snapshotSha256: createHash("sha256").update(bytes).digest("hex"),
 	completeCacheRecords: lines.length,
