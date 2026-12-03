@@ -1,0 +1,26 @@
+{
+	"version": "multidomain-v1",
+	"corpusSha256": "121d22276c1e0c7baa9b0bc177d1c0b49f541e4543e60ec4571dcdc2c983e3a5",
+	"domainIds": [
+		"daily_dialogue",
+		"life_qa",
+		"work",
+		"shopping",
+		"travel",
+		"education",
+		"technology",
+		"finance",
+		"society",
+		"sports",
+		"arts",
+		"narrative",
+		"history",
+		"science",
+		"health",
+		"law",
+		"home",
+		"food"
+	],
+	"totalHan": 35752,
+	"documents": 390
+}

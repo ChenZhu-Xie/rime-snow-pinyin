@@ -1,0 +1,108 @@
+[
+	{
+		"id": "c3-d",
+		"repository": "nlpdata/c3",
+		"revision": "1f41682ebb684d63afe7c583c8f38e137fc8a826",
+		"path": "data/c3-d-train.json",
+		"url": "https://raw.githubusercontent.com/nlpdata/c3/1f41682ebb684d63afe7c583c8f38e137fc8a826/data/c3-d-train.json",
+		"file": "c3-d.json",
+		"bytes": 2683529,
+		"sha256": "baf81f327dee84c6f451c9a4dd662e6193c67473b8791ffb72cce75cdb528f20"
+	},
+	{
+		"id": "c3-m",
+		"repository": "nlpdata/c3",
+		"revision": "1f41682ebb684d63afe7c583c8f38e137fc8a826",
+		"path": "data/c3-m-train.json",
+		"url": "https://raw.githubusercontent.com/nlpdata/c3/1f41682ebb684d63afe7c583c8f38e137fc8a826/data/c3-m-train.json",
+		"file": "c3-m.json",
+		"bytes": 3292571,
+		"sha256": "4c84a534f1eec2c72e5f60f0c044cc39e2e42a88df01134e677e03217472d6af"
+	},
+	{
+		"id": "cmrc",
+		"repository": "ymcui/cmrc2018",
+		"revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+		"path": "squad-style-data/cmrc2018_train.json",
+		"url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_train.json",
+		"file": "cmrc.json",
+		"bytes": 7408757,
+		"sha256": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212"
+	},
+	{
+		"id": "crosswoz",
+		"repository": "thu-coai/CrossWOZ",
+		"revision": "df82c9fdff91b9b130f2d6b89110d3870ba6260e",
+		"path": "data/crosswoz/test.json.zip",
+		"url": "https://raw.githubusercontent.com/thu-coai/CrossWOZ/df82c9fdff91b9b130f2d6b89110d3870ba6260e/data/crosswoz/test.json.zip",
+		"file": "crosswoz.zip",
+		"bytes": 1367462,
+		"sha256": "e57703894995211bba8638f130dc7df81e8992b71f3c05c10022ad23d6ca5310"
+	},
+	{
+		"id": "dureader",
+		"repository": "baidu/DuReader",
+		"revision": "c625076b06da8f56d59f19c41c73bd580a98a347",
+		"path": "DuReader-2.0/data/demo/trainset/search.train.json",
+		"url": "https://raw.githubusercontent.com/baidu/DuReader/c625076b06da8f56d59f19c41c73bd580a98a347/DuReader-2.0/data/demo/trainset/search.train.json",
+		"file": "dureader.json",
+		"bytes": 3054051,
+		"sha256": "ce2f61b93861203b4b2e1c03a2db558142bfa4edb2c758b9665bd003adfc49bc"
+	},
+	{
+		"id": "naturalconv-dialog_release.json",
+		"revision": "adb38574e8014ada1d8404247167582e76b22d05",
+		"url": "https://huggingface.co/datasets/xywang1/NaturalConv/resolve/adb38574e8014ada1d8404247167582e76b22d05/dialog_release.json",
+		"file": "naturalconv-dialog_release.json",
+		"bytes": 51726524,
+		"sha256": "0aed101b0f295f87da8d27c3fb4eb62955488b7116c9a9c63c929f65656c195a"
+	},
+	{
+		"id": "naturalconv-README.md",
+		"revision": "adb38574e8014ada1d8404247167582e76b22d05",
+		"url": "https://huggingface.co/datasets/xywang1/NaturalConv/resolve/adb38574e8014ada1d8404247167582e76b22d05/README.md",
+		"file": "naturalconv-README.md",
+		"bytes": 3324,
+		"sha256": "50073d9671e80295b5630696d87a0dea8163da88372d8dcc75719709d33d6f29"
+	},
+	{
+		"id": "naturalconv-LICENSE",
+		"revision": "adb38574e8014ada1d8404247167582e76b22d05",
+		"url": "https://huggingface.co/datasets/xywang1/NaturalConv/resolve/adb38574e8014ada1d8404247167582e76b22d05/LICENSE",
+		"file": "naturalconv-LICENSE",
+		"bytes": 3634,
+		"sha256": "b51724699c7602950328471609ef586995eb7ecb870a93bc45eea79cd1a9946e"
+	},
+	{
+		"id": "lcsts-valid.jsonl",
+		"revision": "0056707cbf6a5ece8a70c550ed00a451a7449903",
+		"url": "https://huggingface.co/datasets/aligeniewcp22/LCSTS/resolve/0056707cbf6a5ece8a70c550ed00a451a7449903/valid.jsonl",
+		"file": "lcsts-valid.jsonl",
+		"bytes": 3541173,
+		"sha256": "b0c9a8bbe971300d4482c1664a7ad96c994304c7a007e7696af1428639171760"
+	},
+	{
+		"id": "jec.jsonl",
+		"revision": "84ab72d94318290aad2e4ec820d535a95a1f7552",
+		"url": "https://raw.githubusercontent.com/ruixiangcui/AGIEval/84ab72d94318290aad2e4ec820d535a95a1f7552/data/v1_1/jec-qa-ca.jsonl",
+		"file": "jec.jsonl",
+		"bytes": 378020,
+		"sha256": "704efb9943cb827811d883163d893d483451ddaaf9f595f94866e51e70e20785"
+	},
+	{
+		"id": "dureader-dev.json",
+		"revision": "c625076b06da8f56d59f19c41c73bd580a98a347",
+		"url": "https://raw.githubusercontent.com/baidu/DuReader/c625076b06da8f56d59f19c41c73bd580a98a347/DuReader-2.0/data/demo/devset/search.dev.json",
+		"file": "dureader-dev.json",
+		"bytes": 2759038,
+		"sha256": "f7d7174d2cc81738f2554c3aa69f89af7b8d0f4bc808f1c3547469d12469e3a8"
+	},
+	{
+		"id": "csl",
+		"revision": "0f1ac0626d584cd3c72f8be26d329eb4f967cfd0",
+		"url": "https://raw.githubusercontent.com/ydli-ai/CSL/0f1ac0626d584cd3c72f8be26d329eb4f967cfd0/benchmark/cls_dcp/train.tsv",
+		"file": "csl.tsv",
+		"bytes": 4698735,
+		"sha256": "4b7dd3da010e6eeceb6fbc528b6f4bdd7a5bc6b6929d0d5b33715adf48bc438e"
+	}
+]
