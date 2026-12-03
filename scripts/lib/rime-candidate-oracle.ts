@@ -163,7 +163,17 @@ function writeReadOnlyPatch(
 	writeFileSync(
 		join(directory, `${schema}.custom.yaml`),
 		"patch:\n" +
-			["translator", "qingyun", "jianpin", "initial_pair", "shenyun", "pinyin"]
+			[
+				"translator",
+				"qingyun",
+				"jianpin",
+				"initial_pair",
+				"shenyun",
+				"pinyin",
+				...(["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)
+					? ["shenyun_sbs"]
+					: []),
+			]
 				.flatMap((namespace) => [
 					`  ${namespace}/enable_user_dict: false`,
 					`  ${namespace}/enable_schema_user_dict: false`,
