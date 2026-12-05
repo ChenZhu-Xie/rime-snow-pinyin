@@ -18,7 +18,9 @@
 // 2. 评测缓存、临时生成物与 Node.js 依赖 (包含 scripts/node_modules)
 // ------------------------------------------------------------------------------
 (?d)node_modules
-(?d)cache
+(?d)/cache
+(?d)/output/ckt-v6-long-*/cache
+(?d)/output/ckt-v6-priority-5500/cache
 (?d)trash
 (?d)cn_dicts_temp
 (?d).worktrees
