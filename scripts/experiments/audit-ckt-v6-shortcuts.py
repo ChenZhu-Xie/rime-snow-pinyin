@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +21,37 @@ FILES = dict(zip(sum(GROUPS.values(), []), [
     "landao", "lanpin", "liandao", "jiandao", "sanpin", "hedao", "hepin", "huandao",
 ]))
 SPECIAL = {"结构略码", "尾字键", "词长直选", "大写连接"}
+
+
+def observed_family(group, word, p):
+    code = p["rawCode"]
+    if p["source"] == "大写连接":
+        return "右括号单字连接" if "]" in code else "大写连接"
+    if p["source"] in SPECIAL:
+        return p["source"]
+    if p["source"] != "普通码":
+        return None
+    s = "[bpmfdtnlgkhjqwvxrzcsy]"
+    b = "[aeuio]"
+    if group == "21x26":
+        n = len(word)
+        if n == 2 and re.fullmatch(s+s+b+"{0,4}", code):
+            return "声声空桶二字及补辅"
+        if n == 2 and re.fullmatch(s+b+s, code):
+            return "声韵声二字"
+        if n == 3 and re.fullmatch(s+b+s+b+"{0,3}", code):
+            return "声辅声三字及补辅"
+        if n == 4 and re.fullmatch(s+b+s+s+b+"{0,2}", code):
+            return "声辅声声四字及补辅"
+        if n == 3 and re.fullmatch(s+"{3}", code):
+            return "三声简拼"
+        if n == 3 and re.fullmatch(s+"{3}"+b+"{1,3}", code):
+            return "三声后接韵或空桶辅待细分"
+        if n >= 5 and re.fullmatch(s+"{4}[BPMFDTNLGKHJQWVXRZCSY]*", code):
+            return "长词声母截短" if len(code)<n else "长词显式大写续写"
+    if len(word) == 2 and p["keyCost"]<4:
+        return "普通入口二字短码待细分"
+    return None
 
 
 def fixed_family(word, code, aux):
@@ -39,6 +71,8 @@ def fixed_family(word, code, aux):
 def signature(family, p):
     # A structural signature is only a conservative overlap gate, not a remapper.
     raw = p["rawCode"]
+    if family == "右括号单字连接":
+        return family
     if family in SPECIAL:
         trigger = raw[-1:] if family != "大写连接" else "".join(c for c in raw if c.isupper())
         return f"{family}/触发={trigger}/Shift={p.get('shift',0)}"
@@ -112,16 +146,8 @@ def main():
                             and p["keyCost"] >= (2 if len(word)==1 else 4 if len(word)==2 else len(word))]
                 for p in paths:
                     family = lookup.get((word,p["rawCode"]))
-                    if not family and p["source"] in SPECIAL:
-                        family = p["source"]
-                    if not family and p["source"] == "普通码" and len(word)==2 and p["keyCost"]<4:
-                        family = "普通入口二字短码待细分"
-                    if not family and group == "21x26" and p["source"] == "普通码":
-                        code = p["rawCode"]
-                        if len(word)==3 and len(code)==3 and all(c.islower() and c not in aux for c in code):
-                            family = "三声简拼"
-                        elif len(word)>=5 and 4<=len(code)<len(word) and code.isalpha():
-                            family = "长词声母截短"
+                    if not family:
+                        family = observed_family(group,word,p)
                     if not family:
                         continue
                     if p.get("selectionCount",0):
