@@ -42,7 +42,7 @@
 		"retainInCompetition": true
 	},
 	"references": ["snow_jiandao", "snow_sanpin"],
-	"normalization": "10 * cost / arithmetic_mean(reference_costs)",
+	"normalization": "R = (sum_l q_l * (track_cost_l / mean_classic_track_cost_l)^4)^(1/4); score = 10 * R / mean_classic_R",
 	"selectionPriority": [
 		"selectionCount",
 		"physicalKeys",

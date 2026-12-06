@@ -4,7 +4,7 @@
 
 本设计替代「先做全量真实引擎最短路径回放，再建立优化目标」的实施顺序。CKT 6.1 用仓库冻结权重、标准编码及消歧规则进行静态评分，供生产布局初评和后续退火；完整 CKT 6 保留全部简码与顶功，用于最终候选复核。完整回放继续暂停。静态初评脚本已接入，运行方法与适用边界见文末；不启动退火。
 
-机器可读合同为 `scripts/data/ckt61-contract.json`。沿用 CKT 5.x 的词长分轨、码桶竞争、形／调辅和运动／认知分解，不照搬旧的 1∶3∶1∶1 权重。旧四次幂分项比值聚合不作为主分；主分明确以经典键道、经典三拼总成本的算术平均归一到 10。
+机器可读合同为 `scripts/data/ckt61-contract.json`。沿用 CKT 5.x 的词长分轨、码桶竞争、形／调辅和运动／认知分解，不照搬旧的 1∶3∶1∶1 权重。按最新约定，主分恢复四次幂分项比值聚合，并使经典键道、经典三拼分数的算术平均归一到 10。旧线性聚合仅保留作诊断。
 
 ## 四种口径
 
@@ -77,7 +77,11 @@ $M$ 复用旧运动加错误恢复当量表；不重复收错误恢复费。其 
 
 对排除后的固定任务 $W_l$ 定义 $f_l(w)=F(w)/\sum_{u\in W_l}F(u)$，$L_l=\sum_w f_l(w)|w|$。令口径 $g$ 的比例为 $q_{g,l}$：
 
-$$C_{s,g}(x)=\frac{\sum_lq_{g,l}\sum_{w\in W_l}f_l(w)T_s(w;x)}{\sum_lq_{g,l}L_l},\quad B_g=\frac{C_{经典键道,g}(x_0)+C_{经典三拼,g}(x_0)}2,\quad S_{s,g}(x)=10\frac{C_{s,g}(x)}{B_g}.$$
+$$C_{s,l}(x)=\sum_{w\in W_l}f_l(w)T_s(w;x),\qquad B_l=\frac{C_{经典键道,l}(x_0)+C_{经典三拼,l}(x_0)}2.$$
+
+$$R_{s,g}(x)=\left[\sum_lq_{g,l}\left(\frac{C_{s,l}(x)}{B_l}\right)^4\right]^{1/4},\qquad S_{s,g}(x)=\frac{10R_{s,g}(x)}{[R_{经典键道,g}(x_0)+R_{经典三拼,g}(x_0)]/2}.$$
+
+这是先逐轨归一、再做加权四次幂平均，不是对总成本直接取四次幂。它提高较差分轨对目标的影响。与 5.2 按形／调模式分别参照的实现不同，本版使用两经典方案的共同分轨基准，再做一次整体定标以满足两经典方案平均为 10。线性毫秒／字诊断仍为 $\sum_lq_{g,l}C_{s,l}/\sum_lq_{g,l}L_l$；四次幂主分不解释成耗时百分比。
 
 主分越低越好。参考是当前生产经典布局及生产规则，使用相同任务排除、频率、边界及工程参数；不会因进入 21×26 比例而获得 21×26 路径。每个参数情景重新计算自己的参考基准，优化过程中基准冻结。两参考分数平均严格为 10；四个口径对应四个基准，不共享一个未经换权重的常数。
 
@@ -101,10 +105,13 @@ $$C_{s,g}(x)=\frac{\sum_lq_{g,l}\sum_{w\in W_l}f_l(w)T_s(w;x)}{\sum_lq_{g,l}L_l}
 bun scripts/experiments/score-ckt61-static.ts classic-shape output/ckt61-static-v3
 # 同样运行 classic-tone、oc21-shape、oc21-tone、rc26-shape、rc26-tone、liandao、zhudao
 node scripts/research/report-ckt61-static.js output/ckt61-static-v3
+node scripts/research/ckt61-power.js output/ckt61-static-v3
 node --test scripts/research/ckt61-core.test.js scripts/research/report-ckt61-static.test.js scripts/research/ckt_v6_production.test.js
 bun test scripts/experiments/ckt61-routes.test.ts
 ```
 
 本初版是 `CKT6.1-static-pilot-1`，不是引擎回放分数：静态频率排序并不等于 librime 的读音／补全质量；前缀后置采用桶模型近似；未枚举标准主码以外的全部大写韵母扩展消歧。所有常规任务假定一个末尾确认或选择动作，不自动复现生产即时提交边界。以上近似须与模型内参数敏感性分开看，20 组参数范围不是模型误差界或统计置信区间。
 
-每方案输出 JSON 保存输入、适配器与时间表哈希、五档覆盖、20 组参数情景及缺失清单；`<id>-paths.jsonl` 保存逐词中心路径。`summary.md`／`summary.json` 汇总自身口径主分、四口径交叉表、布局平均。若有缺失任务，只能标为已覆盖目标的条件初估；不能填充成完整结果。正式报告位于忽略的 `output/`，不提交实验布局对比到 `reports/`。
+每方案输出 JSON 保存输入、适配器与时间表哈希、五档覆盖、20 组参数情景及缺失清单；`<id>-paths.jsonl` 保存逐词中心路径。`summary.md`／`summary.json` 保留旧线性聚合诊断；`power4.md`／`power4.json` 给出四次幂主分及四口径、20 情景矩阵。重聚合复用已有分轨成本，不重新生成候选桶。若有缺失任务，只能标为已覆盖目标的条件初估；不能填充成完整结果。正式报告位于忽略的 `output/`，不提交实验布局对比到 `reports/`。
+
+当前运动适配器仍调用 `upstreamMotor`，尚未移植 CKT 5.2 的五／六码整串错误风险修正；超过六码也需要另行定义扩展。因此本次四次幂重算仅修复聚合，仍不是完整继承 5.2 运动模型的最终成绩。现有静态计算每方案约 88–106 秒，包含约 194 万文本的竞争池构建及 20 个参数情景；首键、Space、Shift 的常数加法不是主要耗时。该脚本尚不适合直接作为退火内循环。
