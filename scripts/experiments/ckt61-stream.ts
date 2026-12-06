@@ -62,11 +62,16 @@ export function prepare(file: string, benchmark: string) {
 		}
 	return {
 		data,
+		// Diagnostic consumers reuse the exact same frozen scalar motor.
+		intervalCost: model.scalarNative,
 		score(layout: any, options: any = {}) {
 			validateLayout(layout);
 			const start = performance.now();
 			const profiling = Boolean(options.profile);
 			const audit: any[] = [];
+			const allOutcomes: any[] = options.allOutcomes
+				? new Array(data.targets.length)
+				: [];
 			const menuAudit: any[] = [];
 			let activeTrack = 0,
 				menuDepth = 0;
@@ -405,6 +410,16 @@ export function prepare(file: string, benchmark: string) {
 						),
 					});
 				const track = tracks[Math.min(length, 5) - 1];
+				if (options.allOutcomes)
+					allOutcomes[ti] = [
+						bestCode,
+						bestRank,
+						bestAux,
+						minKeys,
+						bestMotor,
+						cognitive,
+						Number(bestFixed),
+					];
 				track.tasks++;
 				track.mass += weight;
 				track.length += weight * length;
@@ -427,6 +442,8 @@ export function prepare(file: string, benchmark: string) {
 					).scores
 				: undefined;
 			return {
+				allOutcomes: options.allOutcomes ? allOutcomes : undefined,
+				routeRanks: options.allOutcomes ? ranks : undefined,
 				audit: options.audit ? { targets: audit, menus: menuAudit } : undefined,
 				profile: profiling
 					? {
