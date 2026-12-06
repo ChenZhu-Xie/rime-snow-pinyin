@@ -298,6 +298,7 @@ impl Prepared {
         let options = &request["options"];
         let fees = CompletionFees::new(options)?;
         let ownership = options["abaOwnership"].as_bool().unwrap_or(true);
+        let single_postpone = options["singlePostpone"].as_bool().unwrap_or(false);
         let mut lookup = Vec::new();
         for role in ["initial", "final"] {
             let v = request["layout"][role]
@@ -382,6 +383,7 @@ impl Prepared {
             }
         }
         let mut remaining = self.remaining.clone();
+        let mut single_known = vec![0usize; d.order.len()];
         let mut active: Vec<usize> = (0..self.rows.len()).collect();
         let mut next_stage = vec![0; self.rows.len()];
         let mut outcomes = vec![None; d.targets.len()];
@@ -415,7 +417,7 @@ impl Prepared {
             let mut heads = vec![usize::MAX; bucket_signatures.len()];
             let mut tails = vec![usize::MAX; bucket_signatures.len()];
             live_texts.retain(|&id| {
-                if remaining[id] == 0 {
+                if remaining[id] == 0 && !(single_postpone && single_known[id] > 0) {
                     return false;
                 }
                 let mut cursor = text_cursor[id];
@@ -440,7 +442,7 @@ impl Prepared {
                     edge_next[j] = usize::MAX;
                 }
                 text_cursor[id] = cursor;
-                true
+                !(single_postpone && d.lengths[id] == 1 && cursor == self.text_offsets[id + 1])
             });
             let mut ids = Vec::new();
             for (bi, &signature) in bucket_signatures.iter().enumerate() {
@@ -456,6 +458,9 @@ impl Prepared {
                         ids.push(id);
                     }
                     j = edge_next[j];
+                }
+                if single_postpone && n <= 4 && ids.iter().all(|&id| d.lengths[id] == 1) {
+                    postpone_singles(&mut ids, &single_known, n);
                 }
                 if balanced && d.capacity == "21x26" && n >= 4 {
                     // Uppercase tails bypass balance. The key contains case.
@@ -546,6 +551,9 @@ impl Prepared {
                     continue;
                 }
                 if best_rank == 1 || terminal {
+                    if single_postpone && d.lengths[row.target] == 1 && best_rank == 1 {
+                        single_known[row.target] = n;
+                    }
                     if let Some(ti) = row.task {
                         let (mut best, mut best_cost) = (None, f64::INFINITY);
                         let mut best_code = [0u8; 30];
@@ -694,6 +702,7 @@ impl Prepared {
         drop(keys);
         drop(eligible);
         drop(remaining);
+        drop(single_known);
         drop(active);
         drop(next_stage);
         drop(outcomes);
@@ -712,6 +721,25 @@ impl Prepared {
             json!({"id":request["id"],"scheme":d.id,"taskHash":d.task_hash,"algorithm":"progressive","abaSelectable":aba_selectable,"abaOwnership":ownership,"lengthBalance":balanced,"standardFixed":options["standardFixed"].as_bool().unwrap_or(false),"tracks":tracks,"feeComponentOrder":["aux1","aux2","aux3Plus","selection","rejectedCandidates","pageActions"],"feeComponents":fee_components,"score":score,"audit":audit,"allOutcomes":if details.is_empty(){Value::Null}else{json!(details)},"buildSeconds":build_seconds,"seconds":began.elapsed().as_secs_f64(),"profile":{"bucketMs":bucket_ms,"balanceMs":balance_ms,"routeMs":route_ms}}),
         )
     }
+}
+// Match the production first-ten prefix history for linear main-reading
+// single paths. Resolved targets are no longer scored, but remain candidates
+// behind the first unresolved character; no full word-prefix menus are built.
+fn postpone_singles(ids: &mut [usize], known: &[usize], n: usize) {
+    let end = ids.len().min(10);
+    let first = ids[..end]
+        .iter()
+        .copied()
+        .find(|&id| known[id] == 0 || known[id] >= n);
+    ids[..end].sort_by_key(|&id| {
+        if Some(id) == first {
+            (0, 0)
+        } else if known[id] > 0 && known[id] < n {
+            (1, usize::MAX - known[id])
+        } else {
+            (2, 0)
+        }
+    });
 }
 fn decode_into<'a>(
     d: &Data,
@@ -739,6 +767,20 @@ fn key_at(key: Key, i: usize) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn single_prefix_history_keeps_resolved_candidates_in_the_first_ten() {
+        let mut ids: Vec<_> = (0..12).collect();
+        let mut known = vec![0; 12];
+        known[0] = 2;
+        known[1] = 3;
+        known[4] = 2;
+        known[10] = 3;
+        postpone_singles(&mut ids, &known, 4);
+        assert_eq!(ids, vec![2, 1, 0, 4, 3, 5, 6, 7, 8, 9, 10, 11]);
+        let mut same = vec![0, 1, 2];
+        postpone_singles(&mut same, &known, 2);
+        assert_eq!(same, vec![0, 1, 2]);
+    }
     #[test]
     fn packed_keys_preserve_case_and_all_word_boundaries() {
         for n in 1..=30 {

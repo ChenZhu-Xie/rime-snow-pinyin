@@ -1,6 +1,7 @@
 {
-	"version": "ckt61-progressive-annealing-v3",
+	"version": "ckt61-progressive-annealing-v4",
 	"singlePolicy": "scripts/data/ckt61-single-policy.json",
+	"singleReadingPolicy": "scripts/data/ckt61-single-main-readings.json",
 	"input": "prepare-ckt61-progressive.ts <scheme> --sbs-competition",
 	"reference": "Recompute classic-shape and classic-tone with these same options and competition before power-four normalization.",
 	"options": {
@@ -8,6 +9,7 @@
 		"abaSelectable": true,
 		"lengthBalance": true,
 		"standardFixed": false,
+		"singlePostpone": true,
 		"abaOwnership": false,
 		"shiftRunMs": 0,
 		"firstKeyMs": 0,

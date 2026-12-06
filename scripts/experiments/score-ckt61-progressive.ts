@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import assert from "node:assert/strict";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { SCHEMES } = require("../research/ckt_v6_production.js");
 const { powerScores } = require("../research/ckt61-power.js");
@@ -12,11 +13,13 @@ const benchmark =
 	process.argv[2] ||
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const out =
-	config.version === "ckt61-progressive-annealing-v3"
-		? "output/ckt61-progressive/scores-v3"
-		: config.options.firstKeyMs === 0
-			? "output/ckt61-progressive/scores-v2"
-			: "output/ckt61-progressive/scores";
+	config.version === "ckt61-progressive-annealing-v4"
+		? "output/ckt61-progressive/scores-v4"
+		: config.version === "ckt61-progressive-annealing-v3"
+			? "output/ckt61-progressive/scores-v3"
+			: config.options.firstKeyMs === 0
+				? "output/ckt61-progressive/scores-v2"
+				: "output/ckt61-progressive/scores";
 mkdirSync(out, { recursive: true });
 const hash = (p: string) =>
 	createHash("sha256").update(readFileSync(p)).digest("hex");
@@ -44,6 +47,12 @@ for (const id of SCHEMES) {
 	)
 		throw Error("single policy mismatch");
 	if (taskHash && taskHash !== data.taskHash) throw Error("task mismatch");
+	if (
+		config.singleReadingPolicy &&
+		data.singleReadingPolicy?.version !==
+			JSON.parse(readFileSync(config.singleReadingPolicy, "utf8")).version
+	)
+		throw Error("single reading policy mismatch");
 	taskHash = data.taskHash;
 	for (const [file, expected] of Object.entries({
 		...data.motorHashes,
@@ -57,6 +66,7 @@ for (const id of SCHEMES) {
 		progressiveInput: data.progressiveInput,
 		motorHashes: data.motorHashes,
 		singlePolicy: data.singlePolicy,
+		singleReadingPolicy: data.singleReadingPolicy,
 	};
 	const w = launch(
 		resolve("output/ckt61-speed/rust-target/release/ckt61-stream.exe"),
@@ -73,6 +83,14 @@ for (const id of SCHEMES) {
 	try {
 		const ready = await w.ready;
 		const sample = await w.request({ id, layout });
+		if (config.version === "ckt61-progressive-annealing-v4")
+			assert.deepEqual(
+				sample.tracks.slice(1),
+				JSON.parse(
+					readFileSync(`output/ckt61-progressive/scores-v3/${id}.json`, "utf8"),
+				).sample.tracks.slice(1),
+				`${id}: multicharacter tracks changed during single-track migration`,
+			);
 		if (
 			sample.algorithm !== "progressive" ||
 			sample.standardFixed !== config.options.standardFixed ||
@@ -166,6 +184,9 @@ const lines = [
 	"",
 	"base＋99%；五轨；四次幂聚合；每个 q 口径下经典键道／三拼的主分均值为 10。低分更好。ABA 可选、21×26 声辅声仅作竞争、六槽均匀分页、Shift／Space 时间附加零；不同读音组守恒分配权重。",
 	`生产标准单字固顶=${config.options.standardFixed}，ABA 简词归属保护=${config.options.abaOwnership}；补全动作采用 5.2 总附加费，不叠加固定 150 ms。`,
+	config.singleReadingPolicy
+		? "单字改用 5.2 冻结主读音及二／三／四码逐档补全；不再让兼读共享整字质量择优。原 ng／m 主读音不在 5.2 音节合同内的嗯／呒／呣单列移出，单字轨共 6244 字。频率仍来自仓库，四条多字词轨逐字段与迁移前相同。"
+		: "",
 	`统一排除各方案一键直出字并集及其全部单字读音：${config.singlePolicy || "未启用"}；首键附加为 ${config.options.firstKeyMs ?? 120} ms。一键字只从单字目标与单字竞争移出，包含这些字的多字词仍计分。`,
 	"",
 	"| 方案 | 比例口径 | CKT 6.1 |",

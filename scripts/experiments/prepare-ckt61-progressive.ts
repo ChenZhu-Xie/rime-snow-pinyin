@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { ALL_BENCHMARK_SCHEMES, sbsCodes } from "../lib/benchmark-schemes";
 import { neutralWordReadings } from "../lib/neutral-readings";
 import { excludeOneKeyCharacters } from "./ckt61-single-policy";
+import { applySingleMain } from "./ckt61-single-main";
 const { symbolic } = require("../research/ckt61-template.js");
 const { abaCode } = require("../research/ckt61-aba.js");
 const id = process.argv[2] || "rc26-shape";
@@ -22,6 +23,22 @@ const nameIds = new Map(source.names.map((n: string, i: number) => [n, i]));
 const tokens = (code: string) =>
 	[...symbolic(code, code.length, 2)].map((c: any) => c.charCodeAt(0) - 256);
 const hashes: any = {};
+const readingPolicyFile = "scripts/data/ckt61-single-main-readings.json";
+const readingPolicy = JSON.parse(readFileSync(readingPolicyFile, "utf8"));
+if (
+	readingPolicy.sourceHashes["scripts/data/tygf-pinyin.tsv"] !==
+	createHash("sha256")
+		.update(readFileSync("scripts/data/tygf-pinyin.tsv"))
+		.digest("hex")
+)
+	throw Error("字频表已变动，请重新导出并审核单字主读音表。");
+applySingleMain(d, source.names, readingPolicy);
+hashes[readingPolicyFile] = createHash("sha256")
+	.update(readFileSync(readingPolicyFile))
+	.digest("hex");
+hashes["scripts/experiments/ckt61-single-main.ts"] = createHash("sha256")
+	.update(readFileSync("scripts/experiments/ckt61-single-main.ts"))
+	.digest("hex");
 const addSbs = process.argv.includes("--sbs-competition");
 let addedSbs = 0;
 if (addSbs && d.capacity === "21x26") {

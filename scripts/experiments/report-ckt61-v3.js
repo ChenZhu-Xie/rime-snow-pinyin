@@ -1,7 +1,6 @@
 "use strict";
 const fs = require("node:fs"),
 	assert = require("node:assert/strict");
-const crypto = require("node:crypto");
 const { powerScores } = require("../research/ckt61-power.js");
 const contract = require("../data/ckt61-contract.json");
 const out = "output/ckt61-progressive/scores-v3",
@@ -85,22 +84,9 @@ for (const p of params) {
 	}
 }
 const timing = JSON.parse(fs.readFileSync(`${out}/timing.json`));
-assert.deepEqual(
-	r.definition,
-	require("../data/ckt61-search-approximation.json"),
-);
+// Historical report: validate its frozen score/timing pair, not today's scorer.
+assert.equal(r.definition.version, "ckt61-progressive-annealing-v3");
 assert.equal(r.exeHash, timing.exeHash);
-assert.equal(
-	r.exeHash,
-	crypto
-		.createHash("sha256")
-		.update(
-			fs.readFileSync(
-				"output/ckt61-speed/rust-target/release/ckt61-stream.exe",
-			),
-		)
-		.digest("hex"),
-);
 for (const x of r.rows) {
 	assert.equal(records[x.id].standardFixed, false);
 	assert.equal(records[x.id].abaOwnership, false);
