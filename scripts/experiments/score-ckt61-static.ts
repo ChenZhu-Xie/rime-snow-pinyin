@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { serialize } from "bun:jsc";
+import { neutralWordReadings } from "../lib/neutral-readings";
 import {
 	ALL_BENCHMARK_SCHEMES,
 	ckt61StandardCodes,
@@ -33,6 +34,8 @@ const output = resolve(outputArg);
 mkdirSync(output, { recursive: true });
 const began = Date.now();
 const compileOnly = process.env.CKT61_COMPILE === "1";
+const base99 = process.env.CKT61_FULL_COMPETITION !== "1";
+const prepared = process.env.CKT61_INPUTS || output;
 const { symbolic } = require("../research/ckt61-template.js");
 const layout = process.env.CKT61_LAYOUT
 	? JSON.parse(process.env.CKT61_LAYOUT)
@@ -63,11 +66,44 @@ for (const file of execFileSync(
 		),
 	))
 	read(file);
-const tasks: any[] = wordTasks(read("snow_pinyin.base.dict.yaml")).filter(
-	(t: any) =>
-		!(t.length === 2 && t.text.endsWith("是")) &&
-		!contract.excludedScoringTargets.exactTexts.includes(t.text),
-);
+const baseContent = read("snow_pinyin.base.dict.yaml");
+const eligibilityPath = join(prepared, "eligibility.json");
+const eligibility = base99
+	? JSON.parse(readFileSync(eligibilityPath, "utf8"))
+	: null;
+if (base99) {
+	read("scripts/research/ckt61-training.js");
+	read("scripts/data/neutral-word-readings.tsv");
+	read("scripts/lib/neutral-readings.ts");
+}
+if (base99)
+	hashes[eligibilityPath] = createHash("sha256")
+		.update(readFileSync(eligibilityPath))
+		.digest("hex");
+const training = base99
+	? require("../research/ckt61-training.js").trainingWords(
+			baseContent,
+			eligibility,
+			neutralWordReadings(),
+			contract.excludedScoringTargets,
+		)
+	: null;
+if (training)
+	writeFileSync(
+		join(output, `${id}-training.json`),
+		JSON.stringify(
+			{ audit: training.audit, readingAudit: training.readingAudit },
+			null,
+			2,
+		),
+	);
+const tasks: any[] = training
+	? training.tasks
+	: wordTasks(baseContent).filter(
+			(t: any) =>
+				!(t.length === 2 && t.text.endsWith("是")) &&
+				!contract.excludedScoringTargets.exactTexts.includes(t.text),
+		);
 const chars = new Map<string, any>();
 for (const line of read("scripts/data/tygf-pinyin.tsv").split(/\r?\n/)) {
 	const [text, reading, w] = line.split("\t");
@@ -112,7 +148,13 @@ for (const line of read(scheme.fixedFile).split(/\r?\n/)) {
 		fixed.set(code, text);
 	}
 }
-const model = loadMotor(benchmark, { blockError: true });
+const calibrationPath = join(prepared, "motor-calibration.json");
+const calibration = existsSync(calibrationPath)
+	? JSON.parse(readFileSync(calibrationPath, "utf8"))
+	: null;
+if (base99 && eligibility.htmlHash !== calibration?.htmlHash)
+	throw Error("eligibility and motor calibration must share a source snapshot");
+const model = loadMotor(benchmark, { blockError: true, calibration });
 const old = require(join(benchmark, "tools/ckt_v4_model.js"));
 const names: string[] = [],
 	wordId = new Map<string, number>(),
@@ -153,13 +195,15 @@ const standard = (text: string, reading: string) => {
 	}));
 };
 // Current production dictionaries supply competitors, including excluded scoring targets.
-const sources = [
-	"snow_pinyin.dict.yaml",
-	"snow_pinyin.base.dict.yaml",
-	"snow_pinyin.ext.dict.yaml",
-	"snow_pinyin.tencent.dict.yaml",
-	"snow_pinyin.user.dict.yaml",
-];
+const sources = base99
+	? []
+	: [
+			"snow_pinyin.dict.yaml",
+			"snow_pinyin.base.dict.yaml",
+			"snow_pinyin.ext.dict.yaml",
+			"snow_pinyin.tencent.dict.yaml",
+			"snow_pinyin.user.dict.yaml",
+		];
 for (const file of sources) {
 	let entries = 0;
 	for (const line of read(file).split(/\r?\n/)) {
@@ -193,10 +237,22 @@ for (const file of sources) {
 	Bun.gc(true);
 }
 // Preserve all 8105 characters (including zero-weight members) and allowed task readings.
-for (const t of [...chars.values(), ...tasks.filter((t) => t.length > 1)])
+for (const t of [
+	...chars.values(),
+	...(training ? training.competitors : tasks.filter((t) => t.length > 1)),
+])
 	for (const reading of t.readings)
-		for (const r of standard(t.text, reading))
+		for (const r of standard(t.text, reading)) {
 			add(r.code, t.text, t.weight, r.mainLength);
+			if (
+				base99 &&
+				scheme.capacity === "21x26" &&
+				t.length >= 5 &&
+				r.auxiliaryLength === 0
+			)
+				for (let n = 4; n < r.code.length; n++)
+					add(r.code.slice(0, n), t.text, t.weight, n);
+		}
 for (const [code, text] of fixed) add(code, text, 0);
 if (compileOnly) {
 	const signatures = [...templates.keys()];
@@ -236,6 +292,9 @@ if (compileOnly) {
 		fixed: [...fixed].map(([code, text]) => [code, wordId.get(text)]),
 		sourceHashes: hashes,
 		motorHashes: model.hashes,
+		training: training
+			? { audit: training.audit, readingAudit: training.readingAudit }
+			: null,
 		taskHash: createHash("sha256").update(JSON.stringify(tasks)).digest("hex"),
 	};
 	writeFileSync(join(output, `${id}.bin`), serialize(data));
@@ -301,7 +360,7 @@ function menu(code: string): number[] {
 	return result;
 }
 const variants =
-	process.env.CKT61_SEARCH_COSTS === "1"
+	base99 || process.env.CKT61_SEARCH_COSTS === "1"
 		? { central: searchParameters() }
 		: scenarios();
 const tracks = Object.fromEntries(

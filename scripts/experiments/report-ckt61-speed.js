@@ -7,6 +7,7 @@ const base = path.resolve(process.argv[2] || "output/ckt61-speed");
 const report = JSON.parse(
 	fs.readFileSync(path.join(base, "timing.json"), "utf8"),
 );
+const base99 = report.v61["rc26-shape"].ready.tasks === 366830;
 const independentPath = path.join(base, "independent-swap/rc26-shape.json");
 if (fs.existsSync(independentPath)) {
 	const assert = require("node:assert/strict"),
@@ -63,7 +64,7 @@ lines.push(
 	"",
 	`两个 6.1 成员的中位数之和 / 5.2 双成员中位数：**${report.ratioOfMedians.toFixed(2)} 倍**。同布局配对倍率范围：${Math.min(...report.pairedComputeRatios).toFixed(2)}–${Math.max(...report.pairedComputeRatios).toFixed(2)} 倍。`,
 	"",
-	"两版工作量不同：6.1 每成员 539,947 目标、五个词长轨及完整生产词典竞争；5.2 使用其冻结四轨模板。该结果代表当前 Bun 与 Rust 实现的实际成本，不是公式复杂度的倍率。此批只覆盖 21×26 无调家族的五个键组换位布局，不外推为所有八方案或合并声母组的统一倍率。",
+	`两版工作量不同：6.1 每成员 ${report.v61["rc26-shape"].ready.tasks} 个目标、五个词长轨；${base99 ? "base 训练竞争，三四字累计 99%，分读音组守恒分配文本权重" : "完整生产词典竞争"}。5.2 使用冻结四轨模板。此批只覆盖 21×26 无调家族的五个键组换位布局，不代表全部方案或声母合并请求。`,
 	"",
 	"| 成员 | 初始化（秒） | 初始化后 MiB | 请求后 MiB 范围 | 进程峰值 MiB |",
 	"| --- | ---: | ---: | ---: | ---: |",
@@ -74,9 +75,9 @@ for (const [id, r] of Object.entries(report.v61))
 	);
 lines.push(
 	"",
-	"一致性：两个生产成员以旧工程参数复现五轨所有统计量；变更声母布局后，长词桶复用与强制完整重建结果完全一致。空间优化没有删掉评分目标或候选竞争者。",
+	"一致性：两个生产成员复现同口径慢速参考五轨所有统计量；变更声母布局后，长词桶复用与强制完整重建结果完全一致。",
 	"",
-	"当前主分省略 Space 时间，Shift 每连续大写段默认 70 ms，可调；首键与选择动作保留工程参数。计时使用中心情景。",
+	`主分 Space=0，Shift 段时间=${base99 ? 0 : 70} ms；保留按键计数，首键与选择动作仍采用工程参数。`,
 	"",
 );
 const manifest = {
@@ -92,12 +93,21 @@ const manifest = {
 			"scripts/experiments/benchmark-ckt61-resident.js",
 			"scripts/research/ckt61-core.js",
 			"scripts/research/ckt_v6_motor_adapter.js",
-			path.join(base, "rust-target/release/score-untoned-r2-v52-stream.exe"),
+			"scripts/research/ckt61-fast-motor.js",
+			"scripts/research/ckt61-balance.js",
+			"scripts/research/ckt61-training.js",
+			path.resolve(
+				__dirname,
+				"../../output/ckt61-speed/rust-target/release/score-untoned-r2-v52-stream.exe",
+			),
 			path.join(base, "templates/rc26-shape.compact.bin"),
 			path.join(base, "templates/rc26-tone.compact.bin"),
 		].map((f) => [
 			f,
-			crypto.createHash("sha256").update(fs.readFileSync(path.resolve(__dirname, "../..", f))).digest("hex"),
+			crypto
+				.createHash("sha256")
+				.update(fs.readFileSync(path.resolve(__dirname, "../..", f)))
+				.digest("hex"),
 		]),
 	),
 };

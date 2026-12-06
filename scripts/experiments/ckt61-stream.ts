@@ -11,6 +11,7 @@ const {
 	searchParameters,
 	scenarios,
 } = require("../research/ckt61-core.js");
+const { balanceIds } = require("../research/ckt61-balance.js");
 const { powerScores } = require("../research/ckt61-power.js");
 
 export function prepare(file: string, benchmark: string) {
@@ -69,7 +70,7 @@ export function prepare(file: string, benchmark: string) {
 				const physical = code.toUpperCase();
 				let cost = motorCache.get(physical);
 				if (cost === undefined) {
-					cost = model.native(physical)?.upperMs;
+					cost = model.scalarNative(physical);
 					if (!Number.isFinite(cost)) throw Error(`unsupported motor ${code}`);
 					motorCache.set(physical, cost!);
 				}
@@ -123,15 +124,7 @@ export function prepare(file: string, benchmark: string) {
 					code.length >= 4 &&
 					/^[a-z]+$/.test(code)
 				)
-					values = old
-						.lengthBalanceRows(
-							values.map((id) => ({
-								text: lengthText[Math.min(data.lengths[id], 255)],
-								id,
-							})),
-							{ pageSize: 6, maximumCandidates: 120 },
-						)
-						.map((r: any) => r.id);
+					values = balanceIds(values, data.lengths);
 				const owner = fixed.get(code);
 				if (owner !== undefined)
 					values = [owner, ...values.filter((id) => id !== owner)];
@@ -166,7 +159,7 @@ export function prepare(file: string, benchmark: string) {
 			checkMemory();
 			const parameters = options.legacyEngineering
 				? scenarios().central
-				: searchParameters(options.shiftRunMs ?? 70);
+				: searchParameters(options.shiftRunMs ?? 0);
 			const tracks = Array.from({ length: 5 }, () => ({
 				mass: 0,
 				tasks: 0,
@@ -179,86 +172,129 @@ export function prepare(file: string, benchmark: string) {
 				oneMass: 0,
 			}));
 			let missing = 0;
+			const ranks = new Uint32Array(data.routeIds.length);
+			const shifts = new Uint8Array(codes.length);
+			const shiftCount = (code: string) => {
+				let count = 0,
+					prior = false;
+				for (let i = 0; i < code.length; i++) {
+					const upper = code.charCodeAt(i) < 97;
+					if (upper && (!prior || parameters.motor.shiftRunMs === undefined))
+						count++;
+					prior = upper;
+				}
+				return count;
+			};
+			for (let i = 0; i < codes.length; i++)
+				if (codes[i]) shifts[i] = shiftCount(codes[i]);
+			const m = parameters.motor,
+				c = parameters.cognitive;
 			for (let ti = 0; ti < data.targets.length; ti++) {
 				if (ti % 10000 === 0) checkMemory();
-				const t = {
-					target: data.targets[ti],
-					weight: data.weights[ti],
-					length: data.taskLengths[ti],
-					fixed: data.taskFixed[ti]
-						? String.fromCharCode(data.taskFixed[ti])
-						: "",
-				};
-				const paths = new Map<string, any>();
+				const target = data.targets[ti],
+					weight = data.weights[ti],
+					length = data.taskLengths[ti];
+				let minSelect = Infinity,
+					minKeys = Infinity;
+				if (data.taskFixed[ti]) {
+					minSelect = 0;
+					minKeys = 2;
+				}
 				for (
 					let ri = data.taskOffsets[ti];
 					ri < data.taskOffsets[ti + 1];
 					ri++
 				) {
-					const signature = data.routeIds[ri],
-						aux = data.routeAux[ri];
-					const code = codes[signature] ?? decodeAt(signature),
+					const signature = data.routeIds[ri];
+					if (codes[signature] === undefined) {
+						codes[signature] = decodeAt(signature);
+						shifts[signature] = shiftCount(codes[signature]);
+					}
+					const code = codes[signature],
 						rank =
 							reuseLong && longTemplate[signature]
 								? longRank[ri]
-								: menu(code).indexOf(t.target) + 1;
+								: menu(code).indexOf(target) + 1;
+					ranks[ri] = rank;
 					if (!rank) continue;
-					paths.set(`${code}:${aux}`, {
-						code,
-						aux,
-						rank,
-						intervals: 0,
-						fixed: false,
-					});
+					const selection = Number(rank > 1),
+						keys =
+							code.length + shifts[signature] + Math.floor((rank - 1) / 6) + 1;
+					if (
+						selection < minSelect ||
+						(selection === minSelect && keys < minKeys)
+					) {
+						minSelect = selection;
+						minKeys = keys;
+					}
 				}
-				if (t.fixed)
-					paths.set(t.fixed, {
-						code: t.fixed,
-						aux: 0,
-						rank: 1,
-						intervals: 0,
-						fixed: true,
-					});
-				if (!paths.size) {
+				let bestMotor = Infinity,
+					bestCode = "",
+					bestAux = 0,
+					bestRank = 1,
+					bestFixed = false;
+				if (data.taskFixed[ti] && minSelect === 0 && minKeys === 2) {
+					bestMotor = m.firstKeyMs + m.spaceMs;
+					bestCode = String.fromCharCode(data.taskFixed[ti]);
+					bestFixed = true;
+				}
+				for (
+					let ri = data.taskOffsets[ti];
+					ri < data.taskOffsets[ti + 1];
+					ri++
+				) {
+					const rank = ranks[ri];
+					if (!rank) continue;
+					const signature = data.routeIds[ri],
+						code = codes[signature],
+						selection = Number(rank > 1),
+						pages = Math.floor((rank - 1) / 6),
+						shift = shifts[signature];
+					if (
+						selection !== minSelect ||
+						code.length + shift + pages + 1 !== minKeys
+					)
+						continue;
+					const motor =
+							intervalCost(code) +
+							m.firstKeyMs +
+							shift * (m.shiftRunMs ?? m.shiftMs) +
+							pages * m.selectionKeyMs +
+							(selection ? m.selectionKeyMs : m.spaceMs),
+						aux = data.routeAux[ri];
+					if (
+						motor < bestMotor ||
+						(motor === bestMotor &&
+							(code < bestCode || (code === bestCode && aux < bestAux)))
+					) {
+						bestMotor = motor;
+						bestCode = code;
+						bestAux = aux;
+						bestRank = rank;
+						bestFixed = false;
+					}
+				}
+				if (!Number.isFinite(bestMotor)) {
 					missing++;
 					continue;
 				}
-				const candidates = [...paths.values()];
-				for (const p of candidates) {
-					p.selections = Number(p.rank > 1);
-					const shift = (
-						p.code.match(
-							parameters.motor.shiftRunMs === undefined ? /[A-Z]/g : /[A-Z]+/g,
-						) || []
-					).length;
-					p.keys = p.code.length + shift + Math.floor((p.rank - 1) / 6) + 1;
-				}
-				const minSelections = Math.min(...candidates.map((p) => p.selections));
-				const minKeys = Math.min(
-					...candidates
-						.filter((p) => p.selections === minSelections)
-						.map((p) => p.keys),
-				);
-				const finalists = candidates
-					.filter((p) => p.selections === minSelections && p.keys === minKeys)
-					.map((p) => {
-						const intervals = intervalCost(p.code);
-						return { ...p, intervals };
-					});
-				const p = choose(finalists, parameters),
-					track = tracks[Math.min(t.length, 5) - 1];
+				const cognitive =
+					bestAux * c.aux +
+					minSelect *
+						(c.decision +
+							(bestRank - 1) * c.scan +
+							Math.floor((bestRank - 1) / 6) * c.page) +
+					(bestFixed ? c.recall : 0);
+				const track = tracks[Math.min(length, 5) - 1];
 				track.tasks++;
-				track.mass += t.weight;
-				track.length += t.weight * t.length;
-				for (const field of [
-					"motor",
-					"cognitive",
-					"keys",
-					"selections",
-					"aux",
-				] as const)
-					track[field] += t.weight * p[field];
-				if (p.fixed) track.oneMass += t.weight;
+				track.mass += weight;
+				track.length += weight * length;
+				track.motor += weight * bestMotor;
+				track.cognitive += weight * cognitive;
+				track.keys += weight * minKeys;
+				track.selections += weight * minSelect;
+				track.aux += weight * bestAux;
+				if (bestFixed) track.oneMass += weight;
 			}
 			if (missing) throw Error(`missing ${missing} targets`);
 			const scores = options.references

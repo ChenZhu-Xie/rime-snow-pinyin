@@ -19,7 +19,7 @@ test("sound-group remapping preserves auxiliary keys and uppercase long tail", (
 	assert.throws(() => validateLayout({ initial: "abc", final: ALPHABET }));
 });
 test("search costs omit Space and hold Shift across a consecutive uppercase run", () => {
-	const m = searchParameters();
+	const m = searchParameters(70);
 	assert.equal(
 		pathCost({ code: "a", rank: 1, aux: 0, intervals: 0 }, m).motor,
 		120,

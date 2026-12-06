@@ -24,6 +24,7 @@ function loadMotor(benchmark, { blockError = false, calibration = null } = {}) {
 		: require(loaderPath).loadPayload(htmlPath).ckt.calibration.extension_maps;
 	const files = [modelPath, loaderPath, tablePath, htmlPath];
 	let native = model.upstreamMotor(snapshot);
+	let scalarNative = null;
 	if (blockError) {
 		const blockPath = path.join(benchmark, "tools/ckt_block_error.js");
 		const profilePath = path.join(
@@ -34,6 +35,10 @@ function loadMotor(benchmark, { blockError = false, calibration = null } = {}) {
 		const block = require(blockPath).blockErrorMotor(snapshot, profile, {
 			tailMode: "block",
 		});
+		scalarNative = require("./ckt61-fast-motor.js").fastMotor(
+			snapshot,
+			profile,
+		);
 		native = require("./ckt61-block-motor.js").extendBlockMotor(
 			snapshot,
 			profile,
@@ -57,6 +62,7 @@ function loadMotor(benchmark, { blockError = false, calibration = null } = {}) {
 	if (calibration && calibration.htmlHash !== hashes[htmlPath])
 		throw Error("stale motor projection calibration");
 	return {
+		scalarNative,
 		native,
 		calibration: { extensionMaps, htmlHash: hashes[htmlPath] },
 		projected,

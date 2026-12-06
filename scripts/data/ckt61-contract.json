@@ -1,5 +1,5 @@
 {
-	"version": "CKT-6.1-design-1",
+	"version": "CKT-6.1-base99-reading-groups-2",
 	"status": "design-not-a-computed-score",
 	"profiles": {
 		"21x21-untoned": {
@@ -52,7 +52,8 @@
 	],
 	"frequencyPolicy": {
 		"character": "sum raw tygf-pinyin.tsv reading weights per text",
-		"words": "max positive base dictionary weight per text",
+		"words": "max positive eligible base weight per text, distributed across distinct reading groups in proportion to group max weights; only documented neutral variants share best path",
+		"trainingCompetition": "base only; 5.2 common-pinyin and shape eligibility; top cumulative 99% text mass for length 3 and 4; all eligible length 2 and 5+; excluded scoring targets remain competitors",
 		"wordLengthClasses": [1, 2, 3, 4, "5+"],
 		"renormalizeWithinClassAfterExclusions": true
 	},
@@ -71,7 +72,7 @@
 	"residentSearchMotorMs": {
 		"firstKey": 120,
 		"space": 0,
-		"shiftRun": 70,
+		"shiftRun": 0,
 		"shiftRunSensitivity": [0, 30, 70, 120],
 		"selectionOrPageKey": 150,
 		"shiftPolicy": "one surcharge and one modifier press per consecutive uppercase run; engineering assumption, not measured upstream timing"

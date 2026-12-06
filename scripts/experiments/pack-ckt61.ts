@@ -44,6 +44,7 @@ export function pack(data: any) {
 	);
 	return {
 		version: 2,
+		training: data.training,
 		id: data.id,
 		capacity: data.capacity,
 		signatureOffsets,

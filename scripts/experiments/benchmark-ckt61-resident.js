@@ -11,7 +11,11 @@ const root = path.resolve(__dirname, "../.."),
 	benchmark =
 		process.argv[2] ||
 		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
-const out = path.join(root, "output/ckt61-speed");
+const out = path.resolve(
+	process.env.CKT61_BENCH_OUTPUT || path.join(root, "output/ckt61-speed"),
+);
+const base99 = process.env.CKT61_BASE99 === "1";
+const nativeRoot = path.join(root, "output/ckt61-speed");
 function launch(command, args) {
 	const child = cp.spawn(command, args, {
 		cwd: root,
@@ -77,20 +81,38 @@ function stats(values) {
 async function main() {
 	const referenceCosts = {};
 	for (const id of ["classic-shape", "classic-tone"]) {
-		const tracks = Array.from({ length: 5 }, () => ({ mass: 0, cost: 0 }));
-		for await (const line of rl.createInterface({
-			input: fs.createReadStream(
-				path.join(root, "output/ckt61-static-v4-block", id + "-paths.jsonl"),
-			),
-			crlfDelay: Infinity,
-		})) {
-			const p = JSON.parse(line),
-				c = pathCost(p, searchParameters()),
-				t = tracks[Math.min(p.length, 5) - 1];
-			t.mass += p.weight;
-			t.cost += p.weight * (c.motor + c.cognitive);
+		if (base99) {
+			const worker = launch("bun", [
+				"scripts/experiments/ckt61-stream.ts",
+				path.join(out, "templates", id + ".compact.bin"),
+				benchmark,
+			]);
+			await worker.ready;
+			const r = await worker.request({
+				id: "reference",
+				layout: { initial: ALPHABET, final: ALPHABET },
+			});
+			referenceCosts[id] = r.tracks.map(
+				(t) => (t.motor + t.cognitive) / t.mass,
+			);
+			worker.child.stdin.end();
+			await new Promise((resolve) => worker.child.once("exit", resolve));
+		} else {
+			const tracks = Array.from({ length: 5 }, () => ({ mass: 0, cost: 0 }));
+			for await (const line of rl.createInterface({
+				input: fs.createReadStream(
+					path.join(root, "output/ckt61-static-v4-block", id + "-paths.jsonl"),
+				),
+				crlfDelay: Infinity,
+			})) {
+				const p = JSON.parse(line),
+					c = pathCost(p, searchParameters()),
+					t = tracks[Math.min(p.length, 5) - 1];
+				t.mass += p.weight;
+				t.cost += p.weight * (c.motor + c.cognitive);
+			}
+			referenceCosts[id] = tracks.map((t) => t.cost / t.mass);
 		}
-		referenceCosts[id] = tracks.map((t) => t.cost / t.mass);
 	}
 	const references = {
 		costs: referenceCosts,
@@ -124,11 +146,17 @@ async function main() {
 			const legacy = await worker.request({
 				id: "legacy-parity",
 				layout: identity,
-				options: { legacyEngineering: true },
+				options: { legacyEngineering: !base99 },
 			});
 			const prior = JSON.parse(
 				fs.readFileSync(
-					path.join(root, "output/ckt61-static-v4-block", id + ".json"),
+					path.join(
+						root,
+						base99
+							? "output/ckt61-base99/static"
+							: "output/ckt61-static-v4-block",
+						id + ".json",
+					),
 				),
 			);
 			assert.equal(legacy.taskHash, prior.taskHash);
@@ -201,7 +229,10 @@ async function main() {
 		);
 	}
 	const native = launch(
-		path.join(out, "rust-target/release/score-untoned-r2-v52-stream.exe"),
+		path.join(
+			nativeRoot,
+			"rust-target/release/score-untoned-r2-v52-stream.exe",
+		),
 		[
 			path.join(benchmark, "research/.cache/untoned-r2-v52-templates.json"),
 			path.join(benchmark, "tools/ckt_v4_upstream_role_tables.json"),

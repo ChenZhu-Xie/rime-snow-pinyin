@@ -86,7 +86,7 @@ function postponed(raw, known, fixed) {
 	];
 	return reordered;
 }
-function searchParameters(shiftRunMs = 70) {
+function searchParameters(shiftRunMs = 0) {
 	if (!Number.isFinite(shiftRunMs) || shiftRunMs < 0)
 		throw Error("shiftRunMs must be a nonnegative finite cost");
 	return {
