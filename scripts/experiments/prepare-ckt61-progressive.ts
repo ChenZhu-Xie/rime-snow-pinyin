@@ -12,6 +12,8 @@ const base = ["rc26-shape", "rc26-tone", "zhudao"].includes(id)
 	? "output/ckt61-aba/templates"
 	: "output/ckt61-base99/templates";
 const d = deserialize(readFileSync(`${base}/${id}.compact.bin`));
+d.abaOwners ??= [];
+d.abaPrefixIds ??= [];
 const source = deserialize(
 	readFileSync(`output/ckt61-base99/templates/${id}.bin`),
 );
