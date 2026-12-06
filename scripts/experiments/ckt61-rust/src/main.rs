@@ -8,6 +8,7 @@ use std::{
     io::{self, BufRead, Write},
     time::Instant,
 };
+mod progressive;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -34,6 +35,8 @@ struct Data {
     aba_prefix_ids: Vec<usize>,
     #[serde(default)]
     aba_owners: Vec<(usize, Option<Vec<u8>>)>,
+    #[serde(default)]
+    standard_fixed: Vec<(Vec<u8>, usize)>,
 }
 #[derive(Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -230,6 +233,23 @@ impl Motor {
 }
 
 fn balance(rows: Vec<usize>, lengths: &[usize]) -> Vec<usize> {
+    // With at most one word-length group, the production page algorithm has
+    // no overrepresented group it can displace. Order is unchanged.
+    let mut groups = 0u8;
+    for &id in &rows {
+        groups |= match lengths[id] {
+            2 => 1,
+            3 => 2,
+            4.. => 4,
+            _ => 0,
+        };
+        if groups.count_ones() > 1 {
+            break;
+        }
+    }
+    if groups.count_ones() <= 1 {
+        return rows;
+    }
     let mut result = Vec::with_capacity(rows.len());
     for chunk in rows.chunks(120) {
         let mut rest = chunk.to_vec();
@@ -434,6 +454,7 @@ struct Worker {
     motor: Motor,
     long: Vec<bool>,
     long_rank: Vec<usize>,
+    progressive: progressive::Prepared,
 }
 impl Worker {
     fn new(data: Data, motor: Motor) -> Self {
@@ -464,14 +485,19 @@ impl Worker {
                 }
             }
         }
+        let progressive = progressive::Prepared::new(&data);
         Self {
             data,
             motor,
             long,
             long_rank,
+            progressive,
         }
     }
     fn score(&self, request: &Value) -> Result<Value, String> {
+        if request["options"]["algorithm"].as_str() == Some("progressive") {
+            return self.progressive.score(&self.data, &self.motor, request);
+        }
         let start = Instant::now();
         let d = &self.data;
         let initial = request["layout"]["initial"]
@@ -567,6 +593,15 @@ impl Worker {
             prefix_ms: 0.0,
             aba_ms: 0.0,
         };
+        if options["standardFixed"].as_bool() == Some(true) {
+            for (tokens, id) in &d.standard_fixed {
+                let code = tokens
+                    .iter()
+                    .map(|&v| lookup[v as usize])
+                    .collect::<Vec<_>>();
+                menus.fixed.entry(code).or_insert(*id);
+            }
+        }
         let build_seconds = start.elapsed().as_secs_f64();
         let mut tracks: [Track; 5] = std::array::from_fn(|_| Track::default());
         let mut ranks = vec![0; d.route_ids.len()];
@@ -687,14 +722,19 @@ impl Worker {
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 4 {
-        return Err("usage: ckt61-stream template.json motor.json error-profile.json".into());
+    if args.len() != 4 && args.len() != 5 {
+        return Err("usage: ckt61-stream template.json motor.json error-profile.json [request-defaults.json]".into());
     }
     let start = Instant::now();
     let data: Data = serde_json::from_slice(&fs::read(&args[1])?)?;
     let snapshot = serde_json::from_slice(&fs::read(&args[2])?)?;
     let profile = serde_json::from_slice(&fs::read(&args[3])?)?;
     let worker = Worker::new(data, Motor::new(&snapshot, &profile));
+    let defaults: Value = if args.len() == 5 {
+        serde_json::from_slice(&fs::read(&args[4])?)?
+    } else {
+        Value::Null
+    };
     drop(snapshot);
     drop(profile);
     println!(
@@ -702,7 +742,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         json!({"ready":true,"scheme":worker.data.id,"tasks":worker.data.targets.len(),"initializationSeconds":start.elapsed().as_secs_f64()})
     );
     for line in io::stdin().lock().lines() {
-        let request: Value = serde_json::from_str(&line?)?;
+        let mut request: Value = serde_json::from_str(&line?)?;
+        if let Some(base) = defaults["options"].as_object() {
+            let mut opts = base.clone();
+            if let Some(overrides) = request["options"].as_object() {
+                opts.extend(overrides.clone());
+            }
+            request["options"] = Value::Object(opts);
+        }
         let mut response = worker
             .score(&request)
             .unwrap_or_else(|e| json!({"id":request["id"],"error":e}));

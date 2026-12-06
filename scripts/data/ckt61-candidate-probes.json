@@ -1,0 +1,10 @@
+{
+	"contract": "ckt61-production-candidates-v1",
+	"definition": "Empty learned dictionaries; independently type each complete prefix. Compare production default, no length balance, and no fixed priority. Record facts without asserting a first candidate.",
+	"schemas": {
+		"snow_hedao": {
+			"codes": ["vifp", "vifpo", "vifpoe", "bi", "bie", "pie", "vivioo", "mov"],
+			"rankTargets": ["时区", "比", "实时", "实施", "模式"]
+		}
+	}
+}

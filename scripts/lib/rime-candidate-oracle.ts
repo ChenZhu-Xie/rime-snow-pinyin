@@ -293,6 +293,7 @@ interface PersistentCacheRecord {
 
 /** 空白用户目录中的真实 librime 候选与直选查询；关闭全部词典学习。 */
 export class RimeCandidateOracle {
+	readonly runtimeDll: string;
 	private readonly library: RimeLibrary;
 	private session: bigint;
 	private readonly originalDirectory: string;
@@ -323,9 +324,12 @@ export class RimeCandidateOracle {
 			cacheRoot?: string;
 			/** 已部署只读快照的根目录；每进程复制到独立临时目录。 */
 			compiledCacheRoot?: string;
+			/** Diagnostic only: remove these filters from copied schemas, never production sources. */
+			disabledFilters?: Array<"snow.length_balance" | "snow.fix">;
 		} = {},
 	) {
 		const dll = findRimeDll();
+		this.runtimeDll = dll;
 		const shared = findSharedData(dll);
 		this.dataDirectory = mkdtempSync(join(tmpdir(), "snow-benchmark-rime-"));
 		if (options.externalSbxhDirectory)
@@ -349,6 +353,24 @@ export class RimeCandidateOracle {
 				options.sourceDirectory ? resolve(options.sourceDirectory) : ROOT,
 				options.appendCharacter,
 			);
+		}
+		if (options.disabledFilters?.length) {
+			for (const name of readdirSync(this.dataDirectory)) {
+				if (!name.endsWith(".schema.yaml") && !name.endsWith("_common.yaml"))
+					continue;
+				const file = join(this.dataDirectory, name),
+					content = readFileSync(file, "utf8");
+				const filtered = content
+					.split(/\r?\n/u)
+					.filter(
+						(line) =>
+							!options.disabledFilters!.some(
+								(filter) => line.trim() === `- lua_filter@*${filter}`,
+							),
+					)
+					.join("\n");
+				if (filtered !== content) writeFileSync(file, filtered);
+			}
 		}
 		const fingerprint = dataFingerprint(this.dataDirectory, dll);
 		this.persistentCacheDirectory = join(

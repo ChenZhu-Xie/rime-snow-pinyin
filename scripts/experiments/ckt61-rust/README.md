@@ -1,6 +1,20 @@
 # CKT 6.1 Rust 常驻评分器
 
-这是当前 base＋99% 合同的等价移植，沿用 `ckt61-stream.ts` 的竞争、前缀后置、六槽词长平衡、加辅选路、五／六码错误风险修正及长尾扩展。不是 5.2 的逐档删除竞争者算法。只支持当前 search 参数；显式拒绝旧 `legacyEngineering`。不运行退火或真实 Rime 引擎。
+## 退火近似
+
+`options.algorithm="progressive"` 启用 5.2 风格逐档近似；默认 `abaSelectable=true`、`lengthBalance=true`。它按阶段首次首选／最后档结束，阶段内优先最小排名再运动成本，同文本读音组全部结束后才移除文本竞争者。当前合同的任务、权重、五轨、错误风险及四次幂基准保留；该近似和允许 ABA 的输入政策与旧标准码完整模型分开标注。未给 `algorithm` 时继续使用完整参考。
+
+Rust 近似预编译阶段、路径和候选边索引，每次请求重建变化码桶及排名，不缓存最终布局得分。候选键压入三个 64 位整数，支持本轮最长 29 键，超过 30 键显式拒绝。候选排名写入数值边索引后由路径直接读取；均匀分页按生产六槽／120 候选批次执行，仅含单一词长组时等价跳过。`lengthBalance=false` 用于独立测量分页成本。`allOutcomes=true` 仅用于校验逐任务结果，常规计时关闭此字段；`profile=true` 返回建桶、分页和选路细分，分页为建桶的子集。
+
+先运行 `bun scripts/experiments/benchmark-ckt61-progressive.ts <方案ID> [benchmark仓库]`，逐任务对照 `output/ckt-equivalence/<方案ID>/progressive.bin`，再串行预热计时。`prepare-ckt61-progressive.ts <方案ID>` 导出严格校验 ABA 归属键的更新模板，并附带「现有标准两键单字路径上的生产固顶」元数据；`standardFixed=true` 才启用该诊断，新增声笔简码不纳入路径。归属与固顶仍基于冻结生产表，不能当作重新求解所有新布局的最优分配。
+
+`options.auditTasks=[任务序号]` 返回指定任务的详细选码。二进制第五参数可传 `scripts/data/ckt61-search-approximation.json`，为普通 JSONL 请求设置近似默认参数；逐请求 `options` 可覆盖这些值。必须用同一政策重算两经典方案作为归一基准。
+
+`prepare-ckt61-progressive.ts <方案ID> --sbs-competition` 补齐声辅声入口的纯竞争项，生成 `.sbs.json` 输入，仍不新增目标省键路径。该选项用于原先遗漏声辅声竞争的 21×26 输入；21×21 仅更新标准两键固顶元数据。先用 `validate-ckt61-progressive-production.ts` 校验生产修正输入，再用 `benchmark-ckt61-progressive-final.ts` 做同轮速度对照。
+
+经用户明确授权，本轮真实生产菜单使用本机 `rime.dll`，由 `probe-ckt61-dll.ts` 在独立临时部署、禁用全部学习的条件下采集。`default`／`no-length-balance`／`no-fix` 只更改诊断副本；不读写正在使用的用户词典，不启动桌面 GUI。没有使用 Mira 或 GitHub Actions。默认候选和两个消融的完整结果见 `output/ckt61-progressive/dll/`。
+
+完整参考模式是 base＋99% 合同的等价移植，沿用 `ckt61-stream.ts` 的竞争、前缀后置、六槽词长平衡、加辅选路、五／六码错误风险修正及长尾扩展。近似模式使用前文的逐档删除流程。两者只支持当前 search 参数，显式拒绝旧 `legacyEngineering`；评分器本身不运行退火或真实 Rime 引擎。
 
 从仓库根目录构建（输出到忽略目录）：
 

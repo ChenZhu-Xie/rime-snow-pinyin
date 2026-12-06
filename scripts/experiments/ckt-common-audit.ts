@@ -98,6 +98,7 @@ export function progressive(
 	d: any,
 	motor: (s: string) => number,
 	frozenRanks?: Uint32Array,
+	options: any = {},
 ) {
 	const lookup = ABC.repeat(3) + ABC.toUpperCase().repeat(3);
 	const codes = Array.from({ length: d.signatureOffsets.length - 1 }, (_, s) =>
@@ -198,6 +199,9 @@ export function progressive(
 	].sort((a: any, b: any) => a - b);
 	const fixed = new Map(d.fixed),
 		cacheMotor = new Map<string, number>();
+	if (options.standardFixed)
+		for (const [tokens, id] of d.standardFixed || [])
+			fixed.set(tokens.map((t: number) => lookup[t]).join(""), id);
 	const interval = (code: string) => {
 		let v = cacheMotor.get(code);
 		if (v === undefined) {
@@ -224,7 +228,12 @@ export function progressive(
 						if (remaining[id]) all.push(id);
 					}
 				let ids = [...new Set(all)].sort((a, b) => d.order[a] - d.order[b]);
-				if (d.capacity === "21x26" && code.length >= 4 && /^[a-z]+$/.test(code))
+				if (
+					options.lengthBalance !== false &&
+					d.capacity === "21x26" &&
+					code.length >= 4 &&
+					/^[a-z]+$/.test(code)
+				)
 					ids = balanceIds(ids, d.lengths);
 				if (abaCode(code) && d.capacity === "21x26")
 					ids = protectAba(ids, code, owners, selected);
