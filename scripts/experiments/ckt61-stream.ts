@@ -64,13 +64,30 @@ export function prepare(file: string, benchmark: string) {
 		score(layout: any, options: any = {}) {
 			validateLayout(layout);
 			const start = performance.now();
+			const profiling = Boolean(options.profile);
+			let activeTrack = 0,
+				menuDepth = 0;
+			const detail = Array.from({ length: 5 }, () => ({
+				totalMs: 0,
+				menuMs: 0,
+				balanceMs: 0,
+				motorMs: 0,
+				motorMisses: 0,
+				routeVisits: 0,
+				menuCalls: 0,
+			}));
 			const motorCache = new Map<string, number>();
 			const intervalCost = (code: string) => {
 				if (code.length < 2) return 0;
 				const physical = code.toUpperCase();
 				let cost = motorCache.get(physical);
 				if (cost === undefined) {
+					const began = profiling ? performance.now() : 0;
 					cost = model.scalarNative(physical);
+					if (profiling) {
+						detail[activeTrack].motorMs += performance.now() - began;
+						detail[activeTrack].motorMisses++;
+					}
 					if (!Number.isFinite(cost)) throw Error(`unsupported motor ${code}`);
 					motorCache.set(physical, cost!);
 				}
@@ -105,6 +122,20 @@ export function prepare(file: string, benchmark: string) {
 			}
 			const menus = new Map<string, number[]>();
 			function menu(code: string): number[] {
+				if (!profiling) return buildMenu(code);
+				const outer = menuDepth++ === 0,
+					began = outer ? performance.now() : 0;
+				try {
+					return buildMenu(code);
+				} finally {
+					menuDepth--;
+					if (outer) {
+						detail[activeTrack].menuMs += performance.now() - began;
+						detail[activeTrack].menuCalls++;
+					}
+				}
+			}
+			function buildMenu(code: string): number[] {
 				const cached = menus.get(code);
 				if (cached) return cached;
 				const entry = buckets.get(code),
@@ -123,8 +154,12 @@ export function prepare(file: string, benchmark: string) {
 					data.capacity === "21x26" &&
 					code.length >= 4 &&
 					/^[a-z]+$/.test(code)
-				)
+				) {
+					const began = profiling ? performance.now() : 0;
 					values = balanceIds(values, data.lengths);
+					if (profiling)
+						detail[activeTrack].balanceMs += performance.now() - began;
+				}
 				const owner = fixed.get(code);
 				if (owner !== undefined)
 					values = [owner, ...values.filter((id) => id !== owner)];
@@ -189,7 +224,19 @@ export function prepare(file: string, benchmark: string) {
 				if (codes[i]) shifts[i] = shiftCount(codes[i]);
 			const m = parameters.motor,
 				c = parameters.cognitive;
+			let trackBegan = performance.now();
+			const preparedMs = trackBegan - built;
 			for (let ti = 0; ti < data.targets.length; ti++) {
+				const category = Math.min(data.taskLengths[ti], 5) - 1;
+				if (category !== activeTrack) {
+					const now = performance.now();
+					detail[activeTrack].totalMs += now - trackBegan;
+					trackBegan = now;
+					activeTrack = category;
+				}
+				if (profiling)
+					detail[activeTrack].routeVisits +=
+						data.taskOffsets[ti + 1] - data.taskOffsets[ti];
 				if (ti % 10000 === 0) checkMemory();
 				const target = data.targets[ti],
 					weight = data.weights[ti],
@@ -296,6 +343,7 @@ export function prepare(file: string, benchmark: string) {
 				track.aux += weight * bestAux;
 				if (bestFixed) track.oneMass += weight;
 			}
+			detail[activeTrack].totalMs += performance.now() - trackBegan;
 			if (missing) throw Error(`missing ${missing} targets`);
 			const scores = options.references
 				? powerScores(
@@ -307,6 +355,14 @@ export function prepare(file: string, benchmark: string) {
 					).scores
 				: undefined;
 			return {
+				profile: profiling
+					? {
+							buildMs: built - start,
+							preparedMs,
+							tracks: detail,
+							note: "track elapsed includes lazy shared menus attributed to first requester; balance is a subset of menu; profiling adds timer overhead",
+						}
+					: undefined,
 				score: scores?.candidate,
 				scheme: data.id,
 				tracks,
