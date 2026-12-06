@@ -99,7 +99,7 @@ for (const line of read(scheme.fixedFile).split(/\r?\n/)) {
 		fixed.set(code, text);
 	}
 }
-const model = loadMotor(benchmark);
+const model = loadMotor(benchmark, { blockError: true });
 const old = require(join(benchmark, "tools/ckt_v4_model.js"));
 const names: string[] = [],
 	wordId = new Map<string, number>(),
@@ -314,7 +314,7 @@ const taskHash = createHash("sha256")
 	.update(JSON.stringify(tasks))
 	.digest("hex");
 const result = {
-	version: "CKT6.1-static-pilot-1",
+	version: "CKT6.1-static-pilot-2-block-error",
 	status: "approximate-static-ranking-not-production-verified",
 	id,
 	name: scheme.shortName,
@@ -325,6 +325,7 @@ const result = {
 	taskHash,
 	sourceHashes: hashes,
 	motorHashes: model.hashes,
+	motorDefinition: model.definition,
 	totalTasks: tasks.length,
 	totals,
 	missing,

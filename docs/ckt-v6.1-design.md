@@ -69,7 +69,11 @@ $$T_s(w;x)=M(p_s^*)+300a+\mathbf1_{r>1}\{600+50(r-1)+300b\}.$$
 
 $a$ 为真实取辅操作数，含重复取同一字下一辅的操作；$r$ 为选定路径的目标候选序号，$b$ 为翻页次数。首选不收选择识别／扫描费。这继承 5.x 的 300 毫秒取辅、600 毫秒选择决策、每个被排除候选 50 毫秒的先验，并扩展到实际合法辅数，不把第三辅之后免费。页内大小按生产方案，不能通过扩大 page_size 消除翻页。一简作为熟练固定入口，不另加此前完整 v6 草稿的 150 毫秒回忆费。
 
-$M$ 复用旧运动加错误恢复当量表；不重复收错误恢复费。其 N−1 间隔之外显式补首键、确认、Shift、数字选择键和翻页动作。初版采用独立目标上屏边界：需要确认就加 Space，立即上屏不加；不凭「可顶屏」免确认，也不模拟后继词。这样是常规独立任务模型，不能称为完整连续输入速度。
+$M$ 复用旧运动加错误恢复当量表；不重复收错误恢复费。二至四码保持原值，五／六码直接复用 CKT 5.2 的 `blockErrorMotor(..., {tailMode: 'block'})`，保留原滚动时间部分，并替换长码错误风险项。其 N−1 间隔之外显式补首键、确认、Shift、数字选择键和翻页动作。初版采用独立目标上屏边界：需要确认就加 Space，立即上屏不加；不凭「可顶屏」免确认，也不模拟后继词。这样是常规独立任务模型，不能称为完整连续输入速度。
+
+记 $Q_k$ 为二至四键短块无错概率、$H_4$ 为首四键各间隔错误概率之和。5.2 的五键无错概率为 $Q_4(ABCD)Q_2(DE)$，六键为 $Q_4(ABCD)Q_3(DEF)$；错误费用锚定为 $E[H_4+Q_4(1-Q_{尾块})]$，其中 $E$ 为冻结错误恢复费用。不能直接把整个原时间表再乘以成功率，也不能把前四键原先的错误概率和悄悄换成整串概率。
+
+超过六码采用明确的新扩展：从第四键开始，每块最多四键、相邻块共享一个边界键，即每块增加最多三个间隔；尾部无错概率取各块 $Q$ 的乘积。例如七键为 $Q_4(ABCD)Q_4(DEFG)$，八键再乘 $Q_2(GH)$。沿用上述锚定错误费用及原滚动时间，避免重复计边界间隔。此独立块近似不是 5.2 原有的已验证范围，也未把 Shift／Space 的失误风险混入字母表；后者仍只有工程动作费。修正运动成本参与本版选路的第三优先级，前两项仍为选重次数、物理按键数；不同于 5.2 发布脚本仅重计旧选路终点的做法，本版会重新比较同按键数的合法路径。
 
 缺失动作参数用用户已接受的工程估计：首键 80／120／180、Space 60／100／160、Shift 附加 30／70／120、选择或翻页物理动作 100／150／220 毫秒，分别为低／中心／高。翻页的 300 毫秒认知项与物理动作项分开，旧选择动作费不得再叠加。联合端点和各参数单独扰动均需报告；取辅、扫描、选择决策和翻页认知先验分别做 0 倍／2 倍敏感性。一简附加回忆费 0／150 毫秒可作单独对照，不改变主模型。
 
@@ -102,16 +106,19 @@ $$R_{s,g}(x)=\left[\sum_lq_{g,l}\left(\frac{C_{s,l}(x)}{B_l}\right)^4\right]^{1/
 `scripts/experiments/score-ckt61-static.ts` 按八个生产映射生成标准路径，读取生产单字、base、ext、tencent、user 词典建立候选竞争。每个文本的候选排序权重取生产词典中最大值；字词目标权重另按本设计冻结，二者不混用。模型保留普通码前缀首选的后置及 21×26 词长平衡，省略用户明确排除的记忆短码固顶／归属保护。声母串大写逐键计 Shift，不把显式长词的后续声母当作加辅。
 
 ```powershell
-bun scripts/experiments/score-ckt61-static.ts classic-shape output/ckt61-static-v3
+bun scripts/experiments/score-ckt61-static.ts classic-shape output/ckt61-static-v4-block
 # 同样运行 classic-tone、oc21-shape、oc21-tone、rc26-shape、rc26-tone、liandao、zhudao
-node scripts/research/report-ckt61-static.js output/ckt61-static-v3
-node scripts/research/ckt61-power.js output/ckt61-static-v3
+node scripts/research/report-ckt61-static.js output/ckt61-static-v4-block
+node scripts/research/ckt61-power.js output/ckt61-static-v4-block
+node scripts/research/audit-ckt61-motor.js output/ckt61-static-v3 output/ckt61-static-v4-block
 node --test scripts/research/ckt61-core.test.js scripts/research/report-ckt61-static.test.js scripts/research/ckt_v6_production.test.js
 bun test scripts/experiments/ckt61-routes.test.ts
 ```
 
-本初版是 `CKT6.1-static-pilot-1`，不是引擎回放分数：静态频率排序并不等于 librime 的读音／补全质量；前缀后置采用桶模型近似；未枚举标准主码以外的全部大写韵母扩展消歧。所有常规任务假定一个末尾确认或选择动作，不自动复现生产即时提交边界。以上近似须与模型内参数敏感性分开看，20 组参数范围不是模型误差界或统计置信区间。
+当前版是 `CKT6.1-static-pilot-2-block-error`，不是引擎回放分数：静态频率排序并不等于 librime 的读音／补全质量；前缀后置采用桶模型近似；未枚举标准主码以外的全部大写韵母扩展消歧。所有常规任务假定一个末尾确认或选择动作，不自动复现生产即时提交边界。以上近似须与模型内参数敏感性分开看，20 组参数范围不是模型误差界或统计置信区间。
 
 每方案输出 JSON 保存输入、适配器与时间表哈希、五档覆盖、20 组参数情景及缺失清单；`<id>-paths.jsonl` 保存逐词中心路径。`summary.md`／`summary.json` 保留旧线性聚合诊断；`power4.md`／`power4.json` 给出四次幂主分及四口径、20 情景矩阵。重聚合复用已有分轨成本，不重新生成候选桶。若有缺失任务，只能标为已覆盖目标的条件初估；不能填充成完整结果。正式报告位于忽略的 `output/`，不提交实验布局对比到 `reports/`。
 
-当前运动适配器仍调用 `upstreamMotor`，尚未移植 CKT 5.2 的五／六码整串错误风险修正；超过六码也需要另行定义扩展。因此本次四次幂重算仅修复聚合，仍不是完整继承 5.2 运动模型的最终成绩。现有静态计算每方案约 88–106 秒，包含约 194 万文本的竞争池构建及 20 个参数情景；首键、Space、Shift 的常数加法不是主要耗时。该脚本尚不适合直接作为退火内循环。
+`output/ckt61-static-v3/` 为修复前留档，`output/ckt61-static-v4-block/` 为修正运动成本并重新选路后的结果。运动来源哈希包含 5.2 函数、错误概率表、指纹检查模块及本地长尾扩展；错误概率表不匹配冻结时间表时直接失败，不静默回退。原全量 CKT 6 适配器默认行为保留，只有静态 6.1 显式开启该修正，暂停的回放不会被启动。
+
+冻结表一致性测试设置 `CKT_BENCHMARK_ROOT` 指向 benchmark 仓库后运行 `node --test scripts/research/ckt61-block-motor.test.js`：二至六码逐项对照原函数，七至三十二码检查尾块概率、错误锚定及时间分解，共 3100 条确定性样本。修复前静态计算每方案约 88–106 秒，包含约 194 万文本的竞争池构建及 20 个参数情景；首键、Space、Shift 的常数加法不是主要耗时。该脚本尚不适合直接作为退火内循环。

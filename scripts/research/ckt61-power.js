@@ -73,18 +73,43 @@ if (require.main === module) {
 		"rc26-tone": "21x26-untoned",
 		zhudao: "21x26-toned",
 	};
+	const range = (id, accept) => {
+		const values = Object.keys(matrix)
+			.filter(accept)
+			.map((scenario) => matrix[scenario][own[id]].scores[id]);
+		return [Math.min(...values), Math.max(...values)];
+	};
+	const cognition = (scenario) =>
+		/^(aux|decision|scan|page)-[02]x$/.test(scenario);
 	const rows = SCHEMES.map((id) => ({
 		id,
 		name: records[id].name,
 		profile: own[id],
 		score: matrix.central[own[id]].scores[id],
+		motorSensitivity: range(
+			id,
+			(scenario) => !cognition(scenario) && scenario !== "recall-150",
+		),
+		cognitiveSensitivity: range(
+			id,
+			(scenario) => cognition(scenario) || scenario === "central",
+		),
 	}));
 	const result = {
 		version: "CKT6.1-power4-aggregation-only",
+		motorDefinitions: Object.fromEntries(
+			SCHEMES.map((id) => [
+				id,
+				records[id].motorDefinition || "legacy upstreamMotor",
+			]),
+		),
 		definition:
 			"common per-track classic mean; weighted fourth-power ratios; final classic arithmetic mean anchored at ten",
-		warning:
-			"Motor still uses pre-5.2 upstreamMotor; this changes aggregation only, not a corrected 5.2-based final score",
+		warning: SCHEMES.every((id) =>
+			records[id].motorDefinition?.startsWith("CKT5.2"),
+		)
+			? "Static pilot with CKT5.2 error correction; beyond-six tail blocks remain a modeling extension"
+			: "Legacy input: motor has not restored CKT5.2 error correction",
 		profiles: contract.profiles,
 		inputHashes: Object.fromEntries(
 			SCHEMES.map((id) => [
@@ -107,12 +132,16 @@ if (require.main === module) {
 		[
 			"# CKT 6.1 四次幂聚合重算",
 			"",
-			"仅重聚合已有分轨成本，尚未补回 5.2 五六码错误风险修正；不能视为修正后的最终分数。各词长轨先除以经典两方案同轨平均成本，再按 q 做四次幂平均，最后整体缩放使经典两方案分数的算术平均恰为 10。",
+			result.warning,
+			"各词长轨先除以经典两方案同轨平均成本，再按 q 做四次幂平均，最后整体缩放使经典两方案分数的算术平均恰为 10。",
 			"",
-			"| 方案 | 口径 | 分数 |",
-			"| --- | --- | ---: |",
+			"敏感性分别扰动运动工程参数与认知参数，不是统计置信区间；一简回忆费单列在 JSON 的 recall-150 情景。",
+			"",
+			"| 方案 | 口径 | 分数 | 运动参数范围 | 认知参数范围 |",
+			"| --- | --- | ---: | ---: | ---: |",
 			...rows.map(
-				(r) => `| ${r.name} | ${r.profile} | ${r.score.toFixed(3)} |`,
+				(r) =>
+					`| ${r.name} | ${r.profile} | ${r.score.toFixed(3)} | ${r.motorSensitivity.map((v) => v.toFixed(3)).join("–")} | ${r.cognitiveSensitivity.map((v) => v.toFixed(3)).join("–")} |`,
 			),
 			"",
 		].join("\n"),

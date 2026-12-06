@@ -9,7 +9,7 @@ const {
 } = require("./ckt_v6_production.js");
 
 /** Old tables are motor-plus-error equivalents, not measured elapsed latency. */
-function loadMotor(benchmark) {
+function loadMotor(benchmark, { blockError = false } = {}) {
 	const modelPath = path.join(benchmark, "tools/ckt_v4_model.js");
 	const loaderPath = path.join(benchmark, "tools/score_completion_ckt_v4.js");
 	const tablePath = path.join(
@@ -20,13 +20,38 @@ function loadMotor(benchmark) {
 	const model = require(modelPath);
 	const snapshot = JSON.parse(fs.readFileSync(tablePath, "utf8"));
 	const payload = require(loaderPath).loadPayload(htmlPath);
+	const files = [modelPath, loaderPath, tablePath, htmlPath];
+	let native = model.upstreamMotor(snapshot);
+	if (blockError) {
+		const blockPath = path.join(benchmark, "tools/ckt_block_error.js");
+		const profilePath = path.join(
+			benchmark,
+			"research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json",
+		);
+		const profile = JSON.parse(fs.readFileSync(profilePath, "utf8"));
+		const block = require(blockPath).blockErrorMotor(snapshot, profile, {
+			tailMode: "block",
+		});
+		native = require("./ckt61-block-motor.js").extendBlockMotor(
+			snapshot,
+			profile,
+			native,
+			block,
+		);
+		files.push(
+			blockPath,
+			profilePath,
+			path.join(benchmark, "tools/ckt_long_continuation.js"),
+			path.join(__dirname, "ckt61-block-motor.js"),
+		);
+	}
 	const projected = model.projectedMotor(
-		model.upstreamMotor(snapshot),
+		native,
 		snapshot.keys,
 		payload.ckt.calibration.extension_maps,
 	);
 	const hashes = Object.fromEntries(
-		[modelPath, loaderPath, tablePath, htmlPath].map((file) => [
+		files.map((file) => [
 			file,
 			crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
 		]),
@@ -35,8 +60,9 @@ function loadMotor(benchmark) {
 		projected,
 		hashes,
 		upstreamCommit: snapshot.commit,
-		definition:
-			"upstream N-1 motor-plus-error intervals + engineering onset/Space/Shift/selection action",
+		definition: blockError
+			? "CKT5.2 block error exact through six keys; overlapping tail blocks beyond six; engineering onset/Space/Shift/selection action"
+			: "upstream N-1 motor-plus-error intervals + engineering onset/Space/Shift/selection action",
 	};
 }
 function sensitivityScenarios() {

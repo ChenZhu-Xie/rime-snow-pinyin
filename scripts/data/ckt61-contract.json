@@ -42,6 +42,7 @@
 		"retainInCompetition": true
 	},
 	"references": ["snow_jiandao", "snow_sanpin"],
+	"motorModel": "CKT5.2 four-prefix-tail-success-v1 through six keys; overlapping tail blocks of up to three new intervals beyond six",
 	"normalization": "R = (sum_l q_l * (track_cost_l / mean_classic_track_cost_l)^4)^(1/4); score = 10 * R / mean_classic_R",
 	"selectionPriority": [
 		"selectionCount",
