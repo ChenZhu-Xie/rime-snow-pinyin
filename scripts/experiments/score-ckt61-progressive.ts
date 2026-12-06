@@ -12,9 +12,11 @@ const benchmark =
 	process.argv[2] ||
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const out =
-	config.options.firstKeyMs === 0
-		? "output/ckt61-progressive/scores-v2"
-		: "output/ckt61-progressive/scores";
+	config.version === "ckt61-progressive-annealing-v3"
+		? "output/ckt61-progressive/scores-v3"
+		: config.options.firstKeyMs === 0
+			? "output/ckt61-progressive/scores-v2"
+			: "output/ckt61-progressive/scores";
 mkdirSync(out, { recursive: true });
 const hash = (p: string) =>
 	createHash("sha256").update(readFileSync(p)).digest("hex");
@@ -73,7 +75,8 @@ for (const id of SCHEMES) {
 		const sample = await w.request({ id, layout });
 		if (
 			sample.algorithm !== "progressive" ||
-			!sample.standardFixed ||
+			sample.standardFixed !== config.options.standardFixed ||
+			sample.abaOwnership !== config.options.abaOwnership ||
 			!sample.lengthBalance ||
 			!sample.abaSelectable
 		)
@@ -161,7 +164,8 @@ writeFileSync(`${out}/scores.json`, JSON.stringify(result, null, 2));
 const lines = [
 	"# 当前八方案 CKT 6.1 Rust 退火近似评分",
 	"",
-	"base＋99%；五轨；四次幂聚合；每个 q 口径下经典键道／三拼的主分均值为 10。低分更好。ABA 可选、标准两键单字固顶、21×26 声辅声仅作竞争、六槽均匀分页、Shift／Space 时间附加零；不同读音组守恒分配权重。",
+	"base＋99%；五轨；四次幂聚合；每个 q 口径下经典键道／三拼的主分均值为 10。低分更好。ABA 可选、21×26 声辅声仅作竞争、六槽均匀分页、Shift／Space 时间附加零；不同读音组守恒分配权重。",
+	`生产标准单字固顶=${config.options.standardFixed}，ABA 简词归属保护=${config.options.abaOwnership}；补全动作采用 5.2 总附加费，不叠加固定 150 ms。`,
 	`统一排除各方案一键直出字并集及其全部单字读音：${config.singlePolicy || "未启用"}；首键附加为 ${config.options.firstKeyMs ?? 120} ms。一键字只从单字目标与单字竞争移出，包含这些字的多字词仍计分。`,
 	"",
 	"| 方案 | 比例口径 | CKT 6.1 |",

@@ -9,10 +9,10 @@ const contract = require("../data/ckt61-contract.json"),
 	replay = require("../../reports/current-layout-replay.json"),
 	snapshot = require("../../reports/shenyun-comparison.json");
 assert.equal(timing.exeHash, r.exeHash, "timing and scoring binaries differ");
-assert.deepEqual(
-	require("../data/ckt61-search-approximation.json"),
-	r.definition,
-	"scoring options have changed",
+assert.equal(
+	r.definition.version,
+	"ckt61-progressive-annealing-v2",
+	"historical v2 inputs required",
 );
 for (const row of r.rows) {
 	const expected = JSON.parse(fs.readFileSync(`${out}/${row.id}.json`)).sample
@@ -73,9 +73,9 @@ const families = [
 const profile = (i, k) =>
 	median(timing.profile.samples.map((s) => s.profile[i][k]));
 const lines = [
-	"# CKT 5.2 与当前 6.1：分数、公式和计算开销",
+	"# 历史快照：CKT 5.2 与 6.1 v2 的分数、公式和计算开销",
 	"",
-	"5.2 列取当前生产布局的已冻结历史快照，6.1 列为 ckt61-progressive-annealing-v2 最新重算。两版各自归一，不是同一测量口径下的速度百分比。无调布局按形辅／调辅成员分别列出；莲道、鹮道为各自带调形辅成员。",
+	"此表冻结 v2 历史结果，当前目标已更新为无生产固顶、取消叠加动作费的 v3，见 ../scores-v3/comparison.md。5.2 列取生产布局的冻结历史快照，6.1 列为 ckt61-progressive-annealing-v2。两版各自归一，不能作为同口径的实测速度百分比。",
 	"",
 	"## 分数与当前 6.1 耗时",
 	"",
@@ -101,7 +101,7 @@ const lines = [
 	"T[s,k] = Σ任务 权重×E / Σ任务 权重",
 	"```",
 	"",
-	"5.2 没有额外首键／Space／Shift 时间费，当前 6.1 这三项附加也均为零。6.1 最后一项是新增的选重及翻页物理动作当量，每次 150 ms，为工程参数；600 ms 仍是认知决策费。两版五／六码使用同一风险修正原则，6.1 在超过六码时按显式长词轨做分块延拓；上游原生表没有因此新增真人长串测量。",
+	"更正计费解释：5.2 的选重和翻页参数是整项附加耗时，不能断言只含认知动作。历史 v2 曾在末项叠加每动作 150 ms，这项已在 v3 取消；上表公式仅追踪 v2。首键／Space／Shift 附加均为零。两版保留五／六码错误风险修正，长串延拓仍属模型扩展。",
 	"",
 	"## 主分聚合",
 	"",

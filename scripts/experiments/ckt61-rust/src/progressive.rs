@@ -1,6 +1,6 @@
 //! CKT 6.1 fast annealing approximation: 5.2-style progressive resolution.
 //! Candidate text remains until all its reading groups finish. No prefix menus.
-use super::{Data, Motor, Track, balance, power_score};
+use super::{CompletionFees, Data, Motor, Track, balance, power_score};
 use serde_json::{Value, json};
 use std::hash::{BuildHasherDefault, Hasher};
 use std::{collections::HashMap, time::Instant};
@@ -30,9 +30,16 @@ type NumericMap<K, V> = HashMap<K, V, BuildHasherDefault<NumericHasher>>;
 struct Key([u64; 3]);
 impl Key {
     fn new(code: &[u8]) -> Self {
-        assert!(code.len() <= 30, "packed scorer supports up to 30 keys");
+        Self::from_iter(code.iter().copied())
+    }
+    fn mapped(tokens: &[u8], lookup: &[u8]) -> Self {
+        Self::from_iter(tokens.iter().map(|&t| lookup[t as usize]))
+    }
+    fn from_iter(code: impl ExactSizeIterator<Item = u8>) -> Self {
+        let len = code.len();
+        assert!(len <= 30, "packed scorer supports up to 30 keys");
         let mut words = [0; 3];
-        for (i, &c) in code.iter().enumerate() {
+        for (i, c) in code.enumerate() {
             let v = if c.is_ascii_uppercase() {
                 c - b'A' + 26
             } else {
@@ -46,7 +53,7 @@ impl Key {
                 words[word + 1] |= v >> (64 - shift);
             }
         }
-        words[2] |= (code.len() as u64) << 56;
+        words[2] |= (len as u64) << 56;
         Self(words)
     }
 }
@@ -67,6 +74,12 @@ struct Row {
     first: usize,
     count: usize,
 }
+#[derive(Clone, Copy)]
+struct Edge {
+    signature: u32,
+    index: u32,
+    len: u8,
+}
 pub(super) struct Prepared {
     edge_index: Vec<usize>,
     paths: Vec<Path>,
@@ -75,6 +88,12 @@ pub(super) struct Prepared {
     by_length: Vec<Vec<usize>>,
     aba: Vec<bool>,
     remaining: Vec<usize>,
+    // Text-major, length-sorted reverse index. A resolved text's later edges
+    // are never visited. Live texts stay in priority order, so bucket append
+    // order is already ranked and duplicate physical paths are adjacent.
+    text_offsets: Vec<usize>,
+    text_edges: Vec<Edge>,
+    text_priority: Vec<usize>,
 }
 impl Prepared {
     pub fn new(d: &Data) -> Self {
@@ -183,6 +202,9 @@ impl Prepared {
             by_length,
             aba,
             remaining,
+            text_offsets: Vec::new(),
+            text_edges: Vec::new(),
+            text_priority: Vec::new(),
         };
         for (target, task, mut paths) in all {
             paths.sort_by_key(|p| if p.fixed != 0 { 1 } else { len(p.signature) });
@@ -232,11 +254,50 @@ impl Prepared {
                 count: result.stages.len() - first,
             });
         }
+        let mut counts = vec![0; d.order.len()];
+        for &id in &d.competitor_ids {
+            counts[id] += 1;
+        }
+        result.text_offsets.push(0);
+        for count in counts {
+            result
+                .text_offsets
+                .push(result.text_offsets.last().unwrap() + count);
+        }
+        let mut cursor = result.text_offsets[..d.order.len()].to_vec();
+        assert!(ns <= u32::MAX as usize && d.competitor_ids.len() <= u32::MAX as usize);
+        result.text_edges = vec![
+            Edge {
+                signature: 0,
+                index: 0,
+                len: 0
+            };
+            d.competitor_ids.len()
+        ];
+        for signatures in &result.by_length {
+            for &s in signatures {
+                for j in d.competitor_offsets[s]..d.competitor_offsets[s + 1] {
+                    let id = d.competitor_ids[j];
+                    result.text_edges[cursor[id]] = Edge {
+                        signature: s as u32,
+                        index: j as u32,
+                        len: len(s) as u8,
+                    };
+                    cursor[id] += 1;
+                }
+            }
+        }
+        result.text_priority = (0..d.order.len())
+            .filter(|&id| result.remaining[id] > 0)
+            .collect();
+        result.text_priority.sort_unstable_by_key(|&id| d.order[id]);
         result
     }
     pub fn score(&self, d: &Data, motor: &Motor, request: &Value) -> Result<Value, String> {
         let began = Instant::now();
         let options = &request["options"];
+        let fees = CompletionFees::new(options)?;
+        let ownership = options["abaOwnership"].as_bool().unwrap_or(true);
         let mut lookup = Vec::new();
         for role in ["initial", "final"] {
             let v = request["layout"][role]
@@ -269,12 +330,6 @@ impl Prepared {
         let aba_selectable = options["abaSelectable"].as_bool().unwrap_or(true);
         let balanced = options["lengthBalance"].as_bool().unwrap_or(true);
         let profiling = options["profile"].as_bool() == Some(true);
-        let decode = |s: usize| {
-            d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]]
-                .iter()
-                .map(|&t| lookup[t as usize])
-                .collect::<Vec<_>>()
-        };
         let aba_code = |code: &[u8]| {
             code.len() == 3
                 && !b"aeuio".contains(&code[0])
@@ -285,40 +340,36 @@ impl Prepared {
         let mut keys = vec![Key([0; 3]); self.aba.len()];
         let mut eligible = vec![true; self.aba.len()];
         for s in 0..keys.len() {
-            let code = decode(s);
-            if code.len() > 30 {
+            let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+            if tokens.len() > 30 {
                 return Err("template exceeds packed maximum of 30 keys".into());
             }
-            keys[s] = Key::new(&code);
+            keys[s] = Key::mapped(tokens, &lookup);
             if self.aba[s] {
-                eligible[s] = aba_code(&code);
+                let mut code = [0; 3];
+                if tokens.len() == 3 {
+                    for (i, &t) in tokens.iter().enumerate() {
+                        code[i] = lookup[t as usize];
+                    }
+                    eligible[s] = aba_code(&code);
+                } else {
+                    eligible[s] = false;
+                }
             }
         }
         let owners: HashMap<usize, Option<Key>> = d
             .aba_owners
             .iter()
-            .map(|(id, t)| {
-                (
-                    *id,
-                    t.as_ref().map(|t| {
-                        Key::new(&t.iter().map(|&v| lookup[v as usize]).collect::<Vec<_>>())
-                    }),
-                )
-            })
+            .filter(|_| ownership)
+            .map(|(id, t)| (*id, t.as_ref().map(|t| Key::mapped(t, &lookup))))
             .collect();
         // Preserve serialized ownership order on overlapping physical slots.
         // Iterating a HashMap here would make the chosen owner nondeterministic.
         let selected: HashMap<Key, usize> = d
             .aba_owners
             .iter()
-            .filter_map(|(id, t)| {
-                t.as_ref().map(|t| {
-                    (
-                        Key::new(&t.iter().map(|&v| lookup[v as usize]).collect::<Vec<_>>()),
-                        *id,
-                    )
-                })
-            })
+            .filter(|_| ownership)
+            .filter_map(|(id, t)| t.as_ref().map(|t| (Key::mapped(t, &lookup), *id)))
             .collect();
         let mut fixed: HashMap<Key, usize> = d
             .fixed
@@ -327,11 +378,7 @@ impl Prepared {
             .collect();
         if options["standardFixed"].as_bool() == Some(true) {
             for (tokens, id) in &d.standard_fixed {
-                let code = tokens
-                    .iter()
-                    .map(|&v| lookup[v as usize])
-                    .collect::<Vec<_>>();
-                fixed.entry(Key::new(&code)).or_insert(*id);
+                fixed.entry(Key::mapped(tokens, &lookup)).or_insert(*id);
             }
         }
         let mut remaining = self.remaining.clone();
@@ -341,49 +388,87 @@ impl Prepared {
         let mut cache: NumericMap<Key, f64> = NumericMap::default();
         let mut edge_ranks = vec![0usize; d.competitor_ids.len()];
         let mut text_rank = vec![0usize; d.order.len()];
-        let mut signature_next = vec![usize::MAX; keys.len()];
+        let mut edge_next = vec![usize::MAX; d.competitor_ids.len()];
+        let mut signature_bucket = vec![usize::MAX; keys.len()];
+        let mut live_texts = self.text_priority.clone();
+        let mut text_cursor = self.text_offsets[..d.order.len()].to_vec();
         let (mut bucket_ms, mut balance_ms, mut route_ms) = (0.0, 0.0, 0.0);
         let build_seconds = began.elapsed().as_secs_f64();
         for n in 1..self.by_length.len() {
             let bucket_start = profiling.then(Instant::now);
             let mut bucket_index: NumericMap<Key, usize> = NumericMap::default();
-            let mut buckets: Vec<(Key, Vec<usize>, usize)> = Vec::new();
+            let mut bucket_signatures: Vec<usize> = Vec::new();
+            // Resolve physical bucket IDs in signature order for locality.
+            // The live-text pass then uses integer indexing without hashing
+            // or random access to the much larger packed-key array.
             for &s in &self.by_length[n] {
                 if !eligible[s] {
                     continue;
                 }
-                let mut ids = d.competitor_ids
-                    [d.competitor_offsets[s]..d.competitor_offsets[s + 1]]
-                    .iter()
-                    .copied()
-                    .filter(|&id| remaining[id] > 0);
-                if let Some(first) = ids.next() {
-                    let index = *bucket_index.entry(keys[s]).or_insert_with(|| {
-                        buckets.push((keys[s], Vec::new(), usize::MAX));
-                        buckets.len() - 1
-                    });
-                    let bucket = &mut buckets[index];
-                    signature_next[s] = bucket.2;
-                    bucket.2 = s;
-                    bucket.1.push(first);
-                    bucket.1.extend(ids);
-                }
+                let index = *bucket_index.entry(keys[s]).or_insert_with(|| {
+                    bucket_signatures.push(s);
+                    bucket_signatures.len() - 1
+                });
+                signature_bucket[s] = index;
             }
-            for (key, ids, head) in buckets.iter_mut() {
-                ids.sort_unstable_by_key(|&id| d.order[id]);
-                ids.dedup();
+            drop(bucket_index);
+            let mut heads = vec![usize::MAX; bucket_signatures.len()];
+            let mut tails = vec![usize::MAX; bucket_signatures.len()];
+            live_texts.retain(|&id| {
+                if remaining[id] == 0 {
+                    return false;
+                }
+                let mut cursor = text_cursor[id];
+                while cursor < self.text_offsets[id + 1] {
+                    let edge = self.text_edges[cursor];
+                    let s = edge.signature as usize;
+                    if edge.len as usize != n {
+                        break;
+                    }
+                    cursor += 1;
+                    if !eligible[s] {
+                        continue;
+                    }
+                    let index = signature_bucket[s];
+                    let j = edge.index as usize;
+                    if heads[index] == usize::MAX {
+                        heads[index] = j;
+                    } else {
+                        edge_next[tails[index]] = j;
+                    }
+                    tails[index] = j;
+                    edge_next[j] = usize::MAX;
+                }
+                text_cursor[id] = cursor;
+                true
+            });
+            let mut ids = Vec::new();
+            for (bi, &signature) in bucket_signatures.iter().enumerate() {
+                if heads[bi] == usize::MAX {
+                    continue;
+                }
+                let key = &keys[signature];
+                ids.clear();
+                let mut j = heads[bi];
+                while j != usize::MAX {
+                    let id = d.competitor_ids[j];
+                    if ids.last() != Some(&id) {
+                        ids.push(id);
+                    }
+                    j = edge_next[j];
+                }
                 if balanced && d.capacity == "21x26" && n >= 4 {
                     // Uppercase tails bypass balance. The key contains case.
                     let code_lower = (0..n).all(|i| key_at(*key, i) < 26);
                     if code_lower {
                         let t = profiling.then(Instant::now);
-                        *ids = balance(std::mem::take(ids), &d.lengths);
+                        ids = balance(ids, &d.lengths);
                         if let Some(t) = t {
                             balance_ms += t.elapsed().as_secs_f64() * 1000.0;
                         }
                     }
                 }
-                if n == 3 && d.capacity == "21x26" {
+                if ownership && n == 3 && d.capacity == "21x26" {
                     // Only genuine ABA buckets participate in ownership.
                     let chars: Vec<_> = (0..n).map(|i| b'a' + key_at(*key, i)).collect();
                     if aba_code(&chars) {
@@ -411,13 +496,10 @@ impl Prepared {
                 for (i, &id) in ids.iter().enumerate() {
                     text_rank[id] = i + 1;
                 }
-                let mut s = *head;
-                while s != usize::MAX {
-                    for j in d.competitor_offsets[s]..d.competitor_offsets[s + 1] {
-                        let id = d.competitor_ids[j];
-                        edge_ranks[j] = if remaining[id] > 0 { text_rank[id] } else { 0 };
-                    }
-                    s = signature_next[s];
+                let mut j = heads[bi];
+                while j != usize::MAX {
+                    edge_ranks[j] = text_rank[d.competitor_ids[j]];
+                    j = edge_next[j];
                 }
             }
             if let Some(t) = bucket_start {
@@ -435,7 +517,6 @@ impl Prepared {
                     continue;
                 }
                 let mut best_rank = usize::MAX;
-                let mut candidates = Vec::new();
                 for pi in st.first..st.first + st.count {
                     let p = self.paths[pi];
                     if p.fixed == 0
@@ -453,14 +534,10 @@ impl Prepared {
                     }
                     if rank < best_rank {
                         best_rank = rank;
-                        candidates.clear();
-                        candidates.push(pi);
-                    } else if rank == best_rank {
-                        candidates.push(pi);
                     }
                 }
                 let terminal = next_stage[r] + 1 == row.count;
-                if candidates.is_empty() {
+                if best_rank == usize::MAX {
                     if terminal {
                         return Err(format!("missing progressive target {:?}", row.task));
                     }
@@ -470,14 +547,24 @@ impl Prepared {
                 }
                 if best_rank == 1 || terminal {
                     if let Some(ti) = row.task {
-                        let (mut best, mut best_cost, mut best_code) =
-                            (None, f64::INFINITY, Vec::new());
-                        for pi in candidates {
+                        let (mut best, mut best_cost) = (None, f64::INFINITY);
+                        let mut best_code = [0u8; 30];
+                        let mut best_len = 0;
+                        for pi in st.first..st.first + st.count {
                             let p = self.paths[pi];
+                            if p.fixed == 0
+                                && (!eligible[p.signature]
+                                    || self.aba[p.signature] && !aba_selectable
+                                    || edge_ranks[self.edge_index[pi]] != best_rank)
+                            {
+                                continue;
+                            }
+                            let mut decoded = [0u8; 30];
                             let code = if p.fixed != 0 {
-                                vec![p.fixed]
+                                decoded[0] = p.fixed;
+                                &decoded[..1]
                             } else {
-                                decode(p.signature)
+                                decode_into(d, &lookup, p.signature, &mut decoded)
                             };
                             let shifts = code
                                 .iter()
@@ -487,19 +574,22 @@ impl Prepared {
                                         && (i == 0 || !code[i - 1].is_ascii_uppercase())
                                 })
                                 .count();
-                            let physical: Vec<_> =
-                                code.iter().map(u8::to_ascii_uppercase).collect();
+                            let mut physical = [0u8; 30];
+                            for (i, c) in code.iter().enumerate() {
+                                physical[i] = c.to_ascii_uppercase();
+                            }
+                            let physical = &physical[..code.len()];
                             let cost = *cache
-                                .entry(Key::new(&physical))
-                                .or_insert_with(|| motor.cost(&physical))
+                                .entry(Key::new(physical))
+                                .or_insert_with(|| motor.cost(physical))
                                 + first_key_ms
                                 + shifts as f64 * shift_ms
-                                + ((best_rank - 1) / 6) as f64 * 150.0
-                                + if best_rank > 1 { 150.0 } else { 0.0 };
+                                + ((best_rank - 1) / 6) as f64 * fees.action
+                                + if best_rank > 1 { fees.action } else { 0.0 };
                             if cost < best_cost
                                 || (cost == best_cost
-                                    && (code < best_code
-                                        || (code == best_code
+                                    && (code < &best_code[..best_len]
+                                        || (code == &best_code[..best_len]
                                             && p.aux
                                                 < best
                                                     .map(|i: usize| self.paths[i].aux)
@@ -507,7 +597,8 @@ impl Prepared {
                             {
                                 best = Some(pi);
                                 best_cost = cost;
-                                best_code = code;
+                                best_len = code.len();
+                                best_code[..best_len].copy_from_slice(code);
                             }
                         }
                         outcomes[ti] = Some((best.unwrap(), best_rank, best_cost));
@@ -530,6 +621,7 @@ impl Prepared {
             return Err("unresolved progressive rows".into());
         }
         let mut tracks: [Track; 5] = std::array::from_fn(|_| Track::default());
+        let mut fee_components = [[0.0; 6]; 5];
         let mut details = Vec::new();
         let audit_tasks = options["auditTasks"]
             .as_array()
@@ -539,10 +631,12 @@ impl Prepared {
         for (ti, v) in outcomes.iter().enumerate() {
             let (pi, rank, m) = v.ok_or("unresolved scored task")?;
             let p = self.paths[pi];
+            let mut decoded = [0u8; 30];
             let code = if p.fixed != 0 {
-                vec![p.fixed]
+                decoded[0] = p.fixed;
+                &decoded[..1]
             } else {
-                decode(p.signature)
+                decode_into(d, &lookup, p.signature, &mut decoded)
             };
             let shifts = code
                 .iter()
@@ -554,10 +648,23 @@ impl Prepared {
             let pages = (rank - 1) / 6;
             let sel = usize::from(rank > 1);
             let k = code.len() + shifts + pages + 1;
-            let cognitive = p.aux as f64 * 300.0
-                + sel as f64 * (600.0 + (rank - 1) as f64 * 50.0 + pages as f64 * 300.0);
+            let cognitive = fees.surcharge(p.aux as usize, rank);
             let t = &mut tracks[d.task_lengths[ti].min(5) - 1];
             let w = d.weights[ti];
+            let fc = &mut fee_components[d.task_lengths[ti].min(5) - 1];
+            for (i, v) in [
+                usize::from(p.aux >= 1),
+                usize::from(p.aux >= 2),
+                (p.aux as usize).saturating_sub(2),
+                sel,
+                rank - 1,
+                pages,
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                fc[i] += w * v as f64;
+            }
             t.tasks += 1;
             t.mass += w;
             t.motor += w * m;
@@ -593,15 +700,30 @@ impl Prepared {
         drop(cache);
         drop(edge_ranks);
         drop(text_rank);
-        drop(signature_next);
+        drop(edge_next);
+        drop(signature_bucket);
+        drop(live_texts);
+        drop(text_cursor);
         drop(owners);
         drop(selected);
         drop(fixed);
         let score = power_score(&tracks, &options["references"])?;
         Ok(
-            json!({"id":request["id"],"scheme":d.id,"taskHash":d.task_hash,"algorithm":"progressive","abaSelectable":aba_selectable,"lengthBalance":balanced,"standardFixed":options["standardFixed"].as_bool().unwrap_or(false),"tracks":tracks,"score":score,"audit":audit,"allOutcomes":if details.is_empty(){Value::Null}else{json!(details)},"buildSeconds":build_seconds,"seconds":began.elapsed().as_secs_f64(),"profile":{"bucketMs":bucket_ms,"balanceMs":balance_ms,"routeMs":route_ms}}),
+            json!({"id":request["id"],"scheme":d.id,"taskHash":d.task_hash,"algorithm":"progressive","abaSelectable":aba_selectable,"abaOwnership":ownership,"lengthBalance":balanced,"standardFixed":options["standardFixed"].as_bool().unwrap_or(false),"tracks":tracks,"feeComponentOrder":["aux1","aux2","aux3Plus","selection","rejectedCandidates","pageActions"],"feeComponents":fee_components,"score":score,"audit":audit,"allOutcomes":if details.is_empty(){Value::Null}else{json!(details)},"buildSeconds":build_seconds,"seconds":began.elapsed().as_secs_f64(),"profile":{"bucketMs":bucket_ms,"balanceMs":balance_ms,"routeMs":route_ms}}),
         )
     }
+}
+fn decode_into<'a>(
+    d: &Data,
+    lookup: &[u8],
+    signature: usize,
+    output: &'a mut [u8; 30],
+) -> &'a [u8] {
+    let tokens = &d.tokens[d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
+    for (i, &t) in tokens.iter().enumerate() {
+        output[i] = lookup[t as usize];
+    }
+    &output[..tokens.len()]
 }
 fn key_at(key: Key, i: usize) -> u8 {
     let bit = i * 6;
@@ -641,6 +763,18 @@ mod tests {
                 );
             }
             assert_ne!(key, Key::new(&code[..n - 1]));
+            let lookup: Vec<_> = (b'a'..=b'z').chain(b'A'..=b'Z').collect();
+            let tokens: Vec<_> = code
+                .iter()
+                .map(|&c| {
+                    if c.is_ascii_uppercase() {
+                        c - b'A' + 26
+                    } else {
+                        c - b'a'
+                    }
+                })
+                .collect();
+            assert_eq!(key, Key::mapped(&tokens, &lookup));
         }
     }
     #[test]

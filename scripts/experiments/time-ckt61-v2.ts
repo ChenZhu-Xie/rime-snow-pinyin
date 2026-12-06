@@ -7,7 +7,12 @@ const { launch } = require("./benchmark-ckt61-resident.js");
 const root =
 		process.argv[2] ||
 		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
-	out = "output/ckt61-progressive/scores-v2";
+	out =
+		process.argv[3] ||
+		(require("../data/ckt61-search-approximation.json").version ===
+		"ckt61-progressive-annealing-v3"
+			? "output/ckt61-progressive/scores-v3"
+			: "output/ckt61-progressive/scores-v2");
 mkdirSync(out, { recursive: true });
 const scores = JSON.parse(readFileSync(`${out}/scores.json`, "utf8"));
 const alpha = "abcdefghijklmnopqrstuvwxyz",

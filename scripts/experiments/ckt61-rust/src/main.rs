@@ -52,6 +52,52 @@ struct Track {
     one_mass: f64,
 }
 
+// Match 5.2 completion surcharges: each allowance covers the whole action.
+struct CompletionFees {
+    aux: [f64; 3],
+    selection: f64,
+    scan: f64,
+    page: f64,
+    action: f64,
+}
+impl CompletionFees {
+    fn new(options: &Value) -> Result<Self, String> {
+        let read = |name: &str, default: f64| -> Result<f64, String> {
+            let value = options[name].as_f64().unwrap_or(default);
+            if value.is_finite() && value >= 0.0 {
+                Ok(value)
+            } else {
+                Err(format!("invalid completion fee {name}"))
+            }
+        };
+        Ok(Self {
+            aux: [
+                read("firstAuxMs", 300.0)?,
+                read("secondAuxMs", 300.0)?,
+                read("thirdAuxMs", 300.0)?,
+            ],
+            selection: read("selectionDecisionMs", 600.0)?,
+            scan: read("candidateScanMs", 50.0)?,
+            page: read("pageActionMs", 300.0)?,
+            action: read("selectionActionMs", 0.0)?,
+        })
+    }
+    fn surcharge(&self, aux: usize, rank: usize) -> f64 {
+        let a = if self.aux[0] == self.aux[1] && self.aux[1] == self.aux[2] {
+            aux as f64 * self.aux[0]
+        } else {
+            (if aux > 0 { self.aux[0] } else { 0.0 })
+                + (if aux >= 2 { self.aux[1] } else { 0.0 })
+                + aux.saturating_sub(2) as f64 * self.aux[2]
+        };
+        a + if rank > 1 {
+            self.selection + (rank - 1) as f64 * self.scan + ((rank - 1) / 6) as f64 * self.page
+        } else {
+            0.0
+        }
+    }
+}
+
 fn power_score(tracks: &[Track; 5], references: &Value) -> Result<Option<f64>, String> {
     if references.is_null() {
         return Ok(None);
@@ -514,6 +560,7 @@ impl Worker {
             }
         }
         let options = &request["options"];
+        let fees = CompletionFees::new(options)?;
         if options["legacyEngineering"].as_bool() == Some(true) {
             return Err("legacyEngineering unsupported; use search contract".into());
         }
@@ -674,8 +721,8 @@ impl Worker {
                 let motor = interval
                     + first_key_ms
                     + shift as f64 * shift_ms
-                    + pages as f64 * 150.0
-                    + if sel > 0 { 150.0 } else { 0.0 };
+                    + pages as f64 * fees.action
+                    + if sel > 0 { fees.action } else { 0.0 };
                 let aux = d.route_aux[ri];
                 if motor < best_motor
                     || (motor == best_motor
@@ -691,11 +738,7 @@ impl Worker {
             if !best_motor.is_finite() {
                 return Err(format!("missing target {ti}"));
             }
-            let cognitive = best_aux as f64 * 300.0
-                + min_select as f64
-                    * (600.0
-                        + (best_rank - 1) as f64 * 50.0
-                        + ((best_rank - 1) / 6) as f64 * 300.0);
+            let cognitive = fees.surcharge(best_aux as usize, best_rank);
             let length = d.task_lengths[ti];
             let w = d.weights[ti];
             let t = &mut tracks[length.min(5) - 1];
@@ -767,6 +810,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn completion_fees_match_52_without_duplicate_action_fee() {
+        let fees = CompletionFees::new(&json!({})).unwrap();
+        assert_eq!(fees.action, 0.0);
+        assert_eq!(fees.surcharge(2, 8), 600.0 + 600.0 + 7.0 * 50.0 + 300.0);
+        let changed=CompletionFees::new(&json!({"firstAuxMs":100.0,"secondAuxMs":200.0,"thirdAuxMs":400.0,"selectionDecisionMs":800.0,"candidateScanMs":20.0,"pageActionMs":500.0})).unwrap();
+        assert_eq!(
+            changed.surcharge(4, 8),
+            100.0 + 200.0 + 800.0 + 800.0 + 140.0 + 500.0
+        );
+        assert!(CompletionFees::new(&json!({"pageActionMs":-1.0})).is_err());
+    }
     #[test]
     fn power_anchor_preserves_classic_mean() {
         let references = json!({"q":[0.2,0.2,0.2,0.2,0.2],"costs":{"classic-shape":[80,90,100,110,120],"classic-tone":[120,110,100,90,80]}});
