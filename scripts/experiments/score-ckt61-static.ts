@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { serialize } from "bun:jsc";
+import { augment } from "./augment-ckt61-aba";
 import { neutralWordReadings } from "../lib/neutral-readings";
 import {
 	ALL_BENCHMARK_SCHEMES,
@@ -37,6 +38,7 @@ const compileOnly = process.env.CKT61_COMPILE === "1";
 const base99 = process.env.CKT61_FULL_COMPETITION !== "1";
 const prepared = process.env.CKT61_INPUTS || output;
 const { symbolic } = require("../research/ckt61-template.js");
+const { abaCode, protectAba } = require("../research/ckt61-aba.js");
 const layout = process.env.CKT61_LAYOUT
 	? JSON.parse(process.env.CKT61_LAYOUT)
 	: null;
@@ -194,6 +196,27 @@ const standard = (text: string, reading: string) => {
 		code: decode(symbolic(r.code, r.mainLength, [...text].length), layout),
 	}));
 };
+const abaOwnerText =
+	scheme.capacity === "21x26"
+		? read(`lua/snow/shortcut_owners/${scheme.schemaId}.txt`)
+		: "";
+const abaStaticCodes = new Set<string>();
+const competitorsFor = (text: string, reading: string) => {
+	const routes = standard(text, reading);
+	if (!compileOnly && scheme.capacity === "21x26" && [...text].length === 2) {
+		for (const r of [...routes])
+			if (
+				r.mainLength === 4 &&
+				r.auxiliaryLength === 0 &&
+				abaCode(r.code.slice(0, 3))
+			) {
+				const code = r.code.slice(0, 3);
+				abaStaticCodes.add(code);
+				routes.push({ ...r, code, mainLength: 3 });
+			}
+	}
+	return routes;
+};
 // Current production dictionaries supply competitors, including excluded scoring targets.
 const sources = base99
 	? []
@@ -211,7 +234,7 @@ for (const file of sources) {
 		if (!reading || !/^\p{Script=Han}+$/u.test(text) || reading.startsWith("~"))
 			continue;
 		const weight = Math.max(0, Number(w) || 0);
-		const routes = standard(text, reading);
+		const routes = competitorsFor(text, reading);
 		for (const r of routes) {
 			add(r.code, text, weight, r.mainLength);
 			// 21x26 long words may compete as completions in the four-initial pool.
@@ -242,7 +265,7 @@ for (const t of [
 	...(training ? training.competitors : tasks.filter((t) => t.length > 1)),
 ])
 	for (const reading of t.readings)
-		for (const r of standard(t.text, reading)) {
+		for (const r of competitorsFor(t.text, reading)) {
 			add(r.code, t.text, t.weight, r.mainLength);
 			if (
 				base99 &&
@@ -297,6 +320,7 @@ if (compileOnly) {
 			: null,
 		taskHash: createHash("sha256").update(JSON.stringify(tasks)).digest("hex"),
 	};
+	augment(data, abaOwnerText);
 	writeFileSync(join(output, `${id}.bin`), serialize(data));
 	writeFileSync(
 		join(output, "motor-calibration.json"),
@@ -312,6 +336,21 @@ if (compileOnly) {
 	);
 	process.exit(0);
 }
+const abaOwners = new Map<number, string | null>(),
+	abaSelected = new Map<string, number>();
+for (const line of abaOwnerText.split(/\r?\n/)) {
+	const [code, text, cost] = line.split("\t");
+	const target = wordId.get(text);
+	if (target === undefined || !code || Number(cost) > 4) continue;
+	let physical: string | null = abaCode(code) ? code : null;
+	if (physical !== null && layout)
+		physical = require("../research/ckt61-template.js").decode(
+			symbolic(physical, 3, 2),
+			layout,
+		);
+	abaOwners.set(target, physical);
+	if (physical !== null) abaSelected.set(physical, target);
+}
 for (const [code, values] of buckets) {
 	let unique = [...new Set(values)];
 	unique.sort(
@@ -325,6 +364,8 @@ for (const [code, values] of buckets) {
 			)
 			.map((v: any) => v.id);
 	const owner = wordId.get(fixed.get(code) ?? "");
+	if (abaStaticCodes.has(code))
+		unique = protectAba(unique, code, abaOwners, abaSelected);
 	if (owner !== undefined)
 		unique = [owner, ...unique.filter((i) => i !== owner)];
 	buckets.set(code, unique);
@@ -351,11 +392,13 @@ function menu(code: string): number[] {
 			const first = menu(prefix)[0];
 			if (first !== undefined) known.set(first, n);
 		}
-	const result = postponed(
+	let result = postponed(
 		buckets.get(code) ?? [],
 		known,
 		wordId.get(fixed.get(code) ?? ""),
 	);
+	if (abaStaticCodes.has(code))
+		result = protectAba(result, code, abaOwners, abaSelected);
 	menus.set(code, result);
 	return result;
 }

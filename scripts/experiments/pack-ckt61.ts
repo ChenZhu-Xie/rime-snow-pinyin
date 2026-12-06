@@ -63,6 +63,14 @@ export function pack(data: any) {
 			data.tasks.map((t: any) => t.fixed?.charCodeAt(0) || 0),
 		),
 		fixed: data.fixed,
+		abaPrefixIds: data.abaPrefixIds || [],
+		abaOwners: (data.abaOwners || []).map(([id, signature]: any[]) => [
+			id,
+			signature === null
+				? null
+				: [...signature].map((c: any) => c.charCodeAt(0) - 256),
+		]),
+		prefixContract: data.prefixContract,
 		sourceHashes: data.sourceHashes,
 		motorHashes: data.motorHashes,
 		taskHash: data.taskHash,

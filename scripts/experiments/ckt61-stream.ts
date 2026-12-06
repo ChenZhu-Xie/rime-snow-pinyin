@@ -12,6 +12,7 @@ const {
 	scenarios,
 } = require("../research/ckt61-core.js");
 const { balanceIds } = require("../research/ckt61-balance.js");
+const { abaCode, protectAba } = require("../research/ckt61-aba.js");
 const { powerScores } = require("../research/ckt61-power.js");
 
 export function prepare(file: string, benchmark: string) {
@@ -65,6 +66,8 @@ export function prepare(file: string, benchmark: string) {
 			validateLayout(layout);
 			const start = performance.now();
 			const profiling = Boolean(options.profile);
+			const audit: any[] = [];
+			const menuAudit: any[] = [];
 			let activeTrack = 0,
 				menuDepth = 0;
 			const detail = Array.from({ length: 5 }, () => ({
@@ -75,6 +78,8 @@ export function prepare(file: string, benchmark: string) {
 				motorMisses: 0,
 				routeVisits: 0,
 				menuCalls: 0,
+				prefixMs: 0,
+				abaMs: 0,
 			}));
 			const motorCache = new Map<string, number>();
 			const intervalCost = (code: string) => {
@@ -95,6 +100,19 @@ export function prepare(file: string, benchmark: string) {
 			};
 			const letters = layout.initial + layout.final + ALPHABET;
 			const lookup = letters + letters.toUpperCase();
+			const abaIds = new Set<number>(data.abaPrefixIds || []);
+			const abaOwners = new Map<number, string | null>(
+				(data.abaOwners || []).map(([id, tokens]: any[]) => [
+					id,
+					tokens === null
+						? null
+						: tokens.map((t: number) => lookup[t]).join(""),
+				]),
+			);
+			const abaSelected = new Map<string, number>();
+			for (const [id, code] of abaOwners)
+				if (code !== null) abaSelected.set(code, id);
+			const abaCodes = new Set<string>();
 			const reuseLong =
 				new Set(layout.initial).size === 26 && !options.forceRebuildLong;
 			const decodeAt = (i: number) => {
@@ -114,6 +132,10 @@ export function prepare(file: string, benchmark: string) {
 			const buckets = new Map<string, number | number[]>();
 			for (let i = 0; i < codes.length; i++) {
 				if (codes[i] === undefined) continue;
+				if (abaIds.has(i)) {
+					if (options.disableAba || !abaCode(codes[i])) continue;
+					abaCodes.add(codes[i]);
+				}
 				const code = codes[i],
 					prior = buckets.get(code);
 				if (prior === undefined) buckets.set(code, i);
@@ -123,11 +145,14 @@ export function prepare(file: string, benchmark: string) {
 			const menus = new Map<string, number[]>();
 			function menu(code: string): number[] {
 				if (!profiling) return buildMenu(code);
+				const abaStart = abaCodes.has(code) ? performance.now() : null;
 				const outer = menuDepth++ === 0,
 					began = outer ? performance.now() : 0;
 				try {
 					return buildMenu(code);
 				} finally {
+					if (abaStart !== null)
+						detail[activeTrack].abaMs += performance.now() - abaStart;
 					menuDepth--;
 					if (outer) {
 						detail[activeTrack].menuMs += performance.now() - began;
@@ -150,6 +175,8 @@ export function prepare(file: string, benchmark: string) {
 							raw.push(data.competitorIds[j]);
 				if (raw.length <= 1 && !fixed.has(code)) return raw;
 				let values = [...new Set(raw)].sort((a, b) => order[a] - order[b]);
+				const isAba = abaCodes.has(code);
+				if (isAba) values = protectAba(values, code, abaOwners, abaSelected);
 				if (
 					data.capacity === "21x26" &&
 					code.length >= 4 &&
@@ -164,14 +191,35 @@ export function prepare(file: string, benchmark: string) {
 				if (owner !== undefined)
 					values = [owner, ...values.filter((id) => id !== owner)];
 				const known = new Map<number, number>();
+				const prefixStart = profiling ? performance.now() : 0;
+				let nestedPrefixMs = 0;
 				if (!(/[A-Z]/.test(code) && code.length >= 5))
 					for (let n = 1; n < code.length; n++) {
 						const prefix = code.slice(0, n);
 						if (!buckets.has(prefix)) continue;
+						const before = profiling ? performance.now() : 0;
 						const first = menu(prefix)[0];
+						if (profiling) nestedPrefixMs += performance.now() - before;
 						if (first !== undefined) known.set(first, n);
 					}
-				const result = postponed(values, known, owner);
+				let result = postponed(values, known, owner);
+				if (profiling)
+					detail[activeTrack].prefixMs +=
+						performance.now() - prefixStart - nestedPrefixMs;
+				if (isAba) result = protectAba(result, code, abaOwners, abaSelected);
+				if (
+					options.audit &&
+					menuAudit.length < 20 &&
+					known.size &&
+					result.length > 2 &&
+					result[0] !== values[0]
+				)
+					menuAudit.push({
+						code,
+						before: values.slice(0, 10),
+						after: result.slice(0, 10),
+						known: [...known],
+					});
 				menus.set(code, result);
 				return result;
 			}
@@ -332,6 +380,30 @@ export function prepare(file: string, benchmark: string) {
 							(bestRank - 1) * c.scan +
 							Math.floor((bestRank - 1) / 6) * c.page) +
 					(bestFixed ? c.recall : 0);
+				if (
+					options.audit &&
+					(options.auditTargets?.includes(target) ||
+						(audit.length < 100 && bestRank > 1)) &&
+					data.taskOffsets[ti + 1] - data.taskOffsets[ti] > 1
+				)
+					audit.push({
+						target,
+						bestCode,
+						bestRank,
+						bestAux,
+						length,
+						routes: Array.from(
+							{ length: data.taskOffsets[ti + 1] - data.taskOffsets[ti] },
+							(_, i) => {
+								const ri = data.taskOffsets[ti] + i;
+								return {
+									code: codes[data.routeIds[ri]],
+									rank: ranks[ri],
+									aux: data.routeAux[ri],
+								};
+							},
+						),
+					});
 				const track = tracks[Math.min(length, 5) - 1];
 				track.tasks++;
 				track.mass += weight;
@@ -355,6 +427,7 @@ export function prepare(file: string, benchmark: string) {
 					).scores
 				: undefined;
 			return {
+				audit: options.audit ? { targets: audit, menus: menuAudit } : undefined,
 				profile: profiling
 					? {
 							buildMs: built - start,
