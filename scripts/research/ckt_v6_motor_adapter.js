@@ -9,7 +9,7 @@ const {
 } = require("./ckt_v6_production.js");
 
 /** Old tables are motor-plus-error equivalents, not measured elapsed latency. */
-function loadMotor(benchmark, { blockError = false } = {}) {
+function loadMotor(benchmark, { blockError = false, calibration = null } = {}) {
 	const modelPath = path.join(benchmark, "tools/ckt_v4_model.js");
 	const loaderPath = path.join(benchmark, "tools/score_completion_ckt_v4.js");
 	const tablePath = path.join(
@@ -19,7 +19,9 @@ function loadMotor(benchmark, { blockError = false } = {}) {
 	const htmlPath = path.join(benchmark, "a7_CKT_R11.html");
 	const model = require(modelPath);
 	const snapshot = JSON.parse(fs.readFileSync(tablePath, "utf8"));
-	const payload = require(loaderPath).loadPayload(htmlPath);
+	const extensionMaps = calibration
+		? calibration.extensionMaps
+		: require(loaderPath).loadPayload(htmlPath).ckt.calibration.extension_maps;
 	const files = [modelPath, loaderPath, tablePath, htmlPath];
 	let native = model.upstreamMotor(snapshot);
 	if (blockError) {
@@ -45,19 +47,21 @@ function loadMotor(benchmark, { blockError = false } = {}) {
 			path.join(__dirname, "ckt61-block-motor.js"),
 		);
 	}
-	const projected = model.projectedMotor(
-		native,
-		snapshot.keys,
-		payload.ckt.calibration.extension_maps,
-	);
+	const projected = model.projectedMotor(native, snapshot.keys, extensionMaps);
 	const hashes = Object.fromEntries(
 		files.map((file) => [
 			file,
 			crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
 		]),
 	);
+	if (calibration && calibration.htmlHash !== hashes[htmlPath])
+		throw Error("stale motor projection calibration");
 	return {
+		native,
+		calibration: { extensionMaps, htmlHash: hashes[htmlPath] },
 		projected,
+		newProjector: () =>
+			model.projectedMotor(native, snapshot.keys, extensionMaps),
 		hashes,
 		upstreamCommit: snapshot.commit,
 		definition: blockError

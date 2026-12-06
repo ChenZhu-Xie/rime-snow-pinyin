@@ -24,14 +24,18 @@ function scenarios() {
 function pathCost(p, parameters) {
 	const pages = Math.floor((p.rank - 1) / 6),
 		selected = Number(p.rank > 1);
-	const shift = (p.code.match(/[A-Z]/g) || []).length;
+	const shift = (
+		p.code.match(
+			parameters.motor.shiftRunMs === undefined ? /[A-Z]/g : /[A-Z]+/g,
+		) || []
+	).length;
 	// Standalone conventional-code model: one final confirmation/selection action.
 	const keys = p.code.length + shift + pages + 1;
 	const m = parameters.motor;
 	const motor =
 		p.intervals +
 		m.firstKeyMs +
-		shift * m.shiftMs +
+		shift * (m.shiftRunMs ?? m.shiftMs) +
 		pages * m.selectionKeyMs +
 		(selected ? m.selectionKeyMs : m.spaceMs);
 	const c = parameters.cognitive;
@@ -82,4 +86,19 @@ function postponed(raw, known, fixed) {
 	];
 	return reordered;
 }
-module.exports = { scenarios, pathCost, choose, summarize, postponed };
+function searchParameters(shiftRunMs = 70) {
+	if (!Number.isFinite(shiftRunMs) || shiftRunMs < 0)
+		throw Error("shiftRunMs must be a nonnegative finite cost");
+	return {
+		motor: { firstKeyMs: 120, spaceMs: 0, shiftRunMs, selectionKeyMs: 150 },
+		cognitive: { aux: 300, decision: 600, scan: 50, page: 300, recall: 0 },
+	};
+}
+module.exports = {
+	scenarios,
+	pathCost,
+	choose,
+	summarize,
+	postponed,
+	searchParameters,
+};

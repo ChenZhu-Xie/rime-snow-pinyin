@@ -67,5 +67,13 @@
 		"space": [60, 100, 160],
 		"shift": [30, 70, 120],
 		"selectionOrPageKey": [100, 150, 220]
+	},
+	"residentSearchMotorMs": {
+		"firstKey": 120,
+		"space": 0,
+		"shiftRun": 70,
+		"shiftRunSensitivity": [0, 30, 70, 120],
+		"selectionOrPageKey": 150,
+		"shiftPolicy": "one surcharge and one modifier press per consecutive uppercase run; engineering assumption, not measured upstream timing"
 	}
 }

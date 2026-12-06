@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { serialize } from "bun:jsc";
 import {
 	ALL_BENCHMARK_SCHEMES,
 	ckt61StandardCodes,
@@ -15,6 +16,7 @@ const {
 	choose,
 	summarize,
 	postponed,
+	searchParameters,
 } = require("../research/ckt61-core.js");
 const contract = JSON.parse(
 	readFileSync(rootPath("scripts/data/ckt61-contract.json"), "utf8"),
@@ -30,6 +32,17 @@ if (!scheme || ["sipin", "qingyun"].includes(id))
 const output = resolve(outputArg);
 mkdirSync(output, { recursive: true });
 const began = Date.now();
+const compileOnly = process.env.CKT61_COMPILE === "1";
+const { symbolic } = require("../research/ckt61-template.js");
+const layout = process.env.CKT61_LAYOUT
+	? JSON.parse(process.env.CKT61_LAYOUT)
+	: null;
+if (layout) require("../research/ckt61-template.js").validateLayout(layout);
+if (compileOnly && layout)
+	throw Error(
+		"compile the production layout before applying candidate sound-group mappings",
+	);
+const templates = new Map<string, number[]>();
 const hashes: Record<string, string> = {};
 function read(file: string) {
 	const raw = readFileSync(rootPath(file));
@@ -115,15 +128,30 @@ function intern(text: string, weight = 0) {
 	return i;
 }
 const buckets = new Map<string, number[]>();
-function add(code: string, text: string, weight: number) {
+function add(code: string, text: string, weight: number, mainLength = 0) {
 	if (!/^[a-zA-Z]+$/.test(code)) return;
+	if (compileOnly) {
+		const key = symbolic(code, mainLength, [...text].length);
+		const i = intern(text, weight),
+			prior = templates.get(key);
+		if (prior) prior.push(i);
+		else templates.set(key, [i]);
+		return;
+	}
 	const i = intern(text, weight),
 		v = buckets.get(code);
 	if (v) v.push(i);
 	else buckets.set(code, [i]);
 }
-const standard = (text: string, reading: string) =>
-	ckt61StandardCodes(scheme.id, text, reading.split(" "));
+const standard = (text: string, reading: string) => {
+	const routes = ckt61StandardCodes(scheme.id, text, reading.split(" "));
+	if (!layout) return routes;
+	const { decode } = require("../research/ckt61-template.js");
+	return routes.map((r) => ({
+		...r,
+		code: decode(symbolic(r.code, r.mainLength, [...text].length), layout),
+	}));
+};
 // Current production dictionaries supply competitors, including excluded scoring targets.
 const sources = [
 	"snow_pinyin.dict.yaml",
@@ -141,7 +169,7 @@ for (const file of sources) {
 		const weight = Math.max(0, Number(w) || 0);
 		const routes = standard(text, reading);
 		for (const r of routes) {
-			add(r.code, text, weight);
+			add(r.code, text, weight, r.mainLength);
 			// 21x26 long words may compete as completions in the four-initial pool.
 			if (
 				scheme.capacity === "21x26" &&
@@ -149,7 +177,7 @@ for (const file of sources) {
 				r.auxiliaryLength === 0
 			)
 				for (let n = 4; n < r.code.length; n++)
-					add(r.code.slice(0, n), text, weight);
+					add(r.code.slice(0, n), text, weight, n);
 		}
 		entries++;
 	}
@@ -167,8 +195,64 @@ for (const file of sources) {
 // Preserve all 8105 characters (including zero-weight members) and allowed task readings.
 for (const t of [...chars.values(), ...tasks.filter((t) => t.length > 1)])
 	for (const reading of t.readings)
-		for (const r of standard(t.text, reading)) add(r.code, t.text, t.weight);
+		for (const r of standard(t.text, reading))
+			add(r.code, t.text, t.weight, r.mainLength);
 for (const [code, text] of fixed) add(code, text, 0);
+if (compileOnly) {
+	const signatures = [...templates.keys()];
+	const signatureId = new Map(signatures.map((s, i) => [s, i]));
+	const compiledTasks = tasks.map((t) => {
+		const routes = new Map<string, [number, number]>();
+		for (const reading of t.readings)
+			for (const r of standard(t.text, reading)) {
+				const signature = signatureId.get(
+					symbolic(r.code, r.mainLength, t.length),
+				);
+				if (signature === undefined) throw Error(`uncompiled ${t.text}`);
+				routes.set(`${signature}:${r.auxiliaryLength}`, [
+					signature,
+					r.auxiliaryLength,
+				]);
+			}
+		return {
+			target: wordId.get(t.text),
+			weight: t.weight,
+			length: t.length,
+			routes: [...routes.values()],
+			fixed: one.get(t.text),
+		};
+	});
+	const data = {
+		version: 1,
+		id,
+		capacity: scheme.capacity,
+		signatures,
+		competitors: [...templates.values()].map((v) =>
+			Uint32Array.from(new Set(v)),
+		),
+		names,
+		weights: Float64Array.from(weights),
+		tasks: compiledTasks,
+		fixed: [...fixed].map(([code, text]) => [code, wordId.get(text)]),
+		sourceHashes: hashes,
+		motorHashes: model.hashes,
+		taskHash: createHash("sha256").update(JSON.stringify(tasks)).digest("hex"),
+	};
+	writeFileSync(join(output, `${id}.bin`), serialize(data));
+	writeFileSync(
+		join(output, "motor-calibration.json"),
+		JSON.stringify(model.calibration),
+	);
+	console.log(
+		JSON.stringify({
+			compiled: id,
+			tasks: tasks.length,
+			templates: signatures.length,
+			seconds: (Date.now() - began) / 1000,
+		}),
+	);
+	process.exit(0);
+}
 for (const [code, values] of buckets) {
 	let unique = [...new Set(values)];
 	unique.sort(
@@ -216,7 +300,10 @@ function menu(code: string): number[] {
 	menus.set(code, result);
 	return result;
 }
-const variants = scenarios();
+const variants =
+	process.env.CKT61_SEARCH_COSTS === "1"
+		? { central: searchParameters() }
+		: scenarios();
 const tracks = Object.fromEntries(
 	Object.keys(variants).map((k) => [
 		k,
@@ -319,6 +406,7 @@ const result = {
 	id,
 	name: scheme.shortName,
 	capacity: scheme.capacity,
+	layout,
 	sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {
 		encoding: "utf8",
 	}).trim(),
