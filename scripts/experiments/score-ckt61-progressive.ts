@@ -11,7 +11,10 @@ const config = require("../data/ckt61-search-approximation.json");
 const benchmark =
 	process.argv[2] ||
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
-const out = "output/ckt61-progressive/scores";
+const out =
+	config.options.firstKeyMs === 0
+		? "output/ckt61-progressive/scores-v2"
+		: "output/ckt61-progressive/scores";
 mkdirSync(out, { recursive: true });
 const hash = (p: string) =>
 	createHash("sha256").update(readFileSync(p)).digest("hex");
@@ -32,6 +35,12 @@ for (const id of SCHEMES) {
 	);
 	const input = `output/ckt61-progressive/inputs/${id}.sbs.json`;
 	const data = JSON.parse(readFileSync(input, "utf8"));
+	if (
+		config.singlePolicy &&
+		data.singlePolicy?.version !==
+			JSON.parse(readFileSync(config.singlePolicy, "utf8")).version
+	)
+		throw Error("single policy mismatch");
 	if (taskHash && taskHash !== data.taskHash) throw Error("task mismatch");
 	taskHash = data.taskHash;
 	for (const [file, expected] of Object.entries({
@@ -45,6 +54,7 @@ for (const id of SCHEMES) {
 		taskHash: data.taskHash,
 		progressiveInput: data.progressiveInput,
 		motorHashes: data.motorHashes,
+		singlePolicy: data.singlePolicy,
 	};
 	const w = launch(
 		resolve("output/ckt61-speed/rust-target/release/ckt61-stream.exe"),
@@ -152,6 +162,7 @@ const lines = [
 	"# 当前八方案 CKT 6.1 Rust 退火近似评分",
 	"",
 	"base＋99%；五轨；四次幂聚合；每个 q 口径下经典键道／三拼的主分均值为 10。低分更好。ABA 可选、标准两键单字固顶、21×26 声辅声仅作竞争、六槽均匀分页、Shift／Space 时间附加零；不同读音组守恒分配权重。",
+	`统一排除各方案一键直出字并集及其全部单字读音：${config.singlePolicy || "未启用"}；首键附加为 ${config.options.firstKeyMs ?? 120} ms。一键字只从单字目标与单字竞争移出，包含这些字的多字词仍计分。`,
 	"",
 	"| 方案 | 比例口径 | CKT 6.1 |",
 	"| --- | --- | ---: |",

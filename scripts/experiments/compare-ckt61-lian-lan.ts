@@ -12,6 +12,10 @@ let names: string[], weights: number[], lengths: number[];
 for (const id of ["oc21-shape", "liandao"]) {
 	const input = `output/ckt61-progressive/inputs/${id}.sbs.json`,
 		data = JSON.parse(readFileSync(input, "utf8"));
+	if (data.singlePolicy)
+		throw Error(
+			"historical lian-lan comparison requires v1 inputs without one-key exclusion; current v2 scores are in scores-v2/report.md",
+		);
 	if (!names!) {
 		names = deserialize(
 			readFileSync("output/ckt61-base99/templates/oc21-shape.bin"),

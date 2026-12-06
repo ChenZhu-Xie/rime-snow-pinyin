@@ -3,7 +3,8 @@ const fs = require("node:fs"),
 	crypto = require("node:crypto");
 const { powerScores } = require("../research/ckt61-power");
 const contract = require("../data/ckt61-contract.json");
-const base = "output/ckt61-progressive/scores",
+// Freeze the historical 120-ms comparison instead of mixing it with v2.
+const base = "output/ckt61-progressive/scores-v1-summary",
 	r = JSON.parse(fs.readFileSync(`${base}/scores.json`));
 const replay = JSON.parse(
 	fs.readFileSync("reports/current-layout-replay.json"),

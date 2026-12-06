@@ -251,6 +251,10 @@ impl Prepared {
         lookup.extend(b'a'..=b'z');
         lookup.extend(lookup.clone().iter().map(u8::to_ascii_uppercase));
         let shift_ms = options["shiftRunMs"].as_f64().unwrap_or(0.0);
+        let first_key_ms = options["firstKeyMs"].as_f64().unwrap_or(120.0);
+        if !first_key_ms.is_finite() || first_key_ms < 0.0 {
+            return Err("invalid first-key cost".into());
+        }
         if !shift_ms.is_finite() || shift_ms < 0.0 {
             return Err("invalid Shift cost".into());
         }
@@ -488,7 +492,7 @@ impl Prepared {
                             let cost = *cache
                                 .entry(Key::new(&physical))
                                 .or_insert_with(|| motor.cost(&physical))
-                                + 120.0
+                                + first_key_ms
                                 + shifts as f64 * shift_ms
                                 + ((best_rank - 1) / 6) as f64 * 150.0
                                 + if best_rank > 1 { 150.0 } else { 0.0 };

@@ -518,6 +518,10 @@ impl Worker {
             return Err("legacyEngineering unsupported; use search contract".into());
         }
         let shift_ms = options["shiftRunMs"].as_f64().unwrap_or(0.0);
+        let first_key_ms = options["firstKeyMs"].as_f64().unwrap_or(120.0);
+        if !first_key_ms.is_finite() || first_key_ms < 0.0 {
+            return Err("invalid first-key cost".into());
+        }
         if !shift_ms.is_finite() || shift_ms < 0.0 {
             return Err("invalid shift cost".into());
         }
@@ -646,7 +650,7 @@ impl Worker {
             let (mut best_motor, mut best_code, mut best_aux, mut best_rank, mut best_fixed) =
                 (f64::INFINITY, Vec::new(), 0u8, 1usize, false);
             if d.task_fixed[ti] != 0 && min_select == 0 && min_keys == 2 {
-                best_motor = 120.0;
+                best_motor = first_key_ms;
                 best_code = vec![d.task_fixed[ti]];
                 best_fixed = true;
             }
@@ -668,7 +672,7 @@ impl Worker {
                     .entry(physical)
                     .or_insert_with(|| self.motor.cost(code));
                 let motor = interval
-                    + 120.0
+                    + first_key_ms
                     + shift as f64 * shift_ms
                     + pages as f64 * 150.0
                     + if sel > 0 { 150.0 } else { 0.0 };

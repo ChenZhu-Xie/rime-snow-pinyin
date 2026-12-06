@@ -1,5 +1,9 @@
 # CKT 6.1 Rust 常驻评分器
 
+当前搜索配置为 `ckt61-progressive-annealing-v2`：`firstKeyMs=0`，并通过 `ckt61-single-policy.json` 统一移出 26 个一键直出字的全部单字评分与字符竞争。它们不作为零成本目标留在分母；多字词保持原定义。`prepare-ckt61-progressive.ts` 自动应用该政策，最新重算由 `score-ckt61-progressive.ts` 写入 `output/ckt61-progressive/scores-v2/`。旧吞吐和等价性脚本仍记录各自旧合同，不与新分数混比。
+
+历史上游 `upstreamMotor` 对不足两键返回 `null`，v3–5.2 通过排除固定一键字避免对它们计价；没有把真实一键动作视为零成本。`firstKeyMs` 是本地扩展参数，在未传配置的历史参考模式默认 120 ms；当前搜索配置明确为零，完整参考和逐档模式都支持该参数。
+
 ## 退火近似
 
 `options.algorithm="progressive"` 启用 5.2 风格逐档近似；默认 `abaSelectable=true`、`lengthBalance=true`。它按阶段首次首选／最后档结束，阶段内优先最小排名再运动成本，同文本读音组全部结束后才移除文本竞争者。当前合同的任务、权重、五轨、错误风险及四次幂基准保留；该近似和允许 ABA 的输入政策与旧标准码完整模型分开标注。未给 `algorithm` 时继续使用完整参考。

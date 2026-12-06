@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { ALL_BENCHMARK_SCHEMES, sbsCodes } from "../lib/benchmark-schemes";
 import { neutralWordReadings } from "../lib/neutral-readings";
+import { excludeOneKeyCharacters } from "./ckt61-single-policy";
 const { symbolic } = require("../research/ckt61-template.js");
 const { abaCode } = require("../research/ckt61-aba.js");
 const id = process.argv[2] || "rc26-shape";
@@ -137,6 +138,12 @@ for (const line of fixed.split(/\r?\n/)) {
 		d.standardFixed.push([tokens(code), target]);
 }
 hashes[schema.fixedFile] = createHash("sha256").update(fixed).digest("hex");
+const singlePolicyFile = "scripts/data/ckt61-single-policy.json";
+const singlePolicy = JSON.parse(readFileSync(singlePolicyFile, "utf8"));
+excludeOneKeyCharacters(d, source.names, singlePolicy);
+hashes[singlePolicyFile] = createHash("sha256")
+	.update(readFileSync(singlePolicyFile))
+	.digest("hex");
 d.progressiveInput = {
 	version: "progressive-input-v1",
 	hashes,
@@ -158,6 +165,8 @@ console.log(
 		standardFixed: d.standardFixed.length,
 		abaOwners: d.abaOwners.length,
 		addedSbs,
+		removedSingleTasks: d.singlePolicy.removedTasks,
+		removedSingleMass: d.singlePolicy.removedMass,
 		taskHash: d.taskHash,
 	}),
 );
