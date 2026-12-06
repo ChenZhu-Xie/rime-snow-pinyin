@@ -1,0 +1,362 @@
+/** Static CKT 6.1 pilot. Explicitly estimates candidate ranks; never invokes librime. */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import {
+	ALL_BENCHMARK_SCHEMES,
+	ckt61StandardCodes,
+} from "../lib/benchmark-schemes";
+import { rootPath } from "../lib/paths";
+const { wordTasks } = require("../research/ckt_v6_production.js");
+const { loadMotor } = require("../research/ckt_v6_motor_adapter.js");
+const {
+	scenarios,
+	choose,
+	summarize,
+	postponed,
+} = require("../research/ckt61-core.js");
+const contract = JSON.parse(
+	readFileSync(rootPath("scripts/data/ckt61-contract.json"), "utf8"),
+);
+const [
+	id,
+	outputArg = "output/ckt61-static-v1",
+	benchmark = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+] = process.argv.slice(2);
+const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
+if (!scheme || ["sipin", "qingyun"].includes(id))
+	throw Error("eight-scheme id required");
+const output = resolve(outputArg);
+mkdirSync(output, { recursive: true });
+const began = Date.now();
+const hashes: Record<string, string> = {};
+function read(file: string) {
+	const raw = readFileSync(rootPath(file));
+	hashes[file] = createHash("sha256").update(raw).digest("hex");
+	return raw.toString("utf8");
+}
+// Freeze source identity, including uncommitted research adapters used by this run.
+for (const file of execFileSync(
+	"git",
+	["ls-files", "-co", "--exclude-standard"],
+	{ cwd: rootPath(), encoding: "utf8" },
+)
+	.trim()
+	.split(/\r?\n/)
+	.filter((f) =>
+		/^(config\/|lua\/snow\/|scripts\/lib\/|scripts\/固顶|scripts\/data\/ckt61-contract.json|scripts\/research\/ckt61-core.js|scripts\/research\/ckt_v6_(motor_adapter|production).js|scripts\/experiments\/score-ckt61-static.ts|snow_.*schema.yaml|snow_shenyun_common.yaml)/u.test(
+			f,
+		),
+	))
+	read(file);
+const tasks: any[] = wordTasks(read("snow_pinyin.base.dict.yaml")).filter(
+	(t: any) =>
+		!(t.length === 2 && t.text.endsWith("是")) &&
+		!contract.excludedScoringTargets.exactTexts.includes(t.text),
+);
+const chars = new Map<string, any>();
+for (const line of read("scripts/data/tygf-pinyin.tsv").split(/\r?\n/)) {
+	const [text, reading, w] = line.split("\t");
+	if (!reading || !/^\p{Script=Han}$/u.test(text)) continue;
+	const t = chars.get(text) ?? {
+		id: text,
+		text,
+		length: 1,
+		weight: 0,
+		readings: [],
+	};
+	t.weight += Number(w) || 0;
+	if (!t.readings.includes(reading)) t.readings.push(reading);
+	chars.set(text, t);
+}
+// Text tasks use raw TSV weights, but may use currently supported dictionary readings.
+// In particular 嗯/呒/呣 have non-syllabic historical readings in the raw weight table.
+for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/)) {
+	const [text, reading] = line.split("\t");
+	const t = chars.get(text);
+	if (t && reading && !reading.startsWith("~") && !t.readings.includes(reading))
+		t.readings.push(reading);
+}
+tasks.push(...[...chars.values()].filter((t) => t.weight > 0));
+tasks.sort(
+	(a, b) =>
+		a.length - b.length || b.weight - a.weight || (a.text < b.text ? -1 : 1),
+);
+const fixed = new Map<string, string>(),
+	one = new Map<string, string>();
+let section = "";
+for (const line of read(scheme.fixedFile).split(/\r?\n/)) {
+	if (line.startsWith("#")) {
+		section = line;
+		continue;
+	}
+	const [code, value] = line.split("\t");
+	const text = value?.split(" ")[0];
+	if (!code || !text || section.includes("字母")) continue;
+	if (/^[a-z]$/.test(code) && [...text].length === 1) {
+		one.set(text, code);
+		fixed.set(code, text);
+	}
+}
+const model = loadMotor(benchmark);
+const old = require(join(benchmark, "tools/ckt_v4_model.js"));
+const names: string[] = [],
+	wordId = new Map<string, number>(),
+	weights: number[] = [];
+function intern(text: string, weight = 0) {
+	let i = wordId.get(text);
+	if (i === undefined) {
+		i = names.length;
+		names.push(text);
+		wordId.set(text, i);
+		weights.push(weight);
+	} else weights[i] = Math.max(weights[i], weight);
+	return i;
+}
+const buckets = new Map<string, number[]>();
+function add(code: string, text: string, weight: number) {
+	if (!/^[a-zA-Z]+$/.test(code)) return;
+	const i = intern(text, weight),
+		v = buckets.get(code);
+	if (v) v.push(i);
+	else buckets.set(code, [i]);
+}
+const standard = (text: string, reading: string) =>
+	ckt61StandardCodes(scheme.id, text, reading.split(" "));
+// Current production dictionaries supply competitors, including excluded scoring targets.
+const sources = [
+	"snow_pinyin.dict.yaml",
+	"snow_pinyin.base.dict.yaml",
+	"snow_pinyin.ext.dict.yaml",
+	"snow_pinyin.tencent.dict.yaml",
+	"snow_pinyin.user.dict.yaml",
+];
+for (const file of sources) {
+	let entries = 0;
+	for (const line of read(file).split(/\r?\n/)) {
+		const [text, reading, w] = line.split("\t");
+		if (!reading || !/^\p{Script=Han}+$/u.test(text) || reading.startsWith("~"))
+			continue;
+		const weight = Math.max(0, Number(w) || 0);
+		const routes = standard(text, reading);
+		for (const r of routes) {
+			add(r.code, text, weight);
+			// 21x26 long words may compete as completions in the four-initial pool.
+			if (
+				scheme.capacity === "21x26" &&
+				[...text].length >= 5 &&
+				r.auxiliaryLength === 0
+			)
+				for (let n = 4; n < r.code.length; n++)
+					add(r.code.slice(0, n), text, weight);
+		}
+		entries++;
+	}
+	console.log(
+		JSON.stringify({
+			id,
+			file,
+			entries,
+			buckets: buckets.size,
+			seconds: (Date.now() - began) / 1000,
+		}),
+	);
+	Bun.gc(true);
+}
+// Preserve all 8105 characters (including zero-weight members) and allowed task readings.
+for (const t of [...chars.values(), ...tasks.filter((t) => t.length > 1)])
+	for (const reading of t.readings)
+		for (const r of standard(t.text, reading)) add(r.code, t.text, t.weight);
+for (const [code, text] of fixed) add(code, text, 0);
+for (const [code, values] of buckets) {
+	let unique = [...new Set(values)];
+	unique.sort(
+		(a, b) => weights[b] - weights[a] || (names[a] < names[b] ? -1 : 1),
+	);
+	if (scheme.capacity === "21x26" && code.length >= 4 && /^[a-z]+$/.test(code))
+		unique = old
+			.lengthBalanceRows(
+				unique.map((i) => ({ text: names[i], id: i })),
+				{ pageSize: 6, maximumCandidates: 120 },
+			)
+			.map((v: any) => v.id);
+	const owner = wordId.get(fixed.get(code) ?? "");
+	if (owner !== undefined)
+		unique = [owner, ...unique.filter((i) => i !== owner)];
+	buckets.set(code, unique);
+}
+console.log(
+	JSON.stringify({
+		id,
+		phase: "rank",
+		words: names.length,
+		buckets: buckets.size,
+		seconds: (Date.now() - began) / 1000,
+	}),
+);
+const menus = new Map<string, number[]>();
+function menu(code: string): number[] {
+	const cached = menus.get(code);
+	if (cached) return cached;
+	const known = new Map<number, number>();
+	// Approximate prefix first-choice postponement. Explicit long initial extension bypasses it.
+	if (!(/[A-Z]/.test(code) && code.length >= 5))
+		for (let n = 1; n < code.length; n++) {
+			const prefix = code.slice(0, n);
+			if (!buckets.has(prefix)) continue;
+			const first = menu(prefix)[0];
+			if (first !== undefined) known.set(first, n);
+		}
+	const result = postponed(
+		buckets.get(code) ?? [],
+		known,
+		wordId.get(fixed.get(code) ?? ""),
+	);
+	menus.set(code, result);
+	return result;
+}
+const variants = scenarios();
+const tracks = Object.fromEntries(
+	Object.keys(variants).map((k) => [
+		k,
+		Array.from({ length: 5 }, () => ({
+			mass: 0,
+			tasks: 0,
+			motor: 0,
+			cognitive: 0,
+			keys: 0,
+			selections: 0,
+			aux: 0,
+			length: 0,
+			oneMass: 0,
+		})),
+	]),
+);
+const missing: any[] = [],
+	chosen: any[] = [];
+const totals = Array.from({ length: 5 }, () => ({
+	tasks: 0,
+	mass: 0,
+	length: 0,
+}));
+for (const t of tasks) {
+	const category = Math.min(t.length, 5) - 1;
+	totals[category].tasks++;
+	totals[category].mass += t.weight;
+	totals[category].length += t.weight * t.length;
+	const target = wordId.get(t.text);
+	const paths = new Map<string, any>();
+	for (const reading of t.readings)
+		for (const r of standard(t.text, reading)) {
+			const rank = menu(r.code).indexOf(target!) + 1;
+			if (!rank) continue;
+			const intervals =
+				r.code.length > 1 ? model.projected(r.code.toUpperCase())?.upperMs : 0;
+			if (!Number.isFinite(intervals)) throw Error(`motor ${r.code}`);
+			const key = r.code + "\t" + r.auxiliaryLength;
+			paths.set(key, {
+				code: r.code,
+				aux: r.auxiliaryLength,
+				rank,
+				intervals,
+				fixed: false,
+			});
+		}
+	const shortcut = one.get(t.text);
+	if (shortcut)
+		paths.set(shortcut, {
+			code: shortcut,
+			aux: 0,
+			rank: 1,
+			intervals: 0,
+			fixed: true,
+		});
+	if (!paths.size) {
+		missing.push({
+			text: t.text,
+			weight: t.weight,
+			length: t.length,
+			readings: t.readings,
+		});
+		continue;
+	}
+	let central: any;
+	for (const [name, parameters] of Object.entries(variants)) {
+		const p = choose([...paths.values()], parameters),
+			a = tracks[name][category];
+		a.tasks++;
+		a.mass += t.weight;
+		a.length += t.weight * t.length;
+		for (const key of ["motor", "cognitive", "keys", "selections", "aux"])
+			a[key] += t.weight * p[key];
+		if (p.fixed) a.oneMass += t.weight;
+		if (name === "central") central = p;
+	}
+	chosen.push({ text: t.text, weight: t.weight, length: t.length, ...central });
+}
+const profiles = Object.fromEntries(
+	Object.entries(variants).map(([v, parameters]) => [
+		v,
+		{
+			parameters,
+			tracks: tracks[v],
+			profiles: Object.fromEntries(
+				Object.entries(contract.profiles).map(([g, p]: any) => [
+					g,
+					summarize(tracks[v], p.q),
+				]),
+			),
+		},
+	]),
+);
+const taskHash = createHash("sha256")
+	.update(JSON.stringify(tasks))
+	.digest("hex");
+const result = {
+	version: "CKT6.1-static-pilot-1",
+	status: "approximate-static-ranking-not-production-verified",
+	id,
+	name: scheme.shortName,
+	capacity: scheme.capacity,
+	sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {
+		encoding: "utf8",
+	}).trim(),
+	taskHash,
+	sourceHashes: hashes,
+	motorHashes: model.hashes,
+	totalTasks: tasks.length,
+	totals,
+	missing,
+	coverage: totals.map((t, i) => ({
+		tasks: tracks.central[i].tasks,
+		mass: tracks.central[i].mass,
+		totalMass: t.mass,
+		massCoverage: tracks.central[i].mass / t.mass,
+	})),
+	scenarios: profiles,
+	limitations: [
+		"static dictionary-weight ranking, not librime quality",
+		"prefix postponement approximation; complete shortcut-protection and composition rules not ported",
+		"standard full main codes; no exhaustive alternate uppercase disambiguation",
+		"standalone confirmation assumed for all conventional codes; no popping replay",
+		"missing tasks retained in audit; displayed estimates condition on covered mass",
+	],
+	seconds: (Date.now() - began) / 1000,
+};
+writeFileSync(
+	join(output, `${id}.json`),
+	JSON.stringify(result, null, 2) + "\n",
+);
+writeFileSync(
+	join(output, `${id}-paths.jsonl`),
+	chosen.map((v) => JSON.stringify(v)).join("\n") + "\n",
+);
+console.log(
+	JSON.stringify({
+		id,
+		seconds: result.seconds,
+		missing: missing.length,
+		coverage: result.coverage,
+	}),
+);

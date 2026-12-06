@@ -354,6 +354,62 @@ function soundCodes(scheme: BenchmarkScheme, syllable: string): string[] {
 	return /^[a-z]{2}$/u.test(code) ? [code] : [];
 }
 
+/** Research-only standard-route adapter; does not change benchmark/runtime routing. */
+const ckt61Sounds = new Map<string, string[]>();
+export function ckt61StandardCodes(
+	id: BenchmarkSchemeId,
+	word: string,
+	syllables: string[],
+): BenchmarkCode[] {
+	const scheme = schemeById(id);
+	if (
+		!isDoublePinyinCapacity(scheme.capacity) ||
+		[...word].length !== syllables.length ||
+		!syllables.length
+	)
+		return [];
+	let combinations: string[][] = [[]];
+	for (const syllable of syllables) {
+		const key = `${id}:${syllable}`;
+		let codes = ckt61Sounds.get(key);
+		if (!codes) {
+			codes = soundCodes(scheme, syllable);
+			ckt61Sounds.set(key, codes);
+		}
+		if (!codes.length) return [];
+		combinations = combinations.flatMap((prefix) =>
+			codes!.map((code) => [...prefix, code]),
+		);
+	}
+	const result = new Map<string, BenchmarkCode>();
+	const aux = auxiliarySequences(scheme, word, syllables);
+	for (const sounds of combinations) {
+		const main = mainCode(scheme, sounds)!;
+		result.set(main, {
+			code: main,
+			mainLength: main.length,
+			auxiliaryLength: 0,
+		});
+		if (scheme.capacity === "21x26" && syllables.length === 3) {
+			const code = sounds.map((s) => s[0]).join("");
+			result.set(code, { code, mainLength: 3, auxiliaryLength: 0 });
+		}
+		for (const sequence of aux) {
+			let code = main;
+			for (const key of sequence) {
+				if (!key) break;
+				code += key;
+				result.set(code, {
+					code,
+					mainLength: main.length,
+					auxiliaryLength: code.length - main.length,
+				});
+			}
+		}
+	}
+	return [...result.values()];
+}
+
 function isDoublePinyinCapacity(
 	capacity: BenchmarkCapacity,
 ): capacity is "21x21" | "21x26" {
