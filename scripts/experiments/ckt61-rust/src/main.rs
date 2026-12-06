@@ -1,4 +1,4 @@
-//! Exact port of the current CKT 6.1 search contract; JSONL resident worker.
+//! CKT 6.1 search approximations; JSONL resident worker.
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -9,6 +9,7 @@ use std::{
     time::Instant,
 };
 mod progressive;
+mod single;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -37,6 +38,8 @@ struct Data {
     aba_owners: Vec<(usize, Option<Vec<u8>>)>,
     #[serde(default)]
     standard_fixed: Vec<(Vec<u8>, usize)>,
+    #[serde(default)]
+    single_lexicon: Option<single::Lexicon>,
 }
 #[derive(Default, Serialize)]
 #[serde(rename_all = "camelCase")]

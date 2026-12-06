@@ -10,12 +10,15 @@ const root =
 	out =
 		process.argv[3] ||
 		(require("../data/ckt61-search-approximation.json").version ===
-		"ckt61-progressive-annealing-v4"
-			? "output/ckt61-progressive/scores-v4"
+		"ckt61-progressive-annealing-v5"
+			? "output/ckt61-progressive/scores-v5"
 			: require("../data/ckt61-search-approximation.json").version ===
-					"ckt61-progressive-annealing-v3"
-				? "output/ckt61-progressive/scores-v3"
-				: "output/ckt61-progressive/scores-v2");
+					"ckt61-progressive-annealing-v4"
+				? "output/ckt61-progressive/scores-v4"
+				: require("../data/ckt61-search-approximation.json").version ===
+						"ckt61-progressive-annealing-v3"
+					? "output/ckt61-progressive/scores-v3"
+					: "output/ckt61-progressive/scores-v2");
 mkdirSync(out, { recursive: true });
 const scores = JSON.parse(readFileSync(`${out}/scores.json`, "utf8"));
 const alpha = "abcdefghijklmnopqrstuvwxyz",

@@ -1,5 +1,5 @@
 //! CKT 6.1 fast annealing approximation: 5.2-style progressive resolution.
-//! Candidate text remains until all its reading groups finish. No prefix menus.
+//! Word text remains until all reading groups finish; lexical singles use a small prefix tree.
 use super::{CompletionFees, Data, Motor, Track, balance, power_score};
 use serde_json::{Value, json};
 use std::hash::{BuildHasherDefault, Hasher};
@@ -312,6 +312,10 @@ impl Prepared {
         }
         lookup.extend(b'a'..=b'z');
         lookup.extend(lookup.clone().iter().map(u8::to_ascii_uppercase));
+        let lexical_singles = options["singlePredictor"].as_str() == Some("lexical-prefix");
+        if lexical_singles && options["excludeAlphanumeric"].as_bool() != Some(true) {
+            return Err("lexical single model requires the declared no-alphanumeric policy".into());
+        }
         let shift_ms = options["shiftRunMs"].as_f64().unwrap_or(0.0);
         let first_key_ms = options["firstKeyMs"].as_f64().unwrap_or(120.0);
         if !first_key_ms.is_finite() || first_key_ms < 0.0 {
@@ -383,8 +387,18 @@ impl Prepared {
             }
         }
         let mut remaining = self.remaining.clone();
+        let single_outcomes = if lexical_singles {
+            d.single_lexicon
+                .as_ref()
+                .ok_or("single lexical input missing")?
+                .evaluate(&lookup, motor, &fees, first_key_ms)?
+        } else {
+            HashMap::new()
+        };
         let mut single_known = vec![0usize; d.order.len()];
-        let mut active: Vec<usize> = (0..self.rows.len()).collect();
+        let mut active: Vec<usize> = (0..self.rows.len())
+            .filter(|&i| !lexical_singles || d.lengths[self.rows[i].target] != 1)
+            .collect();
         let mut next_stage = vec![0; self.rows.len()];
         let mut outcomes = vec![None; d.targets.len()];
         let mut cache: NumericMap<Key, f64> = NumericMap::default();
@@ -417,6 +431,9 @@ impl Prepared {
             let mut heads = vec![usize::MAX; bucket_signatures.len()];
             let mut tails = vec![usize::MAX; bucket_signatures.len()];
             live_texts.retain(|&id| {
+                if lexical_singles && d.lengths[id] == 1 {
+                    return false;
+                }
                 if remaining[id] == 0 && !(single_postpone && single_known[id] > 0) {
                     return false;
                 }
@@ -637,14 +654,19 @@ impl Prepared {
             .unwrap_or_default();
         let mut audit = Vec::new();
         for (ti, v) in outcomes.iter().enumerate() {
-            let (pi, rank, m) = v.ok_or("unresolved scored task")?;
-            let p = self.paths[pi];
             let mut decoded = [0u8; 30];
-            let code = if p.fixed != 0 {
-                decoded[0] = p.fixed;
-                &decoded[..1]
+            let (code, rank, m, aux, is_fixed) = if let Some(o) = single_outcomes.get(&ti) {
+                (o.code.as_slice(), o.rank, o.motor, o.aux, false)
             } else {
-                decode_into(d, &lookup, p.signature, &mut decoded)
+                let (pi, rank, m) = v.ok_or("unresolved scored task")?;
+                let p = self.paths[pi];
+                let code = if p.fixed != 0 {
+                    decoded[0] = p.fixed;
+                    &decoded[..1]
+                } else {
+                    decode_into(d, &lookup, p.signature, &mut decoded)
+                };
+                (code, rank, m, p.aux as usize, p.fixed != 0)
             };
             let shifts = code
                 .iter()
@@ -656,14 +678,14 @@ impl Prepared {
             let pages = (rank - 1) / 6;
             let sel = usize::from(rank > 1);
             let k = code.len() + shifts + pages + 1;
-            let cognitive = fees.surcharge(p.aux as usize, rank);
+            let cognitive = fees.surcharge(aux, rank);
             let t = &mut tracks[d.task_lengths[ti].min(5) - 1];
             let w = d.weights[ti];
             let fc = &mut fee_components[d.task_lengths[ti].min(5) - 1];
             for (i, v) in [
-                usize::from(p.aux >= 1),
-                usize::from(p.aux >= 2),
-                (p.aux as usize).saturating_sub(2),
+                usize::from(aux >= 1),
+                usize::from(aux >= 2),
+                aux.saturating_sub(2),
                 sel,
                 rank - 1,
                 pages,
@@ -679,24 +701,24 @@ impl Prepared {
             t.cognitive += w * cognitive;
             t.keys += w * k as f64;
             t.selections += w * sel as f64;
-            t.aux += w * p.aux as f64;
+            t.aux += w * aux as f64;
             t.length += w * d.task_lengths[ti] as f64;
-            if p.fixed != 0 {
+            if is_fixed {
                 t.one_mass += w;
             }
             if options["allOutcomes"].as_bool() == Some(true) {
                 details.push(json!([
                     String::from_utf8_lossy(&code),
                     rank,
-                    p.aux,
+                    aux,
                     k,
                     m,
                     cognitive,
-                    usize::from(p.fixed != 0)
+                    usize::from(is_fixed)
                 ]));
             }
             if audit_tasks.iter().any(|v| v.as_u64() == Some(ti as u64)) {
-                audit.push(json!({"task":ti,"target":d.targets[ti],"outcome":[String::from_utf8_lossy(&code),rank,p.aux,k,m,cognitive,usize::from(p.fixed!=0)]}));
+                audit.push(json!({"task":ti,"target":d.targets[ti],"outcome":[String::from_utf8_lossy(&code),rank,aux,k,m,cognitive,usize::from(is_fixed)]}));
             }
         }
         drop(keys);

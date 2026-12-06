@@ -6,6 +6,7 @@ import { ALL_BENCHMARK_SCHEMES, sbsCodes } from "../lib/benchmark-schemes";
 import { neutralWordReadings } from "../lib/neutral-readings";
 import { excludeOneKeyCharacters } from "./ckt61-single-policy";
 import { applySingleMain } from "./ckt61-single-main";
+import { buildSingleLexicon } from "./ckt61-single-lexicon";
 const { symbolic } = require("../research/ckt61-template.js");
 const { abaCode } = require("../research/ckt61-aba.js");
 const id = process.argv[2] || "rc26-shape";
@@ -158,6 +159,13 @@ hashes[schema.fixedFile] = createHash("sha256").update(fixed).digest("hex");
 const singlePolicyFile = "scripts/data/ckt61-single-policy.json";
 const singlePolicy = JSON.parse(readFileSync(singlePolicyFile, "utf8"));
 excludeOneKeyCharacters(d, source.names, singlePolicy);
+if (
+	require("../data/ckt61-search-approximation.json").options.singlePredictor ===
+	"lexical-prefix"
+) {
+	d.singleLexicon = buildSingleLexicon(d, source.names);
+	Object.assign(hashes, d.singleLexicon.sourceHashes);
+}
 hashes[singlePolicyFile] = createHash("sha256")
 	.update(readFileSync(singlePolicyFile))
 	.digest("hex");

@@ -10,7 +10,12 @@ import { resolve, join } from "node:path";
 import { copyRimeDependencies } from "../lib/rime-dependencies";
 import { createHash } from "node:crypto";
 const root = resolve("."),
-	out = resolve("output/ckt61-single-main/standard-source");
+	out = resolve(
+		process.argv.includes("--no-alphanumeric")
+			? "output/ckt61-prediction-audit/v5/single-source"
+			: "output/ckt61-single-main/standard-source",
+	);
+const noAlphanumeric = process.argv.includes("--no-alphanumeric");
 mkdirSync(out, { recursive: true });
 for (const name of readdirSync(root))
 	if (/^snow_.*\.(yaml|txt)$/.test(name) && !name.endsWith(".custom.yaml"))
@@ -39,7 +44,12 @@ const excluded = new Set([
 const dictionary = readFileSync(join(out, "snow_pinyin.dict.yaml"), "utf8");
 const filtered = dictionary
 	.split(/\r?\n/)
-	.filter((line) => !excluded.has(line.split("\t")[0]))
+	.filter((line) => {
+		const text = line.split("\t")[0];
+		return (
+			!excluded.has(text) && !(noAlphanumeric && /^[A-Za-z0-9]+$/.test(text))
+		);
+	})
 	.join("\n");
 writeFileSync(join(out, "snow_pinyin.dict.yaml"), filtered);
 const file = join(out, "lua", "snow", "postpone.lua");
@@ -60,6 +70,7 @@ writeFileSync(
 			definition:
 				"Counterfactual matching the scoring objective: empty fixed tables, no derived shortcut protection, one-key prefixes do not seed postponement, excluded single texts absent from character dictionary. Word dictionaries and all other readings retain their real original weights. This is not a production accuracy rate.",
 			excluded: [...excluded],
+			...(noAlphanumeric ? { excludeAlphanumeric: true } : {}),
 			originalDictionaryHash: createHash("sha256")
 				.update(dictionary)
 				.digest("hex"),

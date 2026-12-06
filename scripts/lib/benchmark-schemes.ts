@@ -452,6 +452,18 @@ function strokeCodes(character: string, capacity: BenchmarkCapacity): string[] {
 	);
 }
 
+/** Experimental single-candidate metadata; raw full-stroke equality affects ranking. */
+export function singlePredictionMetadata(id: BenchmarkSchemeId, text: string) {
+	const scheme = schemeById(id);
+	if (!isDoublePinyinCapacity(scheme.capacity)) throw Error(id);
+	return {
+		unknownShape: passesUnknownShape(id, text),
+		exactStrokeKeys: strokeCodes(text, scheme.capacity).filter(
+			(s) => s.length === 1,
+		),
+	};
+}
+
 function sipinStrokeCodes(character: string): string[] {
 	const keys = "eiuoa";
 	return (strokeDigits.get(character) ?? []).map((digits) =>
