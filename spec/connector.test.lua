@@ -43,15 +43,15 @@ local function key(code)
 end
 connector.processor.init(env)
 assert(ctx.options.connector_mode == true, "new schema defaults to connectors")
-ctx.input = "q";ctx.caret_pos = 1;segment._end = 1
+ctx.input = "s";ctx.caret_pos = 1;segment._end = 1
 assert(connector.processor.func(key("]"), env) == snow.kAccepted)
 assert(ctx:get_property("snow_connector") == "]" and #output == 0)
 connector.processor.func(key("a"), env)
-assert(ctx.input == "qa" and ctx:get_property("snow_connector") == "]")
+assert(ctx.input == "sa" and ctx:get_property("snow_connector") == "]")
 connector.processor.func(key(snow.kBackSpace), env)
-assert(ctx.input == "q" and ctx:get_property("snow_connector") == "]")
+assert(ctx.input == "s" and ctx:get_property("snow_connector") == "]")
 connector.processor.func(key(snow.kBackSpace), env)
-assert(ctx.input == "q" and ctx:get_property("snow_connector") == "")
+assert(ctx.input == "s" and ctx:get_property("snow_connector") == "")
 ctx.input = "khwi";ctx.caret_pos = 4;segment._end = 4
 assert(connector.processor.func(key("]"), env) == snow.kNoop, "multi-character cores retain old select-character handling")
 ctx.input = "x";ctx.caret_pos = 1;segment._end = 1
@@ -149,12 +149,12 @@ local candidates = {}
 _G.yield = function(c) candidates[#candidates + 1] = c end
 local fenv = { engine = env.engine }
 connector.filter.init(fenv)
-ctx.input = "q";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "]")
+ctx.input = "s";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "]")
 local no_candidates = { iter = function() return function() return nil end end }
 connector.filter.func(no_candidates, fenv)
 assert(candidates[1].text == "三是" and candidates[1].comment:find("__是", 1, true) == 1)
 for _, c in ipairs(candidates) do assert(utf8.len(c.text) == 2 and c.text:sub(-3) == "是") end
-assert(candidates[1].preedit == "q·]")
+assert(candidates[1].preedit == "s·]")
 ctx.input = "ba";ctx.caret_pos = 2;segment._end = 2;candidates = {}
 connector.filter.func(no_candidates, fenv)
 assert(#candidates > 0 and candidates[1].text:sub(-3) == "上", "empty shi bucket falls back to shang")
@@ -168,7 +168,7 @@ connector.filter.func({ iter = function() return function()
 end end }, fenv)
 assert(#candidates == 1 and candidates[1].text == "八是")
 candidates = {}
-ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "j")
+ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "y")
 local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
@@ -176,11 +176,11 @@ assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1,
 assert(candidates[1].comment:find("〔续 u〕", 1, true), "next keys come from the static index")
 ctx.input = "b";candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "比较" and candidates[2].text == "并未", "mixed bucket preserves generated frequency order")
-ctx.input = "hfmee";ctx:set_property("snow_connector_base", "hfme");ctx:set_property("snow_connector", "w");candidates = {}
+assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
+ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "还没有" and candidates[1].preedit == "hfme·W 续[e]")
-assert(candidates[1].comment:find("〔续 a〕", 1, true))
+assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxvi·W 续[e]")
+assert(candidates[1].comment:find("〔续 o〕", 1, true))
 ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")
