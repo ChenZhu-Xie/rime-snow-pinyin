@@ -1,0 +1,130 @@
+/** Full Rust replay of multiplied completion fees, including both classic references. */
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+const { launch } = require("./benchmark-ckt61-resident.js");
+const { powerScores } = require("../research/ckt61-power.js");
+const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+const out = "output/ckt61-samecol-v7";
+const data = read(`${out}/neighbors-scores.json`);
+const config = read("scripts/data/ckt61-search-approximation.json");
+const ids = [
+	"s8_qaz7_m15_rp34",
+	"s8_direct_kC_sP",
+	"s8_direct_kC_sP__er_to_0",
+	"s8_qaz7_m15_rp34__er_to_0",
+];
+const factors = [2, 3, 5];
+const fees = [
+	"firstAuxMs",
+	"secondAuxMs",
+	"thirdAuxMs",
+	"selectionDecisionMs",
+	"candidateScanMs",
+	"pageActionMs",
+];
+assert.equal(config.options.selectionActionMs, 0);
+const options = (factor: number) =>
+	Object.fromEntries(fees.map((f) => [f, factor * config.options[f]]));
+const costs = (tracks: any[], factor = 1) =>
+	tracks.map((t) => (t.motor + factor * t.cognitive) / t.mass);
+const verify = (actual: any[], expected: any[], factor: number) => {
+	for (let i = 0; i < 5; i++) {
+		for (const [key, value] of Object.entries(expected[i])) {
+			const wanted = Number(value) * (key === "cognitive" ? factor : 1);
+			assert.ok(
+				Math.abs(actual[i][key] - wanted) <=
+					Math.max(1e-6, Math.abs(wanted) * 2e-12),
+				`${factor}x track ${i}/${key}`,
+			);
+		}
+	}
+};
+const args = [
+	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
+	"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
+	"scripts/data/ckt61-search-approximation.json",
+];
+const exe = resolve(
+	"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
+);
+const refs: any = Object.fromEntries(factors.map((f) => [f, {}]));
+for (const id of ["classic-shape", "classic-tone"]) {
+	const expected = read(`output/ckt61-progressive/scores-v7/${id}.json`).sample;
+	const worker = launch(exe, [
+		`output/ckt61-progressive/inputs-v7/${id}.sbs.json`,
+		...args,
+	]);
+	try {
+		await worker.ready;
+		for (const factor of factors) {
+			const actual = await worker.request({
+				id,
+				layout: {
+					initial: "abcdefghijklmnopqrstuvwxyz",
+					final: "abcdefghijklmnopqrstuvwxyz",
+				},
+				options: options(factor),
+			});
+			verify(actual.tracks, expected.tracks, factor);
+			refs[factor][id] = costs(actual.tracks);
+		}
+	} finally {
+		worker.child.stdin.end();
+		if (worker.child.exitCode === null)
+			await new Promise((r) => worker.child.once("exit", r));
+	}
+}
+const worker = launch(exe, [`${out}/atomic-input.json`, ...args]);
+const records: any[] = [];
+try {
+	await worker.ready;
+	for (const id of ids) {
+		const expected = data.records.find((r: any) => r.id === id);
+		for (const factor of factors) {
+			const references = { q: data.references.q, costs: refs[factor] };
+			const actual = await worker.request({
+				id,
+				layout: expected.layout,
+				options: { ...options(factor), references },
+			});
+			verify(actual.tracks, expected.sample.tracks, factor);
+			const analytic = powerScores(
+				{ ...refs[factor], [id]: costs(expected.sample.tracks, factor) },
+				data.references.q,
+			).scores[id];
+			assert.ok(
+				Math.abs(actual.score - analytic) < 1e-10,
+				`${id}/${factor}: analytic replay mismatch`,
+			);
+			records.push({
+				id,
+				factor,
+				score: actual.score,
+				tracks: actual.tracks,
+				fees: options(factor),
+				analyticScore: analytic,
+			});
+			console.log(JSON.stringify({ id, factor, score: actual.score }));
+		}
+	}
+} finally {
+	worker.child.stdin.end();
+	if (worker.child.exitCode === null)
+		await new Promise((r) => worker.child.once("exit", r));
+}
+writeFileSync(
+	`${out}/multiplier-replay.json`,
+	JSON.stringify(
+		{
+			factors,
+			scaledFees: fees,
+			q: data.references.q,
+			references: refs,
+			records,
+			unchangedSelectionStatistics: true,
+		},
+		null,
+		2,
+	),
+);

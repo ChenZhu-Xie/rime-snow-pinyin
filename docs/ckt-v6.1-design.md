@@ -43,7 +43,9 @@
 
 控制验证包括八个生产方案的五轨及费用分量不变，以及生产冰雪鹮道全部 366800 个任务的编码、名次、加辅数与成本逐项相同；另以旧 JS 及哈希吻合的历史 base 字典复现 5.2 原分。最低近邻在隔离、空用户词典、无英数／无固顶且保留均匀分页的 DLL 中抽查每轨 128 项，640 项终点名次全部吻合。抽查未穷举所有更短路径，也不为约 0.03% 的分差提供真实输入误差上界。
 
-复现依次执行 `just ckt61-samecol-prepare`、`just ckt61-samecol-score`、`just ckt61-samecol-audit`、`just ckt61-samecol-report`，依赖已有 v7 输入及审计源码副本，Python 需 NumPy。导出及比较串行；新 Rust 编译到独立的 `output/ckt61-speed/rust-target-samecol-v7/`，不覆盖冻结生产评分程序。原始数据、实验布局及日志仅留在忽略的 `output/ckt61-samecol-v7/`，不提交到 `reports/`。
+2×、3×、5×统一放大加辅、选重决策、候选扫描和翻页费，候选及经典参考均按同参数重算，四个候选加两个参考共 18 次 Rust 全量核对。运动成本及当前选路统计保持。已查近邻中三个倍率均由「保留 k→P、s→C，只把 er 从 PHB 移入 QAZ」最低；旧四轨 P 峰值 3.39451%，记忆量 15/19，仍满足原约束。该候选另查 640 项原生终点名次全部吻合。单纯交换 k／s 在 3×、5×反而不如原方案，不能将 1×排名外推到全部成本情景。
+
+复现依次执行 `just ckt61-samecol-prepare`、`just ckt61-samecol-score`、`just ckt61-samecol-multipliers`、`just ckt61-samecol-audit`、`just ckt61-samecol-audit s8_qaz7_m15_rp34__er_to_0`、`just ckt61-samecol-report`，依赖已有 v7 输入及审计源码副本，Python 需 NumPy。导出及比较串行；新 Rust 编译到独立的 `output/ckt61-speed/rust-target-samecol-v7/`，不覆盖冻结生产评分程序。原始数据、实验布局及日志仅留在忽略的 `output/ckt61-samecol-v7/`，不提交到 `reports/`。
 
 ## v6 扩样审计：最短首选与分轨可靠性（2026-12-07）
 

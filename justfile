@@ -86,3 +86,7 @@ ckt61-samecol-audit id="s8_direct_kC_sP__er_to_0":
 
 ckt61-samecol-report:
     python scripts/experiments/ckt61-samecol-report.py
+
+# 统一倍增加辅、选重、扫描、翻页费，候选及经典参考均全量重算。
+ckt61-samecol-multipliers:
+    bun scripts/experiments/verify-ckt61-cost-multipliers.ts

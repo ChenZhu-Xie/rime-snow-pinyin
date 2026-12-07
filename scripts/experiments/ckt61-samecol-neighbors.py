@@ -16,7 +16,16 @@ if "--finalists" in sys.argv:
         (c for c in records if c["id"] != "baseline_huandao_ec60a3637a99"),
         key=lambda c: c["sample"]["score"],
     )
-    selected = list(dict.fromkeys(["s8_qaz7_m15_rp34", "s8_direct_kC_sP", best["id"]]))
+    selected = list(
+        dict.fromkeys(
+            [
+                "s8_qaz7_m15_rp34",
+                "s8_direct_kC_sP",
+                best["id"],
+                "s8_qaz7_m15_rp34__er_to_0",
+            ]
+        )
+    )
     (out / "finalists.json").write_text(
         json.dumps(
             {

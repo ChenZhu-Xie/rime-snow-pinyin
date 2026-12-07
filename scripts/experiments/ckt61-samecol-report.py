@@ -15,7 +15,9 @@ old = {r["id"]: r for r in legacy["rows"]}
 records = {r["id"]: r for r in curated["records"] + neighbors["records"]}
 original = records["s8_qaz7_m15_rp34"]
 twin = records["s8_direct_kC_sP"]
+er_only = records["s8_qaz7_m15_rp34__er_to_0"]
 best = min((records[i] for i in old), key=lambda r: r["sample"]["score"])
+sensitivity_rows = (original, twin, best, er_only)
 native = OUT / "native" / best["id"]
 plan = read(native / "plan.json")
 audits = [read(native / f"{kind}.json") for kind in ("single", "word")]
@@ -63,7 +65,7 @@ classic_tracks = {
     for i in ("classic-shape", "classic-tone")
 }
 cognitive = []
-for factor in (0.5, 1, 2):
+for factor in (0.5, 1, 2, 3, 5):
     reference = {
         i: [(t["motor"] + factor * t["cognitive"]) / t["mass"] for t in tracks]
         for i, tracks in classic_tracks.items()
@@ -79,10 +81,45 @@ for factor in (0.5, 1, 2):
                     ],
                     reference=reference,
                 )
-                for row in (original, twin, best)
+                for row in sensitivity_rows
             },
         }
     )
+replay = read(OUT / "multiplier-replay.json")
+assert len(replay["records"]) == 12
+for replay_row in replay["records"]:
+    analytic = next(c for c in cognitive if c["multiplier"] == replay_row["factor"])[
+        "scores"
+    ][replay_row["id"]]
+    assert abs(replay_row["score"] - analytic) < 1e-10
+neighborhood_sensitivity = []
+for factor in (1, 2, 3, 5):
+    reference = {
+        i: costs
+        for i, costs in (
+            (i, [(t["motor"] + factor * t["cognitive"]) / t["mass"] for t in tracks])
+            for i, tracks in classic_tracks.items()
+        )
+    }
+    ranking = sorted(
+        (
+            {
+                "id": row["id"],
+                "score": score(
+                    [
+                        (t["motor"] + factor * t["cognitive"]) / t["mass"]
+                        for t in row["sample"]["tracks"]
+                    ],
+                    reference=reference,
+                ),
+            }
+            for row in neighbors["records"]
+            if row["id"] != "baseline_huandao_ec60a3637a99"
+        ),
+        key=lambda r: r["score"],
+    )
+    assert old[ranking[0]["id"]]["rightPinkyPeak"] <= 0.05094640904824553
+    neighborhood_sensitivity.append({"multiplier": factor, "topFive": ranking[:5]})
 result = {
     "compatibility": compatibility,
     "question": "Does s8_qaz7_m15_rp34 remain optimal under frozen CKT6.1 v7?",
@@ -111,6 +148,8 @@ result = {
         row["id"]: score(row["costs"], with_long(0)) for row in (original, twin, best)
     },
     "fixedPathCognitiveSensitivity": cognitive,
+    "multiplierReplay": replay,
+    "neighborhoodSensitivity": neighborhood_sensitivity,
     "nativeAudit": {
         "candidate": best["id"],
         "cases": sum(len(a["cases"]) for a in audits),
@@ -193,18 +232,22 @@ lines += [
     "",
     "保持选定路径不变，同时按同一倍数调整候选及两个经典参考的认知成本，得到：",
     "",
-    "| 认知成本倍数 | 原方案 | 声母孪生 | 声母孪生＋er 移组 |",
-    "| --- | ---: | ---: | ---: |",
+    "这里统一放大首辅、次辅、第三辅及后续、选重决策、候选扫描和翻页费；运动时间、错误风险、首键／Space／Shift 附加及比例不变。当前 selectionActionMs=0，认知附加不介入按最少选重、最少按键、运动成本的选路优先级。",
+    "",
+    "| 认知成本倍数 | 原方案 | 声母孪生 | 声母孪生＋er 移组 | 只移 er，保留原声母 |",
+    "| --- | ---: | ---: | ---: | ---: |",
 ]
 for row in cognitive:
     lines.append(
         f"| {row['multiplier']} | "
-        + " | ".join(f"{row['scores'][c['id']]:.9f}" for c in (original, twin, best))
+        + " | ".join(f"{row['scores'][c['id']]:.9f}" for c in sensitivity_rows)
         + " |"
     )
 lines += [
     "",
-    "以上为固定路径的参数诊断，不包含重新选路，不用于声称宽参数范围内全局领先。",
+    "2×、3×、5×已用 Rust 对四个候选及两个经典参考分别全量重算，共 18 次，均与线性重聚合相符；各轨运动成本、按键数、选重率、加辅数保持。每个倍数都重新计算经典分母并保持经典双成员均值 10。分数随倍率降低代表相对经典更有利，不代表绝对耗时下降。",
+    "",
+    f"已检查的 96 个单韵根近邻及两个声母锚点中，2×、3×、5×均由 `{er_only['id']}` 最低：保留 k→P、s→C，只把 er 从 PHB 移入 QAZ。该候选的旧四轨 P 峰值为 {old[er_only['id']]['rightPinkyPeak'] * 100:.5f}%，记忆量仍为 15/19，满足原约束。3×、5×时原方案也重新胜过仅换 k／s 的孪生；乘倍后的局部最低不等于全局最优。",
     "",
     "## 范围、校准与原生抽查",
     "",
@@ -243,7 +286,9 @@ lines += [
     "```powershell",
     "just ckt61-samecol-prepare",
     "just ckt61-samecol-score",
+    "just ckt61-samecol-multipliers",
     "just ckt61-samecol-audit",
+    "just ckt61-samecol-audit s8_qaz7_m15_rp34__er_to_0",
     "just ckt61-samecol-report",
     "```",
     "",
