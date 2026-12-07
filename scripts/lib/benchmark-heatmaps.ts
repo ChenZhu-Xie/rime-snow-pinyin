@@ -242,6 +242,23 @@ export function updateBenchmarkHeatmapReadme(
 						? `${keys} keys; Space ${spaces}, Shift ${shifts}, selections ${selections}.`
 						: `${keys} ${language === "zht" ? "鍵" : "键"}；Space ${spaces}、Shift ${shifts}、${language === "zht" ? "選重" : "选重"} ${selections}。`;
 				return [
+					...(id === "liandao" &&
+					!scheme.name.includes(
+						JSON.parse(
+							readFileSync(
+								rootPath("config/snow-jiandao-toned-mapping.json"),
+								"utf8",
+							),
+						).id,
+					)
+						? [
+								language === "en"
+									? "**Previous-layout measurements:** this map belongs to CR-REF; the current WSX layout awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Its old key count is not a current-production result."
+									: language === "zht"
+										? "**舊布局實測：** 本圖屬於 CR-REF；目前 WSX 布局尚待 GitHub Actions 採集候選並重測 5000／5500 字，不將舊鍵數作為目前生產成績。"
+										: "**旧布局实测：** 本图属于 CR-REF；当前 WSX 布局尚待 GitHub Actions 采集候选并重测 5000／5500 字，不将旧键数作为当前生产成绩。",
+							]
+						: []),
 					`**${scheme.name}** · ${stats}`,
 					`![${scheme.name} · 5500](${benchmarkHeatmapPath(id)})`,
 				];

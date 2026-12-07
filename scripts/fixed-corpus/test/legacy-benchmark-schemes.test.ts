@@ -80,7 +80,12 @@ test("经典冰雪键道与冰雪三拼快照完整且可独立校验", () => {
 	for (const [relative, expected] of Object.entries(manifest.files)) {
 		assert.match(expected.gitBlob, /^[0-9a-f]{40}$/u);
 		const actual = createHash("sha256")
-			.update(readFileSync(`${fixtureRoot}/${relative}`))
+			.update(
+				readFileSync(`${fixtureRoot}/${relative}`, "utf8").replaceAll(
+					"\r\n",
+					"\n",
+				),
+			)
 			.digest("hex");
 		assert.equal(actual, expected.sha256, relative);
 	}

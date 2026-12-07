@@ -15,7 +15,8 @@ import { countBenchmarkKeys } from "../../lib/benchmark-key-counts";
 import { rootPath } from "../../lib/paths";
 
 const report = readHeatmapReport();
-const read = (path: string) => readFileSync(rootPath(path), "utf8");
+const read = (path: string) =>
+	readFileSync(rootPath(path), "utf8").replaceAll("\r\n", "\n");
 const svgCounts = (svg: string) =>
 	Object.fromEntries(
 		[...svg.matchAll(/<g data-mxkey="([^"]+)"><title>[^<]+：(\d+) 次/gu)].map(

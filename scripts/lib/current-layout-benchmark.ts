@@ -18,7 +18,7 @@ export const currentLayoutIds = {
 	OC21: "UED-3158ce08b5bc",
 	S005: "S005",
 	B04: "B04",
-	Liandao: "CR-REF-7e650f7a4c",
+	Liandao: "T2121-WSX4-G8-M15-NV-QR",
 	Huandao: "T2126-V52-M4-ec60a3637a99",
 } as const;
 
@@ -27,7 +27,7 @@ export const currentLayoutLabels: Record<string, string> = {
 	OC21: "UED-3158ce08b5bc 21×21",
 	S005: "原键道 S005",
 	B04: "首道 B04",
-	Liandao: "冰雪莲道 CR-REF-7e650f7a4c 21×21",
+	Liandao: "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21",
 	Huandao: "冰雪鹮道 T2126-V52-M4-ec60a3637a99 21×26",
 };
 
@@ -303,7 +303,9 @@ export function buildCurrentBenchmark(
 				memory: tone.memory,
 				inventory: tone.inventory,
 				contract: tone.contract,
-				policy: tone.publication?.wordAuxiliaryPolicy,
+				policy:
+					tone.publication?.wordAuxiliaryPolicy ??
+					tone.contract.wordAuxiliaryPolicy,
 				columnsPolicy: columns.policy,
 			};
 			put("M-R2", scheme, `${tone.memory.lower} / ${tone.memory.guard} (M-T1)`);
@@ -1294,7 +1296,7 @@ export function renderCurrentReport(
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
 		`# 当前四布局／六生产双拼方案比较（CKT v5.2）`,
 		"本报告仅列当前四份生产布局：冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 RC26，冰雪莲道与冰雪鹮道分别使用带调布局。S005 与 B04 仅为外部对照，不是本仓库生产方案。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序。复算来源见 [current-layout-replay.json](current-layout-replay.json)。",
-		`来源为用户指定的 a7_CKT_R11.html，SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值。`,
+		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		"### 布局与生产合同",
 		table(
 			["属性", ...schemes.map((s) => currentLayoutLabels[s])],

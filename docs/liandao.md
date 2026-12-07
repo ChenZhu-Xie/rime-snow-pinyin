@@ -1,37 +1,42 @@
 # 冰雪莲道
 
-四主码阶段支持 `<` 选择四字词首选，`>` 优先选五字及以上词并以二字词兜底；大写补韵不计主码，补辅后仍可用。完整规则见[四主码词长直选](word-length-selection.md)。
-
-冰雪莲道（`snow_liandao`）使用 benchmark 的「CR-REF-7e650f7a4c · 带调键道 · M21 · 默认/加倍综合改良」布局，替换此前的 CR-LAN-f19a0ad1dc 生产布局。声调合入双拼第二码，后续只补形笔辅；形辅映射、630、飞花／飞码式四码顶、缓冲造词、大写补韵、反查、候选处理和快捷键沿用冰雪兰道。
+冰雪莲道（`snow_liandao`）使用冻结的 `T2121-WSX4-G8-M15-NV-QR`「21×21 WSX四列 · n/v联动 QR型」布局，替换 `CR-REF-7e650f7a4c`。声调合入双拼第二码，后续只补形笔辅；顶功、缓冲造词、部件与笔画反查、大写补韵、尾字键和候选处理继续沿用冰雪兰道，简码分配按新音码独立重算。
 
 ## 冻结来源
 
-来源为 `more-14-different/shuangpin-layout-benchmark` 的提交 `10f8aa35dc57bb1c53495645f4945037ad45f3e0`。以用户指定的 `a7_CKT_R11.html` 内嵌发布记录为准，交叉核对 `a7_CKT_R11_integrated_materials/recent_cr_v52/CR-REF-7e650f7a4c.fixture.json` 和同目录的 `.native.json`。冻结映射、来源文件 SHA-256 和独立的 1,407 条带调音节码表保存在 [snow-jiandao-toned-mapping.json](../config/snow-jiandao-toned-mapping.json)，生成与 CI 不依赖外部仓库。
+来源为用户指定的 `shuangpin-layout-benchmark/a7_CKT_R11.html` 实际发布记录，导入时仓库提交为 `73616aad9c436a0ac0aa15af5588d040f136d6e8`，布局内部 ID 为 `WSX4-LOCAL-3adc870fdde4`。原始配置为 `research/config/toned-2121-wsx4-nv-qr.json`，发布审计为 `research/notes/2026-12-08-wsx4-nv-qr-r11-publication.json`。本仓库保存[原始码表与来源摘要](liandao-wsx4-source.json)、[生产配置](../config/snow-jiandao-toned-mapping.json)及[分步迁移记录](liandao-wsx4-migration.md)；日常生成和 CI 不依赖外部仓库或本机 HTML。
 
-普通声母除 `k→P`、`s→C` 外保留原键，`zh/ch/sh→E/S/K`；A/E/O 零声母统一用 R，W/Y 载体保持原键。研究记忆口径 lower/guard 为 `21/24`、普通声母位移 D 为 `2`；纯形辅 CKT v5.1 为 `9.127012207314616`，v5.2 为 `9.132009149242153`。页面最终发布辅序为 `21/231/14`；fixture 顶层的 `policy` 是研究基线，生产采用 `publication.wordAuxiliaryPolicy` 和 native 合同中一致的发布辅序。
+普通声母的位移为 `k→S`、`p→C`，翘舌声母为 `zh/ch/sh→K/P/E`；A/E/O 零声母统一用 R，W/Y 保留原键。研究记忆口径 lower/guard 为 `15/20`，普通声母位移 D 为 `2`。页面发布的纯形辅序为 `21/231/14`，与替换前相同；CKT v6.1 v7 为 `9.104904989764613`，这是指定页面的标准码模型成绩，不能替代本地方案的真实候选与延迟验证。
 
 ## 带调布局
 
-四声走上排，二、三声走中排，一声和轻声走下排；第二码已经含调，不追加独立调辅。拼音先还原 `iu/ui/un` 为 `iou/uei/uen`，还原 y/w 的韵母及 j/q/x 的 ü，再按下表取码。
+四声走上排，二、三声走中排，一声和轻声走下排。拼音先还原 `iu/ui/un` 为 `iou/uei/uen`，还原 y/w 的完整韵母及 j/q/x 的 ü；同一韵组中的韵母共用相应声调区的键，不追加独立调辅。
 
 | 韵组 | 所含韵母 | 四声 | 二、三声 | 一声、轻声 |
 | --- | --- | --- | --- | --- |
-| a | a、ia、ua | R | S | X |
-| en/ou | en、uen、ou、iou | E | S | M |
-| ing | ing | E | G | Z |
-| ao/eng/er/ü | ao、iao、eng、ueng、er、ü | T | L | C |
-| e/ei | e、ie、üe、ei、uei | W | D | N |
-| in/ün/ong/u | in、ün、ong、iong、u | P | J | N |
-| o | o、io、uo | P | G | B |
-| i | i | R | F | B |
-| ai/ang | ai、uai、ang、iang、uang | Y | H | Z |
-| an | an、ian、uan、üan | Q | K | M |
+| a/ou | a、ia、ua、ou、iou | W | S | X |
+| ao/eng/er/ü | ao、iao、eng、ueng、er、ü | E | D | C |
+| i | i | T | G | B |
+| ai/ang | ai、uai、ang、iang、uang | Y | H | N |
+| en/n/ng/o/ong | en、in、ing、uen、ün、o、io、uo、ong、iong | Q | K | M |
+| e/ei | e、ie、üe、ei、uei | P | L | Z |
+| u | u | W | J | B |
+| an | an、ian、uan、üan | R | F | N |
 
-例如「冰」`bing1→bz`、「雪」`xue3→xd`、「拼」`pin1→pn`。研究音节表占用 `433/441` 桶，余 8 桶，为 `fb/ff/gf/hf/kg/rf/sg/wf`；此前 CR-LAN 占用 `432/441` 桶，余 9 桶。实际运行时按 `vacancy.lua` 的整组兜底音节表判空，不能直接用单条读音的频率是否大于 1 替代。新布局的 `kg` 被本地大字集「杓 shuo2」（频率 1）占用，因 `shuo` 并非整组低频兜底音节而保留，实际可用声声桶为 `fb/ff/gf/hf/rf/sg/wf`，共 7 桶；旧布局按相同运行时口径也是 7 桶，为 `fb/ff/gf/hf/rb/rf/wf`。两种口径分别回归，固顶二简词只占真实空桶。
+例如「冰」`bing1→bm`、「雪」`xue3→xl`、「拼」`pin1→cm`、「测试」`ce4 shi4→cpet`。「掐」与「秋」均为 `qx`，此处固顶「秋」；「枪」与「千」均为 `qn`，固顶「千」；字母 I/i 占 `xl` 第二、三位，首位为「写」。
 
-## 形辅和码长
+| 占桶口径 | 替换前 CR-REF | 当前 WSX |
+| --- | ---: | ---: |
+| 1407 个研究读音占用桶 | 433 | 426 |
+| 研究读音重码桶 | 392 | 378 |
+| 研究读音静态空桶 | 8 | 15 |
+| 本地运行时声声空桶 | 7 | 13 |
 
-五辅按「折、横、撇、竖、点」为 `AVUIO`，对应调序 `IVUAO`，保留 `42310` 语义不变；纯形笔辅与冰雪兰道共用 `radical_jiandao.txt` 和拆分词典。
+研究读音和本地词典的口径不同。运行时使用 `vacancy.lua` 的整组低频兜底音节表，不按单条读音频率判空。当前运行时空桶为 `fg/ft/gg/gt/hg/ht/jj/qj/rg/wg/wt/xj/yj`；其中 `ft` 没有合适通用固顶词，仍保留声声查询。实际音节占用桶和全部 26 个字母入口不回收为声声桶。旧版 `rf`、`sg` 等已被音节占用，不能继续按旧声声码输入。
+
+## 形辅、简码与候选分工
+
+五辅按「折、横、撇、竖、点」为 `AVUIO`，对应调序 `IVUAO`，保持 `42310` 语义。纯形笔辅继续使用 `radical_jiandao.txt` 和冰雪兰道拆分词典。
 
 | 词长 | 标准主码 | 形辅顺序 | 标准最长码 |
 | --- | --- | --- | --- |
@@ -40,25 +45,40 @@
 | 三字 | 三字各取声母 | `231`，各取首辅 | 6 |
 | 四字 | 四字各取声母 | `14`，各取首辅 | 6 |
 
-三字及以上的大写补韵沿用冰雪兰道，前三字可以用大写第二码明确音节。例如「输入法」标准码 `krfuav`（入 u、法 a、输 v），补韵路径为 `kNrPfS`；「人工智能」为 `rgenia`（人 i、能 a）。「冰雪」为 `bzxdvo`（雪 v、冰 o）。单字、二字和声声桶的形辅上限分别为四辅、两辅、四辅；达到上限后继续按形辅不会继续增加编码。
+「冰雪」为 `bmxlvo`（雪 v、冰 o）；「输入法」为 `erfuav`（入 u、法 a、输 v）；「人工智能」为 `rgknia`（人 i、能 a）。三字词最多三辅，四字词最多两辅；达到上限后继续按形辅不增长编码。
 
-声声空桶的二字词取标准辅序 `21` 的反序 `12`，先连续取第一字两辅，再连续取第二字两辅，总码长最多 6。比如「软饭」逐级为 `rf → rfv → rfva → rfvau → rfvaua`；这条路径不会把辅码当作第二字的带调音节。实际占用的音节和全部 26 个字母入口仍保留原用途。
+声声空桶按标准二字词辅序 `21` 的反序 `12`，先连续取第一字两辅，再连续取第二字两辅，最多六码。例如「如果」为 `rg→rga→rgau→rgaui→rgauia`（如 au、果 ia）。`rg` 固顶「如果」，`rgi` 固顶「若干」；为了简码归属唯一，「如果」不再出现在其他三键声声入口，四码以上的补辅路径继续保留并让位。
 
-固顶表按带调音码重算单字、数字和空桶二简词；声辅区改为 105 个声笔单字，声辅辅按本方案三键入口去重后独立分配通用白名单内的二字词，其余词位留空，规则和字表见[声笔字](shengbi.md)。一简字及声笔字在其他单字路径让位；简词在声声补辅四码及更长路径让位，标准四码二字词保留。字母仍为大写第二、小写第三。固定词典数据库为 `snow_jiandao_toned_cr_ref_7e650f7a4c_sb1`，旧库保留。键位图在空输入中文模式下按 `v` 打开，桌面 SVG 和移动皮肤 PNG 同源生成。
+各级单字固顶、一简字与 105 个声辅字互不重复；数字别名跟随已有最短固顶，不能让数字汉字重复占声韵位和补辅位。声声 SS、声声辅 SSB、声辅辅 SBB 联合去重：当前 SS 为 12 个、SSB 为 22 个、SBB 为 523 个，SBB 的 `qav/xii` 两槽没有合适候选而留空。分配仍遵守通用字词白名单和频率门槛，完整表见[声笔字](shengbi.md)及[机器审计](../config/shengbi-shortcuts.json)。
 
-候选处理保留冰雪兰道的首选后置：目标已在较短码的首选时应直接上屏，继续补辅可能把新候选提到前面。「拼」与「哭」现在同为 `pn`，固顶依照冰雪四拼的优先级保留「哭」首选；字母 O/o 仍占 `xd` 第二、三位。干净部署的 `bzxd` 首选为「冰雪」，继续补到 `bzxdvo` 后首选为「冰鞋」、「冰雪」排第二；「软饭」的声声路径仍为 `rfvaua`，首选为「软风」、「软饭」排第二；`sg` 首选「成功」，补到 `sgvuvi` 后首选「厨工」、「成功」排第二。真实候选次序由隔离部署的 Actions 回归验证。
+一简字和声辅字在其他单字路径让出首位并保留候选。三键以内的声声简词回收属于其他简码的重复路径；更长声声补辅路径只让位并保留，普通四码二字词及其补辅继续可用。比如 `hav` 的「合法」仍可走标准 `hlfs`、`hlfsai`。用户自定义固顶仍可覆盖默认规则。首选后置会让已经在较短码首选的字词让出更长码首位，因此目标已为首选时应直接上屏。
 
-## 生成和验证
+固定编码用户词典改为 `snow_liandao_wsx4_nv_qr_sb1`；旧库保留，防止旧物理码的学习记录串入新布局。原生 `snow_pinyin` 用户词频继续沿用。
 
-在仓库根目录运行：
+## 大写、连字、英数与反查
+
+前三个声母后可用大写第二码补韵，例如「输入法」`eBrWfS`；已有四个小写主码后，大写声母接续下一个字。大写不计为额外主码，`rgkn` 与 `rKgMkTn` 均可用 `<` 选择「人工智能」；`sxfk` 可用 `>` 优先选择五字以上词「科学发展观」。规则见[四主码词长直选](word-length-selection.md)。
+
+`]` 保留自适应「×是」查询：`b]`、`bw]` 的目标为「不是」，路由由新布局各读音与 `shi4→et` 的标准二字词码重建，保留真实读音约束和学习。`[` 保留以词定字／单字重复，例如 `b[` 输出「不不」；`;` 和 `/` 分别顶屏并追加「的／了」。
+
+字母继续使用辅音 `c` 列与 `x` 载体，大写第二、小写第三；数字按本字真实带调音码生成，别名不另开重复字位。英数混输以 `dlxm` 的「哆啦A梦」回归。部件反查仍用 `u`，笔画反查、拼音反查与拆分提示沿用原键及五辅含义。空输入中文模式下按 `v` 打开键位图，桌面 SVG 与移动皮肤 PNG 同源生成。
+
+## 生成与验证
+
+在仓库根目录运行 `just liandao` 定向更新本方案及依赖产物，`just liandao --check` 只校验。独立命令为：
 
 ```powershell
-bun scripts/generate-jiandao-toned.ts
-bun scripts/align-fixed-with-sipin.ts
-bun scripts/generate-keymaps.ts
+bun scripts/generate-liandao-mapping.ts --check
 bun scripts/generate-jiandao-toned.ts --check
+bun scripts/align-fixed-with-sipin.ts --schema=snow_liandao --check
+bun scripts/generate-liandao-shortcut-owners.ts --check
+bun scripts/generate-append-shi.ts --schema=snow_liandao --check
+bun scripts/generate-liandao-daily-heatmap.ts --check
+bun scripts/update-liandao-docs.ts --check
 bun scripts/check-pinyin-dict.ts
-bun test scripts/fixed-corpus/test/jiandao-toned.test.ts scripts/fixed-corpus/test/keymaps.test.ts
+bun run --cwd scripts test:corpus
 ```
 
-纯 Lua 回归为 `spec/jiandao-toned-shape.test.lua`，检查真实形辅过滤函数、三个辅序、声声反序和编码导航。真实 Rime 候选测试为 `spec/snow_liandao.test.yaml`，推送后由 GitHub Actions 在 librime 1.13.1 和 1.17 上验证；性能门禁另测单字、二三四字词、声声四辅、退格和反查，统一使用至少 200 轮的延迟预算。不在本机运行 Mira。
+候选测试为 `spec/snow_liandao.test.yaml`，按部署隔离学习状态；纯 Lua 回归为 `spec/jiandao-toned-shape.test.lua` 和 `spec/liandao-shortcuts.test.lua`。候选审计另外穷举 2667 个物理入口并逐项检查全部 557 个已分配二字简词的首选归属。真实候选必须由 GitHub Actions 在 librime 1.13.1／1.17 上验证；延迟门禁还需至少 200 轮的真实运行。禁止在本机运行 Mira。
+
+本次用户要求逐步提交但不推送，因此真实候选、延迟和 5000／5500 字实测尚待 Actions。页面模型指标与 2149 击键日常键频已同步；旧 CR-REF 实测图明确标为旧布局，不能作为 WSX 的生产验收成绩。小狼毫重新部署即可加载修改；软链安装无需复制或同步文件。

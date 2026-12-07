@@ -36,7 +36,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	const expected = {
 		RC26: 9.086538431214596,
 		OC21: 9.56635901445011,
-		Liandao: 9.132009149242153,
+		Liandao: 9.203474545326815,
 		Huandao: 8.640932204060537,
 	};
 	for (const [scheme, score] of Object.entries(expected)) {
@@ -76,14 +76,14 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	);
 	assert.match(
 		formatCurrentMetric(snapshot, "M-R2", "Liandao", "integer"),
-		/21 \/ 24 \(M-T1\)/u,
+		/15 \/ 20 \(M-T1\)/u,
 	);
 	assert.equal(snapshot.metrics.legalSyllables.OC21, 399);
 	assert.equal(snapshot.metrics.legalSyllables.Liandao, 1407);
-	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 433);
+	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 426);
 	assert.equal(snapshot.metrics.staticVacancies.Huandao, 20);
-	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 392);
-	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1366);
+	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 378);
+	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1359);
 	assert.equal(snapshot.metrics.common399CollisionBuckets.Huandao, 420);
 	assert.equal(snapshot.metrics.common399AffectedSyllables.Huandao, 1301);
 	for (const scheme of ["Liandao", "Huandao"]) {
@@ -105,7 +105,7 @@ test("六张 README benchmark 表都包含两份带调布局与 v5.2 新维度",
 		)!;
 		assert.equal(tables.length, 3);
 		for (const table of tables) {
-			assert.match(table, /冰雪莲道 CR-REF-7e650f7a4c/u);
+			assert.match(table, /冰雪莲道 T2121-WSX4-G8-M15-NV-QR/u);
 			assert.match(table, /冰雪鹮道 T2126-V52-M4-ec60a3637a99/u);
 			assert.match(table, /CKT v5\.2/u);
 			assert.match(table, /×2/u);
@@ -268,10 +268,12 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 				.slice(1, -1)
 				.map((cell) => cell.trim());
 			const schemes = columns.filter((cell) =>
-				/T2126-V52-M4|CR-REF-|RC26-|UED-|Overall-17|U357|S005|B04/.test(cell),
+				/T2126-V52-M4|T2121-WSX4|RC26-|UED-|Overall-17|U357|S005|B04/.test(
+					cell,
+				),
 			);
 			assert.match(schemes[0], /T2126-V52-M4/);
-			assert.match(schemes[1], /CR-REF-/);
+			assert.match(schemes[1], /T2121-WSX4/);
 		}
 		for (const row of markdown
 			.split("\n")

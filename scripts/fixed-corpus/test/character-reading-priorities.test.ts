@@ -101,27 +101,28 @@ test("八套双拼的 p 一简按四拼和本地声母重映射，不因全码�
 		);
 		// 鹮道将跑与我映射到同一声母，沿用四拼重映射后的我；其余方案保留跑。
 		assert.equal(
-			fixed.get("p"),
+			fixed.get(schema === "snow_liandao" ? "c" : "p"),
 			schema === "snow_huandao" ? "我" : "跑",
 			schema,
 		);
 	}
 });
 
-test("兰道和莲道重新生成时恢复 d→都 和按四拼重映射的 p→跑", {
+test("兰道和莲道重新生成时恢复 d→都 和按各自声母重映射的跑", {
 	timeout: 120_000,
 }, () => {
 	for (const schema of ["snow_landao", "snow_liandao"]) {
 		const filename = `${schema}.fixed.txt`;
 		const fixed = readFileSync(rootPath(filename), "utf8");
+		const running = schema === "snow_liandao" ? "c" : "p";
 		let previous = fixed
 			.replace(/^d\t都\r?$/mu, "d\t的")
-			.replace(/^p\t跑\r?$/mu, "p\t配");
+			.replace(new RegExp(`^${running}\\t跑\\r?$`, "mu"), `${running}\t配`);
 		if (schema === "snow_landao")
 			previous = previous.replace(/^rr\t.*$/mu, "rr\t扔") + "\nrri\t仍\n";
 		const regenerated = alignFixedContent(filename, previous);
 		assert.match(regenerated, /^d\t都$/mu, schema);
-		assert.match(regenerated, /^p\t跑$/mu, schema);
+		assert.match(regenerated, new RegExp(`^${running}\\t跑$`, "mu"), schema);
 		if (schema === "snow_landao") {
 			assert.match(regenerated, /^rr\t仍(?: |$)/mu);
 			assert.doesNotMatch(regenerated, /^rri\t仍(?: |$)/mu);

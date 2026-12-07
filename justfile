@@ -25,6 +25,8 @@ liandao *args:
     bun scripts/generate-append-shi.ts --schema=snow_liandao {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
     bun scripts/generate-keymaps.ts {{args}}
+    bun scripts/generate-liandao-daily-heatmap.ts {{args}}
+    bun scripts/update-liandao-docs.ts {{args}}
 
 # 21×26 非标准二字词首选统一分配；--check 验证全部产物。
 connector-shortcuts *args:

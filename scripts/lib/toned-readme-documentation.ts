@@ -10,6 +10,9 @@ import {
 function tonedSections(language: BenchmarkLanguage) {
 	const snapshot = latestCurrentBenchmark();
 	if (!snapshot) return "";
+	const liandao = JSON.parse(
+		readFileSync(rootPath("config/snow-jiandao-toned-mapping.json"), "utf8"),
+	);
 	const captions = {
 		zh: [
 			"带调双拼：冰雪莲道与冰雪鹮道",
@@ -55,13 +58,17 @@ function tonedSections(language: BenchmarkLanguage) {
 		[captions[1], "冰雪莲道", "冰雪鹮道"],
 		[
 			["schema_id", "`snow_liandao`", "`snow_huandao`"],
-			["Layout ID", "`CR-REF-7e650f7a4c`", "`T2126-V52-M4-ec60a3637a99`"],
+			["Layout ID", `\`${liandao.id}\``, "`T2126-V52-M4-ec60a3637a99`"],
 			[captions[2], "21×21", "21×26"],
 			[captions[3], captions[4], captions[4]],
 			[captions[5], "`21/231/14`", "`21/12/23`"],
 			[captions[6], "`AVUIO`", "`AEUIO`"],
-			[captions[7], "1407 / 433 / 8", "1407 / 526 / 20"],
-			[captions[8], "7", "14"],
+			[
+				captions[7],
+				`${liandao.tonedSyllableInventory} / ${liandao.occupiedBuckets} / ${441 - liandao.occupiedBuckets}`,
+				"1407 / 526 / 20",
+			],
+			[captions[8], String(liandao.runtimeVacantCodes.length), "14"],
 			[
 				captions[9],
 				...["Liandao", "Huandao"].map(
