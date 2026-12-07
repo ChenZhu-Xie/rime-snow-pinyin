@@ -5,15 +5,23 @@ import { resolve } from "node:path";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { powerScores } = require("../research/ckt61-power.js");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
-const out = "output/ckt61-samecol-v7";
-const data = read(`${out}/neighbors-scores.json`);
+const c21 = process.argv.includes("--2121");
+const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
+const data = read(`${out}/${c21 ? "scores" : "neighbors-scores"}.json`);
 const config = read("scripts/data/ckt61-search-approximation.json");
-const ids = [
-	"s8_qaz7_m15_rp34",
-	"s8_direct_kC_sP",
-	"s8_direct_kC_sP__er_to_0",
-	"s8_qaz7_m15_rp34__er_to_0",
-];
+const ids = c21
+	? [
+			"wsz4_m15_bp_9188",
+			"wsx4_m15_bp_9175",
+			"wsx5_plm_m15_bp_9188",
+			"vsplit5_g8_m15_lowRpSfb_9224",
+		]
+	: [
+			"s8_qaz7_m15_rp34",
+			"s8_direct_kC_sP",
+			"s8_direct_kC_sP__er_to_0",
+			"s8_qaz7_m15_rp34__er_to_0",
+		];
 const factors = [2, 3, 5];
 const fees = [
 	"firstAuxMs",

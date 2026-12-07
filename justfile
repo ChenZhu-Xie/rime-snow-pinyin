@@ -101,3 +101,23 @@ ckt61-word-policies:
 ckt61-word-policy-audit policy="21/12/42":
     bun scripts/experiments/ckt61-samecol-audit.ts s8_qaz7_m15_rp34__er_to_0 --word-policy {{policy}} --prepare
     bun scripts/experiments/ckt61-samecol-audit.ts s8_qaz7_m15_rp34__er_to_0 --word-policy {{policy}}
+
+# 只读 b060967 全部 66 个带调 21×21 布局，固定辅序 21/231/14；不退火。
+ckt61-samecol-2121-prepare:
+    cargo build --release --manifest-path scripts/experiments/ckt61-rust/Cargo.toml --target-dir output/ckt61-speed/rust-target-samecol-v7
+    bun scripts/experiments/ckt61-samecol-export.ts --2121
+    python scripts/experiments/ckt61-samecol-compile.py --2121
+
+ckt61-samecol-2121-score:
+    bun scripts/experiments/ckt61-samecol-score.ts --2121
+    python scripts/experiments/report-ckt61-samecol-2121.py
+
+ckt61-samecol-2121-multipliers:
+    bun scripts/experiments/verify-ckt61-cost-multipliers.ts --2121
+
+ckt61-samecol-2121-audit id="wsz4_m15_bp_9188":
+    bun scripts/experiments/ckt61-samecol-audit.ts {{id}} --2121 --prepare
+    bun scripts/experiments/ckt61-samecol-audit.ts {{id}} --2121
+
+ckt61-samecol-2121-report:
+    python scripts/experiments/report-ckt61-samecol-2121.py

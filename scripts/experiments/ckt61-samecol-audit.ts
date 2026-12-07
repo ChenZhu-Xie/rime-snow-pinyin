@@ -7,17 +7,27 @@ import { load, dump } from "js-yaml";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { auditEndpoint } from "./ckt61-audit-metrics";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root = resolve("output/ckt61-samecol-v7");
+const c21 = process.argv.includes("--2121");
+const schemaId = c21 ? "snow_liandao" : "snow_huandao";
+const root = resolve(
+	c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7",
+);
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const hash = (file: string) =>
 	createHash("sha256").update(readFileSync(file)).digest("hex");
-const candidates = read(join(root, "neighbors-scores.json")).records;
+const candidates = read(
+	join(root, c21 ? "scores.json" : "neighbors-scores.json"),
+).records;
 const id = process.argv[2] || "s8_direct_kC_sP__er_to_0";
 const policyAt = process.argv.indexOf("--word-policy");
 const policyKey = policyAt >= 0 ? process.argv[policyAt + 1] : null;
 const policy = policyKey
 	? Object.fromEntries(policyKey.split("/").map((p, i) => [`word${i + 2}`, p]))
 	: null;
+assert.ok(
+	!c21 || !policy,
+	"21x21 review preserves the original auxiliary order",
+);
 const candidate = candidates.find((c: any) => c.id === id);
 assert.ok(candidate, "candidate not scored");
 const exe = resolve(
@@ -38,7 +48,10 @@ const lookup =
 	alpha +
 	(candidate.layout.initial + candidate.layout.final + alpha).toUpperCase() +
 	candidate.layout.rootFinals;
-if (process.argv.includes("--prepare")) {
+if (
+	process.argv.includes("--prepare") ||
+	process.argv.includes("--loads-only")
+) {
 	const selected = new Set<number>();
 	let randomState = 0x614731;
 	const random = () => {
@@ -118,6 +131,12 @@ if (process.argv.includes("--prepare")) {
 			2,
 		),
 	);
+	if (process.argv.includes("--loads-only")) {
+		console.log(
+			JSON.stringify({ id, rightPinkyByTrack: keyLoads.map((row) => row[15]) }),
+		);
+		process.exit(0);
+	}
 	const sounds = read(join(root, "atomic-sounds.json"));
 	for (const kind of ["single", "word"]) {
 		const source = join(out, kind, "source");
@@ -130,7 +149,10 @@ if (process.argv.includes("--prepare")) {
 			source,
 			{ recursive: true },
 		);
-		const file = join(source, "snow_huandao.schema.yaml");
+		const file = join(
+			source,
+			c21 ? "snow_liandao_common.yaml" : "snow_huandao.schema.yaml",
+		);
 		const schema: any = load(readFileSync(file, "utf8"));
 		// Uppercase sentinels bypass the old phonetic transforms and are lowercased by
 		// the schema's existing final xlit. Abbreviations, auxiliaries and paging stay native.
@@ -138,7 +160,11 @@ if (process.argv.includes("--prepare")) {
 			([p, tokens]: any) =>
 				`xform/(^| )${p}(?= |$)/$1${tokens.map((t: number) => lookup[t].toUpperCase()).join("")}/`,
 		);
-		schema.shenyun_algebra.splice(1, 0, ...rules);
+		(c21 ? schema.jiandao_toned_algebra : schema.shenyun_algebra).splice(
+			1,
+			0,
+			...rules,
+		);
 		if (policy) {
 			for (const [key, field] of [
 				["word2", "word_auxiliary_order"],
@@ -183,7 +209,7 @@ for (const kind of ["single", "word"]) {
 	const cases = plan.cases.filter(
 		(c: any) => (c.length === 1) === (kind === "single"),
 	);
-	const oracle = new RimeCandidateOracle(["snow_huandao"], {
+	const oracle = new RimeCandidateOracle([schemaId], {
 		sourceDirectory: join(out, kind, "source"),
 		cacheRoot: join(out, kind, "cache"),
 		compiledCacheRoot: join(out, "compiled"),
@@ -191,7 +217,7 @@ for (const kind of ["single", "word"]) {
 	});
 	const observations: Record<string, any> = {};
 	try {
-		oracle.selectSchema("snow_huandao");
+		oracle.selectSchema(schemaId);
 		oracle.setOptions({
 			popping: true,
 			buffered: false,
@@ -223,7 +249,12 @@ for (const kind of ["single", "word"]) {
 		id,
 		kind,
 		fingerprint: oracle.cacheDirectory().split(/[\\/]/).at(-1),
-		schemaHash: hash(join(out, kind, "source/snow_huandao.schema.yaml")),
+		schemaHash: hash(join(out, kind, "source", `${schemaId}.schema.yaml`)),
+		...(c21
+			? {
+					algebraHash: hash(join(out, kind, "source/snow_liandao_common.yaml")),
+				}
+			: {}),
 		dllHash: hash(oracle.runtimeDll),
 		cases: rows,
 		observations,

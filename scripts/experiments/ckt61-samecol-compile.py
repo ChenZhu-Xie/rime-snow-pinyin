@@ -15,7 +15,7 @@ import numpy as np
 OUT = Path("output/ckt61-samecol-v7")
 
 
-def memory(state, atoms):
+def memory(state, atoms, capacity="21x26"):
     fk, gk, partition = state["firstKeys"], state["groupKeys"], state["partition"]
     ordinary = [i for i, a in enumerate(atoms) if len(a) == 1]
     wy = [atoms.index("zero-W"), atoms.index("zero-Y")]
@@ -30,13 +30,19 @@ def memory(state, atoms):
     common = 3 + zero + displaced + moved_wy + 1 + merges
     triples = set(zip(*gk))
     qaz = [tuple(x) for x in ["QAZ", "WSX", "EDC", "RFV", "TGB", "YHN", "UJM"]]
+    c21 = capacity == "21x21"
     return dict(
         valid=len(fk) == 26
-        and set(fk) == set("BCDFGHJKLMNPQRSTVWXYZ")
-        and used == [10, 9, 7]
+        and set(fk) == set("BCDEFGHJKLMNPQRSTWXYZ" if c21 else "BCDFGHJKLMNPQRSTVWXYZ")
+        and used == ([7, 8, 6] if c21 else [10, 9, 7])
         and all(
             set(row) <= set(region)
-            for row, region in zip(gk, ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"])
+            for row, region in zip(
+                gk,
+                ["QWERTYP", "SDFGHJKL", "ZXCBNM"]
+                if c21
+                else ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+            )
         )
         and len(partition) == 18
         and set(partition) == set(range(len(gk[0]))),
@@ -63,7 +69,12 @@ def request_layout(state):
 
 
 def main():
+    global OUT
+    c21 = "--2121" in sys.argv
+    if c21:
+        OUT = Path("output/ckt61-samecol-2121-v7")
     policy_ready = "--policy-ready" in sys.argv
+    assert not (c21 and policy_ready), "21x21 review preserves fixed 21/231/14"
     began = time.monotonic()
     d = json.loads((OUT / "dataset.json").read_text(encoding="utf8"))
     portfolio = json.loads((OUT / "source/portfolio.json").read_text(encoding="utf8"))
@@ -98,7 +109,9 @@ def main():
         "iou": "ou",
         "uei": "ei",
     }
-    tone_rows = {"1": 2, "2": 0, "3": 0, "4": 1, "5": 2}
+    tone_rows = d.get("routing", {}).get(
+        "toneRows", {"1": 2, "2": 0, "3": 0, "4": 1, "5": 2}
+    )
     cached = {}
 
     def sound(reading):
@@ -177,12 +190,16 @@ def main():
                 tuple(sum((list(s) for s in sounds), []))
                 if n == 2
                 else initial + (sounds[2][1],)
-                if n == 3
+                if n == 3 and not c21
                 else initial
-                if n == 4
+                if n in (3, 4)
                 else initial[:4] + tuple(t + 78 for t in initial[4:])
             )
-            positions = {2: [1, 0], 3: [0, 1], 4: [1, 2]}.get(n, [])
+            positions = (
+                {2: [1, 0], 3: [1, 2, 0], 4: [0, 3]}
+                if c21
+                else {2: [1, 0], 3: [0, 1], 4: [1, 2]}
+            ).get(n, [])
             keys = []
             for position in positions:
                 shape = auxiliary(chars[position])
@@ -197,17 +214,17 @@ def main():
             (main + aux[:k], k, len(main) if n in (2, 3, 4) and k else 0)
             for k in range(len(aux) + 1)
         ]
-        if n == 3:
+        if n == 3 and not c21:
             aaa = tuple(s[0] for s in sounds)
             routes.extend(
                 (aaa + aux[:k], k, 3 if k else 0) for k in range(len(aux) + 1)
             )
         if competitor:
-            if n == 2:
+            if n == 2 and not c21:
                 routes.append((main[:3], 0, 0))
             if n >= 5:
                 routes.extend((main[:k], 0, 0) for k in range(4, len(main)))
-            if n in (3, 4):
+            if n in (3, 4) and not c21:
                 used = [0] * n
                 aux_list = []
                 for position in [1, 0, 1, 2] if n == 3 else [1, 0, 3]:
@@ -400,7 +417,10 @@ def main():
         )
     for c in portfolio["candidates"]:
         c["layout"] = request_layout(c["state"])
-        assert memory(c["state"], atoms)["lower"] == c["memory"]["lower"]
+        m = memory(c["state"], atoms, d["capacity"])
+        assert m["valid"], c["id"]
+        assert m["lower"] == c["memory"]["lower"], (c["id"], m, c["memory"])
+        assert m["guard"] == c["memory"]["guard"]
     (OUT / "candidates.json").write_text(
         json.dumps(portfolio, ensure_ascii=False, indent=2), encoding="utf8"
     )

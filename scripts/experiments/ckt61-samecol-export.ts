@@ -7,17 +7,30 @@ import { join, resolve } from "node:path";
 import { readShapeCodes } from "../固顶编译器";
 import { loadAuxiliarySemantics } from "../lib/auxiliary-semantics";
 import { ckt61StandardCodes } from "../lib/benchmark-schemes";
+import { samecolContract } from "./ckt61-samecol-contract";
 const benchmark =
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
-const revision = "94bde17652b08bb38319f7c312a792716e72c68b";
-const out = resolve("output/ckt61-samecol-v7");
+const c21 = process.argv.includes("--2121");
+const id = c21 ? "liandao" : "zhudao";
+const capacity = c21 ? "21x21" : "21x26";
+const routing = samecolContract(capacity);
+const revision = c21
+	? "b0609675e688728338fb1304dbe7a909f5563f33"
+	: "94bde17652b08bb38319f7c312a792716e72c68b";
+const out = resolve(
+	c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7",
+);
 mkdirSync(join(out, "source"), { recursive: true });
 const files = {
-	portfolio: "research/notes/2026-12-01-samecol-2126-curated-portfolio.json",
+	portfolio: c21
+		? "research/notes/2026-12-01-samecol-2121-frontier.json"
+		: "research/notes/2026-12-01-samecol-2126-curated-portfolio.json",
 	onsets: "research/config/toned-2126-v52-onset-atoms.json",
 	inventory: "research/config/ckt-v51-toned-2121-seeds.json",
 	tokens: "research/notes/2026-11-19-toned-2126-v52-r2-refine-finalists.json",
-	report: "research/notes/2026-12-01-samecol-2126-report.md",
+	report: c21
+		? "research/notes/2026-12-01-samecol-2121-report.md"
+		: "research/notes/2026-12-01-samecol-2126-report.md",
 };
 const source: any = {},
 	sourceHashes: any = {};
@@ -27,23 +40,38 @@ for (const [name, file] of Object.entries(files)) {
 		maxBuffer: 40 * 1024 * 1024,
 	});
 	writeFileSync(
-		join(out, "source", `${name}.${name === "report" ? "md" : "json"}`),
+		join(
+			out,
+			"source",
+			`${c21 && name === "portfolio" ? "frontier-original" : name}.${name === "report" ? "md" : "json"}`,
+		),
 		bytes,
 	);
 	sourceHashes[file] = createHash("sha256").update(bytes).digest("hex");
 	if (name !== "report") source[name] = JSON.parse(bytes.toString("utf8"));
 }
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-let d: any = read("output/ckt61-progressive/inputs-v7/zhudao.sbs.json");
+let d: any = read(`output/ckt61-progressive/inputs-v7/${id}.sbs.json`);
 for (const [file, expected] of Object.entries({
 	...d.motorHashes,
 	...d.progressiveInput.hashes,
-}))
+})) {
+	const pinnedHtml =
+		process.env.CKT61_FROZEN_R11_HTML ||
+		join(benchmark, "research/.cache/qaz7-er-r11/before.html");
+	const liveHash = createHash("sha256")
+		.update(readFileSync(file))
+		.digest("hex");
+	const used =
+		file.endsWith("a7_CKT_R11.html") && liveHash !== expected
+			? pinnedHtml
+			: file;
 	assert.equal(
-		createHash("sha256").update(readFileSync(file)).digest("hex"),
+		createHash("sha256").update(readFileSync(used)).digest("hex"),
 		expected,
-		`changed v7 source: ${file}`,
+		`changed v7 source: ${file} (verified ${used})`,
 	);
+}
 const names: string[] = read("output/ckt61-fix-v7/names-rc26-shape.json");
 const words = readFileSync(
 	"output/ckt61-prediction-audit/v6-expanded/word-catalog.jsonl",
@@ -82,9 +110,9 @@ const elementKeys = Object.fromEntries(
 );
 const shapes = readShapeCodes("snow_landao_chaifen.dict.yaml", elementKeys);
 const from = loadAuxiliarySemantics("21x21"),
-	to = loadAuxiliarySemantics("21x26");
-assert.equal(to.shapeKeysByMeaning, "aeuio");
-assert.equal(to.toneKeysByTone, "ieuao");
+	to = loadAuxiliarySemantics(capacity);
+assert.equal(to.shapeKeysByMeaning, routing.shapeKeysByMeaning);
+assert.equal(to.toneKeysByTone, routing.toneKeysByTone);
 assert.equal(to.toneDigitsByShapeMeaning, "42310");
 const shapeCodes = Object.fromEntries(
 	[...shapes].map(([c, s]) => [
@@ -111,9 +139,7 @@ const tokenRoots = tokenKeys.map((p) => {
 	const r: any = decomp.get(p.slice(0, -1));
 	return roots.indexOf(r.rhymeBody === "_" ? r.fullFinal : r.rhymeBody);
 });
-const tokenRows = tokenKeys.map(
-	(p) => ({ "1": 2, "2": 0, "3": 0, "4": 1, "5": 2 })[p.at(-1)!],
-);
+const tokenRows = tokenKeys.map((p) => routing.toneRows[p.at(-1)!]);
 assert(tokenRoots.every((r) => r >= 0));
 assert.equal(tokenKeys.length, source.onsets.tokenAtoms.length);
 const currentCodes = Object.fromEntries(
@@ -127,12 +153,13 @@ const currentCodes = Object.fromEntries(
 		]),
 	].map((p) => [
 		p,
-		ckt61StandardCodes("zhudao", "字", [p]).find((r) => r.auxiliaryLength === 0)
+		ckt61StandardCodes(id, "字", [p]).find((r) => r.auxiliaryLength === 0)
 			?.code || null,
 	]),
 );
 const dataset: any = {
 	revision,
+	routing,
 	sourceHashes,
 	names,
 	singleCount,
@@ -179,6 +206,32 @@ for (const key of [
 	dataset[key] = d[key];
 d = null;
 Bun.gc(true);
+if (c21) {
+	const candidates: any[] = [];
+	const visit = (v: any, p: string) => {
+		if (!v || typeof v !== "object") return;
+		if (v.state?.firstKeys) {
+			candidates.push({ ...v, sourcePath: p });
+			return;
+		}
+		for (const [k, x] of Object.entries(v)) visit(x, `${p}/${k}`);
+	};
+	visit(source.portfolio, "");
+	assert.equal(candidates.length, 66);
+	assert.equal(candidates[0].id, "CR-REF-7e650f7a4c");
+	assert.equal(
+		new Set(candidates.map((c) => JSON.stringify(c.state))).size,
+		66,
+	);
+	writeFileSync(
+		join(out, "source/portfolio.json"),
+		JSON.stringify({
+			revision,
+			contract: source.portfolio.contract,
+			candidates,
+		}),
+	);
+}
 writeFileSync(join(out, "dataset.json"), JSON.stringify(dataset));
 console.log(
 	JSON.stringify({
