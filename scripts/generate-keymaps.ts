@@ -494,14 +494,14 @@ const diagrams: Diagram[] = [
 	},
 	{
 		filename: "snow_hepin",
-		title: "冰雪鹤拼 · RC26-39a5bfdc045342cd",
+		title: "冰雪鹤拼 · FINAL_M2_D2_CGX",
 		subtitle: "21×26 声韵与声调映射（独立按 E 显隐）",
 		mapping: overall17,
 		auxiliary: toneNotes(overall17),
 	},
 	{
 		filename: "snow_hedao",
-		title: "冰雪鹤道 · RC26-39a5bfdc045342cd",
+		title: "冰雪鹤道 · FINAL_M2_D2_CGX",
 		subtitle: "21×26 声韵与形笔字根映射（独立按 E 显隐）",
 		mapping: overall17,
 		auxiliary: shapeNotes(overall17.shapeKeysByMeaning),
@@ -1108,7 +1108,7 @@ for (const diagram of diagrams) {
 		diagram.filename === "snow_landao"
 			? "shenyun-ued-3158ce08b5bc-keyboard.svg"
 			: diagram.filename === "snow_hedao"
-				? "shenyun-rc26-keyboard.svg"
+				? "shenyun-final-m2-d2-cgx-keyboard.svg"
 				: undefined;
 	if (readmeName) update(join(root, "docs", readmeName), svg);
 	const png = new Resvg(svg, { fitTo: { mode: "width", value: 1100 } })
