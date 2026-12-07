@@ -161,9 +161,9 @@ test("两份 README 记录现行四份布局、带调对比与全量报告", () 
 	for (const filename of ["README.md", "README_CN.md"]) {
 		const readme = read(filename);
 		for (const heading of [
-			"### RC26-39a5bfdc045342cd 21×26 双拼",
-			"### RC26-39a5bfdc045342cd 21×26 double pinyin",
-			"### RC26-39a5bfdc045342cd 21×26 雙拼",
+			"### FINAL_M2_D2_CGX 21×26 双拼",
+			"### FINAL_M2_D2_CGX 21×26 double pinyin",
+			"### FINAL_M2_D2_CGX 21×26 雙拼",
 			"### UED-3158ce08b5bc 21×21 双拼",
 			"### UED-3158ce08b5bc 21×21 double pinyin",
 			"### UED-3158ce08b5bc 21×21 雙拼",
@@ -171,21 +171,21 @@ test("两份 README 记录现行四份布局、带调对比与全量报告", () 
 			includes(readme, heading);
 		assert.ok(!readme.includes("### [神韵(Overall-17) 21×26 双拼]"));
 		assert.ok(!readme.includes("### [无飞键道(U357) 21×21 双拼]"));
-		includes(readme, "`RC26-39a5bfdc045342cd`");
+		includes(readme, "`FINAL_M2_D2_CGX`");
 		includes(readme, "`UED-3158ce08b5bc`");
 		includes(readme, "M-R2 `40`");
-		includes(readme, "A/I/D/V `8/5/3/1`");
+		includes(readme, "A/I/D/V `7/4/2/2`");
 		includes(readme, "M-R2 `41`");
 		includes(readme, "A/I/D/V `5/2/2/5`");
-		includes(readme, "CKT v5.1 `9.082777229838413`");
+		includes(readme, "CKT v5.1 `9.10183758460684`");
 		includes(readme, "CKT v5.1 `9.565504107623386`");
 		includes(readme, "`12/12/24`");
-		includes(readme, "`12/21/13`");
+		includes(readme, "`21/12/21`");
 		includes(readme, "`12/231/23`");
 		includes(readme, "`12/213/23`");
-		includes(readme, "docs/shenyun-rc26-keyboard.svg");
+		includes(readme, "docs/shenyun-final-m2-d2-cgx-keyboard.svg");
 		includes(readme, "docs/shenyun-ued-3158ce08b5bc-keyboard.svg");
-		includes(readme, "docs/shenyun-rc26-keyboard-heat.svg");
+		includes(readme, "docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg");
 		includes(readme, "docs/shenyun-ued-3158ce08b5bc-keyboard-heat.svg");
 		includes(readme, "全部方案比较金牌");
 		includes(readme, "CKT v5.2");
@@ -225,7 +225,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 			letters,
 		] of [
 			[
-				"### RC26-39a5bfdc045342cd 21×26 双拼",
+				"### FINAL_M2_D2_CGX 21×26 双拼",
 				"### UED-3158ce08b5bc 21×21 双拼",
 				"**声母—韵母映射**",
 				"**日常八场景文稿纯双拼键频图（含标点）**",
@@ -243,7 +243,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 				"#### 英数入口",
 			],
 			[
-				"### RC26-39a5bfdc045342cd 21×26 double pinyin",
+				"### FINAL_M2_D2_CGX 21×26 double pinyin",
 				"### UED-3158ce08b5bc 21×21 double pinyin",
 				"**Initial–final mapping**",
 				"**Pure-double-pinyin key-frequency map over the daily eight-scenario corpus (punctuation included)**",
@@ -261,7 +261,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 				"#### Letter and number entry",
 			],
 			[
-				"### RC26-39a5bfdc045342cd 21×26 雙拼",
+				"### FINAL_M2_D2_CGX 21×26 雙拼",
 				"### UED-3158ce08b5bc 21×21 雙拼",
 				"**聲母—韻母映射**",
 				"**日常八場景文稿純雙拼鍵頻圖（含標點）**",
@@ -293,18 +293,18 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 
 		includes(readme, "M=40、无飞键、无音节重码、无 630");
 		assert.ok(!readme.includes("M=36、无飞键、无音节重码、无 630"));
-		includes(readme, "`D/J/X` 分别使用 `db/jm/xo`");
-		includes(readme, "| D | `db` | 嗲 | Q | `qn` | 桑 |");
+		includes(readme, "`D/X/Y` 分别使用 `db/xk/yj`");
+		includes(readme, "| D | `db` | 嗲 | Q | `qn` | 张 |");
 		includes(readme, "三套 21×26 方案的 0～10 数字固顶别名均已启用");
-		includes(readme, "| 四／4 | `qi` | `qi` | `sk` |");
+		includes(readme, "| 四／4 | `si` | `si` | `sk` |");
 		includes(readme, "| 四／4 | `cfi` | `cfa` |");
 		includes(readme, "| 零／0 | `lgv` | `lgv` |");
 		assert.ok(!readme.includes("| D | `dj`"));
 		assert.ok(!readme.includes("| 四／4 | `sii` | `sia` |"));
 
-		includes(readme, "| `q` | `F` | `x` | `Y` | `zh` | `S` |");
+		includes(readme, "| `q` | `F` | `x` | `Y` | `zh` | `Q` |");
 		includes(readme, "| `A` | `R` | `E` | `R` | `O` | `R` |");
-		includes(readme, "142 个 `AU` 空码，其中 129 个为 `AA`、13 个为 `AB`");
+		includes(readme, "142 个 `AU` 空码，其中 132 个为 `AA`、10 个为 `AB`");
 		includes(readme, "87 个 `AA` 空码，包含保留码 `qz`、`zq`");
 		includes(readme, "五套 21×21 方案的声辅区均改为 105 个声辅字");
 		includes(readme, "### 固顶、空桶与逐级简码");

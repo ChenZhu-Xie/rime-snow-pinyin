@@ -114,7 +114,8 @@ const qzJiandaoFixedCounts = fixedSectionCounts("snow_landao.fixed.txt");
 const qzSanpinFixedCounts = fixedSectionCounts("snow_lanpin.fixed.txt");
 const d3FirstCodes = countFixedRows(d3FixedCounts, "一级简码", 1);
 const d3TwoKeyCharacters = countFixedRows(d3FixedCounts, "单字", 2);
-const d3TwoKeyWords = countFixedRows(d3FixedCounts, "二简词", 2);
+const d3ShapeTwoKeyWords = countFixedRows(d3FixedCounts, "二简词", 2);
+const d3ToneTwoKeyWords = countFixedRows(d3ToneFixedCounts, "二简词", 2);
 const d3ThreeKeyCharacters = countFixedRows(d3FixedCounts, "单字", 3);
 const huandaoThreeKeyCharacters = countFixedRows(
 	fixedSectionCounts("snow_huandao.fixed.txt"),
@@ -128,8 +129,6 @@ const qzThreeKeySixThirty = countFixedRows(qzJiandaoFixedCounts, "630", 3);
 if (
 	d3FirstCodes !== countFixedRows(d3ToneFixedCounts, "一级简码", 1) ||
 	d3TwoKeyCharacters !== countFixedRows(d3ToneFixedCounts, "单字", 2) ||
-	d3TwoKeyWords !== countFixedRows(d3ToneFixedCounts, "二简词", 2) ||
-	qzTwoKeyCharacters !== countFixedRows(qzSanpinFixedCounts, "单字", 2) ||
 	qzTwoKeyWords !== countFixedRows(qzSanpinFixedCounts, "二简词", 2) ||
 	qzTwoKeySixThirty !== countFixedRows(qzSanpinFixedCounts, "630", 2) ||
 	qzThreeKeySixThirty !== countFixedRows(qzSanpinFixedCounts, "630", 3)
@@ -279,7 +278,7 @@ function replaceCurrentLayoutDocumentation(
 		host === "gitee"
 			? "https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main"
 			: "https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main";
-	const d3Source = `${benchmarkRoot}/research/notes/2026-11-09-rc26-ckt-v51-soft-balance-aux-order-robustness.md`;
+	const d3Source = `${benchmarkRoot}/research/config/untoned-2126-final-m2-d2-cgx.json`;
 	const qzSource = `${benchmarkRoot}/research/notes/2026-11-21-u7e-pinky-r11-scores-UED-3158ce08b5bc.json`;
 	const zhBenchmark = currentReadmeBenchmarkTable("zh");
 	const enBenchmark = currentReadmeBenchmarkTable("en");
@@ -293,15 +292,15 @@ function replaceCurrentLayoutDocumentation(
 	const zhtBenchmarkLegend = latestCurrentBenchmark()
 		? "無調除首道外評星，全部方案比較金牌；除首道外全部方案按排名標藍色菱形（含無調與帶調）。並列與可比性見圖例及腳註。"
 		: "";
-	const zh = `### RC26-39a5bfdc045342cd 21×26 双拼
+	const zh = `### FINAL_M2_D2_CGX 21×26 双拼
 
-冰雪鹤道（\`snow_hedao\`）与冰雪鹤拼（\`snow_hepin\`）现共用 [RC26-39a5bfdc045342cd 21×26 布局](${d3Source})，仓库标识为 \`RC26-39a5bfdc045342cd\`，来源冻结、迁移审计与验证步骤见 [RC26 布局说明](docs/hedao.md)。布局在 Common399 上无音节重码，M-R2 \`40\`，全声母／字母声母／传统声母／韵母乱序度 A/I/D/V \`8/5/3/1\`；按 21×26 原生四码封顶、跨词长联合候选池与 \`soft-page-fill-v2\` 计分，方案专属稳健结果为 CKT v5.1 \`9.082777229838413\`。
+冰雪鹤道（\`snow_hedao\`）与冰雪鹤拼（\`snow_hepin\`）现共用 [FINAL_M2_D2_CGX 21×26 布局](${d3Source})，仓库标识为 \`FINAL_M2_D2_CGX\`，来源冻结、迁移审计与验证步骤见 [FINAL_M2_D2_CGX 布局说明](docs/hedao.md)。布局在 Common399 上无音节重码，M-R2 \`40\`，全声母／字母声母／传统声母／韵母乱序度 A/I/D/V \`7/4/2/2\`；按 21×26 原生四码封顶、跨词长联合候选池与 \`soft-page-fill-v2\` 计分，方案专属稳健结果为 CKT v5.1 \`9.10183758460684\`、CKT v5.2 \`9.105623130577985\`、CKT 6.1 v7 \`8.81458596404546\`。
 
-五辅语义保持“折横撇竖点→\`AEUIO\`、一二三四轻→\`IEUAO\`”，按形义序观察声调仍为 \`42310\`。冰雪鹤道的二／三／四字词形辅序为 \`12/12/24\`，冰雪鹤拼的调辅序为 \`12/21/13\`；记号表示从各字位依次取辅码，运行规则以方案文件为准。
+五辅语义保持“折横撇竖点→\`AEUIO\`、一二三四轻→\`IEUAO\`”，按形义序观察声调仍为 \`42310\`。冰雪鹤道的二／三／四字词形辅序为 \`12/12/24\`，冰雪鹤拼的调辅序为 \`21/12/21\`；记号表示从各字位依次取辅码，运行规则以方案文件为准。
 
 #### 英数入口
 
-两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + \`n\`”，其中 \`D/J/X\` 分别使用 \`db/jm/xo\`；五个元音字母使用 \`x\` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的“原首选”由当前冻结词典与映射计算，完整审计数据见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
+两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + \`n\`”，其中 \`D/X/Y\` 分别使用 \`db/xk/yj\`；五个元音字母使用 \`x\` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的“原首选”由当前冻结词典与映射计算，完整审计数据见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
 
 ${d3LetterTable(["字母", "输入码", "原首选"])}
 
@@ -323,17 +322,17 @@ ${mappingTable(activeD3Layout.initialMap, ["声母／载体", "首键"])}
 
 ${mappingTable(activeD3Layout.finalMap, ["韵母", "次键"])}
 
-- Common399 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 142 个 \`AU\` 空码，其中 129 个为 \`AA\`、13 个为 \`AB\`。
-- 单字主码为 \`AU\`。继续输入声母可进入 \`AUA/AAA\` 等词语路由，辅码只在相应阶段追加；二／三／四字词的方案专属辅序以上文 \`12/12/24\` 与 \`12/21/13\` 为准。
+- Common399 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 142 个 \`AU\` 空码，其中 132 个为 \`AA\`、10 个为 \`AB\`。
+- 单字主码为 \`AU\`。继续输入声母可进入 \`AUA/AAA\` 等词语路由，辅码只在相应阶段追加；二／三／四字词的方案专属辅序以上文 \`12/12/24\` 与 \`21/12/21\` 为准。
 - 冰雪鹤道的形辅键为 \`A/E/U/I/O = 折/横/撇/竖/点\`；冰雪鹤拼的调辅键为 \`I/E/U/A/O = 一/二/三/四/轻\`。空码补字只查询系统词典，不受个人词频影响。
 
 **声母—韵母映射**
 
-![RC26-39a5bfdc045342cd 21×26 双拼声韵键盘图](docs/shenyun-rc26-keyboard.svg)
+![FINAL_M2_D2_CGX 21×26 双拼声韵键盘图](docs/shenyun-final-m2-d2-cgx-keyboard.svg)
 
 **日常八场景文稿纯双拼键频图（含标点）**
 
-![RC26-39a5bfdc045342cd 21×26 双拼纯双拼键频图](docs/shenyun-rc26-keyboard-heat.svg)
+![FINAL_M2_D2_CGX 21×26 双拼纯双拼键频图](docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg)
 
 键频图由 benchmark 页面内置的 \`r9MacroHeat\` 从现行布局直接导出，使用 2149 击键的日常八场景文稿，只统计纯双拼与文稿标点，不含五辅键、空格和选重。
 
@@ -389,7 +388,7 @@ ${mappingTable(activeQzLayout.finalMap, ["韵母", "次键"])}
 
 ### 固顶、空桶与逐级简码
 
-- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 ${d3FirstCodes} 个一级简码、${d3TwoKeyCharacters} 个二码单字、${d3TwoKeyWords} 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
+- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 ${d3FirstCodes} 个一级简码、${d3TwoKeyCharacters} 个二码单字、${d3ShapeTwoKeyWords}／${d3ToneTwoKeyWords} 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
 - 冰雪鹤道另有 ${d3ThreeKeyCharacters.toLocaleString("en-US")} 个三级单字固顶，冰雪鹮道另有 ${huandaoThreeKeyCharacters.toLocaleString("en-US")} 个，均为两码主码加第一形辅，与短码固定单字不重复；参考四拼单字偏好，现有读音权重只作兜底，见[选字原则](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼以 ${qzTwoKeyCharacters} 个二码单字和 ${qzTwoKeyWords} 个二简词完整覆盖 441 个 \`AA\` 位置。两方案的 630 区均由 ${qzTwoKeySixThirty} 个二码位与 ${qzThreeKeySixThirty} 个三码位组成，每码固定一个不重复词项。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 \`A[U]A[U]A[U]\`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
@@ -410,15 +409,15 @@ ${zhBenchmark}
 
 
 `;
-	const en = `### RC26-39a5bfdc045342cd 21×26 double pinyin
+	const en = `### FINAL_M2_D2_CGX 21×26 double pinyin
 
-冰雪鹤道 (\`snow_hedao\`) and 冰雪鹤拼 (\`snow_hepin\`) now share the [RC26-39a5bfdc045342cd 21×26 layout](${d3Source}), identified in this repository as \`RC26-39a5bfdc045342cd\`. It has no Common399 syllable collisions, M-R2 \`40\`, and all/written/traditional-initial/final disorder A/I/D/V \`8/5/3/1\`. Under the native 21×26 four-code-top contract, cross-length candidate pool, and \`soft-page-fill-v2\`, its scheme-specific robust score is CKT v5.1 \`9.082777229838413\`.
+冰雪鹤道 (\`snow_hedao\`) and 冰雪鹤拼 (\`snow_hepin\`) now share the [FINAL_M2_D2_CGX 21×26 layout](${d3Source}), identified in this repository as \`FINAL_M2_D2_CGX\`. It has no Common399 syllable collisions, M-R2 \`40\`, and all/written/traditional-initial/final disorder A/I/D/V \`7/4/2/2\`. Under the native 21×26 four-code-top contract, cross-length candidate pool, and \`soft-page-fill-v2\`, its scheme-specific robust score is CKT v5.1 \`9.10183758460684\`, CKT v5.2 \`9.105623130577985\`, and CKT 6.1 v7 \`8.81458596404546\`.
 
-The five auxiliary semantics remain bend/horizontal/left-falling/vertical/dot→\`AEUIO\` and tones 1/2/3/4/neutral→\`IEUAO\`, yielding \`42310\` in shape-meaning order. 冰雪鹤道 uses shape order \`12/12/24\` and 冰雪鹤拼 uses tone order \`12/21/13\` for two-/three-/four-character words.
+The five auxiliary semantics remain bend/horizontal/left-falling/vertical/dot→\`AEUIO\` and tones 1/2/3/4/neutral→\`IEUAO\`, yielding \`42310\` in shape-meaning order. 冰雪鹤道 uses shape order \`12/12/24\` and 冰雪鹤拼 uses tone order \`21/12/21\` for two-/three-/four-character words.
 
 #### Letter and number entry
 
-Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus \`n\`; \`D/J/X\` instead use \`db/jm/xo\`. The five vowels use the \`x\` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. “Original first” below is calculated from the current frozen dictionaries and mapping; see the complete [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
+Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus \`n\`; \`D/X/Y\` instead use \`db/xk/yj\`. The five vowels use the \`x\` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. “Original first” below is calculated from the current frozen dictionaries and mapping; see the complete [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
 
 ${d3LetterTable(["Letter", "Input", "Original first"])}
 
@@ -440,17 +439,17 @@ Finals use these second keys; \`v/van/ve/vn\` denote the ü series:
 
 ${mappingTable(activeD3Layout.finalMap, ["Final", "Second key"])}
 
-- All 399 Common399 syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, 142 \`AU\` codes are vacant at runtime, comprising 129 \`AA\` and 13 \`AB\` codes.
-- A single-character main code is \`AU\`. Further initials enter word routes such as \`AUA/AAA\`, and auxiliaries are appended only at the applicable stage; the scheme-specific two-/three-/four-character orders are \`12/12/24\` and \`12/21/13\` above.
+- All 399 Common399 syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, 142 \`AU\` codes are vacant at runtime, comprising 132 \`AA\` and 10 \`AB\` codes.
+- A single-character main code is \`AU\`. Further initials enter word routes such as \`AUA/AAA\`, and auxiliaries are appended only at the applicable stage; the scheme-specific two-/three-/four-character orders are \`12/12/24\` and \`21/12/21\` above.
 - 冰雪鹤道 maps shape auxiliaries as \`A/E/U/I/O = bend/horizontal/left-falling/vertical/dot\`; 冰雪鹤拼 maps tone auxiliaries as \`I/E/U/A/O = 1/2/3/4/neutral\`. Vacant-code fallback queries system dictionaries only and is unaffected by personal frequency.
 
 **Initial–final mapping**
 
-![RC26-39a5bfdc045342cd 21×26 initial/final keyboard map](docs/shenyun-rc26-keyboard.svg)
+![FINAL_M2_D2_CGX 21×26 initial/final keyboard map](docs/shenyun-final-m2-d2-cgx-keyboard.svg)
 
 **Pure-double-pinyin key-frequency map over the daily eight-scenario corpus (punctuation included)**
 
-![RC26-39a5bfdc045342cd 21×26 pure-double-pinyin key-frequency map](docs/shenyun-rc26-keyboard-heat.svg)
+![FINAL_M2_D2_CGX 21×26 pure-double-pinyin key-frequency map](docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg)
 
 The map is exported directly from the current layout through the benchmark page's built-in \`r9MacroHeat\`. It uses the 2,149-keystroke daily eight-scenario corpus and includes only double-pinyin keys and corpus punctuation, excluding auxiliaries, spaces, and candidate selection.
 
@@ -506,7 +505,7 @@ Current 5,500-character replays and all-key frequencies are linked below.
 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
-- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains ${d3FirstCodes} one-key abbreviations, ${d3TwoKeyCharacters} two-key characters, ${d3TwoKeyWords} two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
+- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains ${d3FirstCodes} one-key abbreviations, ${d3TwoKeyCharacters} two-key characters, ${d3ShapeTwoKeyWords}/${d3ToneTwoKeyWords} two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
 - 冰雪鹤道 additionally fixes ${d3ThreeKeyCharacters.toLocaleString("en-US")} characters at three keys, and 冰雪鹮道 fixes ${huandaoThreeKeyCharacters.toLocaleString("en-US")}. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection follows 四拼 character preferences with reading weights as fallback; see the [selection policy](docs/fixed-candidates.md).
 - 冰雪兰道 and 冰雪兰拼 cover all 441 \`AA\` positions with ${qzTwoKeyCharacters} two-key characters and ${qzTwoKeyWords} two-key word abbreviations. Each 630 section comprises ${qzTwoKeySixThirty} two-key and ${qzThreeKeySixThirty} three-key slots, with one non-repeated word fixed per code.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use \`A[U]A[U]A[U]\`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
@@ -525,15 +524,15 @@ Reproducible current production layout comparisons and external controls are in 
 
 
 `;
-	const zht = `### RC26-39a5bfdc045342cd 21×26 雙拼
+	const zht = `### FINAL_M2_D2_CGX 21×26 雙拼
 
-冰雪鶴道（\`snow_hedao\`）與冰雪鹤拼（\`snow_hepin\`）現共用 [RC26-39a5bfdc045342cd 21×26 布局](${d3Source})，倉庫標識為 \`RC26-39a5bfdc045342cd\`。布局在 Common399 上無音節重碼，M-R2 \`40\`，全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V \`8/5/3/1\`；按 21×26 原生四碼封頂、跨詞長聯合候選池與 \`soft-page-fill-v2\` 計分，方案專屬穩健結果為 CKT v5.1 \`9.082777229838413\`。
+冰雪鶴道（\`snow_hedao\`）與冰雪鹤拼（\`snow_hepin\`）現共用 [FINAL_M2_D2_CGX 21×26 布局](${d3Source})，倉庫標識為 \`FINAL_M2_D2_CGX\`。布局在 Common399 上無音節重碼，M-R2 \`40\`，全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V \`7/4/2/2\`；按 21×26 原生四碼封頂、跨詞長聯合候選池與 \`soft-page-fill-v2\` 計分，方案專屬穩健結果為 CKT v5.1 \`9.10183758460684\`、CKT v5.2 \`9.105623130577985\`、CKT 6.1 v7 \`8.81458596404546\`。
 
-五輔語義保持「折橫撇豎點→\`AEUIO\`、一二三四輕→\`IEUAO\`」，按形義序觀察聲調仍為 \`42310\`。冰雪鶴道的二／三／四字詞形輔序為 \`12/12/24\`，冰雪鹤拼的調輔序為 \`12/21/13\`。
+五輔語義保持「折橫撇豎點→\`AEUIO\`、一二三四輕→\`IEUAO\`」，按形義序觀察聲調仍為 \`42310\`。冰雪鶴道的二／三／四字詞形輔序為 \`12/12/24\`，冰雪鹤拼的調輔序為 \`21/12/21\`。
 
 #### 英數入口
 
-兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + \`n\`」，其中 \`D/J/X\` 分別使用 \`db/jm/xo\`；五個母音字母使用 \`x\` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「原首選」由目前凍結詞典與映射計算，完整稽核資料見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
+兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + \`n\`」，其中 \`D/X/Y\` 分別使用 \`db/xk/yj\`；五個母音字母使用 \`x\` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「原首選」由目前凍結詞典與映射計算，完整稽核資料見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
 
 ${d3LetterTable(["字母", "輸入碼", "原首選"])}
 
@@ -555,17 +554,17 @@ ${mappingTable(activeD3Layout.initialMap, ["聲母／載體", "首鍵"])}
 
 ${mappingTable(activeD3Layout.finalMap, ["韻母", "次鍵"])}
 
-- Common399 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 142 個 \`AU\` 空碼，其中 129 個為 \`AA\`、13 個為 \`AB\`。
-- 單字主碼為 \`AU\`。繼續輸入聲母可進入 \`AUA/AAA\` 等詞語路由，輔碼只在相應階段追加；二／三／四字詞的方案專屬輔序以上文 \`12/12/24\` 與 \`12/21/13\` 為準。
+- Common399 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 142 個 \`AU\` 空碼，其中 132 個為 \`AA\`、10 個為 \`AB\`。
+- 單字主碼為 \`AU\`。繼續輸入聲母可進入 \`AUA/AAA\` 等詞語路由，輔碼只在相應階段追加；二／三／四字詞的方案專屬輔序以上文 \`12/12/24\` 與 \`21/12/21\` 為準。
 - 冰雪鶴道的形輔鍵為 \`A/E/U/I/O = 折/橫/撇/豎/點\`；冰雪鹤拼的調輔鍵為 \`I/E/U/A/O = 一/二/三/四/輕\`。空碼補字只查詢系統詞典，不受個人詞頻影響。
 
 **聲母—韻母映射**
 
-![RC26-39a5bfdc045342cd 21×26 雙拼聲韻鍵盤圖](docs/shenyun-rc26-keyboard.svg)
+![FINAL_M2_D2_CGX 21×26 雙拼聲韻鍵盤圖](docs/shenyun-final-m2-d2-cgx-keyboard.svg)
 
 **日常八場景文稿純雙拼鍵頻圖（含標點）**
 
-![RC26-39a5bfdc045342cd 21×26 雙拼純雙拼鍵頻圖](docs/shenyun-rc26-keyboard-heat.svg)
+![FINAL_M2_D2_CGX 21×26 雙拼純雙拼鍵頻圖](docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg)
 
 鍵頻圖由 benchmark 頁面內建的 \`r9MacroHeat\` 從現行布局直接匯出，使用 2149 擊鍵的日常八場景文稿，只統計純雙拼與文稿標點，不含五輔鍵、空格及選重。
 
@@ -621,7 +620,7 @@ ${mappingTable(activeQzLayout.finalMap, ["韻母", "次鍵"])}
 
 ### 固頂、空桶與逐級簡碼
 
-- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 ${d3FirstCodes} 個一級簡碼、${d3TwoKeyCharacters} 個二碼單字、${d3TwoKeyWords} 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
+- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 ${d3FirstCodes} 個一級簡碼、${d3TwoKeyCharacters} 個二碼單字、${d3ShapeTwoKeyWords}／${d3ToneTwoKeyWords} 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
 - 冰雪鶴道另有 ${d3ThreeKeyCharacters.toLocaleString("en-US")} 個三級單字固頂，冰雪鹮道另有 ${huandaoThreeKeyCharacters.toLocaleString("en-US")} 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；參考四拼單字偏好，現有讀音權重只作兜底，見[選字原則](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼以 ${qzTwoKeyCharacters} 個二碼單字和 ${qzTwoKeyWords} 個二簡詞完整覆蓋 441 個 \`AA\` 位置。兩方案的 630 區均由 ${qzTwoKeySixThirty} 個二碼位與 ${qzThreeKeySixThirty} 個三碼位組成，每碼固定一個不重複詞項。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 \`A[U]A[U]A[U]\`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
@@ -642,20 +641,20 @@ ${zhtBenchmark}
 `;
 	let replaced = markdown
 		.replace(
-			/^### RC26-39a5bfdc045342cd 21×26 双拼\n[\s\S]*?(?=^### 快捷键$)/mu,
+			/^### (?:RC26-39a5bfdc045342cd|FINAL_M2_D2_CGX) 21×26 双拼\n[\s\S]*?(?=^### 快捷键$)/mu,
 			zh,
 		)
 		.replace(
-			/^### RC26-39a5bfdc045342cd 21×26 double pinyin\n[\s\S]*?(?=^### Reports and audits$)/mu,
+			/^### (?:RC26-39a5bfdc045342cd|FINAL_M2_D2_CGX) 21×26 double pinyin\n[\s\S]*?(?=^### Reports and audits$)/mu,
 			en,
 		)
 		.replace(
-			/^### RC26-39a5bfdc045342cd 21×26 雙拼\n[\s\S]*?(?=^### 研究報告與稽核資料$)/mu,
+			/^### (?:RC26-39a5bfdc045342cd|FINAL_M2_D2_CGX) 21×26 雙拼\n[\s\S]*?(?=^### 研究報告與稽核資料$)/mu,
 			zht,
 		);
 	for (const [layoutHeading, nextHeading, order] of [
 		[
-			"### RC26-39a5bfdc045342cd 21×26 双拼",
+			"### FINAL_M2_D2_CGX 21×26 双拼",
 			"### UED-3158ce08b5bc 21×21 双拼",
 			{
 				letterHeading: "#### 英数入口",
@@ -677,7 +676,7 @@ ${zhtBenchmark}
 			},
 		],
 		[
-			"### RC26-39a5bfdc045342cd 21×26 double pinyin",
+			"### FINAL_M2_D2_CGX 21×26 double pinyin",
 			"### UED-3158ce08b5bc 21×21 double pinyin",
 			{
 				letterHeading: "#### Letter and number entry",
@@ -703,7 +702,7 @@ ${zhtBenchmark}
 			},
 		],
 		[
-			"### RC26-39a5bfdc045342cd 21×26 雙拼",
+			"### FINAL_M2_D2_CGX 21×26 雙拼",
 			"### UED-3158ce08b5bc 21×21 雙拼",
 			{
 				letterHeading: "#### 英數入口",

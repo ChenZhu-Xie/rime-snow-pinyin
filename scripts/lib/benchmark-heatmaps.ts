@@ -198,7 +198,7 @@ export function updateBenchmarkHeatmapReadme(
 		"",
 	);
 	for (const [anchor, ids] of [
-		["shenyun-rc26", ["rc26-shape", "rc26-tone"]],
+		["shenyun-final-m2-d2-cgx", ["rc26-shape", "rc26-tone"]],
 		["shenyun-ued-3158ce08b5bc", ["oc21-shape", "oc21-tone"]],
 		["liandao", ["liandao"]],
 		["huandao", ["huandao"]],

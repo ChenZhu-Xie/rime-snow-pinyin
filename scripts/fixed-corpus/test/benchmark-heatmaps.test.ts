@@ -87,7 +87,7 @@ test("两份 README 三语分别展示六个现行成员，十二方案报告图
 				`${path}/${id}`,
 			);
 		for (const anchor of [
-			"shenyun-rc26",
+			"shenyun-final-m2-d2-cgx",
 			"shenyun-ued-3158ce08b5bc",
 			"liandao",
 			"huandao",
