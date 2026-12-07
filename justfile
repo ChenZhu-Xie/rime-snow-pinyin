@@ -63,3 +63,26 @@ ckt61-v7-score:
 
 ckt61-v7-report:
     bun scripts/experiments/report-ckt61-v7.ts
+
+# 只读导出 benchmark 的 94bde17；使用独立 Rust 目录，保留冻结 v7 程序。
+# 前置：现有 v7 输入及原生审计源副本；Python 需要 NumPy。各阶段串行。
+ckt61-samecol-prepare:
+    cargo build --release --manifest-path scripts/experiments/ckt61-rust/Cargo.toml --target-dir output/ckt61-speed/rust-target-samecol-v7
+    bun scripts/experiments/ckt61-samecol-export.ts
+    python scripts/experiments/ckt61-samecol-compile.py
+    python scripts/experiments/ckt61-samecol-neighbors.py
+
+# 19 个旧代表，加两个声母分配下的 96 个单根移动；有限比较，不启动退火。
+ckt61-samecol-score:
+    bun scripts/experiments/verify-ckt61-samecol.ts
+    bun scripts/experiments/ckt61-samecol-score.ts
+    bun scripts/experiments/ckt61-samecol-score.ts neighbors
+    python scripts/experiments/ckt61-samecol-neighbors.py --finalists
+    bun scripts/experiments/ckt61-samecol-legacy.ts finalists
+
+ckt61-samecol-audit id="s8_direct_kC_sP__er_to_0":
+    bun scripts/experiments/ckt61-samecol-audit.ts {{id}} --prepare
+    bun scripts/experiments/ckt61-samecol-audit.ts {{id}}
+
+ckt61-samecol-report:
+    python scripts/experiments/ckt61-samecol-report.py

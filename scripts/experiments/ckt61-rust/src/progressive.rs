@@ -333,6 +333,17 @@ impl Prepared {
         }
         lookup.extend(b'a'..=b'z');
         lookup.extend(lookup.clone().iter().map(u8::to_ascii_uppercase));
+        // Optional research namespace: 18 independent rhyme roots x 3 tone rows.
+        // This permits regrouping roots without freezing production physical buckets.
+        if let Some(finals) = request["layout"]["rootFinals"].as_str() {
+            if finals.len() != 54 || !finals.as_bytes().iter().all(u8::is_ascii_lowercase) {
+                return Err("rootFinals requires 54 lowercase keys (three rows x 18 roots)".into());
+            }
+            lookup.extend_from_slice(finals.as_bytes());
+        }
+        if d.tokens.iter().any(|&t| t as usize >= lookup.len()) {
+            return Err("input requires the explicit rhyme-root layout namespace".into());
+        }
         let lexical_singles = options["singlePredictor"].as_str() == Some("lexical-prefix");
         if lexical_singles && options["excludeAlphanumeric"].as_bool() != Some(true) {
             return Err("lexical single model requires the declared no-alphanumeric policy".into());
@@ -388,14 +399,16 @@ impl Prepared {
                 return Err("template exceeds packed maximum of 30 keys".into());
             }
             keys[s] = Key::mapped(tokens, &lookup);
-            if d.capacity == "21x26" && tokens.len() >= 4 && tokens[..3].iter().all(|t| t % 78 < 26)
+            if d.capacity == "21x26"
+                && tokens.len() >= 4
+                && tokens[..3].iter().all(|&t| token_role(t) == 0)
             {
                 if let Some(occupied) = &occupied {
                     let vacant = !occupied
                         .contains(&[lookup[tokens[2] as usize], lookup[tokens[3] as usize]]);
-                    if tokens[3] % 78 >= 52 {
+                    if token_role(tokens[3]) == 2 {
                         eligible[s] = vacant;
-                    } else if tokens[3] % 78 >= 26 {
+                    } else if token_role(tokens[3]) == 1 {
                         eligible[s] = !vacant;
                     }
                 }
@@ -500,8 +513,8 @@ impl Prepared {
                 });
                 let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
                 if n == 4
-                    && tokens[..3].iter().all(|t| t % 78 < 26)
-                    && (26..52).contains(&(tokens[3] % 78))
+                    && tokens[..3].iter().all(|&t| token_role(t) == 0)
+                    && token_role(tokens[3]) == 1
                 {
                     three_main[index] = true;
                 }
@@ -624,7 +637,7 @@ impl Prepared {
                         [d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
                     let main_length = tokens
                         .iter()
-                        .position(|t| t % 78 >= 52)
+                        .position(|&t| token_role(t) == 2)
                         .unwrap_or(tokens.len());
                     if n == 3 && main_length == 3 || n == 4 && three_main[bi] {
                         let mut three: Vec<_> = ids
@@ -653,7 +666,7 @@ impl Prepared {
                         }
                     } else if tone_in_query
                         && main_length == 3
-                        && tokens[main_length..].iter().all(|t| t % 78 >= 52)
+                        && tokens[main_length..].iter().all(|&t| token_role(t) == 2)
                     {
                         let mut three: Vec<_> = ids
                             .iter()
@@ -674,7 +687,7 @@ impl Prepared {
                             }
                         }
                     } else if (3..=4).contains(&main_length)
-                        && tokens[main_length..].iter().all(|t| t % 78 >= 52)
+                        && tokens[main_length..].iter().all(|&t| token_role(t) == 2)
                     {
                         let physical: Vec<_> = tokens[..main_length]
                             .iter()
@@ -1124,13 +1137,16 @@ fn order_predictive_tail(
     }
 }
 // Native quality_len/full_input_length, then snow.prepare's filler correction.
+fn token_role(token: u8) -> u8 {
+    if token >= 156 { 1 } else { (token % 78) / 26 }
+}
 fn route_credibility(tokens: &[u8], length: usize) -> f64 {
     let mut syllables = 0;
     let mut normal = 0;
     for &t in tokens {
-        if t % 78 < 26 {
+        if token_role(t) == 0 {
             syllables += 1;
-        } else if t % 78 < 52 && syllables <= 3 {
+        } else if token_role(t) == 1 && syllables <= 3 {
             normal += 1;
         }
     }
@@ -1141,11 +1157,15 @@ fn route_credibility(tokens: &[u8], length: usize) -> f64 {
 // full_input_length includes physical auxiliary keys; the proxy itself does not.
 // This denominator matters when two branch families coexist during extension.
 fn route_quality(tokens: &[u8], length: usize, capacity: &str) -> i32 {
-    let sounds: Vec<_> = tokens.iter().copied().filter(|t| t % 78 < 52).collect();
+    let sounds: Vec<_> = tokens
+        .iter()
+        .copied()
+        .filter(|&t| token_role(t) < 2)
+        .collect();
     if sounds.is_empty() {
         return 0;
     }
-    let finals = sounds.iter().filter(|&&t| t % 78 >= 26).count();
+    let finals = sounds.iter().filter(|&&t| token_role(t) == 1).count();
     if capacity != "21x26" {
         return (2 * finals * 2520 / sounds.len()) as i32;
     }
@@ -1154,7 +1174,7 @@ fn route_quality(tokens: &[u8], length: usize, capacity: &str) -> i32 {
     let sbs = tokens
         .iter()
         .take(tokens.len().saturating_sub(1))
-        .any(|t| t % 78 >= 52)
+        .any(|&t| token_role(t) == 2)
         && initials < length
         && length <= 4;
     let fillers = if sbs {
@@ -1164,7 +1184,8 @@ fn route_quality(tokens: &[u8], length: usize, capacity: &str) -> i32 {
     } else {
         initials.saturating_sub(1)
     };
-    let normal_delimiters = finals - usize::from(sounds.last().is_some_and(|t| t % 78 >= 26));
+    let normal_delimiters =
+        finals - usize::from(sounds.last().is_some_and(|&t| token_role(t) == 1));
     let quality = (2 * finals + normal_delimiters) as f64 / tokens.len() as f64
         - fillers as f64 / sounds.len() as f64;
     (quality * 2520.0).round() as i32
@@ -1254,6 +1275,23 @@ fn native_reading_merge(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn atomic_rhyme_final_namespace_preserves_quality_and_credibility() {
+        for final_token in 156..210 {
+            assert_eq!(token_role(final_token), 1);
+            assert_eq!(
+                route_quality(&[0, final_token, 1, final_token, 52], 2, "21x26"),
+                route_quality(&[0, 26, 1, 26, 52], 2, "21x26")
+            );
+            assert_eq!(
+                route_credibility(&[0, 1, 2, final_token], 3),
+                route_credibility(&[0, 1, 2, 26], 3)
+            );
+        }
+        for t in 0..156 {
+            assert_eq!(token_role(t), (t % 78) / 26);
+        }
+    }
     #[test]
     fn equal_heads_inherit_native_chunk_permutation_before_auxiliary_filtering() {
         let mut ids = vec![4, 0, 2, 1, 3, 5];
