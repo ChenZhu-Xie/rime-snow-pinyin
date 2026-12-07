@@ -32,3 +32,17 @@ general-fixed *args:
     bun scripts/generate-shenyun-hints.ts {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
     bun scripts/audit-fixed-vocabulary.ts {{args}}
+
+# 冻结 CKT 6.1 v6 的扩样审计；依赖已有模板、评分输入与隔离源副本，不改评分器。
+ckt61-audit-catalog:
+    bun scripts/experiments/audit-ckt61-expanded.ts --catalog
+
+# 每方案串行准备、查名次及短路径，再确认完整上屏，避免叠加 DLL 工作集。
+ckt61-audit-expanded id:
+    bun scripts/experiments/audit-ckt61-expanded.ts {{id}} --prepare
+    bun scripts/experiments/audit-ckt61-expanded.ts {{id}} --single
+    bun scripts/experiments/audit-ckt61-expanded.ts {{id}} --word
+    bun scripts/experiments/audit-ckt61-commit-check.ts {{id}}
+
+ckt61-audit-report:
+    bun scripts/experiments/report-ckt61-expanded.ts

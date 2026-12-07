@@ -632,6 +632,35 @@ export class RimeCandidateOracle {
 		return outputs;
 	}
 
+	/** 实际确认首选，并检查是否完整提交、是否留下未消费的输入。 */
+	observeFirstCommit(code: string): {
+		observation: { candidates: string[]; commit: string; completed: boolean };
+		commit: string;
+		remainingLength: number;
+		remainingPreedit: string;
+	} {
+		const observation = this.observeUncached(code, false);
+		let commit = observation.commit;
+		if (observation.completed && !commit && observation.candidates.length) {
+			this.library.symbols.RimeProcessKey(this.session, 32, 0);
+			this.readCandidates();
+			commit = this.takeCommit();
+		}
+		const context = new Uint8Array(88);
+		new DataView(context.buffer).setInt32(0, 84, true);
+		if (!this.library.symbols.RimeGetContext(this.session, context))
+			throw new Error(`无法读取首选提交后的输入状态：${code}`);
+		let remainingLength: number, remainingPreedit: string;
+		try {
+			remainingLength = new DataView(context.buffer).getInt32(8, true);
+			const preedit = read.ptr(ptr(context), 24);
+			remainingPreedit = preedit ? String(new CString(preedit)) : "";
+		} finally {
+			this.library.symbols.RimeFreeContext(context);
+		}
+		return { observation, commit, remainingLength, remainingPreedit };
+	}
+
 	/** Validate the winning selected route, without assuming legacy selection keys. */
 	verifyPageSelection(
 		code: string,
