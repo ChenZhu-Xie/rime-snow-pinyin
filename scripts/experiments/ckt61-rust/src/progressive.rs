@@ -88,12 +88,14 @@ pub(super) struct Prepared {
     by_length: Vec<Vec<usize>>,
     aba: Vec<bool>,
     remaining: Vec<usize>,
-    // Text-major, length-sorted reverse index. A resolved text's later edges
-    // are never visited. Live texts stay in priority order, so bucket append
-    // order is already ranked and duplicate physical paths are adjacent.
+    // Text-major, length-sorted reverse index. With prefix history enabled,
+    // resolved words retain later candidate edges without being scored again.
+    // Text-priority traversal keeps duplicate physical paths adjacent.
     text_offsets: Vec<usize>,
     text_edges: Vec<Edge>,
     text_priority: Vec<usize>,
+    edge_quality: Vec<i32>,
+    edge_weight: Vec<f64>,
 }
 impl Prepared {
     pub fn new(d: &Data) -> Self {
@@ -205,6 +207,8 @@ impl Prepared {
             text_offsets: Vec::new(),
             text_edges: Vec::new(),
             text_priority: Vec::new(),
+            edge_quality: vec![0; d.competitor_ids.len()],
+            edge_weight: vec![0.0; d.competitor_ids.len()],
         };
         for (target, task, mut paths) in all {
             paths.sort_by_key(|p| if p.fixed != 0 { 1 } else { len(p.signature) });
@@ -287,6 +291,19 @@ impl Prepared {
                 }
             }
         }
+        for s in 0..ns {
+            let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+            for j in d.competitor_offsets[s]..d.competitor_offsets[s + 1] {
+                result.edge_quality[j] =
+                    route_quality(tokens, d.lengths[d.competitor_ids[j]], &d.capacity);
+                result.edge_weight[j] = d
+                    .priority_weights
+                    .get(d.competitor_ids[j])
+                    .copied()
+                    .unwrap_or(0.0)
+                    * route_credibility(tokens, d.lengths[d.competitor_ids[j]]);
+            }
+        }
         result.text_priority = (0..d.order.len())
             .filter(|&id| result.remaining[id] > 0)
             .collect();
@@ -334,6 +351,9 @@ impl Prepared {
         }
         let aba_selectable = options["abaSelectable"].as_bool().unwrap_or(true);
         let balanced = options["lengthBalance"].as_bool().unwrap_or(true);
+        let word_history = options["wordCandidateHistory"].as_bool().unwrap_or(false);
+        let word_quality = options["wordRouteQuality"].as_bool().unwrap_or(false);
+        let word_shortest = options["wordShortest"].as_bool().unwrap_or(false);
         let profiling = options["profile"].as_bool() == Some(true);
         let aba_code = |code: &[u8]| {
             code.len() == 3
@@ -391,7 +411,13 @@ impl Prepared {
             d.single_lexicon
                 .as_ref()
                 .ok_or("single lexical input missing")?
-                .evaluate(&lookup, motor, &fees, first_key_ms)?
+                .evaluate(
+                    &lookup,
+                    motor,
+                    &fees,
+                    first_key_ms,
+                    options["singleMaxCodeLength"].as_u64().unwrap_or(4) as usize,
+                )?
         } else {
             HashMap::new()
         };
@@ -401,12 +427,24 @@ impl Prepared {
             .collect();
         let mut next_stage = vec![0; self.rows.len()];
         let mut outcomes = vec![None; d.targets.len()];
+        let mut outcome_keys = vec![usize::MAX; d.targets.len()];
         let mut cache: NumericMap<Key, f64> = NumericMap::default();
         let mut edge_ranks = vec![0usize; d.competitor_ids.len()];
         let mut text_rank = vec![0usize; d.order.len()];
         let mut edge_next = vec![usize::MAX; d.competitor_ids.len()];
         let mut signature_bucket = vec![usize::MAX; keys.len()];
         let mut live_texts = self.text_priority.clone();
+        let mut menu_first: NumericMap<Key, usize> = NumericMap::default();
+        let audit_menus: Vec<_> = options["auditMenus"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(|s| (Key::new(s.as_bytes()), s))
+            .collect();
+        let mut menu_audit = Vec::new();
+        let mut text_quality = vec![i32::MIN; d.order.len()];
+        let mut text_weight = vec![0.0f64; d.order.len()];
         let mut text_cursor = self.text_offsets[..d.order.len()].to_vec();
         let (mut bucket_ms, mut balance_ms, mut route_ms) = (0.0, 0.0, 0.0);
         let build_seconds = began.elapsed().as_secs_f64();
@@ -434,7 +472,10 @@ impl Prepared {
                 if lexical_singles && d.lengths[id] == 1 {
                     return false;
                 }
-                if remaining[id] == 0 && !(single_postpone && single_known[id] > 0) {
+                if remaining[id] == 0
+                    && !(word_history && d.lengths[id] >= 2)
+                    && !(single_postpone && single_known[id] > 0)
+                {
                     return false;
                 }
                 let mut cursor = text_cursor[id];
@@ -459,7 +500,7 @@ impl Prepared {
                     edge_next[j] = usize::MAX;
                 }
                 text_cursor[id] = cursor;
-                !(single_postpone && d.lengths[id] == 1 && cursor == self.text_offsets[id + 1])
+                cursor != self.text_offsets[id + 1]
             });
             let mut ids = Vec::new();
             for (bi, &signature) in bucket_signatures.iter().enumerate() {
@@ -473,8 +514,43 @@ impl Prepared {
                     let id = d.competitor_ids[j];
                     if ids.last() != Some(&id) {
                         ids.push(id);
+                        text_quality[id] = i32::MIN;
+                        text_weight[id] = 0.0;
+                    }
+                    // This edge may share a physical code with a different
+                    // route for the same text; retain its best route quality.
+                    if word_quality {
+                        if self.edge_quality[j] > text_quality[id] {
+                            text_quality[id] = self.edge_quality[j];
+                            text_weight[id] = self.edge_weight[j];
+                        } else if self.edge_quality[j] == text_quality[id] {
+                            text_weight[id] = text_weight[id].max(self.edge_weight[j]);
+                        }
                     }
                     j = edge_next[j];
+                }
+                if word_quality
+                    && ids.windows(2).any(|p| {
+                        text_quality[p[0]] < text_quality[p[1]]
+                            || text_quality[p[0]] == text_quality[p[1]]
+                                && text_weight[p[0]] < text_weight[p[1]]
+                    })
+                {
+                    ids.sort_by(|&a, &b| {
+                        text_quality[b]
+                            .cmp(&text_quality[a])
+                            .then(text_weight[b].total_cmp(&text_weight[a]))
+                            .then(d.order[a].cmp(&d.order[b]))
+                    });
+                }
+                if word_quality && n == 4 && d.capacity == "21x26" {
+                    order_predictive_tail(
+                        &mut ids,
+                        &d.lengths,
+                        &d.order,
+                        &text_quality,
+                        &text_weight,
+                    );
                 }
                 if single_postpone && n <= 4 && ids.iter().all(|&id| d.lengths[id] == 1) {
                     postpone_singles(&mut ids, &single_known, n);
@@ -515,8 +591,30 @@ impl Prepared {
                         ids.insert(0, owner);
                     }
                 }
+                if word_history && ids.iter().all(|&id| d.lengths[id] >= 2) {
+                    let mut code = [0u8; 30];
+                    for (i, c) in code[..n].iter_mut().enumerate() {
+                        let v = key_at(*key, i);
+                        *c = if v < 26 { b'a' + v } else { b'A' + v - 26 };
+                    }
+                    let mut history = [(usize::MAX, 0); 30];
+                    let mut count = 0;
+                    for k in 2..n {
+                        if let Some(&id) = menu_first.get(&Key::new(&code[..k])) {
+                            history[count] = (id, k);
+                            count += 1;
+                        }
+                    }
+                    postpone_words(&mut ids, &history[..count]);
+                    if let Some(&id) = ids.first() {
+                        menu_first.insert(*key, id);
+                    }
+                }
                 for (i, &id) in ids.iter().enumerate() {
                     text_rank[id] = i + 1;
+                }
+                if let Some((_, code)) = audit_menus.iter().find(|(k, _)| k == key) {
+                    menu_audit.push(json!({"code":code,"ids":ids.iter().take(12).collect::<Vec<_>>(),"qualities":ids.iter().take(12).map(|&id| text_quality[id]).collect::<Vec<_>>()}));
                 }
                 let mut j = heads[bi];
                 while j != usize::MAX {
@@ -567,12 +665,13 @@ impl Prepared {
                     next.push(r);
                     continue;
                 }
-                if best_rank == 1 || terminal {
+                if best_rank == 1 || terminal || word_shortest && row.task.is_some() {
                     if single_postpone && d.lengths[row.target] == 1 && best_rank == 1 {
                         single_known[row.target] = n;
                     }
                     if let Some(ti) = row.task {
                         let (mut best, mut best_cost) = (None, f64::INFINITY);
+                        let (mut chosen_rank, mut chosen_keys) = (usize::MAX, usize::MAX);
                         let mut best_code = [0u8; 30];
                         let mut best_len = 0;
                         for pi in st.first..st.first + st.count {
@@ -580,7 +679,9 @@ impl Prepared {
                             if p.fixed == 0
                                 && (!eligible[p.signature]
                                     || self.aba[p.signature] && !aba_selectable
-                                    || edge_ranks[self.edge_index[pi]] != best_rank)
+                                    || edge_ranks[self.edge_index[pi]] == 0
+                                    || !word_shortest
+                                        && edge_ranks[self.edge_index[pi]] != best_rank)
                             {
                                 continue;
                             }
@@ -599,6 +700,12 @@ impl Prepared {
                                         && (i == 0 || !code[i - 1].is_ascii_uppercase())
                                 })
                                 .count();
+                            let rank = if p.fixed != 0 {
+                                1
+                            } else {
+                                edge_ranks[self.edge_index[pi]]
+                            };
+                            let physical_keys = code.len() + shifts + (rank - 1) / 6 + 1;
                             let mut physical = [0u8; 30];
                             for (i, c) in code.iter().enumerate() {
                                 physical[i] = c.to_ascii_uppercase();
@@ -609,25 +716,46 @@ impl Prepared {
                                 .or_insert_with(|| motor.cost(physical))
                                 + first_key_ms
                                 + shifts as f64 * shift_ms
-                                + ((best_rank - 1) / 6) as f64 * fees.action
-                                + if best_rank > 1 { fees.action } else { 0.0 };
-                            if cost < best_cost
-                                || (cost == best_cost
-                                    && (code < &best_code[..best_len]
-                                        || (code == &best_code[..best_len]
-                                            && p.aux
-                                                < best
-                                                    .map(|i: usize| self.paths[i].aux)
-                                                    .unwrap_or(u8::MAX))))
+                                + ((rank - 1) / 6) as f64 * fees.action
+                                + if rank > 1 { fees.action } else { 0.0 };
+                            let order = if word_shortest {
+                                (rank > 1, physical_keys).cmp(&(chosen_rank > 1, chosen_keys))
+                            } else {
+                                std::cmp::Ordering::Equal
+                            };
+                            if order.is_lt()
+                                || order.is_eq()
+                                    && (cost < best_cost
+                                        || (cost == best_cost
+                                            && (code < &best_code[..best_len]
+                                                || (code == &best_code[..best_len]
+                                                    && p.aux
+                                                        < best
+                                                            .map(|i: usize| self.paths[i].aux)
+                                                            .unwrap_or(u8::MAX)))))
                             {
                                 best = Some(pi);
                                 best_cost = cost;
+                                chosen_rank = rank;
+                                chosen_keys = physical_keys;
                                 best_len = code.len();
                                 best_code[..best_len].copy_from_slice(code);
                             }
                         }
-                        outcomes[ti] = Some((best.unwrap(), best_rank, best_cost));
+                        let update = outcomes[ti].is_none_or(|(_, old_rank, old_cost)| {
+                            !word_shortest
+                                || (chosen_rank > 1, chosen_keys) < (old_rank > 1, outcome_keys[ti])
+                                || (chosen_rank > 1, chosen_keys)
+                                    == (old_rank > 1, outcome_keys[ti])
+                                    && best_cost < old_cost
+                        });
+                        if update {
+                            outcomes[ti] = Some((best.unwrap(), chosen_rank, best_cost));
+                            outcome_keys[ti] = chosen_keys;
+                        }
                     }
+                }
+                if best_rank == 1 || terminal {
                     finished.push(row.target);
                 } else {
                     next_stage[r] += 1;
@@ -739,6 +867,9 @@ impl Prepared {
         drop(selected);
         drop(fixed);
         let score = power_score(&tracks, &options["references"])?;
+        if !audit_menus.is_empty() {
+            return Ok(json!({"id":request["id"],"menus":menu_audit}));
+        }
         Ok(
             json!({"id":request["id"],"scheme":d.id,"taskHash":d.task_hash,"algorithm":"progressive","abaSelectable":aba_selectable,"abaOwnership":ownership,"lengthBalance":balanced,"standardFixed":options["standardFixed"].as_bool().unwrap_or(false),"tracks":tracks,"feeComponentOrder":["aux1","aux2","aux3Plus","selection","rejectedCandidates","pageActions"],"feeComponents":fee_components,"score":score,"audit":audit,"allOutcomes":if details.is_empty(){Value::Null}else{json!(details)},"buildSeconds":build_seconds,"seconds":began.elapsed().as_secs_f64(),"profile":{"bucketMs":bucket_ms,"balanceMs":balance_ms,"routeMs":route_ms}}),
         )
@@ -762,6 +893,122 @@ fn postpone_singles(ids: &mut [usize], known: &[usize], n: usize) {
             (2, 0)
         }
     });
+}
+fn postpone_words(ids: &mut [usize], history: &[(usize, usize)]) {
+    let known = |id| {
+        history
+            .iter()
+            .rev()
+            .find(|&&(text, _)| text == id)
+            .map(|&(_, n)| n)
+    };
+    let end = ids.len().min(10);
+    let first = ids[..end].iter().copied().find(|&id| known(id).is_none());
+    ids[..end].sort_by_key(|&id| {
+        if Some(id) == first {
+            (0, 0)
+        } else if let Some(n) = known(id) {
+            (1, usize::MAX - n)
+        } else {
+            (2, 0)
+        }
+    });
+}
+// The four-initial native stream emits exact four-word matches before its
+// predictive long tail. Merge its head with other branches; do not globally
+// sort a high-frequency completion ahead of the stream's exact matches.
+fn order_predictive_tail(
+    ids: &mut [usize],
+    lengths: &[usize],
+    order: &[usize],
+    quality: &[i32],
+    weights: &[f64],
+) {
+    if !ids.iter().any(|&id| lengths[id] > 4) || !ids.iter().any(|&id| lengths[id] == 4) {
+        return;
+    }
+    let mut start = 0;
+    while start < ids.len() {
+        let mut end = start + 1;
+        while end < ids.len() && quality[ids[end]] == quality[ids[start]] {
+            end += 1;
+        }
+        let mut four: Vec<_> = ids[start..end]
+            .iter()
+            .copied()
+            .filter(|&id| lengths[id] >= 4)
+            .collect();
+        if four.iter().any(|&id| lengths[id] > 4) && four.iter().any(|&id| lengths[id] == 4) {
+            four.sort_by_key(|&id| lengths[id] > 4);
+            let other: Vec<_> = ids[start..end]
+                .iter()
+                .copied()
+                .filter(|&id| lengths[id] < 4)
+                .collect();
+            let (mut a, mut b) = (0, 0);
+            for dest in &mut ids[start..end] {
+                if a < four.len()
+                    && (b == other.len()
+                        || weights[four[a]] > weights[other[b]]
+                        || weights[four[a]] == weights[other[b]]
+                            && order[four[a]] < order[other[b]])
+                {
+                    *dest = four[a];
+                    a += 1;
+                } else {
+                    *dest = other[b];
+                    b += 1;
+                }
+            }
+        }
+        start = end;
+    }
+}
+// Native quality_len/full_input_length, then snow.prepare's filler correction.
+fn route_credibility(tokens: &[u8], length: usize) -> f64 {
+    let mut syllables = 0;
+    let mut normal = 0;
+    for &t in tokens {
+        if t % 78 < 26 {
+            syllables += 1;
+        } else if t % 78 < 52 && syllables <= 3 {
+            normal += 1;
+        }
+    }
+    // Native table index stores three syllables; matching the extra tail does
+    // not accumulate a fourth abbreviation penalty.
+    0.5f64.powi(length.min(3).saturating_sub(normal) as i32)
+}
+// full_input_length includes physical auxiliary keys; the proxy itself does not.
+// This denominator matters when two branch families coexist during extension.
+fn route_quality(tokens: &[u8], length: usize, capacity: &str) -> i32 {
+    let sounds: Vec<_> = tokens.iter().copied().filter(|t| t % 78 < 52).collect();
+    if sounds.is_empty() {
+        return 0;
+    }
+    let finals = sounds.iter().filter(|&&t| t % 78 >= 26).count();
+    if capacity != "21x26" {
+        return (2 * finals * 2520 / sounds.len()) as i32;
+    }
+    let initials = sounds.len() - finals;
+    let has_aux = tokens.len() != sounds.len();
+    let sbs = tokens
+        .iter()
+        .take(tokens.len().saturating_sub(1))
+        .any(|t| t % 78 >= 52)
+        && initials < length
+        && length <= 4;
+    let fillers = if sbs {
+        length - 1 + length - initials
+    } else if initials >= 4 && !has_aux {
+        0
+    } else {
+        initials.saturating_sub(1)
+    };
+    let normal_delimiters = finals - usize::from(sounds.last().is_some_and(|t| t % 78 >= 26));
+    let quality = (2 * finals + normal_delimiters) as f64 / tokens.len() as f64
+        - fillers as f64 / sounds.len() as f64;
+    (quality * 2520.0).round() as i32
 }
 fn decode_into<'a>(
     d: &Data,
@@ -789,6 +1036,35 @@ fn key_at(key: Key, i: usize) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn branch_quality_accounts_for_physical_length_and_proxy_delimiters() {
+        assert_eq!(route_quality(&[0, 26, 1, 27], 2, "21x26"), 2520);
+        assert_eq!(route_quality(&[0, 26, 1], 2, "21x26"), 1680);
+        assert_eq!(route_quality(&[0, 1, 2, 28], 3, "21x26"), 0);
+        assert_eq!(route_quality(&[0, 1, 2, 3], 4, "21x26"), 0);
+        assert_eq!(route_quality(&[0, 26, 1, 27, 52], 2, "21x26"), 1890);
+    }
+    #[test]
+    fn word_history_uses_each_physical_prefix_and_keeps_later_first_choice_ahead() {
+        let mut ids: Vec<_> = (0..12).collect();
+        postpone_words(&mut ids, &[(0, 3), (2, 4), (0, 5), (10, 4)]);
+        assert_eq!(ids, vec![1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+        let mut other_branch = vec![0, 1, 2];
+        postpone_words(&mut other_branch, &[(2, 3)]);
+        assert_eq!(other_branch, vec![0, 2, 1]);
+    }
+    #[test]
+    fn predictive_tail_waits_for_exact_matches_in_its_own_stream() {
+        let mut ids = vec![0, 1, 2, 3, 4];
+        order_predictive_tail(
+            &mut ids,
+            &[5, 3, 4, 3, 4],
+            &[0, 1, 2, 3, 4],
+            &[0; 5],
+            &[5.0, 4.0, 3.0, 2.0, 1.0],
+        );
+        assert_eq!(ids, vec![1, 2, 3, 4, 0]);
+    }
     #[test]
     fn single_prefix_history_keeps_resolved_candidates_in_the_first_ten() {
         let mut ids: Vec<_> = (0..12).collect();

@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { ckt61ErrorProfile } from "./ckt61-error-profile";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { SCHEMES } = require("../research/ckt_v6_production.js");
 const { powerScores } = require("../research/ckt61-power.js");
@@ -13,15 +14,17 @@ const benchmark =
 	process.argv[2] ||
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const out =
-	config.version === "ckt61-progressive-annealing-v5"
-		? "output/ckt61-progressive/scores-v5"
-		: config.version === "ckt61-progressive-annealing-v4"
-			? "output/ckt61-progressive/scores-v4"
-			: config.version === "ckt61-progressive-annealing-v3"
-				? "output/ckt61-progressive/scores-v3"
-				: config.options.firstKeyMs === 0
-					? "output/ckt61-progressive/scores-v2"
-					: "output/ckt61-progressive/scores";
+	config.version === "ckt61-progressive-annealing-v6"
+		? "output/ckt61-progressive/scores-v6"
+		: config.version === "ckt61-progressive-annealing-v5"
+			? "output/ckt61-progressive/scores-v5"
+			: config.version === "ckt61-progressive-annealing-v4"
+				? "output/ckt61-progressive/scores-v4"
+				: config.version === "ckt61-progressive-annealing-v3"
+					? "output/ckt61-progressive/scores-v3"
+					: config.options.firstKeyMs === 0
+						? "output/ckt61-progressive/scores-v2"
+						: "output/ckt61-progressive/scores";
 mkdirSync(out, { recursive: true });
 const hash = (p: string) =>
 	createHash("sha256").update(readFileSync(p)).digest("hex");
@@ -75,10 +78,7 @@ for (const id of SCHEMES) {
 		[
 			input,
 			join(benchmark, "tools/ckt_v4_upstream_role_tables.json"),
-			join(
-				benchmark,
-				"research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json",
-			),
+			ckt61ErrorProfile(benchmark),
 			"scripts/data/ckt61-search-approximation.json",
 		],
 	);
@@ -193,7 +193,7 @@ const lines = [
 	`生产标准单字固顶=${config.options.standardFixed}，ABA 简词归属保护=${config.options.abaOwnership}；补全动作采用 5.2 总附加费，不叠加固定 150 ms。`,
 	config.singleReadingPolicy
 		? config.options.singlePredictor === "lexical-prefix"
-			? "单字冻结 5.2 主声韵入口；同入口按真实词典权重与读音流确定候选读音。保留兼读竞争、范围外汉字及笔画符号、前缀后置和补辅排序；英数与生产固顶不参与竞争。目标按选重次数、按键数及运动成本择路，不开放其他廉价读音入口。6244 字，四条词轨与迁移前逐字段相同。"
+			? `单字冻结 5.2 主声韵入口；同入口按真实词典权重与读音流确定候选读音。保留兼读竞争、范围外汉字及笔画符号、前缀后置和补辅排序；英数与生产固顶不参与竞争。标准单字路径至 ${config.options.singleMaxCodeLength || 4} 码，按选重次数、按键数及运动成本择路，不开放其他廉价声韵入口。6244 字。词轨原生路径质量=${config.options.wordRouteQuality || false}，保留前缀候选=${config.options.wordCandidateHistory || false}。`
 			: "单字改用 5.2 冻结主读音及二／三／四码逐档补全；不再让兼读共享整字质量择优。原 ng／m 主读音不在 5.2 音节合同内的嗯／呒／呣单列移出，单字轨共 6244 字。频率仍来自仓库，四条多字词轨逐字段与迁移前相同。"
 		: "",
 	`统一排除各方案一键直出字并集及其全部单字读音：${config.singlePolicy || "未启用"}；首键附加为 ${config.options.firstKeyMs ?? 120} ms。一键字只从单字目标与单字竞争移出，包含这些字的多字词仍计分。`,

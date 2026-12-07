@@ -1,5 +1,5 @@
 {
-	"version": "ckt61-progressive-annealing-v5",
+	"version": "ckt61-progressive-annealing-v6",
 	"singlePolicy": "scripts/data/ckt61-single-policy.json",
 	"singleReadingPolicy": "scripts/data/ckt61-single-main-readings.json",
 	"input": "prepare-ckt61-progressive.ts <scheme> --sbs-competition",
@@ -11,6 +11,10 @@
 		"standardFixed": false,
 		"singlePostpone": true,
 		"singlePredictor": "lexical-prefix",
+		"singleMaxCodeLength": 6,
+		"wordRouteQuality": true,
+		"wordCandidateHistory": true,
+		"wordShortest": true,
 		"excludeAlphanumeric": true,
 		"abaOwnership": false,
 		"shiftRunMs": 0,

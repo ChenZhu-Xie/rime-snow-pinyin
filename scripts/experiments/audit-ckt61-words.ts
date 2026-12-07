@@ -13,6 +13,7 @@ import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 import { neutralWordReadings } from "../lib/neutral-readings";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
+import { ckt61ErrorProfile } from "./ckt61-error-profile";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const root = resolve("."),
 	out = resolve(
@@ -215,10 +216,7 @@ if (process.argv.includes("--prepare")) {
 	const w = launch(join(out, "scorer.exe"), [
 		file,
 		join(bench, "tools/ckt_v4_upstream_role_tables.json"),
-		join(
-			bench,
-			"research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json",
-		),
+		ckt61ErrorProfile(bench),
 		join(out, "options.json"),
 	]);
 	let result: any;
@@ -278,6 +276,17 @@ const oracle = new RimeCandidateOracle([plan.schema], {
 const fingerprint = oracle.cacheDirectory().split(/[\\/]/).at(-1),
 	log = join(out, `${id}.${variant}.${fingerprint}.jsonl`),
 	observations: any = {};
+if (process.env.CKT61_WORD_SEED) {
+	const seedFile = join(
+		resolve(process.env.CKT61_WORD_SEED),
+		`${id}.${variant}.json`,
+	);
+	if (existsSync(seedFile)) {
+		const seed = read(seedFile);
+		if (seed.fingerprint === fingerprint)
+			Object.assign(observations, seed.observations);
+	}
+}
 if (existsSync(log))
 	for (const l of readFileSync(log, "utf8").split(/\r?\n/))
 		if (l) {

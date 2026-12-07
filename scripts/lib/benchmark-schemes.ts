@@ -213,6 +213,11 @@ const classicAlgebra = new SpellingAlgebra(
 	),
 	"sanpin_algebra",
 );
+const oc21Algebra = new SpellingAlgebra(
+	rootPath("snow_lanpin.schema.yaml"),
+	"sanpin_algebra",
+	{ derive: false },
+);
 
 const shapeElementKeys = new Map<string, string>();
 for (const line of readFileSync(
@@ -253,6 +258,7 @@ for (const line of readFileSync(
 }
 
 const strokeDigits = new Map<string, string[]>();
+const knownStrokeCharacters = new Set<string>();
 for (const line of readFileSync(rootPath("snow_bihua.dict.yaml"), "utf8").split(
 	/\r?\n/u,
 )) {
@@ -260,6 +266,7 @@ for (const line of readFileSync(rootPath("snow_bihua.dict.yaml"), "utf8").split(
 	const [character, taggedCode] = line.split("\t");
 	const match = taggedCode?.match(/^(\d+)([A-Z]*)$/u);
 	if (!character || [...character].length !== 1 || !match) continue;
+	knownStrokeCharacters.add(character);
 	const [, digits, sources] = match;
 	if (sources !== "" && !sources.includes("G")) continue;
 	const values = strokeDigits.get(character) ?? [];
@@ -337,7 +344,13 @@ function soundCodes(scheme: BenchmarkScheme, syllable: string): string[] {
 	const plain = plainSyllable(syllable);
 	if (scheme.soundLayout === "oc21") {
 		const code = qzMapping.codes[plain];
-		return code ? [code] : [];
+		if (code) return [code];
+		// The schema can accept dictionary spellings outside the layout table
+		// (e.g. syllabic consonants). Use its algebra, not a character exception.
+		return oc21Algebra
+			.applyAll(syllable.replace(/0$/u, "5"))
+			.filter((s) => /^[a-z]{3}$/u.test(s))
+			.map((s) => s.slice(0, 2));
 	}
 	if (scheme.soundLayout === "classic") {
 		const tone = toneOf(syllable) ?? "1";
@@ -439,7 +452,8 @@ export function passesUnknownShape(
 ): boolean {
 	return (
 		["oc21-shape", "classic-shape", "liandao"].includes(id) &&
-		/^\p{Script=Han}$/u.test(text) &&
+		[...text].length === 1 &&
+		!/^[\x00-\x7f]$/.test(text) &&
 		!activeShapeCodes.get(text)
 	);
 }
@@ -458,9 +472,8 @@ export function singlePredictionMetadata(id: BenchmarkSchemeId, text: string) {
 	if (!isDoublePinyinCapacity(scheme.capacity)) throw Error(id);
 	return {
 		unknownShape: passesUnknownShape(id, text),
-		exactStrokeKeys: strokeCodes(text, scheme.capacity).filter(
-			(s) => s.length === 1,
-		),
+		unknownStroke: !knownStrokeCharacters.has(text),
+		exactStrokeKeys: strokeCodes(text, scheme.capacity),
 	};
 }
 

@@ -12,9 +12,12 @@ import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
+import { ckt61ErrorProfile } from "./ckt61-error-profile";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const id = process.argv[2] || "rc26-shape",
-	out = resolve("output/ckt61-prediction-audit/v5"),
+	out = resolve(
+		process.env.CKT61_SINGLE_OUTPUT || "output/ckt61-prediction-audit/v5",
+	),
 	input = `output/ckt61-progressive/inputs/${id}.sbs.json`,
 	root = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 mkdirSync(out, { recursive: true });
@@ -35,7 +38,9 @@ if (!preparing && !probing) {
 const noAlphanumeric =
 	require("../data/ckt61-search-approximation.json").options
 		.excludeAlphanumeric === true;
-const baseline = read(`output/ckt61-single-main/${id}.predictions.json`),
+const baseline = read(
+		`${process.env.CKT61_SINGLE_BASELINE || "output/ckt61-single-main"}/${id}.predictions.json`,
+	),
 	old = noAlphanumeric
 		? null
 		: read(`output/ckt61-single-main/${id}.standard.json`);
@@ -58,10 +63,7 @@ if (preparing) {
 		[
 			input,
 			join(root, "tools/ckt_v4_upstream_role_tables.json"),
-			join(
-				root,
-				"research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json",
-			),
+			ckt61ErrorProfile(root),
 			"scripts/data/ckt61-search-approximation.json",
 		],
 	);
@@ -131,6 +133,17 @@ const observations: any =
 	!noAlphanumeric && existingFingerprints.has(fingerprint)
 		? { ...old.observations }
 		: {};
+if (noAlphanumeric && process.env.CKT61_SINGLE_SEED) {
+	const seedFile = join(
+		resolve(process.env.CKT61_SINGLE_SEED),
+		`${id}.observations.json`,
+	);
+	if (existsSync(seedFile)) {
+		const seed = read(seedFile);
+		if (seed.fingerprint === fingerprint)
+			Object.assign(observations, seed.observations);
+	}
+}
 const log = join(out, `${id}.${fingerprint}.jsonl`);
 if (existsSync(log))
 	for (const l of readFileSync(log, "utf8").split(/\r?\n/))

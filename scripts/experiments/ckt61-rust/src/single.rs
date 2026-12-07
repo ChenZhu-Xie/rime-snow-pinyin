@@ -2,7 +2,7 @@
 //! No observed candidates or final layout scores are embedded in this model.
 use super::{CompletionFees, Motor};
 use serde::Deserialize;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -22,6 +22,8 @@ struct Entry {
     order: usize,
     sequences: Vec<String>,
     unknown: bool,
+    #[serde(default, rename = "unknownStroke")]
+    unknown_stroke: bool,
     exact: Vec<String>,
     literal: bool,
 }
@@ -41,7 +43,11 @@ impl Lexicon {
         motor: &Motor,
         fees: &CompletionFees,
         first: f64,
+        maximum: usize,
     ) -> Result<HashMap<usize, Outcome>, String> {
+        if !(2..=6).contains(&maximum) {
+            return Err("single code limit must be two through six".into());
+        }
         let mut groups: HashMap<[u8; 2], Vec<usize>> = HashMap::new();
         for (i, row) in self.entries.iter().enumerate() {
             groups.entry(sound(row.sound, lookup)).or_default().push(i);
@@ -64,72 +70,84 @@ impl Lexicon {
                 known2.insert(self.entries[e].text, 2usize);
             }
             let by_text: HashMap<_, _> = raw.iter().map(|&e| (self.entries[e].text, e)).collect();
-            let mut required: BTreeMap<u8, HashSet<u8>> = BTreeMap::new();
+            let mut required: BTreeSet<Vec<u8>> = BTreeSet::new();
             for task in &tasks {
                 let e = *by_text
                     .get(&task[1])
                     .ok_or_else(|| format!("single primary missing {}", self.texts[task[1]]))?;
-                for s in &self.entries[e].sequences {
-                    let b = s.as_bytes();
-                    if let Some(&a) = b.first() {
-                        let tails = required.entry(a).or_default();
-                        if let Some(&b) = b.get(1) {
-                            tails.insert(b);
+                let routes: Vec<_> = if self.tone_in_sound {
+                    entries
+                        .iter()
+                        .copied()
+                        .filter(|&i| self.entries[i].text == task[1])
+                        .collect()
+                } else {
+                    vec![e]
+                };
+                for e in routes {
+                    for s in &self.entries[e].sequences {
+                        let b = s.as_bytes();
+                        for n in 1..=b.len().min(maximum - 2) {
+                            required.insert(b[..n].to_vec());
                         }
                     }
                 }
             }
-            for (a, tails) in required {
-                let eligible: Vec<_> = if self.tone_in_sound { entries } else { &raw }
-                    .iter()
-                    .copied()
-                    .filter(|&e| self.matches(e, &[a]))
-                    .collect();
-                let mut raw3 = if self.tone_in_sound {
-                    self.merge(&eligible)
-                } else {
-                    eligible
-                };
-                self.priority(&mut raw3, &[a]);
-                self.postpone(&mut raw3, &known2);
-                let mut known3 = known2.clone();
-                if let Some(&e) = raw3.first() {
-                    known3.insert(self.entries[e].text, 3);
-                }
-                menus.insert(vec![base[0], base[1], a], raw3);
-                // Filtering is applied to the untranslated base stream before
-                // priority and postpone, not to the already-reordered third key.
-                let source4: Vec<_> = if self.tone_in_sound {
-                    self.merge(
-                        &entries
-                            .iter()
-                            .copied()
-                            .filter(|&e| self.matches(e, &[a]))
-                            .collect::<Vec<_>>(),
-                    )
-                } else {
-                    raw.clone()
-                };
-                for b in tails {
-                    let mut raw4: Vec<_> = source4
+            let mut tone_sources: HashMap<u8, Vec<usize>> = HashMap::new();
+            for depth in 1..=maximum - 2 {
+                for suffix in required.iter().filter(|s| s.len() == depth) {
+                    let source: &[usize] = if self.tone_in_sound {
+                        tone_sources.entry(suffix[0]).or_insert_with(|| {
+                            self.merge(
+                                &entries
+                                    .iter()
+                                    .copied()
+                                    .filter(|&e| self.matches(e, &suffix[..1]))
+                                    .collect::<Vec<_>>(),
+                            )
+                        })
+                    } else {
+                        &raw
+                    };
+                    let mut ids: Vec<_> = source
                         .iter()
                         .copied()
-                        .filter(|&e| self.matches(e, &[a, b]))
+                        .filter(|&e| self.matches(e, suffix))
                         .collect();
-                    self.priority(&mut raw4, &[a, b]);
-                    self.postpone(&mut raw4, &known3);
-                    menus.insert(vec![base[0], base[1], a, b], raw4);
+                    self.priority(&mut ids, suffix);
+                    let mut known = known2.clone();
+                    for n in 1..depth {
+                        let mut prefix = base.to_vec();
+                        prefix.extend_from_slice(&suffix[..n]);
+                        if let Some(&e) = menus.get(&prefix).and_then(|v| v.first()) {
+                            known.insert(self.entries[e].text, n + 2);
+                        }
+                    }
+                    self.postpone(&mut ids, &known);
+                    let mut code = base.to_vec();
+                    code.extend_from_slice(suffix);
+                    menus.insert(code, ids);
                 }
             }
             for task in tasks {
-                let row = &self.entries[by_text[&task[1]]];
                 let mut codes = HashSet::new();
                 codes.insert(base.to_vec());
-                for s in &row.sequences {
-                    for n in 1..=s.len().min(2) {
-                        let mut c = base.to_vec();
-                        c.extend_from_slice(&s.as_bytes()[..n]);
-                        codes.insert(c);
+                let routes: Vec<_> = if self.tone_in_sound {
+                    entries
+                        .iter()
+                        .copied()
+                        .filter(|&e| self.entries[e].text == task[1])
+                        .collect()
+                } else {
+                    vec![by_text[&task[1]]]
+                };
+                for e in routes {
+                    for s in &self.entries[e].sequences {
+                        for n in 1..=s.len().min(maximum - 2) {
+                            let mut c = base.to_vec();
+                            c.extend_from_slice(&s.as_bytes()[..n]);
+                            codes.insert(c);
+                        }
                     }
                 }
                 let mut best: Option<Outcome> = None;
@@ -162,7 +180,13 @@ impl Lexicon {
     }
     fn matches(&self, e: usize, suffix: &[u8]) -> bool {
         let r = &self.entries[e];
-        r.unknown && !r.literal || r.sequences.iter().any(|s| s.as_bytes().starts_with(suffix))
+        r.unknown && !r.literal
+            || self.tone_in_sound
+                && r.unknown_stroke
+                && r.sequences
+                    .iter()
+                    .any(|s| s.as_bytes().first() == suffix.first())
+            || r.sequences.iter().any(|s| s.as_bytes().starts_with(suffix))
     }
     fn priority(&self, ids: &mut [usize], suffix: &[u8]) {
         if self.tone && suffix.len() < 2 {
@@ -172,7 +196,7 @@ impl Lexicon {
             let r = &self.entries[e];
             if r.literal {
                 0
-            } else if r.unknown {
+            } else if r.unknown || self.tone && r.unknown_stroke {
                 2
             } else if !self.tone || r.exact.iter().any(|s| s.as_bytes() == &suffix[1..]) {
                 0
@@ -308,5 +332,30 @@ mod tests {
         };
         assert!(better(&short, &long));
         assert!(!better(&long, &short));
+    }
+    #[test]
+    fn first_choice_through_six_keys_beats_a_short_selection_path() {
+        let selected = Outcome {
+            code: b"ab".to_vec(),
+            rank: 2,
+            motor: 1.0,
+            aux: 0,
+        };
+        let first = Outcome {
+            code: b"abuiou".to_vec(),
+            rank: 1,
+            motor: 900.0,
+            aux: 4,
+        };
+        assert!(better(&first, &selected));
+        assert!(!better(&selected, &first));
+    }
+    #[test]
+    fn unknown_stroke_symbols_keep_the_native_tone_gate() {
+        let mut lex = fixture();
+        lex.entries[0].unknown_stroke = true;
+        lex.entries[0].sequences = vec!["a".into()];
+        assert!(lex.matches(0, b"aui"));
+        assert!(!lex.matches(0, b"ui"));
     }
 }

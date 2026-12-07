@@ -32,7 +32,8 @@ export function buildSingleLexicon(d: any, names: string[]) {
 		order++;
 		if (
 			!reading ||
-			!/^\p{Script=Han}$/u.test(text) ||
+			[...text].length !== 1 ||
+			/^[\x00-\x7f]$/.test(text) ||
 			excluded.has(text) ||
 			!Number.isFinite(Number(w))
 		)
@@ -61,6 +62,7 @@ export function buildSingleLexicon(d: any, names: string[]) {
 				order,
 				sequences,
 				unknown: metadata.unknownShape,
+				unknownStroke: metadata.unknownStroke,
 				exact: metadata.exactStrokeKeys,
 				literal: false,
 			});

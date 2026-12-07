@@ -7,6 +7,7 @@ import { neutralWordReadings } from "../lib/neutral-readings";
 import { excludeOneKeyCharacters } from "./ckt61-single-policy";
 import { applySingleMain } from "./ckt61-single-main";
 import { buildSingleLexicon } from "./ckt61-single-lexicon";
+import { ckt61ErrorProfile } from "./ckt61-error-profile";
 const { symbolic } = require("../research/ckt61-template.js");
 const { abaCode } = require("../research/ckt61-aba.js");
 const id = process.argv[2] || "rc26-shape";
@@ -15,6 +16,15 @@ const base = ["rc26-shape", "rc26-tone", "zhudao"].includes(id)
 	? "output/ckt61-aba/templates"
 	: "output/ckt61-base99/templates";
 const d = deserialize(readFileSync(`${base}/${id}.compact.bin`));
+for (const p of Object.keys(d.motorHashes))
+	if (p.endsWith("error-profile-all-roles.json")) {
+		const restored = ckt61ErrorProfile(
+			"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+		);
+		const expected = d.motorHashes[p];
+		delete d.motorHashes[p];
+		d.motorHashes[restored] = expected;
+	}
 d.abaOwners ??= [];
 d.abaPrefixIds ??= [];
 const source = deserialize(
@@ -24,6 +34,21 @@ const nameIds = new Map(source.names.map((n: string, i: number) => [n, i]));
 const tokens = (code: string) =>
 	[...symbolic(code, code.length, 2)].map((c: any) => c.charCodeAt(0) - 256);
 const hashes: any = {};
+// Candidate frequency is distinct from task mass and from legacy order slots.
+const priorityWeights = new Float64Array(source.names.length);
+for (const file of ["snow_pinyin.dict.yaml", "snow_pinyin.base.dict.yaml"]) {
+	for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+		const [text, _reading, value] = line.split("\t");
+		const ti = nameIds.get(text),
+			weight = Number(value);
+		if (ti !== undefined && Number.isFinite(weight))
+			priorityWeights[ti as number] = Math.max(
+				priorityWeights[ti as number],
+				weight,
+			);
+	}
+}
+d.priorityWeights = priorityWeights;
 const readingPolicyFile = "scripts/data/ckt61-single-main-readings.json";
 const readingPolicy = JSON.parse(readFileSync(readingPolicyFile, "utf8"));
 if (
