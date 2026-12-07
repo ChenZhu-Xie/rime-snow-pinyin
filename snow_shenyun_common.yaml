@@ -1,5 +1,5 @@
 # 冰雪鹤道 / 冰雪鹤拼共用配置
-# 21×26 RC26-39a5bfdc045342cd（RC26-39a5bfdc045342cd）。
+# 21×26 FINAL_M2_D2_CGX（FINAL_M2_D2_CGX）。
 
 __include: snow_pinyin.schema.yaml:/
 
@@ -68,7 +68,7 @@ word_length:
   layout: 21x26
 
 shenyun_algebra:
-  # RC26-39a5bfdc045342cd；由 scripts/generate-layout-algebra.ts 生成。
+  # FINAL_M2_D2_CGX；由 scripts/generate-layout-algebra.ts 生成。
   - erase/^(hng|m|n|ng|ê)\d$/
   - xform/(^| )r5(?= |$)/$1er5/
   - xform/([jqx])uan(?=\d)/$1van/
@@ -77,14 +77,14 @@ shenyun_algebra:
   - xform/([jqx])u(?=\d)/$1v/
   - xform/ue(?=\d)/ve/
   - xform/(^| )yu/$1Wv/
-  - xform/(^| )(?=a)/$1Y/
-  - xform/(^| )(?=e)/$1Y/
-  - xform/(^| )(?=o)/$1Y/
+  - xform/(^| )(?=a)/$1J/
+  - xform/(^| )(?=e)/$1J/
+  - xform/(^| )(?=o)/$1J/
   - xform/(^| )y/$1W/
-  - xform/(^| )w/$1J/
+  - xform/(^| )w/$1Y/
   - xform/(^| )ch/$1X/
   - xform/(^| )sh/$1V/
-  - xform/(^| )zh/$1S/
+  - xform/(^| )zh/$1Q/
   - xform/(^| )b/$1B/
   - xform/(^| )c/$1C/
   - xform/(^| )d/$1D/
@@ -99,43 +99,43 @@ shenyun_algebra:
   - xform/(^| )p/$1P/
   - xform/(^| )q/$1F/
   - xform/(^| )r/$1R/
-  - xform/(^| )s/$1Q/
+  - xform/(^| )s/$1S/
   - xform/(^| )t/$1T/
   - xform/(^| )x/$1Y/
   - xform/(^| )z/$1Z/
-  - xform/iang(?=\d)/C/
+  - xform/iang(?=\d)/G/
   - xform/iong(?=\d)/M/
-  - xform/uang(?=\d)/C/
+  - xform/uang(?=\d)/G/
   - xform/ang(?=\d)/N/
   - xform/eng(?=\d)/J/
   - xform/ian(?=\d)/S/
-  - xform/iao(?=\d)/X/
-  - xform/ing(?=\d)/Q/
+  - xform/iao(?=\d)/Z/
+  - xform/ing(?=\d)/E/
   - xform/ong(?=\d)/M/
-  - xform/uai(?=\d)/Q/
-  - xform/uan(?=\d)/T/
-  - xform/van(?=\d)/T/
-  - xform/ai(?=\d)/F/
-  - xform/an(?=\d)/L/
-  - xform/ao(?=\d)/K/
-  - xform/ei(?=\d)/E/
+  - xform/uai(?=\d)/E/
+  - xform/uan(?=\d)/R/
+  - xform/van(?=\d)/R/
+  - xform/ai(?=\d)/X/
+  - xform/an(?=\d)/O/
+  - xform/ao(?=\d)/L/
+  - xform/ei(?=\d)/C/
   - xform/en(?=\d)/D/
-  - xform/er(?=\d)/E/
+  - xform/er(?=\d)/C/
   - xform/ia(?=\d)/B/
-  - xform/ie(?=\d)/Z/
-  - xform/in(?=\d)/R/
-  - xform/iu(?=\d)/W/
+  - xform/ie(?=\d)/W/
+  - xform/in(?=\d)/F/
+  - xform/iu(?=\d)/Q/
   - xform/ou(?=\d)/Y/
   - xform/ua(?=\d)/S/
   - xform/ui(?=\d)/P/
-  - xform/un(?=\d)/G/
-  - xform/uo(?=\d)/O/
+  - xform/un(?=\d)/T/
+  - xform/uo(?=\d)/K/
   - xform/ve(?=\d)/V/
-  - xform/vn(?=\d)/G/
+  - xform/vn(?=\d)/T/
   - xform/a(?=\d)/A/
   - xform/e(?=\d)/H/
   - xform/i(?=\d)/I/
-  - xform/o(?=\d)/O/
+  - xform/o(?=\d)/K/
   - xform/u(?=\d)/U/
   - xform/v(?=\d)/P/
   - xform/\d//

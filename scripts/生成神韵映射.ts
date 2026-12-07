@@ -37,7 +37,7 @@ for (const domain of ["21x21", "21x26"]) {
 				root,
 				"docs",
 				domain === "21x26"
-					? "shenyun-rc26-source.json"
+					? "shenyun-final-m2-d2-cgx-source.json"
 					: "shenyun-ued-source.json",
 			),
 			"utf8",
@@ -137,7 +137,7 @@ for (const domain of ["21x21", "21x26"]) {
 					root,
 					"docs",
 					domain === "21x26"
-						? "shenyun-rc26-source.json"
+						? "shenyun-final-m2-d2-cgx-source.json"
 						: "shenyun-ued-source.json",
 				),
 				"utf8",
@@ -194,7 +194,7 @@ for (const domain of ["21x21", "21x26"]) {
 		"docs",
 		domain === "21x21"
 			? "shenyun-ued-3158ce08b5bc-mapping.json"
-			: "shenyun-rc26-mapping.json",
+			: "shenyun-final-m2-d2-cgx-mapping.json",
 	);
 	const rendered = `${JSON.stringify(output, null, 2)}\n`;
 	if (process.argv.includes("--check")) {
