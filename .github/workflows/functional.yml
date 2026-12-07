@@ -75,6 +75,7 @@ jobs:
           lua5.4 spec/short_character.test.lua
           lua5.4 scripts/experiments/test-single-auxiliary-priority.lua
           lua5.4 spec/shortcut_priority.test.lua
+          lua5.4 spec/liandao-shortcuts.test.lua
           lua5.4 spec/initial_pair_query.test.lua
           lua5.4 spec/short_aux_query.test.lua
           lua5.4 spec/huandao-navigation.test.lua
@@ -128,7 +129,10 @@ jobs:
         run: |
           bun scripts/generate-layout-algebra.ts --check
           bun scripts/generate-jiandao-toned.ts --check
+          bun scripts/generate-liandao-mapping.ts --check
+          bun scripts/generate-liandao-shortcut-owners.ts --check
           bun test --cwd scripts fixed-corpus/test/jiandao-toned.test.ts
+          bun test --cwd scripts fixed-corpus/test/liandao-shortcuts.test.ts
           bun scripts/generate-huandao.ts --check
           bun test --cwd scripts fixed-corpus/test/huandao.test.ts
           bun test --cwd scripts fixed-corpus/test/character-reading-priorities.test.ts

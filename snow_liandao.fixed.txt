@@ -158,8 +158,7 @@ jn	间
 jp	借
 jq	近
 jr	卷
-js	九
-jsu	九 9
+js	九 9
 jt	既
 jw	架
 jx	加
@@ -188,16 +187,14 @@ le	绿
 lf	连
 lg	理
 lh	凉
-lk	零
-lkv	零 0
+lk	零 0
 ll	累
 lp	类
 lq	落
 lr	乱
 ls	留
 lt	利
-lw	六
-lwo	六 6
+lw	六 6
 lx	拉
 ly	浪
 lz	了
@@ -247,8 +244,7 @@ pw	触
 px	差
 py	唱
 pz	车
-qb	七
-qbv	七 7
+qb	七 7
 qd	取
 qf	钱
 qg	其
@@ -320,8 +316,7 @@ tz	贴
 wb	屋
 wf	玩
 wh	往
-wj	五
-wjv	五 5
+wj	五 5
 wk	文
 wl	伪
 wm	喔
@@ -420,6 +415,7 @@ kzu	追
 ldv	聊
 lfu	脸
 lsv	楼
+lwo	路
 lyo	亮
 mdu	秒
 mha	买
@@ -468,6 +464,29 @@ wg	外观
 wt	问题
 xj	现金
 yj	以及
+# 声声辅简词
+ggu	各个
+gta	沟通
+hgv	黄瓜
+hti	回头
+jji	拒绝
+jjo	究竟
+jju	解决
+qja	清洁
+qju	迄今
+qjv	七件
+rgi	若干
+rgo	让给
+rgv	二个
+wgv	五个
+wtu	外套
+wtv	五天
+xja	细节
+xji	虚假
+xjv	相近
+yja	已经
+yji	依据
+yjv	研究
 # 630
 ba	边
 baa	步骤
@@ -696,7 +715,7 @@ joa	结论
 joi	及时
 joo	决定
 jou	均为
-jov	究竟
+jov	家庭
 ju	几
 jua	既然
 jui	健身
@@ -864,7 +883,6 @@ qaa	情绪
 qai	取消
 qao	却又
 qau	清洗
-qav	清洁
 qi	全
 qia	其他
 qii	七个
@@ -918,7 +936,7 @@ rva	柔软
 rvi	日期
 rvo	认可
 rvu	然而
-rvv	若干
+rvv	安静
 sa	随
 saa	送给
 sai	看出
@@ -987,7 +1005,7 @@ wau	我没
 wav	无法
 wi	位
 wia	位置
-wii	五个
+wii	问候
 wio	我们
 wiu	文件
 wiv	完全
@@ -1008,7 +1026,7 @@ wva	完毕
 wvi	完整
 wvo	未来
 wvu	完成
-wvv	五天
+wvv	五三
 xa	消
 xaa	详细
 xai	消除

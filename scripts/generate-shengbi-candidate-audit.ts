@@ -10,6 +10,7 @@ const audit = JSON.parse(
 	| {
 			words: Record<string, string>;
 			coveredWithinThreeKeys: Record<string, string>;
+			initialPairs?: Record<string, string>;
 	  }
 	| undefined;
 if (!audit || !destination)
@@ -17,6 +18,10 @@ if (!audit || !destination)
 		"用法：bun scripts/generate-shengbi-candidate-audit.ts <21×21 schema_id> <输出文件>",
 	);
 const words = Object.values(audit.words);
+const owners = { ...audit.initialPairs, ...audit.words };
+const ownerByWord = Object.fromEntries(
+	Object.entries(owners).map(([code, word]) => [word, code]),
+);
 // 枚举物理路径而非静态模型的冠军：同一词可在多个码位首选，模型以词为键
 // 会合并这些入口；非空音节桶也要核对，不能只验证预测的声声空桶。
 const initials = "bpmfdtnlgkhjqxzcsrywe";
@@ -29,7 +34,15 @@ const codes = [...initials].flatMap((first) => [
 const spec = {
 	schema,
 	source_dir: rootPath(),
-	script: `short_words = {\n${words.map((word) => `  [${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
+	script:
+		schema === "snow_liandao"
+			? `short_word_owners = {\n${Object.entries(ownerByWord)
+					.map(
+						([word, code]) =>
+							`  [${JSON.stringify(word)}] = ${JSON.stringify(code)},`,
+					)
+					.join("\n")}\n}`
+			: `short_words = {\n${words.map((word) => `  [${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
 	deploy: {
 		three_key_collision: {
 			patch: {
@@ -39,9 +52,23 @@ const spec = {
 			tests: codes.map((code) => ({
 				send: code,
 				assert:
-					'(cand[1] == nil or not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
+					schema === "snow_liandao"
+						? `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text] == ${JSON.stringify(code)}) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))`
+						: '(cand[1] == nil or not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
 			})),
 		},
+		...(schema === "snow_liandao" && {
+			shortcut_ownership: {
+				patch: {
+					"translator/enable_user_dict": false,
+					"translator/enable_schema_user_dict": false,
+				},
+				tests: Object.entries(owners).map(([code, word]) => ({
+					send: code,
+					assert: `cand[1] ~= nil and cand[1].text == ${JSON.stringify(word)}`,
+				})),
+			},
+		}),
 	},
 };
 const path = resolve(destination);

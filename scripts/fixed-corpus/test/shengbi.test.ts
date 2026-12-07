@@ -24,13 +24,18 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 	>;
 };
 
-test("五套 21×21 的 630 区全部占用，补位不再留下空桶", () => {
+test("五套 21×21 的 630 区按真实可用词分配；莲道去重后的空槽保持空置", () => {
 	for (const [schema, data] of Object.entries(audit.schemas)) {
 		assert.equal(Object.keys(data.characters).length, 105, schema);
-		assert.deepEqual(data.vacantWordCodes, [], schema);
+		assert.deepEqual(
+			data.vacantWordCodes,
+			schema === "snow_liandao" ? ["qav", "xii"] : [],
+			schema,
+		);
 		assert.equal(
 			Object.keys(data.words).length +
-				Object.keys(data.fallbackCharacters).length,
+				Object.keys(data.fallbackCharacters).length +
+				data.vacantWordCodes.length,
 			525,
 			schema,
 		);

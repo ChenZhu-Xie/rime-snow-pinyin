@@ -1184,7 +1184,14 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 			const word = numberWordByDigits.get(digit)!;
 			const sound = algebra.apply(numberReadings[Number(digit)]);
 			const nextCode = code.length === 1 ? sound[0] : sound + code.slice(2);
-			(code.length === 1 ? ones : singles).set(nextCode, `${word} ${digit}`);
+			// 数字别名跟随已有最短固顶，不能让同一个数字汉字重复占声韵与补辅位。
+			const existing = [...singles].find(([, text]) =>
+				text.split(" ").includes(word),
+			)?.[0];
+			(code.length === 1 ? ones : singles).set(
+				code.length === 1 ? nextCode : (existing ?? nextCode),
+				`${word} ${digit}`,
+			);
 			continue;
 		}
 		if (code.length <= 2) continue;
@@ -1247,8 +1254,15 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 
 function main() {
 	let stale = false;
+	const only = process.argv
+		.find((arg) => arg.startsWith("--schema="))
+		?.slice(9);
+	if (only && only !== "snow_liandao")
+		throw new Error("定向生成目前仅支持 --schema=snow_liandao");
 	const numberCodes = new Map<string, string[]>();
-	for (const target of targets) {
+	for (const target of targets.filter(
+		(target) => !only || target.schema === `${only}.schema.yaml`,
+	)) {
 		// Release transient dictionary expansions before the next independent schema.
 		if (typeof Bun !== "undefined") Bun.gc(true);
 		const source = read(target.fixed);
@@ -1267,6 +1281,20 @@ function main() {
 			writeFileSync(resolve(root, target.fixed), rendered, "utf8");
 			console.log(`已更新 ${target.fixed}`);
 		}
+	}
+	if (only) {
+		const auditPath = "config/shengbi-shortcuts.json";
+		const audit = JSON.parse(read(auditPath));
+		audit.schemas[only] = shengbiAudit.get(only);
+		const serialized = `${JSON.stringify(audit, null, 2)}\n`;
+		if (process.argv.includes("--check")) {
+			if (read(auditPath) !== serialized) {
+				console.error(`${auditPath} 的莲道审计未同步`);
+				stale = true;
+			}
+		} else writeFileSync(resolve(root, auditPath), serialized);
+		if (stale) process.exitCode = 1;
+		return;
 	}
 	const path = "config/shenyun-21x26-number-codes.json";
 	const config = {

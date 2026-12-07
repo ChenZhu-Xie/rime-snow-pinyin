@@ -3,11 +3,13 @@
 
 local snow = require "snow.snow"
 local order = require "snow.shortcut_order"
+local shortcut_priority = require "snow.shortcut_priority"
 
 ---@class ShortCharacterEnv: Env
 ---@field short_codes table<string, string>
 ---@field abb_codes table<string, boolean>
 ---@field profile boolean
+---@field shortcut_owners ShortcutOwners|nil
 
 local filter = {}
 
@@ -34,6 +36,9 @@ end
 function filter.init(env)
   env.short_codes, env.abb_codes = filter.load_codes(env)
   env.profile = os.getenv("SNOW_SHORT_PROFILE") == "1"
+  if env.engine.schema and env.engine.schema.schema_id == "snow_liandao" then
+    env.shortcut_owners = shortcut_priority.load("snow_liandao")
+  end
 end
 
 ---@param candidate Candidate
@@ -65,8 +70,15 @@ function filter.func(translation, env)
   local examined, accepted = 0, 0
   order.stream(translation, function(candidate)
     return filter.needs_postponing(candidate, input, context, env.short_codes)
+        or shortcut_priority.needs_postponing(candidate, input, context, env.shortcut_owners)
   end, function(candidate)
     if env.profile then examined = examined + 1 end
+    -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留。
+    local owner = env.shortcut_owners and env.shortcut_owners.words[candidate.text]
+    if owner and owner ~= input and input:len() <= 3
+        and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
+      return false
+    end
     -- 同码长迁移：揉搓的三键简词归 rov；二键、标准四码与补辅不删候选。
     local relocated_code = env.short_codes[candidate.text]
     if candidate.text == "揉搓" and relocated_code == "rov" and input:len() == 3 and input ~= relocated_code

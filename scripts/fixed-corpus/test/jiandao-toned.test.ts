@@ -44,11 +44,16 @@ test("冰雪莲道逐条复现 WSX 四列 n/v 联动 QR 型的 1407 个音节，
 	assert.equal(mapping.memoryLower, 15);
 	assert.equal(mapping.ordinaryInitialDisplacements, 2);
 	const frozen = JSON.parse(read("docs/liandao-wsx4-source.json"));
-	assert.deepEqual(mapping.referenceTonedCodes, Object.fromEntries(
-		frozen.pinyin.flatMap((pinyin: string, i: number) => frozen.tonedCodes[i].flatMap(
-			(code: string | null, tone: number) => code ? [[pinyin + (tone + 1), code.toLowerCase()]] : [],
-		)),
-	));
+	assert.deepEqual(
+		mapping.referenceTonedCodes,
+		Object.fromEntries(
+			frozen.pinyin.flatMap((pinyin: string, i: number) =>
+				frozen.tonedCodes[i].flatMap((code: string | null, tone: number) =>
+					code ? [[pinyin + (tone + 1), code.toLowerCase()]] : [],
+				),
+			),
+		),
+	);
 	assert.equal(frozen.researchSummary.collisionBuckets, 378);
 	assert.equal(frozen.previousLayoutAudit.collisionBuckets, 392);
 	assert.equal(Object.keys(mapping.referenceTonedCodes).length, 1407);

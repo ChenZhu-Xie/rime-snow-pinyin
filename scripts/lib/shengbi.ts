@@ -87,6 +87,7 @@ export const shengbiAudit = new Map<
 		strokeCodes?: string[];
 		words: Record<string, string>;
 		coveredWithinThreeKeys: Record<string, string>;
+		initialPairs?: Record<string, string>;
 		vacantWordCodes: string[];
 	}
 >();
@@ -439,9 +440,47 @@ export function migrateShengbiFixed(
 				return [code, text.split(" ")[0]];
 			}),
 	);
-	for (const [code, pool] of [...pairPools].sort(
-		([a], [b]) => a.length - b.length || a.localeCompare(b),
-	)) {
+	// 莲道联合分配 SS／SSB；显式首选也不能在另一声声路径重复占位。
+	// 其他方案继续保留各自现有合同。
+	const uniquePairs =
+		schema === "snow_liandao"
+			? new Map(
+					[
+						...allocateUnique(
+							new Map(
+								[...pairPools].map(([code, pool]) => [
+									code,
+									[...pool]
+										.filter(
+											([word, weight]) =>
+												weight >= 1_000 && isGeneralFixedWord(word),
+										)
+										.map(([word, weight]) => ({
+											word,
+											weight,
+											preferred: fixedRows.get(code) === word,
+										})),
+								]),
+							),
+							(code) => code.length,
+							(a, b) =>
+								Number(b.preferred) - Number(a.preferred) ||
+								compareFunctional(a, b),
+						),
+					].map(([code, choice]) => [code, choice.word]),
+				)
+			: undefined;
+	if (uniquePairs) {
+		used.clear();
+		for (const [word, code] of covered)
+			if (pairPools.has(code)) covered.delete(word);
+		for (const [code, word] of uniquePairs) covered.set(word, code);
+	}
+	for (const [code, pool] of uniquePairs
+		? []
+		: [...pairPools].sort(
+				([a], [b]) => a.length - b.length || a.localeCompare(b),
+			)) {
 		// 空桶路径在 shape_filter 中只保留二字词；旧兼容音码上的单字固顶
 		// 也会被过滤，不能把它当作拦住简词的首选。
 		const fixed = fixedRows.get(code);
@@ -544,6 +583,9 @@ export function migrateShengbiFixed(
 		coveredWithinThreeKeys: Object.fromEntries(
 			[...covered].sort(([a], [b]) => compareText(a, b)),
 		),
+		...(uniquePairs && {
+			initialPairs: Object.fromEntries([...uniquePairs].sort()),
+		}),
 		vacantWordCodes: [...initials]
 			.flatMap((first) =>
 				[...semantics.shapeKeysByMeaning].flatMap((second) =>
@@ -595,13 +637,28 @@ export function migrateShengbiFixed(
 		if (line.startsWith("#")) {
 			section = line.slice(1).trim();
 			output.push(line);
+			if (uniquePairs && section === "二简词") {
+				output.push(
+					...[...uniquePairs]
+						.filter(([code]) => code.length === 2)
+						.sort()
+						.map(([code, word]) => `${code}\t${word}`),
+				);
+				output.push(
+					"# 声声辅简词",
+					...[...uniquePairs]
+						.filter(([code]) => code.length === 3)
+						.sort()
+						.map(([code, word]) => `${code}\t${word}`),
+				);
+			}
 			if (section === "630")
 				output.push(
 					...[...shortcuts].sort().map(([code, word]) => `${code}\t${word}`),
 				);
 			continue;
 		}
-		if (section === "630") continue;
+		if (section === "630" || (uniquePairs && section === "二简词")) continue;
 		if (!line.includes("\t")) {
 			output.push(line);
 			continue;
