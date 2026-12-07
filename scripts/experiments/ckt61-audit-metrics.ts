@@ -4,6 +4,26 @@ export interface AuditObservation {
 	completed: boolean;
 	pages?: { page: number; candidates: string[]; last?: boolean }[];
 }
+export interface AuditFinding {
+	endpointMatch: boolean | null;
+	actualRank: number | null;
+	missedAnyFirst: boolean;
+	missedShorterFirst: boolean;
+	commitAudit?: {
+		predictedCommitValid: boolean | null;
+		bestCommitValid: boolean | null;
+	};
+}
+/** A known non-first candidate is not a broken first-choice submission. */
+export function auditHasFailure(x: AuditFinding): boolean {
+	return (
+		x.endpointMatch !== true ||
+		x.missedAnyFirst ||
+		x.missedShorterFirst ||
+		(x.actualRank === 1 && x.commitAudit?.predictedCommitValid === false) ||
+		x.commitAudit?.bestCommitValid === false
+	);
+}
 /** Fixed confirmation key is retained; Shift is one press per consecutive run. */
 export function auditPhysicalKeys(code: string) {
 	return (

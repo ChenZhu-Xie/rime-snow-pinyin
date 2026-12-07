@@ -3,8 +3,22 @@ import { test } from "node:test";
 import {
 	auditEndpoint,
 	auditFirst,
+	auditHasFailure,
 	auditPhysicalKeys,
 } from "./ckt61-audit-metrics";
+
+test("a matching non-first rank is not a failure when Space selects another target", () => {
+	const row = {
+		endpointMatch: true,
+		actualRank: 15,
+		missedAnyFirst: false,
+		missedShorterFirst: false,
+		commitAudit: { predictedCommitValid: false, bestCommitValid: null },
+	};
+	assert.equal(auditHasFailure(row), false);
+	assert.equal(auditHasFailure({ ...row, actualRank: 1 }), true);
+	assert.equal(auditHasFailure({ ...row, missedShorterFirst: true }), true);
+});
 
 test("an absent first-page target is a known mismatch, not an unknown rank match", () => {
 	const o = { candidates: ["甲"], commit: "", completed: true };

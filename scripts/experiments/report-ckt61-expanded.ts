@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { auditHasFailure } from "./ckt61-audit-metrics";
 
 const out = "output/ckt61-prediction-audit/v6-expanded";
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -188,14 +189,7 @@ for (const row of scores.rows) {
 			.slice(0, 20),
 	};
 	const errors = cases
-		.filter(
-			(x) =>
-				x.endpointMatch !== true ||
-				x.missedAnyFirst ||
-				x.missedShorterFirst ||
-				x.commitAudit?.predictedCommitValid === false ||
-				x.commitAudit?.bestCommitValid === false,
-		)
+		.filter(auditHasFailure)
 		.sort((a, b) => a.length - b.length || b.weight - a.weight);
 	writeFileSync(
 		`${out}/${row.id}.errors.json`,
