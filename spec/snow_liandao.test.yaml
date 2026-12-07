@@ -62,9 +62,9 @@ deploy:
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "hav"
         assert: cand[1].text == "合法"
-      - send: "hfiv"
-        assert: (cand[1].text ~= "合法" and has("合法")) or error(probe())
-      - send: "hdfs"
+      - send: "hlfsai"
+        assert: cand[1].text == "合法" or error(probe())
+      - send: "hlfs"
         assert: has("合法")
   shengbi_sentence:
     options:
@@ -83,7 +83,7 @@ deploy:
     tests:
       - send: "b]"
         assert: commit == "不是"
-      - send: "bp]"
+      - send: "bw]"
         assert: commit == "不是"
   short_shape_and_stroke_sources:
     tests:
@@ -92,17 +92,17 @@ deploy:
         assert: commit == "不是"
       - send: "b["
         assert: commit == "不不"
-      - send: psoo
+      - send: skoo
         assert: (commit == nil and cand[1].text == "悃" and cand[2].text == "口") or error(failure_probe())
-      - send: ynoii
+      - send: ymoii
         assert: (commit == nil and cand[1].text == "奫" and cand[2].text == "曰") or error(failure_probe())
   word_length_selection:
     tests:
-      - send: "rgen{less}"
+      - send: "rgkn{less}"
         assert: commit == "人工智能"
-      - send: "rSgNeRn{Shift+comma}"
+      - send: "rKgMkTn{Shift+comma}"
         assert: commit == "人工智能"
-      - send: "pxfe{greater}"
+      - send: "sxfk{greater}"
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
@@ -110,7 +110,7 @@ deploy:
   entry_contract:
     tests:
       # 生僻字退出三级固顶后仍可通过合法音形码找到。
-      - send: swo
+      - send: ppo
         assert: has("㬚")
   traditional_entry_contract:
     options:
@@ -124,114 +124,115 @@ deploy:
       - send: rmoi
         assert: cand[1].text == "嗯"
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
-      - send: xkd
+      - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil
-      - send: xkdY
+      - send: xedY
         assert: cand[1].text == "新时代" and commit == nil
-      # CR-REF 的音节和纯形辅：冰 bz、雪 xd、拼 pn；QZ 已改为 qiang1。
-      - send: bz
+      # WSX 四列的带调音节和纯形辅：冰 bm、雪 xl、拼 cm；qz 为 qie1。
+      - send: bm
         assert: has("冰")
-      - send: xd
-        assert: cand[1].text == "写" and cand[2].text == "O" and cand[3].text == "o"
-      - send: pn
-        assert: cand[1].text == "哭" and has("拼")
+      - send: xl
+        assert: cand[1].text == "写" and cand[2].text == "I" and cand[3].text == "i"
+      - send: cm
+        assert: cand[1].text == "坡" and has("拼")
       - send: qx
-        assert: cand[1].text == "掐"
-      - send: qm
-        assert: has("秋")
-      - send: qz
+        assert: cand[1].text == "秋" and has("掐")
+      - send: qn
         assert: has("枪") and not has("掐") and not has("秋")
-      - send: bzxd
+      - send: bmxl
         assert: cand[1].text == "冰雪" or error(probe())
       # 二字 21：雪首辅 v、冰首辅 o，六字母后不能再追加形辅。
-      - send: bzxdvo
+      - send: bmxlvo
         assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪") or error(probe())
-      - send: bzxdvoa
+      - send: bmxlvoa
         assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪" and not preedit:find("voa", 1, true)) or error(probe())
       # 三字 231：入 u、法 a、输 v；四字 14：人 i、能 a。
-      - send: krfuav
+      - send: erfuav
         assert: cand[1].text == "输入法"
-      - send: rgenia
+      - send: rgknia
         assert: cand[1].text == "人工智能"
       # 单字最多追加四辅，雪的实际形码为 voav。
-      - send: xdvoav
+      - send: xlvoav
         assert: has("雪")
-      - send: xdvoava
+      - send: xlvoava
         assert: has("雪") and not preedit:find("voava", 1, true)
       # 630 按新声母重映射兰道；每类固顶仅选一例。
-      - send: p
+      - send: c
         assert: cand[1].text == "跑"
   learned_postponement:
     tests:
-      - send: "bzxd bzxd"
+      - send: "bmxl bmxl"
         assert: cand[1].text == "冰雪" and commit == "冰雪"
-      - send: bzxdvo
+      - send: bmxlvo
         assert: cand[1].text == "冰鞋" and rank("冰雪") == 2 and commit == nil
-      - send: bzxdvo{BackSpace}{BackSpace}
+      - send: bmxlvo{BackSpace}{BackSpace}
         assert: cand[1].text == "冰雪" and commit == nil
   initial_pair:
     tests:
-      # rf 在当前系统词典的运行时口径中为空，标准 21 的反序是 12。
-      # 软 va、饭 ua；热 i、敷 v，第一辅即可排除另一条路径。
-      - send: rf
-        assert: has("软饭") and has("热敷")
-      - send: rfv
-        assert: has("软饭") and not has("热敷") and comment("软饭"):find("形₁₁₂₂", 1, true) ~= nil
-      - send: rfva
-        assert: has("软饭")
-      - send: rfvau
-        assert: has("软饭")
-      - send: rfvaua
-        assert: (cand[1].text == "软风" and cand[2].text == "软饭") or error(probe())
-      - send: rfvauao
-        assert: (cand[1].text == "软风" and cand[2].text == "软饭" and not preedit:find("vauao", 1, true)) or error(probe())
-      # kg 有本地大字集异读「杓 shuo2」，不可作为声声空桶。
-      - send: kg
-        assert: cand[1].text == "杓" and not has("说过") or error(probe())
-      - send: kgv
-        assert: has("杓") and not has("说过") or error(probe())
-      # 固顶二简词也走反序两辅；成 vu、功 vi。
-      - send: sg
-        assert: cand[1].text == "成功" or error(probe())
-      - send: sgv
-        assert: has("成功") or error(probe())
-      - send: sgvu
-        assert: has("成功") or error(probe())
-      - send: sgvuv
-        assert: has("成功") or error(probe())
-      - send: sgvuvi
-        assert: (cand[1].text == "厨工" and cand[2].text == "成功") or error(probe())
-      # hf 空桶同时容纳回复和合法，按第一字的形辅区分。
-      - send: hfi
+      # rg 是运行时空桶：如 au、果 ia，按标准 21 的反序逐字取两辅。
+      - send: rg
+        assert: cand[1].text == "如果" or error(probe())
+      - send: rga
+        assert: not has("如果") and comment(cand[1].text):find("形₁₁₂₂", 1, true) ~= nil
+      - send: rgau
+        assert: has("如果")
+      - send: rgaui
+        assert: has("如果")
+      - send: rgauia
+        assert: cand[1].text ~= "如果" and has("如果") or error(probe())
+      - send: rgauiao
+        assert: has("如果") and not preedit:find("auiao", 1, true)
+      # 三键声声辅的归属同样独立，不能继续保留更短的「如果」。
+      - send: rgi
+        assert: cand[1].text == "若干" and not has("如果") or error(probe())
+      # ek 是本地实际占用音节；字母入口 xl 也不得作为声声桶。
+      - send: ek
+        assert: cand[1].text == "什" and not has("说过") or error(probe())
+      - send: xl
+        assert: cand[1].text == "写" and cand[2].text == "I" and cand[3].text == "i"
+      # 合法的 SBB 简词不再出现在其他三键首选，但标准声韵四码仍可输入。
+      - send: hlfs
         assert: has("合法")
-      - send: hfo
-        assert: not has("合法")
   mixed_spelling:
     tests:
       # 大写第二码补韵继续沿用兰道；三字简拼留在 abc 段。
-      - send: kNrPfS
+      - send: eBrWfS
         assert: has("输入法")
+      - send: dlxm
+        assert: has("哆啦A梦")
+  letters_and_numbers:
+    tests:
+      - send: "xl2"
+        assert: commit == "I"
+      - send: "xl3"
+        assert: commit == "i"
+      - send: "y2"
+        assert: commit == "1"
+      - send: "js2"
+        assert: commit == "9"
+      - send: "xlo"
+        assert: cand[1].text == "学"
   top:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
-      - send: bzxdpn
-        assert: commit == "冰雪" and has("扑")
-      # 已学习的「冰雪」仍在 bzxd 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
-      - send: bzxdbzxd
+      - send: bmxlcm
+        assert: commit == "冰雪" and cand[1].text == "坡"
+      # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
+      - send: bmxlbmxl
         assert: commit == "冰雪" and cand[1].text == "冰雪"
-      - send: krfuavbzxd
+      - send: erfuavbmxl
         assert: commit == "输入法" and cand[1].text == "冰雪"
-      # xdv 当前首选为鞋；后续 pn 顶屏该字，再显示哭。
-      - send: xdvpn
-        assert: (commit == "鞋" and cand[1].text == "哭") or error(failure_probe())
-      - send: bzxd;
+      # 学在 xlo 有明确三级固顶，下一声母顶出后显示新的二码固顶。
+      - send: xlocm
+        assert: (commit == "学" and cand[1].text == "坡") or error(failure_probe())
+      - send: bmxl;
         assert: commit == "冰雪的"
-      - send: bzxd/
+      - send: bmxl/
         assert: commit == "冰雪了"
   buffered:
     tests:
       # 目标已在首选时停止补辅，避免把后置后的新首选学进用户词典。
-      - send: "o bzxdkrf  bxkrF"
+      - send: "o bmxlerf  bxerF"
         assert: (cand[1] ~= nil and cand[1].text == "冰雪输入法") or error(probe())
   advanced:
     tests:

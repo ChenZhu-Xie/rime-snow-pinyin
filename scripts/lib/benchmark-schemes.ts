@@ -115,7 +115,7 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "liandao",
 		schemaId: "snow_liandao",
-		name: "冰雪莲道（CR-REF-7e650f7a4c 21×21 带调）",
+		name: "冰雪莲道（T2121-WSX4-G8-M15-NV-QR 21×21 带调）",
 		shortName: "冰雪莲道",
 		capacity: "21x21",
 		soundLayout: "liandao",

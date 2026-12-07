@@ -530,7 +530,7 @@ test("moved initials pair source keycaps with target labels by distinct colors",
 		"snow_sipin.svg": "",
 		"snow_lanpin.svg": "KS",
 		"snow_landao.svg": "KS",
-		"snow_liandao.svg": "KS",
+		"snow_liandao.svg": "KP",
 		"snow_sanpin.svg": "",
 		"snow_jiandao.svg": "",
 		"snow_hedao.svg": "QWSYX",
@@ -871,8 +871,9 @@ test("带调主码图保持跨排韵组颜色，纯形辅与无调主码图保�
 				colors.set(final, color);
 			}
 		}
-		assert.equal(colors.size, 10);
-		assert.equal(new Set(colors.values()).size, 10);
+		const groupCount = name === "snow_liandao" ? 8 : 10;
+		assert.equal(colors.size, groupCount);
+		assert.equal(new Set(colors.values()).size, groupCount);
 	}
 	const sword = read("lua/snow/keymaps/snow_liandao.svg");
 	for (const key of "AVUIO") {
