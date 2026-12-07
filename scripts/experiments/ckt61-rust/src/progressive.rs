@@ -1207,19 +1207,26 @@ fn policy_tokens(d: &Data, policy: &Value) -> Result<Option<(Vec<u8>, Vec<bool>)
         }
         return Ok(None);
     }
-    let mut positions = [[0usize; 2]; 3];
-    for (i, default) in ["21", "12", "23"].into_iter().enumerate() {
+    let c21 = d.capacity == "21x21";
+    let defaults = if c21 {
+        ["21", "231", "14"]
+    } else {
+        ["21", "12", "23"]
+    };
+    let mut positions: [Vec<usize>; 3] = std::array::from_fn(|_| Vec::new());
+    for (i, default) in defaults.into_iter().enumerate() {
         let text = policy[format!("word{}", i + 2)]
             .as_str()
             .unwrap_or(default)
             .as_bytes();
-        if text.len() != 2
-            || text[0] == text[1]
+        let expected = if c21 && i == 1 { 3 } else { 2 };
+        if text.len() != expected
+            || text.iter().enumerate().any(|(j, p)| text[..j].contains(p))
             || text.iter().any(|&p| p < b'1' || p > b'1' + (i + 1) as u8)
         {
-            return Err("word auxiliary policy requires two distinct in-range positions".into());
+            return Err("word auxiliary policy requires distinct in-range positions at the capacity's standard suffix length".into());
         }
-        positions[i] = [(text[0] - b'1') as usize, (text[1] - b'1') as usize];
+        positions[i] = text.iter().map(|p| (p - b'1') as usize).collect();
     }
     let mut tokens = d.tokens.clone();
     let mut valid = vec![true; d.signature_offsets.len() - 1];
@@ -1230,7 +1237,9 @@ fn policy_tokens(d: &Data, policy: &Value) -> Result<Option<(Vec<u8>, Vec<bool>)
         }
         let start = d.signature_offsets[s];
         let end = d.signature_offsets[s + 1];
-        if main as usize >= end - start || end - start - main as usize > 2 {
+        if main as usize >= end - start
+            || end - start - main as usize > positions[length as usize - 2].len()
+        {
             return Err("invalid word auxiliary suffix".into());
         }
         let shapes = [a, b, c, e];
@@ -1333,6 +1342,30 @@ fn native_reading_merge(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn auxiliary_policy_2121_preserves_three_distinct_word3_positions() {
+        let mut d: Data = serde_json::from_value(json!({
+            "version":1,"id":"policy-2121","capacity":"21x21","taskHash":"test",
+            "signatureOffsets":[0,6,12,18],"tokens":[0,1,2,52,56,60,0,156,1,156,52,56,0,1,2,3,52,64],
+            "competitorOffsets":[0,0,0,0],"competitorIds":[],"order":[],"lengths":[],
+            "taskOffsets":[0],"routeIds":[],"routeAux":[],"targets":[],"weights":[],"taskLengths":[],"taskFixed":[],"fixed":[],
+            "wordAuxiliaryPositions":[[0,3,3,52,56,60,255],[1,4,2,52,56,255,255],[2,4,4,52,56,60,64]]
+        })).unwrap();
+        let (tokens, valid) = policy_tokens(&d, &Value::Null).unwrap().unwrap();
+        assert_eq!(&tokens[..3], &[0, 1, 2]);
+        assert_eq!(&tokens[3..6], &[56, 60, 52]);
+        assert_eq!(&tokens[10..12], &[56, 52]);
+        assert_eq!(&tokens[16..18], &[52, 64]);
+        assert_eq!(valid, vec![true, true, true]);
+        let (tokens, _) = policy_tokens(&d, &json!({"word3":"123"})).unwrap().unwrap();
+        assert_eq!(&tokens[3..6], &[52, 56, 60]);
+        for invalid in ["12", "112", "412", "1234"] {
+            assert!(policy_tokens(&d, &json!({"word3":invalid})).is_err());
+        }
+        d.word_auxiliary_positions[0][4] = 255;
+        let (_, valid) = policy_tokens(&d, &Value::Null).unwrap().unwrap();
+        assert_eq!(valid, vec![false, true, true]);
+    }
     #[test]
     fn auxiliary_policy_reorders_only_the_word_suffix_and_rejects_missing_shapes() {
         let d: Data = serde_json::from_value(json!({

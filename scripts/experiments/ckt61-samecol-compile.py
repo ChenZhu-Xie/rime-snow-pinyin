@@ -74,7 +74,6 @@ def main():
     if c21:
         OUT = Path("output/ckt61-samecol-2121-v7")
     policy_ready = "--policy-ready" in sys.argv
-    assert not (c21 and policy_ready), "21x21 review preserves fixed 21/231/14"
     began = time.monotonic()
     d = json.loads((OUT / "dataset.json").read_text(encoding="utf8"))
     portfolio = json.loads((OUT / "source/portfolio.json").read_text(encoding="utf8"))

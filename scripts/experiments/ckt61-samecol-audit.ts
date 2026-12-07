@@ -24,14 +24,10 @@ const policyKey = policyAt >= 0 ? process.argv[policyAt + 1] : null;
 const policy = policyKey
 	? Object.fromEntries(policyKey.split("/").map((p, i) => [`word${i + 2}`, p]))
 	: null;
-assert.ok(
-	!c21 || !policy,
-	"21x21 review preserves the original auxiliary order",
-);
 const candidate = candidates.find((c: any) => c.id === id);
 assert.ok(candidate, "candidate not scored");
 const exe = resolve(
-	`output/ckt61-speed/${policy ? "rust-target-policy-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
+	`output/ckt61-speed/${policy ? (c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7") : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 const input = join(root, policy ? "policy-input.json" : "atomic-input.json");
 const out = join(
@@ -166,12 +162,18 @@ if (
 			...rules,
 		);
 		if (policy) {
+			// 21x21 algebra lives in the shared fragment, while translator patches live in the schema.
+			const policyFile = c21 ? join(source, `${schemaId}.schema.yaml`) : file;
+			const policySchema: any = c21
+				? load(readFileSync(policyFile, "utf8"))
+				: schema;
 			for (const [key, field] of [
 				["word2", "word_auxiliary_order"],
 				["word3", "three_word_auxiliary_order"],
 				["word4", "four_word_auxiliary_order"],
 			])
-				schema.patch[`translator/${field}`] = policy[key];
+				policySchema.patch[`translator/${field}`] = policy[key];
+			if (c21) writeFileSync(policyFile, dump(policySchema, { lineWidth: -1 }));
 		}
 		writeFileSync(file, dump(schema, { lineWidth: -1 }));
 	}

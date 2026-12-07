@@ -121,3 +121,17 @@ ckt61-samecol-2121-audit id="wsz4_m15_bp_9188":
 
 ckt61-samecol-2121-report:
     python scripts/experiments/report-ckt61-samecol-2121.py
+
+# 固定 wsx4_m15_bp_9175；三字三辅的 144 组合及六费用 4096 点网格。
+ckt61-word-policies-2121:
+    cargo build --release --manifest-path scripts/experiments/ckt61-rust/Cargo.toml --target-dir output/ckt61-speed/rust-target-policy-2121-v7
+    python scripts/experiments/ckt61-samecol-compile.py --2121 --policy-ready
+    bun scripts/experiments/score-ckt61-word-policies.ts --2121
+    python scripts/experiments/report-ckt61-word-policies.py --2121
+
+ckt61-word-policy-2121-audit policy="21/231/42":
+    bun scripts/experiments/ckt61-samecol-audit.ts wsx4_m15_bp_9175 --2121 --word-policy {{policy}} --prepare
+    bun scripts/experiments/ckt61-samecol-audit.ts wsx4_m15_bp_9175 --2121 --word-policy {{policy}}
+
+ckt61-word-policy-2121-replay policy="21/231/42":
+    bun scripts/experiments/verify-ckt61-cost-multipliers.ts --2121 --word-policy {{policy}}

@@ -3,11 +3,16 @@
 import hashlib
 import itertools
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
-OUT = Path("output/ckt61-samecol-v7")
-read = lambda p: json.loads(Path(p).read_text(encoding="utf8"))
+c21 = "--2121" in sys.argv
+OUT = Path("output/ckt61-samecol-2121-v7" if c21 else "output/ckt61-samecol-v7")
+
+
+def read(p):
+    return json.loads(Path(p).read_text(encoding="utf8"))
 
 
 def main():
@@ -133,13 +138,23 @@ def main():
         keys=np.array([r["key"] for r in rows]),
     )
     text = [
-        "# CKT 6.1 v7：只移 er 候选的标准辅序核算",
+        "# CKT 6.1 v7："
+        + ("wsx4_m15_bp_9175" if c21 else "只移 er 候选")
+        + "的标准辅序核算",
         "",
-        "枚举二字词 2 种、三字词 6 种、四字词 12 种，共 144 组合。单字、五字以上及 SBS 竞争辅序保持冻结；每种组合重新建桶、排名、选路。基准 21/12/23 的 366800 项完整结果哈希与旧固定模板相同。",
+        "枚举二字词 2 种、三字词 6 种、四字词 12 种，共 144 组合。"
+        + (
+            "三字词使用三辅，单字及五字以上保持冻结；"
+            if c21
+            else "单字、五字以上及 SBS 竞争辅序保持冻结；"
+        )
+        + "每种组合重新建桶、排名、选路。基准 "
+        + source["baselinePolicy"]
+        + " 的 366800 项完整结果哈希与旧固定模板相同。",
         "",
         "六种费用各取 1／2／3／5 倍，4096 个情景；经典参考使用相同参数，均值归一为 10。主结论仅限所列有限辅序与费用网格，不代表其他辅序结构或布局全空间。",
         "",
-        "| 倍率 | 最低辅序 | 最低 v7 | 21/12/23 v7 | 21/12/23 名次 |",
+        f"| 倍率 | 最低辅序 | 最低 v7 | {source['baselinePolicy']} v7 | {source['baselinePolicy']} 名次 |",
         "| --- | --- | ---: | ---: | ---: |",
     ]
     text += [
@@ -164,6 +179,18 @@ def main():
         "",
     ]
     (OUT / "word-policy-report.md").write_text("\n".join(text), encoding="utf8")
+    if c21:
+        native = (
+            OUT
+            / "native"
+            / (source["id"] + "__policy-" + ranking[0]["key"].replace("/", "-"))
+        )
+        if (native / "word.json").exists():
+            audit = [read(native / f"{kind}.json") for kind in ("single", "word")]
+            with (OUT / "word-policy-report.md").open("a", encoding="utf8") as file:
+                file.write(
+                    f"\n隔离空用户词典、无英数／固顶、保留均匀分页，原生终点／名次抽查 {sum(len(a['cases']) for a in audit)} 项，偏差 {sum(len(a['mismatches']) for a in audit)} 项；余差原文在 native/ 对应目录。基准已有『餐盒』同频合流／前缀历史余差，本轮不修改冻结 v7。\n"
+                )
     print(
         json.dumps(
             {

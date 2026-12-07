@@ -6,23 +6,34 @@ const { launch } = require("./benchmark-ckt61-resident.js");
 const { powerScores } = require("../research/ckt61-power.js");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const c21 = process.argv.includes("--2121");
+const policyAt = process.argv.indexOf("--word-policy");
+const policyKey = policyAt >= 0 ? process.argv[policyAt + 1] : null;
+assert.ok(
+	!policyKey || c21,
+	"policy replay currently targets wsx4_m15_bp_9175",
+);
+const policy = policyKey
+	? Object.fromEntries(policyKey.split("/").map((p, i) => [`word${i + 2}`, p]))
+	: null;
 const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
 const data = read(`${out}/${c21 ? "scores" : "neighbors-scores"}.json`);
 const config = read("scripts/data/ckt61-search-approximation.json");
-const ids = c21
-	? [
-			"wsz4_m15_bp_9188",
-			"wsx4_m15_bp_9175",
-			"wsx5_plm_m15_bp_9188",
-			"vsplit5_g8_m15_lowRpSfb_9224",
-		]
-	: [
-			"s8_qaz7_m15_rp34",
-			"s8_direct_kC_sP",
-			"s8_direct_kC_sP__er_to_0",
-			"s8_qaz7_m15_rp34__er_to_0",
-		];
-const factors = [2, 3, 5];
+const ids = policy
+	? ["wsx4_m15_bp_9175"]
+	: c21
+		? [
+				"wsz4_m15_bp_9188",
+				"wsx4_m15_bp_9175",
+				"wsx5_plm_m15_bp_9188",
+				"vsplit5_g8_m15_lowRpSfb_9224",
+			]
+		: [
+				"s8_qaz7_m15_rp34",
+				"s8_direct_kC_sP",
+				"s8_direct_kC_sP__er_to_0",
+				"s8_qaz7_m15_rp34__er_to_0",
+			];
+const factors = policy ? [1, 2, 3, 5] : [2, 3, 5];
 const fees = [
 	"firstAuxMs",
 	"secondAuxMs",
@@ -54,7 +65,7 @@ const args = [
 	"scripts/data/ckt61-search-approximation.json",
 ];
 const exe = resolve(
-	"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
+	`output/ckt61-speed/${policy ? "rust-target-policy-2121-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 const refs: any = Object.fromEntries(factors.map((f) => [f, {}]));
 for (const id of ["classic-shape", "classic-tone"]) {
@@ -83,22 +94,32 @@ for (const id of ["classic-shape", "classic-tone"]) {
 			await new Promise((r) => worker.child.once("exit", r));
 	}
 }
-const worker = launch(exe, [`${out}/atomic-input.json`, ...args]);
+const worker = launch(exe, [
+	`${out}/${policy ? "policy-input" : "atomic-input"}.json`,
+	...args,
+]);
 const records: any[] = [];
 try {
 	await worker.ready;
 	for (const id of ids) {
 		const expected = data.records.find((r: any) => r.id === id);
+		const expectedSample = policy
+			? read(`${out}/word-policies.json`).rows.find(
+					(r: any) => r.key === policyKey,
+				)
+			: expected.sample;
+		assert.ok(expectedSample, "policy not scored");
 		for (const factor of factors) {
 			const references = { q: data.references.q, costs: refs[factor] };
 			const actual = await worker.request({
 				id,
 				layout: expected.layout,
+				...(policy ? { wordAuxiliaryPolicy: policy } : {}),
 				options: { ...options(factor), references },
 			});
-			verify(actual.tracks, expected.sample.tracks, factor);
+			verify(actual.tracks, expectedSample.tracks, factor);
 			const analytic = powerScores(
-				{ ...refs[factor], [id]: costs(expected.sample.tracks, factor) },
+				{ ...refs[factor], [id]: costs(expectedSample.tracks, factor) },
 				data.references.q,
 			).scores[id];
 			assert.ok(
@@ -122,10 +143,11 @@ try {
 		await new Promise((r) => worker.child.once("exit", r));
 }
 writeFileSync(
-	`${out}/multiplier-replay.json`,
+	`${out}/${policy ? "policy-multiplier-replay" : "multiplier-replay"}.json`,
 	JSON.stringify(
 		{
 			factors,
+			...(policy ? { policy, policyKey } : {}),
 			scaledFees: fees,
 			q: data.references.q,
 			references: refs,

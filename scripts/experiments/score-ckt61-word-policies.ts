@@ -5,19 +5,22 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
-const out = "output/ckt61-samecol-v7";
-const id = "s8_qaz7_m15_rp34__er_to_0";
-const candidate = read(`${out}/neighbors-scores.json`).records.find(
-	(r: any) => r.id === id,
-);
-const references = read(`${out}/neighbors-scores.json`).references;
+const c21 = process.argv.includes("--2121");
+const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
+const id = c21 ? "wsx4_m15_bp_9175" : "s8_qaz7_m15_rp34__er_to_0";
+const scored = read(`${out}/${c21 ? "scores" : "neighbors-scores"}.json`);
+const candidate = scored.records.find((r: any) => r.id === id);
+const references = scored.references;
+const baselinePolicy = c21
+	? { word2: "21", word3: "231", word4: "14" }
+	: { word2: "21", word3: "12", word4: "23" };
 const args = [
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
 	"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
 	"scripts/data/ckt61-search-approximation.json",
 ];
 const exe = resolve(
-	"output/ckt61-speed/rust-target-policy-v7/release/ckt61-stream.exe",
+	`output/ckt61-speed/${c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7"}/release/ckt61-stream.exe`,
 );
 const digest = (v: any) =>
 	createHash("sha256").update(JSON.stringify(v)).digest("hex");
@@ -56,11 +59,12 @@ const pairs = (n: number) =>
 			.map((b) => `${a}${b}`),
 	);
 const policies = [
-	{ word2: "21", word3: "12", word4: "23" },
+	baselinePolicy,
 	...pairs(2).flatMap((word2) =>
-		pairs(3).flatMap((word3) =>
-			pairs(4).map((word4) => ({ word2, word3, word4 })),
-		),
+		(c21
+			? pairs(3).map((p) => p + [1, 2, 3].find((i) => !p.includes(String(i))))
+			: pairs(3)
+		).flatMap((word3) => pairs(4).map((word4) => ({ word2, word3, word4 }))),
 	),
 ].filter(
 	(p, i, a) =>
@@ -86,12 +90,20 @@ try {
 			);
 			assert.ok(Math.abs(r.score - candidate.sample.score) < 1e-12);
 		}
+		if (c21)
+			for (const track of [0, 4])
+				assert.deepEqual(
+					r.tracks[track],
+					candidate.sample.tracks[track],
+					`fixed track ${track} changed`,
+				);
 		const row = {
 			policy,
 			key: Object.values(policy).join("/"),
 			score: r.score,
 			tracks: r.tracks,
 			feeComponents: r.feeComponents,
+			feeComponentOrder: r.feeComponentOrder,
 			seconds: r.seconds,
 			peakMiB: r.memory.peakMiB,
 		};
@@ -104,10 +116,11 @@ try {
 					layout: candidate.layout,
 					references,
 					baselineHash,
-					baselinePolicy: "21/12/23",
+					baselinePolicy: Object.values(baselinePolicy).join("/"),
 					sourceHashes,
-					scope:
-						"standard 2/3/4 first-shape order; frozen single/long and SBS competition; each request rebuilds buckets and routes",
+					scope: c21
+						? "21x21 standard 2/3/4 first-shape orders (2/3/2 keys); frozen single/long; each request rebuilds buckets and routes"
+						: "standard 2/3/4 first-shape order; frozen single/long and SBS competition; each request rebuilds buckets and routes",
 					rows,
 				},
 				null,
