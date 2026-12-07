@@ -21,8 +21,8 @@
       "digit": "0",
       "han": "零",
       "pinyin": "ling2",
-      "shapeCode": "lq",
-      "toneCode": "lq",
+      "shapeCode": "le",
+      "toneCode": "le",
       "tonedShapeCode": "wre"
     },
     {
@@ -37,40 +37,40 @@
       "digit": "2",
       "han": "二",
       "pinyin": "er4",
-      "shapeCode": "yee",
-      "toneCode": "yea",
+      "shapeCode": "jce",
+      "toneCode": "jca",
       "tonedShapeCode": "rf"
     },
     {
       "digit": "3",
       "han": "三",
       "pinyin": "san1",
-      "shapeCode": "q",
-      "toneCode": "q",
+      "shapeCode": "s",
+      "toneCode": "s",
       "tonedShapeCode": "sm"
     },
     {
       "digit": "4",
       "han": "四",
       "pinyin": "si4",
-      "shapeCode": "qi",
-      "toneCode": "qi",
+      "shapeCode": "si",
+      "toneCode": "si",
       "tonedShapeCode": "sk"
     },
     {
       "digit": "5",
       "han": "五",
       "pinyin": "wu3",
-      "shapeCode": "ju",
-      "toneCode": "ju",
+      "shapeCode": "yu",
+      "toneCode": "yu",
       "tonedShapeCode": "pu"
     },
     {
       "digit": "6",
       "han": "六",
       "pinyin": "liu4",
-      "shapeCode": "lwo",
-      "toneCode": "lwa",
+      "shapeCode": "lqo",
+      "toneCode": "lqa",
       "tonedShapeCode": "wd"
     },
     {
@@ -93,8 +93,8 @@
       "digit": "9",
       "han": "九",
       "pinyin": "jiu3",
-      "shapeCode": "jw",
-      "toneCode": "jw",
+      "shapeCode": "jq",
+      "toneCode": "jq",
       "tonedShapeCode": "jt"
     },
     {

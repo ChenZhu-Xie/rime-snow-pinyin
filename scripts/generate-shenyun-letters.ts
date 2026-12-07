@@ -59,7 +59,7 @@ function renderFixedFile(filename: string) {
 	);
 	const letterLines = mapping.letters.map(({ letter, code }) => {
 		const first = currentCandidates.get(code)?.split(" ")[0];
-		if (!first || !/^\p{Script=Han}$/u.test(first)) {
+		if (!first || !/^(?:\p{Script=Han}|∅)$/u.test(first)) {
 			throw new Error(`${letter.toUpperCase()} 的 ${code} 没有汉字首选。`);
 		}
 		return `${code}\t${first} ${letter.toUpperCase()} ${letter}`;
