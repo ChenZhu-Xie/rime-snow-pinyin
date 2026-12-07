@@ -56,7 +56,7 @@ export function renderGiteeReadme(source: string) {
 export function updateGiteeReadme(check = false) {
 	const path = rootPath("README_CN.md");
 	const output = renderGiteeReadme(readFileSync(rootPath("README.md"), "utf8"));
-	if (output === readFileSync(path, "utf8")) {
+	if (output === readFileSync(path, "utf8").replaceAll("\r\n", "\n")) {
 		console.log("Gitee README 已同步。");
 	} else if (check) {
 		throw new Error(
