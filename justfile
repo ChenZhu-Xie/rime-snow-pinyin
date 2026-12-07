@@ -46,3 +46,20 @@ ckt61-audit-expanded id:
 
 ckt61-audit-report:
     bun scripts/experiments/report-ckt61-expanded.ts
+
+# CKT 6.1 v7 修正模型的同样本及独立补样审计；各阶段串行。
+ckt61-v7-namespace:
+    bun scripts/experiments/export-ckt61-v7-namespace.ts
+
+ckt61-v7-audit id:
+    bun scripts/experiments/prepare-ckt61-v7.ts {{id}}
+    bun scripts/experiments/audit-ckt61-v7.ts {{id}} --prepare
+    bun scripts/experiments/audit-ckt61-v7.ts {{id}} --single
+    bun scripts/experiments/audit-ckt61-v7.ts {{id}} --word
+    bun scripts/experiments/verify-ckt61-v7.ts {{id}}
+
+ckt61-v7-score:
+    bun scripts/experiments/score-ckt61-progressive.ts --prepared
+
+ckt61-v7-report:
+    bun scripts/experiments/report-ckt61-v7.ts

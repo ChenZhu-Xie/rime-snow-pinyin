@@ -1,8 +1,9 @@
-import { test, expect } from "bun:test";
+import { expect, test } from "bun:test";
 import {
 	ALL_BENCHMARK_SCHEMES,
 	ckt61StandardCodes,
 } from "../lib/benchmark-schemes";
+
 test("eight production adapters retain only standard main routes and semantic aux counts", () => {
 	for (const s of ALL_BENCHMARK_SCHEMES.filter(
 		(s) => !["sipin", "qingyun"].includes(s.id),
@@ -42,4 +43,45 @@ test("eight production adapters retain only standard main routes and semantic au
 				three.some((p) => p.mainLength === 4 && p.auxiliaryLength === 0),
 			).toBe(true);
 	}
+});
+test("classic standard singles use the production canonical fly-key branch without changing word aliases", () => {
+	for (const id of ["classic-shape", "classic-tone"] as const) {
+		const single = ckt61StandardCodes(id, "着", ["zhe5"]);
+		expect(single.every((r) => r.code.startsWith("qe"))).toBe(true);
+		const word = ckt61StandardCodes(id, "着手", ["zhe5", "shou3"]);
+		expect(word.some((r) => r.code.startsWith("fe"))).toBe(true);
+		// Calling word then single must not poison the sound cache.
+		expect(
+			ckt61StandardCodes(id, "着", ["zhe5"]).every((r) =>
+				r.code.startsWith("qe"),
+			),
+		).toBe(true);
+	}
+});
+test("three-initial vacant-aux routes retain both semantic families even when their physical codes coincide", () => {
+	const codes = ckt61StandardCodes("rc26-shape", "指的是", [
+		"zhi3",
+		"de5",
+		"shi4",
+	]);
+	expect(
+		codes.some(
+			(r) => r.code === "sdvi" && r.mainLength === 4 && r.auxiliaryLength === 0,
+		),
+	).toBe(true);
+	expect(
+		codes.some(
+			(r) => r.code === "sdvi" && r.mainLength === 3 && r.auxiliaryLength === 1,
+		),
+	).toBe(true);
+	const civil = ckt61StandardCodes("rc26-shape", "公务员", [
+		"gong1",
+		"wu4",
+		"yuan2",
+	]);
+	expect(
+		civil.some(
+			(r) => r.code === "gjwu" && r.mainLength === 3 && r.auxiliaryLength === 1,
+		),
+	).toBe(true);
 });

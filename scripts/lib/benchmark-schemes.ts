@@ -383,10 +383,17 @@ export function ckt61StandardCodes(
 		return [];
 	let combinations: string[][] = [[]];
 	for (const syllable of syllables) {
-		const key = `${id}:${syllable}`;
+		const key = `${id}:${syllables.length === 1 ? "single" : "word"}:${syllable}`;
 		let codes = ckt61Sounds.get(key);
 		if (!codes) {
-			codes = soundCodes(scheme, syllable);
+			codes =
+				scheme.soundLayout === "classic" && syllables.length === 1
+					? [
+							classicAlgebra
+								.apply(`${plainSyllable(syllable)}${toneOf(syllable) ?? "1"}`)
+								.slice(0, 2),
+						].filter((c) => /^[a-z]{2}$/.test(c))
+					: soundCodes(scheme, syllable);
 			ckt61Sounds.set(key, codes);
 		}
 		if (!codes.length) return [];
@@ -417,6 +424,18 @@ export function ckt61StandardCodes(
 					mainLength: main.length,
 					auxiliaryLength: code.length - main.length,
 				});
+			}
+			if (scheme.capacity === "21x26" && syllables.length === 3) {
+				let recovered = sounds.map((s) => s[0]).join("");
+				for (const key of sequence) {
+					if (!key) break;
+					recovered += key;
+					result.set(`${recovered}:vacant-three`, {
+						code: recovered,
+						mainLength: 3,
+						auxiliaryLength: recovered.length - 3,
+					});
+				}
 			}
 		}
 	}
@@ -453,7 +472,7 @@ export function passesUnknownShape(
 	return (
 		["oc21-shape", "classic-shape", "liandao"].includes(id) &&
 		[...text].length === 1 &&
-		!/^[\x00-\x7f]$/.test(text) &&
+		text.codePointAt(0)! >= 128 &&
 		!activeShapeCodes.get(text)
 	);
 }

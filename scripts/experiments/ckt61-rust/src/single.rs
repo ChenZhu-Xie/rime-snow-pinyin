@@ -26,6 +26,11 @@ struct Entry {
     unknown_stroke: bool,
     exact: Vec<String>,
     literal: bool,
+    #[serde(default = "default_true", rename = "occupiesBucket")]
+    occupies_bucket: bool,
+}
+fn default_true() -> bool {
+    true
 }
 pub(super) struct Outcome {
     pub code: Vec<u8>,
@@ -37,6 +42,16 @@ fn sound(tokens: [usize; 2], lookup: &[u8]) -> [u8; 2] {
     [lookup[tokens[0]], lookup[tokens[1]]]
 }
 impl Lexicon {
+    pub fn tone_in_query(&self) -> bool {
+        self.tone_in_sound
+    }
+    pub fn occupied_sounds(&self, lookup: &[u8]) -> HashSet<[u8; 2]> {
+        self.entries
+            .iter()
+            .filter(|e| e.occupies_bucket)
+            .map(|e| sound(e.sound, lookup))
+            .collect()
+    }
     pub fn evaluate(
         &self,
         lookup: &[u8],

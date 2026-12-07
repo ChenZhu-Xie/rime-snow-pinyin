@@ -25,6 +25,12 @@ struct Data {
     order: Vec<usize>,
     #[serde(default)]
     priority_weights: Vec<f64>,
+    #[serde(default)]
+    competition_weights: Vec<f64>,
+    #[serde(default)]
+    competition_readings: Vec<usize>,
+    #[serde(default)]
+    competition_orders: Vec<usize>,
     lengths: Vec<usize>,
     task_offsets: Vec<usize>,
     route_ids: Vec<usize>,

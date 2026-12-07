@@ -3,7 +3,10 @@
 use super::{CompletionFees, Data, Motor, Track, balance, power_score};
 use serde_json::{Value, json};
 use std::hash::{BuildHasherDefault, Hasher};
-use std::{collections::HashMap, time::Instant};
+use std::{
+    collections::{BTreeMap, HashMap, HashSet},
+    time::Instant,
+};
 #[derive(Default)]
 struct NumericHasher(u64);
 impl Hasher for NumericHasher {
@@ -296,12 +299,13 @@ impl Prepared {
             for j in d.competitor_offsets[s]..d.competitor_offsets[s + 1] {
                 result.edge_quality[j] =
                     route_quality(tokens, d.lengths[d.competitor_ids[j]], &d.capacity);
-                result.edge_weight[j] = d
-                    .priority_weights
-                    .get(d.competitor_ids[j])
-                    .copied()
-                    .unwrap_or(0.0)
-                    * route_credibility(tokens, d.lengths[d.competitor_ids[j]]);
+                result.edge_weight[j] =
+                    d.competition_weights.get(j).copied().unwrap_or_else(|| {
+                        d.priority_weights
+                            .get(d.competitor_ids[j])
+                            .copied()
+                            .unwrap_or(0.0)
+                    }) * route_credibility(tokens, d.lengths[d.competitor_ids[j]]);
             }
         }
         result.text_priority = (0..d.order.len())
@@ -353,6 +357,10 @@ impl Prepared {
         let balanced = options["lengthBalance"].as_bool().unwrap_or(true);
         let word_history = options["wordCandidateHistory"].as_bool().unwrap_or(false);
         let word_quality = options["wordRouteQuality"].as_bool().unwrap_or(false);
+        let tone_in_query = d
+            .single_lexicon
+            .as_ref()
+            .is_some_and(|lex| lex.tone_in_query());
         let word_shortest = options["wordShortest"].as_bool().unwrap_or(false);
         let profiling = options["profile"].as_bool() == Some(true);
         let aba_code = |code: &[u8]| {
@@ -364,12 +372,34 @@ impl Prepared {
         };
         let mut keys = vec![Key([0; 3]); self.aba.len()];
         let mut eligible = vec![true; self.aba.len()];
+        let occupied = if options["wordVacancyPaths"].as_bool() == Some(true) {
+            Some(
+                d.single_lexicon
+                    .as_ref()
+                    .ok_or("vacancy paths require single lexicon")?
+                    .occupied_sounds(&lookup),
+            )
+        } else {
+            None
+        };
         for s in 0..keys.len() {
             let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
             if tokens.len() > 30 {
                 return Err("template exceeds packed maximum of 30 keys".into());
             }
             keys[s] = Key::mapped(tokens, &lookup);
+            if d.capacity == "21x26" && tokens.len() >= 4 && tokens[..3].iter().all(|t| t % 78 < 26)
+            {
+                if let Some(occupied) = &occupied {
+                    let vacant = !occupied
+                        .contains(&[lookup[tokens[2] as usize], lookup[tokens[3] as usize]]);
+                    if tokens[3] % 78 >= 52 {
+                        eligible[s] = vacant;
+                    } else if tokens[3] % 78 >= 26 {
+                        eligible[s] = !vacant;
+                    }
+                }
+            }
             if self.aba[s] {
                 let mut code = [0; 3];
                 if tokens.len() == 3 {
@@ -435,6 +465,7 @@ impl Prepared {
         let mut signature_bucket = vec![usize::MAX; keys.len()];
         let mut live_texts = self.text_priority.clone();
         let mut menu_first: NumericMap<Key, usize> = NumericMap::default();
+        let mut native_ties: NumericMap<Key, Vec<usize>> = NumericMap::default();
         let audit_menus: Vec<_> = options["auditMenus"]
             .as_array()
             .into_iter()
@@ -445,6 +476,8 @@ impl Prepared {
         let mut menu_audit = Vec::new();
         let mut text_quality = vec![i32::MIN; d.order.len()];
         let mut text_weight = vec![0.0f64; d.order.len()];
+        let mut text_reading = vec![usize::MAX; d.order.len()];
+        let mut text_source_order = vec![usize::MAX; d.order.len()];
         let mut text_cursor = self.text_offsets[..d.order.len()].to_vec();
         let (mut bucket_ms, mut balance_ms, mut route_ms) = (0.0, 0.0, 0.0);
         let build_seconds = began.elapsed().as_secs_f64();
@@ -452,6 +485,7 @@ impl Prepared {
             let bucket_start = profiling.then(Instant::now);
             let mut bucket_index: NumericMap<Key, usize> = NumericMap::default();
             let mut bucket_signatures: Vec<usize> = Vec::new();
+            let mut three_main = Vec::new();
             // Resolve physical bucket IDs in signature order for locality.
             // The live-text pass then uses integer indexing without hashing
             // or random access to the much larger packed-key array.
@@ -461,8 +495,16 @@ impl Prepared {
                 }
                 let index = *bucket_index.entry(keys[s]).or_insert_with(|| {
                     bucket_signatures.push(s);
+                    three_main.push(false);
                     bucket_signatures.len() - 1
                 });
+                let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+                if n == 4
+                    && tokens[..3].iter().all(|t| t % 78 < 26)
+                    && (26..52).contains(&(tokens[3] % 78))
+                {
+                    three_main[index] = true;
+                }
                 signature_bucket[s] = index;
             }
             drop(bucket_index);
@@ -516,6 +558,8 @@ impl Prepared {
                         ids.push(id);
                         text_quality[id] = i32::MIN;
                         text_weight[id] = 0.0;
+                        text_reading[id] = usize::MAX;
+                        text_source_order[id] = usize::MAX;
                     }
                     // This edge may share a physical code with a different
                     // route for the same text; retain its best route quality.
@@ -523,8 +567,24 @@ impl Prepared {
                         if self.edge_quality[j] > text_quality[id] {
                             text_quality[id] = self.edge_quality[j];
                             text_weight[id] = self.edge_weight[j];
+                            text_reading[id] =
+                                d.competition_readings.get(j).copied().unwrap_or(usize::MAX);
+                            text_source_order[id] =
+                                d.competition_orders.get(j).copied().unwrap_or(d.order[id]);
                         } else if self.edge_quality[j] == text_quality[id] {
-                            text_weight[id] = text_weight[id].max(self.edge_weight[j]);
+                            let reading =
+                                d.competition_readings.get(j).copied().unwrap_or(usize::MAX);
+                            let source_order =
+                                d.competition_orders.get(j).copied().unwrap_or(d.order[id]);
+                            if self.edge_weight[j] > text_weight[id]
+                                || self.edge_weight[j] == text_weight[id]
+                                    && (reading, source_order)
+                                        < (text_reading[id], text_source_order[id])
+                            {
+                                text_weight[id] = self.edge_weight[j];
+                                text_reading[id] = reading;
+                                text_source_order[id] = source_order;
+                            }
                         }
                     }
                     j = edge_next[j];
@@ -534,23 +594,112 @@ impl Prepared {
                         text_quality[p[0]] < text_quality[p[1]]
                             || text_quality[p[0]] == text_quality[p[1]]
                                 && text_weight[p[0]] < text_weight[p[1]]
+                            || text_quality[p[0]] == text_quality[p[1]]
+                                && text_weight[p[0]] == text_weight[p[1]]
+                                && (text_reading[p[0]], text_source_order[p[0]])
+                                    > (text_reading[p[1]], text_source_order[p[1]])
                     })
                 {
                     ids.sort_by(|&a, &b| {
                         text_quality[b]
                             .cmp(&text_quality[a])
                             .then(text_weight[b].total_cmp(&text_weight[a]))
+                            .then(text_reading[a].cmp(&text_reading[b]))
+                            .then(text_source_order[a].cmp(&text_source_order[b]))
                             .then(d.order[a].cmp(&d.order[b]))
                     });
                 }
-                if word_quality && n == 4 && d.capacity == "21x26" {
+                if word_quality && n >= 4 {
                     order_predictive_tail(
                         &mut ids,
                         &d.lengths,
                         &d.order,
                         &text_quality,
                         &text_weight,
+                        n,
                     );
+                }
+                if word_quality && !d.competition_readings.is_empty() {
+                    let tokens = &d.tokens
+                        [d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
+                    let main_length = tokens
+                        .iter()
+                        .position(|t| t % 78 >= 52)
+                        .unwrap_or(tokens.len());
+                    if n == 3 && main_length == 3 || n == 4 && three_main[bi] {
+                        let mut three: Vec<_> = ids
+                            .iter()
+                            .copied()
+                            .filter(|&id| d.lengths[id] == 3)
+                            .collect();
+                        native_reading_merge(
+                            &mut three,
+                            &text_quality,
+                            &text_weight,
+                            &text_reading,
+                            &text_source_order,
+                        );
+                        let mut stream = three.into_iter();
+                        for id in &mut ids {
+                            if d.lengths[*id] == 3 {
+                                *id = stream.next().unwrap();
+                            }
+                        }
+                        if ids.windows(2).any(|p| {
+                            text_quality[p[0]] == text_quality[p[1]]
+                                && text_weight[p[0]] == text_weight[p[1]]
+                        }) {
+                            native_ties.insert(*key, ids.clone());
+                        }
+                    } else if tone_in_query
+                        && main_length == 3
+                        && tokens[main_length..].iter().all(|t| t % 78 >= 52)
+                    {
+                        let mut three: Vec<_> = ids
+                            .iter()
+                            .copied()
+                            .filter(|&id| d.lengths[id] == 3)
+                            .collect();
+                        native_reading_merge(
+                            &mut three,
+                            &text_quality,
+                            &text_weight,
+                            &text_reading,
+                            &text_source_order,
+                        );
+                        let mut stream = three.into_iter();
+                        for id in &mut ids {
+                            if d.lengths[*id] == 3 {
+                                *id = stream.next().unwrap();
+                            }
+                        }
+                    } else if (3..=4).contains(&main_length)
+                        && tokens[main_length..].iter().all(|t| t % 78 >= 52)
+                    {
+                        let physical: Vec<_> = tokens[..main_length]
+                            .iter()
+                            .map(|t| lookup[*t as usize])
+                            .collect();
+                        if let Some(parent) = native_ties.get(&Key::new(&physical)) {
+                            ids.sort_by(|&a, &b| {
+                                text_quality[b]
+                                    .cmp(&text_quality[a])
+                                    .then(text_weight[b].total_cmp(&text_weight[a]))
+                                    .then_with(|| {
+                                        parent
+                                            .iter()
+                                            .position(|&id| id == a)
+                                            .unwrap_or(usize::MAX)
+                                            .cmp(
+                                                &parent
+                                                    .iter()
+                                                    .position(|&id| id == b)
+                                                    .unwrap_or(usize::MAX),
+                                            )
+                                    })
+                            });
+                        }
+                    }
                 }
                 if single_postpone && n <= 4 && ids.iter().all(|&id| d.lengths[id] == 1) {
                     postpone_singles(&mut ids, &single_known, n);
@@ -591,7 +740,10 @@ impl Prepared {
                         ids.insert(0, owner);
                     }
                 }
-                if word_history && ids.iter().all(|&id| d.lengths[id] >= 2) {
+                if word_history
+                    && ids.iter().all(|&id| d.lengths[id] >= 2)
+                    && !explicit_long_code(*key, n, &d.capacity)
+                {
                     let mut code = [0u8; 30];
                     for (i, c) in code[..n].iter_mut().enumerate() {
                         let v = key_at(*key, i);
@@ -776,10 +928,12 @@ impl Prepared {
         let mut tracks: [Track; 5] = std::array::from_fn(|_| Track::default());
         let mut fee_components = [[0.0; 6]; 5];
         let mut details = Vec::new();
-        let audit_tasks = options["auditTasks"]
+        let audit_tasks: HashSet<usize> = options["auditTasks"]
             .as_array()
-            .cloned()
-            .unwrap_or_default();
+            .into_iter()
+            .flatten()
+            .filter_map(|v| v.as_u64().map(|n| n as usize))
+            .collect();
         let mut audit = Vec::new();
         for (ti, v) in outcomes.iter().enumerate() {
             let mut decoded = [0u8; 30];
@@ -845,7 +999,7 @@ impl Prepared {
                     usize::from(is_fixed)
                 ]));
             }
-            if audit_tasks.iter().any(|v| v.as_u64() == Some(ti as u64)) {
+            if audit_tasks.contains(&ti) {
                 audit.push(json!({"task":ti,"target":d.targets[ti],"outcome":[String::from_utf8_lossy(&code),rank,aux,k,m,cognitive,usize::from(is_fixed)]}));
             }
         }
@@ -923,8 +1077,11 @@ fn order_predictive_tail(
     order: &[usize],
     quality: &[i32],
     weights: &[f64],
+    exact_length: usize,
 ) {
-    if !ids.iter().any(|&id| lengths[id] > 4) || !ids.iter().any(|&id| lengths[id] == 4) {
+    if !ids.iter().any(|&id| lengths[id] > exact_length)
+        || !ids.iter().any(|&id| lengths[id] == exact_length)
+    {
         return;
     }
     let mut start = 0;
@@ -936,14 +1093,16 @@ fn order_predictive_tail(
         let mut four: Vec<_> = ids[start..end]
             .iter()
             .copied()
-            .filter(|&id| lengths[id] >= 4)
+            .filter(|&id| lengths[id] >= exact_length)
             .collect();
-        if four.iter().any(|&id| lengths[id] > 4) && four.iter().any(|&id| lengths[id] == 4) {
-            four.sort_by_key(|&id| lengths[id] > 4);
+        if four.iter().any(|&id| lengths[id] > exact_length)
+            && four.iter().any(|&id| lengths[id] == exact_length)
+        {
+            four.sort_by_key(|&id| lengths[id] > exact_length);
             let other: Vec<_> = ids[start..end]
                 .iter()
                 .copied()
-                .filter(|&id| lengths[id] < 4)
+                .filter(|&id| lengths[id] < exact_length)
                 .collect();
             let (mut a, mut b) = (0, 0);
             for dest in &mut ids[start..end] {
@@ -1032,10 +1191,117 @@ fn key_at(key: Key, i: usize) -> u8 {
     }
     (v & 63) as u8
 }
+fn explicit_long_code(key: Key, n: usize, capacity: &str) -> bool {
+    capacity == "21x26"
+        && n >= 5
+        && (0..4).all(|i| key_at(key, i) < 26)
+        && (4..n).all(|i| key_at(key, i) >= 26)
+}
+// Match the native reading-chunk merger: selecting a greater head swaps the
+// chunks, so later equal-weight candidates inherit that permutation.
+fn native_reading_merge(
+    ids: &mut Vec<usize>,
+    quality: &[i32],
+    weight: &[f64],
+    reading: &[usize],
+    order: &[usize],
+) {
+    let mut start = 0;
+    while start < ids.len() {
+        let mut end = start + 1;
+        while end < ids.len() && quality[ids[end]] == quality[ids[start]] {
+            end += 1;
+        }
+        if ids[start..end]
+            .windows(2)
+            .any(|p| weight[p[0]] == weight[p[1]])
+        {
+            let mut chunks: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+            for &id in &ids[start..end] {
+                chunks.entry(reading[id]).or_default().push(id);
+            }
+            let mut chunks: Vec<_> = chunks
+                .into_values()
+                .map(|mut c| {
+                    c.sort_by(|&a, &b| {
+                        weight[b]
+                            .total_cmp(&weight[a])
+                            .then(order[a].cmp(&order[b]))
+                    });
+                    (c, 0usize)
+                })
+                .collect();
+            let mut cursor = 0;
+            for dest in &mut ids[start..end] {
+                for j in cursor + 1..chunks.len() {
+                    if weight[chunks[j].0[chunks[j].1]] > weight[chunks[cursor].0[chunks[cursor].1]]
+                    {
+                        chunks.swap(cursor, j);
+                    }
+                }
+                let (chunk, pos) = &mut chunks[cursor];
+                *dest = chunk[*pos];
+                *pos += 1;
+                if *pos == chunk.len() {
+                    cursor += 1;
+                }
+            }
+        }
+        start = end;
+    }
+}
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn equal_heads_inherit_native_chunk_permutation_before_auxiliary_filtering() {
+        let mut ids = vec![4, 0, 2, 1, 3, 5];
+        native_reading_merge(
+            &mut ids,
+            &[0; 6],
+            &[3.0, 1.0, 2.0, 1.0, 4.0, 1.0],
+            &[0, 0, 1, 1, 2, 2],
+            &[0, 1, 2, 3, 4, 5],
+        );
+        assert_eq!(ids, vec![4, 0, 2, 3, 5, 1]);
+    }
+    #[test]
+    fn query_time_tone_gates_do_not_inherit_the_shape_filters_tie_permutation() {
+        let weight = [3.0, 1.0, 2.0, 1.0, 4.0, 1.0];
+        let reading = [0, 0, 1, 1, 2, 2];
+        let order = [0, 1, 2, 3, 4, 5];
+        let mut bare = vec![4, 0, 2, 1, 3, 5];
+        native_reading_merge(&mut bare, &[0; 6], &weight, &reading, &order);
+        let shape: Vec<_> = bare
+            .into_iter()
+            .filter(|id| [1, 3, 5].contains(id))
+            .collect();
+        let mut tone = vec![1, 3, 5];
+        native_reading_merge(&mut tone, &[0; 6], &weight, &reading, &order);
+        assert_eq!(shape, vec![3, 5, 1]);
+        assert_eq!(tone, vec![1, 3, 5]);
+    }
+    #[test]
+    fn exact_five_syllables_precede_higher_frequency_completions() {
+        let mut ids = vec![1, 0, 2];
+        order_predictive_tail(
+            &mut ids,
+            &[5, 7, 5],
+            &[0, 1, 2],
+            &[0; 3],
+            &[3.0, 5.0, 1.0],
+            5,
+        );
+        assert_eq!(ids, vec![0, 2, 1]);
+    }
+    #[test]
+    fn explicit_long_initials_bypass_auxiliary_history_only_in_21x26() {
+        assert!(explicit_long_code(Key::new(b"abcdEF"), 6, "21x26"));
+        assert!(!explicit_long_code(Key::new(b"abcdEF"), 6, "21x21"));
+        assert!(!explicit_long_code(Key::new(b"abcdue"), 6, "21x26"));
+        assert!(!explicit_long_code(Key::new(b"abcd"), 4, "21x26"));
+    }
     #[test]
     fn branch_quality_accounts_for_physical_length_and_proxy_delimiters() {
         assert_eq!(route_quality(&[0, 26, 1, 27], 2, "21x26"), 2520);
@@ -1062,6 +1328,7 @@ mod tests {
             &[0, 1, 2, 3, 4],
             &[0; 5],
             &[5.0, 4.0, 3.0, 2.0, 1.0],
+            4,
         );
         assert_eq!(ids, vec![1, 2, 3, 4, 0]);
     }

@@ -1,11 +1,12 @@
 /** Compile raw dictionary candidates, not DLL answers, for the small single-prefix tree. */
-import { readFileSync } from "node:fs";
+
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
-	ckt61StandardCodes,
-	singlePredictionMetadata,
 	ALL_BENCHMARK_SCHEMES,
 	type BenchmarkSchemeId,
+	ckt61StandardCodes,
+	singlePredictionMetadata,
 } from "../lib/benchmark-schemes";
 import { rootPath } from "../lib/paths";
 export function buildSingleLexicon(d: any, names: string[]) {
@@ -26,6 +27,16 @@ export function buildSingleLexicon(d: any, names: string[]) {
 		return textIds.get(s)!;
 	};
 	const source = readFileSync(rootPath("snow_pinyin.dict.yaml"), "utf8");
+	const vacancySource = readFileSync(rootPath("lua/snow/vacancy.lua"), "utf8");
+	const fallbackTable = vacancySource.match(
+		/local fallback_syllables = \{([\s\S]*?)\n\}/,
+	)?.[1];
+	if (!fallbackTable) throw Error("Missing production vacancy fallback table");
+	const fallback = new Set(
+		[...fallbackTable.matchAll(/(?:\["([^"]+)"\]|([a-z]+))\s*=\s*true/g)].map(
+			(m) => m[1] || m[2],
+		),
+	);
 	let order = 0;
 	for (const line of source.split(/\r?\n/)) {
 		const [text, reading, w] = line.split("\t");
@@ -33,7 +44,7 @@ export function buildSingleLexicon(d: any, names: string[]) {
 		if (
 			!reading ||
 			[...text].length !== 1 ||
-			/^[\x00-\x7f]$/.test(text) ||
+			text.codePointAt(0)! < 128 ||
 			excluded.has(text) ||
 			!Number.isFinite(Number(w))
 		)
@@ -65,6 +76,7 @@ export function buildSingleLexicon(d: any, names: string[]) {
 				unknownStroke: metadata.unknownStroke,
 				exact: metadata.exactStrokeKeys,
 				literal: false,
+				occupiesBucket: !fallback.has(reading.replace(/[0-9]$/, "")),
 			});
 		}
 	}
@@ -91,6 +103,7 @@ export function buildSingleLexicon(d: any, names: string[]) {
 			"snow_pinyin.dict.yaml",
 			"scripts/lib/benchmark-schemes.ts",
 			"scripts/experiments/ckt61-single-lexicon.ts",
+			"lua/snow/vacancy.lua",
 			`${schema.schemaId}.schema.yaml`,
 		].map((p) => [
 			p,

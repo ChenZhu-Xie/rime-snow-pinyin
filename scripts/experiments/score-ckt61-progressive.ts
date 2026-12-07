@@ -1,20 +1,24 @@
 /** Current approximate CKT 6.1 production-layout scores; serial, no annealing. */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { ckt61ErrorProfile } from "./ckt61-error-profile";
+
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { SCHEMES } = require("../research/ckt_v6_production.js");
 const { powerScores } = require("../research/ckt61-power.js");
 const contract = require("../data/ckt61-contract.json");
 const config = require("../data/ckt61-search-approximation.json");
+const v7 = config.version === "ckt61-progressive-annealing-v7";
 const benchmark =
-	process.argv[2] ||
+	process.argv.slice(2).find((arg) => !arg.startsWith("--")) ||
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
-const out =
-	config.version === "ckt61-progressive-annealing-v6"
+const out = v7
+	? "output/ckt61-progressive/scores-v7"
+	: config.version === "ckt61-progressive-annealing-v6"
 		? "output/ckt61-progressive/scores-v6"
 		: config.version === "ckt61-progressive-annealing-v5"
 			? "output/ckt61-progressive/scores-v5"
@@ -34,17 +38,20 @@ const records: any = {};
 let taskHash: string | undefined;
 const sources: any = {};
 for (const id of SCHEMES) {
-	execFileSync(
-		"bun",
-		[
-			"scripts/experiments/prepare-ckt61-progressive.ts",
-			id,
-			"--sbs-competition",
-		],
-		{ stdio: "inherit", windowsHide: true },
-	);
-	const input = `output/ckt61-progressive/inputs/${id}.sbs.json`;
-	const data = JSON.parse(readFileSync(input, "utf8"));
+	if (!process.argv.includes("--prepared"))
+		execFileSync(
+			"bun",
+			[
+				v7
+					? "scripts/experiments/prepare-ckt61-v7.ts"
+					: "scripts/experiments/prepare-ckt61-progressive.ts",
+				id,
+				"--sbs-competition",
+			],
+			{ stdio: "inherit", windowsHide: true },
+		);
+	const input = `output/ckt61-progressive/${v7 ? "inputs-v7" : "inputs"}/${id}.sbs.json`;
+	let data = JSON.parse(readFileSync(input, "utf8"));
 	if (
 		config.singlePolicy &&
 		data.singlePolicy?.version !==
@@ -73,8 +80,12 @@ for (const id of SCHEMES) {
 		singlePolicy: data.singlePolicy,
 		singleReadingPolicy: data.singleReadingPolicy,
 	};
+	data = null;
+	Bun.gc(true);
 	const w = launch(
-		resolve("output/ckt61-speed/rust-target/release/ckt61-stream.exe"),
+		resolve(
+			`output/ckt61-speed/${v7 ? "rust-target-v7" : "rust-target"}/release/ckt61-stream.exe`,
+		),
 		[
 			input,
 			join(benchmark, "tools/ckt_v4_upstream_role_tables.json"),
@@ -182,7 +193,9 @@ const result = {
 	sources,
 	rows,
 	matrix,
-	exeHash: hash("output/ckt61-speed/rust-target/release/ckt61-stream.exe"),
+	exeHash: hash(
+		`output/ckt61-speed/${v7 ? "rust-target-v7" : "rust-target"}/release/ckt61-stream.exe`,
+	),
 	configHash: hash("scripts/data/ckt61-search-approximation.json"),
 };
 writeFileSync(`${out}/scores.json`, JSON.stringify(result, null, 2));
