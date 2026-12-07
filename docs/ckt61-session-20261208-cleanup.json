@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": [
+    "output/ckt61-wsx4-local-v7",
+    "output/ckt61-wsx4-deeper-v7",
+    "output/ckt61-wsx4-fivefold-v7"
+  ],
+  "retainedLayouts": 13,
+  "retiredHistoricalLayouts": 1540,
+  "cleanupPlanSha256": "0f78cfca9fe3ed8ab339586a86576a7e6bd5d832b02f39aadd776c1b8245e598",
+  "preDeletionPlanSha256": "85c4999d73b296fe947dd94d436f687240d00394801af77a423a5e970368bbc1",
+  "beforeBytes": 2015995272,
+  "afterOriginalDirectoriesBytes": 5972184,
+  "removedBytes": 2010023088,
+  "archiveBytes": 46733672,
+  "ledgerBytes": 466157,
+  "compactEvidenceBytes": 50708207,
+  "netFreedBytesExcludingReceipt": 1959314881,
+  "deletedTargets": 55,
+  "archivedLogicalFiles": 2638,
+  "archivedUniqueFiles": 232,
+  "preservedPublishedSources": true,
+  "untouchedFrozenInputs": true,
+  "untouchedR11HistoricalSchemes": true,
+  "storage": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\ckt61-session-retained-20261208",
+  "archiveSha256": "4978ecacaca3d2e2870a68408171142dbbf74a599f84ec25a4392e3089cff3f0",
+  "restoreIndexSha256": "77db2441007761239c06d23d0a5210088c2a920aa081e603079e649f5aa6f940",
+  "retainedCatalogSha256": "a94f2fdd17a06556b0f615ba831d50f338712da5797e0929d7adc39464017dc2"
+}
