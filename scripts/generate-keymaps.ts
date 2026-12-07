@@ -189,6 +189,7 @@ const classic: Mapping = {
 const tonedMarsSource = JSON.parse(
 	readFileSync(join(root, "config", "snow-jiandao-toned-mapping.json"), "utf8"),
 ) as {
+	id: string;
 	shapeKeysByMeaning: string;
 	toneKeysByTone: string;
 	toneRegions: Record<string, "upper" | "home" | "lower">;
@@ -470,7 +471,7 @@ const diagrams: Diagram[] = [
 	},
 	{
 		filename: "snow_liandao",
-		title: "冰雪莲道 · CR-REF-7e650f7a4c",
+		title: `冰雪莲道 · ${tonedMarsSource.id}`,
 		subtitle: "带调 21×21：四声上排 · 二三声中排 · 一轻声下排 · 形辅 21/231/14",
 		mapping: tonedMars,
 		finalLabels: tonedMarsFinalLabels,

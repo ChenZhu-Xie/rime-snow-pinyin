@@ -1218,7 +1218,7 @@ function renderTonedFixed(target: Target, algebra: SpellingAlgebra): string {
 		}
 	}
 	return [
-		"# 冰雪莲道 CR-REF-7e650f7a4c；由 scripts/align-fixed-with-sipin.ts 生成。",
+		`# 冰雪莲道 ${JSON.parse(read("config/snow-jiandao-toned-mapping.json")).id}；由 scripts/align-fixed-with-sipin.ts 生成。`,
 		"# 单字、数字及二简词按带调音码重算；声笔字与声辅辅独立去重，字母大写第二、小写第三。",
 		"# 一级简码",
 		...[...ones].sort().map(([code, word]) => `${code}\t${word}`),

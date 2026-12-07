@@ -27,7 +27,7 @@ test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，�
 	}
 	assert.deepEqual(
 		pronunciationCodes("liandao", "测试", ["ce4", "shi4"]).map((c) => c.code),
-		["cwkr", "cwkro", "cwkroa"],
+		["cpet", "cpeto", "cpetoa"],
 	);
 	assert.deepEqual(
 		pronunciationCodes("huandao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
@@ -36,10 +36,10 @@ test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，�
 });
 
 test("莲道与鹮道按各自反序取声声四辅并保留不同的三字主码", () => {
-	// 方（丶一乙丿）的前两形辅 ov，法（水・土乙）的前两形辅 av；标准 21 的反序为 12。
+	// 如前两辅 au，果前两辅 ia；标准 21 的反序为 12。
 	assert.deepEqual(
-		initialPairCodes("liandao", "方法", ["fang1", "fa3"]).map((c) => c.code),
-		["ff", "ffo", "ffov", "ffova", "ffovav"],
+		initialPairCodes("liandao", "如果", ["ru2", "guo3"]).map((c) => c.code),
+		["rg", "rga", "rgau", "rgaui", "rgauia"],
 	);
 	assert.ok(
 		pronunciationCodes("liandao", "输入法", ["shu1", "ru4", "fa3"]).some((c) =>

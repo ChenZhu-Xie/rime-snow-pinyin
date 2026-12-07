@@ -37,20 +37,28 @@ const fixed = new Map(
 		.map((l) => l.split("\t") as [string, string]),
 );
 
-test("冰雪莲道逐条复现 CR-REF-7e650f7a4c 的 1407 个音节，测量新旧占桶", () => {
-	assert.equal(mapping.id, "CR-REF-7e650f7a4c");
+test("冰雪莲道逐条复现 WSX 四列 n/v 联动 QR 型的 1407 个音节，测量新旧占桶", () => {
+	assert.equal(mapping.id, "T2121-WSX4-G8-M15-NV-QR");
 	assert.equal(mapping.name, "冰雪莲道");
 	assert.deepEqual(mapping.capacity, [21, 21]);
-	assert.equal(mapping.memoryLower, 21);
+	assert.equal(mapping.memoryLower, 15);
 	assert.equal(mapping.ordinaryInitialDisplacements, 2);
+	const frozen = JSON.parse(read("docs/liandao-wsx4-source.json"));
+	assert.deepEqual(mapping.referenceTonedCodes, Object.fromEntries(
+		frozen.pinyin.flatMap((pinyin: string, i: number) => frozen.tonedCodes[i].flatMap(
+			(code: string | null, tone: number) => code ? [[pinyin + (tone + 1), code.toLowerCase()]] : [],
+		)),
+	));
+	assert.equal(frozen.researchSummary.collisionBuckets, 378);
+	assert.equal(frozen.previousLayoutAudit.collisionBuckets, 392);
 	assert.equal(Object.keys(mapping.referenceTonedCodes).length, 1407);
 	for (const [reading, code] of Object.entries(mapping.referenceTonedCodes))
 		assert.equal(algebra.apply(reading), code, reading);
-	assert.equal(new Set(Object.values(mapping.referenceTonedCodes)).size, 433);
-	assert.equal(mapping.occupiedBuckets, 433);
-	assert.ok(!Object.values(mapping.referenceTonedCodes).includes("kg"));
-	assert.equal(mapping.previousLayoutAudit.occupiedBuckets, 432);
-	assert.equal(mapping.previousLayoutAudit.vacantBuckets, 9);
+	assert.equal(new Set(Object.values(mapping.referenceTonedCodes)).size, 426);
+	assert.equal(mapping.occupiedBuckets, 426);
+	assert.ok(!Object.values(mapping.referenceTonedCodes).includes("rg"));
+	assert.equal(mapping.previousLayoutAudit.occupiedBuckets, 433);
+	assert.equal(mapping.previousLayoutAudit.vacantBuckets, 8);
 });
 
 test("莲道使用目标声母并保持五辅语义，三个声调区合入第二码", () => {
@@ -58,7 +66,7 @@ test("莲道使用目标声母并保持五辅语义，三个声调区合入第�
 		["zh", "ch", "sh", "s", "l", "k", "zero-A", "zero-E", "zero-O"].map(
 			(head) => mapping.firstKeys[head],
 		),
-		["E", "S", "K", "C", "L", "P", "R", "R", "R"],
+		["K", "P", "E", "S", "L", "S", "R", "R", "R"],
 	);
 	const semantics = loadAuxiliarySemantics("21x21");
 	assert.equal(
@@ -69,11 +77,11 @@ test("莲道使用目标声母并保持五辅语义，三个声调区合入第�
 	assert.equal(mapping.toneDigitsByShapeMeaning, "42310");
 	assert.deepEqual(
 		[1, 2, 3, 4, 5].map((t) => algebra.apply(`bing${t}`)),
-		["bz", "bg", "bg", "be", "bz"],
+		["bm", "bk", "bk", "bq", "bm"],
 	);
-	assert.equal(algebra.apply("pin1"), "pn");
+	assert.equal(algebra.apply("pin1"), "cm");
 	assert.equal(algebra.apply("qia1"), "qx");
-	assert.equal(algebra.apply("qiu1"), "qm");
+	assert.equal(algebra.apply("qiu1"), "qx");
 	assert.deepEqual(mapping.wordAuxiliaryPolicy, {
 		word2: "21",
 		word3: "231",
@@ -81,7 +89,7 @@ test("莲道使用目标声母并保持五辅语义，三个声调区合入第�
 	});
 });
 
-test("莲道按运行时兜底音节口径回收七个声声空桶，杓 shuo2 与字母占用码保留", () => {
+test("莲道按运行时兜底音节口径回收十三个声声空桶，实际音节与字母占用码保留", () => {
 	const occupied = new Set<string>();
 	const fallbackSyllables = loadVacancyFallbackSyllables();
 	const spellings = new Set<string>();
@@ -105,17 +113,23 @@ test("莲道按运行时兜底音节口径回收七个声声空桶，杓 shuo2 �
 		mapping.runtimeVacantCodes,
 	);
 	assert.deepEqual(mapping.runtimeVacantCodes, [
-		"fb",
-		"ff",
-		"gf",
-		"hf",
-		"rf",
-		"sg",
-		"wf",
+		"fg",
+		"ft",
+		"gg",
+		"gt",
+		"hg",
+		"ht",
+		"jj",
+		"qj",
+		"rg",
+		"wg",
+		"wt",
+		"xj",
+		"yj",
 	]);
-	assert.equal(algebra.apply("shuo2"), "kg");
-	assert.ok(occupied.has("kg"));
-	assert.notEqual(fixed.get("kg"), "说过");
+	assert.equal(algebra.apply("shuo2"), "ek");
+	assert.ok(occupied.has("ek"));
+	assert.notEqual(fixed.get("ek"), "说过");
 	const schema = load(read("snow_liandao.schema.yaml")) as Record<string, any>;
 	assert.equal(schema.__include, "snow_landao.schema.yaml:/");
 	assert.equal(schema.jianpin.prism, "snow_liandao_jianpin");
@@ -126,7 +140,7 @@ test("莲道按运行时兜底音节口径回收七个声声空桶，杓 shuo2 �
 	assert.equal(schema.patch["translator/shape_mapping"], undefined);
 	assert.equal(
 		schema.patch["translator/user_dict_name"],
-		"snow_jiandao_toned_cr_ref_7e650f7a4c_sb1",
+		"snow_liandao_wsx4_nv_qr_sb1",
 	);
 	assert.ok(read("lua/snow/keymaps/snow_liandao.svg").includes(mapping.id));
 	const reserved = new RegExp(
@@ -165,9 +179,7 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 		shortcuts.length,
 	);
 	assert.equal(fixed.get("d"), "都");
-	assert.equal(fixed.get("pn"), "哭");
-	assert.equal(fixed.has("xdv"), false, "低频三级固顶撤回后不强填");
-	assert.equal(fixed.get("xdo"), "学");
-	assert.equal(fixed.get("sg"), "成功");
+	assert.equal(fixed.get("cm"), "坡");
+	assert.equal(fixed.get("rg"), "如果");
 	assert.deepEqual(fixed.get("xd")?.split(" ").slice(-2), ["O", "o"]);
 });

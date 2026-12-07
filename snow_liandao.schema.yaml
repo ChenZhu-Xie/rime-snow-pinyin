@@ -13,7 +13,7 @@ schema:
     - 谭淞宸 <i@tansongchen.com>
   description: |
     声调进入前两码、后续只补形笔辅的 21×21 双拼词顶功方案
-    双拼编码：CR-REF-7e650f7a4c（M21 默认/加倍综合改良，1,407 带调音节占用 433 桶）
+    双拼编码：T2121-WSX4-G8-M15-NV-QR（WSX四列 n/v联动 QR型，1,407 带调音节占用 426 桶）
     四声／二三声／一轻声依次使用上／中／下排第二码
     纯形辅序 21/231/14；一至四字词最多六码，声声空桶反序逐字取两辅
   dependencies:
@@ -112,7 +112,7 @@ __patch:
 
 patch:
   translator/prism: snow_liandao
-  translator/user_dict_name: snow_jiandao_toned_cr_ref_7e650f7a4c_sb1
+  translator/user_dict_name: snow_liandao_wsx4_nv_qr_sb1
   translator/word_auxiliary_order: "21"
   translator/three_word_auxiliary_order: "231"
   translator/four_word_auxiliary_order: "14"
