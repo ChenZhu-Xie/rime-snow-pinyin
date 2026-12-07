@@ -9,7 +9,8 @@ const digest = (value: any) =>
 	createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const frozen = read("output/ckt61-progressive/scores-v7/scores.json");
 const exe = resolve(
-	"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
+	process.argv[2] ||
+		"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
 );
 const motorArgs = [
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",

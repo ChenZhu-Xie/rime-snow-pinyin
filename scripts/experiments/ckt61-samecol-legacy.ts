@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 const root = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const out = "output/ckt61-samecol-v7";
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -49,7 +50,25 @@ for (const name of [
 	);
 	sourceHashes[file] = createHash("sha256").update(bytes).digest("hex");
 }
-const data = corpus.loadPayload(join(root, "a7_CKT_R11.html"));
+// The general atlas loader restores every published layout's filter rows.
+// Legacy scoring only needs the shared corpus and tensors, so leave those
+// unrelated menus compressed and discard them before building this layout.
+function loadScoringCore() {
+	const html = readFileSync(join(root, "a7_CKT_R11.html"), "utf8");
+	const tag = html.indexOf('<script id="payload"');
+	assert.ok(tag >= 0, "missing R11 payload");
+	const start = html.indexOf(">", tag) + 1;
+	const end = html.indexOf("</script>", start);
+	assert.ok(end > start, "invalid R11 payload");
+	const data = JSON.parse(
+		gunzipSync(Buffer.from(html.slice(start, end), "base64")).toString("utf8"),
+	);
+	delete data.tonedContractBenchmark;
+	delete data.tonedFilterRowPool;
+	return data;
+}
+const data = loadScoringCore();
+Bun.gc(true);
 const baseBytes = execFileSync(
 	"git",
 	[
@@ -70,11 +89,14 @@ const snapshot = read(join(root, "tools/ckt_v4_upstream_role_tables.json"));
 const errors = read(
 	"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
 );
-const motor = model.projectedMotor(
-	blockErrorMotor(snapshot, errors),
-	snapshot.keys,
-	data.ckt.calibration.extension_maps,
-);
+// Every layout changes physical strings. A cross-layout motor cache would grow
+// with the entire batch instead of the current candidate.
+const makeMotor = () =>
+	model.projectedMotor(
+		blockErrorMotor(snapshot, errors),
+		snapshot.keys,
+		data.ckt.calibration.extension_maps,
+	);
 const tokens = read(`${out}/source/tokens.json`).tokenKeys;
 const onsets = read(`${out}/source/onsets.json`);
 const inventory = read(`${out}/source/inventory.json`);
@@ -87,6 +109,8 @@ const rows: any[] = [];
 const label = process.argv[2] || "twins";
 const portfolio = read(`${out}/${label}.json`);
 for (const item of portfolio.candidates) {
+	Bun.gc(true);
+	const motor = makeMotor();
 	const state = item.state;
 	const flatCodes = tokens.map(
 		(p: string, i: number) =>

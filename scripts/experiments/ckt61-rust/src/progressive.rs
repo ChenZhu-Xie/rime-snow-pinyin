@@ -316,6 +316,11 @@ impl Prepared {
     }
     pub fn score(&self, d: &Data, motor: &Motor, request: &Value) -> Result<Value, String> {
         let began = Instant::now();
+        let adjusted = policy_tokens(d, &request["wordAuxiliaryPolicy"])?;
+        let code_tokens = adjusted
+            .as_ref()
+            .map(|x| x.0.as_slice())
+            .unwrap_or(&d.tokens);
         let options = &request["options"];
         let fees = CompletionFees::new(options)?;
         let ownership = options["abaOwnership"].as_bool().unwrap_or(true);
@@ -394,7 +399,7 @@ impl Prepared {
             None
         };
         for s in 0..keys.len() {
-            let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+            let tokens = &code_tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
             if tokens.len() > 30 {
                 return Err("template exceeds packed maximum of 30 keys".into());
             }
@@ -423,6 +428,11 @@ impl Prepared {
                 } else {
                     eligible[s] = false;
                 }
+            }
+        }
+        if let Some((_, valid)) = &adjusted {
+            for (e, v) in eligible.iter_mut().zip(valid) {
+                *e &= v;
             }
         }
         let owners: HashMap<usize, Option<Key>> = d
@@ -511,7 +521,7 @@ impl Prepared {
                     three_main.push(false);
                     bucket_signatures.len() - 1
                 });
-                let tokens = &d.tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+                let tokens = &code_tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
                 if n == 4
                     && tokens[..3].iter().all(|&t| token_role(t) == 0)
                     && token_role(tokens[3]) == 1
@@ -633,7 +643,7 @@ impl Prepared {
                     );
                 }
                 if word_quality && !d.competition_readings.is_empty() {
-                    let tokens = &d.tokens
+                    let tokens = &code_tokens
                         [d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
                     let main_length = tokens
                         .iter()
@@ -855,7 +865,7 @@ impl Prepared {
                                 decoded[0] = p.fixed;
                                 &decoded[..1]
                             } else {
-                                decode_into(d, &lookup, p.signature, &mut decoded)
+                                decode_into(d, code_tokens, &lookup, p.signature, &mut decoded)
                             };
                             let shifts = code
                                 .iter()
@@ -959,7 +969,7 @@ impl Prepared {
                     decoded[0] = p.fixed;
                     &decoded[..1]
                 } else {
-                    decode_into(d, &lookup, p.signature, &mut decoded)
+                    decode_into(d, code_tokens, &lookup, p.signature, &mut decoded)
                 };
                 (code, rank, m, p.aux as usize, p.fixed != 0)
             };
@@ -1190,13 +1200,61 @@ fn route_quality(tokens: &[u8], length: usize, capacity: &str) -> i32 {
         - fillers as f64 / sounds.len() as f64;
     (quality * 2520.0).round() as i32
 }
+fn policy_tokens(d: &Data, policy: &Value) -> Result<Option<(Vec<u8>, Vec<bool>)>, String> {
+    if d.word_auxiliary_positions.is_empty() {
+        if !policy.is_null() {
+            return Err("input does not contain word auxiliary positions".into());
+        }
+        return Ok(None);
+    }
+    let mut positions = [[0usize; 2]; 3];
+    for (i, default) in ["21", "12", "23"].into_iter().enumerate() {
+        let text = policy[format!("word{}", i + 2)]
+            .as_str()
+            .unwrap_or(default)
+            .as_bytes();
+        if text.len() != 2
+            || text[0] == text[1]
+            || text.iter().any(|&p| p < b'1' || p > b'1' + (i + 1) as u8)
+        {
+            return Err("word auxiliary policy requires two distinct in-range positions".into());
+        }
+        positions[i] = [(text[0] - b'1') as usize, (text[1] - b'1') as usize];
+    }
+    let mut tokens = d.tokens.clone();
+    let mut valid = vec![true; d.signature_offsets.len() - 1];
+    for &[signature, main, length, a, b, c, e] in &d.word_auxiliary_positions {
+        let s = signature as usize;
+        if s >= valid.len() || !(2..=4).contains(&length) {
+            return Err("invalid word auxiliary metadata".into());
+        }
+        let start = d.signature_offsets[s];
+        let end = d.signature_offsets[s + 1];
+        if main as usize >= end - start || end - start - main as usize > 2 {
+            return Err("invalid word auxiliary suffix".into());
+        }
+        let shapes = [a, b, c, e];
+        for i in 0..end - start - main as usize {
+            let t = shapes[positions[length as usize - 2][i]];
+            if t == 255 {
+                valid[s] = false;
+            } else if !(52..78).contains(&t) {
+                return Err("invalid physical shape token".into());
+            } else {
+                tokens[start + main as usize + i] = t as u8;
+            }
+        }
+    }
+    Ok(Some((tokens, valid)))
+}
 fn decode_into<'a>(
     d: &Data,
+    code_tokens: &[u8],
     lookup: &[u8],
     signature: usize,
     output: &'a mut [u8; 30],
 ) -> &'a [u8] {
-    let tokens = &d.tokens[d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
+    let tokens = &code_tokens[d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
     for (i, &t) in tokens.iter().enumerate() {
         output[i] = lookup[t as usize];
     }
@@ -1275,6 +1333,27 @@ fn native_reading_merge(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn auxiliary_policy_reorders_only_the_word_suffix_and_rejects_missing_shapes() {
+        let d: Data = serde_json::from_value(json!({
+            "version":1,"id":"policy-test","capacity":"21x26","taskHash":"test",
+            "signatureOffsets":[0,6,12],"tokens":[0,156,1,156,52,56,0,1,2,156,52,56],
+            "competitorOffsets":[0,0,0],"competitorIds":[],"order":[],"lengths":[],
+            "taskOffsets":[0],"routeIds":[],"routeAux":[],"targets":[],"weights":[],"taskLengths":[],"taskFixed":[],"fixed":[],
+            "wordAuxiliaryPositions":[[0,4,2,52,56,255,255],[1,4,3,52,56,255,255]]
+        })).unwrap();
+        let (tokens, valid) = policy_tokens(&d, &json!({"word2":"21","word3":"12","word4":"23"}))
+            .unwrap()
+            .unwrap();
+        assert_eq!(&tokens[..4], &d.tokens[..4]);
+        assert_eq!(&tokens[4..6], &[56, 52]);
+        assert_eq!(&tokens[10..], &[52, 56]);
+        assert_eq!(valid, vec![true, true]);
+        let (_, valid) = policy_tokens(&d, &json!({"word3":"31"})).unwrap().unwrap();
+        assert_eq!(valid, vec![true, false]);
+        assert!(policy_tokens(&d, &json!({"word2":"11"})).is_err());
+        assert!(policy_tokens(&d, &json!({"word3":"41"})).is_err());
+    }
     #[test]
     fn atomic_rhyme_final_namespace_preserves_quality_and_credibility() {
         for final_token in 156..210 {

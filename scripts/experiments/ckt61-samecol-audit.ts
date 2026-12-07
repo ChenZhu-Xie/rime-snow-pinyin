@@ -13,13 +13,22 @@ const hash = (file: string) =>
 	createHash("sha256").update(readFileSync(file)).digest("hex");
 const candidates = read(join(root, "neighbors-scores.json")).records;
 const id = process.argv[2] || "s8_direct_kC_sP__er_to_0";
+const policyAt = process.argv.indexOf("--word-policy");
+const policyKey = policyAt >= 0 ? process.argv[policyAt + 1] : null;
+const policy = policyKey
+	? Object.fromEntries(policyKey.split("/").map((p, i) => [`word${i + 2}`, p]))
+	: null;
 const candidate = candidates.find((c: any) => c.id === id);
 assert.ok(candidate, "candidate not scored");
 const exe = resolve(
-	"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
+	`output/ckt61-speed/${policy ? "rust-target-policy-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
-const input = join(root, "atomic-input.json");
-const out = join(root, "native", id);
+const input = join(root, policy ? "policy-input.json" : "atomic-input.json");
+const out = join(
+	root,
+	"native",
+	id + (policyKey ? "__policy-" + policyKey.replaceAll("/", "-") : ""),
+);
 mkdirSync(out, { recursive: true });
 const masses = read(join(root, "task-masses.json"));
 const alpha = "abcdefghijklmnopqrstuvwxyz";
@@ -52,23 +61,19 @@ if (process.argv.includes("--prepare")) {
 			selected.add(population[i]);
 		}
 	}
-	const worker = launch(
-		resolve(
-			"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
-		),
-		[
-			join(root, "atomic-input.json"),
-			"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
-			"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
-			"scripts/data/ckt61-search-approximation.json",
-		],
-	);
+	const worker = launch(exe, [
+		input,
+		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
+		"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
+		"scripts/data/ckt61-search-approximation.json",
+	]);
 	let result: any;
 	try {
 		await worker.ready;
 		result = await worker.request({
 			id,
 			layout: candidate.layout,
+			...(policy ? { wordAuxiliaryPolicy: policy } : {}),
 			options: { allOutcomes: true },
 		});
 	} finally {
@@ -102,6 +107,7 @@ if (process.argv.includes("--prepare")) {
 			{
 				id,
 				layout: candidate.layout,
+				policy,
 				exeHash: hash(exe),
 				inputHash: hash(input),
 				cases,
@@ -133,6 +139,14 @@ if (process.argv.includes("--prepare")) {
 				`xform/(^| )${p}(?= |$)/$1${tokens.map((t: number) => lookup[t].toUpperCase()).join("")}/`,
 		);
 		schema.shenyun_algebra.splice(1, 0, ...rules);
+		if (policy) {
+			for (const [key, field] of [
+				["word2", "word_auxiliary_order"],
+				["word3", "three_word_auxiliary_order"],
+				["word4", "four_word_auxiliary_order"],
+			])
+				schema.patch[`translator/${field}`] = policy[key];
+		}
 		writeFileSync(file, dump(schema, { lineWidth: -1 }));
 	}
 	console.log(
@@ -145,6 +159,11 @@ if (process.argv.includes("--prepare")) {
 	process.exit(0);
 }
 const plan = read(join(out, "plan.json"));
+assert.deepEqual(
+	plan.policy || null,
+	policy,
+	"auxiliary policy changed since audit preparation",
+);
 assert.deepEqual(
 	plan.layout,
 	candidate.layout,

@@ -90,3 +90,14 @@ ckt61-samecol-report:
 # 统一倍增加辅、选重、扫描、翻页费，候选及经典参考均全量重算。
 ckt61-samecol-multipliers:
     bun scripts/experiments/verify-ckt61-cost-multipliers.ts
+
+# 只移 er 布局：144 种标准辅序，每次重建桶与选路；再做 4096 点费用网格。
+ckt61-word-policies:
+    cargo build --release --manifest-path scripts/experiments/ckt61-rust/Cargo.toml --target-dir output/ckt61-speed/rust-target-policy-v7
+    python scripts/experiments/ckt61-samecol-compile.py --policy-ready
+    bun scripts/experiments/score-ckt61-word-policies.ts
+    python scripts/experiments/report-ckt61-word-policies.py
+
+ckt61-word-policy-audit policy="21/12/42":
+    bun scripts/experiments/ckt61-samecol-audit.ts s8_qaz7_m15_rp34__er_to_0 --word-policy {{policy}} --prepare
+    bun scripts/experiments/ckt61-samecol-audit.ts s8_qaz7_m15_rp34__er_to_0 --word-policy {{policy}}

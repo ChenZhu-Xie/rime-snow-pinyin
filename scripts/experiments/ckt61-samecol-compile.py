@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import time
+import sys
 import numpy as np
 
 OUT = Path("output/ckt61-samecol-v7")
@@ -62,6 +63,7 @@ def request_layout(state):
 
 
 def main():
+    policy_ready = "--policy-ready" in sys.argv
     began = time.monotonic()
     d = json.loads((OUT / "dataset.json").read_text(encoding="utf8"))
     portfolio = json.loads((OUT / "source/portfolio.json").read_text(encoding="utf8"))
@@ -185,18 +187,26 @@ def main():
             for position in positions:
                 shape = auxiliary(chars[position])
                 if not shape:
-                    break
-                keys.append(shape[0])
+                    if not policy_ready:
+                        break
+                    keys.append(52)
+                else:
+                    keys.append(shape[0])
             aux = tuple(keys)
-        routes = [(main + aux[:k], k) for k in range(len(aux) + 1)]
+        routes = [
+            (main + aux[:k], k, len(main) if n in (2, 3, 4) and k else 0)
+            for k in range(len(aux) + 1)
+        ]
         if n == 3:
             aaa = tuple(s[0] for s in sounds)
-            routes.extend((aaa + aux[:k], k) for k in range(len(aux) + 1))
+            routes.extend(
+                (aaa + aux[:k], k, 3 if k else 0) for k in range(len(aux) + 1)
+            )
         if competitor:
             if n == 2:
-                routes.append((main[:3], 0))
+                routes.append((main[:3], 0, 0))
             if n >= 5:
-                routes.extend((main[:k], 0) for k in range(4, len(main)))
+                routes.extend((main[:k], 0, 0) for k in range(4, len(main)))
             if n in (3, 4):
                 used = [0] * n
                 aux_list = []
@@ -210,21 +220,30 @@ def main():
                     head = (sounds[0][0], aux_list[0], sounds[2][0]) + (
                         (sounds[3][0],) if n == 4 else ()
                     )
-                    routes.append((head + tuple(aux_list[1:]), len(aux_list) - 1))
+                    routes.append((head + tuple(aux_list[1:]), len(aux_list) - 1, 0))
         return routes
 
     signatures = {}
     offsets = array.array("I", [0])
     tokens = array.array("B")
+    word_auxiliary_positions = []
 
-    def intern(code):
+    def intern(code, text="", main=0):
         key = bytes(code)
+        metadata = None
+        if policy_ready and main:
+            shape_tokens = [auxiliary(c)[0] if auxiliary(c) else 255 for c in text]
+            shape_tokens += [255] * (4 - len(shape_tokens))
+            metadata = [main, len(text), *shape_tokens]
+            key += bytes([255, *metadata])
         s = signatures.get(key)
         if s is None:
             s = len(signatures)
             signatures[key] = s
-            tokens.extend(key)
+            tokens.extend(code)
             offsets.append(len(tokens))
+            if metadata is not None:
+                word_auxiliary_positions.append([s, *metadata])
         return s
 
     raw_s = array.array("I")
@@ -257,8 +276,8 @@ def main():
     for i, (text, p, w, order) in enumerate(rows):
         target = name_ids[text]
         rid = reading_ids[" ".join(p.split(" ")[:3])]
-        for code, aux in word_routes(text, p, True):
-            s = intern(code)
+        for code, aux, main in word_routes(text, p, True):
+            s = intern(code, text, main)
             raw_s.append(s)
             raw_id.append(target)
             raw_w.append(w)
@@ -295,8 +314,8 @@ def main():
             readings = task["readings"]
         seen = set()
         for p in readings:
-            for code, aux in word_routes(text, p):
-                s = intern(code)
+            for code, aux, main in word_routes(text, p):
+                s = intern(code, text, main)
                 key = (s, aux)
                 if key in seen:
                     continue
@@ -371,7 +390,11 @@ def main():
             return v.tolist()
         raise TypeError(type(v))
 
-    with (OUT / "atomic-input.json").open("w", encoding="utf8") as file:
+    if policy_ready:
+        result["wordAuxiliaryPositions"] = word_auxiliary_positions
+    with (OUT / ("policy-input.json" if policy_ready else "atomic-input.json")).open(
+        "w", encoding="utf8"
+    ) as file:
         json.dump(
             result, file, ensure_ascii=False, separators=(",", ":"), default=encode
         )

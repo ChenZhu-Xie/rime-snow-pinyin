@@ -48,6 +48,9 @@ struct Data {
     standard_fixed: Vec<(Vec<u8>, usize)>,
     #[serde(default)]
     single_lexicon: Option<single::Lexicon>,
+    // Research-only: signature, main length, word length, four physical first-shape tokens.
+    #[serde(default)]
+    word_auxiliary_positions: Vec<[u32; 7]>,
 }
 #[derive(Default, Serialize)]
 #[serde(rename_all = "camelCase")]
