@@ -10,7 +10,7 @@ import {
 
 const root = join(import.meta.dirname, "..", "..", "..");
 
-test("RC26-39a5bfdc045342cd keeps the shared core preferred link colors", () => {
+test("FINAL_M2_D2_CGX keeps the shared core preferred link colors", () => {
 	const mapping = JSON.parse(
 		readFileSync(join(root, "config", "shenyun-21x26-mapping.json"), "utf8"),
 	) as { initialMap: Record<string, string> };
@@ -27,7 +27,9 @@ test("RC26-39a5bfdc045342cd keeps the shared core preferred link colors", () => 
 	assert.equal(colors.zeroLinkStyle.W.ink, "#3e98b0");
 	assert.equal(colors.zeroLinkStyle.Y.ink, "#b67747");
 	assert.equal(state.ordinaryTargets.q[0], "F");
-	assert.equal(state.zeroTargets.W[0], "J");
+	assert.deepEqual(state.ordinaryTargets.s, ["S"]);
+	assert.equal(state.ordinaryMoved.s, false);
+	assert.equal(state.zeroTargets.W[0], "Y");
 });
 
 test("the Mapping adapter lets the shared solver change conflicting preferred colors", () => {

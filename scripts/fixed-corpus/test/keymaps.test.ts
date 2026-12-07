@@ -247,7 +247,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	assert.equal(lastKey.swipe_down, undefined);
 });
 
-test("active diagrams identify UED-3158ce08b5bc and RC26-39a5bfdc045342cd", () => {
+test("active diagrams identify UED-3158ce08b5bc and FINAL_M2_D2_CGX", () => {
 	for (const [id, name] of [
 		["snow_landao", "冰雪兰道"],
 		["snow_lanpin", "冰雪兰拼"],
@@ -264,11 +264,11 @@ test("active diagrams identify UED-3158ce08b5bc and RC26-39a5bfdc045342cd", () =
 		assert.match(read(`lua/snow/keymaps/${image}`), /UED-3158ce08b5bc/u);
 	}
 	for (const image of ["snow_hedao.svg", "snow_hepin.svg"]) {
-		assert.match(read(`lua/snow/keymaps/${image}`), /RC26-39a5bfdc045342cd/u);
+		assert.match(read(`lua/snow/keymaps/${image}`), /FINAL_M2_D2_CGX/u);
 	}
 	for (const [image, label] of [
 		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "UED-3158ce08b5bc"],
-		["docs/shenyun-rc26-keyboard.svg", "RC26-39a5bfdc045342cd"],
+		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "FINAL_M2_D2_CGX"],
 	] as const) {
 		const svg = read(image);
 		assert.match(svg, new RegExp(label.replace("/", "\\/"), "u"));
@@ -278,9 +278,8 @@ test("active diagrams identify UED-3158ce08b5bc and RC26-39a5bfdc045342cd", () =
 
 test("README diagrams preserve source-to-target link colors from benchmark", () => {
 	for (const [image, source, target, initial, color] of [
-		["docs/shenyun-rc26-keyboard.svg", "Q", "F", "q", "#e83e8c"],
-		["docs/shenyun-rc26-keyboard.svg", "S", "Q", "s", "#00a651"],
-		["docs/shenyun-rc26-keyboard.svg", "X", "Y", "x", "#005bd8"],
+		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "Q", "F", "q", "#e83e8c"],
+		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "X", "Y", "x", "#005bd8"],
 		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "K", "P", "k", "#00acc1"],
 		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "S", "C", "s", "#00a651"],
 	] as const) {
@@ -300,9 +299,9 @@ test("README diagrams preserve source-to-target link colors from benchmark", () 
 			),
 		);
 	}
-	const d3 = read("docs/shenyun-rc26-keyboard.svg");
+	const d3 = read("docs/shenyun-final-m2-d2-cgx-keyboard.svg");
 	assert.match(
-		keyGroup(d3, "J"),
+		keyGroup(d3, "Y"),
 		/fill="#deedf1" stroke="#6e9eaa"[^>]*stroke-dasharray="4 2"/u,
 	);
 	assert.match(
@@ -310,14 +309,14 @@ test("README diagrams preserve source-to-target link colors from benchmark", () 
 		/fill="#f2e5da" stroke="#b88a68"[^>]*stroke-dasharray="4 2"/u,
 	);
 	assert.match(
-		keyGroup(d3, "Y"),
+		keyGroup(d3, "J"),
 		/fill="#f1e4e1" stroke="#ad8178"[^>]*stroke-dasharray="4 2"/u,
 	);
 });
 
 test("README and popup diagrams link every moved source with one distinct color", () => {
 	for (const image of [
-		"docs/shenyun-rc26-keyboard.svg",
+		"docs/shenyun-final-m2-d2-cgx-keyboard.svg",
 		"docs/shenyun-ued-3158ce08b5bc-keyboard.svg",
 		...schemes.map(([, , image]) => `lua/snow/keymaps/${image}`),
 	]) {
@@ -533,8 +532,8 @@ test("moved initials pair source keycaps with target labels by distinct colors",
 		"snow_liandao.svg": "KP",
 		"snow_sanpin.svg": "",
 		"snow_jiandao.svg": "",
-		"snow_hedao.svg": "QWSYX",
-		"snow_hepin.svg": "QWSYX",
+		"snow_hedao.svg": "QWYX",
+		"snow_hepin.svg": "QWYX",
 		"snow_huandao.svg": "WYLX",
 	};
 	for (const [, , image] of schemes) {
@@ -556,7 +555,6 @@ test("moved initials pair source keycaps with target labels by distinct colors",
 	}
 	const linkCases = [
 		["snow_hedao.svg", "Q", "F", "q", "#e83e8c"],
-		["snow_hedao.svg", "S", "Q", "s", "#00a651"],
 		["snow_hedao.svg", "X", "Y", "x", "#005bd8"],
 		["snow_landao.svg", "K", "P", "k", "#00acc1"],
 		["snow_landao.svg", "S", "C", "s", "#00a651"],
@@ -626,7 +624,7 @@ test("every moved initial contrasts strongly with the initial letter on its key"
 test("moved W/Y zero initials use separate Morandi foregrounds and cards", () => {
 	const svg = read("lua/snow/keymaps/snow_hedao.svg");
 	for (const [source, target, label, foreground, background, border] of [
-		["W", "J", "Ø W", "#3e98b0", "#deedf1", "#6e9eaa"],
+		["W", "Y", "Ø W", "#3e98b0", "#deedf1", "#6e9eaa"],
 		["Y", "W", "Ø Y/YU", "#b67747", "#f2e5da", "#b88a68"],
 	] as const) {
 		const sourceKeycap = keyGroup(svg, source).match(
@@ -651,7 +649,7 @@ test("moved W/Y zero initials use separate Morandi foregrounds and cards", () =>
 			),
 		);
 	}
-	const aeoTarget = keyGroup(svg, "Y");
+	const aeoTarget = keyGroup(svg, "J");
 	assert.match(aeoTarget, /fill="#f1e4e1" stroke="#ad8178"/u);
 	assert.match(
 		aeoTarget,

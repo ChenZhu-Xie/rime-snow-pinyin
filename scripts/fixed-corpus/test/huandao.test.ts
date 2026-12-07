@@ -92,7 +92,7 @@ test("鹮道声声空桶反序逐字取两辅至六码，非空音节和辅键�
 	assert.equal(vacant.length, 15);
 	assert.equal(vacantAA.length, 14);
 	assert.equal(hedaoHints.vacant.length, 142);
-	assert.equal(hedaoHints.vacantAA.length, 129);
+	assert.equal(hedaoHints.vacantAA.length, 132);
 	assert.deepEqual(
 		initialPairCodes("huandao", "不到", ["bu4", "dao4"]).map((c) => c.code),
 		["bd", "bde", "bdeu", "bdeue", "bdeuea"],

@@ -77,8 +77,8 @@ test("double-pinyin schemes isolate fixed-code databases while sharing snow_piny
 	const fixedDatabases = new Map([
 		["snow_landao.schema.yaml", "snow_jiandao_ued_3158ce08b5bc_sb1"],
 		["snow_lanpin.schema.yaml", "snow_sanpin_ued_3158ce08b5bc_sb1"],
-		["snow_hedao.schema.yaml", "snow_shenyun_shape_rc26"],
-		["snow_hepin.schema.yaml", "snow_shenyun_tone_rc26"],
+		["snow_hedao.schema.yaml", "snow_shenyun_shape_final_m2_d2_cgx"],
+		["snow_hepin.schema.yaml", "snow_shenyun_tone_final_m2_d2_cgx"],
 		["snow_jiandao.schema.yaml", "snow_jiandao_classic_sb1"],
 		["snow_sanpin.schema.yaml", "snow_sanpin_classic_sb1"],
 		["snow_liandao.schema.yaml", "snow_liandao_wsx4_nv_qr_sb1"],

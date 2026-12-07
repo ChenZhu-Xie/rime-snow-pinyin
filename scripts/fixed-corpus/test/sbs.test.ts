@@ -30,8 +30,8 @@ test("21×26 声辅声三字词统一 2123，形辅与调笔均按本地语义�
 
 test("21×26 声辅声四字词统一 214，二字词仅在第二键属于五辅时开放三码", () => {
 	for (const [scheme, expected] of [
-		["rc26-shape", ["resn", "resni", "resnia"]],
-		["rc26-tone", ["risn", "risne", "risnee"]],
+		["rc26-shape", ["reqn", "reqni", "reqnia"]],
+		["rc26-tone", ["riqn", "riqne", "riqnee"]],
 		["huandao", ["rexn", "rexni", "rexnia"]],
 	] as const)
 		assert.deepEqual(

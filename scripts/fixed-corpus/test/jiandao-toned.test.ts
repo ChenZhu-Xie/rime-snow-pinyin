@@ -8,7 +8,8 @@ import { loadAuxiliarySemantics } from "../../lib/auxiliary-semantics";
 import { rootPath } from "../../lib/paths";
 import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
 
-const read = (path: string) => readFileSync(rootPath(path), "utf8");
+const read = (path: string) =>
+	readFileSync(rootPath(path), "utf8").replaceAll("\r\n", "\n");
 const mapping = JSON.parse(read("config/snow-jiandao-toned-mapping.json")) as {
 	id: string;
 	name: string;

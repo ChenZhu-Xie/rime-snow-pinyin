@@ -177,6 +177,19 @@ export function writeBenchmarkHeatmaps(
 export function renderBenchmarkHeatmapGallery(report: HeatmapReport): string {
 	return [
 		"## 实际击键热力图",
+		...(report.schemes.liandao &&
+		!report.schemes.liandao.name.includes(
+			JSON.parse(
+				readFileSync(
+					rootPath("config/snow-jiandao-toned-mapping.json"),
+					"utf8",
+				),
+			).id,
+		)
+			? [
+					"冰雪莲道图为迁移前 CR-REF 的实测记录；当前 WSX 布局待 GitHub Actions 重新采集候选并测量，不采用旧键数作为新布局成绩。",
+				]
+			: []),
 		"按上述 5500 字最优路径的全部实际按键绘制，延续历史紫色键频图样式。每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。包括辅码、定位、略码、词长直选、Space、Shift、标点和选重；计数为零的键不绘制。Shift 不区分左右手；清风版 CandidateN 单列为逻辑选重，不假定物理键位。第十篇与独立赛文按两个场景计入。",
 		...Object.entries(report.schemes)
 			.sort(([, a], [, b]) => a.total.keys - b.total.keys)
@@ -198,7 +211,7 @@ export function updateBenchmarkHeatmapReadme(
 		"",
 	);
 	for (const [anchor, ids] of [
-		["shenyun-rc26", ["rc26-shape", "rc26-tone"]],
+		["shenyun-final-m2-d2-cgx", ["rc26-shape", "rc26-tone"]],
 		["shenyun-ued-3158ce08b5bc", ["oc21-shape", "oc21-tone"]],
 		["liandao", ["liandao"]],
 		["huandao", ["huandao"]],

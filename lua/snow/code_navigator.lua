@@ -54,9 +54,9 @@ function navigator.logical_positions(input, word_length, schema_id)
       -- 莲道声声空桶反序为 B₁B₁B₂B₂。
       return { math.min(input_length, 4), input_length >= 5 and input_length or 2 }
     end
-    if schema_id == "snow_huandao" and input_length >= 3
+    if (schema_id == "snow_huandao" or schema_id == "snow_hepin") and input_length >= 3
         and ("aeuio"):find(input:sub(3, 3), 1, true) then
-      -- 鹮道标准辅序 21，声声空桶反序为 B₁B₁B₂B₂。
+      -- 鹮道与鹤拼标准二字词辅序均为 21，声声空桶反序为 B₁B₁B₂B₂。
       return { math.min(input_length, 4), input_length >= 5 and input_length or 2 }
     end
     if input_length >= 4 then
@@ -66,7 +66,6 @@ function navigator.logical_positions(input, word_length, schema_id)
           or schema_id == "snow_lanpin"
           or schema_id == "snow_jiandao"
           or schema_id == "snow_hedao"
-          or schema_id == "snow_hepin"
       if first_then_second then
         -- 当前双拼方案的二字全码：A1A1 A2A2 [B1 [B2]]。
         if input_length >= 5 then positions[1] = 5 end
@@ -87,19 +86,13 @@ function navigator.logical_positions(input, word_length, schema_id)
     end
   end
 
-  if schema_id == "snow_huandao" and word_length == 3 and input_length >= 3 then
-    positions[1] = input_length >= 5 and 5 or 1
-    positions[2] = input_length >= 6 and 6 or 2
-    positions[3] = input_length >= 4 and 4 or 3
-    return positions
-  end
-
-  if (schema_id == "snow_hedao"
+  if (schema_id == "snow_huandao"
+      or schema_id == "snow_hedao"
       or schema_id == "snow_hepin")
       and word_length == 3 and input_length >= word_length then
-    -- 神韵标准三字主码为 AAAU；第 4 码仍属于第三字，后置辅码从第 5 码开始按 B2、B1 排列。
-    positions[1] = input_length >= 6 and 6 or 1
-    positions[2] = input_length >= 5 and 5 or 2
+    -- 21×26 标准三字主码为 AAAU；第 4 码属于第三字，后置辅码从第 5 码开始按 B1、B2 排列。
+    positions[1] = input_length >= 5 and 5 or 1
+    positions[2] = input_length >= 6 and 6 or 2
     positions[3] = input_length >= 4 and 4 or 3
     return positions
   end
@@ -147,10 +140,10 @@ function navigator.logical_positions(input, word_length, schema_id)
     auxiliary_positions = { 2, 3 }
   elseif schema_id == "snow_hepin"
       and word_length == 3 then
-    auxiliary_positions = { 2, 1, 3 }
+    auxiliary_positions = { 1, 2, 3 }
   elseif schema_id == "snow_hepin"
       and word_length == 4 then
-    auxiliary_positions = { 1, 3, 2 }
+    auxiliary_positions = { 2, 1, 3 }
   else
     auxiliary_positions = { word_length, 1, 2 }
   end

@@ -13,19 +13,19 @@ test("声声提示不包含尾字键可构造的二字词", () => {
 				assert.doesNotMatch(entry.text, /[的了是]$/u);
 });
 
-test("21×26 单键提示覆盖全部 129 个声声空桶，每桶只保留首选代表词", () => {
+test("21×26 单键提示覆盖全部 132 个声声空桶，每桶只保留首选代表词", () => {
 	assert.equal(data.vacant.length, 142);
-	assert.equal(data.vacantAA.length, 129);
+	assert.equal(data.vacantAA.length, 132);
 	for (const entries of Object.values(data.hints)) {
-		assert.equal(entries.length, 129);
+		assert.equal(entries.length, 132);
 		assert.deepEqual(
 			entries.map(({ code }) => code).sort(),
 			[...data.vacantAA].sort(),
 		);
-		assert.equal(new Set(entries.map(({ code }) => code)).size, 129);
+		assert.equal(new Set(entries.map(({ code }) => code)).size, 132);
 		assert.ok(entries.every(({ text }) => [...text].length === 2));
 		assert.ok(
-			!entries.some(({ code }) => ["sm", "ve", "se", "gi"].includes(code)),
+			!entries.some(({ code }) => ["qm", "ve", "qe", "gi"].includes(code)),
 		);
 		for (const initial of data.initialKeys) {
 			const weights = entries
@@ -59,21 +59,21 @@ test("重排后的提示逐桶采用本方案固顶，六桶提示继续跨页�
 					`${entry.code} 采用词典自然代表词，不补专业固顶`,
 				);
 		assert.equal(
-			entries.filter((entry) => entry.code.startsWith("s")).length,
-			6,
+			entries.filter((entry) => entry.code.startsWith("q")).length,
+			7,
 		);
 	}
 });
 
-test("s 单字的系统字频基线与真实候选回归的先后顺序一致", () => {
+test("q 单字的系统字频基线与真实候选回归的先后顺序一致", () => {
 	const singles = data.characters
-		.filter(({ code }) => code[0] === "s")
+		.filter(({ code }) => code[0] === "q")
 		.sort((left, right) => right.weight - left.weight);
 	assert.deepEqual(
 		singles.slice(0, 6).map(({ text }) => text),
 		["这", "中", "着", "真", "只", "找"],
 	);
-	assert.equal(singles.find(({ text }) => text === "中")?.code, "sm");
+	assert.equal(singles.find(({ text }) => text === "中")?.code, "qm");
 });
 
 test("两个 21×26 方案使用独立空桶提示，原有 21×21 方案继续使用 630 提示", () => {

@@ -90,7 +90,7 @@ const output = rootPath(
 	tonedSchema
 		? `${tonedSchema === "snow-jiandao-toned" ? "liandao" : "huandao"}-keyboard-heat.svg`
 		: is21x26
-			? "shenyun-rc26-keyboard-heat.svg"
+			? "shenyun-final-m2-d2-cgx-keyboard-heat.svg"
 			: "shenyun-ued-3158ce08b5bc-keyboard-heat.svg",
 );
 if (process.argv.includes("--check")) {

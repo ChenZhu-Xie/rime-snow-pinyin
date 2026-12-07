@@ -73,9 +73,11 @@ function filter.func(translation, env)
         or shortcut_priority.needs_postponing(candidate, input, context, env.shortcut_owners)
   end, function(candidate)
     if env.profile then examined = examined + 1 end
+    local pinned = (candidate.comment or ""):find("📌", 1, true)
+        or (candidate.comment or ""):find("📍", 1, true)
     -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留。
     local owner = env.shortcut_owners and env.shortcut_owners.words[candidate.text]
-    if owner and owner ~= input and input:len() <= 3
+    if owner and owner ~= input and input:len() <= 3 and not pinned
         and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
       return false
     end
@@ -86,7 +88,6 @@ function filter.func(translation, env)
       return false
     end
     -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
-    local pinned = candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)
     local allow = not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2
     if env.profile and allow then accepted = accepted + 1 end
     return allow

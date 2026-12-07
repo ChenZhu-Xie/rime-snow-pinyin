@@ -81,28 +81,18 @@
 					]
 				},
 				"j": {
-					"default": "我",
-					"buckets": [["外", "未", "较"], ["为"]],
+					"default": "就",
+					"buckets": [["较", "而"]],
 					"roles": [
-						{
-							"char": "外",
-							"side": "post",
-							"readings": ["wai4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
 						{
 							"char": "较",
 							"side": "post",
 							"readings": ["jiao4"]
 						},
 						{
-							"char": "为",
+							"char": "而",
 							"side": "post",
-							"readings": ["wei2", "wei4"]
+							"readings": ["er2"]
 						}
 					]
 				},
@@ -144,16 +134,6 @@
 					"roles": []
 				},
 				"q": {
-					"default": "所",
-					"buckets": [],
-					"roles": []
-				},
-				"r": {
-					"default": "让",
-					"buckets": [],
-					"roles": []
-				},
-				"s": {
 					"default": "中",
 					"buckets": [["中"]],
 					"roles": [
@@ -163,6 +143,16 @@
 							"readings": ["zhong1"]
 						}
 					]
+				},
+				"r": {
+					"default": "让",
+					"buckets": [],
+					"roles": []
+				},
+				"s": {
+					"default": "所",
+					"buckets": [],
+					"roles": []
 				},
 				"t": {
 					"default": "他",
@@ -224,9 +214,19 @@
 					]
 				},
 				"y": {
-					"default": "下",
-					"buckets": [["些", "先", "而"]],
+					"default": "我",
+					"buckets": [["外", "未", "些", "先"], ["为"]],
 					"roles": [
+						{
+							"char": "外",
+							"side": "post",
+							"readings": ["wai4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
 						{
 							"char": "些",
 							"side": "post",
@@ -238,9 +238,9 @@
 							"readings": ["xian1"]
 						},
 						{
-							"char": "而",
+							"char": "为",
 							"side": "post",
-							"readings": ["er2"]
+							"readings": ["wei2", "wei4"]
 						}
 					]
 				},
@@ -358,23 +358,18 @@
 					]
 				},
 				"j": {
-					"default": "我",
-					"buckets": [["外", "未", "较"]],
+					"default": "就",
+					"buckets": [["较", "而"]],
 					"roles": [
-						{
-							"char": "外",
-							"side": "post",
-							"readings": ["wai4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
 						{
 							"char": "较",
 							"side": "post",
 							"readings": ["jiao4"]
+						},
+						{
+							"char": "而",
+							"side": "post",
+							"readings": ["er2"]
 						}
 					]
 				},
@@ -427,16 +422,6 @@
 					"roles": []
 				},
 				"q": {
-					"default": "所",
-					"buckets": [],
-					"roles": []
-				},
-				"r": {
-					"default": "让",
-					"buckets": [],
-					"roles": []
-				},
-				"s": {
 					"default": "中",
 					"buckets": [["中", "这"]],
 					"roles": [
@@ -451,6 +436,16 @@
 							"readings": ["zhe4"]
 						}
 					]
+				},
+				"r": {
+					"default": "让",
+					"buckets": [],
+					"roles": []
+				},
+				"s": {
+					"default": "所",
+					"buckets": [],
+					"roles": []
 				},
 				"t": {
 					"default": "他",
@@ -512,9 +507,19 @@
 					]
 				},
 				"y": {
-					"default": "下",
-					"buckets": [["些", "想", "而"]],
+					"default": "我",
+					"buckets": [["外", "未", "些", "想"]],
 					"roles": [
+						{
+							"char": "外",
+							"side": "post",
+							"readings": ["wai4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
 						{
 							"char": "些",
 							"side": "post",
@@ -524,11 +529,6 @@
 							"char": "想",
 							"side": "post",
 							"readings": ["xiang3"]
-						},
-						{
-							"char": "而",
-							"side": "post",
-							"readings": ["er2"]
 						}
 					]
 				},

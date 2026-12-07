@@ -14,7 +14,7 @@ export type BenchmarkRow = readonly [
 ];
 
 export const currentLayoutIds = {
-	RC26: "RC26-39a5bfdc045342cd",
+	RC26: "FINAL_M2_D2_CGX",
 	OC21: "UED-3158ce08b5bc",
 	S005: "S005",
 	B04: "B04",
@@ -23,7 +23,7 @@ export const currentLayoutIds = {
 } as const;
 
 export const currentLayoutLabels: Record<string, string> = {
-	RC26: "RC26-39a5bfdc045342cd 21×26",
+	RC26: "FINAL_M2_D2_CGX 21×26",
 	OC21: "UED-3158ce08b5bc 21×21",
 	S005: "原键道 S005",
 	B04: "首道 B04",
@@ -1264,7 +1264,7 @@ export function generateCurrentBenchmark(
 
 export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 	const expected: Record<string, string[]> = {
-		RC26: ["12/12/24", "12/21/13"],
+		RC26: ["12/12/24", "21/12/21"],
 		OC21: ["12/231/23", "12/213/23"],
 		Liandao: ["21/231/14"],
 		Huandao: ["21/12/23"],
@@ -1295,7 +1295,7 @@ export function renderCurrentReport(
 		`<!-- current-layout-benchmark:${identity} -->`,
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
 		`# 当前四布局／六生产双拼方案比较（CKT v5.2）`,
-		"本报告仅列当前四份生产布局：冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 RC26，冰雪莲道与冰雪鹮道分别使用带调布局。S005 与 B04 仅为外部对照，不是本仓库生产方案。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序。复算来源见 [current-layout-replay.json](current-layout-replay.json)。",
+		"本报告仅列当前四份生产布局：冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用带调布局。S005 与 B04 仅为外部对照，不是本仓库生产方案。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序。复算来源见 [current-layout-replay.json](current-layout-replay.json)。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		"### 布局与生产合同",
 		table(
@@ -1386,7 +1386,7 @@ export function renderCurrentReport(
 			),
 		),
 		"### 当前结果的读法",
-		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：RC26 ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、UED ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Huandao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 RC26，冰雪莲道低于 UED，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
+		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：FINAL_M2_D2_CGX ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、UED ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Huandao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 FINAL_M2_D2_CGX，冰雪莲道低于 UED，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
 		"模型分数不代表真人速度。当前规则的实际按键与逐场景回放见 [5500 字十二方案评测](十一场景_5500字_当前十二方案对比评测.md)；Rime 候选与性能门禁由 GitHub Actions 验证。",
 	];
 	// 当前各布局按相同观察面列示；缺少原始桶审计时明确留空。

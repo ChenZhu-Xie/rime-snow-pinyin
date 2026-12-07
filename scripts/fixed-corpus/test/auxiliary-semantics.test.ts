@@ -227,7 +227,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 			["oc21-tone", "12/213/23"],
 			["qingyun", "词语音码／单字形码"],
 			["rc26-shape", "12/12/24"],
-			["rc26-tone", "12/21/13"],
+			["rc26-tone", "21/12/21"],
 			["liandao", "21/231/14"],
 			["huandao", "21/12/23"],
 		],
@@ -260,7 +260,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 			.map(({ mainLength }) => mainLength),
 		[3, 4],
 	);
-	assert.equal(d3Three.at(-1)?.code.slice(-2), "ei");
+	assert.equal(d3Three.at(-1)?.code.slice(-2), "ie");
 	const qzFour = pronunciationCodes("oc21-tone", "天地人和", [
 		"tian1",
 		"di2",
@@ -274,7 +274,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 		"ren3",
 		"he2",
 	]).filter(({ code }) => !"aeuio".includes(code[1]));
-	assert.equal(d3Four.at(-1)?.code.slice(-2), "iu");
+	assert.equal(d3Four.at(-1)?.code.slice(-2), "ei");
 
 	const jiandaoSingle = pronunciationCodes("oc21-shape", "时", ["shi2"]);
 	const shenyunShapeSingle = pronunciationCodes("rc26-shape", "时", ["shi2"]);

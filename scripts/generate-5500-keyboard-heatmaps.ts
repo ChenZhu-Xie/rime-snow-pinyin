@@ -15,7 +15,7 @@ const report = readHeatmapReport();
 writeBenchmarkHeatmaps(report, check);
 for (const filename of ["README.md", "README_CN.md", benchmarkHeatmapReport]) {
 	const path = rootPath(filename);
-	const source = readFileSync(path, "utf8");
+	const source = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
 	const updated = filename.startsWith("README")
 		? updateBenchmarkHeatmapReadme(source, report)
 		: source.replace(

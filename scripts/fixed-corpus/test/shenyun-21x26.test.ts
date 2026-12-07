@@ -82,8 +82,10 @@ function encode(syllable: string): string | null {
 	return applyAlgebra(`${syllable}1`, rules).canonical;
 }
 
-test("两个方案的全部 Common399 五调编码逐一匹配替换前提交冻结原码表", () => {
-	const source = JSON.parse(read("docs/shenyun-rc26-source.json")) as {
+test("两个方案的全部 Common399 五调编码逐一匹配冻结原码表", () => {
+	const source = JSON.parse(
+		read("docs/shenyun-final-m2-d2-cgx-source.json"),
+	) as {
 		id: string;
 		pinyin: string[];
 		codeList: Array<string | null>;
@@ -155,17 +157,17 @@ function expectedCode(syllable: string): string {
 	return `${layout.initialMap[initial]}${layout.finalMap[final]}`.toLowerCase();
 }
 
-test("冰雪鹤道/调共用 RC26-39a5bfdc045342cd 的 21×26 映射", () => {
-	assert.equal(activeLayout.id, "RC26-39a5bfdc045342cd");
-	assert.equal(activeLayout.label, "RC26-39a5bfdc045342cd");
-	assert.equal(activeLayout.sourceBranch, "research/cr-frontier-gpu-anneal");
+test("冰雪鹤道/调共用 FINAL_M2_D2_CGX 的 21×26 映射", () => {
+	assert.equal(activeLayout.id, "FINAL_M2_D2_CGX");
+	assert.equal(activeLayout.label, "FINAL_M2_D2_CGX");
+	assert.equal(activeLayout.sourceBranch, "main");
 	assert.equal(
 		activeLayout.sourceCommit,
-		"bb8541a1a863e9cb4f0e1269d7be047cf90aa137",
+		"73616aad9c436a0ac0aa15af5588d040f136d6e8",
 	);
 	assert.equal(
 		activeLayout.sourceReport,
-		"research/notes/2026-11-15-untoned-2126-aux-robust-comparison.json",
+		"research/config/untoned-2126-final-m2-d2-cgx.json",
 	);
 	assert.deepEqual(activeLayout.capacity, [21, 26]);
 	assert.equal(activeLayout.commonSyllables, 399);
@@ -173,14 +175,14 @@ test("冰雪鹤道/调共用 RC26-39a5bfdc045342cd 的 21×26 映射", () => {
 	assert.equal(activeLayout.collisions, 0);
 	assert.equal(activeLayout.vacantCodes, 147);
 	assert.equal(activeLayout.memory, 40);
-	assert.equal(activeLayout.ordinaryInitialDisplacements, 3);
-	assert.equal(activeLayout.vowelDisplacements, 1);
+	assert.equal(activeLayout.ordinaryInitialDisplacements, 2);
+	assert.equal(activeLayout.vowelDisplacements, 2);
 	assert.equal(activeLayout.shapeKeysByMeaning, "AEUIO");
 	assert.equal(activeLayout.toneKeysByTone, "IEUAO");
 	assert.equal(activeLayout.shapeAuxiliaryOrder, "12/12/24");
-	assert.equal(activeLayout.toneAuxiliaryOrder, "12/21/13");
+	assert.equal(activeLayout.toneAuxiliaryOrder, "21/12/21");
 	assert.equal(activeLayout.balanceContract, "soft-page-fill-v2");
-	assert.equal(activeLayout.cktV51, 9.082777229838413);
+	assert.equal(activeLayout.cktV51, 9.10183758460684);
 	assert.deepEqual(activeLayout.initialMap, {
 		b: "B",
 		p: "P",
@@ -196,56 +198,56 @@ test("冰雪鹤道/调共用 RC26-39a5bfdc045342cd 的 21×26 映射", () => {
 		j: "J",
 		q: "F",
 		x: "Y",
-		zh: "S",
+		zh: "Q",
 		ch: "X",
 		sh: "V",
 		r: "R",
 		z: "Z",
 		c: "C",
-		s: "Q",
-		A: "Y",
-		E: "Y",
-		O: "Y",
-		W: "J",
+		s: "S",
+		A: "J",
+		E: "J",
+		O: "J",
+		W: "Y",
 		Y: "W",
 		YU: "W",
 	});
 	assert.deepEqual(activeLayout.finalMap, {
 		a: "A",
-		ai: "F",
-		an: "L",
+		ai: "X",
+		an: "O",
 		ang: "N",
-		ao: "K",
+		ao: "L",
 		e: "H",
-		ei: "E",
+		ei: "C",
 		en: "D",
 		eng: "J",
-		er: "E",
+		er: "C",
 		i: "I",
 		ia: "B",
 		ian: "S",
-		iang: "C",
-		iao: "X",
-		ie: "Z",
-		in: "R",
-		ing: "Q",
+		iang: "G",
+		iao: "Z",
+		ie: "W",
+		in: "F",
+		ing: "E",
 		iong: "M",
-		iu: "W",
-		o: "O",
+		iu: "Q",
+		o: "K",
 		ong: "M",
 		ou: "Y",
 		u: "U",
 		ua: "S",
-		uai: "Q",
-		uan: "T",
-		uang: "C",
+		uai: "E",
+		uan: "R",
+		uang: "G",
 		ui: "P",
-		un: "G",
-		uo: "O",
+		un: "T",
+		uo: "K",
 		v: "P",
-		van: "T",
+		van: "R",
 		ve: "V",
-		vn: "G",
+		vn: "T",
 	});
 });
 
@@ -265,8 +267,8 @@ test("21×26 字母启用映射只使用有汉字首选的占用桶", () => {
 	assert.equal(letterBuckets.contract.commonConsonantSuffix, "n");
 	assert.deepEqual(letterBuckets.contract.consonantExceptions, {
 		d: "db",
-		j: "jm",
-		x: "xo",
+		x: "xk",
+		y: "yj",
 	});
 	assert.deepEqual(letterBuckets.contract.preservedNamespaces, {
 		ABA: 2205,
@@ -280,7 +282,7 @@ test("21×26 字母启用映射只使用有汉字首选的占用桶", () => {
 			letterBuckets.letters.map(({ letter, code }) => [letter, code]),
 		),
 		{
-			a: "xq",
+			a: "xe",
 			b: "bn",
 			c: "cn",
 			d: "db",
@@ -288,8 +290,8 @@ test("21×26 字母启用映射只使用有汉字首选的占用桶", () => {
 			f: "fn",
 			g: "gn",
 			h: "hn",
-			i: "xf",
-			j: "jm",
+			i: "xx",
+			j: "jn",
 			k: "kn",
 			l: "ln",
 			m: "mn",
@@ -300,11 +302,11 @@ test("21×26 字母启用映射只使用有汉字首选的占用桶", () => {
 			r: "rn",
 			s: "sn",
 			t: "tn",
-			u: "xc",
+			u: "xg",
 			v: "vn",
 			w: "wn",
-			x: "xo",
-			y: "yn",
+			x: "xk",
+			y: "yj",
 			z: "zn",
 		},
 	);
@@ -428,8 +430,10 @@ test("ue 来源拼写统一并入 ve 规范韵母", () => {
 	assert.equal(applyAlgebra("gue2", sanpinRules).canonical, "gkv");
 });
 
-test("Common399 的实际拼写代数逐一等于 RC26-39a5bfdc045342cd 映射，且留 147 个空码", () => {
-	const frozen = JSON.parse(read("docs/shenyun-rc26-mapping.json")) as {
+test("Common399 的实际拼写代数逐一等于 FINAL_M2_D2_CGX 映射，且留 147 个空码", () => {
+	const frozen = JSON.parse(
+		read("docs/shenyun-final-m2-d2-cgx-mapping.json"),
+	) as {
 		payloadCodes: Record<string, string | null>;
 	};
 	const common399 = Object.entries(frozen.payloadCodes)
@@ -467,23 +471,18 @@ test("Common399 的实际拼写代数逐一等于 RC26-39a5bfdc045342cd 映射�
 		auxiliary,
 	);
 	assert.equal(vacant.length, 147);
-	assert.equal(vacantAA.length, 132);
+	assert.equal(vacantAA.length, 137);
 	assert.deepEqual(vacantAB, [
-		"de",
-		"te",
 		"gi",
-		"ke",
 		"ki",
 		"hi",
-		"qe",
-		"we",
+		"ju",
 		"wu",
-		"xe",
 		"ra",
 		"re",
+		"ze",
 		"ce",
 		"se",
-		"yu",
 	]);
 	const vacantAUB = vacantAB.flatMap((code) =>
 		[...auxiliary].map((suffix) => code + suffix),
@@ -491,8 +490,8 @@ test("Common399 的实际拼写代数逐一等于 RC26-39a5bfdc045342cd 映射�
 	const vacantAUBB = vacantAUB.flatMap((code) =>
 		[...auxiliary].map((suffix) => code + suffix),
 	);
-	assert.equal(new Set(vacantAUB).size, 75);
-	assert.equal(new Set(vacantAUBB).size, 375);
+	assert.equal(new Set(vacantAUB).size, 50);
+	assert.equal(new Set(vacantAUBB).size, 250);
 	assert.equal(vacant.includes("cw"), true);
 	assert.equal(vacant.includes("cb"), true);
 	assert.doesNotMatch(commonSource, /shenyun_vacant_au_pattern/u);
@@ -543,21 +542,18 @@ test("21×26 运行时空桶由系统单字词频推导，而非固定 147 码�
 		"aeuio",
 	);
 	assert.equal(runtimeVacant.length, 142);
-	assert.equal(runtimeVacantAA.length, 129);
+	assert.equal(runtimeVacantAA.length, 132);
 	assert.deepEqual(runtimeVacantAB, [
-		"te",
 		"gi",
 		"ki",
 		"hi",
-		"qe",
-		"we",
+		"ju",
 		"wu",
-		"xe",
 		"ra",
 		"re",
+		"ze",
 		"ce",
 		"se",
-		"yu",
 	]);
 	assert.equal(runtimeVacant.includes("cw"), true);
 	assert.equal(runtimeVacant.includes("lk"), false);
@@ -820,16 +816,16 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 		f: "去",
 		g: "个",
 		h: "和",
-		j: "我",
+		j: "就",
 		k: "看",
 		l: "来",
 		m: "没",
 		t: "他",
 		n: "你",
-		q: "三",
+		q: "这",
 		r: "人",
 		z: "在",
-		s: "这",
+		s: "三",
 		v: "是",
 		w: "有",
 		x: "出",
@@ -890,7 +886,7 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 					(readings.get(candidate) ?? []).some((spelling) =>
 						expectedCode(spelling).startsWith(key),
 					),
-					`${key}→${candidate} 必须属于 RC26-39a5bfdc045342cd 的该声键`,
+					`${key}→${candidate} 必须属于 FINAL_M2_D2_CGX 的该声键`,
 				);
 			}
 		}
@@ -910,8 +906,8 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 		);
 		assert.match(
 			content,
-			/^qi\t四 4$/mu,
-			`${filename} 的 qi 单字位应参考冰雪四拼并随 RC26-39a5bfdc045342cd 重映射`,
+			/^si\t四 4$/mu,
+			`${filename} 的 si 单字位应参考冰雪四拼并随 FINAL_M2_D2_CGX 重映射`,
 		);
 	}
 

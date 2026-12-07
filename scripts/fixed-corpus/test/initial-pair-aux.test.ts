@@ -7,17 +7,38 @@ import {
 } from "../../lib/benchmark-schemes";
 import { rootPath } from "../../lib/paths";
 
-const examples: [BenchmarkSchemeId, string, string[], string, string][] = [
-	["oc21-shape", "也许", ["ye3", "xu3"], "yxoaai", "yxai oa".replace(" ", "")],
-	["classic-shape", "也许", ["ye3", "xu3"], "yxoaai", "yxaioa"],
-	["oc21-tone", "也许", ["ye3", "xu3"], "yxuoua", "yxuauo"],
-	["classic-tone", "也许", ["ye3", "xu3"], "yxuoua", "yxuauo"],
-	["rc26-shape", "测试", ["ce4", "shi4"], "cvoaaa", "cvaaoa"],
-	["rc26-tone", "才是", ["cai2", "shi4"], "cvaiee", "cveeai"],
+const examples: [
+	BenchmarkSchemeId,
+	string,
+	string[],
+	string,
+	"12" | "21",
+	string,
+][] = [
+	[
+		"oc21-shape",
+		"也许",
+		["ye3", "xu3"],
+		"yxoaai",
+		"21",
+		"yxai oa".replace(" ", ""),
+	],
+	["classic-shape", "也许", ["ye3", "xu3"], "yxoaai", "21", "yxaioa"],
+	["oc21-tone", "也许", ["ye3", "xu3"], "yxuoua", "21", "yxuauo"],
+	["classic-tone", "也许", ["ye3", "xu3"], "yxuoua", "21", "yxuauo"],
+	["rc26-shape", "测试", ["ce4", "shi4"], "cvoaaa", "21", "cvaaoa"],
+	["rc26-tone", "才是", ["cai2", "shi4"], "cveeai", "12", "cvaiee"],
 ];
 
 test("六方案声声四辅均从本方案标准二字词辅序推导，12 和 21 分别反向成 2211 和 1122", () => {
-	for (const [scheme, word, syllables, forward, reverse] of examples) {
+	for (const [
+		scheme,
+		word,
+		syllables,
+		forward,
+		flippedOrder,
+		reverse,
+	] of examples) {
 		const codes = initialPairCodes(scheme, word, syllables);
 		assert.deepEqual(
 			codes.map(({ auxiliaryLength }) => auxiliaryLength),
@@ -25,7 +46,7 @@ test("六方案声声四辅均从本方案标准二字词辅序推导，12 和 2
 		);
 		assert.equal(codes.at(-1)?.code, forward, scheme);
 		assert.equal(
-			initialPairCodes(scheme, word, syllables, "21").at(-1)?.code,
+			initialPairCodes(scheme, word, syllables, flippedOrder).at(-1)?.code,
 			reverse,
 			scheme,
 		);

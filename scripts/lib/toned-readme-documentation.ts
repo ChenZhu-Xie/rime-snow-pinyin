@@ -166,6 +166,19 @@ function tonedSections(language: BenchmarkLanguage) {
 export function updateTonedReadmeDocumentation(markdown: string) {
 	const snapshot = latestCurrentBenchmark();
 	if (!snapshot) return markdown;
+	// 旧模板按槽数宣称满表；声辅改为单字后，应以实际合格分配和唯一归属为准。
+	markdown = markdown.replace(
+		/^- 冰雪兰道、冰雪兰拼.*$/mu,
+		"- 冰雪兰道、冰雪兰拼在 441 个 `AA` 码位中选择合格的单字和二简词，不强求满表。五套 21×21 方案的声辅区均改为 105 个声辅字，完整短码区由 105 个声辅单字位与至多 525 个三码二字词位组成；冰雪莲道的 SS／SSB／SBB 联合去重，详情见[声笔字](docs/shengbi.md)。",
+	);
+	markdown = markdown.replace(
+		/^- 冰雪兰道 and 冰雪兰拼.*$/mu,
+		"- 冰雪兰道 and 冰雪兰拼 select eligible characters and word abbreviations in 441 `AA` slots without forcing full occupancy. Each 21×21 scheme has 105 initial-plus-shape/tone characters and at most 525 three-key two-character words; 冰雪莲道 jointly deduplicates SS/SSB/SBB. See [shortcut rules](docs/shengbi.md).",
+	);
+	markdown = markdown.replace(
+		/^- 冰雪兰道、冰雪兰拼以.*個.*$/mu,
+		"- 冰雪兰道、冰雪兰拼在 441 個 `AA` 碼位選擇合格的單字與二簡詞，不強求滿表。五套 21×21 方案各有 105 個聲輔單字位與至多 525 個三碼二字詞位；冰雪蓮道將 SS／SSB／SBB 聯合去重，詳見[聲筆字](docs/shengbi.md)。",
+	);
 	for (const [language, heading] of [
 		["zh", "### 固顶、空桶与逐级简码"],
 		["en", "### Fixed candidates, vacant buckets, and staged abbreviations"],

@@ -34,7 +34,7 @@ test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => 
 
 test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	const expected = {
-		RC26: 9.086538431214596,
+		RC26: 9.105623130577985,
 		OC21: 9.56635901445011,
 		Liandao: 9.203474545326815,
 		Huandao: 8.640932204060537,
@@ -268,7 +268,7 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 				.slice(1, -1)
 				.map((cell) => cell.trim());
 			const schemes = columns.filter((cell) =>
-				/T2126-V52-M4|T2121-WSX4|RC26-|UED-|Overall-17|U357|S005|B04/.test(
+				/T2126-V52-M4|T2121-WSX4|FINAL_M2_D2_CGX|RC26-|UED-|Overall-17|U357|S005|B04/.test(
 					cell,
 				),
 			);

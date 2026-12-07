@@ -21,14 +21,14 @@ local context = { input = "", get_property = function(_, name) return properties
 local env = { engine = { context = context, schema = { schema_id = "snow_liandao" } } }
 filter.init(env)
 assert(env.shortcut_owners and env.shortcut_owners.words["如果"])
-local function run(code, kind, texts)
+local function run(code, kind, texts, pinned)
   context.input = code
   properties.shape_input, properties.shape_status = "", kind == "initial_pair" and "initial_pair" or ""
   local output, index = {}, 0
   yield = function(candidate) output[#output + 1] = candidate.text; assert(candidate.quality == 42) end
   filter.func({ iter = function() return function()
     index = index + 1
-    if texts[index] then return { text = texts[index], type = kind, comment = "", quality = 42 } end
+    if texts[index] then return { text = texts[index], type = kind, comment = pinned and "📌" or "", quality = 42 } end
   end end }, env)
   return output
 end
@@ -44,6 +44,7 @@ assert(base[1] == "如果", "标准四码保留")
 base = run("rjgkau", "phrase", { "如果", "问题" })
 assert(base[1] == "如果", "标准四码补辅保留")
 assert(#run("rgv", "initial_pair", { "如果" }) == 0, "三键内重复路径即使无替代项也回收")
+assert(run("rgi", "initial_pair", { "如果" }, true)[1] == "如果", "用户手动固顶可以覆盖默认唯一归属")
 local input = env.shortcut_owners.words["如果"] .. "au"
 local postponed = run(input, "initial_pair", { "如果", "如故" })
 assert(postponed[1] == "如故" and postponed[2] == "如果", "其他声声路径让位且保留")

@@ -93,7 +93,7 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "rc26-shape",
 		schemaId: "snow_hedao",
-		name: "冰雪鹤道（RC26-39a5bfdc045342cd 21×26）",
+		name: "冰雪鹤道（FINAL_M2_D2_CGX 21×26）",
 		shortName: "冰雪鹤道",
 		capacity: "21x26",
 		soundLayout: "rc26",
@@ -104,13 +104,13 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "rc26-tone",
 		schemaId: "snow_hepin",
-		name: "冰雪鹤拼（RC26-39a5bfdc045342cd 21×26）",
+		name: "冰雪鹤拼（FINAL_M2_D2_CGX 21×26）",
 		shortName: "冰雪鹤拼",
 		capacity: "21x26",
 		soundLayout: "rc26",
 		auxiliaryMode: "tone",
 		fixedFile: "snow_hepin.fixed.txt",
-		auxiliaryOrder: "12/21/13",
+		auxiliaryOrder: "21/12/21",
 	},
 	{
 		id: "liandao",

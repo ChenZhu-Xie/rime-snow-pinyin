@@ -13,6 +13,7 @@ import {
 	updateBenchmarkHeatmapReadme,
 } from "./lib/benchmark-heatmaps";
 import { rootPath } from "./lib/paths";
+import { linkReadmeFiles, linkShenyunTerms } from "./lib/shenyun-markdown";
 
 const path = rootPath("README.md");
 const source = readFileSync(path, "utf8").replace(/\r\n/gu, "\n");
@@ -41,6 +42,9 @@ for (const [language, caption] of [
 	);
 }
 output = updateBenchmarkHeatmapReadme(output, readHeatmapReport());
+output = linkReadmeFiles(output, "github");
+for (const language of ["zh", "en", "zht"] as const)
+	output = linkShenyunTerms(output, language, "github");
 if (process.argv.includes("--check"))
 	assert.equal(source, output, "README 冰雪莲道内容未同步");
 else writeFileSync(path, output);

@@ -27,7 +27,7 @@ for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
 	mkdirSync(dir, { recursive: true });
 	const file = `${dir}/${schema}.txt`;
 	if (check) {
-		if (readFileSync(file, "utf8") !== content)
+		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
 			throw new Error(`${schema}: shortcut owners stale`);
 	} else writeFileSync(file, content);
 	console.log(
