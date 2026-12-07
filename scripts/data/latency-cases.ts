@@ -360,26 +360,26 @@ for (const schema of ["snow_hedao", "snow_hepin"]) {
 	LATENCY_CASES[schema] = [
 		{
 			id: "single-initial",
-			keys: "s",
+			keys: "q",
 			page: schema === "snow_hedao" ? "招标" : "注意",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "many-vacant-buckets",
 			keys: "b",
-			page: schema === "snow_hedao" ? "不错" : "标题",
+			page: schema === "snow_hedao" ? "保证" : "标准",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
-			keys: "s{Page_Down}{Page_Up}",
+			keys: "q{Page_Down}{Page_Up}",
 			page: schema === "snow_hedao" ? "招标" : "注意",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "double",
 			keys: "cv",
-			page: schema === "snow_hedao" ? "措施" : "次数",
+			page: schema === "snow_hedao" ? "措施" : "促使",
 			source: `spec/${schema}.test.yaml`,
 		},
 	];
@@ -392,7 +392,7 @@ for (const [schema, keys, page] of [
 	["snow_jiandao", "yxoaai", "也许"],
 	["snow_sanpin", "yxuoua", "也许"],
 	["snow_hedao", "cvoaaa", "测试"],
-	["snow_hepin", "cvaiee", "才睡"],
+	["snow_hepin", "cveeai", "才睡"],
 ]) {
 	LATENCY_CASES[schema] ??= [];
 	LATENCY_CASES[schema].push({
@@ -455,8 +455,8 @@ for (const [schema, four, preferred, commit] of [
 	["snow_jiandao", "rgfn", "kxfq", "科学发展观"],
 	["snow_sanpin", "rgfn", "kxfq", "科学发展观"],
 	["snow_liandao", "rgen", "pxfe", "科学发展观"],
-	["snow_hedao", "rgsn", "jqji", "计算机"],
-	["snow_hepin", "rgsn", "jqji", "计算机"],
+	["snow_hedao", "rgqn", "jsji", "计算机"],
+	["snow_hepin", "rgqn", "jsji", "计算机"],
 	["snow_huandao", "rgxn", "jsjz", "计算机"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -475,8 +475,8 @@ for (const [schema, four, preferred, commit] of [
 	);
 }
 for (const [schema, prefix, continuation, fallback, commit] of [
-	["snow_hedao", "kyfs", "kyfsG", "wyzr", "有限责任公司"],
-	["snow_hepin", "kyfs", "kyfsG", "wyzr", "有限责任公司"],
+	["snow_hedao", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
+	["snow_hepin", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_huandao", "kyfx", "kyfxG", "gfly", "股份有限公司"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -503,8 +503,8 @@ for (const [schema, prefix, continuation, fallback, commit] of [
 
 // SBS 覆盖三码大桶、三／四字补辅与编辑；每键都进入原生混合候选链。
 for (const [schema, triple, four] of [
-	["snow_hedao", "vufeoa", "resnia"],
-	["snow_hepin", "vafiuu", "risnee"],
+	["snow_hedao", "vufeoa", "reqnia"],
+	["snow_hepin", "vafiuu", "riqnee"],
 	["snow_huandao", "vufeoa", "rexnia"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -535,7 +535,7 @@ for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 LATENCY_CASES.snow_hedao.push(
 	{
 		id: "pending-bracket-next",
-		keys: "q]b",
+		keys: "s]b",
 		commit: "三是",
 		source: "docs/connector-trial.md",
 	},
@@ -547,8 +547,8 @@ LATENCY_CASES.snow_hedao.push(
 	},
 	{
 		id: "pending-ordered-V",
-		keys: "qV",
-		page: "随时",
+		keys: "sV",
+		page: "岁时",
 		source: "docs/connector-trial.md",
 	},
 );
@@ -581,8 +581,8 @@ for (const [schema, second, word] of [
 
 // Suffix-only mixed buckets, hard fallback and auxiliary editing use the same runtime index.
 for (const [schema, core, key, aux, word, mixed, mixedWord] of [
-	["snow_hedao", "hfme", "W", "ea", "还没有", "wG", "应该"],
-	["snow_hepin", "hfme", "W", "ee", "还没有", "wG", "应该"],
+	["snow_hedao", "hxvi", "W", "eo", "还是有", "wG", "有过"],
+	["snow_hepin", "hxvi", "W", "ae", "还是有", "wG", "有过"],
 	["snow_huandao", "blme", "L", "ao", "并没有", "mG", "每个"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -635,7 +635,7 @@ for (const schema of [
 
 for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "措施", "cvo", "测试"],
-	["snow_hepin", "cv", "次数", "cvi", "措施"],
+	["snow_hepin", "cv", "促使", "cva", "测试"],
 	["snow_huandao", "yy", "学习", "yyo", "学校"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -662,7 +662,7 @@ for (const [schema, ss, word, ssb, extended] of [
 
 for (const [schema, code, word] of [
 	["snow_hedao", "cvoa", "曾说"],
-	["snow_hepin", "cvia", "丛书"],
+	["snow_hepin", "cvae", "措施"],
 	["snow_huandao", "yyoa", "心想"],
 ])
 	LATENCY_CASES[schema].push({
