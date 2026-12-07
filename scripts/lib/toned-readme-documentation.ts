@@ -64,14 +64,14 @@ function tonedSections(language: BenchmarkLanguage) {
 			[captions[8], "7", "14"],
 			[
 				captions[9],
-				...["Liandao", "Zhudao"].map(
+				...["Liandao", "Huandao"].map(
 					(scheme) =>
 						`${snapshot.native[scheme].memory.lower} / ${snapshot.native[scheme].memory.guard}[^${language}-benchmark-toned]`,
 				),
 			],
 			[
 				"CKT v5.2",
-				...["Liandao", "Zhudao"].map(
+				...["Liandao", "Huandao"].map(
 					(scheme) =>
 						`${snapshot.metrics.cktV52[scheme].toFixed(6)}[^${language}-benchmark-v52]`,
 				),
@@ -91,7 +91,7 @@ function tonedSections(language: BenchmarkLanguage) {
 	const details = [];
 	for (const [name, filename, scheme] of [
 		["冰雪莲道", "snow-jiandao-toned-mapping.json", "Liandao"],
-		["冰雪鹮道", "snow-zhudao-mapping.json", "Zhudao"],
+		["冰雪鹮道", "snow-huandao-mapping.json", "Huandao"],
 	]) {
 		const config = JSON.parse(
 			readFileSync(rootPath("config", filename), "utf8"),
@@ -124,7 +124,7 @@ function tonedSections(language: BenchmarkLanguage) {
 				: language === "zht"
 					? ["韻母組", ...toneRows.map((tone) => `${tone} 聲`)]
 					: ["韵母组", ...toneRows.map((tone) => `${tone} 声`)];
-		const link = scheme === "Liandao" ? "liandao" : "zhudao";
+		const link = scheme === "Liandao" ? "liandao" : "huandao";
 		const prose =
 			language === "en"
 				? `Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions and runtime vacancy rules: [${name}](docs/${link}.md). Research inventory vacancies and runtime initial-pair vacancies use different dictionaries and scopes. The configuration is the generation source.`
@@ -177,7 +177,7 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 	}
 	markdown = markdown.replace(
 		/^新增生产方案\[冰雪鹮道\].*$/mu,
-		"六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（UED）、无调 21×26 的冰雪鹤道／冰雪鹤拼（RC26），以及新增的带调[冰雪莲道](docs/liandao.md)（CR-REF）与[冰雪鹮道](docs/zhudao.md)（T2126）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
+		"六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（UED）、无调 21×26 的冰雪鹤道／冰雪鹤拼（RC26），以及新增的带调[冰雪莲道](docs/liandao.md)（CR-REF）与[冰雪鹮道](docs/huandao.md)（T2126）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
 	);
 	markdown = markdown.replace(
 		/^四套双拼顶功方案分为两组：.*$/mu,

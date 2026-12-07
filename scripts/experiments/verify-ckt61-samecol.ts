@@ -35,7 +35,7 @@ for (const row of frozen.rows) {
 				initial: "abcdefghijklmnopqrstuvwxyz",
 				final: "abcdefghijklmnopqrstuvwxyz",
 			},
-			options: { allOutcomes: row.id === "zhudao" },
+			options: { allOutcomes: row.id === "huandao" },
 		});
 		assert.deepEqual(
 			sample.tracks,
@@ -47,7 +47,7 @@ for (const row of frozen.rows) {
 			expected.feeComponents,
 			`${row.id}: frozen fees changed`,
 		);
-		if (row.id === "zhudao") baselineHash = digest(sample.allOutcomes);
+		if (row.id === "huandao") baselineHash = digest(sample.allOutcomes);
 		records.push({ id: row.id, tracksUnchanged: true });
 	} finally {
 		worker.child.stdin.end();

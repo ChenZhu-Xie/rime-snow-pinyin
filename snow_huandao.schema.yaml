@@ -29,7 +29,7 @@ keymap:
   image: snow_huandao.svg
 
 shenyun_algebra:
-  # T2126-V52-M4-ec60a3637a99；由 scripts/generate-zhudao.ts 生成。
+  # T2126-V52-M4-ec60a3637a99；由 scripts/generate-huandao.ts 生成。
   - erase/^(hm|hng|m|n|ng|ê)\d$/
   - xform/(^| )r5(?= |$)/$1er5/
   - xform/(^| )wang(?=\d)/$1Puang/

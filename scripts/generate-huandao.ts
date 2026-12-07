@@ -3,7 +3,7 @@ import { rootPath } from "./lib/paths";
 
 // 冻结布局的规则分解；referenceTonedCodes 独立保存页面的 1,407 条实际带调音节。
 const mapping = JSON.parse(
-	readFileSync(rootPath("config/snow-zhudao-mapping.json"), "utf8"),
+	readFileSync(rootPath("config/snow-huandao-mapping.json"), "utf8"),
 ) as {
 	id: string;
 	initialMap: Record<string, string>;
@@ -37,7 +37,7 @@ const yw: Record<string, string> = {
 	wo: "uo",
 };
 const rules = [
-	`  # ${mapping.id}；由 scripts/generate-zhudao.ts 生成。`,
+	`  # ${mapping.id}；由 scripts/generate-huandao.ts 生成。`,
 	// hm 是鼻音感叹词，没有本方案十韵组中的韵母，与其他独立鼻音一起排除。
 	"  - erase/^(hm|hng|m|n|ng|ê)\\d$/",
 	"  - xform/(^| )r5(?= |$)/$1er5/",

@@ -41,7 +41,7 @@ const oldScore = (id) => {
 		return replay.schemes[a].v52.memberScores[b];
 	}
 	const t =
-		snapshot.details[id === "liandao" ? "Liandao" : "Zhudao"].v52Scores.keytao;
+		snapshot.details[id === "liandao" ? "Liandao" : "Huandao"].v52Scores.keytao;
 	return (
 		((t.character ** 4 + 3 * t.word2 ** 4 + t.word3 ** 4 + t.word4 ** 4) / 6) **
 		0.25

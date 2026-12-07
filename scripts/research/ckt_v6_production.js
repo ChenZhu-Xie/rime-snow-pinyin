@@ -10,7 +10,7 @@ const SCHEMES = [
 	"classic-tone",
 	"rc26-shape",
 	"rc26-tone",
-	"zhudao",
+	"huandao",
 ];
 const ENGINEERING_SCENARIOS = Object.freeze({
 	low: { firstKeyMs: 80, spaceMs: 60, shiftMs: 30, selectionKeyMs: 100 },

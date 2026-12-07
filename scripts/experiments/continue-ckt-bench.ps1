@@ -19,11 +19,11 @@ try {
  $env:BENCHMARK_PHYSICAL='1'
  Run-Checked 'input-fingerprint' 'bun' @('scripts/experiments/benchmark-long-inputs.ts',$base)
  Run-Checked 'long-summary' 'bun' @('scripts/experiments/summarize-long-corpus.ts',$base)
- foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh')) {
+ foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "replay-$id" 'bun' @('scripts/experiments/verify-long-replay.ts',$id,$base)
  }
  Run-Checked 'mixed-5500' 'bun' @('scripts/run-5500-benchmark.ts')
- foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh')) {
+ foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "mixed-replay-$id" 'bun' @('scripts/experiments/verify-5500-replay.ts',$id,$base)
  }
  Run-Checked 'ckt-word-length-evidence' 'python' @('scripts/experiments/analyze-ckt-long.py',$base)

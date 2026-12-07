@@ -101,7 +101,7 @@ function wordCodes(
 	);
 	const characters = [...entry.word];
 	if (characters.length !== entry.syllables.length) return [...result.values()];
-	const overall = scheme.startsWith("rc26-") || scheme === "zhudao";
+	const overall = scheme.startsWith("rc26-") || scheme === "huandao";
 	if (characters.length === 2) {
 		const regularMain = regular.find(
 			({ mainLength, auxiliaryLength }) =>

@@ -13,7 +13,7 @@ test("21×26 声辅声三字词统一 2123，形辅与调笔均按本地语义�
 	for (const [scheme, expected] of [
 		["rc26-shape", ["vuf", "vufe", "vufeo", "vufeoa"]],
 		["rc26-tone", ["vaf", "vafi", "vafiu", "vafiuu"]],
-		["zhudao", ["vuf", "vufe", "vufeo", "vufeoa"]],
+		["huandao", ["vuf", "vufe", "vufeo", "vufeoa"]],
 	] as const) {
 		assert.deepEqual(
 			sbsCodes(scheme, "输入法", ["shu1", "ru4", "fa3"]).map((v) => v.code),
@@ -32,7 +32,7 @@ test("21×26 声辅声四字词统一 214，二字词仅在第二键属于五辅
 	for (const [scheme, expected] of [
 		["rc26-shape", ["resn", "resni", "resnia"]],
 		["rc26-tone", ["risn", "risne", "risnee"]],
-		["zhudao", ["rexn", "rexni", "rexnia"]],
+		["huandao", ["rexn", "rexni", "rexnia"]],
 	] as const)
 		assert.deepEqual(
 			sbsCodes(scheme, "人工智能", ["ren2", "gong1", "zhi4", "neng2"]).map(
@@ -48,11 +48,11 @@ test("21×26 声辅声四字词统一 214，二字词仅在第二键属于五辅
 		sbsCodes("rc26-tone", "不是", ["bu4", "shi4"]).map((v) => v.code),
 		["buv"],
 	);
-	assert.deepEqual(sbsCodes("zhudao", "不是", ["bu4", "shi4"]), []);
+	assert.deepEqual(sbsCodes("huandao", "不是", ["bu4", "shi4"]), []);
 	for (const scheme of [
 		"rc26-shape",
 		"rc26-tone",
-		"zhudao",
+		"huandao",
 	] as BenchmarkSchemeId[])
 		assert.deepEqual(sbsCodes(scheme, "可以", ["ke3", "yi3"]), []);
 	assert.deepEqual(
@@ -62,7 +62,7 @@ test("21×26 声辅声四字词统一 214，二字词仅在第二键属于五辅
 });
 
 test("声辅声缺辅即止，不能用单字短形补码伪造第二字第二辅", () => {
-	for (const scheme of ["rc26-shape", "zhudao"] as const) {
+	for (const scheme of ["rc26-shape", "huandao"] as const) {
 		const codes = sbsCodes(scheme, "一一一", ["yi1", "yi1", "yi1"]);
 		assert.deepEqual(
 			codes.map((v) => v.code.length),

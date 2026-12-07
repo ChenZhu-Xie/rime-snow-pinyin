@@ -993,7 +993,7 @@ function alignFixedContentOnce(fixed: string, source: string): string {
 					algebra,
 					target.auxiliary,
 					target.fixed === "snow_huandao.fixed.txt"
-						? JSON.parse(read("config/snow-zhudao-letter-buckets.json"))
+						? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
 						: shenyunLetters,
 				);
 	return replaceDirectlyComposableRows(rendered, target, algebra);

@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 base=Path(sys.argv[1] if len(sys.argv)>1 else "output/ckt-v6-long-production")
-ids=["sipin","oc21-shape","oc21-tone","qingyun","rc26-shape","rc26-tone","liandao","zhudao","classic-shape","classic-tone","sbxh","flypy"]
+ids=["sipin","oc21-shape","oc21-tone","qingyun","rc26-shape","rc26-tone","liandao","huandao","classic-shape","classic-tone","sbxh","flypy"]
 data={i:[json.loads(line) for line in (base/f"{i}-paths.jsonl").read_text(encoding="utf-8").splitlines() if line] for i in ids}
 summaries={i:json.loads((base/f"{i}-summary.json").read_text(encoding="utf-8")) for i in ids}
 assert len({s["sampleSha256"] for s in summaries.values()})==1

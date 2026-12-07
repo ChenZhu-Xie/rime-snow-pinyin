@@ -20,7 +20,7 @@ const ids = [
 	"rc26-shape",
 	"rc26-tone",
 	"liandao",
-	"zhudao",
+	"huandao",
 	"classic-shape",
 	"classic-tone",
 ];

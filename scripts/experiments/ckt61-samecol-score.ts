@@ -37,7 +37,7 @@ const exe = resolve(
 	`output/ckt61-speed/${corrected ? "rust-target-pair-merge-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 let baselineHash = "";
-const originalId = c21 ? "liandao" : "zhudao";
+const originalId = c21 ? "liandao" : "huandao";
 if (c21 || corrected) {
 	const control = launch(exe, [
 		`output/ckt61-progressive/inputs-v7/${originalId}.sbs.json`,

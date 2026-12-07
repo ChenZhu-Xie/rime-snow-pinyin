@@ -563,7 +563,7 @@
 			}
 		},
 		"snow_huandao": {
-			"benchmark": "zhudao",
+			"benchmark": "huandao",
 			"keys": {
 				"b": {
 					"default": "不",

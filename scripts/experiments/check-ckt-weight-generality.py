@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 base = Path(sys.argv[1] if len(sys.argv) > 1 else "output/ckt-v6-long-production")
-ids = ["sipin", "oc21-shape", "oc21-tone", "qingyun", "rc26-shape", "rc26-tone", "liandao", "zhudao", "classic-shape", "classic-tone", "sbxh", "flypy"]
+ids = ["sipin", "oc21-shape", "oc21-tone", "qingyun", "rc26-shape", "rc26-tone", "liandao", "huandao", "classic-shape", "classic-tone", "sbxh", "flypy"]
 groups = ["original5500", "gsd", "pud", "hotel"]
 summaries = {s: json.loads((base / f"{s}-summary.json").read_text(encoding="utf-8")) for s in ids}
 assert len({s["sampleSha256"] for s in summaries.values()}) == 1, "语料摘要不一致"

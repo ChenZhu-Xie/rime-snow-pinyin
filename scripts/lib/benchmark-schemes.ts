@@ -15,7 +15,7 @@ export type BenchmarkSchemeId =
 	| "rc26-tone"
 	| "rc26-shape"
 	| "liandao"
-	| "zhudao";
+	| "huandao";
 
 export type BenchmarkCapacity = "四拼" | "21x9" | "21x21" | "21x26";
 export type BenchmarkAuxiliaryMode = "tone" | "shape";
@@ -33,7 +33,7 @@ export interface BenchmarkScheme {
 		| "oc21"
 		| "rc26"
 		| "liandao"
-		| "zhudao";
+		| "huandao";
 	auxiliaryMode: BenchmarkAuxiliaryMode;
 	fixedFile: string;
 	auxiliaryOrder: string;
@@ -124,12 +124,12 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 		auxiliaryOrder: "21/231/14",
 	},
 	{
-		id: "zhudao",
+		id: "huandao",
 		schemaId: "snow_huandao",
 		name: "冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）",
 		shortName: "冰雪鹮道",
 		capacity: "21x26",
-		soundLayout: "zhudao",
+		soundLayout: "huandao",
 		auxiliaryMode: "shape",
 		fixedFile: "snow_huandao.fixed.txt",
 		auxiliaryOrder: "21/12/23",
@@ -184,7 +184,7 @@ const rc26Algebra = new SpellingAlgebra(
 	"shenyun_algebra",
 	{ derive: false },
 );
-const zhudaoAlgebra = new SpellingAlgebra(
+const huandaoAlgebra = new SpellingAlgebra(
 	rootPath("snow_huandao.schema.yaml"),
 	"shenyun_algebra",
 	{ derive: false },
@@ -287,7 +287,7 @@ export function supportsStructuralAbbreviations(
 		id === "sipin" ||
 		id === "rc26-shape" ||
 		id === "rc26-tone" ||
-		id === "zhudao"
+		id === "huandao"
 	);
 }
 
@@ -327,8 +327,8 @@ function soundCodes(scheme: BenchmarkScheme, syllable: string): string[] {
 		const code = liandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
 		return /^[a-z]{2}$/u.test(code) ? [code] : [];
 	}
-	if (scheme.soundLayout === "zhudao") {
-		const code = zhudaoAlgebra.apply(syllable.replace(/0$/u, "5"));
+	if (scheme.soundLayout === "huandao") {
+		const code = huandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
 		return /^[a-z]{2}$/u.test(code) ? [code] : [];
 	}
 	if (scheme.soundLayout === "sipin") {

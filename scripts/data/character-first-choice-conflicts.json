@@ -6480,7 +6480,7 @@
 			]
 		},
 		"snow_huandao": {
-			"id": "zhudao",
+			"id": "huandao",
 			"targets": {
 				"妇": {
 					"previousMinimum": "fva",

@@ -10,7 +10,7 @@ scope = json.loads((base/"corpus-scope.json").read_text(encoding="utf-8"))
 root = pathlib.Path(__file__).resolve().parents[2]
 corpus = json.loads((root/"output/multidomain-v1/corpora.json").read_text(encoding="utf-8"))
 expected = {c["id"]: c["sample"] for c in corpus["corpora"]}
-ids = ["sipin","oc21-shape","oc21-tone","qingyun","rc26-shape","rc26-tone","liandao","zhudao","classic-shape","classic-tone"]
+ids = ["sipin","oc21-shape","oc21-tone","qingyun","rc26-shape","rc26-tone","liandao","huandao","classic-shape","classic-tone"]
 totals, domains = [], []
 for id_ in ids:
     summary = json.loads((base/f"{id_}-summary.json").read_text(encoding="utf-8"))

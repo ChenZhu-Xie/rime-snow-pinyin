@@ -9,7 +9,7 @@ const id = process.argv[2] || "rc26-shape",
 		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const out = `output/ckt-equivalence/${id}`;
 mkdirSync(out, { recursive: true });
-const file = ["rc26-shape", "rc26-tone", "zhudao"].includes(id)
+const file = ["rc26-shape", "rc26-tone", "huandao"].includes(id)
 	? `output/ckt61-aba/templates/${id}.compact.bin`
 	: `output/ckt61-base99/templates/${id}.compact.bin`;
 let compact = selectableAba(deserialize(readFileSync(file)));

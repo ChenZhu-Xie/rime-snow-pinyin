@@ -33,11 +33,11 @@ const payload = JSON.parse(
 const is21x26 = process.argv.includes("--21x26");
 const tonedSchema = process.argv.includes("--liandao")
 	? "snow-jiandao-toned"
-	: process.argv.includes("--zhudao")
-		? "snow-zhudao"
+	: process.argv.includes("--huandao")
+		? "snow-huandao"
 		: undefined;
 if (
-	["--21x26", "--liandao", "--zhudao"].filter((flag) =>
+	["--21x26", "--liandao", "--huandao"].filter((flag) =>
 		process.argv.includes(flag),
 	).length > 1
 )
@@ -88,7 +88,7 @@ const svg = `${parts.join("")}\n`;
 const output = rootPath(
 	"docs",
 	tonedSchema
-		? `${tonedSchema === "snow-jiandao-toned" ? "liandao" : "zhudao"}-keyboard-heat.svg`
+		? `${tonedSchema === "snow-jiandao-toned" ? "liandao" : "huandao"}-keyboard-heat.svg`
 		: is21x26
 			? "shenyun-rc26-keyboard-heat.svg"
 			: "shenyun-ued-3158ce08b5bc-keyboard-heat.svg",

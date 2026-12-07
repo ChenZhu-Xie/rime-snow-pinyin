@@ -20,7 +20,7 @@
 
 ## 运行与产物
 
-在仓库根目录设置 `RIME_DLL` 和 `RIME_SHARED_DATA`，按方案串行运行，避免同时部署多个 librime 实例。以下为四拼示例；其余参数使用 `oc21-shape`、`oc21-tone`、`rc26-shape`、`rc26-tone`、`liandao`、`zhudao`、`classic-shape`、`classic-tone`。
+在仓库根目录设置 `RIME_DLL` 和 `RIME_SHARED_DATA`，按方案串行运行，避免同时部署多个 librime 实例。以下为四拼示例；其余参数使用 `oc21-shape`、`oc21-tone`、`rc26-shape`、`rc26-tone`、`liandao`、`huandao`、`classic-shape`、`classic-tone`。
 
 ```powershell
 bun scripts/experiments/benchmark-prepend.ts sipin

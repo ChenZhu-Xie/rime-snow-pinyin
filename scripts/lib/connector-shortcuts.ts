@@ -18,7 +18,7 @@ const initials = "bpmfdtnlgkhjqwvxrzcsy";
 const schemaIds: Record<string, BenchmarkSchemeId> = {
 	snow_hedao: "rc26-shape",
 	snow_hepin: "rc26-tone",
-	snow_huandao: "zhudao",
+	snow_huandao: "huandao",
 };
 const dictionaries = [
 	"snow_pinyin.base.dict.yaml",

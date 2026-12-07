@@ -1,4 +1,4 @@
-param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy'),[string]$WorkerScript='scripts/experiments/benchmark-long-corpus.ts')
+param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy'),[string]$WorkerScript='scripts/experiments/benchmark-long-corpus.ts')
 $ErrorActionPreference='Stop'
 $root=(Get-Location).Path
 $base=[IO.Path]::GetFullPath($OutputBase)

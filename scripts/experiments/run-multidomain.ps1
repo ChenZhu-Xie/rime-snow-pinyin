@@ -2,7 +2,7 @@ param([string]$OutputBase='output/ckt-v6-multidomain-v1')
 $ErrorActionPreference='Stop'
 $root=(Get-Location).Path
 $base=[IO.Path]::GetFullPath($OutputBase)
-$ids=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone')
+$ids=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone')
 $env:BENCHMARK_PHYSICAL='1'
 $env:BENCHMARK_SHORTEST='0'
 # This batch writes its own cache; do not silently share an old mutable cache.

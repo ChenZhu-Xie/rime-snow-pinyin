@@ -11,7 +11,7 @@ const OWN = {
 	liandao: "21x21-toned",
 	"rc26-shape": "21x26-untoned",
 	"rc26-tone": "21x26-untoned",
-	zhudao: "21x26-toned",
+	huandao: "21x26-toned",
 };
 function report(base) {
 	const records = Object.fromEntries(
@@ -122,7 +122,7 @@ function report(base) {
 			["兰", "21x21-untoned", ["oc21-shape", "oc21-tone"]],
 			["莲", "21x21-toned", ["liandao"]],
 			["鹤", "21x26-untoned", ["rc26-shape", "rc26-tone"]],
-			["鹮", "21x26-toned", ["zhudao"]],
+			["鹮", "21x26-toned", ["huandao"]],
 		].map(
 			([label, g, ids]) =>
 				`| ${label}${ids.length === 1 ? "（单成员）" : ""} | ${g} | ${fmt(ids.reduce((s, id) => s + matrix.central[g].scores[id], 0) / ids.length)} |`,

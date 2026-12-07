@@ -201,7 +201,7 @@ export function updateBenchmarkHeatmapReadme(
 		["shenyun-rc26", ["rc26-shape", "rc26-tone"]],
 		["shenyun-ued-3158ce08b5bc", ["oc21-shape", "oc21-tone"]],
 		["liandao", ["liandao"]],
-		["zhudao", ["zhudao"]],
+		["huandao", ["huandao"]],
 	] as const) {
 		// 紧随纯双拼图及其说明；两种辅码成员必须分别展示实际路径。
 		const pattern = new RegExp(

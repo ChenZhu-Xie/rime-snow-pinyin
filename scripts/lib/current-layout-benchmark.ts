@@ -19,7 +19,7 @@ export const currentLayoutIds = {
 	S005: "S005",
 	B04: "B04",
 	Liandao: "CR-REF-7e650f7a4c",
-	Zhudao: "T2126-V52-M4-ec60a3637a99",
+	Huandao: "T2126-V52-M4-ec60a3637a99",
 } as const;
 
 export const currentLayoutLabels: Record<string, string> = {
@@ -28,13 +28,13 @@ export const currentLayoutLabels: Record<string, string> = {
 	S005: "原键道 S005",
 	B04: "首道 B04",
 	Liandao: "冰雪莲道 CR-REF-7e650f7a4c 21×21",
-	Zhudao: "冰雪鹮道 T2126-V52-M4-ec60a3637a99 21×26",
+	Huandao: "冰雪鹮道 T2126-V52-M4-ec60a3637a99 21×26",
 };
 
 export function orderCurrentSchemes(schemes: readonly string[]) {
-	const middle = schemes.filter((s) => s !== "Zhudao" && s !== "Liandao");
+	const middle = schemes.filter((s) => s !== "Huandao" && s !== "Liandao");
 	return [
-		...(schemes.includes("Zhudao") ? ["Zhudao"] : []),
+		...(schemes.includes("Huandao") ? ["Huandao"] : []),
 		...(schemes.includes("Liandao") ? ["Liandao"] : []),
 		...middle,
 	];
@@ -267,7 +267,7 @@ export function buildCurrentBenchmark(
 		metrics[key][scheme] = value ?? null;
 	};
 	for (const [scheme, id] of Object.entries(currentLayoutIds)) {
-		const toned = scheme === "Liandao" || scheme === "Zhudao";
+		const toned = scheme === "Liandao" || scheme === "Huandao";
 		const entry = payload.entries.find((entry: any) => entry.id === id);
 		const tone =
 			payload.toned?.[id] ??
@@ -585,7 +585,7 @@ export function buildCurrentBenchmark(
 		"config/shenyun-21x26-mapping.json",
 		"config/shenyun-21x21-mapping.json",
 		"config/snow-jiandao-toned-mapping.json",
-		"config/snow-zhudao-mapping.json",
+		"config/snow-huandao-mapping.json",
 	];
 	const inputs = Object.fromEntries(
 		mappingFiles.map((file) => [file, hash(readFileSync(rootPath(file)))]),
@@ -981,7 +981,11 @@ export function formatCurrentMetric(
 	const value = snapshot.metrics[key]?.[scheme];
 	if (value === null || value === undefined) {
 		let label = "—";
-		if (key.startsWith("native") && scheme !== "Liandao" && scheme !== "Zhudao")
+		if (
+			key.startsWith("native") &&
+			scheme !== "Liandao" &&
+			scheme !== "Huandao"
+		)
 			label = { zh: "不适用", en: "N/A", zht: "不適用" }[language];
 		else if (key.startsWith("v52PointOptimal"))
 			label = {
@@ -991,7 +995,7 @@ export function formatCurrentMetric(
 			}[language];
 		return `${label}[^${language}-benchmark-missing]`;
 	}
-	const toned = scheme === "Liandao" || scheme === "Zhudao";
+	const toned = scheme === "Liandao" || scheme === "Huandao";
 	let text: string;
 	if (typeof value === "string") text = value;
 	else if (format === "flying" || format === "disorder")
@@ -1016,7 +1020,8 @@ export function decorateCurrentValues(
 	const valid = values.filter(
 		(value) => value.score !== null && Number.isFinite(value.score),
 	);
-	const toned = (scheme: string) => scheme === "Liandao" || scheme === "Zhudao";
+	const toned = (scheme: string) =>
+		scheme === "Liandao" || scheme === "Huandao";
 	const best = Math.min(...valid.map((value) => value.score!));
 	const diamondPool = valid.filter((value) => value.scheme !== "B04");
 	const starPool = diamondPool.filter((value) => !toned(value.scheme));
@@ -1109,7 +1114,7 @@ export function renderCurrentOverview(
 	snapshot: BenchmarkSnapshot,
 	rows: readonly BenchmarkRow[],
 	language: BenchmarkLanguage,
-	schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Zhudao"],
+	schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"],
 ): string {
 	schemes = orderCurrentSchemes(schemes);
 	const headers = {
@@ -1175,14 +1180,14 @@ export function table(headers: string[], rows: string[][]) {
 		Object.keys(currentLayoutLabels).find(
 			(scheme) =>
 				header === currentLayoutLabels[scheme] ||
-				(scheme === "Zhudao" && header === "冰雪鹮道") ||
+				(scheme === "Huandao" && header === "冰雪鹮道") ||
 				(scheme === "Liandao" && header === "冰雪莲道"),
 		);
 	const indices = headers.flatMap((header, index) =>
 		schemeOf(header) ? [index] : [],
 	);
 	const schemes = indices.map((index) => schemeOf(headers[index])!);
-	if (schemes.includes("Zhudao") || schemes.includes("Liandao")) {
+	if (schemes.includes("Huandao") || schemes.includes("Liandao")) {
 		const order = orderCurrentSchemes(schemes).map(
 			(scheme) => indices[schemes.indexOf(scheme)],
 		);
@@ -1260,7 +1265,7 @@ export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 		RC26: ["12/12/24", "12/21/13"],
 		OC21: ["12/231/23", "12/213/23"],
 		Liandao: ["21/231/14"],
-		Zhudao: ["21/12/23"],
+		Huandao: ["21/12/23"],
 	};
 	for (const [scheme, orders] of Object.entries(expected)) {
 		const contract = snapshot.contracts[scheme];
@@ -1297,7 +1302,7 @@ export function renderCurrentReport(
 				[
 					"声调与后置辅码",
 					...schemes.map((s) =>
-						s === "Liandao" || s === "Zhudao"
+						s === "Liandao" || s === "Huandao"
 							? "主码带调＋纯形辅[^zh-benchmark-toned]"
 							: "无调主码＋形／调辅系综",
 					),
@@ -1333,7 +1338,7 @@ export function renderCurrentReport(
 					...schemes.map((s) => {
 						const t = snapshot.details[s].v52?.[mode]?.[kind];
 						return t
-							? `${t.motorUpperMs.toFixed(3)} / ${t.effectiveMs.toFixed(3)} / ${t.meanKeys.toFixed(6)}${s === "Liandao" || s === "Zhudao" ? "[^zh-benchmark-toned]" : ""}`
+							? `${t.motorUpperMs.toFixed(3)} / ${t.effectiveMs.toFixed(3)} / ${t.meanKeys.toFixed(6)}${s === "Liandao" || s === "Huandao" ? "[^zh-benchmark-toned]" : ""}`
 							: "—[^zh-benchmark-missing]";
 					}),
 				]),
@@ -1373,20 +1378,20 @@ export function renderCurrentReport(
 					kind,
 					...schemes.map((s) => {
 						const t = snapshot.details[s].adaptedV4[mode][kind];
-						return `${t.motorUpperMs.toFixed(3)} / ${[t.firstAuxRate, t.secondAuxRate, t.selectionRate].map((n) => `${(100 * n).toFixed(3)}%`).join(" / ")}${s === "Liandao" || s === "Zhudao" ? "[^zh-benchmark-toned]" : ""}`;
+						return `${t.motorUpperMs.toFixed(3)} / ${[t.firstAuxRate, t.secondAuxRate, t.selectionRate].map((n) => `${(100 * n).toFixed(3)}%`).join(" / ")}${s === "Liandao" || s === "Huandao" ? "[^zh-benchmark-toned]" : ""}`;
 					}),
 				]),
 			),
 		),
 		"### 当前结果的读法",
-		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：RC26 ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、UED ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Zhudao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 RC26，冰雪莲道低于 UED，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
+		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：RC26 ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、UED ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Huandao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 RC26，冰雪莲道低于 UED，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
 		"模型分数不代表真人速度。当前规则的实际按键与逐场景回放见 [5500 字十二方案评测](十一场景_5500字_当前十二方案对比评测.md)；Rime 候选与性能门禁由 GitHub Actions 验证。",
 	];
 	// 当前各布局按相同观察面列示；缺少原始桶审计时明确留空。
 	const modes = ["keytao", "sanpin"];
 	const audits = snapshot.v4Audits;
 	const percent = (n: number) => `${(100 * n).toFixed(3)}%`;
-	const isToned = (s: string) => s === "Liandao" || s === "Zhudao";
+	const isToned = (s: string) => s === "Liandao" || s === "Huandao";
 	const note = (s: string) => (isToned(s) ? "[^zh-benchmark-toned]" : "");
 	const headers = [
 		"编码轨",

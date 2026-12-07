@@ -85,7 +85,7 @@ test("21x26 connector grammar preserves long-word and SBS boundaries", () => {
 });
 test("single-core and pair/triple routes use actual current schemes", () => {
 	expect(connectionCodes("rc26-shape", "常", ["chang2"])).toContain("xn");
-	expect(connectionCodes("zhudao", "常", ["chang2"])).toContain("se");
+	expect(connectionCodes("huandao", "常", ["chang2"])).toContain("se");
 	expect(connectionCodes("rc26-shape", "经常", ["jing1", "chang2"])).toContain(
 		"jx",
 	);
@@ -112,14 +112,14 @@ test("direction has no priority, but full core parse tier does", () => {
 	expect(list.map((x) => x.word)).toEqual(["前乙", "甲后", "丙丁后"]);
 });
 test("complete words, SBS auxiliaries, vacant third syllables and long tone strokes remain connectable", () => {
-	for (const id of ["rc26-shape", "rc26-tone", "zhudao"] as const) {
+	for (const id of ["rc26-shape", "rc26-tone", "huandao"] as const) {
 		const core = connectionCodes(id, "持续发展", [
 			"chi2",
 			"xu4",
 			"fa1",
 			"zhan3",
 		]);
-		expect(core).toContain(id === "zhudao" ? "safx" : "xafs");
+		expect(core).toContain(id === "huandao" ? "safx" : "xafs");
 		expect(core.every((q) => !/^[bpmfdtnlgkhjqwvxrzcsy]{4}$/.test(q))).toBe(
 			true,
 		);

@@ -11,7 +11,7 @@ import { samecolContract } from "./ckt61-samecol-contract";
 const benchmark =
 	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const c21 = process.argv.includes("--2121");
-const id = c21 ? "liandao" : "zhudao";
+const id = c21 ? "liandao" : "huandao";
 const capacity = c21 ? "21x21" : "21x26";
 const routing = samecolContract(capacity);
 const revision = c21

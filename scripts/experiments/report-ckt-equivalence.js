@@ -9,7 +9,7 @@ const ids = [
 	"classic-tone",
 	"rc26-shape",
 	"rc26-tone",
-	"zhudao",
+	"huandao",
 ];
 const names = [
 	"冰雪兰道",

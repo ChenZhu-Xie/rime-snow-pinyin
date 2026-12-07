@@ -6251,7 +6251,7 @@
       "observedTargets": 8000
     },
     {
-      "id": "zhudao",
+      "id": "huandao",
       "name": "冰雪鹮道",
       "method": "v2：生产单字拼写、英数竞争、独立清韵字根权重与普通词、固定首选、后置前原字排序；尚未完整复现 librime 排名",
       "audit": {

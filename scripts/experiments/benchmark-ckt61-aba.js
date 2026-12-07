@@ -25,7 +25,7 @@ function equal(a, b) {
 			);
 }
 async function main() {
-	for (const id of ["rc26-shape", "rc26-tone", "zhudao"]) {
+	for (const id of ["rc26-shape", "rc26-tone", "huandao"]) {
 		if (!fs.existsSync(`${out}/${id}.json`)) {
 			cp.execFileSync(
 				"bun",

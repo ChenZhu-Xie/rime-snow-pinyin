@@ -120,7 +120,7 @@ test("经典 schema 保留迁移前名称并以独立 ID 进入发布方案", ()
 			"rc26-shape",
 			"rc26-tone",
 			"liandao",
-			"zhudao",
+			"huandao",
 			"classic-shape",
 			"classic-tone",
 		],

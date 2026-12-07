@@ -1,7 +1,7 @@
 param([Parameter(Mandatory)][string]$OutputBase,[switch]$Publish,[switch]$ValidateOnly)
 $ErrorActionPreference='Stop'
 $base=[IO.Path]::GetFullPath($OutputBase)
-$ids=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy')
+$ids=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy')
 $statePath=Join-Path $base 'supervisor.json'
 function Save-State([string]$stage,$extra) {
  [IO.File]::WriteAllText($statePath,(@{stage=$stage;updatedAt=(Get-Date).ToUniversalTime().ToString('o');details=$extra}|ConvertTo-Json -Depth 6))

@@ -443,7 +443,7 @@ test("只有冰雪四拼、冰雪鹤道和冰雪鹤拼启用结构略码", () =>
 		"sipin",
 		"rc26-shape",
 		"rc26-tone",
-		"zhudao",
+		"huandao",
 	] as const) {
 		assert.equal(supportsStructuralAbbreviations(scheme), true, scheme);
 	}

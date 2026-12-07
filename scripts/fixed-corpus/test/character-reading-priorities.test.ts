@@ -197,7 +197,7 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 	}
 	for (const [schema, scheme, expectedCount] of [
 		["snow_hedao", "rc26-shape", 1648],
-		["snow_huandao", "zhudao", 2022],
+		["snow_huandao", "huandao", 2022],
 	] as const) {
 		const file = `${schema}.fixed.txt`;
 		const source = readFileSync(rootPath(file), "utf8").replace(/\r\n/gu, "\n");

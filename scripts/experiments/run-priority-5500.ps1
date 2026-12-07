@@ -4,7 +4,7 @@ $base=[IO.Path]::GetFullPath('output/ckt-v6-priority-5500')
 $env:BENCHMARK_PHYSICAL='1';$env:BENCHMARK_SHORTEST='0'
 # 单进程顺序复用旧观测；候选阶段检查点仍写入独立 5500 批次。
 $env:BENCHMARK_CACHE_BASE=[IO.Path]::GetFullPath('output/ckt-v6-long-physical-v5')
-$ids=@('rc26-shape','rc26-tone','liandao','zhudao','classic-shape','classic-tone','sbxh','flypy','sipin','oc21-shape','oc21-tone','qingyun')
+$ids=@('rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy','sipin','oc21-shape','oc21-tone','qingyun')
 function State($stage){@{stage=$stage;updatedAt=(Get-Date).ToUniversalTime().ToString('o')}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $base 'priority.json')}
 try{
  State 'collecting-5500-first'

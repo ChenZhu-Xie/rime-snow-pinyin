@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GROUPS = {
     "21x21": ["oc21-shape", "oc21-tone", "liandao", "classic-shape", "classic-tone"],
-    "21x26": ["rc26-shape", "rc26-tone", "zhudao"],
+    "21x26": ["rc26-shape", "rc26-tone", "huandao"],
 }
 FILES = dict(zip(sum(GROUPS.values(), []), [
     "landao", "lanpin", "liandao", "jiandao", "sanpin", "hedao", "hepin", "huandao",

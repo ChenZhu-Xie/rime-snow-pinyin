@@ -27,9 +27,9 @@ const dictionaryFiles = [
 const consonants = [..."bcdfghjklmnpqrstvwxyz"];
 const vowels = [..."aeiou"];
 const valuableWeight = 10_000;
-const zhudao = process.argv.includes("--zhudao");
+const huandao = process.argv.includes("--huandao");
 const algebra = new SpellingAlgebra(
-	rootPath(zhudao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
+	rootPath(huandao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
 	"shenyun_algebra",
 	{ derive: false },
 );
@@ -210,11 +210,11 @@ if (entries.some(({ displacedAtLeast10000 }) => displacedAtLeast10000 > 0)) {
 }
 
 const output = {
-	id: zhudao
-		? "SNOW-ZHUDAO-OCCUPIED-LETTER-BUCKETS-V1"
+	id: huandao
+		? "SNOW-HUANDAO-OCCUPIED-LETTER-BUCKETS-V1"
 		: "SNOW-SHENYUN-21X26-OCCUPIED-LETTER-BUCKETS-V1",
 	status: "enabled",
-	schemes: zhudao ? ["snow_huandao"] : ["snow_hedao", "snow_hepin"],
+	schemes: huandao ? ["snow_huandao"] : ["snow_hedao", "snow_hepin"],
 	contract: {
 		candidateOrder: ["existing-han", "uppercase-letter", "lowercase-letter"],
 		vacantBucketsUsed: 0,
@@ -229,7 +229,7 @@ const output = {
 		},
 	},
 	source: {
-		algebra: zhudao
+		algebra: huandao
 			? "snow_huandao.schema.yaml:/shenyun_algebra"
 			: "snow_shenyun_common.yaml:/shenyun_algebra",
 		dictionaries: dictionaryFiles,
@@ -259,8 +259,8 @@ const output = {
 const rendered = `${JSON.stringify(output, null, 2)}\n`;
 const outputPath = rootPath(
 	"config",
-	zhudao
-		? "snow-zhudao-letter-buckets.json"
+	huandao
+		? "snow-huandao-letter-buckets.json"
 		: "shenyun-21x26-letter-buckets.json",
 );
 if (process.argv.includes("--check")) {

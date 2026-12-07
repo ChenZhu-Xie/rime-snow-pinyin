@@ -2,7 +2,7 @@
 
 与冰雪鹤道共用四声母长词补全、大写续写和四主码词长直选；`<` 选四字词首选，`>` 优先选三字词并以五字及以上词兜底。当前布局的示例及边界见[四主码词长直选](word-length-selection.md)。
 
-冰雪鹮道（`snow_huandao`）是生产方案，使用 21×26 键域的带调双拼＋键道形辅。布局来自本机双拼布局 Benchmark 的 `T2126-V52-M4-ec60a3637a99`（「21×26 带调 · R2 加倍成本精修 10/9/7」，布局 ID 同方案 ID）；冻结数据及来源校验值见 [配置](../config/snow-zhudao-mapping.json)。来源页面的 1,407 个实际带调音节已独立保留并逐条验证。`10/9/7` 表示上、中、下排分别使用的次键数。
+冰雪鹮道（`snow_huandao`）是生产方案，使用 21×26 键域的带调双拼＋键道形辅。布局来自本机双拼布局 Benchmark 的 `T2126-V52-M4-ec60a3637a99`（「21×26 带调 · R2 加倍成本精修 10/9/7」，布局 ID 同方案 ID）；冻结数据及来源校验值见 [配置](../config/snow-huandao-mapping.json)。来源页面的 1,407 个实际带调音节已独立保留并逐条验证。`10/9/7` 表示上、中、下排分别使用的次键数。
 
 ![冰雪鹮道键位图](../lua/snow/keymaps/snow_huandao.svg)
 
@@ -53,9 +53,9 @@
 | 人工智能 | `rgxn`、`rgxne`、`rgxneu` |
 | 不到（声声） | `bd`、`bde`、`bdeu`、`bdeue`、`bdeuea` |
 
-「不到」先取「不」的 `eu`，再取「到」的 `ea`。输入第七码前顶出当前完整候选并重放新键；退格仍能逐码恢复筛选。上屏后的学习状态由独立的棱镜和 `snow_huandao_r2_ec60a3637a99` 用户固顶库隔离。
+「不到」先取「不」的 `eu`，再取「到」的 `ea`。输入第七码前顶出当前完整候选并重放新键；退格仍能逐码恢复筛选。上屏后的学习状态由独立的棱镜和 `snow_zhudao_r2_ec60a3637a99` 用户固顶库隔离。
 
-字母沿用「汉字首选、大写第二、小写第三」的候选合同，按当前带调布局重新计算 26 个占用桶，例如 `bm` 输入字母 `B/b`；详见 [字母桶配置](../config/snow-zhudao-letter-buckets.json)。不占用声声空桶。
+字母沿用「汉字首选、大写第二、小写第三」的候选合同，按当前带调布局重新计算 26 个占用桶，例如 `bm` 输入字母 `B/b`；详见 [字母桶配置](../config/snow-huandao-letter-buckets.json)。不占用声声空桶。
 
 单字固顶先通过通用白名单，再参考冰雪四拼合格候选的优先级；兜底按「字＋当前读音」的权重分配，不按同字其他读音的频率排序。例如 `sx` 固定「虽」，「虽／sui1」的权重为 2532，「尿／sui1」为 199；「尿／niao4」的 9771 不参与 `sx` 桶的比较。「尿」等未获准字不参与默认固顶，但 `suī` 异读仍然保留为合法词典候选。
 
@@ -73,4 +73,4 @@
 
 来源页面的 1,407 个带调音节占用 526／546 桶，剩余 20 桶；本仓库现行完整词典另有扩展读音，实际占用 531 桶、剩余 15 桶，其中 14 个是声声空桶。替换前的旧精修布局在相同口径下分别占用 516／522 桶、剩余 30／24 桶，其中完整词典的声声空桶为 19 个；本次有 1,096 个参考音节改变编码。冰雪鹤道在同一完整词典口径下剩余 142 桶，其中声声空桶 129 个。两个口径不混用，扩展词典更新后以生成检查结果为准。
 
-本地运行 `bun scripts/generate-zhudao.ts --check`、`bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --zhudao --check`、`bun scripts/align-fixed-with-sipin.ts --check`、`bun scripts/generate-shenyun-hints.ts --check` 和 `bun test --cwd scripts fixed-corpus/test/zhudao.test.ts`。真实候选测试仅由 GitHub Actions 在 librime 1.13.1 与 1.17 上运行，见 [候选用例](../spec/snow_huandao.test.yaml)；性能场景复用全部方案的统一预算。
+本地运行 `bun scripts/generate-huandao.ts --check`、`bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --huandao --check`、`bun scripts/align-fixed-with-sipin.ts --check`、`bun scripts/generate-shenyun-hints.ts --check` 和 `bun test --cwd scripts fixed-corpus/test/huandao.test.ts`。真实候选测试仅由 GitHub Actions 在 librime 1.13.1 与 1.17 上运行，见 [候选用例](../spec/snow_huandao.test.yaml)；性能场景复用全部方案的统一预算。

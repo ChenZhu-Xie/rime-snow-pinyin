@@ -30,7 +30,7 @@ styles = {
     "rc26-shape": ("#4D87BF", "", "dashed"),
     "rc26-tone": ("#4D87BF", "//", "dashed"),
     "liandao": ("#C47A46", "", "solid"),
-    "zhudao": ("#399F8C", "", "dashed"),
+    "huandao": ("#399F8C", "", "dashed"),
     "classic-shape": ("#8E72B3", "", "solid"),
     "classic-tone": ("#8E72B3", "//", "solid"),
     "sbxh": ("#999999", "..", "solid"),
@@ -74,7 +74,7 @@ for ax, n in zip(axes.flat, cohorts):
 layout_legend = [
     Patch(facecolor=styles[key][0], label=label)
     for key, label in [("oc21-shape", "兰道／兰拼"), ("rc26-shape", "鹤道／鹤拼"),
-                       ("classic-shape", "键道／三拼"), ("liandao", "莲道"), ("zhudao", "鹮道"),
+                       ("classic-shape", "键道／三拼"), ("liandao", "莲道"), ("huandao", "鹮道"),
                        ("sipin", "四拼"), ("qingyun", "清韵"), ("sbxh", "声笔小鹤"), ("flypy", "小鹤音形")]
 ]
 fig.legend(handles=layout_legend, loc="lower center", bbox_to_anchor=(0.54, 0.092), ncol=9, frameon=False, fontsize=10, handlelength=1.8, columnspacing=1.4)

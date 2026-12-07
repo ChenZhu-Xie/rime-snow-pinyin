@@ -79,7 +79,7 @@ test("两份 README 三语分别展示六个现行成员，十二方案报告图
 			"oc21-shape",
 			"oc21-tone",
 			"liandao",
-			"zhudao",
+			"huandao",
 		])
 			assert.equal(
 				markdown.split(`](${benchmarkHeatmapPath(id)})`).length - 1,
@@ -90,7 +90,7 @@ test("两份 README 三语分别展示六个现行成员，十二方案报告图
 			"shenyun-rc26",
 			"shenyun-ued-3158ce08b5bc",
 			"liandao",
-			"zhudao",
+			"huandao",
 		]) {
 			const blocks = [
 				...markdown.matchAll(

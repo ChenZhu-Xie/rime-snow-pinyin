@@ -20,7 +20,7 @@ test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => 
 	validateProductionContracts(snapshot);
 	for (const [scheme, path] of [
 		["Liandao", "config/snow-jiandao-toned-mapping.json"],
-		["Zhudao", "config/snow-zhudao-mapping.json"],
+		["Huandao", "config/snow-huandao-mapping.json"],
 	]) {
 		const config = JSON.parse(readFileSync(rootPath(path), "utf8"));
 		assert.equal(snapshot.layoutIds[scheme], config.id);
@@ -37,7 +37,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 		RC26: 9.086538431214596,
 		OC21: 9.56635901445011,
 		Liandao: 9.132009149242153,
-		Zhudao: 8.640932204060537,
+		Huandao: 8.640932204060537,
 	};
 	for (const [scheme, score] of Object.entries(expected)) {
 		assert.ok(
@@ -55,7 +55,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 			1e-10,
 	);
 	assert.ok(
-		Math.abs(snapshot.metrics.cktV52CostDoubled.Zhudao - 8.234488645251973) <
+		Math.abs(snapshot.metrics.cktV52CostDoubled.Huandao - 8.234488645251973) <
 			1e-10,
 	);
 	assert.equal(snapshot.metrics.cktV52.S005, 10);
@@ -65,13 +65,13 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	assert.equal(Object.keys(snapshot.details.Liandao.v52).length, 1);
 	assert.equal(snapshot.details.Liandao.v52.sanpin, undefined);
 	assert.ok(Number.isFinite(snapshot.metrics.cktV52.B04));
-	assert.equal(snapshot.metrics.v52ThirdAuxRate.Zhudao, 0);
+	assert.equal(snapshot.metrics.v52ThirdAuxRate.Huandao, 0);
 	assert.match(
 		formatCurrentMetric(snapshot, "v52PointOptimalDefault", "B04", "six"),
 		/未重选辅序\[\^zh-benchmark-missing\]/u,
 	);
 	assert.match(
-		formatCurrentMetric(snapshot, "v52ThirdAuxRate", "Zhudao", "percent"),
+		formatCurrentMetric(snapshot, "v52ThirdAuxRate", "Huandao", "percent"),
 		/^0\.000%\[\^zh-benchmark-toned\]/u,
 	);
 	assert.match(
@@ -81,12 +81,12 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	assert.equal(snapshot.metrics.legalSyllables.OC21, 399);
 	assert.equal(snapshot.metrics.legalSyllables.Liandao, 1407);
 	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 433);
-	assert.equal(snapshot.metrics.staticVacancies.Zhudao, 20);
+	assert.equal(snapshot.metrics.staticVacancies.Huandao, 20);
 	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 392);
 	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1366);
-	assert.equal(snapshot.metrics.common399CollisionBuckets.Zhudao, 420);
-	assert.equal(snapshot.metrics.common399AffectedSyllables.Zhudao, 1301);
-	for (const scheme of ["Liandao", "Zhudao"]) {
+	assert.equal(snapshot.metrics.common399CollisionBuckets.Huandao, 420);
+	assert.equal(snapshot.metrics.common399AffectedSyllables.Huandao, 1301);
+	for (const scheme of ["Liandao", "Huandao"]) {
 		assert.ok(
 			Math.abs(
 				snapshot.details[scheme].terminalErgonomics.meanKeys -
@@ -121,7 +121,7 @@ test("六张 README benchmark 表都包含两份带调布局与 v5.2 新维度",
 		}
 		assert.ok(!source.includes("`undefined`"));
 		assert.equal(source.split("docs/liandao-keyboard-heat.svg").length - 1, 3);
-		assert.equal(source.split("docs/zhudao-keyboard-heat.svg").length - 1, 3);
+		assert.equal(source.split("docs/huandao-keyboard-heat.svg").length - 1, 3);
 	}
 });
 
@@ -150,7 +150,7 @@ test("当前六列参与 v5.2 四档成本、逐轨耗时与终局负载", () =>
 });
 
 test("星号排除首道与带调、金牌覆盖所有方案、菱形覆盖所有非首道方案", () => {
-	const schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Zhudao"];
+	const schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	const scores = [3, 4, 7, 0.5, 1, 2];
 	const result = decorateCurrentValues(
 		schemes.map((scheme, index) => ({
@@ -167,14 +167,14 @@ test("星号排除首道与带调、金牌覆盖所有方案、菱形覆盖所�
 	const both = decorateCurrentValues([
 		{ scheme: "S005", display: "3", score: 3 },
 		{ scheme: "Liandao", display: "1[^zh-benchmark-toned]", score: 1 },
-		{ scheme: "Zhudao", display: "—", score: null },
+		{ scheme: "Huandao", display: "—", score: null },
 	]);
 	assert.equal(both[1], "**1**[^zh-benchmark-toned] 🔷 🥇");
 	assert.equal(both[2], "—");
 });
 
 test("无调方案可同时获星与菱形，首道不获菱形，第三名不标", () => {
-	const schemes = ["B04", "RC26", "Liandao", "Zhudao"];
+	const schemes = ["B04", "RC26", "Liandao", "Huandao"];
 	const result = decorateCurrentValues(
 		schemes.map((scheme, index) => ({
 			scheme,
@@ -196,7 +196,7 @@ test("无调方案可同时获星与菱形，首道不获菱形，第三名不�
 			{ scheme: "RC26", display: "1", score: 1 },
 			{ scheme: "OC21", display: "2", score: 2 },
 			{ scheme: "Liandao", display: "3", score: 3 },
-			{ scheme: "Zhudao", display: "4", score: 4 },
+			{ scheme: "Huandao", display: "4", score: 4 },
 		]),
 		["**1** ★★ 🔷 🥇", "**2** ★ 🔹", "3", "4"],
 	);
@@ -216,7 +216,7 @@ test("分组使用竞赛排名：并列第一之后没有第二名", () => {
 test("带调 A/I/D/V 与无调格式统一，按实际映射补算 A/I，排名仍使用 D+V", () => {
 	for (const [scheme, expected] of [
 		["Liandao", [5, 2, 2, 5]],
-		["Zhudao", [7, 4, 2, 5]],
+		["Huandao", [7, 4, 2, 5]],
 	] as const) {
 		const audit = snapshot.native[scheme].initialDisorderAudit;
 		assert.deepEqual(tonedInitialDisorder(audit.firstByKey, 5), [...expected]);
@@ -236,9 +236,9 @@ test("带调 A/I/D/V 与无调格式统一，按实际映射补算 A/I，排名�
 });
 
 test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道移动", () => {
-	const schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Zhudao"];
+	const schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	assert.deepEqual(orderCurrentSchemes(schemes), [
-		"Zhudao",
+		"Huandao",
 		"Liandao",
 		"RC26",
 		"OC21",
@@ -291,7 +291,7 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", () => {
 	for (const [scheme, file] of [
 		["Liandao", "liandao"],
-		["Zhudao", "zhudao"],
+		["Huandao", "huandao"],
 	]) {
 		const stat = snapshot.native[scheme].dailyHeat;
 		assert.equal(stat.hits, 2149);
@@ -320,7 +320,7 @@ test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", ()
 });
 
 test("生产报告只有当前布局快照，脚注均有定义", () => {
-	const expected = ["RC26", "OC21", "S005", "B04", "Liandao", "Zhudao"];
+	const expected = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	assert.deepEqual(Object.keys(snapshot.layoutIds), expected);
 	assert.equal("legacyDetails" in snapshot, false);
 	assert.equal("currentLayoutComparisons" in snapshot, false);

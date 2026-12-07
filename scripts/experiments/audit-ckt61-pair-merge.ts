@@ -269,7 +269,7 @@ if (process.argv.includes("--report")) {
 		"classic-tone": "冰雪三拼",
 		"rc26-shape": "冰雪鹤道",
 		"rc26-tone": "冰雪鹤拼",
-		zhudao: "冰雪鹮道",
+		huandao: "冰雪鹮道",
 	};
 	const lines = [
 		"# CKT 6.1 v7：二字词同频合流修正",

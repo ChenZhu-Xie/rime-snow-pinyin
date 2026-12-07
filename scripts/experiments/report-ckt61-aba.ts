@@ -4,7 +4,7 @@ const { powerScores } = require("../research/ckt61-power.js");
 const contract = require("../data/ckt61-contract.json");
 const out = "output/ckt61-aba";
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-const ids = ["rc26-shape", "rc26-tone", "zhudao"];
+const ids = ["rc26-shape", "rc26-tone", "huandao"];
 const records = Object.fromEntries(
 	ids.map((id) => [id, read(`${out}/${id}-result.json`)]),
 );

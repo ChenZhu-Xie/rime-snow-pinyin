@@ -1026,7 +1026,7 @@ async function run() {
 			oracle.auditCachedQueries(
 				scheme.id === "liandao"
 					? ["xkd"]
-					: scheme.id === "zhudao"
+					: scheme.id === "huandao"
 						? ["yvd"]
 						: [],
 			);

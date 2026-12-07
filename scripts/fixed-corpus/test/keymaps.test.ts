@@ -820,7 +820,7 @@ test("semantic key roles drive fills, borders, and auxiliary treatment", () => {
 
 test("冰雪鹮道按实际带调音节显示声调区，并加深兼作韵键的五辅底色", () => {
 	const svg = read("lua/snow/keymaps/snow_huandao.svg");
-	const mapping = JSON.parse(read("config/snow-zhudao-mapping.json")) as {
+	const mapping = JSON.parse(read("config/snow-huandao-mapping.json")) as {
 		referenceTonedCodes: Record<string, string>;
 		shapeKeysByMeaning: string;
 	};

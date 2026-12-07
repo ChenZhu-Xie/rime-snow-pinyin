@@ -23,7 +23,7 @@ const oldScore = (id) => {
 	const [layout, mode] = oldMap[id] || [];
 	if (layout) return replay.schemes[layout].v52.memberScores[mode];
 	const tracks =
-		snapshot.details[id === "liandao" ? "Liandao" : "Zhudao"].v52Scores.keytao;
+		snapshot.details[id === "liandao" ? "Liandao" : "Huandao"].v52Scores.keytao;
 	return Math.pow(
 		(Math.pow(tracks.character, 4) +
 			3 * Math.pow(tracks.word2, 4) +
@@ -55,7 +55,7 @@ for (const name of ["current", "no-first-key", "old-q", "no-long"]) {
 	);
 }
 const examples = r.rows.filter((x) =>
-	["oc21-shape", "rc26-shape", "rc26-tone", "zhudao"].includes(x.id),
+	["oc21-shape", "rc26-shape", "rc26-tone", "huandao"].includes(x.id),
 );
 const lines = [
 	"# 为什么新版 CKT 6.1 的分数与 10 的距离不同",

@@ -42,7 +42,7 @@ const total = [...freq.values()].reduce((s, w) => s + w, 0),
 		"classic-tone",
 		"rc26-shape",
 		"rc26-tone",
-		"zhudao",
+		"huandao",
 	];
 const sets = ids.map((id) => {
 	const d = deserialize(

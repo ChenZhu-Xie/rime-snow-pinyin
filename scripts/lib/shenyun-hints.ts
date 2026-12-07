@@ -23,7 +23,7 @@ function compareText(left: string, right: string): number {
 	return left < right ? -1 : left > right ? 1 : 0;
 }
 
-export function readShenyunHints(zhudao = false) {
+export function readShenyunHints(huandao = false) {
 	const common = load(
 		readFileSync(rootPath("snow_shenyun_common.yaml"), "utf8"),
 	) as {
@@ -32,7 +32,7 @@ export function readShenyunHints(zhudao = false) {
 	const initialKeys = common.translator.shenyun_initial_keys;
 	const finalKeys = common.translator.shenyun_final_keys;
 	const algebra = new SpellingAlgebra(
-		rootPath(zhudao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
+		rootPath(huandao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
 		"shenyun_algebra",
 		{ derive: false },
 	);
@@ -86,7 +86,7 @@ export function readShenyunHints(zhudao = false) {
 		.filter((code) => !occupied.has(code));
 	const vacantAA = vacant.filter((code) => initialKeys.includes(code[1]));
 	const hints: Record<string, ShenyunHint[]> = {};
-	for (const schema of zhudao ? ["snow_huandao"] : schemes) {
+	for (const schema of huandao ? ["snow_huandao"] : schemes) {
 		const fixed = new Map(
 			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
 				.split(/\r?\n/u)

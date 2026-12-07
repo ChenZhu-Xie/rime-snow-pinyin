@@ -235,8 +235,8 @@ function escapeXml(value: string) {
 		.replaceAll('"', "&quot;");
 }
 
-const zhudaoSource = JSON.parse(
-	readFileSync(join(root, "config", "snow-zhudao-mapping.json"), "utf8"),
+const huandaoSource = JSON.parse(
+	readFileSync(join(root, "config", "snow-huandao-mapping.json"), "utf8"),
 ) as {
 	initialMap: Record<string, string>;
 	shapeKeysByMeaning: string;
@@ -244,23 +244,23 @@ const zhudaoSource = JSON.parse(
 	rhymeGroups: Array<{ roots: string[]; keys: string[] }>;
 	referenceTonedCodes: Record<string, string>;
 };
-const zhudao: Mapping = { ...zhudaoSource, finalMap: {} };
-const zhudaoFinalLabels: Record<string, string[]> = {};
-const zhudaoFinalColors: Record<string, string> = {};
-const zhudaoKeyTones: Record<string, string> = {};
+const huandao: Mapping = { ...huandaoSource, finalMap: {} };
+const huandaoFinalLabels: Record<string, string[]> = {};
+const huandaoFinalColors: Record<string, string> = {};
+const huandaoKeyTones: Record<string, string> = {};
 for (const [syllable, code] of Object.entries(
-	zhudaoSource.referenceTonedCodes,
+	huandaoSource.referenceTonedCodes,
 )) {
 	const key = code[1].toUpperCase();
 	const tone = syllable.endsWith("5") ? "0" : syllable.slice(-1);
-	zhudaoKeyTones[key] = [...new Set((zhudaoKeyTones[key] ?? "") + tone)]
+	huandaoKeyTones[key] = [...new Set((huandaoKeyTones[key] ?? "") + tone)]
 		.sort()
 		.join("");
 }
-for (const rhyme of zhudaoSource.rhymeGroups) {
-	const color = embeddedRhymeColors[zhudaoSource.rhymeGroups.indexOf(rhyme)];
+for (const rhyme of huandaoSource.rhymeGroups) {
+	const color = embeddedRhymeColors[huandaoSource.rhymeGroups.indexOf(rhyme)];
 	for (const key of rhyme.keys) {
-		const labels = zhudaoFinalLabels[key] ?? [];
+		const labels = huandaoFinalLabels[key] ?? [];
 		labels.push(
 			rhyme.roots
 				.map((root) =>
@@ -274,8 +274,8 @@ for (const rhyme of zhudaoSource.rhymeGroups) {
 				)
 				.join("/"),
 		);
-		zhudaoFinalLabels[key] = labels;
-		zhudaoFinalColors[labels[labels.length - 1]] = color;
+		huandaoFinalLabels[key] = labels;
+		huandaoFinalColors[labels[labels.length - 1]] = color;
 	}
 }
 
@@ -442,11 +442,11 @@ const diagrams: Diagram[] = [
 		title: "冰雪鹮道 · T2126-V52-M4-ec60a3637a99",
 		subtitle:
 			"带调 21×26：二三声上排 · 四声中排 · 一轻声下排 · 键道形辅 21/12/23",
-		mapping: zhudao,
-		finalLabels: zhudaoFinalLabels,
-		finalColors: zhudaoFinalColors,
-		keyTones: zhudaoKeyTones,
-		auxiliary: shapeNotes(zhudao.shapeKeysByMeaning),
+		mapping: huandao,
+		finalLabels: huandaoFinalLabels,
+		finalColors: huandaoFinalColors,
+		keyTones: huandaoKeyTones,
+		auxiliary: shapeNotes(huandao.shapeKeysByMeaning),
 	},
 	{
 		filename: "snow_sipin",

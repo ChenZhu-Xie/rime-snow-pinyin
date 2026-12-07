@@ -15,6 +15,8 @@
 
 冰雪四拼 `snow_sipin`、冰雪一拼 `snow_yipin`、冰雪清韵 `snow_qingyun` 不变。历史快照、实验编号和显式用户词典存储名称保留原值，不能对用户数据目录做全局字符串替换。
 
+冰雪鹮道的现行评测 ID、配置与文档文件名、生成脚本和命令参数也统一使用 `huandao`（如 `bun scripts/generate-huandao.ts --check`、`--huandao`）。`snow_zhudao_r2_ec60a3637a99` 是保留的用户词典存储名称，用于继续读取已有词频，不是方案 ID。
+
 ## 升级已有安装
 
 先备份 Rime 用户目录，再退出输入法。使用新仓库中的 `bun scripts/migrate-schema-ids.ts "Rime 用户目录"` 迁移 `default.custom.yaml`、`user.yaml` 和方案补丁。脚本同时读取旧补丁后再写入，避免把旧兰道补丁错配给新键道；备份保存在 `schema-id-migration-backup/`，完成标记避免重复迁移。已有新旧同名目标补丁冲突时中止，不自动合并。

@@ -143,7 +143,7 @@ ckt61-pair-merge-prepare:
     bun scripts/experiments/audit-ckt61-pair-merge.ts --score
 
 ckt61-pair-merge-native:
-    bun scripts/experiments/audit-ckt61-pair-merge.ts oc21-shape oc21-tone liandao classic-shape classic-tone rc26-shape rc26-tone zhudao --native
+    bun scripts/experiments/audit-ckt61-pair-merge.ts oc21-shape oc21-tone liandao classic-shape classic-tone rc26-shape rc26-tone huandao --native
     bun scripts/experiments/audit-ckt61-pair-merge.ts --report
 
 ckt61-pair-merge-research:

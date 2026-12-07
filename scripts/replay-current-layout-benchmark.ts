@@ -61,7 +61,7 @@ const result: any = {
 	sourceHashes: {},
 };
 for (const [scheme, id] of Object.entries(currentLayoutIds)) {
-	if (scheme === "Liandao" || scheme === "Zhudao") continue;
+	if (scheme === "Liandao" || scheme === "Huandao") continue;
 	const entry = data.entries.find((entry: any) => entry.id === id);
 	const saved = source.contracts[scheme];
 	const policies = saved.policies?.candidate;

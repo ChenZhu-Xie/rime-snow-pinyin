@@ -12,7 +12,7 @@ const { symbolic } = require("../research/ckt61-template.js");
 const { abaCode } = require("../research/ckt61-aba.js");
 const id = process.argv[2] || "rc26-shape";
 const schema = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id)!;
-const base = ["rc26-shape", "rc26-tone", "zhudao"].includes(id)
+const base = ["rc26-shape", "rc26-tone", "huandao"].includes(id)
 	? "output/ckt61-aba/templates"
 	: "output/ckt61-base99/templates";
 const d = deserialize(readFileSync(`${base}/${id}.compact.bin`));

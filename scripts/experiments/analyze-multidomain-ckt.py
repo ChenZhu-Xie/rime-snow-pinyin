@@ -17,7 +17,7 @@ IDS = [
     "rc26-shape",
     "rc26-tone",
     "liandao",
-    "zhudao",
+    "huandao",
     "classic-shape",
     "classic-tone",
 ]
@@ -30,7 +30,7 @@ SCHEME_NAMES = {
     "rc26-shape": "冰雪鹤道",
     "rc26-tone": "冰雪鹤拼",
     "liandao": "冰雪莲道",
-    "zhudao": "冰雪鹮道",
+    "huandao": "冰雪鹮道",
     "classic-shape": "冰雪键道",
     "classic-tone": "冰雪三拼",
 }
@@ -664,7 +664,7 @@ def main():
         top_str = "、".join(f"{x['name']}({x['keysPerHan']:.4f})" for x in top3)
         sample_row = next(iter(d_rows.values()))
         md.append(
-            f"| {DOMAIN_NAMES[d_id]} | {sample_row['commonSegments']} / {sample_row['commonChars']} | {top_str} | {d_rows['oc21-shape']['keysPerHan']:.4f} | {d_rows['liandao']['keysPerHan']:.4f} | {d_rows['zhudao']['keysPerHan']:.4f} | {d_rows['oc21-tone']['keysPerHan']:.4f} | {d_rows['classic-shape']['keysPerHan']:.4f} | {d_rows['rc26-shape']['keysPerHan']:.4f} | {d_rows['sipin']['keysPerHan']:.4f} |"
+            f"| {DOMAIN_NAMES[d_id]} | {sample_row['commonSegments']} / {sample_row['commonChars']} | {top_str} | {d_rows['oc21-shape']['keysPerHan']:.4f} | {d_rows['liandao']['keysPerHan']:.4f} | {d_rows['huandao']['keysPerHan']:.4f} | {d_rows['oc21-tone']['keysPerHan']:.4f} | {d_rows['classic-shape']['keysPerHan']:.4f} | {d_rows['rc26-shape']['keysPerHan']:.4f} | {d_rows['sipin']['keysPerHan']:.4f} |"
         )
     md += [
         "",

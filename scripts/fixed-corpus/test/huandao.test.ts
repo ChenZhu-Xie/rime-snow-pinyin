@@ -12,7 +12,7 @@ import { rootPath } from "../../lib/paths";
 import { readShenyunHints } from "../../lib/shenyun-hints";
 
 const read = (path: string) => readFileSync(rootPath(path), "utf8");
-const mapping = JSON.parse(read("config/snow-zhudao-mapping.json")) as {
+const mapping = JSON.parse(read("config/snow-huandao-mapping.json")) as {
 	id: string;
 	referenceTonedCodes: Record<string, string>;
 	shapeKeysByMeaning: string;
@@ -23,7 +23,7 @@ const algebra = new SpellingAlgebra(
 	rootPath("snow_huandao.schema.yaml"),
 	"shenyun_algebra",
 );
-const zhudaoHints = readShenyunHints(true);
+const huandaoHints = readShenyunHints(true);
 const hedaoHints = readShenyunHints();
 
 test("冰雪鹮道逐条复现 R2 加倍成本精修页面的 1407 个带调音节，保留 526 个占用桶及 20 个空桶", () => {
@@ -69,16 +69,16 @@ test("冰雪鹮道与鹤道使用同一五辅语义，声调已进入第二码",
 		["bn", "br", "br", "bl", "bn"],
 	);
 	assert.deepEqual(
-		pronunciationCodes("zhudao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
+		pronunciationCodes("huandao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
 		["bnyw", "bnywe", "bnyweo"],
 	);
 	assert.ok(
-		pronunciationCodes("zhudao", "输入法", ["shu1", "ru4", "fa3"]).some(
+		pronunciationCodes("huandao", "输入法", ["shu1", "ru4", "fa3"]).some(
 			(c) => c.code === "vrfpeu",
 		),
 	);
 	assert.ok(
-		pronunciationCodes("zhudao", "人工智能", [
+		pronunciationCodes("huandao", "人工智能", [
 			"ren2",
 			"gong1",
 			"zhi4",
@@ -88,31 +88,31 @@ test("冰雪鹮道与鹤道使用同一五辅语义，声调已进入第二码",
 });
 
 test("鹮道声声空桶反序逐字取两辅至六码，非空音节和辅键第二码不回收", () => {
-	const { vacant, vacantAA } = zhudaoHints;
+	const { vacant, vacantAA } = huandaoHints;
 	assert.equal(vacant.length, 15);
 	assert.equal(vacantAA.length, 14);
 	assert.equal(hedaoHints.vacant.length, 142);
 	assert.equal(hedaoHints.vacantAA.length, 129);
 	assert.deepEqual(
-		initialPairCodes("zhudao", "不到", ["bu4", "dao4"]).map((c) => c.code),
+		initialPairCodes("huandao", "不到", ["bu4", "dao4"]).map((c) => c.code),
 		["bd", "bde", "bdeu", "bdeue", "bdeuea"],
 	);
 	assert.deepEqual(
-		initialPairCodes("zhudao", "不到", ["bu4", "dao4"], "12").map(
+		initialPairCodes("huandao", "不到", ["bu4", "dao4"], "12").map(
 			(c) => c.code,
 		),
 		["bd", "bde", "bdea", "bdeae", "bdeaeu"],
 	);
-	assert.deepEqual(initialPairCodes("zhudao", "测试", ["ce4", "shi4"]), []);
+	assert.deepEqual(initialPairCodes("huandao", "测试", ["ce4", "shi4"]), []);
 	assert.deepEqual(
-		initialPairCodes("zhudao", "报答", ["bao4", "da2"]).map((c) => c.code),
+		initialPairCodes("huandao", "报答", ["bao4", "da2"]).map((c) => c.code),
 		["bd", "bdi", "bdiu", "bdiuu", "bdiuue"],
 	);
 });
 
 test("鹮道字母占用桶保留汉字首选及大写第二小写第三，未挤占声声空桶", () => {
 	const letters = JSON.parse(
-		read("config/snow-zhudao-letter-buckets.json"),
+		read("config/snow-huandao-letter-buckets.json"),
 	) as { letters: Array<{ letter: string; code: string }> };
 	const fixed = new Map(
 		read("snow_huandao.fixed.txt")
@@ -120,7 +120,7 @@ test("鹮道字母占用桶保留汉字首选及大写第二小写第三，未�
 			.filter((l) => l.includes("\t") && !l.startsWith("#"))
 			.map((l) => l.split("\t") as [string, string]),
 	);
-	const vacant = new Set(zhudaoHints.vacant);
+	const vacant = new Set(huandaoHints.vacant);
 	assert.equal(letters.letters.length, 26);
 	assert.equal(new Set(letters.letters.map((e) => e.code)).size, 26);
 	for (const { letter, code } of letters.letters) {

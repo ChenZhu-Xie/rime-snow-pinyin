@@ -11,7 +11,7 @@ import { numeralReadings } from "../../lib/fixed-number-aliases";
 
 const read = (path: string) => readFileSync(rootPath(path), "utf8");
 const schemes = ALL_BENCHMARK_SCHEMES.filter((s) =>
-	["classic", "oc21", "rc26", "liandao", "zhudao"].includes(s.soundLayout),
+	["classic", "oc21", "rc26", "liandao", "huandao"].includes(s.soundLayout),
 );
 const readings = new Map<string, string[]>();
 for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
@@ -53,8 +53,8 @@ for (const scheme of schemes) {
 			if (scheme.capacity === "21x26") {
 				// 21×26 由 shenyun 翻译器从占用桶表注入字母，不经过拼写代数。
 				const file =
-					scheme.id === "zhudao"
-						? "snow-zhudao-letter-buckets"
+					scheme.id === "huandao"
+						? "snow-huandao-letter-buckets"
 						: "shenyun-21x26-letter-buckets";
 				const mapping = JSON.parse(read(`config/${file}.json`)) as {
 					letters: Array<{ letter: string; code: string }>;

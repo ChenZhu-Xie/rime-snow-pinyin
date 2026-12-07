@@ -12,7 +12,7 @@ import { rootPath } from "../../lib/paths";
 test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，后置仅补形辅", () => {
 	for (const [id, file] of [
 		["liandao", "snow-jiandao-toned-mapping.json"],
-		["zhudao", "snow-zhudao-mapping.json"],
+		["huandao", "snow-huandao-mapping.json"],
 	] as const) {
 		const mapping = JSON.parse(readFileSync(rootPath("config", file), "utf8"));
 		for (const [reading, main] of Object.entries(mapping.referenceTonedCodes)) {
@@ -30,7 +30,7 @@ test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，�
 		["cwkr", "cwkro", "cwkroa"],
 	);
 	assert.deepEqual(
-		pronunciationCodes("zhudao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
+		pronunciationCodes("huandao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
 		["bnyw", "bnywe", "bnyweo"],
 	);
 });
@@ -47,12 +47,12 @@ test("莲道与鹮道按各自反序取声声四辅并保留不同的三字主�
 		),
 	);
 	assert.ok(
-		pronunciationCodes("zhudao", "输入法", ["shu1", "ru4", "fa3"]).some(
+		pronunciationCodes("huandao", "输入法", ["shu1", "ru4", "fa3"]).some(
 			(c) => c.code === "vrfpeu",
 		),
 	);
 	assert.equal(supportsStructuralAbbreviations("liandao"), false);
-	assert.equal(supportsStructuralAbbreviations("zhudao"), true);
+	assert.equal(supportsStructuralAbbreviations("huandao"), true);
 	assert.equal(ALL_BENCHMARK_SCHEMES.length, 10);
 	assert.ok(!ALL_BENCHMARK_SCHEMES.some((s) => s.schemaId === "snow_yipin"));
 });

@@ -167,7 +167,7 @@ const own: any = {
 	"classic-tone": "21x21-untoned",
 	"rc26-shape": "21x26-untoned",
 	"rc26-tone": "21x26-untoned",
-	zhudao: "21x26-toned",
+	huandao: "21x26-toned",
 };
 const rows = SCHEMES.map((id: string, i: number) => {
 	const reference = matrix[own[id]],

@@ -13,11 +13,11 @@
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
-六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（UED）、无调 21×26 的冰雪鹤道／冰雪鹤拼（RC26），以及新增的带调[冰雪莲道](docs/liandao.md)（CR-REF）与[冰雪鹮道](docs/zhudao.md)（T2126）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，reports 仅保留当前生产配置的评测与审计。
+六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（UED）、无调 21×26 的冰雪鹤道／冰雪鹤拼（RC26），以及新增的带调[冰雪莲道](docs/liandao.md)（CR-REF）与[冰雪鹮道](docs/huandao.md)（T2126）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，reports 仅保留当前生产配置的评测与审计。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通话拼音为基础的中文输入方案。它们充分利用汉字的字音信息来实现自然优雅的编码；它们使用先进的离散优化技术和顶功技术来设计，使得编码十分高效；它们配备了智能算法，通过学习用户的语言习惯来个性化输入体验。
 
-[冰雪拼音](https://input.tansongchen.com)的发布列表包括[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪兰拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪兰道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韵](https://input.tansongchen.com/snow-qingyun/)、[冰雪鹤道](snow_hedao.schema.yaml)、[冰雪鹤拼](snow_hepin.schema.yaml)，以及[冰雪鹮道](docs/zhudao.md)、[冰雪莲道](docs/liandao.md)和经典的[冰雪键道](snow_jiandao.schema.yaml)和[冰雪三拼](snow_sanpin.schema.yaml)。您可以阅读[冰雪奇缘](https://input.tansongchen.com/snow.html)来概览各个方案，了解它们的设计理念及优缺点。您还可以点击上述各个方案的链接以进一步了解并选择适合您的输入方案。
+[冰雪拼音](https://input.tansongchen.com)的发布列表包括[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪兰拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪兰道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韵](https://input.tansongchen.com/snow-qingyun/)、[冰雪鹤道](snow_hedao.schema.yaml)、[冰雪鹤拼](snow_hepin.schema.yaml)，以及[冰雪鹮道](docs/huandao.md)、[冰雪莲道](docs/liandao.md)和经典的[冰雪键道](snow_jiandao.schema.yaml)和[冰雪三拼](snow_sanpin.schema.yaml)。您可以阅读[冰雪奇缘](https://input.tansongchen.com/snow.html)来概览各个方案，了解它们的设计理念及优缺点。您还可以点击上述各个方案的链接以进一步了解并选择适合您的输入方案。
 
 六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 UED 21×21，冰雪鹤道／冰雪鹤拼共用 RC26 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。
 
@@ -311,11 +311,11 @@
 
 **日常八场景连续双拼键频图（含标点）**
 
-![冰雪鹮道 · 2149](docs/zhudao-keyboard-heat.svg)
+![冰雪鹮道 · 2149](docs/huandao-keyboard-heat.svg)
 
 直接读取 benchmark 中同一篇 2149 击键日常文稿的带调主码键频；声调已合入第二码，不另计调键。不含后置形辅、空格与选重。
 
-<!-- benchmark-heatmaps:zhudao -->
+<!-- benchmark-heatmaps:huandao -->
 
 **十一场景 5500 字最优路径全按键键频图**
 
@@ -323,13 +323,13 @@
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 键；Space 387、Shift 177、选重 0。
 
-![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-zhudao-5500-keyboard-heat.svg)
+![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
 [十二方案完整热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
-声母／零声母、输入示例、字母占用桶、固顶同码和运行时空桶规则见[冰雪鹮道](docs/zhudao.md)。研究音节域的静态空码与运行时声声空桶使用不同词典和口径，不能互相替代。配置是生成来源。
+声母／零声母、输入示例、字母占用桶、固顶同码和运行时空桶规则见[冰雪鹮道](docs/huandao.md)。研究音节域的静态空码与运行时声声空桶使用不同词典和口径，不能互相替代。配置是生成来源。
 
 | 韵母组 | 2/3 声 | 4 声 | 1/5 声 |
 | --- | --- | --- | --- |
@@ -838,11 +838,11 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 **Continuous double-pinyin key frequencies (daily corpus, punctuation included)**
 
-![冰雪鹮道 · 2149](docs/zhudao-keyboard-heat.svg)
+![冰雪鹮道 · 2149](docs/huandao-keyboard-heat.svg)
 
 The same frozen 2,149-keystroke daily corpus is used. Tone is embedded in the two-key main code; no independent tone key is counted. Shape auxiliaries, spaces and candidate selection are excluded.
 
-<!-- benchmark-heatmaps:zhudao -->
+<!-- benchmark-heatmaps:huandao -->
 
 **All-key frequency maps over eleven scenarios and 5,500 Chinese characters**
 
@@ -850,13 +850,13 @@ Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation an
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 keys; Space 387, Shift 177, selections 0.
 
-![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-zhudao-5500-keyboard-heat.svg)
+![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
 [All twelve schemes](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Raw key counts](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
-Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions and runtime vacancy rules: [冰雪鹮道](docs/zhudao.md). Research inventory vacancies and runtime initial-pair vacancies use different dictionaries and scopes. The configuration is the generation source.
+Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions and runtime vacancy rules: [冰雪鹮道](docs/huandao.md). Research inventory vacancies and runtime initial-pair vacancies use different dictionaries and scopes. The configuration is the generation source.
 
 | Final group | Tone 2/3 | Tone 4 | Tone 1/5 |
 | --- | --- | --- | --- |
@@ -1263,11 +1263,11 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 **日常八場景連續雙拼鍵頻圖（含標點）**
 
-![冰雪鹮道 · 2149](docs/zhudao-keyboard-heat.svg)
+![冰雪鹮道 · 2149](docs/huandao-keyboard-heat.svg)
 
 直接讀取 benchmark 中同一篇 2149 擊鍵日常文稿的帶調主碼鍵頻；聲調已合入第二碼，不另計調鍵。不含後置形輔、空格與選重。
 
-<!-- benchmark-heatmaps:zhudao -->
+<!-- benchmark-heatmaps:huandao -->
 
 **十一場景 5500 字最優路徑全按鍵鍵頻圖**
 
@@ -1275,13 +1275,13 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 鍵；Space 387、Shift 177、選重 0。
 
-![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-zhudao-5500-keyboard-heat.svg)
+![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
 [十二方案完整熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
-聲母／零聲母、範例、字母占用桶、固頂同碼與執行時空桶規則見[冰雪鹮道](docs/zhudao.md)。研究音節域空碼與執行時聲聲空桶的詞典和口徑不同，不能互相替代。配置是生成來源。
+聲母／零聲母、範例、字母占用桶、固頂同碼與執行時空桶規則見[冰雪鹮道](docs/huandao.md)。研究音節域空碼與執行時聲聲空桶的詞典和口徑不同，不能互相替代。配置是生成來源。
 
 | 韻母組 | 2/3 聲 | 4 聲 | 1/5 聲 |
 | --- | --- | --- | --- |

@@ -495,7 +495,7 @@ $$R_{s,g}(x)=\left[\sum_lq_{g,l}\left(\frac{C_{s,l}(x)}{B_l}\right)^4\right]^{1/
 
 ```powershell
 bun scripts/experiments/score-ckt61-static.ts classic-shape output/ckt61-static-v4-block
-# 同样运行 classic-tone、oc21-shape、oc21-tone、rc26-shape、rc26-tone、liandao、zhudao
+# 同样运行 classic-tone、oc21-shape、oc21-tone、rc26-shape、rc26-tone、liandao、huandao
 node scripts/research/report-ckt61-static.js output/ckt61-static-v4-block
 node scripts/research/ckt61-power.js output/ckt61-static-v4-block
 node scripts/research/audit-ckt61-motor.js output/ckt61-static-v3 output/ckt61-static-v4-block
