@@ -8,9 +8,14 @@ import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { auditEndpoint } from "./ckt61-audit-metrics";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const c21 = process.argv.includes("--2121");
+const corrected = process.env.CKT61_PAIR_MERGE === "1";
 const schemaId = c21 ? "snow_liandao" : "snow_huandao";
 const root = resolve(
-	c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7",
+	corrected
+		? `output/ckt61-pair-merge-v7/${c21 ? "2121" : "2126"}`
+		: c21
+			? "output/ckt61-samecol-2121-v7"
+			: "output/ckt61-samecol-v7",
 );
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const hash = (file: string) =>
@@ -27,7 +32,7 @@ const policy = policyKey
 const candidate = candidates.find((c: any) => c.id === id);
 assert.ok(candidate, "candidate not scored");
 const exe = resolve(
-	`output/ckt61-speed/${policy ? (c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7") : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
+	`output/ckt61-speed/${corrected ? "rust-target-pair-merge-v7" : policy ? (c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7") : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 const input = join(root, policy ? "policy-input.json" : "atomic-input.json");
 const out = join(

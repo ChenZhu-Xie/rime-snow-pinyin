@@ -135,3 +135,22 @@ ckt61-word-policy-2121-audit policy="21/231/42":
 
 ckt61-word-policy-2121-replay policy="21/231/42":
     bun scripts/experiments/verify-ckt61-cost-multipliers.ts --2121 --word-policy {{policy}}
+
+# 二字词同频合流修正；保留原 v7 二进制和全部旧报告，重计算串行。
+ckt61-pair-merge-prepare:
+    cargo build --release --manifest-path scripts/experiments/ckt61-rust/Cargo.toml --target-dir output/ckt61-speed/rust-target-pair-merge-v7
+    bun scripts/experiments/audit-ckt61-pair-merge.ts --prepare
+    bun scripts/experiments/audit-ckt61-pair-merge.ts --score
+
+ckt61-pair-merge-native:
+    bun scripts/experiments/audit-ckt61-pair-merge.ts oc21-shape oc21-tone liandao classic-shape classic-tone rc26-shape rc26-tone zhudao --native
+    bun scripts/experiments/audit-ckt61-pair-merge.ts --report
+
+ckt61-pair-merge-research:
+    $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/ckt61-samecol-score.ts
+    $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/ckt61-samecol-score.ts neighbors
+    $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/ckt61-samecol-score.ts --2121
+    $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/score-ckt61-word-policies.ts --2121
+    $env:CKT61_PAIR_MERGE='1'; python scripts/experiments/report-ckt61-word-policies.py --2121
+    $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/score-ckt61-word-policies.ts
+    $env:CKT61_PAIR_MERGE='1'; python scripts/experiments/report-ckt61-word-policies.py

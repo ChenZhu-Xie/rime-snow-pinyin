@@ -4,11 +4,15 @@ import hashlib
 import itertools
 import json
 import sys
+import os
 from pathlib import Path
 import numpy as np
 
 c21 = "--2121" in sys.argv
 OUT = Path("output/ckt61-samecol-2121-v7" if c21 else "output/ckt61-samecol-v7")
+corrected = os.environ.get("CKT61_PAIR_MERGE") == "1"
+if corrected:
+    OUT = Path("output/ckt61-pair-merge-v7") / ("2121" if c21 else "2126")
 
 
 def read(p):
@@ -23,6 +27,15 @@ def main():
         read(Path("output/ckt61-progressive/scores-v7") / f"{i}.json")["sample"]
         for i in ("classic-shape", "classic-tone")
     ]
+    if corrected:
+        reference = [
+            next(
+                r["sample"]
+                for r in read("output/ckt61-pair-merge-v7/scores.json")["rows"]
+                if r["id"] == i
+            )
+            for i in ("classic-shape", "classic-tone")
+        ]
     fees = np.array([300, 300, 300, 600, 50, 300])
     scenarios = np.array(
         list(itertools.product((1, 2, 3, 5), repeat=6)), dtype=np.float64
@@ -189,7 +202,12 @@ def main():
             audit = [read(native / f"{kind}.json") for kind in ("single", "word")]
             with (OUT / "word-policy-report.md").open("a", encoding="utf8") as file:
                 file.write(
-                    f"\n隔离空用户词典、无英数／固顶、保留均匀分页，原生终点／名次抽查 {sum(len(a['cases']) for a in audit)} 项，偏差 {sum(len(a['mismatches']) for a in audit)} 项；余差原文在 native/ 对应目录。基准已有『餐盒』同频合流／前缀历史余差，本轮不修改冻结 v7。\n"
+                    f"\n隔离空用户词典、无英数／固顶、保留均匀分页，原生终点／名次抽查 {sum(len(a['cases']) for a in audit)} 项，偏差 {sum(len(a['mismatches']) for a in audit)} 项；记录在 native/ 对应目录。"
+                    + (
+                        "本轮包含通用二字词同频合流修正；不以样本答案改分。\n"
+                        if corrected
+                        else "基准已有『餐盒』同频合流／前缀历史余差，本轮不修改冻结 v7。\n"
+                    )
                 )
     print(
         json.dumps(

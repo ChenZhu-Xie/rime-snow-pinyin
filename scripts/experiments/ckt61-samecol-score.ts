@@ -6,14 +6,23 @@ import { resolve } from "node:path";
 
 const { launch } = require("./benchmark-ckt61-resident.js");
 const c21 = process.argv.includes("--2121");
-const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
+const corrected = process.env.CKT61_PAIR_MERGE === "1";
+const out = corrected
+	? `output/ckt61-pair-merge-v7/${c21 ? "2121" : "2126"}`
+	: c21
+		? "output/ckt61-samecol-2121-v7"
+		: "output/ckt61-samecol-v7";
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const label =
 	process.argv.slice(2).find((a) => !a.startsWith("--")) || "candidates";
 const portfolio = read(`${out}/${label}.json`);
 if (!c21 && portfolio.candidates[0].id !== "baseline_huandao_ec60a3637a99")
 	portfolio.candidates.unshift(read(`${out}/candidates.json`).candidates[0]);
-const frozen = read("output/ckt61-progressive/scores-v7/scores.json");
+const frozen = read(
+	corrected
+		? "output/ckt61-pair-merge-v7/scores.json"
+		: "output/ckt61-progressive/scores-v7/scores.json",
+);
 const contract = read("scripts/data/ckt61-contract.json");
 const references = {
 	q: contract.profiles[c21 ? "21x21-toned" : "21x26-toned"].q,
@@ -25,11 +34,11 @@ const references = {
 	),
 };
 const exe = resolve(
-	"output/ckt61-speed/rust-target-samecol-v7/release/ckt61-stream.exe",
+	`output/ckt61-speed/${corrected ? "rust-target-pair-merge-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 let baselineHash = "";
 const originalId = c21 ? "liandao" : "zhudao";
-if (c21) {
+if (c21 || corrected) {
 	const control = launch(exe, [
 		`output/ckt61-progressive/inputs-v7/${originalId}.sbs.json`,
 		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
@@ -69,14 +78,17 @@ try {
 		const sample = await worker.request({
 			id: candidate.id,
 			layout: candidate.layout,
-			options: { references, allOutcomes: c21 && records.length === 0 },
+			options: {
+				references,
+				allOutcomes: (c21 || corrected) && records.length === 0,
+			},
 		});
 		const costs = sample.tracks.map(
 			(t: any) => (t.motor + t.cognitive) / t.mass,
 		);
 		if (records.length === 0) {
 			const expected = frozen.rows.find((row: any) => row.id === originalId);
-			if (c21) {
+			if (c21 || corrected) {
 				const atomicHash = createHash("sha256")
 					.update(JSON.stringify(sample.allOutcomes))
 					.digest("hex");

@@ -6,6 +6,7 @@ const { launch } = require("./benchmark-ckt61-resident.js");
 const { powerScores } = require("../research/ckt61-power.js");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const c21 = process.argv.includes("--2121");
+const corrected = process.env.CKT61_PAIR_MERGE === "1";
 const policyAt = process.argv.indexOf("--word-policy");
 const policyKey = policyAt >= 0 ? process.argv[policyAt + 1] : null;
 assert.ok(
@@ -15,7 +16,11 @@ assert.ok(
 const policy = policyKey
 	? Object.fromEntries(policyKey.split("/").map((p, i) => [`word${i + 2}`, p]))
 	: null;
-const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
+const out = corrected
+	? `output/ckt61-pair-merge-v7/${c21 ? "2121" : "2126"}`
+	: c21
+		? "output/ckt61-samecol-2121-v7"
+		: "output/ckt61-samecol-v7";
 const data = read(`${out}/${c21 ? "scores" : "neighbors-scores"}.json`);
 const config = read("scripts/data/ckt61-search-approximation.json");
 const ids = policy
@@ -65,11 +70,15 @@ const args = [
 	"scripts/data/ckt61-search-approximation.json",
 ];
 const exe = resolve(
-	`output/ckt61-speed/${policy ? "rust-target-policy-2121-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
+	`output/ckt61-speed/${corrected ? "rust-target-pair-merge-v7" : policy ? "rust-target-policy-2121-v7" : "rust-target-samecol-v7"}/release/ckt61-stream.exe`,
 );
 const refs: any = Object.fromEntries(factors.map((f) => [f, {}]));
 for (const id of ["classic-shape", "classic-tone"]) {
-	const expected = read(`output/ckt61-progressive/scores-v7/${id}.json`).sample;
+	const expected = corrected
+		? read("output/ckt61-pair-merge-v7/scores.json").rows.find(
+				(r: any) => r.id === id,
+			).sample
+		: read(`output/ckt61-progressive/scores-v7/${id}.json`).sample;
 	const worker = launch(exe, [
 		`output/ckt61-progressive/inputs-v7/${id}.sbs.json`,
 		...args,

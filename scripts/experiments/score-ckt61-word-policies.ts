@@ -6,7 +6,12 @@ import { resolve } from "node:path";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const c21 = process.argv.includes("--2121");
-const out = c21 ? "output/ckt61-samecol-2121-v7" : "output/ckt61-samecol-v7";
+const corrected = process.env.CKT61_PAIR_MERGE === "1";
+const out = corrected
+	? `output/ckt61-pair-merge-v7/${c21 ? "2121" : "2126"}`
+	: c21
+		? "output/ckt61-samecol-2121-v7"
+		: "output/ckt61-samecol-v7";
 const id = c21 ? "wsx4_m15_bp_9175" : "s8_qaz7_m15_rp34__er_to_0";
 const scored = read(`${out}/${c21 ? "scores" : "neighbors-scores"}.json`);
 const candidate = scored.records.find((r: any) => r.id === id);
@@ -20,7 +25,7 @@ const args = [
 	"scripts/data/ckt61-search-approximation.json",
 ];
 const exe = resolve(
-	`output/ckt61-speed/${c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7"}/release/ckt61-stream.exe`,
+	`output/ckt61-speed/${corrected ? "rust-target-pair-merge-v7" : c21 ? "rust-target-policy-2121-v7" : "rust-target-policy-v7"}/release/ckt61-stream.exe`,
 );
 const digest = (v: any) =>
 	createHash("sha256").update(JSON.stringify(v)).digest("hex");

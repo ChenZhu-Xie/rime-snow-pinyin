@@ -509,6 +509,8 @@ impl Prepared {
             let mut bucket_index: NumericMap<Key, usize> = NumericMap::default();
             let mut bucket_signatures: Vec<usize> = Vec::new();
             let mut three_main = Vec::new();
+            let mut pair_main = Vec::new();
+            let mut pair_aux = Vec::new();
             // Resolve physical bucket IDs in signature order for locality.
             // The live-text pass then uses integer indexing without hashing
             // or random access to the much larger packed-key array.
@@ -519,9 +521,28 @@ impl Prepared {
                 let index = *bucket_index.entry(keys[s]).or_insert_with(|| {
                     bucket_signatures.push(s);
                     three_main.push(false);
+                    pair_main.push(false);
+                    pair_aux.push(false);
                     bucket_signatures.len() - 1
                 });
                 let tokens = &code_tokens[d.signature_offsets[s]..d.signature_offsets[s + 1]];
+                if n == 4
+                    && tokens
+                        .iter()
+                        .enumerate()
+                        .all(|(i, &t)| token_role(t) == (i % 2) as u8)
+                {
+                    pair_main[index] = true;
+                }
+                if n > 4
+                    && tokens[..4]
+                        .iter()
+                        .enumerate()
+                        .all(|(i, &t)| token_role(t) == (i % 2) as u8)
+                    && tokens[4..].iter().all(|&t| token_role(t) == 2)
+                {
+                    pair_aux[index] = true;
+                }
                 if n == 4
                     && tokens[..3].iter().all(|&t| token_role(t) == 0)
                     && token_role(tokens[3]) == 1
@@ -643,12 +664,68 @@ impl Prepared {
                     );
                 }
                 if word_quality && !d.competition_readings.is_empty() {
+                    if pair_main[bi]
+                        && merge_pair_readings(
+                            &mut ids,
+                            &d.lengths,
+                            &text_quality,
+                            &text_weight,
+                            &text_reading,
+                            &text_source_order,
+                        )
+                    {
+                        native_ties.insert(*key, ids.clone());
+                    }
                     let tokens = &code_tokens
                         [d.signature_offsets[signature]..d.signature_offsets[signature + 1]];
                     let main_length = tokens
                         .iter()
                         .position(|&t| token_role(t) == 2)
                         .unwrap_or(tokens.len());
+                    if pair_aux[bi] {
+                        if tone_in_query {
+                            merge_pair_readings(
+                                &mut ids,
+                                &d.lengths,
+                                &text_quality,
+                                &text_weight,
+                                &text_reading,
+                                &text_source_order,
+                            );
+                        } else {
+                            let physical: Vec<_> = (0..4).map(|i| b'a' + key_at(*key, i)).collect();
+                            if let Some(parent) = native_ties.get(&Key::new(&physical)) {
+                                let mut pairs: Vec<_> = ids
+                                    .iter()
+                                    .copied()
+                                    .filter(|&id| d.lengths[id] == 2)
+                                    .collect();
+                                pairs.sort_by(|&a, &b| {
+                                    text_quality[b]
+                                        .cmp(&text_quality[a])
+                                        .then(text_weight[b].total_cmp(&text_weight[a]))
+                                        .then_with(|| {
+                                            parent
+                                                .iter()
+                                                .position(|&id| id == a)
+                                                .unwrap_or(usize::MAX)
+                                                .cmp(
+                                                    &parent
+                                                        .iter()
+                                                        .position(|&id| id == b)
+                                                        .unwrap_or(usize::MAX),
+                                                )
+                                        })
+                                });
+                                let mut stream = pairs.into_iter();
+                                for id in &mut ids {
+                                    if d.lengths[*id] == 2 {
+                                        *id = stream.next().unwrap();
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if n == 3 && main_length == 3 || n == 4 && three_main[bi] {
                         let mut three: Vec<_> = ids
                             .iter()
@@ -675,6 +752,25 @@ impl Prepared {
                             native_ties.insert(*key, ids.clone());
                         }
                     } else if tone_in_query
+                        && main_length == 4
+                        && tokens[..4]
+                            .iter()
+                            .enumerate()
+                            .all(|(i, &t)| token_role(t) == (i % 2) as u8)
+                        && tokens[main_length..].iter().all(|&t| token_role(t) == 2)
+                    {
+                        // Tone auxiliaries gate readings in the native query;
+                        // merge the filtered streams instead of inheriting the
+                        // unfiltered main bucket's equal-weight permutation.
+                        merge_pair_readings(
+                            &mut ids,
+                            &d.lengths,
+                            &text_quality,
+                            &text_weight,
+                            &text_reading,
+                            &text_source_order,
+                        );
+                    } else if tone_in_query
                         && main_length == 3
                         && tokens[main_length..].iter().all(|&t| token_role(t) == 2)
                     {
@@ -697,6 +793,7 @@ impl Prepared {
                             }
                         }
                     } else if (3..=4).contains(&main_length)
+                        && n > main_length
                         && tokens[main_length..].iter().all(|&t| token_role(t) == 2)
                     {
                         let physical: Vec<_> = tokens[..main_length]
@@ -1339,9 +1436,72 @@ fn native_reading_merge(
     }
 }
 
+// Reproduce whole-reading stream order before shape filtering. Keep other
+// word lengths in their original slots so mixed-length page rules stay intact.
+fn merge_pair_readings(
+    ids: &mut Vec<usize>,
+    lengths: &[usize],
+    quality: &[i32],
+    weight: &[f64],
+    reading: &[usize],
+    order: &[usize],
+) -> bool {
+    let mut previous = None;
+    let tied = ids
+        .iter()
+        .copied()
+        .filter(|&id| lengths[id] == 2)
+        .any(|id| {
+            let equal = previous
+                .is_some_and(|p: usize| quality[p] == quality[id] && weight[p] == weight[id]);
+            previous = Some(id);
+            equal
+        });
+    if !tied {
+        return false;
+    }
+    let mut pairs: Vec<_> = ids.iter().copied().filter(|&id| lengths[id] == 2).collect();
+    native_reading_merge(&mut pairs, quality, weight, reading, order);
+    let mut stream = pairs.into_iter();
+    for id in ids {
+        if lengths[*id] == 2 {
+            *id = stream.next().unwrap();
+        }
+    }
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn pair_stream_tie_order_survives_shape_filter_and_prefix_postpone() {
+        // Two readings: stream 0 has a tied item, stream 1 has a greater head
+        // followed by another tied item. IDs are abstract, not word-specific.
+        let mut ids = vec![2, 0, 1, 3];
+        merge_pair_readings(
+            &mut ids,
+            &[2, 2, 2, 4],
+            &[0; 4],
+            &[9999.0, 9999.0, 16280.0, 100.0],
+            &[0, 1, 1, 2],
+            &[0, 1, 2, 3],
+        );
+        assert_eq!(ids, vec![2, 1, 0, 3]);
+        let mut shape = ids[..3].to_vec();
+        postpone_words(&mut shape, &[(2, 4)]);
+        assert_eq!(shape, vec![1, 2, 0]);
+        let mut untouched = vec![0, 3, 2, 1];
+        merge_pair_readings(
+            &mut untouched,
+            &[2, 2, 2, 4],
+            &[0; 4],
+            &[9.0, 8.0, 7.0, 6.0],
+            &[0, 1, 1, 2],
+            &[0, 1, 2, 3],
+        );
+        assert_eq!(untouched, vec![0, 3, 2, 1]);
+    }
     #[test]
     fn auxiliary_policy_2121_preserves_three_distinct_word3_positions() {
         let mut d: Data = serde_json::from_value(json!({
