@@ -16,8 +16,8 @@
     "valuableCandidateWeight": 10000,
     "consonantExceptions": {
       "d": "db",
-      "j": "jm",
-      "x": "xo"
+      "x": "xk",
+      "y": "yj"
     },
     "vowelCarrier": "x",
     "preservedNamespaces": {
@@ -47,7 +47,7 @@
       "candidateCount": 329
     },
     {
-      "suffix": "o",
+      "suffix": "k",
       "valuable10000": 6,
       "valuable1000": 47,
       "secondThirdWeight": 194019,
@@ -55,7 +55,7 @@
       "candidateCount": 386
     },
     {
-      "suffix": "l",
+      "suffix": "o",
       "valuable10000": 8,
       "valuable1000": 75,
       "secondThirdWeight": 361610,
@@ -66,7 +66,7 @@
   "letters": [
     {
       "letter": "a",
-      "code": "xq",
+      "code": "xe",
       "reason": "x 载体行最低影响的五个占用桶之一",
       "naturalTop3": [
         {
@@ -242,7 +242,7 @@
     },
     {
       "letter": "i",
-      "code": "xf",
+      "code": "xx",
       "reason": "x 载体行最低影响的五个占用桶之一",
       "naturalTop3": [
         {
@@ -265,26 +265,26 @@
     },
     {
       "letter": "j",
-      "code": "jm",
-      "reason": "y 桶含权重不低于 10000 的后续候选，改用本行最低影响占用桶",
+      "code": "jn",
+      "reason": "共同尾键 n",
       "naturalTop3": [
         {
-          "text": "炅",
-          "weight": 106
+          "text": "昂",
+          "weight": 3059
         },
         {
-          "text": "窘",
-          "weight": 74
+          "text": "卬",
+          "weight": 3
         },
         {
-          "text": "冏",
-          "weight": 68
+          "text": "盎",
+          "weight": 2
         }
       ],
-      "candidateCount": 11,
+      "candidateCount": 4,
       "displacedAtLeast10000": 0,
       "displacedAtLeast1000": 0,
-      "displacedWeight": 177
+      "displacedWeight": 7
     },
     {
       "letter": "k",
@@ -430,22 +430,22 @@
       "reason": "共同尾键 n",
       "naturalTop3": [
         {
-          "text": "桑",
-          "weight": 1011
+          "text": "张",
+          "weight": 16065
         },
         {
-          "text": "嗓",
-          "weight": 296
+          "text": "涨",
+          "weight": 5784
         },
         {
-          "text": "丧",
-          "weight": 105
+          "text": "长",
+          "weight": 2149
         }
       ],
-      "candidateCount": 6,
+      "candidateCount": 25,
       "displacedAtLeast10000": 0,
-      "displacedAtLeast1000": 0,
-      "displacedWeight": 413
+      "displacedAtLeast1000": 3,
+      "displacedWeight": 12557
     },
     {
       "letter": "r",
@@ -476,22 +476,22 @@
       "reason": "共同尾键 n",
       "naturalTop3": [
         {
-          "text": "张",
-          "weight": 16065
+          "text": "桑",
+          "weight": 1011
         },
         {
-          "text": "涨",
-          "weight": 5784
+          "text": "嗓",
+          "weight": 296
         },
         {
-          "text": "长",
-          "weight": 2149
+          "text": "丧",
+          "weight": 105
         }
       ],
-      "candidateCount": 25,
+      "candidateCount": 6,
       "displacedAtLeast10000": 0,
-      "displacedAtLeast1000": 3,
-      "displacedWeight": 12557
+      "displacedAtLeast1000": 0,
+      "displacedWeight": 413
     },
     {
       "letter": "t",
@@ -518,7 +518,7 @@
     },
     {
       "letter": "u",
-      "code": "xc",
+      "code": "xg",
       "reason": "x 载体行最低影响的五个占用桶之一",
       "naturalTop3": [
         {
@@ -587,7 +587,7 @@
     },
     {
       "letter": "x",
-      "code": "xo",
+      "code": "xk",
       "reason": "y 桶含权重不低于 10000 的后续候选，改用本行最低影响占用桶",
       "naturalTop3": [
         {
@@ -610,26 +610,26 @@
     },
     {
       "letter": "y",
-      "code": "yn",
-      "reason": "共同尾键 n",
+      "code": "yj",
+      "reason": "y 桶含权重不低于 10000 的后续候选，改用本行最低影响占用桶",
       "naturalTop3": [
         {
-          "text": "昂",
-          "weight": 3059
+          "text": "嗡",
+          "weight": 332
         },
         {
-          "text": "卬",
-          "weight": 3
+          "text": "翁",
+          "weight": 237
         },
         {
-          "text": "盎",
-          "weight": 2
+          "text": "瓮",
+          "weight": 97
         }
       ],
-      "candidateCount": 4,
+      "candidateCount": 8,
       "displacedAtLeast10000": 0,
       "displacedAtLeast1000": 0,
-      "displacedWeight": 7
+      "displacedWeight": 363
     },
     {
       "letter": "z",
@@ -656,9 +656,9 @@
     }
   ],
   "totals": {
-    "candidateCount": 363,
+    "candidateCount": 360,
     "displacedAtLeast10000": 0,
     "displacedAtLeast1000": 29,
-    "displacedWeight": 116154
+    "displacedWeight": 116340
   }
 }

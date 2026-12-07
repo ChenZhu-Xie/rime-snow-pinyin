@@ -90,7 +90,7 @@ test("single-core and pair/triple routes use actual current schemes", () => {
 		"jx",
 	);
 	expect(connectionCodes("rc26-shape", "经常", ["jing1", "chang2"])).toContain(
-		"jqx",
+		"jex",
 	);
 });
 test("direction has no priority, but full core parse tier does", () => {
@@ -119,7 +119,7 @@ test("complete words, SBS auxiliaries, vacant third syllables and long tone stro
 			"fa1",
 			"zhan3",
 		]);
-		expect(core).toContain(id === "huandao" ? "safx" : "xafs");
+		expect(core).toContain(id === "huandao" ? "safx" : "xafq");
 		expect(core.every((q) => !/^[bpmfdtnlgkhjqwvxrzcsy]{4}$/.test(q))).toBe(
 			true,
 		);
@@ -129,10 +129,10 @@ test("complete words, SBS auxiliaries, vacant third syllables and long tone stro
 	);
 	expect(
 		connectionCodes("rc26-tone", "这里的", ["zhe4", "li3", "de5"]),
-	).toEqual(expect.arrayContaining(["suda", "sudai", "sudaio"]));
+	).toEqual(expect.arrayContaining(["quda", "qudai", "qudaio"]));
 	expect(
 		connectionCodes("rc26-tone", "新中国", ["xin1", "zhong1", "guo2"]),
-	).toContain("ysgi");
+	).toContain("yqgi");
 	expect(connectionCodes("rc26-tone", "法", ["fa3"])).toContain("fauooee");
 });
 test("generated index agrees with configured roles and single-only bracket", () => {
