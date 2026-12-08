@@ -1,6 +1,8 @@
 // 只生成音节到标准二字词码的路由；候选和排序始终由运行中的 Rime 查询。
 import { createReadStream, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import { SpellingAlgebra } from "./lib/algebra";
 import { readDictionary } from "./lib/dictionary";
 import { rootPath } from "./lib/paths";
@@ -53,7 +55,7 @@ export function generateRoutes(
 	);
 }
 
-if (import.meta.main) {
+async function main() {
 	const only = process.argv
 		.find((arg) => arg.startsWith("--schema="))
 		?.slice(9);
@@ -115,4 +117,11 @@ if (import.meta.main) {
 		} else writeFileSync(path, content);
 		console.log(`${schema}: ${content.split("\n").length - 2} routes`);
 	}
+}
+
+if (
+	process.argv[1] &&
+	resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+	void main();
 }

@@ -18,6 +18,8 @@ local initial_pair_aux = require "snow.initial_pair_aux"
 ---@field vacancy_projection Projection
 ---@field vacancy_cache table<string, boolean>
 ---@field pair_standard_order string
+---@field three_word_order string
+---@field four_word_order string
 ---@field pair_translator Translator
 ---@field short_aux_complete_only boolean
 
@@ -203,12 +205,25 @@ end
 
 local jianpin = {}
 
----@param length integer
+---@param order string
 ---@return integer[]
-local function sanpin_auxiliary_positions(length)
+local function parse_word_order(order)
+  ---@type integer[]
+  local result = {}
+  for index = 1, order:len() do
+    table.insert(result, order:byte(index) - 48)
+  end
+  return result
+end
+
+---@param length integer
+---@param three_order? string
+---@param four_order? string
+---@return integer[]
+local function sanpin_auxiliary_positions(length, three_order, four_order)
   if length == 2 then return { 1, 2 } end
-  if length == 3 then return { 2, 1, 3 } end
-  if length == 4 then return { 2, 3 } end
+  if length == 3 then return parse_word_order(three_order or "213") end
+  if length == 4 then return parse_word_order(four_order or "23") end
   local positions = { length, 1, 2 }
   for index = 3, length - 1 do table.insert(positions, index) end
   return positions
@@ -217,7 +232,10 @@ end
 ---@param env TableLikeEnv
 function jianpin.init(env)
   env.translator = Component.Translator(env.engine, "jianpin", "script_translator")
-  env.pattern = env.engine.schema.config:get_string("translator/jianpin_pattern") or "^.+$"
+  local config = env.engine.schema.config
+  env.pattern = config:get_string("translator/jianpin_pattern") or "^.+$"
+  env.three_word_order = config:get_string("translator/three_word_auxiliary_order") or "213"
+  env.four_word_order = config:get_string("translator/four_word_auxiliary_order") or "23"
 end
 
 ---@param input string
@@ -235,8 +253,8 @@ function jianpin.func(input, segment, env)
     table.insert(groups, group)
   end
   local initial_count = #groups
-  -- 冰雪兰拼采用 12/213/23，冰雪三拼采用 12/213/23；四字词止于两辅。
-  local positions = sanpin_auxiliary_positions(initial_count)
+  -- 冰雪兰拼采用 12/213/21，经典冰雪三拼保持 12/213/23；四字词止于两辅。
+  local positions = sanpin_auxiliary_positions(initial_count, env.three_word_order, env.four_word_order)
   for tone_index, position in ipairs(positions) do
     ---@type string
     local tone = tones:sub(tone_index, tone_index)

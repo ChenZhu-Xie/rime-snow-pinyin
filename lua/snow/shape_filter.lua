@@ -153,7 +153,7 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
     local code = shape_completion.single(codes[1] or "")
     return schema_id == "snow_liandao" and code:sub(1, 4) or code
   end
-  -- 普通词组取每个字的形码首码；活动冰雪兰道采用 UED-3158ce08b5bc 的
+  -- 普通词组取每个字的形码首码；活动冰雪兰道采用 10aaf1dda23f 的
   -- 12/231/23，经典冰雪键道继续使用 12/231/24。
   for i, code in ipairs(codes) do
     codes[i] = code:sub(1, 1)
@@ -178,13 +178,26 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
   return result
 end
 
----@param length integer
+---@param order string
 ---@return integer[]
-local function sanpin_auxiliary_positions(length)
+local function parse_word_order(order)
+  ---@type integer[]
+  local result = {}
+  for index = 1, order:len() do
+    table.insert(result, order:byte(index) - 48)
+  end
+  return result
+end
+
+---@param length integer
+---@param three_order? string
+---@param four_order? string
+---@return integer[]
+local function sanpin_auxiliary_positions(length, three_order, four_order)
   if length == 1 then return { 1 } end
   if length == 2 then return { 1, 2 } end
-  if length == 3 then return { 2, 1, 3 } end
-  if length == 4 then return { 2, 3 } end
+  if length == 3 then return parse_word_order(three_order or "213") end
+  if length == 4 then return parse_word_order(four_order or "23") end
   local positions = { length, 1, 2 }
   for index = 3, length - 1 do table.insert(positions, index) end
   return positions
@@ -231,8 +244,10 @@ end
 ---@param current string
 ---@param word_length integer
 ---@param pair_standard_order string
+---@param three_word_order? string
+---@param four_word_order? string
 ---@return integer[]?, string?
-local function sanpin_route(current, word_length, pair_standard_order)
+local function sanpin_route(current, word_length, pair_standard_order, three_word_order, four_word_order)
   local initial = "[bpmfdtnlgkhjqxzcsrywe]"
   ---@type string?
   local suffix
@@ -248,7 +263,7 @@ local function sanpin_route(current, word_length, pair_standard_order)
   local groups = {}
   for group in sound:gmatch(initial .. "[A-Z]?") do table.insert(groups, group) end
   if #groups < 3 or table.concat(groups) ~= sound or word_length < #groups then return nil, nil end
-  return sanpin_auxiliary_positions(#groups), suffix
+  return sanpin_auxiliary_positions(#groups, three_word_order, four_word_order), suffix
 end
 
 ---@param text string
@@ -259,7 +274,8 @@ end
 local function sanpin_auxiliary_hint(text, current, env, candidate)
   local word_length = utf8.len(text)
   if not word_length then return nil end
-  local positions, suffix = sanpin_route(current, word_length, env.pair_standard_order or "12")
+  local positions, suffix = sanpin_route(
+    current, word_length, env.pair_standard_order or "12", env.three_word_order, env.four_word_order)
   if not positions or suffix == nil then return nil end
   local spellings = sanpin_spellings(candidate, env)
   local codes = { "" }
@@ -390,10 +406,12 @@ function filter.init(env)
   local config = env.engine.schema.config
   local dir = rime_api.get_user_data_dir() .. "/lua/snow/"
   local id = env.engine.schema.schema_id
+  local is_sanpin = id == "snow_lanpin" or id == "snow_sanpin"
   env.pair_standard_order = config:get_string("translator/word_auxiliary_order") or "12"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
-      or "231"
-  env.four_word_order = config:get_string("translator/four_word_auxiliary_order") or "24"
+      or (is_sanpin and "213" or "231")
+  env.four_word_order = config:get_string("translator/four_word_auxiliary_order")
+      or (is_sanpin and "23" or "24")
   env.pair_aux_cache = {}
   env.pair_aux_cache_size = 0
   if id == "snow_sipin" or id == "snow_lanpin"

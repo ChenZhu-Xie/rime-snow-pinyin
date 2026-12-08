@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { SpellingAlgebra } from "./lib/algebra";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { dataPath, rootPath } from "./lib/paths";
@@ -13,23 +14,19 @@ function main() {
 	const output = resolve(outputArgument ?? rootPath("lua", "snow"));
 	mkdirSync(output, { recursive: true });
 	const 方案列表 = [
-		{ 方案: "sipin", 运算: "sipin_algebra" },
-		{ 方案: "sanpin", 运算: "sanpin_algebra" },
+		{ 方案: "sipin", 架构: "snow_sipin.schema.yaml", 运算: "sipin_algebra" },
+		{ 方案: "sanpin", 架构: "snow_lanpin.schema.yaml", 运算: "sanpin_algebra" },
 	];
 
 	const 部首读音 = readFileSync(dataPath("radicals.tsv"), "utf-8")
 		.trim()
-		.split("\n")
+		.split(/\r?\n/u)
 		.map((line) => line.split("\t") as [string, string]);
 
-	for (const { 方案, 运算 } of 方案列表) {
-		const rules = new SpellingAlgebra(
-			rootPath(`snow_${方案}.schema.yaml`),
-			运算,
-			{
-				derive: false,
-			},
-		);
+	for (const { 方案, 架构, 运算 } of 方案列表) {
+		const rules = new SpellingAlgebra(rootPath(架构), 运算, {
+			derive: false,
+		});
 		const 结果 = 部首读音.map(
 			([部首, 读音]) => `${部首}\t${rules.apply(读音)}`,
 		);
@@ -75,4 +72,8 @@ function writeGenerated(path: string, content: string, checkOnly: boolean) {
 	}
 }
 
-if (import.meta.main) main();
+if (
+	process.argv[1] &&
+	resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+)
+	main();

@@ -12,7 +12,7 @@ schema:
     - 谭淞宸 <i@tansongchen.com>
   description: |
     单字三码起顶、词组四码起顶的双拼词顶功方案
-    双拼编码：UED-3158ce08b5bc 21×21（M=41、D=2、V=5，QZ/ZQ 空桶）
+    双拼编码：10aaf1dda23f 21×21（M=41、D=2、V=5，QZ/ZQ 空桶）
     冰雪兰道与冰雪兰拼共用 21×21 声韵布局，本方案使用形辅
   dependencies:
     - snow_pinyin
@@ -61,7 +61,7 @@ engine:
     - lua_translator@*snow.table_like*main
     # 简拼留在 abc 段内查询，避免第三个声母触发 recognizer/affix 重分段。
     - lua_translator@*snow.table_like*jianpin
-    # 空置 AA 码仍在 abc 段上，由此补入真正的声声二字词候选；xh/xw 保留给 U/A 字母入口。
+    # 空置 AA 码仍在 abc 段上，由此补入真正的声声二字词候选；xw 保留给 A 字母入口。
     - lua_translator@*snow.table_like*initial_pair
     - table_translator@stroke
     - table_translator@radical
@@ -225,14 +225,14 @@ patch:
   translator/prism: snow_landao
   translator/preedit_format: null
   translator/enable_schema_user_dict: true
-  translator/user_dict_name: snow_jiandao_ued_3158ce08b5bc_sb1
+  translator/user_dict_name: snow_landao_10aaf1dda23f_sb1
   translator/shape_elements: snow_landao_chaifen
   translator/shape_mapping: "radical_jiandao.txt"
-  # xh/xw 同时是 U/A 的二键入口，不能让声声词候选改变缓冲模式的字母首选。
+  # xw 同时是 A 的二键入口且为空桶，不能让声声词候选改变缓冲模式的字母首选；xh 现为 xun 音节桶。
   translator/word_auxiliary_order: "12"
   translator/three_word_auxiliary_order: "231"
   translator/four_word_auxiliary_order: "23"
-  translator/reserved_initial_pair_pattern: "^(?:xh|xw)$"
+  translator/reserved_initial_pair_pattern: "^xw$"
   translator/jianpin_pattern: "^(?:[bpmfdtnlgkhjqxzcsrywe][A-Z]?){3,}$"
   # 与四拼一致：先顶出当前候选，再直接提交高频尾字。
   # 与四拼一致：d→都、l→了，;/ 作为「的／了」强制上屏尾字键。
