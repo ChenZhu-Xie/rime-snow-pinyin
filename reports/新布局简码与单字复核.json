@@ -1,0 +1,7768 @@
+{
+	"contract": "normative-8105-local-dll-current-layout-audit-v1",
+	"productionRevision": "dc0ccc86ef6ed910c5156c14b4f5515533e8962d",
+	"collectionRevision": "a6d9ee5966a904c1a541a69c7b021394ec455dbe",
+	"dll": {
+		"path": "F:/Input_method/Rime/weasel-0.17.4/rime.dll",
+		"sha256": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+	},
+	"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d",
+	"policy": {
+		"normativeCharacters": 8105,
+		"allDictionaryReadings": true,
+		"emptyUserDirectory": true,
+		"learning": false,
+		"productionFixedAndPostpone": true,
+		"inputKeysExcludeConfirmation": true,
+		"minimum": "已枚举合法路径内的最短首选；无首选不等于无法选重上屏",
+		"localMiraUsed": false,
+		"windowsDllPrimary": true
+	},
+	"results": [
+		{
+			"schema": "snow_hepin",
+			"name": "冰雪鹤拼",
+			"runtime": "local-dll-prefix-batch",
+			"revision": "a6d9ee5966a904c1a541a69c7b021394ec455dbe",
+			"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d",
+			"current": {
+				"targets": 8105,
+				"withinSix": 7813,
+				"overSix": 292,
+				"missing": []
+			},
+			"intersection": {
+				"targets": 6638,
+				"withinSix": 6464,
+				"overSix": 174,
+				"missing": []
+			},
+			"original": {
+				"targets": 8105,
+				"withinSix": 7818,
+				"overSix": 285,
+				"missing": ["士", "尜"]
+			},
+			"oldAfterRepair": {
+				"targets": 8105,
+				"withinSix": 7813,
+				"overSix": 292,
+				"missing": []
+			},
+			"newlyMissing": [],
+			"recovered": [],
+			"shorter": 4,
+			"longer": 3,
+			"report": {
+				"schema": "snow_hepin",
+				"targets": 8105,
+				"found": 8105,
+				"possibleInputs": 126472,
+				"inputs": 9666,
+				"cachedBefore": 0,
+				"appended": 9666,
+				"executions": 9666,
+				"startupMs": 14005.202800000001,
+				"queryMs": 265497.10349999997,
+				"elapsedMs": 279726.3034,
+				"maxRssKiB": 805624,
+				"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d"
+			},
+			"inputSha256": "72f73d69270946102f62b337ec14f544540ab6f6bc351e8be63a0d60108c4680",
+			"manifestSha256": "983d308cca66ef0d604f75ccb4928828994f30a88af81c30e480a41debaeae53",
+			"observationsSha256": "4fde2ba7a622206678f98730d617fbfda720bc1912a84a80700245c218309f0e",
+			"examples": [
+				{
+					"text": "士",
+					"rank": 2387,
+					"previousMinimum": "viaeie",
+					"choice": {
+						"code": "viaeie",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "尜",
+					"rank": 4507,
+					"previousMinimum": "gaei",
+					"choice": {
+						"code": "gaei",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "疫",
+					"rank": 7083,
+					"previousMinimum": "wiaoeuoe",
+					"choice": {
+						"code": "wiaoeuoe",
+						"keys": 8
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "厣",
+					"rank": 6436,
+					"previousMinimum": "woueue",
+					"choice": {
+						"code": "woueue",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "黡",
+					"rank": 7891,
+					"previousMinimum": "woueueu",
+					"choice": {
+						"code": "woueueu",
+						"keys": 7
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "奄",
+					"rank": 4342,
+					"previousMinimum": "woueuo",
+					"choice": {
+						"code": "woueuo",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "嗯",
+					"rank": 110,
+					"previousMinimum": "jdii",
+					"choice": {
+						"code": "jdii",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "几",
+					"rank": 723,
+					"previousMinimum": "jiuu",
+					"choice": {
+						"code": "jiuu",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				}
+			]
+		},
+		{
+			"schema": "snow_hedao",
+			"name": "冰雪鹤道",
+			"runtime": "local-dll-prefix-batch",
+			"revision": "a6d9ee5966a904c1a541a69c7b021394ec455dbe",
+			"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d",
+			"current": {
+				"targets": 8105,
+				"withinSix": 8080,
+				"overSix": 0,
+				"missing": [
+					"瘐",
+					"奄",
+					"鹡",
+					"嬿",
+					"墼",
+					"嵝",
+					"碶",
+					"苜",
+					"谧",
+					"帼",
+					"羕",
+					"䏡",
+					"厣",
+					"疫",
+					"罟",
+					"蒺",
+					"螠",
+					"闱",
+					"鱾",
+					"鳂",
+					"黟",
+					"黡",
+					"𪨰",
+					"𪾢",
+					"𬬮"
+				]
+			},
+			"intersection": {
+				"targets": 6638,
+				"withinSix": 6625,
+				"overSix": 0,
+				"missing": [
+					"瘐",
+					"奄",
+					"墼",
+					"嵝",
+					"苜",
+					"谧",
+					"帼",
+					"厣",
+					"疫",
+					"罟",
+					"蒺",
+					"闱",
+					"黟"
+				]
+			},
+			"original": {
+				"targets": 8105,
+				"withinSix": 8080,
+				"overSix": 0,
+				"missing": [
+					"瘐",
+					"奄",
+					"鹡",
+					"嬿",
+					"墼",
+					"嵝",
+					"碶",
+					"苜",
+					"谧",
+					"帼",
+					"羕",
+					"䏡",
+					"厣",
+					"疫",
+					"罟",
+					"蒺",
+					"螠",
+					"闱",
+					"鱾",
+					"鳂",
+					"黟",
+					"黡",
+					"𪨰",
+					"𪾢",
+					"𬬮"
+				]
+			},
+			"oldAfterRepair": {
+				"targets": 8105,
+				"withinSix": 8080,
+				"overSix": 0,
+				"missing": [
+					"瘐",
+					"奄",
+					"鹡",
+					"嬿",
+					"墼",
+					"嵝",
+					"碶",
+					"苜",
+					"谧",
+					"帼",
+					"羕",
+					"䏡",
+					"厣",
+					"疫",
+					"罟",
+					"蒺",
+					"螠",
+					"闱",
+					"鱾",
+					"鳂",
+					"黟",
+					"黡",
+					"𪨰",
+					"𪾢",
+					"𬬮"
+				]
+			},
+			"newlyMissing": [],
+			"recovered": [],
+			"shorter": 2,
+			"longer": 3,
+			"report": {
+				"schema": "snow_hedao",
+				"targets": 8105,
+				"found": 8080,
+				"possibleInputs": 27923,
+				"inputs": 8467,
+				"cachedBefore": 0,
+				"appended": 8467,
+				"executions": 8467,
+				"startupMs": 2179.1359,
+				"queryMs": 129613.79669999999,
+				"elapsedMs": 131884.15149999998,
+				"maxRssKiB": 583464,
+				"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d"
+			},
+			"inputSha256": "c4e017ff706bef983e5e21650e931eb29aed8949e364f786ac22628b6423d25c",
+			"manifestSha256": "d8ab9e361bfe9f194c5a958a5c1c4245c101e88c4fc994d736e90bf1b07e909e",
+			"observationsSha256": "7002d5e40c0770a9621904150fa81e0cf080afe7bebc6c7e557a767304806ec9",
+			"examples": [
+				{
+					"text": "士",
+					"rank": 2387,
+					"previousMinimum": "vieo",
+					"choice": {
+						"code": "vieo",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "尜",
+					"rank": 4507,
+					"previousMinimum": "gaiu",
+					"choice": {
+						"code": "gaiu",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "疫",
+					"rank": 7083,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "厣",
+					"rank": 6436,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "黡",
+					"rank": 7891,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "奄",
+					"rank": 4342,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "嗯",
+					"rank": 110,
+					"previousMinimum": "jdo",
+					"choice": {
+						"code": "jdo",
+						"keys": 3
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "几",
+					"rank": 723,
+					"previousMinimum": "jiuaa",
+					"choice": {
+						"code": "jiuaa",
+						"keys": 5
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				}
+			]
+		},
+		{
+			"schema": "snow_liandao",
+			"name": "冰雪莲道",
+			"runtime": "local-dll-prefix-batch",
+			"revision": "a6d9ee5966a904c1a541a69c7b021394ec455dbe",
+			"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d",
+			"current": {
+				"targets": 8105,
+				"withinSix": 8092,
+				"overSix": 0,
+				"missing": [
+					"螈",
+					"呣",
+					"苜",
+					"黼",
+					"㫰",
+					"囹",
+					"幪",
+					"廪",
+					"漋",
+					"罨",
+					"茆",
+					"黡",
+					"𬬮"
+				]
+			},
+			"intersection": {
+				"targets": 6638,
+				"withinSix": 6631,
+				"overSix": 0,
+				"missing": ["螈", "苜", "黼", "囹", "廪", "罨", "茆"]
+			},
+			"original": {
+				"targets": 8105,
+				"withinSix": 8083,
+				"overSix": 0,
+				"missing": [
+					"嗯",
+					"螈",
+					"呒",
+					"雉",
+					"苜",
+					"畴",
+					"鹌",
+					"黼",
+					"㫰",
+					"囫",
+					"囹",
+					"幪",
+					"廪",
+					"犄",
+					"竫",
+					"罨",
+					"茆",
+					"踉",
+					"髃",
+					"黡",
+					"𫖯",
+					"𬬮"
+				]
+			},
+			"oldAfterRepair": {
+				"targets": 8105,
+				"withinSix": 8091,
+				"overSix": 0,
+				"missing": [
+					"螈",
+					"苜",
+					"畴",
+					"黼",
+					"㫰",
+					"囫",
+					"囹",
+					"幪",
+					"廪",
+					"竫",
+					"罨",
+					"茆",
+					"黡",
+					"𬬮"
+				]
+			},
+			"newlyMissing": ["呣", "漋"],
+			"recovered": ["畴", "囫", "竫"],
+			"shorter": 704,
+			"longer": 779,
+			"report": {
+				"schema": "snow_liandao",
+				"targets": 8105,
+				"found": 8092,
+				"possibleInputs": 32627,
+				"inputs": 8965,
+				"cachedBefore": 0,
+				"appended": 8965,
+				"executions": 8965,
+				"startupMs": 2865.9107,
+				"queryMs": 58666.634900000005,
+				"elapsedMs": 61618.8489,
+				"maxRssKiB": 585056,
+				"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d"
+			},
+			"inputSha256": "b4c0d5002bd8a9d388902bd26baf8fee7a16f3ad57e88fba26819e5b019d21c7",
+			"manifestSha256": "0772f996f9d1b85e5ebba375f744edcb2652693c5e2d320ce871664249df938d",
+			"observationsSha256": "e1710009f95d13fdf07fd95c86ecbdf7802bfbaafdfdbf49606f3985930b7263",
+			"examples": [
+				{
+					"text": "士",
+					"rank": 2387,
+					"previousMinimum": "etvo",
+					"choice": {
+						"code": "etvo",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "尜",
+					"rank": 4507,
+					"previousMinimum": "gsiu",
+					"choice": {
+						"code": "gsiu",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "疫",
+					"rank": 7083,
+					"previousMinimum": "ytovua",
+					"choice": {
+						"code": "ytovua",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "厣",
+					"rank": 6436,
+					"previousMinimum": "yfvuia",
+					"choice": {
+						"code": "yfvuia",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "黡",
+					"rank": 7891,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "奄",
+					"rank": 4342,
+					"previousMinimum": "yfvui",
+					"choice": {
+						"code": "yfvui",
+						"keys": 5
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "嗯",
+					"rank": 110,
+					"previousMinimum": "rmo",
+					"choice": {
+						"code": "rmo",
+						"keys": 3
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "几",
+					"rank": 723,
+					"previousMinimum": "ju",
+					"choice": {
+						"code": "ju",
+						"keys": 2
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				}
+			]
+		},
+		{
+			"schema": "snow_huandao",
+			"name": "冰雪鹮道",
+			"runtime": "local-dll-prefix-batch",
+			"revision": "a6d9ee5966a904c1a541a69c7b021394ec455dbe",
+			"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d",
+			"current": {
+				"targets": 8105,
+				"withinSix": 8093,
+				"overSix": 0,
+				"missing": [
+					"螈",
+					"苜",
+					"黼",
+					"㫰",
+					"囹",
+					"罨",
+					"鬶",
+					"黡",
+					"𪨰",
+					"𫗴",
+					"𬀩",
+					"𬬮"
+				]
+			},
+			"intersection": {
+				"targets": 6638,
+				"withinSix": 6633,
+				"overSix": 0,
+				"missing": ["螈", "苜", "黼", "囹", "罨"]
+			},
+			"original": {
+				"targets": 8105,
+				"withinSix": 8089,
+				"overSix": 0,
+				"missing": [
+					"螈",
+					"猡",
+					"苜",
+					"愫",
+					"黼",
+					"㫰",
+					"㮾",
+					"囫",
+					"廪",
+					"桹",
+					"檗",
+					"罨",
+					"螟",
+					"黡",
+					"𬀩",
+					"𬬮"
+				]
+			},
+			"oldAfterRepair": {
+				"targets": 8105,
+				"withinSix": 8089,
+				"overSix": 0,
+				"missing": [
+					"螈",
+					"猡",
+					"苜",
+					"愫",
+					"黼",
+					"㫰",
+					"㮾",
+					"囫",
+					"廪",
+					"桹",
+					"檗",
+					"罨",
+					"螟",
+					"黡",
+					"𬀩",
+					"𬬮"
+				]
+			},
+			"newlyMissing": ["囹", "鬶", "𪨰", "𫗴"],
+			"recovered": ["猡", "愫", "㮾", "囫", "廪", "桹", "檗", "螟"],
+			"shorter": 929,
+			"longer": 912,
+			"report": {
+				"schema": "snow_huandao",
+				"targets": 8105,
+				"found": 8093,
+				"possibleInputs": 33783,
+				"inputs": 8699,
+				"cachedBefore": 0,
+				"appended": 8699,
+				"executions": 8699,
+				"startupMs": 2162.3896999999997,
+				"queryMs": 122471.2752,
+				"elapsedMs": 124752.434,
+				"maxRssKiB": 584696,
+				"fingerprint": "af8b6fef5b761da2b6a992e0e328a9b07c8012f6b2a6d86728244b7623cbba9d"
+			},
+			"inputSha256": "89c8151b17197386aa64df7be95f6018121ad294f86f28ef2672292f7a59b6d6",
+			"manifestSha256": "9e7a47fac6ff56924bb737d282c8abdd33e6e0bb9d5450d029e5d55eedbb0464",
+			"observationsSha256": "9a8988529ae865c881b234a54b36a767782ec1535d972fc69a6b766babed95b3",
+			"examples": [
+				{
+					"text": "士",
+					"rank": 2387,
+					"previousMinimum": "sfeo",
+					"choice": {
+						"code": "sfeo",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "尜",
+					"rank": 4507,
+					"previousMinimum": "gqiu",
+					"choice": {
+						"code": "gqiu",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "疫",
+					"rank": 7083,
+					"previousMinimum": "yfoeua",
+					"choice": {
+						"code": "yfoeua",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "厣",
+					"rank": 6436,
+					"previousMinimum": "yueuia",
+					"choice": {
+						"code": "yueuia",
+						"keys": 6
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "黡",
+					"rank": 7891,
+					"previousMinimum": "NA",
+					"choice": null,
+					"previousCodeActuallyFirst": false,
+					"userRouteChoice": null
+				},
+				{
+					"text": "奄",
+					"rank": 4342,
+					"previousMinimum": "ymeu",
+					"choice": {
+						"code": "ymeu",
+						"keys": 4
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "嗯",
+					"rank": 110,
+					"previousMinimum": "rno",
+					"choice": {
+						"code": "rno",
+						"keys": 3
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				},
+				{
+					"text": "几",
+					"rank": 723,
+					"previousMinimum": "jruaa",
+					"choice": {
+						"code": "jruaa",
+						"keys": 5
+					},
+					"previousCodeActuallyFirst": true,
+					"userRouteChoice": null
+				}
+			]
+		}
+	],
+	"cktMembershipProductionHepin": {
+		"targets": 6244,
+		"withinSix": 6108,
+		"overSix": 136,
+		"missing": [],
+		"policy": "只复用6244字成员集合；使用生产固顶及全部读音，不冒称原CKT单主读音、无固顶评分"
+	},
+	"hepinOverSix": [
+		{
+			"text": "誓",
+			"rank": 1943,
+			"choice": {
+				"code": "viaeieu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "势",
+			"rank": 2367,
+			"choice": {
+				"code": "viaeieua",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "黛",
+			"rank": 2464,
+			"choice": {
+				"code": "dxauiea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "逝",
+			"rank": 2570,
+			"choice": {
+				"code": "viaeieuu",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "裔",
+			"rank": 2999,
+			"choice": {
+				"code": "wiaoeua",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "璧",
+			"rank": 3122,
+			"choice": {
+				"code": "biaaeuia",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "薏",
+			"rank": 3313,
+			"choice": {
+				"code": "wiaeiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "汐",
+			"rank": 3338,
+			"choice": {
+				"code": "yiiooeu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "昱",
+			"rank": 3445,
+			"choice": {
+				"code": "wpaiaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "侍",
+			"rank": 3583,
+			"choice": {
+				"code": "viauiei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "岱",
+			"rank": 3694,
+			"choice": {
+				"code": "dxauieaoi",
+				"keys": 9
+			},
+			"cktMember": true
+		},
+		{
+			"text": "励",
+			"rank": 3855,
+			"choice": {
+				"code": "liaeuea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "咨",
+			"rank": 3856,
+			"choice": {
+				"code": "ziioeua",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "拭",
+			"rank": 3902,
+			"choice": {
+				"code": "viaeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "懿",
+			"rank": 3933,
+			"choice": {
+				"code": "wiaeieo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蛳",
+			"rank": 3947,
+			"choice": {
+				"code": "siiiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "募",
+			"rank": 4045,
+			"choice": {
+				"code": "bkeeiii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "翊",
+			"rank": 4073,
+			"choice": {
+				"code": "wiaoeou",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "枧",
+			"rank": 4150,
+			"choice": {
+				"code": "jsueiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "槎",
+			"rank": 4152,
+			"choice": {
+				"code": "xaeeiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "垞",
+			"rank": 4208,
+			"choice": {
+				"code": "xaeeieo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "晞",
+			"rank": 4221,
+			"choice": {
+				"code": "yiiiaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "秩",
+			"rank": 4304,
+			"choice": {
+				"code": "qiaueiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蘖",
+			"rank": 4313,
+			"choice": {
+				"code": "bkaeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蜥",
+			"rank": 4314,
+			"choice": {
+				"code": "yiiiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "吏",
+			"rank": 4337,
+			"choice": {
+				"code": "liaeiae",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "挚",
+			"rank": 4349,
+			"choice": {
+				"code": "qiaeieu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "荧",
+			"rank": 4379,
+			"choice": {
+				"code": "weeeiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "挹",
+			"rank": 4429,
+			"choice": {
+				"code": "wiaeiei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "晰",
+			"rank": 4432,
+			"choice": {
+				"code": "yiiiaeee",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "邑",
+			"rank": 4480,
+			"choice": {
+				"code": "wiaiaea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "垣",
+			"rank": 4502,
+			"choice": {
+				"code": "wreeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "毖",
+			"rank": 4529,
+			"choice": {
+				"code": "biaeaua",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "瓯",
+			"rank": 4543,
+			"choice": {
+				"code": "jyieuoa",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蓟",
+			"rank": 4566,
+			"choice": {
+				"code": "jiaeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "恚",
+			"rank": 4624,
+			"choice": {
+				"code": "hpaeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "汨",
+			"rank": 4638,
+			"choice": {
+				"code": "miaooei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "淅",
+			"rank": 4645,
+			"choice": {
+				"code": "yiiooee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "苻",
+			"rank": 4679,
+			"choice": {
+				"code": "fueeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "萤",
+			"rank": 4683,
+			"choice": {
+				"code": "weeeiioa",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "萦",
+			"rank": 4684,
+			"choice": {
+				"code": "weeeiioaa",
+				"keys": 9
+			},
+			"cktMember": true
+		},
+		{
+			"text": "螯",
+			"rank": 4690,
+			"choice": {
+				"code": "jleeeie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "襞",
+			"rank": 4692,
+			"choice": {
+				"code": "biaaeuiae",
+				"keys": 9
+			},
+			"cktMember": true
+		},
+		{
+			"text": "谊",
+			"rank": 4696,
+			"choice": {
+				"code": "wiaoaoo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "骤",
+			"rank": 4714,
+			"choice": {
+				"code": "qyaaaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "晢",
+			"rank": 4754,
+			"choice": {
+				"code": "qheeieu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "绩",
+			"rank": 4792,
+			"choice": {
+				"code": "jiaaaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "茯",
+			"rank": 4800,
+			"choice": {
+				"code": "fueeiiui",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "荟",
+			"rank": 4802,
+			"choice": {
+				"code": "hpaeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蓖",
+			"rank": 4808,
+			"choice": {
+				"code": "biaeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "弈",
+			"rank": 4892,
+			"choice": {
+				"code": "wiaoeui",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "捩",
+			"rank": 4897,
+			"choice": {
+				"code": "liaeieo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "潩",
+			"rank": 4927,
+			"choice": {
+				"code": "wiaooeia",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "苓",
+			"rank": 4975,
+			"choice": {
+				"code": "leeeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "赝",
+			"rank": 4996,
+			"choice": {
+				"code": "woaeuui",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "兢",
+			"rank": 5045,
+			"choice": {
+				"code": "jeieiia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "噩",
+			"rank": 5058,
+			"choice": {
+				"code": "jhaeiia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "埼",
+			"rank": 5067,
+			"choice": {
+				"code": "fieeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "堉",
+			"rank": 5068,
+			"choice": {
+				"code": "wpaeieo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "嫄",
+			"rank": 5076,
+			"choice": {
+				"code": "wreauee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "孪",
+			"rank": 5077,
+			"choice": {
+				"code": "lreoeii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "浠",
+			"rank": 5128,
+			"choice": {
+				"code": "yiiooeuo",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "熠",
+			"rank": 5144,
+			"choice": {
+				"code": "wiaouuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "荜",
+			"rank": 5199,
+			"choice": {
+				"code": "biaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蚍",
+			"rank": 5210,
+			"choice": {
+				"code": "pieiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "酵",
+			"rank": 5243,
+			"choice": {
+				"code": "jzaeiau",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "鞨",
+			"rank": 5262,
+			"choice": {
+				"code": "hheeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "鹗",
+			"rank": 5284,
+			"choice": {
+				"code": "jhaiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "哓",
+			"rank": 5310,
+			"choice": {
+				"code": "yziiaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "埴",
+			"rank": 5326,
+			"choice": {
+				"code": "qieeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "塬",
+			"rank": 5329,
+			"choice": {
+				"code": "wreeieeu",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "帏",
+			"rank": 5360,
+			"choice": {
+				"code": "yceiaie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "戬",
+			"rank": 5377,
+			"choice": {
+				"code": "jfaeiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "抉",
+			"rank": 5379,
+			"choice": {
+				"code": "jveeiea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "枥",
+			"rank": 5394,
+			"choice": {
+				"code": "liaeiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "洎",
+			"rank": 5423,
+			"choice": {
+				"code": "jiaooeu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "渌",
+			"rank": 5426,
+			"choice": {
+				"code": "luaooea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "潍",
+			"rank": 5435,
+			"choice": {
+				"code": "qiaooea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "畤",
+			"rank": 5463,
+			"choice": {
+				"code": "qiaiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "矍",
+			"rank": 5475,
+			"choice": {
+				"code": "jveiaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "砾",
+			"rank": 5478,
+			"choice": {
+				"code": "liaeuia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "穸",
+			"rank": 5487,
+			"choice": {
+				"code": "yiiooau",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "笄",
+			"rank": 5493,
+			"choice": {
+				"code": "jiiueou",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "芰",
+			"rank": 5532,
+			"choice": {
+				"code": "jiaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "芹",
+			"rank": 5533,
+			"choice": {
+				"code": "ffeeiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "苊",
+			"rank": 5536,
+			"choice": {
+				"code": "jhaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "苜",
+			"rank": 5537,
+			"choice": {
+				"code": "muaeiiia",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "菽",
+			"rank": 5543,
+			"choice": {
+				"code": "vuieiii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蓠",
+			"rank": 5550,
+			"choice": {
+				"code": "lieeiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "觐",
+			"rank": 5569,
+			"choice": {
+				"code": "jfaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "跞",
+			"rank": 5590,
+			"choice": {
+				"code": "liaiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "骥",
+			"rank": 5632,
+			"choice": {
+				"code": "jiaaaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "傒",
+			"rank": 5665,
+			"choice": {
+				"code": "yiiuiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "圻",
+			"rank": 5685,
+			"choice": {
+				"code": "fieeieu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "嬖",
+			"rank": 5720,
+			"choice": {
+				"code": "biaaeuiaeo",
+				"keys": 10
+			},
+			"cktMember": true
+		},
+		{
+			"text": "嵎",
+			"rank": 5738,
+			"choice": {
+				"code": "wpeiaii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "帜",
+			"rank": 5740,
+			"choice": {
+				"code": "qiaiaii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "悒",
+			"rank": 5758,
+			"choice": {
+				"code": "wiaooii",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "扞",
+			"rank": 5773,
+			"choice": {
+				"code": "goueiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "拮",
+			"rank": 5776,
+			"choice": {
+				"code": "jbeeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "搴",
+			"rank": 5786,
+			"choice": {
+				"code": "fsiooae",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "撷",
+			"rank": 5790,
+			"choice": {
+				"code": "yweeiee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "暿",
+			"rank": 5800,
+			"choice": {
+				"code": "yiiiaeeei",
+				"keys": 9
+			},
+			"cktMember": true
+		},
+		{
+			"text": "梽",
+			"rank": 5814,
+			"choice": {
+				"code": "qiaeiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "榉",
+			"rank": 5822,
+			"choice": {
+				"code": "jpueiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "榖",
+			"rank": 5823,
+			"choice": {
+				"code": "guueieo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "樨",
+			"rank": 5825,
+			"choice": {
+				"code": "ypieiuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "漶",
+			"rank": 5873,
+			"choice": {
+				"code": "hraooei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "珪",
+			"rank": 5910,
+			"choice": {
+				"code": "gpieeie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "璈",
+			"rank": 5916,
+			"choice": {
+				"code": "jleeeiee",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "瘗",
+			"rank": 5933,
+			"choice": {
+				"code": "wiaoeuo",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "砒",
+			"rank": 5946,
+			"choice": {
+				"code": "piieuia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "絷",
+			"rank": 5988,
+			"choice": {
+				"code": "qieeieu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "翌",
+			"rank": 6016,
+			"choice": {
+				"code": "wiaaoea",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "芨",
+			"rank": 6040,
+			"choice": {
+				"code": "jiieiiu",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "苈",
+			"rank": 6043,
+			"choice": {
+				"code": "liaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "荔",
+			"rank": 6049,
+			"choice": {
+				"code": "liaeiia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "荩",
+			"rank": 6050,
+			"choice": {
+				"code": "jfaeiia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "菠",
+			"rank": 6056,
+			"choice": {
+				"code": "bkieiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蓁",
+			"rank": 6061,
+			"choice": {
+				"code": "qdieiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "藦",
+			"rank": 6070,
+			"choice": {
+				"code": "mkeeiio",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蜉",
+			"rank": 6080,
+			"choice": {
+				"code": "fueiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "觎",
+			"rank": 6105,
+			"choice": {
+				"code": "wpeuoeia",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "贳",
+			"rank": 6121,
+			"choice": {
+				"code": "viaeiie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "贽",
+			"rank": 6122,
+			"choice": {
+				"code": "qiaeieua",
+				"keys": 8
+			},
+			"cktMember": true
+		},
+		{
+			"text": "赀",
+			"rank": 6123,
+			"choice": {
+				"code": "ziiieie",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "趔",
+			"rank": 6127,
+			"choice": {
+				"code": "lwaeiei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "蹀",
+			"rank": 6136,
+			"choice": {
+				"code": "dweiaei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "遏",
+			"rank": 6153,
+			"choice": {
+				"code": "jhaiaee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "遨",
+			"rank": 6154,
+			"choice": {
+				"code": "jleeeieau",
+				"keys": 9
+			},
+			"cktMember": true
+		},
+		{
+			"text": "遹",
+			"rank": 6156,
+			"choice": {
+				"code": "wpaaoai",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "钲",
+			"rank": 6190,
+			"choice": {
+				"code": "qjiueee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "锖",
+			"rank": 6201,
+			"choice": {
+				"code": "fgiueee",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "颉",
+			"rank": 6230,
+			"choice": {
+				"code": "yweeiei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "鹕",
+			"rank": 6261,
+			"choice": {
+				"code": "hueeiia",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "龢",
+			"rank": 6271,
+			"choice": {
+				"code": "hheuoei",
+				"keys": 7
+			},
+			"cktMember": true
+		},
+		{
+			"text": "㳘",
+			"rank": 6301,
+			"choice": {
+				"code": "xmiooeo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "䓨",
+			"rank": 6324,
+			"choice": {
+				"code": "weieiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "䓫",
+			"rank": 6325,
+			"choice": {
+				"code": "fieeiieu",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "䓬",
+			"rank": 6326,
+			"choice": {
+				"code": "qkeeiii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "䢼",
+			"rank": 6334,
+			"choice": {
+				"code": "gmieiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "䲢",
+			"rank": 6340,
+			"choice": {
+				"code": "tjeuaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "仵",
+			"rank": 6353,
+			"choice": {
+				"code": "yuuuiue",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "傈",
+			"rank": 6391,
+			"choice": {
+				"code": "liauiei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "僖",
+			"rank": 6399,
+			"choice": {
+				"code": "yiiuiei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "劼",
+			"rank": 6424,
+			"choice": {
+				"code": "jweeiei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "勚",
+			"rank": 6428,
+			"choice": {
+				"code": "wiaeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "圲",
+			"rank": 6469,
+			"choice": {
+				"code": "fsieieu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "坒",
+			"rank": 6472,
+			"choice": {
+				"code": "biaeauae",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "垈",
+			"rank": 6481,
+			"choice": {
+				"code": "dxauieaoe",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "垤",
+			"rank": 6486,
+			"choice": {
+				"code": "dweeiee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "墘",
+			"rank": 6514,
+			"choice": {
+				"code": "fseeiee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "岊",
+			"rank": 6565,
+			"choice": {
+				"code": "jweaiea",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "峗",
+			"rank": 6575,
+			"choice": {
+				"code": "yceiaiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "嶅",
+			"rank": 6600,
+			"choice": {
+				"code": "jleeeieauu",
+				"keys": 10
+			},
+			"cktMember": false
+		},
+		{
+			"text": "巇",
+			"rank": 6608,
+			"choice": {
+				"code": "yiiiaii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "幪",
+			"rank": 6619,
+			"choice": {
+				"code": "mjeiaie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "庤",
+			"rank": 6620,
+			"choice": {
+				"code": "qiaoeue",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "廙",
+			"rank": 6626,
+			"choice": {
+				"code": "wiaoeuia",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "悫",
+			"rank": 6655,
+			"choice": {
+				"code": "fvaeieo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "惎",
+			"rank": 6659,
+			"choice": {
+				"code": "jiaeiiee",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "憺",
+			"rank": 6675,
+			"choice": {
+				"code": "doaooiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "扺",
+			"rank": 6683,
+			"choice": {
+				"code": "qiueieu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "揕",
+			"rank": 6696,
+			"choice": {
+				"code": "qdaeiee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "摅",
+			"rank": 6701,
+			"choice": {
+				"code": "luaeiei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "晊",
+			"rank": 6734,
+			"choice": {
+				"code": "qiaiaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "朸",
+			"rank": 6750,
+			"choice": {
+				"code": "liaeiuoa",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "枅",
+			"rank": 6756,
+			"choice": {
+				"code": "jiieiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "枍",
+			"rank": 6757,
+			"choice": {
+				"code": "wiaeiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "柃",
+			"rank": 6761,
+			"choice": {
+				"code": "leeeiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "栉",
+			"rank": 6766,
+			"choice": {
+				"code": "qiaeiuoe",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "栻",
+			"rank": 6773,
+			"choice": {
+				"code": "viaeiuoe",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "桤",
+			"rank": 6777,
+			"choice": {
+				"code": "fiieiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "桷",
+			"rank": 6781,
+			"choice": {
+				"code": "jveeiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "榑",
+			"rank": 6815,
+			"choice": {
+				"code": "fueeiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "榰",
+			"rank": 6817,
+			"choice": {
+				"code": "qiieiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "橞",
+			"rank": 6829,
+			"choice": {
+				"code": "hpaeiuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "欂",
+			"rank": 6833,
+			"choice": {
+				"code": "bkeeiuoe",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "汔",
+			"rank": 6849,
+			"choice": {
+				"code": "fiaooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "洈",
+			"rank": 6864,
+			"choice": {
+				"code": "yceooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "洑",
+			"rank": 6865,
+			"choice": {
+				"code": "fueooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "湑",
+			"rank": 6901,
+			"choice": {
+				"code": "ypaooea",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "溁",
+			"rank": 6903,
+			"choice": {
+				"code": "weeooee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "溆",
+			"rank": 6904,
+			"choice": {
+				"code": "ypaooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "滧",
+			"rank": 6920,
+			"choice": {
+				"code": "wleooeo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "滪",
+			"rank": 6921,
+			"choice": {
+				"code": "wpaooeao",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "滹",
+			"rank": 6923,
+			"choice": {
+				"code": "huiooei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "漈",
+			"rank": 6924,
+			"choice": {
+				"code": "jhaooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "漹",
+			"rank": 6929,
+			"choice": {
+				"code": "woiooee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "潆",
+			"rank": 6930,
+			"choice": {
+				"code": "skuooee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "潏",
+			"rank": 6932,
+			"choice": {
+				"code": "jveooea",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "澥",
+			"rank": 6938,
+			"choice": {
+				"code": "ywaooeu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瀍",
+			"rank": 6947,
+			"choice": {
+				"code": "xoeooeo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瀣",
+			"rank": 6948,
+			"choice": {
+				"code": "ywaooei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瀱",
+			"rank": 6949,
+			"choice": {
+				"code": "jiaooei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "熻",
+			"rank": 6969,
+			"choice": {
+				"code": "yiiouuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "燏",
+			"rank": 6971,
+			"choice": {
+				"code": "wpaouuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "爔",
+			"rank": 6975,
+			"choice": {
+				"code": "yiiouuoo",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "牮",
+			"rank": 6981,
+			"choice": {
+				"code": "jsauiea",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "玷",
+			"rank": 7015,
+			"choice": {
+				"code": "dsaeeie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "琟",
+			"rank": 7038,
+			"choice": {
+				"code": "wpaeeie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瑬",
+			"rank": 7054,
+			"choice": {
+				"code": "lqeooeo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瓴",
+			"rank": 7067,
+			"choice": {
+				"code": "leeuooa",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "甍",
+			"rank": 7069,
+			"choice": {
+				"code": "mjeeiii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "甓",
+			"rank": 7070,
+			"choice": {
+				"code": "piaaeui",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "畦",
+			"rank": 7075,
+			"choice": {
+				"code": "fieiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "疫",
+			"rank": 7083,
+			"choice": {
+				"code": "wiaoeuoe",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "疬",
+			"rank": 7084,
+			"choice": {
+				"code": "liaoeuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "痓",
+			"rank": 7092,
+			"choice": {
+				"code": "xiaoeuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瘠",
+			"rank": 7099,
+			"choice": {
+				"code": "jieoeuo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "癔",
+			"rank": 7105,
+			"choice": {
+				"code": "wiaoeuoeo",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "盱",
+			"rank": 7118,
+			"choice": {
+				"code": "ypiiaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "眵",
+			"rank": 7126,
+			"choice": {
+				"code": "xiiiaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "睎",
+			"rank": 7128,
+			"choice": {
+				"code": "yiiiaeeeu",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "睚",
+			"rank": 7129,
+			"choice": {
+				"code": "waeiaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "瞽",
+			"rank": 7135,
+			"choice": {
+				"code": "guueiei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "秬",
+			"rank": 7196,
+			"choice": {
+				"code": "jpaueiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "竫",
+			"rank": 7215,
+			"choice": {
+				"code": "jeaoeou",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "筚",
+			"rank": 7224,
+			"choice": {
+				"code": "biaueou",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "糵",
+			"rank": 7254,
+			"choice": {
+				"code": "nwaeiiui",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "綦",
+			"rank": 7255,
+			"choice": {
+				"code": "fieeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "縻",
+			"rank": 7257,
+			"choice": {
+				"code": "mieoeue",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "翷",
+			"rank": 7290,
+			"choice": {
+				"code": "lfeouei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "茔",
+			"rank": 7362,
+			"choice": {
+				"code": "weeeiioae",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "荁",
+			"rank": 7367,
+			"choice": {
+				"code": "hreeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "荓",
+			"rank": 7369,
+			"choice": {
+				"code": "peeeiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "菔",
+			"rank": 7386,
+			"choice": {
+				"code": "bkeeiiua",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "葴",
+			"rank": 7404,
+			"choice": {
+				"code": "fseeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蒱",
+			"rank": 7414,
+			"choice": {
+				"code": "pueeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蒺",
+			"rank": 7415,
+			"choice": {
+				"code": "jieeiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蓇",
+			"rank": 7417,
+			"choice": {
+				"code": "guieiii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蓣",
+			"rank": 7422,
+			"choice": {
+				"code": "wpaeiia",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蓥",
+			"rank": 7423,
+			"choice": {
+				"code": "weeeiioau",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蓰",
+			"rank": 7424,
+			"choice": {
+				"code": "yiueiiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蔊",
+			"rank": 7429,
+			"choice": {
+				"code": "hoaeiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "薢",
+			"rank": 7435,
+			"choice": {
+				"code": "jwieiiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蛴",
+			"rank": 7461,
+			"choice": {
+				"code": "fieiaeie",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蜞",
+			"rank": 7467,
+			"choice": {
+				"code": "fieiaeieo",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "螟",
+			"rank": 7479,
+			"choice": {
+				"code": "meeiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "螠",
+			"rank": 7480,
+			"choice": {
+				"code": "wiaiaeie",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "螱",
+			"rank": 7482,
+			"choice": {
+				"code": "ycaaeue",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蟋",
+			"rank": 7485,
+			"choice": {
+				"code": "yiiiaeieou",
+				"keys": 10
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蟏",
+			"rank": 7486,
+			"choice": {
+				"code": "yziiaeie",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "蟪",
+			"rank": 7489,
+			"choice": {
+				"code": "hpaiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "袱",
+			"rank": 7503,
+			"choice": {
+				"code": "fueoaiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "褰",
+			"rank": 7515,
+			"choice": {
+				"code": "fsiooaee",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "觳",
+			"rank": 7527,
+			"choice": {
+				"code": "hueeieo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "跱",
+			"rank": 7569,
+			"choice": {
+				"code": "qiaiaeiei",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "跸",
+			"rank": 7570,
+			"choice": {
+				"code": "biaiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "跻",
+			"rank": 7572,
+			"choice": {
+				"code": "jiiiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "踬",
+			"rank": 7579,
+			"choice": {
+				"code": "qiaiaeie",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "逭",
+			"rank": 7614,
+			"choice": {
+				"code": "hraooai",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "邘",
+			"rank": 7621,
+			"choice": {
+				"code": "wpeeeia",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "郈",
+			"rank": 7630,
+			"choice": {
+				"code": "hyauuei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鄘",
+			"rank": 7644,
+			"choice": {
+				"code": "wmioeua",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鄚",
+			"rank": 7645,
+			"choice": {
+				"code": "mlaeiii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "酅",
+			"rank": 7650,
+			"choice": {
+				"code": "yiiiaiu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "銎",
+			"rank": 7658,
+			"choice": {
+				"code": "fmeeieu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "銮",
+			"rank": 7659,
+			"choice": {
+				"code": "lreoeiiuou",
+				"keys": 10
+			},
+			"cktMember": false
+		},
+		{
+			"text": "铚",
+			"rank": 7673,
+			"choice": {
+				"code": "qiaueee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "锧",
+			"rank": 7683,
+			"choice": {
+				"code": "qiaueeea",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "镈",
+			"rank": 7696,
+			"choice": {
+				"code": "bkeueee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "靰",
+			"rank": 7734,
+			"choice": {
+				"code": "yuaeiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鞫",
+			"rank": 7743,
+			"choice": {
+				"code": "jpieiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鞬",
+			"rank": 7744,
+			"choice": {
+				"code": "jsieiiei",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鞯",
+			"rank": 7746,
+			"choice": {
+				"code": "jsieiie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "饔",
+			"rank": 7764,
+			"choice": {
+				"code": "wmioeaa",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鲚",
+			"rank": 7818,
+			"choice": {
+				"code": "jiauaia",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鸷",
+			"rank": 7857,
+			"choice": {
+				"code": "qheeieuao",
+				"keys": 9
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鹚",
+			"rank": 7872,
+			"choice": {
+				"code": "cieoueaa",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鹢",
+			"rank": 7876,
+			"choice": {
+				"code": "wiaoueu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "鹲",
+			"rank": 7883,
+			"choice": {
+				"code": "mjeeiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "黡",
+			"rank": 7891,
+			"choice": {
+				"code": "woueueu",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𣲗",
+			"rank": 7918,
+			"choice": {
+				"code": "yceooee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𦭜",
+			"rank": 7931,
+			"choice": {
+				"code": "qiieiii",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𪨰",
+			"rank": 7949,
+			"choice": {
+				"code": "fpiiaiia",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫄷",
+			"rank": 7955,
+			"choice": {
+				"code": "wiaaaeo",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫇭",
+			"rank": 7957,
+			"choice": {
+				"code": "ycueiio",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫍽",
+			"rank": 7962,
+			"choice": {
+				"code": "yrioaia",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫓹",
+			"rank": 7970,
+			"choice": {
+				"code": "jiiueee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫔍",
+			"rank": 7971,
+			"choice": {
+				"code": "foeueee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫫇",
+			"rank": 7999,
+			"choice": {
+				"code": "jhaiaeei",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𫵷",
+			"rank": 8005,
+			"choice": {
+				"code": "liaiaie",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬀪",
+			"rank": 8010,
+			"choice": {
+				"code": "ysaiaee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬃊",
+			"rank": 8012,
+			"choice": {
+				"code": "qiaeiuou",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬟁",
+			"rank": 8041,
+			"choice": {
+				"code": "wiaeiiei",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬤊",
+			"rank": 8048,
+			"choice": {
+				"code": "diaoaia",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬬩",
+			"rank": 8054,
+			"choice": {
+				"code": "wiaueee",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬱖",
+			"rank": 8079,
+			"choice": {
+				"code": "dieiaei",
+				"keys": 7
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬶨",
+			"rank": 8094,
+			"choice": {
+				"code": "jiaaeeao",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬶭",
+			"rank": 8095,
+			"choice": {
+				"code": "jiauaiae",
+				"keys": 8
+			},
+			"cktMember": false
+		},
+		{
+			"text": "𬸘",
+			"rank": 8098,
+			"choice": {
+				"code": "woueiae",
+				"keys": 7
+			},
+			"cktMember": false
+		}
+	],
+	"freshSessionAndCommit": {
+		"contract": "fresh-session-and-actual-first-commit-sample",
+		"results": [
+			{
+				"schema": "snow_hepin",
+				"dll": "F:\\Input_method\\Rime\\weasel-0.17.4\\rime.dll",
+				"records": [
+					{
+						"text": "士",
+						"code": "viaeie",
+						"keys": 6,
+						"commit": "士"
+					},
+					{
+						"text": "尜",
+						"code": "gaei",
+						"keys": 4,
+						"commit": "尜"
+					},
+					{
+						"text": "疫",
+						"code": "wiaoeuoe",
+						"keys": 8,
+						"commit": "疫"
+					},
+					{
+						"text": "厣",
+						"code": "woueue",
+						"keys": 6,
+						"commit": "厣"
+					},
+					{
+						"text": "黡",
+						"code": "woueueu",
+						"keys": 7,
+						"commit": "黡"
+					},
+					{
+						"text": "奄",
+						"code": "woueuo",
+						"keys": 6,
+						"commit": "奄"
+					},
+					{
+						"text": "嗯",
+						"code": "jdii",
+						"keys": 4,
+						"commit": "嗯"
+					},
+					{
+						"text": "几",
+						"code": "jiuu",
+						"keys": 4,
+						"commit": "几"
+					},
+					{
+						"text": "誓",
+						"code": "viaeieu",
+						"keys": 7,
+						"commit": "誓"
+					},
+					{
+						"text": "势",
+						"code": "viaeieua",
+						"keys": 8,
+						"commit": "势"
+					},
+					{
+						"text": "黛",
+						"code": "dxauiea",
+						"keys": 7,
+						"commit": "黛"
+					},
+					{
+						"text": "逝",
+						"code": "viaeieuu",
+						"keys": 8,
+						"commit": "逝"
+					},
+					{
+						"text": "裔",
+						"code": "wiaoeua",
+						"keys": 7,
+						"commit": "裔"
+					},
+					{
+						"text": "璧",
+						"code": "biaaeuia",
+						"keys": 8,
+						"commit": "璧"
+					},
+					{
+						"text": "薏",
+						"code": "wiaeiio",
+						"keys": 7,
+						"commit": "薏"
+					},
+					{
+						"text": "汐",
+						"code": "yiiooeu",
+						"keys": 7,
+						"commit": "汐"
+					},
+					{
+						"text": "的",
+						"code": ";",
+						"keys": 1,
+						"commit": "的"
+					},
+					{
+						"text": "我",
+						"code": "yku",
+						"keys": 3,
+						"commit": "我"
+					},
+					{
+						"text": "是",
+						"code": "v",
+						"keys": 1,
+						"commit": "是"
+					},
+					{
+						"text": "了",
+						"code": "/",
+						"keys": 1,
+						"commit": "了"
+					},
+					{
+						"text": "你",
+						"code": "n",
+						"keys": 1,
+						"commit": "你"
+					},
+					{
+						"text": "在",
+						"code": "z",
+						"keys": 1,
+						"commit": "在"
+					},
+					{
+						"text": "和",
+						"code": "h",
+						"keys": 1,
+						"commit": "和"
+					},
+					{
+						"text": "都",
+						"code": "d",
+						"keys": 1,
+						"commit": "都"
+					}
+				]
+			},
+			{
+				"schema": "snow_hedao",
+				"dll": "F:\\Input_method\\Rime\\weasel-0.17.4\\rime.dll",
+				"records": [
+					{
+						"text": "士",
+						"code": "vieo",
+						"keys": 4,
+						"commit": "士"
+					},
+					{
+						"text": "尜",
+						"code": "gaiu",
+						"keys": 4,
+						"commit": "尜"
+					},
+					{
+						"text": "嗯",
+						"code": "jdo",
+						"keys": 3,
+						"commit": "嗯"
+					},
+					{
+						"text": "几",
+						"code": "jiuaa",
+						"keys": 5,
+						"commit": "几"
+					},
+					{
+						"text": "的",
+						"code": ";",
+						"keys": 1,
+						"commit": "的"
+					},
+					{
+						"text": "我",
+						"code": "yku",
+						"keys": 3,
+						"commit": "我"
+					},
+					{
+						"text": "是",
+						"code": "v",
+						"keys": 1,
+						"commit": "是"
+					},
+					{
+						"text": "了",
+						"code": "/",
+						"keys": 1,
+						"commit": "了"
+					},
+					{
+						"text": "你",
+						"code": "n",
+						"keys": 1,
+						"commit": "你"
+					},
+					{
+						"text": "在",
+						"code": "z",
+						"keys": 1,
+						"commit": "在"
+					},
+					{
+						"text": "和",
+						"code": "h",
+						"keys": 1,
+						"commit": "和"
+					},
+					{
+						"text": "都",
+						"code": "d",
+						"keys": 1,
+						"commit": "都"
+					}
+				]
+			},
+			{
+				"schema": "snow_liandao",
+				"dll": "F:\\Input_method\\Rime\\weasel-0.17.4\\rime.dll",
+				"records": [
+					{
+						"text": "士",
+						"code": "etvo",
+						"keys": 4,
+						"commit": "士"
+					},
+					{
+						"text": "尜",
+						"code": "gsiu",
+						"keys": 4,
+						"commit": "尜"
+					},
+					{
+						"text": "疫",
+						"code": "ytovua",
+						"keys": 6,
+						"commit": "疫"
+					},
+					{
+						"text": "厣",
+						"code": "yfvuia",
+						"keys": 6,
+						"commit": "厣"
+					},
+					{
+						"text": "奄",
+						"code": "yfvui",
+						"keys": 5,
+						"commit": "奄"
+					},
+					{
+						"text": "嗯",
+						"code": "rmo",
+						"keys": 3,
+						"commit": "嗯"
+					},
+					{
+						"text": "几",
+						"code": "ju",
+						"keys": 2,
+						"commit": "几"
+					},
+					{
+						"text": "的",
+						"code": ";",
+						"keys": 1,
+						"commit": "的"
+					},
+					{
+						"text": "我",
+						"code": "w",
+						"keys": 1,
+						"commit": "我"
+					},
+					{
+						"text": "是",
+						"code": "e",
+						"keys": 1,
+						"commit": "是"
+					},
+					{
+						"text": "了",
+						"code": "/",
+						"keys": 1,
+						"commit": "了"
+					},
+					{
+						"text": "你",
+						"code": "n",
+						"keys": 1,
+						"commit": "你"
+					},
+					{
+						"text": "在",
+						"code": "z",
+						"keys": 1,
+						"commit": "在"
+					},
+					{
+						"text": "和",
+						"code": "h",
+						"keys": 1,
+						"commit": "和"
+					},
+					{
+						"text": "都",
+						"code": "d",
+						"keys": 1,
+						"commit": "都"
+					}
+				]
+			},
+			{
+				"schema": "snow_huandao",
+				"dll": "F:\\Input_method\\Rime\\weasel-0.17.4\\rime.dll",
+				"records": [
+					{
+						"text": "士",
+						"code": "sfeo",
+						"keys": 4,
+						"commit": "士"
+					},
+					{
+						"text": "尜",
+						"code": "gqiu",
+						"keys": 4,
+						"commit": "尜"
+					},
+					{
+						"text": "疫",
+						"code": "yfoeua",
+						"keys": 6,
+						"commit": "疫"
+					},
+					{
+						"text": "厣",
+						"code": "yueuia",
+						"keys": 6,
+						"commit": "厣"
+					},
+					{
+						"text": "奄",
+						"code": "ymeu",
+						"keys": 4,
+						"commit": "奄"
+					},
+					{
+						"text": "嗯",
+						"code": "rno",
+						"keys": 3,
+						"commit": "嗯"
+					},
+					{
+						"text": "几",
+						"code": "jruaa",
+						"keys": 5,
+						"commit": "几"
+					},
+					{
+						"text": "的",
+						"code": ";",
+						"keys": 1,
+						"commit": "的"
+					},
+					{
+						"text": "我",
+						"code": "w",
+						"keys": 1,
+						"commit": "我"
+					},
+					{
+						"text": "是",
+						"code": "s",
+						"keys": 1,
+						"commit": "是"
+					},
+					{
+						"text": "了",
+						"code": "/",
+						"keys": 1,
+						"commit": "了"
+					},
+					{
+						"text": "你",
+						"code": "n",
+						"keys": 1,
+						"commit": "你"
+					},
+					{
+						"text": "在",
+						"code": "z",
+						"keys": 1,
+						"commit": "在"
+					},
+					{
+						"text": "和",
+						"code": "h",
+						"keys": 1,
+						"commit": "和"
+					},
+					{
+						"text": "都",
+						"code": "d",
+						"keys": 1,
+						"commit": "都"
+					}
+				]
+			}
+		]
+	},
+	"regressions": {
+		"contract": "actual-page-selection-for-newly-missing-characters",
+		"results": [
+			{
+				"schema": "snow_liandao",
+				"text": "呣",
+				"previous": {
+					"code": "msoaao",
+					"keys": 6
+				},
+				"reached": {
+					"code": "msoaao",
+					"pageDowns": 17,
+					"slot": 1,
+					"rank": 103,
+					"verifiedCommit": "呣"
+				},
+				"observations": [
+					{
+						"code": "msoaao",
+						"completed": true,
+						"commit": "",
+						"pages": 51,
+						"firstPage": ["嗎", "傌", "嘜", "榪", "溤", "獁"],
+						"hit": {
+							"page": 17,
+							"slot": 0,
+							"candidates": ["呣", "堥", "恈", "敄", "桙", "洠"]
+						}
+					}
+				]
+			},
+			{
+				"schema": "snow_liandao",
+				"text": "漋",
+				"previous": {
+					"code": "ljaai",
+					"keys": 5
+				},
+				"reached": {
+					"code": "lkaaiu",
+					"pageDowns": 0,
+					"slot": 2,
+					"rank": 2,
+					"verifiedCommit": "漋"
+				},
+				"observations": [
+					{
+						"code": "lkaaiu",
+						"completed": true,
+						"commit": "",
+						"pages": 51,
+						"firstPage": ["纶", "漋", "倰", "刢", "呬", "夌"],
+						"hit": {
+							"page": 0,
+							"slot": 1,
+							"candidates": ["纶", "漋", "倰", "刢", "呬", "夌"]
+						}
+					}
+				]
+			},
+			{
+				"schema": "snow_huandao",
+				"text": "囹",
+				"previous": {
+					"code": "wriaio",
+					"keys": 6
+				},
+				"reached": {
+					"code": "liiaio",
+					"pageDowns": 0,
+					"slot": 3,
+					"rank": 3,
+					"verifiedCommit": "囹"
+				},
+				"observations": [
+					{
+						"code": "liiaio",
+						"completed": true,
+						"commit": "",
+						"pages": 1,
+						"firstPage": ["蛉", "岭", "囹"],
+						"hit": {
+							"page": 0,
+							"slot": 2,
+							"candidates": ["蛉", "岭", "囹"]
+						}
+					}
+				]
+			},
+			{
+				"schema": "snow_huandao",
+				"text": "鬶",
+				"previous": {
+					"code": "gxeeeo",
+					"keys": 6
+				},
+				"reached": {
+					"code": "gmeeeo",
+					"pageDowns": 0,
+					"slot": 2,
+					"rank": 2,
+					"verifiedCommit": "鬶"
+				},
+				"observations": [
+					{
+						"code": "gmeeeo",
+						"completed": true,
+						"commit": "",
+						"pages": 1,
+						"firstPage": ["珪", "鬶"],
+						"hit": {
+							"page": 0,
+							"slot": 1,
+							"candidates": ["珪", "鬶"]
+						}
+					}
+				]
+			},
+			{
+				"schema": "snow_huandao",
+				"text": "𪨰",
+				"previous": {
+					"code": "qviaia",
+					"keys": 6
+				},
+				"reached": {
+					"code": "qniaia",
+					"pageDowns": 0,
+					"slot": 4,
+					"rank": 4,
+					"verifiedCommit": "𪨰"
+				},
+				"observations": [
+					{
+						"code": "qniaia",
+						"completed": true,
+						"commit": "",
+						"pages": 1,
+						"firstPage": ["岨", "蛐", "蛆", "𪨰"],
+						"hit": {
+							"page": 0,
+							"slot": 3,
+							"candidates": ["岨", "蛐", "蛆", "𪨰"]
+						}
+					}
+				]
+			},
+			{
+				"schema": "snow_huandao",
+				"text": "𫗴",
+				"previous": {
+					"code": "xmuao",
+					"keys": 5
+				},
+				"reached": {
+					"code": "kmuaoe",
+					"pageDowns": 0,
+					"slot": 3,
+					"rank": 3,
+					"verifiedCommit": "𫗴"
+				},
+				"observations": [
+					{
+						"code": "kmuaoe",
+						"completed": true,
+						"commit": "",
+						"pages": 1,
+						"firstPage": ["鳣", "詹", "𫗴"],
+						"hit": {
+							"page": 0,
+							"slot": 2,
+							"candidates": ["鳣", "詹", "𫗴"]
+						}
+					}
+				]
+			}
+		]
+	},
+	"staticAudit": [
+		{
+			"schema": "snow_hedao",
+			"charLevels": {
+				"1": 21,
+				"2": 340,
+				"3": 114
+			},
+			"charCount": 475,
+			"duplicateFixedCharacters": [],
+			"duplicateFixedWords": [],
+			"letterCount": 26,
+			"letterVacancyIntersections": [],
+			"letters": [
+				{
+					"code": "xe",
+					"words": ["∅", "A", "a"],
+					"standardCharacters": ["踹", "揣", "搋", "啜", "啐", "嘬"]
+				},
+				{
+					"code": "bn",
+					"words": ["帮", "B", "b"],
+					"standardCharacters": [
+						"帮",
+						"棒",
+						"绑",
+						"榜",
+						"磅",
+						"邦",
+						"镑",
+						"傍",
+						"谤",
+						"浜",
+						"蚌",
+						"梆",
+						"膀",
+						"塝",
+						"搒",
+						"玤",
+						"蒡",
+						"𠳐",
+						"彭",
+						"旁",
+						"棓",
+						"氆",
+						"纺",
+						"蚄",
+						"螃"
+					]
+				},
+				{
+					"code": "cn",
+					"words": ["藏", "C", "c"],
+					"standardCharacters": [
+						"藏",
+						"仓",
+						"舱",
+						"苍",
+						"沧",
+						"伧",
+						"鸧",
+						"玱",
+						"臧"
+					]
+				},
+				{
+					"code": "db",
+					"words": ["∅", "D", "d"],
+					"standardCharacters": ["嗲"]
+				},
+				{
+					"code": "xp",
+					"words": ["捶", "E", "e"],
+					"standardCharacters": [
+						"吹",
+						"锤",
+						"捶",
+						"垂",
+						"炊",
+						"槌",
+						"圌",
+						"陲",
+						"倕",
+						"棰",
+						"惙",
+						"椎",
+						"魋"
+					]
+				},
+				{
+					"code": "fn",
+					"words": ["放", "F", "f"],
+					"standardCharacters": [
+						"放",
+						"房",
+						"方",
+						"防",
+						"仿",
+						"坊",
+						"访",
+						"芳",
+						"纺",
+						"昉",
+						"舫",
+						"妨",
+						"鲂",
+						"枋",
+						"肪",
+						"钫",
+						"牥",
+						"蚄",
+						"邡",
+						"彷",
+						"祊",
+						"雱",
+						"鳑"
+					]
+				},
+				{
+					"code": "gn",
+					"words": ["∅", "G", "g"],
+					"standardCharacters": [
+						"刚",
+						"港",
+						"杠",
+						"岗",
+						"钢",
+						"缸",
+						"肛",
+						"纲",
+						"冈",
+						"罡",
+						"冮",
+						"矼",
+						"堽",
+						"扛",
+						"㭎",
+						"戆",
+						"筻",
+						"鿍",
+						"亢",
+						"伉",
+						"奋",
+						"抗",
+						"肮",
+						"颃"
+					]
+				},
+				{
+					"code": "hn",
+					"words": ["行", "H", "h"],
+					"standardCharacters": [
+						"行",
+						"杭",
+						"航",
+						"绗",
+						"夯",
+						"巷",
+						"吭",
+						"沆",
+						"颃",
+						"桁",
+						"炕",
+						"狠",
+						"狼",
+						"珩",
+						"肛",
+						"肮",
+						"酐"
+					]
+				},
+				{
+					"code": "xx",
+					"words": ["拆", "I", "i"],
+					"standardCharacters": [
+						"拆",
+						"钗",
+						"柴",
+						"差",
+						"豺",
+						"侪",
+						"虿",
+						"瘥",
+						"茝",
+						"册",
+						"搓",
+						"查",
+						"茈",
+						"荖",
+						"龇"
+					]
+				},
+				{
+					"code": "jn",
+					"words": ["昂", "J", "j"],
+					"standardCharacters": ["昂", "卬", "肮", "盎", "仰", "腌"]
+				},
+				{
+					"code": "kn",
+					"words": ["∅", "K", "k"],
+					"standardCharacters": [
+						"扛",
+						"抗",
+						"康",
+						"炕",
+						"糠",
+						"慷",
+						"亢",
+						"钪",
+						"伉",
+						"闶",
+						"𡐓",
+						"𩾌",
+						"坑",
+						"奋",
+						"杭",
+						"沆",
+						"荒"
+					]
+				},
+				{
+					"code": "ln",
+					"words": ["浪", "L", "l"],
+					"standardCharacters": [
+						"狼",
+						"郎",
+						"浪",
+						"朗",
+						"啷",
+						"廊",
+						"琅",
+						"阆",
+						"螂",
+						"榔",
+						"埌",
+						"崀",
+						"塱",
+						"烺",
+						"稂",
+						"锒",
+						"莨",
+						"㫰",
+						"㮾",
+						"桹",
+						"筤",
+						"蒗",
+						"蓢",
+						"俍",
+						"悢",
+						"羹",
+						"踉"
+					]
+				},
+				{
+					"code": "mn",
+					"words": ["忙", "M", "m"],
+					"standardCharacters": [
+						"忙",
+						"盲",
+						"蟒",
+						"芒",
+						"茫",
+						"氓",
+						"莽",
+						"牤",
+						"尨",
+						"邙",
+						"漭",
+						"硭",
+						"厖",
+						"杧",
+						"牻",
+						"朦",
+						"瞢",
+						"鹲"
+					]
+				},
+				{
+					"code": "nn",
+					"words": ["∅", "N", "n"],
+					"standardCharacters": [
+						"囊",
+						"馕",
+						"齉",
+						"攮",
+						"囔",
+						"曩",
+						"哝",
+						"瀼",
+						"蘘"
+					]
+				},
+				{
+					"code": "xi",
+					"words": ["吃", "O", "o"],
+					"standardCharacters": [
+						"吃",
+						"迟",
+						"痴",
+						"持",
+						"翅",
+						"池",
+						"尺",
+						"饬",
+						"赤",
+						"匙",
+						"齿",
+						"耻",
+						"嗤",
+						"斥",
+						"驰",
+						"哧",
+						"炽",
+						"叱",
+						"敕",
+						"彳",
+						"豉",
+						"魑",
+						"弛",
+						"螭",
+						"蚩",
+						"笞",
+						"褫",
+						"漦",
+						"茌",
+						"啻",
+						"鸱",
+						"侈",
+						"媸",
+						"墀",
+						"瘛",
+						"傺",
+						"摛",
+						"瓻",
+						"痓",
+						"眵",
+						"篪",
+						"胣",
+						"踟",
+						"𫄨",
+						"佁",
+						"剟",
+						"咤",
+						"哆",
+						"啸",
+						"喜",
+						"坻",
+						"奓",
+						"她",
+						"抬",
+						"拆",
+						"拖",
+						"提",
+						"搋",
+						"摴",
+						"柢",
+						"沱",
+						"治",
+						"泜",
+						"滞",
+						"眙",
+						"祇",
+						"离",
+						"移",
+						"胝",
+						"芪",
+						"茬",
+						"莉",
+						"蛇",
+						"踅",
+						"踶",
+						"郗",
+						"饰",
+						"骊"
+					]
+				},
+				{
+					"code": "pn",
+					"words": ["胖", "P", "p"],
+					"standardCharacters": [
+						"胖",
+						"旁",
+						"逄",
+						"耪",
+						"庞",
+						"乓",
+						"螃",
+						"彷",
+						"磅",
+						"滂",
+						"膀",
+						"雱",
+						"鳑",
+						"仿",
+						"傍",
+						"厖",
+						"尨",
+						"彭",
+						"房",
+						"方",
+						"榜",
+						"蒡",
+						"逢",
+						"镑"
+					]
+				},
+				{
+					"code": "qn",
+					"words": ["张", "Q", "q"],
+					"standardCharacters": [
+						"张",
+						"涨",
+						"长",
+						"章",
+						"帐",
+						"掌",
+						"仗",
+						"账",
+						"胀",
+						"杖",
+						"鄣",
+						"蟑",
+						"障",
+						"丈",
+						"瘴",
+						"彰",
+						"樟",
+						"嶂",
+						"璋",
+						"獐",
+						"漳",
+						"仉",
+						"幛",
+						"嫜",
+						"暲"
+					]
+				},
+				{
+					"code": "rn",
+					"words": ["让", "R", "r"],
+					"standardCharacters": [
+						"让",
+						"嚷",
+						"瓤",
+						"攘",
+						"壤",
+						"穰",
+						"禳",
+						"儴",
+						"瀼",
+						"蘘",
+						"镶",
+						"𬙋"
+					]
+				},
+				{
+					"code": "sn",
+					"words": ["∅", "S", "s"],
+					"standardCharacters": ["桑", "嗓", "丧", "搡", "颡", "磉"]
+				},
+				{
+					"code": "tn",
+					"words": ["躺", "T", "t"],
+					"standardCharacters": [
+						"躺",
+						"汤",
+						"糖",
+						"烫",
+						"趟",
+						"唐",
+						"堂",
+						"淌",
+						"溏",
+						"塘",
+						"棠",
+						"蹚",
+						"镗",
+						"倘",
+						"膛",
+						"嘡",
+						"瑭",
+						"傥",
+						"搪",
+						"螳",
+						"鄌",
+						"镋",
+						"螗",
+						"帑",
+						"䣘",
+						"埫",
+						"樘",
+						"羰",
+						"耥",
+						"铴",
+						"哝",
+						"惝",
+						"扩",
+						"荡",
+						"铛",
+						"阊",
+						"饧",
+						"𣗋"
+					]
+				},
+				{
+					"code": "xg",
+					"words": ["床", "U", "u"],
+					"standardCharacters": [
+						"床",
+						"闯",
+						"窗",
+						"创",
+						"疮",
+						"怆",
+						"幢",
+						"噇",
+						"仓",
+						"刽",
+						"囱",
+						"撞",
+						"橦",
+						"漴",
+						"爿",
+						"舂",
+						"葱"
+					]
+				},
+				{
+					"code": "vn",
+					"words": ["上", "V", "v"],
+					"standardCharacters": [
+						"上",
+						"伤",
+						"尚",
+						"赏",
+						"商",
+						"殇",
+						"熵",
+						"觞",
+						"裳",
+						"墒",
+						"晌",
+						"绱",
+						"垧",
+						"埫",
+						"汤"
+					]
+				},
+				{
+					"code": "wn",
+					"words": ["样", "W", "w"],
+					"standardCharacters": [
+						"养",
+						"样",
+						"羊",
+						"杨",
+						"痒",
+						"扬",
+						"洋",
+						"阳",
+						"氧",
+						"仰",
+						"央",
+						"漾",
+						"玚",
+						"佯",
+						"秧",
+						"旸",
+						"鸯",
+						"殃",
+						"咉",
+						"烊",
+						"恙",
+						"怏",
+						"泱",
+						"徉",
+						"飏",
+						"垟",
+						"羕",
+						"疡",
+						"炀",
+						"蛘",
+						"钖",
+						"鞅",
+						"卬",
+						"昂",
+						"映",
+						"英",
+						"详",
+						"锳"
+					]
+				},
+				{
+					"code": "xk",
+					"words": ["∅", "X", "x"],
+					"standardCharacters": [
+						"戳",
+						"龊",
+						"啜",
+						"绰",
+						"辍",
+						"踔",
+						"惙",
+						"逴",
+						"促",
+						"婼",
+						"斫",
+						"淖",
+						"焯",
+						"簇",
+						"缀",
+						"荃",
+						"蔟",
+						"趵",
+						"踱",
+						"躇",
+						"醛",
+						"镞"
+					]
+				},
+				{
+					"code": "yj",
+					"words": ["∅", "Y", "y"],
+					"standardCharacters": [
+						"嗡",
+						"翁",
+						"瓮",
+						"鹟",
+						"蓊",
+						"蕹",
+						"滃",
+						"𬭩",
+						"壅"
+					]
+				},
+				{
+					"code": "zn",
+					"words": ["∅", "Z", "z"],
+					"standardCharacters": [
+						"脏",
+						"葬",
+						"藏",
+						"臧",
+						"奘",
+						"赃",
+						"牂",
+						"驵",
+						"戕"
+					]
+				}
+			],
+			"digits": [
+				{
+					"digit": "3",
+					"code": "s",
+					"words": ["三", "3"]
+				},
+				{
+					"digit": "7",
+					"code": "fie",
+					"words": ["起", "7"]
+				},
+				{
+					"digit": "2",
+					"code": "jce",
+					"words": ["二", "2"]
+				},
+				{
+					"digit": "9",
+					"code": "jq",
+					"words": ["九", "9"]
+				},
+				{
+					"digit": "0",
+					"code": "le",
+					"words": ["零", "0"]
+				},
+				{
+					"digit": "4",
+					"code": "si",
+					"words": ["四", "4"]
+				},
+				{
+					"digit": "1",
+					"code": "wie",
+					"words": ["一", "1"]
+				},
+				{
+					"digit": "5",
+					"code": "yu",
+					"words": ["五", "5"]
+				},
+				{
+					"digit": "6",
+					"code": "lqo",
+					"words": ["六", "6"]
+				},
+				{
+					"digit": "8",
+					"code": "bau",
+					"words": ["八", "8"]
+				},
+				{
+					"digit": "10",
+					"code": "viu",
+					"words": ["十", "10"]
+				}
+			],
+			"runtimeVacant": [
+				"bb",
+				"bg",
+				"bh",
+				"bm",
+				"bp",
+				"bq",
+				"br",
+				"bt",
+				"bv",
+				"by",
+				"pb",
+				"pg",
+				"ph",
+				"pm",
+				"pp",
+				"pq",
+				"pr",
+				"pt",
+				"pv",
+				"mb",
+				"mg",
+				"mm",
+				"mp",
+				"mr",
+				"mt",
+				"mv",
+				"fh",
+				"fl",
+				"fx",
+				"df",
+				"dg",
+				"dv",
+				"tb",
+				"tc",
+				"td",
+				"tf",
+				"tg",
+				"tq",
+				"tv",
+				"nb",
+				"nt",
+				"ld",
+				"gb",
+				"gf",
+				"gq",
+				"gv",
+				"gw",
+				"gz",
+				"kb",
+				"kf",
+				"kq",
+				"kv",
+				"kw",
+				"kz",
+				"hb",
+				"hf",
+				"hq",
+				"hv",
+				"hw",
+				"hz",
+				"jj",
+				"qb",
+				"qc",
+				"qf",
+				"qq",
+				"qv",
+				"qw",
+				"qz",
+				"wb",
+				"wc",
+				"wd",
+				"wg",
+				"wj",
+				"wq",
+				"ws",
+				"ww",
+				"wx",
+				"wz",
+				"vb",
+				"vf",
+				"vm",
+				"vq",
+				"vv",
+				"vw",
+				"vz",
+				"xb",
+				"xc",
+				"xf",
+				"xq",
+				"xs",
+				"xv",
+				"xw",
+				"xz",
+				"rb",
+				"rc",
+				"rf",
+				"rg",
+				"rq",
+				"rs",
+				"rv",
+				"rw",
+				"rx",
+				"rz",
+				"zb",
+				"zf",
+				"zg",
+				"zq",
+				"zs",
+				"zv",
+				"zw",
+				"zz",
+				"cb",
+				"cc",
+				"cf",
+				"cg",
+				"cq",
+				"cs",
+				"cv",
+				"cw",
+				"cz",
+				"sb",
+				"sc",
+				"sf",
+				"sg",
+				"sq",
+				"ss",
+				"sv",
+				"sw",
+				"sz",
+				"yh",
+				"yl",
+				"yy"
+			],
+			"plan": {
+				"count": 3479,
+				"byRoute": {
+					"connector": 2512,
+					"SS": 102,
+					"SSB": 354,
+					"SSBB": 122,
+					"SBS": 389
+				},
+				"duplicateWords": 0,
+				"emptySS": [
+					"pg",
+					"ph",
+					"pm",
+					"pt",
+					"pv",
+					"mm",
+					"mp",
+					"mr",
+					"tf",
+					"nb",
+					"gv",
+					"gz",
+					"kb",
+					"kv",
+					"hz",
+					"qb",
+					"qz",
+					"wx",
+					"vq",
+					"xs",
+					"rb",
+					"rg",
+					"rq",
+					"rs",
+					"rx",
+					"zf",
+					"zs",
+					"zz",
+					"cb",
+					"sz"
+				],
+				"eligibleUnassignedCount": 860
+			},
+			"unassignedSSDetails": [
+				{
+					"code": "pg",
+					"eligibleButUnassigned": true,
+					"naturalHint": "苹果",
+					"hintOwner": {
+						"code": "pgi",
+						"word": "苹果",
+						"weight": 1143881,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "ph",
+					"eligibleButUnassigned": true,
+					"naturalHint": "配合",
+					"hintOwner": {
+						"code": "phi",
+						"word": "配合",
+						"weight": 500461,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "pm",
+					"eligibleButUnassigned": true,
+					"naturalHint": "排名"
+				},
+				{
+					"code": "pt",
+					"eligibleButUnassigned": true,
+					"naturalHint": "普通",
+					"hintOwner": {
+						"code": "pta",
+						"word": "普通",
+						"weight": 500957,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "pv",
+					"eligibleButUnassigned": true,
+					"naturalHint": "拍摄"
+				},
+				{
+					"code": "mm",
+					"eligibleButUnassigned": true,
+					"naturalHint": "密码",
+					"hintOwner": {
+						"code": "mme",
+						"word": "密码",
+						"weight": 500852,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "mp",
+					"eligibleButUnassigned": false,
+					"naturalHint": "门派"
+				},
+				{
+					"code": "mr",
+					"eligibleButUnassigned": true,
+					"naturalHint": "默认"
+				},
+				{
+					"code": "tf",
+					"eligibleButUnassigned": true,
+					"naturalHint": "提前",
+					"hintOwner": {
+						"code": "tfo",
+						"word": "提前",
+						"weight": 500318,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "nb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "内部",
+					"hintOwner": {
+						"code": "nbo",
+						"word": "内部",
+						"weight": 500555,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "gv",
+					"eligibleButUnassigned": true,
+					"naturalHint": "故事"
+				},
+				{
+					"code": "gz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "工作",
+					"hintOwner": {
+						"code": "gzi",
+						"word": "工作",
+						"weight": 506154,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "kb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "恐怖"
+				},
+				{
+					"code": "kv",
+					"eligibleButUnassigned": true,
+					"naturalHint": "开始",
+					"hintOwner": {
+						"code": "kva",
+						"word": "开始",
+						"weight": 502439,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "hz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "孩子",
+					"hintOwner": {
+						"code": "hza",
+						"word": "孩子",
+						"weight": 501479,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "qb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "招标"
+				},
+				{
+					"code": "qz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "正在",
+					"hintOwner": {
+						"code": "qze",
+						"word": "正在",
+						"weight": 501081,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "wx",
+					"eligibleButUnassigned": true,
+					"naturalHint": "用车"
+				},
+				{
+					"code": "vq",
+					"eligibleButUnassigned": true,
+					"naturalHint": "设置"
+				},
+				{
+					"code": "xs",
+					"eligibleButUnassigned": false,
+					"naturalHint": "场所"
+				},
+				{
+					"code": "rb",
+					"eligibleButUnassigned": false,
+					"naturalHint": "日报"
+				},
+				{
+					"code": "rg",
+					"eligibleButUnassigned": true,
+					"naturalHint": "如果",
+					"hintOwner": {
+						"code": "rgi",
+						"word": "如果",
+						"weight": 505388,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "rq",
+					"eligibleButUnassigned": true,
+					"naturalHint": "认证"
+				},
+				{
+					"code": "rs",
+					"eligibleButUnassigned": false,
+					"naturalHint": "人所",
+					"hintOwner": {
+						"code": "rS",
+						"word": "人所",
+						"weight": 0,
+						"route": "connector",
+						"cost": 3,
+						"rank": 0
+					}
+				},
+				{
+					"code": "rx",
+					"eligibleButUnassigned": true,
+					"naturalHint": "日常",
+					"hintOwner": {
+						"code": "rxi",
+						"word": "日常",
+						"weight": 435275,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "zf",
+					"eligibleButUnassigned": true,
+					"naturalHint": "增强"
+				},
+				{
+					"code": "zs",
+					"eligibleButUnassigned": true,
+					"naturalHint": "赠送"
+				},
+				{
+					"code": "zz",
+					"eligibleButUnassigned": false,
+					"naturalHint": "坐在"
+				},
+				{
+					"code": "cb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "从不",
+					"hintOwner": {
+						"code": "cbe",
+						"word": "从不",
+						"weight": 176865,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "sz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "所在"
+				}
+			]
+		},
+		{
+			"schema": "snow_hepin",
+			"charLevels": {
+				"1": 21,
+				"2": 340,
+				"3": 6
+			},
+			"charCount": 367,
+			"duplicateFixedCharacters": [],
+			"duplicateFixedWords": [],
+			"letterCount": 26,
+			"letterVacancyIntersections": [],
+			"letters": [
+				{
+					"code": "xe",
+					"words": ["∅", "A", "a"],
+					"standardCharacters": ["踹", "揣", "搋", "啜", "啐", "嘬"]
+				},
+				{
+					"code": "bn",
+					"words": ["帮", "B", "b"],
+					"standardCharacters": [
+						"帮",
+						"棒",
+						"绑",
+						"榜",
+						"磅",
+						"邦",
+						"镑",
+						"傍",
+						"谤",
+						"浜",
+						"蚌",
+						"梆",
+						"膀",
+						"塝",
+						"搒",
+						"玤",
+						"蒡",
+						"𠳐",
+						"彭",
+						"旁",
+						"棓",
+						"氆",
+						"纺",
+						"蚄",
+						"螃"
+					]
+				},
+				{
+					"code": "cn",
+					"words": ["藏", "C", "c"],
+					"standardCharacters": [
+						"藏",
+						"仓",
+						"舱",
+						"苍",
+						"沧",
+						"伧",
+						"鸧",
+						"玱",
+						"臧"
+					]
+				},
+				{
+					"code": "db",
+					"words": ["∅", "D", "d"],
+					"standardCharacters": ["嗲"]
+				},
+				{
+					"code": "xp",
+					"words": ["捶", "E", "e"],
+					"standardCharacters": [
+						"吹",
+						"锤",
+						"捶",
+						"垂",
+						"炊",
+						"槌",
+						"圌",
+						"陲",
+						"倕",
+						"棰",
+						"惙",
+						"椎",
+						"魋"
+					]
+				},
+				{
+					"code": "fn",
+					"words": ["放", "F", "f"],
+					"standardCharacters": [
+						"放",
+						"房",
+						"方",
+						"防",
+						"仿",
+						"坊",
+						"访",
+						"芳",
+						"纺",
+						"昉",
+						"舫",
+						"妨",
+						"鲂",
+						"枋",
+						"肪",
+						"钫",
+						"牥",
+						"蚄",
+						"邡",
+						"彷",
+						"祊",
+						"雱",
+						"鳑"
+					]
+				},
+				{
+					"code": "gn",
+					"words": ["∅", "G", "g"],
+					"standardCharacters": [
+						"刚",
+						"港",
+						"杠",
+						"岗",
+						"钢",
+						"缸",
+						"肛",
+						"纲",
+						"冈",
+						"罡",
+						"冮",
+						"矼",
+						"堽",
+						"扛",
+						"㭎",
+						"戆",
+						"筻",
+						"鿍",
+						"亢",
+						"伉",
+						"奋",
+						"抗",
+						"肮",
+						"颃"
+					]
+				},
+				{
+					"code": "hn",
+					"words": ["行", "H", "h"],
+					"standardCharacters": [
+						"行",
+						"杭",
+						"航",
+						"绗",
+						"夯",
+						"巷",
+						"吭",
+						"沆",
+						"颃",
+						"桁",
+						"炕",
+						"狠",
+						"狼",
+						"珩",
+						"肛",
+						"肮",
+						"酐"
+					]
+				},
+				{
+					"code": "xx",
+					"words": ["拆", "I", "i"],
+					"standardCharacters": [
+						"拆",
+						"钗",
+						"柴",
+						"差",
+						"豺",
+						"侪",
+						"虿",
+						"瘥",
+						"茝",
+						"册",
+						"搓",
+						"查",
+						"茈",
+						"荖",
+						"龇"
+					]
+				},
+				{
+					"code": "jn",
+					"words": ["昂", "J", "j"],
+					"standardCharacters": ["昂", "卬", "肮", "盎", "仰", "腌"]
+				},
+				{
+					"code": "kn",
+					"words": ["∅", "K", "k"],
+					"standardCharacters": [
+						"扛",
+						"抗",
+						"康",
+						"炕",
+						"糠",
+						"慷",
+						"亢",
+						"钪",
+						"伉",
+						"闶",
+						"𡐓",
+						"𩾌",
+						"坑",
+						"奋",
+						"杭",
+						"沆",
+						"荒"
+					]
+				},
+				{
+					"code": "ln",
+					"words": ["浪", "L", "l"],
+					"standardCharacters": [
+						"狼",
+						"郎",
+						"浪",
+						"朗",
+						"啷",
+						"廊",
+						"琅",
+						"阆",
+						"螂",
+						"榔",
+						"埌",
+						"崀",
+						"塱",
+						"烺",
+						"稂",
+						"锒",
+						"莨",
+						"㫰",
+						"㮾",
+						"桹",
+						"筤",
+						"蒗",
+						"蓢",
+						"俍",
+						"悢",
+						"羹",
+						"踉"
+					]
+				},
+				{
+					"code": "mn",
+					"words": ["忙", "M", "m"],
+					"standardCharacters": [
+						"忙",
+						"盲",
+						"蟒",
+						"芒",
+						"茫",
+						"氓",
+						"莽",
+						"牤",
+						"尨",
+						"邙",
+						"漭",
+						"硭",
+						"厖",
+						"杧",
+						"牻",
+						"朦",
+						"瞢",
+						"鹲"
+					]
+				},
+				{
+					"code": "nn",
+					"words": ["∅", "N", "n"],
+					"standardCharacters": [
+						"囊",
+						"馕",
+						"齉",
+						"攮",
+						"囔",
+						"曩",
+						"哝",
+						"瀼",
+						"蘘"
+					]
+				},
+				{
+					"code": "xi",
+					"words": ["吃", "O", "o"],
+					"standardCharacters": [
+						"吃",
+						"迟",
+						"痴",
+						"持",
+						"翅",
+						"池",
+						"尺",
+						"饬",
+						"赤",
+						"匙",
+						"齿",
+						"耻",
+						"嗤",
+						"斥",
+						"驰",
+						"哧",
+						"炽",
+						"叱",
+						"敕",
+						"彳",
+						"豉",
+						"魑",
+						"弛",
+						"螭",
+						"蚩",
+						"笞",
+						"褫",
+						"漦",
+						"茌",
+						"啻",
+						"鸱",
+						"侈",
+						"媸",
+						"墀",
+						"瘛",
+						"傺",
+						"摛",
+						"瓻",
+						"痓",
+						"眵",
+						"篪",
+						"胣",
+						"踟",
+						"𫄨",
+						"佁",
+						"剟",
+						"咤",
+						"哆",
+						"啸",
+						"喜",
+						"坻",
+						"奓",
+						"她",
+						"抬",
+						"拆",
+						"拖",
+						"提",
+						"搋",
+						"摴",
+						"柢",
+						"沱",
+						"治",
+						"泜",
+						"滞",
+						"眙",
+						"祇",
+						"离",
+						"移",
+						"胝",
+						"芪",
+						"茬",
+						"莉",
+						"蛇",
+						"踅",
+						"踶",
+						"郗",
+						"饰",
+						"骊"
+					]
+				},
+				{
+					"code": "pn",
+					"words": ["胖", "P", "p"],
+					"standardCharacters": [
+						"胖",
+						"旁",
+						"逄",
+						"耪",
+						"庞",
+						"乓",
+						"螃",
+						"彷",
+						"磅",
+						"滂",
+						"膀",
+						"雱",
+						"鳑",
+						"仿",
+						"傍",
+						"厖",
+						"尨",
+						"彭",
+						"房",
+						"方",
+						"榜",
+						"蒡",
+						"逢",
+						"镑"
+					]
+				},
+				{
+					"code": "qn",
+					"words": ["张", "Q", "q"],
+					"standardCharacters": [
+						"张",
+						"涨",
+						"长",
+						"章",
+						"帐",
+						"掌",
+						"仗",
+						"账",
+						"胀",
+						"杖",
+						"鄣",
+						"蟑",
+						"障",
+						"丈",
+						"瘴",
+						"彰",
+						"樟",
+						"嶂",
+						"璋",
+						"獐",
+						"漳",
+						"仉",
+						"幛",
+						"嫜",
+						"暲"
+					]
+				},
+				{
+					"code": "rn",
+					"words": ["让", "R", "r"],
+					"standardCharacters": [
+						"让",
+						"嚷",
+						"瓤",
+						"攘",
+						"壤",
+						"穰",
+						"禳",
+						"儴",
+						"瀼",
+						"蘘",
+						"镶",
+						"𬙋"
+					]
+				},
+				{
+					"code": "sn",
+					"words": ["∅", "S", "s"],
+					"standardCharacters": ["桑", "嗓", "丧", "搡", "颡", "磉"]
+				},
+				{
+					"code": "tn",
+					"words": ["躺", "T", "t"],
+					"standardCharacters": [
+						"躺",
+						"汤",
+						"糖",
+						"烫",
+						"趟",
+						"唐",
+						"堂",
+						"淌",
+						"溏",
+						"塘",
+						"棠",
+						"蹚",
+						"镗",
+						"倘",
+						"膛",
+						"嘡",
+						"瑭",
+						"傥",
+						"搪",
+						"螳",
+						"鄌",
+						"镋",
+						"螗",
+						"帑",
+						"䣘",
+						"埫",
+						"樘",
+						"羰",
+						"耥",
+						"铴",
+						"哝",
+						"惝",
+						"扩",
+						"荡",
+						"铛",
+						"阊",
+						"饧",
+						"𣗋"
+					]
+				},
+				{
+					"code": "xg",
+					"words": ["床", "U", "u"],
+					"standardCharacters": [
+						"床",
+						"闯",
+						"窗",
+						"创",
+						"疮",
+						"怆",
+						"幢",
+						"噇",
+						"仓",
+						"刽",
+						"囱",
+						"撞",
+						"橦",
+						"漴",
+						"爿",
+						"舂",
+						"葱"
+					]
+				},
+				{
+					"code": "vn",
+					"words": ["上", "V", "v"],
+					"standardCharacters": [
+						"上",
+						"伤",
+						"尚",
+						"赏",
+						"商",
+						"殇",
+						"熵",
+						"觞",
+						"裳",
+						"墒",
+						"晌",
+						"绱",
+						"垧",
+						"埫",
+						"汤"
+					]
+				},
+				{
+					"code": "wn",
+					"words": ["样", "W", "w"],
+					"standardCharacters": [
+						"养",
+						"样",
+						"羊",
+						"杨",
+						"痒",
+						"扬",
+						"洋",
+						"阳",
+						"氧",
+						"仰",
+						"央",
+						"漾",
+						"玚",
+						"佯",
+						"秧",
+						"旸",
+						"鸯",
+						"殃",
+						"咉",
+						"烊",
+						"恙",
+						"怏",
+						"泱",
+						"徉",
+						"飏",
+						"垟",
+						"羕",
+						"疡",
+						"炀",
+						"蛘",
+						"钖",
+						"鞅",
+						"卬",
+						"昂",
+						"映",
+						"英",
+						"详",
+						"锳"
+					]
+				},
+				{
+					"code": "xk",
+					"words": ["∅", "X", "x"],
+					"standardCharacters": [
+						"戳",
+						"龊",
+						"啜",
+						"绰",
+						"辍",
+						"踔",
+						"惙",
+						"逴",
+						"促",
+						"婼",
+						"斫",
+						"淖",
+						"焯",
+						"簇",
+						"缀",
+						"荃",
+						"蔟",
+						"趵",
+						"踱",
+						"躇",
+						"醛",
+						"镞"
+					]
+				},
+				{
+					"code": "yj",
+					"words": ["∅", "Y", "y"],
+					"standardCharacters": [
+						"嗡",
+						"翁",
+						"瓮",
+						"鹟",
+						"蓊",
+						"蕹",
+						"滃",
+						"𬭩",
+						"壅"
+					]
+				},
+				{
+					"code": "zn",
+					"words": ["∅", "Z", "z"],
+					"standardCharacters": [
+						"脏",
+						"葬",
+						"藏",
+						"臧",
+						"奘",
+						"赃",
+						"牂",
+						"驵",
+						"戕"
+					]
+				}
+			],
+			"digits": [
+				{
+					"digit": "3",
+					"code": "s",
+					"words": ["三", "3"]
+				},
+				{
+					"digit": "9",
+					"code": "jq",
+					"words": ["九", "9"]
+				},
+				{
+					"digit": "0",
+					"code": "le",
+					"words": ["零", "0"]
+				},
+				{
+					"digit": "4",
+					"code": "si",
+					"words": ["四", "4"]
+				},
+				{
+					"digit": "5",
+					"code": "yu",
+					"words": ["五", "5"]
+				},
+				{
+					"digit": "1",
+					"code": "wii",
+					"words": ["一", "1"]
+				},
+				{
+					"digit": "2",
+					"code": "jca",
+					"words": ["二", "2"]
+				},
+				{
+					"digit": "6",
+					"code": "lqa",
+					"words": ["六", "6"]
+				},
+				{
+					"digit": "7",
+					"code": "fii",
+					"words": ["七", "7"]
+				},
+				{
+					"digit": "8",
+					"code": "bai",
+					"words": ["八", "8"]
+				},
+				{
+					"digit": "10",
+					"code": "vie",
+					"words": ["十", "10"]
+				}
+			],
+			"runtimeVacant": [
+				"bb",
+				"bg",
+				"bh",
+				"bm",
+				"bp",
+				"bq",
+				"br",
+				"bt",
+				"bv",
+				"by",
+				"pb",
+				"pg",
+				"ph",
+				"pm",
+				"pp",
+				"pq",
+				"pr",
+				"pt",
+				"pv",
+				"mb",
+				"mg",
+				"mm",
+				"mp",
+				"mr",
+				"mt",
+				"mv",
+				"fh",
+				"fl",
+				"fx",
+				"df",
+				"dg",
+				"dv",
+				"tb",
+				"tc",
+				"td",
+				"tf",
+				"tg",
+				"tq",
+				"tv",
+				"nb",
+				"nt",
+				"ld",
+				"gb",
+				"gf",
+				"gq",
+				"gv",
+				"gw",
+				"gz",
+				"kb",
+				"kf",
+				"kq",
+				"kv",
+				"kw",
+				"kz",
+				"hb",
+				"hf",
+				"hq",
+				"hv",
+				"hw",
+				"hz",
+				"jj",
+				"qb",
+				"qc",
+				"qf",
+				"qq",
+				"qv",
+				"qw",
+				"qz",
+				"wb",
+				"wc",
+				"wd",
+				"wg",
+				"wj",
+				"wq",
+				"ws",
+				"ww",
+				"wx",
+				"wz",
+				"vb",
+				"vf",
+				"vm",
+				"vq",
+				"vv",
+				"vw",
+				"vz",
+				"xb",
+				"xc",
+				"xf",
+				"xq",
+				"xs",
+				"xv",
+				"xw",
+				"xz",
+				"rb",
+				"rc",
+				"rf",
+				"rg",
+				"rq",
+				"rs",
+				"rv",
+				"rw",
+				"rx",
+				"rz",
+				"zb",
+				"zf",
+				"zg",
+				"zq",
+				"zs",
+				"zv",
+				"zw",
+				"zz",
+				"cb",
+				"cc",
+				"cf",
+				"cg",
+				"cq",
+				"cs",
+				"cv",
+				"cw",
+				"cz",
+				"sb",
+				"sc",
+				"sf",
+				"sg",
+				"sq",
+				"ss",
+				"sv",
+				"sw",
+				"sz",
+				"yh",
+				"yl",
+				"yy"
+			],
+			"plan": {
+				"count": 3524,
+				"byRoute": {
+					"connector": 2577,
+					"SS": 109,
+					"SSB": 299,
+					"SSBB": 146,
+					"SBS": 393
+				},
+				"duplicateWords": 0,
+				"emptySS": [
+					"pg",
+					"ph",
+					"pt",
+					"mm",
+					"mp",
+					"mt",
+					"tb",
+					"tf",
+					"hq",
+					"qb",
+					"qz",
+					"wx",
+					"wz",
+					"xc",
+					"xs",
+					"rb",
+					"rq",
+					"rs",
+					"zs",
+					"zz",
+					"cb",
+					"sc",
+					"sz"
+				],
+				"eligibleUnassignedCount": 827
+			},
+			"unassignedSSDetails": [
+				{
+					"code": "pg",
+					"eligibleButUnassigned": true,
+					"naturalHint": "苹果",
+					"hintOwner": {
+						"code": "pge",
+						"word": "苹果",
+						"weight": 1143881,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "ph",
+					"eligibleButUnassigned": true,
+					"naturalHint": "配合",
+					"hintOwner": {
+						"code": "pha",
+						"word": "配合",
+						"weight": 500461,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "pt",
+					"eligibleButUnassigned": true,
+					"naturalHint": "普通",
+					"hintOwner": {
+						"code": "ptu",
+						"word": "普通",
+						"weight": 500957,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "mm",
+					"eligibleButUnassigned": true,
+					"naturalHint": "密码",
+					"hintOwner": {
+						"code": "mma",
+						"word": "密码",
+						"weight": 500852,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "mp",
+					"eligibleButUnassigned": false,
+					"naturalHint": "门派"
+				},
+				{
+					"code": "mt",
+					"eligibleButUnassigned": true,
+					"naturalHint": "每天",
+					"hintOwner": {
+						"code": "mtu",
+						"word": "每天",
+						"weight": 500807,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "tb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "特别",
+					"hintOwner": {
+						"code": "tba",
+						"word": "特别",
+						"weight": 501036,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "tf",
+					"eligibleButUnassigned": true,
+					"naturalHint": "提前",
+					"hintOwner": {
+						"code": "tfe",
+						"word": "提前",
+						"weight": 500318,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "hq",
+					"eligibleButUnassigned": true,
+					"naturalHint": "或者",
+					"hintOwner": {
+						"code": "hqa",
+						"word": "或者",
+						"weight": 504213,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "qb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "招标"
+				},
+				{
+					"code": "qz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "正在",
+					"hintOwner": {
+						"code": "qza",
+						"word": "正在",
+						"weight": 501081,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "wx",
+					"eligibleButUnassigned": true,
+					"naturalHint": "用车"
+				},
+				{
+					"code": "wz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "原则",
+					"hintOwner": {
+						"code": "wze",
+						"word": "原则",
+						"weight": 501014,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "xc",
+					"eligibleButUnassigned": true,
+					"naturalHint": "尺寸"
+				},
+				{
+					"code": "xs",
+					"eligibleButUnassigned": false,
+					"naturalHint": "场所"
+				},
+				{
+					"code": "rb",
+					"eligibleButUnassigned": false,
+					"naturalHint": "日报"
+				},
+				{
+					"code": "rq",
+					"eligibleButUnassigned": true,
+					"naturalHint": "认证"
+				},
+				{
+					"code": "rs",
+					"eligibleButUnassigned": false,
+					"naturalHint": "人所",
+					"hintOwner": {
+						"code": "rS",
+						"word": "人所",
+						"weight": 0,
+						"route": "connector",
+						"cost": 3,
+						"rank": 0
+					}
+				},
+				{
+					"code": "zs",
+					"eligibleButUnassigned": true,
+					"naturalHint": "赠送"
+				},
+				{
+					"code": "zz",
+					"eligibleButUnassigned": false,
+					"naturalHint": "坐在"
+				},
+				{
+					"code": "cb",
+					"eligibleButUnassigned": true,
+					"naturalHint": "从不",
+					"hintOwner": {
+						"code": "cbe",
+						"word": "从不",
+						"weight": 176865,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "sc",
+					"eligibleButUnassigned": true,
+					"naturalHint": "色彩"
+				},
+				{
+					"code": "sz",
+					"eligibleButUnassigned": true,
+					"naturalHint": "所在"
+				}
+			]
+		},
+		{
+			"schema": "snow_liandao",
+			"charLevels": {
+				"1": 20,
+				"2": 473,
+				"3": 82
+			},
+			"charCount": 575,
+			"duplicateFixedCharacters": [],
+			"duplicateFixedWords": [],
+			"letterCount": 26,
+			"letterVacancyIntersections": [],
+			"letters": [
+				{
+					"code": "bc",
+					"words": ["包", "B", "b"],
+					"standardCharacters": [
+						"包",
+						"膘",
+						"崩",
+						"剥",
+						"煲",
+						"标",
+						"彪",
+						"嘣",
+						"飙",
+						"绷",
+						"褒",
+						"镖",
+						"苞",
+						"胞",
+						"龅",
+						"杓",
+						"骉",
+						"飑",
+						"骠",
+						"枹",
+						"孢",
+						"炮",
+						"儦",
+						"幖",
+						"瀌",
+						"熛",
+						"瘭",
+						"祊",
+						"藨",
+						"镳",
+						"傍",
+						"剽",
+						"嫖",
+						"孚",
+						"平",
+						"弸",
+						"抨",
+						"搒",
+						"摽",
+						"旁",
+						"榜",
+						"漂",
+						"焱",
+						"疱",
+						"脿",
+						"苴",
+						"葆",
+						"蔈",
+						"裒",
+						"鏖",
+						"鲍"
+					]
+				},
+				{
+					"code": "pc",
+					"words": ["称", "P", "p"],
+					"standardCharacters": [
+						"超",
+						"称",
+						"撑",
+						"抄",
+						"钞",
+						"铛",
+						"焯",
+						"蛏",
+						"琤",
+						"怊",
+						"绰",
+						"偁",
+						"吵",
+						"弨",
+						"柽",
+						"瞠",
+						"赪",
+						"净",
+						"剿",
+						"噌",
+						"成",
+						"抢",
+						"棱",
+						"樘",
+						"浈",
+						"牚",
+						"秤",
+						"绍",
+						"蹚"
+					]
+				},
+				{
+					"code": "mc",
+					"words": ["猫", "M", "m"],
+					"standardCharacters": ["猫", "喵", "蒙", "摸", "毛"]
+				},
+				{
+					"code": "fc",
+					"words": ["风", "F", "f"],
+					"standardCharacters": [
+						"疯",
+						"风",
+						"封",
+						"峰",
+						"锋",
+						"丰",
+						"枫",
+						"蜂",
+						"沣",
+						"酆",
+						"葑",
+						"烽",
+						"崶",
+						"砜",
+						"沨",
+						"堼",
+						"方",
+						"蚌",
+						"缝"
+					]
+				},
+				{
+					"code": "dc",
+					"words": ["刀", "D", "d"],
+					"standardCharacters": [
+						"刀",
+						"灯",
+						"登",
+						"叼",
+						"雕",
+						"蹬",
+						"噔",
+						"貂",
+						"刁",
+						"碉",
+						"凋",
+						"氘",
+						"叨",
+						"鲷",
+						"忉",
+						"汈",
+						"璒",
+						"舠",
+						"鱽",
+						"到",
+						"啁",
+						"惆",
+						"敦",
+						"椆",
+						"磴",
+						"调",
+						"轺",
+						"道",
+						"镫"
+					]
+				},
+				{
+					"code": "tc",
+					"words": ["挑", "T", "t"],
+					"standardCharacters": [
+						"挑",
+						"掏",
+						"涛",
+						"叨",
+						"韬",
+						"饕",
+						"绦",
+						"焘",
+						"弢",
+						"滔",
+						"佻",
+						"慆",
+						"祧",
+						"熥",
+						"条",
+						"桃",
+						"窕",
+						"绸",
+						"腾",
+						"萄",
+						"铫"
+					]
+				},
+				{
+					"code": "nc",
+					"words": ["∅", "N", "n"],
+					"standardCharacters": ["孬", "女", "闹"]
+				},
+				{
+					"code": "lc",
+					"words": ["∅", "L", "l"],
+					"standardCharacters": ["捞", "撩", "蹽", "棱", "愣", "蓼"]
+				},
+				{
+					"code": "gc",
+					"words": ["更", "G", "g"],
+					"standardCharacters": [
+						"高",
+						"糕",
+						"膏",
+						"羹",
+						"耕",
+						"庚",
+						"羔",
+						"睾",
+						"皋",
+						"赓",
+						"篙",
+						"更",
+						"槔",
+						"浭",
+						"鹒",
+						"亢",
+						"咎",
+						"桕",
+						"槁",
+						"粳"
+					]
+				},
+				{
+					"code": "kc",
+					"words": ["争", "K", "k"],
+					"standardCharacters": [
+						"招",
+						"蒸",
+						"征",
+						"争",
+						"睁",
+						"症",
+						"昭",
+						"筝",
+						"铮",
+						"钊",
+						"烝",
+						"峥",
+						"钲",
+						"狰",
+						"啁",
+						"挣",
+						"朝",
+						"正",
+						"着",
+						"𬬿",
+						"丁",
+						"丞",
+						"净",
+						"嘲",
+						"嶒",
+						"徵",
+						"怔",
+						"抓",
+						"政",
+						"晁",
+						"著",
+						"诏",
+						"趟",
+						"鲭",
+						"𬘬"
+					]
+				},
+				{
+					"code": "hc",
+					"words": ["哼", "H", "h"],
+					"standardCharacters": ["哼", "亨", "蒿", "薅", "嚆", "号", "好", "訇"]
+				},
+				{
+					"code": "jc",
+					"words": ["居", "J", "j"],
+					"standardCharacters": [
+						"教",
+						"交",
+						"居",
+						"娇",
+						"焦",
+						"浇",
+						"胶",
+						"椒",
+						"蕉",
+						"拘",
+						"礁",
+						"狙",
+						"骄",
+						"跤",
+						"姣",
+						"鞠",
+						"掬",
+						"蛟",
+						"驹",
+						"鲛",
+						"裾",
+						"郊",
+						"雎",
+						"琚",
+						"茭",
+						"疽",
+						"苴",
+						"娵",
+						"岨",
+						"鞫",
+						"燋",
+						"据",
+						"车",
+						"趄",
+						"锔",
+						"䴔",
+						"俱",
+						"僬",
+						"峧",
+						"崌",
+						"椐",
+						"泃",
+						"砠",
+						"腒",
+						"艽",
+						"鹪",
+						"𬶋",
+						"且",
+						"举",
+						"乔",
+						"仇",
+						"佝",
+						"佼",
+						"侥",
+						"具",
+						"告",
+						"咬",
+						"噍",
+						"娶",
+						"徼",
+						"敫",
+						"沮",
+						"湫",
+						"激",
+						"矩",
+						"租",
+						"菹",
+						"菽",
+						"萩",
+						"蛆",
+						"鄗",
+						"锯",
+						"鬻"
+					]
+				},
+				{
+					"code": "qc",
+					"words": ["敲", "Q", "q"],
+					"standardCharacters": [
+						"区",
+						"敲",
+						"蛆",
+						"祛",
+						"驱",
+						"屈",
+						"跷",
+						"劁",
+						"趋",
+						"锹",
+						"悄",
+						"袪",
+						"诎",
+						"橇",
+						"硗",
+						"躯",
+						"蛐",
+						"缲",
+						"曲",
+						"㭕",
+						"䓛",
+						"坥",
+						"岖",
+						"岨",
+						"戌",
+						"焌",
+						"胠",
+						"雀",
+						"麹",
+						"黢",
+						"𪨰",
+						"𫭟",
+						"伛",
+						"去",
+						"取",
+						"唿",
+						"届",
+						"搞",
+						"撬",
+						"敫",
+						"枢",
+						"校",
+						"殴",
+						"毳",
+						"沏",
+						"瞿",
+						"砠",
+						"组",
+						"蕉",
+						"觑",
+						"趣",
+						"跤",
+						"鄗",
+						"鞒",
+						"鞠",
+						"鞫"
+					]
+				},
+				{
+					"code": "xc",
+					"words": ["需", "X", "x"],
+					"standardCharacters": [
+						"需",
+						"嘘",
+						"虚",
+						"须",
+						"消",
+						"削",
+						"萧",
+						"肖",
+						"宵",
+						"枭",
+						"销",
+						"骁",
+						"箫",
+						"硝",
+						"戌",
+						"逍",
+						"霄",
+						"潇",
+						"鸮",
+						"欻",
+						"墟",
+						"枵",
+						"嚣",
+						"吁",
+						"绡",
+						"胥",
+						"哓",
+						"虓",
+						"蛸",
+						"翛",
+						"圩",
+						"猇",
+						"魈",
+						"媭",
+						"旴",
+						"盱",
+						"蓿",
+						"蟏",
+						"谞",
+						"顼",
+						"魆",
+						"𦈡",
+						"𬣙",
+						"䴔",
+						"于",
+						"亏",
+						"俏",
+						"叟",
+						"号",
+						"呼",
+						"咻",
+						"哨",
+						"哮",
+						"唬",
+						"嬬",
+						"挠",
+						"捎",
+						"搜",
+						"朐",
+						"梢",
+						"樨",
+						"涍",
+						"湑",
+						"熇",
+						"睄",
+						"砉",
+						"脩",
+						"芋",
+						"跤",
+						"雩",
+						"骄"
+					]
+				},
+				{
+					"code": "zc",
+					"words": ["增", "Z", "z"],
+					"standardCharacters": [
+						"遭",
+						"糟",
+						"增",
+						"曾",
+						"憎",
+						"缯",
+						"罾",
+						"䎖",
+						"矰",
+						"鄫",
+						"槽"
+					]
+				},
+				{
+					"code": "cc",
+					"words": ["∅", "C", "c"],
+					"standardCharacters": [
+						"操",
+						"飘",
+						"抛",
+						"漂",
+						"嘭",
+						"泡",
+						"糙",
+						"砰",
+						"噌",
+						"剽",
+						"烹",
+						"脬",
+						"怦",
+						"缥",
+						"抨",
+						"螵",
+						"亨",
+						"嘌",
+						"堋",
+						"嫖",
+						"弸",
+						"彭",
+						"抱",
+						"摽",
+						"旁",
+						"棚",
+						"泙",
+						"洴",
+						"淜",
+						"滂",
+						"澎",
+						"澡",
+						"瞟",
+						"硼",
+						"票",
+						"篷",
+						"脟",
+						"苹",
+						"荓",
+						"薸",
+						"藨",
+						"迸",
+						"造",
+						"骉"
+					]
+				},
+				{
+					"code": "sc",
+					"words": ["坑", "S", "s"],
+					"standardCharacters": [
+						"坑",
+						"骚",
+						"僧",
+						"尻",
+						"吭",
+						"搔",
+						"臊",
+						"铿",
+						"缫",
+						"溞",
+						"硁",
+						"哨",
+						"嫂",
+						"瘙",
+						"硍",
+						"硎",
+						"缲",
+						"胫",
+						"艘",
+						"訄",
+						"鲹"
+					]
+				},
+				{
+					"code": "rc",
+					"words": ["∅", "R", "r"],
+					"standardCharacters": ["扔", "凹", "熬", "儿", "坳", "戎", "棍"]
+				},
+				{
+					"code": "wc",
+					"words": ["∅", "W", "w"],
+					"standardCharacters": ["嗡", "翁", "鹟", "滃", "𬭩"]
+				},
+				{
+					"code": "yc",
+					"words": ["腰", "Y", "y"],
+					"standardCharacters": [
+						"腰",
+						"妖",
+						"邀",
+						"吆",
+						"幺",
+						"瘀",
+						"於",
+						"淤",
+						"夭",
+						"迂",
+						"纡",
+						"约",
+						"要",
+						"㙘",
+						"吁",
+						"么",
+						"于",
+						"凹",
+						"咬",
+						"徼",
+						"渝",
+						"熨",
+						"由"
+					]
+				},
+				{
+					"code": "ec",
+					"words": ["声", "E", "e"],
+					"standardCharacters": [
+						"生",
+						"烧",
+						"声",
+						"升",
+						"稍",
+						"捎",
+						"昇",
+						"笙",
+						"梢",
+						"牲",
+						"甥",
+						"艄",
+						"陞",
+						"鞘",
+						"筲",
+						"蛸",
+						"姓",
+						"少",
+						"溲",
+						"绡",
+						"绳",
+						"胜",
+						"裢"
+					]
+				},
+				{
+					"code": "xg",
+					"words": ["洗", "V", "v"],
+					"standardCharacters": [
+						"洗",
+						"习",
+						"喜",
+						"袭",
+						"席",
+						"媳",
+						"檄",
+						"禧",
+						"铣",
+						"徙",
+						"玺",
+						"屣",
+						"觋",
+						"隰",
+						"枲",
+						"嶍",
+						"憙",
+						"葸",
+						"蓰",
+						"鳛",
+						"𠅤",
+						"𫘬",
+						"𬭳",
+						"𬶮",
+						"冼",
+						"嬉",
+						"嵇",
+						"息",
+						"惜",
+						"昔",
+						"暿",
+						"棤",
+						"洒",
+						"熄",
+						"猎",
+						"畦",
+						"腊",
+						"蜴",
+						"裼",
+						"褶",
+						"釐",
+						"鳃"
+					]
+				},
+				{
+					"code": "xl",
+					"words": ["写", "I", "i"],
+					"standardCharacters": [
+						"写",
+						"学",
+						"鞋",
+						"雪",
+						"血",
+						"斜",
+						"邪",
+						"携",
+						"穴",
+						"偕",
+						"协",
+						"挟",
+						"踅",
+						"叶",
+						"谐",
+						"噱",
+						"鳕",
+						"胁",
+						"撷",
+						"颉",
+						"勰",
+						"絜",
+						"㙦",
+						"峃",
+						"缬",
+						"茓",
+						"接",
+						"揳",
+						"敩",
+						"桔",
+						"欸",
+						"歙",
+						"汁",
+						"湝",
+						"眭",
+						"耶",
+						"苴",
+						"蟹",
+						"页",
+						"鲑"
+					]
+				},
+				{
+					"code": "xh",
+					"words": ["降", "U", "u"],
+					"standardCharacters": [
+						"想",
+						"响",
+						"翔",
+						"享",
+						"祥",
+						"鲞",
+						"详",
+						"飨",
+						"饷",
+						"庠",
+						"降",
+						"亨",
+						"攘",
+						"洋",
+						"羊",
+						"芗"
+					]
+				},
+				{
+					"code": "xd",
+					"words": ["许", "O", "o"],
+					"standardCharacters": [
+						"小",
+						"徐",
+						"许",
+						"晓",
+						"筱",
+						"崤",
+						"皛",
+						"诩",
+						"淆",
+						"洨",
+						"浒",
+						"冔",
+						"栩",
+						"珝",
+						"糈",
+						"醑",
+						"𫍲",
+						"休",
+						"余",
+						"佼",
+						"咻",
+						"姣",
+						"学",
+						"昫",
+						"湑",
+						"煦",
+						"爻",
+						"箫",
+						"绞",
+						"肴",
+						"胥",
+						"胶",
+						"讴",
+						"邪",
+						"𬣙"
+					]
+				},
+				{
+					"code": "xw",
+					"words": ["夏", "A", "a"],
+					"standardCharacters": [
+						"下",
+						"吓",
+						"秀",
+						"夏",
+						"绣",
+						"嗅",
+						"袖",
+						"锈",
+						"岫",
+						"琇",
+						"溴",
+						"宿",
+						"罅",
+						"珛",
+						"臭",
+						"厦",
+						"假",
+						"呼",
+						"哧",
+						"唬",
+						"嗄",
+						"暇",
+						"莠"
+					]
+				}
+			],
+			"digits": [
+				{
+					"digit": "1",
+					"code": "y",
+					"words": ["一", "1"]
+				},
+				{
+					"digit": "8",
+					"code": "bxu",
+					"words": ["八", "8"]
+				},
+				{
+					"digit": "10",
+					"code": "egu",
+					"words": ["十", "10"]
+				},
+				{
+					"digit": "9",
+					"code": "js",
+					"words": ["九", "9"]
+				},
+				{
+					"digit": "0",
+					"code": "lk",
+					"words": ["零", "0"]
+				},
+				{
+					"digit": "6",
+					"code": "lw",
+					"words": ["六", "6"]
+				},
+				{
+					"digit": "7",
+					"code": "qb",
+					"words": ["七", "7"]
+				},
+				{
+					"digit": "2",
+					"code": "re",
+					"words": ["二", "2"]
+				},
+				{
+					"digit": "3",
+					"code": "sn",
+					"words": ["三", "3"]
+				},
+				{
+					"digit": "4",
+					"code": "sti",
+					"words": ["思", "4"]
+				},
+				{
+					"digit": "5",
+					"code": "wj",
+					"words": ["五", "5"]
+				}
+			],
+			"runtimeVacant": [
+				"fg",
+				"ft",
+				"gg",
+				"gt",
+				"hg",
+				"ht",
+				"jj",
+				"qj",
+				"rg",
+				"wg",
+				"wt",
+				"xj",
+				"yj"
+			],
+			"plan": {
+				"count": 557,
+				"byRoute": {
+					"SS": 12,
+					"SSB": 22,
+					"SBB": 523
+				},
+				"duplicateWords": 0,
+				"emptySS": ["ft"],
+				"vacantWordCodes": ["qav", "xii"]
+			},
+			"unassignedSSDetails": []
+		},
+		{
+			"schema": "snow_huandao",
+			"charLevels": {
+				"1": 20,
+				"2": 425,
+				"3": 97
+			},
+			"charCount": 542,
+			"duplicateFixedCharacters": [],
+			"duplicateFixedWords": [],
+			"letterCount": 26,
+			"letterVacancyIntersections": [],
+			"letters": [
+				{
+					"code": "xt",
+					"words": ["∅", "A", "a"],
+					"standardCharacters": ["朽", "宿", "滫", "休"]
+				},
+				{
+					"code": "bc",
+					"words": ["帮", "B", "b"],
+					"standardCharacters": ["帮", "邦", "浜", "梆", "𠳐", "傍", "彭", "搒"]
+				},
+				{
+					"code": "cc",
+					"words": ["∅", "C", "c"],
+					"standardCharacters": [
+						"桑",
+						"仓",
+						"舱",
+						"苍",
+						"沧",
+						"丧",
+						"伧",
+						"鸧",
+						"玱"
+					]
+				},
+				{
+					"code": "dc",
+					"words": ["当", "D", "d"],
+					"standardCharacters": ["当", "裆", "珰", "筜", "铛", "党"]
+				},
+				{
+					"code": "xp",
+					"words": ["旬", "E", "e"],
+					"standardCharacters": [
+						"寻",
+						"巡",
+						"循",
+						"旬",
+						"荀",
+						"询",
+						"浔",
+						"洵",
+						"荨",
+						"鲟",
+						"伈",
+						"恂",
+						"郇",
+						"峋",
+						"珣",
+						"栒",
+						"𬊈",
+						"𬍤",
+						"𬘓",
+						"𬩽",
+						"䜣",
+						"徇",
+						"悛",
+						"潭",
+						"绚",
+						"蟫",
+						"遁",
+						"镡",
+						"驯"
+					]
+				},
+				{
+					"code": "fc",
+					"words": ["方", "F", "f"],
+					"standardCharacters": [
+						"方",
+						"坊",
+						"芳",
+						"枋",
+						"钫",
+						"牥",
+						"蚄",
+						"邡",
+						"妨",
+						"放",
+						"祊",
+						"肪",
+						"雱"
+					]
+				},
+				{
+					"code": "gc",
+					"words": ["光", "G", "g"],
+					"standardCharacters": [
+						"刚",
+						"光",
+						"钢",
+						"缸",
+						"肛",
+						"咣",
+						"纲",
+						"岗",
+						"冈",
+						"罡",
+						"胱",
+						"冮",
+						"矼",
+						"堽",
+						"洸",
+						"扛",
+						"㭎",
+						"垙",
+						"桄",
+						"珖",
+						"𨐈",
+						"亢",
+						"伉",
+						"恍",
+						"抗",
+						"杠",
+						"横",
+						"潢",
+						"肮",
+						"颃"
+					]
+				},
+				{
+					"code": "hc",
+					"words": ["慌", "H", "h"],
+					"standardCharacters": ["慌", "荒", "夯", "肓", "晃", "炕", "肛", "芒"]
+				},
+				{
+					"code": "xw",
+					"words": ["小", "I", "i"],
+					"standardCharacters": [
+						"小",
+						"晓",
+						"筱",
+						"崤",
+						"皛",
+						"淆",
+						"洨",
+						"𫍲",
+						"佼",
+						"姣",
+						"学",
+						"爻",
+						"箫",
+						"绞",
+						"肴",
+						"胶"
+					]
+				},
+				{
+					"code": "jc",
+					"words": ["江", "J", "j"],
+					"standardCharacters": [
+						"将",
+						"江",
+						"姜",
+						"僵",
+						"浆",
+						"缰",
+						"疆",
+						"鳉",
+						"礓",
+						"茳",
+						"豇",
+						"匠",
+						"矼",
+						"糨",
+						"蒋"
+					]
+				},
+				{
+					"code": "kw",
+					"words": ["找", "K", "k"],
+					"standardCharacters": ["找", "沼", "爪", "着", "著", "蚤"]
+				},
+				{
+					"code": "lc",
+					"words": ["∅", "L", "l"],
+					"standardCharacters": ["啷", "亮", "梁", "量"]
+				},
+				{
+					"code": "mc",
+					"words": ["∅", "M", "m"],
+					"standardCharacters": ["牤", "茫"]
+				},
+				{
+					"code": "nc",
+					"words": ["∅", "N", "n"],
+					"standardCharacters": ["囔", "囊", "娘", "蘘"]
+				},
+				{
+					"code": "xs",
+					"words": ["笑", "O", "o"],
+					"standardCharacters": [
+						"笑",
+						"孝",
+						"校",
+						"效",
+						"啸",
+						"哮",
+						"敩",
+						"肖",
+						"涍",
+						"滧",
+						"俏",
+						"关",
+						"哨",
+						"奡",
+						"恔",
+						"漻",
+						"爻",
+						"狡",
+						"芍",
+						"茭",
+						"薢",
+						"藠",
+						"较",
+						"酵",
+						"霄"
+					]
+				},
+				{
+					"code": "pc",
+					"words": ["∅", "P", "p"],
+					"standardCharacters": [
+						"康",
+						"筐",
+						"哐",
+						"诓",
+						"糠",
+						"匡",
+						"乓",
+						"慷",
+						"滂",
+						"膀",
+						"洭",
+						"雱",
+						"𡐓",
+						"𩾌",
+						"杭",
+						"框",
+						"眶",
+						"磅",
+						"胖",
+						"荒",
+						"镑",
+						"闶"
+					]
+				},
+				{
+					"code": "qc",
+					"words": ["抢", "Q", "q"],
+					"standardCharacters": [
+						"枪",
+						"腔",
+						"呛",
+						"锵",
+						"戕",
+						"羌",
+						"戗",
+						"镪",
+						"锖",
+						"抢",
+						"玱",
+						"蜣",
+						"哐",
+						"将",
+						"控",
+						"爿",
+						"矼",
+						"箐",
+						"跄",
+						"鸧"
+					]
+				},
+				{
+					"code": "rc",
+					"words": ["∅", "R", "r"],
+					"standardCharacters": ["嚷", "肮", "腌"]
+				},
+				{
+					"code": "sc",
+					"words": ["双", "S", "s"],
+					"standardCharacters": [
+						"伤",
+						"双",
+						"霜",
+						"商",
+						"殇",
+						"熵",
+						"觞",
+						"裳",
+						"泷",
+						"墒",
+						"孀",
+						"漴",
+						"礵",
+						"骦",
+						"鹴",
+						"上",
+						"尚",
+						"汤",
+						"爽"
+					]
+				},
+				{
+					"code": "tc",
+					"words": ["∅", "T", "t"],
+					"standardCharacters": [
+						"汤",
+						"蹚",
+						"嘡",
+						"镗",
+						"羰",
+						"耥",
+						"铴",
+						"堂",
+						"膛",
+						"荡",
+						"趟",
+						"铛",
+						"阊"
+					]
+				},
+				{
+					"code": "xh",
+					"words": ["信", "U", "u"],
+					"standardCharacters": [
+						"信",
+						"讯",
+						"训",
+						"逊",
+						"迅",
+						"巽",
+						"殉",
+						"驯",
+						"囟",
+						"蕈",
+						"徇",
+						"汛",
+						"衅",
+						"噀",
+						"浚",
+						"芯",
+						"亹",
+						"孙",
+						"梭",
+						"洒",
+						"炘",
+						"熏",
+						"狻",
+						"逡",
+						"鑫"
+					]
+				},
+				{
+					"code": "vc",
+					"words": ["窗", "V", "v"],
+					"standardCharacters": [
+						"窗",
+						"菖",
+						"昌",
+						"娼",
+						"疮",
+						"创",
+						"鲳",
+						"猖",
+						"伥",
+						"阊",
+						"倡",
+						"刽",
+						"囱",
+						"场",
+						"敞",
+						"舂",
+						"葱"
+					]
+				},
+				{
+					"code": "wc",
+					"words": ["∅", "W", "w"],
+					"standardCharacters": ["汪", "尢", "尪", "匡", "望", "枉"]
+				},
+				{
+					"code": "xc",
+					"words": ["香", "X", "x"],
+					"standardCharacters": [
+						"香",
+						"相",
+						"乡",
+						"湘",
+						"箱",
+						"镶",
+						"厢",
+						"芗",
+						"襄",
+						"骧",
+						"缃",
+						"葙",
+						"瓖",
+						"𬙋",
+						"儴",
+						"蘘"
+					]
+				},
+				{
+					"code": "yc",
+					"words": ["∅", "Y", "y"],
+					"standardCharacters": [
+						"央",
+						"秧",
+						"鸯",
+						"殃",
+						"咉",
+						"泱",
+						"鞅",
+						"怏",
+						"英",
+						"锳"
+					]
+				},
+				{
+					"code": "zc",
+					"words": ["∅", "Z", "z"],
+					"standardCharacters": ["脏", "臧", "赃", "牂", "戕", "藏"]
+				}
+			],
+			"digits": [
+				{
+					"digit": "3",
+					"code": "cm",
+					"words": ["三", "3"]
+				},
+				{
+					"digit": "9",
+					"code": "jt",
+					"words": ["九", "9"]
+				},
+				{
+					"digit": "6",
+					"code": "lg",
+					"words": ["六", "6"]
+				},
+				{
+					"digit": "0",
+					"code": "li",
+					"words": ["零", "0"]
+				},
+				{
+					"digit": "7",
+					"code": "qv",
+					"words": ["七", "7"]
+				},
+				{
+					"digit": "2",
+					"code": "ra",
+					"words": ["二", "2"]
+				},
+				{
+					"digit": "5",
+					"code": "wy",
+					"words": ["五", "5"]
+				},
+				{
+					"digit": "1",
+					"code": "yv",
+					"words": ["一", "1"]
+				},
+				{
+					"digit": "4",
+					"code": "cfi",
+					"words": ["四", "4"]
+				},
+				{
+					"digit": "8",
+					"code": "bzu",
+					"words": ["八", "8"]
+				},
+				{
+					"digit": "10",
+					"code": "sru",
+					"words": ["十", "10"]
+				}
+			],
+			"runtimeVacant": [
+				"bg",
+				"bt",
+				"ff",
+				"fp",
+				"fr",
+				"fs",
+				"fv",
+				"fw",
+				"fx",
+				"gf",
+				"gr",
+				"gv",
+				"hf",
+				"hr",
+				"hv",
+				"jy",
+				"qy",
+				"wf",
+				"wg",
+				"wr",
+				"ws",
+				"wt",
+				"wv",
+				"ww",
+				"wx",
+				"xy",
+				"rr",
+				"rv",
+				"yy"
+			],
+			"plan": {
+				"count": 3610,
+				"byRoute": {
+					"connector": 3115,
+					"SS": 23,
+					"SSB": 75,
+					"SSBB": 23,
+					"SBS": 374
+				},
+				"duplicateWords": 0,
+				"emptySS": ["ff", "fs", "gr", "wr", "wt", "wv"],
+				"eligibleUnassignedCount": 459
+			},
+			"unassignedSSDetails": [
+				{
+					"code": "ff",
+					"eligibleButUnassigned": true,
+					"naturalHint": "非法"
+				},
+				{
+					"code": "fs",
+					"eligibleButUnassigned": true,
+					"naturalHint": "方式",
+					"hintOwner": {
+						"code": "fso",
+						"word": "方式",
+						"weight": 502607,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "gr",
+					"eligibleButUnassigned": true,
+					"naturalHint": "个人",
+					"hintOwner": {
+						"code": "gri",
+						"word": "个人",
+						"weight": 501864,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "wr",
+					"eligibleButUnassigned": true,
+					"naturalHint": "万人"
+				},
+				{
+					"code": "wt",
+					"eligibleButUnassigned": true,
+					"naturalHint": "问题",
+					"hintOwner": {
+						"code": "wto",
+						"word": "问题",
+						"weight": 504561,
+						"route": "SSB",
+						"cost": 3
+					}
+				},
+				{
+					"code": "wv",
+					"eligibleButUnassigned": true,
+					"naturalHint": "完成",
+					"hintOwner": {
+						"code": "wvo",
+						"word": "完成",
+						"weight": 501390,
+						"route": "SSB",
+						"cost": 3
+					}
+				}
+			]
+		}
+	],
+	"evidence": {
+		"root": "output/character-current-8105/local-dll",
+		"summarySha256": "290dce32bbafe60547b33a1caacf5a2bfe8e13ecf302f39aa72139b2f1ba0495",
+		"freshSha256": "4b055cbace13e656ad1264f7fb929b36b7899fd167b4990cb479546fcb774dd6",
+		"regressionsSha256": "796d51e5ff7160b0c012d817d18ae222a426bfd6fc5d37db2fd532eb0cc366e9",
+		"staticSha256": "bac7c88666bf8b6f50438809cfa773c54c068fe95c64d556820aafe5208f79a5",
+		"extraSha256": "d1ce70334cf7f837f21b574660dfd0c8479474a9d82b88dbc543cacea2babceb"
+	}
+}
