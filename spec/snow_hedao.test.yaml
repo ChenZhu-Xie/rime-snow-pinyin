@@ -35,6 +35,13 @@ script: |
     end
     return true
   end
+  function all_have_min_length(length)
+    if #cand == 0 then return false end
+    for _, candidate in ipairs(cand) do
+      if utf8.len(candidate.text) < length then return false end
+    end
+    return true
+  end
   function pair_comment(text)
     for _, candidate in ipairs(cand) do
       if candidate.text == text then return candidate.comment end
@@ -433,9 +440,9 @@ deploy:
         assert: (has("输入法")) or error(failure_probe())
       - send: rgqn
         assert: (has("人工智能")) or error(failure_probe())
-      # wg、bm 都不是合法音节；wgbm 只能走 AAAA，不能混入二、三字前缀候选。
+      # wg、bm 均为空桶：只走四声母路由，保留四字和更长补全，排除二三字前缀候选。
       - send: wgbm
-        assert: (all_have_length(4) and has("有关部门")) or error(failure_probe())
+        assert: (all_have_min_length(4) and has("有关部门")) or error(failure_probe())
       # wi 是合法完整音节，cvwi 仍应走 AAAU 得到三字词。
       - send: cvwi
         assert: (all_have_length(3) and has("测试仪")) or error(failure_probe())

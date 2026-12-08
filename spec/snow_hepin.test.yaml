@@ -41,6 +41,13 @@ script: |
     end
     return true
   end
+  function all_have_min_length(length)
+    if #cand == 0 then return false end
+    for _, candidate in ipairs(cand) do
+      if utf8.len(candidate.text) < length then return false end
+    end
+    return true
+  end
   function page_length_count(length)
     local count = 0
     for index = 1, math.min(6, #cand) do
@@ -267,8 +274,11 @@ deploy:
         assert: has("如果") and commit == nil
       - send: vaf
         assert: has("输入法") and commit == nil
+      # 五码已是免选重首选；继续补辅时沿用首选后置，六码仍须保留目标。
+      - send: vafiu
+        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
       - send: vafiuu
-        assert: cand[1].text == "输入法" and commit == nil
+        assert: (cand[1].text == "生化法" and rank("输入法") == 2 and commit == nil) or error(failure_probe())
       - send: riqn
         # 与二字词混排；四字词类内首选由下方 < 上屏断言验证。
         assert: (page("人工智能") and commit == nil) or error(failure_probe())
@@ -281,7 +291,7 @@ deploy:
         assert: commit == "人工智能"
   sbs_learning:
     tests:
-      - send: "vafiuu "
+      - send: "vafiu "
         assert: commit == "输入法"
       - send: vaf
         assert: cand[1].text == "输入法" and commit == nil
@@ -455,7 +465,8 @@ deploy:
       - send: cva
         assert: has("测试") and has("措施") and not has("财神")
       - send: cve
-        assert: has("财神") and has("才是") and not has("测试")
+        # 「才是」留给 ] 连接；声声短码不重复分配可直接追加「是」的词。
+        assert: (has("财神") and not has("才是") and not has("测试")) or error(failure_probe())
       # 各级主码候选均随新声韵映射重算：AUAU、AAA、AAAU、AAAA。
       - send: beyv
         assert: has("冰雪")
@@ -470,9 +481,9 @@ deploy:
         assert: page_length_count(2) == 2 and page_length_count(3) == 2 and page_length_count(4) == 2
       - send: qwzgai
         assert: cand[1].text == "专业资格"
-      # wg、bm 都不是合法音节；wgbm 只能走 AAAA，不能混入二、三字前缀候选。
+      # wg、bm 均为空桶：只走四声母路由，保留四字和更长补全，排除二三字前缀候选。
       - send: wgbm
-        assert: all_have_length(4) and has("有关部门")
+        assert: (all_have_min_length(4) and has("有关部门")) or error(failure_probe())
       # wi 是合法完整音节，cvwi 仍应走 AAAU 得到三字词。
       - send: cvwi
         assert: all_have_length(3) and has("测试仪")
