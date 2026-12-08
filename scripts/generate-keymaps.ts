@@ -440,9 +440,9 @@ const sipinInitials: Record<string, string[]> = {
 const diagrams: Diagram[] = [
 	{
 		filename: "snow_huandao",
-		title: "冰雪鹮道 · T2126-V52-M4-ec60a3637a99",
+		title: "冰雪鹮道 · T2126-QAZ7-M15-RP34-ER",
 		subtitle:
-			"带调 21×26：二三声上排 · 四声中排 · 一轻声下排 · 键道形辅 21/12/23",
+			"带调 21×26：二三声上排 · 四声中排 · 一轻声下排 · 键道形辅 21/12/42",
 		mapping: huandao,
 		finalLabels: huandaoFinalLabels,
 		finalColors: huandaoFinalColors,
@@ -1102,7 +1102,14 @@ function update(path: string, content: Uint8Array | string) {
 	writeFileSync(path, expected);
 }
 
-for (const diagram of diagrams) {
+const onlySchema = process.argv
+	.find((arg) => arg.startsWith("--schema="))
+	?.slice(9);
+if (onlySchema && !diagrams.some((diagram) => diagram.filename === onlySchema))
+	throw new Error(`Unknown schema ${onlySchema}`);
+for (const diagram of diagrams.filter(
+	(diagram) => !onlySchema || diagram.filename === onlySchema,
+)) {
 	const svg = styleInitialLinks(render(diagram), diagram.mapping);
 	update(join(outputDirectory, `${diagram.filename}.svg`), svg);
 	const readmeName =
@@ -1120,6 +1127,6 @@ for (const diagram of diagrams) {
 
 console.log(
 	check
-		? "九份活动／经典键位图均为最新。"
-		: `已生成九份活动／经典键位图：${outputDirectory}`,
+		? `${onlySchema ?? "全部"}键位图均为最新。`
+		: `已生成${onlySchema ?? "全部活动／经典"}键位图：${outputDirectory}`,
 );

@@ -1,76 +1,85 @@
 # 冰雪鹮道
 
-与冰雪鹤道共用四声母长词补全、大写续写和四主码词长直选；`<` 选四字词首选，`>` 优先选三字词并以五字及以上词兜底。当前布局的示例及边界见[四主码词长直选](word-length-selection.md)。
-
-冰雪鹮道（`snow_huandao`）是生产方案，使用 21×26 键域的带调双拼＋键道形辅。布局来自本机双拼布局 Benchmark 的 `T2126-V52-M4-ec60a3637a99`（「21×26 带调 · R2 加倍成本精修 10/9/7」，布局 ID 同方案 ID）；冻结数据及来源校验值见 [配置](../config/snow-huandao-mapping.json)。来源页面的 1,407 个实际带调音节已独立保留并逐条验证。`10/9/7` 表示上、中、下排分别使用的次键数。
+冰雪鹮道（`snow_huandao`）使用冻结的 `T2126-QAZ7-M15-RP34-ER` 带调 21×26 布局，声调合入第二码，后置只取键道形辅，辅序为 `21/12/42`。[配置](../config/snow-huandao-mapping.json)保留 benchmark 来源提交、文件哈希、十韵组、1407 条独立音节码和费用扰动下的辅序选择记录；[迁移记录](huandao-rp34-er-migration.md)说明历史依赖与验证范围。
 
 ![冰雪鹮道键位图](../lua/snow/keymaps/snow_huandao.svg)
 
 ## 声韵调
 
-声母按字母本键，例外为 `l→w`、`x→y`；`zh/ch/sh→x/s/v`，`ch` 与 `s` 共用 S 键。零声母 `a/e/o` 用 `r` 作首键，拼音 `w` 用 `p`，拼音 `y`（含 `yu`）用 `l`。下表将 ü 写成 `v`，`uen/uei/iou` 对应缩写 `un/ui/iu`；`y/w` 拼写先还原为完整韵母，`j/q/x` 后的 `u` 归入 ü 系。
-
-第二码同时表示韵母组和声调：二、三声在上排，四声在中排，一声和轻声在下排。声调不再占用后置形辅。
+传统单字母声母按本键，例外为 `k→p`、`s→c`；`zh/ch/sh→k/v/s`。`k/p` 共用 P，`s/c` 共用 C。零声母 `a/e/o` 用 `r`，拼音 `w/y` 各用本键，`yu` 用 Y。`y/w` 拼写先还原完整韵母，`j/q/x` 后的 `u` 归入 ü 系。下表用 `v` 表示 ü；`uen/uei/iou` 对应缩写 `un/ui/iu`。
 
 | 韵母组 | 二／三声（上排） | 四声（中排） | 一／轻声（下排） |
 | --- | --- | --- | --- |
-| `e/ie/ve` | `w` | `j` | `n` |
-| `ao/iao` | `q` | `g` | `b` |
-| `ai/uai/u/v` | `u` | `h` | `v` |
-| `ang/iang/uang/ei/uei` | `e` | `s` | `x` |
-| `a/ia/ua/er/in/vn/ong/iong` | `p` | `f` | `c` |
-| `an/ian/uan/van` | `i` | `a` | `m` |
-| `en/uen` | `y` | `l` | `m` |
-| `i/o/io/uo` | `o` | `k` | `z` |
-| `ou/iou` | `t` | `d` | `b` |
-| `eng/ing/ueng` | `r` | `l` | `n` |
+| a/ia/ua/er/ong/iong | q | a | z |
+| ao/iao | w | s | x |
+| ang/iang/uang | e | d | c |
+| i | r | f | v |
+| ou/iou | t | g | b |
+| u | y | h | n |
+| an/ian/uan/van | u | j | m |
+| en/uen/ing/o/io/uo/v | i | k | n |
+| e/ie/ve/ei/uei/eng/ueng | o | l | m |
+| ai/uai/in/vn | p | h | b |
 
-例如 `bing1/bing2/bing3/bing4/bing5` 分别编码为 `bn/br/br/bl/bn`。二、三声共码，一声与轻声共码；共享韵母组也会合码，使用后置形辅筛选。独立鼻音和 `ê` 不进入十韵组。
+二、三声共码，一声与轻声共码；共享韵组和声母仍可碰撞，追加形辅筛选。例如 `bing1/bing2/bing3/bing4/bing5` 为 `bn/bi/bi/bk/bn`，`er2/er3/er4` 为 `rq/rq/ra`。独立鼻音与 `ê` 不进入十韵组。
 
-## 飞码与形辅
+## 标准码、空桶与 ABA 混合入口
 
-除上述声韵调布局外，沿用冰雪鹤道的共用翻译器、飞花／飞码式四码顶、空桶回收、候选排序、学习、固顶、缓冲、反查和快捷键。形辅仍是键道字根，折、横、撇、竖、点按 `aeuio`；源字根表中的 `avuio` 按语义转换。五辅配置保留 `AEUIO ↔ IEUAO` 和 `42310` 往返不变式，其中 `IEUAO` 是共用五辅语义的调序，实际声调已由第二码承载。
+复用冰雪鹤道的四码顶、均匀分页、首选后置、学习、缓冲、反查和快捷键。折横撇竖点的物理形辅序为 `aeuio`；源字根表的 `avuio` 通过语义转换。五辅保留 `AEUIO ↔ IEUAO` 和 `42310` 往返关系；主码已有声调，不再追加调辅。
 
 | 字数／路由 | 主码 | 后置形辅 | 最长 |
 | --- | --- | --- | --- |
-| 单字 | `AU` | 本字最多四辅 | 六码 |
-| 标准二字词 | `A₁U₁A₂U₂` | 第二字首辅、第一字首辅（`21`） | 六码 |
-| 三字词 | `A₁A₂A₃U₃`，兼容 `AAA` | 第一字首辅、第二字首辅（`12`） | 六码 |
-| 四字词 | `A₁A₂A₃A₄` | 第二字首辅、第三字首辅（`23`） | 六码 |
-| 声声空桶二字词 | `A₁A₂` | 标准辅序的反序，每字连续两辅（`1122`） | 六码 |
-| 声辅声三字词 | `S₁B₂₁S₃` | 第一字首辅、第二字次辅、第三字首辅（含嵌入辅为 `2123`） | 六码 |
-| 声辅声四字词 | `S₁B₂₁S₃S₄` | 第一字首辅、第四字首辅（含嵌入辅为 `214`） | 六码 |
+| 单字 | AU | 本字四辅，部件不足时沿用既有补齐规则 | 六码 |
+| 标准二字词 | A₁U₁A₂U₂ | 第二字首辅、第一字首辅（21） | 六码 |
+| 三字词 | A₁A₂A₃U₃，兼容 AAA | 第一字首辅、第二字首辅（12） | 六码 |
+| 四字词 | A₁A₂A₃A₄ | 第四字首辅、第二字首辅（42） | 六码 |
+| 声声空桶二字词 | A₁A₂ | 反序逐字两辅（1122） | 六码 |
+| ABA 二字词 | 首字两码＋次字声母 | 第四码并入标准 AUAU，随后按 21 补辅 | 六码 |
+| ABAU 三字词（SBSB） | 首字声母＋次字首辅＋末字声母＋首字首辅 | 次字次辅、末字首辅（总序 2123） | 六码 |
+| ABAU 四字词（SBSS） | 首字声母＋次字首辅＋后两字声母 | 首字首辅、末字首辅（总序 214） | 六码 |
 
-声声入口仅在对应双拼桶为空时启用；占用桶继续显示单字。标准辅序可用 `translator/word_auxiliary_order` 改为 `12`，声声四辅随之反向成为 `2211`。第三音节对应双拼桶为空时，沿用鹤道的 `AAA+B` 回收路径。
+ABA 中间键是五辅键，ABAU 的第四键依声母／辅键分流；它与标准二字词、三字词原生路由合流。SBS 的形辅序是独立入口合同，标准四字辅序改成 42 不改变 SBS 的 214。不存在 21×21 专用的声辅字、声辅辅词分配；详见 [SBS](sbs.md)。
 
-[SBS 声辅声入口](sbs.md)不依赖空桶：第二键按二字词首字韵母或第二字首辅分别解释，二字词在三码即可选词，第四键按声母／五辅键分流到四／三字词，并与相同输入的二字全码合流。
+声声入口只回收无完整单字音节的双拼桶，且第二键必须是声母键。`bd` 已有单字音节，不能继续沿用旧版「不到」空桶示例。当前「不管」为 `bg/bge/bgeu/bgeuu/bgeuue`：先取「不」的 `eu`，再取「管」的 `ue`。标准二字词辅序改为 12 时，声声反序相应变为 2211。29 个空桶均为声声桶，没有辅键第二码空桶，因此共用的 `AAA+B` 回收机制保留，但当前布局没有可触发桶。
 
-| 词 | 可输入的码 |
+| 目标 | 当前合法输入示例 |
 | --- | --- |
-| 冰 | `bn`、`bno`、`bnoe`、`bnoea` |
-| 冰雪 | `bnyw`、`bnywe`、`bnyweo` |
-| 输入法 | `vrf`、`vrfp`、`vrfpe`、`vrfpeu` |
-| 人工智能 | `rgxn`、`rgxne`、`rgxneu` |
-| 不到（声声） | `bd`、`bde`、`bdeu`、`bdeue`、`bdeuea` |
+| 冰 | bn、bno、bnoe、bnoea |
+| 冰雪 | bnxo、bnxoe、bnxoeo |
+| 输入法 | srf、srfq、srfqe、srfqeu；SBS 为 suf/sufe/sufeo/sufeoa |
+| 人工智能 | rgkn、rgkna、rgknae；SBS 为 rekn/rekni/reknia |
+| 学校（二字 ABA） | xox；标准码 xoxs，补辅按 21 |
 
-「不到」先取「不」的 `eu`，再取「到」的 `ea`。输入第七码前顶出当前完整候选并重放新键；退格仍能逐码恢复筛选。上屏后的学习状态由独立的棱镜和 `snow_zhudao_r2_ec60a3637a99` 用户固顶库隔离。
+这些是合法路径，补辅存在首选后置，不承诺所有前缀都以目标为首选。六码后输入新声母会顶出当前完整首选并重放新键；退格逐码恢复。
 
-字母沿用「汉字首选、大写第二、小写第三」的候选合同，按当前带调布局重新计算 26 个占用桶，例如 `bm` 输入字母 `B/b`；详见 [字母桶配置](../config/snow-huandao-letter-buckets.json)。不占用声声空桶。
+## 固顶、字母数字与连接
 
-单字固顶先通过通用白名单，再参考冰雪四拼合格候选的优先级；兜底按「字＋当前读音」的权重分配，不按同字其他读音的频率排序。例如 `sx` 固定「虽」，「虽／sui1」的权重为 2532，「尿／sui1」为 199；「尿／niao4」的 9771 不参与 `sx` 桶的比较。「尿」等未获准字不参与默认固顶，但 `suī` 异读仍然保留为合法词典候选。
+各级单字按通用白名单、冰雪四拼偏好和当前读音权重重新分配，不照搬旧物理码。三级单字取当前两码主码加第一形辅，低频桶不强填，详见[固顶原则](fixed-candidates.md)。一简单字在较长单字路径让位；简词在其他短码／声声空桶补辅路径让位，标准四码二字词及补辅保留。
 
-重建通用固顶表时使用与 CI 一致的 Bun 1.3.14：在仓库根目录运行 `bun run --cwd scripts fixed:generate`，随后运行 `bun scripts/align-fixed-with-sipin.ts` 和 `bun scripts/generate-shenyun-hints.ts`；检查时用 `bun run --cwd scripts fixed:check`。通用编译器的生成与检查入口统一使用 Bun，避免混用 Node 后造成产物差异。
+SS、SSB、SSBB、SBS 与大小写连接的短词归属联合分配，所有已分配短词只拥有一个入口；[归属表](../lua/snow/shortcut_owners/snow_huandao.txt)当前共 3610 项，其中连接类 3115、SS 23、SSB 75、SSBB 23、SBS 374。归属唯一指短码分工，不删去标准码及自然词典候选。
 
-## 三级单字固顶
+26 个[字母桶](../config/snow-huandao-letter-buckets.json)均占用已有单字音节，保留汉字首选、大写第 2、小写第 3，不占声声空桶；例如 `bc` 为 B/b。数字别名跟随当前最短固顶或首辅码，保留汉字优先级，见[数字配置](../config/shenyun-21x26-number-codes.json)的 `tonedShapeCode`。
 
-三级形辅单字按本方案实际音码与第一形辅分桶，先保留较短单字入口，再以当前读音常用度和有限的广泛搭配偏好选字。旧四拼固顶层级只作同分参考，低频桶不强填；撤销固顶不删除词典候选。具体门槛、去重及验证见[单字固顶选字原则](fixed-candidates.md)。
+大写后置连接按当前声母重新分工，例如 `bS` →「不时」，`yW` →「因为」，`mG` →「每个」，`rdW` →「让我」。`]` 独立于声母映射，仍以「是」优先、「上」为后桶，只接受单字核心；`b]`、`bh]` →「不是」。前缀后置、逐步加辅、退格和顶屏继续复用统一连接机制。大写长词为 `pxfkG` →「科学发展观」、`khrmGHG` →「中华人民共和国」；`<`／`>` 的范围与词长优先级见[四主码词长直选](word-length-selection.md)。
 
-## 安装与验证
+## 来源口径、重建与安装
 
-先在输入法的方案设置中启用冰雪鹮道，或在用户 `default.custom.yaml` 现有的 `patch/schema_list` 中追加 `- {schema: snow_huandao}`，保留其他方案，然后重新部署。仅复制方案文件或在自带菜单中看到名称，不会让部署器编译它。部署后应生成 `build/snow_huandao.schema.yaml` 和 `build/snow_huandao.prism.bin`；未在当前方案列表启用时，自带菜单显示「未启用：请加入方案列表后重新部署」，即使留有旧编译文件也不能切换。已启用但缺少已编译方案时显示「未部署：请加入方案列表后重新部署」，选择它不会切换到空方案。
+研究页 1407 条音节占用 515／546 桶、静态空桶 31；完整词典占用 517 桶，运行时余 29 桶，均为声声空桶。两种口径不可混用。相对上一 R2 布局，1243 条参考音节改变；新用户固顶库为 `snow_huandao_qaz7_m15_rp34_er`，保留旧库，避免旧码学习状态污染新布局。`schema_id` 和棱镜名保持 `snow_huandao`。
 
-部署完成后，在方案菜单中输入 `dthd` 选择冰雪鹮道。空输入中文模式按 `e` 显示键位图；移动端使用含鹮道入口的新版元书／同文皮肤。拼音反查为 `a`＋全拼，笔画与部件全拼反查共用 `u`，笔画顺序横竖撇点折为 `eiuoa`。`;`、`/` 分别在顶出候选后追加「的」「了」。
+在仓库根目录依次运行以下定向命令；`--check` 校验不写入。连接索引须先于固顶／归属生成；共享产物只更新鹮道部分。
 
-来源页面的 1,407 个带调音节占用 526／546 桶，剩余 20 桶；本仓库现行完整词典另有扩展读音，实际占用 531 桶、剩余 15 桶，其中 14 个是声声空桶。替换前的旧精修布局在相同口径下分别占用 516／522 桶、剩余 30／24 桶，其中完整词典的声声空桶为 19 个；本次有 1,096 个参考音节改变编码。冰雪鹤道在同一完整词典口径下剩余 142 桶，其中声声空桶 129 个。两个口径不混用，扩展词典更新后以生成检查结果为准。
+```powershell
+bun scripts/generate-huandao.ts
+bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --huandao
+bun scripts/generate-connectors.ts --schema=snow_huandao
+bun scripts/align-fixed-with-sipin.ts --schema=snow_huandao
+bun scripts/generate-shortcut-owners.ts --schema=snow_huandao
+bun scripts/generate-append-shi.ts --schema=snow_huandao
+bun scripts/generate-shenyun-hints.ts
+bun scripts/generate-keymaps.ts --schema=snow_huandao
+bun scripts/check-pinyin-dict.ts
+```
 
-本地运行 `bun scripts/generate-huandao.ts --check`、`bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --huandao --check`、`bun scripts/align-fixed-with-sipin.ts --check`、`bun scripts/generate-shenyun-hints.ts --check` 和 `bun test --cwd scripts fixed-corpus/test/huandao.test.ts`。真实候选测试仅由 GitHub Actions 在 librime 1.13.1 与 1.17 上运行，见 [候选用例](../spec/snow_huandao.test.yaml)；性能场景复用全部方案的统一预算。
+在方案列表启用冰雪鹮道后重新部署，应生成 `build/snow_huandao.schema.yaml` 和 `build/snow_huandao.prism.bin`。方案菜单输入 `dthd` 切换，空输入中文模式按 `e` 显示图；反查、`;`／`/` 追加「的／了」和移动端入口沿用现有约定。
+
+本次按要求只本地提交、不推送。已完成的检查与尚待 GitHub Actions 的双运行时候选、学习及延迟门禁分别记录于[迁移报告](huandao-rp34-er-migration.md)；旧布局的 5000／5500 字评测不能作为新布局成绩。

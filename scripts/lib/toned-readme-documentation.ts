@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { rootPath } from "./paths";
+import { readShenyunHints } from "./shenyun-hints";
 import {
 	latestCurrentBenchmark,
 	currentBenchmarkAnchor,
@@ -13,6 +14,10 @@ function tonedSections(language: BenchmarkLanguage) {
 	const liandao = JSON.parse(
 		readFileSync(rootPath("config/snow-jiandao-toned-mapping.json"), "utf8"),
 	);
+	const huandao = JSON.parse(
+		readFileSync(rootPath("config/snow-huandao-mapping.json"), "utf8"),
+	);
+	const huandaoInventory = snapshot.native.Huandao.inventory;
 	const captions = {
 		zh: [
 			"带调双拼：冰雪莲道与冰雪鹮道",
@@ -58,17 +63,25 @@ function tonedSections(language: BenchmarkLanguage) {
 		[captions[1], "冰雪莲道", "冰雪鹮道"],
 		[
 			["schema_id", "`snow_liandao`", "`snow_huandao`"],
-			["Layout ID", `\`${liandao.id}\``, "`T2126-V52-M4-ec60a3637a99`"],
+			["Layout ID", `\`${liandao.id}\``, `\`${huandao.id}\``],
 			[captions[2], "21×21", "21×26"],
 			[captions[3], captions[4], captions[4]],
-			[captions[5], "`21/231/14`", "`21/12/23`"],
+			[
+				captions[5],
+				"`21/231/14`",
+				`\`${Object.values(huandao.wordAuxiliaryPolicy).join("/")}\``,
+			],
 			[captions[6], "`AVUIO`", "`AEUIO`"],
 			[
 				captions[7],
 				`${liandao.tonedSyllableInventory} / ${liandao.occupiedBuckets} / ${441 - liandao.occupiedBuckets}`,
-				"1407 / 526 / 20",
+				`${huandaoInventory.legalTonedSyllables} / ${huandaoInventory.occupiedBuckets} / ${huandaoInventory.emptyBuckets}`,
 			],
-			[captions[8], String(liandao.runtimeVacantCodes.length), "14"],
+			[
+				captions[8],
+				String(liandao.runtimeVacantCodes.length),
+				String(readShenyunHints(true).vacantAA.length),
+			],
 			[
 				captions[9],
 				...["Liandao", "Huandao"].map(

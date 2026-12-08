@@ -190,7 +190,7 @@ test("两份 README 记录现行四份布局、带调对比与全量报告", () 
 		includes(readme, "全部方案比较金牌");
 		includes(readme, "CKT v5.2");
 		includes(readme, "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21");
-		includes(readme, "冰雪鹮道 T2126-V52-M4-ec60a3637a99 21×26");
+		includes(readme, "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26");
 		for (const id of ["zh-benchmark-toned", "zh-benchmark-v52"]) {
 			if (filename === "README_CN.md") {
 				includes(readme, `](#readme-note-${id})`);
@@ -296,7 +296,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		includes(readme, "`D/X/Y` 分别使用 `db/xk/yj`");
 		includes(readme, "| D | `db` | 嗲 | Q | `qn` | 张 |");
 		includes(readme, "三套 21×26 方案的 0～10 数字固顶别名均已启用");
-		includes(readme, "| 四／4 | `si` | `si` | `sk` |");
+		includes(readme, "| 四／4 | `si` | `si` | `cfi` |");
 		includes(readme, "| 四／4 | `cfi` | `cfa` |");
 		includes(readme, "| 零／0 | `lgv` | `lgv` |");
 		assert.ok(!readme.includes("| D | `dj`"));

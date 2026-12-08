@@ -3462,7 +3462,6 @@ yy	愿意	3
 yY	拥有	3
 yya	已有	3
 yye	原因	3
-yyee	一样	4
 yyeu	有用	4
 yyi	由于	3
 yyo	意义	3

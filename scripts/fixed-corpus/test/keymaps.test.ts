@@ -534,7 +534,7 @@ test("moved initials pair source keycaps with target labels by distinct colors",
 		"snow_jiandao.svg": "",
 		"snow_hedao.svg": "QWYX",
 		"snow_hepin.svg": "QWYX",
-		"snow_huandao.svg": "WYLX",
+		"snow_huandao.svg": "KS",
 	};
 	for (const [, , image] of schemes) {
 		const svg = read(`lua/snow/keymaps/${image}`);

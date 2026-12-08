@@ -31,7 +31,7 @@ test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，�
 	);
 	assert.deepEqual(
 		pronunciationCodes("huandao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
-		["bnyw", "bnywe", "bnyweo"],
+		["bnxo", "bnxoe", "bnxoeo"],
 	);
 });
 
@@ -48,7 +48,7 @@ test("莲道与鹮道按各自反序取声声四辅并保留不同的三字主�
 	);
 	assert.ok(
 		pronunciationCodes("huandao", "输入法", ["shu1", "ru4", "fa3"]).some(
-			(c) => c.code === "vrfpeu",
+			(c) => c.code === "srfqeu",
 		),
 	);
 	assert.equal(supportsStructuralAbbreviations("liandao"), false);

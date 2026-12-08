@@ -255,6 +255,23 @@ export function updateBenchmarkHeatmapReadme(
 						? `${keys} keys; Space ${spaces}, Shift ${shifts}, selections ${selections}.`
 						: `${keys} ${language === "zht" ? "鍵" : "键"}；Space ${spaces}、Shift ${shifts}、${language === "zht" ? "選重" : "选重"} ${selections}。`;
 				return [
+					...(id === "huandao" &&
+					!scheme.name.includes(
+						JSON.parse(
+							readFileSync(
+								rootPath("config/snow-huandao-mapping.json"),
+								"utf8",
+							),
+						).id,
+					)
+						? [
+								language === "en"
+									? "**Previous-layout measurements:** this map belongs to the R2 layout. RP34-ER awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions; the old key count is not its production result."
+									: language === "zht"
+										? "**舊布局實測：** 本圖屬於 R2；目前 RP34-ER 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。"
+										: "**旧布局实测：** 本图属于 R2；当前 RP34-ER 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。",
+							]
+						: []),
 					...(id === "liandao" &&
 					!scheme.name.includes(
 						JSON.parse(

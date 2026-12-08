@@ -19,7 +19,7 @@ export const currentLayoutIds = {
 	S005: "S005",
 	B04: "B04",
 	Liandao: "T2121-WSX4-G8-M15-NV-QR",
-	Huandao: "T2126-V52-M4-ec60a3637a99",
+	Huandao: "T2126-QAZ7-M15-RP34-ER",
 } as const;
 
 export const currentLayoutLabels: Record<string, string> = {
@@ -28,7 +28,7 @@ export const currentLayoutLabels: Record<string, string> = {
 	S005: "原键道 S005",
 	B04: "首道 B04",
 	Liandao: "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21",
-	Huandao: "冰雪鹮道 T2126-V52-M4-ec60a3637a99 21×26",
+	Huandao: "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26",
 };
 
 export function orderCurrentSchemes(schemes: readonly string[]) {
@@ -156,6 +156,48 @@ function numeric(value: unknown, label: string): number {
 
 // 页面 filterRowsPacked 冻结的是实际停止补辅后的终局码。按原生四轨
 // 1:3:1:1 汇总期望键数及码内键对，沿用页面 aggregateCodes 的计数口径。
+export function* tonedFilterRows(tone: any, payload: any): Generator<any[]> {
+	if (tone.filterRows) {
+		yield* tone.filterRows;
+		return;
+	}
+	const packed = tone.filterRowsPacked;
+	const pool = payload.tonedFilterRowPool.rows;
+	if (packed.version === 1) {
+		for (const [index, main, terminal] of packed.rows) {
+			const [text, reading, weight, kind] = pool[index];
+			yield [text, reading, main, terminal, weight, kind];
+		}
+		return;
+	}
+	if (packed.version !== 2) throw new Error("未知带调行打包版本");
+	const lines = packed.codes ? packed.codes.split("\n") : [];
+	const indices = packed.sequential
+		? null
+		: packed.indices
+			? packed.indices.split(",").map((v: string) => Number.parseInt(v, 36))
+			: [];
+	if (indices && indices.length !== lines.length)
+		throw new Error("带调行索引长度不一致");
+	for (const [i, line] of lines.entries()) {
+		const index = indices ? indices[i] : i;
+		if (!Number.isInteger(index) || !pool[index])
+			throw new Error("带调行索引越界");
+		const tab = line.indexOf("\t"),
+			space = line.indexOf(" ");
+		const main =
+			tab >= 0 ? line.slice(0, tab) : space >= 0 ? line.slice(0, space) : line;
+		const terminal =
+			tab >= 0
+				? line.slice(tab + 1)
+				: space >= 0
+					? main + line.slice(space + 1)
+					: main;
+		const [text, reading, weight, kind] = pool[index];
+		yield [text, reading, main, terminal, weight, kind];
+	}
+}
+
 function tonedTerminalErgonomics(tone: any, payload: any) {
 	const sums = Object.fromEntries(
 		kinds.map((kind) => [
@@ -178,13 +220,7 @@ function tonedTerminalErgonomics(tone: any, payload: any) {
 			sum.pairs[pair] = (sum.pairs[pair] ?? 0) + weight;
 		}
 	};
-	if (tone.filterRows) for (const row of tone.filterRows) add(row);
-	else
-		for (const row of tone.filterRowsPacked.rows) {
-			const [text, reading, weight, kind] =
-				payload.tonedFilterRowPool.rows[row[0]];
-			add([text, reading, row[1], row[2], weight, kind]);
-		}
+	for (const row of tonedFilterRows(tone, payload)) add(row);
 	const keys: Record<string, number> = {},
 		pairs: Record<string, number> = {};
 	for (const kind of kinds) {
@@ -254,19 +290,34 @@ export function buildCurrentBenchmark(
 	payload: any,
 	sourceSha256: string,
 	baseline: BenchmarkSnapshot,
+	onlySchemes?: readonly (keyof typeof currentLayoutIds)[],
 ): BenchmarkSnapshot {
 	for (const [scheme, id] of Object.entries(currentLayoutIds))
-		if (baseline.layoutIds[scheme] !== id)
+		if (
+			baseline.layoutIds[scheme] !== id &&
+			!onlySchemes?.includes(scheme as keyof typeof currentLayoutIds)
+		)
 			throw new Error(`${scheme} 当前基准布局不匹配，需重新测量`);
 	const metrics: Record<string, any> = structuredClone(baseline.metrics);
-	const contracts: Record<string, any> = {};
-	const native: Record<string, any> = {};
-	const details: Record<string, any> = {};
+	const contracts: Record<string, any> = onlySchemes
+		? structuredClone(baseline.contracts)
+		: {};
+	const native: Record<string, any> = onlySchemes
+		? structuredClone(baseline.native)
+		: {};
+	const details: Record<string, any> = onlySchemes
+		? structuredClone(baseline.details)
+		: {};
 	const put = (key: string, scheme: string, value: unknown) => {
 		metrics[key] ??= {};
 		metrics[key][scheme] = value ?? null;
 	};
 	for (const [scheme, id] of Object.entries(currentLayoutIds)) {
+		if (
+			onlySchemes &&
+			!onlySchemes.includes(scheme as keyof typeof currentLayoutIds)
+		)
+			continue;
 		const toned = scheme === "Liandao" || scheme === "Huandao";
 		const entry = payload.entries.find((entry: any) => entry.id === id);
 		const tone =
@@ -1267,7 +1318,7 @@ export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 		RC26: ["12/12/24", "21/12/21"],
 		OC21: ["12/231/23", "12/213/23"],
 		Liandao: ["21/231/14"],
-		Huandao: ["21/12/23"],
+		Huandao: ["21/12/42"],
 	};
 	for (const [scheme, orders] of Object.entries(expected)) {
 		const contract = snapshot.contracts[scheme];

@@ -26,32 +26,32 @@ const algebra = new SpellingAlgebra(
 const huandaoHints = readShenyunHints(true);
 const hedaoHints = readShenyunHints();
 
-test("冰雪鹮道逐条复现 R2 加倍成本精修页面的 1407 个带调音节，保留 526 个占用桶及 20 个空桶", () => {
-	assert.equal(mapping.id, "T2126-V52-M4-ec60a3637a99");
+test("冰雪鹮道逐条复现 RP34-ER 页面的 1407 个带调音节，保留 515 个占用桶及 31 个空桶", () => {
+	assert.equal(mapping.id, "T2126-QAZ7-M15-RP34-ER");
 	assert.equal(Object.keys(mapping.referenceTonedCodes).length, 1407);
 	for (const [reading, expected] of Object.entries(mapping.referenceTonedCodes))
 		assert.equal(algebra.apply(reading), expected, reading);
-	assert.equal(new Set(Object.values(mapping.referenceTonedCodes)).size, 526);
+	assert.equal(new Set(Object.values(mapping.referenceTonedCodes)).size, 515);
 	assert.equal(
 		21 * 26 - new Set(Object.values(mapping.referenceTonedCodes)).size,
-		20,
+		31,
 	);
 });
 
-test("鹮道 R2 的零声母载体与声母迁移独立于旧精修布局", () => {
+test("鹮道 RP34-ER 的零声母载体与声母迁移独立于旧精修布局", () => {
 	for (const [reading, code] of Object.entries({
-		a1: "rc",
-		e2: "rw",
-		o1: "rz",
-		er2: "rp",
-		wu4: "ph",
-		yi1: "lz",
-		yu3: "lu",
-		li4: "wk",
-		qi1: "qz",
-		si4: "sk",
-		chi4: "sk",
-		zhi4: "xk",
+		a1: "rz",
+		e2: "ro",
+		o1: "rn",
+		er2: "rq",
+		wu4: "wh",
+		yi1: "yv",
+		yu3: "yi",
+		li4: "lf",
+		qi1: "qv",
+		si4: "cf",
+		chi4: "vf",
+		zhi4: "kf",
 	}))
 		assert.equal(algebra.apply(reading), code, reading);
 });
@@ -66,15 +66,15 @@ test("冰雪鹮道与鹤道使用同一五辅语义，声调已进入第二码",
 	assert.equal(mapping.toneDigitsByShapeMeaning, "42310");
 	assert.deepEqual(
 		[1, 2, 3, 4, 5].map((tone) => algebra.apply(`bing${tone}`)),
-		["bn", "br", "br", "bl", "bn"],
+		["bn", "bi", "bi", "bk", "bn"],
 	);
 	assert.deepEqual(
 		pronunciationCodes("huandao", "冰雪", ["bing1", "xue3"]).map((c) => c.code),
-		["bnyw", "bnywe", "bnyweo"],
+		["bnxo", "bnxoe", "bnxoeo"],
 	);
 	assert.ok(
 		pronunciationCodes("huandao", "输入法", ["shu1", "ru4", "fa3"]).some(
-			(c) => c.code === "vrfpeu",
+			(c) => c.code === "srfqeu",
 		),
 	);
 	assert.ok(
@@ -83,30 +83,35 @@ test("冰雪鹮道与鹤道使用同一五辅语义，声调已进入第二码",
 			"gong1",
 			"zhi4",
 			"neng2",
-		]).some((c) => c.code === "rgxneu"),
+		]).some((c) => c.code === "rgknae"),
 	);
 });
 
 test("鹮道声声空桶反序逐字取两辅至六码，非空音节和辅键第二码不回收", () => {
+	// 「一」只有一位部件；词语不使用单字专用的末辅重复补齐。
+	assert.deepEqual(
+		initialPairCodes("huandao", "一样", ["yi1", "yang4"]).map((c) => c.code),
+		["yy", "yye"],
+	);
 	const { vacant, vacantAA } = huandaoHints;
-	assert.equal(vacant.length, 15);
-	assert.equal(vacantAA.length, 14);
+	assert.equal(vacant.length, 29);
+	assert.equal(vacantAA.length, 29);
 	assert.equal(hedaoHints.vacant.length, 142);
 	assert.equal(hedaoHints.vacantAA.length, 132);
 	assert.deepEqual(
-		initialPairCodes("huandao", "不到", ["bu4", "dao4"]).map((c) => c.code),
-		["bd", "bde", "bdeu", "bdeue", "bdeuea"],
+		initialPairCodes("huandao", "不管", ["bu4", "guan3"]).map((c) => c.code),
+		["bg", "bge", "bgeu", "bgeuu", "bgeuue"],
 	);
 	assert.deepEqual(
-		initialPairCodes("huandao", "不到", ["bu4", "dao4"], "12").map(
+		initialPairCodes("huandao", "不管", ["bu4", "guan3"], "12").map(
 			(c) => c.code,
 		),
-		["bd", "bde", "bdea", "bdeae", "bdeaeu"],
+		["bg", "bgu", "bgue", "bguee", "bgueeu"],
 	);
 	assert.deepEqual(initialPairCodes("huandao", "测试", ["ce4", "shi4"]), []);
 	assert.deepEqual(
 		initialPairCodes("huandao", "报答", ["bao4", "da2"]).map((c) => c.code),
-		["bd", "bdi", "bdiu", "bdiuu", "bdiuue"],
+		[],
 	);
 });
 
@@ -146,11 +151,11 @@ test("鹮道复用鹤道形辅路由并独立隔离棱镜、用户词典与键�
 	assert.equal(schema.vacancy.prism, "snow_huandao");
 	assert.equal(
 		schema.patch["translator/user_dict_name"],
-		"snow_zhudao_r2_ec60a3637a99",
+		"snow_huandao_qaz7_m15_rp34_er",
 	);
 	assert.equal(schema.keymap.image, "snow_huandao.svg");
 	assert.equal(schema.patch["translator/word_auxiliary_order"], "21");
 	assert.equal(schema.patch["translator/three_word_auxiliary_order"], "12");
-	assert.equal(schema.patch["translator/four_word_auxiliary_order"], "23");
+	assert.equal(schema.patch["translator/four_word_auxiliary_order"], "42");
 	assert.ok(read("lua/snow/keymaps/snow_huandao.svg").includes(mapping.id));
 });

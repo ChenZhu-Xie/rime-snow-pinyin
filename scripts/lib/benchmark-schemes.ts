@@ -709,9 +709,11 @@ export function initialPairCodes(
 	if (order !== "12" && order !== "21")
 		throw new Error(`无效二字词辅序：${order}`);
 	const options = [...word].map((character, index) =>
-		auxiliarySequences(scheme, character, [syllables[index]]).map((sequence) =>
-			sequence.slice(0, 2).join(""),
-		),
+		scheme.auxiliaryMode === "shape"
+			? [shapeCode(character, scheme).slice(0, 2)]
+			: auxiliarySequences(scheme, character, [syllables[index]]).map(
+					(sequence) => sequence.slice(0, 2).join(""),
+				),
 	);
 	let codes = [""];
 	for (const [index, position] of [...order].reverse().map(Number).entries()) {

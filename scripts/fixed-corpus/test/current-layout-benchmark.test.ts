@@ -10,10 +10,94 @@ import {
 	tonedInitialDisorder,
 	orderCurrentSchemes,
 	table,
+	tonedFilterRows,
 } from "../../lib/current-layout-benchmark";
 import { rootPath } from "../../lib/paths";
 
 const snapshot = latestCurrentBenchmark()!;
+
+test("带调逐行解码同时支持旧数组和新紧凑格式，不展开其他方案", () => {
+	const payload = {
+		tonedFilterRowPool: {
+			rows: [
+				["甲", "jia3", 3, "character"],
+				["乙", "yi3", 2, "character"],
+				["丙", "bing3", 1, "character"],
+			],
+		},
+	};
+	const expected = [
+		["甲", "jia3", "JQ", "JQU", 3, "character"],
+		["乙", "yi3", "YR", "BG", 2, "character"],
+		["丙", "bing3", "BI", "BI", 1, "character"],
+	];
+	assert.deepEqual(
+		[...tonedFilterRows({ filterRows: expected }, payload)],
+		expected,
+	);
+	assert.deepEqual(
+		[
+			...tonedFilterRows(
+				{
+					filterRowsPacked: {
+						version: 1,
+						rows: [
+							[0, "JQ", "JQU"],
+							[1, "YR", "BG"],
+							[2, "BI", "BI"],
+						],
+					},
+				},
+				payload,
+			),
+		],
+		expected,
+	);
+	assert.deepEqual(
+		[
+			...tonedFilterRows(
+				{
+					filterRowsPacked: {
+						version: 2,
+						sequential: true,
+						codes: "JQ U\nYR\tBG\nBI",
+					},
+				},
+				payload,
+			),
+		],
+		expected,
+	);
+	assert.deepEqual(
+		[
+			...tonedFilterRows(
+				{
+					filterRowsPacked: {
+						version: 2,
+						sequential: false,
+						indices: "2,0",
+						codes: "BI\nJQ U",
+					},
+				},
+				payload,
+			),
+		],
+		[expected[2], expected[0]],
+	);
+	assert.throws(() => [
+		...tonedFilterRows(
+			{
+				filterRowsPacked: {
+					version: 2,
+					sequential: false,
+					indices: "0",
+					codes: "BI\nJQ",
+				},
+			},
+			payload,
+		),
+	]);
+});
 
 test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => {
 	assert.ok(snapshot);
@@ -37,7 +121,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 		RC26: 9.105623130577985,
 		OC21: 9.56635901445011,
 		Liandao: 9.203474545326815,
-		Huandao: 8.640932204060537,
+		Huandao: 8.637805335278184,
 	};
 	for (const [scheme, score] of Object.entries(expected)) {
 		assert.ok(
@@ -55,7 +139,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 			1e-10,
 	);
 	assert.ok(
-		Math.abs(snapshot.metrics.cktV52CostDoubled.Huandao - 8.234488645251973) <
+		Math.abs(snapshot.metrics.cktV52CostDoubled.Huandao - 8.246902051697925) <
 			1e-10,
 	);
 	assert.equal(snapshot.metrics.cktV52.S005, 10);
@@ -81,11 +165,11 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	assert.equal(snapshot.metrics.legalSyllables.OC21, 399);
 	assert.equal(snapshot.metrics.legalSyllables.Liandao, 1407);
 	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 426);
-	assert.equal(snapshot.metrics.staticVacancies.Huandao, 20);
+	assert.equal(snapshot.metrics.staticVacancies.Huandao, 31);
 	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 378);
 	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1359);
-	assert.equal(snapshot.metrics.common399CollisionBuckets.Huandao, 420);
-	assert.equal(snapshot.metrics.common399AffectedSyllables.Huandao, 1301);
+	assert.equal(snapshot.metrics.common399CollisionBuckets.Huandao, 402);
+	assert.equal(snapshot.metrics.common399AffectedSyllables.Huandao, 1294);
 	for (const scheme of ["Liandao", "Huandao"]) {
 		assert.ok(
 			Math.abs(
@@ -106,7 +190,7 @@ test("六张 README benchmark 表都包含两份带调布局与 v5.2 新维度",
 		assert.equal(tables.length, 3);
 		for (const table of tables) {
 			assert.match(table, /冰雪莲道 T2121-WSX4-G8-M15-NV-QR/u);
-			assert.match(table, /冰雪鹮道 T2126-V52-M4-ec60a3637a99/u);
+			assert.match(table, /冰雪鹮道 T2126-QAZ7-M15-RP34-ER/u);
 			assert.match(table, /CKT v5\.2/u);
 			assert.match(table, /×2/u);
 			assert.match(table, /×3/u);
@@ -216,7 +300,7 @@ test("分组使用竞赛排名：并列第一之后没有第二名", () => {
 test("带调 A/I/D/V 与无调格式统一，按实际映射补算 A/I，排名仍使用 D+V", () => {
 	for (const [scheme, expected] of [
 		["Liandao", [5, 2, 2, 5]],
-		["Huandao", [7, 4, 2, 5]],
+		["Huandao", [5, 2, 2, 5]],
 	] as const) {
 		const audit = snapshot.native[scheme].initialDisorderAudit;
 		assert.deepEqual(tonedInitialDisorder(audit.firstByKey, 5), [...expected]);
@@ -259,7 +343,9 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 	]) {
 		const markdown = readFileSync(rootPath(file), "utf8");
 		const headers = [
-			...markdown.matchAll(/^\|[^\n]*冰雪鹮道 T2126-V52-M4[^\n]*\|$/gm),
+			...markdown.matchAll(
+				/^\|[^\n]*冰雪鹮道 T2126-QAZ7-M15-RP34-ER[^\n]*\|$/gm,
+			),
 		];
 		assert.ok(headers.length >= 3, file);
 		for (const [line] of headers) {
@@ -268,11 +354,11 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 				.slice(1, -1)
 				.map((cell) => cell.trim());
 			const schemes = columns.filter((cell) =>
-				/T2126-V52-M4|T2121-WSX4|FINAL_M2_D2_CGX|RC26-|UED-|Overall-17|U357|S005|B04/.test(
+				/T2126-QAZ7-M15-RP34-ER|T2121-WSX4|FINAL_M2_D2_CGX|RC26-|UED-|Overall-17|U357|S005|B04/.test(
 					cell,
 				),
 			);
-			assert.match(schemes[0], /T2126-V52-M4/);
+			assert.match(schemes[0], /T2126-QAZ7-M15-RP34-ER/);
 			assert.match(schemes[1], /T2121-WSX4/);
 		}
 		for (const row of markdown
@@ -284,7 +370,7 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 					line.includes("benchmark-toned"),
 			)) {
 			assert.ok(!row.includes("D="), row);
-			assert.match(row, /7 \/ 4 \/ 2 \/ 5/);
+			assert.match(row, /5 \/ 2 \/ 2 \/ 5/);
 			assert.match(row, /5 \/ 2 \/ 2 \/ 5/);
 		}
 	}

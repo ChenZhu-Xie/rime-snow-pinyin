@@ -35,7 +35,7 @@ test("多音字的兜底优先级使用实际读音权重，不借用同字高�
 	}
 });
 
-test("鹮道 sx 保留词典读音权重，固顶只从通用候选中选择虽", () => {
+test("鹮道 cm 保留当前读音权重，sui1 异读不借用 niao4 的频率竞争", () => {
 	const algebra = new SpellingAlgebra(
 		rootPath("snow_huandao.schema.yaml"),
 		"speller/algebra",
@@ -45,7 +45,7 @@ test("鹮道 sx 保留词典读音权重，固顶只从通用候选中选择虽"
 		readFileSync(rootPath("scripts/data/tygf-pinyin.tsv"), "utf8"),
 	);
 	const bucket = readings.filter(
-		({ reading }) => algebra.apply(reading) === "sx",
+		({ reading }) => algebra.apply(reading) === "cm",
 	);
 	assert.ok(
 		bucket.findIndex((row) => row.word === "虽") <
@@ -58,9 +58,9 @@ test("鹮道 sx 保留词典读音权重，固顶只从通用候选中选择虽"
 			.filter((l) => l.includes("\t") && !l.startsWith("#"))
 			.map((l) => l.split("\t") as [string, string]),
 	);
-	assert.equal(fixed.get("sx"), "虽");
-	assert.equal(algebra.apply("niao4"), "ng");
-	assert.equal(algebra.apply("sui1"), "sx");
+	assert.equal(fixed.get("cm")?.split(" ")[0], "三");
+	assert.equal(algebra.apply("niao4"), "ns");
+	assert.equal(algebra.apply("sui1"), "cm");
 });
 
 test("支持分号追加「的」的九个方案统一一级固顶 d→都", () => {
@@ -99,10 +99,10 @@ test("八套双拼的 p 一简按四拼和本地声母重映射，不因全码�
 				.filter((line) => !line.startsWith("#") && line.includes("\t"))
 				.map((line) => line.split("\t") as [string, string]),
 		);
-		// 鹮道将跑与我映射到同一声母，沿用四拼重映射后的我；其余方案保留跑。
+		// 鹮道 RP34-ER 的 w 已回本键，p 与 k 合键后仍按四拼重映射保留跑。
 		assert.equal(
 			fixed.get(schema === "snow_liandao" ? "c" : "p"),
-			schema === "snow_huandao" ? "我" : "跑",
+			"跑",
 			schema,
 		);
 	}
