@@ -216,19 +216,19 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 	}
 	markdown = markdown.replace(
 		/^新增生产方案\[冰雪鹮道\].*$/mu,
-		"六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（UED）、无调 21×26 的冰雪鹤道／冰雪鹤拼（RC26），以及新增的带调[冰雪莲道](docs/liandao.md)（CR-REF）与[冰雪鹮道](docs/huandao.md)（T2126）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
+		"六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
 	);
 	markdown = markdown.replace(
 		/^四套双拼顶功方案分为两组：.*$/mu,
-		"六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 UED 21×21，冰雪鹤道／冰雪鹤拼共用 RC26 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。",
+		"六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 10aaf1dda23f 21×21，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。",
 	);
 	markdown = markdown.replace(
 		/^Four double-pinyin schemes.*$/mu,
-		"Six current double-pinyin schemes use four layouts: the untoned UED 21×21 and RC26 21×26 each have shape/tone members; 冰雪莲道 and 冰雪鹮道 use tone-in-main 21×21 and 21×26 with shape-only completion. Layouts, policies and benchmark values follow the current frozen production configurations.",
+		"Six current double-pinyin schemes use four layouts: the untoned 10aaf1dda23f 21×21 and FINAL_M2_D2_CGX 21×26 each have shape/tone members; 冰雪莲道 and 冰雪鹮道 use tone-in-main 21×21 and 21×26 with shape-only completion. Layouts, policies and benchmark values follow the current frozen production configurations.",
 	);
 	markdown = markdown.replace(
 		/^四套雙拼頂功方案.*$/mu,
-		"六套雙拼頂功方案使用四份布局：無調 UED 21×21 與 RC26 21×26 各有形輔／調輔成員；冰雪蓮道、冰雪鹮道為帶調 21×21、21×26，主碼內含聲調，後置純形輔。布局、輔序與 benchmark 依目前凍結生產配置更新。",
+		"六套雙拼頂功方案使用四份布局：無調 10aaf1dda23f 21×21 與 FINAL_M2_D2_CGX 21×26 各有形輔／調輔成員；冰雪蓮道、冰雪鹮道為帶調 21×21、21×26，主碼內含聲調，後置純形輔。布局、輔序與 benchmark 依目前凍結生產配置更新。",
 	);
 	// 旧版公式留作历史解释，明确它们不是当前生产辅序。
 	markdown = markdown.replace(
@@ -283,7 +283,7 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 		);
 	markdown = markdown.replace(
 		/下表以当前 RC26[^\n]*直接替代 README 历史表[^\n]*/gu,
-		`下表对照当前四份布局：RC26 与 UED 各代表形辅／调辅两个生产方案，另增冰雪莲道、冰雪鹮道两列，并保留 S005 与 B04 参考。新增 CKT v5.2、成本敏感性、第三辅、耗时、选重与终局负载等维度；[当前完整追加报告](${latestLink})保留逐轨来源及定义。`,
+		`下表对照当前四份布局：FINAL_M2_D2_CGX 与 10aaf1dda23f 各代表形辅／调辅两个生产方案，另增冰雪莲道、冰雪鹮道两列，并保留 S005 与 B04 参考。新增 CKT v5.2、CKT 6.1 v7、成本敏感性、第三辅、耗时、选重与终局负载等维度；[当前完整追加报告](${latestLink})保留逐轨来源及定义。`,
 	);
 	markdown = markdown.replace(
 		/This table replaces[^\n]*historical[^\n]*/gu,

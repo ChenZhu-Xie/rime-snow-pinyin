@@ -236,7 +236,7 @@ for (const file of [
 	"scripts/lib/sbxh-benchmark.ts",
 	"config/shenyun-21x21-mapping.json",
 	"config/shenyun-21x26-mapping.json",
-	"docs/shenyun-ued-3158ce08b5bc-mapping.json",
+	"docs/shenyun-10aaf1dda23f-mapping.json",
 	"scripts/research/auxiliary_semantics.js",
 	"scripts/固顶编译器.ts",
 ])

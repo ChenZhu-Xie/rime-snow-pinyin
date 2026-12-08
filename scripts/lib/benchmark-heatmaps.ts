@@ -212,7 +212,7 @@ export function updateBenchmarkHeatmapReadme(
 	);
 	for (const [anchor, ids] of [
 		["shenyun-final-m2-d2-cgx", ["rc26-shape", "rc26-tone"]],
-		["shenyun-ued-3158ce08b5bc", ["oc21-shape", "oc21-tone"]],
+		["shenyun-10aaf1dda23f", ["oc21-shape", "oc21-tone"]],
 		["liandao", ["liandao"]],
 		["huandao", ["huandao"]],
 	] as const) {
@@ -255,6 +255,23 @@ export function updateBenchmarkHeatmapReadme(
 						? `${keys} keys; Space ${spaces}, Shift ${shifts}, selections ${selections}.`
 						: `${keys} ${language === "zht" ? "鍵" : "键"}；Space ${spaces}、Shift ${shifts}、${language === "zht" ? "選重" : "选重"} ${selections}。`;
 				return [
+					...(id === "oc21-shape" &&
+					!scheme.name.includes(
+						JSON.parse(
+							readFileSync(
+								rootPath("config/shenyun-21x21-mapping.json"),
+								"utf8",
+							),
+						).id,
+					)
+						? [
+								language === "en"
+									? "**Previous-layout measurements:** these two maps belong to UED-3158ce08b5bc; 10aaf1dda23f awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Old key counts are not current-production results."
+									: language === "zht"
+										? "**舊布局實測：** 以下兩圖屬於 UED-3158ce08b5bc；目前 10aaf1dda23f 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。"
+										: "**旧布局实测：** 以下两图属于 UED-3158ce08b5bc；当前 10aaf1dda23f 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。",
+							]
+						: []),
 					...(id === "huandao" &&
 					!scheme.name.includes(
 						JSON.parse(

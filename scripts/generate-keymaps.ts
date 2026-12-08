@@ -457,14 +457,14 @@ const diagrams: Diagram[] = [
 	},
 	{
 		filename: "snow_lanpin",
-		title: "冰雪兰拼 · UED-3158ce08b5bc",
+		title: "冰雪兰拼 · 10aaf1dda23f",
 		subtitle: "21×21 声韵与声调映射（独立按 V 显隐）",
 		mapping: u357,
 		auxiliary: toneNotes(u357),
 	},
 	{
 		filename: "snow_landao",
-		title: "冰雪兰道 · UED-3158ce08b5bc",
+		title: "冰雪兰道 · 10aaf1dda23f",
 		subtitle: "21×21 声韵与形笔字根映射（独立按 V 显隐）",
 		mapping: u357,
 		auxiliary: shapeNotes(u357.shapeKeysByMeaning),
@@ -1114,7 +1114,7 @@ for (const diagram of diagrams.filter(
 	update(join(outputDirectory, `${diagram.filename}.svg`), svg);
 	const readmeName =
 		diagram.filename === "snow_landao"
-			? "shenyun-ued-3158ce08b5bc-keyboard.svg"
+			? "shenyun-10aaf1dda23f-keyboard.svg"
 			: diagram.filename === "snow_hedao"
 				? "shenyun-final-m2-d2-cgx-keyboard.svg"
 				: undefined;

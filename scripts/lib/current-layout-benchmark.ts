@@ -21,7 +21,7 @@ export type BenchmarkRow = readonly [
 
 export const currentLayoutIds = {
 	RC26: "FINAL_M2_D2_CGX",
-	OC21: "UED-3158ce08b5bc",
+	OC21: "10aaf1dda23f",
 	S005: "S005",
 	B04: "B04",
 	Liandao: "T2121-WSX4-G8-M15-NV-QR",
@@ -30,7 +30,7 @@ export const currentLayoutIds = {
 
 export const currentLayoutLabels: Record<string, string> = {
 	RC26: "FINAL_M2_D2_CGX 21×26",
-	OC21: "UED-3158ce08b5bc 21×21",
+	OC21: "10aaf1dda23f 21×21",
 	S005: "原键道 S005",
 	B04: "首道 B04",
 	Liandao: "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21",
@@ -1342,12 +1342,17 @@ export function generateCurrentBenchmark(
 	rows: readonly BenchmarkRow[],
 ) {
 	const source = readFileSync(htmlPath);
-	const match = source
-		.toString("utf8")
-		.match(/<script id="payload"[^>]*>([\s\S]*?)<\/script>/u);
-	if (!match) throw new Error("HTML 缺少 benchmark payload");
+	const htmlText = source.toString("utf8");
+	const startTag = htmlText.indexOf('<script id="payload"');
+	if (startTag < 0) throw new Error("HTML 缺少 benchmark payload");
+	const contentStart = htmlText.indexOf(">", startTag) + 1;
+	const contentEnd = htmlText.indexOf("</script>", contentStart);
+	if (contentStart <= 0 || contentEnd < contentStart)
+		throw new Error("HTML 缺少 benchmark payload");
 	const payload = JSON.parse(
-		gunzipSync(Buffer.from(match[1].trim(), "base64")).toString("utf8"),
+		gunzipSync(
+			Buffer.from(htmlText.slice(contentStart, contentEnd).trim(), "base64"),
+		).toString("utf8"),
 	);
 	const baseline = latestCurrentBenchmark();
 	if (!baseline) throw new Error("缺少当前布局基准");
@@ -1367,7 +1372,7 @@ export function generateCurrentBenchmark(
 export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 	const expected: Record<string, string[]> = {
 		RC26: ["12/12/24", "21/12/21"],
-		OC21: ["12/231/23", "12/213/23"],
+		OC21: ["12/231/23", "12/213/21"],
 		Liandao: ["21/231/14"],
 		Huandao: ["21/12/42"],
 	};
@@ -1396,8 +1401,8 @@ export function renderCurrentReport(
 	const sections = [
 		`<!-- current-layout-benchmark:${identity} -->`,
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
-		`## 2026-12-08 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
-		"上文迁移前方案的整组表格及数值保持原样，本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用新带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史正文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
+		`## 2026-12-09 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
+		"上文迁移前方案的整组表格及数值保持原样，本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用现行带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史正文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		"### 布局与生产合同",
 		table(
@@ -1489,7 +1494,7 @@ export function renderCurrentReport(
 			),
 		),
 		"### 当前结果的读法",
-		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：FINAL_M2_D2_CGX ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、UED ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Huandao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 FINAL_M2_D2_CGX，冰雪莲道低于 UED，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
+		`日常纯双拼移动手分数可按同一 2149 击键文稿对照：FINAL_M2_D2_CGX ${snapshot.metrics.dailyEightScenarioMovingHand.RC26.toFixed(3)}、10aaf1dda23f ${snapshot.metrics.dailyEightScenarioMovingHand.OC21.toFixed(3)}、冰雪莲道 ${snapshot.metrics.dailyEightScenarioMovingHand.Liandao.toFixed(3)}、冰雪鹮道 ${snapshot.metrics.dailyEightScenarioMovingHand.Huandao.toFixed(3)}。冰雪鹮道的 v5.2 任务分数低于 FINAL_M2_D2_CGX，冰雪莲道低于 10aaf1dda23f，但这种差异同时包含主码声调信息、形辅合同和候选池贡献，不能单独归因于双拼键位更优。`,
 		"模型分数不代表真人速度。当前规则的实际按键与逐场景回放见 [5500 字十二方案评测](十一场景_5500字_当前十二方案对比评测.md)；Rime 候选与性能门禁由 GitHub Actions 验证。",
 	];
 	// 当前各布局按相同观察面列示；缺少原始桶审计时明确留空。

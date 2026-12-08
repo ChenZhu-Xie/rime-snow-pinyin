@@ -28,12 +28,16 @@ const html = readFileSync(resolve(benchmark, "a7_CKT_R11.html"));
 sources["benchmark/a7_CKT_R11.html"] = createHash("sha256")
 	.update(html)
 	.digest("hex");
-const match = html
-	.toString()
-	.match(/<script id="payload"[^>]*>([\s\S]*?)<\/script>/u);
-assert.ok(match);
+const htmlText = html.toString();
+const startTag = htmlText.indexOf('<script id="payload"');
+assert.ok(startTag >= 0);
+const contentStart = htmlText.indexOf(">", startTag) + 1;
+const contentEnd = htmlText.indexOf("</script>", contentStart);
+assert.ok(contentStart > 0 && contentEnd >= contentStart);
 const payload = JSON.parse(
-	gunzipSync(Buffer.from(match[1], "base64")).toString(),
+	gunzipSync(
+		Buffer.from(htmlText.slice(contentStart, contentEnd).trim(), "base64"),
+	).toString(),
 );
 const original = read(
 	resolve(scoreDirectory, "scores.json"),
@@ -70,7 +74,7 @@ const data: V7Data = {
 };
 const names: Record<string, [string, string, string]> = {
 	"oc21-shape": ["snow_landao", "冰雪兰道", "12/231/23"],
-	"oc21-tone": ["snow_lanpin", "冰雪兰拼", "12/213/23"],
+	"oc21-tone": ["snow_lanpin", "冰雪兰拼", "12/213/21"],
 	"classic-shape": ["snow_jiandao", "冰雪键道（经典参考）", "12/231/24"],
 	"classic-tone": ["snow_sanpin", "冰雪三拼（经典参考）", "12/213/23"],
 	"rc26-shape": ["snow_hedao", "冰雪鹤道", "12/12/24"],
@@ -82,7 +86,7 @@ for (const [layout, ids] of Object.entries(data.layoutMembers))
 	for (const id of ids) {
 		const [schema, name, policy] = names[id];
 		let row;
-		if (layout === "OC21" || layout === "S005") {
+		if (layout === "S005") {
 			const published = original.rows.find((row: any) => row.id === id);
 			assert.equal(
 				published.score,

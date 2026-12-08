@@ -5,10 +5,16 @@ import { rootPath } from "./lib/paths";
 const htmlPath = process.argv.find((arg) => arg.endsWith(".html"));
 if (!htmlPath) throw new Error("请传入 benchmark HTML 路径。");
 const html = readFileSync(htmlPath, "utf8");
-const match = html.match(/<script id="payload"[^>]*>([\s\S]*?)<\/script>/u);
-if (!match) throw new Error("Benchmark HTML 中未找到压缩 payload。");
+const startTag = html.indexOf('<script id="payload"');
+if (startTag < 0) throw new Error("Benchmark HTML 中未找到压缩 payload。");
+const contentStart = html.indexOf(">", startTag) + 1;
+const contentEnd = html.indexOf("</script>", contentStart);
+if (contentStart <= 0 || contentEnd < contentStart)
+	throw new Error("Benchmark HTML 中未找到压缩 payload。");
 const payload = JSON.parse(
-	gunzipSync(Buffer.from(match[1].trim(), "base64")).toString("utf8"),
+	gunzipSync(
+		Buffer.from(html.slice(contentStart, contentEnd).trim(), "base64"),
+	).toString("utf8"),
 ) as {
 	macroxue: {
 		values: Record<
@@ -91,7 +97,7 @@ const output = rootPath(
 		? `${tonedSchema === "snow-jiandao-toned" ? "liandao" : "huandao"}-keyboard-heat.svg`
 		: is21x26
 			? "shenyun-final-m2-d2-cgx-keyboard-heat.svg"
-			: "shenyun-ued-3158ce08b5bc-keyboard-heat.svg",
+			: "shenyun-10aaf1dda23f-keyboard-heat.svg",
 );
 if (process.argv.includes("--check")) {
 	if (readFileSync(output, "utf8") !== svg)
