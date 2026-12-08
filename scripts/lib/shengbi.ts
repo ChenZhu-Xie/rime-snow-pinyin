@@ -373,6 +373,12 @@ export function migrateShengbiFixed(
 	const reservedPairs = reservedPattern
 		? new RegExp(reservedPattern)
 		: undefined;
+	const reservedLetterPattern = read(`${schema}.schema.yaml`).match(
+		/reserved_letter_pattern:\s*"([^"]+)"/u,
+	)?.[1];
+	const reservedLetters = reservedLetterPattern
+		? new RegExp(reservedLetterPattern)
+		: undefined;
 	const fallback = loadVacancyFallbackSyllables();
 	// Rime Projection 逐项改写 derive；规范占桶取最终分支，不能把只接受
 	// 旧拼写的其他分支也算作占桶。词语查询则必须覆盖所有 derive 声母。
@@ -422,6 +428,7 @@ export function migrateShengbiFixed(
 				for (const code of firstAuxiliary
 					? [main, main + firstAuxiliary]
 					: [main]) {
+					if (reservedLetters?.test(code)) continue;
 					const pool = pairPools.get(code) ?? new Map<string, number>();
 					pool.set(
 						entry.word,
@@ -440,36 +447,39 @@ export function migrateShengbiFixed(
 				return [code, text.split(" ")[0]];
 			}),
 	);
-	// 莲道联合分配 SS／SSB；显式首选也不能在另一声声路径重复占位。
-	// 其他方案继续保留各自现有合同。
-	const uniquePairs =
-		schema === "snow_liandao"
-			? new Map(
-					[
-						...allocateUnique(
-							new Map(
-								[...pairPools].map(([code, pool]) => [
-									code,
-									[...pool]
-										.filter(
-											([word, weight]) =>
-												weight >= 1_000 && isGeneralFixedWord(word),
-										)
-										.map(([word, weight]) => ({
-											word,
-											weight,
-											preferred: fixedRows.get(code) === word,
-										})),
-								]),
-							),
-							(code) => code.length,
-							(a, b) =>
-								Number(b.preferred) - Number(a.preferred) ||
-								compareFunctional(a, b),
+	// 莲道、兰道、兰拼联合分配 SS／SSB；显式首选也不能在另一声声路径重复占位。
+	// 经典键道与经典三拼继续保留各自现有合同。
+	const usesUniquePairs =
+		schema === "snow_liandao" ||
+		schema === "snow_landao" ||
+		schema === "snow_lanpin";
+	const uniquePairs = usesUniquePairs
+		? new Map(
+				[
+					...allocateUnique(
+						new Map(
+							[...pairPools].map(([code, pool]) => [
+								code,
+								[...pool]
+									.filter(
+										([word, weight]) =>
+											weight >= 1_000 && isGeneralFixedWord(word),
+									)
+									.map(([word, weight]) => ({
+										word,
+										weight,
+										preferred: fixedRows.get(code) === word,
+									})),
+							]),
 						),
-					].map(([code, choice]) => [code, choice.word]),
-				)
-			: undefined;
+						(code) => code.length,
+						(a, b) =>
+							Number(b.preferred) - Number(a.preferred) ||
+							compareFunctional(a, b),
+					),
+				].map(([code, choice]) => [code, choice.word]),
+			)
+		: undefined;
 	if (uniquePairs) {
 		used.clear();
 		for (const [word, code] of covered)
@@ -631,19 +641,54 @@ export function migrateShengbiFixed(
 	}
 	for (const pool of singles.values())
 		pool.sort((a, b) => b.weight - a.weight || compareText(a.word, b.word));
+	const nonHanSuffixes = new Map<string, string[]>();
+	const erjianPreservedLetters = new Map<string, string[]>();
+	section = "";
+	for (const line of lines) {
+		if (line.startsWith("#")) {
+			section = line.slice(1).trim();
+			continue;
+		}
+		if (!line.includes("\t")) continue;
+		const [code, text] = line.split("\t");
+		const suffixes = text
+			.split(" ")
+			.filter(
+				(word) => word && word !== "∅" && !/^\p{Script=Han}+$/u.test(word),
+			);
+		if (suffixes.length > 0) {
+			nonHanSuffixes.set(code, suffixes);
+			if (section === "二简词" && code.length === 2) {
+				erjianPreservedLetters.set(code, suffixes);
+			}
+		}
+	}
 	section = "";
 	const output: string[] = [];
 	for (const line of lines) {
 		if (line.startsWith("#")) {
 			section = line.slice(1).trim();
+			if (uniquePairs && section === "声声辅简词") continue;
 			output.push(line);
 			if (uniquePairs && section === "二简词") {
-				output.push(
-					...[...uniquePairs]
-						.filter(([code]) => code.length === 2)
-						.sort()
-						.map(([code, word]) => `${code}\t${word}`),
-				);
+				const emittedPairCodes = new Set<string>();
+				const twoKeyPairs = [...uniquePairs]
+					.filter(([code]) => code.length === 2)
+					.sort();
+				for (const [code, word] of twoKeyPairs) {
+					emittedPairCodes.add(code);
+					const suffixes = nonHanSuffixes.get(code);
+					output.push(
+						suffixes
+							? `${code}\t${word} ${suffixes.join(" ")}`
+							: `${code}\t${word}`,
+					);
+				}
+				for (const [code, suffixes] of [...erjianPreservedLetters].sort()) {
+					if (!emittedPairCodes.has(code)) {
+						output.push(`${code}\t∅ ${suffixes.join(" ")}`);
+					}
+				}
 				output.push(
 					"# 声声辅简词",
 					...[...uniquePairs]
@@ -658,7 +703,11 @@ export function migrateShengbiFixed(
 				);
 			continue;
 		}
-		if (section === "630" || (uniquePairs && section === "二简词")) continue;
+		if (
+			section === "630" ||
+			(uniquePairs && (section === "二简词" || section === "声声辅简词"))
+		)
+			continue;
 		if (!line.includes("\t")) {
 			output.push(line);
 			continue;

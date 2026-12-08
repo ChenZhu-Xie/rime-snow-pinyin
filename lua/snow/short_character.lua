@@ -36,8 +36,9 @@ end
 function filter.init(env)
   env.short_codes, env.abb_codes = filter.load_codes(env)
   env.profile = os.getenv("SNOW_SHORT_PROFILE") == "1"
-  if env.engine.schema and env.engine.schema.schema_id == "snow_liandao" then
-    env.shortcut_owners = shortcut_priority.load("snow_liandao")
+  local id = env.engine.schema and env.engine.schema.schema_id
+  if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
+    env.shortcut_owners = shortcut_priority.load(id)
   end
 end
 

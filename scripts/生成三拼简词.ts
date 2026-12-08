@@ -30,7 +30,7 @@ const dictionaries = [
 ];
 const mapping = JSON.parse(
 	readFileSync(
-		join(root, "docs", "shenyun-ued-3158ce08b5bc-mapping.json"),
+		join(root, "docs", "shenyun-10aaf1dda23f-mapping.json"),
 		"utf8",
 	),
 ) as { scheme: string; codes: Record<string, string | null> };

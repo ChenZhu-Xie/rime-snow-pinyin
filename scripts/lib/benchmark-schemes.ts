@@ -60,7 +60,7 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "oc21-shape",
 		schemaId: "snow_landao",
-		name: "冰雪兰道（UED-3158ce08b5bc 21×21）",
+		name: "冰雪兰道（10aaf1dda23f 21×21）",
 		shortName: "冰雪兰道",
 		capacity: "21x21",
 		soundLayout: "oc21",
@@ -71,13 +71,13 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "oc21-tone",
 		schemaId: "snow_lanpin",
-		name: "冰雪兰拼（UED-3158ce08b5bc 21×21）",
+		name: "冰雪兰拼（10aaf1dda23f 21×21）",
 		shortName: "冰雪兰拼",
 		capacity: "21x21",
 		soundLayout: "oc21",
 		auxiliaryMode: "tone",
 		fixedFile: "snow_lanpin.fixed.txt",
-		auxiliaryOrder: "12/213/23",
+		auxiliaryOrder: "12/213/21",
 	},
 	{
 		id: "qingyun",
@@ -175,7 +175,7 @@ const semantics = {
 };
 const qzMapping = JSON.parse(
 	readFileSync(
-		rootPath("docs", "shenyun-ued-3158ce08b5bc-mapping.json"),
+		rootPath("docs", "shenyun-10aaf1dda23f-mapping.json"),
 		"utf8",
 	),
 ) as { codes: Record<string, string | null> };

@@ -29,7 +29,7 @@ const fixture = JSON.parse(
 			scriptDirectory,
 			"..",
 			"docs",
-			"shenyun-ued-3158ce08b5bc-mapping.json",
+			"shenyun-10aaf1dda23f-mapping.json",
 		),
 		"utf8",
 	),
@@ -43,7 +43,7 @@ const fixtureHash = createHash("sha256")
 	.update(JSON.stringify(fixture.codes))
 	.digest("hex");
 if (
-	fixture.scheme !== "UED-3158ce08b5bc" ||
+	fixture.scheme !== "10aaf1dda23f" ||
 	fixtureHash !== fixture.mappingSha256
 ) {
 	throw new Error("神韵映射快照的方案标识或 SHA256 不一致。");
@@ -59,11 +59,11 @@ for (const [syllable, code] of Object.entries(fixture.codes)) {
 }
 if (fixtureFailures.length > 0) {
 	throw new Error(
-		`神韵 UED-3158ce08b5bc 映射核验失败：\n${fixtureFailures.join("\n")}`,
+		`神韵 10aaf1dda23f 映射核验失败：\n${fixtureFailures.join("\n")}`,
 	);
 }
 console.log(
-	`神韵 UED-3158ce08b5bc 映射核验通过：${Object.keys(fixture.codes).length}/421 音节，SHA256 ${fixtureHash}。`,
+	`神韵 10aaf1dda23f 映射核验通过：${Object.keys(fixture.codes).length}/421 音节，SHA256 ${fixtureHash}。`,
 );
 
 const pronunciationMap = new Map<string, string[][]>();
@@ -143,13 +143,13 @@ function fixedCodeMatches(
 	if (sounds.some((sound) => !sound)) return false;
 	const firstSound = sounds[0];
 	if (!firstSound) return false;
-	if (section === "# 二简词") {
+	if (section === "# 二简词" || section === "# 声声辅简词") {
 		const secondSound = sounds[1];
 		if (!secondSound) return false;
 		return (
 			pinyin.length === 2 &&
 			wordLength(word) === 2 &&
-			firstSound[0] + secondSound[0] === code &&
+			firstSound[0] + secondSound[0] === code.slice(0, 2) &&
 			initialPairCodes(
 				file === "snow_landao.fixed.txt" ? "oc21-shape" : "oc21-tone",
 				word,
@@ -207,6 +207,13 @@ function codeBelongsToSection(file: string, section: string, code: string) {
 		);
 	if (section === "# 二简词")
 		return code.length === 2 && [...code].every((key) => mainKeys.has(key));
+	if (section === "# 声声辅简词")
+		return (
+			code.length === 3 &&
+			mainKeys.has(code[0]) &&
+			mainKeys.has(code[1]) &&
+			auxiliaryKeys.has(code[2])
+		);
 	if (section === "# 630")
 		return (
 			(code.length === 2 || code.length === 3) &&
@@ -324,7 +331,7 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 			) {
 				fixedFailures.push(`${section} ${code}→${word} 与现行神韵编码不一致`);
 			}
-			const wordSet = section === "# 单字" ? singleWords : phraseWords;
+			const wordSet = wordLength(word) === 1 ? singleWords : phraseWords;
 			if (wordSet.has(word)) fixedFailures.push(`${section} 重复固顶“${word}”`);
 			wordSet.add(word);
 			entries.push({ section, code, word });

@@ -1063,7 +1063,10 @@ function alignEligibleFixedContent(fixed: string, source: string): string {
 		"jiu3",
 		"shi2",
 	];
-	// 数字必须跟随对应汉字的现行音码；先移走旧物理码，随后统一对齐首选。
+	// 仅在进入当前布局的数字重算前剥离旧布局残留的纯汉字三码单字，避免与新数字三码冲突；
+	// 随后的 refreshShapeThirds 会按当前布局重新生成全部三码单字。
+	const isShapeThird = (code: string) =>
+		target.auxiliary === "shape" && /^[a-z][^aviuo][aviuo]$/u.test(code);
 	const rows = source.split("\n");
 	const aliases = new Map<string, string[]>();
 	for (let index = 0; index < rows.length; index += 1) {
@@ -1071,7 +1074,15 @@ function alignEligibleFixedContent(fixed: string, source: string): string {
 		if (!candidates || code.startsWith("#")) continue;
 		const values = candidates.split(" ");
 		const digits = values.filter((value) => numberWordByDigits.has(value));
-		if (digits.length === 0) continue;
+		if (digits.length === 0) {
+			if (
+				isShapeThird(code) &&
+				values.every((value) => /^\p{Script=Han}$/u.test(value))
+			) {
+				rows[index] = "";
+			}
+			continue;
+		}
 		const remaining = values.filter((value) => !numberWordByDigits.has(value));
 		rows[index] = `${code}\t${remaining.join(" ")}`;
 		for (const digit of digits) {
