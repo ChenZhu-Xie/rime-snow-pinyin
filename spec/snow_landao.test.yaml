@@ -414,10 +414,10 @@ deploy:
       - send: ors
         assert: cand[1].text:match("^%d+年%d+月%d+日%d+时%d+分%d+秒$") ~= nil
       # 以词定字：`[` 取首字、`]` 取末字
-      # 补首位形辅排除同码的「消防人员」，以词定字不依赖内核的跨词长排序。
-      - send: "xfryv"
+      # 补两位形辅排除其他长词，并跨过首选后置的中间状态。
+      - send: "xfryvi"
         assert: cand[1].text == "熙攘"
-      - send: "xfryv["
+      - send: "xfryvi["
         assert: commit == "熙"
       # 词不在首选时先用方向键选中再定字
       - send: "jpdz{Down}]"

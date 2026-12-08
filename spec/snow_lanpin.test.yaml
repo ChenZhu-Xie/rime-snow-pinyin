@@ -524,11 +524,11 @@ deploy:
         assert: cand[1].text == "鳌" and has("嶅") and rank("嶅") > rank("鳌")
       - send: rzv1k
         assert: page("嶅")
-      # 旧内核同码首选「消防人员」；补入「熙攘」首字调辅后再验证取首字。
-      - send: "xfryi"
-        assert: cand[1].text == "熙攘"
-      - send: "xfryi["
-        assert: commit == "熙"
+      # 补两字调辅后两版都首选「息壤」；中间首选「熙攘」已让位。
+      - send: "xfryiu"
+        assert: cand[1].text == "息壤"
+      - send: "xfryiu["
+        assert: commit == "息"
       # 上游以第三候选「蔷薇」取末字；本地用 jpdz 的非首选「剪刀」验证同一操作。
       - send: "jpdz{Down}]"
         assert: commit == "刀"
