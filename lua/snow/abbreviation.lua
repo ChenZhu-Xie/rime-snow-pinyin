@@ -80,7 +80,7 @@ function processor.func(key_event, env)
   local text = selection.text
   -- 重复出来的部分，分别接在这个词的前面和后面
   local before, after = "", ""
-  if incoming == "[" and length == 1 or incoming == "A" then -- 重复一字词、多字词
+  if incoming == "]" and length == 1 or incoming == "A" then -- 重复一字词、多字词
     after = text
   elseif lookup[incoming] ~= nil then -- 重复并插入
     after = lookup[incoming] .. text

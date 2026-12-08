@@ -26,9 +26,9 @@ script: |
 deploy:
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: commit == "不是"
-      - send: "bu]"
+      - send: "bu["
         assert: commit == "不是"
   schema_options_menu:
     # 每条 send 都创建新会话，菜单与临时模式的前置按键必须包含在同一条输入内。
@@ -174,10 +174,10 @@ deploy:
         assert: commit == "一"
       - send: "yo]"
         assert: commit == "个"
-      # 单字定字：[ 重复该字，] 在该字后追加「是」
-      - send: "kv["
-        assert: commit == "清清"
+      # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "kv]"
+        assert: commit == "清清"
+      - send: "kv["
         assert: commit == "清是"
       # 单字的「韵」码：7 个，只有二根及以上字可能有此种编码
       - send: "e"

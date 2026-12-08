@@ -70,13 +70,13 @@ deploy:
         assert: (cand[1].text == "每个") or error(failure_probe())
   connector_trial:
     tests:
-      - send: "bp]"
+      - send: "bp["
         assert: (cand[1].text == "摆上" and comment("摆上"):find("__上",1,true) == 1) or error(failure_probe())
       - send: "bS"
         assert: (cand[1].text == "不时" and comment("不时"):find("__时",1,true) == 1) or error(failure_probe())
-      - send: "b]"
+      - send: "b["
         assert: (cand[1].text == "不是") or error(failure_probe())
-      - send: "bh]e{BackSpace}"
+      - send: "bh[e{BackSpace}"
         assert: (cand[1].text == "不是") or error(failure_probe())
       - send: "brG"
         assert: (cand[1].text == "比过" and cand[2].text == "比个") or error(failure_probe())
@@ -116,15 +116,15 @@ deploy:
         assert: (cand[1].text == "并没有" and preedit == "bkmo·Y") or error(failure_probe())
       - send: "bkmoYao{BackSpace}{BackSpace}{BackSpace}"
         assert: (not cand[1].comment:find("__",1,true)) or error(failure_probe())
-      - send: "b]{BackSpace}"
+      - send: "b[{BackSpace}"
         assert: (cand[1].text == "不" and preedit == "b") or error(failure_probe())
       - send: "bG{Escape}"
         assert: (tostring(#cand) == "0" and commit == nil) or error(failure_probe())
-      - send: "b]b"
+      - send: "b[b"
         assert: (commit == "不是" and preedit == "b") or error(failure_probe())
       - send: "bkmoYao{BackSpace}b"
         assert: (commit == "并没有" and preedit == "b") or error(failure_probe())
-      - send: "b] "
+      - send: "b[ "
         assert: (commit == "不是") or error(failure_probe())
   sbs:
     tests:
@@ -154,7 +154,7 @@ deploy:
     tests:
       - send: "yo"
         assert: (cand[1].text == "也") or error(failure_probe())
-      - send: "yo]"
+      - send: "yo["
         assert: (commit == nil and utf8.len(cand[1].text) == 2 and cand[1].comment:find("__是",1,true) == 1) or error(failure_probe())
   adaptive_append_readonly:
     tests:
@@ -162,21 +162,21 @@ deploy:
         assert: (append_order("full",true)) or error(failure_probe())
       - send: "bs"
         assert: (append_order("short",true)) or error(failure_probe())
-      - send: "b]b]b]bhsf"
+      - send: "b[b[b[bhsf"
         assert: (commit == "不是不是不是" and append_order("full",false)) or error(failure_probe())
       - send: "bs"
         assert: (append_order("short",false)) or error(failure_probe())
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: (cand[1].text == "不是" and commit == nil) or error(failure_probe())
-      - send: "bh]"
+      - send: "bh["
         assert: (cand[1].text == "不是" and commit == nil) or error(failure_probe())
   short_shape_and_stroke_sources:
     tests:
       - send: "jruaa"
         assert: (cand[1].text == "几" and commit == nil) or error(failure_probe())
-      - send: "b["
+      - send: "b]"
         assert: (commit == "不不") or error(failure_probe())
   word_length_selection:
     tests:

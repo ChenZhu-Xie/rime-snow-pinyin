@@ -44,16 +44,17 @@ end
 connector.processor.init(env)
 assert(ctx.options.connector_mode == true, "new schema defaults to connectors")
 ctx.input = "s";ctx.caret_pos = 1;segment._end = 1
-assert(connector.processor.func(key("]"), env) == snow.kAccepted)
-assert(ctx:get_property("snow_connector") == "]" and #output == 0)
+assert(connector.processor.func(key("]"), env) == snow.kNoop, "right bracket must reach single-character repetition")
+assert(connector.processor.func(key("["), env) == snow.kAccepted)
+assert(ctx:get_property("snow_connector") == "[" and #output == 0)
 connector.processor.func(key("a"), env)
-assert(ctx.input == "sa" and ctx:get_property("snow_connector") == "]")
+assert(ctx.input == "sa" and ctx:get_property("snow_connector") == "[")
 connector.processor.func(key(snow.kBackSpace), env)
-assert(ctx.input == "s" and ctx:get_property("snow_connector") == "]")
+assert(ctx.input == "s" and ctx:get_property("snow_connector") == "[")
 connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "s" and ctx:get_property("snow_connector") == "")
 ctx.input = "khwi";ctx.caret_pos = 4;segment._end = 4
-assert(connector.processor.func(key("]"), env) == snow.kNoop, "multi-character cores retain old select-character handling")
+assert(connector.processor.func(key("["), env) == snow.kNoop, "multi-character cores retain old select-character handling")
 ctx.input = "x";ctx.caret_pos = 1;segment._end = 1
 ctx.options.connector_mode = true
 assert(connector.processor.func(key("J"), env) == snow.kAccepted)
@@ -149,16 +150,16 @@ local candidates = {}
 _G.yield = function(c) candidates[#candidates + 1] = c end
 local fenv = { engine = env.engine }
 connector.filter.init(fenv)
-ctx.input = "s";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "]")
+ctx.input = "s";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "[")
 local no_candidates = { iter = function() return function() return nil end end }
 connector.filter.func(no_candidates, fenv)
 assert(candidates[1].text == "三是" and candidates[1].comment:find("__是", 1, true) == 1)
 for _, c in ipairs(candidates) do assert(utf8.len(c.text) == 2 and c.text:sub(-3) == "是") end
-assert(candidates[1].preedit == "s·]")
+assert(candidates[1].preedit == "s·[")
 ctx.input = "ba";ctx.caret_pos = 2;segment._end = 2;candidates = {}
 connector.filter.func(no_candidates, fenv)
 assert(#candidates > 0 and candidates[1].text:sub(-3) == "上", "empty shi bucket falls back to shang")
--- A missing index must never append to a multi-character native candidate for ].
+-- A missing index must never append to a multi-character native candidate for [.
 fenv.connector_index = "";candidates = {}
 local n = 0
 connector.filter.func({ iter = function() return function()
@@ -201,8 +202,8 @@ for _, id in ipairs({ "snow_hepin", "snow_huandao" }) do
   ctx.options.connector_mode = true
   ctx.input = "b";ctx.caret_pos = 1;segment._end = 1
   local commits = #output
-  assert(connector.processor.func(key("]"), env) == snow.kAccepted)
-  assert(ctx:get_property("snow_connector") == "]" and #output == commits)
+  assert(connector.processor.func(key("["), env) == snow.kAccepted)
+  assert(ctx:get_property("snow_connector") == "[" and #output == commits)
   connector.filter.init(fenv);candidates = {}
   connector.filter.func(empty, fenv)
   assert(candidates[1].text == "不是" and candidates[1].comment:find("__是", 1, true) == 1)
@@ -210,7 +211,7 @@ for _, id in ipairs({ "snow_hepin", "snow_huandao" }) do
     connector.processor.func(key("u"), env)
     assert(ctx.input == "bu" and #output == commits)
     connector.processor.func(key(snow.kBackSpace), env)
-    assert(ctx.input == "b" and ctx:get_property("snow_connector") == "]")
+    assert(ctx.input == "b" and ctx:get_property("snow_connector") == "[")
   end
   connector.processor.func(key(snow.kBackSpace), env)
   assert(ctx:get_property("snow_connector") == "" and ctx.input == "b")

@@ -53,7 +53,7 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 		expect(coverage.get("不让")).toBe("bR");
 		expect(
 			[...coverage.values()].every((code) =>
-				/^(?:[a-z][A-Z]|[a-z]{1,2}\])$/u.test(code),
+				/^(?:[a-z][A-Z]|[a-z]{1,2}\[)$/u.test(code),
 			),
 		).toBe(true);
 		if (schema !== "snow_huandao") {
@@ -61,13 +61,13 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 			expect(coverage.get("比较")).toBe("bJ");
 			if (schema === "snow_hedao") {
 				expect(coverage.get("并未")).toBe("bY");
-				expect(coverage.get("马上")).toBe("ma]");
+				expect(coverage.get("马上")).toBe("ma[");
 			} else {
 				expect(coverage.get("不想")).toBe("bY");
 				expect(coverage.has("并未")).toBe(false);
 			}
 			expect(coverage.has("北外")).toBe(false);
-			expect(coverage.get("早上")).toBe("zl]");
+			expect(coverage.get("早上")).toBe("zl[");
 		}
 		const owners = new Map(
 			readFileSync(`lua/snow/shortcut_owners/${schema}.txt`, "utf8")

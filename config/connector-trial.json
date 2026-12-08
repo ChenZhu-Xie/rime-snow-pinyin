@@ -255,7 +255,7 @@
 						}
 					]
 				},
-				"]": {
+				"[": {
 					"default": "是",
 					"ordered": true,
 					"singleOnly": true,
@@ -543,7 +543,7 @@
 						}
 					]
 				},
-				"]": {
+				"[": {
 					"default": "是",
 					"ordered": true,
 					"singleOnly": true,
@@ -565,7 +565,7 @@
 		"snow_huandao": {
 			"benchmark": "huandao",
 			"keys": {
-				"]": {
+				"[": {
 					"default": "是",
 					"ordered": true,
 					"singleOnly": true,

@@ -112,9 +112,9 @@ deploy:
         assert: commit == "把把"
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: commit == "不是"
-      - send: "bja]"
+      - send: "bja["
         assert: commit == "不是"
   short_shape_and_stroke_sources:
     tests:
@@ -202,10 +202,10 @@ deploy:
         assert: cand[1].text == "都"
       - send: p
         assert: cand[1].text == "跑"
-      # 单字定字：[ 重复该字，] 在该字后追加「是」
-      - send: "p["
-        assert: commit == "跑跑"
+      # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "p]"
+        assert: commit == "跑跑"
+      - send: "p["
         assert: (commit == "怕是") or error("adaptive commit=" .. tostring(commit))
       - send: xh
         assert: cand[1].text == "学"

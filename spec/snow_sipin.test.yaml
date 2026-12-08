@@ -27,7 +27,7 @@ deploy:
     tests:
       - send: "bvia{Control+period}:{Control+period}bvia"
         assert: cand[1].text == "不适" and pinned(1)
-      - send: "b]"
+      - send: "b["
         assert: commit == "不是"
   adaptive_append_pin_shi:
     patch:
@@ -35,13 +35,13 @@ deploy:
     tests:
       - send: "bvia{Control+period}:{Control+period}bvia"
         assert: cand[1].text == "本是" and pinned(1)
-      - send: "b]"
+      - send: "b["
         assert: commit == "本是"
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: commit == "不是"
-      - send: "bua]"
+      - send: "bua["
         assert: commit == "不是"
   # 整句模式
   sentence:
@@ -131,14 +131,14 @@ deploy:
       - send: xq
         assert: cand[1].text == "下去"
       # 以词定字：[ 取词首，] 取词尾
-      - send: "xq["
-        assert: commit == "下"
       - send: "xq]"
+        assert: commit == "下"
+      - send: "xq["
         assert: commit == "去"
-      # 单字定字：[ 重复该字，] 在该字后追加「是」
-      - send: "yi["
-        assert: commit == "吃吃"
+      # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "yi]"
+        assert: commit == "吃吃"
+      - send: "yi["
         assert: commit == "吃是"
       # 首选后置
       # 语义集中的区块（「事物代词」），码长成组

@@ -218,20 +218,20 @@ if (import.meta.main) {
 		for (const [key, c] of Object.entries(config.keys)) {
 			if (
 				!/^[bpmfdtnlgkhjqwvxrzcsy]$/.test(key) &&
-				!(key === "]" && c.singleOnly)
+				!(key === "[" && c.singleOnly)
 			)
 				throw new Error(key);
 			validateBuckets(c);
 			buckets.set(key, new Map());
 			lua.push(
-				`    ${key === "]" ? `[${JSON.stringify(key)}]` : key} = ${JSON.stringify(c.default)},`,
+				`    ${key === "[" ? `[${JSON.stringify(key)}]` : key} = ${JSON.stringify(c.default)},`,
 			);
 			for (const role of c.roles) {
 				for (const reading of role.readings) {
 					const main = pronunciationCodes(config.benchmark, role.char, [
 						reading,
 					]).find((c) => c.mainLength === 2 && c.auxiliaryLength === 0)?.code;
-					if (key !== "]" && main?.[0] !== key)
+					if (key !== "[" && main?.[0] !== key)
 						throw new Error(`Initial mismatch ${schema}/${key}/${role.char}`);
 				}
 				const values = byChar.get(role.char) ?? [];
@@ -241,7 +241,7 @@ if (import.meta.main) {
 		}
 		lua.push("  },");
 		if (onlySchema && schema !== onlySchema) continue;
-		if (config.keys["]"]?.singleOnly) {
+		if (config.keys["["]?.singleOnly) {
 			const singles = new Set<string>();
 			for (const line of readFileSync(
 				rootPath("snow_pinyin.dict.yaml"),

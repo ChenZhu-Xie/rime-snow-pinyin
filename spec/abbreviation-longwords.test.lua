@@ -16,17 +16,18 @@ local processor = require "snow.abbreviation"
 
 local function run(layout, input, incoming, options)
   options = options or {}
+  local selected = options.text or "科学"
   committed = nil
   local context = {
     input = input,
     composition = { toSegmentation = function() return { back = function()
       return { has_tag = function() return true end }
     end } end },
-    get_selected_candidate = function() return { text = "科学" } end,
+    get_selected_candidate = function() return { text = selected } end,
     get_option = function(_, name) return options[name] or false end,
     clear = function() end,
     confirm_current_selection = function() end,
-    commit = function() committed = (committed or "") .. "科学" end,
+    commit = function() committed = (committed or "") .. selected end,
   }
   local env = { engine = { context = context, schema = { config = {
     get_string = function(_, path)
@@ -42,6 +43,15 @@ local function run(layout, input, incoming, options)
     ctrl = function() return options.ctrl or false end,
     caps = function() return options.caps or false end }
   return processor.func(event, env), committed
+end
+
+local repeated, repeated_text = run("21x21", "yi", "]", { text = "一" })
+assert(repeated == 1 and repeated_text == "一一", "right bracket repeats a single character")
+local left, left_text = run("21x21", "yi", "[", { text = "一" })
+assert(left == 2 and left_text == nil, "left bracket must reach adaptive ×是 selection")
+for _, bracket in ipairs({ "[", "]" }) do
+  local result, text = run("21x21", "kf", bracket)
+  assert(result == 2 and text == nil, "both brackets retain word-character selection for multi-character candidates")
 end
 
 for _, incoming in ipairs({ "G", "D", "L" }) do

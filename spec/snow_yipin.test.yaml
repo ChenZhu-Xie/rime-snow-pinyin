@@ -20,7 +20,7 @@ script: |
 deploy:
   adaptive_append_shi:
     tests:
-      - send: "wj{Release+w}{Release+j}]"
+      - send: "wj{Release+w}{Release+j}["
         assert: commit == "不是"
   schema_menu:
     tests:
@@ -48,10 +48,10 @@ deploy:
         assert: commit == nil and preedit == nil and cand[1] == nil
   select_character:
     tests:
-      # 单字定字：[ 重复该字，] 在该字后追加「是」
-      - send: sgi{Release+s}{Release+g}{Release+i}[
-        assert: commit == "冰冰"
+      # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: sgi{Release+s}{Release+g}{Release+i}]
+        assert: commit == "冰冰"
+      - send: sgi{Release+s}{Release+g}{Release+i}[
         assert: commit == "冰是"
   statistics:
     tests:

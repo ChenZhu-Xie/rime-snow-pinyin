@@ -32,7 +32,7 @@ export function generateRoutes(
 			for (const input of inputs) {
 				for (const tail of tails) {
 					// 四拼的标准词码支持首音节的原始前缀；不擅自补全它，
-					// 否则 b] 会绕过 bvia 上的置顶、学习和后置排序。
+					// 否则 b[ 会绕过 bvia 上的置顶、学习和后置排序。
 					const first = schema === "snow_sipin" ? input : code;
 					const route = `${input}\t${pairCode(schema, first, tail)}`;
 					const values = routes.get(route) ?? new Set<string>();

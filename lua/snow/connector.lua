@@ -74,7 +74,7 @@ function processor.init(env)
   env.connector_defaults = defaults[id] or {}
   env.connector_long_single = id == "snow_hepin"
   env.connector_singles = ""
-  if env.connector_defaults["]"] then
+  if env.connector_defaults["["] then
     local file = io.open(rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. id .. "_single.txt", "r")
     if file then env.connector_singles = file:read("*a") or ""; file:close() end
   end
@@ -162,11 +162,11 @@ function processor.func(key_event, env)
     return snow.kNoop
   end
   local incoming = utf8.char(key_event.keycode)
-  if incoming == "]" and not active and env.connector_defaults["]"] and single_legal(env, context.input) then
+  if incoming == "[" and not active and env.connector_defaults["["] and single_legal(env, context.input) then
     local segment = context.composition:toSegmentation():back()
     env.connector_selection = segment and segment.selected_index or nil
     context:set_property(base_property, context.input)
-    context:set_property(property, "]")
+    context:set_property(property, "[")
     context:refresh_non_confirmed_composition()
     return snow.kAccepted
   end
@@ -188,8 +188,8 @@ function processor.func(key_event, env)
   end
   if not active then return snow.kNoop end
   if incoming:match("^[aeuio]$") then
-    local allowed = context:get_property(property) == "]" and single_legal(env, context.input .. incoming)
-      or context:get_property(property) ~= "]" and legal(context.input .. incoming, env.connector_long_single)
+    local allowed = context:get_property(property) == "[" and single_legal(env, context.input .. incoming)
+      or context:get_property(property) ~= "[" and legal(context.input .. incoming, env.connector_long_single)
     if allowed then
       context:push_input(incoming)
     end
@@ -322,7 +322,7 @@ function filter.func(translation, env)
   else
     local count = 0
     for core in translation:iter() do
-      if core._end == #input and han(core.text) and (key ~= "]" or utf8.len(core.text) == 1) then
+      if core._end == #input and han(core.text) and (key ~= "[" or utf8.len(core.text) == 1) then
         local comment = "__" .. tail .. (core.comment and core.comment ~= "" and " " .. core.comment or "")
         local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, comment)
         candidate.preedit = preedit(context, key)

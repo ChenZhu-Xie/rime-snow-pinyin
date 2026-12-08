@@ -18,7 +18,7 @@ test("调辅双拼查标准四主码，不把单字调码塞进词码中间", ()
 	expect(pairCode("snow_sanpin", "bja", "sfa")).toBe("bjsf");
 });
 
-test("莲道的 ] 路由随 WSX 四列带调音码重建，并保留一键前缀的真实读音", () => {
+test("莲道的 [ 路由随 WSX 四列带调音码重建，并保留一键前缀的真实读音", () => {
 	const result = generateRoutes("snow_liandao", "speller/algebra", [
 		"bu4",
 		"bing1",

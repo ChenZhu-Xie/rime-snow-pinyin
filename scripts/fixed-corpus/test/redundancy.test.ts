@@ -28,9 +28,10 @@ test("structure abbreviations mirror the Lua processor", () => {
 	const oneCharacter = new Map(
 		generateAbbreviations("人").map(({ trigger, word }) => [trigger, word]),
 	);
-	assert.equal(oneCharacter.get("["), "人人");
-	assert.equal(oneCharacter.get("]"), "人是");
+	assert.equal(oneCharacter.get("]"), "人人");
+	assert.equal(oneCharacter.get("["), "人是");
 	assert.equal(twoCharacters.has("]"), false);
+	assert.equal(twoCharacters.has("["), false);
 	assert.equal(oneCharacter.get("G"), "人个");
 	assert.equal(generateAbbreviations("春夏秋冬").length, 0);
 });
@@ -83,7 +84,7 @@ test("detects structural abbreviations without requiring a fixed base", () => {
 	assert.deepEqual(findStructuralAbbreviation("慢慢"), {
 		word: "慢慢",
 		base: "慢",
-		trigger: "[",
+		trigger: "]",
 	});
 	assert.deepEqual(findStructuralAbbreviation("测试测试"), {
 		word: "测试测试",

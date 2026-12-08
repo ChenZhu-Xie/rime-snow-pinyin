@@ -140,13 +140,15 @@ test("generated index agrees with configured roles and single-only bracket", () 
 		readFileSync("config/connector-trial.json", "utf8"),
 	);
 	for (const [schema, value] of Object.entries(config.schemas) as any) {
-		expect(Object.keys(value.keys).filter((key) => key !== "]")).toHaveLength(
+		expect(value.keys["]"]).toBeUndefined();
+		expect(value.keys["["].singleOnly).toBe(true);
+		expect(Object.keys(value.keys).filter((key) => key !== "[")).toHaveLength(
 			21,
 		);
 		for (const [key, c] of Object.entries(value.keys) as any) {
 			validateBuckets(c);
 			expect(c.roles.every((role: any) => role.side === "post")).toBe(true);
-			expect((key === "]" ? "的了她" : "的了是她").includes(c.default)).toBe(
+			expect((key === "[" ? "的了她" : "的了是她").includes(c.default)).toBe(
 				false,
 			);
 			const lines = readFileSync(
@@ -159,7 +161,7 @@ test("generated index agrees with configured roles and single-only bracket", () 
 			const counts = new Map<string, number>();
 			for (const line of lines) {
 				const [q, tier, word, , side] = line.split("\t");
-				if (key === "]") {
+				if (key === "[") {
 					expect([...word]).toHaveLength(2);
 					expect(tier).toBe("0");
 					expect(side).toBe("post");

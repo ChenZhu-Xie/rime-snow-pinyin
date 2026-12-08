@@ -418,7 +418,7 @@ export function buildAlternatives(
 			for (const generated of generateAbbreviations(base)) {
 				if (
 					!supportsStructuralAbbreviations(scheme) &&
-					generated.trigger !== "]"
+					generated.trigger !== "["
 				)
 					continue;
 				if (!targetWords.has(generated.word)) continue;

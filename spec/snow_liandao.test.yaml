@@ -81,16 +81,16 @@ deploy:
         assert: commit == "把把"
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: commit == "不是"
-      - send: "bw]"
+      - send: "bw["
         assert: commit == "不是"
   short_shape_and_stroke_sources:
     tests:
-      # 单字 ] 追加「是」，[ 仍重复单字。
-      - send: "b]"
-        assert: commit == "不是"
+      # 单字 [ 追加「是」，] 仍重复单字。
       - send: "b["
+        assert: commit == "不是"
+      - send: "b]"
         assert: commit == "不不"
       - send: skoo
         # kun/sen 等当前同桶；「口」已移到 ss，不能再沿用旧布局的桶内排名。

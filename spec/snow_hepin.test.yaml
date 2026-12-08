@@ -144,7 +144,7 @@ deploy:
         assert: commit == nil and cand[1].text == "纵波"
   bracket_shortcut_dedup:
     tests:
-      - send: "zl]"
+      - send: "zl["
         assert: commit == nil and cand[1].text == "早上" and not cand[1].comment:find("📍", 1, true)
       - send: "zv"
         assert: (commit == nil and cand[1].text == "走势" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
@@ -164,19 +164,19 @@ deploy:
         assert: (commit == "促使") or error(failure_probe())
   connector_trial:
     tests:
-      - send: "ba]"
+      - send: "ba["
         assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true) == 1
       - send: "bV"
         assert: commit == nil and cand[1].text == "不时" and cand[1].comment:find("__时", 1, true) == 1
-      - send: "bu]a{BackSpace}"
+      - send: "bu[a{BackSpace}"
         assert: commit == nil and cand[1].text == "不是" and cand[1].comment:find("__是", 1, true) == 1
-      - send: "b]"
+      - send: "b["
         assert: commit == nil and cand[1].text == "不是" and cand[1].comment:find("__是", 1, true) == 1
-      - send: "b]b"
+      - send: "b[b"
         assert: commit == "不是"
-      - send: "b]{BackSpace}"
+      - send: "b[{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("__", 1, true)
-      - send: "b] "
+      - send: "b[ "
         assert: commit == "不是"
       - send: "xY"
         assert: commit == nil and cand[1].text == "除外" and cand[1].comment:find("__外", 1, true) == 1
@@ -298,9 +298,9 @@ deploy:
         assert: cand[1].text == "输入法" and commit == nil
   adaptive_append_shi:
     tests:
-      - send: "b]"
+      - send: "b["
         assert: commit == nil and cand[1].text == "不是"
-      - send: "bu]"
+      - send: "bu["
         assert: commit == nil and cand[1].text == "不是"
   short_shape_and_stroke_sources:
     tests:
@@ -431,10 +431,10 @@ deploy:
       # 占用桶保留汉字首选，字母固定为大写第 2、小写第 3。
       - send: bn
         assert: cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b"
-      # 单字定字：[ 重复该字，] 进入待确认后置连接
-      - send: "j["
-        assert: commit == "就就"
+      # 单字定字：] 重复该字，[ 进入待确认后置连接
       - send: "j]"
+        assert: commit == "就就"
+      - send: "j["
         assert: commit == nil and cand[1].text == "就是"
       - send: r
         assert: cand[1].text == "人"

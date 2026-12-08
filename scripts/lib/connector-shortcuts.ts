@@ -56,7 +56,7 @@ export function connectorCoverage(
 		string,
 		{ default: string },
 	][]) {
-		const bracket = key === "]";
+		const bracket = key === "[";
 		const first = new Map<string, string>();
 		for (const line of readFileSync(
 			rootPath(`lua/snow/connectors/${schema}_${key}.txt`),
@@ -75,7 +75,7 @@ export function connectorCoverage(
 		if (bracket) {
 			for (const [code, word] of first) {
 				if ([...word].length === 2 && !covered.has(word))
-					covered.set(word, code + "]");
+					covered.set(word, code + "[");
 			}
 			continue;
 		}
@@ -243,12 +243,12 @@ export function connectorShortcutPlan(
 					word,
 					weight: Number(rawWeight),
 					route: "connector",
-					cost: core.length + (key === "]" ? 1 : 2),
+					cost: core.length + (key === "[" ? 1 : 2),
 					rank: pool.size,
 				});
 			pools.set(code, pool);
 		}
-		if (key !== "]")
+		if (key !== "[")
 			for (const core of initials) {
 				if (tiers.has(core) || !ones.has(core)) continue;
 				const code = core + key.toUpperCase(),
