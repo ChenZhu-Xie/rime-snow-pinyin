@@ -40,7 +40,7 @@ function filter.func(translation, env)
     index = index + 1
     if index == fixed_count then
       for _, hint in ipairs(env.hints[input] or {}) do
-        local completion = Candidate("hint", candidate._start, candidate._end, hint.text, hint.code)
+        local completion = Candidate("hint", candidate._start, candidate._end, hint.text, "声声[" .. hint.code .. "]")
         completion.preedit = input
         yield(completion)
       end

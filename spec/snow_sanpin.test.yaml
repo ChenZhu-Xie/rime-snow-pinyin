@@ -165,11 +165,11 @@ deploy:
         assert: (cand[1].text == "冰") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bg
-        assert: has("冰") and comment("冰"):find("〔调 i〕", 1, true)
+        assert: has("冰") and comment("冰"):find("调[i]", 1, true)
       - send: erf
-        assert: has("输入法") and comment("输入法"):find("〔调₂₁₃ ai〕", 1, true)
+        assert: has("输入法") and comment("输入法"):find("调₂₁₃[ai]", 1, true)
       - send: jjjj
-        assert: has("经济基础") and comment("经济基础"):find("〔调₂₃ ai〕", 1, true)
+        assert: has("经济基础") and comment("经济基础"):find("调₂₃[ai]", 1, true)
       - send: bgxh
         assert: has("冰雪")
       - send: jbekaa
@@ -244,23 +244,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₂₂₁₁ uo〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[uo]", 1, true)
       - send: yxu
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₂₂₁₁ ou〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[ou]", 1, true)
       - send: yxuo
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₂₂₁₁ ua〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[ua]", 1, true)
       - send: yxuou
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₂₂₁₁ a〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[a]", 1, true)
       - send: yxuoua
-        assert: has("也许") and not pair_comment("也许"):find("〔调笔₂₂₁₁", 1, true) and commit == nil
+        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·调笔₂₂₁₁", 1, true) and commit == nil
       - send: yxuoua{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₂₂₁₁ a〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[a]", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("〔调笔₁₁₂₂ ua〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·调笔₁₁₂₂[ua]", 1, true)
       - send: yxuauo
         assert: has("也许") and commit == nil
   initial_pair_learning:

@@ -273,17 +273,17 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: "bg"
-        assert: (has("不管") and comment("不管"):find("〔形₁₁₂₂ eu〕",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声·形₁₁₂₂[eu]",1,true) ~= nil) or error(failure_probe())
       - send: "bge"
         assert: (has("不管")) or error(failure_probe())
       - send: "bgeu"
-        assert: (has("不管") and comment("不管"):find("〔形₁₁₂₂ ue〕",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声·形₁₁₂₂[ue]",1,true) ~= nil) or error(failure_probe())
       - send: "bgeuu"
         assert: (has("不管")) or error(failure_probe())
       - send: "bgeuue"
-        assert: (has("不管") and not comment("不管"):find("〔形₁₁₂₂",1,true)) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声", 1, true) and not comment("不管"):find("声声·形₁₁₂₂",1,true)) or error(failure_probe())
       - send: "bgeuue{BackSpace}"
-        assert: (has("不管") and comment("不管"):find("〔形₁₁₂₂ e〕",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声·形₁₁₂₂[e]",1,true) ~= nil) or error(failure_probe())
   six_code_popping:
     tests:
       - send: "bgeuue"
@@ -295,7 +295,7 @@ deploy:
       translator/word_auxiliary_order: "12"
     tests:
       - send: "bg"
-        assert: (has("不管") and comment("不管"):find("〔形₂₂₁₁ ue〕",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声·形₂₂₁₁[ue]",1,true) ~= nil) or error(failure_probe())
       - send: "bgueeu"
         assert: (has("不管") and commit == nil) or error(failure_probe())
   initial_pair_learning:

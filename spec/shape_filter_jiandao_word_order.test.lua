@@ -1,21 +1,11 @@
 package.path = "./lua/?.lua;./lua/?/init.lua;" .. package.path
 
--- The test uses ASCII glyphs as stand-ins for two Han characters; only B order matters.
-utf8 = {
-  codes = function(value)
-    local index = 0
-    return function()
-      index = index + 1
-      if index <= #value then return index, value:byte(index) end
-    end
-  end,
-  char = string.char,
-  len = string.len,
-}
-
 package.loaded["snow.snow"] = {
   current = function(context) return context.current end,
-  sub = function(value, first, last) return value:sub(first, last) end,
+  sub = function(value, first, last)
+    local finish = utf8.offset(value, last + 1)
+    return value:sub(utf8.offset(value, first), finish and finish - 1 or -1)
+  end,
 }
 package.loaded["snow.bihua"] = {
   codes = function() return { "12G" }, true end,
@@ -32,10 +22,11 @@ local context = {
 local env = {
   engine = { schema = { schema_id = "snow_landao" }, context = context },
   shape_elements = { lookup = function(_, char)
-    return ({ X = "rs", Y = "tu", Z = "vw", W = "xy" })[char]
+    return ({ ["甲"] = "rs", ["乙"] = "tu", ["丙"] = "vw", ["丁"] = "xy" })[char]
   end },
   shape_mapping = { r = "a", s = "i", t = "b", u = "o", v = "c", w = "u", x = "d", y = "e" },
   jiandao_shape_cache = {},
+  pair_standard_order = "12", three_word_order = "231", four_word_order = "24",
 }
 
 local function active_state(current)
@@ -49,20 +40,20 @@ local function active_state(current)
   }
 end
 
-local match, _, comment = filter.handle_candidate("XY", "ab", env, active_state("bkxh"))
+local match, _, comment = filter.handle_candidate("甲乙", "ab", env, active_state("bkxh"))
 assert(match and comment == "ab", "full two-character Keytao code must be first B then second B")
-assert(not filter.handle_candidate("XY", "ba", env, active_state("bkxh")), "reverse B order must not match")
+assert(not filter.handle_candidate("甲乙", "ba", env, active_state("bkxh")), "reverse B order must not match")
 
 context.current = "xyz"
-match, _, comment = filter.handle_candidate("XYZ", "bca", env, active_state("xyz"))
+match, _, comment = filter.handle_candidate("甲乙丙", "bca", env, active_state("xyz"))
 assert(match and comment == "bca", "three-character Keytao order must be second, third, first")
 
 context.current = "xyzw"
-match, _, comment = filter.handle_candidate("XYZW", "bd", env, active_state("xyzw"))
+match, _, comment = filter.handle_candidate("甲乙丙丁", "bd", env, active_state("xyzw"))
 assert(match and comment == "bd", "four-character Keytao order must stop after second, fourth")
 
 context.current = "b"
-match, _, comment = filter.handle_candidate("XY", "bo", env, active_state("b"))
+match, _, comment = filter.handle_candidate("甲乙", "bo", env, active_state("b"))
 assert(match and comment == "", "630 shorthand must keep its separate second-character rule")
 
 local sanpin_state = {
@@ -71,19 +62,19 @@ local sanpin_state = {
   sanpin_initial_pair = false,
   sanpin_passthrough = false,
 }
-match, _, comment = filter.handle_candidate("X", "vi", {}, sanpin_state)
+match, _, comment = filter.handle_candidate("甲", "vi", {}, sanpin_state)
 assert(match and comment == "vi", "Three-Code B2 must map horizontal-vertical strokes to VI")
-assert(not filter.handle_candidate("X", "iv", {}, sanpin_state),
+assert(not filter.handle_candidate("甲", "iv", {}, sanpin_state),
   "Three-Code B2 must not reuse the IV tone-key order for horizontal-vertical strokes")
 
 local tone_env = {
   pinyin = { lookup = function(_, char)
-    return ({ X = "x1", Y = "y2", Z = "z3", W = "w4" })[char] or ""
+    return ({ ["甲"] = "x1", ["乙"] = "y2", ["丙"] = "z3", ["丁"] = "w4" })[char] or ""
   end },
 }
 sanpin_state.current = "bx"
-match, _, comment = filter.handle_candidate("X", "", tone_env, sanpin_state)
-assert(match and comment == "〔调 i〕", "two-code character must hint its next tone key")
+match, _, comment = filter.handle_candidate("甲", "", tone_env, sanpin_state)
+assert(match and comment == "调[i]", "two-code character must hint its next tone key")
 
 tone_env.memory = { decode = function() return { "x4" } end }
 local exact_candidate = {
@@ -91,13 +82,13 @@ local exact_candidate = {
     return { to_phrase = function() return { entry = { code = "ignored" } } end }
   end,
 }
-match, _, comment = filter.handle_candidate("X", "", tone_env, sanpin_state, exact_candidate)
-assert(match and comment == "〔调 a〕", "candidate spelling must override polyphonic fallback tones")
+match, _, comment = filter.handle_candidate("甲", "", tone_env, sanpin_state, exact_candidate)
+assert(match and comment == "调[a]", "candidate spelling must override polyphonic fallback tones")
 tone_env.memory = nil
 
 sanpin_state.current = "xyz"
-match, _, comment = filter.handle_candidate("XYZ", "", tone_env, sanpin_state)
-assert(match and comment == "〔调₂₁₃ vi〕",
+match, _, comment = filter.handle_candidate("甲乙丙", "", tone_env, sanpin_state)
+assert(match and comment == "调₂₁₃[vi]",
   "three-initial word must hint the next two tones in 2-1-3 order")
 
 local classic_state = {
@@ -106,8 +97,8 @@ local classic_state = {
   sanpin_initial_pair = false,
   sanpin_passthrough = true,
 }
-match, _, comment = filter.handle_candidate("XYZW", "", tone_env, classic_state)
-assert(match and comment == "〔调₂₃ vu〕",
+match, _, comment = filter.handle_candidate("甲乙丙丁", "", tone_env, classic_state)
+assert(match and comment == "调₂₃[vu]",
   "classic four-initial word must use the schema's IVUAO tone keys in 2-3 order")
 
 print("shape_filter Keytao word-order tests passed")

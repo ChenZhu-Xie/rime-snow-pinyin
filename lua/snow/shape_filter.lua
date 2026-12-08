@@ -277,7 +277,7 @@ local function sanpin_auxiliary_hint(text, current, env, candidate)
   if next_tones == "" then return nil end
   local order = #positions > 1 and table.concat(positions):gsub("1", "₁")
       :gsub("2", "₂"):gsub("3", "₃"):gsub("4", "₄") or ""
-  return ("〔调%s %s〕"):format(order, next_tones)
+  return ("调%s[%s]"):format(order, next_tones)
 end
 
 ---@param text string

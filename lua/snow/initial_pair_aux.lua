@@ -65,7 +65,7 @@ function initial_pair_aux.match(codes, suffix, mode, standard_order)
   local next_codes = auxiliary_hint.next_codes(codes, suffix)
   local order = standard_order:reverse():gsub("(.)", "%1%1")
       :gsub("1", "₁"):gsub("2", "₂")
-  local comment = next_codes ~= "" and ("〔%s%s %s〕"):format(label, order, next_codes) or ""
+  local comment = next_codes ~= "" and ("声声·%s%s[%s]"):format(label, order, next_codes) or "声声"
   return matched, prompt, comment
 end
 

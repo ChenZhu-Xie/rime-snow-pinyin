@@ -313,7 +313,7 @@ function filter.func(translation, env)
       local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
         or "__" .. snow.sub(entry.text, -1, -1)
       if entry.next_keys ~= "" then
-        comment = comment .. "〔续 " .. entry.next_keys:gsub(".", "%0/"):sub(1, -2) .. "〕"
+        comment = comment .. " 续[" .. entry.next_keys:gsub(".", "%0/"):sub(1, -2) .. "]"
       end
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
       candidate.preedit = preedit(context, key)
@@ -323,7 +323,7 @@ function filter.func(translation, env)
     local count = 0
     for core in translation:iter() do
       if core._end == #input and han(core.text) and (key ~= "]" or utf8.len(core.text) == 1) then
-        local comment = "__" .. tail .. (core.comment or "")
+        local comment = "__" .. tail .. (core.comment and core.comment ~= "" and " " .. core.comment or "")
         local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, comment)
         candidate.preedit = preedit(context, key)
         if core.preedit and core.preedit ~= "" and core.preedit ~= input then

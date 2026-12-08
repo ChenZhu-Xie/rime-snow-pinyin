@@ -195,23 +195,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("〔形₂₂₁₁ oa〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[oa]", 1, true)
       - send: yxo
-        assert: has("也许") and pair_comment("也许"):find("〔形₂₂₁₁ aa〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[aa]", 1, true)
       - send: yxoa
-        assert: has("也许") and pair_comment("也许"):find("〔形₂₂₁₁ ai〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[ai]", 1, true)
       - send: yxoaa
-        assert: has("也许") and pair_comment("也许"):find("〔形₂₂₁₁ i〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
       - send: yxoaai
-        assert: has("也许") and not pair_comment("也许"):find("〔形₂₂₁₁", 1, true) and commit == nil
+        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·形₂₂₁₁", 1, true) and commit == nil
       - send: yxoaai{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("〔形₂₂₁₁ i〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("〔形₁₁₂₂ ai〕", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形₁₁₂₂[ai]", 1, true)
       - send: yxaioa
         assert: has("也许") and commit == nil
   initial_pair_learning:

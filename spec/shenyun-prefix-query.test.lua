@@ -43,9 +43,11 @@ translator.func("bdeaeu", { _end = 6 }, env)
 assert(#emitted == 2 and emitted[1].text == "不到" and emitted[2].text == "不打")
 assert(emitted[1]._end == 6 and emitted[2]._end == 6)
 assert(prepared == 2, "前缀候选不应进入代理码修正；不能因此截断后续完整候选")
+assert(emitted[1].comment == "声声", "辅码用尽后仍须标明声声路径")
 emitted = {}
 translator.func("bd", { _end = 2 }, env)
 assert(#emitted == 2 and emitted[1].text == "不到" and emitted[2].text == "不打")
+assert(emitted[1].comment == "声声·形₂₂₁₁[ea]", "声声类别与待补辅码应分开标明")
 print("声声查询：前后夹杂的前缀不阻断完整词，排除前缀无需代理码修正")
 
 -- 使用可区分各字位的形码，核对鹮道 R2 的 21/12/23 与空桶反序 1122。

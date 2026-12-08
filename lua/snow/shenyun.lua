@@ -660,10 +660,10 @@ function translator.func(input, segment, env)
           local spellings = actual_spellings(candidate, env)
           if spellings and spellings[1] then
             local code = env.vacancy_projection:apply(spellings[1])
-            snow.comment(candidate, ("〔声韵 %s〕"):format(code))
+            snow.comment(candidate, ("声韵[%s]"):format(code))
           end
         elseif stream.auxiliary ~= "" then
-          snow.comment(candidate, ("〔%s %s〕"):format(label, stream.auxiliary))
+          snow.comment(candidate, ("%s[%s]"):format(label, stream.auxiliary))
         end
       end
       yield(candidate)

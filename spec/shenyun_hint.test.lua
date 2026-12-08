@@ -39,7 +39,13 @@ local function collect(texts)
       if text then return Candidate("phrase", 0, 1, text, "") end
     end
   end }
-  yield = function(candidate) result[#result + 1] = candidate.text end
+  yield = function(candidate)
+    if candidate.type == "hint" then
+      assert(candidate.comment == (current == "q" and "声声[qz]" or "声声[sx]"))
+      assert(candidate.preedit == current)
+    end
+    result[#result + 1] = candidate.text
+  end
   filter.func(translation, env)
   return table.concat(result, " ")
 end
