@@ -73,7 +73,8 @@ def instrument_mira(mira, version, config):
     probe = '''    if (argc == 2 && std::string(argv[1]) == "--runtime-info") {
         auto* api = rime_get_api();
         Dl_info loaded{};
-        if (!api || !api->get_version || !dladdr((void*)rime_get_api, &loaded)) return 2;
+        void* entry = dlsym(RTLD_DEFAULT, "rime_get_api");
+        if (!api || !api->get_version || !entry || !dladdr(entry, &loaded)) return 2;
         const bool lua = api->find_module && api->find_module("lua");
         std::cout << "{\\"rime_version\\":" << std::quoted(api->get_version())
                   << ",\\"lua_version\\":" << std::quoted(LUA_VERSION)

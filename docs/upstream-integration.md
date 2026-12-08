@@ -40,7 +40,7 @@
 
 本仓库 GitHub Actions 的“测试”工作流支持 `workflow_dispatch` 参数 `schema` 和 `deploy`。先用它只跑目标 schema/deploy；最小用例稳定后再依次扩大到该方案全部 deploy、九方案全量测试。不要用 WSL 或 Docker 中的 Mira 代替仓库要求的真实候选环境。
 
-常规 CI 对每个发布方案下载 `mira-rime1.13.1` 和 `mira-rime1.17` 两个命名资产。资产名不能证明内核版本不同：2026-11-24 的单字首选诊断中，两者二进制 SHA-256 相同，应视为同一运行时。排查版本差异时须记录实际下载产物哈希及可核验的内核信息；只有确认产物确实不同，才能声称完成独立运行时对照。
+常规 CI 不再依赖上游 `latest` 的命名资产：`config/mira-runtimes.json` 分别固定 librime 1.13.1／1.17.0 的不同提交，以及同一 Mira、librime-lua 提交和 Lua 5.4。Actions 先各构建一次，Mira 进程通过 `RimeApi::get_version()`、`dlsym`／`dladdr` 和模块注册表核验实际加载内核的版本、库路径及 Lua 插件；再比对两份运行证明，拒绝相同内核库哈希。方案矩阵复用构建缓存，但每个任务仍校验文件哈希和进程信息。复跑方法与证据见[运行时构建](mira-runtimes.md)。历史命名资产 SHA-256 相同的记录仍保留为旧验证边界，不能追溯性地称为双内核通过。
 
 ### 3. 在正确层级修复
 

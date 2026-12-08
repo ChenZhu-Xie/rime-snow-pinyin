@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       release_runtime:
-        description: 使用发布的 Mira 对全部前缀独立采集（不构建显式逐键分支）
+        description: 使用固定且核验版本的 Mira 对全部前缀独立采集（不构建显式逐键分支）
         type: boolean
         default: false
 permissions:
@@ -37,16 +37,20 @@ jobs:
           cd ../..
           cp output/mira-per-key/dist/bin/mira mira
           sha256sum mira | tee output/character-conflict-probes/runtime.sha256
-      - name: 使用发布运行时记录每个独立前缀
+      - name: 使用固定运行时记录每个独立前缀
         if: ${{ inputs.release_runtime }}
         run: |
           sudo apt-get update
           sudo apt-get install --yes opencc
           mkdir -p opencc output/character-conflict-probes
           cp /usr/share/opencc/* opencc/
-          curl --fail --location --output mira https://github.com/rimeinn/mira/releases/download/latest/mira-rime1.17
-          chmod +x mira
-          sha256sum mira | tee output/character-conflict-probes/runtime.sha256
+      - uses: ./.github/actions/setup-mira
+        if: ${{ inputs.release_runtime }}
+        with:
+          version: '1.17.0'
+      - name: 记录固定运行时校验值
+        if: ${{ inputs.release_runtime }}
+        run: sha256sum mira | tee output/character-conflict-probes/runtime.sha256
       - name: 枚举所有冲突字的读音和辅助码路径
         run: bun scripts/prepare-character-conflict-probes.ts
       - name: 串行采集空用户词典独立会话

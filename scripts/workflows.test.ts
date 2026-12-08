@@ -15,6 +15,30 @@ test("指定部署的回归跳过无关全量任务，但仍运行候选测试",
 	);
 });
 
+test("运行时门禁验证实际加载内核，并拒绝复用同一库冒充双版本", () => {
+	const workflow = read(".github/workflows/mira-runtime.yml");
+	expect(workflow).toContain("version: ['1.13.1', '1.17.0']");
+	expect(workflow).toContain("mira-runtime.py compare");
+	expect(workflow).toContain("needs: build");
+	const action = read(".github/actions/setup-mira/action.yml");
+	expect(action).toContain("mira-runtime.py' verify");
+	expect(action).not.toContain("releases/download/latest/");
+	const config = JSON.parse(read("config/mira-runtimes.json"));
+	expect(new Set(Object.values(config.runtimes)).size).toBe(2);
+	for (const workflow of [
+		"sbs",
+		"character-first-choice-probes",
+		"character-first-choice-regressions",
+		"character-budgeted-probes",
+		"sbxh-character-strokes",
+		"character-conflict-probes",
+	]) {
+		const source = read(`.github/workflows/${workflow}.yml`);
+		expect(source).toContain("/.github/actions/setup-mira");
+		expect(source).not.toContain("releases/download/latest/mira");
+	}
+});
+
 test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	const workflow = read(".github/workflows/release.yml");
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");

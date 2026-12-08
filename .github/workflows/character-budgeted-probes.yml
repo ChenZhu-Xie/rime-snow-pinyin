@@ -16,6 +16,9 @@ jobs:
         with:
           bun-version: 1.3.14
       - run: bun install --cwd scripts --frozen-lockfile
+      - uses: ./.github/actions/setup-mira
+        with:
+          version: '1.17.0'
       - name: 核对生产版本和输入预算
         run: |
           mkdir -p output/budgeted
@@ -27,8 +30,6 @@ jobs:
           sudo apt-get install --yes opencc
           mkdir -p opencc
           cp /usr/share/opencc/* opencc/
-          curl --fail --location --retry 3 --output mira https://github.com/rimeinn/mira/releases/download/latest/mira-rime1.17
-          chmod +x mira
           sha256sum mira > output/budgeted/runtime.sha256
       - name: 串行采集空词典候选
         run: /usr/bin/time -v bun scripts/probe-character-first-choice.ts --cases output/budgeted/input.json --default-only --no-trace --runtime release-independent-prefixes --mira ./mira --output output/budgeted/results
