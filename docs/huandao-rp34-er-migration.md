@@ -67,6 +67,8 @@
 
 本机原始记录位于 `output/huandao-rp34-er-diagnostic/report.json`、`output/huandao-final-static.log`、`output/huandao-entry-contracts.log`、`output/huandao-final-native-resources.json` 和 `output/huandao-skin-audit.json`。复跑原生诊断使用 `bun scripts/experiments/check-huandao-rp34-er.ts --cold-spec`，`LUA54` 可指向 Lua 5.4 可执行文件。该脚本从源码另建临时目录、空白用户词典并关闭学习，不读取生产补丁；不调用 Mira。
 
-### 尚未运行的正式门禁
+### 最初本地交付时尚未运行的正式门禁
 
 用户明确要求不 push，故没有触发 GitHub Actions。完整 Mira 候选与学习、部署补丁的双运行时验证，以及逐键 P50／P95／P99 延迟门禁仍待后续获准推送后运行；5000／5500 字最优切分实测也未重跑。本次完成全功能源码和派生产物迁移及上述本地验收，不将其表述为全部生产发布门禁已通过，也不自动重新部署或迁移旧学习库。
+
+后续用户已授权 push，鹮道全部候选与学习、部署补丁测试及十一方案统一延迟门禁均通过；其他并行迁移的修复、定向补测和 Mira 资产哈希相同的验证限制，统一见[布局迁移 Actions 验收](layout-migration-ci.md)。上段保留为最初不推送交付时的历史边界，不代表当前 CI 状态。

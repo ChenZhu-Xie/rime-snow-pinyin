@@ -81,4 +81,4 @@ bun run --cwd scripts test:corpus
 
 候选测试为 `spec/snow_liandao.test.yaml`，按部署隔离学习状态；纯 Lua 回归为 `spec/jiandao-toned-shape.test.lua` 和 `spec/liandao-shortcuts.test.lua`。候选审计另外穷举 2667 个物理入口并逐项检查全部 557 个已分配二字简词的首选归属。真实候选必须由 GitHub Actions 在 librime 1.13.1／1.17 上验证；延迟门禁还需至少 200 轮的真实运行。禁止在本机运行 Mira。
 
-本次用户要求逐步提交但不推送，因此真实候选、延迟和 5000／5500 字实测尚待 Actions。页面模型指标与 2149 击键日常键频已同步；旧 CR-REF 实测图明确标为旧布局，不能作为 WSX 的生产验收成绩。小狼毫重新部署即可加载修改；软链安装无需复制或同步文件。
+最初用户要求逐步提交但不推送，随后已授权 push 并运行 Actions。真实候选迁移修复、碰撞与简词归属审计、完整延迟结果和运行时资产的验证限制见[布局迁移 Actions 验收](layout-migration-ci.md)。5000／5500 字实测尚未重跑；页面模型指标与 2149 击键日常键频已同步，旧 CR-REF 实测图仍明确标为旧布局。小狼毫重新部署即可加载修改；软链安装无需复制或同步文件。
