@@ -1,0 +1,186 @@
+{
+	"contract": "liandao-four-aux-bounded-scan-local-dll",
+	"revision": "271266031a28339e394bd6086f99e41fc5881f39",
+	"fingerprint": "1fd3bfecf5c84b7eb6051960c4b0301da36f06f160137aa98981377daf1119bc",
+	"dllSha256": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b",
+	"before": {
+		"targets": 8105,
+		"found": 8092,
+		"missing": [
+			"螈",
+			"呣",
+			"苜",
+			"黼",
+			"㫰",
+			"囹",
+			"幪",
+			"廪",
+			"漋",
+			"罨",
+			"茆",
+			"黡",
+			"𬬮"
+		],
+		"withinSix": 8092
+	},
+	"after": {
+		"targets": 8105,
+		"found": 8093,
+		"missing": [
+			"螈",
+			"苜",
+			"黼",
+			"㫰",
+			"囹",
+			"幪",
+			"廪",
+			"漋",
+			"罨",
+			"茆",
+			"黡",
+			"𬬮"
+		],
+		"withinSix": 8093
+	},
+	"changes": [
+		{
+			"text": "呣",
+			"before": null,
+			"after": {
+				"code": "msoaao",
+				"keys": 6
+			}
+		},
+		{
+			"text": "臾",
+			"before": {
+				"code": "yduiva",
+				"keys": 6
+			},
+			"after": {
+				"code": "spuiva",
+				"keys": 6
+			}
+		},
+		{
+			"text": "𬕂",
+			"before": {
+				"code": "lkuvvi",
+				"keys": 6
+			},
+			"after": {
+				"code": "gfuvvi",
+				"keys": 6
+			}
+		},
+		{
+			"text": "𬙋",
+			"before": {
+				"code": "xnaaov",
+				"keys": 6
+			},
+			"after": {
+				"code": "rhaaov",
+				"keys": 6
+			}
+		}
+	],
+	"checks": [
+		{
+			"code": "msoaao",
+			"text": "呣",
+			"firstPage": ["呣", "傌", "嗎", "嘜", "榪", "溤"],
+			"commit": "呣"
+		},
+		{
+			"code": "msoaa",
+			"text": "傌",
+			"firstPage": ["傌", "吗", "嗎", "嘜", "榪", "溤"],
+			"commit": "傌"
+		},
+		{
+			"code": "lkaaiu",
+			"text": "纶",
+			"firstPage": ["纶", "漋", "倰", "刢", "呬", "夌"],
+			"commit": "纶"
+		},
+		{
+			"code": "yduiva",
+			"text": "臾",
+			"firstPage": ["臾", "仸", "偠", "噛", "嚙", "婹"],
+			"commit": "臾"
+		},
+		{
+			"code": "lkuvvi",
+			"text": "𬕂",
+			"firstPage": ["𬕂", "倰", "刢", "呬", "夌", "婈"],
+			"commit": "𬕂"
+		},
+		{
+			"code": "xnaaov",
+			"text": "𬙋",
+			"firstPage": ["𬙋", "骧", "仚", "佡", "僊", "僲"],
+			"commit": "𬙋"
+		}
+	],
+	"hashes": {
+		"input.json": "16ad1e86a04facfb245a4f047e8c8ebb3eec06934d13041c9a41a47c890492b2",
+		"results/manifest.json": "298b725a9f2931969b7c14de749a5273ed7c398c66efe814715b2868d55b8239",
+		"results/observations.jsonl": "63347a205b728c02856b59c78721c32110b87acedc74f0bc6fda041c133f47df"
+	},
+	"ckt6244": {
+		"before": {
+			"targets": 6244,
+			"withinSix": 6241,
+			"missing": ["螈", "苜", "黼"]
+		},
+		"after": {
+			"targets": 6244,
+			"withinSix": 6241,
+			"missing": ["螈", "苜", "黼"]
+		}
+	},
+	"scope": {
+		"schema": "snow_liandao",
+		"fourShapeAuxiliaryOnly": true,
+		"maximumLookaheadBefore": 100,
+		"maximumLookaheadAfter": 128,
+		"otherSchemasAndShortAuxiliaryUnchanged": true,
+		"syncedWorkspaceModified": false,
+		"isolatedBranch": "fix/liandao-full-aux-scan",
+		"baselineProductionRevision": "4536e1d17f750f39a57d86e5c8e13ae9eedd3ba4"
+	},
+	"rawEvidence": "output/liandao-small-fix/",
+	"validation": {
+		"pureLua": "bounded lookahead, unchanged short/other-schema budgets, candidate preservation, fixed/user/word barriers passed",
+		"pinyin": "all 11 schemas passed",
+		"workflowAndScopeTests": {
+			"passed": 7,
+			"failed": 0
+		},
+		"lint": "same 11 pre-existing warnings as baseline, zero errors; no new warning",
+		"fullFunctional": {
+			"run": 48153859247,
+			"sourceCommit": "271266031a28339e394bd6086f99e41fc5881f39",
+			"librime1170": "79/79 passed",
+			"librime1131": "78/79 passed; sole failure was overconstrained native short-code first choice, removed without runtime change"
+		},
+		"latency": {
+			"run": 48153866553,
+			"status": "success",
+			"schema": "snow_liandao",
+			"case": "single-four-aux-unknown-fallback",
+			"rounds": 200,
+			"runtime": "librime 1.17.0",
+			"scope": "targeted case only; not full release gate"
+		},
+		"targetedFunctional": {
+			"run": 48155453979,
+			"specCommit": "f783139dcb5686b2bbd6219ebe4435f81f44b5a7",
+			"deploy": "full_shape_unknown_fallback",
+			"status": "success",
+			"runtimes": ["1.13.1", "1.17.0"],
+			"testsPerRuntime": 3
+		}
+	}
+}
