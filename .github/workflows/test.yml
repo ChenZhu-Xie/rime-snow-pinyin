@@ -57,6 +57,9 @@ on:
       - 'scripts/bun.lock'
       - 'tools/keymap-helper/**'
       - '.github/workflows/**'
+      - '.github/actions/**'
+      - 'config/mira-runtimes.json'
+      - 'scripts/ci/**'
   pull_request:
   workflow_dispatch:
     inputs:

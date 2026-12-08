@@ -16,14 +16,17 @@ permissions:
   contents: read
 
 jobs:
+  runtimes:
+    uses: ./.github/workflows/mira-runtime.yml
   probe:
+    needs: runtimes
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
         source: [fork, upstream]
-        runtime: [mira-rime1.13.1, mira-rime1.17]
+        runtime: ['1.13.1', '1.17.0']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,11 +47,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes opencc lua5.4
-          curl --fail --location --output mira https://github.com/rimeinn/mira/releases/download/latest/${{ matrix.runtime }}
-          chmod +x mira
-          sha256sum mira
           mkdir -p ${{ matrix.source }}/opencc
           cp /usr/share/opencc/* ${{ matrix.source }}/opencc/
+      - uses: ./fork/.github/actions/setup-mira
+        with:
+          version: ${{ matrix.runtime }}
       - name: 校验展示首选连续让位
         if: matrix.source == 'fork'
         working-directory: fork

@@ -11,7 +11,7 @@ test("指定部署的回归跳过无关全量任务，但仍运行候选测试",
 	for (const job of ["dictionary", "validate-shenyun", "keymaps"])
 		expect(workflow).toContain(`${job}:\n    if: inputs.deploy == ''`);
 	expect(workflow).toContain(
-		"needs: [dictionary, validate-shenyun]\n    if: ${{ !cancelled() && !failure() }}",
+		"needs: [dictionary, validate-shenyun, runtimes]\n    if: ${{ !cancelled() && !failure() }}",
 	);
 });
 
@@ -48,6 +48,9 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 		"snow_huandao",
 	])
 		expect(functional).toContain(`"schema":"${schema}"`);
-	expect(functional).toContain("asset: mira-rime1.13.1");
-	expect(functional).toContain("asset: mira-rime1.17");
+	expect(functional).toContain("version: 1.13.1");
+	expect(functional).toContain("version: '1.17.0'");
+	expect(functional).toContain("uses: ./.github/actions/setup-mira");
+	expect(functional).toContain("uses: ./.github/workflows/mira-runtime.yml");
+	expect(functional).not.toContain("releases/download/latest/");
 });
