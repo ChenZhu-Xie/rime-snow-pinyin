@@ -1168,8 +1168,7 @@ r	0	然而	500724	post	o
 rb	1	人比较	6210	post	e
 rbe	1	人比较	6210	post	a
 rbea	1	人比较	6210	post	i
-rbeai	1	人比较	6210	post	i
-rbeaii	1	人比较	6210	post	-
+rbeai	1	人比较	6210	post	-
 rdb	1	人比较	6210	post	i
 rdbi	1	人比较	6210	post	i
 rdbii	1	人比较	6210	post	e
@@ -1488,9 +1487,8 @@ wbeaai	1	也比较	8	post	-
 wbeaao	1	又比较	30825	post	-
 wbeae	1	有比较	31825	post	u
 wbeae	1	与比较	666	post	a
-wbeae	1	一比较	3	post	e
+wbeae	1	一比较	3	post	-
 wbeaea	1	与比较	666	post	-
-wbeaee	1	一比较	3	post	-
 wbeaeu	1	有比较	31825	post	-
 wbeai	1	药比较	100	post	i
 wbeaii	1	药比较	100	post	-
@@ -1536,8 +1534,7 @@ wgbio	2	应该比较	100	post	o
 wgbioo	2	应该比较	100	post	-
 wgi	1	一个而	70	post	i
 wgii	1	一个而	70	post	e
-wgiie	1	一个而	70	post	e
-wgiiee	1	一个而	70	post	-
+wgiie	1	一个而	70	post	-
 wh	0	也较	56015	post	a
 wh	1	因何而	100	post	i
 wha	0	也较	56015	post	i

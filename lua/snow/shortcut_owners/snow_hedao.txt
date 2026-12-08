@@ -2217,6 +2217,7 @@ sor	三日	4
 sos	三四	4
 sot	三天	4
 soV	三时	4
+sow	三一	4
 soy	三项	4
 sP	三凭	3
 sp]	虽是	3
@@ -2263,7 +2264,6 @@ sW	虽有	3
 swa	所以	3
 swaa	随缘	4
 swe	所有	3
-swee	三一	4
 swi	三亿	3
 swia	四亿	4
 swo	随意	3
@@ -2871,7 +2871,6 @@ wwia	一亿	4
 wwo	意义	3
 wwoe	愿意	4
 wwu	有用	3
-wwuu	一月	4
 wX	移除	3
 wxe	应酬	3
 wxu	远处	3

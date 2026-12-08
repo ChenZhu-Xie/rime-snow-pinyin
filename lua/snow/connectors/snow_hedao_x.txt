@@ -3141,8 +3141,7 @@ wqyzia	2	业障消除	100	post	-
 ws	1	一岁除	199	post	i
 wsi	1	一岁除	199	post	a
 wsia	1	一岁除	199	post	e
-wsiae	1	一岁除	199	post	e
-wsiaee	1	一岁除	199	post	-
+wsiae	1	一岁除	199	post	-
 wuk	2	一律开除	100	post	e
 wuke	2	一律开除	100	post	u
 wukeu	2	一律开除	100	post	e

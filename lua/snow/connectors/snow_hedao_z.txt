@@ -230,10 +230,7 @@ novj	1	男生最	100	post	i
 novji	1	男生最	100	post	u
 novjiu	1	男生最	100	post	-
 nr	1	男人最	100	post	i
-nri	1	男人最	100	post	i
-nrii	1	男人最	100	post	i
-nriii	1	男人最	100	post	a
-nriiia	1	男人最	100	post	-
+nri	1	男人最	100	post	-
 nv	1	男生最	100	post	u
 nv	1	你是最	100	post	o
 nvo	1	你是最	100	post	i

@@ -4335,10 +4335,7 @@ qwdfe	3	重要的区别	100	post	e
 qwdfe	3	主要的区别	100	post	e
 qwdfee	3	重要的区别	100	post	-
 qwdfee	3	主要的区别	100	post	-
-qwe	1	这一别	100	post	e
-qwee	1	这一别	100	post	o
-qweeo	1	这一别	100	post	e
-qweeoe	1	这一别	100	post	-
+qwe	1	这一别	100	post	-
 qwf	2	注意区别	100	post	-
 qwf	2	主要区别	100	post	-
 qwfpa	2	注意区别	100	post	o

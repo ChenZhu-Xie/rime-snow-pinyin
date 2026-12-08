@@ -4360,8 +4360,7 @@ mjeo	1	木吉他	3665	post	e
 mjeo	1	买吉他	100	post	a
 mjeoa	1	买吉他	100	post	o
 mjeoao	1	买吉他	100	post	-
-mjeoe	1	木吉他	3665	post	e
-mjeoee	1	木吉他	3665	post	-
+mjeoe	1	木吉他	3665	post	-
 mji	1	梦见他	1070	post	a
 mjia	1	梦见他	1070	post	e
 mjiae	1	梦见他	1070	post	e
