@@ -2,6 +2,7 @@
 -- 适用于：冰雪兰拼、冰雪兰道、冰雪三拼、冰雪键道
 
 local snow = require "snow.snow"
+local runtime = require "snow.runtime"
 local vacancy = require "snow.vacancy"
 local candidate_priority = require "snow.candidate_priority"
 local initial_pair_aux = require "snow.initial_pair_aux"
@@ -26,7 +27,7 @@ local initial_pair_aux = require "snow.initial_pair_aux"
 ---@return Candidate
 local function prepare(candidate, proxy, preserve_proxy_quality)
   local proxy_bonus = 0
-  if preserve_proxy_quality then
+  if runtime.quality_length and preserve_proxy_quality then
     local proxy_segment = proxy:sub(1, candidate._end - candidate._start)
     local real_segment = proxy_segment:gsub("[ ?~]", "")
     local real_input_length = proxy:gsub("[ ?~]", ""):len()

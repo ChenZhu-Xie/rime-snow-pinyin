@@ -1,3 +1,5 @@
+local runtime = require "snow.runtime"
+
 local snow = {
   kRejected = 0,
   kAccepted = 1,
@@ -146,7 +148,7 @@ function snow.prepare(candidate, proxy)
   -- 一样按词频排序。
   local real_input_length = proxy:gsub("[ ?~]", ""):len()
   local filler_length = proxy_segment:len() - real_segment:len()
-  if filler_length > 0 and real_input_length > 0 then
+  if runtime.quality_length and filler_length > 0 and real_input_length > 0 then
     candidate.quality = candidate.quality - filler_length / real_input_length
   end
   -- candidate.comment = candidate.comment .. (" [%f, %d, %d]"):format(candidate.quality, candidate._start, candidate._end)

@@ -79,7 +79,7 @@ engine:
     - script_translator@qingyun
     - table_translator@stroke
     - table_translator@radical
-    - script_translator@pinyin
+    - lua_translator@*snow.pinyin_reverse
     - lua_translator@*snow.datetime
     - lua_translator@*snow.statistics*translator
     - lua_translator@*snow.number
