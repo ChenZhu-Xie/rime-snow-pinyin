@@ -28,7 +28,8 @@ jobs:
   latency:
     name: 按键反馈统一延迟预算
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 十一方案串行部署及 200 轮采样需预留构建与慢宿主机余量；逐键延迟预算不变。
+    timeout-minutes: 45
     steps:
       - name: 获取方案代码
         uses: actions/checkout@v4
