@@ -2,6 +2,12 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { rootPath } from "./paths";
+import {
+	loadCurrentV7,
+	validateCurrentV7,
+	currentV7Metrics,
+	renderV7Details,
+} from "./current-ckt61-v7";
 
 // biome-ignore-all lint/suspicious/noExplicitAny: 外部 benchmark 的各代合同是异构 JSON；冻结原始字段并逐项核对生产合同。
 export type BenchmarkSnapshot = Record<string, any>;
@@ -644,6 +650,7 @@ export function buildCurrentBenchmark(
 		mappingFiles.map((file) => [file, hash(readFileSync(rootPath(file)))]),
 	);
 	return {
+		comparisonHistory: structuredClone(baseline.comparisonHistory ?? []),
 		version: "current-layout-benchmark-v2",
 		date: "2026-11-21",
 		sourceSha256,
@@ -707,6 +714,30 @@ export const additionalBenchmarkRows: BenchmarkRow[] = [
 		"靜態空碼（399／1407 音節域）",
 		"integer",
 		"max",
+	),
+	row(
+		"cktV61",
+		"综合补全 CKT 6.1 v7",
+		"CKT 6.1 v7 completion",
+		"綜合補全 CKT 6.1 v7",
+	),
+	row(
+		"cktV61CostDoubled",
+		"CKT 6.1 v7 认知成本 ×2",
+		"CKT 6.1 v7 cognitive costs ×2",
+		"CKT 6.1 v7 認知成本 ×2",
+	),
+	row(
+		"cktV61CostTripled",
+		"CKT 6.1 v7 认知成本 ×3",
+		"CKT 6.1 v7 cognitive costs ×3",
+		"CKT 6.1 v7 認知成本 ×3",
+	),
+	row(
+		"cktV61CostQuintupled",
+		"CKT 6.1 v7 认知成本 ×5",
+		"CKT 6.1 v7 cognitive costs ×5",
+		"CKT 6.1 v7 認知成本 ×5",
 	),
 	row(
 		"cktV52",
@@ -949,6 +980,9 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	const report = JSON.parse(
 		readFileSync(rootPath("reports/shenyun-comparison.json"), "utf8"),
 	);
+	const v7 = loadCurrentV7();
+	validateCurrentV7(v7, report.layoutIds);
+	Object.assign(report.metrics, currentV7Metrics(v7));
 	return report;
 }
 
@@ -1198,6 +1232,11 @@ export function renderCurrentOverview(
 			]),
 		),
 		benchmarkRankingLegend(language),
+		{
+			zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。",
+			en: "CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. B04 has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.",
+			zht: "CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 B04 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。",
+		}[language],
 		currentBenchmarkNotes(language),
 	];
 	return lines.join("\n\n");
@@ -1261,7 +1300,7 @@ export function table(headers: string[], rows: string[][]) {
 	].join("\n");
 }
 
-// 只维护当前生产布局和外部对照，不累积历史版本。
+// README 只展示当前方案；reports 保留旧方案整组表格，按布局组合更新当前章节。
 export function writeCurrentBenchmarkReport(
 	rows: readonly BenchmarkRow[],
 	check = false,
@@ -1270,16 +1309,27 @@ export function writeCurrentBenchmarkReport(
 	if (!snapshot) throw new Error("缺少当前布局快照");
 	validateProductionContracts(snapshot);
 	const schemes = orderCurrentSchemes(Object.keys(currentLayoutIds));
+	const historical = (snapshot.comparisonHistory ?? [])
+		.map((entry: any) => {
+			if (hash(entry.markdown) !== entry.markdownSha256)
+				throw new Error("历史方案比较正文摘要不一致");
+			if (hash(JSON.stringify(entry.snapshot)) !== entry.snapshotSha256)
+				throw new Error("历史方案比较数据摘要不一致");
+			return entry.markdown + "\n";
+		})
+		.join("");
 	const output =
+		historical +
 		renderCurrentReport(
 			snapshot,
 			rows,
 			schemes,
 			hash(JSON.stringify(snapshot)),
-		) + "\n";
+		) +
+		"\n";
 	const path = rootPath("reports/shenyun-comparison.md");
 	if (check) {
-		if (output !== readFileSync(path, "utf8"))
+		if (output !== readFileSync(path, "utf8").replaceAll("\r\n", "\n"))
 			throw new Error("当前布局比较报告需要重新生成");
 	} else {
 		writeFileSync(path, output);
@@ -1305,6 +1355,7 @@ export function generateCurrentBenchmark(
 	supplementReplay(snapshot);
 	snapshot.rankingPolicy = baseline.rankingPolicy;
 	snapshot.columnOrder = orderCurrentSchemes(Object.keys(currentLayoutIds));
+	Object.assign(snapshot.metrics, currentV7Metrics(loadCurrentV7()));
 	validateProductionContracts(snapshot);
 	writeFileSync(
 		rootPath("reports/shenyun-comparison.json"),
@@ -1345,8 +1396,8 @@ export function renderCurrentReport(
 	const sections = [
 		`<!-- current-layout-benchmark:${identity} -->`,
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
-		`# 当前四布局／六生产双拼方案比较（CKT v5.2）`,
-		"本报告仅列当前四份生产布局：冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用带调布局。S005 与 B04 仅为外部对照，不是本仓库生产方案。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序。复算来源见 [current-layout-replay.json](current-layout-replay.json)。",
+		`## 2026-12-08 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
+		"上文迁移前方案的整组表格及数值保持原样，本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 UED，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用新带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史正文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		"### 布局与生产合同",
 		table(
@@ -1421,6 +1472,7 @@ export function renderCurrentReport(
 				]),
 			),
 		),
+		renderV7Details(loadCurrentV7()),
 		"### CKT v4 成本分解（原列带调适配）",
 		"本表继续原报告的八轨观察面；带调的 sanpin 是页面移除已内含声调重复击键后的研究适配轨，不代表新增了带调调辅生产方案。单元格为「运动 ms／第一辅率／第二辅率／终局选重率」。",
 		table(

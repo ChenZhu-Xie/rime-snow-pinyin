@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
@@ -181,7 +182,7 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	}
 });
 
-test("六张 README benchmark 表都包含两份带调布局与 v5.2 新维度", () => {
+test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不保留旧表", () => {
 	for (const file of ["README.md", "README_CN.md"]) {
 		const source = readFileSync(rootPath(file), "utf8");
 		const tables = source.match(
@@ -192,6 +193,11 @@ test("六张 README benchmark 表都包含两份带调布局与 v5.2 新维度",
 			assert.match(table, /冰雪莲道 T2121-WSX4-G8-M15-NV-QR/u);
 			assert.match(table, /冰雪鹮道 T2126-QAZ7-M15-RP34-ER/u);
 			assert.match(table, /CKT v5\.2/u);
+			assert.match(table, /CKT 6\.1 v7/u);
+			assert.doesNotMatch(
+				table,
+				/CR-REF-7e650f7a4c|RC26-39a5bfdc045342cd|T2126-V52-M4/u,
+			);
 			assert.match(table, /×2/u);
 			assert.match(table, /×3/u);
 			assert.match(table, /×5/u);
@@ -407,7 +413,7 @@ test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", ()
 	}
 });
 
-test("生产报告只有当前布局快照，脚注均有定义", () => {
+test("生产报告保留迁移前完整表组并追加新方案整组，脚注互不覆盖", () => {
 	const expected = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	assert.deepEqual(Object.keys(snapshot.layoutIds), expected);
 	assert.equal("legacyDetails" in snapshot, false);
@@ -422,16 +428,47 @@ test("生产报告只有当前布局快照，脚注均有定义", () => {
 		rootPath("reports/shenyun-comparison.md"),
 		"utf8",
 	);
-	assert.equal(markdown.split("<!-- current-layout-benchmark:").length - 1, 1);
+	assert.equal(
+		markdown.split("<!-- current-layout-benchmark:").length - 1,
+		snapshot.comparisonHistory.length + 1,
+	);
 	assert.equal(
 		markdown.split("# 当前四布局／六生产双拼方案比较").length - 1,
 		1,
 	);
-	assert.ok(!/Overall-17|U357|R9-21X21/.test(markdown));
+	let historicalPrefix = "";
+	for (const entry of snapshot.comparisonHistory) {
+		assert.equal(
+			createHash("sha256").update(entry.markdown).digest("hex"),
+			entry.markdownSha256,
+		);
+		assert.equal(
+			createHash("sha256").update(JSON.stringify(entry.snapshot)).digest("hex"),
+			entry.snapshotSha256,
+		);
+		assert.deepEqual(entry.layoutIds, entry.snapshot.layoutIds);
+		historicalPrefix += entry.markdown + "\n";
+	}
+	assert.ok(markdown.startsWith(historicalPrefix), "历史报告须逐字保留为前缀");
+	const current = markdown.slice(historicalPrefix.length);
+	assert.equal(current.split("新生产布局整组追加比较").length - 1, 1);
+	for (const heading of [
+		"布局与生产合同",
+		"Benchmark 总览",
+		"v5.2 逐轨模型耗时",
+		"v5.2 逐级辅键率",
+		"CKT 6.1 v7：当前方案成员",
+		"CKT 6.1 v7：五轨成本",
+		"CKT v4 成本分解",
+		"终局碰撞桶",
+	])
+		assert.ok(current.includes(heading), heading);
+	assert.match(historicalPrefix, /CR-REF-7e650f7a4c/u);
+	assert.match(current, /T2121-WSX4-G8-M15-NV-QR/u);
 	const definitions = new Set(
 		[...markdown.matchAll(/^\[\^([^\]]+)\]:/gm)].map((match) => match[1]),
 	);
-	assert.equal(definitions.size, 3);
+	assert.equal(definitions.size, 3 * (snapshot.comparisonHistory.length + 1));
 	for (const [, id] of markdown.matchAll(/\[\^(zh-benchmark-[^\]]+)\]/g))
 		assert.ok(definitions.has(id), id);
 });

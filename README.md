@@ -261,6 +261,7 @@
 | 研究音节／占用桶／静态空桶 | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | 运行时可用声声空桶 | 29 | 13 |
 | 记忆下限／守门 M-T1 | 15 / 19[^zh-benchmark-toned] | 15 / 20[^zh-benchmark-toned] |
+| CKT 6.1 v7 | 8.321061 | 9.104905 |
 | CKT v5.2 | 8.637805[^zh-benchmark-v52] | 9.203475[^zh-benchmark-v52] |
 | 键位图 | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
@@ -394,6 +395,10 @@
 | 20 合同主键区下限 | 27.713%[^zh-benchmark-toned] | 26.826%[^zh-benchmark-toned] | 29.717% | **36.536%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
 | 音节域大小（无调／带调） | 1407[^zh-benchmark-toned] | 1407[^zh-benchmark-toned] | 399 | 399 | 399 | 399 | 观察分布，不单独判优 |
 | 静态空码（399／1407 音节域） | 31[^zh-benchmark-toned] | 15[^zh-benchmark-toned] | **147** ★★ 🔷 | **90** ★ 🔹 | 69 | 277 🥇 | 越高越好 |
+| 综合补全 CKT 6.1 v7 | **8.321061**[^zh-benchmark-toned] 🔷 🥇 | 9.104905[^zh-benchmark-toned] | **8.814586** ★★ 🔹 | **9.571336** ★ | 10.000000 | —[^zh-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 认知成本 ×2 | **7.862209**[^zh-benchmark-toned] 🔷 🥇 | 8.874152[^zh-benchmark-toned] | **8.659377** ★★ 🔹 | **9.550028** ★ | 10.000000 | —[^zh-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 认知成本 ×3 | **7.563570**[^zh-benchmark-toned] 🔷 🥇 | 8.717146[^zh-benchmark-toned] | **8.585231** ★★ 🔹 | **9.542718** ★ | 10.000000 | —[^zh-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 认知成本 ×5 | **7.185562**[^zh-benchmark-toned] 🔷 🥇 | **8.513791**[^zh-benchmark-toned] 🔹 | **8.518130** ★★ | **9.541076** ★ | 10.000000 | —[^zh-benchmark-missing] | 越低越好 |
 | 综合补全 CKT v5.2[^zh-benchmark-v52] | **8.637805**[^zh-benchmark-toned] 🔷 🥇 | 9.203475[^zh-benchmark-toned] | **9.105623** ★★ 🔹 | **9.566359** ★ | 10.000000 | 9.208870 | 越低越好 |
 | CKT v5.2 认知成本 ×2 | **8.246902**[^zh-benchmark-toned] 🔷 🥇 | **8.949147**[^zh-benchmark-toned] 🔹 | **9.045474** ★★ | **9.543307** ★ | 10.000000 | 9.120877 | 越低越好 |
 | CKT v5.2 认知成本 ×3 | **7.983877**[^zh-benchmark-toned] 🔷 🥇 | **8.765617**[^zh-benchmark-toned] 🔹 | **9.028431** ★★ | **9.529308** ★ | 10.000000 | 9.082275 | 越低越好 |
@@ -431,6 +436,8 @@
 
 ★★／★：仅在本表全部无调方案中评价，[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 除外，分别标记第一／第二名；🔷／🔹：比较本表除[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 外的全部方案，分别标记第一／第二名，无调与带调均可获标；🥇：比较本表所有有效数值的方案（含首道与带调）。三个范围独立，可同时标记；并列采用竞赛排名，缺测／不适用不参评，分布说明项不判优。跨合同排名比较所列模型值，边界见脚注。
 
+CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。
+
 [^zh-benchmark-toned]: 带调列为页面原列公式的带调适配：声调在双拼主码内贡献，后置只有纯形笔辅；无调列是形辅／调辅两个成员的八轨系综，带调 v5～v5.2 是形辅四轨，词长权重均为 1:3:1:1。数值可以观察任务成本与取舍，不能作为相同编码合同下的布局或辅码消融排名。记忆项为 M-T1 下限／守门，与 M-R2 定义不同；A/I/D/V 均按实际键集是否为同名字母单键统计：D 计 18 个传统单字母声母，I 再纳入 W/Y，A 再纳入 A/E/O；带调 V 计任一合法声调的普通元音偏移。A/I 仅诊断，仍按 D+V 排名。[Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) 对应列在带调方案中改用实际 1407 带调音节，『唯一码』指占用码位而非无碰撞音节数，分母与碰撞数不能直接横比。FA/LU、S2、A7E 与 20 合同负载均使用页面的带调适配；主码已包含的声调不重复击键，S2 补全使用各自五键枚举后缀，时间列的带调值为页面 sound.upperMs。[CKT v3](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 使用页面 τ=600、首辅=300、次辅=300 ms 的适配八轨，v5 以后使用原生纯形四轨；20 合同负载与原生四轨终局负载分别列示。
 
 [^zh-benchmark-missing]: 当前 v5.2 默认、×2／×3／×5、分轨耗时、前三辅率、选重及终局负载已覆盖全部六列：四个无调布局使用同一冻结语料和错误模型复算，两套带调布局使用其原生形辅四轨。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 行是页面参考辅序（形 12/213/24、调 12/213/23）。『不适用』表示不存在该生产合同（例如无调方案的带调原生四轨属性）；『未重选辅序』表示未另外搜索该方案的成本点最优值，不能用生产稳健辅序分数代填；其余『—』为来源未发布的审计量。以上均不等于 0，不参评。
@@ -439,7 +446,7 @@
 
 #### 完整测评报告
 
-当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md)。
+当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d)。
 
 当前校正后的测评：[5500 字十二方案与 11 个场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
@@ -540,7 +547,7 @@
 
 以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
-- [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md)：生产辅序、五辅语义、CKT v5.2、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[冻结复算数据](reports/current-layout-replay.json)。
+- [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
 - [当前十二方案 5500 字评测](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿与独立赛文共十一场景，包含实际按键热力图；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [当前十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [经典键道、三拼上游迁移审计](reports/经典键道三拼上游迁移审计.md)：仍在发布的两套经典布局如何接入当前功能与候选合同。
@@ -783,6 +790,7 @@ Numbers share the codes of their corresponding Han numerals. When Han candidates
 | Research syllables / occupied / vacant | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | Runtime vacant initial pairs | 29 | 13 |
 | M-T1 lower / guard | 15 / 19[^en-benchmark-toned] | 15 / 20[^en-benchmark-toned] |
+| CKT 6.1 v7 | 8.321061 | 9.104905 |
 | CKT v5.2 | 8.637805[^en-benchmark-v52] | 9.203475[^en-benchmark-v52] |
 | Keyboard map | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
@@ -916,6 +924,10 @@ Stars rank untoned layouts except [B04](https://github.com/more-14-different/shu
 | 20-contract home-zone floor | 27.713%[^en-benchmark-toned] | 26.826%[^en-benchmark-toned] | 29.717% | **36.536%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | Higher |
 | Inventory size (untoned / toned) | 1407[^en-benchmark-toned] | 1407[^en-benchmark-toned] | 399 | 399 | 399 | 399 | Distribution only |
 | Static vacancies (399 / 1407 inventory) | 31[^en-benchmark-toned] | 15[^en-benchmark-toned] | **147** ★★ 🔷 | **90** ★ 🔹 | 69 | 277 🥇 | Higher |
+| CKT 6.1 v7 completion | **8.321061**[^en-benchmark-toned] 🔷 🥇 | 9.104905[^en-benchmark-toned] | **8.814586** ★★ 🔹 | **9.571336** ★ | 10.000000 | —[^en-benchmark-missing] | Lower |
+| CKT 6.1 v7 cognitive costs ×2 | **7.862209**[^en-benchmark-toned] 🔷 🥇 | 8.874152[^en-benchmark-toned] | **8.659377** ★★ 🔹 | **9.550028** ★ | 10.000000 | —[^en-benchmark-missing] | Lower |
+| CKT 6.1 v7 cognitive costs ×3 | **7.563570**[^en-benchmark-toned] 🔷 🥇 | 8.717146[^en-benchmark-toned] | **8.585231** ★★ 🔹 | **9.542718** ★ | 10.000000 | —[^en-benchmark-missing] | Lower |
+| CKT 6.1 v7 cognitive costs ×5 | **7.185562**[^en-benchmark-toned] 🔷 🥇 | **8.513791**[^en-benchmark-toned] 🔹 | **8.518130** ★★ | **9.541076** ★ | 10.000000 | —[^en-benchmark-missing] | Lower |
 | CKT v5.2 completion[^en-benchmark-v52] | **8.637805**[^en-benchmark-toned] 🔷 🥇 | 9.203475[^en-benchmark-toned] | **9.105623** ★★ 🔹 | **9.566359** ★ | 10.000000 | 9.208870 | Lower |
 | CKT v5.2 cognitive costs ×2 | **8.246902**[^en-benchmark-toned] 🔷 🥇 | **8.949147**[^en-benchmark-toned] 🔹 | **9.045474** ★★ | **9.543307** ★ | 10.000000 | 9.120877 | Lower |
 | CKT v5.2 cognitive costs ×3 | **7.983877**[^en-benchmark-toned] 🔷 🥇 | **8.765617**[^en-benchmark-toned] 🔹 | **9.028431** ★★ | **9.529308** ★ | 10.000000 | 9.082275 | Lower |
@@ -953,6 +965,8 @@ Stars rank untoned layouts except [B04](https://github.com/more-14-different/shu
 
 ★★/★ rank all untoned layouts shown except Shoudao [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段). 🔷/🔹 mark first/second among every layout shown except [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段), including both untoned and toned layouts. 🥇 compares every valid value, including [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) and toned layouts. Groups are independent, ties use competition ranking, and missing/inapplicable values and distribution-only rows do not compete. Cross-contract rankings compare the stated model values; see footnotes.
 
+CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.
+
 [^en-benchmark-toned]: Toned columns adapt the page's original formulas: tone contributes inside the two-key main code, followed only by shape auxiliaries. Untoned layouts use eight shape/tone ensemble tracks; toned v5–v5.2 use four shape-only tracks, with 1:3:1:1 length weights. Values describe task costs across contracts, not a controlled layout/auxiliary ablation ranking. M-T1 lower/guard differs from M-R2; A/I/D/V count components whose actual key set differs from the same-letter home key: D covers 18 traditional single-letter initials; I adds W/Y and A adds A/E/O. Toned V counts a vowel displaced in any legal tone. A/I are diagnostic; ranking still uses D+V. The [Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) cells use 1407 legal toned syllables for toned layouts; distinct codes mean occupied buckets, so denominators and collision counts differ. FA/LU, S2, A7E and 20-contract loads use the page's tone-aware adaptations without repeating embedded tone strokes. S2 completion uses each five-key enumeration suffix; toned time is sound.upperMs. [CKT v3](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 use the page's adapted eight tracks with τ=600 and first/second auxiliary costs of 300 ms; v5 onwards use native four-track shape-only contracts. Twenty-contract and native terminal loads are reported separately.
 
 [^en-benchmark-missing]: All six columns now participate in v5.2 default/scaled costs, timing, auxiliary/selection rates and terminal loads. Four untoned layouts are replayed against the same frozen corpus and error model; toned layouts retain four native shape tracks. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 uses the frozen reference policies. N/A denotes a different/inapplicable contract. Policy search not repeated means no separate point-optimal policy search; production robust-policy scores are not substituted. Remaining dashes denote unpublished audit counts, not zero, and do not compete.
@@ -961,14 +975,14 @@ Stars rank untoned layouts except [B04](https://github.com/more-14-different/shu
 
 #### Complete benchmark reports
 
-Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md).
+Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d).
 
 
 ### Reports and audits
 
 These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
-- [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md): production policies, auxiliary semantics, CKT v5.2, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen replay data](reports/current-layout-replay.json).
+- [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
 - [Current twelve-scheme 5,500-character benchmark](reports/十一场景_5500字_当前十二方案对比评测.md): eleven scenarios, actual keystrokes and heatmaps; [raw JSON](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
 - [Current twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
 - [Classic KeyTao / Three-Code upstream integration audit](reports/经典键道三拼上游迁移审计.md): current features and candidate contracts for the two supported classic layouts.
@@ -1203,6 +1217,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 研究音節／占用桶／靜態空桶 | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | 執行時可用聲聲空桶 | 29 | 13 |
 | 記憶下限／守門 M-T1 | 15 / 19[^zht-benchmark-toned] | 15 / 20[^zht-benchmark-toned] |
+| CKT 6.1 v7 | 8.321061 | 9.104905 |
 | CKT v5.2 | 8.637805[^zht-benchmark-v52] | 9.203475[^zht-benchmark-v52] |
 | 鍵位圖 | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
@@ -1336,6 +1351,10 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 20 合同主鍵區下限 | 27.713%[^zht-benchmark-toned] | 26.826%[^zht-benchmark-toned] | 29.717% | **36.536%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
 | 音節域大小（無調／帶調） | 1407[^zht-benchmark-toned] | 1407[^zht-benchmark-toned] | 399 | 399 | 399 | 399 | 觀察分布，不單獨判優 |
 | 靜態空碼（399／1407 音節域） | 31[^zht-benchmark-toned] | 15[^zht-benchmark-toned] | **147** ★★ 🔷 | **90** ★ 🔹 | 69 | 277 🥇 | 越高越好 |
+| 綜合補全 CKT 6.1 v7 | **8.321061**[^zht-benchmark-toned] 🔷 🥇 | 9.104905[^zht-benchmark-toned] | **8.814586** ★★ 🔹 | **9.571336** ★ | 10.000000 | —[^zht-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 認知成本 ×2 | **7.862209**[^zht-benchmark-toned] 🔷 🥇 | 8.874152[^zht-benchmark-toned] | **8.659377** ★★ 🔹 | **9.550028** ★ | 10.000000 | —[^zht-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 認知成本 ×3 | **7.563570**[^zht-benchmark-toned] 🔷 🥇 | 8.717146[^zht-benchmark-toned] | **8.585231** ★★ 🔹 | **9.542718** ★ | 10.000000 | —[^zht-benchmark-missing] | 越低越好 |
+| CKT 6.1 v7 認知成本 ×5 | **7.185562**[^zht-benchmark-toned] 🔷 🥇 | **8.513791**[^zht-benchmark-toned] 🔹 | **8.518130** ★★ | **9.541076** ★ | 10.000000 | —[^zht-benchmark-missing] | 越低越好 |
 | 綜合補全 CKT v5.2[^zht-benchmark-v52] | **8.637805**[^zht-benchmark-toned] 🔷 🥇 | 9.203475[^zht-benchmark-toned] | **9.105623** ★★ 🔹 | **9.566359** ★ | 10.000000 | 9.208870 | 越低越好 |
 | CKT v5.2 認知成本 ×2 | **8.246902**[^zht-benchmark-toned] 🔷 🥇 | **8.949147**[^zht-benchmark-toned] 🔹 | **9.045474** ★★ | **9.543307** ★ | 10.000000 | 9.120877 | 越低越好 |
 | CKT v5.2 認知成本 ×3 | **7.983877**[^zht-benchmark-toned] 🔷 🥇 | **8.765617**[^zht-benchmark-toned] 🔹 | **9.028431** ★★ | **9.529308** ★ | 10.000000 | 9.082275 | 越低越好 |
@@ -1373,6 +1392,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ★★／★：僅評本表全部無調方案，[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 除外，分別標第一／第二名；🔷／🔹：比較本表除[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 外的全部方案，分別標第一／第二名，無調與帶調均可獲標；🥇：比較所有有效數值，包含首道與帶調。三組獨立，可同時標記；並列採競賽排名，缺測／不適用不參評，分布說明項不判優。跨合同排名的邊界見腳註。
 
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+
 [^zht-benchmark-toned]: 帶調欄為頁面原欄公式的帶調適配：聲調在雙拼主碼內貢獻，後置只有純形筆輔；無調欄為形輔／調輔八軌系綜，帶調 v5～v5.2 為形輔四軌，詞長權重均為 1:3:1:1。可觀察任務成本及取捨，不可視為相同編碼合同的消融排名。M-T1 下限／守門與 M-R2 定義不同；A/I/D/V 均按實際鍵集是否為同名字母單鍵統計：D 計 18 個傳統單字母聲母，I 再納入 W/Y，A 再納入 A/E/O；帶調 V 計任一合法聲調的普通元音偏移。A/I 僅診斷，仍按 D+V 排名。[Common399](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#common399) 對應欄在帶調方案使用 1407 個實際帶調音節，『唯一碼』指占用碼位，分母及碰撞數不能直接橫比。FA/LU、S2、A7E 與 20 合同負載依頁面帶調適配，主碼已含聲調不重複擊鍵；S2 補全使用各自五鍵枚舉後綴，帶調時間為 sound.upperMs。[CKT v3](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 採 τ=600、首輔=300、次輔=300 ms 的適配八軌，v5 以後使用原生純形四軌；20 合同與原生四軌終局負載分列。
 
 [^zht-benchmark-missing]: 目前 v5.2 預設、×2／×3／×5、分軌耗時、前三輔率、選重與終局負載已涵蓋全部六欄：四個無調布局以同一凍結語料與錯誤模型複算，兩套帶調布局使用原生形輔四軌。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 行採頁面參考輔序（形 12/213/24、調 12/213/23）。『不適用』表示不存在該生產合同；『未重選輔序』表示未另行搜尋成本點最優輔序，不以生產穩健輔序分數代填；其餘『—』表示來源未發布的審計量。以上均不等於 0，不參評。
@@ -1381,14 +1402,14 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 #### 完整測評報告
 
-目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md)。
+目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d)。
 
 
 ### 研究報告與稽核資料
 
 以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
-- [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md)：生產輔序、五輔語義、CKT v5.2、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[凍結複算資料](reports/current-layout-replay.json)。
+- [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-ea0f4f832d8d)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
 - [目前十二方案 5500 字評測](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿與獨立賽文共十一場景，包含實際按鍵熱力圖；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [目前十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [經典鍵道、三拼上游遷移稽核](reports/经典键道三拼上游迁移审计.md)：仍在發布的兩套經典布局如何接入目前功能與候選合同。

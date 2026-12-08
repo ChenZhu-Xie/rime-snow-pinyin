@@ -90,6 +90,12 @@ function tonedSections(language: BenchmarkLanguage) {
 				),
 			],
 			[
+				"CKT 6.1 v7",
+				...["Liandao", "Huandao"].map((scheme) =>
+					snapshot.metrics.cktV61[scheme].toFixed(6),
+				),
+			],
+			[
 				"CKT v5.2",
 				...["Liandao", "Huandao"].map(
 					(scheme) =>
@@ -247,9 +253,34 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 	);
 	const latestLink = `reports/shenyun-comparison.md#${currentBenchmarkAnchor(snapshot)}`;
 	markdown = markdown.replace(
-		/reports\/shenyun-comparison\.md#current-layout-[a-f0-9]+/g,
+		/reports\/shenyun-comparison\.md(?:#current-layout-[a-f0-9]+)?(?=\))/g,
 		latestLink,
 	);
+	markdown = markdown
+		.replaceAll(
+			"CKT v5.2、逐轨耗时与键位负载",
+			"CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载",
+		)
+		.replaceAll(
+			"CKT v5.2, track costs and key loads",
+			"CKT v5.2 and CKT 6.1 v7, track costs and key loads",
+		)
+		.replaceAll(
+			"CKT v5.2、逐軌耗時與鍵位負載",
+			"CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載",
+		)
+		.replaceAll(
+			"[冻结复算数据](reports/current-layout-replay.json)",
+			"[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)",
+		)
+		.replaceAll(
+			"[frozen replay data](reports/current-layout-replay.json)",
+			"[frozen v7 statistics](scripts/data/current-ckt61-v7.json)",
+		)
+		.replaceAll(
+			"[凍結複算資料](reports/current-layout-replay.json)",
+			"[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)",
+		);
 	markdown = markdown.replace(
 		/下表以当前 RC26[^\n]*直接替代 README 历史表[^\n]*/gu,
 		`下表对照当前四份布局：RC26 与 UED 各代表形辅／调辅两个生产方案，另增冰雪莲道、冰雪鹮道两列，并保留 S005 与 B04 参考。新增 CKT v5.2、成本敏感性、第三辅、耗时、选重与终局负载等维度；[当前完整追加报告](${latestLink})保留逐轨来源及定义。`,

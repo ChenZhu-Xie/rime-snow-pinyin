@@ -30,6 +30,7 @@
 		"benchmark:flypy:5000": "bun benchmark-flypy-5000.ts",
 		"benchmark:ten:5000": "npm run benchmark:5000 && npm run benchmark:sbxh:5000 && npm run benchmark:flypy:5000",
 		"benchmark:reports": "npm run benchmark:500 && npm run benchmark:5000",
+		"benchmark:comparison:check": "tsx generate-current-benchmark-data.ts --check && tsx 生成神韵对比.ts --check && tsx 更新神韵README.ts --check && tsx generate-gitee-readme.ts --check && tsx --test fixed-corpus/test/current-ckt61-v7.test.ts fixed-corpus/test/current-layout-benchmark.test.ts",
 		"keyboard:extract": "tsx 生成神韵键盘图.ts",
 		"link": "bun link.ts link",
 		"unlink": "bun link.ts unlink",
