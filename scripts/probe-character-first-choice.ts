@@ -25,7 +25,14 @@ const argument = (name: string) => {
 };
 const casesPath = argument("--cases");
 const cases: {
-	schemas: Record<string, { codes: string[]; rankTargets?: string[] }>;
+	schemas: Record<
+		string,
+		{
+			codes: string[];
+			rankTargets?: string[];
+			patches?: Record<string, Record<string, unknown>>;
+		}
+	>;
 } = casesPath
 	? JSON.parse(readFileSync(resolve(casesPath), "utf8"))
 	: defaultCases;
@@ -38,6 +45,7 @@ const label = argument("--label") ?? "fork";
 const onlySchema = argument("--schema");
 const prepareOnly = process.argv.includes("--prepare-only");
 const traceEnabled = !process.argv.includes("--no-trace");
+const detailsEnabled = process.argv.includes("--details");
 assert.ok(
 	prepareOnly || process.env.GITHUB_ACTIONS === "true",
 	"真实候选采集仅允许 GitHub Actions，本地请用 --prepare-only",
@@ -52,6 +60,7 @@ const revision = spawnSync("git", ["rev-parse", "HEAD"], {
 assert.equal(revision.status, 0, revision.stderr);
 const observation = join(output, "observations.jsonl");
 const traces = join(output, "per-key-traces.tsv");
+const details = join(output, "candidate-details.jsonl");
 const manifest: {
 	label: string;
 	revision: string;
@@ -113,6 +122,39 @@ end
 function filter.tags_match(segment, env) return segment:has_tag('abc') end
 return filter
 `;
+// 仅诊断副本：在过滤链两端记录候选来源与质量分，不改候选或提前取尽流。
+function detailFilter(phase: string) {
+	return String.raw`
+local filter = {}
+function filter.func(translation, env)
+  local count = 0
+  for candidate in translation:iter() do
+    count = count + 1
+    if count <= 12 then
+      local ctx = env.engine.context
+      local genuine = candidate:get_genuine()
+      local phrase = genuine:to_phrase()
+      local function quote(s)
+        return '"' .. tostring(s or ''):gsub('[%z\1-\31\\"]', function(c)
+          if c == '\\' then return '\\\\' end
+          if c == '"' then return '\\"' end
+          return string.format('\\u%04x', string.byte(c))
+        end) .. '"'
+      end
+      local file = assert(io.open(os.getenv('FIRST_CHOICE_DETAILS'), 'a'))
+      file:write('{"phase":"PHASE","input":', quote(ctx.input), ',"shape":', quote(ctx:get_property('shape_input')),
+        ',"text":', quote(candidate.text), ',"type":', quote(candidate.type), ',"genuine":', quote(genuine.type),
+        ',"language":', quote(phrase and phrase.lang_name), ',"quality":', tostring(candidate.quality),
+        ',"weight":', phrase and tostring(phrase.weight) or 'null', ',"preedit":', quote(candidate.preedit), '}\n')
+      file:close()
+    end
+    yield(candidate)
+  end
+end
+function filter.tags_match(segment, env) return segment:has_tag('abc') or segment:has_tag('pinyin') end
+return filter
+`.replace("PHASE", phase);
+}
 interface ProbeSchema {
 	__include?: string;
 	engine?: { filters: string[]; translators: string[] };
@@ -136,11 +178,13 @@ for (const [schema, entry] of Object.entries(cases.schemas)) {
 	)
 		continue;
 	const engine = schemaEngine(`${schema}.schema.yaml`);
-	const variants = defaultOnly
-		? ["default"]
-		: schema === "snow_qingyun"
-			? ["default", "no-postpone", "shape-only", "pinyin-only"]
-			: ["default", "no-postpone", "no-fix"];
+	const variants = entry.patches
+		? Object.keys(entry.patches)
+		: defaultOnly
+			? ["default"]
+			: schema === "snow_qingyun"
+				? ["default", "no-postpone", "shape-only", "pinyin-only"]
+				: ["default", "no-postpone", "no-fix"];
 	for (const variant of variants) {
 		const directory = join(output, schema, variant);
 		const staging = join(directory, "source");
@@ -195,6 +239,13 @@ return filter
 			makeMiraDefaultCustomization(schema),
 		);
 		writeFileSync(join(staging, "lua/first_choice_probe.lua"), traceFilter);
+		if (detailsEnabled) {
+			for (const phase of ["before", "after"])
+				writeFileSync(
+					join(staging, `lua/candidate_details_${phase}.lua`),
+					detailFilter(phase),
+				);
+		}
 		const patch: Record<string, unknown> = {};
 		for (const namespace of [
 			"translator",
@@ -208,6 +259,7 @@ return filter
 			patch[`${namespace}/enable_schema_user_dict`] = false;
 		}
 		patch["engine/filters"] = [
+			...(detailsEnabled ? ["lua_filter@*candidate_details_before"] : []),
 			...engine.filters.filter(
 				(filter) =>
 					!(
@@ -215,7 +267,9 @@ return filter
 					) && !(variant === "no-fix" && filter === "lua_filter@*snow.fix"),
 			),
 			...(traceEnabled ? ["lua_filter@*first_choice_probe"] : []),
+			...(detailsEnabled ? ["lua_filter@*candidate_details_after"] : []),
 		];
+		Object.assign(patch, entry.patches?.[variant] ?? {});
 		if (variant === "shape-only")
 			patch["engine/translators"] = ["script_translator@qingyun"];
 		if (variant === "pinyin-only")
@@ -271,6 +325,7 @@ return filter
 					TMPDIR: temporary,
 					FIRST_CHOICE_OBSERVATIONS: observation,
 					FIRST_CHOICE_TRACES: traces,
+					FIRST_CHOICE_DETAILS: details,
 				},
 			},
 		);

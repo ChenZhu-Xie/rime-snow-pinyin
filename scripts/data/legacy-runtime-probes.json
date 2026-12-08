@@ -1,0 +1,27 @@
+{
+	"schemas": {
+		"snow_qingyun": {
+			"codes": ["`shi", "`ling4", "`a", "`wangyan", "`maowenniao"],
+			"rankTargets": ["是", "令", "啊", "琰", "鹜"],
+			"patches": {
+				"default": {},
+				"pinyin-quality-one": { "pinyin/initial_quality": 1 },
+				"radical-quality-one": { "radical/initial_quality": 1 }
+			}
+		},
+		"snow_sipin": { "codes": ["raueee", "wia1m"], "rankTargets": ["嶅", "桎"] },
+		"snow_landao": {
+			"codes": ["xgvvi", "xgvvii", "qfviua", "xfry", "xfry["],
+			"rankTargets": ["刑", "垶", "箵", "丌", "欺"]
+		},
+		"snow_lanpin": {
+			"codes": ["rzvvv", "xfry", "xfry["],
+			"rankTargets": ["嶅"]
+		},
+		"snow_jiandao": {
+			"codes": ["xgvvi", "xgvvii"],
+			"rankTargets": ["刑", "垶", "箵"]
+		},
+		"snow_liandao": { "codes": ["ymoii"], "rankTargets": ["傭", "廱"] }
+	}
+}

@@ -15,6 +15,15 @@ on:
         description: 可选，单方案物理输入的 JSON 数组；只对照双方合同相同的输入
         type: string
         default: ''
+      cases_file:
+        description: 可选，scripts/data 下已提交的诊断 JSON
+        type: string
+        default: ''
+      source:
+        description: 对照来源
+        type: choice
+        options: [both, fork, upstream]
+        default: both
 
 permissions:
   contents: read
@@ -27,9 +36,9 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        source: [fork, upstream]
+        source: ${{ fromJSON(inputs.source == 'fork' && '["fork"]' || inputs.source == 'upstream' && '["upstream"]' || '["fork","upstream"]') }}
         runtime: ['1.13.1', '1.17.0']
     steps:
       - uses: actions/checkout@v4
@@ -65,9 +74,13 @@ jobs:
           PROBE_SCHEMA: ${{ inputs.schema }}
           PRODUCTION_CASES: ${{ inputs.production_cases }}
           CODES_JSON: ${{ inputs.codes_json }}
+          CASES_FILE: ${{ inputs.cases_file }}
         run: |
           extra=()
-          if [ -n "$CODES_JSON" ]; then
+          if [ -n "$CASES_FILE" ]; then
+            [[ "$CASES_FILE" =~ ^scripts/data/[a-z0-9-]+\.json$ ]]
+            extra=(--cases "fork/$CASES_FILE" --default-only --details)
+          elif [ -n "$CODES_JSON" ]; then
             python3 - <<'PY'
           import json, os, re
           from pathlib import Path
@@ -91,6 +104,7 @@ jobs:
           path: |
             output/**/observations.jsonl
             output/**/per-key-traces.tsv
+            output/**/candidate-details.jsonl
             output/**/manifest.json
             output/**/mira.log
             output/**/probe.test.yaml
