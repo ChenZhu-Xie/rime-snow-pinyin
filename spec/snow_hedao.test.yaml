@@ -267,9 +267,9 @@ deploy:
       - send: vufeo
         assert: (has("输入法") and pair_comment("输入法"):find("形₂₁₂₃[a]", 1, true) and commit == nil) or error(failure_probe())
       - send: vufeoa
-        assert: (cand[1].text == "输入法" and preedit == "v · f 形[ueoa]" and not pair_comment("输入法"):find("形₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v u f 形[eoa]" and not pair_comment("输入法"):find("形₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
       - send: reqn
-        assert: cand[1].text == "人工智能" and preedit == "r · q n 形[e]" and pair_comment("人工智能"):find("形₂₁₄[ia]", 1, true) and commit == nil
+        assert: cand[1].text == "人工智能" and preedit == "r e q n" and pair_comment("人工智能"):find("形₂₁₄[ia]", 1, true) and commit == nil
       - send: reqni
         assert: (has("人工智能") and pair_comment("人工智能"):find("形₂₁₄[a]", 1, true) and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
@@ -284,7 +284,7 @@ deploy:
       - send: "vufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: vuf
-        assert: (cand[1].text == "输入法" and preedit == "v · f 形[u]" and cand[1].comment:find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v u f" and cand[1].comment:find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["

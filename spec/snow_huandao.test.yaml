@@ -135,7 +135,7 @@ deploy:
       - send: "sufeo"
         assert: (has("输入法") and comment("输入法"):find("形₂₁₂₃[a]", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeoa"
-        assert: (cand[1].text == "输入法" and preedit == "s · f 形[ueoa]" and not comment("输入法"):find("形₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s u f 形[eoa]" and not comment("输入法"):find("形₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekn"
         assert: (page("人工智能") and comment("人工智能"):find("形₂₁₄[ia]", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekni"
@@ -143,7 +143,7 @@ deploy:
       - send: "reknia"
         assert: (has("人工智能") and commit == nil) or error(failure_probe())
       - send: "xox"
-        assert: (cand[1].text == "学校") or error(failure_probe())
+        assert: (cand[1].text == "学校" and preedit == "xo x") or error(failure_probe())
       - send: "xoxseo"
         assert: (has("学校") and commit == nil) or error(failure_probe())
       - send: "sufeoa{BackSpace}a"
@@ -155,7 +155,7 @@ deploy:
       - send: "sufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: "suf"
-        assert: (cand[1].text == "输入法" and preedit == "s · f 形[u]" and cand[1].comment:find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s u f" and cand[1].comment:find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_single_syllable:
     tests:
       - send: "yo"

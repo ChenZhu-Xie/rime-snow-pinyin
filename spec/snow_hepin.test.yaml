@@ -279,7 +279,7 @@ deploy:
         assert: (has("输入法") and comment("输入法"):find("调笔₂₁₂₃[uu]", 1, true) and commit == nil) or error(failure_probe())
       # 五码已是免选重首选；继续补辅时沿用首选后置，六码仍须保留目标。
       - send: vafiu
-        assert: (cand[1].text == "输入法" and preedit == "v · f 调笔[aiu]" and comment("输入法"):find("调笔₂₁₂₃[u]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v a f 调笔[iu]" and comment("输入法"):find("调笔₂₁₂₃[u]", 1, true) and commit == nil) or error(failure_probe())
       - send: vafiuu
         assert: (cand[1].text == "生化法" and rank("输入法") == 2 and not comment("输入法"):find("调笔₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
       - send: riqn
@@ -299,7 +299,7 @@ deploy:
       - send: "vafiu "
         assert: commit == "输入法"
       - send: vaf
-        assert: cand[1].text == "输入法" and preedit == "v · f 调笔[a]" and cand[1].comment:find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
+        assert: cand[1].text == "输入法" and preedit == "v a f" and cand[1].comment:find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
   adaptive_append_shi:
     tests:
       - send: "b["
