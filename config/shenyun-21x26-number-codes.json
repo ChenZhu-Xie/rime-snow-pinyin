@@ -23,7 +23,7 @@
       "pinyin": "ling2",
       "shapeCode": "le",
       "toneCode": "le",
-      "tonedShapeCode": "wre"
+      "tonedShapeCode": "li"
     },
     {
       "digit": "1",
@@ -31,7 +31,7 @@
       "pinyin": "yi1",
       "shapeCode": "wie",
       "toneCode": "wii",
-      "tonedShapeCode": "lz"
+      "tonedShapeCode": "yv"
     },
     {
       "digit": "2",
@@ -39,7 +39,7 @@
       "pinyin": "er4",
       "shapeCode": "jce",
       "toneCode": "jca",
-      "tonedShapeCode": "rf"
+      "tonedShapeCode": "ra"
     },
     {
       "digit": "3",
@@ -47,7 +47,7 @@
       "pinyin": "san1",
       "shapeCode": "s",
       "toneCode": "s",
-      "tonedShapeCode": "sm"
+      "tonedShapeCode": "cm"
     },
     {
       "digit": "4",
@@ -55,7 +55,7 @@
       "pinyin": "si4",
       "shapeCode": "si",
       "toneCode": "si",
-      "tonedShapeCode": "sk"
+      "tonedShapeCode": "cfi"
     },
     {
       "digit": "5",
@@ -63,7 +63,7 @@
       "pinyin": "wu3",
       "shapeCode": "yu",
       "toneCode": "yu",
-      "tonedShapeCode": "pu"
+      "tonedShapeCode": "wy"
     },
     {
       "digit": "6",
@@ -71,7 +71,7 @@
       "pinyin": "liu4",
       "shapeCode": "lqo",
       "toneCode": "lqa",
-      "tonedShapeCode": "wd"
+      "tonedShapeCode": "lg"
     },
     {
       "digit": "7",
@@ -79,7 +79,7 @@
       "pinyin": "qi1",
       "shapeCode": "fie",
       "toneCode": "fii",
-      "tonedShapeCode": "qz"
+      "tonedShapeCode": "qv"
     },
     {
       "digit": "8",
@@ -87,7 +87,7 @@
       "pinyin": "ba1",
       "shapeCode": "bau",
       "toneCode": "bai",
-      "tonedShapeCode": "bcu"
+      "tonedShapeCode": "bzu"
     },
     {
       "digit": "9",
@@ -103,7 +103,7 @@
       "pinyin": "shi2",
       "shapeCode": "viu",
       "toneCode": "vie",
-      "tonedShapeCode": "vou"
+      "tonedShapeCode": "sru"
     }
   ]
 }

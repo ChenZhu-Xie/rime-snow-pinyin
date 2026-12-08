@@ -363,33 +363,52 @@ local hints = {
   snow_huandao = {
     b = {
       { code = "bt", text = "标题", weight = 501300 },
-      { code = "bd", text = "不对", weight = 500278 },
-    },
-    c = {
-      { code = "cw", text = "村落", weight = 56195 },
+      { code = "bg", text = "不管", weight = 500290 },
     },
     f = {
-      { code = "fw", text = "分类", weight = 500766 },
-      { code = "fq", text = "父亲", weight = 500518 },
-      { code = "fj", text = "附近", weight = 500409 },
-      { code = "fz", text = "复杂", weight = 500401 },
-      { code = "fk", text = "放开", weight = 136860 },
-      { code = "fg", text = "分给", weight = 40395 },
+      { code = "ff", text = "非法", weight = 2060497 },
+      { code = "fs", text = "方式", weight = 502607 },
+      { code = "fx", text = "分析", weight = 501559 },
+      { code = "fw", text = "范围", weight = 500898 },
+      { code = "fv", text = "付出", weight = 377535 },
+      { code = "fr", text = "放入", weight = 363050 },
+      { code = "fp", text = "放开", weight = 136860 },
+    },
+    g = {
+      { code = "gr", text = "个人", weight = 501864 },
+      { code = "gv", text = "给出", weight = 250925 },
+      { code = "gf", text = "工夫", weight = 110835 },
+    },
+    h = {
+      { code = "hr", text = "忽然", weight = 499565 },
+      { code = "hf", text = "花费", weight = 235610 },
+      { code = "hv", text = "喝茶", weight = 78790 },
     },
     j = {
-      { code = "jy", text = "较小", weight = 163670 },
-    },
-    k = {
-      { code = "kz", text = "可在", weight = 451280 },
-    },
-    l = {
-      { code = "ly", text = "有些", weight = 501112 },
+      { code = "jy", text = "均有", weight = 254260 },
     },
     q = {
-      { code = "qy", text = "清洗", weight = 380710 },
+      { code = "qy", text = "其余", weight = 376455 },
+    },
+    r = {
+      { code = "rv", text = "日常", weight = 435275 },
+      { code = "rr", text = "偶尔", weight = 320130 },
+    },
+    w = {
+      { code = "wt", text = "问题", weight = 504561 },
+      { code = "wv", text = "完成", weight = 501390 },
+      { code = "ws", text = "完善", weight = 501044 },
+      { code = "wr", text = "万人", weight = 500431 },
+      { code = "wx", text = "无效", weight = 365585 },
+      { code = "wf", text = "无非", weight = 63400 },
+      { code = "ww", text = "五万", weight = 34105 },
+      { code = "wg", text = "万个", weight = 6973 },
+    },
+    x = {
+      { code = "xy", text = "想要", weight = 500291 },
     },
     y = {
-      { code = "yy", text = "学习", weight = 502296 },
+      { code = "yy", text = "愿意", weight = 500368 },
     },
   },
 }

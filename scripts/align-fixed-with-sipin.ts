@@ -1257,8 +1257,8 @@ function main() {
 	const only = process.argv
 		.find((arg) => arg.startsWith("--schema="))
 		?.slice(9);
-	if (only && only !== "snow_liandao")
-		throw new Error("定向生成目前仅支持 --schema=snow_liandao");
+	if (only && !["snow_liandao", "snow_huandao"].includes(only))
+		throw new Error("定向生成目前仅支持 snow_liandao、snow_huandao");
 	const numberCodes = new Map<string, string[]>();
 	for (const target of targets.filter(
 		(target) => !only || target.schema === `${only}.schema.yaml`,
@@ -1283,6 +1283,21 @@ function main() {
 		}
 	}
 	if (only) {
+		if (only === "snow_huandao") {
+			const path = "config/shenyun-21x26-number-codes.json";
+			const config = JSON.parse(read(path));
+			for (const [index, row] of config.numbers.entries())
+				row.tonedShapeCode = numberCodes.get(only)![index];
+			const serialized = `${JSON.stringify(config, null, 2)}\n`;
+			if (process.argv.includes("--check")) {
+				if (read(path) !== serialized) {
+					console.error(`${path} 的鹮道数字未同步`);
+					stale = true;
+				}
+			} else writeFileSync(resolve(root, path), serialized);
+			if (stale) process.exitCode = 1;
+			return;
+		}
 		const auditPath = "config/shengbi-shortcuts.json";
 		const audit = JSON.parse(read(auditPath));
 		audit.schemas[only] = shengbiAudit.get(only);

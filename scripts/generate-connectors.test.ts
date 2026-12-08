@@ -85,7 +85,7 @@ test("21x26 connector grammar preserves long-word and SBS boundaries", () => {
 });
 test("single-core and pair/triple routes use actual current schemes", () => {
 	expect(connectionCodes("rc26-shape", "常", ["chang2"])).toContain("xn");
-	expect(connectionCodes("huandao", "常", ["chang2"])).toContain("se");
+	expect(connectionCodes("huandao", "常", ["chang2"])).toContain("ve");
 	expect(connectionCodes("rc26-shape", "经常", ["jing1", "chang2"])).toContain(
 		"jx",
 	);
@@ -119,7 +119,7 @@ test("complete words, SBS auxiliaries, vacant third syllables and long tone stro
 			"fa1",
 			"zhan3",
 		]);
-		expect(core).toContain(id === "huandao" ? "safx" : "xafq");
+		expect(core).toContain(id === "huandao" ? "vafk" : "xafq");
 		expect(core.every((q) => !/^[bpmfdtnlgkhjqwvxrzcsy]{4}$/.test(q))).toBe(
 			true,
 		);

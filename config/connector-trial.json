@@ -565,6 +565,23 @@
 		"snow_huandao": {
 			"benchmark": "huandao",
 			"keys": {
+				"]": {
+					"default": "是",
+					"ordered": true,
+					"singleOnly": true,
+					"roles": [
+						{
+							"char": "是",
+							"side": "post",
+							"readings": ["shi4"]
+						},
+						{
+							"char": "上",
+							"side": "post",
+							"readings": ["shang4"]
+						}
+					]
+				},
 				"b": {
 					"default": "不",
 					"buckets": [["不", "别"]],
@@ -652,28 +669,24 @@
 					]
 				},
 				"k": {
-					"default": "可",
-					"buckets": [],
-					"roles": []
-				},
-				"l": {
-					"default": "由",
-					"buckets": [["有", "由", "要"]],
+					"default": "中",
+					"buckets": [["这"]],
 					"roles": [
 						{
-							"char": "有",
+							"char": "这",
 							"side": "post",
-							"readings": ["you3"]
-						},
+							"readings": ["zhe4"]
+						}
+					]
+				},
+				"l": {
+					"default": "来",
+					"buckets": [["来"]],
+					"roles": [
 						{
-							"char": "由",
+							"char": "来",
 							"side": "post",
-							"readings": ["you2"]
-						},
-						{
-							"char": "要",
-							"side": "post",
-							"readings": ["yao4"]
+							"readings": ["lai2"]
 						}
 					]
 				},
@@ -705,25 +718,9 @@
 					]
 				},
 				"p": {
-					"default": "外",
-					"buckets": [["为", "未"], ["我"]],
-					"roles": [
-						{
-							"char": "为",
-							"side": "post",
-							"readings": ["wei2", "wei4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
-						{
-							"char": "我",
-							"side": "post",
-							"readings": ["wo3"]
-						}
-					]
+					"default": "可",
+					"buckets": [],
+					"roles": []
 				},
 				"q": {
 					"default": "去",
@@ -753,28 +750,6 @@
 					]
 				},
 				"s": {
-					"default": "所",
-					"buckets": [["除"]],
-					"roles": [
-						{
-							"char": "除",
-							"side": "post",
-							"readings": ["chu2"]
-						}
-					]
-				},
-				"t": {
-					"default": "他",
-					"buckets": [["挺"]],
-					"roles": [
-						{
-							"char": "挺",
-							"side": "post",
-							"readings": ["ting3"]
-						}
-					]
-				},
-				"v": {
 					"default": "时",
 					"ordered": true,
 					"roles": [
@@ -790,29 +765,50 @@
 						}
 					]
 				},
-				"w": {
-					"default": "来",
-					"buckets": [["来"]],
+				"t": {
+					"default": "他",
+					"buckets": [["挺"]],
 					"roles": [
 						{
-							"char": "来",
+							"char": "挺",
 							"side": "post",
-							"readings": ["lai2"]
+							"readings": ["ting3"]
+						}
+					]
+				},
+				"v": {
+					"default": "出",
+					"buckets": [["除"]],
+					"roles": [
+						{
+							"char": "除",
+							"side": "post",
+							"readings": ["chu2"]
+						}
+					]
+				},
+				"w": {
+					"default": "外",
+					"buckets": [["为", "未"], ["我"]],
+					"roles": [
+						{
+							"char": "为",
+							"side": "post",
+							"readings": ["wei2", "wei4"]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": ["wei4"]
+						},
+						{
+							"char": "我",
+							"side": "post",
+							"readings": ["wo3"]
 						}
 					]
 				},
 				"x": {
-					"default": "中",
-					"buckets": [["这"]],
-					"roles": [
-						{
-							"char": "这",
-							"side": "post",
-							"readings": ["zhe4"]
-						}
-					]
-				},
-				"y": {
 					"default": "想",
 					"buckets": [["些", "先", "须"]],
 					"roles": [
@@ -833,6 +829,27 @@
 						}
 					]
 				},
+				"y": {
+					"default": "由",
+					"buckets": [["有", "由", "要"]],
+					"roles": [
+						{
+							"char": "有",
+							"side": "post",
+							"readings": ["you3"]
+						},
+						{
+							"char": "由",
+							"side": "post",
+							"readings": ["you2"]
+						},
+						{
+							"char": "要",
+							"side": "post",
+							"readings": ["yao4"]
+						}
+					]
+				},
 				"z": {
 					"default": "在",
 					"buckets": [["再", "在"]],
@@ -846,23 +863,6 @@
 							"char": "在",
 							"side": "post",
 							"readings": ["zai4"]
-						}
-					]
-				},
-				"]": {
-					"default": "是",
-					"ordered": true,
-					"singleOnly": true,
-					"roles": [
-						{
-							"char": "是",
-							"side": "post",
-							"readings": ["shi4"]
-						},
-						{
-							"char": "上",
-							"side": "post",
-							"readings": ["shang4"]
 						}
 					]
 				}

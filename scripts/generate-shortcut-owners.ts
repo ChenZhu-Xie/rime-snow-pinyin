@@ -2,7 +2,10 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { rootPath } from "./lib/paths";
 const check = process.argv.includes("--check");
-for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
+const only = process.argv.find((arg) => arg.startsWith("--schema="))?.slice(9);
+if (only && !schemas.includes(only)) throw new Error(`Unknown schema ${only}`);
+for (const schema of schemas.filter((schema) => !only || only === schema)) {
 	const ones = new Map<string, string>(),
 		reserved = new Set<string>();
 	let section = "";

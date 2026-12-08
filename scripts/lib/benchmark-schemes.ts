@@ -126,13 +126,13 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 	{
 		id: "huandao",
 		schemaId: "snow_huandao",
-		name: "冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）",
+		name: "冰雪鹮道（T2126-QAZ7-M15-RP34-ER 21×26 带调）",
 		shortName: "冰雪鹮道",
 		capacity: "21x26",
 		soundLayout: "huandao",
 		auxiliaryMode: "shape",
 		fixedFile: "snow_huandao.fixed.txt",
-		auxiliaryOrder: "21/12/23",
+		auxiliaryOrder: "21/12/42",
 	},
 ] as const;
 
