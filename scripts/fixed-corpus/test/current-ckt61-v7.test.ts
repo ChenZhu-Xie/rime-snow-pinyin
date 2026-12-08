@@ -55,9 +55,9 @@ test("v7 默认与费用倍率复算和页面独立发布值一致", () => {
 	}))
 		for (const [index, factor] of [1, 2, 3, 5].entries())
 			near(scoreV7(data.members[id], data.references, factor), expected[index]);
-	near(data.members["oc21-shape"].score, 9.50801390245357);
-	near(data.members["oc21-tone"].score, 9.634657778533047);
-	near(currentV7Metrics(data).cktV61.OC21!, 9.571335840493308);
+	near(data.members["oc21-shape"].score, 9.410572580062231);
+	near(data.members["oc21-tone"].score, 9.56460059585509);
+	near(currentV7Metrics(data).cktV61.OC21!, 9.48758658795866);
 });
 
 test("每个键域及费用倍率重算经典参考，布局列在最终成员分数后平均", () => {

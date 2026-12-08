@@ -190,7 +190,7 @@ test("神韵机器可读配置显式区分形义序与声调序", () => {
 		"config/shenyun-21x21-mapping.json",
 		"config/shenyun-21x26-mapping.json",
 		"config/shenyun-21x28-mapping.json",
-		"docs/shenyun-ued-3158ce08b5bc-mapping.json",
+		"docs/shenyun-10aaf1dda23f-mapping.json",
 	]) {
 		const mapping = readMapping(path);
 		assert.equal(Object.hasOwn(mapping, "auxiliaryKeys"), false, path);
@@ -224,7 +224,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 		[
 			["sipin", "单字笔画／部件"],
 			["oc21-shape", "12/231/23"],
-			["oc21-tone", "12/213/23"],
+			["oc21-tone", "12/213/21"],
 			["qingyun", "词语音码／单字形码"],
 			["rc26-shape", "12/12/24"],
 			["rc26-tone", "21/12/21"],
@@ -267,7 +267,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 		"ren3",
 		"he2",
 	]);
-	assert.equal(qzFour.at(-1)?.code.slice(-2), "vu");
+	assert.equal(qzFour.at(-1)?.code.slice(-2), "vi");
 	const d3Four = pronunciationCodes("rc26-tone", "天地人和", [
 		"tian1",
 		"di2",
@@ -344,14 +344,14 @@ test("固定候选覆盖首位时不后置底层翻译器候选", () => {
 		"oc21-shape",
 		entries,
 		entries,
-		new Map([["srkf", { word: "产生" }]]),
+		new Map([["ptef", { word: "产生" }]]),
 	);
 	assert.equal(
-		ranked.find(({ word, code }) => word === "城市" && code === "srkfv")?.rank,
+		ranked.find(({ word, code }) => word === "城市" && code === "ptefv")?.rank,
 		1,
 	);
 	assert.equal(
-		ranked.find(({ word, code }) => word === "城事" && code === "srkfv")?.rank,
+		ranked.find(({ word, code }) => word === "城事" && code === "ptefv")?.rank,
 		2,
 	);
 });
@@ -364,7 +364,7 @@ test("benchmark 可用真实 Rime 候选覆盖静态权重排序", () => {
 	const actualCandidates = new Map([
 		["c", ["才", "从"]],
 		["cm", ["从", "葱"]],
-		["gYxl", ["钢箱梁", "刚醒来", "刚下来"]],
+		["gMxl", ["钢箱梁", "刚醒来", "刚下来"]],
 	]);
 	const from = rankBenchmarkCodes(
 		"rc26-shape",
@@ -381,5 +381,5 @@ test("benchmark 可用真实 Rime 候选覆盖静态权重排序", () => {
 		new Map(),
 		(code) => actualCandidates.get(code) ?? [],
 	);
-	assert.equal(waking.find(({ code }) => code === "gYxl")?.rank, 2);
+	assert.equal(waking.find(({ code }) => code === "gMxl")?.rank, 2);
 });

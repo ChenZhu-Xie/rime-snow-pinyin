@@ -50,15 +50,15 @@ state.current = "rgen"
 assert(filter.handle_candidate("人工智能", "vu", env, state))
 assert(not filter.handle_candidate("人工智能", "va", env, state))
 for _, case in ipairs({
-  { "snow_landao", "krfuav", 3, { 6, 4, 5 } },
-  { "snow_landao", "rgenvu", 4, { 1, 5, 6, 4 } },
-  { "snow_lanpin", "krfaiu", 3, { 5, 4, 6 } },
-  { "snow_lanpin", "tkdlva", 4, { 1, 5, 6, 4 } },
+  { "snow_landao", "erfuav", 3, { 6, 4, 5 } },
+  { "snow_landao", "rgknvu", 4, { 1, 5, 6, 4 } },
+  { "snow_lanpin", "erfaiu", 3, { 5, 4, 6 } },
+  { "snow_lanpin", "tkdlva", 4, { 6, 5, 3, 4 } },
 }) do
   local actual = navigator.logical_positions(case[2], case[3], case[1])
   assert(table.concat(actual, ",") == table.concat(case[4], ","), case[1] .. " " .. case[2])
 end
-print("UED：兰道 12/231/23 形辅过滤及兰道、兰拼字位导航通过")
+print("10aaf1dda23f：兰道 12/231/23 形辅过滤及兰道、兰拼（12/213/21）字位导航通过")
 
 for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do

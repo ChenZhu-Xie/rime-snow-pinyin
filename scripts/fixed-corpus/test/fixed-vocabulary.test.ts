@@ -133,6 +133,6 @@ test("八套双拼固顶及备用简词候选都采用审阅后的通用字词",
 
 test("冰雪兰道 fei 桶保留当前通用字飞，不固定器官或体态专用字", () => {
 	const fixed = readFileSync(rootPath("snow_landao.fixed.txt"), "utf8");
-	assert.match(fixed, /^fd\t飞\r?$/mu);
+	assert.match(fixed, /^fy\t飞\r?$/mu);
 	assert.doesNotMatch(fixed, /\t(?:肥|肺)(?: |\r?$)/mu);
 });

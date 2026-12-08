@@ -247,7 +247,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	assert.equal(lastKey.swipe_down, undefined);
 });
 
-test("active diagrams identify UED-3158ce08b5bc and FINAL_M2_D2_CGX", () => {
+test("active diagrams identify 10aaf1dda23f and FINAL_M2_D2_CGX", () => {
 	for (const [id, name] of [
 		["snow_landao", "冰雪兰道"],
 		["snow_lanpin", "冰雪兰拼"],
@@ -261,13 +261,13 @@ test("active diagrams identify UED-3158ce08b5bc and FINAL_M2_D2_CGX", () => {
 		assert.ok(read(`lua/snow/keymaps/${id}.svg`).includes(`${name} · `));
 	}
 	for (const image of ["snow_landao.svg", "snow_lanpin.svg"]) {
-		assert.match(read(`lua/snow/keymaps/${image}`), /UED-3158ce08b5bc/u);
+		assert.match(read(`lua/snow/keymaps/${image}`), /10aaf1dda23f/u);
 	}
 	for (const image of ["snow_hedao.svg", "snow_hepin.svg"]) {
 		assert.match(read(`lua/snow/keymaps/${image}`), /FINAL_M2_D2_CGX/u);
 	}
 	for (const [image, label] of [
-		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "UED-3158ce08b5bc"],
+		["docs/shenyun-10aaf1dda23f-keyboard.svg", "10aaf1dda23f"],
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "FINAL_M2_D2_CGX"],
 	] as const) {
 		const svg = read(image);
@@ -280,8 +280,8 @@ test("README diagrams preserve source-to-target link colors from benchmark", () 
 	for (const [image, source, target, initial, color] of [
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "Q", "F", "q", "#e83e8c"],
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "X", "Y", "x", "#005bd8"],
-		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "K", "P", "k", "#00acc1"],
-		["docs/shenyun-ued-3158ce08b5bc-keyboard.svg", "S", "C", "s", "#00a651"],
+		["docs/shenyun-10aaf1dda23f-keyboard.svg", "P", "C", "p", "#e64a19"],
+		["docs/shenyun-10aaf1dda23f-keyboard.svg", "K", "S", "k", "#00acc1"],
 	] as const) {
 		const svg = read(image);
 		assert.match(
@@ -317,7 +317,7 @@ test("README diagrams preserve source-to-target link colors from benchmark", () 
 test("README and popup diagrams link every moved source with one distinct color", () => {
 	for (const image of [
 		"docs/shenyun-final-m2-d2-cgx-keyboard.svg",
-		"docs/shenyun-ued-3158ce08b5bc-keyboard.svg",
+		"docs/shenyun-10aaf1dda23f-keyboard.svg",
 		...schemes.map(([, , image]) => `lua/snow/keymaps/${image}`),
 	]) {
 		assertEveryMovedKeycapHasOneColorLink(read(image), image);
@@ -527,8 +527,8 @@ test("both Shenyun diagrams keep the crowded er and u finals readable", () => {
 test("moved initials pair source keycaps with target labels by distinct colors", () => {
 	const softenedKeys: Record<string, string> = {
 		"snow_sipin.svg": "",
-		"snow_lanpin.svg": "KS",
-		"snow_landao.svg": "KS",
+		"snow_lanpin.svg": "KP",
+		"snow_landao.svg": "KP",
 		"snow_liandao.svg": "KP",
 		"snow_sanpin.svg": "",
 		"snow_jiandao.svg": "",
@@ -556,8 +556,8 @@ test("moved initials pair source keycaps with target labels by distinct colors",
 	const linkCases = [
 		["snow_hedao.svg", "Q", "F", "q", "#e83e8c"],
 		["snow_hedao.svg", "X", "Y", "x", "#005bd8"],
-		["snow_landao.svg", "K", "P", "k", "#00acc1"],
-		["snow_landao.svg", "S", "C", "s", "#00a651"],
+		["snow_landao.svg", "P", "C", "p", "#e64a19"],
+		["snow_landao.svg", "K", "S", "k", "#00acc1"],
 	] as const;
 	for (const [image, source, target, initial, color] of linkCases) {
 		const svg = read(`lua/snow/keymaps/${image}`);

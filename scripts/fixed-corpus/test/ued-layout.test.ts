@@ -9,10 +9,10 @@ import { rootPath } from "../../lib/paths";
 const readJson = (file: string) =>
 	JSON.parse(readFileSync(rootPath(file), "utf8"));
 
-test("UED 冻结来源逐条约束 421 音节与五辅语义", () => {
-	const source = readJson("docs/shenyun-ued-source.json");
-	const mapping = readJson("docs/shenyun-ued-3158ce08b5bc-mapping.json");
-	assert.equal(source.id, "UED-3158ce08b5bc");
+test("10aaf1dda23f 冻结来源逐条约束 421 音节与五辅语义", () => {
+	const source = readJson("docs/shenyun-10aaf1dda23f-source.json");
+	const mapping = readJson("docs/shenyun-10aaf1dda23f-mapping.json");
+	assert.equal(source.id, "10aaf1dda23f");
 	assert.equal(source.pinyin.length, 421);
 	assert.equal(
 		createHash("sha256").update(JSON.stringify(source.codeList)).digest("hex"),
@@ -44,9 +44,9 @@ test("UED 冻结来源逐条约束 421 音节与五辅语义", () => {
 });
 
 test("当前 21×21 布局的 Common399 和扩展域碰撞分别计量", () => {
-	const current = readJson("docs/shenyun-ued-3158ce08b5bc-mapping.json");
+	const current = readJson("docs/shenyun-10aaf1dda23f-mapping.json");
 	for (const [mapping, common, extended] of [
-		[current, [399, 351, 48, 90], [416, 360, 55, 81]],
+		[current, [399, 355, 43, 86], [416, 364, 51, 77]],
 	] as const) {
 		for (const [codes, expected] of [
 			[mapping.payloadCodes, common],
@@ -70,19 +70,19 @@ test("当前 21×21 布局的 Common399 和扩展域碰撞分别计量", () => {
 	}
 });
 
-test("UED 三四字词按字位取辅，区别于原生产布局", () => {
-	// 充满希望：一声、三声、一声、四声；兰拼 23 应取 ui，旧 21 会取 uu。
+test("10aaf1dda23f 三四字词按字位取辅，兰拼四字词采用 21 调辅序", () => {
+	// 充满希望：一声、三声、一声、四声；兰拼 21 应取 ui（二字三声 u、一字一声 i），旧 23 为 ui，改用「天地人和」区分 21(vi) 与 23(vu)。
 	assert.equal(
-		pronunciationCodes("oc21-tone", "充满希望", [
-			"chong1",
-			"man3",
-			"xi1",
-			"wang4",
+		pronunciationCodes("oc21-tone", "天地人和", [
+			"tian1",
+			"di2",
+			"ren3",
+			"he2",
 		]).find(
 			({ mainLength, auxiliaryLength }) =>
 				mainLength === 4 && auxiliaryLength === 2,
 		)?.code,
-		"smxwui",
+		"tdrhvi",
 	);
 	// 输入法：兰道 231 取入、法、输的首形；兰拼 213 取入、输、法的调。
 	assert.equal(
@@ -90,13 +90,13 @@ test("UED 三四字词按字位取辅，区别于原生产布局", () => {
 			({ mainLength, auxiliaryLength }) =>
 				mainLength === 3 && auxiliaryLength === 3,
 		)?.code,
-		"krfuav",
+		"erfuav",
 	);
 	assert.equal(
 		pronunciationCodes("oc21-tone", "输入法", ["shu1", "ru4", "fa3"]).find(
 			({ mainLength, auxiliaryLength }) =>
 				mainLength === 3 && auxiliaryLength === 3,
 		)?.code,
-		"krfaiu",
+		"erfaiu",
 	);
 });

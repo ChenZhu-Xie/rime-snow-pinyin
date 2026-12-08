@@ -174,10 +174,7 @@ const semantics = {
 	"21x26": loadAuxiliarySemantics("21x26"),
 };
 const qzMapping = JSON.parse(
-	readFileSync(
-		rootPath("docs", "shenyun-10aaf1dda23f-mapping.json"),
-		"utf8",
-	),
+	readFileSync(rootPath("docs", "shenyun-10aaf1dda23f-mapping.json"), "utf8"),
 ) as { codes: Record<string, string | null> };
 const rc26Algebra = new SpellingAlgebra(
 	rootPath("snow_shenyun_common.yaml"),

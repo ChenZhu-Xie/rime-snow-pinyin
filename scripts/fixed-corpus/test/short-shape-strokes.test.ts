@@ -37,7 +37,7 @@ test("短部件单字保留全部前缀并重复一次末辅", () => {
 test("尖尘默认大陆来源生成完整笔画辅码", () => {
 	assert.ok(
 		productionCharacterCodes("oc21-tone", "尖", "jian1").some(
-			(c) => c.code === "jpiiuovuo",
+			(c) => c.code === "jliiuovuo",
 		),
 	);
 	assert.ok(

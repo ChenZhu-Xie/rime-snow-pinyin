@@ -58,6 +58,16 @@ queries = {}
 table_like.jianpin.func("wmxsuiu", segment, env)
 assert(queries[1] == "wm?ux?is", "four-character tone order must ignore auxiliaries beyond two")
 
+env.four_word_order = "21"
+queries = {}
+table_like.jianpin.func("wmxsui", segment, env)
+assert(queries[1] == "w?im?uxs", "10aaf1dda23f lanpin four-character tone order 21 must assign second, first")
+
+queries = {}
+table_like.jianpin.func("wmxsuiu", segment, env)
+assert(queries[1] == "w?im?uxs", "10aaf1dda23f lanpin four-character tone order 21 must ignore auxiliaries beyond two")
+env.four_word_order = nil
+
 local selected = { get_genuine = function() return { type = "sanpin_partial" } end }
 local previous = { _end = 2, get_selected_candidate = function() return selected end }
 context.composition = { toSegmentation = function()

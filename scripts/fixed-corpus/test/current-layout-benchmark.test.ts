@@ -120,7 +120,7 @@ test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => 
 test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	const expected = {
 		RC26: 9.105623130577985,
-		OC21: 9.56635901445011,
+		OC21: 9.579657693775648,
 		Liandao: 9.203474545326815,
 		Huandao: 8.637805335278184,
 	};
@@ -136,7 +136,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	}
 	// 页面独立发布的加倍场景，用于抓出「只缩放候选」或「先平均再相除」错误。
 	assert.ok(
-		Math.abs(snapshot.metrics.cktV52CostDoubled.OC21 - 9.543307183603057) <
+		Math.abs(snapshot.metrics.cktV52CostDoubled.OC21 - 9.556646884156649) <
 			1e-10,
 	);
 	assert.ok(
@@ -360,7 +360,7 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 				.slice(1, -1)
 				.map((cell) => cell.trim());
 			const schemes = columns.filter((cell) =>
-				/T2126-QAZ7-M15-RP34-ER|T2121-WSX4|FINAL_M2_D2_CGX|RC26-|UED-|Overall-17|U357|S005|B04/.test(
+				/T2126-QAZ7-M15-RP34-ER|T2121-WSX4|FINAL_M2_D2_CGX|RC26-|10aaf1dda23f|UED-|Overall-17|U357|S005|B04/.test(
 					cell,
 				),
 			);

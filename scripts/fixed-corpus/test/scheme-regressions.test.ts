@@ -75,8 +75,8 @@ test("八套双拼方案在顶功前接入四主码词长直选，其他方案�
 
 test("double-pinyin schemes isolate fixed-code databases while sharing snow_pinyin learning", () => {
 	const fixedDatabases = new Map([
-		["snow_landao.schema.yaml", "snow_jiandao_ued_3158ce08b5bc_sb1"],
-		["snow_lanpin.schema.yaml", "snow_sanpin_ued_3158ce08b5bc_sb1"],
+		["snow_landao.schema.yaml", "snow_landao_10aaf1dda23f_sb1"],
+		["snow_lanpin.schema.yaml", "snow_lanpin_10aaf1dda23f_sb1"],
 		["snow_hedao.schema.yaml", "snow_shenyun_shape_final_m2_d2_cgx"],
 		["snow_hepin.schema.yaml", "snow_shenyun_tone_final_m2_d2_cgx"],
 		["snow_jiandao.schema.yaml", "snow_jiandao_classic_sb1"],
@@ -105,10 +105,9 @@ test("double-pinyin schemes isolate fixed-code databases while sharing snow_piny
 	}
 });
 
-test("active 21x21 mapping is UED-3158ce08b5bc with QZ and ZQ vacant", () => {
+test("active 21x21 mapping is 10aaf1dda23f with QZ and ZQ vacant", () => {
 	const mapping = JSON.parse(read("config/shenyun-21x21-mapping.json")) as {
 		id: string;
-		stateKey: string;
 		sourceBranch: string;
 		sourceCommit: string;
 		capacity: [number, number];
@@ -129,34 +128,30 @@ test("active 21x21 mapping is UED-3158ce08b5bc with QZ and ZQ vacant", () => {
 		initialMap: Record<string, string>;
 		finalMap: Record<string, string>;
 	};
-	assert.equal(mapping.id, "UED-3158ce08b5bc");
-	assert.equal(
-		mapping.stateKey,
-		"1515010f0c0503130d0b060f0709101704120a111902021111111618180b0a0d1819120304110f050b0f09100201060d04090916071002130f17010c13110a03081514000e",
-	);
-	assert.equal(mapping.sourceBranch, "research/untoned-cr7e-v52-20261119");
+	assert.equal(mapping.id, "10aaf1dda23f");
+	assert.equal(mapping.sourceBranch, "main");
 	assert.equal(
 		mapping.sourceCommit,
-		"da1441ed4ae37d5c8e0e93d2df33e5514b7af38e",
+		"4741e73ee92fe7ec90a6556182afd9d8497c9440",
 	);
 	assert.deepEqual(mapping.capacity, [21, 21]);
 	assert.equal(mapping.commonSyllables, 399);
-	assert.equal(mapping.uniqueCommonCodes, 351);
-	assert.equal(mapping.collisionBuckets, 48);
-	assert.equal(mapping.affectedSyllables, 96);
-	assert.equal(mapping.vacantCodes, 90);
+	assert.equal(mapping.uniqueCommonCodes, 355);
+	assert.equal(mapping.collisionBuckets, 43);
+	assert.equal(mapping.affectedSyllables, 87);
+	assert.equal(mapping.vacantCodes, 86);
 	assert.equal(mapping.memory, 41);
 	assert.equal(mapping.ordinaryInitialDisplacements, 2);
 	assert.equal(mapping.vowelDisplacements, 5);
 	assert.equal(mapping.shapeKeysByMeaning, "AVUIO");
 	assert.equal(mapping.toneKeysByTone, "IVUAO");
 	assert.equal(mapping.shapeAuxiliaryOrder, "12/231/23");
-	assert.equal(mapping.toneAuxiliaryOrder, "12/213/23");
+	assert.equal(mapping.toneAuxiliaryOrder, "12/213/21");
 	assert.deepEqual(mapping.requiredVacantCodes, ["qz", "zq"]);
-	assert.equal(mapping.cktV51, 9.565504107623386);
+	assert.equal(mapping.cktV51, 9.578674234023433);
 	assert.deepEqual(mapping.initialMap, {
 		b: "B",
-		p: "P",
+		p: "C",
 		m: "M",
 		f: "F",
 		d: "D",
@@ -164,18 +159,18 @@ test("active 21x21 mapping is UED-3158ce08b5bc with QZ and ZQ vacant", () => {
 		n: "N",
 		l: "L",
 		g: "G",
-		k: "P",
+		k: "S",
 		h: "H",
 		j: "J",
 		q: "Q",
 		x: "X",
-		zh: "E",
-		ch: "S",
-		sh: "K",
+		zh: "K",
+		ch: "P",
+		sh: "E",
 		r: "R",
 		z: "Z",
 		c: "C",
-		s: "C",
+		s: "S",
 		A: "R",
 		E: "R",
 		O: "R",
@@ -184,41 +179,41 @@ test("active 21x21 mapping is UED-3158ce08b5bc with QZ and ZQ vacant", () => {
 		YU: "Y",
 	});
 	assert.deepEqual(mapping.finalMap, {
-		a: "L",
+		a: "S",
 		ai: "K",
 		an: "N",
-		ang: "Y",
+		ang: "M",
 		ao: "Z",
-		e: "S",
-		ei: "D",
-		en: "E",
-		eng: "R",
-		er: "P",
+		e: "D",
+		ei: "Y",
+		en: "L",
+		eng: "T",
+		er: "Y",
 		i: "F",
-		ia: "L",
-		ian: "P",
-		iang: "J",
+		ia: "D",
+		ian: "L",
+		iang: "M",
 		iao: "Q",
 		ie: "C",
 		in: "B",
-		ing: "G",
-		iong: "N",
-		iu: "E",
-		o: "J",
-		ong: "J",
+		ing: "P",
+		iong: "E",
+		iu: "G",
+		o: "G",
+		ong: "E",
 		ou: "W",
 		u: "H",
-		ua: "Q",
-		uai: "C",
-		uan: "T",
-		uang: "P",
-		ui: "X",
-		un: "B",
-		uo: "M",
-		v: "T",
-		van: "R",
+		ua: "C",
+		uai: "P",
+		uan: "B",
+		uang: "Q",
+		ui: "R",
+		un: "X",
+		uo: "J",
+		v: "R",
+		van: "T",
 		ve: "K",
-		vn: "D",
+		vn: "H",
 	});
 });
 
@@ -590,25 +585,25 @@ test("simplified preference source is retained but schema loading is suspended",
 	}
 });
 
-test("reported phrase codes follow the active UED-3158ce08b5bc mapping", () => {
+test("reported phrase codes follow the active 10aaf1dda23f mapping", () => {
 	const fixture = JSON.parse(
-		read("docs/shenyun-ued-3158ce08b5bc-mapping.json"),
+		read("docs/shenyun-10aaf1dda23f-mapping.json"),
 	) as {
 		scheme: string;
 		payloadCodes: Record<string, string | null>;
 		codes: Record<string, string>;
 	};
-	assert.equal(fixture.scheme, "UED-3158ce08b5bc");
-	assert.equal(fixture.codes.na + fixture.codes.yang, "nlyy");
-	assert.equal(fixture.codes.ben, "be");
-	assert.equal(fixture.codes.bo, "bj");
-	assert.equal(fixture.codes.duan, "dt");
-	assert.equal(fixture.codes.jun, "jd");
-	assert.equal(fixture.codes.yun, "yd");
-	assert.equal(fixture.codes.yo, "yj");
-	assert.equal(fixture.codes.ju, "jt");
+	assert.equal(fixture.scheme, "10aaf1dda23f");
+	assert.equal(fixture.codes.na + fixture.codes.yang, "nsym");
+	assert.equal(fixture.codes.ben, "bl");
+	assert.equal(fixture.codes.bo, "bg");
+	assert.equal(fixture.codes.duan, "db");
+	assert.equal(fixture.codes.jun, "jh");
+	assert.equal(fixture.codes.yun, "yh");
+	assert.equal(fixture.codes.yo, "yg");
+	assert.equal(fixture.codes.ju, "jr");
 	assert.equal(fixture.codes.jue, "jk");
-	assert.equal(fixture.codes.lv, "lt");
+	assert.equal(fixture.codes.lv, "lr");
 	assert.equal(fixture.codes.lve, "lk");
 	const rules = parseAlgebraRules(
 		read("snow_lanpin.schema.yaml"),
@@ -651,8 +646,8 @@ test("reported phrase codes follow the active UED-3158ce08b5bc mapping", () => {
 		};
 	};
 	const expectedQzSpace = {
-		common: { encoded: 399, unique: 351, collisionBuckets: 48, vacant: 90 },
-		extended: { encoded: 416, unique: 360, collisionBuckets: 55, vacant: 81 },
+		common: { encoded: 399, unique: 355, collisionBuckets: 43, vacant: 86 },
+		extended: { encoded: 416, unique: 364, collisionBuckets: 51, vacant: 77 },
 	};
 	assert.deepEqual(
 		summarize(Object.values(fixture.payloadCodes)),
@@ -769,24 +764,24 @@ test("OC21 KeyTao letter and number candidates follow the active schema", () => 
 		);
 	}
 	for (const [number, code] of Object.entries({
-		0: "lgv",
+		0: "lpv",
 		1: "y",
-		2: "rp",
-		3: "cn",
-		4: "cfi",
+		2: "ry",
+		3: "sn",
+		4: "sfi",
 		5: "whv",
-		6: "leo",
+		6: "lgo",
 		7: "qfv",
-		8: "blu",
-		9: "jeu",
-		10: "kfu",
+		8: "bsu",
+		9: "jgu",
+		10: "efu",
 	})) {
 		assert.ok(
 			lines.get(code)?.split(" ").includes(number),
 			`${number}: ${code}`,
 		);
 	}
-	assert.ok(lines.get("rp")?.split(" ").includes("2"));
+	assert.ok(lines.get("ry")?.split(" ").includes("2"));
 	assert.ok(lines.get("xh")?.split(" ").includes("U"));
 });
 
@@ -871,14 +866,14 @@ test("OC21 KeyTao and Three-Code keep letters and numbers on semantic codes", ()
 	assert.equal(new Set(letterBaseCodes).size, 26);
 	assert.equal(new Set(letterFullCodes).size, 26);
 	const mapping = JSON.parse(
-		read("docs/shenyun-ued-3158ce08b5bc-mapping.json"),
+		read("docs/shenyun-10aaf1dda23f-mapping.json"),
 	) as {
 		codes: Record<string, string>;
 	};
 	const occupiedBaseCodes = new Set(Object.values(mapping.codes));
 	assert.deepEqual(
 		letterBaseCodes.filter((code) => !occupiedBaseCodes.has(code)),
-		["fc", "zc", "cc", "rc", "wc", "yc", "xh", "xw"],
+		["fc", "zc", "wc", "yc", "xw"],
 	);
 	const toneKeys: Record<string, string> = {
 		"1": "i",
@@ -913,7 +908,7 @@ test("OC21 KeyTao and Three-Code keep letters and numbers on semantic codes", ()
 	}
 	assert.deepEqual(
 		letterFullCodes.filter((code) => occupiedFullCodes.has(code)),
-		["pco", "mco", "lco", "hco", "jco", "xco", "xgo", "xlo", "xdo"],
+		["mco", "lco", "hco", "jco", "xco", "cco", "xlo", "xho", "xdo"],
 	);
 	const sanpinCore = read("snow_lanpin.fixed.txt").split("# 字母")[0];
 	for (const code of letterFullCodes) {
@@ -943,32 +938,32 @@ test("OC21 KeyTao and Three-Code keep letters and numbers on semantic codes", ()
 	}
 	for (const [code, candidates] of [
 		["y", "一 1"],
-		["rp", "二 2"],
-		["cn", "三 3"],
-		["cfi", "四 4"],
+		["ry", "二 2"],
+		["sn", "三 3"],
+		["sfi", "似 4"],
 		["whv", "五 5"],
-		["leo", "六 6"],
+		["lgo", "六 6"],
 		["qfv", "七 7"],
-		["blu", "八 8"],
-		["jeu", "九 9"],
-		["kfu", "十 10"],
-		["lgv", "零 0"],
+		["bsu", "八 8"],
+		["jgu", "九 9"],
+		["efu", "十 10"],
+		["lpv", "零 0"],
 	]) {
 		const number = candidates.split(" ").at(-1);
 		assert.match(jiandaoCore, new RegExp(`^${code}\\t.* ${number}$`, "mu"));
 	}
 	for (const [code, candidates] of [
 		["y", "一 1"],
-		["rp", "二 2"],
-		["cn", "三 3"],
-		["cfa", "四 4"],
+		["ry", "二 2"],
+		["sn", "三 3"],
+		["sfa", "四 4"],
 		["whu", "五 5"],
-		["lea", "六 6"],
+		["lga", "六 6"],
 		["qfi", "七 7"],
-		["bli", "八 8"],
-		["jeu", "九 9"],
-		["kfv", "十 10"],
-		["lgv", "零 0"],
+		["bsi", "八 8"],
+		["jgu", "九 9"],
+		["efv", "十 10"],
+		["lpv", "零 0"],
 	]) {
 		const number = candidates.split(" ").at(-1);
 		assert.match(sanpinFixed, new RegExp(`^${code}\\t.* ${number}$`, "mu"));
@@ -1001,7 +996,7 @@ test("OC21 KeyTao and Three-Code keep their processors in a compatible order", (
 
 test("vacant AA codes use runtime vacancy and bounded scheme-specific auxiliaries", () => {
 	const fixture = JSON.parse(
-		read("docs/shenyun-ued-3158ce08b5bc-mapping.json"),
+		read("docs/shenyun-10aaf1dda23f-mapping.json"),
 	) as {
 		codes: Record<string, string | null>;
 	};
@@ -1010,7 +1005,7 @@ test("vacant AA codes use runtime vacancy and bounded scheme-specific auxiliarie
 	const vacant = keys
 		.flatMap((first) => keys.map((second) => first + second))
 		.filter((code) => !occupied.has(code));
-	assert.equal(vacant.length, 81);
+	assert.equal(vacant.length, 77);
 	const sanpinRules = parseAlgebraRules(
 		read("snow_lanpin.schema.yaml"),
 		"sanpin_algebra",
@@ -1029,7 +1024,7 @@ test("vacant AA codes use runtime vacancy and bounded scheme-specific auxiliarie
 	const runtimeVacant = keys
 		.flatMap((first) => keys.map((second) => first + second))
 		.filter((code) => !runtimeOccupied.has(code));
-	assert.equal(runtimeVacant.length, 87);
+	assert.equal(runtimeVacant.length, 83);
 	assert.equal(runtimeVacant.includes("qz"), true);
 	assert.equal(runtimeVacant.includes("zq"), true);
 	for (const file of ["snow_lanpin.schema.yaml", "snow_landao.schema.yaml"]) {
@@ -1072,10 +1067,10 @@ test("vacant AA codes use runtime vacancy and bounded scheme-specific auxiliarie
 		"u",
 	);
 	assert.deepEqual(
-		["fco", "zco", "cco", "rco", "wco", "yco", "xwo"].filter((code) =>
+		["pco", "fco", "zco", "rco", "wco", "yco", "xwo"].filter((code) =>
 			reservedLetters.test(code),
 		),
-		["fco", "zco", "cco", "rco", "wco", "yco", "xwo"],
+		["pco", "fco", "zco", "rco", "wco", "yco", "xwo"],
 	);
 	assert.doesNotMatch(
 		read("lua/snow/fix.lua"),
@@ -1105,7 +1100,7 @@ test("vacant AA codes use runtime vacancy and bounded scheme-specific auxiliarie
 	);
 	assert.match(
 		read("snow_landao.schema.yaml"),
-		/translator\/reserved_initial_pair_pattern: "\^\(\?:xh\|xw\)\$"/u,
+		/translator\/reserved_initial_pair_pattern: "\^\$"/u,
 	);
 	const enforce = read("lua/snow/enforce.lua");
 	assert.match(
@@ -1152,9 +1147,10 @@ test("OC21 three-character words allow a third auxiliary but four-character word
 	const sanpin = read("snow_lanpin.schema.yaml");
 	assert.match(sanpin, /\{3\}\[ivuao\]\{0,3\}/u);
 	assert.match(sanpin, /\{4,\}\[ivuao\]\{0,2\}/u);
+	assert.match(sanpin, /translator\/four_word_auxiliary_order: "21"/u);
 	assert.match(
 		read("lua/snow/table_like.lua"),
-		/length == 4 then return \{ 2, 3 \}/u,
+		/four_word_auxiliary_order"\) or "23"/u,
 	);
 });
 
@@ -1232,19 +1228,18 @@ test("split translators preserve native user phrase priority across routes", () 
 
 test("latency cases follow the active QZ layout and repository fixture", () => {
 	const cases = read("scripts/data/latency-cases.ts");
-	for (const code of ["bgxkiu", "krfaiu", "smxwui", "bgov", "pxfeG", "ehrmGHG"])
+	for (const code of ["bpxkiu", "erfaiu", "pmxwui", "bpov", "sxfkG", "khrmGHG"])
 		assert.ok(cases.includes(`keys: "${code}"`), `缺少当前 QZ 用例 ${code}`);
 	const qingyun = read("snow_qingyun.schema.yaml");
 	assert.match(qingyun, /"punctuator\/full_shape\/`": null/u);
 	assert.match(qingyun, /"punctuator\/half_shape\/`": null/u);
 	for (const obsolete of [
-		"bti",
-		"btxkiu",
-		"erfaiu",
-		"wmxsui",
-		"btov",
-		"kxfkG",
-		"khrmG",
+		"bgxkiu",
+		"krfaiu",
+		"smxwui",
+		"bgov",
+		"pxfeG",
+		"ehrmGHG",
 	])
 		assert.ok(
 			!cases.includes(`keys: "${obsolete}"`),

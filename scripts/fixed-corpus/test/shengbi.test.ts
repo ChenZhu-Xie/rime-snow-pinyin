@@ -24,12 +24,57 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 	>;
 };
 
-test("五套 21×21 的 630 区按真实可用词分配；莲道去重后的空槽保持空置", () => {
+test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空槽保持空置", () => {
+	const expectedVacant: Record<string, string[]> = {
+		snow_landao: [
+			"fao",
+			"fii",
+			"fio",
+			"fiu",
+			"fuo",
+			"fuu",
+			"kii",
+			"kvo",
+			"miv",
+			"mvi",
+			"pav",
+			"pio",
+			"qaa",
+			"qav",
+			"wav",
+			"wui",
+			"wuu",
+			"wva",
+			"xii",
+			"zii",
+		],
+		snow_lanpin: [
+			"boi",
+			"bou",
+			"fii",
+			"fiu",
+			"foi",
+			"foo",
+			"fou",
+			"fui",
+			"fuu",
+			"fvv",
+			"mai",
+			"qaa",
+			"ria",
+			"rov",
+			"wii",
+			"wua",
+			"wui",
+			"zvv",
+		],
+		snow_liandao: ["qav", "xii"],
+	};
 	for (const [schema, data] of Object.entries(audit.schemas)) {
 		assert.equal(Object.keys(data.characters).length, 105, schema);
 		assert.deepEqual(
 			data.vacantWordCodes,
-			schema === "snow_liandao" ? ["qav", "xii"] : [],
+			expectedVacant[schema] ?? [],
 			schema,
 		);
 		assert.equal(

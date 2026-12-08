@@ -99,9 +99,15 @@ test("八套双拼的 p 一简按四拼和本地声母重映射，不因全码�
 				.filter((line) => !line.startsWith("#") && line.includes("\t"))
 				.map((line) => line.split("\t") as [string, string]),
 		);
-		// 鹮道 RP34-ER 的 w 已回本键，p 与 k 合键后仍按四拼重映射保留跑。
+		// 鹮道 RP34-ER 的 w 已回本键，p 与 k 合键后仍按四拼重映射保留跑；兰道、兰拼、莲道共享 WSX4 声母底盘（p→c）。
 		assert.equal(
-			fixed.get(schema === "snow_liandao" ? "c" : "p"),
+			fixed.get(
+				schema === "snow_liandao" ||
+					schema === "snow_landao" ||
+					schema === "snow_lanpin"
+					? "c"
+					: "p",
+			),
 			"跑",
 			schema,
 		);
@@ -114,19 +120,20 @@ test("兰道和莲道重新生成时恢复 d→都 和按各自声母重映射�
 	for (const schema of ["snow_landao", "snow_liandao"]) {
 		const filename = `${schema}.fixed.txt`;
 		const fixed = readFileSync(rootPath(filename), "utf8");
-		const running = schema === "snow_liandao" ? "c" : "p";
+		const running =
+			schema === "snow_liandao" || schema === "snow_landao" ? "c" : "p";
 		let previous = fixed
 			.replace(/^d\t都\r?$/mu, "d\t的")
 			.replace(new RegExp(`^${running}\\t跑\\r?$`, "mu"), `${running}\t配`);
 		if (schema === "snow_landao")
-			previous = previous.replace(/^rr\t.*$/mu, "rr\t扔") + "\nrri\t仍\n";
+			previous = previous.replace(/^rt\t.*$/mu, "rt\t扔") + "\nrti\t仍\n";
 		const regenerated = alignFixedContent(filename, previous);
 		assert.match(regenerated, /^d\t都$/mu, schema);
 		assert.match(regenerated, new RegExp(`^${running}\\t跑$`, "mu"), schema);
 		if (schema === "snow_landao") {
-			assert.match(regenerated, /^rr\t仍(?: |$)/mu);
-			assert.doesNotMatch(regenerated, /^rri\t仍(?: |$)/mu);
-			assert.doesNotMatch(regenerated, /^ns\t讷(?: |$)/mu);
+			assert.match(regenerated, /^rt\t仍(?: |$)/mu);
+			assert.doesNotMatch(regenerated, /^rti\t仍(?: |$)/mu);
+			assert.doesNotMatch(regenerated, /^nf\t讷(?: |$)/mu);
 		}
 	}
 });

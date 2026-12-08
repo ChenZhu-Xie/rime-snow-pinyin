@@ -25,25 +25,25 @@ const original: LayoutDefinition = {
 };
 
 test("layout encodes representative zero initials, initials, and ju/jue", () => {
-	assert.deepEqual(encodeSyllable("a1", shenyun, "canonical"), ["rl"]);
+	assert.deepEqual(encodeSyllable("a1", shenyun, "canonical"), ["rs"]);
 	assert.deepEqual(encodeSyllable("a1", original, "canonical"), ["xs"]);
-	assert.deepEqual(encodeSyllable("zhang1", shenyun, "canonical"), ["ey"]);
+	assert.deepEqual(encodeSyllable("zhang1", shenyun, "canonical"), ["km"]);
 	assert.deepEqual(encodeSyllable("zhang1", original, "canonical"), ["qp"]);
-	assert.deepEqual(encodeSyllable("chang2", shenyun, "canonical"), ["sy"]);
-	assert.deepEqual(encodeSyllable("shang4", shenyun, "canonical"), ["ky"]);
-	assert.deepEqual(encodeSyllable("ju1", shenyun, "canonical"), ["jt"]);
+	assert.deepEqual(encodeSyllable("chang2", shenyun, "canonical"), ["pm"]);
+	assert.deepEqual(encodeSyllable("shang4", shenyun, "canonical"), ["em"]);
+	assert.deepEqual(encodeSyllable("ju1", shenyun, "canonical"), ["jr"]);
 	assert.deepEqual(encodeSyllable("jue2", original, "canonical"), ["jh"]);
 });
 
-test("UED-3158ce08b5bc uses the audited 21x21 initial and final mapping", () => {
-	assert.deepEqual(encodeSyllable("ben1", shenyun, "canonical"), ["be"]);
-	assert.deepEqual(encodeSyllable("bo1", shenyun, "canonical"), ["bj"]);
-	assert.deepEqual(encodeSyllable("duan1", shenyun, "canonical"), ["dt"]);
-	assert.deepEqual(encodeSyllable("jun1", shenyun, "canonical"), ["jd"]);
-	assert.deepEqual(encodeSyllable("yun1", shenyun, "canonical"), ["yd"]);
-	assert.deepEqual(encodeSyllable("en1", shenyun, "canonical"), ["re"]);
-	assert.deepEqual(encodeSyllable("o1", shenyun, "canonical"), ["rj"]);
-	assert.deepEqual(encodeSyllable("yo1", shenyun, "canonical"), ["yj"]);
+test("10aaf1dda23f uses the audited 21x21 initial and final mapping", () => {
+	assert.deepEqual(encodeSyllable("ben1", shenyun, "canonical"), ["bl"]);
+	assert.deepEqual(encodeSyllable("bo1", shenyun, "canonical"), ["bg"]);
+	assert.deepEqual(encodeSyllable("duan1", shenyun, "canonical"), ["db"]);
+	assert.deepEqual(encodeSyllable("jun1", shenyun, "canonical"), ["jh"]);
+	assert.deepEqual(encodeSyllable("yun1", shenyun, "canonical"), ["yh"]);
+	assert.deepEqual(encodeSyllable("en1", shenyun, "canonical"), ["rl"]);
+	assert.deepEqual(encodeSyllable("o1", shenyun, "canonical"), ["rg"]);
+	assert.deepEqual(encodeSyllable("yo1", shenyun, "canonical"), ["yg"]);
 });
 
 test("original accepted mode exposes derived spellings without changing canonical", () => {
@@ -53,15 +53,15 @@ test("original accepted mode exposes derived spellings without changing canonica
 		"hx",
 		"hm",
 	]);
-	assert.deepEqual(encodeSyllable("huang4", shenyun, "accepted"), ["hp"]);
+	assert.deepEqual(encodeSyllable("huang4", shenyun, "accepted"), ["hq"]);
 });
 
 test("two-character words use full syllable codes and four-character words use initials", () => {
-	assert.deepEqual(encodeWord(["a1", "ba4"], shenyun, "canonical"), ["rlbl"]);
+	assert.deepEqual(encodeWord(["a1", "ba4"], shenyun, "canonical"), ["rsbs"]);
 	assert.deepEqual(encodeWord(["a1", "ba4"], original, "canonical"), ["xsbs"]);
 	assert.deepEqual(
 		encodeWord(["zhong1", "hua2", "ren2", "min2"], shenyun, "canonical"),
-		["ehrm"],
+		["khrm"],
 	);
 	assert.deepEqual(encodeWord(["zhao3", "huang4"], original, "accepted"), [
 		"fzhx",
@@ -72,10 +72,10 @@ test("two-character words use full syllable codes and four-character words use i
 });
 
 test("real severe buckets independently recompute from their source readings", () => {
-	assert.deepEqual(encodeWord(["yi1", "zhi1"], shenyun, "canonical"), ["yfef"]);
+	assert.deepEqual(encodeWord(["yi1", "zhi1"], shenyun, "canonical"), ["yfkf"]);
 	assert.deepEqual(
 		encodeWord(["zhu3", "yao4", "yuan2", "yin1"], shenyun, "canonical"),
-		["eyyy"],
+		["kyyy"],
 	);
 	assert.deepEqual(encodeWord(["yi1", "zhi1"], original, "canonical"), [
 		"ykfk",
