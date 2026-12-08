@@ -1,8 +1,10 @@
 import copy
 import importlib.util
 from pathlib import Path
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("runtime", Path(__file__).with_name("mira-runtime.py"))
 runtime = importlib.util.module_from_spec(spec)
@@ -49,6 +51,9 @@ class RuntimeIdentityTest(unittest.TestCase):
             runtime.instrument_mira(path, "1.13.1", self.lock)
             patched = (path / "src/main.cpp").read_text()
             self.assertIn('std::quoted(api->get_version())', patched)
+            self.assertIn('lua_getglobal(state, "_VERSION")', patched)
+            self.assertIn('std::quoted(lua_version)', patched)
+            self.assertNotIn('std::quoted(LUA_VERSION)', patched)
             self.assertIn('api->find_module("lua")', patched)
             self.assertIn('dlsym(RTLD_DEFAULT, "rime_get_api")', patched)
             self.assertIn('dladdr(entry, &loaded)', patched)
@@ -57,6 +62,15 @@ class RuntimeIdentityTest(unittest.TestCase):
             self.assertIn("'$ORIGIN/lib'", (path / "src/meson.build").read_text())
             with self.assertRaises(AssertionError):
                 runtime.instrument_mira(path, "1.13.1", self.lock)
+
+    def test_build_and_execution_refused_outside_linux_actions(self):
+        with patch.object(runtime, "run") as execute:
+            for environment, system in [({}, "Linux"), ({"GITHUB_ACTIONS": "true"}, "Windows")]:
+                with patch.dict(os.environ, environment, clear=True), patch.object(runtime.platform, "system", return_value=system):
+                    for action in (runtime.build, runtime.verify):
+                        with self.subTest(action=action.__name__, system=system), self.assertRaisesRegex(RuntimeError, "Linux GitHub Actions"):
+                            action("1.13.1", Path("this-path-must-not-be-touched"))
+            execute.assert_not_called()
 
 
 if __name__ == "__main__":

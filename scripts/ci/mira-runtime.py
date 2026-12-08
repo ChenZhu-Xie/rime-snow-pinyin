@@ -7,11 +7,17 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def require_ci_runtime():
+    if os.environ.get("GITHUB_ACTIONS") != "true" or platform.system() != "Linux":
+        raise RuntimeError("Build and execute Mira only in Linux GitHub Actions; local identity/unit checks remain available")
 
 
 def run(args, **kwargs):
@@ -76,12 +82,19 @@ def instrument_mira(mira, version, config):
         void* entry = dlsym(RTLD_DEFAULT, "rime_get_api");
         if (!api || !api->get_version || !entry || !dladdr(entry, &loaded)) return 2;
         const bool lua = api->find_module && api->find_module("lua");
+        lua_State* state = luaL_newstate();
+        if (!state) return 4;
+        luaL_openlibs(state);
+        lua_getglobal(state, "_VERSION");
+        const char* lua_version = lua_tostring(state, -1);
+        if (!lua_version) { lua_close(state); return 4; }
         std::cout << "{\\"rime_version\\":" << std::quoted(api->get_version())
-                  << ",\\"lua_version\\":" << std::quoted(LUA_VERSION)
+                  << ",\\"lua_version\\":" << std::quoted(lua_version)
                   << ",\\"lua_module\\":" << (lua ? "true" : "false")
                   << ",\\"rime_library\\":" << std::quoted(loaded.dli_fname)
                   << ",\\"mira_commit\\":\\"MIRA_COMMIT\\""
                   << ",\\"rime_commit\\":\\"RIME_COMMIT\\"}\\n";
+        lua_close(state);
         return lua ? 0 : 3;
     }
 '''.replace("MIRA_COMMIT", config["miraCommit"]).replace("RIME_COMMIT", config["runtimes"][version])
@@ -93,6 +106,7 @@ def instrument_mira(mira, version, config):
 
 
 def build(version, dest):
+    require_ci_runtime()
     config = lock()
     assert version in config["runtimes"]
     assert not dest.exists(), f"Refusing to overwrite runtime: {dest}"
@@ -123,6 +137,7 @@ def build(version, dest):
 
 
 def verify(version, dest, create=False):
+    require_ci_runtime()
     config = lock()
     binary = dest / "mira"
     binary.chmod(0o755)
