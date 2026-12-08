@@ -96,8 +96,9 @@ deploy:
         # kun/sen 等当前同桶；「口」已移到 ss，不能再沿用旧布局的桶内排名。
         assert: (commit == nil and cand[1].text == "悚" and cand[2].text == "悃") or error(failure_probe())
       - send: ymoii
-        # 「奫」缺部件记录，保留兜底；「曰」的当前音码为 yz，另验实际路径。
-        assert: (commit == nil and has("奫")) or error(failure_probe())
+        # 「傭」无部件记录，在本桶保留兜底；「奫」排第 125，超出 Mira 的前 100 项采集上限。
+        # 「曰」的当前音码为 yz，另验实际路径，不再沿用旧布局的桶内排名。
+        assert: (commit == nil and cand[1].text == "傭") or error(failure_probe())
       - send: yzo
         assert: (commit == nil and cand[1].text == "曰") or error(failure_probe())
   word_length_selection:
