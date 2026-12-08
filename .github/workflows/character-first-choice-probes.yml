@@ -11,6 +11,10 @@ on:
         description: 使用生产问题对照用例（上游独立编码）
         type: boolean
         default: false
+      codes_json:
+        description: 可选，单方案物理输入的 JSON 数组；只对照双方合同相同的输入
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -60,9 +64,22 @@ jobs:
         env:
           PROBE_SCHEMA: ${{ inputs.schema }}
           PRODUCTION_CASES: ${{ inputs.production_cases }}
+          CODES_JSON: ${{ inputs.codes_json }}
         run: |
           extra=()
-          if [ "$PRODUCTION_CASES" = true ]; then
+          if [ -n "$CODES_JSON" ]; then
+            python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          schema = os.environ['PROBE_SCHEMA']
+          assert re.fullmatch(r'snow_[a-z]+', schema), 'Custom codes require one schema'
+          codes = json.loads(os.environ['CODES_JSON'])
+          assert isinstance(codes, list) and 0 < len(codes) <= 50
+          assert all(isinstance(code, str) and 0 < len(code) <= 100 for code in codes)
+          Path('custom-probes.json').write_text(json.dumps({'schemas': {schema: {'codes': codes}}}))
+          PY
+            extra=(--cases custom-probes.json --default-only --no-trace)
+          elif [ "$PRODUCTION_CASES" = true ]; then
             extra=(--cases 'fork/scripts/data/character-production-${{ matrix.source }}-probes.json' --default-only)
           fi
           bun fork/scripts/probe-character-first-choice.ts --source '${{ matrix.source }}' --label '${{ matrix.source }}' --runtime '${{ matrix.runtime }}' --mira ./mira --schema "$PROBE_SCHEMA" --output 'output/${{ matrix.source }}-${{ matrix.runtime }}' "${extra[@]}"
