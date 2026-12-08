@@ -38,13 +38,14 @@ for (const domain of ["21x21", "21x26"]) {
 				"docs",
 				domain === "21x26"
 					? "shenyun-final-m2-d2-cgx-source.json"
-					: "shenyun-ued-source.json",
+					: "shenyun-10aaf1dda23f-source.json",
 			),
 			"utf8",
 		),
 	) as {
 		pinyin: string[];
 		codeList: Array<string | null>;
+		common399CodeList?: Array<string | null>;
 	};
 
 	const unencoded = new Set(["hng", "m", "n", "ng", "ê"]);
@@ -102,10 +103,11 @@ for (const domain of ["21x21", "21x26"]) {
 	}
 
 	const syllables = frozenDomain.pinyin;
+	const commonCodeList = frozenDomain.common399CodeList ?? frozenDomain.codeList;
 	const payloadCodes = Object.fromEntries(
 		syllables.map((syllable, index) => [
 			syllable,
-			frozenDomain.codeList[index] === null ? null : deriveCode(syllable),
+			commonCodeList[index] === null ? null : deriveCode(syllable),
 		]),
 	);
 	const codes = Object.fromEntries(
@@ -138,7 +140,7 @@ for (const domain of ["21x21", "21x26"]) {
 					"docs",
 					domain === "21x26"
 						? "shenyun-final-m2-d2-cgx-source.json"
-						: "shenyun-ued-source.json",
+						: "shenyun-10aaf1dda23f-source.json",
 				),
 				"utf8",
 			),
@@ -193,7 +195,7 @@ for (const domain of ["21x21", "21x26"]) {
 		root,
 		"docs",
 		domain === "21x21"
-			? "shenyun-ued-3158ce08b5bc-mapping.json"
+			? "shenyun-10aaf1dda23f-mapping.json"
 			: "shenyun-final-m2-d2-cgx-mapping.json",
 	);
 	const rendered = `${JSON.stringify(output, null, 2)}\n`;
