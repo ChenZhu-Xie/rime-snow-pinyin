@@ -36,9 +36,7 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
-      # 三辅仍使用原预算；四辅末码从未知部件候选之后找到真实匹配。
-      - send: msoaa
-        assert: cand[1].text == "傌"
+      # 四辅末码从未知部件候选之后找到真实匹配；短辅预算由纯 Lua 检查。
       - send: msoaao
         assert: cand[1].text == "呣" and has("嗎") and commit == nil
       - send: lkaaiu
