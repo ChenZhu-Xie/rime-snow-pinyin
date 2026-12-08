@@ -24,16 +24,23 @@ assert(filter.rank({text="空"}, "oiav", env) == 2)
 local tone_env = {layout="21x21",shape_mode=false}
 assert(filter.rank({text="士"}, "aviv", tone_env) == 0)
 assert(filter.rank({text="誓"}, "aviv", tone_env) == 1)
-local function run(input, candidates)
-  env.engine = {context = {input=input,get_property=function() return "" end}}
+local function run(input, candidates, shape_input, test_env)
+  test_env = test_env or env
+  test_env.engine = {context = {input=input,get_property=function(_, key) return key == "shape_input" and (shape_input or "") or "" end}}
   local rows = {}
   _G.yield = function(candidate) rows[#rows+1] = candidate.text end
   local translation = {iter=function() local i=0;return function() i=i+1;return candidates[i] end end}
-  filter.func(translation, env)
+  filter.func(translation, test_env)
   return table.concat(rows, ",")
 end
 assert(run("reoiav", {{text="空"},{text="长"},{text="整"}}) == "长,空,整")
 assert(run("reoiav", {{text="空"},{text="整",comment="📌"},{text="长"}}) == "空,整,长")
 assert(run("reoiav", {{text="空"},{text="词语"},{text="整"}}) == "空,词语,整")
 assert(run("re", {{text="空"},{text="整"}}) == "空,整")
-print("single_auxiliary_priority: 9 assertions passed")
+local radical_env = { layout = "", shape_mode = false, schema_id = "snow_sipin", elements = env.elements, mapping = env.mapping }
+assert(run("wia", {{text="空"},{text="整"}}, "1m", radical_env) == "整,空")
+assert(run("wia", {{text="空"},{text="整"}}, "1", radical_env) == "空,整")
+assert(run("wia", {{text="空"},{text="整",type="user_phrase"}}, "1m", radical_env) == "空,整")
+assert(run("wia", {{text="空"},{text="整",comment="📌"}}, "1m", radical_env) == "空,整")
+assert(run("wia", {{text="空"}}, "1m", radical_env) == "空")
+print("single_auxiliary_priority: shape/stroke/radical ordering, fallback preservation and fixed/user barriers passed")

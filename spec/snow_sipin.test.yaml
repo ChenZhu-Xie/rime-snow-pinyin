@@ -429,7 +429,8 @@ deploy:
         assert: page("翊")
       # 部首辅助码：`1` 引导，再打部首的音节码；「嶅」用笔画筛选没有效率
       - send: raueee
-        assert: not page("嶅")
+        # 笔画前缀本来就匹配「嶅」；旧／新内核排第 6／9，不冻结首页边界。
+        assert: cand[1].text == "鳌" and has("嶅") and rank("嶅") > rank("鳌")
       - send: raue1v
         assert: page("嶅")
       - send: wia1m

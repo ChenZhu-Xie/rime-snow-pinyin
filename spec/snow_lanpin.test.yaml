@@ -520,10 +520,14 @@ deploy:
       - send: yrvvi
         assert: page("芫")
       - send: rzvvv
-        assert: not page("嶅")
+        # 同一合法笔画前缀下不冻结低频字恰好跨过首页边界的位次。
+        assert: cand[1].text == "鳌" and has("嶅") and rank("嶅") > rank("鳌")
       - send: rzv1k
         assert: page("嶅")
-      - send: "xfry["
+      # 旧内核同码首选「消防人员」；补入「熙攘」首字调辅后再验证取首字。
+      - send: "xfryi"
+        assert: cand[1].text == "熙攘"
+      - send: "xfryi["
         assert: commit == "熙"
       # 上游以第三候选「蔷薇」取末字；本地用 jpdz 的非首选「剪刀」验证同一操作。
       - send: "jpdz{Down}]"

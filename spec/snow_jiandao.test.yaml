@@ -93,7 +93,7 @@ deploy:
       - send: "xdiiv"
         assert: commit == nil and cand[1].text == "藕"
       - send: "xgvvi"
-        assert: (commit == nil and cand[1].text == "垶" and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
+        assert: (commit == nil and has("垶") and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
         assert: commit == nil and has("刑")
   word_length_selection:

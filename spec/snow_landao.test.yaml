@@ -119,11 +119,12 @@ deploy:
   auxiliary_literal_exclusion:
     tests:
       - send: "xgvvi"
-        assert: (commit == nil and cand[1].text == "垶" and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
+        # 无形码兜底字的原生顺序随内核变化；保留目标及「刑」的实际匹配位次。
+        assert: (commit == nil and has("垶") and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
         assert: (commit == nil and cand[3].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "qfviua"
-        assert: (commit == nil and cand[1].text == "丌" and cand[2].text == "欺" and not has("7")) or error(pair_probe())
+        assert: (commit == nil and has("丌") and cand[2].text == "欺" and not has("7")) or error(pair_probe())
   word_length_selection:
     tests:
       - send: "rgen{less}"
@@ -413,7 +414,10 @@ deploy:
       - send: ors
         assert: cand[1].text:match("^%d+年%d+月%d+日%d+时%d+分%d+秒$") ~= nil
       # 以词定字：`[` 取首字、`]` 取末字
-      - send: "xfry["
+      # 补首位形辅排除同码的「消防人员」，以词定字不依赖内核的跨词长排序。
+      - send: "xfryv"
+        assert: cand[1].text == "熙攘"
+      - send: "xfryv["
         assert: commit == "熙"
       # 词不在首选时先用方向键选中再定字
       - send: "jpdz{Down}]"

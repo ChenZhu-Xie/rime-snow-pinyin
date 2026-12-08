@@ -75,6 +75,7 @@ engine:
     - reverse_lookup_filter@lookup_sipin
     - lua_filter@*snow.fix
     - lua_filter@*snow.shape_filter
+    - lua_filter@*snow.single_auxiliary_priority
     - lua_filter@*snow.postpone
     - uniquifier
     - simplifier

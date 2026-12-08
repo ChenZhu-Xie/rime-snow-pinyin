@@ -27,6 +27,11 @@ function filter.init(env)
       .. (config:get_string("translator/shape_mapping") or "radical_jiandao.txt"))
   else
     bihua.load_strokes(env)
+    if env.schema_id == "snow_sipin" or env.schema_id == "snow_lanpin" or env.schema_id == "snow_sanpin" then
+      env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_bushou")
+      env.mapping = snow.table_from_tsv(rime_api.get_user_data_dir() .. "/lua/snow/"
+        .. (config:get_string("translator/shape_mapping") or "radical_sipin.txt"))
+    end
   end
 end
 
@@ -34,12 +39,13 @@ end
 ---@param candidate Candidate
 ---@param suffix string
 ---@param env SingleAuxiliaryPriorityEnv
+---@param radical_aux? boolean
 ---@return integer
-function filter.rank(candidate, suffix, env)
+function filter.rank(candidate, suffix, env, radical_aux)
   if utf8.len(candidate.text) ~= 1 or candidate.type == "user_phrase"
       or (candidate.comment or ""):find("📌", 1, true)
       or (candidate.comment or ""):find("📍", 1, true) then return 0 end
-  if env.shape_mode then
+  if env.shape_mode or radical_aux then
     local elements = env.elements:lookup(candidate.text)
     local code = ""
     for _, point in utf8.codes(elements) do code = code .. (env.mapping[utf8.char(point)] or "") end
@@ -60,17 +66,20 @@ end
 ---@param segment Segment
 ---@param env SingleAuxiliaryPriorityEnv
 function filter.tags_match(segment, env)
-  return semantics[env.layout] ~= nil and segment:has_tag("abc")
+  return (semantics[env.layout] ~= nil or env.schema_id == "snow_sipin") and segment:has_tag("abc")
 end
 
 ---@param translation Translation
 ---@param env SingleAuxiliaryPriorityEnv
 function filter.func(translation, env)
   local context = env.engine.context
-  local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
-  local keys = semantics[env.layout].shape_keys_by_meaning
+  local shape_input = context:get_property("shape_input") or ""
+  local input = (snow.current(context) or "") .. shape_input
+  local layout = semantics[env.layout]
+  local keys = layout and layout.shape_keys_by_meaning or ""
   local suffix = input:sub(3)
-  local active = input:match("^[a-z][a-z][" .. keys .. "]+$")
+  local radical_aux = shape_input:match("^1.+$") ~= nil and env.elements ~= nil
+  local active = radical_aux or layout and input:match("^[a-z][a-z][" .. keys .. "]+$")
       and context:get_property("shape_status") ~= "initial_pair"
       and (env.shape_mode or #suffix > 1)
   if not active then
@@ -91,7 +100,7 @@ function filter.func(translation, env)
       yield(candidate)
       emitted = true
     else
-      pending[#pending + 1] = { candidate = candidate, rank = filter.rank(candidate, suffix, env), order = #pending + 1 }
+      pending[#pending + 1] = { candidate = candidate, rank = filter.rank(candidate, suffix, env, radical_aux), order = #pending + 1 }
       -- 有界预取，避免罕见字触发无限扫描。只改变首个优先候选之前的排序。
       if pending[#pending].rank == 0 or #pending >= (env.shape_mode and 100 or 10) then
         table.sort(pending, function(a, b) return a.rank < b.rank or a.rank == b.rank and a.order < b.order end)
