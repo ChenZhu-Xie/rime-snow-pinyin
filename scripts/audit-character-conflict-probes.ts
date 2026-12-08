@@ -56,6 +56,11 @@ for (const [schema, entry] of Object.entries(input.schemas)) {
 			item.schema === schema && item.variant === "default",
 	);
 	assert.ok(expected, `缺少清单：${schema}`);
+	assert.deepEqual(
+		new Set(expected.codes),
+		new Set(entry.codes),
+		`采集输入不一致：${schema}`,
+	);
 	assert.equal(records.size, expected.codes.length, `缺少观测：${schema}`);
 	for (const code of expected.codes)
 		assert.ok(records.has(code), `${schema}/${code}`);
@@ -83,6 +88,8 @@ for (const [schema, entry] of Object.entries(input.schemas)) {
 		targets: targets.length,
 		found: targets.filter((t) => t.choice).length,
 		missing: targets.filter((t) => !t.choice).length,
+		withinSix: targets.filter((t) => t.choice && t.choice.keys <= 6).length,
+		overSix: targets.filter((t) => t.choice && t.choice.keys > 6).length,
 		changed: targets.filter(
 			(t) => (t.choice?.code ?? "NA") !== t.previousMinimum,
 		).length,

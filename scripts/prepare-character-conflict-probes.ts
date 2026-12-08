@@ -14,6 +14,8 @@ import { benchmarkCharacters } from "./lib/benchmark-characters";
 
 const normative = process.argv.includes("--normative-8105");
 const allCharacters = normative || process.argv.includes("--all-characters");
+const currentLayout = process.argv.includes("--current-layout");
+assert.ok(!currentLayout || allCharacters, "--current-layout 需要指定完整字集");
 const extraIndex = process.argv.indexOf("--extra-characters");
 const extraCharacters = extraIndex < 0 ? [] : [...process.argv[extraIndex + 1]];
 const includeGb2312 = process.argv.includes("--gb2312");
@@ -71,10 +73,9 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	const entry =
 		conflicts.schemas[scheme.schemaId as keyof typeof conflicts.schemas];
 	const targets = new Map(
-		Object.entries(entry.targets).map(([text, value]) => [
-			text,
-			{ ...value, routes: new Set<string>() },
-		]),
+		(currentLayout ? [] : Object.entries(entry.targets)).map(
+			([text, value]) => [text, { ...value, routes: new Set<string>() }],
+		),
 	);
 	if (allCharacters) {
 		const selected = new Set(characters);
@@ -135,7 +136,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	}
 	for (const [text, code] of directOutputCodes(scheme.id))
 		targets.get(text)?.routes.add(code);
-	const codes = new Set(entry.conflictCodes);
+	const codes = new Set(currentLayout ? [] : entry.conflictCodes);
 	for (const target of targets.values()) {
 		if (target.previousMinimum !== "NA")
 			target.routes.add(target.previousMinimum);
@@ -165,6 +166,7 @@ writeOutput(
 		{
 			contract: "character-conflict-probes-v1",
 			characterSet: normative ? "normative-8105" : "legacy-8000",
+			currentLayout,
 			includeGb2312,
 			schemas,
 		},

@@ -11,6 +11,10 @@ on:
         description: 使用生产问题对照用例（上游独立编码）
         type: boolean
         default: false
+      normative_8105:
+        description: 从当前布局重新枚举完整规范 8105 字（仅 fork；不复用旧布局编码）
+        type: boolean
+        default: false
       codes_json:
         description: 可选，单方案物理输入的 JSON 数组；只对照双方合同相同的输入
         type: string
@@ -34,6 +38,7 @@ jobs:
   probe:
     needs: runtimes
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -75,9 +80,17 @@ jobs:
           PRODUCTION_CASES: ${{ inputs.production_cases }}
           CODES_JSON: ${{ inputs.codes_json }}
           CASES_FILE: ${{ inputs.cases_file }}
+          NORMATIVE_8105: ${{ inputs.normative_8105 }}
         run: |
           extra=()
-          if [ -n "$CASES_FILE" ]; then
+          if [ "$NORMATIVE_8105" = true ]; then
+            test '${{ matrix.source }}' = fork
+            [[ "$PROBE_SCHEMA" =~ ^snow_(hedao|hepin|liandao|huandao)$ ]]
+            test -z "$CASES_FILE" && test -z "$CODES_JSON"
+            mkdir -p 'output/${{ matrix.source }}-${{ matrix.runtime }}'
+            bun fork/scripts/collect-current-character-coverage.ts "$PROBE_SCHEMA" 'output/${{ matrix.source }}-${{ matrix.runtime }}' ./mira '${{ matrix.runtime }}'
+            exit 0
+          elif [ -n "$CASES_FILE" ]; then
             [[ "$CASES_FILE" =~ ^scripts/data/[a-z0-9-]+\.json$ ]]
             extra=(--cases "fork/$CASES_FILE" --default-only --details)
           elif [ -n "$CODES_JSON" ]; then
@@ -106,5 +119,10 @@ jobs:
             output/**/per-key-traces.tsv
             output/**/candidate-details.jsonl
             output/**/manifest.json
+            output/**/input.json
+            output/**/full-input.json
+            output/**/short-input.json
+            output/**/long-input.json
+            output/**/audit.json
             output/**/mira.log
             output/**/probe.test.yaml
