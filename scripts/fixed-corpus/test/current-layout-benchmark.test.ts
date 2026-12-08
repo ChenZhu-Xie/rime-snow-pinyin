@@ -427,7 +427,7 @@ test("生产报告保留迁移前完整表组并追加新方案整组，脚注�
 	const markdown = readFileSync(
 		rootPath("reports/shenyun-comparison.md"),
 		"utf8",
-	);
+	).replaceAll("\r\n", "\n");
 	assert.equal(
 		markdown.split("<!-- current-layout-benchmark:").length - 1,
 		snapshot.comparisonHistory.length + 1,
