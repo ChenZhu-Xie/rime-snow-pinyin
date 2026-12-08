@@ -60,30 +60,30 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 	snow_huandao: [
 		{
 			id: "initial-pair-four-aux",
-			keys: "bdeuea",
-			page: "不到",
+			keys: "bgeuue",
+			page: "不管",
 			source: "docs/huandao.md",
 		},
 		{ id: "single", keys: "bno", page: "冰", source: "docs/huandao.md" },
-		{ id: "double", keys: "bnyweo", page: "冰雪", source: "docs/huandao.md" },
-		{ id: "triple", keys: "vrfpeu", page: "输入法", source: "docs/huandao.md" },
-		{ id: "four", keys: "rgxneu", page: "人工智能", source: "docs/huandao.md" },
+		{ id: "double", keys: "bnxoeo", page: "冰雪", source: "docs/huandao.md" },
+		{ id: "triple", keys: "srfqeu", page: "输入法", source: "docs/huandao.md" },
+		{ id: "four", keys: "rgknae", page: "人工智能", source: "docs/huandao.md" },
 		{
 			id: "single-initial",
 			keys: "f",
-			page: "复杂",
+			page: "非法",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
 			keys: "f{Page_Down}{Page_Up}",
-			page: "复杂",
+			page: "非法",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/huandao.md" },
 		{
 			id: "editing",
-			keys: "bnyweo{BackSpace}",
+			keys: "bnxoeo{BackSpace}",
 			page: "冰雪",
 			source: "docs/huandao.md",
 		},
@@ -457,7 +457,7 @@ for (const [schema, four, preferred, commit] of [
 	["snow_liandao", "rgkn", "sxfk", "科学发展观"],
 	["snow_hedao", "rgqn", "jsji", "计算机"],
 	["snow_hepin", "rgqn", "jsji", "计算机"],
-	["snow_huandao", "rgxn", "jsjz", "计算机"],
+	["snow_huandao", "rgkn", "srfqe", "输入法"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -477,7 +477,7 @@ for (const [schema, four, preferred, commit] of [
 for (const [schema, prefix, continuation, fallback, commit] of [
 	["snow_hedao", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_hepin", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
-	["snow_huandao", "kyfx", "kyfxG", "gfly", "股份有限公司"],
+	["snow_huandao", "pxfk", "pxfkG", "gfyx", "股份有限公司"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -505,7 +505,7 @@ for (const [schema, prefix, continuation, fallback, commit] of [
 for (const [schema, triple, four] of [
 	["snow_hedao", "vufeoa", "reqnia"],
 	["snow_hepin", "vafiuu", "riqnee"],
-	["snow_huandao", "vufeoa", "rexnia"],
+	["snow_huandao", "sufeoa", "reknia"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{ id: "sbs-prefix", keys: triple.slice(0, 3), source: "docs/sbs.md" },
@@ -555,7 +555,7 @@ LATENCY_CASES.snow_hedao.push(
 
 for (const [schema, second, word] of [
 	["snow_hepin", "ba]", "坝上"],
-	["snow_huandao", "bu]", "摆上"],
+	["snow_huandao", "bp]", "摆上"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -572,7 +572,7 @@ for (const [schema, second, word] of [
 		},
 		{
 			id: "pending-ordered-V",
-			keys: "bV",
+			keys: schema === "snow_huandao" ? "bS" : "bV",
 			page: "不时",
 			source: "docs/connector-trial.md",
 		},
@@ -583,7 +583,7 @@ for (const [schema, second, word] of [
 for (const [schema, core, key, aux, word, mixed, mixedWord] of [
 	["snow_hedao", "hxvi", "W", "eo", "还是有", "wG", "有过"],
 	["snow_hepin", "hxvi", "W", "ae", "还是有", "wG", "有过"],
-	["snow_huandao", "blme", "L", "ao", "并没有", "mG", "每个"],
+	["snow_huandao", "bkmo", "Y", "ao", "并没有", "mG", "每个"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -636,7 +636,7 @@ for (const schema of [
 for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "措施", "cvo", "测试"],
 	["snow_hepin", "cv", "促使", "cva", "测试"],
-	["snow_huandao", "yy", "学习", "yyo", "学校"],
+	["snow_huandao", "yy", "愿意", "yye", "原因"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -663,7 +663,7 @@ for (const [schema, ss, word, ssb, extended] of [
 for (const [schema, code, word] of [
 	["snow_hedao", "cvoa", "曾说"],
 	["snow_hepin", "cvae", "措施"],
-	["snow_huandao", "yyoa", "心想"],
+	["snow_huandao", "yyoa", "永远"],
 ])
 	LATENCY_CASES[schema].push({
 		id: "dedup-shortcut-four",

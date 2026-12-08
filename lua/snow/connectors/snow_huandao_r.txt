@@ -248,10 +248,7 @@ ycia	1	因此而	109265	post	i
 yciai	1	因此而	109265	post	e
 yciaie	1	因此而	109265	post	-
 yg	1	一个而	70	post	e
-yge	1	一个而	70	post	e
-ygee	1	一个而	70	post	i
-ygeei	1	一个而	70	post	i
-ygeeii	1	一个而	70	post	-
+yge	1	一个而	70	post	-
 yh	1	因何而	100	post	i
 yhi	1	因何而	100	post	a
 yhia	1	因何而	100	post	i

@@ -3363,10 +3363,7 @@ ybvbao	2	已被拆除	100	post	-
 yc	1	一岁除	199	post	e
 ycdci	3	一次大扫除	100	post	o
 ycdcio	3	一次大扫除	100	post	-
-yce	1	一岁除	199	post	e
-ycee	1	一岁除	199	post	i
-yceei	1	一岁除	199	post	a
-yceeia	1	一岁除	199	post	-
+yce	1	一岁除	199	post	-
 ycmxa	3	隐藏面消除	34	post	i
 ycmxai	3	隐藏面消除	34	post	-
 ycv	2	烟囱拆除	100	post	-

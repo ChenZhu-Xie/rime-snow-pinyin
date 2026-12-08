@@ -4,7 +4,6 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
 import { rootPath } from "../lib/paths";
 const benchmark =
 	process.argv[2] ||
@@ -12,14 +11,26 @@ const benchmark =
 const id = "T2126-QAZ7-M15-RP34-ER";
 const sourceFile = join(benchmark, "a7_CKT_R11.html");
 const bytes = readFileSync(sourceFile);
-const html = bytes.toString("utf8");
-const marker = html.indexOf('<script id="payload"');
-assert.ok(marker >= 0);
-const start = html.indexOf(">", marker) + 1,
-	end = html.indexOf("</script>", start);
-const data = JSON.parse(
-	gunzipSync(Buffer.from(html.slice(start, end), "base64")).toString("utf8"),
+// Select only this layout and shared descriptors; never parse the entire 320 MB atlas.
+execFileSync(
+	"python",
+	[rootPath("scripts/experiments/extract-huandao-r11.py"), benchmark],
+	{ cwd: rootPath(), stdio: "pipe" },
 );
+const selected = JSON.parse(
+	readFileSync(rootPath("output/r11-huandao-selected.json"), "utf8"),
+);
+assert.equal(
+	selected.sourceSha256,
+	createHash("sha256").update(bytes).digest("hex"),
+);
+assert.equal(selected.id, id);
+const data = {
+	pinyin: selected.pinyin,
+	tonedContractBenchmark: {
+		schemes: { research: { [id]: selected.entries[0] } },
+	},
+};
 const source = data.tonedContractBenchmark.schemes.research[id];
 assert.ok(source, `Missing requested atlas entry ${id}`);
 assert.deepEqual(source.contract.capacity, [21, 26]);

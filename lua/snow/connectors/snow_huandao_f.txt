@@ -243,8 +243,7 @@ cy	1	桑一非	100	post	a
 cy	1	所有非	100	post	u
 cya	1	桑一非	100	post	o
 cyao	1	桑一非	100	post	e
-cyaoe	1	桑一非	100	post	e
-cyaoee	1	桑一非	100	post	-
+cyaoe	1	桑一非	100	post	-
 cyu	1	所有非	100	post	u
 cyuu	1	所有非	100	post	e
 cyuue	1	所有非	100	post	u
@@ -1856,10 +1855,7 @@ yarb	1	亚欧非	100	post	e
 yarbe	1	亚欧非	100	post	e
 yarbee	1	亚欧非	100	post	-
 yd	1	一定非	100	post	e
-yde	1	一定非	100	post	e
-ydee	1	一定非	100	post	o
-ydeeo	1	一定非	100	post	o
-ydeeoo	1	一定非	100	post	-
+yde	1	一定非	100	post	-
 yeph	3	也无可厚非	100	post	a
 yepha	3	也无可厚非	100	post	e
 yephae	3	也无可厚非	100	post	-
@@ -1913,10 +1909,7 @@ yitq	1	宇桐非	100	post	e
 yitqe	1	宇桐非	100	post	o
 yitqeo	1	宇桐非	100	post	-
 yj	1	一家非	100	post	e
-yje	1	一家非	100	post	e
-yjee	1	一家非	100	post	o
-yjeeo	1	一家非	100	post	o
-yjeeoo	1	一家非	100	post	-
+yje	1	一家非	100	post	-
 yk	1	营转非	123	post	i
 yki	1	营转非	123	post	i
 ykii	1	营转非	123	post	e

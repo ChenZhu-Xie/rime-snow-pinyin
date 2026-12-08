@@ -143,6 +143,18 @@ test("鹮道字母占用桶保留汉字首选及大写第二小写第三，未�
 	}
 });
 
+test("鹮道固顶单字分级归属唯一，固定短词不与其他固定码重复", () => {
+	const seen = new Map<string, string>();
+	for (const line of read("snow_huandao.fixed.txt").split(/\r?\n/u)) {
+		if (line.startsWith("#") || !line.includes("\t")) continue;
+		const [code, text] = line.split("\t");
+		const word = text.split(" ")[0];
+		if (!/^\p{Script=Han}+$/u.test(word)) continue;
+		assert.ok(!seen.has(word), `${word}: ${seen.get(word)} / ${code}`);
+		seen.set(word, code);
+	}
+});
+
 test("鹮道复用鹤道形辅路由并独立隔离棱镜、用户词典与键位图", () => {
 	const schema = load(read("snow_huandao.schema.yaml")) as Record<string, any>;
 	assert.equal(schema.__include, "snow_shenyun_common.yaml:/");

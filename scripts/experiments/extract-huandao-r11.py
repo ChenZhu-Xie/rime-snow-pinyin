@@ -4,11 +4,10 @@ import base64,gzip,io,json,mmap,re,hashlib,sys
 src=Path(sys.argv[1] if len(sys.argv)>1 else r'D:\C2D\Desktop\Code\Lua\inputMethod\shuangpin-layout-benchmark')/'a7_CKT_R11.html'
 dest=Path('output/r11-payload.json')
 dest.parent.mkdir(parents=True,exist_ok=True)
-if True:
-    raw=src.read_bytes(); a=raw.index(b'<script id="payload"'); a=raw.index(b'>',a)+1; b=raw.index(b'</script>',a)
-    data=io.BytesIO(base64.b64decode(raw[a:b])); del raw
-    with gzip.GzipFile(fileobj=data) as z, dest.open('wb') as out:
-        while chunk:=z.read(1024*1024): out.write(chunk)
+raw=src.read_bytes(); a=raw.index(b'<script id="payload"'); a=raw.index(b'>',a)+1; b=raw.index(b'</script>',a)
+data=io.BytesIO(base64.b64decode(raw[a:b])); del raw
+with gzip.GzipFile(fileobj=data) as z, dest.open('wb') as out:
+    while chunk:=z.read(1024*1024): out.write(chunk)
 token=re.compile(rb'"(?:[^"\\]|\\.)*"|[{}\[\]]')
 with dest.open('rb') as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as mm:
     def end_value(pos):
@@ -33,7 +32,8 @@ with dest.open('rb') as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as mm
     entries=[json.loads(mm[m.end():end_value(m.end())]) for m in matches]
     assert len(entries)==3 and 'publication' in entries[0] and 'v52' in entries[1] and 'q' in entries[2], 'Unexpected atlas structure'
     print('payload bytes',len(mm),'matching records',[(list(e)[:5] if isinstance(e,dict) else type(e).__name__) for e in entries])
-    result={'id':id,'sourceSha256':hashlib.sha256(src.read_bytes()).hexdigest(),'entries':entries}
+    result={'id':id,'sourceSha256':hashlib.sha256(src.read_bytes()).hexdigest(),'entries':entries,'pinyin':pick('pinyin')[0]}
+    assert len(result['pinyin'])==len(entries[0]['tonedCodes'])
     for key in ['tonedFilterRowPool','completionBV3','completionBV4','cktV52']:
         if key=='tonedFilterRowPool':
             result[key]=pick(key)[0]

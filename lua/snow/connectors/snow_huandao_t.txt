@@ -320,8 +320,7 @@ rrjmi	2	仍然坚挺	100	post	u
 rrjmiu	2	仍然坚挺	100	post	-
 rro	1	让人挺	100	post	a
 rroa	1	让人挺	100	post	i
-rroai	1	让人挺	100	post	i
-rroaii	1	让人挺	100	post	-
+rroai	1	让人挺	100	post	-
 ruj	2	仍然坚挺	100	post	i
 ruji	2	仍然坚挺	100	post	a
 rujia	2	仍然坚挺	100	post	i
@@ -374,8 +373,7 @@ txaiiu	1	陶小挺	100	post	-
 ty	1	挺一挺	610	post	i
 tyi	1	挺一挺	610	post	u
 tyiu	1	挺一挺	610	post	e
-tyiue	1	挺一挺	610	post	e
-tyiuee	1	挺一挺	610	post	-
+tyiue	1	挺一挺	610	post	-
 v	0	窗挺	10	post	-
 vc	0	窗挺	10	post	o
 vco	0	窗挺	10	post	o

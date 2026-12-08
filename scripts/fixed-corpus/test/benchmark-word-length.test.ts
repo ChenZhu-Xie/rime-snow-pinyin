@@ -16,7 +16,7 @@ test("21×26 枚举四声母补全与逐级大写续写，直选只探测四主�
 	for (const [scheme, base] of [
 		["rc26-shape", "qhrm"],
 		["rc26-tone", "qhrm"],
-		["huandao", "xhrm"],
+		["huandao", "khrm"],
 	] as const) {
 		const codes = pronunciationCodes(scheme, entry.word, entry.syllables).map(
 			(v) => v.code,
