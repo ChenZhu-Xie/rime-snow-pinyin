@@ -93,9 +93,13 @@ deploy:
       - send: "b["
         assert: commit == "不不"
       - send: skoo
-        assert: (commit == nil and cand[1].text == "悃" and cand[2].text == "口") or error(failure_probe())
+        # kun/sen 等当前同桶；「口」已移到 ss，不能再沿用旧布局的桶内排名。
+        assert: (commit == nil and cand[1].text == "悚" and cand[2].text == "悃") or error(failure_probe())
       - send: ymoii
-        assert: (commit == nil and cand[1].text == "奫" and cand[2].text == "曰") or error(failure_probe())
+        # 「奫」缺部件记录，保留兜底；「曰」的当前音码为 yz，另验实际路径。
+        assert: (commit == nil and has("奫")) or error(failure_probe())
+      - send: yzo
+        assert: (commit == nil and cand[1].text == "曰") or error(failure_probe())
   word_length_selection:
     tests:
       - send: "rgkn{less}"
@@ -120,9 +124,11 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      # 「嗯」在 rmo 已是首选，继续补辅时后置；未知部件候选仍作兜底。
+      - send: rmo
+        assert: (cand[1].text == "嗯") or error(failure_probe())
       - send: rmoi
-        assert: cand[1].text == "嗯"
+        assert: (cand[1].text == "奀" and rank("嗯") == 2) or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil
@@ -179,7 +185,8 @@ deploy:
       - send: rgaui
         assert: has("如果")
       - send: rgauia
-        assert: cand[1].text ~= "如果" and has("如果") or error(probe())
+        # 四辅终局只剩「如果」时须保留它；让位不等于删除最后一个候选。
+        assert: (cand[1].text == "如果" and tostring(#cand) == "1") or error(probe())
       - send: rgauiao
         assert: has("如果") and not preedit:find("auiao", 1, true)
       # 三键声声辅的归属同样独立，不能继续保留更短的「如果」。
@@ -198,15 +205,17 @@ deploy:
       # 大写第二码补韵继续沿用兰道；三字简拼留在 abc 段。
       - send: eBrWfS
         assert: has("输入法")
-      - send: dlxm
-        assert: has("哆啦A梦")
+      # 本词不在原词典；本部署先缓冲组合并学习，再验证含字母 X 载体的简拼。
+      - send: "o dmou lxo xw2me  dlxm"
+        assert: (cand[1].text == "哆啦A梦" and commit == "哆啦A梦") or error(failure_probe())
   letters_and_numbers:
     tests:
       - send: "xl2"
         assert: commit == "I"
       - send: "xl3"
         assert: commit == "i"
-      - send: "y2"
+      # y 后先显示五个声辅提示；数字 1 位于第二页首位，不能用 2 选中提示字。
+      - send: "y{Page_Down}{space}"
         assert: commit == "1"
       - send: "js2"
         assert: commit == "9"
