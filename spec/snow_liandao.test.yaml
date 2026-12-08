@@ -31,6 +31,20 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  full_shape_unknown_fallback:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 三辅仍使用原预算；四辅末码从未知部件候选之后找到真实匹配。
+      - send: msoaa
+        assert: cand[1].text == "傌"
+      - send: msoaao
+        assert: cand[1].text == "呣" and has("嗎") and commit == nil
+      - send: lkaaiu
+        assert: cand[1].text == "纶" and has("漋") and commit == nil
+      - send: "msoaao "
+        assert: commit == "呣"
   functional_shortcuts:
     tests:
       - send: "go"

@@ -88,6 +88,12 @@ function filter.func(translation, env)
   end
   local pending = {}
   local emitted = false
+  local max_candidates = env.shape_mode and 100 or 10
+  -- 莲道四辅已到单字末码；少量真实匹配可能被一百项未知部件候选挡住。
+  -- 只在此处多查至 128 项，短辅及其他方案保持原预算。
+  if env.schema_id == "snow_liandao" and #shape_input == 4 then
+    max_candidates = 128
+  end
   for candidate in translation:iter() do
     if emitted then
       yield(candidate)
@@ -102,7 +108,7 @@ function filter.func(translation, env)
     else
       pending[#pending + 1] = { candidate = candidate, rank = filter.rank(candidate, suffix, env, radical_aux), order = #pending + 1 }
       -- 有界预取，避免罕见字触发无限扫描。只改变首个优先候选之前的排序。
-      if pending[#pending].rank == 0 or #pending >= (env.shape_mode and 100 or 10) then
+      if pending[#pending].rank == 0 or #pending >= max_candidates then
         table.sort(pending, function(a, b) return a.rank < b.rank or a.rank == b.rank and a.order < b.order end)
         for _, row in ipairs(pending) do yield(row.candidate) end
         pending = {}
