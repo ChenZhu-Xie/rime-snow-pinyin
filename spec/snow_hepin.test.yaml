@@ -274,15 +274,19 @@ deploy:
       - send: rug
         assert: has("如果") and commit == nil
       - send: vaf
-        assert: has("输入法") and commit == nil
+        assert: has("输入法") and comment("输入法"):find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
+      - send: vafi
+        assert: (has("输入法") and comment("输入法"):find("调笔₂₁₂₃[uu]", 1, true) and commit == nil) or error(failure_probe())
       # 五码已是免选重首选；继续补辅时沿用首选后置，六码仍须保留目标。
       - send: vafiu
-        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v · f 调笔[aiu]" and comment("输入法"):find("调笔₂₁₂₃[u]", 1, true) and commit == nil) or error(failure_probe())
       - send: vafiuu
-        assert: (cand[1].text == "生化法" and rank("输入法") == 2 and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "生化法" and rank("输入法") == 2 and not comment("输入法"):find("调笔₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
       - send: riqn
         # 与二字词混排；四字词类内首选由下方 < 上屏断言验证。
-        assert: (page("人工智能") and commit == nil) or error(failure_probe())
+        assert: (page("人工智能") and comment("人工智能"):find("调笔₂₁₄[ee]", 1, true) and commit == nil) or error(failure_probe())
+      - send: riqne
+        assert: (has("人工智能") and comment("人工智能"):find("调笔₂₁₄[e]", 1, true) and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
       - send: riqnee
         assert: (has("人工智能") and commit == nil) or error(failure_probe())
@@ -295,7 +299,7 @@ deploy:
       - send: "vafiu "
         assert: commit == "输入法"
       - send: vaf
-        assert: cand[1].text == "输入法" and commit == nil
+        assert: cand[1].text == "输入法" and preedit == "v · f 调笔[a]" and cand[1].comment:find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
   adaptive_append_shi:
     tests:
       - send: "b["

@@ -639,7 +639,10 @@ function translator.func(input, segment, env)
       if internal_query then
         if stream.route.family == "AA" then candidate.type = "initial_pair" end
       else
-        candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
+        -- SBS 的 Shadow 只隔离长度和质量；librime-lua 不支持给 Shadow 写展示字段。
+        -- 写入其 genuine Phrase，复用查询会在下次取出时恢复原生展示字段。
+        local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
+        display_candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
         local length = utf8.len(candidate.text)
         local order = ""
         if length and length >= 2 then
@@ -655,15 +658,15 @@ function translator.func(input, segment, env)
           local codes = auxiliary_codes(candidate, env, true)
           local _, _, comment = initial_pair_aux.match(codes, stream.route.suffix,
             env.auxiliary_mode, env.pair_standard_order)
-          if comment ~= "" then snow.comment(candidate, comment) end
+          if comment ~= "" then snow.comment(display_candidate, comment) end
         elseif stream.route.family == "A" then
           local spellings = actual_spellings(candidate, env)
           if spellings and spellings[1] then
             local code = env.vacancy_projection:apply(spellings[1])
-            snow.comment(candidate, ("声韵[%s]"):format(code))
+            snow.comment(display_candidate, ("声韵[%s]"):format(code))
           end
         elseif stream.auxiliary ~= "" then
-          snow.comment(candidate, ("%s[%s]"):format(label, stream.auxiliary))
+          snow.comment(display_candidate, ("%s[%s]"):format(label, stream.auxiliary))
         end
       end
       yield(candidate)

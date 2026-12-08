@@ -1,6 +1,20 @@
 package.path = "./lua/?.lua;" .. package.path
 
 local sbs = require "snow.sbs"
+local cache_query = require "snow.sbs_query"
+-- librime-lua 的 Shadow 继承展示字段，但只允许给 genuine Phrase 写入。
+ShadowCandidate = function(candidate, kind)
+  return setmetatable({ type = kind, _start = candidate._start, _end = candidate._end,
+    quality = candidate.quality, text = candidate.text }, {
+    __index = function(_, key)
+      if key == "get_genuine" then return function() return candidate end end
+      if key == "comment" or key == "preedit" then return candidate[key] end
+    end,
+    __newindex = function(self, key, value)
+      if key ~= "comment" and key ~= "preedit" then rawset(self, key, value) end
+    end,
+  })
+end
 local initials, auxiliaries = "bpmfdtnlgkhjqwvxrzcsy", "aeuio"
 local function route(input, length, proxy, suffix)
   local actual_length, actual_proxy, actual_suffix = sbs.route(input, initials, auxiliaries)
@@ -28,7 +42,9 @@ package.loaded["snow.snow"] = {
     candidate._end = candidate._start + #proxy:gsub("[ ?~]", "")
     return candidate
   end,
-  comment = function(candidate, comment) candidate.comment = comment end,
+  comment = function(candidate, comment)
+    candidate.comment = candidate.comment == "" and comment or candidate.comment .. " " .. comment
+  end,
 }
 package.loaded["snow.vacancy"] = { is_empty = function(code) return code == "fg" end }
 package.loaded["snow.bihua"] = { codes = function(character)
@@ -50,6 +66,7 @@ local emitted, queries = {}, {}
 yield = function(candidate) emitted[#emitted + 1] = candidate end
 local function query(input, sources)
   emitted, queries = {}, {}
+  env.sbs_cache = cache_query.new()
   env.translator = { query = function(_, proxy)
     queries[#queries + 1] = proxy
     local rows, index = sources[proxy] or {}, 0
@@ -58,7 +75,7 @@ local function query(input, sources)
       local row = rows[index]
       if not row then return nil end
       local candidate = { text = row[1], _start = 2, _end = 2 + (row[3] or #proxy),
-        quality = row[2] or 1, type = "phrase", comment = "" }
+        quality = row[2] or 1, type = "phrase", comment = "", preedit = proxy }
       candidate.get_genuine = function(self) return self end
       candidate.to_phrase = function() return { entry = { code = row[4] or { "jia3", "yi2", "bing1", "ding1" } } } end
       return candidate
@@ -70,6 +87,22 @@ query("bef", { ["be f"] = { { "二字", 2 } }, ["B?F"] = { { "甲乙丙", 1 } } 
 assert(#emitted == 2 and emitted[1].text == "二字" and emitted[2].text == "甲乙丙")
 assert(emitted[2]._end == 5 and emitted[2].preedit == "b · f 形[e]")
 assert(emitted[2].comment:find("形₂₁₂₃", 1, true))
+-- 同一骨架连续补 0、1、2、3 辅和退格，必须刷新显示但不污染原生长度与质量。
+for _, case in ipairs({
+  { "befo", "b · f 形[eo]", "形₂₁₂₃[ui]" },
+  { "befou", "b · f 形[eou]", "形₂₁₂₃[i]" },
+  { "befoui", "b · f 形[eoui]", "" },
+  { "befou", "b · f 形[eou]", "形₂₁₂₃[i]" },
+  { "bef", "b · f 形[e]", "形₂₁₂₃[ou]" },
+}) do
+  emitted = {}
+  translator.func(case[1], { start = 2, _end = 2 + #case[1] }, env)
+  assert(#emitted >= 1 and emitted[#emitted].text == "甲乙丙", case[1])
+  local candidate = emitted[#emitted]
+  assert(candidate.preedit == case[2], case[1] .. ": " .. candidate.preedit)
+  assert(candidate.comment == case[3], case[1] .. ": " .. candidate.comment)
+  assert(candidate._end == 2 + #case[1] and candidate:get_genuine()._end == 5)
+end
 query("befo", { ["be fo"] = { { "二字", 2 } }, ["B?F"] = { { "甲乙丙", 1 } } })
 assert(#emitted == 2 and emitted[2].text == "甲乙丙", "fourth B continues three-word branch alongside full two-word code")
 query("befoui", { ["B?F"] = { { "甲乙丙" }, { "甲乙丙丁", 1 }, { "短", 1, 1 } } })

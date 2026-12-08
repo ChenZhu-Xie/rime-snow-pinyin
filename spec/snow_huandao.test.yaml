@@ -129,11 +129,17 @@ deploy:
   sbs:
     tests:
       - send: "suf"
-        assert: (has("输入法") and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
+      - send: "sufe"
+        assert: (has("输入法") and comment("输入法"):find("形₂₁₂₃[oa]", 1, true) and commit == nil) or error(failure_probe())
+      - send: "sufeo"
+        assert: (has("输入法") and comment("输入法"):find("形₂₁₂₃[a]", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeoa"
-        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s · f 形[ueoa]" and not comment("输入法"):find("形₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekn"
-        assert: (page("人工智能")) or error(failure_probe())
+        assert: (page("人工智能") and comment("人工智能"):find("形₂₁₄[ia]", 1, true) and commit == nil) or error(failure_probe())
+      - send: "rekni"
+        assert: (has("人工智能") and comment("人工智能"):find("形₂₁₄[a]", 1, true) and commit == nil) or error(failure_probe())
       - send: "reknia"
         assert: (has("人工智能") and commit == nil) or error(failure_probe())
       - send: "xox"
@@ -149,7 +155,7 @@ deploy:
       - send: "sufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: "suf"
-        assert: (cand[1].text == "输入法" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s · f 形[u]" and cand[1].comment:find("形₂₁₂₃[eo]", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_single_syllable:
     tests:
       - send: "yo"
