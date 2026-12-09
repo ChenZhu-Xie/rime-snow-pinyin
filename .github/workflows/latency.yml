@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       schema:
-        description: 单个 schema_id；sbs 测三套 21×26，current 串行测六套现行双拼（留空执行完整门禁）
+        description: 单个 schema_id；double 测八套双拼，sbs 测三套 21×26，current 测六套现行双拼（留空完整门禁）
         type: string
         default: ""
       case:
@@ -81,7 +81,10 @@ jobs:
           SNOW_SHORT_PROFILE: ${{ inputs.profile_short && '1' || '' }}
         run: |
           args=(--ci)
-          if [ "$TARGET_SCHEMA" = sbs ]; then
+          if [ "$TARGET_SCHEMA" = double ]; then
+            args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            printf '本次串行复测八套双拼的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$TARGET_SCHEMA" = sbs ]; then
             args=(snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测三套 21×26 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = current ]; then

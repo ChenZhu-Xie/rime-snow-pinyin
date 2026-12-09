@@ -1,4 +1,4 @@
-// 只登记稳定的一键核心＋标点路径；自适应×是保留学习，不据冷态推断固定归属。
+// 只登记一键核心的尾字与叠字路径；[ 的默认首选不强制其他路径让位。
 import {
 	createReadStream,
 	mkdirSync,
@@ -38,33 +38,6 @@ for (const schema of schemas) {
 	);
 	const paths: Array<{ code: string; word: string; mechanism: string }> =
 		directShortcuts(ones);
-	if (["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)) {
-		const owners = new Map(
-			readFileSync(rootPath(`lua/snow/shortcut_owners/${schema}.txt`), "utf8")
-				.split(/\r?\n/u)
-				.map((line) => {
-					const [code, word] = line.split("\t");
-					return [code, word];
-				}),
-		);
-		const first = new Map<string, string>();
-		for (const line of readFileSync(
-			rootPath(`lua/snow/connectors/${schema}_[.txt`),
-			"utf8",
-		).split(/\r?\n/u)) {
-			const [code, , word] = line.split("\t");
-			if (/^[a-z]$/u.test(code) && word && !first.has(code))
-				first.set(code, word);
-		}
-		for (const [core, base] of ones) {
-			const code = core + "[";
-			paths.push({
-				code,
-				word: owners.get(code) ?? first.get(core) ?? base + "是",
-				mechanism: "bracket",
-			});
-		}
-	}
 	candidates.set(schema, paths);
 }
 const requested = new Set(
@@ -103,7 +76,7 @@ const report = [
 	"",
 	"ABA 及与之共用前缀的混合入口不再安排人工首选归属，普通 ABA 二字词沿用自然词频、学习和动态后置。ABA 转入标准声韵二字词码时，不沿用 ABA 首选的后置历史；标准码内部继续补辅仍可自然后置。",
 	"",
-	"冰雪兰道、兰拼、莲道的单键[仍会参考实时用户词和手动固顶，因此不把冷态的×是结果当作全局可靠入口；原自适应行为保留。冰雪鹤道、鹤拼、鹮道依当前连接索引的实际默认结果登记单键[，不从一简字机械拼接是。;/与]只登记人工审阅且达到门槛的自然表达，不扩大成任意词尾组合。",
+	"所有方案的单键[默认结果均不登记跨标准码强制让位名单，标准二字词继续按原生词频、学习与用户固顶排序。连接路径的短码归属与连接桶内排序单独处理，不据默认连接结果干预标准路径。;/与]只登记人工审阅且达到门槛的自然表达，不扩大成任意词尾组合。",
 	"",
 	"经典冰雪键道、冰雪三拼保留当前自适应×是与动态后置，不接入上述六套名单；即使有单键[快捷路径，也不据此强制标准二字词码让位。词表重排和分配优先级仍遵循各自现有兼容合同，通用机制修复按经典实际编码独立验证。",
 	"",

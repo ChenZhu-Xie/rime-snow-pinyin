@@ -551,11 +551,47 @@ for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 	cases.push({
 		id: "adaptive-append-shi",
 		keys: schema === "snow_yipin" ? `${chord("wj")}[` : "b[",
-		...(["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)
+		...([
+			"snow_landao",
+			"snow_lanpin",
+			"snow_liandao",
+			"snow_jiandao",
+			"snow_sanpin",
+			"snow_hedao",
+			"snow_hepin",
+			"snow_huandao",
+		].includes(schema)
 			? { page: "不是" }
 			: { commit: "不是" }),
 		source: "docs/adaptive-append-shi.md",
 	});
+}
+
+for (const schema of [
+	"snow_landao",
+	"snow_lanpin",
+	"snow_liandao",
+	"snow_jiandao",
+	"snow_sanpin",
+	"snow_hedao",
+	"snow_hepin",
+	"snow_huandao",
+]) {
+	LATENCY_CASES[schema].push(
+		{
+			id: "bracket-editing",
+			keys: "b[{BackSpace}[",
+			page: "不是",
+			source: "docs/adaptive-append-shi.md",
+		},
+		{
+			id: "bracket-learning",
+			keys: "b[2b[",
+			page: "便是",
+			commit: "便是",
+			source: "docs/adaptive-append-shi.md",
+		},
+	);
 }
 
 LATENCY_CASES.snow_hedao.push(

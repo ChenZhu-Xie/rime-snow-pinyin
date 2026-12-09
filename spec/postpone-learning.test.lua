@@ -132,6 +132,6 @@ env.known_candidates, env.known_short_pairs = {}, {}
 apply_postpone("wrj", { short, candidate("引进", 3) })
 env.shortcut_owners = { words = {}, codes = {}, costs = {}, easy_words = { ["因为"] = "w[" } }
 result = apply_postpone("wrjw", { candidate("因为", 4), candidate("引进", 4) })
-assert(result[1].text == "引进", "易记白名单例外仍可让标准码让位")
+assert(result[1].text == "因为", "[ 默认候选不再覆盖标准码与 ABA 历史隔离规则")
 
 print("postpone-learning.test.lua: ok")

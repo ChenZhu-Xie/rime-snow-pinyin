@@ -56,7 +56,28 @@ script: |
     end
     return table.concat(parts, " | ")
   end
+  function bracket_remember()
+    bracket_selected = cand[2].text
+    return bracket_selected ~= cand[1].text
+  end
+
 deploy:
+  bracket_pending_learning:
+    tests:
+      - send: "b["
+        assert: commit == nil and cand[1].text == "不是" and bracket_remember()
+      - send: "b[{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("__", 1, true)
+      - send: "b[2"
+        assert: commit == bracket_selected
+      - send: "bsvi"
+        assert: cand[1].text == bracket_selected
+      - send: "b["
+        assert: commit == nil and cand[1].text == bracket_selected
+      - send: "b[b"
+        assert: commit == bracket_selected
+      - send: "b[{Escape}"
+        assert: commit == nil and tostring(#cand) == "0"
   easy_shortcut_priority:
     patch:
       translator/enable_user_dict: false
@@ -69,7 +90,7 @@ deploy:
       - send: "b["
         assert: (commit == nil and cand[1].text == "不是") or error(failure_probe())
       - send: "buvi"
-        assert: (commit == nil and cand[1].text ~= "不是" and has("不是")) or error(failure_probe())
+        assert: (commit == nil and has("不是")) or error(failure_probe())
   multiword_shortcut_ownership:
     tests:
       - send: "vbv"

@@ -29,7 +29,28 @@ script: |
     end
     return table.concat(parts, " | ")
   end
+  function bracket_remember()
+    bracket_selected = cand[2].text
+    return bracket_selected ~= cand[1].text
+  end
+
 deploy:
+  bracket_pending_learning:
+    tests:
+      - send: "b["
+        assert: commit == nil and cand[1].text == "不是" and bracket_remember()
+      - send: "b[{BackSpace}"
+        assert: commit == nil and not cand[1].comment:find("__", 1, true)
+      - send: "b[2"
+        assert: commit == bracket_selected
+      - send: "bmek"
+        assert: cand[1].text == bracket_selected
+      - send: "b["
+        assert: commit == nil and cand[1].text == bracket_selected
+      - send: "b[b"
+        assert: commit == bracket_selected
+      - send: "b[{Escape}"
+        assert: commit == nil and tostring(#cand) == "0"
   functional_shortcuts:
     tests:
       - send: "go"
@@ -81,9 +102,9 @@ deploy:
   adaptive_append_shi:
     tests:
       - send: "b["
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
       - send: "bj["
-        assert: commit == "不是"
+        assert: commit == nil and cand[1].text == "不是"
   classic_standard_pair:
     patch:
       translator/enable_user_dict: false
@@ -163,7 +184,7 @@ deploy:
       - send: "p]"
         assert: commit == "跑跑"
       - send: "p["
-        assert: (commit == "怕是") or error("adaptive commit=" .. tostring(commit))
+        assert: commit == nil and cand[1].text == "怕是"
       - send: xh
         assert: cand[1].text == "学"
       - send: bgov

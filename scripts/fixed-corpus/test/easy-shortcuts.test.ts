@@ -18,7 +18,7 @@ test("易记强避让只接受人工审阅的高频通用表达", () => {
 	assert.equal(eligibleEasyShortcut("不是", Number.NaN), false);
 });
 
-test("六套易记表只有单键核心的稳定入口，自适应×是没有被固定", () => {
+test("六套易记表只有单键尾字和叠字，[ 默认候选不干预标准码学习", () => {
 	for (const name of [
 		"landao",
 		"lanpin",
@@ -48,7 +48,7 @@ test("六套易记表只有单键核心的稳定入口，自适应×是没有被
 		assert.ok(rows.length > 0 && rows.length < 30, schema);
 		for (const row of rows) {
 			const [code, word, rawWeight, mechanism] = row.split("\t");
-			assert.match(code, /^[a-z][\[\];/]$/u);
+			assert.match(code, /^[a-z][\];/]$/u);
 			assert.equal(eligibleEasyShortcut(word, Number(rawWeight)), true, row);
 			assert.equal(seen.has(word), false, row);
 			seen.add(word);
@@ -56,8 +56,7 @@ test("六套易记表只有单键核心的稳定入口，自适应×是没有被
 			if (mechanism === "repeat") assert.equal(word, base! + base!);
 			if (mechanism === "tail")
 				assert.equal(word, base! + (code[1] === ";" ? "的" : "了"));
-			if (["landao", "lanpin", "liandao"].includes(name))
-				assert.notEqual(mechanism, "bracket");
+			assert.notEqual(mechanism, "bracket");
 		}
 	}
 });

@@ -28,6 +28,7 @@ engine:
   processors:
     - lua_processor@*snow.statistics*processor
     - ascii_composer
+    - lua_processor@*snow.bracket*processor
     - lua_processor@*snow.shape_processor
     - lua_processor@*snow.select_character
     - lua_processor@*snow.select_word_length
@@ -82,6 +83,7 @@ engine:
     - lua_filter@*snow.learned_priority
     - lua_filter@*snow.short_character
     - lua_filter@*snow.postpone
+    - lua_filter@*snow.bracket*filter
     - simplifier
     - uniquifier
     - lua_filter@*snow.hint

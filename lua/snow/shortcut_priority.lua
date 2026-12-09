@@ -65,7 +65,7 @@ function filter.needs_postponing(candidate, input, context, data)
   if key ~= "" and candidate.type ~= "connector_match" and candidate.type ~= "connector_fallback" then return false end
   local code, cost = input, math.max(3, #input)
   local easy = data.easy_words and data.easy_words[candidate.text]
-  if easy then
+  if easy and easy:sub(-1) ~= "[" then
     local current = key ~= "" and input .. key:upper() or input
     return current ~= easy
   end
