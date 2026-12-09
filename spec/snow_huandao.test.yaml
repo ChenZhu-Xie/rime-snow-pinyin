@@ -219,7 +219,7 @@ deploy:
       - send: "b[b[b[bhsf"
         assert: (commit == "不是不是不是" and append_order("full",false)) or error(failure_probe())
       - send: "bs"
-        assert: has("不是") or error(failure_probe())
+        assert: (append_order("short",false)) or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["
