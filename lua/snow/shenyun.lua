@@ -559,14 +559,6 @@ function translator.init(env)
   env.sbs_cache = sbs_query.new()
   env.word_cache = sbs_query.new()
   local function clear_query_caches()
-    if env.engine.schema.schema_id == "snow_hedao" then
-      local selected = env.engine.context:get_selected_candidate()
-      if selected and selected.text == "财神" then
-        io.stderr:write(("word_query_trace commit type=%s genuine=%s end=%d rawend=%d weight=%s\n"):format(
-          selected.type, selected:get_genuine().type, selected._end, selected:get_genuine()._end,
-          tostring(candidate_priority.user_phrase_weight(selected, env.memory, {}))))
-      end
-    end
     if env.sbs_cache then sbs_query.clear(env.sbs_cache) end
     if env.word_cache then sbs_query.clear(env.word_cache) end
   end
@@ -716,11 +708,6 @@ function translator.func(input, segment, env)
         elseif stream.auxiliary ~= "" then
           snow.comment(display_candidate, ("%s[%s]"):format(label, stream.auxiliary))
         end
-      end
-      if candidate.text == "财神" and env.engine.schema.schema_id == "snow_hedao" then
-        io.stderr:write(("word_query_trace input=%s family=%s type=%s genuine=%s quality=%s weight=%s\n"):format(
-          input, stream.route.family, candidate.type, candidate:get_genuine().type, tostring(candidate.quality),
-          tostring(candidate_priority.user_phrase_weight(candidate, env.memory, {}))))
       end
       yield(candidate)
     end

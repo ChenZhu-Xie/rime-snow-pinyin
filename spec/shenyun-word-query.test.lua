@@ -29,6 +29,7 @@ ShadowCandidate = function(candidate, kind)
 end
 local translator = require "snow.shenyun"
 local queries, raw, emitted, decoded = {}, {}, {}, 0
+local last_candidate
 local internal = false
 local env = {
   engine = { context = { get_property = function(_, name)
@@ -70,6 +71,7 @@ env.translator = { query = function(_, proxy, segment)
   end end }
 end }
 yield = function(candidate)
+  last_candidate = candidate
   -- 记录当次展示；后续查询会恢复 genuine 的展示字段。
   emitted[#emitted + 1] = { text = candidate.text, type = candidate.type,
     _end = candidate._end, quality = candidate.quality, preedit = candidate.preedit, comment = candidate.comment }
@@ -130,6 +132,35 @@ check("fgieue", "甲乙")
 assert(decoded == after, "不同辅码前缀与退格必须复用各原生条目的实际读音")
 for _, candidate in ipairs(raw) do
   if candidate.text == "甲乙" then assert(candidate.quality == 10, "缓存不得污染原生质量") end
+end
+
+-- 固顶过滤器必须把标记写到 Shadow 继承的 genuine 展示字段。
+-- 否则首选后置会把固定首选当作普通词，破坏学习后的第二候选位置。
+local snow = require "snow.snow"
+snow.fixed_symbol, snow.fixed_notfound_symbol, snow.placeholder = "📌", "📍", "占位"
+snow.current = function() return "fgeeue" end
+Candidate = function(kind, first, last, text, comment)
+  return { type = kind, _start = first, _end = last, text = text, comment = comment }
+end
+local fix = require "snow.fix"
+for _, schema in ipairs({ "snow_hedao", "snow_hepin", "snow_huandao" }) do
+  check("fgeeue", "甲乙")
+  local selected = last_candidate
+  local pending = selected
+  fix.func({ iter = function() return function()
+    local result = pending; pending = nil; return result
+  end end }, {
+    dict = { fgeeue = { "甲乙" } },
+    engine = { schema = { schema_id = schema }, context = {
+      get_property = function() return "" end,
+      composition = { toSegmentation = function() return {
+        back = function() return { start = 2, _end = 8 } end,
+      } end },
+    } },
+  })
+  assert(selected.comment:find("📌", 1, true), schema .. ": 固顶标记不能丢在只读 Shadow 上")
+  check("fgeeue", "甲乙")
+  assert(not last_candidate.comment:find("📌", 1, true), "复用原生候选必须清理上次下游写入的固定标记")
 end
 
 -- 真实 init/fini 接线：上屏、删词更新原生权重，销毁时释放两个缓存。

@@ -125,6 +125,7 @@ function filter.func(translation, env)
   end
   -- 调笔单字使用独立 Candidate，绝不继承原生 Phrase 的词典条目与学习信息。
   local id = env.engine.schema.schema_id
+  local inherited_comment = id == "snow_hedao" or id == "snow_hepin" or id == "snow_huandao"
   local isolated_single = (id == "snow_lanpin" or id == "snow_sanpin")
       and full_input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
   -- 生成固定候选
@@ -166,7 +167,9 @@ function filter.func(translation, env)
     local is_fixed = false
     for j = 1, #fixed_candidates do
       if candidate.text == fixed_candidates[j].text then
-        snow.comment(candidate, snow.fixed_symbol)
+        -- 21×26 查询复用的 Shadow 继承 genuine 展示字段，不能直接写其 comment。
+        -- 固顶标记必须能被学习排序、首选后置及用户固顶操作共同识别。
+        snow.comment(inherited_comment and candidate:get_genuine() or candidate, snow.fixed_symbol)
         if not (isolated_single and utf8.len(candidate.text) == 1) then
           fixed_candidates[j] = candidate
         end
