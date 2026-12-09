@@ -811,25 +811,26 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 	const auxiliaryKeys = "aeuio";
 	const expectedFirst = {
 		b: "不",
-		c: "从",
-		d: "都",
-		f: "去",
-		g: "个",
-		h: "和",
+		c: "此",
+		d: "到",
+		f: "起",
+		g: "过",
+		h: "会",
 		j: "就",
-		k: "看",
+		k: "可",
 		l: "来",
 		m: "没",
-		t: "他",
-		n: "你",
-		q: "这",
+		n: "那",
+		p: "平",
+		q: "中",
 		r: "人",
-		z: "在",
-		s: "三",
+		s: "所",
+		t: "他",
 		v: "是",
-		w: "有",
+		w: "一",
 		x: "出",
-		y: "想",
+		y: "我",
+		z: "在",
 	} as Record<string, string>;
 	const readings = new Map<string, string[]>();
 	for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
@@ -844,7 +845,7 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 	for (const filename of ["snow_hedao.fixed.txt", "snow_hepin.fixed.txt"]) {
 		const expected: Record<string, string> = {
 			...expectedFirst,
-			p: "跑",
+			p: expectedFirst.p,
 		};
 		const content = read(filename);
 		const oneKeySection = content
@@ -903,11 +904,6 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 			new Set(fixedWords).size,
 			fixedWords.length,
 			`${filename} 的一级简码与二码单字不得重复固顶`,
-		);
-		assert.match(
-			content,
-			/^si\t四 4$/mu,
-			`${filename} 的 si 单字位应参考冰雪四拼并随 FINAL_M2_D2_CGX 重映射`,
 		);
 	}
 

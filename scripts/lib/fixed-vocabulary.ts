@@ -45,6 +45,38 @@ export function isGeneralFixedWord(word: string): boolean {
 	);
 }
 
+// 六套现行布局的默认短码进一步排除领域对象；自然词典与经典兼容表保留。
+const domainWords = new Set([
+	"猫",
+	"狗",
+	"鸟",
+	"鱼",
+	"牛",
+	"羊",
+	"马",
+	"猪",
+	"虎",
+	"兔",
+	"虫",
+	"刺猬",
+	"兔子",
+	"虫子",
+	"蚊子",
+	"方丈",
+	"状元",
+	"证券",
+	"股票",
+	"党中央",
+	"中共中央",
+	"社会主义",
+	"共产党",
+	"政治局",
+	"动物学",
+]);
+export function isCurrentGeneralFixedWord(word: string): boolean {
+	return isGeneralFixedWord(word) && !domainWords.has(word);
+}
+
 export function filterGeneralFixedContent(source: string): string {
 	return source
 		.replace(/\r\n/gu, "\n")

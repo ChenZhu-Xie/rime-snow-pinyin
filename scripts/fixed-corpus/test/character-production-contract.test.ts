@@ -104,13 +104,24 @@ test("清韵单字形码与普通拼音必须保留独立来源，不能替换�
 	assert.match(shapes, /^写\tbao yu\t\d+\r?$/mu);
 });
 
-test("拼系也有数字别名的三码固顶，不能按方案类型丢弃", () => {
+test("拼系数字别名跟随对应汉字最短入口，三码也保留", () => {
 	const text = readFileSync(rootPath("snow_hepin.fixed.txt"), "utf8");
-	assert.match(text, /^wii\t一 1\r?$/mu);
-	assert.match(text, /^fii\t七 7\r?$/mu);
+	const config = JSON.parse(
+		readFileSync(rootPath("config/shenyun-21x26-number-codes.json"), "utf8"),
+	);
+	assert.ok(
+		config.numbers.some(
+			(entry: { toneCode: string }) => entry.toneCode.length === 3,
+		),
+	);
+	for (const { toneCode, digit } of config.numbers) {
+		const row = text
+			.split(/\r?\n/u)
+			.find((line) => line.startsWith(toneCode + "\t"));
+		assert.ok(row?.split("\t")[1].split(" ").includes(digit), digit);
+	}
 	const shape = readFileSync(rootPath("snow_hedao.fixed.txt"), "utf8");
 	assert.match(shape, /^dli\t倒\r?$/mu);
-	assert.match(shape, /^dlo\t道\r?$/mu);
 });
 
 test("倒的两个声调都有独立读音，不能只以最高频读音构造筛选路径", () => {

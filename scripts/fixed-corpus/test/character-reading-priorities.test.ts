@@ -63,78 +63,43 @@ test("鹮道 cm 保留当前读音权重，sui1 异读不借用 niao4 的频率�
 	assert.equal(algebra.apply("sui1"), "cm");
 });
 
-test("支持分号追加「的」的九个方案统一一级固顶 d→都", () => {
-	for (const schema of [
-		"snow_sipin",
-		"snow_landao",
-		"snow_lanpin",
-		"snow_jiandao",
-		"snow_sanpin",
-		"snow_hedao",
-		"snow_hepin",
-		"snow_huandao",
-		"snow_liandao",
-	]) {
-		const filename = `${schema}.fixed.txt`;
-		const fixed = readFileSync(rootPath(filename), "utf8");
-		assert.match(fixed, /^d\t都\r?$/mu, schema);
-	}
-});
-
-test("八套双拼的 p 一简按四拼和本地声母重映射，不因全码选重深度换字", () => {
-	for (const schema of [
-		"snow_sipin",
-		"snow_landao",
-		"snow_lanpin",
-		"snow_jiandao",
-		"snow_sanpin",
-		"snow_hedao",
-		"snow_hepin",
-		"snow_huandao",
-		"snow_liandao",
-	]) {
-		const fixed = new Map(
-			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
-				.split(/\r?\n/u)
-				.filter((line) => !line.startsWith("#") && line.includes("\t"))
-				.map((line) => line.split("\t") as [string, string]),
-		);
-		// 鹮道 RP34-ER 的 w 已回本键，p 与 k 合键后仍按四拼重映射保留跑；兰道、兰拼、莲道共享 WSX4 声母底盘（p→c）。
-		assert.equal(
-			fixed.get(
-				schema === "snow_liandao" ||
-					schema === "snow_landao" ||
-					schema === "snow_lanpin"
-					? "c"
-					: "p",
-			),
-			"跑",
-			schema,
-		);
-	}
-});
-
-test("兰道和莲道重新生成时恢复 d→都 和按各自声母重映射的跑", {
+test("一简避开专用的了入口，现行布局按本地字频重新生成", {
 	timeout: 120_000,
 }, () => {
+	for (const schema of [
+		"snow_sipin",
+		"snow_landao",
+		"snow_lanpin",
+		"snow_jiandao",
+		"snow_sanpin",
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+		"snow_liandao",
+	]) {
+		const fixed = readFileSync(rootPath(`${schema}.fixed.txt`), "utf8");
+		for (const line of fixed
+			.split(/\r?\n/u)
+			.filter((line) => /^[a-z]\t/u.test(line)))
+			assert.ok(
+				!["的", "了"].includes(line.split("\t")[1].split(" ")[0]),
+				schema + line,
+			);
+	}
 	for (const schema of ["snow_landao", "snow_liandao"]) {
 		const filename = `${schema}.fixed.txt`;
-		const fixed = readFileSync(rootPath(filename), "utf8");
-		const running =
-			schema === "snow_liandao" || schema === "snow_landao" ? "c" : "p";
-		let previous = fixed
-			.replace(/^d\t都\r?$/mu, "d\t的")
-			.replace(new RegExp(`^${running}\\t跑\\r?$`, "mu"), `${running}\t配`);
-		if (schema === "snow_landao")
-			previous = previous.replace(/^rt\t.*$/mu, "rt\t扔") + "\nrti\t仍\n";
-		const regenerated = alignFixedContent(filename, previous);
-		assert.match(regenerated, /^d\t都$/mu, schema);
-		assert.match(regenerated, new RegExp(`^${running}\\t跑$`, "mu"), schema);
-		if (schema === "snow_landao") {
-			assert.match(regenerated, /^rt\t仍(?: |$)/mu);
-			assert.doesNotMatch(regenerated, /^rti\t仍(?: |$)/mu);
-			assert.doesNotMatch(regenerated, /^nf\t讷(?: |$)/mu);
-		}
+		const fixed = readFileSync(rootPath(filename), "utf8").replaceAll(
+			"\r\n",
+			"\n",
+		);
+		const previous = fixed
+			.replace(/^d\t.*$/mu, "d\t的")
+			.replace(/^c\t.*$/mu, "c\t跑");
+		assert.equal(
+			alignFixedContent(filename, previous),
+			fixed,
+			`${schema} 不继承旧表一简偏好`,
+		);
 	}
 });
 

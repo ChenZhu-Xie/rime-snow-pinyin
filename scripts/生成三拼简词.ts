@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { firstStrokeKey } from "./lib/shengbi";
-import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
+import { firstStrokeKey, toneMultiwordCode } from "./lib/shengbi";
+import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
 import {
 	mergeDictionaries,
 	plainSyllable,
@@ -50,15 +50,23 @@ const entries = mergeDictionaries(
 	dictionaries.flatMap((file) => readDictionary(join(root, file))),
 ).filter(
 	(entry) =>
-		wordLength(entry.word) === 2 &&
-		isGeneralFixedWord(entry.word) &&
-		entry.syllables.length === 2 &&
-		/^\p{Script=Han}{2}$/u.test(entry.word),
+		wordLength(entry.word) >= 2 &&
+		wordLength(entry.word) <= 4 &&
+		isCurrentGeneralFixedWord(entry.word) &&
+		entry.syllables.length === wordLength(entry.word) &&
+		!/[的了]$/u.test(entry.word) &&
+		/^\p{Script=Han}{2,4}$/u.test(entry.word),
 );
 
 for (const entry of entries) {
 	const [firstSyllable, secondSyllable] = entry.syllables;
 	const firstSound = mapping.codes[plainSyllable(firstSyllable)];
+	if (entry.syllables.length > 2) {
+		const code =
+			firstSound && toneMultiwordCode(firstSound[0], entry.syllables);
+		if (code) addCandidate(code, { word: entry.word, weight: entry.weight });
+		continue;
+	}
 	const secondSound = mapping.codes[plainSyllable(secondSyllable)];
 	const stroke = firstStrokeKey([...entry.word][1]);
 	const secondTone = toneKeys[secondSyllable.match(/[1-5]$/)?.[0] ?? ""];
@@ -75,7 +83,7 @@ const codes = [
 	),
 ];
 const lines = [
-	`# ${mapping.scheme} 三拼二字词三码候选（每码最多 ${maximumWordsPerCode} 项）`,
+	`# ${mapping.scheme} 三拼通用二字及多字词三码候选（每码最多 ${maximumWordsPerCode} 项）`,
 ];
 let populatedCodes = 0;
 for (const code of codes) {
@@ -94,11 +102,11 @@ if (process.argv.includes("--check")) {
 	if (readFileSync(outputPath, "utf8").replace(/\r\n/g, "\n") !== output)
 		throw new Error("snow_lanpin.fixed.630.txt 不是当前神韵映射的生成结果。");
 	console.log(
-		`三拼二字词各级简码校验通过：${populatedCodes}/${codes.length} 个码位有候选。`,
+		`三拼通用词各级简码校验通过：${populatedCodes}/${codes.length} 个码位有候选。`,
 	);
 } else {
 	writeFileSync(outputPath, output, "utf8");
 	console.log(
-		`三拼二字词各级简码生成完成：${populatedCodes}/${codes.length} 个码位有候选（末字调辅、首笔）。`,
+		`三拼通用词各级简码生成完成：${populatedCodes}/${codes.length} 个码位有候选（二字取末字调笔，多字取第二三字声调）。`,
 	);
 }

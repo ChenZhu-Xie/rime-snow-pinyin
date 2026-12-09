@@ -51,3 +51,8 @@ order.stream({iter=function() return function()
   stream_index=stream_index+1; return stream_rows[stream_index]
 end end}, function(candidate) return candidate.text == "别" end)
 assert(table.concat(stream_output,"|") == "憋|B|b|别", "流式让位也必须保留固定位")
+
+local one_key = { words = {}, codes = {}, costs = {}, single_codes = { ["我"] = "y" } }
+assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "y", context, one_key))
+assert(filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, one_key))
+assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, { words = {}, codes = {}, costs = {} }))

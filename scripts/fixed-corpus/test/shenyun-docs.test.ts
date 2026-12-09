@@ -315,6 +315,6 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		includes(readme, "### 固頂、空桶與逐級簡碼");
 		assert.match(readme, /21 个一级简码[^\n]+26 个字母入口/u);
 		includes(readme, "413／414 个二码单字、82 个二简词、206／197 个声声辅简词");
-		includes(readme, "105 个声辅单字与 505／507 个声辅辅二字词");
+		includes(readme, "105 个声辅单字与 525 个声辅辅词");
 	}
 });

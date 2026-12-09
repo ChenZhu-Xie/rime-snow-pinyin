@@ -117,3 +117,11 @@ fix.func({ iter = function() return function()
   if reads <= 6 then return { type = "phrase", _start = 0, _end = 3, text = "其他", comment = "" } end
 end end }, fixed_env)
 assert(first_yield_reads == 1, "首选已确定后应立即输出，不能预取一页")
+
+-- 多字声辅辅有唯一短码归属，普通三声路径回收，标准长路径保留。
+env.short_codes["称得上"] = "poa"
+env.abb_codes.poa = true
+env.shortcut_owners = { words = { ["称得上"] = "poa" }, codes = { poa = "称得上" }, costs = { ["称得上"] = 3 } }
+assert(run("poa", "", "", {"称得上"}) == "称得上")
+assert(run("pde", "", "", {"称得上", "其他"}) == "其他")
+assert(run("pde", "u", "", {"称得上", "其他"}) == "称得上|其他")

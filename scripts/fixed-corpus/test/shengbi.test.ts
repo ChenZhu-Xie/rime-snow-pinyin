@@ -25,51 +25,7 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 };
 
 test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空槽保持空置", () => {
-	const expectedVacant: Record<string, string[]> = {
-		snow_landao: [
-			"fao",
-			"fii",
-			"fio",
-			"fiu",
-			"fuo",
-			"fuu",
-			"kii",
-			"kvo",
-			"miv",
-			"mvi",
-			"pav",
-			"pio",
-			"qaa",
-			"qav",
-			"wav",
-			"wui",
-			"wuu",
-			"wva",
-			"xii",
-			"zii",
-		],
-		snow_lanpin: [
-			"boi",
-			"bou",
-			"fii",
-			"fiu",
-			"foi",
-			"foo",
-			"fou",
-			"fui",
-			"fuu",
-			"fvv",
-			"mai",
-			"qaa",
-			"ria",
-			"rov",
-			"wii",
-			"wua",
-			"wui",
-			"zvv",
-		],
-		snow_liandao: ["qav", "xii"],
-	};
+	const expectedVacant: Record<string, string[]> = {};
 	for (const [schema, data] of Object.entries(audit.schemas)) {
 		assert.equal(Object.keys(data.characters).length, 105, schema);
 		assert.deepEqual(
@@ -101,7 +57,7 @@ const wordWeights = new Map<string, number>();
 for (const file of ["base", "ext", "user"]) {
 	for (const line of read(`snow_pinyin.${file}.dict.yaml`).split(/\r?\n/u)) {
 		const [word, , weight] = line.split("\t");
-		if (/^\p{Script=Han}{2}$/u.test(word) && Number.isFinite(Number(weight)))
+		if (/^\p{Script=Han}{2,4}$/u.test(word) && Number.isFinite(Number(weight)))
 			wordWeights.set(
 				word,
 				Math.max(wordWeights.get(word) ?? 0, Number(weight)),
@@ -209,7 +165,13 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 				(wordWeights.get(word) ?? 0) >= 1000,
 				`${code} ${word} 不应为填槽使用低频项`,
 			);
-			assert.match(word, /^\p{Script=Han}{2}$/u);
+			assert.match(
+				word,
+				scheme.schemaId === "snow_lanpin"
+					? /^\p{Script=Han}{2,4}$/u
+					: /^\p{Script=Han}{2}$/u,
+			);
+			if ([...word].length > 2) assert.doesNotMatch(word, /[的了]$/u);
 			assert.equal(rows.get(code)?.[0], word);
 			assert.equal(
 				data.coveredWithinThreeKeys[word],

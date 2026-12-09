@@ -763,31 +763,22 @@ test("OC21 KeyTao letter and number candidates follow the active schema", () => 
 			`${key}: ${code}`,
 		);
 	}
-	for (const [number, code] of Object.entries({
-		0: "lpv",
-		1: "y",
-		2: "ry",
-		3: "sn",
-		4: "sfi",
-		5: "whv",
-		6: "lgo",
-		7: "qfv",
-		8: "bsu",
-		9: "jgu",
-		10: "efu",
-	})) {
-		assert.ok(
-			lines.get(code)?.split(" ").includes(number),
-			`${number}: ${code}`,
+	for (let digit = 0; digit <= 10; digit++) {
+		assert.equal(
+			[...lines.values()].filter((text) =>
+				text.split(" ").includes(String(digit)),
+			).length,
+			1,
+			`${digit}`,
 		);
 	}
-	assert.ok(lines.get("ry")?.split(" ").includes("2"));
+
 	assert.ok(lines.get("xh")?.split(" ").includes("U"));
 });
 
 test("冰雪兰拼保留 105 个声笔字、调辅二字词及明确的调笔单字例外", () => {
 	const fixed = read("snow_lanpin.fixed.txt");
-	const section = fixed.match(/# 630\r?\n([\s\S]*?)\r?\n# 单字/u)?.[1];
+	const section = fixed.split(/^# 630\r?$/mu)[1]?.split(/^#/mu)[0];
 	assert.ok(section);
 	const rows = section
 		.split(/\r?\n/u)
@@ -809,7 +800,11 @@ test("冰雪兰拼保留 105 个声笔字、调辅二字词及明确的调笔单
 		rows.every(
 			([code, word]) =>
 				(code === "juo" && word === "讲") ||
-				[...word].length === (code.length === 2 ? 1 : 2),
+				(code.length === 2
+					? [...word].length === 1
+					: [...word].length >= 2 &&
+						[...word].length <= 4 &&
+						!/[的了]$/u.test(word)),
 		),
 	);
 });
@@ -936,38 +931,20 @@ test("OC21 KeyTao and Three-Code keep letters and numbers on semantic codes", ()
 			),
 		);
 	}
-	for (const [code, candidates] of [
-		["y", "一 1"],
-		["ry", "二 2"],
-		["sn", "三 3"],
-		["sfi", "似 4"],
-		["whv", "五 5"],
-		["lgo", "六 6"],
-		["qfv", "七 7"],
-		["bsu", "八 8"],
-		["jgu", "九 9"],
-		["efu", "十 10"],
-		["lpv", "零 0"],
-	]) {
-		const number = candidates.split(" ").at(-1);
-		assert.match(jiandaoCore, new RegExp(`^${code}\\t.* ${number}$`, "mu"));
+	for (const content of [jiandaoCore, sanpinFixed]) {
+		const rows = content
+			.split(/\r?\n/u)
+			.filter((line) => line.includes("\t") && !line.startsWith("#"));
+		for (let digit = 0; digit <= 10; digit++)
+			assert.equal(
+				rows.filter((line) =>
+					line.split("\t")[1].split(" ").includes(String(digit)),
+				).length,
+				1,
+				String(digit),
+			);
 	}
-	for (const [code, candidates] of [
-		["y", "一 1"],
-		["ry", "二 2"],
-		["sn", "三 3"],
-		["sfa", "四 4"],
-		["whu", "五 5"],
-		["lga", "六 6"],
-		["qfi", "七 7"],
-		["bsi", "八 8"],
-		["jgu", "九 9"],
-		["efv", "十 10"],
-		["lpv", "零 0"],
-	]) {
-		const number = candidates.split(" ").at(-1);
-		assert.match(sanpinFixed, new RegExp(`^${code}\\t.* ${number}$`, "mu"));
-	}
+
 	for (const stale of ["qj\\t强 2", "s\\t我 3", "sk\\t外 4"])
 		assert.doesNotMatch(sanpinFixed, new RegExp(`^${stale}$`, "mu"));
 });

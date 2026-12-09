@@ -22,6 +22,7 @@ export function addNumberAliases(
 	shapeCodes: ReadonlyMap<string, string>,
 	shapeKeyMap: ReadonlyMap<string, string>,
 	toneKeys: string,
+	shortByWord?: ReadonlyMap<string, string>,
 ) {
 	const lines = source.trimEnd().split("\n");
 	const rows = new Map<string, { index: number; words: string[] }>();
@@ -41,7 +42,7 @@ export function addNumberAliases(
 				([code, row]) =>
 					code.length <= 3 &&
 					row.words.includes(han) &&
-					main.startsWith(code.slice(0, 2)),
+					(main.startsWith(code.slice(0, 2)) || shortByWord?.get(han) === code),
 			)
 			.sort(([a], [b]) => a.length - b.length || a.localeCompare(b))[0];
 		const firstShape = shapeCodes.get(han)?.[0];

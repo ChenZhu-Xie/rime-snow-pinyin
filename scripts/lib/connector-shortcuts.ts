@@ -1,6 +1,6 @@
 import { allocateUnique } from "./shortcut-allocation";
 import { shortcutScore } from "./shortcut-preference";
-import { isGeneralFixedWord } from "./fixed-vocabulary";
+import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
@@ -93,9 +93,53 @@ export function allocateShortcuts(
 	pools: ReadonlyMap<string, Shortcut[]>,
 	covered: ReadonlySet<string>,
 ): Shortcut[] {
+	const byRoute = (connector: boolean) =>
+		new Map(
+			[...pools].filter(
+				([, values]) => (values[0]?.route === "connector") === connector,
+			),
+		);
+	const ordinary = byRoute(false);
+	const cheapest = new Map<string, number>();
+	for (const values of ordinary.values())
+		for (const entry of values)
+			cheapest.set(
+				entry.word,
+				Math.min(entry.cost, cheapest.get(entry.word) ?? Infinity),
+			);
+	const connections = new Map(
+		[...byRoute(true)]
+			.map(
+				([code, values]) =>
+					[
+						code,
+						values.filter(
+							(entry) => entry.cost <= (cheapest.get(entry.word) ?? Infinity),
+						),
+					] as const,
+			)
+			.filter(([, values]) => values.length > 0),
+	);
+	const compare = (a: Shortcut, b: Shortcut) =>
+		(a.rank !== undefined && b.rank !== undefined
+			? a.rank - b.rank
+			: shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight)) ||
+		b.weight - a.weight ||
+		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
+	const connected = allocateUnique(
+		connections,
+		(code) => connections.get(code)![0].cost,
+		compare,
+		covered,
+	);
+	const reserved = new Set([
+		...covered,
+		...[...connected.values()].map((entry) => entry.word),
+	]);
 	return [
+		...connected.values(),
 		...allocateUnique(
-			pools,
+			ordinary,
 			(code) => pools.get(code)![0].cost,
 			(a, b) =>
 				(a.rank !== undefined && b.rank !== undefined
@@ -104,7 +148,7 @@ export function allocateShortcuts(
 						shortcutScore(a.word, a.weight)) ||
 				b.weight - a.weight ||
 				(a.word < b.word ? -1 : a.word > b.word ? 1 : 0),
-			covered,
+			reserved,
 			(a, b) =>
 				Number(pools.get(b)![0].route === "connector") -
 				Number(pools.get(a)![0].route === "connector"),
@@ -181,7 +225,7 @@ export function connectorShortcutPlan(
 			const weight = Number(rawWeight);
 			if (
 				!reading ||
-				!isGeneralFixedWord(word) ||
+				!isCurrentGeneralFixedWord(word) ||
 				weight < 1000 ||
 				!/^\p{Script=Han}{2}$/u.test(word) ||
 				isDirectlyComposableFixedWord(word) ||
@@ -234,7 +278,12 @@ export function connectorShortcutPlan(
 			const [core, tier, word, rawWeight] = line.split("\t");
 			if (!/^[a-z]{1,2}$/u.test(core)) continue;
 			if (!tiers.has(core)) tiers.set(core, tier);
-			if (tiers.get(core) !== tier || [...word].length !== 2) continue;
+			if (
+				tiers.get(core) !== tier ||
+				[...word].length !== 2 ||
+				!isCurrentGeneralFixedWord(word)
+			)
+				continue;
 			const code = core + key.toUpperCase();
 			const pool = pools.get(code) ?? new Map<string, Shortcut>();
 			if (!pool.has(word))
@@ -253,6 +302,7 @@ export function connectorShortcutPlan(
 				if (tiers.has(core) || !ones.has(core)) continue;
 				const code = core + key.toUpperCase(),
 					word = ones.get(core)! + setting.default;
+				if (!isCurrentGeneralFixedWord(word)) continue;
 				pools.set(
 					code,
 					new Map([

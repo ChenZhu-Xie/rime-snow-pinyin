@@ -804,7 +804,7 @@ export function pronunciationCodes(
 		return productionCharacterCodes(id, word, syllables[0]);
 	const scheme = schemeById(id);
 	const result = new Map<string, BenchmarkCode>();
-	if (scheme.capacity === "21x21" && syllables.length === 1) {
+	if (scheme.capacity === "21x21") {
 		let shortcuts = shengbiFixedCodes.get(scheme.schemaId);
 		if (!shortcuts) {
 			shortcuts = new Map(
@@ -821,12 +821,26 @@ export function pronunciationCodes(
 			shengbiFixedCodes.set(scheme.schemaId, shortcuts);
 		}
 		const code = shortcuts.get(word);
+		if (
+			code &&
+			syllables.length >= 3 &&
+			syllables.length <= 4 &&
+			scheme.auxiliaryMode === "tone" &&
+			code[1] ===
+				semantics["21x21"].toneKeysByTone[Number(toneOf(syllables[1])) - 1] &&
+			code[2] ===
+				semantics["21x21"].toneKeysByTone[Number(toneOf(syllables[2])) - 1] &&
+			soundCodes(scheme, syllables[0]).some((sound) => sound[0] === code[0])
+		)
+			result.set(code, { code, mainLength: 1, auxiliaryLength: 2 });
 		const usesTone =
 			code &&
+			syllables.length === 1 &&
 			scheme.auxiliaryMode === "tone" &&
 			!shortcutStrokeCodes[scheme.schemaId]?.has(code);
 		if (
 			code &&
+			syllables.length === 1 &&
 			(!usesTone ||
 				code[1] ===
 					semantics["21x21"].toneKeysByTone[

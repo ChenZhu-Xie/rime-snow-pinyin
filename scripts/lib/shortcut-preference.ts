@@ -28,11 +28,12 @@ export const logicalShortcutWords = new Set(
 依次 同理 同上 结果
 既然 那么 反正 就是 只是 那就 好像 也是 更是 均为 均可 均有
 作为 用于 基于 随时 早已 不如 可见 只好 一律 足以 出于 只得 用以 从来 以至 何必 何以 无非
+不然的话 具体地说 之所以 如果说 无论如何 与此同时 总而言之 总的来说 换句话说 也就是说 说到底 说起来 归根结底 除此之外 不仅如此 从此以后 从今以后 要不然 要不是 只不过 不见得 不得不 不至于 以至于 这样的话 那样的话
 曾经 还有 只能 如今 而已 始终 正如 如同 而非 幸好 恰好 沿着 凭着 趁着 若非 再三 索性 未能 早就 从中 何时
 `
 		.trim()
 		.split(/\s+/u)
-		.filter((word) => [...word].length === 2),
+		.filter((word) => [...word].length >= 2 && [...word].length <= 4),
 );
 
 export const everydayShortcutWords = new Set([

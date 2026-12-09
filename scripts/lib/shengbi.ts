@@ -9,7 +9,12 @@ import {
 	functionalFrequencyFloor,
 	shortcutScore,
 } from "./shortcut-preference";
-import { isGeneralFixedWord } from "./fixed-vocabulary";
+import {
+	isGeneralFixedWord,
+	isCurrentGeneralFixedWord,
+} from "./fixed-vocabulary";
+import { currentCharacterCandidates } from "./current-fixed-characters";
+import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -68,6 +73,19 @@ const allWords = ["base", "ext", "user"]
 			!isDirectlyComposableFixedWord(entry.word),
 	);
 const words = allWords.filter((entry) => isGeneralFixedWord(entry.word));
+const multiwords = ["base", "ext", "user"]
+	.flatMap((name) => readDictionary(rootPath(`snow_pinyin.${name}.dict.yaml`)))
+	.filter(eligibleToneMultiword);
+
+export function toneMultiwordCode(
+	initial: string,
+	syllables: readonly string[],
+): string | undefined {
+	if (syllables.length < 3 || syllables.length > 4) return undefined;
+	const second = semantics.toneKeysByTone[Number(toneOf(syllables[1])) - 1];
+	const third = semantics.toneKeysByTone[Number(toneOf(syllables[2])) - 1];
+	return initial && second && third ? initial + second + third : undefined;
+}
 // 空桶首选必须覆盖全部发布词典；候选选词仍优先基本、扩展与用户词库。
 const coverageWords = [
 	...allWords,
@@ -88,6 +106,7 @@ export const shengbiAudit = new Map<
 		words: Record<string, string>;
 		coveredWithinThreeKeys: Record<string, string>;
 		initialPairs?: Record<string, string>;
+		multiwordInitialCodes?: Record<string, string[]>;
 		vacantWordCodes: string[];
 	}
 >();
@@ -152,6 +171,7 @@ export function jointToneCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
 	source: string,
+	current = false,
 ) {
 	const used = new Set([...reserved, ..."零一二三四五六七八九十"]);
 	const bases = new Set<string>();
@@ -189,7 +209,9 @@ export function jointToneCharacters(
 		if (
 			e.weight <= 2 ||
 			used.has(e.word) ||
-			!isGeneralFixedWord(e.word) ||
+			!(current
+				? isCurrentGeneralFixedWord(e.word)
+				: isGeneralFixedWord(e.word)) ||
 			!/^\p{Script=Han}$/u.test(e.word)
 		)
 			continue;
@@ -272,13 +294,19 @@ export function shengbiCharacters(
 	reserved: Iterable<string>,
 	auxiliary: "shape" | "tone",
 	source = "",
+	current = false,
 ) {
 	if (auxiliary === "tone")
-		return jointToneCharacters(algebra, reserved, source).short;
+		return jointToneCharacters(algebra, reserved, source, current).short;
 	const used = new Set(reserved);
 	type Choice = { word: string; weight: number };
 	const pool = new Map<string, Choice[]>();
-	for (const entry of characters) {
+	for (const entry of current
+		? currentCharacterCandidates(algebra).map((e) => ({
+				...e,
+				syllables: [e.reading],
+			}))
+		: characters) {
 		if (
 			entry.weight <= 2 ||
 			!isGeneralFixedWord(entry.word) ||
@@ -289,7 +317,9 @@ export function shengbiCharacters(
 		const stroke = shapes.get(entry.word)?.[0];
 		const first = algebra.apply(entry.syllables[0])[0];
 		if (!first) continue;
-		const weight = characterFrequency.get(entry.word) ?? entry.weight;
+		const weight = current
+			? entry.weight
+			: (characterFrequency.get(entry.word) ?? entry.weight);
 		if (!stroke) continue;
 		const code = first + stroke;
 		const values = pool.get(code) ?? [];
@@ -342,23 +372,64 @@ export function migrateShengbiFixed(
 			}),
 	);
 	const reserved = [...ones.values(), "的", "了"];
+	const current = ["snow_landao", "snow_lanpin", "snow_liandao"].includes(
+		schema,
+	);
 	const joint =
 		auxiliary === "tone"
-			? jointToneCharacters(algebra, reserved, source)
+			? jointToneCharacters(algebra, reserved, source, current)
 			: undefined;
-	const shengbi = joint?.short ?? shengbiCharacters(algebra, reserved, "shape");
+	const shengbi =
+		joint?.short ?? shengbiCharacters(algebra, reserved, "shape", "", current);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();
+	const firstShortcuts = new Map<string, { word: string; weight: number }>();
+	if (current) {
+		const pools = new Map<string, Array<{ word: string; weight: number }>>();
+		for (const entry of words) {
+			if (entry.weight < 1_000 || !isCurrentGeneralFixedWord(entry.word))
+				continue;
+			const first = algebra.apply(entry.syllables[0])[0];
+			const suffix =
+				auxiliary === "shape"
+					? shapes.get([...entry.word][1])?.slice(0, 2)
+					: (semantics.toneKeysByTone[Number(toneOf(entry.syllables[1])) - 1] ??
+							"") + (firstStrokeKey([...entry.word][1]) ?? "");
+			if (!first || suffix?.length !== 2) continue;
+			const code = first + suffix;
+			const pool = pools.get(code) ?? [];
+			pool.push(entry);
+			pools.set(code, pool);
+		}
+		const multiPools = new Map<
+			string,
+			Array<{ word: string; weight: number }>
+		>();
+		if (auxiliary === "tone") {
+			for (const entry of multiwords) {
+				const code = toneMultiwordCode(
+					algebra.apply(entry.syllables[0])[0],
+					entry.syllables,
+				);
+				if (!code) continue;
+				const pool = multiPools.get(code) ?? [];
+				pool.push(entry);
+				multiPools.set(code, pool);
+			}
+		}
+		for (const [code, choice] of allocateShengbiWords(pools, multiPools))
+			firstShortcuts.set(code, choice);
+	}
 	let section = "";
 	for (const line of lines) {
 		if (line.startsWith("#")) {
 			section = line.slice(1).trim();
 			continue;
 		}
-		if (section === "二简词" && line.includes("\t"))
+		if (!current && section === "二简词" && line.includes("\t"))
 			used.add(line.split("\t")[1].split(" ")[0]);
-		if (section !== "630" && line.includes("\t")) {
+		if (!current && section !== "630" && line.includes("\t")) {
 			const [code, text] = line.split("\t");
 			if (code.length <= 3 && /^\p{Script=Han}{2}$/u.test(text.split(" ")[0]))
 				covered.set(text.split(" ")[0], code);
@@ -463,7 +534,10 @@ export function migrateShengbiFixed(
 								[...pool]
 									.filter(
 										([word, weight]) =>
-											weight >= 1_000 && isGeneralFixedWord(word),
+											weight >= 1_000 &&
+											(current
+												? isCurrentGeneralFixedWord(word)
+												: isGeneralFixedWord(word)),
 									)
 									.map(([word, weight]) => ({
 										word,
@@ -476,6 +550,7 @@ export function migrateShengbiFixed(
 						(a, b) =>
 							Number(b.preferred) - Number(a.preferred) ||
 							compareFunctional(a, b),
+						new Set([...firstShortcuts.values()].map((e) => e.word)),
 					),
 				].map(([code, choice]) => [code, choice.word]),
 			)
@@ -523,7 +598,7 @@ export function migrateShengbiFixed(
 		return soundCache.get(reading)!;
 	};
 	const pools = new Map<string, Array<{ word: string; weight: number }>>();
-	for (const entry of words) {
+	for (const entry of current ? [] : words) {
 		// 不为填槽采用「啊嗷／吧务」等低频项；沿用原调辅简词的千频门槛。
 		if (used.has(entry.word) || entry.weight < 1_000) continue;
 		const first = initial(entry.syllables[0]);
@@ -542,6 +617,7 @@ export function migrateShengbiFixed(
 		pools.set(code, values);
 	}
 	const shortcuts = new Map(shengbi);
+	for (const [code, entry] of firstShortcuts) shortcuts.set(code, entry.word);
 	for (const [code, candidate] of allocateUnique(
 		pools,
 		() => 3,
@@ -553,7 +629,7 @@ export function migrateShengbiFixed(
 	}
 	// 仅为仍空的调笔槽补入可前置连接多种对象的「讲」，不占用已有两键入口。
 	const fallbackCharacters = new Map<string, string>();
-	if (auxiliary === "tone") {
+	if (auxiliary === "tone" && !current) {
 		const shorter = new Set([
 			// ; 和 / 已提供一键尾字入口，不在字母固顶表中，也必须计入。
 			"的",
@@ -582,12 +658,35 @@ export function migrateShengbiFixed(
 	}
 	const initials = "bpmfdtnlgkhjqxzcsrywe";
 	shengbiAudit.set(schema, {
+		...(current && {
+			multiwordInitialCodes: Object.fromEntries(
+				[...firstShortcuts]
+					.filter(([, entry]) => [...entry.word].length > 2)
+					.map(([, entry]) => [
+						entry.word,
+						[
+							...new Set(
+								multiwords
+									.filter((e) => e.word === entry.word)
+									.flatMap((e) => {
+										let prefixes = [""];
+										for (const reading of e.syllables.slice(0, 3))
+											prefixes = prefixes.flatMap((prefix) =>
+												initialsFor(reading).map((initial) => prefix + initial),
+											);
+										return prefixes;
+									}),
+							),
+						],
+					]),
+			),
+		}),
 		...(joint && { strokeCodes: joint.strokeCodes }),
 		characters: Object.fromEntries([...shengbi].sort()),
 		fallbackCharacters: Object.fromEntries(fallbackCharacters),
 		words: Object.fromEntries(
 			[...shortcuts]
-				.filter(([code, word]) => code.length === 3 && [...word].length === 2)
+				.filter(([code, word]) => code.length === 3 && [...word].length >= 2)
 				.sort(),
 		),
 		coveredWithinThreeKeys: Object.fromEntries(
@@ -717,6 +816,8 @@ export function migrateShengbiFixed(
 			output.push(line);
 			continue;
 		}
+		// 声声词行已合并该码的英数字后缀，后面的字母占位不能覆盖新首选。
+		if (current && section === "字母" && uniquePairs?.has(code)) continue;
 		const values = text.split(" ").filter((word) => !shortWords.has(word));
 		if (
 			values.length !== text.split(" ").length &&

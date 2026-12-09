@@ -9,6 +9,7 @@ local filter = {}
 ---@field words table<string, string>
 ---@field codes table<string, string>
 ---@field costs table<string, number>
+---@field single_codes table<string, string>|nil
 
 ---@class ShortcutPriorityEnv: Env
 ---@field shortcut_owners ShortcutOwners|nil
@@ -40,13 +41,19 @@ end
 ---@param data ShortcutOwners|nil
 ---@return boolean
 function filter.needs_postponing(candidate, input, context, data)
-  if not data or not candidate or utf8.len(candidate.text) ~= 2 then return false end
+  if not data or not candidate then return false end
+  local length = utf8.len(candidate.text)
+  if length == 1 and data.single_codes then
+    local short = data.single_codes[candidate.text]
+    return short ~= nil and short ~= input
+  end
+  if not length or length < 2 or length > 4 then return false end
   local key = context:get_property("snow_connector") or ""
   local code, cost = input, math.max(3, #input)
   if key ~= "" then
     if candidate.type ~= "connector_match" then return false end
     code = input .. key:upper()
-    cost = #input + (key == "]" and 1 or 2)
+    cost = #input + (key == "[" and 1 or 2)
   elseif candidate.type == "short_pair" then
     cost = 4
   elseif candidate.type ~= "initial_pair" then
@@ -61,6 +68,14 @@ end
 ---@param env ShortcutPriorityEnv
 function filter.init(env)
   env.shortcut_owners = filter.load(env.engine.schema.schema_id)
+  if env.shortcut_owners and env.engine.schema.config:get_string("word_length/layout") == "21x26" then
+    ---@type table<string, string>
+    local singles = {}
+    for code, words in pairs(snow.read_dictionary(snow.get_dictionary_path(env))) do
+      if #code == 1 and words[1] and utf8.len(words[1]) == 1 then singles[words[1]] = code end
+    end
+    env.shortcut_owners.single_codes = singles
+  end
 end
 
 ---@param segment Segment

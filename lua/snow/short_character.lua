@@ -24,9 +24,9 @@ function filter.load_codes(env)
   for code, words in pairs(dictionary) do
     if code:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]*$") and code:len() <= 3 and words[1]
         and ((code:len() <= 2 and utf8.len(words[1]) == 1)
-          or (code:len() == 3 and (utf8.len(words[1]) == 1 or utf8.len(words[1]) == 2))) then
+          or (code:len() == 3 and (utf8.len(words[1]) == 1 or utf8.len(words[1]) >= 2 and utf8.len(words[1]) <= 4))) then
       short_codes[words[1]] = code
-      if code:len() == 3 and utf8.len(words[1]) == 2 then abb_codes[code] = true end
+      if code:len() == 3 and utf8.len(words[1]) >= 2 and utf8.len(words[1]) <= 4 then abb_codes[code] = true end
     end
   end
   return short_codes, abb_codes
@@ -79,7 +79,8 @@ function filter.func(translation, env)
     -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留。
     local owner = env.shortcut_owners and env.shortcut_owners.words[candidate.text]
     if owner and owner ~= input and input:len() <= 3 and not pinned
-        and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
+        and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair"
+          or utf8.len(candidate.text) > 2) then
       return false
     end
     -- 同码长迁移：揉搓的三键简词归 rov；二键、标准四码与补辅不删候选。
@@ -89,7 +90,7 @@ function filter.func(translation, env)
       return false
     end
     -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
-    local allow = not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) == 2
+    local allow = not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) >= 2 and utf8.len(candidate.text) <= 4
     if env.profile and allow then accepted = accepted + 1 end
     return allow
   end)

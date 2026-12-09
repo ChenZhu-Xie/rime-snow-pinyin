@@ -11,6 +11,7 @@ const audit = JSON.parse(
 			words: Record<string, string>;
 			coveredWithinThreeKeys: Record<string, string>;
 			initialPairs?: Record<string, string>;
+			multiwordInitialCodes?: Record<string, string[]>;
 	  }
 	| undefined;
 if (!audit || !destination)
@@ -31,11 +32,12 @@ const codes = [...initials].flatMap((first) => [
 		["", ..."aviuo"].map((aux) => first + second + aux),
 	),
 ]);
+codes.push(...new Set(Object.values(audit.multiwordInitialCodes ?? {}).flat()));
 const spec = {
 	schema,
 	source_dir: rootPath(),
 	script:
-		schema === "snow_liandao"
+		audit.initialPairs !== undefined
 			? `short_word_owners = {\n${Object.entries(ownerByWord)
 					.map(
 						([word, code]) =>
@@ -52,12 +54,12 @@ const spec = {
 			tests: codes.map((code) => ({
 				send: code,
 				assert:
-					schema === "snow_liandao"
+					audit.initialPairs !== undefined
 						? `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text] == ${JSON.stringify(code)}) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))`
 						: '(cand[1] == nil or not short_words[cand[1].text]) or error("short-word collision: " .. tostring(cand[1] and cand[1].text))',
 			})),
 		},
-		...(schema === "snow_liandao" && {
+		...(audit.initialPairs !== undefined && {
 			shortcut_ownership: {
 				patch: {
 					"translator/enable_user_dict": false,

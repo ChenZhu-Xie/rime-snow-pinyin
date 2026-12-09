@@ -1,3 +1,5 @@
+import { numeralReadings } from "./lib/fixed-number-aliases";
+import { pronunciationCodes } from "./lib/benchmark-schemes";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -119,6 +121,7 @@ for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
 			[...ones, "的", "了"],
 			file.includes("lanpin") ? "tone" : "shape",
 			readFileSync(join(scriptDirectory, "..", file), "utf8"),
+			true,
 		),
 	);
 }
@@ -160,6 +163,11 @@ function fixedCodeMatches(
 				firstSound[0] === code[0]
 			);
 		if (file === "snow_lanpin.fixed.txt") {
+			if (pinyin.length >= 3 && pinyin.length <= 4)
+				return (
+					!/[的了]$/u.test(word) &&
+					code === firstSound[0] + toneKey(pinyin[1]) + toneKey(pinyin[2])
+				);
 			if (word === "讲" && pinyin.length === 1 && pinyin[0] === "jiang3")
 				return (
 					code === firstSound[0] + toneKey(pinyin[0]) + firstStrokeKey(word)
@@ -177,10 +185,17 @@ function fixedCodeMatches(
 		if (!shape) return false;
 		return code === firstSound[0] + shape.slice(0, code.length - 1);
 	}
-	if (section === "# 单字") {
+	if (["# 单字", "# 数字", "# 字母"].includes(section)) {
 		if (pinyin.length !== 1 || wordLength(word) !== 1) return false;
 		if (code.length === 1) return firstSound[0] === code;
 		if (code.length === 2) return firstSound === code;
+		if (file === "snow_lanpin.fixed.txt" && code.length === 3)
+			return new SpellingAlgebra(
+				join(scriptDirectory, "..", "snow_lanpin.schema.yaml"),
+				"speller/algebra",
+			)
+				.applyAll(pinyin[0])
+				.includes(code);
 		if (file !== "snow_landao.fixed.txt" || code.length !== 3) return false;
 		const shape = shapeCodes.get(word);
 		if (!shape) return false;
@@ -191,10 +206,10 @@ function fixedCodeMatches(
 
 function codeBelongsToSection(file: string, section: string, code: string) {
 	if (section === "# 字母")
-		return (
-			file === "snow_lanpin.fixed.txt" &&
-			sanpinLetterEntries.some(([letterCode]) => letterCode === code)
-		);
+		return file === "snow_lanpin.fixed.txt"
+			? /^[a-z]{2}o$/u.test(code)
+			: /^[a-z]{2}$/u.test(code);
+	if (section === "# 数字") return /^[a-z]{2}[aviuo]$/u.test(code);
 	if (section === "# 临时数字")
 		return (
 			file === "snow_lanpin.fixed.txt" &&
@@ -215,7 +230,7 @@ function codeBelongsToSection(file: string, section: string, code: string) {
 			mainKeys.has(code[0]) &&
 			[...code.slice(1)].every((key) => auxiliaryKeys.has(key))
 		);
-	if (section === "# 单字") {
+	if (["# 单字", "# 数字", "# 字母"].includes(section)) {
 		if (code.length === 1) return mainKeys.has(code);
 		if (code.length === 2) return [...code].every((key) => mainKeys.has(key));
 		return (
@@ -240,11 +255,30 @@ function isSupplementalCandidate(
 	code: string,
 	word: string,
 ) {
+	if (/^[0-9]+$/u.test(word)) {
+		const item = numeralReadings[Number(word)];
+		return (
+			item !== undefined &&
+			pronunciationCodes(
+				file === "snow_lanpin.fixed.txt" ? "oc21-tone" : "oc21-shape",
+				item[0],
+				[item[1]],
+			).some((entry) => entry.code === code)
+		);
+	}
+	if (/^[A-Za-z]$/u.test(word))
+		return new SpellingAlgebra(
+			join(scriptDirectory, "..", file.replace(".fixed.txt", ".schema.yaml")),
+			"speller/algebra",
+		)
+			.applyAll("~" + word.toLowerCase())
+			.includes(code);
 	if (file === "snow_landao.fixed.txt") {
 		return jiandaoSupplementalCandidates.get(code)?.includes(word) ?? false;
 	}
 	if (file !== "snow_lanpin.fixed.txt") return false;
-	if (section === "# 单字") return sanpinSingleAliases.get(code) === word;
+	if (section === "# 单字" || section === "# 数字")
+		return sanpinSingleAliases.get(code) === word;
 	if (section === "# 字母")
 		return sanpinLetterCandidates.get(code)?.split(" ").includes(word) ?? false;
 	if (section === "# 临时数字")
@@ -366,7 +400,8 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 			.filter(
 				(entry) =>
 					entry.code.length === 2 &&
-					(entry.section === "# 二简词" || entry.section === "# 单字"),
+					(entry.section === "# 二简词" ||
+						["# 单字", "# 数字"].includes(entry.section)),
 			)
 			.map((entry) => entry.code),
 	);

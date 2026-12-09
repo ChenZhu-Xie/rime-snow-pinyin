@@ -29,7 +29,7 @@
 
 ## 五辅键语义
 
-- 五套 21×21 方案的「声辅」统一为 105 个声辅单字。道系列取首位形辅，拼系列优先取一至四声，轻声键在轻声字和点起笔字间联合择优，无合格调读的槽按同键首笔补齐；「声辅辅」仅取不重复的二字词，不得与其他三键内简词交集。一简字及声笔字在其他单字路径让位；简词仅在声声空桶四码及更长补辅路径让位，标准四码二字词及其补辅保留。生成、选词、空槽与字表见 [docs/shengbi.md](docs/shengbi.md)。
+- 五套 21×21 方案的「声辅」统一为 105 个声辅单字。道系列取首位形辅，拼系列优先取一至四声，轻声键在轻声字和点起笔字间联合择优，无合格调读的槽按同键首笔补齐；冰雪兰道、冰雪兰拼、冰雪莲道先分「声辅辅」再分 SS／SSB；二字词优先，冰雪兰拼空槽允许通用三四字词按声₁调₂调₃补位，排除的／了结尾，所有三键简词唯一归属。经典两套保留原分配合同。一简字及声笔字在其他单字路径让位；简词仅在声声空桶四码及更长补辅路径让位，标准四码二字词及其补辅保留。生成、选词、空槽与字表见 [docs/shengbi.md](docs/shengbi.md)。
 
 - 机器可读映射必须分开命名：`shapeKeysByMeaning` 始终按“折、横、撇、竖、点”排列，`toneKeysByTone` 始终按“一、二、三、四、轻”排列；禁止使用无语义的 `slotKeys`，也不要用 `auxiliaryKeys` 表示有序映射。
 - 两个序列必须互相映射，并满足“按折横撇竖点观察声调”为 `42310`。标准 21×26 是 `AEUIO` ↔ `IEUAO`，标准 21×21 是 `AVUIO` ↔ `IVUAO`。
@@ -112,7 +112,7 @@ bun run --cwd scripts check:format    # 检查格式
 | `export-character-codes.ts [输出文件]` | 冰雪四拼单字评测码表，需联网下载大字集拼音 | `output/character-codes.tsv` |
 | `export-word-codes.ts [输出目录]` | 离线模拟冰雪四拼动态码长，导出评测与大竹查询码表 | `output/word-codes/` 下的 `simulated.txt`、`dazhu.txt` |
 | `generate-yipin-tests.ts [输出文件]` | 从 `data/yipin-syllables.tsv` 每组固定取首条生成音节测试 | `output/yipin-tests.yaml.snippet`；审阅后合入 spec，不覆盖功能测试 |
-| `align-fixed-with-sipin.ts [--check]` | 按冰雪四拼的单字与二字词优先级，将语义读音重映射到五个 21×21 和三个 21×26 方案，并保留各方案的五辅语义 | 更新八份 `snow_*.fixed.txt`；`--check` 只校验，不写文件 |
+| `align-fixed-with-sipin.ts [--check]` | 六套现行布局按本地通用字词与频率独立分配，经典两套保留兼容策略，保持各方案五辅语义 | 更新八份 `snow_*.fixed.txt`；`--check` 只校验，不写文件 |
 | `generate-shenyun-hints.ts [--check]` | 按当前词典、声韵映射与固顶首选生成冰雪鹤道、冰雪鹤拼、冰雪鹮道的单键声声空桶提示；词典或固顶表更新后重跑 | `lua/snow/shenyun_hints.lua`；`--check` 只校验，不写文件 |
 
 词典和辅助码生成默认更新仓库产物，审阅时可指定临时输出路径，如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；指定 `--output-dir` 后诊断文件也放在该目录的 `diff/`。注音逻辑集中在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 配置词语读音修正，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 的完整词库。
