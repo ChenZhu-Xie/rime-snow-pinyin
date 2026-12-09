@@ -138,11 +138,11 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # 「嗯」在 rmo 已是首选，继续补辅时后置；未知部件候选仍作兜底。
+      # rmo 的当前固顶为「噢」；「嗯」在下一码首次成为首选，不能提前后置。
       - send: rmo
-        assert: (cand[1].text == "嗯") or error(failure_probe())
+        assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
       - send: rmoi
-        assert: (cand[1].text == "奀" and rank("嗯") == 2) or error(failure_probe())
+        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil
@@ -203,12 +203,12 @@ deploy:
         assert: (cand[1].text == "如果" and tostring(#cand) == "1") or error(probe())
       - send: rgauiao
         assert: has("如果") and not preedit:find("auiao", 1, true)
-      # 三键声声辅的归属同样独立，不能继续保留更短的「如果」。
+      # 若干已分给声辅辅；三键入口回收重复简词，由未占其他简码的候选补位。
       - send: rgi
-        assert: cand[1].text == "若干" and not has("如果") or error(probe())
+        assert: (cand[1].text == "人工" and not has("如果") and not has("若干")) or error(probe())
       # ek 是本地实际占用音节；字母入口 xl 也不得作为声声桶。
       - send: ek
-        assert: cand[1].text == "什" and not has("说过") or error(probe())
+        assert: (cand[1].text == "神" and has("什") and not has("说过")) or error(probe())
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       # 合法的 SBB 简词不再出现在其他三键首选，但标准声韵四码仍可输入。
@@ -245,9 +245,9 @@ deploy:
         assert: commit == "冰雪" and cand[1].text == "冰雪"
       - send: erfuavbmxl
         assert: commit == "输入法" and cand[1].text == "冰雪"
-      # 学在 xlo 有明确三级固顶，下一声母顶出后显示新的二码固顶。
+      # 写在 xlo 有明确三级固顶，下一声母顶出后显示新的二码固顶。
       - send: xlocm
-        assert: (commit == "学" and cand[1].text == "坡") or error(failure_probe())
+        assert: (commit == "写" and cand[1].text == "坡") or error(failure_probe())
       - send: bmxl;
         assert: commit == "冰雪的"
       - send: bmxl/
