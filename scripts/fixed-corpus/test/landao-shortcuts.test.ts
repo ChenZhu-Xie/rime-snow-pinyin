@@ -36,6 +36,18 @@ for (const [schema, schemeId] of [
 			.map((line) => line.split("\t") as [string, string]),
 	);
 	const audit = auditAll[schema];
+	test(`${schema} 文档按实际归属计数，不把运行时空桶总数当成已分配 SS`, () => {
+		const pairs = Object.keys(audit.initialPairs);
+		const ss = pairs.filter((code) => code.length === 2).length;
+		const ssb = pairs.filter((code) => code.length === 3).length;
+		const sbb = Object.keys(audit.words).length;
+		const name = schema === "snow_landao" ? "冰雪兰道" : "冰雪兰拼";
+		assert.ok(
+			read("docs/landao.md").includes(
+				`| ${name} | 105 | ${ss} | ${ssb} | ${sbb} | ${pairs.length + sbb} | ${audit.vacantWordCodes.length} |`,
+			),
+		);
+	});
 	const owners = read(`lua/snow/shortcut_owners/${schema}.txt`)
 		.trim()
 		.split(/\r?\n/u)

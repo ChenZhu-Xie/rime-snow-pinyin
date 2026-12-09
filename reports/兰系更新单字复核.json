@@ -1,0 +1,3934 @@
+{
+	"contract": "landao-10aaf1-production-8105-audit-v1",
+	"layout": "10aaf1dda23f",
+	"revision": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+	"dll": {
+		"path": "F:/Input_method/Rime/weasel-0.17.4/rime.dll",
+		"sha256": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+	},
+	"policy": {
+		"normative": 8105,
+		"gbIntersection": 6638,
+		"cktMembership": 6244,
+		"allDictionaryReadings": true,
+		"emptyUserDirectory": true,
+		"learning": false,
+		"productionFixedAndPostpone": true,
+		"inputKeysExcludeConfirmation": true,
+		"minimum": "已枚举合法路径内的最短首选；无首选与可选重上屏分开验证"
+	},
+	"merge": {
+		"revision": "7c10ec2",
+		"lotusFixHead": "7b982ea03256f865f71a6fffd97f245f54dfc917",
+		"layoutRevisions": ["b0d1d64", "ed968af", "b1df299", "cc04e11", "ad30f66"]
+	},
+	"findings": [
+		{
+			"issue": "经典三拼误用新兰拼部首映射",
+			"fix": "独立生成 radical_sanpin_classic.txt，恢复口=k、竹=q；201个部首中176个与新兰拼不同",
+			"revision": "797f120"
+		},
+		{
+			"issue": "兰拼字母伪音节被简拼与去调派生，gc提前出现g/G",
+			"fix": "汉字派生先行，字母转换后置，字母只保留完整三键入口",
+			"revision": "20ef8a2"
+		},
+		{
+			"issue": "整句及词长直选延迟场景残留旧键码",
+			"fix": "按当前声韵重编码，保留原目标句子及选择结果；增加语义派生回归",
+			"revision": "20ef8a2"
+		},
+		{
+			"issue": "通用固顶审计报告漏生成",
+			"fix": "同步报告，固顶产物及唯一归属无需改变",
+			"revision": "797f120"
+		},
+		{
+			"issue": "文档把83个声声空桶当作83个已分配SS",
+			"fix": "按归属表更正为两套各82个SS，SSB分别206及197；zq未分配显式SS固顶"
+		}
+	],
+	"allocation": [
+		{
+			"schema": "snow_landao",
+			"charactersByCodeLength": {
+				"1": 21,
+				"2": 413,
+				"3": 89
+			},
+			"shengbi": 105,
+			"shortcuts": {
+				"SS": 82,
+				"SSB": 206,
+				"SBB": 505
+			},
+			"uniqueShortcutOwners": 793,
+			"vacantWordCodes": [
+				"fao",
+				"fii",
+				"fio",
+				"fiu",
+				"fuo",
+				"fuu",
+				"kii",
+				"kvo",
+				"miv",
+				"mvi",
+				"pav",
+				"pio",
+				"qaa",
+				"qav",
+				"wav",
+				"wui",
+				"wuu",
+				"wva",
+				"xii",
+				"zii"
+			],
+			"letters": 26,
+			"digits": 11
+		},
+		{
+			"schema": "snow_lanpin",
+			"charactersByCodeLength": {
+				"1": 21,
+				"2": 414,
+				"3": 8
+			},
+			"shengbi": 105,
+			"shortcuts": {
+				"SS": 82,
+				"SSB": 197,
+				"SBB": 507
+			},
+			"uniqueShortcutOwners": 786,
+			"vacantWordCodes": [
+				"boi",
+				"bou",
+				"fii",
+				"fiu",
+				"foi",
+				"foo",
+				"fou",
+				"fui",
+				"fuu",
+				"fvv",
+				"mai",
+				"qaa",
+				"ria",
+				"rov",
+				"wii",
+				"wua",
+				"wui",
+				"zvv"
+			],
+			"letters": 26,
+			"digits": 11
+		}
+	],
+	"results": [
+		{
+			"schema": "snow_landao",
+			"revision": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+			"runtime": "local-dll-prefix-batch",
+			"fingerprint": "51e6e5b02512f26580717e7e3874ea625ee64d50b0eaca03cac04a3dc6b25bb0",
+			"normative": {
+				"before": {
+					"targets": 8105,
+					"withinSix": 8076,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"鹡",
+						"嬿",
+						"墼",
+						"嵇",
+						"嵝",
+						"碶",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"羕",
+						"䏡",
+						"厣",
+						"疫",
+						"罟",
+						"茋",
+						"蒺",
+						"螠",
+						"闱",
+						"鳂",
+						"黟",
+						"黡",
+						"𪨰",
+						"𪾢",
+						"𫗧",
+						"𬬮"
+					]
+				},
+				"after": {
+					"targets": 8105,
+					"withinSix": 8074,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"鹡",
+						"嬿",
+						"墼",
+						"嵇",
+						"嵝",
+						"碶",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"羕",
+						"㫰",
+						"䏡",
+						"厣",
+						"廪",
+						"疫",
+						"罟",
+						"茋",
+						"蒺",
+						"螠",
+						"踉",
+						"闱",
+						"鳂",
+						"黟",
+						"黡",
+						"𪨰",
+						"𪾢",
+						"𬬮"
+					]
+				}
+			},
+			"gbIntersection": {
+				"before": {
+					"targets": 6638,
+					"withinSix": 6622,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"墼",
+						"嵇",
+						"嵝",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"厣",
+						"疫",
+						"罟",
+						"蒺",
+						"闱",
+						"黟"
+					]
+				},
+				"after": {
+					"targets": 6638,
+					"withinSix": 6620,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"墼",
+						"嵇",
+						"嵝",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"厣",
+						"廪",
+						"疫",
+						"罟",
+						"蒺",
+						"踉",
+						"闱",
+						"黟"
+					]
+				}
+			},
+			"cktMembership": {
+				"before": {
+					"targets": 6244,
+					"withinSix": 6230,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"鹡",
+						"嬿",
+						"墼",
+						"嵇",
+						"嵝",
+						"碶",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"羕"
+					]
+				},
+				"after": {
+					"targets": 6244,
+					"withinSix": 6230,
+					"overSix": 0,
+					"missing": [
+						"瘐",
+						"奄",
+						"牲",
+						"鹡",
+						"嬿",
+						"墼",
+						"嵇",
+						"嵝",
+						"碶",
+						"苜",
+						"谧",
+						"鹉",
+						"帼",
+						"羕"
+					]
+				}
+			},
+			"newlyMissing": [
+				{
+					"text": "㫰",
+					"frequencyRank": 6292,
+					"cktMember": false,
+					"gbMember": false,
+					"previous": {
+						"code": "lyoio",
+						"keys": 5
+					},
+					"routes": [
+						{
+							"code": "lmoioa",
+							"commit": null,
+							"completed": true,
+							"candidates": ["阆", "踉", "㫰", "勆", "哴", "嫏"]
+						}
+					]
+				},
+				{
+					"text": "廪",
+					"frequencyRank": 6629,
+					"cktMember": false,
+					"gbMember": true,
+					"previous": {
+						"code": "lbovov",
+						"keys": 6
+					},
+					"routes": [
+						{
+							"code": "lbovov",
+							"commit": null,
+							"completed": true,
+							"candidates": ["凛", "廪", "亃", "僯", "凜", "廩"]
+						}
+					]
+				},
+				{
+					"text": "踉",
+					"frequencyRank": 7574,
+					"cktMember": false,
+					"gbMember": true,
+					"previous": {
+						"code": "ljoioa",
+						"keys": 6
+					},
+					"routes": [
+						{
+							"code": "lmoioa",
+							"commit": null,
+							"completed": true,
+							"candidates": ["阆", "踉", "㫰", "勆", "哴", "嫏"]
+						}
+					]
+				}
+			],
+			"regained": [
+				{
+					"text": "𫗧",
+					"frequencyRank": 7977,
+					"cktMember": false,
+					"choice": {
+						"code": "shuavi",
+						"keys": 6
+					}
+				}
+			],
+			"shorter": 208,
+			"longer": 186,
+			"report": {
+				"schema": "snow_landao",
+				"targets": 8105,
+				"found": 8074,
+				"possibleInputs": 27476,
+				"inputs": 8709,
+				"cachedBefore": 0,
+				"appended": 8709,
+				"executions": 8709,
+				"startupMs": 10050.7807,
+				"queryMs": 38416.0147,
+				"elapsedMs": 48539.4105,
+				"maxRssKiB": 1044848,
+				"fingerprint": "51e6e5b02512f26580717e7e3874ea625ee64d50b0eaca03cac04a3dc6b25bb0"
+			},
+			"hashes": {
+				"input.json": "52cdecf857045708dc45bcf206e23949f48e9bdaf454acd15e3848c6299afe11",
+				"results/manifest.json": "38841131c64eab6ff0d10d47c8fb801507873d0eee1fc89684d83d58cb885387",
+				"results/observations.jsonl": "c187f6ec0c8b20bc85730ad68211a24f37e6404b6cdc658dfb95eb01d2716fd0"
+			}
+		},
+		{
+			"schema": "snow_lanpin",
+			"revision": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+			"runtime": "local-dll-prefix-batch",
+			"fingerprint": "51e6e5b02512f26580717e7e3874ea625ee64d50b0eaca03cac04a3dc6b25bb0",
+			"normative": {
+				"before": {
+					"targets": 8105,
+					"withinSix": 7797,
+					"overSix": 308,
+					"missing": []
+				},
+				"after": {
+					"targets": 8105,
+					"withinSix": 7803,
+					"overSix": 302,
+					"missing": []
+				}
+			},
+			"gbIntersection": {
+				"before": {
+					"targets": 6638,
+					"withinSix": 6449,
+					"overSix": 189,
+					"missing": []
+				},
+				"after": {
+					"targets": 6638,
+					"withinSix": 6452,
+					"overSix": 186,
+					"missing": []
+				}
+			},
+			"cktMembership": {
+				"before": {
+					"targets": 6244,
+					"withinSix": 6094,
+					"overSix": 150,
+					"missing": []
+				},
+				"after": {
+					"targets": 6244,
+					"withinSix": 6097,
+					"overSix": 147,
+					"missing": []
+				}
+			},
+			"newlyMissing": [],
+			"regained": [],
+			"shorter": 210,
+			"longer": 218,
+			"report": {
+				"schema": "snow_lanpin",
+				"targets": 8105,
+				"found": 8105,
+				"possibleInputs": 125827,
+				"inputs": 9479,
+				"cachedBefore": 0,
+				"appended": 9479,
+				"executions": 9479,
+				"startupMs": 2240.233,
+				"queryMs": 58992.834500000004,
+				"elapsedMs": 61385.675500000005,
+				"maxRssKiB": 876296,
+				"fingerprint": "51e6e5b02512f26580717e7e3874ea625ee64d50b0eaca03cac04a3dc6b25bb0"
+			},
+			"hashes": {
+				"input.json": "34abe835f3681b1967506fb47f769ba3e8d1ed4f574ce8ee3869acd69a091c72",
+				"results/manifest.json": "d4a83dd6d5051fe8662703e3c48e742a50e2f3973db06202eb61c1ee4c1444dd",
+				"results/observations.jsonl": "8c6572e2aa4d304caaaab62abb7f8f4ad03a4cb70a24573f6db850934c8dac28"
+			}
+		}
+	],
+	"lanpinOverSix": [
+		{
+			"text": "功",
+			"frequencyRank": 1798,
+			"choice": {
+				"code": "geiviva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "誓",
+			"frequencyRank": 1943,
+			"choice": {
+				"code": "efavivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "黛",
+			"frequencyRank": 2464,
+			"choice": {
+				"code": "dkauiva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "逝",
+			"frequencyRank": 2570,
+			"choice": {
+				"code": "efavivuu",
+				"keys": 8
+			}
+		},
+		{
+			"text": "螈",
+			"frequencyRank": 2640,
+			"choice": {
+				"code": "ytviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "幕",
+			"frequencyRank": 2690,
+			"choice": {
+				"code": "mgaviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "咝",
+			"frequencyRank": 2903,
+			"choice": {
+				"code": "sfiiava",
+				"keys": 7
+			}
+		},
+		{
+			"text": "裔",
+			"frequencyRank": 2999,
+			"choice": {
+				"code": "yfaovua",
+				"keys": 7
+			}
+		},
+		{
+			"text": "璧",
+			"frequencyRank": 3122,
+			"choice": {
+				"code": "bfaavuia",
+				"keys": 8
+			}
+		},
+		{
+			"text": "芃",
+			"frequencyRank": 3253,
+			"choice": {
+				"code": "ctvviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "粢",
+			"frequencyRank": 3283,
+			"choice": {
+				"code": "cfiovua",
+				"keys": 7
+			}
+		},
+		{
+			"text": "薏",
+			"frequencyRank": 3313,
+			"choice": {
+				"code": "yfaviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "昱",
+			"frequencyRank": 3445,
+			"choice": {
+				"code": "yraiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "侍",
+			"frequencyRank": 3583,
+			"choice": {
+				"code": "efauivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "岱",
+			"frequencyRank": 3694,
+			"choice": {
+				"code": "dkauivaoi",
+				"keys": 9
+			}
+		},
+		{
+			"text": "励",
+			"frequencyRank": 3855,
+			"choice": {
+				"code": "lfavuva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "咨",
+			"frequencyRank": 3856,
+			"choice": {
+				"code": "zfiovuauoi",
+				"keys": 10
+			}
+		},
+		{
+			"text": "盂",
+			"frequencyRank": 3869,
+			"choice": {
+				"code": "yrvvvii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "拭",
+			"frequencyRank": 3902,
+			"choice": {
+				"code": "efavivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "懿",
+			"frequencyRank": 3933,
+			"choice": {
+				"code": "yfavivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蛳",
+			"frequencyRank": 3947,
+			"choice": {
+				"code": "sfiiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "募",
+			"frequencyRank": 4045,
+			"choice": {
+				"code": "bgvviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "歆",
+			"frequencyRank": 4058,
+			"choice": {
+				"code": "xbiovouvi",
+				"keys": 9
+			}
+		},
+		{
+			"text": "翊",
+			"frequencyRank": 4073,
+			"choice": {
+				"code": "yfaovouva",
+				"keys": 9
+			}
+		},
+		{
+			"text": "枧",
+			"frequencyRank": 4150,
+			"choice": {
+				"code": "jluviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "槎",
+			"frequencyRank": 4152,
+			"choice": {
+				"code": "psvviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "垞",
+			"frequencyRank": 4208,
+			"choice": {
+				"code": "psvvivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "晞",
+			"frequencyRank": 4221,
+			"choice": {
+				"code": "xfiiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "秩",
+			"frequencyRank": 4304,
+			"choice": {
+				"code": "kfauviu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蘖",
+			"frequencyRank": 4313,
+			"choice": {
+				"code": "bgaviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蜥",
+			"frequencyRank": 4314,
+			"choice": {
+				"code": "xfiiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "吏",
+			"frequencyRank": 4337,
+			"choice": {
+				"code": "lfaviav",
+				"keys": 7
+			}
+		},
+		{
+			"text": "挚",
+			"frequencyRank": 4349,
+			"choice": {
+				"code": "kfavivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "荧",
+			"frequencyRank": 4379,
+			"choice": {
+				"code": "ypvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "挹",
+			"frequencyRank": 4429,
+			"choice": {
+				"code": "yfavivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "晰",
+			"frequencyRank": 4432,
+			"choice": {
+				"code": "xfiiavvv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "邑",
+			"frequencyRank": 4480,
+			"choice": {
+				"code": "yfaiava",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瓯",
+			"frequencyRank": 4543,
+			"choice": {
+				"code": "rwivuoa",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓟",
+			"frequencyRank": 4566,
+			"choice": {
+				"code": "jfaviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "恚",
+			"frequencyRank": 4624,
+			"choice": {
+				"code": "hravivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "汨",
+			"frequencyRank": 4638,
+			"choice": {
+				"code": "mfaoovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "淅",
+			"frequencyRank": 4645,
+			"choice": {
+				"code": "xfioovv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "苻",
+			"frequencyRank": 4679,
+			"choice": {
+				"code": "chvviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "萤",
+			"frequencyRank": 4683,
+			"choice": {
+				"code": "ypvviioa",
+				"keys": 8
+			}
+		},
+		{
+			"text": "萦",
+			"frequencyRank": 4684,
+			"choice": {
+				"code": "ypvviioaa",
+				"keys": 9
+			}
+		},
+		{
+			"text": "蜴",
+			"frequencyRank": 4687,
+			"choice": {
+				"code": "xfviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "螯",
+			"frequencyRank": 4690,
+			"choice": {
+				"code": "rzvvviv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "襞",
+			"frequencyRank": 4692,
+			"choice": {
+				"code": "bfaavuiav",
+				"keys": 9
+			}
+		},
+		{
+			"text": "谊",
+			"frequencyRank": 4696,
+			"choice": {
+				"code": "yfaoaoo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "骤",
+			"frequencyRank": 4714,
+			"choice": {
+				"code": "kwaaavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "摭",
+			"frequencyRank": 4753,
+			"choice": {
+				"code": "kfvvivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "晢",
+			"frequencyRank": 4754,
+			"choice": {
+				"code": "kdvvivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "茯",
+			"frequencyRank": 4800,
+			"choice": {
+				"code": "fhvviiui",
+				"keys": 8
+			}
+		},
+		{
+			"text": "荟",
+			"frequencyRank": 4802,
+			"choice": {
+				"code": "hraviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓖",
+			"frequencyRank": 4808,
+			"choice": {
+				"code": "bfaviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "螭",
+			"frequencyRank": 4816,
+			"choice": {
+				"code": "pfiiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "弈",
+			"frequencyRank": 4892,
+			"choice": {
+				"code": "yfaovui",
+				"keys": 7
+			}
+		},
+		{
+			"text": "捩",
+			"frequencyRank": 4897,
+			"choice": {
+				"code": "lcavivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "潩",
+			"frequencyRank": 4927,
+			"choice": {
+				"code": "yfaoovia",
+				"keys": 8
+			}
+		},
+		{
+			"text": "苓",
+			"frequencyRank": 4975,
+			"choice": {
+				"code": "llvviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蕺",
+			"frequencyRank": 4983,
+			"choice": {
+				"code": "jfvviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "赝",
+			"frequencyRank": 4996,
+			"choice": {
+				"code": "ynavuui",
+				"keys": 7
+			}
+		},
+		{
+			"text": "邶",
+			"frequencyRank": 5002,
+			"choice": {
+				"code": "byaivvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "麋",
+			"frequencyRank": 5032,
+			"choice": {
+				"code": "mfvovua",
+				"keys": 7
+			}
+		},
+		{
+			"text": "兢",
+			"frequencyRank": 5045,
+			"choice": {
+				"code": "jpiviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "噩",
+			"frequencyRank": 5058,
+			"choice": {
+				"code": "rdaviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "埼",
+			"frequencyRank": 5067,
+			"choice": {
+				"code": "qfvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "堉",
+			"frequencyRank": 5068,
+			"choice": {
+				"code": "yravivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "嫄",
+			"frequencyRank": 5076,
+			"choice": {
+				"code": "ytvauvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "峦",
+			"frequencyRank": 5082,
+			"choice": {
+				"code": "lbvoviiu",
+				"keys": 8
+			}
+		},
+		{
+			"text": "浠",
+			"frequencyRank": 5128,
+			"choice": {
+				"code": "xfioovuo",
+				"keys": 8
+			}
+		},
+		{
+			"text": "熠",
+			"frequencyRank": 5144,
+			"choice": {
+				"code": "yfaouuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "玙",
+			"frequencyRank": 5152,
+			"choice": {
+				"code": "yrvvviv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "荜",
+			"frequencyRank": 5199,
+			"choice": {
+				"code": "bfaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蚍",
+			"frequencyRank": 5210,
+			"choice": {
+				"code": "cfviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "踺",
+			"frequencyRank": 5233,
+			"choice": {
+				"code": "jlaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "迄",
+			"frequencyRank": 5236,
+			"choice": {
+				"code": "qfauvao",
+				"keys": 7
+			}
+		},
+		{
+			"text": "酵",
+			"frequencyRank": 5243,
+			"choice": {
+				"code": "jqaviau",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鞨",
+			"frequencyRank": 5262,
+			"choice": {
+				"code": "edvviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鹗",
+			"frequencyRank": 5284,
+			"choice": {
+				"code": "rdaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "哃",
+			"frequencyRank": 5309,
+			"choice": {
+				"code": "teviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "哓",
+			"frequencyRank": 5310,
+			"choice": {
+				"code": "xqiiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "埴",
+			"frequencyRank": 5326,
+			"choice": {
+				"code": "kfvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "塬",
+			"frequencyRank": 5329,
+			"choice": {
+				"code": "ytvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "帏",
+			"frequencyRank": 5360,
+			"choice": {
+				"code": "wyviaiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "戬",
+			"frequencyRank": 5377,
+			"choice": {
+				"code": "jbaviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "抉",
+			"frequencyRank": 5379,
+			"choice": {
+				"code": "jkvviva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "曈",
+			"frequencyRank": 5390,
+			"choice": {
+				"code": "teviavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "枥",
+			"frequencyRank": 5394,
+			"choice": {
+				"code": "lfaviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "洎",
+			"frequencyRank": 5423,
+			"choice": {
+				"code": "jfaoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "渌",
+			"frequencyRank": 5426,
+			"choice": {
+				"code": "lhaoova",
+				"keys": 7
+			}
+		},
+		{
+			"text": "潍",
+			"frequencyRank": 5435,
+			"choice": {
+				"code": "kfaoova",
+				"keys": 7
+			}
+		},
+		{
+			"text": "畤",
+			"frequencyRank": 5463,
+			"choice": {
+				"code": "efaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "矍",
+			"frequencyRank": 5475,
+			"choice": {
+				"code": "jkviavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "砾",
+			"frequencyRank": 5478,
+			"choice": {
+				"code": "lfavuia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "笄",
+			"frequencyRank": 5493,
+			"choice": {
+				"code": "jfiuvou",
+				"keys": 7
+			}
+		},
+		{
+			"text": "芰",
+			"frequencyRank": 5532,
+			"choice": {
+				"code": "jfaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "芹",
+			"frequencyRank": 5533,
+			"choice": {
+				"code": "qbvviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "苊",
+			"frequencyRank": 5536,
+			"choice": {
+				"code": "rdaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "苜",
+			"frequencyRank": 5537,
+			"choice": {
+				"code": "mhaviiiav",
+				"keys": 9
+			}
+		},
+		{
+			"text": "蓠",
+			"frequencyRank": 5550,
+			"choice": {
+				"code": "lfvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "觐",
+			"frequencyRank": 5569,
+			"choice": {
+				"code": "jbaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "跞",
+			"frequencyRank": 5590,
+			"choice": {
+				"code": "lfaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "骥",
+			"frequencyRank": 5632,
+			"choice": {
+				"code": "jfaaavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "傒",
+			"frequencyRank": 5665,
+			"choice": {
+				"code": "xfauiuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "圻",
+			"frequencyRank": 5685,
+			"choice": {
+				"code": "qfvvivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "嬖",
+			"frequencyRank": 5720,
+			"choice": {
+				"code": "bfaavuiavo",
+				"keys": 10
+			}
+		},
+		{
+			"text": "嵎",
+			"frequencyRank": 5738,
+			"choice": {
+				"code": "yrviaii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "帜",
+			"frequencyRank": 5740,
+			"choice": {
+				"code": "kfaiaii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "悒",
+			"frequencyRank": 5758,
+			"choice": {
+				"code": "yfaooii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "愦",
+			"frequencyRank": 5765,
+			"choice": {
+				"code": "sraooii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "扞",
+			"frequencyRank": 5773,
+			"choice": {
+				"code": "gnuvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "拮",
+			"frequencyRank": 5776,
+			"choice": {
+				"code": "jcvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "搴",
+			"frequencyRank": 5786,
+			"choice": {
+				"code": "qliooav",
+				"keys": 7
+			}
+		},
+		{
+			"text": "撷",
+			"frequencyRank": 5790,
+			"choice": {
+				"code": "xcvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "梽",
+			"frequencyRank": 5814,
+			"choice": {
+				"code": "kfaviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "椋",
+			"frequencyRank": 5816,
+			"choice": {
+				"code": "lmvviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "榉",
+			"frequencyRank": 5822,
+			"choice": {
+				"code": "jruviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "榖",
+			"frequencyRank": 5823,
+			"choice": {
+				"code": "ghuvivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "樨",
+			"frequencyRank": 5825,
+			"choice": {
+				"code": "xriviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "漶",
+			"frequencyRank": 5873,
+			"choice": {
+				"code": "hbaoovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "璈",
+			"frequencyRank": 5916,
+			"choice": {
+				"code": "rzvvvivv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "瘗",
+			"frequencyRank": 5933,
+			"choice": {
+				"code": "yfaovuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "砒",
+			"frequencyRank": 5946,
+			"choice": {
+				"code": "cfivuia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "絷",
+			"frequencyRank": 5988,
+			"choice": {
+				"code": "kfvvivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "绔",
+			"frequencyRank": 5993,
+			"choice": {
+				"code": "shaaavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "翌",
+			"frequencyRank": 6016,
+			"choice": {
+				"code": "yfaaova",
+				"keys": 7
+			}
+		},
+		{
+			"text": "芨",
+			"frequencyRank": 6040,
+			"choice": {
+				"code": "jfiviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "苈",
+			"frequencyRank": 6043,
+			"choice": {
+				"code": "lfaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "荔",
+			"frequencyRank": 6049,
+			"choice": {
+				"code": "lfaviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "荩",
+			"frequencyRank": 6050,
+			"choice": {
+				"code": "jbaviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓁",
+			"frequencyRank": 6061,
+			"choice": {
+				"code": "kliviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "藦",
+			"frequencyRank": 6070,
+			"choice": {
+				"code": "mgvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蜉",
+			"frequencyRank": 6080,
+			"choice": {
+				"code": "fhviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "觎",
+			"frequencyRank": 6105,
+			"choice": {
+				"code": "yrvuovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "贳",
+			"frequencyRank": 6121,
+			"choice": {
+				"code": "efaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "贽",
+			"frequencyRank": 6122,
+			"choice": {
+				"code": "kfavivua",
+				"keys": 8
+			}
+		},
+		{
+			"text": "赀",
+			"frequencyRank": 6123,
+			"choice": {
+				"code": "zfiiviv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "趔",
+			"frequencyRank": 6127,
+			"choice": {
+				"code": "lcavivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蹀",
+			"frequencyRank": 6136,
+			"choice": {
+				"code": "dcviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "遏",
+			"frequencyRank": 6153,
+			"choice": {
+				"code": "rdaiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "遨",
+			"frequencyRank": 6154,
+			"choice": {
+				"code": "rzvvvivau",
+				"keys": 9
+			}
+		},
+		{
+			"text": "遹",
+			"frequencyRank": 6156,
+			"choice": {
+				"code": "yraaoai",
+				"keys": 7
+			}
+		},
+		{
+			"text": "锖",
+			"frequencyRank": 6201,
+			"choice": {
+				"code": "qmiuvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "颉",
+			"frequencyRank": 6230,
+			"choice": {
+				"code": "xcvvivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鹕",
+			"frequencyRank": 6261,
+			"choice": {
+				"code": "hhvviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "龢",
+			"frequencyRank": 6271,
+			"choice": {
+				"code": "hdvuovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "㳘",
+			"frequencyRank": 6301,
+			"choice": {
+				"code": "peioovo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "䓨",
+			"frequencyRank": 6324,
+			"choice": {
+				"code": "ypiviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "䓫",
+			"frequencyRank": 6325,
+			"choice": {
+				"code": "qfvviivu",
+				"keys": 8
+			}
+		},
+		{
+			"text": "䓬",
+			"frequencyRank": 6326,
+			"choice": {
+				"code": "kjvviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "䢼",
+			"frequencyRank": 6334,
+			"choice": {
+				"code": "geiviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "䲢",
+			"frequencyRank": 6340,
+			"choice": {
+				"code": "ttvuavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "仵",
+			"frequencyRank": 6353,
+			"choice": {
+				"code": "whuuiuv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "僖",
+			"frequencyRank": 6399,
+			"choice": {
+				"code": "xfiuivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "劼",
+			"frequencyRank": 6424,
+			"choice": {
+				"code": "jcvvivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "勚",
+			"frequencyRank": 6428,
+			"choice": {
+				"code": "yfaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "圲",
+			"frequencyRank": 6469,
+			"choice": {
+				"code": "qlivivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "坒",
+			"frequencyRank": 6472,
+			"choice": {
+				"code": "bfavaua",
+				"keys": 7
+			}
+		},
+		{
+			"text": "垈",
+			"frequencyRank": 6481,
+			"choice": {
+				"code": "dkauivaov",
+				"keys": 9
+			}
+		},
+		{
+			"text": "垤",
+			"frequencyRank": 6486,
+			"choice": {
+				"code": "dcvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "墘",
+			"frequencyRank": 6514,
+			"choice": {
+				"code": "qlvvivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "岊",
+			"frequencyRank": 6565,
+			"choice": {
+				"code": "jcvaiva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "嶅",
+			"frequencyRank": 6600,
+			"choice": {
+				"code": "rzavviva",
+				"keys": 8
+			}
+		},
+		{
+			"text": "巇",
+			"frequencyRank": 6608,
+			"choice": {
+				"code": "xfiiaii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "庤",
+			"frequencyRank": 6620,
+			"choice": {
+				"code": "kfaovuv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "廙",
+			"frequencyRank": 6626,
+			"choice": {
+				"code": "yfaovuia",
+				"keys": 8
+			}
+		},
+		{
+			"text": "惎",
+			"frequencyRank": 6659,
+			"choice": {
+				"code": "jfaviivv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "憺",
+			"frequencyRank": 6675,
+			"choice": {
+				"code": "dnaooiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "扺",
+			"frequencyRank": 6683,
+			"choice": {
+				"code": "kfuvivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "揕",
+			"frequencyRank": 6696,
+			"choice": {
+				"code": "klavivv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "摅",
+			"frequencyRank": 6701,
+			"choice": {
+				"code": "ehivivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "晊",
+			"frequencyRank": 6734,
+			"choice": {
+				"code": "kfaiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "暌",
+			"frequencyRank": 6741,
+			"choice": {
+				"code": "graiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "朸",
+			"frequencyRank": 6750,
+			"choice": {
+				"code": "lfaviuoa",
+				"keys": 8
+			}
+		},
+		{
+			"text": "枅",
+			"frequencyRank": 6756,
+			"choice": {
+				"code": "jfiviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "枍",
+			"frequencyRank": 6757,
+			"choice": {
+				"code": "yfaviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "柃",
+			"frequencyRank": 6761,
+			"choice": {
+				"code": "lpvviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "栉",
+			"frequencyRank": 6766,
+			"choice": {
+				"code": "kfaviuov",
+				"keys": 8
+			}
+		},
+		{
+			"text": "栻",
+			"frequencyRank": 6773,
+			"choice": {
+				"code": "efaviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "桤",
+			"frequencyRank": 6777,
+			"choice": {
+				"code": "qfiviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "桷",
+			"frequencyRank": 6781,
+			"choice": {
+				"code": "jkvviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "榑",
+			"frequencyRank": 6815,
+			"choice": {
+				"code": "fhvviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "榰",
+			"frequencyRank": 6817,
+			"choice": {
+				"code": "kfiviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "橄",
+			"frequencyRank": 6827,
+			"choice": {
+				"code": "gnuviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "橞",
+			"frequencyRank": 6829,
+			"choice": {
+				"code": "hraviuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "欂",
+			"frequencyRank": 6833,
+			"choice": {
+				"code": "bgvviuov",
+				"keys": 8
+			}
+		},
+		{
+			"text": "汔",
+			"frequencyRank": 6849,
+			"choice": {
+				"code": "qfaoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "洈",
+			"frequencyRank": 6864,
+			"choice": {
+				"code": "wyvoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "浛",
+			"frequencyRank": 6880,
+			"choice": {
+				"code": "gnioovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "溁",
+			"frequencyRank": 6903,
+			"choice": {
+				"code": "ypvoovv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "溆",
+			"frequencyRank": 6904,
+			"choice": {
+				"code": "xraoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "滧",
+			"frequencyRank": 6920,
+			"choice": {
+				"code": "xqaoovo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "滪",
+			"frequencyRank": 6921,
+			"choice": {
+				"code": "yraoovao",
+				"keys": 8
+			}
+		},
+		{
+			"text": "滹",
+			"frequencyRank": 6923,
+			"choice": {
+				"code": "hhioovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "漈",
+			"frequencyRank": 6924,
+			"choice": {
+				"code": "rdaoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "漹",
+			"frequencyRank": 6929,
+			"choice": {
+				"code": "ynioovv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "潆",
+			"frequencyRank": 6930,
+			"choice": {
+				"code": "sjuoovv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "潏",
+			"frequencyRank": 6932,
+			"choice": {
+				"code": "ehaoova",
+				"keys": 7
+			}
+		},
+		{
+			"text": "澥",
+			"frequencyRank": 6938,
+			"choice": {
+				"code": "xcaoovu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瀍",
+			"frequencyRank": 6947,
+			"choice": {
+				"code": "pnvoovo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瀣",
+			"frequencyRank": 6948,
+			"choice": {
+				"code": "xcaoovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瀱",
+			"frequencyRank": 6949,
+			"choice": {
+				"code": "jfaoovi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "熻",
+			"frequencyRank": 6969,
+			"choice": {
+				"code": "xfiouuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "燏",
+			"frequencyRank": 6971,
+			"choice": {
+				"code": "yraouuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "爔",
+			"frequencyRank": 6975,
+			"choice": {
+				"code": "xfiouuoo",
+				"keys": 8
+			}
+		},
+		{
+			"text": "牮",
+			"frequencyRank": 6981,
+			"choice": {
+				"code": "jlauiva",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瑬",
+			"frequencyRank": 7054,
+			"choice": {
+				"code": "lgvoovo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瓴",
+			"frequencyRank": 7067,
+			"choice": {
+				"code": "lpvuooao",
+				"keys": 8
+			}
+		},
+		{
+			"text": "甍",
+			"frequencyRank": 7069,
+			"choice": {
+				"code": "mtvviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "甓",
+			"frequencyRank": 7070,
+			"choice": {
+				"code": "cfaavui",
+				"keys": 7
+			}
+		},
+		{
+			"text": "疫",
+			"frequencyRank": 7083,
+			"choice": {
+				"code": "yfaovuov",
+				"keys": 8
+			}
+		},
+		{
+			"text": "疬",
+			"frequencyRank": 7084,
+			"choice": {
+				"code": "lfaovuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "痓",
+			"frequencyRank": 7092,
+			"choice": {
+				"code": "pfaovuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "瘠",
+			"frequencyRank": 7099,
+			"choice": {
+				"code": "jfvovuo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "癔",
+			"frequencyRank": 7105,
+			"choice": {
+				"code": "yfaovuovo",
+				"keys": 9
+			}
+		},
+		{
+			"text": "盱",
+			"frequencyRank": 7118,
+			"choice": {
+				"code": "xriiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "眵",
+			"frequencyRank": 7126,
+			"choice": {
+				"code": "pfiiavvv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "睎",
+			"frequencyRank": 7128,
+			"choice": {
+				"code": "xfiiavvvu",
+				"keys": 9
+			}
+		},
+		{
+			"text": "瞽",
+			"frequencyRank": 7135,
+			"choice": {
+				"code": "ghuvivi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "秬",
+			"frequencyRank": 7196,
+			"choice": {
+				"code": "jrauviu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "竫",
+			"frequencyRank": 7215,
+			"choice": {
+				"code": "jpaovou",
+				"keys": 7
+			}
+		},
+		{
+			"text": "筚",
+			"frequencyRank": 7224,
+			"choice": {
+				"code": "bfauvou",
+				"keys": 7
+			}
+		},
+		{
+			"text": "糵",
+			"frequencyRank": 7254,
+			"choice": {
+				"code": "ncaviiui",
+				"keys": 8
+			}
+		},
+		{
+			"text": "綦",
+			"frequencyRank": 7255,
+			"choice": {
+				"code": "qfaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "縻",
+			"frequencyRank": 7257,
+			"choice": {
+				"code": "mfvovuv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "翷",
+			"frequencyRank": 7290,
+			"choice": {
+				"code": "lbvouvi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "聩",
+			"frequencyRank": 7302,
+			"choice": {
+				"code": "sraviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "茔",
+			"frequencyRank": 7362,
+			"choice": {
+				"code": "ypvviioav",
+				"keys": 9
+			}
+		},
+		{
+			"text": "荁",
+			"frequencyRank": 7367,
+			"choice": {
+				"code": "hbvviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "荓",
+			"frequencyRank": 7369,
+			"choice": {
+				"code": "cpvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "菔",
+			"frequencyRank": 7386,
+			"choice": {
+				"code": "bgvviiua",
+				"keys": 8
+			}
+		},
+		{
+			"text": "葴",
+			"frequencyRank": 7404,
+			"choice": {
+				"code": "qlvviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蒗",
+			"frequencyRank": 7411,
+			"choice": {
+				"code": "lmaviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蒱",
+			"frequencyRank": 7414,
+			"choice": {
+				"code": "chvviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蒺",
+			"frequencyRank": 7415,
+			"choice": {
+				"code": "jfvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓇",
+			"frequencyRank": 7417,
+			"choice": {
+				"code": "ghiviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓣",
+			"frequencyRank": 7422,
+			"choice": {
+				"code": "yraviia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蓥",
+			"frequencyRank": 7423,
+			"choice": {
+				"code": "ypvviioau",
+				"keys": 9
+			}
+		},
+		{
+			"text": "蓰",
+			"frequencyRank": 7424,
+			"choice": {
+				"code": "xfuviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "薢",
+			"frequencyRank": 7435,
+			"choice": {
+				"code": "jciviiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蛴",
+			"frequencyRank": 7461,
+			"choice": {
+				"code": "qfviaviv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "蜞",
+			"frequencyRank": 7467,
+			"choice": {
+				"code": "qfviavivo",
+				"keys": 9
+			}
+		},
+		{
+			"text": "螅",
+			"frequencyRank": 7477,
+			"choice": {
+				"code": "cfaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "螟",
+			"frequencyRank": 7479,
+			"choice": {
+				"code": "mpviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "螠",
+			"frequencyRank": 7480,
+			"choice": {
+				"code": "yfaiaviv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "螫",
+			"frequencyRank": 7481,
+			"choice": {
+				"code": "kdivivu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "螱",
+			"frequencyRank": 7482,
+			"choice": {
+				"code": "wyaavuv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "蟋",
+			"frequencyRank": 7485,
+			"choice": {
+				"code": "xfiiavivou",
+				"keys": 10
+			}
+		},
+		{
+			"text": "蟏",
+			"frequencyRank": 7486,
+			"choice": {
+				"code": "xqiiaviv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "蟪",
+			"frequencyRank": 7489,
+			"choice": {
+				"code": "hraiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "褰",
+			"frequencyRank": 7515,
+			"choice": {
+				"code": "qliooavv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "觳",
+			"frequencyRank": 7527,
+			"choice": {
+				"code": "hhvvivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "跱",
+			"frequencyRank": 7569,
+			"choice": {
+				"code": "kfaiavivi",
+				"keys": 9
+			}
+		},
+		{
+			"text": "跸",
+			"frequencyRank": 7570,
+			"choice": {
+				"code": "bfaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "跻",
+			"frequencyRank": 7572,
+			"choice": {
+				"code": "jfiiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "踉",
+			"frequencyRank": 7574,
+			"choice": {
+				"code": "lmaiavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "踬",
+			"frequencyRank": 7579,
+			"choice": {
+				"code": "kfaiaviv",
+				"keys": 8
+			}
+		},
+		{
+			"text": "逭",
+			"frequencyRank": 7614,
+			"choice": {
+				"code": "hbaooai",
+				"keys": 7
+			}
+		},
+		{
+			"text": "邘",
+			"frequencyRank": 7621,
+			"choice": {
+				"code": "yrvvvia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "郈",
+			"frequencyRank": 7630,
+			"choice": {
+				"code": "hwauuvi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鄚",
+			"frequencyRank": 7645,
+			"choice": {
+				"code": "mzaviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鄫",
+			"frequencyRank": 7647,
+			"choice": {
+				"code": "ctvouiai",
+				"keys": 8
+			}
+		},
+		{
+			"text": "酅",
+			"frequencyRank": 7650,
+			"choice": {
+				"code": "xfiiaiu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "銮",
+			"frequencyRank": 7659,
+			"choice": {
+				"code": "lbvoviiuouo",
+				"keys": 11
+			}
+		},
+		{
+			"text": "铚",
+			"frequencyRank": 7673,
+			"choice": {
+				"code": "kfauvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "锧",
+			"frequencyRank": 7683,
+			"choice": {
+				"code": "kfauvvva",
+				"keys": 8
+			}
+		},
+		{
+			"text": "镈",
+			"frequencyRank": 7696,
+			"choice": {
+				"code": "bgvuvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "靰",
+			"frequencyRank": 7734,
+			"choice": {
+				"code": "whaviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "靼",
+			"frequencyRank": 7735,
+			"choice": {
+				"code": "dsvviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鞒",
+			"frequencyRank": 7740,
+			"choice": {
+				"code": "qqiviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鞫",
+			"frequencyRank": 7743,
+			"choice": {
+				"code": "jriviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鞬",
+			"frequencyRank": 7744,
+			"choice": {
+				"code": "jlaviivi",
+				"keys": 8
+			}
+		},
+		{
+			"text": "鞯",
+			"frequencyRank": 7746,
+			"choice": {
+				"code": "jliviiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "饔",
+			"frequencyRank": 7764,
+			"choice": {
+				"code": "yeiovaa",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鲚",
+			"frequencyRank": 7818,
+			"choice": {
+				"code": "jfauaia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鸷",
+			"frequencyRank": 7857,
+			"choice": {
+				"code": "kdvvivuao",
+				"keys": 9
+			}
+		},
+		{
+			"text": "鸸",
+			"frequencyRank": 7858,
+			"choice": {
+				"code": "ryvvuiaiiu",
+				"keys": 10
+			}
+		},
+		{
+			"text": "鹚",
+			"frequencyRank": 7872,
+			"choice": {
+				"code": "cfvouvaa",
+				"keys": 8
+			}
+		},
+		{
+			"text": "鹢",
+			"frequencyRank": 7876,
+			"choice": {
+				"code": "yfaouvu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "鹲",
+			"frequencyRank": 7883,
+			"choice": {
+				"code": "mtvviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "黡",
+			"frequencyRank": 7891,
+			"choice": {
+				"code": "ynuvuvu",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𣲗",
+			"frequencyRank": 7918,
+			"choice": {
+				"code": "wyvoovv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𦭜",
+			"frequencyRank": 7931,
+			"choice": {
+				"code": "kfiviii",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𪨰",
+			"frequencyRank": 7949,
+			"choice": {
+				"code": "qriiaiia",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𫄷",
+			"frequencyRank": 7955,
+			"choice": {
+				"code": "yfaaavo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫇭",
+			"frequencyRank": 7957,
+			"choice": {
+				"code": "wyuviio",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫍽",
+			"frequencyRank": 7962,
+			"choice": {
+				"code": "xtaoaia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫓹",
+			"frequencyRank": 7970,
+			"choice": {
+				"code": "jfiuvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫔍",
+			"frequencyRank": 7971,
+			"choice": {
+				"code": "fnvuvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫫇",
+			"frequencyRank": 7999,
+			"choice": {
+				"code": "rdaiavvi",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𫮃",
+			"frequencyRank": 8003,
+			"choice": {
+				"code": "enavivo",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𫵷",
+			"frequencyRank": 8005,
+			"choice": {
+				"code": "lfaiaiv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𬀪",
+			"frequencyRank": 8010,
+			"choice": {
+				"code": "xlaiavv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𬃊",
+			"frequencyRank": 8012,
+			"choice": {
+				"code": "kfaviuou",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𬟁",
+			"frequencyRank": 8041,
+			"choice": {
+				"code": "yfaviivi",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𬤊",
+			"frequencyRank": 8048,
+			"choice": {
+				"code": "dfaoaia",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𬬩",
+			"frequencyRank": 8054,
+			"choice": {
+				"code": "yfauvvv",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𬱖",
+			"frequencyRank": 8079,
+			"choice": {
+				"code": "dfviavi",
+				"keys": 7
+			}
+		},
+		{
+			"text": "𬶨",
+			"frequencyRank": 8094,
+			"choice": {
+				"code": "jfaavvao",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𬶭",
+			"frequencyRank": 8095,
+			"choice": {
+				"code": "jfauaiav",
+				"keys": 8
+			}
+		},
+		{
+			"text": "𬸘",
+			"frequencyRank": 8098,
+			"choice": {
+				"code": "ynuviav",
+				"keys": 7
+			}
+		}
+	],
+	"verification": {
+		"revision": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+		"firstCommits": [
+			{
+				"schema": "snow_landao",
+				"text": "的",
+				"code": ";",
+				"keys": 1,
+				"commit": "的"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "我",
+				"code": "w",
+				"keys": 1,
+				"commit": "我"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "都",
+				"code": "d",
+				"keys": 1,
+				"commit": "都"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "来",
+				"code": "l",
+				"keys": 1,
+				"commit": "来"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "嗯",
+				"code": "rloi",
+				"keys": 4,
+				"commit": "嗯"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "雪",
+				"code": "xkv",
+				"keys": 3,
+				"commit": "雪"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "冰",
+				"code": "bpov",
+				"keys": 4,
+				"commit": "冰"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "尖",
+				"code": "jliuv",
+				"keys": 5,
+				"commit": "尖"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "尘",
+				"code": "pli",
+				"keys": 3,
+				"commit": "尘"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "士",
+				"code": "efvo",
+				"keys": 4,
+				"commit": "士"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "呣",
+				"code": "mwoaa",
+				"keys": 5,
+				"commit": "呣"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "尜",
+				"code": "gsiu",
+				"keys": 4,
+				"commit": "尜"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "的",
+				"code": ";",
+				"keys": 1,
+				"commit": "的"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "我",
+				"code": "w",
+				"keys": 1,
+				"commit": "我"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "都",
+				"code": "d",
+				"keys": 1,
+				"commit": "都"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "来",
+				"code": "l",
+				"keys": 1,
+				"commit": "来"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "嗯",
+				"code": "rlo",
+				"keys": 3,
+				"commit": "嗯"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "雪",
+				"code": "xku",
+				"keys": 3,
+				"commit": "雪"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "冰",
+				"code": "bpi",
+				"keys": 3,
+				"commit": "冰"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "尖",
+				"code": "jlii",
+				"keys": 4,
+				"commit": "尖"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "功",
+				"code": "geiviva",
+				"keys": 7,
+				"commit": "功"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "誓",
+				"code": "efavivu",
+				"keys": 7,
+				"commit": "誓"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "尘",
+				"code": "plviu",
+				"keys": 5,
+				"commit": "尘"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "士",
+				"code": "efaviv",
+				"keys": 6,
+				"commit": "士"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "黛",
+				"code": "dkauiva",
+				"keys": 7,
+				"commit": "黛"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "逝",
+				"code": "efavivuu",
+				"keys": 8,
+				"commit": "逝"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "螈",
+				"code": "ytviavi",
+				"keys": 7,
+				"commit": "螈"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "幕",
+				"code": "mgaviii",
+				"keys": 7,
+				"commit": "幕"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "咝",
+				"code": "sfiiava",
+				"keys": 7,
+				"commit": "咝"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "裔",
+				"code": "yfaovua",
+				"keys": 7,
+				"commit": "裔"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "呣",
+				"code": "mwviav",
+				"keys": 6,
+				"commit": "呣"
+			},
+			{
+				"schema": "snow_lanpin",
+				"text": "尜",
+				"code": "gsvi",
+				"keys": 4,
+				"commit": "尜"
+			}
+		],
+		"selections": [
+			{
+				"schema": "snow_landao",
+				"text": "瘐",
+				"code": "yrovui",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["庾", "瘐", "伃", "俁", "偊", "傴"],
+				"commit": "瘐"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "奄",
+				"code": "ynvuia",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["砚", "奄", "厣", "黡", "偐", "傿"],
+				"commit": "奄"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "牲",
+				"code": "etuvuv",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["笙", "牲", "偗", "渻", "箵", "憴"],
+				"commit": "牲"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "鹡",
+				"code": "jfovua",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["麂", "鹡", "丮", "乁", "亼", "亽"],
+				"commit": "鹡"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "嬿",
+				"code": "ynauvi",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["嫣", "嬿", "偐", "傿", "匽", "厭"],
+				"commit": "嬿"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "墼",
+				"code": "jfvivo",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["髻", "基", "墼", "丮", "乁", "亼"],
+				"commit": "墼"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "嵇",
+				"code": "jfuvvu",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["稽", "嵇", "犄", "丮", "乁", "亼"],
+				"commit": "嵇"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "嵝",
+				"code": "lwiaou",
+				"pageDowns": 0,
+				"slot": 4,
+				"rank": 4,
+				"firstPage": ["蝼", "髅", "䁖", "嵝", "嘍", "塿"],
+				"commit": "嵝"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "碶",
+				"code": "qfvuvv",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["碛", "碶", "丌", "亝", "亣", "倛"],
+				"commit": "碶"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "苜",
+				"code": "mhiiia",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["幕", "苜", "坶", "娒", "峔", "牳"],
+				"commit": "苜"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "谧",
+				"code": "mfoaoa",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["祕", "谧", "冂", "冖", "冪", "囸"],
+				"commit": "谧"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "鹉",
+				"code": "whvvua",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["杌", "无", "鹉", "乄", "俉", "倵"],
+				"commit": "鹉"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "帼",
+				"code": "gjiaia",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["蜾", "蝈", "帼", "喐", "囗", "囯"],
+				"commit": "帼"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "羕",
+				"code": "ymouoa",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["恙", "羕", "佒", "姎", "抰", "柍"],
+				"commit": "羕"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "㫰",
+				"code": "lmoioa",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["阆", "踉", "㫰", "勆", "哴", "嫏"],
+				"commit": "㫰"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "䏡",
+				"code": "efuvvi",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["筮", "䏡", "乭", "兙", "塒", "姼"],
+				"commit": "䏡"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "厣",
+				"code": "ynvuia",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["砚", "奄", "厣", "黡", "偐", "傿"],
+				"commit": "厣"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "廪",
+				"code": "lbovov",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["凛", "廪", "亃", "僯", "凜", "廩"],
+				"commit": "廪"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "疫",
+				"code": "yfovua",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["毅", "衣", "疫", "丨", "乊", "億"],
+				"commit": "疫"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "罟",
+				"code": "ghiauo",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["蛄", "固", "罟", "僱", "凅", "吿"],
+				"commit": "罟"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "茋",
+				"code": "dfiiua",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["荻", "茋", "仾", "啲", "埞", "墑"],
+				"commit": "茋"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "蒺",
+				"code": "jfiiov",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["蕺", "荠", "蒺", "丮", "乁", "亼"],
+				"commit": "蒺"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "螠",
+				"code": "yfiaou",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["蚁", "螠", "丨", "乊", "億", "吚"],
+				"commit": "螠"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "踉",
+				"code": "lmoioa",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["阆", "踉", "㫰", "勆", "哴", "嫏"],
+				"commit": "踉"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "闱",
+				"code": "wyoivv",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["𬀩", "韪", "闱", "偽", "僞", "叞"],
+				"commit": "闱"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "鳂",
+				"code": "wyuaia",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["猬", "猥", "鳂", "偽", "僞", "叞"],
+				"commit": "鳂"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "黟",
+				"code": "yfiaua",
+				"pageDowns": 0,
+				"slot": 2,
+				"rank": 2,
+				"firstPage": ["嶷", "黟", "丨", "乊", "億", "吚"],
+				"commit": "黟"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "黡",
+				"code": "ynvuia",
+				"pageDowns": 0,
+				"slot": 4,
+				"rank": 4,
+				"firstPage": ["砚", "奄", "厣", "黡", "偐", "傿"],
+				"commit": "黡"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "𪨰",
+				"code": "qriaia",
+				"pageDowns": 0,
+				"slot": 4,
+				"rank": 4,
+				"firstPage": ["蛐", "蛆", "岨", "𪨰", "蠼", "刞"],
+				"commit": "𪨰"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "𪾢",
+				"code": "xliaia",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["岘", "蚬", "𪾢", "僴", "咁", "咞"],
+				"commit": "𪾢"
+			},
+			{
+				"schema": "snow_landao",
+				"text": "𬬮",
+				"code": "pmiouv",
+				"pageDowns": 0,
+				"slot": 3,
+				"rank": 3,
+				"firstPage": ["氅", "敞", "𬬮", "悵", "暢", "焻"],
+				"commit": "𬬮"
+			}
+		],
+		"classicRadicals": [
+			{
+				"code": "ms1k",
+				"text": "吗",
+				"present": true,
+				"candidates": ["嘛", "吗", "嗎", "嘜", "嚜", "痳"]
+			},
+			{
+				"code": "ms1s",
+				"text": "吗",
+				"present": false,
+				"candidates": ["痳", "⿇", "㕰", "𠄐", "𡣥", "𢢷"]
+			},
+			{
+				"code": "gfi1q",
+				"text": "竿",
+				"present": true,
+				"candidates": ["竿", "亁", "佄", "筸", "⼲", "⽢"]
+			},
+			{
+				"code": "gfi1k",
+				"text": "竿",
+				"present": false,
+				"candidates": ["咁", "亁", "佄", "⼲", "⽢", "㓧"]
+			}
+		],
+		"letters": [
+			{
+				"code": "g",
+				"candidates": ["个", "工", "国", "给", "过", "关"]
+			},
+			{
+				"code": "gc",
+				"candidates": ["挂", "刮", "瓜", "呱", "卦", "剐"]
+			},
+			{
+				"code": "gco",
+				"candidates": ["G", "g"]
+			},
+			{
+				"code": "gca",
+				"candidates": ["卦", "挂", "褂", "坬", "诖", "啩"]
+			}
+		],
+		"sentences": [
+			{
+				"schema": "snow_landao",
+				"keys": "bpxkerf pmxw khrmGHG .",
+				"commit": "冰雪输入法充满希望中华人民共和国主席。"
+			},
+			{
+				"schema": "snow_lanpin",
+				"keys": "bpxkerf pmxw khrmGHG .",
+				"commit": "冰雪输入法充满希望中华人民共和国主席。"
+			}
+		]
+	},
+	"evidence": {
+		"root": "output/landao-10aaf1-audit",
+		"summarySha256": "8aa2dd6e1a2a413e9bf09e3d2c842b07301405ab83b775703d1625e870df9c71",
+		"verificationSha256": "db17ca40ffa64e2ccb5aae1e97cd43616f8489b1abcbd6bee8854b0b5d4ee5f9"
+	},
+	"ci": {
+		"functional": {
+			"snow_landao": 48251018501,
+			"snow_lanpinInitial": 48251025510,
+			"snow_lanpinRetest": 48253100085,
+			"snow_liandao": 48251032269,
+			"snow_sanpin": 48251037994,
+			"snow_jiandao": 48251047189
+		},
+		"latency": {
+			"snow_landaoInitial": 48251054215,
+			"snow_landaoRemaining": 48253106950,
+			"snow_lanpinInitial": 48251060228,
+			"snow_lanpinRetest": 48253113205
+		},
+		"status": "passed within affected scope; not full release gate",
+		"functionalEvidence": [
+			{
+				"schema": "snow_landao",
+				"run": 48251018501,
+				"revision": "797f12053635a65d0f79f301324b60d35b2981df",
+				"status": "success",
+				"runtimes": ["1.13.1", "1.17.0"]
+			},
+			{
+				"schema": "snow_liandao",
+				"run": 48251032269,
+				"revision": "797f12053635a65d0f79f301324b60d35b2981df",
+				"status": "success",
+				"runtimes": ["1.13.1", "1.17.0"]
+			},
+			{
+				"schema": "snow_sanpin",
+				"run": 48251037994,
+				"revision": "797f12053635a65d0f79f301324b60d35b2981df",
+				"status": "success",
+				"runtimes": ["1.13.1", "1.17.0"]
+			},
+			{
+				"schema": "snow_jiandao",
+				"run": 48251047189,
+				"revision": "797f12053635a65d0f79f301324b60d35b2981df",
+				"status": "success",
+				"runtimes": ["1.13.1", "1.17.0"]
+			},
+			{
+				"schema": "snow_lanpin",
+				"run": 48253100085,
+				"revision": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+				"status": "success",
+				"runtimes": ["1.13.1", "1.17.0"]
+			}
+		],
+		"latencyEvidence": {
+			"preservedLandao": {
+				"contract": "unchanged-landao-cases-from-failed-run-audited-with-original-budgets",
+				"run": 48251054215,
+				"cases": [
+					{
+						"id": "radical",
+						"keys": "uwangyan",
+						"rounds": 200,
+						"first": {
+							"n": 8,
+							"p50": 2.4859529999994265,
+							"p95": 4.293674000000465,
+							"p99": 4.293674000000465,
+							"max": 4.293674000000465
+						},
+						"repeat": {
+							"n": 1592,
+							"p50": 2.259222000000591,
+							"p95": 2.534515999999712,
+							"p99": 2.957812999999078,
+							"max": 6.688449999999648
+						}
+					},
+					{
+						"id": "dense-prefix",
+						"keys": "mdd",
+						"rounds": 200,
+						"first": {
+							"n": 3,
+							"p50": 2.8153689999999187,
+							"p95": 4.75935500000196,
+							"p99": 4.75935500000196,
+							"max": 4.75935500000196
+						},
+						"repeat": {
+							"n": 597,
+							"p50": 2.412532000002102,
+							"p95": 4.434777000002214,
+							"p99": 4.639885000000504,
+							"max": 5.050323999999819
+						}
+					},
+					{
+						"id": "single-shape",
+						"keys": "bpov",
+						"rounds": 200,
+						"first": {
+							"n": 4,
+							"p50": 2.389368000000104,
+							"p95": 2.734346999997797,
+							"p99": 2.734346999997797,
+							"max": 2.734346999997797
+						},
+						"repeat": {
+							"n": 796,
+							"p50": 2.37786000000051,
+							"p95": 2.627767000001768,
+							"p99": 3.3945609999973385,
+							"max": 4.153483999998571
+						}
+					},
+					{
+						"id": "double",
+						"keys": "bpxk",
+						"rounds": 200,
+						"first": {
+							"n": 4,
+							"p50": 2.6231899999984307,
+							"p95": 6.006244000000152,
+							"p99": 6.006244000000152,
+							"max": 6.006244000000152
+						},
+						"repeat": {
+							"n": 796,
+							"p50": 3.898670000002312,
+							"p95": 5.801494999999704,
+							"p99": 6.288499000002048,
+							"max": 10.288832000002003
+						}
+					},
+					{
+						"id": "triple",
+						"keys": "erf",
+						"rounds": 200,
+						"first": {
+							"n": 3,
+							"p50": 2.6718829999990703,
+							"p95": 4.4077069999984815,
+							"p99": 4.4077069999984815,
+							"max": 4.4077069999984815
+						},
+						"repeat": {
+							"n": 597,
+							"p50": 2.516749999998865,
+							"p95": 4.100934999998572,
+							"p99": 4.572434000001522,
+							"max": 5.776107999998203
+						}
+					},
+					{
+						"id": "four",
+						"keys": "pmxw",
+						"rounds": 200,
+						"first": {
+							"n": 4,
+							"p50": 2.739624999998341,
+							"p95": 5.6170469999997295,
+							"p99": 5.6170469999997295,
+							"max": 5.6170469999997295
+						},
+						"repeat": {
+							"n": 796,
+							"p50": 3.632068999999319,
+							"p95": 5.589977000003273,
+							"p99": 5.922708000001876,
+							"max": 8.907733000000007
+						}
+					},
+					{
+						"id": "long-shape",
+						"keys": "sxfkG",
+						"rounds": 200,
+						"first": {
+							"n": 5,
+							"p50": 4.622840999996697,
+							"p95": 6.14506199999596,
+							"p99": 6.14506199999596,
+							"max": 6.14506199999596
+						},
+						"repeat": {
+							"n": 995,
+							"p50": 4.203230999999505,
+							"p95": 5.936518000002252,
+							"p99": 7.11944300000323,
+							"max": 10.33402400000341
+						}
+					},
+					{
+						"id": "long",
+						"keys": "khrmGHG",
+						"rounds": 200,
+						"first": {
+							"n": 7,
+							"p50": 7.754710000001069,
+							"p95": 14.108220000001893,
+							"p99": 14.108220000001893,
+							"max": 14.108220000001893
+						},
+						"repeat": {
+							"n": 1393,
+							"p50": 7.3348040000055335,
+							"p95": 13.377282000001287,
+							"p99": 13.878215000004275,
+							"max": 15.165285000002768
+						}
+					},
+					{
+						"id": "mixed",
+						"keys": "eHrHfS",
+						"rounds": 200,
+						"first": {
+							"n": 6,
+							"p50": 2.7571219999954337,
+							"p95": 5.151576999996905,
+							"p99": 5.151576999996905,
+							"max": 5.151576999996905
+						},
+						"repeat": {
+							"n": 1194,
+							"p50": 2.4803549999996903,
+							"p95": 5.106730000006792,
+							"p99": 5.50562699999864,
+							"max": 8.464804999995977
+						}
+					},
+					{
+						"id": "paging",
+						"keys": "b{Page_Down}{Page_Up}",
+						"rounds": 200,
+						"first": {
+							"n": 3,
+							"p50": 0.5420569999987492,
+							"p95": 2.807931000003009,
+							"p99": 2.807931000003009,
+							"max": 2.807931000003009
+						},
+						"repeat": {
+							"n": 597,
+							"p50": 0.4799940000011702,
+							"p95": 2.377441999997245,
+							"p99": 2.547900000005029,
+							"max": 2.713078000000678
+						}
+					},
+					{
+						"id": "editing",
+						"keys": "bpxko{BackSpace}",
+						"rounds": 200,
+						"first": {
+							"n": 6,
+							"p50": 4.151897000003373,
+							"p95": 5.957468000000517,
+							"p99": 5.957468000000517,
+							"max": 5.957468000000517
+						},
+						"repeat": {
+							"n": 1194,
+							"p50": 5.28826900000422,
+							"p95": 6.276750999997603,
+							"p99": 7.0664490000053775,
+							"max": 11.262501999997767
+						}
+					},
+					{
+						"id": "popping",
+						"keys": "bpovxkv",
+						"rounds": 200,
+						"first": {
+							"n": 7,
+							"p50": 2.846545000000333,
+							"p95": 3.1027029999968363,
+							"p99": 3.1027029999968363,
+							"max": 3.1027029999968363
+						},
+						"repeat": {
+							"n": 1393,
+							"p50": 2.5133090000017546,
+							"p95": 2.741013999999268,
+							"p99": 2.876019000002998,
+							"max": 4.083870000002207
+						}
+					},
+					{
+						"id": "buffered",
+						"keys": "bpxkerf  ",
+						"rounds": 200,
+						"first": {
+							"n": 9,
+							"p50": 3.3263289999958943,
+							"p95": 4.5069559999974445,
+							"p99": 4.5069559999974445,
+							"max": 4.5069559999974445
+						},
+						"repeat": {
+							"n": 1791,
+							"p50": 2.8397599999880185,
+							"p95": 5.997021999995923,
+							"p99": 6.663172999993549,
+							"max": 10.301680999997188
+						}
+					},
+					{
+						"id": "initial-pair-four-aux",
+						"keys": "yxoaai",
+						"rounds": 200,
+						"first": {
+							"n": 6,
+							"p50": 5.140140000003157,
+							"p95": 15.798027999990154,
+							"p99": 15.798027999990154,
+							"max": 15.798027999990154
+						},
+						"repeat": {
+							"n": 1194,
+							"p50": 5.612350000010338,
+							"p95": 13.350271999996039,
+							"p99": 14.553060999998706,
+							"max": 28.302201999991667
+						}
+					}
+				],
+				"remaining": [
+					"sentence",
+					"select-four",
+					"select-preferred",
+					"adaptive-append-shi",
+					"shengbi",
+					"shengbi-popping",
+					"functional-character"
+				],
+				"excluded": "sentence first traversal used obsolete input and failed; no samples from it are counted as valid"
+			},
+			"final": [
+				{
+					"schema": "snow_landao",
+					"run": 48253106950,
+					"status": "success",
+					"metadata": {
+						"date": "2026-12-09T07:38:51.549Z",
+						"ref": "working-tree",
+						"commit": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+						"sourceSha256": "4704984ab06164ecc2b476caaa4cb49d324025e8477ea003d2542475068cc883",
+						"dirty": "",
+						"rimeVersions": {
+							"snow_landao": "1.17.0"
+						},
+						"version": "0.3.14",
+						"binary": "/home/runner/work/rime-snow-pinyin/rime-snow-pinyin/output/latency-runtime/build/bin/rime_api_console",
+						"shared": "/home/runner/work/rime-snow-pinyin/rime-snow-pinyin/output/latency-runtime/librime/data/minimal",
+						"rounds": 200,
+						"casePattern": "^(sentence|select-four|select-preferred|adaptive-append-shi|shengbi|shengbi-popping|functional-character)$",
+						"casesSha256": "22c6f5ff718be33554daa14f8dc36abb5ce21f5e2c7699808bc393fc87b7a18b",
+						"consoleSha256": "65c6123723652614a7271194413b19123a480472c5cf836af823cf8968a1250b",
+						"platform": "linux",
+						"release": "7.0.0-1018-aws",
+						"arch": "x64",
+						"cpu": "Intel(R) Xeon(R) 6975P-C",
+						"metric": "单事件写入 stdin 至完整候选页及只读屏障返回的墙钟毫秒；包含 IPC、控制台序列化，不含界面绘制"
+					},
+					"first": {
+						"n": 41,
+						"p50": 3.898146999999881,
+						"p95": 9.91538600000058,
+						"p99": 21.3378870000015,
+						"max": 21.3378870000015,
+						"over16ms": 2,
+						"over50ms": 0,
+						"over100ms": 0
+					},
+					"repeat": {
+						"n": 8159,
+						"p50": 3.9824660000012955,
+						"p95": 10.161913999996614,
+						"p99": 19.574021000000357,
+						"max": 21.57581499999651,
+						"over16ms": 199,
+						"over50ms": 0,
+						"over100ms": 0
+					}
+				},
+				{
+					"schema": "snow_lanpin",
+					"run": 48253113205,
+					"status": "success",
+					"metadata": {
+						"date": "2026-12-09T07:39:47.606Z",
+						"ref": "working-tree",
+						"commit": "20ef8a26e4254ba9f4e94ec3024950213e48a537",
+						"sourceSha256": "4704984ab06164ecc2b476caaa4cb49d324025e8477ea003d2542475068cc883",
+						"dirty": "",
+						"rimeVersions": {
+							"snow_lanpin": "1.17.0"
+						},
+						"version": "0.3.14",
+						"binary": "/home/runner/work/rime-snow-pinyin/rime-snow-pinyin/output/latency-runtime/build/bin/rime_api_console",
+						"shared": "/home/runner/work/rime-snow-pinyin/rime-snow-pinyin/output/latency-runtime/librime/data/minimal",
+						"rounds": 200,
+						"casePattern": ".",
+						"casesSha256": "22c6f5ff718be33554daa14f8dc36abb5ce21f5e2c7699808bc393fc87b7a18b",
+						"consoleSha256": "65c6123723652614a7271194413b19123a480472c5cf836af823cf8968a1250b",
+						"platform": "linux",
+						"release": "7.0.0-1018-aws",
+						"arch": "x64",
+						"cpu": "Intel(R) Xeon(R) 6975P-C",
+						"metric": "单事件写入 stdin 至完整候选页及只读屏障返回的墙钟毫秒；包含 IPC、控制台序列化，不含界面绘制"
+					},
+					"first": {
+						"n": 117,
+						"p50": 3.5704590000023018,
+						"p95": 17.792216999994707,
+						"p99": 32.0972929999989,
+						"max": 34.586942999987514,
+						"over16ms": 7,
+						"over50ms": 0,
+						"over100ms": 0
+					},
+					"repeat": {
+						"n": 23283,
+						"p50": 3.4535679999971762,
+						"p95": 11.165094999996654,
+						"p99": 17.416764999994484,
+						"max": 27.1275980000064,
+						"over16ms": 398,
+						"over50ms": 0,
+						"over100ms": 0
+					}
+				}
+			]
+		},
+		"localStatic": {
+			"initialRelevantTests": 99,
+			"radicalLayoutIsolation": 2,
+			"comparison": 17,
+			"postLetterSchemaTests": 38,
+			"finalShortcutAndMigrationTests": {
+				"passed": 11,
+				"failed": 0
+			},
+			"pinyinSchemas": 11,
+			"generatedArtifacts": "fixed/owners, layout algebra, source mappings, radicals, keymaps, benchmark comparison, README and Gitee README validated"
+		}
+	}
+}
