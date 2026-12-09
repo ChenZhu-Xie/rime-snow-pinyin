@@ -1,11 +1,29 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { SpellingAlgebra } from "../../lib/algebra";
 import { initialPairCodes } from "../../lib/benchmark-schemes";
 import { rootPath } from "../../lib/paths";
 
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
 const auditAll = JSON.parse(read("config/shengbi-shortcuts.json")).schemas;
+
+test("兰拼字母伪音节仅生成三码全码，汉字完整及省调拼写保留", () => {
+	const algebra = new SpellingAlgebra(
+		rootPath("snow_lanpin.schema.yaml"),
+		"speller/algebra",
+	);
+	for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+		for (const marker of ["~", "~~"]) {
+			const codes = algebra.applyAll(marker + letter);
+			assert.equal(codes.length, 1, `${marker}${letter}`);
+			assert.match(codes[0], /^[a-z]{2}o$/u);
+		}
+	}
+	// 这个离线解析器只展开完整拼写与 derive，不枚举 abbrev。
+	assert.deepEqual(new Set(algebra.applyAll("gua4")), new Set(["gca", "gc"]));
+	assert.deepEqual(algebra.applyAll("~g"), ["gco"]);
+});
 
 for (const [schema, schemeId] of [
 	["snow_landao", "oc21-shape"],

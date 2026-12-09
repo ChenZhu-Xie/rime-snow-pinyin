@@ -243,6 +243,9 @@ speller:
   algebra:
     __include: /sanpin_algebra
     __append:
+      # 先派生汉字入口；~ 字母伪音节必须等全码输入，不能被缩成 gc 或 g。
+      - abbrev/^([a-z]).+$/$1/ # 简拼
+      - derive/^([a-z]{2})[ivuao]$/$1/ # 汉字音节无声调
       # 与键道共享二键基码，并统一追加轻声键 o；与轻声读音重合的字母槽由固顶优先覆盖。
       - xform/~{1,2}([bpmfdtnlgkhjqxzcsrywe])/$1co/
       - xform/~{1,2}v/xgo/
@@ -250,8 +253,6 @@ speller:
       - xform/~{1,2}u/xho/
       - xform/~{1,2}o/xdo/
       - xform/~{1,2}a/xwo/
-      - abbrev/^([a-z]).+$/$1/ # 简拼
-      - derive/[ivuao]$// # 无声调
 
 lookup_sanpin:
   tags: [pinyin]

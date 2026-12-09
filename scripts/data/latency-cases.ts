@@ -420,13 +420,13 @@ for (const [schema, keys, commit, source] of [
 	],
 	[
 		"snow_lanpin",
-		"bgxkkrf_smxw_ehrmGHG_.",
+		"bpxkerf_pmxw_khrmGHG_.",
 		"冰雪输入法充满希望中华人民共和国主席。",
 		"spec/snow_lanpin.test.yaml",
 	],
 	[
 		"snow_landao",
-		"bgxkkrf_smxw_ehrmGHG_.",
+		"bpxkerf_pmxw_khrmGHG_.",
 		"冰雪输入法充满希望中华人民共和国主席。",
 		"spec/snow_landao.test.yaml",
 	],
@@ -456,8 +456,8 @@ LATENCY_CASES.snow_yipin.push({
 
 // 四主码词长直选：在真实候选链上验证上屏，同时计入惰性菜单展开的耗时。
 for (const [schema, four, preferred, commit] of [
-	["snow_landao", "rgen", "pxfe", "科学发展观"],
-	["snow_lanpin", "rgen", "pxfe", "科学发展观"],
+	["snow_landao", "rgkn", "sxfk", "科学发展观"],
+	["snow_lanpin", "rgkn", "sxfk", "科学发展观"],
 	["snow_jiandao", "rgfn", "kxfq", "科学发展观"],
 	["snow_sanpin", "rgfn", "kxfq", "科学发展观"],
 	["snow_liandao", "rgkn", "sxfk", "科学发展观"],
