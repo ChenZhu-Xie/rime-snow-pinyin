@@ -50,6 +50,15 @@ local function input(code)
 end
 assert(bracket.processor.func(key("["), env) == snow.kAccepted and #commits == 0)
 assert(menu()[1].text == "不是" and #emitted == 3, "是桶非空时，上桶不参与，所有候选可选")
+local hint = require "snow.hint"
+local original = emitted
+emitted = {}
+local cursor = 0
+hint.func({ iter = function() return function()
+  cursor = cursor + 1; return original[cursor]
+end end }, { engine = env.engine })
+assert(#emitted == 3 and emitted[2].text == original[2].text,
+  "630 单键提示不能插入连接候选，使按 2 选中提示字")
 bracket.processor.func(key(snow.kBackSpace), env)
 input("bh"); bracket.processor.func(key("["), env)
 bracket.processor.func(key("v"), env)

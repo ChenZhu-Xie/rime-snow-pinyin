@@ -37,6 +37,11 @@ end
 ---@param translation Translation
 ---@param env HintEnv
 function filter.func(translation, env)
+  -- 单字连接有独立候选序列；630 提示字不能插入其选词数字对应的位置。
+  if env.engine.context:get_property("snow_bracket") == "1" then
+    for candidate in translation:iter() do yield(candidate) end
+    return
+  end
   local input = snow.current(env.engine.context) or ""
   local shape_input = env.engine.context:get_property("shape_input")
   local full_input = input
