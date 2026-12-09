@@ -585,9 +585,9 @@ for (const schema of [
 			source: "docs/adaptive-append-shi.md",
 		},
 		{
-			id: "bracket-learning",
+			id: "bracket-confirming",
 			keys: "b[2b[",
-			page: "便是",
+			page: "不是",
 			commit: "便是",
 			source: "docs/adaptive-append-shi.md",
 		},

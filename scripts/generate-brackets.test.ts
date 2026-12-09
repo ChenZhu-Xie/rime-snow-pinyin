@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { bracketSchemas, bracketSingleCodes } from "./generate-brackets";
 import { rootPath } from "./lib/paths";
 
-test("八套单字 [ 路由按实际布局及辅码生成，不借用其他方案的物理码", () => {
+test("五套 21×21 单字 [ 路由按实际布局及辅码生成，不借用其他方案的物理码", () => {
 	for (const [id, leaf] of [
 		["oc21-shape", "bhvuio"],
 		["oc21-tone", "bhavui"],
@@ -14,7 +14,7 @@ test("八套单字 [ 路由按实际布局及辅码生成，不借用其他方�
 		expect(
 			bracketSingleCodes(id, "不", "bu4").some((code) => code.startsWith(leaf)),
 		).toBe(true);
-	expect(Object.keys(bracketSchemas)).toHaveLength(8);
+	expect(Object.keys(bracketSchemas)).toHaveLength(5);
 });
 
 test("单字 [ 读音叶索引能区分标准码和同音异形，不截断长调笔码", () => {

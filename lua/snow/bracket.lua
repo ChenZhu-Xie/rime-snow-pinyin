@@ -1,5 +1,5 @@
 -- 单字连接处理器与过滤器
--- [ 先预览「是→上」，补辅可撤销；确认或下一声母顶屏时才学习并提交。
+-- [ 静态预览「是→上」，补辅可撤销；确认或下一声母顶屏时提交，不调频。
 
 local snow = require "snow.snow"
 local query = require "snow.bracket_query"
@@ -69,9 +69,6 @@ local function commit(env, next_key)
   local selected = context:get_selected_candidate()
   if not selected or not selected:get_genuine().type:match("^bracket_") then return snow.kAccepted end
   local text = selected.text
-  -- 使用简体规范词记录，前端可能已由 simplifier 显示成繁体。
-  local genuine = selected:get_genuine()
-  query.learn(env.bracket_query, genuine.text)
   if next_key then snow.handover = 1 end
   snow.commit_text(env.engine, text)
   context:clear()
@@ -183,20 +180,13 @@ function filter.func(translation, env)
     yield(candidate)
   end
   if #result > 0 then
-    -- 不在静态前六条上截断，学习过的低频词仍可提升，其他候选也可翻页选择。
+    -- 与 21×26 保持同样的静态候选上限。
     for _, row in ipairs(result) do emit(row.text, "bracket_match", snow.sub(row.text, -1, -1)) end
   else
     local count = 0
     for core in translation:iter() do
       if core._end == #context.input and utf8.len(core.text) == 1 and core.text:match("^[^%w%p%s]+$") then
         local text = core.text .. "是"
-        local first = snow.sub(core.text, 1, 1)
-        for reading, route in pairs(query.routes(env.bracket_query, input)) do
-          if route.characters[first] then
-            env.bracket_query.bracket_records[text] = { canonical = reading .. " shi4" }
-            break
-          end
-        end
         emit(text, "bracket_fallback", "是", core.comment ~= "" and " " .. core.comment or "")
         count = count + 1
         if count == 6 then break end

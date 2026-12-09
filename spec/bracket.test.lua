@@ -8,7 +8,7 @@ local function key(code)
     alt = function() return false end, super = function() return false end, caps = function() return false end }
 end
 local segment = { start = 0, _end = 1, selected_index = 0, has_tag = function(_, tag) return tag == "abc" end }
-local properties, options, commits, forwarded, updates = {}, {}, {}, {}, {}
+local properties, options, commits, forwarded = {}, {}, {}, {}
 local context = { input = "b", caret_pos = 1 }
 function context:get_property(k) return properties[k] or "" end
 function context:set_property(k, v) properties[k] = v end
@@ -24,28 +24,17 @@ Candidate = function(kind, first, last, text, comment)
   return { type = kind, _start = first, _end = last, text = text, comment = comment,
     get_genuine = function(self) return self end }
 end
-DictEntry = function() return {} end
-local learned = {}
+Memory = function() error("静态连接不能访问用户词典") end
+DictEntry = function() error("静态连接不能创建学习条目") end
 local env = { engine = { context = context, schema = { schema_id = "snow_landao", config = {
   get_string = function(_, k) if k == "word_length/layout" then return "21x21" end end,
 } }, commit_text = function(_, text) commits[#commits + 1] = text end,
   process_key = function(_, event) forwarded[#forwarded + 1] = event.keycode end } }
 bracket.processor.init(env)
 local q = env.bracket_query
-q.bracket_routes = "\nbhvu\tbu4\t不\tbhkf\tbhgh\nbhuu\tbu4\t布\tbhkf\tbhgh\nbkii\tbi4\t必\tbkkf\tbkgh\n"
+q.bracket_routes = "\nbhvu\tbu4\t不\nbhuu\tbu4\t布\nbkii\tbi4\t必\n"
 q.bracket_words = { ["bu4 shi4"] = { ["不是"] = 100, ["布是"] = 1 }, ["bi4 shi4"] = { ["必是"] = 10 },
   ["bu4 shang4"] = { ["不上"] = 1e9 } }
-q.bracket_fixed = { dict = {} }
-q.bracket_memory = { user_dict = { lookup_words = function(_, code)
-  local rows = learned[code] or {}
-  local index = 0
-  return { iter = function() return function() index = index + 1; return rows[index] end end }
-end }, start_session = function() end, finish_session = function() end,
-  update_userdict = function(_, entry, count, prefix)
-    assert(count == 1 and prefix == "")
-    updates[#updates + 1] = entry
-    learned[entry.custom_code:match("^(.-) $" )] = { { text = entry.text, weight = -5 } }
-  end }
 local fenv = { engine = env.engine }
 bracket.filter.init(fenv)
 local emitted = {}
@@ -69,35 +58,33 @@ assert(menu()[1].text == "不是" and #emitted == 1, "补辅按实际字形过�
 bracket.processor.func(key(snow.kBackSpace), env)
 assert(properties.shape_input == "" and properties.snow_bracket == "1")
 bracket.processor.func(key(snow.kBackSpace), env)
-assert(properties.snow_bracket == "" and context.input == "bh" and #updates == 0, "撤销不学习、不提交")
+assert(properties.snow_bracket == "" and context.input == "bh", "撤销不学习、不提交")
 input("b")
 bracket.processor.func(key("["), env); menu()
 context.selected = emitted[2]
 local chosen = context.selected.text
 bracket.processor.func(key("b"), env)
-assert(commits[1] == chosen and forwarded[1] == string.byte("b") and #updates == 1)
+assert(commits[1] == chosen and forwarded[1] == string.byte("b"))
+assert(properties.snow_bracket_learned == nil, "静态连接不能写入学习状态")
 assert(not snow.redispatching and snow.handover == nil)
 input("b"); bracket.processor.func(key("["), env)
-assert(menu()[1].text == chosen, "确认后的真实用户词权重应改变后续桶内排名")
-q.bracket_fixed.dict = { bhkf = { "不是" } }
-assert(menu()[1].text == "不是", "标准码固顶优先于学习，但不改变标准码本身")
-q.bracket_fixed.dict = {}
+assert(menu()[1].text == "不是", "选过其他候选也不能改变静态连接首选")
 bracket.processor.func(key(snow.kEscape), env)
-assert(context.input == "" and #updates == 1)
+assert(context.input == "")
 input("bh"); bracket.processor.func(key("["), env)
 menu(); bracket.processor.func(key(snow.kSpace), env)
-assert(#updates == 2 and #commits == 2)
+assert(#commits == 2)
 input("b"); options.buffered = true
 assert(bracket.processor.func(key("["), env) == snow.kNoop, "缓冲模式保持原有接口")
 options.buffered = false
--- 无是词时进入上桶；删除系统索引中的是词不应让学习词丢失。
-q.bracket_words = { ["bu4 shang4"] = { ["不上"] = 1 } }; learned = {}
+-- 无是词时进入上桶，桶间不能按总频率竞争。
+q.bracket_words = { ["bu4 shang4"] = { ["不上"] = 1 } }; q.bracket_result_input = nil
 bracket.processor.func(key("["), env)
 assert(menu()[1].text == "不上")
 bracket.processor.func(key(snow.kEscape), env)
 -- 三拼前两码补调进入原始音码；之后笔画进入 shape_input。
 env.engine.schema.schema_id = "snow_lanpin"
-input("bh"); q.bracket_routes = "\nbhavi\tbu4\t不\tbhkf\tbhgh\n"; q.bracket_route_input = nil
+input("bh"); q.bracket_routes = "\nbhavi\tbu4\t不\n"; q.bracket_route_input = nil
 bracket.processor.func(key("["), env)
 bracket.processor.func(key("a"), env)
 assert(context.input == "bha" and properties.shape_input == "")
@@ -106,6 +93,5 @@ assert(context.input == "bha" and properties.shape_input == "v")
 bracket.processor.func(key(snow.kBackSpace), env)
 bracket.processor.func(key(snow.kBackSpace), env)
 assert(context.input == "bh" and properties.snow_bracket == "1")
-q.bracket_memory.disconnect = function() end
 bracket.processor.fini(env)
-print("bracket: 桶间回退、自适应排序、固顶、读音／形码隔离、补辅撤销、顶屏学习及无预览写入通过")
+print("bracket: 静态桶间回退、读音／形码隔离、补辅撤销、顶屏确认及不访问学习接口通过")

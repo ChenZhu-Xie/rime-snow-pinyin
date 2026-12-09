@@ -1,4 +1,4 @@
-// 八套双拼的单字 [ 路由；系统词按实际读音共享，运行时合并用户学习。
+// 五套 21×21 的静态单字 [ 路由；21×26 继续使用原有连接索引。
 import {
 	createReadStream,
 	mkdirSync,
@@ -19,9 +19,6 @@ export const bracketSchemas: Record<string, BenchmarkSchemeId> = {
 	snow_liandao: "liandao",
 	snow_jiandao: "classic-shape",
 	snow_sanpin: "classic-tone",
-	snow_hedao: "rc26-shape",
-	snow_hepin: "rc26-tone",
-	snow_huandao: "huandao",
 };
 
 export function bracketSingleCodes(
@@ -86,15 +83,6 @@ if (import.meta.main) {
 	const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 	for (const [schema, id] of Object.entries(bracketSchemas)) {
 		if (only && schema !== only) continue;
-		const tails = ["shi4", "shang4"].map(
-			(reading) =>
-				pronunciationCodes(id, reading === "shi4" ? "是" : "上", [
-					reading,
-				]).find((row) => row.mainLength === 2 && row.auxiliaryLength === 0)
-					?.code,
-		);
-		if (tails.some((code) => !code))
-			throw new Error(`${schema}: missing tail code`);
 		const records = new Map<string, Set<string>>();
 		for (const [character, reading] of characters) {
 			if (
@@ -108,7 +96,7 @@ if (import.meta.main) {
 			)?.code;
 			if (!sound) continue;
 			for (const code of bracketSingleCodes(id, character, reading)) {
-				const key = `${code}\t${reading}\t${sound.slice(0, 2)}${tails[0]}\t${sound.slice(0, 2)}${tails[1]}`;
+				const key = `${code}\t${reading}`;
 				const values = records.get(key) ?? new Set<string>();
 				values.add(character);
 				records.set(key, values);
@@ -116,12 +104,11 @@ if (import.meta.main) {
 		}
 		write(
 			schema,
-			"# code leaf\treading\tcharacters\tshi standard\tshang standard\n" +
+			"# code leaf\treading\tcharacters\n" +
 				[...records]
 					.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 					.map(([key, chars]) => {
-						const [code, reading, shi, shang] = key.split("\t");
-						return `${code}\t${reading}\t${[...chars].sort().join("")}\t${shi}\t${shang}`;
+						return `${key}\t${[...chars].sort().join("")}`;
 					})
 					.join("\n") +
 				"\n",

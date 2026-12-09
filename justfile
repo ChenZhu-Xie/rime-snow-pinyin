@@ -6,7 +6,7 @@ benchmark-5500 *args:
 benchmark-heatmaps *args:
     bun scripts/generate-5500-keyboard-heatmaps.ts {{args}}
 
-# 八套双拼单字 [ 连接的读音、形辅与系统词索引。
+# 五套 21×21 单字 [ 静态连接的读音、形辅与系统词索引。
 brackets *args:
     bun scripts/generate-brackets.ts {{args}}
 
