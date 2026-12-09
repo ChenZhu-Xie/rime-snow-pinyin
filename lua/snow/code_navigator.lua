@@ -50,14 +50,22 @@ function navigator.logical_positions(input, word_length, schema_id)
 
   if word_length == 2 then
     if schema_id == "snow_liandao" and input_length >= 3
+        and not auxiliary_keys[input:sub(2, 2)]
         and ("aviuo"):find(input:sub(3, 3), 1, true) then
       -- 莲道声声空桶反序为 B₁B₁B₂B₂。
       return { math.min(input_length, 4), input_length >= 5 and input_length or 2 }
     end
     if (schema_id == "snow_huandao" or schema_id == "snow_hepin") and input_length >= 3
+        and not ("aeuio"):find(input:sub(2, 2), 1, true)
         and ("aeuio"):find(input:sub(3, 3), 1, true) then
       -- 鹮道与鹤拼标准二字词辅序均为 21，声声空桶反序为 B₁B₁B₂B₂。
       return { math.min(input_length, 4), input_length >= 5 and input_length or 2 }
+    end
+    if schema_id == "snow_hedao" and input_length >= 3
+        and not ("aeuio"):find(input:sub(2, 2), 1, true)
+        and ("aeuio"):find(input:sub(3, 3), 1, true) then
+      -- 鹤道标准二字词辅序为 12，声声空桶反序为 B₂B₂B₁B₁。
+      return { input_length >= 5 and input_length or 1, math.min(input_length, 4) }
     end
     if input_length >= 4 then
       positions[1] = 2
@@ -65,6 +73,7 @@ function navigator.logical_positions(input, word_length, schema_id)
       local first_then_second = schema_id == "snow_landao"
           or schema_id == "snow_lanpin"
           or schema_id == "snow_jiandao"
+          or schema_id == "snow_sanpin"
           or schema_id == "snow_hedao"
       if first_then_second then
         -- 当前双拼方案的二字全码：A1A1 A2A2 [B1 [B2]]。
@@ -132,18 +141,13 @@ function navigator.logical_positions(input, word_length, schema_id)
     auxiliary_positions = { 2, 1, 3 }
   elseif schema_id == "snow_sanpin" and word_length == 4 then
     auxiliary_positions = { 2, 3 }
-  elseif schema_id == "snow_hedao" and word_length == 3 then
-    auxiliary_positions = { 1, 2, 3 }
   elseif schema_id == "snow_hedao" and word_length == 4 then
-    auxiliary_positions = { 2, 4, 1 }
+    auxiliary_positions = { 2, 4 }
   elseif schema_id == "snow_huandao" and word_length == 4 then
     auxiliary_positions = { 4, 2 }
   elseif schema_id == "snow_hepin"
-      and word_length == 3 then
-    auxiliary_positions = { 1, 2, 3 }
-  elseif schema_id == "snow_hepin"
       and word_length == 4 then
-    auxiliary_positions = { 2, 1, 3 }
+    auxiliary_positions = { 2, 1 }
   else
     auxiliary_positions = { word_length, 1, 2 }
   end

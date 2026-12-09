@@ -5,7 +5,7 @@
 --   shape: 键道式部首形辅，物理键 avuio -> aeuio；
 --   tone:  第一个 B 为声调 12345 -> ieuao，后续 B 为五笔画；数字 1 独立进入部首码。
 -- 活动方案二／三／四字最优辅序分别为形 12/12/24、调 21/12/21。
--- 冰雪鹮道复用路由，通过配置使用带调布局与形辅 21/12/23。
+-- 冰雪鹮道复用路由，通过配置使用带调布局与形辅 21/12/42。
 
 local snow = require "snow.snow"
 local shape_completion = require "snow.shape_completion"
@@ -535,7 +535,7 @@ local function routes_for(input, segment, env)
   end
   if n >= 4 and all_in(input:sub(1, 3), 1, A) and contains(B, input:sub(4, 4))
       and third_vacant and all_in(input, 4, B) then
-    -- 第三音节 AU 空桶时，第四码直接作为三字词第二字辅码，回收为 AAA+B。
+    -- 第三音节 AU 空桶时，第四码起按本方案三字词标准辅序回收为 AAA+B。
     add_route(routes, "AAA+B", input:sub(1, 1) .. " " .. input:sub(2, 2) .. " " .. input:sub(3, 3), input:sub(4), 3)
   end
   if n >= 4 and all_in(input:sub(1, 4), 1, A) and all_in(input, 5, B) then

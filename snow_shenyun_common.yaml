@@ -209,7 +209,7 @@ speller:
     - match: "^[bpmfdtnlgkhjqwvxrzcsy][a-z][aeuio]{3}$"
       accept: "[aeuio]"
       strategy: append
-    # 二、三、四字词的四码主码后依次追加 B1、B2（其中二字词实际为 B2、B1）。
+    # 二、三、四字词的四码主码后依次追加两辅（具体字位顺序由各方案 translator/*_auxiliary_order 决定）。
     - match: "^[bpmfdtnlgkhjqwvxrzcsy][a-z][bpmfdtnlgkhjqwvxrzcsy][a-z]$"
       accept: "[aeuio]"
       strategy: append
