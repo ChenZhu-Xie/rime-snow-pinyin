@@ -201,7 +201,7 @@ deploy:
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       - send: cm
-        assert: cand[1].text == "坡" and has("拼")
+        assert: cand[1].text == "聪" and has("拼")
       - send: qx
         assert: cand[1].text == "秋" and has("掐")
       - send: qn
@@ -286,7 +286,7 @@ deploy:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
       - send: bmxlcm
-        assert: commit == "冰雪" and cand[1].text == "坡"
+        assert: commit == "冰雪" and cand[1].text == "聪"
       # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
       - send: bmxlbmxl
         assert: commit == "冰雪" and cand[1].text == "冰雪"
@@ -294,7 +294,7 @@ deploy:
         assert: commit == "输入法" and cand[1].text == "冰雪"
       # 写在 xlo 有明确三级固顶，下一声母顶出后显示新的二码固顶。
       - send: xlocm
-        assert: (commit == "写" and cand[1].text == "坡") or error(failure_probe())
+        assert: (commit == "写" and cand[1].text == "聪") or error(failure_probe())
       - send: bmxl;
         assert: commit == "冰雪的"
       - send: bmxl/

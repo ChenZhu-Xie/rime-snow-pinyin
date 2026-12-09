@@ -32,6 +32,7 @@ bd	本
 be	并
 bf	宾
 bi	比
+bj	崩
 bk	波
 bl	报
 bli	抱
@@ -51,10 +52,14 @@ cj	曾
 ck	错
 cl	草
 cm	从
+co	参
+cp	脆
+cpi	催
 ct	存
 cu	粗
 cx	才
 cxu	猜
+cy	凑
 da	大
 dai	打
 de	定
@@ -73,10 +78,12 @@ dmo	懂
 dn	当
 do	但
 dp	对
+dq	丢
 dr	断
 dru	短
 ds	点
 dso	店
+dt	顿
 du	度
 duo	读
 dw	爹
@@ -86,6 +93,7 @@ dy	都
 dz	调
 dzi	掉
 fa	发
+fb	恰
 fc	非
 fca	飞
 fd	分
@@ -109,10 +117,12 @@ fsi	钱
 ft	群
 fu	夫
 fv	确
-fw	切
+fw	且
+fy	否
 fz	瞧
 gc	给
 gd	跟
+ge	怪
 gg	光
 gh	个
 ghe	歌
@@ -129,6 +139,7 @@ gpi	贵
 gr	关
 gru	管
 gs	挂
+gt	滚
 gu	姑
 gx	该
 gxa	改
@@ -141,7 +152,8 @@ he	坏
 hg	黄
 hh	和
 hho	喝
-hj	哼
+hj	横
+hjo	哼
 hk	或
 hka	活
 hko	火
@@ -154,7 +166,8 @@ hri	换
 hs	话
 hse	画
 hsi	花
-hu	护
+ht	婚
+hu	乎
 hx	还
 hy	后
 ja	啊
@@ -177,6 +190,7 @@ ji	几
 jiu	急
 jk	哦
 jko	噢
+jl	傲
 jo	安
 joi	按
 jp	据
@@ -185,6 +199,7 @@ jr	卷
 js	见
 jsa	贱
 jsi	件
+jt	均
 jv	觉
 jw	接
 jwa	姐
@@ -193,15 +208,19 @@ jxo	哎
 jy	偶
 jz	叫
 jzu	教
+ka	卡
 kd	肯
 ke	快
 kee	块
+kg	况
 kh	刻
 kj	坑
+kk	扩
 kl	靠
 klu	考
 km	空
 ko	看
+kp	亏
 kr	宽
 ks	跨
 kt	困
@@ -209,6 +228,7 @@ ku	苦
 kx	开
 ky	口
 la	拉
+lb	俩
 lc	类
 lci	累
 le	领
@@ -233,7 +253,9 @@ ls	连
 lsu	脸
 lt	论
 lu	路
+lv	略
 lw	列
+lx	赖
 ly	露
 lye	楼
 lz	料
@@ -248,12 +270,14 @@ mdi	们
 me	名
 mf	民
 mh	么
+mi	米
 mj	梦
 mk	莫
 ml	毛
 mo	满
 ms	面
 mu	目
+mw	灭
 mx	买
 mxu	卖
 my	某
@@ -262,17 +286,20 @@ mzu	秒
 na	哪
 nai	拿
 nc	内
+nd	嫩
 ne	宁
 nf	您
 ng	娘
 nh	呢
 ni	你
 nj	能
+nk	诺
 nl	脑
 nlo	闹
 nm	浓
 no	难
 np	女
+nq	扭
 nr	暖
 ns	年
 nu	怒
@@ -292,9 +319,10 @@ pnu	胖
 po	盘
 ps	片
 pu	普
+pw	撇
 px	排
 pxi	拍
-pz	票
+pz	飘
 qa	查
 qd	真
 qg	装
@@ -307,6 +335,7 @@ qio	只
 qj	正
 qk	桌
 ql	找
+qlo	照
 qm	种
 qo	展
 qoo	站
@@ -323,12 +352,17 @@ rd	任
 rh	热
 ri	日
 rj	仍
+rk	若
+rka	弱
 rl	绕
+rm	容
 ro	然
+rp	锐
 rr	软
 rt	润
 ru	如
 ry	肉
+sa	撒
 sd	森
 sh	色
 si	死
@@ -341,11 +375,15 @@ spi	岁
 sr	算
 st	孙
 su	诉
+sx	赛
+sy	搜
 ta	她
 tao	它
 te	听
 th	特
 ti	体
+tj	腾
+tjo	疼
 tk	拖
 tl	逃
 tm	同
@@ -355,6 +393,7 @@ tp	退
 tpu	腿
 tr	团
 ts	天
+tt	吞
 tu	图
 tw	铁
 twa	贴
@@ -365,6 +404,7 @@ tzo	跳
 va	沙
 vc	谁
 vd	身
+vdo	神
 ve	摔
 vg	双
 vh	社
@@ -381,6 +421,7 @@ vs	刷
 vt	顺
 vu	数
 vua	书
+vx	晒
 vy	手
 vya	收
 vyo	瘦
@@ -394,6 +435,7 @@ wi	以
 wia	已
 wk	哟
 wl	要
+wlo	咬
 wm	用
 wo	眼
 wp	于
@@ -410,7 +452,7 @@ xa	差
 xd	趁
 xh	车
 xj	成
-xl	朝
+xl	超
 xm	重
 xn	常
 xno	唱
@@ -472,6 +514,8 @@ zo	赞
 zoo	咱
 zp	最
 zpo	嘴
+zr	钻
+zt	尊
 zu	组
 zx	再
 zy	走
@@ -928,11 +972,11 @@ cn	藏 C c
 db	∅ D d
 xp	垂 E e
 fn	方 F f
-gn	∅ G g
+gn	刚 G g
 hn	行 H h
 xx	拆 I i
 jn	昂 J j
-kn	∅ K k
+kn	康 K k
 ln	浪 L l
 mn	忙 M m
 nn	∅ N n
@@ -947,4 +991,4 @@ vn	上 V v
 wn	样 W w
 xk	∅ X x
 yj	∅ Y y
-zn	∅ Z z
+zn	脏 Z z

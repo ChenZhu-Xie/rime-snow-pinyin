@@ -14,6 +14,7 @@ bn	般
 bp	背
 bq	并
 br	便
+bs	拔
 bt	必
 bw	部
 bx	吧
@@ -24,12 +25,12 @@ cb	批
 cd	曾
 ce	碰
 cf	盘
-cg	词
+cg	皮
 ch	旁
 cj	普
 ck	平
 cl	赔
-cm	坡
+cm	聪
 cn	拍
 cp	测
 cq	错
@@ -38,6 +39,7 @@ cs	爬
 cw	怕
 cx	擦
 cy	胖
+cz	催
 d	到
 db	低
 dd	等
@@ -63,8 +65,11 @@ e	是
 eb	师
 ed	少
 ee	胜
+ef	闪
 eg	时
+eh	赏
 ej	数
+ek	神
 el	谁
 em	身
 en	山
@@ -86,7 +91,7 @@ fn	翻
 fp	费
 fq	份
 fr	范
-fs	乏
+fs	否
 fw	父
 fy	放
 fz	飞
@@ -107,15 +112,18 @@ gr	干
 gs	寡
 gw	够
 gx	沟
-gy	盖
+gy	怪
 gz	规
 h	会
+hb	乎
+hd	毫
 he	耗
 hf	缓
 hh	行
 hj	湖
 hk	很
 hl	和
+hm	婚
 hn	慌
 hq	或
 hr	换
@@ -147,7 +155,7 @@ jz	接
 k	中
 kb	之
 kd	找
-ke	证
+ke	照
 kf	转
 kg	只
 kh	掌
@@ -185,6 +193,7 @@ m	没
 md	毛
 me	梦
 mf	满
+mg	米
 mh	忙
 mj	母
 mk	门
@@ -194,6 +203,7 @@ mp	妹
 mq	莫
 mr	慢
 ms	某
+mt	秘
 mw	目
 mx	吗
 my	卖
@@ -204,12 +214,15 @@ ne	闹
 nf	难
 ng	泥
 nh	娘
+nj	努
 nk	您
 np	内
-nq	宁
+nq	诺
 nr	念
 ns	拿
+nt	逆
 nw	怒
+ny	奈
 nz	呢
 p	出
 pb	吃
@@ -217,10 +230,12 @@ pd	程
 pf	传
 pg	持
 ph	长
+pj	楚
 pk	重
 pl	垂
 pm	春
 pn	穿
+pp	彻
 pq	趁
 pr	串
 ps	查
@@ -231,10 +246,12 @@ pz	车
 q	起
 qb	期
 qd	取
+qe	趣
 qf	钱
 qg	其
 qh	抢
 qk	情
+ql	且
 qm	轻
 qn	千
 qp	切
@@ -242,6 +259,7 @@ qq	亲
 qr	劝
 qs	求
 qt	器
+qw	恰
 qx	秋
 qz	缺
 r	人
@@ -249,12 +267,12 @@ rd	儿
 re	二 2
 rf	软
 rh	昂
-rk	忍
+rk	容
 rl	额
 rm	恩
 rn	安
 rp	热
-rq	认
+rq	若
 rr	暗
 rs	偶
 rw	入
@@ -266,6 +284,7 @@ sd	考
 se	靠
 sf	散
 sg	死
+sh	狂
 sj	苦
 sk	肯
 sl	渴
@@ -274,9 +293,10 @@ sn	三 3
 sp	色
 sq	送
 sr	算
+ss	卡
 st	四 4
 sw	诉
-sx	夸
+sx	搜
 sy	快
 sz	虽
 t	他
@@ -290,9 +310,10 @@ tj	图
 tk	统
 tl	铁
 tm	听
-tn	添
+tn	汤
 tp	退
 tq	痛
+tr	叹
 ts	投
 tt	替
 tw	透
@@ -336,9 +357,11 @@ yd	于
 ye	要
 yf	眼
 yg	以
+yh	阳
 yk	云
 yl	爷
 ym	应
+yn	烟
 yp	业
 yq	运
 yr	院
@@ -351,16 +374,21 @@ yz	约
 z	在
 zb	资
 zd	早
-ze	赠
+ze	造
 zf	咱
 zg	紫
+zh	载
 zj	组
 zk	怎
 zl	则
+zm	尊
+zn	灾
+zp	醉
 zq	做
 zr	赞
 zs	走
 zt	字
+zw	奏
 zy	藏
 bei	抱
 bnv	帮
@@ -375,6 +403,7 @@ dfu	短
 djo	读
 dro	店
 dtu	第
+dxu	丢
 dyu	戴
 dzu	的
 eba	书
@@ -382,9 +411,12 @@ enu	删
 epi	睡
 ewo	瘦
 exa	刷
+eyo	晒
 fru	饭
 gfa	敢
+gka	滚
 gmo	跟
+gni	刚
 gwi	挂
 gzv	歌
 hhv	黄
@@ -410,6 +442,7 @@ kxi	抓
 ldv	聊
 lfu	脸
 lpi	累
+lsi	俩
 lsu	留
 lsv	楼
 lza	了
@@ -418,6 +451,7 @@ mha	买
 mwo	骂
 mxa	妈
 nzi	捏
+pcv	超
 psa	丑
 qko	请
 rfi	俺
@@ -426,12 +460,14 @@ rmo	噢
 rno	哎
 rpo	呃
 rpu	饿
+rqa	弱
 rri	按
 rwi	肉
 ryo	唉
 ryu	爱
 spi	岁
 syv	块
+tdo	疼
 thu	躺
 tlu	腿
 tza	贴
@@ -443,6 +479,7 @@ xfu	选
 xga	洗
 xlo	写
 xnu	先
+ydo	咬
 ydv	与
 yfv	远
 yga	已
@@ -509,7 +546,7 @@ bvi	不过
 bvo	不可
 bvu	并不
 bvv	便于
-ca	皮
+ca	参
 caa	曾经
 cai	排除
 cao	才能
@@ -1117,27 +1154,27 @@ bxu	八 8
 egu	十 10
 # 字母
 bc	包 B b
-cc	∅ C c
+cc	飘 C c
 dc	刀 D d
 ec	声 E e
 fc	风 F f
 gc	∅ G g
 hc	哼 H h
 jc	教 J j
-kc	争 K k
+kc	招 K k
 lc	∅ L l
 mc	∅ M m
 nc	∅ N n
 pc	称 P p
 qc	区 Q q
-rc	∅ R r
+rc	扔 R r
 sc	坑 S s
 tc	挑 T t
 wc	∅ W w
 xc	须 X x
 xd	许 O o
 xg	喜 V v
-xh	∅ U u
+xh	响 U u
 xl	学 I i
 xw	夏 A a
 yc	腰 Y y

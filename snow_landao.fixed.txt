@@ -12,12 +12,14 @@ bn	办
 bp	并
 bq	表
 bs	吧
+bt	崩
 by	北
 bz	报
 c	此
 cb	品
 cd	测
-cf	批
+ce	聪
+cf	皮
 cg	破
 ch	普
 cj	错
@@ -26,9 +28,11 @@ cl	偏
 cm	旁
 cn	盘
 cp	平
-cq	票
+cq	飘
+cr	脆
 cs	怕
 ct	曾
+cw	凑
 cx	存
 cy	赔
 cz	跑
@@ -37,6 +41,7 @@ db	断
 dd	地
 de	动
 df	第
+dg	丢
 dh	度
 dj	多
 dk	带
@@ -49,11 +54,13 @@ dr	队
 ds	打
 dt	等
 dw	都
+dx	顿
 dz	倒
 e	是
 ed	社
 ef	时
 eh	数
+ek	晒
 el	身
 em	尚
 en	山
@@ -73,6 +80,7 @@ fm	放
 fn	反
 fs	乏
 ft	风
+fw	否
 fy	飞
 g	过
 gb	关
@@ -82,17 +90,20 @@ gh	姑
 gj	国
 gk	该
 gl	跟
+gm	刚
 gn	干
+gp	怪
 gq	光
 gr	规
 gt	颈
 gw	够
+gx	滚
 gz	告
 h	会
 hb	缓
 hd	和
 he	红
-hh	护
+hh	乎
 hj	或
 hk	海
 hl	很
@@ -102,15 +113,17 @@ hp	坏
 hq	黄
 hr	回
 hs	哈
-ht	哼
+ht	横
 hw	候
+hx	婚
 hy	黑
-hz	耗
+hz	毫
 j	就
 jb	今
 jd	家
 jf	及
 jg	九 9
+jh	均
 jk	觉
 jl	间
 jm	江
@@ -143,6 +156,7 @@ lf	理
 lg	流
 lh	路
 lj	落
+lk	略
 ll	连
 lm	量
 ln	蓝
@@ -156,7 +170,9 @@ lx	论
 ly	类
 lz	姥
 m	没
+mb	敏
 md	么
+mf	米
 mg	莫
 mh	目
 mk	买
@@ -174,7 +190,9 @@ nb	您
 nd	呢
 ne	浓
 nf	泥
+ng	扭
 nh	怒
+nj	诺
 nk	乃
 nl	念
 nm	娘
@@ -189,19 +207,21 @@ pb	传
 pd	车
 pe	重
 pf	吃
-ph	初
+ph	楚
 pk	拆
 pl	趁
 pm	长
+pn	缠
 pq	床
 pr	垂
 ps	差
 pt	程
 pw	愁
 px	春
-pz	朝
+pz	超
 q	起
 qb	亲
+qd	恰
 qe	穷
 qf	其
 qg	求
@@ -216,30 +236,38 @@ qt	权
 r	人
 rb	软
 rd	热
+re	容
 rg	哦
 rh	入
+rj	若
 rk	爱
 rl	认
 rm	让
 rn	安
+rr	锐
 rs	啊
 rt	仍
 rw	肉
 rx	润
 ry	儿
-rz	绕
+rz	傲
 s	可
 sb	算
 sd	色
 se	空
 sf	死
 sh	苦
-sj	锁
+sj	扩
+sk	赛
 sl	肯
+sm	康
 sn	三 3
 sp	快
+sq	况
 sr	虽
+ss	卡
 st	坑
+sw	搜
 sx	孙
 sz	靠
 t	他
@@ -256,7 +284,9 @@ tp	听
 tq	条
 tr	退
 ts	它
+tt	腾
 tw	透
+tx	吞
 tz	逃
 w	我
 wg	握
@@ -294,18 +324,21 @@ yt	原
 yw	又
 yz	要
 z	在
+zb	钻
 zd	则
 ze	总
 zf	资
 zh	组
 zj	做
+zk	灾
 zl	怎
-zm	藏
+zm	脏
 zn	赞
 zr	嘴
 zs	扎
 zt	增
 zw	走
+zx	尊
 zz	早
 blo	变
 blv	本
@@ -314,6 +347,7 @@ bzu	包
 cki	拍
 cku	猜
 cmu	胖
+cri	催
 csi	擦
 csu	爬
 dbu	短
@@ -326,6 +360,7 @@ dku	戴
 dlo	店
 dqi	掉
 eha	书
+elo	神
 enu	删
 ewa	收
 ewo	瘦
@@ -345,6 +380,7 @@ hdo	喝
 hja	活
 hjo	火
 hlo	恨
+hto	哼
 jbu	近
 jca	姐
 jda	加
@@ -359,8 +395,10 @@ kdu	者
 kfa	纸
 kfo	只
 kno	站
+kzo	照
 lbu	乱
 lda	了
+ldi	俩
 lgu	留
 llu	脸
 lmo	亮
@@ -381,6 +419,7 @@ qpo	请
 rdo	额
 rdu	饿
 rgo	噢
+rja	弱
 rko	哎
 rli	恩
 rni	按
@@ -394,6 +433,7 @@ tca	贴
 teo	痛
 tqo	跳
 tru	腿
+tto	疼
 wgo	喔
 wmo	忘
 wno	完
@@ -411,6 +451,7 @@ ykv	越
 ypo	赢
 yrv	与
 ytv	远
+yzo	咬
 zfo	字
 zji	坐
 zno	咱
@@ -686,7 +727,7 @@ bvi	不过
 bvo	不可
 bvu	并不
 bvv	便于
-ca	皮
+ca	参
 caa	曾经
 cai	排除
 cao	才能
@@ -1295,7 +1336,7 @@ bsu	八 8
 efu	十 10
 # 字母
 bc	别 B b
-cc	∅ C c
+cc	撇 C c
 dc	爹 D d
 ec	刷 E e
 gc	挂 G g
@@ -1303,9 +1344,9 @@ hc	化 H h
 jc	接 J j
 kc	抓 K k
 lc	列 L l
-mc	∅ M m
+mc	灭 M m
 nc	捏 N n
-qc	切 Q q
+qc	且 Q q
 sc	跨 S s
 tc	铁 T t
 xc	些 X x
