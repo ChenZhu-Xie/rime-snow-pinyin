@@ -71,7 +71,7 @@ deploy:
       - send: "go"
         assert: cand[1].text == "高" and commit == nil
       - send: "yv"
-        assert: cand[1].text == "一" and commit == nil
+        assert: cand[1].text == "有" and commit == nil
       - send: "caa"
         assert: cand[1].text == "曾经" and commit == nil
       - send: "caab"
@@ -148,7 +148,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "都《"
+        assert: commit == "到《"
   entry_contract:
     tests:
       # 生僻字退出三级固顶后仍可通过合法音形码找到。
@@ -192,12 +192,12 @@ deploy:
         assert: has("自行车")
       # 固顶词
       - send: d
-        assert: cand[1].text == "都"
+        assert: cand[1].text == "到"
       - send: p
-        assert: cand[1].text == "跑"
+        assert: cand[1].text == "平"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "p]"
-        assert: commit == "跑跑"
+        assert: commit == "平平"
       - send: "p["
         assert: commit == nil and cand[1].text == "怕是"
       - send: xh
@@ -212,8 +212,10 @@ deploy:
       - send: xg
         assert: (cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       # 阿拉伯数字紧跟对应汉字数字，不覆盖原有首选。
-      - send: xj
+      - send: xjv
         assert: cand[1].text == "二" and cand[2].text == "2"
+      - send: sv
+        assert: cand[1].text == "三" and cand[2].text == "3"
       - send: qkv
         assert: cand[1].text == "七" and cand[2].text == "7"
       - send: lgv
@@ -235,7 +237,7 @@ deploy:
         assert: cand[1].text == "誓师"
       # 缓冲造词
       - send: "{Control+b}jp mz  jpmz"
-        assert: (cand[1].text == "长毛") or error(failure_probe())
+        assert: (cand[1].text == "常毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
       - send: yx

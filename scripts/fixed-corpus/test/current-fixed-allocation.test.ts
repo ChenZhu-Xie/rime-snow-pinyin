@@ -36,11 +36,21 @@ test("拼系多字词按本地调键取声1调2调3，不继承上游字面编�
 	assert.equal(toneMultiwordCode("p", ["cheng1", "shang4"]), undefined);
 });
 
-test("六套当前布局均独立选满一简，并排除领域字词及重复简码", () => {
+test("八套双拼均独立选满一简且单字排除领域字并无重复占码", () => {
+	const currentOnly = new Set([
+		"landao",
+		"lanpin",
+		"liandao",
+		"hedao",
+		"hepin",
+		"huandao",
+	]);
 	for (const id of [
 		"landao",
 		"lanpin",
 		"liandao",
+		"jiandao",
+		"sanpin",
 		"hedao",
 		"hepin",
 		"huandao",
@@ -66,7 +76,11 @@ test("六套当前布局均独立选满一简，并排除领域字词及重复�
 		for (const [code, values] of rows)
 			for (const word of values.split(" ")) {
 				if (!/^\p{Script=Han}+$/u.test(word)) continue;
-				assert.ok(isCurrentGeneralFixedWord(word), `${schema} ${code} ${word}`);
+				if (currentOnly.has(id) || [...word].length === 1)
+					assert.ok(
+						isCurrentGeneralFixedWord(word),
+						`${schema} ${code} ${word}`,
+					);
 				assert.ok(!seen.has(word), `${schema} ${word} 重复占码`);
 				seen.add(word);
 			}

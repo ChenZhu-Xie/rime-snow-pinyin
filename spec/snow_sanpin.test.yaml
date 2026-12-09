@@ -188,7 +188,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "都《"
+        assert: commit == "到《"
   entry_contract:
     tests:
       # 生僻字移出默认固顶，词典输入路径仍保留。
@@ -257,12 +257,12 @@ deploy:
         assert: has("自行车")
       # 固顶词
       - send: d
-        assert: cand[1].text == "都"
+        assert: cand[1].text == "到"
       - send: p
-        assert: cand[1].text == "跑"
+        assert: cand[1].text == "平"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "p]"
-        assert: commit == "跑跑"
+        assert: commit == "平平"
       - send: "p["
         assert: commit == nil and cand[1].text == "怕是"
       - send: xh
@@ -274,8 +274,8 @@ deploy:
         assert: cand[1].text == "B" and cand[2].text == "b"
       - send: xgo
         assert: cand[1].text == "V" and cand[2].text == "v"
-      # 一至四沿用已有数字汉字短码，其余数字使用完整声韵调码。
-      - send: xj
+      # 数字别名优先复用已有最短汉字数字固顶码，其余使用完整声韵调码。
+      - send: xja
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: wju
         assert: cand[1].text == "五" and cand[2].text == "5"

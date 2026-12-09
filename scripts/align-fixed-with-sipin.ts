@@ -1,28 +1,24 @@
-import { connectorShortcutPlan } from "./lib/connector-shortcuts";
-import { selectCurrentCharacters } from "./lib/current-fixed-characters";
-import {
-	filterGeneralFixedContent,
-	generalCharacterPriority,
-	isGeneralFixedWord,
-	isCurrentGeneralFixedWord,
-	normalizeFixedSections,
-} from "./lib/fixed-vocabulary";
-import { compareFunctional } from "./lib/shortcut-preference";
-import {
-	firstStrokeKey,
-	jointToneCharacters,
-	migrateShengbiFixed,
-	shengbiAudit,
-	shengbiCharacters,
-} from "./lib/shengbi";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SpellingAlgebra } from "./lib/algebra";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { characterReadingPriorities } from "./lib/character-reading-priorities";
+import { connectorShortcutPlan } from "./lib/connector-shortcuts";
+import { selectCurrentCharacters } from "./lib/current-fixed-characters";
 import { addNumberAliases, numeralReadings } from "./lib/fixed-number-aliases";
-import { loadVacancyFallbackSyllables } from "./lib/runtime-vacancy";
+import {
+	filterGeneralFixedContent,
+	isCurrentGeneralFixedWord,
+	normalizeFixedSections,
+} from "./lib/fixed-vocabulary";
+import {
+	jointToneCharacters,
+	migrateShengbiFixed,
+	shengbiAudit,
+	shengbiCharacters,
+} from "./lib/shengbi";
+import { compareFunctional } from "./lib/shortcut-preference";
 import {
 	selectThreeKeyFixed,
 	type ThreeKeyFixedCandidate,
@@ -31,17 +27,8 @@ import {
 	mergeDictionaries,
 	readDictionary,
 	readShapeCodes,
-	toneOf,
-	wordLength,
 } from "./固顶编译器";
 import { isDirectlyComposableFixedWord } from "./固顶替代";
-
-interface Priority {
-	word: string;
-	reading: string;
-	level: number;
-	order: number;
-}
 
 interface Target {
 	schema: string;
@@ -106,16 +93,9 @@ function read(path: string): string {
 	return readFileSync(resolve(root, path), "utf8").replace(/\r\n/gu, "\n");
 }
 
-const readings = new Map<string, string[]>();
-const readingSource = read("scripts/data/tygf-pinyin.tsv");
-const readingPriorities = characterReadingPriorities(readingSource);
-// 原始读音顺序仍用于解释四拼的显式固顶，权重排序只作用于兜底候选。
-for (const line of readingSource.trim().split("\n")) {
-	const [word, reading] = line.split("\t");
-	const values = readings.get(word) ?? [];
-	values.push(reading);
-	readings.set(word, values);
-}
+const readingPriorities = characterReadingPriorities(
+	read("scripts/data/tygf-pinyin.tsv"),
+);
 
 const dictionaryFiles = [
 	"snow_pinyin.dict.yaml",
@@ -150,16 +130,6 @@ function replacementShapeCodes() {
 	return shape_codes_cache;
 }
 
-let legacySipin: { algebra: SpellingAlgebra; lines: string[] } | undefined;
-function legacyReference() {
-	return (legacySipin ??= {
-		algebra: new SpellingAlgebra(
-			resolve(root, "snow_sipin.schema.yaml"),
-			"speller/algebra",
-		),
-		lines: filterGeneralFixedContent(read("snow_sipin.fixed.txt")).split("\n"),
-	});
-}
 const shenyunLetters = JSON.parse(
 	read("config/shenyun-21x26-letter-buckets.json"),
 ) as {
@@ -184,311 +154,23 @@ const keytaoLetterByCode = new Map(
 		],
 	].map((entry) => [entry.code, entry.letter]),
 );
-const numberWordByDigits = new Map([
-	["0", "零"],
-	["1", "一"],
-	["2", "二"],
-	["3", "三"],
-	["4", "四"],
-	["5", "五"],
-	["6", "六"],
-	["7", "七"],
-	["8", "八"],
-	["9", "九"],
-	["10", "十"],
-]);
 
-function firstWord(value: string): string {
-	return value.split(" ")[0] ?? "";
-}
-
-function singlePriorities(): Priority[] {
-	const { algebra: sipinAlgebra, lines: sipinLines } = legacyReference();
-	const result: Priority[] = [];
-	let order = 0;
-	for (const line of sipinLines) {
-		if (line.startsWith("#")) break;
-		if (!line.includes("\t")) continue;
-		const [code, candidates] = line.split("\t");
-		const word = firstWord(candidates);
-		if ([...word].length !== 1) continue;
-		for (const reading of readings.get(word) ?? []) {
-			if (
-				sipinAlgebra.applyAll(reading).some((value) => value.startsWith(code))
-			) {
-				result.push({ word, reading, level: code.length, order });
-			}
-		}
-		order += 1;
-	}
-	return result;
-}
-
-function oneKeyReferences(
-	targetAlgebra: SpellingAlgebra,
-	legacy = false,
-): Map<string, string> {
-	if (!legacy) return selectCurrentCharacters(targetAlgebra, 1);
-	const { algebra: sipinAlgebra, lines: sipinLines } = legacyReference();
-	const result = new Map<string, string>();
-	for (const line of sipinLines) {
-		if (line.startsWith("#") || !line.includes("\t")) continue;
-		const [code, candidates] = line.split("\t");
-		if (code.length !== 1) continue;
-		const word = firstWord(candidates);
-		const reading = (readings.get(word) ?? []).find((value) =>
-			sipinAlgebra.apply(value).startsWith(code),
-		);
-		if (!reading) continue;
-		const targetCode = targetAlgebra.apply(reading).slice(0, 1);
-		if (targetCode) result.set(targetCode, word);
-	}
-	return result;
-}
-
-interface ReplacementCandidate {
-	word: string;
-	weight: number;
-}
-
-function addReplacementCandidate(
-	pools: Map<string, ReplacementCandidate[]>,
-	wanted: ReadonlySet<string>,
-	section: "二简词" | "630",
-	code: string,
-	candidate: ReplacementCandidate,
-) {
-	if (!code || isDirectlyComposableFixedWord(candidate.word)) return;
-	const key = `${section}\t${code}`;
-	if (!wanted.has(key)) return;
-	const values = pools.get(key) ?? [];
-	const previous = values.find((value) => value.word === candidate.word);
-	if (previous) {
-		previous.weight = Math.max(previous.weight, candidate.weight);
-	} else {
-		values.push(candidate);
-	}
-	pools.set(key, values);
-}
-
-function replacementPools(
-	target: Target,
-	algebra: SpellingAlgebra,
-	wanted: ReadonlySet<string>,
-) {
-	const pools = new Map<string, ReplacementCandidate[]>();
-	const tone_keys = loadAuxiliarySemantics(target.kind).toneKeysByTone;
-	const sound_key_cache = new Map<string, string>();
-	const sound_key = (syllable: string) => {
-		const cached = sound_key_cache.get(syllable);
-		if (cached !== undefined) return cached;
-		const value = algebra.apply(syllable).slice(0, 1);
-		sound_key_cache.set(syllable, value);
-		return value;
-	};
-	const shape_codes =
-		target.auxiliary === "shape" ? replacementShapeCodes() : undefined;
-	for (const entry of replacementDictionaryEntries()) {
-		const length = wordLength(entry.word);
-		if (
-			entry.weight <= 1 ||
-			length < 2 ||
-			length > 4 ||
-			entry.syllables.length !== length ||
-			!/^\p{Script=Han}+$/u.test(entry.word)
-		) {
-			continue;
-		}
-		const first = sound_key(entry.syllables[0]);
-		if (!first) continue;
-		if (length === 2) {
-			const second = sound_key(entry.syllables[1]);
-			if (second) {
-				addReplacementCandidate(pools, wanted, "二简词", first + second, entry);
-			}
-		}
-		if (target.kind !== "21x21") continue;
-		if (target.auxiliary === "shape") {
-			if (length !== 2) continue;
-			const shape = shape_codes?.get([...entry.word][1] ?? "") ?? "";
-			if (shape.length >= 1) {
-				addReplacementCandidate(pools, wanted, "630", first + shape[0], entry);
-			}
-			if (shape.length >= 2) {
-				addReplacementCandidate(
-					pools,
-					wanted,
-					"630",
-					first + shape.slice(0, 2),
-					entry,
-				);
-			}
-		} else {
-			const second_tone = toneOf(entry.syllables[1]);
-			if (!second_tone) continue;
-			const second_key = tone_keys[Number(second_tone) - 1];
-			if (!second_key) continue;
-			const two_key_code = first + second_key;
-			addReplacementCandidate(pools, wanted, "630", two_key_code, entry);
-			const third_key =
-				length === 2 ? firstStrokeKey([...entry.word][1]) : undefined;
-			if (third_key) {
-				addReplacementCandidate(
-					pools,
-					wanted,
-					"630",
-					two_key_code + third_key,
-					entry,
-				);
-			}
-		}
-	}
-	for (const values of pools.values()) {
-		values.sort(
-			(left, right) =>
-				right.weight - left.weight ||
-				left.word.localeCompare(right.word, "zh-CN"),
-		);
-	}
-	return pools;
-}
-
-function replaceDirectlyComposableRows(
-	source: string,
-	target: Target,
-	algebra: SpellingAlgebra,
-) {
-	const lines = source.trimEnd().split("\n");
-	const used = new Set<string>();
-	const wanted = new Set<string>();
-	let replacement_count = 0;
-	let section = "";
-	for (const line of lines) {
-		if (line.startsWith("#")) {
-			section = line.slice(1).trim();
-			continue;
-		}
-		if ((section === "二简词" || section === "630") && line.includes("\t")) {
-			const word = firstWord(line.split("\t")[1]);
-			if (isDirectlyComposableFixedWord(word)) {
-				replacement_count += 1;
-				const [code] = line.split("\t");
-				wanted.add(`${section}\t${code}`);
-			} else {
-				used.add(word);
-			}
-		}
-	}
-	if (replacement_count === 0) return source;
-	const pools = replacementPools(target, algebra, wanted);
-	section = "";
-	for (const [index, line] of lines.entries()) {
-		if (line.startsWith("#")) {
-			section = line.slice(1).trim();
-			continue;
-		}
-		if ((section !== "二简词" && section !== "630") || !line.includes("\t")) {
-			continue;
-		}
-		const [code, candidates] = line.split("\t");
-		const word = firstWord(candidates);
-		if (!isDirectlyComposableFixedWord(word)) continue;
-		const replacement = pools
-			.get(`${section}\t${code}`)
-			?.find((candidate) => !used.has(candidate.word));
-		if (!replacement) {
-			throw new Error(
-				`${target.fixed} ${section} ${code} 无可用的结构替代候选`,
-			);
-		}
-		used.add(replacement.word);
-		lines[index] = `${code}\t${mergeFirst(candidates, replacement.word)}`;
-	}
-	return `${lines.join("\n")}\n`;
+function oneKeyReferences(targetAlgebra: SpellingAlgebra): Map<string, string> {
+	return selectCurrentCharacters(targetAlgebra, 1);
 }
 
 function baseReferences(
 	targetAlgebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
 	locked = new Map<string, string>(),
-	legacy = false,
 ): Map<string, string> {
-	if (!legacy)
-		return selectCurrentCharacters(targetAlgebra, 2, reservedWords, locked);
-	const candidatesByCode = new Map<string, Priority[]>();
-	let fallbackOrder = 1_000_000;
-	function add(code: string, priority: Priority) {
-		if (code.length !== 2 || !isGeneralFixedWord(priority.word)) return;
-		const candidates = candidatesByCode.get(code) ?? [];
-		if (!candidates.some((entry) => entry.word === priority.word)) {
-			candidates.push(priority);
-			candidatesByCode.set(code, candidates);
-		}
-	}
-	for (const priority of singlePriorities()
-		.filter((entry) => entry.level > 1)
-		.sort((a, b) => a.level - b.level || a.order - b.order)) {
-		const code = targetAlgebra.apply(priority.reading).slice(0, 2);
-		add(code, priority);
-	}
-	// 四拼显式固顶仍优先；兜底按每条实际读音的权重排列。
-	// 例如尿 niao4 的高权重不能提升尿 sui1 在 qz 桶中的位置。
-	for (const { word, reading } of readingPriorities) {
-		if (!/^\p{Script=Han}$/u.test(word)) continue;
-		add(targetAlgebra.apply(reading).slice(0, 2), {
-			word,
-			reading,
-			level: 100,
-			order: fallbackOrder++,
-		});
-	}
-	const codeByWord = new Map<string, string>();
-	for (const candidates of candidatesByCode.values()) {
-		candidates.sort(
-			(a, b) =>
-				generalCharacterPriority(b.word) - generalCharacterPriority(a.word),
-		);
-	}
-	for (const word of reservedWords) codeByWord.set(word, "");
-	for (const word of locked.values()) codeByWord.set(word, "");
-	const preferred = new Map(locked);
-	function assign(code: string, visitedCodes: Set<string>): boolean {
-		if (visitedCodes.has(code)) return false;
-		visitedCodes.add(code);
-		for (const candidate of candidatesByCode.get(code) ?? []) {
-			const previousCode = codeByWord.get(candidate.word);
-			if (previousCode === "") continue;
-			if (previousCode === undefined || assign(previousCode, visitedCodes)) {
-				preferred.set(code, candidate.word);
-				codeByWord.set(candidate.word, code);
-				return true;
-			}
-		}
-		return false;
-	}
-	for (const code of [...candidatesByCode.keys()].sort(
-		(a, b) =>
-			(candidatesByCode.get(a)?.length ?? 0) -
-				(candidatesByCode.get(b)?.length ?? 0) || a.localeCompare(b),
-	)) {
-		if (!locked.has(code)) assign(code, new Set());
-	}
-	return preferred;
+	return selectCurrentCharacters(targetAlgebra, 2, reservedWords, locked);
 }
 
-function occupiedBases(
-	targetAlgebra: SpellingAlgebra,
-	fallbackSyllables?: ReadonlySet<string>,
-): Set<string> {
+function occupiedBases(targetAlgebra: SpellingAlgebra): Set<string> {
 	const result = new Set<string>();
 	const spellings = new Set<string>();
-	for (const filename of [
-		"snow_pinyin.dict.yaml",
-		"snow_pinyin.base.dict.yaml",
-		"snow_pinyin.ext.dict.yaml",
-		"snow_pinyin.tencent.dict.yaml",
-		"snow_pinyin.user.dict.yaml",
-	]) {
+	for (const filename of dictionaryFiles) {
 		for (const line of read(filename).split("\n")) {
 			if (line.startsWith("#") || !line.includes("\t")) continue;
 			const [text, spelling, rawWeight] = line.split("\t");
@@ -496,9 +178,7 @@ function occupiedBases(
 				[...text].length !== 1 ||
 				!spelling ||
 				spelling.startsWith("~") ||
-				(fallbackSyllables
-					? fallbackSyllables.has(spelling.replace(/[0-9]$/u, ""))
-					: Number(rawWeight) <= 1)
+				Number(rawWeight) <= 1
 			) {
 				continue;
 			}
@@ -512,11 +192,8 @@ function occupiedBases(
 	return result;
 }
 
-function phraseReferences(
-	targetAlgebra: SpellingAlgebra,
-	fallbackSyllables?: ReadonlySet<string>,
-): Map<string, string> {
-	const occupied = occupiedBases(targetAlgebra, fallbackSyllables);
+function phraseReferences(targetAlgebra: SpellingAlgebra): Map<string, string> {
+	const occupied = occupiedBases(targetAlgebra);
 	const result = new Map<string, string>();
 	const used = new Set<string>();
 	for (const entry of replacementDictionaryEntries()
@@ -524,7 +201,7 @@ function phraseReferences(
 			(entry) =>
 				entry.syllables.length === 2 &&
 				/^\p{Script=Han}{2}$/u.test(entry.word) &&
-				isGeneralFixedWord(entry.word) &&
+				isCurrentGeneralFixedWord(entry.word) &&
 				!isDirectlyComposableFixedWord(entry.word) &&
 				entry.weight >= 1000,
 		)
@@ -542,37 +219,6 @@ function phraseReferences(
 			used.add(entry.word);
 		}
 	}
-	const { algebra: sipinAlgebra, lines: sipinLines } = legacyReference();
-	let phraseSection = false;
-	for (const line of sipinLines) {
-		if (line.startsWith("# 数量搭配")) phraseSection = true;
-		if (!phraseSection || line.startsWith("#") || !line.includes("\t"))
-			continue;
-		const [sourceCode, candidates] = line.split("\t");
-		const word = firstWord(candidates);
-		if (sourceCode.length !== 2 || [...word].length !== 2) continue;
-		const targetCode: string[] = [];
-		for (const [index, character] of [...word].entries()) {
-			const reading = (readings.get(character) ?? []).find((value) =>
-				sipinAlgebra.apply(value).startsWith(sourceCode[index] ?? ""),
-			);
-			if (!reading) {
-				targetCode.length = 0;
-				break;
-			}
-			targetCode.push(targetAlgebra.apply(reading).slice(0, 1));
-		}
-		const code = targetCode.join("");
-		if (
-			code.length === 2 &&
-			!occupied.has(code) &&
-			!result.has(code) &&
-			!used.has(word)
-		) {
-			result.set(code, word);
-			used.add(word);
-		}
-	}
 	return result;
 }
 
@@ -585,200 +231,10 @@ function mergeFirst(candidates: string, word: string): string {
 	return [word, ...suffixes].join(" ");
 }
 
-function render21x21(
-	source: string,
-	ones: Map<string, string>,
-	bases: Map<string, string>,
-	phrases: Map<string, string>,
-	keytao: boolean,
-): string {
-	const lines = source.trimEnd().split("\n");
-	const reservedPhraseWords = new Set<string>();
-	const originalSingleCodeByWord = new Map<string, string>();
-	let sourceSection = "";
-	for (const line of lines) {
-		if (line.startsWith("#")) {
-			sourceSection = line.slice(1).trim();
-			continue;
-		}
-		if (
-			sourceSection !== "二简词" &&
-			line.includes("\t") &&
-			line.split("\t")[0].length <= 2
-		) {
-			reservedPhraseWords.add(firstWord(line.split("\t")[1]));
-		}
-		if (sourceSection === "单字" && line.includes("\t")) {
-			const [code, candidates] = line.split("\t");
-			for (const word of candidates.split(" ")) {
-				if (/^\p{Script=Han}+$/u.test(word)) {
-					originalSingleCodeByWord.set(word, code);
-				}
-			}
-		}
-	}
-	const output: string[] = [];
-	let section = "";
-	for (const line of lines) {
-		if (line.startsWith("#")) {
-			section = line.slice(1).trim();
-			output.push(line);
-			continue;
-		}
-		if (!line.includes("\t")) {
-			output.push(line);
-			continue;
-		}
-		const [code, candidates] = line.split("\t");
-		let replacement: string | undefined;
-		if (section === "二简词") {
-			replacement = phrases.get(code);
-			if (replacement && reservedPhraseWords.has(replacement)) {
-				replacement = undefined;
-			} else if (replacement) {
-				reservedPhraseWords.add(replacement);
-			}
-		} else if (section === "单字") {
-			const digits = candidates
-				.split(" ")
-				.find((value) => numberWordByDigits.has(value));
-			if (
-				code.length === 2 &&
-				!digits &&
-				!bases.has(code) &&
-				!(keytao && keytaoLetterByCode.has(code))
-			)
-				continue;
-			replacement =
-				code.length === 1
-					? ones.get(code)
-					: digits
-						? numberWordByDigits.get(digits)
-						: bases.get(code);
-			const originalCode = replacement
-				? originalSingleCodeByWord.get(replacement)
-				: undefined;
-			// 一级简码允许提升原二码字，避免「的／了」与独立尾字键重复。
-			if (
-				code.length > 2 &&
-				code !== "d" &&
-				code !== "l" &&
-				originalCode !== undefined &&
-				originalCode.length <= code.length &&
-				originalCode !== code
-			) {
-				replacement = undefined;
-			}
-		}
-		let renderedCandidates = replacement
-			? mergeFirst(candidates, replacement)
-			: candidates;
-		const letter = keytao ? keytaoLetterByCode.get(code) : undefined;
-		if (
-			letter &&
-			!renderedCandidates.endsWith(` ${letter.toUpperCase()} ${letter}`)
-		) {
-			renderedCandidates += ` ${letter.toUpperCase()} ${letter}`;
-		}
-		output.push(`${code}\t${renderedCandidates}`);
-	}
-	// 白名单清理会留下空码位；按当前音码补回合格的两码字，不继承旧表占位。
-	const present = new Set(output.map((line) => line.split("\t")[0]));
-	const additions = [...ones, ...bases].filter(([code]) => !present.has(code));
-	if (additions.length) {
-		output.push(
-			"# 单字",
-			...additions.sort().map(([code, word]) => `${code}\t${word}`),
-		);
-	}
-	const missingPhrases = [...phrases].filter(
-		([code, word]) => !present.has(code) && !reservedPhraseWords.has(word),
-	);
-	if (missingPhrases.length)
-		output.push(
-			"# 二简词",
-			...missingPhrases.sort().map(([code, word]) => `${code}\t${word}`),
-		);
-	if (keytao) {
-		const previous = new Map(
-			output
-				.filter((line) => line.includes("\t") && !line.startsWith("#"))
-				.map((line) => line.split("\t") as [string, string]),
-		);
-		const rest = output.filter(
-			(line) =>
-				!line.includes("\t") ||
-				line.startsWith("#") ||
-				!keytaoLetterByCode.has(line.split("\t")[0]),
-		);
-		output.splice(
-			0,
-			output.length,
-			...rest,
-			...[...keytaoLetterByCode].flatMap(([code, letter]) => {
-				const digits = (previous.get(code) ?? "")
-					.split(" ")
-					.filter((value) => /^\d+$/u.test(value));
-				const word = bases.get(code) ?? phrases.get(code) ?? "∅";
-				return [
-					[...word].length === 2 ? "# 二简词" : "# 单字",
-					`${code}\t${[word, letter.toUpperCase(), letter, ...digits].join(" ")}`,
-				];
-			}),
-		);
-	}
-	let singleSection = false;
-	const singleLines: Array<{
-		index: number;
-		code: string;
-		candidates: string[];
-	}> = [];
-	for (const [index, line] of output.entries()) {
-		if (line.startsWith("#")) {
-			singleSection = line.slice(1).trim() === "单字";
-			continue;
-		}
-		if (!singleSection || !line.includes("\t")) continue;
-		const [code, candidates] = line.split("\t");
-		singleLines.push({ index, code, candidates: candidates.split(" ") });
-	}
-	const usedWords = new Set<string>();
-	const removed = new Set<number>();
-	for (const entry of singleLines.sort(
-		(a, b) => a.code.length - b.code.length || a.index - b.index,
-	)) {
-		if (entry.code.length <= 2) {
-			for (const word of entry.candidates) {
-				if (/^\p{Script=Han}+$/u.test(word)) usedWords.add(word);
-			}
-			continue;
-		}
-		const candidates = entry.candidates.filter(
-			(value) => !/^\p{Script=Han}+$/u.test(value) || !usedWords.has(value),
-		);
-		const words = candidates.filter((value) =>
-			/^\p{Script=Han}+$/u.test(value),
-		);
-		if (
-			words.length === 0 &&
-			candidates.every((value) => /^\p{Script=Han}+$/u.test(value))
-		) {
-			removed.add(entry.index);
-			continue;
-		}
-		for (const word of words) usedWords.add(word);
-		output[entry.index] = `${entry.code}\t${candidates.join(" ")}`;
-	}
-	return normalizeFixedSections(
-		`${output.filter((_, index) => !removed.has(index)).join("\n")}\n`,
-	);
-}
-
 function threeKeyShapeReferences(
 	algebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
 	kind: Target["kind"] = "21x26",
-	legacy = false,
 ): Map<string, string> {
 	const sourceSemantics = loadAuxiliarySemantics("21x21");
 	const targetSemantics = loadAuxiliarySemantics(kind);
@@ -788,11 +244,6 @@ function threeKeyShapeReferences(
 			targetSemantics.shapeKeysByMeaning[index],
 		]),
 	);
-	const sipinLevels = new Map<string, number>();
-	for (const { word, reading, level } of legacy ? singlePriorities() : []) {
-		const key = `${word}\t${reading}`;
-		sipinLevels.set(key, Math.min(level, sipinLevels.get(key) ?? Infinity));
-	}
 	const shapes = replacementShapeCodes();
 	const candidates: ThreeKeyFixedCandidate[] = [];
 	const soundByReading = new Map<string, string>();
@@ -804,18 +255,13 @@ function threeKeyShapeReferences(
 		}
 		const shape = shapes.get(word);
 		const firstShape = shape && shapeKeyMap.get(shape[0]);
-		if (
-			sound.length !== 2 ||
-			!firstShape ||
-			(!legacy && !isCurrentGeneralFixedWord(word))
-		)
+		if (sound.length !== 2 || !firstShape || !isCurrentGeneralFixedWord(word))
 			continue;
 		candidates.push({
 			code: sound + firstShape,
 			word,
 			reading,
 			weight,
-			sipinLevel: sipinLevels.get(`${word}\t${reading}`),
 		});
 	}
 	return selectThreeKeyFixed(candidates, reservedWords, 10_000);
@@ -839,12 +285,7 @@ function refreshShapeThirds(
 			for (const word of text.split(" "))
 				if (/^\p{Script=Han}$/u.test(word)) reserved.add(word);
 	}
-	const chosen = threeKeyShapeReferences(
-		algebra,
-		reserved,
-		"21x21",
-		target.schema === "snow_jiandao.schema.yaml",
-	);
+	const chosen = threeKeyShapeReferences(algebra, reserved, "21x21");
 	for (const code of protectedCodes) chosen.delete(code);
 	const promoted = new Set(chosen.values());
 	const output: string[] = [];
@@ -960,85 +401,13 @@ function render21x26(
 	return `${output.join("\n")}\n`;
 }
 
-function alignFixedContentOnce(fixed: string, source: string): string {
-	const target = targets.find((entry) => entry.fixed === fixed);
-	if (!target) throw new Error(`不支持对齐固顶文件：${fixed}`);
-	const algebra = new SpellingAlgebra(
-		resolve(root, target.schema),
-		"speller/algebra",
-		{
-			derive: false,
-		},
-	);
-	const legacy =
-		fixed === "snow_jiandao.fixed.txt" || fixed === "snow_sanpin.fixed.txt";
-	const ones = oneKeyReferences(algebra, legacy);
-	const reservedOneKeyWords = new Set(ones.values());
-	for (const line of source.split("\n")) {
-		if (line.startsWith("#") || !line.includes("\t")) continue;
-		const [code, candidates] = line.split("\t");
-		if (code.length === 1 && !ones.has(code)) {
-			reservedOneKeyWords.add(firstWord(candidates));
-		}
-		for (const value of target.kind === "21x21" ? candidates.split(" ") : []) {
-			const numberWord = numberWordByDigits.get(value);
-			if (numberWord) reservedOneKeyWords.add(numberWord);
-		}
-	}
-	// Freeze short character assignments before allocating standard bases.
-	// A longer auxiliary-code assignment must never reserve a word against its base.
-	let locked = new Map<string, string>();
-	if (target.kind === "21x21" && target.auxiliary === "tone") {
-		const joint = jointToneCharacters(
-			algebra,
-			[...ones.values(), "的", "了"],
-			source,
-		);
-		for (const word of joint.short.values()) reservedOneKeyWords.add(word);
-		locked = joint.standard;
-	} else if (target.kind === "21x21") {
-		for (const word of shengbiCharacters(
-			algebra,
-			[...ones.values(), "的", "了"],
-			target.auxiliary,
-		).values())
-			reservedOneKeyWords.add(word);
-	}
-	const bases = baseReferences(algebra, reservedOneKeyWords, locked, legacy);
-	const phrases =
-		target.kind === "21x26"
-			? new Map<string, string>()
-			: phraseReferences(algebra);
-	const rendered =
-		target.kind === "21x21"
-			? render21x21(source, ones, bases, phrases, target.auxiliary === "shape")
-			: render21x26(
-					target.schema.replace(".schema.yaml", ""),
-					source,
-					ones,
-					bases,
-					phrases,
-					algebra,
-					target.auxiliary,
-					target.fixed === "snow_huandao.fixed.txt"
-						? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
-						: shenyunLetters,
-				);
-	return replaceDirectlyComposableRows(rendered, target, algebra);
-}
-
-export function alignFixedContent(fixed: string, source: string): string {
+export function alignFixedContent(fixed: string, _source = ""): string {
 	return normalizeFixedSections(
-		filterGeneralFixedContent(
-			alignEligibleFixedContent(
-				fixed,
-				normalizeFixedSections(filterGeneralFixedContent(source)),
-			),
-		),
+		filterGeneralFixedContent(alignEligibleFixedContent(fixed)),
 	);
 }
 
-function alignEligibleFixedContent(fixed: string, source: string): string {
+function alignEligibleFixedContent(fixed: string): string {
 	const target = targets.find((entry) => entry.fixed === fixed);
 	if (!target) throw new Error(`不支持对齐固顶文件：${fixed}`);
 	const algebra = new SpellingAlgebra(
@@ -1046,188 +415,106 @@ function alignEligibleFixedContent(fixed: string, source: string): string {
 		"speller/algebra",
 		{ derive: false },
 	);
-	if (fixed !== "snow_jiandao.fixed.txt" && fixed !== "snow_sanpin.fixed.txt") {
-		let generated: string;
-		if (target.kind === "21x21") {
-			const ones = oneKeyReferences(algebra);
-			// 声韵槽来自本布局的合法读音，联合匹配不依赖上次生成的占位。
-			const soundSlots = [
-				...new Set(
-					readingPriorities.map((e) => algebra.apply(e.reading).slice(0, 2)),
-				),
-			];
-			const seed = soundSlots.map((code) => `${code}\t字`).join("\n");
-			const joint =
-				target.auxiliary === "tone"
-					? jointToneCharacters(
-							algebra,
-							[...ones.values(), "的", "了"],
-							seed,
-							true,
-						)
-					: undefined;
-			const short =
-				joint?.short ??
-				shengbiCharacters(
-					algebra,
-					[...ones.values(), "的", "了"],
-					"shape",
-					"",
-					true,
-				);
-			const bases = baseReferences(
+	if (target.kind === "21x21") {
+		const classic =
+			fixed === "snow_jiandao.fixed.txt" || fixed === "snow_sanpin.fixed.txt";
+		const ones = oneKeyReferences(algebra);
+		// 声韵槽来自本布局的合法读音，联合匹配不依赖上次生成的占位。
+		const soundSlots = [
+			...new Set(
+				readingPriorities.map((e) => algebra.apply(e.reading).slice(0, 2)),
+			),
+		];
+		const seed = soundSlots.map((code) => `${code}\t字`).join("\n");
+		const joint =
+			target.auxiliary === "tone"
+				? jointToneCharacters(
+						algebra,
+						[...ones.values(), "的", "了"],
+						seed,
+						true,
+					)
+				: undefined;
+		const short =
+			joint?.short ??
+			shengbiCharacters(
 				algebra,
-				[...ones.values(), ...short.values()],
-				joint?.standard,
-			);
-			const letters = new Map(
-				[...keytaoLetterByCode].map(([code, letter]) => [
-					target.auxiliary === "tone" ? code + "o" : code,
-					letter,
-				]),
-			);
-			const content =
-				[
-					"# 按当前布局、通用字词与频率独立生成；一简、声辅、声辅辅先行，声声简词避让。",
-					"# 单字",
-					...[...ones, ...bases]
-						.filter(([code]) => !letters.has(code))
-						.sort()
-						.map(([code, word]) => `${code}\t${word}`),
-					"# 二简词",
-					"# 630",
-					"# 字母",
-					...[...letters]
-						.sort()
-						.map(
-							([code, letter]) =>
-								`${code}\t${bases.get(code) ?? "∅"} ${letter.toUpperCase()} ${letter}`,
-						),
-				].join("\n") + "\n";
-			generated = refreshShapeThirds(
-				migrateShengbiFixed(
-					content,
-					algebra,
-					target.auxiliary,
-					target.schema.replace(".schema.yaml", ""),
-				),
-				target,
-				algebra,
-			);
-			const shortByWord = new Map(
-				[...short].map(([code, word]) => [word, code]),
-			);
-			generated = numberAliases(target, generated, shortByWord).content;
-		} else {
-			const ones = oneKeyReferences(algebra);
-			const bases = baseReferences(algebra, ones.values());
-			generated = render21x26(
-				target.schema.replace(".schema.yaml", ""),
+				[...ones.values(), "的", "了"],
+				"shape",
 				"",
-				ones,
-				bases,
-				new Map(),
+				true,
+			);
+		const bases = baseReferences(
+			algebra,
+			[...ones.values(), ...short.values()],
+			joint?.standard,
+		);
+		const letters = new Map(
+			[...keytaoLetterByCode].map(([code, letter]) => [
+				target.auxiliary === "tone" ? `${code}o` : code,
+				letter,
+			]),
+		);
+		const classicPhrases = classic
+			? phraseReferences(algebra)
+			: new Map<string, string>();
+		const content =
+			[
+				classic
+					? "# 按当前布局、通用字词与频率独立生成；单字选字与现行布局统一，保留经典二简词与 630 词合同。"
+					: "# 按当前布局、通用字词与频率独立生成；一简、声辅、声辅辅先行，声声简词避让。",
+				"# 单字",
+				...[...ones, ...bases]
+					.filter(([code]) => !letters.has(code))
+					.sort()
+					.map(([code, word]) => `${code}\t${word}`),
+				"# 二简词",
+				...[...classicPhrases].sort().map(([code, word]) => {
+					const letter = letters.get(code);
+					return letter
+						? `${code}\t${word} ${letter.toUpperCase()} ${letter}`
+						: `${code}\t${word}`;
+				}),
+				"# 630",
+				"# 字母",
+				...[...letters]
+					.filter(([code]) => !classicPhrases.has(code))
+					.sort()
+					.map(
+						([code, letter]) =>
+							`${code}\t${bases.get(code) ?? "∅"} ${letter.toUpperCase()} ${letter}`,
+					),
+			].join("\n") + "\n";
+		let generated = refreshShapeThirds(
+			migrateShengbiFixed(
+				content,
 				algebra,
 				target.auxiliary,
-				target.fixed === "snow_huandao.fixed.txt"
-					? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
-					: shenyunLetters,
-			);
-			generated = numberAliases(target, generated).content;
-		}
+				target.schema.replace(".schema.yaml", ""),
+			),
+			target,
+			algebra,
+		);
+		const shortByWord = new Map([...short].map(([code, word]) => [word, code]));
+		generated = numberAliases(target, generated, shortByWord).content;
 		return generated;
 	}
-	if (target.kind === "21x26") {
-		// 数字每次从稳定的汉字表重算，不把旧布局数字行反向当作选字依据。
-		const withoutDigits = source
-			.split("\n")
-			.map((line) => {
-				if (line.startsWith("#") || !line.includes("\t")) return line;
-				const [code, text] = line.split("\t");
-				return `${code}\t${text
-					.split(" ")
-					.filter((w) => !/^\d+$/u.test(w))
-					.join(" ")}`;
-			})
-			.join("\n");
-		let rendered = withoutDigits;
-		for (let iteration = 0; iteration < 10; iteration += 1) {
-			const next = alignFixedContentOnce(fixed, rendered);
-			if (next === rendered) return numberAliases(target, next).content;
-			rendered = next;
-		}
-		throw new Error(`${fixed} 的固顶优先级对齐未能在 10 轮内收敛`);
-	}
-	const numberReadings = [
-		"ling2",
-		"yi1",
-		"er4",
-		"san1",
-		"si4",
-		"wu3",
-		"liu4",
-		"qi1",
-		"ba1",
-		"jiu3",
-		"shi2",
-	];
-	// 仅在进入当前布局的数字重算前剥离旧布局残留的纯汉字三码单字，避免与新数字三码冲突；
-	// 随后的 refreshShapeThirds 会按当前布局重新生成全部三码单字。
-	const isShapeThird = (code: string) =>
-		target.auxiliary === "shape" && /^[a-z][^aviuo][aviuo]$/u.test(code);
-	const rows = source.split("\n");
-	const aliases = new Map<string, string[]>();
-	for (let index = 0; index < rows.length; index += 1) {
-		const [code, candidates] = rows[index].split("\t");
-		if (!candidates || code.startsWith("#")) continue;
-		const values = candidates.split(" ");
-		const digits = values.filter((value) => numberWordByDigits.has(value));
-		if (digits.length === 0) {
-			if (
-				isShapeThird(code) &&
-				values.every((value) => /^\p{Script=Han}$/u.test(value))
-			) {
-				rows[index] = "";
-			}
-			continue;
-		}
-		const remaining = values.filter((value) => !numberWordByDigits.has(value));
-		rows[index] = `${code}\t${remaining.join(" ")}`;
-		for (const digit of digits) {
-			const sound = algebra.apply(numberReadings[Number(digit)]).slice(0, 2);
-			const nextCode =
-				code.length === 1 ? sound.slice(0, 1) : sound + code.slice(2);
-			if (
-				nextCode !== code &&
-				remaining.length === 1 &&
-				remaining[0] === numberWordByDigits.get(digit)
-			)
-				rows[index] = "";
-			const next = aliases.get(nextCode) ?? [];
-			next.push(digit);
-			aliases.set(nextCode, next);
-		}
-	}
-	for (const [code, digits] of aliases) {
-		const index = rows.findIndex((line) => line.startsWith(`${code}\t`));
-		if (index >= 0) rows[index] += ` ${digits.join(" ")}`;
-		else
-			rows.push(
-				`${code}\t${numberWordByDigits.get(digits[0])} ${digits.join(" ")}`,
-			);
-	}
-	let rendered = `${rows.filter(Boolean).join("\n")}\n`;
-	for (let iteration = 0; iteration < 10; iteration += 1) {
-		const next = migrateShengbiFixed(
-			alignFixedContentOnce(fixed, rendered),
-			algebra,
-			target.auxiliary,
-			target.schema.replace(".schema.yaml", ""),
-		);
-		if (next === rendered) return refreshShapeThirds(next, target, algebra);
-		rendered = next;
-	}
-	throw new Error(`${fixed} 的固顶优先级对齐未能在 10 轮内收敛`);
+	const ones = oneKeyReferences(algebra);
+	const bases = baseReferences(algebra, ones.values());
+	let generated = render21x26(
+		target.schema.replace(".schema.yaml", ""),
+		"",
+		ones,
+		bases,
+		new Map(),
+		algebra,
+		target.auxiliary,
+		target.fixed === "snow_huandao.fixed.txt"
+			? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
+			: shenyunLetters,
+	);
+	generated = numberAliases(target, generated).content;
+	return generated;
 }
 
 function numberAliases(
@@ -1277,7 +564,7 @@ function main() {
 			);
 		if (process.argv.includes("--check")) {
 			if (source !== rendered) {
-				console.error(`${target.fixed} 未与冰雪四拼固顶优先级同步`);
+				console.error(`${target.fixed} 未与当前固顶生成规则同步`);
 				stale = true;
 			}
 		} else {
@@ -1371,13 +658,13 @@ function main() {
 			.sort()
 			.map(
 				([schema, data]) =>
-					`  ${schema} = { ${data.strokeCodes!.map((code) => code + " = true").join(", ")} },`,
+					`  ${schema} = { ${data.strokeCodes!.map((code) => `${code} = true`).join(", ")} },`,
 			),
 		"}",
 		"",
 	].join("\n");
 	if (process.argv.includes("--check")) {
-		if (read(hintsPath) !== hints) throw new Error(hintsPath + " 未同步");
+		if (read(hintsPath) !== hints) throw new Error(`${hintsPath} 未同步`);
 	} else writeFileSync(resolve(root, hintsPath), hints);
 	if (stale) process.exitCode = 1;
 }

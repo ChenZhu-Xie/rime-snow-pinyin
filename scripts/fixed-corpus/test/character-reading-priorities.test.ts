@@ -86,7 +86,12 @@ test("一简避开专用的了入口，现行布局按本地字频重新生成",
 				schema + line,
 			);
 	}
-	for (const schema of ["snow_landao", "snow_liandao"]) {
+	for (const schema of [
+		"snow_landao",
+		"snow_liandao",
+		"snow_jiandao",
+		"snow_sanpin",
+	]) {
 		const filename = `${schema}.fixed.txt`;
 		const fixed = readFileSync(rootPath(filename), "utf8").replaceAll(
 			"\r\n",

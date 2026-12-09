@@ -410,7 +410,7 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 	);
 	assert.ok((sanpin.get("# 单字") ?? []).some(([code]) => code.length === 2));
 	assert.equal(sanpin.get("# 字母")?.length, 26);
-	assert.equal(sanpin.get("# 临时数字")?.length, 7);
+	assert.equal(sanpin.get("# 数字")?.length, 10);
 	const candidatesAt = (
 		sections: Map<string, Array<[string, string[]]>>,
 		code: string,
@@ -441,15 +441,15 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["y", ["有", "1"], "一", "yi1"],
-		["xj", ["二", "2"], "二", "er4"],
-		["s", ["三", "3"], "三", "san1"],
-		["sk", ["四", "4"], "四", "si4"],
-		["wjv", ["五", "5"], "五", "wu3"],
+		["y", ["一", "1"], "一", "yi1"],
+		["xjv", ["二", "2"], "二", "er4"],
+		["sv", ["三", "3"], "三", "san1"],
+		["si", ["四", "4"], "四", "si4"],
+		["wj", ["五", "5"], "五", "wu3"],
 		["lqo", ["六", "6"], "六", "liu4"],
-		["qkv", ["其", "七", "7"], "七", "qi1"],
+		["qkv", ["七", "7"], "七", "qi1"],
 		["bsu", ["八", "8"], "八", "ba1"],
-		["jqu", ["九", "9"], "九", "jiu3"],
+		["jq", ["九", "9"], "九", "jiu3"],
 		["eku", ["十", "10"], "十", "shi2"],
 		["lgv", ["零", "0"], "零", "ling2"],
 	] as const) {
@@ -462,10 +462,10 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["y", ["有", "1"], "一", "yi1"],
-		["xj", ["二", "2"], "二", "er4"],
-		["s", ["三", "3"], "三", "san1"],
-		["sk", ["四", "4"], "四", "si4"],
+		["y", ["一", "1"], "一", "yi1"],
+		["xja", ["二", "2"], "二", "er4"],
+		["sfi", ["三", "3"], "三", "san1"],
+		["ska", ["四", "4"], "四", "si4"],
 		["wju", ["五", "5"], "五", "wu3"],
 		["lqa", ["六", "6"], "六", "liu4"],
 		["qki", ["七", "7"], "七", "qi1"],
@@ -482,17 +482,10 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 			`${word}: ${code}`,
 		);
 	}
-	for (const [code, digit] of [
-		["xj", "2"],
-		["s", "3"],
-		["sk", "4"],
-		["y", "1"],
-	]) {
-		assert.ok(
-			sanpin
-				.get("# 单字")
-				?.find(([candidateCode]) => candidateCode === code)?.[1]
-				.includes(digit),
-		);
-	}
+	assert.ok(
+		sanpin
+			.get("# 单字")
+			?.find(([candidateCode]) => candidateCode === "y")?.[1]
+			.includes("1"),
+	);
 });

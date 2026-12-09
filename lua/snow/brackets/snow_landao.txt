@@ -745,7 +745,8 @@ bzuoua	bao4	豹
 bzuuaa	bao1	胞
 bzvoua	bao2	雹
 bzvuaa	bao1	枹
-ca	pi2	皮
+ca	can1	参
+ca	cen1	参
 cb	cuan1	䂎䤸攛竄躥鋑鑹𠲈𢺱𣡿𤐲𥍬𥎝𥎞𥎤𥎥𥨥𦏒𨭾𨭿𪷚
 cb	cuan2	㠝㭫劗巑攅攢櫕欑濽灒穳菆襸𡿍𢖑𥝺𥣚𥣪𥣶𦦒𦮆𦰨𦺵𦻡𨣵𪴙
 cb	cuan3	㦌

@@ -376,12 +376,13 @@ export function migrateShengbiFixed(
 	const current = ["snow_landao", "snow_lanpin", "snow_liandao"].includes(
 		schema,
 	);
+	// 五套 21×21 的 105 个声辅单字统一按本布局折算字频与通用单字白名单独立生成。
 	const joint =
 		auxiliary === "tone"
-			? jointToneCharacters(algebra, reserved, source, current)
+			? jointToneCharacters(algebra, reserved, source, true)
 			: undefined;
 	const shengbi =
-		joint?.short ?? shengbiCharacters(algebra, reserved, "shape", "", current);
+		joint?.short ?? shengbiCharacters(algebra, reserved, "shape", "", true);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();
@@ -734,7 +735,7 @@ export function migrateShengbiFixed(
 	const singles = new Map<string, Array<{ word: string; weight: number }>>();
 	for (const entry of characters) {
 		if (
-			!isGeneralFixedWord(entry.word) ||
+			!isCurrentGeneralFixedWord(entry.word) ||
 			shortWords.has(entry.word) ||
 			!/^\p{Script=Han}$/u.test(entry.word)
 		)

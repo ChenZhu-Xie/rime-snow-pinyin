@@ -745,7 +745,8 @@ bzvovo	bei1	棓
 bzvuia	bei1	椑
 bzvuui	bei1	碑
 bzvvui	bei1	杯
-ca	pi2	皮
+ca	can1	参
+ca	cen1	参
 cb	ci1	㠿䂣䖪䙻䧳䳄偨呰啙姕庛縒胔蠀趀鈭骴髊齹𡃸𡥎𡰾𡳠𢀠𢀩𢊳𢋀𢙊𢫴𣜁𣢃𣥨𣧨𣨁𥌸𥰭𦍧𦑺𦒁𦙼𦚚𦚯𧉸𧏗𧠎𧠥𧠵𧾒𧾕𧿿𨒮𨠐𩥷𩨨𩨱𩪒𩪳𩸣𩾰𪗹𪘋𪘫𪘲𪙉𪚍𫩝𫺳𬖲𲄠刺
 cb	ci5	𬺎𱹁
 cb	cu1	怚橻蔍觕麁麄麆麤𡔘𡔙𡘛𡝉𤿚𥅗𥼗𥼡𧆓𧺲𩴬𪋙𪋨𪮩𫏝𫝖蔖

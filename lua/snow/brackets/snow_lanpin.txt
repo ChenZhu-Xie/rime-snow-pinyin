@@ -16323,7 +16323,7 @@ etvuuaovoouvvuoviv	sheng2	𦩱
 etvviiviavviviaiiviavvua	sheng2	𩍋
 etvviiviavviviaiivviuoua	sheng2	𩍊
 eu	shi3	使
-ev	shi2	时
+ev	shen2	神
 ewa	shou4	𡔽𡙿𤊐𥁊𥊠𥧿𦓁𧶬𨨒𪤳𪨾𪺐𫇠𫋤𫡰𫰦寿𰡧𱁆𱮤𱮩𱵝𱶙𱶝𱻩𱻫𱻬𱻮𲅟𲜢
 ewaaaoooouoouoaao	shou4	綬
 ewaaavuoouoaao	shou4	绶
@@ -42412,7 +42412,7 @@ lhvvoaiooooiavviaiiv	lu2	𩄅
 lhvvuaoivauvaiaviviaiiv	lu2	㱺
 lhvvvivivauvaiaviviaiiv	lu2	瓐
 lhvvvivviavvioovauuvuo	lu2	璷
-li	la1	拉
+li	liu1	溜
 lja	luo4	𠘙𥮈𦷬𧃄𨖅𪮔𪲤𫃶𫄈𬔽碌䌴𰘯𱨂𲪱𳌆邏樂洛烙珞落酪駱路碌樂樂
 ljaaaooooiaiivaaoooouiovvviv	luo4	纙
 ljaaaooooovaiavuavvouvvviuao	luo4	䌴
@@ -52246,8 +52246,8 @@ nnvviviaivv	nan2	抩
 nnvviviavv	nan2	𢪈
 nnvvivviiaouvvi	nan2	𡎜
 nnvvvivviiaouvvi	nan2	𪻳
-no	nao4	闹
-no	nao5	闹
+no	ning2	宁
+no	ning4	宁
 npa	ning4	𡛉𡩬𣜏𤀑𧒫𪜨𪧠𫪢𫳬寧𱶹寧年寧泥
 npaiavivoiuouiavvv	ning4	𧍖
 npaiavivoooaaoouiavvi	ning4	𧒠
@@ -61741,7 +61741,7 @@ qtvvuovviva	quan2	𠤹
 qtvvvivivaoviv	quan2	𤥷
 qtvvvivuiavviauo	quan2	瑔
 qtvvvviuouovviv	quan2	𦓰
-qu	qu3	取
+qu	qie3	且
 qv	qing2	情
 ra	ri4	入
 ra	ru4	入

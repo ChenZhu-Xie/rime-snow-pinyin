@@ -93,7 +93,12 @@ for (const scheme of schemes) {
 					.applyAll(pinyin)
 					.some(
 						(sound) =>
-							sound.startsWith(code) || code.startsWith(sound.slice(0, 2)),
+							sound.startsWith(code) ||
+							code.startsWith(sound.slice(0, 2)) ||
+							(scheme.capacity === "21x21" &&
+								code.length === 2 &&
+								sound[0] === code[0] &&
+								/[aviuo]/u.test(code[1])),
 					),
 				`${digit} ${code}`,
 			);

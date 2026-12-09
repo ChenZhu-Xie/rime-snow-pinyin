@@ -3428,7 +3428,8 @@ bsvvuaoouiovvviv	ba2	𨾩
 bsvvuaovuaoo	ba2	𣧧
 bu	ba3	把
 bu	bai3	把
-bv	bie2	别
+bv	bai2	白
+bv	bo2	白
 bwa	bei4	㾱𡍉𢢑𢼆𣇜𣲰𤘬𤙂𤦅𦡍𦹘𦹷𩳿𪝌𪺱𫂕𫎑𫏚𫑒𫚄𬒳備北犕糒𱰾𲡝北婢
 bwaaaooooivvuaiavv	bei4	䋳
 bwaaiiuo	bei4	𣎵
@@ -4653,7 +4654,8 @@ chvvivau	cai2	㧅扐
 chvvivovuauoauo	cai2	裁
 chvvvivauoovuauo	cai2	𧚝
 chvvvivuaoviu	cai2	𬹅
-ci	cai1	猜
+ci	can1	参
+ci	cen1	参
 cja	cu4	𧚖𨇌𨣋𨴦𪴢𪺨𬑮𲠿𲪔數
 cjaaaoooouaaiuuaaiu	cu4	縐
 cjaaaoooovaau	cu4	𥾛
@@ -6065,7 +6067,7 @@ czvviuoviuoiavv	cao2	𣈅
 czvvivviaviiviavv	cao2	𡐋
 czvvuaoviaviiviavv	cao2	𣩒
 czvvuiavviaviiviavv	cao2	𥕢
-da	dao4	到
+da	dui4	对
 dba	dui4	㻻𠝮𢷮𥠮𥻹𦦳𨊤𨤿𨨤𩅫𩇍𪒸𪥡𪩙𪫼𪳹𪶊𫄻𫎙𲽃𳂋
 dbaaaoaaoua	dui4	𢆻
 dbaaaooooouiavua	dui4	綐
@@ -13601,7 +13603,7 @@ etivivoavuovuauo	shuan1	𢲙
 etivivuovviv	shuan1	拴
 etivivuuaviaiivviavuauo	shuan1	𢹞
 eu	shi3	使
-ev	shi2	时
+ev	shen2	神
 ewa	shun4	𤩥𥶳𦨀𦲋𦾋𨃐𩮦𩯥𪰕𫫰𬋊𰔦𲹻
 ewaaaa	shun4	⼮巛
 ewaaaaoao	shun4	巡
@@ -15230,7 +15232,7 @@ fhvvivavuo	zhai2	択
 fhvviviaiivvivouvvi	zhai2	擇
 fhvvivovuuva	zhai2	𡊾
 fhvvuuva	zhai2	厇
-fi	zhi1	知
+fi	zhi1	之
 fja	fu4	𠅕𠖐𠜡𠾙𡍃𡡩𡧝𢰺𣎬𣘅𤋟𤱀𤳺𤶒𥍘𥮊𥺿𦇿𦞶𦣵𦵆𧋰𧠃𧬙𨒕𨕬𨠳𨭑𪟾𪧰𪷛𫂩𫋖𫓍𫘔𫙻𫝊𬁗𬌻婦𱯧𲚉𲝰𲯾復福覆
 fjaaaoooooviavvuao	fu4	𦂊
 fjaaaoooouivio	fu4	紨
@@ -19890,7 +19892,7 @@ fzviavvuavvvivuiavvo	zhao2	𣋐
 fzviviviaviav	zhao2	𣥧
 fzvouvvvuiavvv	zhao2	着
 fzvviivivuiavv	zhao2	著
-ga	guo4	过
+ga	ge4	各
 gba	gui4	㑹𠒺𢵟𥅌𥇼𦚖𦛽𦢴𨭦𨱪𪼂𫙷𬳱𮫨𰶵𲆀𲴑𲶆𳉝
 gbaaa	gui4	𠃐
 gbaaaaiavivavuo	gui4	𤱾
@@ -22188,7 +22190,8 @@ gnuiavvvuavuiavvvuo	gen3	𩓓
 gnuuvvavuiavvvuo	gen3	𩑡
 gnuuvviavvauo	gen3	𪭳
 gnviavavvauo	gen2	哏
-go	guan1	关
+go	gao1	高
+go	gao4	高
 gpa	gang4	𦂿𦃀𦈽𪸗𱓳
 gpaooavuiavovua	gang4	𥒳
 gpaouuoiaouviai	gang4	焵
@@ -22959,7 +22962,7 @@ gtuviuouvouvoooaiavav	guan3	𪴌
 gtuvivooaiavav	guan3	𪣬
 gtuvvivoaviavvvioao	guan3	璭
 gtuvvivooaiavav	guan3	琯
-gu	gei3	给
+gu	guan3	管
 gv	guo2	国
 gwa	gun4	𨧣
 gwaiaiovuoiavuauo	gun4	𡻨
@@ -23602,7 +23605,8 @@ gzuvuiaviavvviuo	gao3	𥓖
 gzuvuoui	gao3	夰
 gzuvuovui	gao3	㚏
 gzuvvaiaiuvuo	gao3	𩏾
-ha	hui4	会
+ha	hua4	化
+ha	huo4	化
 hba	hui4	㑹𠘎𠥥𠦽𠸌𠾭𡑭𡘁𡟇𡣺𡮃𢜎𢤺𣮝𤈂𤪳𤫃𥇺𥛸𥝲𥣴𥨋𥭉𥱎𥵊𥶄𥼲𦃶𦇠𦑓𦢔𦢢𦭧𦴬𦹙𦿧𧁜𧟷𧫵𨅉𨯚𪩚𪫜𪬇𪱇𪷺𫂠𫆵𫉂𫉪𫗆𫱮𬁓𬋅𬫌𬰙𬵀㒞卉喙𱜵𲅴𲆆𲡠𲽳恵喙
 hbaaa	hui4	𠃐
 hbaaaaiavivavuo	hui4	𤱾
@@ -26787,8 +26791,8 @@ hnvviuovivivvaoooo	hen2	㯊
 hnvvivavvauo	hen2	拫
 hnvvivuuviuauo	hen2	掀
 hnvvuiavviva	hen2	𱳩
-ho	hua4	话
-ho	hua5	话
+ho	huo2	活
+ho	huo5	活
 hpa	hang4	𠅣𥋵𦛼行
 hpaaououaoovua	hang4	𡕬
 hpaauaau	hang4	𠠷
@@ -27680,9 +27684,10 @@ htvvvivivauvaviaviaouvivuoo	huan2	瓛
 htvvvivuoouvvuao	huan2	瑗
 htvvvivviiaouvvivuoo	huan2	𤩽
 htvvvivvuio	huan2	环
-hu	huo3	火
-hv	hai2	还
-hv	huan2	还
+hu	hai3	海
+hv	he2	和
+hv	hu2	和
+hv	huo2	和
 hwa	hun4	𠽞𣈀𤻾𦓇𦹲𧱺
 hwaaaooooiavvvaua	hun4	緄
 hwaaiuaiavivoooouaaoiuo	hun4	䧰
@@ -38880,7 +38885,7 @@ khuviuovauauiavv	kai3	楷
 khuviviaiava	kai3	垲
 khuviviaiviavouv	kai3	塏
 khuvivvivvviavouv	kai3	𧯧
-ki	kai1	开
+ki	ku1	哭
 kja	ku4	㐣龲𣘍𤐿𥚓𧜘𪰽𪳽𪹜𫋾苦𲵞
 kjaaaoooovuovva	ku4	絝
 kjaaaoooovvuo	ku4	䊿
@@ -39344,9 +39349,7 @@ knuvuauuuoavvauoivivuouovuouoai	ken3	𪙲
 knuvuauuuoavvauooaoo	ken3	𢡆
 knuvuauuuoiavvvaua	ken3	𧱟
 knuvuauuuoiavvvua	ken3	𧱗
-ko	ke1	刻
-ko	ke4	刻
-ko	kei1	刻
+ko	ke4	客
 kpa	kang4	𥺻𧅵𨚂𩷠𫆥
 kpaaiovua	kang4	阬
 kpaiaovuav	kang4	囥
@@ -39706,8 +39709,8 @@ ktuviviivviuouauo	kuan3	𣤂
 ktuvivoavviuouauo	kuan3	𬅭
 ktuvivvivvviuouauo	kuan3	𢴪
 ktuvivvviuouauo	kuan3	款
-ku	ke3	可
-kv	kao3	考
+ku	kao3	考
+kv	kuang2	狂
 kwa	kei4	𡸷𩃤
 kwa	kun4	𠉍𣱣𥖸𫰯𬀿𲛫𲲡
 kwaiaviuov	kun4	困
@@ -51149,8 +51152,7 @@ mzvvviuouvuovuuvva	mao2	氂
 mzvvviuouvuovuuvvi	mao2	犛
 mzvvvviauuvva	mao2	𣭭
 mzvvvviuouvva	mao2	耗
-na	na4	内
-na	nei4	内
+na	nian4	念
 nba	nui4	𡍝
 nbaiaviaviaviivuo	nin4	𠽝
 nbiuavvuvvivi	nin1	脌
@@ -52043,7 +52045,7 @@ nhvvivavuiovuouvvi	nai2	摨
 nhvvivavuovouvvi	nai2	搱
 nhvvivuivavvua	nai2	掜
 nhvvivvvaouuuau	nai2	䯮
-ni	na1	那
+ni	nie1	捏
 nja	nu4	𢜂𦬑𮞎肭怒
 njaaoaooaoooao	nu4	𨔇
 njaauvaooaoo	nu4	怒
@@ -52813,8 +52815,7 @@ nnu	nen3	撚
 nnuouuoiauo	nen3	㶧
 nnuvivuaoovuoooooo	nen3	撚
 nnv	nen2	𥗨𨰴𱿉
-no	ning2	宁
-no	ning4	宁
+no	ning2	凝
 npa	nang4	𲸍
 npaaaooooviavioaiaviavvviivuauo	nang4	𦈃
 npaiaiaoiavviau	nang4	𱜀
@@ -53217,9 +53218,11 @@ ntuvuiaiiouuo	nuan3	䎡
 ntvauvauv	nuan2	奻
 ntvoovvoaioooovuiaii	nuan2	濡
 ntvoovvuiaiivuo	nuan2	渜
-nu	nv3	女
-nv	nai2	能
-nv	neng2	能
+nu	na3	哪
+nu	nai3	哪
+nu	nei3	哪
+nv	na2	南
+nv	nan2	南
 nwa	nei4	䢷𦫘𩇆內𲶻
 nwaauvvuiaiivuo	nun4	媆
 nwaavauviuoauv	nei4	㢻
@@ -53599,7 +53602,8 @@ nzvvuiavuivvavviaaovuvvauo	nao2	𥗰
 nzvvuiavvvivivavauouao	nao2	夒
 nzvvvivvuiavvoauaivivuauao	nao2	𤫘
 nzvvvivvuiavvvivivavauouao	nao2	𤫕
-pa	po4	破
+pa	pan4	片
+pa	pian4	片
 pba	pin4	𦬑𧼍𬫙𮩲
 pbaauviavivva	pin4	娉
 pbaauviavviiav	pin4	𡞐
@@ -55677,7 +55681,8 @@ pnvuoauiaiiv	pen2	盆
 pnvuoauiaiivuiavvvaoooo	pen2	𪂽
 pnvuoauvaao	pen2	瓫
 pnvviiuoauiaiiv	pen2	葐
-po	ping2	评
+po	po2	婆
+po	po5	婆
 ppa	pang4	𪾰
 ppaiauouoouvvi	pang4	𦚓
 ppaiavvvouvvi	pang4	眫
@@ -62646,7 +62651,7 @@ qtvvuovviva	quan2	𠤹
 qtvvvivivaoviv	quan2	𤥷
 qtvvvivuiavviauo	quan2	瑔
 qtvvvviuouovviv	quan2	𦓰
-qu	qi3	起
+qu	qie3	且
 qv	qing2	情
 qwaaaoooooviavaiv	zhun4	綧
 qwaaavoviavaiv	zhun4	𬘯
@@ -63379,7 +63384,8 @@ qzviavvuavvvivuiavvo	zhao2	𣋐
 qzviviviaviav	zhao2	𣥧
 qzvouvvvuiavvv	zhao2	着
 qzvviivivuiavv	zhao2	著
-ra	ren4	认
+ra	re4	若
+ra	ruo4	若
 rba	rui4	𠏻𠮈𠮏𢿶𣤝𣦲𤀹𤂓𤧿𤨈𥇨𥔗𥵇𦬨𧇋𧇗𧇩𧇪𧢕𧷁𨔾𨬴𩓷𪞗𪢆𫒵𬝎𰛷𱲲
 rbaaavouiavua	rui4	䌼
 rbaaiuivavvuo	rui4	𨺺
@@ -63746,7 +63752,7 @@ rfvvivviaoooovuouvaiuuauo	ran2	𩦒
 rfvvivvvaouuuiaivv	ran2	髯
 rfvvivvvaouuuiavv	ran2	髥
 rfvvuiavvauuvvi	ran2	𤙼
-ri	ri4	日
+ri	reng1	扔
 rja	ru4	㐈𡪮𤍇𦞹𧢁𧺌𧽘𨑈𨕯
 rjaaaoooovuvvauovio	ru4	縟
 rjaaavvuvvauovio	ru4	缛
@@ -64199,7 +64205,7 @@ rnvvivvvaouuuooaaivuiavvvuo	ren2	𩯫
 rnvvuvviv	ren2	𤯔
 rnvvviai	ren2	𠙻
 rnvvvoaoo	ren2	忈
-ro	rang4	让
+ro	ren4	认
 rpa	rang4	𠒥𤅭𫟝
 rpaoaivv	rang4	让
 rpaooioviaviavvviivuauo	rang4	懹
@@ -64719,7 +64725,7 @@ rzvviivivvivvivvua	rao2	蕘
 rzvviuovauvua	rao2	桡
 rzvviuovivvivvivvua	rao2	橈
 rzvvivvivvivvuaiavivo	rao2	𧑣
-sa	se4	色
+sa	si4	似
 sba	sui4	𠑮𠝮𡀌𡐂𡙾𡻕𢧍𢳴𣾶𤋌𤩛𥖐𥘈𦴹𨗎𨗹𨠉𪝬𪩈𪩩𪯞𫄆𫐴𫐾𫞓𬔄𬜈𬞶𬟘歲𰖱𱬱𱳶𱳸𱳽𱵳𲑴𲫿𲴔𳇉
 sbaaaooooaiiaivviuo	sui4	𦃒
 sbaaaooooiaiuiovvviv	sui4	繀
@@ -65622,8 +65628,7 @@ shuuvouvoaoiavviuo	sai3	䈢
 shuuvouvooviavviuo	sai3	𥯲
 shuviiiavivoaoo	sai3	葸
 shviavooavviivuoiavvvuo	sai2	㘔
-si	sai1	思
-si	si1	思
+si	sui1	虽
 sja	su4	䔩䲇𠂗𠍊𠏐𠞓𣚯𣾗𤌛𤧉𤨄𤩗𥼍𦘛𦡞𦪲𧊸𧷝𨢲𨫩𩅺𩘣𪍕𪧐𪩻𪫾𪬵𪯑𪯛𪾵𫂱𫅯𫏤𫑅𫘓𫱷𬃎𬎾𬫵𮀼𰻄𱨉𲙰𲤖𲩝𲪔𲯴數
 sjaaaooooiavivuouao	su4	𦃩
 sjaaaooooooauiviauov	su4	𦄲
@@ -66535,7 +66540,8 @@ snivivaoaoaououuu	sen1	摻
 snuoovviauav	sen3	洒
 snuovuviuoviuoviuo	sen3	𢊲
 snuviuoviuoviuovuiavvvuo	sen3	𩕌
-so	song4	送
+so	su4	诉
+so	su5	诉
 spa	sang4	𠷫𦦭𧚾𫛑𫟣
 spaaiiaiuaiiuoova	sang4	𦱺
 spaaiuivaivivuoova	sang4	𡴧
@@ -93436,8 +93442,8 @@ znivauavauaiavvuvuo	zen1	𪯘
 znivivvauavauaiavv	zen1	撍
 znivvivvauavauaiavv	zen1	㻸
 znuuvivvoaoo	zen3	怎
-zo	zong1	总
-zo	zong3	总
+zo	zi4	字
+zo	zi5	字
 zpa	zang4	𠿺𡘾𡚥𢆮𦇴𦴱𩽮𫈴
 zpaaiuaiiiavviavvaiuaii	zang4	𦿑
 zpaaiuaiiuiavaivaiuaii	zang4	𦽱
