@@ -130,6 +130,14 @@ deploy:
         assert: commit == "不是"
       - send: "bja["
         assert: commit == "不是"
+  classic_standard_pair:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 单键[保留自适应×是；经典标准二字词码继续保留首选资格。
+      - send: "bjek"
+        assert: cand[1].text == "不是" and commit == nil
   short_shape_and_stroke_sources:
     tests:
       - send: jmii

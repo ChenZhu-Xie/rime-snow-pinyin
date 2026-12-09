@@ -17,6 +17,8 @@ local filter = {}
 
 ---@type table<string, ShortcutOwners>
 local cache = setmetatable({}, { __mode = "v" })
+local easy_schemas = { snow_landao = true, snow_lanpin = true, snow_liandao = true,
+  snow_hedao = true, snow_hepin = true, snow_huandao = true }
 
 ---@param schema string
 ---@return ShortcutOwners|nil
@@ -32,7 +34,8 @@ function filter.load(schema)
     end
   end
   file:close()
-  local easy = io.open(rime_api.get_user_data_dir() .. "/lua/snow/easy_shortcuts/" .. schema .. ".txt", "r")
+  -- 经典键道／三拼保留既有×是和动态后置，不接入当前六套的跨标准码名单。
+  local easy = easy_schemas[schema] and io.open(rime_api.get_user_data_dir() .. "/lua/snow/easy_shortcuts/" .. schema .. ".txt", "r")
   if easy then
     data.easy_words = {}
     for line in easy:lines() do

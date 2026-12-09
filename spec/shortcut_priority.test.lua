@@ -72,3 +72,16 @@ assert(run("buv", "short_pair", {"不是", "不适"}) == "不适|不是", "ABA �
 assert(run("b", "connector_match", {"不是", "必是"}, "[") == "不是|必是", "易记词保留自己的快捷入口")
 assert(run("bu", "connector_match", {"不是", "必是"}, "[") == "必是|不是", "多码连接让给已知的一键核心入口")
 assert(run("bu", "phrase", {"不是", "不适"}, "[") == "不是|不适", "连接前的底层翻译不受白名单干预")
+
+-- 即使误放了同名文件，经典方案也不读取当前六套的易记名单。
+local original_open = io.open
+rime_api = { get_user_data_dir = function() return "/fixture" end }
+io.open = function(path)
+  assert(not path:find("easy_shortcuts", 1, true), "经典方案不得接入易记强避让")
+  return { lines = function() return function() return nil end end, close = function() end }
+end
+for _, id in ipairs({ "snow_jiandao", "snow_sanpin" }) do
+  local classic = filter.load(id)
+  assert(classic and classic.easy_words == nil)
+end
+io.open = original_open

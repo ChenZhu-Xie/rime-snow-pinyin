@@ -246,25 +246,34 @@ end
 
 ---@param candidate Candidate
 ---@param env ShenyunEnv
+---@param memo? table
 ---@return string[]?
-local function actual_spellings(candidate, env)
+local function actual_spellings(candidate, env, memo)
+  if memo and memo.spellings ~= nil then return memo.spellings or nil end
   local phrase = candidate:get_genuine():to_phrase()
-  return phrase and env.memory:decode(phrase.entry.code) or nil
+  local result = phrase and env.memory:decode(phrase.entry.code) or nil
+  if memo then memo.spellings = result or false end
+  return result
 end
 
 ---@param candidate Candidate
 ---@param env ShenyunEnv
 ---@param initial_pair? boolean
 ---@param sbs_length? integer
+---@param memo? table
 ---@return string[]
-local function auxiliary_codes(candidate, env, initial_pair, sbs_length)
+local function auxiliary_codes(candidate, env, initial_pair, sbs_length, memo)
+  if memo and memo.codes then return memo.codes end
   local text = candidate.text
-  local spellings = env.auxiliary_mode == "tone" and actual_spellings(candidate, env) or nil
+  local spellings = env.auxiliary_mode == "tone" and actual_spellings(candidate, env, memo) or nil
   local cache_key = text .. "\t" .. (initial_pair and "AA\t" or "")
       .. (sbs_length and "SBS\t" or "")
       .. (spellings and table.concat(spellings, " ") or "")
   local cached = env.auxiliary_cache[cache_key]
-  if cached then return cached end
+  if cached then
+    if memo then memo.codes = cached end
+    return cached
+  end
   ---@type string[]
   local codes
   if initial_pair or sbs_length then
@@ -293,6 +302,7 @@ local function auxiliary_codes(candidate, env, initial_pair, sbs_length)
     codes = shape_codes(text, env)
   end
   env.auxiliary_cache[cache_key] = codes
+  if memo then memo.codes = codes end
   return codes
 end
 
@@ -327,8 +337,9 @@ end
 ---@param env ShenyunEnv
 ---@param initial_pair boolean
 ---@param sbs_length? integer
+---@param memo? table
 ---@return boolean, string
-local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length)
+local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo)
   local text = candidate.text
   local radical_input = env.engine.context:get_property("shape_input") or ""
   -- 自适应上屏的菜单只用于选词，不展示形辅提示。无辅码约束时无需
@@ -349,7 +360,7 @@ local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length)
       return false, ""
     end
   elseif sbs_length then
-    local spellings = actual_spellings(candidate, env)
+    local spellings = actual_spellings(candidate, env, memo)
     local tone = spellings and spellings[2] and spellings[2]:match("([1-5])$")
     if tone and tone_keys[tone] ~= suffix:sub(1, 1) then return false, "" end
   end
@@ -364,7 +375,7 @@ local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length)
       return false, radical_code
     end
   end
-  local codes = auxiliary_codes(candidate, env, initial_pair, sbs_length)
+  local codes = auxiliary_codes(candidate, env, initial_pair, sbs_length, memo)
   if suffix == "" then return true, auxiliary_hint.next_codes(codes, suffix) end
   for _, code in ipairs(codes) do
     if code:sub(1, suffix:len()) == suffix then
@@ -404,6 +415,7 @@ end
 ---@field candidate Candidate?
 ---@field auxiliary string
 ---@field copy_candidate? fun(candidate: Candidate): Candidate
+---@field metadata? fun(): table
 
 ---@param stream ShenyunStream
 ---@param env ShenyunEnv
@@ -442,7 +454,7 @@ local function advance(stream, env)
         return true
       end
       local matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
-        stream.route.family == "SBS" and stream.route.length or nil)
+        stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil)
       if matches then
         if stream.copy_candidate then candidate = stream.copy_candidate(candidate) end
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
@@ -592,8 +604,16 @@ function translator.func(input, segment, env)
     local iterator
     ---@type (fun(candidate: Candidate): Candidate)|nil
     local copy_candidate
+    local metadata
     if route.family == "SBS" and env.sbs_cache then
-      translation, iterator, copy_candidate = sbs_query.open(env.sbs_cache, native, route.proxy, segment)
+      -- 只缓存辅码筛选结果，保留原生顺序、读音及用户权重；上屏／删词时一并失效。
+      local prefix = route.suffix .. "\t" .. (env.engine.context:get_property("shape_input") or "")
+      translation, iterator, copy_candidate, metadata = sbs_query.open(env.sbs_cache, native, route.proxy, segment,
+        prefix, function(candidate, memo)
+          if candidate._end - candidate._start < #route.proxy
+              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
+          return auxiliary_match(candidate, route.suffix, env, false, route.length, memo)
+        end)
     else
       translation = native:query(route.proxy, segment)
     end
@@ -605,6 +625,7 @@ function translator.func(input, segment, env)
         candidate = nil,
         auxiliary = "",
         copy_candidate = copy_candidate,
+        metadata = metadata,
       }
       if advance(stream, env) then
         table.insert(streams, stream)

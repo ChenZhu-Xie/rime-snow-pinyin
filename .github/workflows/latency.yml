@@ -20,6 +20,10 @@ on:
         description: 记录短辅词长过滤的候选扫描量和包含上下游恢复执行的 CPU 耗时（诊断运行）
         type: boolean
         default: false
+      compare_ref:
+        description: 可选，同机串行采集指定提交的基线；必须同时指定方案及场景
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
+          fetch-depth: 0
       - name: 获取固定版本 librime 1.17.0
         uses: actions/checkout@v4
         with:
@@ -71,6 +76,7 @@ jobs:
         env:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_CASE: ${{ inputs.case }}
+          COMPARE_REF: ${{ inputs.compare_ref }}
           SNOW_APPEND_PROFILE: ${{ inputs.profile_append && '1' || '' }}
           SNOW_SHORT_PROFILE: ${{ inputs.profile_short && '1' || '' }}
         run: |
@@ -84,6 +90,11 @@ jobs:
           elif [ -n "$TARGET_SCHEMA" ]; then
             args=("$TARGET_SCHEMA" --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次为指定场景复测，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "$COMPARE_REF" ]; then
+            test -n "$TARGET_SCHEMA"
+            test -n "$TARGET_CASE"
+            bun scripts/benchmark-latency.ts "${args[@]}" --ref "$COMPARE_REF" --console output/latency-runtime/build/bin/rime_api_console --shared-data output/latency-runtime/librime/data/minimal --output-dir output/latency-baseline
           fi
           bun scripts/benchmark-latency.ts "${args[@]}" --console output/latency-runtime/build/bin/rime_api_console --shared-data output/latency-runtime/librime/data/minimal --output-dir output/latency-ci
       - name: 展示性能结果
@@ -108,4 +119,11 @@ jobs:
         with:
           name: latency-${{ github.run_id }}-${{ github.run_attempt }}
           path: output/latency-ci/
+          retention-days: 14
+      - name: 保留同机基线
+        if: always() && inputs.compare_ref != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: latency-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/latency-baseline/
           retention-days: 14

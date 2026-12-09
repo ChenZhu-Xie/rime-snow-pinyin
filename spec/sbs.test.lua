@@ -54,13 +54,14 @@ package.loaded["snow.candidate_priority"] = {
   better_across_routes = function(a, b) return a.quality > b.quality end,
 }
 local translator = require "snow.shenyun"
+local decodes = 0
 local env = {
   engine = { context = { get_property = function() return "" end } },
   initial_keys = initials, final_keys = "abcdefghijklmnopqrstuvwxyz", auxiliary_keys = auxiliaries,
   auxiliary_mode = "shape", pair_standard_order = "12", auxiliary_cache = {}, shape_cache = {},
   shape_elements = { lookup = function(_, c) return c end },
   shape_mapping = { ["甲"] = "oa", ["乙"] = "vu", ["丙"] = "ia", ["丁"] = "au" },
-  memory = { decode = function(_, code) return code end },
+  memory = { decode = function(_, code) decodes = decodes + 1; return code end },
 }
 local emitted, queries = {}, {}
 yield = function(candidate) emitted[#emitted + 1] = candidate end
@@ -132,6 +133,7 @@ assert(#emitted == 0, "second-key auxiliary is mandatory")
 -- Tone mode must use the word's real reading, then the same character's allowed first stroke.
 env.auxiliary_mode, env.auxiliary_cache = "tone", {}
 query("befuui", { ["B?F"] = { { "甲乙丙" } } })
+local decoded_once = decodes
 assert(#emitted == 1 and emitted[1].text == "甲乙丙")
 assert(emitted[1].preedit == "b e f 调笔[uui]")
 for _, case in ipairs({
@@ -142,6 +144,18 @@ for _, case in ipairs({
   translator.func(case[1], { start = 2, _end = 2 + #case[1] }, env)
   assert(#emitted == 1 and emitted[1].preedit == case[2], case[1])
 end
+assert(decodes == decoded_once, "重复补辅和退格不能反复解码同一候选的实际读音")
+query("bef", { ["B?F"] = {
+  { "甲乙丙", 1, nil, { "jia3", "yi2", "bing1" } },
+  { "甲乙丙", 1, nil, { "jia3", "yi1", "bing1" } },
+} })
+emitted = {}
+translator.func("bif", { start = 2, _end = 5 }, env)
+assert(#emitted == 1, "同文多音词必须按各自原生读音筛选，不能借用另一条记录的辅码")
+local before_replay = decodes
+emitted = {}
+translator.func("bef", { start = 2, _end = 5 }, env)
+assert(#emitted == 1 and decodes == before_replay)
 env.auxiliary_cache = {}
 query("befuai", { ["B?F"] = { { "甲乙丙" } } })
 assert(#emitted == 1, "the other permitted first stroke must also be available")

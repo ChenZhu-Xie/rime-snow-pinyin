@@ -84,6 +84,14 @@ deploy:
         assert: commit == "不是"
       - send: "bj["
         assert: commit == "不是"
+  classic_standard_pair:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 有 b[ 快捷功能，也不要求经典标准二字词码给它让位。
+      - send: "bjek"
+        assert: cand[1].text == "不是" and commit == nil
   short_shape_and_stroke_sources:
     tests:
       - send: ykaa

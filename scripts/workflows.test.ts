@@ -6,6 +6,21 @@ import { ROOT } from "./lib/paths";
 const read = (file: string) =>
 	readFileSync(join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
 
+test("性能对照在同一控制台与宿主机串行执行，并分开保留基线与当前报告", () => {
+	const workflow = read(".github/workflows/latency.yml");
+	expect(workflow).toContain("compare_ref:");
+	expect(workflow).toContain("fetch-depth: 0");
+	expect(workflow).toContain('test -n "$TARGET_SCHEMA"');
+	expect(workflow).toContain('test -n "$TARGET_CASE"');
+	expect(workflow.indexOf("--output-dir output/latency-baseline")).toBeLessThan(
+		workflow.indexOf("--output-dir output/latency-ci"),
+	);
+	expect(workflow).toContain('"${args[@]}" --ref "$COMPARE_REF"');
+	expect(workflow).toContain(
+		"name: latency-baseline-${{ github.run_id }}-${{ github.run_attempt }}",
+	);
+});
+
 test("指定部署的回归跳过无关全量任务，但仍运行候选测试", () => {
 	const workflow = read(".github/workflows/functional.yml");
 	for (const job of ["dictionary", "validate-shenyun", "keymaps"])

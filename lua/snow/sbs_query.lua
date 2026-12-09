@@ -6,9 +6,22 @@ local query = {}
 ---@class SbsQueryEntry
 ---@field translation Translation|nil
 ---@field iterator fun(translation: Translation): Candidate?
----@field rows { candidate: Candidate, comment: string, preedit: string }[]
+---@field rows SbsQueryRow[]
 ---@field exhausted boolean
 ---@field reusable boolean
+---@field views table<string, SbsQueryView>
+---@field view_keys string[]
+
+---@class SbsQueryRow
+---@field candidate Candidate
+---@field comment string
+---@field preedit string
+---@field memo table
+
+---@class SbsQueryView
+---@field rows SbsQueryRow[]
+---@field scanned integer
+---@field exhausted boolean
 
 ---@class SbsQueryCache
 ---@field entries table<string, SbsQueryEntry>
@@ -29,15 +42,17 @@ end
 ---@param native Translator
 ---@param proxy string
 ---@param segment Segment
----@return Translation?, (fun(translation: Translation): Candidate?)?, (fun(candidate: Candidate): Candidate)?
-function query.open(cache, native, proxy, segment)
+---@param prefix? string
+---@param matches? fun(candidate: Candidate, memo: table): boolean
+---@return Translation?, (fun(translation: Translation): Candidate?)?, (fun(candidate: Candidate): Candidate)?, (fun(): table)?
+function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
   if not entry or not entry.reusable then
     local translation = native:query(proxy, segment)
     if not translation then return nil end
     entry = { translation = translation, iterator = translation:iter(), rows = {},
-      exhausted = false, reusable = true }
+      exhausted = false, reusable = true, views = {}, view_keys = {} }
     cache.entries[key] = entry
   end
   for index, value in ipairs(cache.keys) do
@@ -47,12 +62,24 @@ function query.open(cache, native, proxy, segment)
   -- 只保留最近两个声母骨架（三字及其四字分支），不会按历史输入无限增长。
   while #cache.keys > 2 do cache.entries[table.remove(cache.keys, 1)] = nil end
   local current = entry
+  local view
+  if prefix and matches then
+    view = current.views[prefix]
+    if not view then
+      view = { rows = {}, scanned = 0, exhausted = false }
+      current.views[prefix] = view
+    end
+    for position, value in ipairs(current.view_keys) do
+      if value == prefix then table.remove(current.view_keys, position); break end
+    end
+    current.view_keys[#current.view_keys + 1] = prefix
+    while #current.view_keys > 16 do current.views[table.remove(current.view_keys, 1)] = nil end
+  end
   local index = 0
-  ---@type { candidate: Candidate, comment: string, preedit: string }|nil
+  ---@type SbsQueryRow|nil
   local pending
-  local function next_candidate()
-    index = index + 1
-    local row = current.rows[index]
+  local function read_row(position)
+    local row = current.rows[position]
     if not row then
       if current.exhausted or not current.translation then return nil end
       local candidate = current.iterator(current.translation)
@@ -60,12 +87,36 @@ function query.open(cache, native, proxy, segment)
         current.exhausted = true
         return nil
       end
-      row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit }
+      row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
       -- 极大词桶继续完整迭代，只停止留存；下一次查询重新打开，不能截断候选。
-      if index <= 8192 then current.rows[index] = row else current.reusable = false end
+      if position <= 8192 then current.rows[position] = row else current.reusable = false end
+    end
+    return row
+  end
+  local function next_candidate()
+    index = index + 1
+    local row
+    if view and matches then
+      row = view.rows[index]
+      while not row do
+        if view.exhausted then return nil end
+        view.scanned = view.scanned + 1
+        local raw = read_row(view.scanned)
+        if not raw then view.exhausted = true; return nil end
+        if matches(raw.candidate, raw.memo) then
+          row = raw
+          if view.scanned <= 8192 then view.rows[#view.rows + 1] = row end
+        end
+      end
+    else
+      row = read_row(index)
+      if not row then return nil end
     end
     pending = row
     return row.candidate
+  end
+  local function metadata()
+    return pending and pending.memo or {}
   end
   local function copy_candidate(candidate)
     -- 只给真正通过辅码筛选的候选创建 Shadow，拒绝项直接跳过。
@@ -76,7 +127,7 @@ function query.open(cache, native, proxy, segment)
     end
     return ShadowCandidate(candidate, candidate.type)
   end
-  return current.translation, next_candidate, copy_candidate
+  return current.translation, next_candidate, copy_candidate, metadata
 end
 
 return query
