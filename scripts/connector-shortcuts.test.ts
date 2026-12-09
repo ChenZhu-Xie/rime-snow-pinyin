@@ -195,6 +195,32 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 	});
 });
 
+test("多字词也按实际确认成本分配，连接短路径与三字简拼不能重复占位", () => {
+	const candidate = (
+		code: string,
+		word: string,
+		route: Shortcut["route"],
+		cost: number,
+	): Shortcut => ({ code, word, route, cost, weight: 500000 });
+	const selected = allocateShortcuts(
+		new Map([
+			["xY", [candidate("xY", "是不是", "connector", 3)]],
+			[
+				"vbv",
+				[
+					candidate("vbv", "是不是", "multi", 4),
+					candidate("vbv", "说不出", "multi", 4),
+				],
+			],
+			["brH", [candidate("brH", "不然的话", "connector", 4)]],
+		]),
+		new Set(),
+	);
+	expect(
+		Object.fromEntries(selected.map((entry) => [entry.code, entry.word])),
+	).toEqual({ xY: "是不是", vbv: "说不出", brH: "不然的话" });
+});
+
 test("logical preference cannot override arbitrarily large frequency gaps", () => {
 	const c = (word: string, weight: number): Shortcut => ({
 		code: "xx",

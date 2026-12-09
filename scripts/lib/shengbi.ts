@@ -15,6 +15,7 @@ import {
 } from "./fixed-vocabulary";
 import { currentCharacterCandidates } from "./current-fixed-characters";
 import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
+import { cheaperDirectWords } from "./direct-shortcuts";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -386,9 +387,14 @@ export function migrateShengbiFixed(
 	const covered = new Map<string, string>();
 	const firstShortcuts = new Map<string, { word: string; weight: number }>();
 	if (current) {
+		const composed = cheaperDirectWords(new Map([...ones, ...shengbi]), 3);
 		const pools = new Map<string, Array<{ word: string; weight: number }>>();
 		for (const entry of words) {
-			if (entry.weight < 1_000 || !isCurrentGeneralFixedWord(entry.word))
+			if (
+				entry.weight < 1_000 ||
+				!isCurrentGeneralFixedWord(entry.word) ||
+				composed.has(entry.word)
+			)
 				continue;
 			const first = algebra.apply(entry.syllables[0])[0];
 			const suffix =
@@ -408,6 +414,7 @@ export function migrateShengbiFixed(
 		>();
 		if (auxiliary === "tone") {
 			for (const entry of multiwords) {
+				if (composed.has(entry.word)) continue;
 				const code = toneMultiwordCode(
 					algebra.apply(entry.syllables[0])[0],
 					entry.syllables,

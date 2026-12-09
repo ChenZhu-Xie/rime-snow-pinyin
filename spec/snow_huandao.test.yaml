@@ -38,6 +38,12 @@ script: |
   end
 
 deploy:
+  multiword_shortcut_ownership:
+    tests:
+      - send: "sbs"
+        assert: (cand[1].text == "是不是" and commit == nil) or error(failure_probe())
+      - send: "ses"
+        assert: (cand[1].text ~= "是不是" and has("是不是")) or error(failure_probe())
   shortcut_bucket_repair:
     tests:
       - send: "fyZ"
@@ -181,7 +187,7 @@ deploy:
   short_shape_and_stroke_sources:
     tests:
       - send: "jruaa"
-        assert: (cand[1].text == "几" and commit == nil) or error(failure_probe())
+        assert: (commit == nil and cand[1].text ~= "几" and has("几")) or error(failure_probe())
       - send: "b]"
         assert: (commit == "不不") or error(failure_probe())
   word_length_selection:
@@ -193,7 +199,7 @@ deploy:
       - send: "gfyx{greater}"
         assert: (commit == "股份有限公司") or error(failure_probe())
       - send: "d{less}"
-        assert: (commit == "都《") or error(failure_probe())
+        assert: (commit == "到《") or error(failure_probe())
   long_words:
     tests:
       - send: "pxfk"
@@ -261,7 +267,7 @@ deploy:
       - send: "bd"
         assert: (not has("不到")) or error(failure_probe())
       - send: "f"
-        assert: (cand[1].text == "发" and cand[2].text == "非法" and cand[2].comment == "ff") or error(failure_probe())
+        assert: (cand[1].text == "发" and cand[2].text == "非法" and cand[2].comment == "声声[ff]") or error(failure_probe())
       - send: "bnxo;"
         assert: (commit == "冰雪的") or error(failure_probe())
       - send: "bnxo/"
@@ -309,7 +315,7 @@ deploy:
       - send: "bgeuue"
         assert: (cand[1].text == "布告") or error(failure_probe())
       - send: "bgeuue bg"
-        assert: (commit == "布告" and cand[1].text == "不管" and has("布告")) or error(failure_probe())
+        assert: (commit == "布告" and cand[1].text == "不敢" and has("布告")) or error(failure_probe())
   reverse_lookup:
     tests:
       - send: "uwangyan"

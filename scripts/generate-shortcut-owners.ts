@@ -37,10 +37,9 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 		schema,
 		JSON.stringify(
 			Object.fromEntries(
-				["connector", "SS", "SSB", "SSBB", "SBS"].map((r) => [
-					r,
-					plan.selected.filter((e) => e.route === r).length,
-				]),
+				["direct", "connector", "SS", "SSB", "SSBB", "SBS", "multi"].map(
+					(r) => [r, plan.selected.filter((e) => e.route === r).length],
+				),
 			),
 		),
 		"unassigned",

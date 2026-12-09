@@ -124,7 +124,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "都《"
+        assert: (commit == "到《") or error(failure_probe())
   entry_contract:
     tests:
       # 生僻字退出三级固顶后仍可通过合法音形码找到。
@@ -152,7 +152,7 @@ deploy:
       - send: bm
         assert: has("冰")
       - send: xl
-        assert: cand[1].text == "写" and cand[2].text == "I" and cand[3].text == "i"
+        assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       - send: cm
         assert: cand[1].text == "坡" and has("拼")
       - send: qx
@@ -178,7 +178,7 @@ deploy:
         assert: has("雪") and not preedit:find("voava", 1, true)
       # 630 按新声母重映射兰道；每类固顶仅选一例。
       - send: c
-        assert: cand[1].text == "跑"
+        assert: (cand[1].text == "此") or error(failure_probe())
   learned_postponement:
     tests:
       - send: "bmxl bmxl"
@@ -191,7 +191,7 @@ deploy:
     tests:
       # rg 是运行时空桶：如 au、果 ia，按标准 21 的反序逐字取两辅。
       - send: rg
-        assert: cand[1].text == "如果" or error(probe())
+        assert: cand[1].text == "让给" or error(probe())
       - send: rga
         assert: not has("如果") and comment(cand[1].text):find("形₁₁₂₂", 1, true) ~= nil
       - send: rgau
@@ -210,7 +210,7 @@ deploy:
       - send: ek
         assert: cand[1].text == "什" and not has("说过") or error(probe())
       - send: xl
-        assert: cand[1].text == "写" and cand[2].text == "I" and cand[3].text == "i"
+        assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       # 合法的 SBB 简词不再出现在其他三键首选，但标准声韵四码仍可输入。
       - send: hlfs
         assert: has("合法")
@@ -234,7 +234,7 @@ deploy:
       - send: "js2"
         assert: commit == "9"
       - send: "xlo"
-        assert: cand[1].text == "学"
+        assert: (cand[1].text == "写") or error(failure_probe())
   top:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。

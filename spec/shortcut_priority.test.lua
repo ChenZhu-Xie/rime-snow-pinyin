@@ -56,3 +56,11 @@ local one_key = { words = {}, codes = {}, costs = {}, single_codes = { ["我"] =
 assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "y", context, one_key))
 assert(filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, one_key))
 assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, { words = {}, codes = {}, costs = {} }))
+
+local multi = { words = { ["不然的话"] = "brH" }, codes = { brH = "不然的话" }, costs = { ["不然的话"] = 4 } }
+context.key = "h"
+assert(not filter.needs_postponing({text="不然的话",type="connector_match"},"br",context,multi))
+assert(filter.needs_postponing({text="不然的话",type="connector_match"},"brd",context,multi))
+context.key = ""
+assert(filter.needs_postponing({text="不然的话",type="short_phrase"},"brdh",context,multi))
+assert(not filter.needs_postponing({text="不然的话",type="phrase"},"brdh",context,multi), "标准多字词路径保留")

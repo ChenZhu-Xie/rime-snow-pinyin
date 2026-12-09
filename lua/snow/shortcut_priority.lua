@@ -1,4 +1,4 @@
--- 二字简词首选分工
+-- 二字及多字简词首选分工
 -- 仅重排非标准路径；标准声韵二字词及补辅原样通过，不修改候选权重。
 
 local snow = require "snow.snow"
@@ -47,7 +47,7 @@ function filter.needs_postponing(candidate, input, context, data)
     local short = data.single_codes[candidate.text]
     return short ~= nil and short ~= input
   end
-  if not length or length < 2 or length > 4 then return false end
+  if not length or length < 2 then return false end
   local key = context:get_property("snow_connector") or ""
   local code, cost = input, math.max(3, #input)
   if key ~= "" then
@@ -56,6 +56,8 @@ function filter.needs_postponing(candidate, input, context, data)
     cost = #input + (key == "[" and 1 or 2)
   elseif candidate.type == "short_pair" then
     cost = 4
+  elseif candidate.type == "short_phrase" then
+    cost = #input + 1
   elseif candidate.type ~= "initial_pair" then
     return false
   end

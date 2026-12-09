@@ -66,7 +66,7 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "关" and commit == nil
+        assert: (cand[1].text == "高" and commit == nil) or error(failure_probe())
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
       - send: "muo"
@@ -97,11 +97,15 @@ deploy:
       - send: "bsu"
         assert: cand[1].text ~= "把" and has("把")
       - send: "fia"
-        assert: cand[1].text == "付出"
+        assert: (cand[1].text == "发出") or error(failure_probe())
       - send: "fpia"
-        assert: (cand[1].text ~= "付出" and has("付出")) or error(pair_probe())
-      - send: "fhph"
-        assert: has("付出")
+        assert: (cand[1].text ~= "发出" and has("发出")) or error(pair_probe())
+      - send: "fsph"
+        assert: has("发出")
+      - send: "poa"
+        assert: (cand[1].text == "称得上" and commit == nil) or error(failure_probe())
+      - send: "poab"
+        assert: (commit == "称得上" and cand[1].text == "不") or error(failure_probe())
       - send: "biv"
         assert: cand[1].text == "白天"
       - send: "bktl"
@@ -113,11 +117,11 @@ deploy:
     tests:
       # SS／SSB／SBB 联合去重：三键以内回收重复简词，四码以上声声补辅让位并保留，标准四码保留。
       - send: "yx"
-        assert: cand[1].text == "也许"
+        assert: (cand[1].text == "一些") or error(failure_probe())
       - send: "yxu"
         assert: (cand[1].text == "影响" and not has("也许")) or error(pair_probe())
       - send: "yxi"
-        assert: (cand[1].text == "一些" and has("有些") and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "有些" and not has("一些") and not has("也许")) or error(pair_probe())
       - send: "yxuo"
         assert: (cand[1].text ~= "也许" and has("也许")) or error(pair_probe())
       - send: "yxuoua"
@@ -168,7 +172,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "都《"
+        assert: (commit == "到《") or error(failure_probe())
   entry_contract:
     tests:
       # 生僻字移出默认固顶，词典输入路径仍保留。
@@ -319,12 +323,12 @@ deploy:
       - send: w
         assert: cand[1].text == "我"
       - send: y
-        assert: cand[1].text == "有" and has("1")
+        assert: (cand[1].text == "一" and has("1")) or error(failure_probe())
       - send: bg
         assert: (cand[1].text == "波") or error(failure_probe())
       # 固顶词
       - send: c
-        assert: cand[1].text == "跑"
+        assert: (cand[1].text == "此") or error(failure_probe())
       - send: xk
         assert: cand[1].text == "学"
       - send: bhyz
@@ -336,7 +340,7 @@ deploy:
       - send: syu
         assert: not has("(sei3)")
       - send: gy
-        assert: cand[1].text ~= "给" and has("给")
+        assert: (cand[1].text == "给") or error(failure_probe())
       # 字母入口与键道共享 c 列，三拼统一追加轻声键 o。
       - send: gc
         assert: cand[1].text == "挂" and not has("G") and not has("g")
@@ -344,9 +348,9 @@ deploy:
         assert: cand[1].text == "G" and cand[2].text == "g"
       - send: gca
         assert: not has("G") and not has("g")
-      - send: ry
+      - send: "rya"
         assert: cand[1].text == "二" and cand[2].text == "2"
-      - send: sn
+      - send: "sni"
         assert: cand[1].text == "三" and cand[2].text == "3"
       - send: sfa
         assert: cand[1].text == "四" and cand[2].text == "4"
@@ -369,7 +373,7 @@ deploy:
         assert: commit == "个"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "c]"
-        assert: commit == "跑跑"
+        assert: (commit == "此此") or error(failure_probe())
       - send: "c["
         assert: (commit == "才是") or error("adaptive commit=" .. tostring(commit))
       - send: nsym
@@ -395,7 +399,7 @@ deploy:
       - send: yfgd/
         assert: commit == "一个了"
       - send: d
-        assert: cand[1].text == "都"
+        assert: (cand[1].text == "到") or error(failure_probe())
       - send: e
         assert: cand[1].text == "是"
       # 短码不能被后续声母顶出。
@@ -490,7 +494,7 @@ deploy:
       - send: yxub
         assert: utf8.len(commit) == 2 and not commit:find("u", 1, true)
       - send: yxi
-        assert: cand[1].text == "一些" and has("有些") and not has("也许")
+        assert: (cand[1].text == "有些" and not has("一些") and not has("也许")) or error(pair_probe())
       - send: eHrf
         assert: has("输入法")
       - send: erfS
@@ -603,25 +607,25 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[uo]", 1, true)
-      - send: yxu
-        assert: cand[1].text == "影响" and not has("也许")
-      - send: yxuo
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[ua]", 1, true)
-      - send: yxuou
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[a]", 1, true)
-      - send: yxuoua
-        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·调笔₂₂₁₁", 1, true) and commit == nil
-      - send: yxuoua{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔₂₂₁₁[a]", 1, true)
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[iv]", 1, true)) or error(failure_probe())
+      - send: yxi
+        assert: (cand[1].text == "有些" and has("也需")) or error(failure_probe())
+      - send: yxiv
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[ua]", 1, true)) or error(failure_probe())
+      - send: yxivu
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[a]", 1, true)) or error(failure_probe())
+      - send: yxivua
+        assert: (has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声·调笔₂₂₁₁", 1, true) and commit == nil) or error(failure_probe())
+      - send: yxivua{BackSpace}
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[a]", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔₁₁₂₂[ua]", 1, true)
-      - send: yxuauo
-        assert: has("也许") and commit == nil
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₁₁₂₂[ua]", 1, true)) or error(failure_probe())
+      - send: yxuaiv
+        assert: (has("也需") and commit == nil) or error(failure_probe())
   initial_pair_learning:
     tests:
       # 先证明确实需要学习，再从四辅全码上屏，确认下一次短辅码前移：非固顶两辅升至首选，固顶单辅后紧跟第二位。
@@ -632,4 +636,4 @@ deploy:
       - send: "yxivua yxiv"
         assert: (cand[1].text == "也需") or error(pair_probe())
       - send: yxi
-        assert: (cand[1].text == "一些" and cand[2].text == "也需") or error(pair_probe())
+        assert: (cand[1].text == "有些" and has("也需")) or error(pair_probe())

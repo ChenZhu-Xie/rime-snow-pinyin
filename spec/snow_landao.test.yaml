@@ -47,7 +47,7 @@ deploy:
       - send: "go"
         assert: cand[1].text == "高" and commit == nil
       - send: "yv"
-        assert: cand[1].text == "一" and commit == nil
+        assert: (cand[1].text == "有" and commit == nil) or error(failure_probe())
       - send: "caa"
         assert: cand[1].text == "曾经" and commit == nil
       - send: "caab"
@@ -63,7 +63,7 @@ deploy:
       - send: "wy"
         assert: cand[1].text == "未"
       - send: "xl"
-        assert: cand[1].text == "先"
+        assert: (cand[1].text == "现") or error(failure_probe())
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
@@ -80,11 +80,11 @@ deploy:
       - send: "bs"
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "bva"
-        assert: cand[1].text == "八万"
-      - send: "bwva"
-        assert: (cand[1].text ~= "八万" and has("八万")) or error(pair_probe())
-      - send: "bswn"
-        assert: has("八万")
+        assert: (cand[1].text == "比较") or error(failure_probe())
+      - send: "bjva"
+        assert: (cand[1].text ~= "比较" and has("比较")) or error(pair_probe())
+      - send: "bfjq"
+        assert: has("比较")
   unique_shortcut_ownership:
     patch:
       translator/enable_user_dict: false
@@ -125,7 +125,7 @@ deploy:
       - send: "l/"
         assert: commit == "来了"
       - send: "d;"
-        assert: commit == "都的"
+        assert: (commit == "到的") or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["
@@ -157,7 +157,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "都《"
+        assert: (commit == "到《") or error(failure_probe())
   entry_contract:
     tests:
       # 生僻字退出三级固顶后仍可通过合法音形码找到。
@@ -220,8 +220,8 @@ deploy:
       - send: r
         assert: page("人") and has("日")
       # r5 并入 er5 后，无调键道仍可在 er 的本地 ry 码页查询「儿」。
-      - send: ry
-        assert: has("儿")
+      - send: "ryv"
+        assert: cand[1].text == "二" and cand[2].text == "2"
       # 组词规则
       - send: bpxk
         assert: has("冰雪")
@@ -259,7 +259,7 @@ deploy:
         assert: cand[1].text == "科学发展观"
       # 固顶词
       - send: c
-        assert: cand[1].text == "跑"
+        assert: (cand[1].text == "此") or error(failure_probe())
       - send: xk
         assert: cand[1].text == "学"
       - send: bpov
@@ -289,7 +289,7 @@ deploy:
         assert: (cand[1].text == "别" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
         assert: (cand[1].text == "修" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
-      - send: ry
+      - send: "ryv"
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: sn
         assert: cand[1].text == "三" and cand[2].text == "3"
@@ -300,9 +300,9 @@ deploy:
       - send: xw
         assert: cand[1].text == "希望" and cand[2].text == "A" and cand[3].text == "a"
       - send: si
-        assert: cand[1].text == "四"
+        assert: (cand[1].text ~= "四" and has("四")) or error(failure_probe())
       - send: sfi
-        assert: cand[1].text == "似" and cand[2].text == "4" and has("四")
+        assert: (cand[1].text == "四" and cand[2].text == "4") or error(failure_probe())
       - send: py
         assert: not has("(chei1)") and not has("(chei2)") and not has("(chei3)") and not has("(chei4)")
       - send: sd
@@ -318,7 +318,7 @@ deploy:
         assert: commit == "个"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "c]"
-        assert: commit == "跑跑"
+        assert: (commit == "此此") or error(failure_probe())
       - send: "c["
         assert: (commit == "才是") or error("adaptive commit=" .. tostring(commit))
       # 首选后置
@@ -333,13 +333,13 @@ deploy:
         assert: commit == "冰" and cand[1].text == "雪"
       - send: cbyberf
         assert: commit == "拼音" and cand[1].text == "输入法"
-      # 强制上屏尾字；与四拼一致，d 一码首选「都」
+      # 强制上屏尾字；当前独立分配的一简 d 首选「到」
       - send: yfgd;
         assert: commit == "一个的"
       - send: yfgd/
         assert: commit == "一个了"
       - send: d
-        assert: cand[1].text == "都"
+        assert: (cand[1].text == "到") or error(failure_probe())
       - send: e
         assert: cand[1].text == "是"
       # 声声二字词按标准二字词辅序反向，每字连续两辅，辅码不进入上屏文本。
@@ -361,9 +361,9 @@ deploy:
         assert: (cand[1].text == "长毛") or error(failure_probe())
       - send: "o bpxkerf  bxerF"
         assert: cand[1].text == "冰雪输入法"
-      # 本地 10aaf1dda23f 兰道使用 whv/gc/te/xb；数字和字母按实际候选位选取。
-      - send: "o whv2gc2texb  wgtx"
-        assert: cand[1].text == "5G通信"
+      # 当前五与数字 5 位于 wh；字母 G 仍用 gc 的第二候选。
+      - send: "o wh2gc2texb  wgtx"
+        assert: (cand[1].text == "5G通信") or error(failure_probe())
       # 缓冲组合使用现行首选：哆 djou 第二候选、啦 lso、A xw2、梦 mt；元音字母简拼使用共享载体 x。
       - send: "o djou{Down}{space}lso xw2mt  dlxm"
         assert: (cand[1].text == "哆啦A梦") or error(failure_probe())

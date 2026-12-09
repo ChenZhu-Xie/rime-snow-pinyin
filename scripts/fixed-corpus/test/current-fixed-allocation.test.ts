@@ -10,6 +10,7 @@ import { toneMultiwordCode } from "../../lib/shengbi";
 import { selectCurrentCharacters } from "../../lib/current-fixed-characters";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
+import { directShortcuts } from "../../lib/direct-shortcuts";
 
 test("多字词只补声辅辅空槽，不挤掉合格二字词或重复占位", () => {
 	const choices = allocateShengbiWords(
@@ -121,5 +122,26 @@ test("多字补位拒绝的了结尾、低频和领域词，但允许内部轻�
 			weight: 999,
 		}),
 		false,
+	);
+});
+
+test("直接短路径计入三四字词，叠字和尾字键只计一次实际按键", () => {
+	const paths = directShortcuts(
+		new Map([
+			["b", "不"],
+			["xy", "这样"],
+			["toa", "他们是"],
+		]),
+	);
+	assert.deepEqual(
+		paths.find((entry) => entry.code === "b]"),
+		{ word: "不不", code: "b]", cost: 2, mechanism: "repeat" },
+	);
+	assert.equal(paths.find((entry) => entry.word === "这样的")?.cost, 3);
+	assert.equal(paths.find((entry) => entry.word === "他们是的")?.cost, 4);
+	assert.ok(!paths.some((entry) => entry.code === "xy["));
+	assert.ok(
+		!paths.some((entry) => entry.code === "b["),
+		"自适应×是需检查实际匹配与学习结果，不能由一简字直接推断",
 	);
 });
