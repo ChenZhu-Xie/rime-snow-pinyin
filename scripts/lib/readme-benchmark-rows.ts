@@ -184,9 +184,9 @@ export const readmeBenchmarkRows = [
 	[
 		"aggregateSelectionRate",
 		{
-			zh: "八轨综合选重率",
-			en: "Eight-track aggregate selection rate",
-			zht: "八軌綜合選重率",
+			zh: "八轨综合选重率（CKT v4）",
+			en: "Eight-track aggregate selection rate (CKT v4)",
+			zht: "八軌綜合選重率（CKT v4）",
 		},
 		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
 		"percent",
@@ -194,9 +194,9 @@ export const readmeBenchmarkRows = [
 	[
 		"aggregateFirstAuxRate",
 		{
-			zh: "八轨第一辅键率",
-			en: "Eight-track first-auxiliary rate",
-			zht: "八軌第一輔鍵率",
+			zh: "八轨第一辅键率（CKT v4）",
+			en: "Eight-track first-auxiliary rate (CKT v4)",
+			zht: "八軌第一輔鍵率（CKT v4）",
 		},
 		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
 		"percent",
@@ -204,9 +204,9 @@ export const readmeBenchmarkRows = [
 	[
 		"aggregateSecondAuxRate",
 		{
-			zh: "八轨第二辅键率",
-			en: "Eight-track second-auxiliary rate",
-			zht: "八軌第二輔鍵率",
+			zh: "八轨第二辅键率（CKT v4）",
+			en: "Eight-track second-auxiliary rate (CKT v4)",
+			zht: "八軌第二輔鍵率（CKT v4）",
 		},
 		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
 		"percent",

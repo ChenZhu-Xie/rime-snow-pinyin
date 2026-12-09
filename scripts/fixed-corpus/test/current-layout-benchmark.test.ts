@@ -146,6 +146,46 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	assert.equal(snapshot.metrics.cktV52.S005, 10);
 });
 
+test("当前总览从本代 v4 轨和音节域汇总，不继承旧兰系标量或混入 v5.2", () => {
+	const frozen = JSON.parse(
+		readFileSync(rootPath("reports/shenyun-comparison.json"), "utf8"),
+	);
+	for (const scheme of ["RC26", "OC21", "S005", "B04"]) {
+		assert.equal(
+			frozen.metrics.common399CollisionExcess[scheme],
+			399 - frozen.metrics.common399UniqueCodes[scheme],
+		);
+		for (const field of ["selectionRate", "firstAuxRate", "secondAuxRate"]) {
+			let total = 0;
+			for (const mode of ["keytao", "sanpin"])
+				for (const [kind, weight] of Object.entries({
+					character: 1,
+					word2: 3,
+					word3: 1,
+					word4: 1,
+				}))
+					total += weight * frozen.details[scheme].adaptedV4[mode][kind][field];
+			const key = `aggregate${field[0].toUpperCase()}${field.slice(1)}`;
+			assert.ok(Math.abs(frozen.metrics[key][scheme] - total / 12) < 1e-12);
+		}
+	}
+	assert.equal(frozen.metrics.common399CollisionExcess.OC21, 44);
+	assert.ok(
+		Math.abs(
+			frozen.metrics.aggregateSelectionRate.OC21 - 0.012301284089725023,
+		) < 1e-12,
+	);
+	assert.ok(
+		Math.abs(frozen.metrics.v52SelectionRate.OC21 - 0.004987106355684593) <
+			1e-12,
+	);
+	assert.notEqual(
+		frozen.metrics.aggregateSelectionRate.OC21,
+		frozen.comparisonHistory.at(-1).snapshot.metrics.aggregateSelectionRate
+			.OC21,
+	);
+});
+
 test("保留跨合同边界、缺测值和实际零值", () => {
 	assert.equal(Object.keys(snapshot.details.Liandao.v52).length, 1);
 	assert.equal(snapshot.details.Liandao.v52.sanpin, undefined);

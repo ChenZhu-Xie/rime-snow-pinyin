@@ -351,9 +351,9 @@
 
 ### 固顶、空桶与逐级简码
 
-- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、323 个二码单字、102／109 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
-- 冰雪鹤道另有 111 个三级单字固顶，冰雪鹮道另有 94 个，均为两码主码加第一形辅，与短码固定单字不重复；参考四拼单字偏好，现有读音权重只作兜底，见[选字原则](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼在 441 个 `AA` 码位中选择合格的单字和二简词，不强求满表。五套 21×21 方案的声辅区均改为 105 个声辅字，完整短码区由 105 个声辅单字位与至多 525 个三码二字词位组成；冰雪莲道的 SS／SSB／SBB 联合去重，详情见[声笔字](docs/shengbi.md)。
+- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、340 个二码单字、102／109 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
+- 冰雪鹤道另有 114 个三级单字固顶，冰雪鹮道另有 97 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼现含 413／414 个二码单字、82 个二简词、206／197 个声声辅简词，630 区均含 105 个声辅单字与 505／507 个声辅辅二字词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
 
 ### 现行双拼与原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) benchmark
@@ -384,9 +384,9 @@
 | [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 | 10.882708[1](#readme-note-zh-benchmark-toned) | 11.046503[1](#readme-note-zh-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-zh-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
 | [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 | **10.034586**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-zh-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
 | [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
-| 八轨综合选重率 | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **0.609%** ★★ 🔷 | **1.227%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
-| 八轨第一辅键率 | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **20.616%** ★★ 🔷 | **24.772%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
-| 八轨第二辅键率 | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **4.387%** ★★ 🔷 | **6.303%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
+| 八轨综合选重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
+| 八轨第一辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
+| 八轨第二辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
 | 日常左右手负载／左手占比 | **1099:1050 / 51.140%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-zh-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
 | 日常同手率 | 46.347%[1](#readme-note-zh-benchmark-toned) | 49.232%[1](#readme-note-zh-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非独立速度结论 |
 | 日常平均有效距离 | 0.725059[1](#readme-note-zh-benchmark-toned) | 0.806019[1](#readme-note-zh-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
@@ -456,7 +456,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 #### 完整测评报告
 
-当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-12f8060cd22a)。
+当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-f8bc97276c76)。
 
 当前校正后的测评：[5500 字十二方案与 11 个场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
@@ -560,7 +560,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
-- [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md#current-layout-12f8060cd22a)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
+- [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
 - [当前十二方案 5500 字评测](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿与独立赛文共十一场景，包含实际按键热力图；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [当前十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [经典键道、三拼上游迁移审计](reports/经典键道三拼上游迁移审计.md)：仍在发布的两套经典布局如何接入当前功能与候选合同。
@@ -891,9 +891,9 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
-- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 323 two-key characters, 102/109 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
-- 冰雪鹤道 additionally fixes 111 characters at three keys, and 冰雪鹮道 fixes 94. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection follows 四拼 character preferences with reading weights as fallback; see the [selection policy](docs/fixed-candidates.md).
-- 冰雪兰道 and 冰雪兰拼 select eligible characters and word abbreviations in 441 `AA` slots without forcing full occupancy. Each 21×21 scheme has 105 initial-plus-shape/tone characters and at most 525 three-key two-character words; 冰雪莲道 jointly deduplicates SS/SSB/SBB. See [shortcut rules](docs/shengbi.md).
+- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 340 two-key characters, 102/109 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
+- 冰雪鹤道 additionally fixes 114 characters at three keys, and 冰雪鹮道 fixes 97. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
+- 冰雪兰道 and 冰雪兰拼 currently hold 413/414 two-key characters, 82 two-key word abbreviations, and 206/197 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 505/507 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
 
 ### Current double-pinyin layouts versus KeyTao [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and Shoudao [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)
@@ -924,9 +924,9 @@ Stars rank untoned layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-
 | [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent | 10.882708[1](#readme-note-en-benchmark-toned) | 11.046503[1](#readme-note-en-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-en-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | Lower |
 | [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent | **10.034586**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-en-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | Lower |
 | [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-en-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | Lower |
-| Eight-track aggregate selection rate | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.227%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
-| Eight-track first-auxiliary rate | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.772%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
-| Eight-track second-auxiliary rate | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.303%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
+| Eight-track aggregate selection rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
+| Eight-track first-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
+| Eight-track second-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
 | Daily left/right load and left share | **1099:1050 / 51.140%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-en-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | Closer to 50% |
 | Daily same-hand rate | 46.347%[1](#readme-note-en-benchmark-toned) | 49.232%[1](#readme-note-en-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | Lower; not a standalone speed claim |
 | Daily mean effective distance | 0.725059[1](#readme-note-en-benchmark-toned) | 0.806019[1](#readme-note-en-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | Lower |
@@ -996,13 +996,13 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 #### Complete benchmark reports
 
-Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-12f8060cd22a).
+Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-f8bc97276c76).
 
 ### Reports and audits
 
 These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
-- [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md#current-layout-12f8060cd22a): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
+- [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md#current-layout-f8bc97276c76): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
 - [Current twelve-scheme 5,500-character benchmark](reports/十一场景_5500字_当前十二方案对比评测.md): eleven scenarios, actual keystrokes and heatmaps; [raw JSON](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
 - [Current twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
 - [Classic KeyTao / Three-Code upstream integration audit](reports/经典键道三拼上游迁移审计.md): current features and candidate contracts for the two supported classic layouts.
@@ -1325,9 +1325,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ### 固頂、空桶與逐級簡碼
 
-- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、323 個二碼單字、102／109 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
-- 冰雪鶴道另有 111 個三級單字固頂，冰雪鹮道另有 94 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；參考四拼單字偏好，現有讀音權重只作兜底，見[選字原則](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼現含 310／309 個二碼單字、82 個二簡詞、206／197 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 505／507 個聲輔輔二字詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
+- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、340 個二碼單字、102／109 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
+- 冰雪鶴道另有 114 個三級單字固頂，冰雪鹮道另有 97 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼現含 413／414 個二碼單字、82 個二簡詞、206／197 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 505／507 個聲輔輔二字詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
 
 ### 現行雙拼與原鍵道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) benchmark
@@ -1358,9 +1358,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 | 10.882708[1](#readme-note-zht-benchmark-toned) | 11.046503[1](#readme-note-zht-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-zht-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
 | [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 | **10.034586**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-zht-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
 | [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
-| 八軌綜合選重率 | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.227%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
-| 八軌第一輔鍵率 | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.772%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
-| 八軌第二輔鍵率 | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.303%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
+| 八軌綜合選重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
+| 八軌第一輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
+| 八軌第二輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
 | 日常左右手負載／左手占比 | **1099:1050 / 51.140%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-zht-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
 | 日常同手率 | 46.347%[1](#readme-note-zht-benchmark-toned) | 49.232%[1](#readme-note-zht-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非獨立速度結論 |
 | 日常平均有效距離 | 0.725059[1](#readme-note-zht-benchmark-toned) | 0.806019[1](#readme-note-zht-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
@@ -1430,13 +1430,13 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 #### 完整測評報告
 
-目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-12f8060cd22a)。
+目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-f8bc97276c76)。
 
 ### 研究報告與稽核資料
 
 以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
-- [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-12f8060cd22a)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
+- [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
 - [目前十二方案 5500 字評測](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿與獨立賽文共十一場景，包含實際按鍵熱力圖；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [目前十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [經典鍵道、三拼上游遷移稽核](reports/经典键道三拼上游迁移审计.md)：仍在發布的兩套經典布局如何接入目前功能與候選合同。

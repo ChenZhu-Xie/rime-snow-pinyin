@@ -37,9 +37,15 @@ if (!snapshot.comparisonHistory?.[0]?.snapshot) {
 		},
 	];
 }
-// 本次只增加 v7 指标和旧方案表格，不改写任何既有 5.2 数值。
+// v7 与由当前逐轨／音节域推导的旧总览量可以同步；既有 5.2 测值保持冻结。
+const derivedMetrics = new Set([
+	"common399CollisionExcess",
+	"aggregateSelectionRate",
+	"aggregateFirstAuxRate",
+	"aggregateSecondAuxRate",
+]);
 for (const [key, values] of Object.entries(before.metrics))
-	if (!key.startsWith("cktV61"))
+	if (!key.startsWith("cktV61") && !derivedMetrics.has(key))
 		assert.deepEqual(snapshot.metrics[key], values, key);
 const output = JSON.stringify(snapshot, null, 2) + "\n";
 if (process.argv.includes("--check"))

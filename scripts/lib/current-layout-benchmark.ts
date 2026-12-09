@@ -649,7 +649,7 @@ export function buildCurrentBenchmark(
 	const inputs = Object.fromEntries(
 		mappingFiles.map((file) => [file, hash(readFileSync(rootPath(file)))]),
 	);
-	return {
+	const snapshot = {
 		comparisonHistory: structuredClone(baseline.comparisonHistory ?? []),
 		version: "current-layout-benchmark-v2",
 		date: "2026-11-21",
@@ -666,6 +666,8 @@ export function buildCurrentBenchmark(
 		sourcePolicy:
 			"a7_CKT_R11.html 原列公式适配；带调主码＋纯形辅与无调形/调辅系综跨合同列示；S005 v5.2 为逐轨归一化锚点10；缺测保留null",
 	};
+	synchronizeDerivedBenchmarkMetrics(snapshot);
+	return snapshot;
 }
 
 function row(
@@ -983,7 +985,30 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	const v7 = loadCurrentV7();
 	validateCurrentV7(v7, report.layoutIds);
 	Object.assign(report.metrics, currentV7Metrics(v7));
+	synchronizeDerivedBenchmarkMetrics(report);
 	return report;
+}
+
+// 旧总览的八轨汇总沿用 v4，不得混入含第三辅的 v5.2 汇总。
+// 从当前逐轨原值推导，避免迁移布局后继承上一代总览的标量。
+function synchronizeDerivedBenchmarkMetrics(snapshot: BenchmarkSnapshot) {
+	for (const scheme of ["RC26", "OC21", "S005", "B04"]) {
+		const put = (key: string, value: number) => {
+			const previous = snapshot.metrics[key]?.[scheme];
+			if (typeof previous !== "number" || Math.abs(previous - value) > 1e-12)
+				snapshot.metrics[key][scheme] = value;
+		};
+		put(
+			"common399CollisionExcess",
+			snapshot.metrics.legalSyllables[scheme] -
+				snapshot.metrics.common399UniqueCodes[scheme],
+		);
+		for (const field of ["selectionRate", "firstAuxRate", "secondAuxRate"])
+			put(
+				`aggregate${field[0].toUpperCase()}${field.slice(1)}`,
+				average(snapshot.details[scheme].adaptedV4, field),
+			);
+	}
 }
 
 function supplementReplay(snapshot: BenchmarkSnapshot) {
@@ -1404,6 +1429,7 @@ export function renderCurrentReport(
 		`## 2026-12-09 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
 		"上文迁移前方案的整组表格及数值保持原样，本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用现行带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史正文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
+		`本节兰系全部表格采用 \`${snapshot.layoutIds.OC21}\`，对应页面 SHA-256：\`${snapshot.sourcesByScheme?.OC21?.sourceSha256 ?? snapshot.sourceSha256}\`。总览的三项八轨汇总率按当前 CKT v4 逐轨原值及 1:3:1:1 词长权重重算；v5.2 的第三辅与选重率另列，不能混用。上文 UED 表组属于历史快照。`,
 		"### 布局与生产合同",
 		table(
 			["属性", ...schemes.map((s) => currentLayoutLabels[s])],
