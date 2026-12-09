@@ -304,6 +304,13 @@ deploy:
       # 第五字声母仍可用大写补全；10aaf1dda23f 将 k/zh/ch/sh 映射到 s/k/p/e。
       - send: sxfkG
         assert: cand[1].text == "科学发展观"
+      # 五字及以上长词统一按末两字 PL（倒数第二字、末字）最多补两辅。
+      - send: bfksE
+        assert: cand[1].text == "百分之三十" and has("百分之四十")
+      - send: bfksEi
+        assert: cand[1].text == "百分之四十"
+      - send: bfksEiu
+        assert: cand[1].text == "百分之四十"
       # 固顶词
       - send: c
         assert: (cand[1].text == "此") or error(failure_probe())

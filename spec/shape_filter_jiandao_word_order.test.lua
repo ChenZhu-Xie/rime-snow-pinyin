@@ -22,9 +22,9 @@ local context = {
 local env = {
   engine = { schema = { schema_id = "snow_landao" }, context = context },
   shape_elements = { lookup = function(_, char)
-    return ({ ["甲"] = "rs", ["乙"] = "tu", ["丙"] = "vw", ["丁"] = "xy" })[char]
+    return ({ ["甲"] = "rs", ["乙"] = "tu", ["丙"] = "vw", ["丁"] = "xy", ["戊"] = "zr" })[char]
   end },
-  shape_mapping = { r = "a", s = "i", t = "b", u = "o", v = "c", w = "u", x = "d", y = "e" },
+  shape_mapping = { r = "a", s = "i", t = "b", u = "o", v = "c", w = "u", x = "d", y = "e", z = "f" },
   jiandao_shape_cache = {},
   pair_standard_order = "12", three_word_order = "231", four_word_order = "24",
 }
@@ -52,6 +52,12 @@ context.current = "xyzw"
 match, _, comment = filter.handle_candidate("甲乙丙丁", "bd", env, active_state("xyzw"))
 assert(match and comment == "bd", "four-character Keytao order must stop after second, fourth")
 
+context.current = "xyzwp"
+match, _, comment = filter.handle_candidate("甲乙丙丁戊", "df", env, active_state("xyzwp"))
+assert(match and comment == "df", "five-character Keytao order must use PL (4th, 5th)")
+assert(not filter.handle_candidate("甲乙丙丁戊", "ab", env, active_state("xyzwp")),
+  "five-character Keytao must not use legacy 1-2 order")
+
 context.current = "b"
 match, _, comment = filter.handle_candidate("甲乙", "bo", env, active_state("b"))
 assert(match and comment == "", "630 shorthand must keep its separate second-character rule")
@@ -69,7 +75,7 @@ assert(not filter.handle_candidate("甲", "iv", {}, sanpin_state),
 
 local tone_env = {
   pinyin = { lookup = function(_, char)
-    return ({ ["甲"] = "x1", ["乙"] = "y2", ["丙"] = "z3", ["丁"] = "w4" })[char] or ""
+    return ({ ["甲"] = "x1", ["乙"] = "y2", ["丙"] = "z3", ["丁"] = "w4", ["戊"] = "q1" })[char] or ""
   end },
 }
 sanpin_state.current = "bx"
@@ -100,5 +106,10 @@ local classic_state = {
 match, _, comment = filter.handle_candidate("甲乙丙丁", "", tone_env, classic_state)
 assert(match and comment == "调₂₃[vu]",
   "classic four-initial word must use the schema's IVUAO tone keys in 2-3 order")
+
+sanpin_state.current = "xyzwp"
+match, _, comment = filter.handle_candidate("甲乙丙丁戊", "", tone_env, sanpin_state)
+assert(match and comment == "调₄₅[ai]",
+  "five-initial word must hint PL tones in 4-5 order")
 
 print("shape_filter Keytao word-order tests passed")

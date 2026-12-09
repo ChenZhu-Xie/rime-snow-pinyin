@@ -43,6 +43,8 @@ apply("shrm", { "中华人民共和国", "中华人民共和国国务院" })
 assert(apply("shrmG", { "中华人民共和国", "中华人民共和国国务院" })[1].text == "中华人民共和国",
   "a new initial refines the same long word and must not postpone its earlier completion")
 assert(apply("shrmGHG", { "中华人民共和国", "中华人民共和国国务院" })[1].text == "中华人民共和国")
+assert(apply("shrmGHGa", { "中华人民共和国", "中华人民共和馆" })[1].text == "中华人民共和馆",
+  "adding an auxiliary to an explicit long word must postpone the bare long-word first choice")
 env.known_candidates = {}
 apply("jnse", { "经常", "精髓" })
 assert(apply("jnsei", { "经常", "精髓" })[1].text == "精髓", "auxiliary continuation must retain normal postponement")

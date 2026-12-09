@@ -149,7 +149,8 @@ function navigator.logical_positions(input, word_length, schema_id)
       and word_length == 4 then
     auxiliary_positions = { 2, 1 }
   else
-    auxiliary_positions = { word_length, 1, 2 }
+    -- 五字及以上词全部双拼方案统一按末两字 PL（倒数第二字、末字）取两辅。
+    auxiliary_positions = { word_length - 1, word_length }
   end
   for index = 1, math.min(auxiliary_count, #auxiliary_positions) do
     positions[auxiliary_positions[index]] = word_length + index

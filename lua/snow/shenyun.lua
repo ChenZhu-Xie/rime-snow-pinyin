@@ -128,7 +128,7 @@ local function auxiliary_positions(length, mode, first_generation, pair_standard
     if mode == "tone" then return { 1, 3 } end
     return first_generation and { 4, 2 } or { 2, 4 }
   end
-  return { 1, 2 }
+  return { length - 1, length }
 end
 
 ---@param codes string[]
@@ -444,11 +444,12 @@ local function advance(stream, env)
     if stream.route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then
       goto continue
     end
-    local is_long = length and (stream.route.family == "LONG" and length >= stream.route.length
+    local is_long = length and (stream.route.family == "LONG" and stream.route.suffix == ""
+          and length > stream.route.length
         or stream.route.family == "AAAA" and stream.route.suffix == ""
           and candidate.type == "completion" and length >= 5)
     if candidate.type ~= "sentence" and (length == stream.route.length or is_long) then
-      -- 单键只提示声韵码，不需要为每个单字查询形辅、声调或笔画。
+      -- 单键只提示声韵码，未完整编码的长补全不套用辅码筛选。
       if stream.route.family == "A" or is_long then
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
         stream.auxiliary = ""
@@ -475,11 +476,19 @@ local function routes_for(input, segment, env)
   local routes = {}
   local n = input:len()
   local A, U, B = env.initial_keys, env.final_keys, env.auxiliary_keys
-  -- 大写只在四声母以后表示显式续写。保留这个标记，普通小写第五键仍走四码顶。
-  local continuation = input:sub(5)
-  if n >= 5 and all_in(input:sub(1, 4), 1, A)
-      and continuation:match("^[A-Z]+$") and all_in(continuation:lower(), 1, A) then
-    add_route(routes, "LONG", input:upper(), "", n)
+  -- 大写只在四声母以后表示显式续写，可继续追加最多两辅（末两字 PL）；普通小写第五键仍走四码顶。
+  local long_upper, long_suffix = input:sub(5):match("^([A-Z]+)([a-z]*)$")
+  if n >= 5 and long_upper and #long_suffix <= 2
+      and all_in(input:sub(1, 4), 1, A)
+      and all_in(long_upper:lower(), 1, A)
+      and all_in(long_suffix, 1, B) then
+    local sound = input:sub(1, 4) .. long_upper
+    local proxy = sound:upper()
+    -- 补辅时不启用更长词补全，保留精确 N 字词的间隔与 quality 修正。
+    if long_suffix ~= "" then
+      proxy = proxy:gsub(".", "%0 "):sub(1, -2) --[[@as string]]
+    end
+    add_route(routes, "LONG", proxy, long_suffix, #sound)
     return routes
   end
   if n > 6 then
@@ -611,7 +620,7 @@ function translator.func(input, segment, env)
     -- 普通词路也只在原生代理完全相同时复用；四声母长词补全仍直接查询。
     local word_route = route.family == "AA" or route.family == "AUA" or route.family == "AUAU"
         or route.family == "AAA" or route.family == "AAAU" or route.family == "AAA+B"
-        or route.family == "AAAA" and route.suffix ~= ""
+        or (route.family == "AAAA" or route.family == "LONG") and route.suffix ~= ""
     local cache = route.family == "SBS" and env.sbs_cache or word_route and env.word_cache
     if cache then
       -- 只缓存辅码筛选结果，保留原生顺序、读音及用户权重；上屏／删词时一并失效。
@@ -689,7 +698,10 @@ function translator.func(input, segment, env)
           local positions = stream.route.family == "SBS" and sbs.positions(length)
               or auxiliary_positions(length, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
           local raw_order = table.concat(positions)
-          order = raw_order:gsub("1", "₁"):gsub("2", "₂"):gsub("3", "₃"):gsub("4", "₄")
+          order = raw_order:gsub("%d", {
+            ["0"] = "₀", ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄",
+            ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
+          })
         end
         local label = (env.auxiliary_mode == "tone" and
           (stream.route.family == "SBS" and "调笔" or "调") or "形") .. order

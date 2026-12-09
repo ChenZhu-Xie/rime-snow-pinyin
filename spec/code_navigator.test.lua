@@ -70,6 +70,12 @@ assert_positions("wmxjiv", 4, { 6, 5, 3, 4 }, "snow_hepin")
 
 assert_positions("hoo", 4, { 1, 2, 3 })
 
+for _, schema_id in ipairs({ "snow_landao", "snow_lanpin", "snow_liandao", "snow_jiandao", "snow_sanpin", "snow_hedao", "snow_hepin", "snow_huandao" }) do
+  assert_positions("kyfsG", 5, { 1, 2, 3, 4, 5 }, schema_id)
+  assert_positions("kyfsGa", 5, { 1, 2, 3, 6, 5 }, schema_id)
+  assert_positions("kyfsGae", 5, { 1, 2, 3, 6, 7 }, schema_id)
+end
+
 for _, schema_id in ipairs({ "snow_hedao", "snow_hepin", "snow_huandao" }) do
   assert_positions("vuf", 2, { 2, 3 }, schema_id)
   assert_positions("vuf", 3, { 1, 2, 3 }, schema_id)

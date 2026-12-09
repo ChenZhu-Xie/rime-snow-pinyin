@@ -220,10 +220,21 @@ speller:
     - match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]*$"
       accept: "[BPMFDTNLGKHJQWVXRZCSY]"
       strategy: append_raw
-    # 显式长词结束后，小写字母开始下一个词；不能混入大写续写段。
+    # 显式长词后最多追加两辅（五字及以上统一末两字 PL：倒数第二字、末字）。
     - match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+$"
-      accept: "[a-z]"
+      accept: "[aeuio]"
+      strategy: append
+    - match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]$"
+      accept: "[aeuio]"
+      strategy: append
+    # 显式长词（含补辅）结束后，小写声母顶屏开始下一个词；不能混入大写续写段。
+    - match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]{0,2}$"
+      accept: "[bpmfdtnlgkhjqwvxrzcsy]"
       strategy: pop
+    # 显式长词已有两辅后，多余辅键走条件判断以顶出完整首选。
+    - match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]{2}$"
+      accept: "[aeuio]"
+      strategy: conditional
     # 其余字母先尝试追加；不能形成候选时顶出完整码首选，再重放该键。
     - match: "^[a-z]+$"
       accept: "[a-z]"

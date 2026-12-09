@@ -46,11 +46,6 @@ function filter.tags_match(segment, env)
   if context.caret_pos ~= context.input:len() then
     return false
   end
-  -- 显式长词的后续声母细化同一个词，不是补辅，不能把其四码补全后置。
-  if env.long_word_pattern then
-    local input = snow.current(context)
-    if input and input:match(env.long_word_pattern) then return false end
-  end
   return context:get_option("popping") and segment:has_tag("abc")
 end
 
@@ -176,14 +171,34 @@ function filter.func(translation, env)
     end
   end
 
+  -- 显式长词的后续声母细化同一个词，不把四码补全后置；仍记录当前首选供后续补辅后置。
+  if env.long_word_pattern ~= nil and full_input:match(env.long_word_pattern) ~= nil then
+    local first = true
+    local should_record = not rime_api.regex_match(full_input, env.disable)
+    for candidate in translation:iter() do
+      if first then
+        if should_record then
+          env.known_candidates[candidate.text] = full_input:len()
+          if env.known_short_pairs then
+            env.known_short_pairs[candidate.text] = candidate.type == "short_pair" or nil
+          end
+        end
+        publish(env)
+        first = false
+      end
+      yield(candidate)
+    end
+    return
+  end
+
   -- 新一段输入的第一码还没有需要后置的旧首选，候选顺序不可能改变。
   -- 直接流式输出并记录首选，避免为了首屏无意义地预取 10 项。
   if next(env.known_candidates) == nil then
     local first = true
-    local record = not rime_api.regex_match(full_input, env.disable)
+    local should_record = not rime_api.regex_match(full_input, env.disable)
     for candidate in translation:iter() do
       if first then
-        if record then
+        if should_record then
           env.known_candidates[candidate.text] = full_input:len()
           if env.known_short_pairs then
             env.known_short_pairs[candidate.text] = candidate.type == "short_pair" or nil

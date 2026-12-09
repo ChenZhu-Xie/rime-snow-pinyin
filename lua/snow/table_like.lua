@@ -224,9 +224,8 @@ local function sanpin_auxiliary_positions(length, three_order, four_order)
   if length == 2 then return { 1, 2 } end
   if length == 3 then return parse_word_order(three_order or "213") end
   if length == 4 then return parse_word_order(four_order or "23") end
-  local positions = { length, 1, 2 }
-  for index = 3, length - 1 do table.insert(positions, index) end
-  return positions
+  -- 五字及以上词统一按末两字 PL（倒数第二字、末字）取调辅。
+  return { length - 1, length }
 end
 
 ---@param env TableLikeEnv

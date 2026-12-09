@@ -395,6 +395,15 @@ deploy:
         assert: (commit == "科学发展观") or error(pair_probe())
       - send: kyfqGd
         assert: (commit == "科学发展观" and preedit == "d") or error(pair_probe())
+      # 五字及以上显式长词统一按末两字 PL（倒数第二字、末字）最多补两辅，补辅后小写声母继续顶屏。
+      - send: bfqsV
+        assert: (cand[1].text == "百分之三十" and has("百分之四十")) or error(pair_probe())
+      - send: bfqsVa
+        assert: (cand[1].text == "百分之四十" and commit == nil) or error(pair_probe())
+      - send: bfqsVae
+        assert: (cand[1].text == "百分之四十" and commit == nil) or error(pair_probe())
+      - send: bfqsVad
+        assert: (commit == "百分之四十" and preedit == "d") or error(pair_probe())
   long_words_sentence:
     patch:
       'switches/@4/reset': 0

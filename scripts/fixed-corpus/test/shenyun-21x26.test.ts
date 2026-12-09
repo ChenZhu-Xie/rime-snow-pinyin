@@ -638,15 +638,30 @@ test("A、U、B 键类独立，逗号句号只由标点处理", () => {
 	});
 	assert.deepEqual(common.speller.popping[9], {
 		match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+$",
-		accept: "[a-z]",
-		strategy: "pop",
+		accept: "[aeuio]",
+		strategy: "append",
 	});
 	assert.deepEqual(common.speller.popping[10], {
+		match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]$",
+		accept: "[aeuio]",
+		strategy: "append",
+	});
+	assert.deepEqual(common.speller.popping[11], {
+		match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]{0,2}$",
+		accept: "[bpmfdtnlgkhjqwvxrzcsy]",
+		strategy: "pop",
+	});
+	assert.deepEqual(common.speller.popping[12], {
+		match: "^[bpmfdtnlgkhjqwvxrzcsy]{4}[BPMFDTNLGKHJQWVXRZCSY]+[aeuio]{2}$",
+		accept: "[aeuio]",
+		strategy: "conditional",
+	});
+	assert.deepEqual(common.speller.popping[13], {
 		match: "^[a-z]+$",
 		accept: "[a-z]",
 		strategy: "conditional",
 	});
-	assert.deepEqual(common.speller.popping[11], {
+	assert.deepEqual(common.speller.popping[14], {
 		match: ".*[a-zA-Z0-9]",
 		accept: "[^a-z0-9 ]",
 	});
@@ -671,7 +686,11 @@ test("21×26 长词显式续写与词补全不放宽原有音节补全", () => {
 	assert.equal(strategy("bpmfD", "T"), "append_raw");
 	assert.equal(strategy("bpmf", "d"), "conditional");
 	assert.equal(strategy("bpmf", "a"), "append");
+	assert.equal(strategy("bpmfD", "a"), "append");
+	assert.equal(strategy("bpmfDa", "e"), "append");
+	assert.equal(strategy("bpmfDae", "i"), "conditional");
 	assert.equal(strategy("bpmfDTN", "t"), "pop");
+	assert.equal(strategy("bpmfDTNae", "t"), "pop");
 });
 
 test("21×26 显式长词后的小写新词和标点正常顶屏", () => {
@@ -680,14 +699,16 @@ test("21×26 显式长词后的小写新词和标点正常顶屏", () => {
 			popping: Array<{ match: string; accept: string; strategy?: string }>;
 		};
 	};
-	for (const incoming of ["d", ",", "<", ">", "!"]) {
-		const rule = common.speller.popping.find(
-			(rule) =>
-				new RegExp(`^(?:${rule.match})$`).test("kyfsG") &&
-				new RegExp(`^(?:${rule.accept})$`).test(incoming),
-		);
-		assert.ok(rule, `显式长词后必须处理 ${incoming}`);
-		assert.ok(rule.strategy === undefined || rule.strategy === "pop");
+	for (const input of ["kyfsG", "kyfsGa", "kyfsGae"]) {
+		for (const incoming of ["d", ",", "<", ">", "!"]) {
+			const rule = common.speller.popping.find(
+				(rule) =>
+					new RegExp(`^(?:${rule.match})$`).test(input) &&
+					new RegExp(`^(?:${rule.accept})$`).test(incoming),
+			);
+			assert.ok(rule, `显式长词 ${input} 后必须处理 ${incoming}`);
+			assert.ok(rule.strategy === undefined || rule.strategy === "pop");
+		}
 	}
 	for (const schema of [
 		"snow_shenyun_common.yaml",

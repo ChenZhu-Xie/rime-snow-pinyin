@@ -179,6 +179,13 @@ deploy:
         assert: has("中文输入法")
       - send: fhrmGHG
         assert: has("中华人民共和国")
+      # 五字及以上长词统一按末两字 PL（倒数第二字、末字）最多补两辅。
+      - send: bffsE
+        assert: cand[1].text == "百分之三十" and has("百分之四十")
+      - send: bffsEi
+        assert: cand[1].text == "百分之四十"
+      - send: bffsEiu
+        assert: cand[1].text == "百分之四十"
       # 后续版本迁入：三字及以上简拼的前三字可用大写韵键补全。
       - send: eJrf
         assert: has("输入法")

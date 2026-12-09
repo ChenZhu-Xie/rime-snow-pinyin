@@ -169,6 +169,13 @@ deploy:
         assert: commit == "人工智能"
       - send: "sxfk{greater}"
         assert: commit == "科学发展观"
+      # 五字及以上长词统一按末两字 PL（倒数第二字、末字）最多补两辅。
+      - send: "bfksE"
+        assert: (cand[1].text == "百分之三十" and has("百分之四十")) or error(failure_probe())
+      - send: "bfksEi"
+        assert: (cand[1].text == "百分之四十") or error(failure_probe())
+      - send: "bfksEiu"
+        assert: (cand[1].text == "百分之四十") or error(failure_probe())
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
         assert: (commit == "到《") or error(failure_probe())

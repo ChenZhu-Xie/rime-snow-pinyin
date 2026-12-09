@@ -169,7 +169,8 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
     local order = four_word_order or "24"
     positions = { order:byte(1) - 48, order:byte(2) - 48 }
   else
-    return table.concat(codes)
+    -- 五字及以上词统一按末两字 PL（倒数第二字、末字）取形辅。
+    positions = { #codes - 1, #codes }
   end
   local result = ""
   for _, position in ipairs(positions) do
@@ -198,9 +199,8 @@ local function sanpin_auxiliary_positions(length, three_order, four_order)
   if length == 2 then return { 1, 2 } end
   if length == 3 then return parse_word_order(three_order or "213") end
   if length == 4 then return parse_word_order(four_order or "23") end
-  local positions = { length, 1, 2 }
-  for index = 3, length - 1 do table.insert(positions, index) end
-  return positions
+  -- 五字及以上词统一按末两字 PL（倒数第二字、末字）取调辅。
+  return { length - 1, length }
 end
 
 ---@param candidate Candidate?
@@ -291,8 +291,10 @@ local function sanpin_auxiliary_hint(text, current, env, candidate)
   end
   local next_tones = auxiliary_hint.next_codes(codes, suffix)
   if next_tones == "" then return nil end
-  local order = #positions > 1 and table.concat(positions):gsub("1", "₁")
-      :gsub("2", "₂"):gsub("3", "₃"):gsub("4", "₄") or ""
+  local order = #positions > 1 and table.concat(positions):gsub("%d", {
+    ["0"] = "₀", ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄",
+    ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
+  }) or ""
   return ("调%s[%s]"):format(order, next_tones)
 end
 
@@ -385,7 +387,7 @@ local function current_state(env)
     else
       jiandao_active = shape_input:len() > 0
           or current:find("[BPMFDTNLGKHJQXZCSRYWE]") ~= nil
-          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe]{2,4}")
+          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe]{2,}")
     end
   end
   return {
