@@ -46,6 +46,7 @@ local translator = {}
 ---@field four_word_order string?
 ---@field shape_cache table<string, string>?
 ---@field sbs_cache SbsQueryCache|nil
+---@field word_cache SbsQueryCache|nil
 ---@field sbs_commit_connection Connection|nil
 ---@field sbs_delete_connection Connection|nil
 
@@ -556,11 +557,13 @@ function translator.init(env)
   env.translator = Component.Translator(env.engine, "shenyun", "script_translator")
   env.sbs_translator = Component.Translator(env.engine, "shenyun_sbs", "script_translator")
   env.sbs_cache = sbs_query.new()
-  local function clear_sbs_cache()
+  env.word_cache = sbs_query.new()
+  local function clear_query_caches()
     if env.sbs_cache then sbs_query.clear(env.sbs_cache) end
+    if env.word_cache then sbs_query.clear(env.word_cache) end
   end
-  env.sbs_commit_connection = env.engine.context.commit_notifier:connect(clear_sbs_cache)
-  env.sbs_delete_connection = env.engine.context.delete_notifier:connect(clear_sbs_cache)
+  env.sbs_commit_connection = env.engine.context.commit_notifier:connect(clear_query_caches)
+  env.sbs_delete_connection = env.engine.context.delete_notifier:connect(clear_query_caches)
   env.vacancy_translator = Component.Translator(env.engine, "vacancy", "script_translator")
   env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
   env.vacancy_projection = Projection(config:get_list("vacancy/canonical_format") or {})
@@ -605,14 +608,22 @@ function translator.func(input, segment, env)
     ---@type (fun(candidate: Candidate): Candidate)|nil
     local copy_candidate
     local metadata
-    if route.family == "SBS" and env.sbs_cache then
+    -- 普通词路也只在原生代理完全相同时复用；四声母长词补全仍直接查询。
+    local word_route = route.family == "AA" or route.family == "AUA" or route.family == "AUAU"
+        or route.family == "AAA" or route.family == "AAAU" or route.family == "AAA+B"
+        or route.family == "AAAA" and route.suffix ~= ""
+    local cache = route.family == "SBS" and env.sbs_cache or word_route and env.word_cache
+    if cache then
       -- 只缓存辅码筛选结果，保留原生顺序、读音及用户权重；上屏／删词时一并失效。
-      local prefix = route.suffix .. "\t" .. (env.engine.context:get_property("shape_input") or "")
-      translation, iterator, copy_candidate, metadata = sbs_query.open(env.sbs_cache, native, route.proxy, segment,
+      local prefix = table.concat({ route.family, tostring(route.length), route.suffix,
+        env.engine.context:get_property("shape_input") or "", internal_query and "1" or "0" }, "\t")
+      translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
         prefix, function(candidate, memo)
           if candidate._end - candidate._start < #route.proxy
               or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
-          return auxiliary_match(candidate, route.suffix, env, false, route.length, memo)
+          if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
+          return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
+            route.family == "SBS" and route.length or nil, memo)
         end)
     else
       translation = native:query(route.proxy, segment)
@@ -668,7 +679,7 @@ function translator.func(input, segment, env)
       if internal_query then
         if stream.route.family == "AA" then candidate.type = "initial_pair" end
       else
-        -- SBS 的 Shadow 只隔离长度和质量；librime-lua 不支持给 Shadow 写展示字段。
+        -- 复用查询的 Shadow 只隔离长度和质量；librime-lua 不支持给 Shadow 写展示字段。
         -- 写入其 genuine Phrase，复用查询会在下次取出时恢复原生展示字段。
         local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
         display_candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
@@ -684,7 +695,7 @@ function translator.func(input, segment, env)
           (stream.route.family == "SBS" and "调笔" or "调") or "形") .. order
         if stream.route.family == "AA" then
           candidate.type = "initial_pair"
-          local codes = auxiliary_codes(candidate, env, true)
+          local codes = auxiliary_codes(candidate, env, true, nil, stream.metadata and stream.metadata() or nil)
           local _, _, comment = initial_pair_aux.match(codes, stream.route.suffix,
             env.auxiliary_mode, env.pair_standard_order)
           if comment ~= "" then snow.comment(display_candidate, comment) end
@@ -712,6 +723,7 @@ function translator.fini(env)
   if env.sbs_commit_connection then env.sbs_commit_connection:disconnect() end
   if env.sbs_delete_connection then env.sbs_delete_connection:disconnect() end
   env.sbs_cache = nil
+  env.word_cache = nil
   env.translator = nil
   env.sbs_translator = nil
   env.vacancy_translator = nil

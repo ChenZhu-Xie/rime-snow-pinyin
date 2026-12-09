@@ -1,5 +1,5 @@
--- 声辅声查询复用
--- 同一声母骨架的补辅和退格复用原生惰性候选流，不重复展开省略音节。
+-- 原生词语查询复用
+-- 声辅声及普通词路在代理码不变时复用惰性候选流，缓存按翻译器分别持有。
 
 local query = {}
 
@@ -59,7 +59,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
     if value == key then table.remove(cache.keys, index); break end
   end
   cache.keys[#cache.keys + 1] = key
-  -- 只保留最近两个声母骨架（三字及其四字分支），不会按历史输入无限增长。
+  -- 每个缓存只保留最近两个原生代理，不会按历史输入无限增长。
   while #cache.keys > 2 do cache.entries[table.remove(cache.keys, 1)] = nil end
   local current = entry
   local view

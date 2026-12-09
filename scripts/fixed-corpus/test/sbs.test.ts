@@ -2,12 +2,41 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { load } from "js-yaml";
+import { LATENCY_CASES } from "../../data/latency-cases";
 import {
 	pronunciationCodes,
 	sbsCodes,
 	type BenchmarkSchemeId,
 } from "../../lib/benchmark-schemes";
 import { rootPath } from "../../lib/paths";
+
+test("普通词查询延迟样例按三套当前布局的非 SBS 路径和辅序推导", () => {
+	for (const [schema, scheme] of [
+		["snow_hedao", "rc26-shape"],
+		["snow_hepin", "rc26-tone"],
+		["snow_huandao", "huandao"],
+	] as const) {
+		for (const [id, word, spellings] of [
+			["word-query-pair", "冰雪", ["bing1", "xue3"]],
+			["word-query-triple", "输入法", ["shu1", "ru4", "fa3"]],
+			["word-query-four", "人工智能", ["ren2", "gong1", "zhi4", "neng2"]],
+		] as const) {
+			const row = LATENCY_CASES[schema].find((item) => item.id === id);
+			assert.ok(row);
+			assert.equal(row.page, word);
+			const code = row.keys.split("{BackSpace}")[0];
+			assert.equal(row.keys, `${code}{BackSpace}${code.at(-1)}`);
+			assert.ok(
+				pronunciationCodes(scheme, word, [...spellings]).some(
+					(item) =>
+						item.code === code &&
+						item.mainLength === 4 &&
+						item.auxiliaryLength === 2,
+				),
+			);
+		}
+	}
+});
 
 test("21×26 声辅声三字词统一 2123，形辅与调笔均按本地语义生成全部合法前缀", () => {
 	for (const [scheme, expected] of [

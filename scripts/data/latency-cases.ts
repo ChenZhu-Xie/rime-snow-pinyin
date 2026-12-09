@@ -526,6 +526,26 @@ for (const [schema, triple, four] of [
 	);
 }
 
+// 普通词路与 SBS 分开计量；退格后再次补辅，覆盖同一原生代理的复用。
+for (const [schema, pair, triple, four] of [
+	["snow_hedao", "beyvoe", "vrfaeu", "rgqnea"],
+	["snow_hepin", "beyvui", "vrfaia", "rgqnie"],
+	["snow_huandao", "bnxoeo", "srfqeu", "rgknae"],
+]) {
+	for (const [id, code, page] of [
+		["word-query-pair", pair, "冰雪"],
+		["word-query-triple", triple, "输入法"],
+		["word-query-four", four, "人工智能"],
+	]) {
+		LATENCY_CASES[schema].push({
+			id,
+			keys: code + "{BackSpace}" + code.at(-1),
+			page,
+			source: "docs/sbs.md：普通词路复用；按当前布局和辅序推导",
+		});
+	}
+}
+
 // 自适应查询的声母输入覆盖最大音节分支数，沿用统一延迟预算。
 for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 	cases.push({

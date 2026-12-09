@@ -90,6 +90,7 @@ jobs:
           lua5.4 spec/shape_filter_jiandao_word_order.test.lua
           lua5.4 spec/runtime_quality.test.lua
           lua5.4 spec/shenyun-prefix-query.test.lua
+          lua5.4 spec/shenyun-word-query.test.lua
           lua5.4 spec/shenyun-longwords.test.lua
           lua5.4 spec/sbs.test.lua
           lua5.4 spec/sbs_query.test.lua
