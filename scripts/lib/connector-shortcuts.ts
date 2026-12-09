@@ -46,6 +46,15 @@ export type ShortcutPlan = {
 	zeroGainSbs: number;
 };
 
+export function eligibleIndexedConnector(
+	word: string,
+	weight: number,
+): boolean {
+	return (
+		isCurrentGeneralFixedWord(word) && Number.isFinite(weight) && weight >= 1000
+	);
+}
+
 // First visible uppercase results cost three physical keys (S + Shift + key).
 // Bracket first choices cost two or three keys for one- or two-letter single cores.
 // A nonempty higher parse tier blocks fallback too; never infer fallback from an empty tier 0 alone.
@@ -296,7 +305,7 @@ export function connectorShortcutPlan(
 			if (
 				tiers.get(core) !== tier ||
 				[...word].length < 2 ||
-				!isCurrentGeneralFixedWord(word)
+				!eligibleIndexedConnector(word, Number(rawWeight))
 			)
 				continue;
 			const code = core + key.toUpperCase();

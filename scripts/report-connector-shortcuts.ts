@@ -10,11 +10,13 @@ import { rootPath } from "./lib/paths";
 const directory = rootPath("output/connector-shortcuts");
 mkdirSync(directory, { recursive: true });
 const report: string[] = [
-	"# 大写连接与二字词简码联合分配",
+	"# 大写连接与各级简词联合分配",
 	"",
-	"按实际按键计：大写连接 S+Shift+键为三键，单字核心一至两码＋] 为两至三键，SS+空格为三键，SSB 后由下一声母顶屏为三键；SSBB 与 SBS+空格为四键，纳入分配但不声称比标准四码省键。普通词典候选、全码与用户学习不删除。分配是确定性的稀缺桶优先贪心，不声称全局最优或真实语料收益。",
+	"按实际按键计：大写连接 S+Shift+键为三键，一至两码核心＋[ 为两至三键；确定单字追加 ] 叠字、核心追加 ;/ 尾字各只计一次触发键。SS+空格为三键，SSB 后由下一声母顶屏为三键；SSBB、三字简拼与三码 SBS+空格为四键。标准声韵词码及补辅保留，不声称这些四键简拼比标准四码省键。连接索引的默认选词同样要求通用资格与至少一千词频。",
 	"",
-	"|方案|旧三键覆盖参考|SS 固顶|SSB 固顶|SBS 可用桶|逻辑表达|日常词|",
+	"更短路径优先，同成本先连接词，再补普通简词；唯一归属也包含三字及以上词。未分配的可用路径通常与已有归属共用候选，继续保留自然排序，不等于缺失音节或声辅辅空槽。分配是确定性的稀缺桶优先匹配，不声称全局最优或真实语料收益；个人学习与任意临时选字形成的路径不作全局穷举。",
+	"",
+	"|方案|短路径归属|多字连接词|多字普通简词|未分配的可用路径|逻辑表达|日常词|",
 	"|---|---:|---:|---:|---:|---:|---:|",
 ];
 for (const [schema, name] of [
@@ -56,7 +58,7 @@ for (const [schema, name] of [
 		JSON.stringify(payload, null, 2) + "\n",
 	);
 	report.push(
-		`|${name}|${plan.covered.size}|${plan.selected.filter((entry) => entry.route === "SS").length}|${plan.selected.filter((entry) => entry.route === "SSB").length}|${plan.zeroGainSbs}|${plan.selected.filter((entry) => shortcutPreference(entry.word) === "logical").length}|${plan.selected.filter((entry) => shortcutPreference(entry.word) === "everyday").length}|`,
+		`|${name}|${plan.selected.length}|${plan.selected.filter((entry) => entry.route === "connector" && [...entry.word].length > 2).length}|${plan.selected.filter((entry) => entry.route === "multi").length}|${plan.empty.length}|${plan.selected.filter((entry) => shortcutPreference(entry.word) === "logical").length}|${plan.selected.filter((entry) => shortcutPreference(entry.word) === "everyday").length}|`,
 	);
 	writeFileSync(
 		`${directory}/${schema}.tsv`,

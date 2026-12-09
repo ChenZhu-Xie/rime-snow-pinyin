@@ -42,7 +42,6 @@ bog	不应该	4
 boq	不客气	4
 bor	别人	4
 bP	不可	3
-bpG	百个	4
 bpN	不可能	4
 bpy	不可以	4
 bQ	并且	3
@@ -412,7 +411,6 @@ jiv	举出	4
 jiz	橘子	4
 jjn	九九年	4
 jL	将来	3
-jlD	尽量多	4
 jln	九六年	4
 jls	尽量少	4
 jod	觉得	4
@@ -425,7 +423,6 @@ jos	解释	4
 jow	结尾	4
 jox	决心	4
 jpn	尽可能	4
-jqG	九千个	4
 jqn	九七年	4
 jrn	九二年	4
 jrW	极为	4
@@ -447,7 +444,6 @@ jus	减少	4
 juv	检查	4
 juy	检验	4
 jW	均为	3
-jwG	九万个	4
 jwn	九五年	4
 jy	均有	3
 jY	具有	3
@@ -985,7 +981,6 @@ wob	尾巴	4
 woh	维护	4
 wok	为主	4
 woq	委屈	4
-wqG	五千个	4
 wqn	五千年	4
 wqw	五千万	4
 wra	温柔	3
@@ -1023,7 +1018,6 @@ ww	五万	3
 wwc	万万岁	4
 wwe	五位	3
 wwea	万位	4
-wwG	五万个	4
 wwo	问我	3
 wx	无需	3
 wX	无须	3

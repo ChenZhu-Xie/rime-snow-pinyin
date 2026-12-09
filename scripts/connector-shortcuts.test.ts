@@ -3,8 +3,17 @@ import { readFileSync } from "node:fs";
 import {
 	allocateShortcuts,
 	connectorCoverage,
+	eligibleIndexedConnector,
 	type Shortcut,
 } from "./lib/connector-shortcuts";
+
+test("连接索引的补位词也需通用且达到最低词频，合成记录不能绕过门槛", () => {
+	expect(eligibleIndexedConnector("尽量多", 100)).toBe(false);
+	expect(eligibleIndexedConnector("尽量多", 999)).toBe(false);
+	expect(eligibleIndexedConnector("尽量多", 1000)).toBe(true);
+	expect(eligibleIndexedConnector("党中央", 1e9)).toBe(false);
+	expect(eligibleIndexedConnector("尽量多", Number.NaN)).toBe(false);
+});
 
 test("shortcuts exclude connector coverage and never duplicate another allocated word", () => {
 	const entry = (

@@ -272,7 +272,7 @@ deploy:
       - send: "besueuW{BackSpace}"
         assert: (commit == nil and tostring(#cand) == "0" and preedit == "besueu") or error(pair_probe())
       - send: "bY"
-        assert: (commit == nil and cand[1].text == "并未" and cand[2].text == "并未") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "并未" and cand[2].text == "不想") or error(pair_probe())
       - send: "bJ"
         assert: (commit == nil and cand[1].text == "比较") or error(pair_probe())
   sbs:

@@ -636,4 +636,4 @@ deploy:
       - send: "yxivua yxiv"
         assert: (cand[1].text == "也需") or error(pair_probe())
       - send: yxi
-        assert: (cand[1].text == "有些" and has("也需")) or error(pair_probe())
+        assert: (cand[1].text == "有些" and cand[2].text == "也需") or error(pair_probe())
