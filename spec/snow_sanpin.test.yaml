@@ -36,6 +36,20 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  radical_auxiliary_layout:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 经典三拼按自己的部首音码筛选，不能借用新兰拼的口=s、竹=k。
+      - send: ms1k
+        assert: has("吗")
+      - send: ms1s
+        assert: not has("吗")
+      - send: gfi1q
+        assert: has("竿")
+      - send: gfi1k
+        assert: not has("竿")
   tone_stroke_word_choice:
     tests:
       - send: juo

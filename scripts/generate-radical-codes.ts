@@ -6,7 +6,7 @@ import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { dataPath, rootPath } from "./lib/paths";
 
 function main() {
-	// 由部首读音生成冰雪四拼、冰雪兰拼下的部首编码，输出到 lua/snow/radical_*.txt
+	// 各方案按自己的声韵布局生成部首编码，经典三拼不借用兰拼的映射。
 	const checkOnly = process.argv.includes("--check");
 	const outputArgument = process.argv
 		.slice(2)
@@ -16,6 +16,11 @@ function main() {
 	const 方案列表 = [
 		{ 方案: "sipin", 架构: "snow_sipin.schema.yaml", 运算: "sipin_algebra" },
 		{ 方案: "sanpin", 架构: "snow_lanpin.schema.yaml", 运算: "sanpin_algebra" },
+		{
+			方案: "sanpin_classic",
+			架构: "snow_sanpin.schema.yaml",
+			运算: "sanpin_algebra",
+		},
 	];
 
 	const 部首读音 = readFileSync(dataPath("radicals.tsv"), "utf-8")
