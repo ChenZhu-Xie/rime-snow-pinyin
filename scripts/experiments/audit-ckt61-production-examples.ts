@@ -68,13 +68,11 @@ for (const code of wanted) {
 	if (code === "vif") result = protectAba(result, code, owners, selected);
 	menus.set(code, result);
 	const show = (ids) =>
-		ids
-			.slice(0, 12)
-			.map((id) => ({
-				text: names[id],
-				length: d.lengths[id],
-				frequency: source.weights[id],
-			}));
+		ids.slice(0, 12).map((id) => ({
+			text: names[id],
+			length: d.lengths[id],
+			frequency: source.weights[id],
+		}));
 	output.push({
 		code,
 		raw: show(sorted),

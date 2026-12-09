@@ -1,12 +1,27 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { predictionSignature, recordPredictionEvidence, type RiskClass } from "../../lib/character-prediction-risk";
+import {
+	predictionSignature,
+	recordPredictionEvidence,
+	type RiskClass,
+} from "../../lib/character-prediction-risk";
 
 test("固顶竞争与多读音变化使历史风险分类失配", () => {
-	const basic = { text: "什", code: "keiu", readings: ["shen2"], fixed: new Map<string, string[]>() };
+	const basic = {
+		text: "什",
+		code: "keiu",
+		readings: ["shen2"],
+		fixed: new Map<string, string[]>(),
+	};
 	const initial = predictionSignature(basic);
-	assert.notEqual(initial, predictionSignature({ ...basic, readings: ["shen2", "shi2"] }));
-	assert.notEqual(initial, predictionSignature({ ...basic, fixed: new Map([["keiu", ["侁"]]]) }));
+	assert.notEqual(
+		initial,
+		predictionSignature({ ...basic, readings: ["shen2", "shi2"] }),
+	);
+	assert.notEqual(
+		initial,
+		predictionSignature({ ...basic, fixed: new Map([["keiu", ["侁"]]]) }),
+	);
 });
 
 test("同特征在不同方案独立积累，较短首选记录为预测差异", () => {

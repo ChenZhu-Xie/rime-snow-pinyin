@@ -1,3735 +1,2580 @@
 {
-  "version": "ckt61-toned-session-frontier-20261208-v1",
-  "correction": "pair-reading-merge",
-  "reference": "经典键道／三拼，同口径同费用参数，五轨四次幂，各情景均值10",
-  "feeOrder": [
-    "firstAux",
-    "secondAux",
-    "thirdPlusAux",
-    "selection",
-    "scan",
-    "page"
-  ],
-  "baseFees": [
-    300,
-    300,
-    300,
-    600,
-    50,
-    300
-  ],
-  "multipliers": [
-    1,
-    2,
-    3,
-    5
-  ],
-  "gridPoints": 4096,
-  "auxiliaryCriterion": "minimize maximum within-layout relative regret; tie break by mean relative regret",
-  "references": {
-    "classic-shape": {
-      "tracks": [
-        {
-          "aux": 9439918,
-          "cognitive": 2832059650,
-          "keys": 96444785,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3496070536.7133327,
-          "oneMass": 0,
-          "selections": 66,
-          "tasks": 6244
-        },
-        {
-          "aux": 723174816.442467,
-          "cognitive": 228908443884.26523,
-          "keys": 18592470764.166897,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1456688283730.671,
-          "oneMass": 0,
-          "selections": 12123026.603814764,
-          "tasks": 132695
-        },
-        {
-          "aux": 845304790.7759856,
-          "cognitive": 264571032182.7957,
-          "keys": 5257943179.775986,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 375049237508.8952,
-          "oneMass": 0,
-          "selections": 8332694,
-          "tasks": 72926
-        },
-        {
-          "aux": 531840111,
-          "cognitive": 173354734750,
-          "keys": 4680072888,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 405382359380.7275,
-          "oneMass": 0,
-          "selections": 13065032,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9041415850,
-          "keys": 765693061,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 65208182129.27478,
-          "oneMass": 0,
-          "selections": 13705784,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          7648763,
-          1617456,
-          173699,
-          66,
-          545,
-          58
-        ],
-        [
-          623367762.4714229,
-          99807053.97104414,
-          0,
-          12123026.603814764,
-          65382623.43834306,
-          4710172.724396443
-        ],
-        [
-          568639844.0000001,
-          224111586.88799283,
-          52553359.88799283,
-          8332694,
-          71926877,
-          7945449
-        ],
-        [
-          432595239.5,
-          99244871.5,
-          0,
-          13065032,
-          78906203,
-          6727907
-        ],
-        [
-          0,
-          0,
-          0,
-          13705784,
-          16323995,
-          5819
-        ]
-      ]
-    },
-    "classic-tone": {
-      "tracks": [
-        {
-          "aux": 9535543,
-          "cognitive": 2865792650,
-          "keys": 96544040,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3556148015.582734,
-          "oneMass": 0,
-          "selections": 3950,
-          "tasks": 6244
-        },
-        {
-          "aux": 725695024.2735282,
-          "cognitive": 234628165933.67523,
-          "keys": 18596947089.89335,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1458391735132.7615,
-          "oneMass": 0,
-          "selections": 17156526.202450093,
-          "tasks": 132695
-        },
-        {
-          "aux": 872092906.5833228,
-          "cognitive": 285210660026.51135,
-          "keys": 5294399095.862575,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 386492936462.0834,
-          "oneMass": 0,
-          "selections": 17410576.900000002,
-          "tasks": 72926
-        },
-        {
-          "aux": 535330509.5,
-          "cognitive": 180143325250,
-          "keys": 4686648442.5,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 409589738202.504,
-          "oneMass": 0,
-          "selections": 18478687,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9041415850,
-          "keys": 765693061,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 65208182129.27478,
-          "oneMass": 0,
-          "selections": 13705784,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          7647130,
-          1610525,
-          277888,
-          3950,
-          33067,
-          3688
-        ],
-        [
-          618604851.8727875,
-          107090172.40074067,
-          0,
-          17156526.202450093,
-          92517114.88427062,
-          6666290.619776527
-        ],
-        [
-          563174287.6000001,
-          242047676.79241365,
-          66870942.190909095,
-          17410576.900000002,
-          157049342.55477178,
-          17613249.279253114
-        ],
-        [
-          427274066.5,
-          108056443,
-          0,
-          18478687,
-          110260826,
-          9813063
-        ],
-        [
-          0,
-          0,
-          0,
-          13705784,
-          16323995,
-          5819
-        ]
-      ]
-    }
-  },
-  "retainedLayouts": [
-    {
-      "id": "wsz4_m15_bp_9188",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "不同四列结构及较高右小指预算的性能对照",
-      "memory": {
-        "g": 8,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "occupiedBuckets": 425
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "R",
-            "Y",
-            "P",
-            "T",
-            "P",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "F",
-            "H",
-            "J",
-            "G",
-            "K",
-            "L"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "B",
-            "Z",
-            "N",
-            "M",
-            "N"
-          ]
-        ],
-        "partition": [
-          6,
-          3,
-          5,
-          4,
-          0,
-          1,
-          1,
-          7,
-          0,
-          0,
-          2,
-          3,
-          7,
-          6,
-          6,
-          7,
-          3,
-          6
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "pytpweeqwwryqppqypkhgjsddlssfhlkklhkmbnzzxxnzzcbnmmnbm"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "key": "21/231/24",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "24"
-        },
-        "index": 113,
-        "maxRelativeRegretPercent": 0.038498759188088094,
-        "meanRelativeRegretPercent": 0.0024321264825985793,
-        "nominalScore": 9.096495709740314
-      },
-      "uniform": {
-        "1": 9.096495709740314,
-        "2": 8.869644114667214,
-        "3": 8.714035515010638,
-        "5": 8.511399588677202
-      },
-      "tracks": [
-        {
-          "aux": 7801524,
-          "cognitive": 2340595250,
-          "keys": 94806352,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3148395182.102794,
-          "oneMass": 0,
-          "selections": 152,
-          "tasks": 6244
-        },
-        {
-          "aux": 478199827.8746322,
-          "cognitive": 145716133945.68173,
-          "keys": 18343214934.069942,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1433738718262.9905,
-          "oneMass": 0,
-          "selections": 2616359.922816432,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 467518883,
-          "cognitive": 145578685400,
-          "keys": 4610675656,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 388272928182.35693,
-          "oneMass": 0,
-          "selections": 5692053,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 8617326400,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13049359,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6472212,
-          1238178,
-          91134,
-          152,
-          823,
-          19
-        ],
-        [
-          432448821.9720038,
-          45751005.90262832,
-          0,
-          2616359.922816432,
-          11151405.420206761,
-          429331.1953062362
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          404891695,
-          62627188,
-          0,
-          5692053,
-          28244356,
-          1651903
-        ],
-        [
-          0,
-          0,
-          0,
-          13049359,
-          15722078,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.0528579969321845,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2121/frontier-policies/wsz4_m15_bp_9188.json",
-        "sha256": "411efd65da4dd2b90e22fbd2edf48a5462befbb2ff2e45e16eb584de2b3e3ac4",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-pair-merge-v7/2121/native/wsz4_m15_bp_9188__policy-21-231-24/single.json",
-          "sha256": "c3e7cf9917bd257ecc5db6398a16a55add3a31922950b43b7b2c107dfed00a9f",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-pair-merge-v7/2121/native/wsz4_m15_bp_9188__policy-21-231-24/word.json",
-          "sha256": "7cad19bad26c3867f365459b0681827970ca267dfa9306dbde3a24c5eecaccfc",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "wsx4_m15_bp_9175",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "原 WSX 四列低记忆锚点；保留原生产对照",
-      "memory": {
-        "g": 8,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "occupiedBuckets": 426
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "R",
-            "P",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          3,
-          2,
-          5,
-          4,
-          4,
-          4,
-          0,
-          6,
-          4
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjclmnsqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyeppreytprrrwwrshfhdllkdhglkkksjkxnnnczzmcnbzmmmxbm"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "key": "21/231/42",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "42"
-        },
-        "index": 118,
-        "maxRelativeRegretPercent": 0.03966284841676604,
-        "meanRelativeRegretPercent": 0.0051716783024581365,
-        "nominalScore": 9.099388278951565
-      },
-      "uniform": {
-        "1": 9.099388278951565,
-        "2": 8.875743451097671,
-        "3": 8.724246230083203,
-        "5": 8.529315498603085
-      },
-      "tracks": [
-        {
-          "aux": 7932582,
-          "cognitive": 2379924200,
-          "keys": 94937420,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3191594549.9831047,
-          "oneMass": 0,
-          "selections": 158,
-          "tasks": 6244
-        },
-        {
-          "aux": 483199690.1005145,
-          "cognitive": 147122898633.18524,
-          "keys": 18348280795.769905,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1428524502466.6006,
-          "oneMass": 0,
-          "selections": 2446681.627006981,
-          "tasks": 132695
-        },
-        {
-          "aux": 753919136.7759856,
-          "cognitive": 233609283582.8994,
-          "keys": 5164017234.255239,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358438007980.74054,
-          "oneMass": 0,
-          "selections": 5589037.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 445254924,
-          "cognitive": 137806985250,
-          "keys": 4588137867,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 384810646281.22534,
-          "oneMass": 0,
-          "selections": 4516397,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9289970100,
-          "keys": 765692601,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63693365968.11971,
-          "oneMass": 0,
-          "selections": 14083291,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6638222,
-          1206030,
-          88330,
-          158,
-          922,
-          29
-        ],
-        [
-          437292620.7152595,
-          45907069.38525506,
-          0,
-          2446681.627006981,
-          10927668.520163693,
-          495330.66939443536
-        ],
-        [
-          529470968.5,
-          186153682.38799283,
-          38294485.88799283,
-          5589037.979253111,
-          49171450.375518665,
-          5405157.479253111
-        ],
-        [
-          386697325.5,
-          58557598.5,
-          0,
-          4516397,
-          22144959,
-          1378073
-        ],
-        [
-          0,
-          0,
-          0,
-          14083291,
-          16767756,
-          5359
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.04716399595358998,
-      "historicalLeftPinkyPeak": 0.09034885123499163,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2121/word-policies.json",
-        "sha256": "4c62ecc5bd0e2f93aa02ece55f12ffd2c63cfc958253e49e30bd79027f0aefdd",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-pair-merge-v7/2121/native/wsx4_m15_bp_9175__policy-21-231-42/single.json",
-          "sha256": "8d6fb4d3e69200d1187a595ff2359a0f480f31074a27194f49d2f4a5fa5fccf4",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-pair-merge-v7/2121/native/wsx4_m15_bp_9175__policy-21-231-42/word.json",
-          "sha256": "9d39a4596bf35b82c7f16ac06f296a80cabc8d8c26dd1f1deaf908dd469668ee",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "free0_m15_bp_9160",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "不锁四列的费用敏感性前沿；不冒充 WSX 同约束候选",
-      "memory": {
-        "g": 8,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "occupiedBuckets": 436
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "T",
-            "Y",
-            "E",
-            "P",
-            "Q",
-            "R",
-            "R",
-            "W"
-          ],
-          [
-            "S",
-            "H",
-            "J",
-            "L",
-            "G",
-            "F",
-            "D",
-            "K"
-          ],
-          [
-            "C",
-            "B",
-            "M",
-            "N",
-            "N",
-            "B",
-            "X",
-            "Z"
-          ]
-        ],
-        "partition": [
-          6,
-          1,
-          4,
-          2,
-          0,
-          3,
-          3,
-          7,
-          0,
-          3,
-          5,
-          1,
-          7,
-          2,
-          2,
-          7,
-          1,
-          0
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjclmnsqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "ryqetppwtpryweewytdhgjsllkslfhkjjkhsxbnmcnnzcnbbzmmzbc"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "key": "12/231/23",
-        "policy": {
-          "word2": "12",
-          "word3": "231",
-          "word4": "23"
-        },
-        "index": 41,
-        "maxRelativeRegretPercent": 0.018296382928384425,
-        "meanRelativeRegretPercent": 0.0013669549696819754,
-        "nominalScore": 9.102610055195925
-      },
-      "uniform": {
-        "1": 9.102610055195925,
-        "2": 8.866504902466039,
-        "3": 8.707652604453783,
-        "5": 8.503676096003407
-      },
-      "tracks": [
-        {
-          "aux": 7783446,
-          "cognitive": 2335170300,
-          "keys": 94788268,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3233181180.0073133,
-          "oneMass": 0,
-          "selections": 154,
-          "tasks": 6244
-        },
-        {
-          "aux": 485342510.3925968,
-          "cognitive": 148476217766.07635,
-          "keys": 18350470100.103233,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1428489085429.992,
-          "oneMass": 0,
-          "selections": 3329175.7234261534,
-          "tasks": 132695
-        },
-        {
-          "aux": 753919136.7759856,
-          "cognitive": 233609283582.8994,
-          "keys": 5164017234.255239,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358438007980.74054,
-          "oneMass": 0,
-          "selections": 5589037.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 444952606,
-          "cognitive": 137495510300,
-          "keys": 4587772497,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 386492154590.17163,
-          "oneMass": 0,
-          "selections": 4261881,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9118906300,
-          "keys": 765692601,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63693365968.11971,
-          "oneMass": 0,
-          "selections": 13824903,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6535322,
-          1144479,
-          103645,
-          154,
-          804,
-          13
-        ],
-        [
-          437958417.2829075,
-          47384093.10968919,
-          0,
-          3329175.7234261534,
-          14268296.021048566,
-          541814.7106307687
-        ],
-        [
-          529470968.5,
-          186153682.38799283,
-          38294485.88799283,
-          5589037.979253111,
-          49171450.375518665,
-          5405157.479253111
-        ],
-        [
-          385162437.5,
-          59790168.5,
-          0,
-          4261881,
-          21161872,
-          1315021
-        ],
-        [
-          0,
-          0,
-          0,
-          13824903,
-          16447136,
-          5359
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.044056371336535644,
-      "historicalLeftPinkyPeak": 0.09034885123499163,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2121/frontier-policies/free0_m15_bp_9160.json",
-        "sha256": "c8793e325b310b4ee4cd49311294a3f815ee3660bdf6ef1c410acacded1972be",
-        "policies": 144
-      },
-      "nativeAudit": []
-    },
-    {
-      "id": "s8_direct_kC_sP__er_to_0",
-      "capacity": [
-        21,
-        26
-      ],
-      "profile": "21x26-toned",
-      "role": "21×26 同约束四终审候选中的默认成本领先",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 19,
-        "D": 2,
-        "wy": 0,
-        "rules": 4,
-        "samecol": 7,
-        "F": 0
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "P",
-          "S",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          8,
-          0,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "layout": {
-        "initial": "bcvdfghjclmnpqrpstxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "qpuewooioqrpiiqtyiahjdsllklafhkkaghkzbmcxmmnmzvbnnzbnn"
-      },
-      "shapeKeysByMeaning": "AEUIO",
-      "toneKeysByTone": "IEUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.24019933554817277,
-        0.39993355481727577,
-        0.18059800664451828,
-        0.12624584717607973,
-        0.053023255813953486
-      ],
-      "robust": {
-        "key": "21/12/42",
-        "policy": {
-          "word2": "21",
-          "word3": "12",
-          "word4": "42"
-        },
-        "index": 82,
-        "maxRelativeRegretPercent": 0.1730325756050366,
-        "meanRelativeRegretPercent": 0.026272100164669736,
-        "nominalScore": 8.318256147812763
-      },
-      "uniform": {
-        "1": 8.318256147812763,
-        "2": 7.8615472892374765,
-        "3": 7.564430588404261,
-        "5": 7.188390860153479
-      },
-      "tracks": [
-        {
-          "aux": 7018724,
-          "cognitive": 2105738250,
-          "keys": 94023541,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 2972818026.667554,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 387449164.18578815,
-          "cognitive": 118234866414.30096,
-          "keys": 17854061964.36889,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1325636200545.7107,
-          "oneMass": 0,
-          "selections": 1854167.140403124,
-          "tasks": 132695
-        },
-        {
-          "aux": 397287247.71929175,
-          "cognitive": 129615522345.78755,
-          "keys": 5330697708.719292,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 385597986285.5666,
-          "oneMass": 0,
-          "selections": 10231658.4,
-          "tasks": 72926
-        },
-        {
-          "aux": 378764119.5,
-          "cognitive": 119382082950,
-          "keys": 4521006049.5,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 380359905192.3968,
-          "oneMass": 0,
-          "selections": 7148127,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 1207632300,
-          "keys": 765692601,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 64412392888.34577,
-          "oneMass": 0,
-          "selections": 1831242,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          5903088,
-          1035186,
-          80450,
-          138,
-          717,
-          8
-        ],
-        [
-          351817989.4253706,
-          35631174.76041744,
-          0,
-          1854167.140403124,
-          11064580.14812465,
-          1114626.2230545152
-        ],
-        [
-          326974614.33129895,
-          70312633.38799283,
-          0,
-          10231658.4,
-          55978225.4,
-          4971472.4
-        ],
-        [
-          315128866,
-          63635253.5,
-          0,
-          7148127,
-          24857058,
-          737060
-        ],
-        [
-          0,
-          0,
-          0,
-          1831242,
-          2145588,
-          5359
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.0302426501437088,
-      "historicalLeftPinkyPeak": null,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_direct_kC_sP__er_to_0.json",
-        "sha256": "dc2efed8ff3cdee111a34ec7737c8fba99744f6d5b198600570a09e4b935bd01",
-        "policies": 144
-      },
-      "nativeAudit": []
-    },
-    {
-      "id": "s8_direct_kC_sP",
-      "capacity": [
-        21,
-        26
-      ],
-      "profile": "21x26-toned",
-      "role": "21×26 仅声母孪生的最小改动对照",
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 4,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 15,
-        "guard": 19
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "P",
-          "S",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          8,
-          9,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "layout": {
-        "initial": "bcvdfghjclmnpqrpstxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "qpuewooioprpiiqtyiahjdsllklhfhkkaghkzbmcxmmnmbvbnnzbnn"
-      },
-      "shapeKeysByMeaning": "AEUIO",
-      "toneKeysByTone": "IEUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.24019933554817277,
-        0.39993355481727577,
-        0.18059800664451828,
-        0.12624584717607973,
-        0.053023255813953486
-      ],
-      "robust": {
-        "key": "21/12/42",
-        "policy": {
-          "word2": "21",
-          "word3": "12",
-          "word4": "42"
-        },
-        "index": 82,
-        "maxRelativeRegretPercent": 0.16954564066058442,
-        "meanRelativeRegretPercent": 0.026514362089049018,
-        "nominalScore": 8.318828260913651
-      },
-      "uniform": {
-        "1": 8.318828260913653,
-        "2": 7.864279551765777,
-        "3": 7.5686742351484995,
-        "5": 7.1947064394471125
-      },
-      "tracks": [
-        {
-          "aux": 7055113,
-          "cognitive": 2116654950,
-          "keys": 94059930,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 2975655254.293154,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 388314345.59504807,
-          "cognitive": 118497032887.07893,
-          "keys": 17857008930.77815,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1325033220433.8796,
-          "oneMass": 0,
-          "selections": 1858629.140403124,
-          "tasks": 132695
-        },
-        {
-          "aux": 396934394.21929175,
-          "cognitive": 129498631345.78755,
-          "keys": 5330327105.719292,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 385153280385.0626,
-          "oneMass": 0,
-          "selections": 10233177.9,
-          "tasks": 72926
-        },
-        {
-          "aux": 377057890.5,
-          "cognitive": 118814983300,
-          "keys": 4519299820.5,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 380150132505.03326,
-          "oneMass": 0,
-          "selections": 7067491,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 1207632300,
-          "keys": 765692601,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 64412392888.34577,
-          "oneMass": 0,
-          "selections": 1831242,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          5934749,
-          1039980,
-          80384,
-          138,
-          717,
-          8
-        ],
-        [
-          352532728.8346305,
-          35781616.76041744,
-          0,
-          1858629.140403124,
-          11064339.14812465,
-          1114449.2230545152
-        ],
-        [
-          326835637.83129895,
-          70098756.38799283,
-          0,
-          10233177.9,
-          55836672.4,
-          4955242.4
-        ],
-        [
-          314049102,
-          63008788.5,
-          0,
-          7067491,
-          24720071,
-          737060
-        ],
-        [
-          0,
-          0,
-          0,
-          1831242,
-          2145588,
-          5359
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.03162489928131,
-      "historicalLeftPinkyPeak": null,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_direct_kC_sP.json",
-        "sha256": "9f3c71a38db3eb8b26bfa2399bd35cb8cb4d3c304a51ee362aef6f740fb06c6f",
-        "policies": 144
-      },
-      "nativeAudit": []
-    },
-    {
-      "id": "s8_qaz7_m15_rp34__er_to_0",
-      "capacity": [
-        21,
-        26
-      ],
-      "profile": "21x26-toned",
-      "role": "已发布 21×26 ER；高倍率和多数扰动点领先",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 19,
-        "D": 2,
-        "wy": 0,
-        "rules": 4,
-        "samecol": 7,
-        "F": 0
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "P",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "C",
-          "S",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          8,
-          0,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "layout": {
-        "initial": "bcvdfghjplmnpqrcstxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "qpuewooioqrpiiqtyiahjdsllklafhkkaghkzbmcxmmnmzvbnnzbnn"
-      },
-      "shapeKeysByMeaning": "AEUIO",
-      "toneKeysByTone": "IEUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.24019933554817277,
-        0.39993355481727577,
-        0.18059800664451828,
-        0.12624584717607973,
-        0.053023255813953486
-      ],
-      "robust": {
-        "key": "21/12/42",
-        "policy": {
-          "word2": "21",
-          "word3": "12",
-          "word4": "42"
-        },
-        "index": 82,
-        "maxRelativeRegretPercent": 0.16674932727935854,
-        "meanRelativeRegretPercent": 0.028620173813096794,
-        "nominalScore": 8.321061067980217
-      },
-      "uniform": {
-        "1": 8.321061067980219,
-        "2": 7.862209202281787,
-        "3": 7.563569729600079,
-        "5": 7.185562419826613
-      },
-      "tracks": [
-        {
-          "aux": 6980462,
-          "cognitive": 2094259650,
-          "keys": 93985279,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 2964000831.3694725,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 387754306.90806484,
-          "cognitive": 118314627330.98393,
-          "keys": 17853007290.13112,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1324051903004.8594,
-          "oneMass": 0,
-          "selections": 1851851.140403124,
-          "tasks": 132695
-        },
-        {
-          "aux": 400244528.71929175,
-          "cognitive": 130625278645.78755,
-          "keys": 5333960706.719292,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 386448173693.6501,
-          "oneMass": 0,
-          "selections": 10294467.4,
-          "tasks": 72926
-        },
-        {
-          "aux": 379813340,
-          "cognitive": 119908673750,
-          "keys": 4522047508,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 380796066416.01215,
-          "oneMass": 0,
-          "selections": 7408999,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 1211635550,
-          "keys": 765692603,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 65180612001.243835,
-          "oneMass": 0,
-          "selections": 1837374,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          5878794,
-          1024415,
-          77253,
-          138,
-          717,
-          8
-        ],
-        [
-          352107736.6480472,
-          35646570.26001748,
-          0,
-          1851851.140403124,
-          11017018.14812465,
-          1087912.2230545152
-        ],
-        [
-          329152041.33129895,
-          71092487.38799283,
-          0,
-          10294467.4,
-          56913345.4,
-          5098574.4
-        ],
-        [
-          315908491.5,
-          63904848.5,
-          0,
-          7408999,
-          26009659,
-          729298
-        ],
-        [
-          0,
-          0,
-          0,
-          1837374,
-          2152057,
-          5361
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.03394512819204396,
-      "historicalLeftPinkyPeak": null,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2126/word-policies.json",
-        "sha256": "88404fe34e3f5490c59447892d1c87a1d60a41b177f9e55f2f6e9d58e4116e50",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-pair-merge-v7/2126/native/s8_qaz7_m15_rp34__er_to_0__policy-21-12-42/single.json",
-          "sha256": "ab89ed1326d43e20b98a0cf2016a6073818d603e7ede087179b12828d0c42367",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-pair-merge-v7/2126/native/s8_qaz7_m15_rp34__er_to_0__policy-21-12-42/word.json",
-          "sha256": "15bb1c8cb6974a1f968f31215bb3ab16f87b6554602f6697c611aa8b8223a971",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "s8_qaz7_m15_rp34",
-      "capacity": [
-        21,
-        26
-      ],
-      "profile": "21x26-toned",
-      "role": "21×26 原 RP34 布局锚点",
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 4,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 15,
-        "guard": 19
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "P",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "C",
-          "S",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          8,
-          9,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "layout": {
-        "initial": "bcvdfghjplmnpqrcstxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "qpuewooioprpiiqtyiahjdsllklhfhkkaghkzbmcxmmnmbvbnnzbnn"
-      },
-      "shapeKeysByMeaning": "AEUIO",
-      "toneKeysByTone": "IEUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.24019933554817277,
-        0.39993355481727577,
-        0.18059800664451828,
-        0.12624584717607973,
-        0.053023255813953486
-      ],
-      "robust": {
-        "key": "21/12/42",
-        "policy": {
-          "word2": "21",
-          "word3": "12",
-          "word4": "42"
-        },
-        "index": 82,
-        "maxRelativeRegretPercent": 0.1684706252118584,
-        "meanRelativeRegretPercent": 0.029977340257496606,
-        "nominalScore": 8.321931940271469
-      },
-      "uniform": {
-        "1": 8.32193194027147,
-        "2": 7.865367936908809,
-        "3": 7.568328084339609,
-        "5": 7.192511598816462
-      },
-      "tracks": [
-        {
-          "aux": 7016851,
-          "cognitive": 2105176350,
-          "keys": 94021668,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 2966838058.9950724,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 388624836.31732476,
-          "cognitive": 118580506003.7619,
-          "keys": 17855919019.54038,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1323422693788.709,
-          "oneMass": 0,
-          "selections": 1857939.140403124,
-          "tasks": 132695
-        },
-        {
-          "aux": 399854278.21929175,
-          "cognitive": 130500136795.78755,
-          "keys": 5333548638.719292,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 386004136988.4595,
-          "oneMass": 0,
-          "selections": 10300054.9,
-          "tasks": 72926
-        },
-        {
-          "aux": 378550136,
-          "cognitive": 119478022900,
-          "keys": 4520782984,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 380641744212.96136,
-          "oneMass": 0,
-          "selections": 7333686,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 1211635550,
-          "keys": 765692603,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 65180612001.243835,
-          "oneMass": 0,
-          "selections": 1837374,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          5910455,
-          1029209,
-          77187,
-          138,
-          717,
-          8
-        ],
-        [
-          352821493.0573071,
-          35803343.26001748,
-          0,
-          1857939.140403124,
-          11029671.14812465,
-          1089360.2230545152
-        ],
-        [
-          329008827.83129895,
-          70845450.38799283,
-          0,
-          10300054.9,
-          56782341.4,
-          5082344.4
-        ],
-        [
-          315148287.5,
-          63401848.5,
-          0,
-          7333686,
-          25887542,
-          727978
-        ],
-        [
-          0,
-          0,
-          0,
-          1837374,
-          2152057,
-          5361
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.03399982838655723,
-      "historicalLeftPinkyPeak": 0.10074953316037627,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_qaz7_m15_rp34.json",
-        "sha256": "fd8a6789f1cae0b10fc00bfc39b1df03432a3d56e03c13de08c362e9a952cce8",
-        "policies": 144
-      },
-      "nativeAudit": []
-    },
-    {
-      "id": "WSX4-LOCAL-50fac4d11695",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "WSX 默认成本领先；k/p 对调并将 er 移入 EDC",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "R",
-            "P",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          1,
-          2,
-          5,
-          4,
-          4,
-          4,
-          0,
-          6,
-          4
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyeppreetprrrwwrshfhdllkddglkkksjkxnnnczzmccbzmmmxbm"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 117,
-        "key": "21/231/41",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "41"
-        },
-        "nominalScore": 9.095105399238985,
-        "maxRelativeRegretPercent": 0.03407779358424179,
-        "meanRelativeRegretPercent": 0.00539497332185375
-      },
-      "uniform": {
-        "1": 9.095105399238985,
-        "2": 8.869343983732067,
-        "3": 8.71600791502889,
-        "5": 8.517984184329611
-      },
-      "tracks": [
-        {
-          "aux": 7873599,
-          "cognitive": 2362229300,
-          "keys": 94878437,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3185178813.1986046,
-          "oneMass": 0,
-          "selections": 158,
-          "tasks": 6244
-        },
-        {
-          "aux": 485606851.35844207,
-          "cognitive": 147978539910.5635,
-          "keys": 18350719553.027832,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1430730721832.7302,
-          "oneMass": 0,
-          "selections": 2596372.627006981,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 442856313,
-          "cognitive": 137826266300,
-          "keys": 4585736200,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 384252190549.4617,
-          "oneMass": 0,
-          "selections": 5463687,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9098642250,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13789628,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6573245,
-          1211645,
-          88709,
-          158,
-          922,
-          29
-        ],
-        [
-          439457103.8697388,
-          46149747.48870334,
-          0,
-          2596372.627006981,
-          11611658.520163693,
-          526926.6693944354
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          384271475.5,
-          58584837.5,
-          0,
-          5463687,
-          25573102,
-          1375017
-        ],
-        [
-          0,
-          0,
-          0,
-          13789628,
-          16465167,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.0471547151243184,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-local-v7/policies/WSX4-LOCAL-50fac4d11695.json",
-        "sha256": "7dbb77bfbe6236ca33cd4056935275795711b88e62d7546980eb3a6c1e762d93",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-50fac4d11695__policy-21-231-41/single.json",
-          "sha256": "8ea998f0a98cfae3190f7736556057b4d888be8ce72ac331bfb7c3af71eec382",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-50fac4d11695__policy-21-231-41/word.json",
-          "sha256": "f0ea574d5efbfbf38814630821afc998b1189c8eb83188ac92249da2687079c4",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "WSX4-LOCAL-85e178952e8f",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "仅交换 k/p 的最小改动对照；部分独立费用情景仍非支配",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "R",
-            "P",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          3,
-          2,
-          5,
-          4,
-          4,
-          4,
-          0,
-          6,
-          4
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyeppreytprrrwwrshfhdllkdhglkkksjkxnnnczzmcnbzmmmxbm"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 117,
-        "key": "21/231/41",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "41"
-        },
-        "nominalScore": 9.095452279903236,
-        "maxRelativeRegretPercent": 0.0361792143163564,
-        "meanRelativeRegretPercent": 0.005567334773576814
-      },
-      "uniform": {
-        "1": 9.095452279903235,
-        "2": 8.871104537400932,
-        "3": 8.718713569024798,
-        "5": 8.521906977819665
-      },
-      "tracks": [
-        {
-          "aux": 7898106,
-          "cognitive": 2369581400,
-          "keys": 94902944,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3186688676.060064,
-          "oneMass": 0,
-          "selections": 158,
-          "tasks": 6244
-        },
-        {
-          "aux": 485907208.3966541,
-          "cognitive": 148071513772.02713,
-          "keys": 18351015506.066044,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1429572726436.882,
-          "oneMass": 0,
-          "selections": 2601708.627006981,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 442271226,
-          "cognitive": 137614146300,
-          "keys": 4585158738,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 384177407455.9199,
-          "oneMass": 0,
-          "selections": 5412918,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9098681900,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13789689,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6596395,
-          1213866,
-          87845,
-          158,
-          922,
-          29
-        ],
-        [
-          439514927.9079509,
-          46392280.48870334,
-          0,
-          2601708.627006981,
-          11631385.520163693,
-          522522.66939443536
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          384124341.5,
-          58146884.5,
-          0,
-          5412918,
-          25404702,
-          1382642
-        ],
-        [
-          0,
-          0,
-          0,
-          13789689,
-          16465228,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.04715414953711017,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-local-v7/policies/WSX4-LOCAL-85e178952e8f.json",
-        "sha256": "3772a13c706370c8cb8dfd0d1eb992b724f0b198c9d8dad95f7c82fa8505b5c0",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-85e178952e8f__policy-21-231-41/single.json",
-          "sha256": "2b0128bde7fad4d4910cd8870d810a1fab6cbefb167c468b512a120bf4475064",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-85e178952e8f__policy-21-231-41/word.json",
-          "sha256": "7867058fd9e6c30ee02d0ce6f8c88da0df6592b0bd5948a07c18ef6c36e298a3",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "WSX4-LOCAL-8854da9bbba2",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "n/v 联动低右小指锚点；后续高成本探索的基线",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "R",
-            "P",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          1,
-          2,
-          4,
-          4,
-          4,
-          4,
-          0,
-          6,
-          1
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyeppreetrrrrwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 0,
-        "key": "21/231/14",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "14"
-        },
-        "nominalScore": 9.104022713134462,
-        "maxRelativeRegretPercent": 0.056687832947566186,
-        "meanRelativeRegretPercent": 0.005662088069880383
-      },
-      "uniform": {
-        "1": 9.10402271313446,
-        "2": 8.875254254552006,
-        "3": 8.719575694820241,
-        "5": 8.517928260173006
-      },
-      "tracks": [
-        {
-          "aux": 7822415,
-          "cognitive": 2346846100,
-          "keys": 94827233,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3181354880.731614,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 487668559.385236,
-          "cognitive": 148903644787.0253,
-          "keys": 18352825253.203407,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1434164411126.38,
-          "oneMass": 0,
-          "selections": 2965494.075794364,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 449990063,
-          "cognitive": 139228877600,
-          "keys": 4592931784,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 386495492208.06226,
-          "oneMass": 0,
-          "selections": 4455486,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 8907494450,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13495651,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6543602,
-          1187943,
-          90870,
-          138,
-          722,
-          9
-        ],
-        [
-          440084660.27204525,
-          47583899.1131908,
-          0,
-          2965494.075794364,
-          13050097.610462755,
-          570918.8181818181
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          387963414.5,
-          62026648.5,
-          0,
-          4455486,
-          22550236,
-          1436851
-        ],
-        [
-          0,
-          0,
-          0,
-          13495651,
-          16169935,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.043583827263222144,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-deeper-v7/policies/WSX4-LOCAL-8854da9bbba2.json",
-        "sha256": "87b558ef50f06b6cf4682449cfea39cfa6048a45e24f1e37425ff91ae9cdf44f",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-8854da9bbba2__policy-21-231-14/single.json",
-          "sha256": "3890b7c22a7fedfacefba7017e90bb84cde5255e82cdcf5da88fb640215ddc86",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-8854da9bbba2__policy-21-231-14/word.json",
-          "sha256": "c8f0cffd6c377ddf3ac566c838446df36cadd2dc11fdc70afe5ef13bc9eea08a",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "WSX4-LOCAL-cfc70e92d548",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "er 移入 WSX 的费用敏感性取舍；部分独立费用情景仍非支配",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "R",
-            "P",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          0,
-          2,
-          5,
-          4,
-          4,
-          4,
-          0,
-          6,
-          4
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyepprewtprrrwwrshfhdllkdsglkkksjkxnnnczzmcxbzmmmxbm"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 117,
-        "key": "21/231/41",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "41"
-        },
-        "nominalScore": 9.095387698604565,
-        "maxRelativeRegretPercent": 0.03715895637557143,
-        "meanRelativeRegretPercent": 0.005649817624036002
-      },
-      "uniform": {
-        "1": 9.095387698604563,
-        "2": 8.870956744644717,
-        "3": 8.71842236901439,
-        "5": 8.521356319581097
-      },
-      "tracks": [
-        {
-          "aux": 7897698,
-          "cognitive": 2369459000,
-          "keys": 94902536,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3182724884.7908974,
-          "oneMass": 0,
-          "selections": 158,
-          "tasks": 6244
-        },
-        {
-          "aux": 486041000.30591404,
-          "cognitive": 148110483044.8051,
-          "keys": 18351153944.975304,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1430548845015.9436,
-          "oneMass": 0,
-          "selections": 2598199.627006981,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 441330224,
-          "cognitive": 137357163950,
-          "keys": 4584223671,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 384044061025.1681,
-          "oneMass": 0,
-          "selections": 5443158,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 9098681900,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13789689,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6597549,
-          1212364,
-          87785,
-          158,
-          922,
-          29
-        ],
-        [
-          439822269.8172108,
-          46218730.48870334,
-          0,
-          2598199.627006981,
-          11622245.520163693,
-          527169.6693944354
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          383185555.5,
-          58144668.5,
-          0,
-          5443158,
-          25512577,
-          1388577
-        ],
-        [
-          0,
-          0,
-          0,
-          13789689,
-          16465228,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.047154532724050305,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-deeper-v7/policies/WSX4-LOCAL-cfc70e92d548.json",
-        "sha256": "018a9009add84dd383b57d76c5db420e33f57c69295617714d83bda64fd2d771",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-cfc70e92d548__policy-21-231-41/single.json",
-          "sha256": "b1d17f1995728e9d84ab964d98d545031350442102ab5832067a80788b359e78",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-cfc70e92d548__policy-21-231-41/word.json",
-          "sha256": "af9b30e333a0b039a1e6f244599797152369f83e6ae4597691d24be777d904d1",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "WSX4-LOCAL-2f4d1e0e63fd",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "PR 型；CKT 受 QR 支配，但右小指更低，保留人体工学取舍",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "P",
-            "R",
-            "W",
-            "Q"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          1,
-          2,
-          4,
-          4,
-          4,
-          4,
-          0,
-          6,
-          1
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyqyerrpeetppppwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 0,
-        "key": "21/231/14",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "14"
-        },
-        "nominalScore": 9.109521615194614,
-        "maxRelativeRegretPercent": 0.050282062568007824,
-        "meanRelativeRegretPercent": 0.005179995726273907
-      },
-      "uniform": {
-        "1": 9.109521615194614,
-        "2": 8.878110963991743,
-        "3": 8.720654351832424,
-        "5": 8.516641803732796
-      },
-      "tracks": [
-        {
-          "aux": 7822415,
-          "cognitive": 2346846100,
-          "keys": 94827233,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3190904232.899967,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 487668559.385236,
-          "cognitive": 148903644787.0253,
-          "keys": 18352825253.203407,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1435706092609.5547,
-          "oneMass": 0,
-          "selections": 2965494.075794364,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 448236974,
-          "cognitive": 138741045900,
-          "keys": 4591208400,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 386456375630.6484,
-          "oneMass": 0,
-          "selections": 4482877,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 8842638100,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13395872,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6543602,
-          1187943,
-          90870,
-          138,
-          722,
-          9
-        ],
-        [
-          440084660.27204525,
-          47583899.1131908,
-          0,
-          2965494.075794364,
-          13050097.610462755,
-          570918.8181818181
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          386552840.5,
-          61684133.5,
-          0,
-          4482877,
-          22805214,
-          1466556
-        ],
-        [
-          0,
-          0,
-          0,
-          13395872,
-          16070156,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.042466295237993196,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-fivefold-v7/policies/WSX4-LOCAL-2f4d1e0e63fd.json",
-        "sha256": "4c3b5f82277eae73a1693a8c15aa7ca13fa230385c4670213a3e80bf6b0e2e42",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-2f4d1e0e63fd__policy-21-231-14/single.json",
-          "sha256": "09573096db9211d8e84606b883765e0d06672abe841907c15228d3eb87ae8c5c",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-2f4d1e0e63fd__policy-21-231-14/word.json",
-          "sha256": "2dc85ea88e2a8e75992ffe818104c02060944f46a90fcc1430f9271f6590c0e4",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    },
-    {
-      "id": "WSX4-LOCAL-3adc870fdde4",
-      "capacity": [
-        21,
-        21
-      ],
-      "profile": "21x21-toned",
-      "role": "已发布 QR 型；低右小指条件下本轮 5× 领先",
-      "memory": {
-        "valid": true,
-        "lower": 15,
-        "guard": 20,
-        "D": 2,
-        "wy": 0,
-        "F": 0,
-        "g": 8,
-        "rules": 5,
-        "samecol": 4
-      },
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "P",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "E",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "T",
-            "Y",
-            "Q",
-            "P",
-            "W",
-            "R"
-          ],
-          [
-            "S",
-            "D",
-            "G",
-            "H",
-            "K",
-            "L",
-            "J",
-            "F"
-          ],
-          [
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "Z",
-            "B",
-            "N"
-          ]
-        ],
-        "partition": [
-          0,
-          3,
-          7,
-          3,
-          1,
-          5,
-          5,
-          4,
-          1,
-          1,
-          2,
-          4,
-          4,
-          4,
-          4,
-          0,
-          6,
-          1
-        ]
-      },
-      "layout": {
-        "initial": "bcpdfghjslmncqrsetxzrrrwyk",
-        "final": "abcdefghijklmnopqrstuvwxyz",
-        "rootFinals": "wyryeppqeetqqqqwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
-      },
-      "shapeKeysByMeaning": "AVUIO",
-      "toneKeysByTone": "IVUAO",
-      "toneDigitsByShapeMeaning": "42310",
-      "q": [
-        0.2795010775158362,
-        0.3591719454058643,
-        0.17834519689153008,
-        0.13113041206817735,
-        0.05185136811859205
-      ],
-      "robust": {
-        "index": 0,
-        "key": "21/231/14",
-        "policy": {
-          "word2": "21",
-          "word3": "231",
-          "word4": "14"
-        },
-        "nominalScore": 9.104904989764613,
-        "maxRelativeRegretPercent": 0.048539028886396274,
-        "meanRelativeRegretPercent": 0.0038548833708179978
-      },
-      "uniform": {
-        "1": 9.104904989764613,
-        "2": 8.874152047227698,
-        "3": 8.71714578541793,
-        "5": 8.513791139868726
-      },
-      "tracks": [
-        {
-          "aux": 7822415,
-          "cognitive": 2346846100,
-          "keys": 94827233,
-          "length": 29001603,
-          "mass": 29001603,
-          "motor": 3183562543.50252,
-          "oneMass": 0,
-          "selections": 138,
-          "tasks": 6244
-        },
-        {
-          "aux": 487668559.385236,
-          "cognitive": 148903644787.0253,
-          "keys": 18352825253.203407,
-          "length": 7145834310,
-          "mass": 3572917155,
-          "motor": 1435736885477.8674,
-          "oneMass": 0,
-          "selections": 2965494.075794364,
-          "tasks": 132695
-        },
-        {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
-          "length": 3303519705,
-          "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
-          "oneMass": 0,
-          "selections": 5613824.979253111,
-          "tasks": 72926
-        },
-        {
-          "aux": 446211009,
-          "cognitive": 138017833600,
-          "keys": 4589144733,
-          "length": 3313203896,
-          "mass": 828300974,
-          "motor": 386064322748.79407,
-          "oneMass": 0,
-          "selections": 4365967,
-          "tasks": 77672
-        },
-        {
-          "aux": 0,
-          "cognitive": 8900185850,
-          "keys": 765692599,
-          "length": 565907378,
-          "mass": 99889932,
-          "motor": 63729086690.00085,
-          "oneMass": 0,
-          "selections": 13484407,
-          "tasks": 77263
-        }
-      ],
-      "feeComponents": [
-        [
-          6543602,
-          1187943,
-          90870,
-          138,
-          722,
-          9
-        ],
-        [
-          440084660.27204525,
-          47583899.1131908,
-          0,
-          2965494.075794364,
-          13050097.610462755,
-          570918.8181818181
-        ],
-        [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
-        ],
-        [
-          385083372.5,
-          61127636.5,
-          0,
-          4365967,
-          22125890,
-          1428854
-        ],
-        [
-          0,
-          0,
-          0,
-          13484407,
-          16158691,
-          5357
-        ]
-      ],
-      "feeComponentOrder": [
-        "aux1",
-        "aux2",
-        "aux3Plus",
-        "selection",
-        "rejectedCandidates",
-        "pageActions"
-      ],
-      "historicalRightPinkyPeak": 0.043589129296360676,
-      "historicalLeftPinkyPeak": 0.09049055611253948,
-      "ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
-      "fullPolicySource": {
-        "path": "output/ckt61-wsx4-fivefold-v7/policies/WSX4-LOCAL-3adc870fdde4.json",
-        "sha256": "ed01befdee155de3af8c0a7c00c51091f86173a23eb008ecea642c83d137360d",
-        "policies": 144
-      },
-      "nativeAudit": [
-        {
-          "path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-3adc870fdde4__policy-21-231-14/single.json",
-          "sha256": "24e05e6e22222bb0652b0cdc7d9e10f97293fde1dd54c9d864e0f00b90bd2541",
-          "cases": 128,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        },
-        {
-          "path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-3adc870fdde4__policy-21-231-14/word.json",
-          "sha256": "e786365f6c606a648cb2ea0bb87490a47bbd263ef858eb900af2c06a503b1596",
-          "cases": 512,
-          "mismatches": 0,
-          "dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
-        }
-      ]
-    }
-  ],
-  "productionScores": [
-    {
-      "id": "oc21-shape",
-      "score": 9.50801390245357
-    },
-    {
-      "id": "oc21-tone",
-      "score": 9.634657778533047
-    },
-    {
-      "id": "liandao",
-      "score": 9.12166506500913
-    },
-    {
-      "id": "classic-shape",
-      "score": 9.91600645599558
-    },
-    {
-      "id": "classic-tone",
-      "score": 10.08399354400442
-    },
-    {
-      "id": "rc26-shape",
-      "score": 8.808682717689194
-    },
-    {
-      "id": "rc26-tone",
-      "score": 8.916765294903033
-    },
-    {
-      "id": "zhudao",
-      "score": 8.370890511264678
-    }
-  ],
-  "productionTargetComparisons": 2934400,
-  "productionChangedTargets": 877,
-  "productionAuditCases": 151157,
-  "productionAuditNote": "合并旧 v7 观察及改变端点，含复用；不是新增独立抽样数，不证明全库最短路径或未来布局全部正确",
-  "taskUniverse": {
-    "tasks": 366800,
-    "tracks": [
-      {
-        "length": 1,
-        "tasks": 6244,
-        "mass": 29001603
-      },
-      {
-        "length": 2,
-        "tasks": 132695,
-        "mass": 3572917155
-      },
-      {
-        "length": 3,
-        "tasks": 72926,
-        "mass": 1101173235.0000002
-      },
-      {
-        "length": 4,
-        "tasks": 77672,
-        "mass": 828300974
-      },
-      {
-        "length": 5,
-        "tasks": 77263,
-        "mass": 99889932
-      }
-    ]
-  },
-  "searchScope": "21×21 原66布局复评、21×26 原19代表复评；21×26 4个严格终审布局各扫144辅序；21×21 新局部搜索累计1540个物理布局。有限邻域与启发式筛选，不证明全局最优。",
-  "publishedQR": {
-    "benchmarkCommit": "80cb619672b0dc0fb46dabc4dad5367786e7c7ae",
-    "id": "T2121-WSX4-G8-M15-NV-QR",
-    "sourceId": "WSX4-LOCAL-3adc870fdde4"
-  },
-  "compactStorage": "output/ckt61-session-retained-20261208; retained source/score paths stay byte-identical; retired files restore through archive index"
+	"version": "ckt61-toned-session-frontier-20261208-v1",
+	"correction": "pair-reading-merge",
+	"reference": "经典键道／三拼，同口径同费用参数，五轨四次幂，各情景均值10",
+	"feeOrder": [
+		"firstAux",
+		"secondAux",
+		"thirdPlusAux",
+		"selection",
+		"scan",
+		"page"
+	],
+	"baseFees": [300, 300, 300, 600, 50, 300],
+	"multipliers": [1, 2, 3, 5],
+	"gridPoints": 4096,
+	"auxiliaryCriterion": "minimize maximum within-layout relative regret; tie break by mean relative regret",
+	"references": {
+		"classic-shape": {
+			"tracks": [
+				{
+					"aux": 9439918,
+					"cognitive": 2832059650,
+					"keys": 96444785,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3496070536.7133327,
+					"oneMass": 0,
+					"selections": 66,
+					"tasks": 6244
+				},
+				{
+					"aux": 723174816.442467,
+					"cognitive": 228908443884.26523,
+					"keys": 18592470764.166897,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1456688283730.671,
+					"oneMass": 0,
+					"selections": 12123026.603814764,
+					"tasks": 132695
+				},
+				{
+					"aux": 845304790.7759856,
+					"cognitive": 264571032182.7957,
+					"keys": 5257943179.775986,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 375049237508.8952,
+					"oneMass": 0,
+					"selections": 8332694,
+					"tasks": 72926
+				},
+				{
+					"aux": 531840111,
+					"cognitive": 173354734750,
+					"keys": 4680072888,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 405382359380.7275,
+					"oneMass": 0,
+					"selections": 13065032,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9041415850,
+					"keys": 765693061,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 65208182129.27478,
+					"oneMass": 0,
+					"selections": 13705784,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[7648763, 1617456, 173699, 66, 545, 58],
+				[
+					623367762.4714229, 99807053.97104414, 0, 12123026.603814764,
+					65382623.43834306, 4710172.724396443
+				],
+				[
+					568639844.0000001, 224111586.88799283, 52553359.88799283, 8332694,
+					71926877, 7945449
+				],
+				[432595239.5, 99244871.5, 0, 13065032, 78906203, 6727907],
+				[0, 0, 0, 13705784, 16323995, 5819]
+			]
+		},
+		"classic-tone": {
+			"tracks": [
+				{
+					"aux": 9535543,
+					"cognitive": 2865792650,
+					"keys": 96544040,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3556148015.582734,
+					"oneMass": 0,
+					"selections": 3950,
+					"tasks": 6244
+				},
+				{
+					"aux": 725695024.2735282,
+					"cognitive": 234628165933.67523,
+					"keys": 18596947089.89335,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1458391735132.7615,
+					"oneMass": 0,
+					"selections": 17156526.202450093,
+					"tasks": 132695
+				},
+				{
+					"aux": 872092906.5833228,
+					"cognitive": 285210660026.51135,
+					"keys": 5294399095.862575,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 386492936462.0834,
+					"oneMass": 0,
+					"selections": 17410576.900000002,
+					"tasks": 72926
+				},
+				{
+					"aux": 535330509.5,
+					"cognitive": 180143325250,
+					"keys": 4686648442.5,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 409589738202.504,
+					"oneMass": 0,
+					"selections": 18478687,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9041415850,
+					"keys": 765693061,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 65208182129.27478,
+					"oneMass": 0,
+					"selections": 13705784,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[7647130, 1610525, 277888, 3950, 33067, 3688],
+				[
+					618604851.8727875, 107090172.40074067, 0, 17156526.202450093,
+					92517114.88427062, 6666290.619776527
+				],
+				[
+					563174287.6000001, 242047676.79241365, 66870942.190909095,
+					17410576.900000002, 157049342.55477178, 17613249.279253114
+				],
+				[427274066.5, 108056443, 0, 18478687, 110260826, 9813063],
+				[0, 0, 0, 13705784, 16323995, 5819]
+			]
+		}
+	},
+	"retainedLayouts": [
+		{
+			"id": "wsz4_m15_bp_9188",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "不同四列结构及较高右小指预算的性能对照",
+			"memory": {
+				"g": 8,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"occupiedBuckets": 425
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "R", "Y", "P", "T", "P", "Q"],
+					["S", "D", "F", "H", "J", "G", "K", "L"],
+					["Z", "X", "C", "B", "Z", "N", "M", "N"]
+				],
+				"partition": [6, 3, 5, 4, 0, 1, 1, 7, 0, 0, 2, 3, 7, 6, 6, 7, 3, 6]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "pytpweeqwwryqppqypkhgjsddlssfhlkklhkmbnzzxxnzzcbnmmnbm"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"key": "21/231/24",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "24"
+				},
+				"index": 113,
+				"maxRelativeRegretPercent": 0.038498759188088094,
+				"meanRelativeRegretPercent": 0.0024321264825985793,
+				"nominalScore": 9.096495709740314
+			},
+			"uniform": {
+				"1": 9.096495709740314,
+				"2": 8.869644114667214,
+				"3": 8.714035515010638,
+				"5": 8.511399588677202
+			},
+			"tracks": [
+				{
+					"aux": 7801524,
+					"cognitive": 2340595250,
+					"keys": 94806352,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3148395182.102794,
+					"oneMass": 0,
+					"selections": 152,
+					"tasks": 6244
+				},
+				{
+					"aux": 478199827.8746322,
+					"cognitive": 145716133945.68173,
+					"keys": 18343214934.069942,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1433738718262.9905,
+					"oneMass": 0,
+					"selections": 2616359.922816432,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 467518883,
+					"cognitive": 145578685400,
+					"keys": 4610675656,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 388272928182.35693,
+					"oneMass": 0,
+					"selections": 5692053,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 8617326400,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13049359,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6472212, 1238178, 91134, 152, 823, 19],
+				[
+					432448821.9720038, 45751005.90262832, 0, 2616359.922816432,
+					11151405.420206761, 429331.1953062362
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[404891695, 62627188, 0, 5692053, 28244356, 1651903],
+				[0, 0, 0, 13049359, 15722078, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.0528579969321845,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2121/frontier-policies/wsz4_m15_bp_9188.json",
+				"sha256": "411efd65da4dd2b90e22fbd2edf48a5462befbb2ff2e45e16eb584de2b3e3ac4",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-pair-merge-v7/2121/native/wsz4_m15_bp_9188__policy-21-231-24/single.json",
+					"sha256": "c3e7cf9917bd257ecc5db6398a16a55add3a31922950b43b7b2c107dfed00a9f",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-pair-merge-v7/2121/native/wsz4_m15_bp_9188__policy-21-231-24/word.json",
+					"sha256": "7cad19bad26c3867f365459b0681827970ca267dfa9306dbde3a24c5eecaccfc",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "wsx4_m15_bp_9175",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "原 WSX 四列低记忆锚点；保留原生产对照",
+			"memory": {
+				"g": 8,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"occupiedBuckets": 426
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"C",
+					"L",
+					"M",
+					"N",
+					"S",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "R", "P", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 3, 2, 5, 4, 4, 4, 0, 6, 4]
+			},
+			"layout": {
+				"initial": "bcpdfghjclmnsqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyeppreytprrrwwrshfhdllkdhglkkksjkxnnnczzmcnbzmmmxbm"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"key": "21/231/42",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "42"
+				},
+				"index": 118,
+				"maxRelativeRegretPercent": 0.03966284841676604,
+				"meanRelativeRegretPercent": 0.0051716783024581365,
+				"nominalScore": 9.099388278951565
+			},
+			"uniform": {
+				"1": 9.099388278951565,
+				"2": 8.875743451097671,
+				"3": 8.724246230083203,
+				"5": 8.529315498603085
+			},
+			"tracks": [
+				{
+					"aux": 7932582,
+					"cognitive": 2379924200,
+					"keys": 94937420,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3191594549.9831047,
+					"oneMass": 0,
+					"selections": 158,
+					"tasks": 6244
+				},
+				{
+					"aux": 483199690.1005145,
+					"cognitive": 147122898633.18524,
+					"keys": 18348280795.769905,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1428524502466.6006,
+					"oneMass": 0,
+					"selections": 2446681.627006981,
+					"tasks": 132695
+				},
+				{
+					"aux": 753919136.7759856,
+					"cognitive": 233609283582.8994,
+					"keys": 5164017234.255239,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358438007980.74054,
+					"oneMass": 0,
+					"selections": 5589037.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 445254924,
+					"cognitive": 137806985250,
+					"keys": 4588137867,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 384810646281.22534,
+					"oneMass": 0,
+					"selections": 4516397,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9289970100,
+					"keys": 765692601,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63693365968.11971,
+					"oneMass": 0,
+					"selections": 14083291,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6638222, 1206030, 88330, 158, 922, 29],
+				[
+					437292620.7152595, 45907069.38525506, 0, 2446681.627006981,
+					10927668.520163693, 495330.66939443536
+				],
+				[
+					529470968.5, 186153682.38799283, 38294485.88799283, 5589037.979253111,
+					49171450.375518665, 5405157.479253111
+				],
+				[386697325.5, 58557598.5, 0, 4516397, 22144959, 1378073],
+				[0, 0, 0, 14083291, 16767756, 5359]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.04716399595358998,
+			"historicalLeftPinkyPeak": 0.09034885123499163,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2121/word-policies.json",
+				"sha256": "4c62ecc5bd0e2f93aa02ece55f12ffd2c63cfc958253e49e30bd79027f0aefdd",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-pair-merge-v7/2121/native/wsx4_m15_bp_9175__policy-21-231-42/single.json",
+					"sha256": "8d6fb4d3e69200d1187a595ff2359a0f480f31074a27194f49d2f4a5fa5fccf4",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-pair-merge-v7/2121/native/wsx4_m15_bp_9175__policy-21-231-42/word.json",
+					"sha256": "9d39a4596bf35b82c7f16ac06f296a80cabc8d8c26dd1f1deaf908dd469668ee",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "free0_m15_bp_9160",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "不锁四列的费用敏感性前沿；不冒充 WSX 同约束候选",
+			"memory": {
+				"g": 8,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"occupiedBuckets": 436
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"C",
+					"L",
+					"M",
+					"N",
+					"S",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["T", "Y", "E", "P", "Q", "R", "R", "W"],
+					["S", "H", "J", "L", "G", "F", "D", "K"],
+					["C", "B", "M", "N", "N", "B", "X", "Z"]
+				],
+				"partition": [6, 1, 4, 2, 0, 3, 3, 7, 0, 3, 5, 1, 7, 2, 2, 7, 1, 0]
+			},
+			"layout": {
+				"initial": "bcpdfghjclmnsqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "ryqetppwtpryweewytdhgjsllkslfhkjjkhsxbnmcnnzcnbbzmmzbc"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"key": "12/231/23",
+				"policy": {
+					"word2": "12",
+					"word3": "231",
+					"word4": "23"
+				},
+				"index": 41,
+				"maxRelativeRegretPercent": 0.018296382928384425,
+				"meanRelativeRegretPercent": 0.0013669549696819754,
+				"nominalScore": 9.102610055195925
+			},
+			"uniform": {
+				"1": 9.102610055195925,
+				"2": 8.866504902466039,
+				"3": 8.707652604453783,
+				"5": 8.503676096003407
+			},
+			"tracks": [
+				{
+					"aux": 7783446,
+					"cognitive": 2335170300,
+					"keys": 94788268,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3233181180.0073133,
+					"oneMass": 0,
+					"selections": 154,
+					"tasks": 6244
+				},
+				{
+					"aux": 485342510.3925968,
+					"cognitive": 148476217766.07635,
+					"keys": 18350470100.103233,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1428489085429.992,
+					"oneMass": 0,
+					"selections": 3329175.7234261534,
+					"tasks": 132695
+				},
+				{
+					"aux": 753919136.7759856,
+					"cognitive": 233609283582.8994,
+					"keys": 5164017234.255239,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358438007980.74054,
+					"oneMass": 0,
+					"selections": 5589037.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 444952606,
+					"cognitive": 137495510300,
+					"keys": 4587772497,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 386492154590.17163,
+					"oneMass": 0,
+					"selections": 4261881,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9118906300,
+					"keys": 765692601,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63693365968.11971,
+					"oneMass": 0,
+					"selections": 13824903,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6535322, 1144479, 103645, 154, 804, 13],
+				[
+					437958417.2829075, 47384093.10968919, 0, 3329175.7234261534,
+					14268296.021048566, 541814.7106307687
+				],
+				[
+					529470968.5, 186153682.38799283, 38294485.88799283, 5589037.979253111,
+					49171450.375518665, 5405157.479253111
+				],
+				[385162437.5, 59790168.5, 0, 4261881, 21161872, 1315021],
+				[0, 0, 0, 13824903, 16447136, 5359]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.044056371336535644,
+			"historicalLeftPinkyPeak": 0.09034885123499163,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2121/frontier-policies/free0_m15_bp_9160.json",
+				"sha256": "c8793e325b310b4ee4cd49311294a3f815ee3660bdf6ef1c410acacded1972be",
+				"policies": 144
+			},
+			"nativeAudit": []
+		},
+		{
+			"id": "s8_direct_kC_sP__er_to_0",
+			"capacity": [21, 26],
+			"profile": "21x26-toned",
+			"role": "21×26 同约束四终审候选中的默认成本领先",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 19,
+				"D": 2,
+				"wy": 0,
+				"rules": 4,
+				"samecol": 7,
+				"F": 0
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"V",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"C",
+					"L",
+					"M",
+					"N",
+					"P",
+					"Q",
+					"R",
+					"P",
+					"S",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+					["A", "S", "D", "F", "G", "H", "J", "K", "L", "H"],
+					["Z", "X", "C", "V", "B", "N", "M", "N", "M", "B"]
+				],
+				"partition": [0, 9, 6, 2, 1, 8, 8, 7, 8, 0, 3, 9, 7, 7, 0, 4, 5, 7]
+			},
+			"layout": {
+				"initial": "bcvdfghjclmnpqrpstxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "qpuewooioqrpiiqtyiahjdsllklafhkkaghkzbmcxmmnmzvbnnzbnn"
+			},
+			"shapeKeysByMeaning": "AEUIO",
+			"toneKeysByTone": "IEUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.24019933554817277, 0.39993355481727577, 0.18059800664451828,
+				0.12624584717607973, 0.053023255813953486
+			],
+			"robust": {
+				"key": "21/12/42",
+				"policy": {
+					"word2": "21",
+					"word3": "12",
+					"word4": "42"
+				},
+				"index": 82,
+				"maxRelativeRegretPercent": 0.1730325756050366,
+				"meanRelativeRegretPercent": 0.026272100164669736,
+				"nominalScore": 8.318256147812763
+			},
+			"uniform": {
+				"1": 8.318256147812763,
+				"2": 7.8615472892374765,
+				"3": 7.564430588404261,
+				"5": 7.188390860153479
+			},
+			"tracks": [
+				{
+					"aux": 7018724,
+					"cognitive": 2105738250,
+					"keys": 94023541,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 2972818026.667554,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 387449164.18578815,
+					"cognitive": 118234866414.30096,
+					"keys": 17854061964.36889,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1325636200545.7107,
+					"oneMass": 0,
+					"selections": 1854167.140403124,
+					"tasks": 132695
+				},
+				{
+					"aux": 397287247.71929175,
+					"cognitive": 129615522345.78755,
+					"keys": 5330697708.719292,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 385597986285.5666,
+					"oneMass": 0,
+					"selections": 10231658.4,
+					"tasks": 72926
+				},
+				{
+					"aux": 378764119.5,
+					"cognitive": 119382082950,
+					"keys": 4521006049.5,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 380359905192.3968,
+					"oneMass": 0,
+					"selections": 7148127,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 1207632300,
+					"keys": 765692601,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 64412392888.34577,
+					"oneMass": 0,
+					"selections": 1831242,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[5903088, 1035186, 80450, 138, 717, 8],
+				[
+					351817989.4253706, 35631174.76041744, 0, 1854167.140403124,
+					11064580.14812465, 1114626.2230545152
+				],
+				[
+					326974614.33129895, 70312633.38799283, 0, 10231658.4, 55978225.4,
+					4971472.4
+				],
+				[315128866, 63635253.5, 0, 7148127, 24857058, 737060],
+				[0, 0, 0, 1831242, 2145588, 5359]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.0302426501437088,
+			"historicalLeftPinkyPeak": null,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_direct_kC_sP__er_to_0.json",
+				"sha256": "dc2efed8ff3cdee111a34ec7737c8fba99744f6d5b198600570a09e4b935bd01",
+				"policies": 144
+			},
+			"nativeAudit": []
+		},
+		{
+			"id": "s8_direct_kC_sP",
+			"capacity": [21, 26],
+			"profile": "21x26-toned",
+			"role": "21×26 仅声母孪生的最小改动对照",
+			"memory": {
+				"valid": true,
+				"reason": "",
+				"G": 10,
+				"D": 2,
+				"wy": 0,
+				"zero": 1,
+				"rules": 4,
+				"links": 8,
+				"usedRows": [10, 9, 7],
+				"regionMerges": 4,
+				"lower": 15,
+				"guard": 19
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"V",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"C",
+					"L",
+					"M",
+					"N",
+					"P",
+					"Q",
+					"R",
+					"P",
+					"S",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+					["A", "S", "D", "F", "G", "H", "J", "K", "L", "H"],
+					["Z", "X", "C", "V", "B", "N", "M", "N", "M", "B"]
+				],
+				"partition": [0, 9, 6, 2, 1, 8, 8, 7, 8, 9, 3, 9, 7, 7, 0, 4, 5, 7]
+			},
+			"layout": {
+				"initial": "bcvdfghjclmnpqrpstxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "qpuewooioprpiiqtyiahjdsllklhfhkkaghkzbmcxmmnmbvbnnzbnn"
+			},
+			"shapeKeysByMeaning": "AEUIO",
+			"toneKeysByTone": "IEUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.24019933554817277, 0.39993355481727577, 0.18059800664451828,
+				0.12624584717607973, 0.053023255813953486
+			],
+			"robust": {
+				"key": "21/12/42",
+				"policy": {
+					"word2": "21",
+					"word3": "12",
+					"word4": "42"
+				},
+				"index": 82,
+				"maxRelativeRegretPercent": 0.16954564066058442,
+				"meanRelativeRegretPercent": 0.026514362089049018,
+				"nominalScore": 8.318828260913651
+			},
+			"uniform": {
+				"1": 8.318828260913653,
+				"2": 7.864279551765777,
+				"3": 7.5686742351484995,
+				"5": 7.1947064394471125
+			},
+			"tracks": [
+				{
+					"aux": 7055113,
+					"cognitive": 2116654950,
+					"keys": 94059930,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 2975655254.293154,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 388314345.59504807,
+					"cognitive": 118497032887.07893,
+					"keys": 17857008930.77815,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1325033220433.8796,
+					"oneMass": 0,
+					"selections": 1858629.140403124,
+					"tasks": 132695
+				},
+				{
+					"aux": 396934394.21929175,
+					"cognitive": 129498631345.78755,
+					"keys": 5330327105.719292,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 385153280385.0626,
+					"oneMass": 0,
+					"selections": 10233177.9,
+					"tasks": 72926
+				},
+				{
+					"aux": 377057890.5,
+					"cognitive": 118814983300,
+					"keys": 4519299820.5,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 380150132505.03326,
+					"oneMass": 0,
+					"selections": 7067491,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 1207632300,
+					"keys": 765692601,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 64412392888.34577,
+					"oneMass": 0,
+					"selections": 1831242,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[5934749, 1039980, 80384, 138, 717, 8],
+				[
+					352532728.8346305, 35781616.76041744, 0, 1858629.140403124,
+					11064339.14812465, 1114449.2230545152
+				],
+				[
+					326835637.83129895, 70098756.38799283, 0, 10233177.9, 55836672.4,
+					4955242.4
+				],
+				[314049102, 63008788.5, 0, 7067491, 24720071, 737060],
+				[0, 0, 0, 1831242, 2145588, 5359]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.03162489928131,
+			"historicalLeftPinkyPeak": null,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_direct_kC_sP.json",
+				"sha256": "9f3c71a38db3eb8b26bfa2399bd35cb8cb4d3c304a51ee362aef6f740fb06c6f",
+				"policies": 144
+			},
+			"nativeAudit": []
+		},
+		{
+			"id": "s8_qaz7_m15_rp34__er_to_0",
+			"capacity": [21, 26],
+			"profile": "21x26-toned",
+			"role": "已发布 21×26 ER；高倍率和多数扰动点领先",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 19,
+				"D": 2,
+				"wy": 0,
+				"rules": 4,
+				"samecol": 7,
+				"F": 0
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"V",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"P",
+					"L",
+					"M",
+					"N",
+					"P",
+					"Q",
+					"R",
+					"C",
+					"S",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+					["A", "S", "D", "F", "G", "H", "J", "K", "L", "H"],
+					["Z", "X", "C", "V", "B", "N", "M", "N", "M", "B"]
+				],
+				"partition": [0, 9, 6, 2, 1, 8, 8, 7, 8, 0, 3, 9, 7, 7, 0, 4, 5, 7]
+			},
+			"layout": {
+				"initial": "bcvdfghjplmnpqrcstxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "qpuewooioqrpiiqtyiahjdsllklafhkkaghkzbmcxmmnmzvbnnzbnn"
+			},
+			"shapeKeysByMeaning": "AEUIO",
+			"toneKeysByTone": "IEUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.24019933554817277, 0.39993355481727577, 0.18059800664451828,
+				0.12624584717607973, 0.053023255813953486
+			],
+			"robust": {
+				"key": "21/12/42",
+				"policy": {
+					"word2": "21",
+					"word3": "12",
+					"word4": "42"
+				},
+				"index": 82,
+				"maxRelativeRegretPercent": 0.16674932727935854,
+				"meanRelativeRegretPercent": 0.028620173813096794,
+				"nominalScore": 8.321061067980217
+			},
+			"uniform": {
+				"1": 8.321061067980219,
+				"2": 7.862209202281787,
+				"3": 7.563569729600079,
+				"5": 7.185562419826613
+			},
+			"tracks": [
+				{
+					"aux": 6980462,
+					"cognitive": 2094259650,
+					"keys": 93985279,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 2964000831.3694725,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 387754306.90806484,
+					"cognitive": 118314627330.98393,
+					"keys": 17853007290.13112,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1324051903004.8594,
+					"oneMass": 0,
+					"selections": 1851851.140403124,
+					"tasks": 132695
+				},
+				{
+					"aux": 400244528.71929175,
+					"cognitive": 130625278645.78755,
+					"keys": 5333960706.719292,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 386448173693.6501,
+					"oneMass": 0,
+					"selections": 10294467.4,
+					"tasks": 72926
+				},
+				{
+					"aux": 379813340,
+					"cognitive": 119908673750,
+					"keys": 4522047508,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 380796066416.01215,
+					"oneMass": 0,
+					"selections": 7408999,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 1211635550,
+					"keys": 765692603,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 65180612001.243835,
+					"oneMass": 0,
+					"selections": 1837374,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[5878794, 1024415, 77253, 138, 717, 8],
+				[
+					352107736.6480472, 35646570.26001748, 0, 1851851.140403124,
+					11017018.14812465, 1087912.2230545152
+				],
+				[
+					329152041.33129895, 71092487.38799283, 0, 10294467.4, 56913345.4,
+					5098574.4
+				],
+				[315908491.5, 63904848.5, 0, 7408999, 26009659, 729298],
+				[0, 0, 0, 1837374, 2152057, 5361]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.03394512819204396,
+			"historicalLeftPinkyPeak": null,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2126/word-policies.json",
+				"sha256": "88404fe34e3f5490c59447892d1c87a1d60a41b177f9e55f2f6e9d58e4116e50",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-pair-merge-v7/2126/native/s8_qaz7_m15_rp34__er_to_0__policy-21-12-42/single.json",
+					"sha256": "ab89ed1326d43e20b98a0cf2016a6073818d603e7ede087179b12828d0c42367",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-pair-merge-v7/2126/native/s8_qaz7_m15_rp34__er_to_0__policy-21-12-42/word.json",
+					"sha256": "15bb1c8cb6974a1f968f31215bb3ab16f87b6554602f6697c611aa8b8223a971",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "s8_qaz7_m15_rp34",
+			"capacity": [21, 26],
+			"profile": "21x26-toned",
+			"role": "21×26 原 RP34 布局锚点",
+			"memory": {
+				"valid": true,
+				"reason": "",
+				"G": 10,
+				"D": 2,
+				"wy": 0,
+				"zero": 1,
+				"rules": 4,
+				"links": 8,
+				"usedRows": [10, 9, 7],
+				"regionMerges": 4,
+				"lower": 15,
+				"guard": 19
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"V",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"P",
+					"L",
+					"M",
+					"N",
+					"P",
+					"Q",
+					"R",
+					"C",
+					"S",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+					["A", "S", "D", "F", "G", "H", "J", "K", "L", "H"],
+					["Z", "X", "C", "V", "B", "N", "M", "N", "M", "B"]
+				],
+				"partition": [0, 9, 6, 2, 1, 8, 8, 7, 8, 9, 3, 9, 7, 7, 0, 4, 5, 7]
+			},
+			"layout": {
+				"initial": "bcvdfghjplmnpqrcstxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "qpuewooioprpiiqtyiahjdsllklhfhkkaghkzbmcxmmnmbvbnnzbnn"
+			},
+			"shapeKeysByMeaning": "AEUIO",
+			"toneKeysByTone": "IEUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.24019933554817277, 0.39993355481727577, 0.18059800664451828,
+				0.12624584717607973, 0.053023255813953486
+			],
+			"robust": {
+				"key": "21/12/42",
+				"policy": {
+					"word2": "21",
+					"word3": "12",
+					"word4": "42"
+				},
+				"index": 82,
+				"maxRelativeRegretPercent": 0.1684706252118584,
+				"meanRelativeRegretPercent": 0.029977340257496606,
+				"nominalScore": 8.321931940271469
+			},
+			"uniform": {
+				"1": 8.32193194027147,
+				"2": 7.865367936908809,
+				"3": 7.568328084339609,
+				"5": 7.192511598816462
+			},
+			"tracks": [
+				{
+					"aux": 7016851,
+					"cognitive": 2105176350,
+					"keys": 94021668,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 2966838058.9950724,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 388624836.31732476,
+					"cognitive": 118580506003.7619,
+					"keys": 17855919019.54038,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1323422693788.709,
+					"oneMass": 0,
+					"selections": 1857939.140403124,
+					"tasks": 132695
+				},
+				{
+					"aux": 399854278.21929175,
+					"cognitive": 130500136795.78755,
+					"keys": 5333548638.719292,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 386004136988.4595,
+					"oneMass": 0,
+					"selections": 10300054.9,
+					"tasks": 72926
+				},
+				{
+					"aux": 378550136,
+					"cognitive": 119478022900,
+					"keys": 4520782984,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 380641744212.96136,
+					"oneMass": 0,
+					"selections": 7333686,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 1211635550,
+					"keys": 765692603,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 65180612001.243835,
+					"oneMass": 0,
+					"selections": 1837374,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[5910455, 1029209, 77187, 138, 717, 8],
+				[
+					352821493.0573071, 35803343.26001748, 0, 1857939.140403124,
+					11029671.14812465, 1089360.2230545152
+				],
+				[
+					329008827.83129895, 70845450.38799283, 0, 10300054.9, 56782341.4,
+					5082344.4
+				],
+				[315148287.5, 63401848.5, 0, 7333686, 25887542, 727978],
+				[0, 0, 0, 1837374, 2152057, 5361]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.03399982838655723,
+			"historicalLeftPinkyPeak": 0.10074953316037627,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-pair-merge-v7/2126/frontier-policies/s8_qaz7_m15_rp34.json",
+				"sha256": "fd8a6789f1cae0b10fc00bfc39b1df03432a3d56e03c13de08c362e9a952cce8",
+				"policies": 144
+			},
+			"nativeAudit": []
+		},
+		{
+			"id": "WSX4-LOCAL-50fac4d11695",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "WSX 默认成本领先；k/p 对调并将 er 移入 EDC",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "R", "P", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 1, 2, 5, 4, 4, 4, 0, 6, 4]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyeppreetprrrwwrshfhdllkddglkkksjkxnnnczzmccbzmmmxbm"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 117,
+				"key": "21/231/41",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "41"
+				},
+				"nominalScore": 9.095105399238985,
+				"maxRelativeRegretPercent": 0.03407779358424179,
+				"meanRelativeRegretPercent": 0.00539497332185375
+			},
+			"uniform": {
+				"1": 9.095105399238985,
+				"2": 8.869343983732067,
+				"3": 8.71600791502889,
+				"5": 8.517984184329611
+			},
+			"tracks": [
+				{
+					"aux": 7873599,
+					"cognitive": 2362229300,
+					"keys": 94878437,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3185178813.1986046,
+					"oneMass": 0,
+					"selections": 158,
+					"tasks": 6244
+				},
+				{
+					"aux": 485606851.35844207,
+					"cognitive": 147978539910.5635,
+					"keys": 18350719553.027832,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1430730721832.7302,
+					"oneMass": 0,
+					"selections": 2596372.627006981,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 442856313,
+					"cognitive": 137826266300,
+					"keys": 4585736200,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 384252190549.4617,
+					"oneMass": 0,
+					"selections": 5463687,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9098642250,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13789628,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6573245, 1211645, 88709, 158, 922, 29],
+				[
+					439457103.8697388, 46149747.48870334, 0, 2596372.627006981,
+					11611658.520163693, 526926.6693944354
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[384271475.5, 58584837.5, 0, 5463687, 25573102, 1375017],
+				[0, 0, 0, 13789628, 16465167, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.0471547151243184,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-local-v7/policies/WSX4-LOCAL-50fac4d11695.json",
+				"sha256": "7dbb77bfbe6236ca33cd4056935275795711b88e62d7546980eb3a6c1e762d93",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-50fac4d11695__policy-21-231-41/single.json",
+					"sha256": "8ea998f0a98cfae3190f7736556057b4d888be8ce72ac331bfb7c3af71eec382",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-50fac4d11695__policy-21-231-41/word.json",
+					"sha256": "f0ea574d5efbfbf38814630821afc998b1189c8eb83188ac92249da2687079c4",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "WSX4-LOCAL-85e178952e8f",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "仅交换 k/p 的最小改动对照；部分独立费用情景仍非支配",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "R", "P", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 3, 2, 5, 4, 4, 4, 0, 6, 4]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyeppreytprrrwwrshfhdllkdhglkkksjkxnnnczzmcnbzmmmxbm"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 117,
+				"key": "21/231/41",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "41"
+				},
+				"nominalScore": 9.095452279903236,
+				"maxRelativeRegretPercent": 0.0361792143163564,
+				"meanRelativeRegretPercent": 0.005567334773576814
+			},
+			"uniform": {
+				"1": 9.095452279903235,
+				"2": 8.871104537400932,
+				"3": 8.718713569024798,
+				"5": 8.521906977819665
+			},
+			"tracks": [
+				{
+					"aux": 7898106,
+					"cognitive": 2369581400,
+					"keys": 94902944,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3186688676.060064,
+					"oneMass": 0,
+					"selections": 158,
+					"tasks": 6244
+				},
+				{
+					"aux": 485907208.3966541,
+					"cognitive": 148071513772.02713,
+					"keys": 18351015506.066044,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1429572726436.882,
+					"oneMass": 0,
+					"selections": 2601708.627006981,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 442271226,
+					"cognitive": 137614146300,
+					"keys": 4585158738,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 384177407455.9199,
+					"oneMass": 0,
+					"selections": 5412918,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9098681900,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13789689,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6596395, 1213866, 87845, 158, 922, 29],
+				[
+					439514927.9079509, 46392280.48870334, 0, 2601708.627006981,
+					11631385.520163693, 522522.66939443536
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[384124341.5, 58146884.5, 0, 5412918, 25404702, 1382642],
+				[0, 0, 0, 13789689, 16465228, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.04715414953711017,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-local-v7/policies/WSX4-LOCAL-85e178952e8f.json",
+				"sha256": "3772a13c706370c8cb8dfd0d1eb992b724f0b198c9d8dad95f7c82fa8505b5c0",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-85e178952e8f__policy-21-231-41/single.json",
+					"sha256": "2b0128bde7fad4d4910cd8870d810a1fab6cbefb167c468b512a120bf4475064",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-local-v7/native/WSX4-LOCAL-85e178952e8f__policy-21-231-41/word.json",
+					"sha256": "7867058fd9e6c30ee02d0ce6f8c88da0df6592b0bd5948a07c18ef6c36e298a3",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "WSX4-LOCAL-8854da9bbba2",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "n/v 联动低右小指锚点；后续高成本探索的基线",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "R", "P", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 1, 2, 4, 4, 4, 4, 0, 6, 1]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyeppreetrrrrwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 0,
+				"key": "21/231/14",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "14"
+				},
+				"nominalScore": 9.104022713134462,
+				"maxRelativeRegretPercent": 0.056687832947566186,
+				"meanRelativeRegretPercent": 0.005662088069880383
+			},
+			"uniform": {
+				"1": 9.10402271313446,
+				"2": 8.875254254552006,
+				"3": 8.719575694820241,
+				"5": 8.517928260173006
+			},
+			"tracks": [
+				{
+					"aux": 7822415,
+					"cognitive": 2346846100,
+					"keys": 94827233,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3181354880.731614,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 487668559.385236,
+					"cognitive": 148903644787.0253,
+					"keys": 18352825253.203407,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1434164411126.38,
+					"oneMass": 0,
+					"selections": 2965494.075794364,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 449990063,
+					"cognitive": 139228877600,
+					"keys": 4592931784,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 386495492208.06226,
+					"oneMass": 0,
+					"selections": 4455486,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 8907494450,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13495651,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6543602, 1187943, 90870, 138, 722, 9],
+				[
+					440084660.27204525, 47583899.1131908, 0, 2965494.075794364,
+					13050097.610462755, 570918.8181818181
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[387963414.5, 62026648.5, 0, 4455486, 22550236, 1436851],
+				[0, 0, 0, 13495651, 16169935, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.043583827263222144,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-deeper-v7/policies/WSX4-LOCAL-8854da9bbba2.json",
+				"sha256": "87b558ef50f06b6cf4682449cfea39cfa6048a45e24f1e37425ff91ae9cdf44f",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-8854da9bbba2__policy-21-231-14/single.json",
+					"sha256": "3890b7c22a7fedfacefba7017e90bb84cde5255e82cdcf5da88fb640215ddc86",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-8854da9bbba2__policy-21-231-14/word.json",
+					"sha256": "c8f0cffd6c377ddf3ac566c838446df36cadd2dc11fdc70afe5ef13bc9eea08a",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "WSX4-LOCAL-cfc70e92d548",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "er 移入 WSX 的费用敏感性取舍；部分独立费用情景仍非支配",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "R", "P", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 0, 2, 5, 4, 4, 4, 0, 6, 4]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyepprewtprrrwwrshfhdllkdsglkkksjkxnnnczzmcxbzmmmxbm"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 117,
+				"key": "21/231/41",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "41"
+				},
+				"nominalScore": 9.095387698604565,
+				"maxRelativeRegretPercent": 0.03715895637557143,
+				"meanRelativeRegretPercent": 0.005649817624036002
+			},
+			"uniform": {
+				"1": 9.095387698604563,
+				"2": 8.870956744644717,
+				"3": 8.71842236901439,
+				"5": 8.521356319581097
+			},
+			"tracks": [
+				{
+					"aux": 7897698,
+					"cognitive": 2369459000,
+					"keys": 94902536,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3182724884.7908974,
+					"oneMass": 0,
+					"selections": 158,
+					"tasks": 6244
+				},
+				{
+					"aux": 486041000.30591404,
+					"cognitive": 148110483044.8051,
+					"keys": 18351153944.975304,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1430548845015.9436,
+					"oneMass": 0,
+					"selections": 2598199.627006981,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 441330224,
+					"cognitive": 137357163950,
+					"keys": 4584223671,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 384044061025.1681,
+					"oneMass": 0,
+					"selections": 5443158,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 9098681900,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13789689,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6597549, 1212364, 87785, 158, 922, 29],
+				[
+					439822269.8172108, 46218730.48870334, 0, 2598199.627006981,
+					11622245.520163693, 527169.6693944354
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[383185555.5, 58144668.5, 0, 5443158, 25512577, 1388577],
+				[0, 0, 0, 13789689, 16465228, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.047154532724050305,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-deeper-v7/policies/WSX4-LOCAL-cfc70e92d548.json",
+				"sha256": "018a9009add84dd383b57d76c5db420e33f57c69295617714d83bda64fd2d771",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-cfc70e92d548__policy-21-231-41/single.json",
+					"sha256": "b1d17f1995728e9d84ab964d98d545031350442102ab5832067a80788b359e78",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-deeper-v7/native/WSX4-LOCAL-cfc70e92d548__policy-21-231-41/word.json",
+					"sha256": "af9b30e333a0b039a1e6f244599797152369f83e6ae4597691d24be777d904d1",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "WSX4-LOCAL-2f4d1e0e63fd",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "PR 型；CKT 受 QR 支配，但右小指更低，保留人体工学取舍",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "P", "R", "W", "Q"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 1, 2, 4, 4, 4, 4, 0, 6, 1]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyqyerrpeetppppwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 0,
+				"key": "21/231/14",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "14"
+				},
+				"nominalScore": 9.109521615194614,
+				"maxRelativeRegretPercent": 0.050282062568007824,
+				"meanRelativeRegretPercent": 0.005179995726273907
+			},
+			"uniform": {
+				"1": 9.109521615194614,
+				"2": 8.878110963991743,
+				"3": 8.720654351832424,
+				"5": 8.516641803732796
+			},
+			"tracks": [
+				{
+					"aux": 7822415,
+					"cognitive": 2346846100,
+					"keys": 94827233,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3190904232.899967,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 487668559.385236,
+					"cognitive": 148903644787.0253,
+					"keys": 18352825253.203407,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1435706092609.5547,
+					"oneMass": 0,
+					"selections": 2965494.075794364,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 448236974,
+					"cognitive": 138741045900,
+					"keys": 4591208400,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 386456375630.6484,
+					"oneMass": 0,
+					"selections": 4482877,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 8842638100,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13395872,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6543602, 1187943, 90870, 138, 722, 9],
+				[
+					440084660.27204525, 47583899.1131908, 0, 2965494.075794364,
+					13050097.610462755, 570918.8181818181
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[386552840.5, 61684133.5, 0, 4482877, 22805214, 1466556],
+				[0, 0, 0, 13395872, 16070156, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.042466295237993196,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-fivefold-v7/policies/WSX4-LOCAL-2f4d1e0e63fd.json",
+				"sha256": "4c3b5f82277eae73a1693a8c15aa7ca13fa230385c4670213a3e80bf6b0e2e42",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-2f4d1e0e63fd__policy-21-231-14/single.json",
+					"sha256": "09573096db9211d8e84606b883765e0d06672abe841907c15228d3eb87ae8c5c",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-2f4d1e0e63fd__policy-21-231-14/word.json",
+					"sha256": "2dc85ea88e2a8e75992ffe818104c02060944f46a90fcc1430f9271f6590c0e4",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		},
+		{
+			"id": "WSX4-LOCAL-3adc870fdde4",
+			"capacity": [21, 21],
+			"profile": "21x21-toned",
+			"role": "已发布 QR 型；低右小指条件下本轮 5× 领先",
+			"memory": {
+				"valid": true,
+				"lower": 15,
+				"guard": 20,
+				"D": 2,
+				"wy": 0,
+				"F": 0,
+				"g": 8,
+				"rules": 5,
+				"samecol": 4
+			},
+			"state": {
+				"firstKeys": [
+					"B",
+					"C",
+					"P",
+					"D",
+					"F",
+					"G",
+					"H",
+					"J",
+					"S",
+					"L",
+					"M",
+					"N",
+					"C",
+					"Q",
+					"R",
+					"S",
+					"E",
+					"T",
+					"X",
+					"Z",
+					"R",
+					"R",
+					"R",
+					"W",
+					"Y",
+					"K"
+				],
+				"groupKeys": [
+					["W", "E", "T", "Y", "Q", "P", "W", "R"],
+					["S", "D", "G", "H", "K", "L", "J", "F"],
+					["X", "C", "B", "N", "M", "Z", "B", "N"]
+				],
+				"partition": [0, 3, 7, 3, 1, 5, 5, 4, 1, 1, 2, 4, 4, 4, 4, 0, 6, 1]
+			},
+			"layout": {
+				"initial": "bcpdfghjslmncqrsetxzrrrwyk",
+				"final": "abcdefghijklmnopqrstuvwxyz",
+				"rootFinals": "wyryeppqeetqqqqwweshfhdllkddgkkkksjdxnnnczzmccbmmmmxbc"
+			},
+			"shapeKeysByMeaning": "AVUIO",
+			"toneKeysByTone": "IVUAO",
+			"toneDigitsByShapeMeaning": "42310",
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			],
+			"robust": {
+				"index": 0,
+				"key": "21/231/14",
+				"policy": {
+					"word2": "21",
+					"word3": "231",
+					"word4": "14"
+				},
+				"nominalScore": 9.104904989764613,
+				"maxRelativeRegretPercent": 0.048539028886396274,
+				"meanRelativeRegretPercent": 0.0038548833708179978
+			},
+			"uniform": {
+				"1": 9.104904989764613,
+				"2": 8.874152047227698,
+				"3": 8.71714578541793,
+				"5": 8.513791139868726
+			},
+			"tracks": [
+				{
+					"aux": 7822415,
+					"cognitive": 2346846100,
+					"keys": 94827233,
+					"length": 29001603,
+					"mass": 29001603,
+					"motor": 3183562543.50252,
+					"oneMass": 0,
+					"selections": 138,
+					"tasks": 6244
+				},
+				{
+					"aux": 487668559.385236,
+					"cognitive": 148903644787.0253,
+					"keys": 18352825253.203407,
+					"length": 7145834310,
+					"mass": 3572917155,
+					"motor": 1435736885477.8674,
+					"oneMass": 0,
+					"selections": 2965494.075794364,
+					"tasks": 132695
+				},
+				{
+					"aux": 755487224,
+					"cognitive": 234114698700.10373,
+					"keys": 5165612896.479253,
+					"length": 3303519705,
+					"mass": 1101173235.0000002,
+					"motor": 358122631828.2154,
+					"oneMass": 0,
+					"selections": 5613824.979253111,
+					"tasks": 72926
+				},
+				{
+					"aux": 446211009,
+					"cognitive": 138017833600,
+					"keys": 4589144733,
+					"length": 3313203896,
+					"mass": 828300974,
+					"motor": 386064322748.79407,
+					"oneMass": 0,
+					"selections": 4365967,
+					"tasks": 77672
+				},
+				{
+					"aux": 0,
+					"cognitive": 8900185850,
+					"keys": 765692599,
+					"length": 565907378,
+					"mass": 99889932,
+					"motor": 63729086690.00085,
+					"oneMass": 0,
+					"selections": 13484407,
+					"tasks": 77263
+				}
+			],
+			"feeComponents": [
+				[6543602, 1187943, 90870, 138, 722, 9],
+				[
+					440084660.27204525, 47583899.1131908, 0, 2965494.075794364,
+					13050097.610462755, 570918.8181818181
+				],
+				[
+					530096447.5, 186919418.5, 38471358, 5613824.979253111,
+					49408335.375518665, 5432732.479253111
+				],
+				[385083372.5, 61127636.5, 0, 4365967, 22125890, 1428854],
+				[0, 0, 0, 13484407, 16158691, 5357]
+			],
+			"feeComponentOrder": [
+				"aux1",
+				"aux2",
+				"aux3Plus",
+				"selection",
+				"rejectedCandidates",
+				"pageActions"
+			],
+			"historicalRightPinkyPeak": 0.043589129296360676,
+			"historicalLeftPinkyPeak": 0.09049055611253948,
+			"ergonomicsContract": "原 base99 四轨标准码筛选合同；不与 v7 五轨混用",
+			"fullPolicySource": {
+				"path": "output/ckt61-wsx4-fivefold-v7/policies/WSX4-LOCAL-3adc870fdde4.json",
+				"sha256": "ed01befdee155de3af8c0a7c00c51091f86173a23eb008ecea642c83d137360d",
+				"policies": 144
+			},
+			"nativeAudit": [
+				{
+					"path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-3adc870fdde4__policy-21-231-14/single.json",
+					"sha256": "24e05e6e22222bb0652b0cdc7d9e10f97293fde1dd54c9d864e0f00b90bd2541",
+					"cases": 128,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				},
+				{
+					"path": "output/ckt61-wsx4-fivefold-v7/native/WSX4-LOCAL-3adc870fdde4__policy-21-231-14/word.json",
+					"sha256": "e786365f6c606a648cb2ea0bb87490a47bbd263ef858eb900af2c06a503b1596",
+					"cases": 512,
+					"mismatches": 0,
+					"dllHash": "86b4c7357d4c6d293ce5589b234d8859ca2ac30923a03bedfa3926eeaf97fb0b"
+				}
+			]
+		}
+	],
+	"productionScores": [
+		{
+			"id": "oc21-shape",
+			"score": 9.50801390245357
+		},
+		{
+			"id": "oc21-tone",
+			"score": 9.634657778533047
+		},
+		{
+			"id": "liandao",
+			"score": 9.12166506500913
+		},
+		{
+			"id": "classic-shape",
+			"score": 9.91600645599558
+		},
+		{
+			"id": "classic-tone",
+			"score": 10.08399354400442
+		},
+		{
+			"id": "rc26-shape",
+			"score": 8.808682717689194
+		},
+		{
+			"id": "rc26-tone",
+			"score": 8.916765294903033
+		},
+		{
+			"id": "zhudao",
+			"score": 8.370890511264678
+		}
+	],
+	"productionTargetComparisons": 2934400,
+	"productionChangedTargets": 877,
+	"productionAuditCases": 151157,
+	"productionAuditNote": "合并旧 v7 观察及改变端点，含复用；不是新增独立抽样数，不证明全库最短路径或未来布局全部正确",
+	"taskUniverse": {
+		"tasks": 366800,
+		"tracks": [
+			{
+				"length": 1,
+				"tasks": 6244,
+				"mass": 29001603
+			},
+			{
+				"length": 2,
+				"tasks": 132695,
+				"mass": 3572917155
+			},
+			{
+				"length": 3,
+				"tasks": 72926,
+				"mass": 1101173235.0000002
+			},
+			{
+				"length": 4,
+				"tasks": 77672,
+				"mass": 828300974
+			},
+			{
+				"length": 5,
+				"tasks": 77263,
+				"mass": 99889932
+			}
+		]
+	},
+	"searchScope": "21×21 原66布局复评、21×26 原19代表复评；21×26 4个严格终审布局各扫144辅序；21×21 新局部搜索累计1540个物理布局。有限邻域与启发式筛选，不证明全局最优。",
+	"publishedQR": {
+		"benchmarkCommit": "80cb619672b0dc0fb46dabc4dad5367786e7c7ae",
+		"id": "T2121-WSX4-G8-M15-NV-QR",
+		"sourceId": "WSX4-LOCAL-3adc870fdde4"
+	},
+	"compactStorage": "output/ckt61-session-retained-20261208; retained source/score paths stay byte-identical; retired files restore through archive index"
 }

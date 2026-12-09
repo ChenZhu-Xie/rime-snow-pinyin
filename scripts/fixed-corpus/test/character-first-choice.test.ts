@@ -9,12 +9,21 @@ import {
 	summarizeFirstChoices,
 	type CharacterRoute,
 } from "../../lib/character-first-choice";
-import { pronunciationCodes, productionCharacterCodes } from "../../lib/benchmark-schemes";
+import {
+	pronunciationCodes,
+	productionCharacterCodes,
+} from "../../lib/benchmark-schemes";
 
 test("四拼部件入口键本身保留候选，覆盖 CI 的滴与酒短码", () => {
-	for (const [text, reading, code] of [["滴", "di1", "di1"], ["酒", "jiu3", "jo1"]]) {
+	for (const [text, reading, code] of [
+		["滴", "di1", "di1"],
+		["酒", "jiu3", "jo1"],
+	]) {
 		const routes = productionCharacterCodes("sipin", text, reading);
-		assert.ok(routes.some(route => route.code === code), `${text}/${code}`);
+		assert.ok(
+			routes.some((route) => route.code === code),
+			`${text}/${code}`,
+		);
 	}
 });
 

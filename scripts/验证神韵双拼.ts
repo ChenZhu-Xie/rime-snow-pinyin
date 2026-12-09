@@ -25,12 +25,7 @@ if (!schemaSource.includes("erase/^(hng|m|n|ng|ê)\\d$/")) {
 const algebra = new SpellingAlgebra(schemaPath, "sanpin_algebra");
 const fixture = JSON.parse(
 	readFileSync(
-		join(
-			scriptDirectory,
-			"..",
-			"docs",
-			"shenyun-10aaf1dda23f-mapping.json",
-		),
+		join(scriptDirectory, "..", "docs", "shenyun-10aaf1dda23f-mapping.json"),
 		"utf8",
 	),
 ) as {

@@ -29,10 +29,7 @@ const dictionaries = [
 	"snow_pinyin.user.dict.yaml",
 ];
 const mapping = JSON.parse(
-	readFileSync(
-		join(root, "docs", "shenyun-10aaf1dda23f-mapping.json"),
-		"utf8",
-	),
+	readFileSync(join(root, "docs", "shenyun-10aaf1dda23f-mapping.json"), "utf8"),
 ) as { scheme: string; codes: Record<string, string | null> };
 
 interface Candidate {

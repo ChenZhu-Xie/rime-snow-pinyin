@@ -6,12 +6,18 @@ test("前缀观测在提前上屏处终止，并保存独立的候选数组", ()
 	let typed = "";
 	const observations: Array<[string, unknown]> = [];
 	const candidates = ["首选"];
-	queryRimeCandidates("abcd", {
-		clearComposition() {},
-		processKey(key) { typed += String.fromCodePoint(key); },
-		readCandidates: () => candidates,
-		takeCommit: () => typed === "ab" ? "提交" : "",
-	}, (code, result) => observations.push([code, result]));
+	queryRimeCandidates(
+		"abcd",
+		{
+			clearComposition() {},
+			processKey(key) {
+				typed += String.fromCodePoint(key);
+			},
+			readCandidates: () => candidates,
+			takeCommit: () => (typed === "ab" ? "提交" : ""),
+		},
+		(code, result) => observations.push([code, result]),
+	);
 	candidates[0] = "后续变化";
 	assert.deepEqual(observations, [
 		["a", { candidates: ["首选"], commit: "", completed: true }],

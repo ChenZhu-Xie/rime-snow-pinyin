@@ -103,7 +103,8 @@ for (const domain of ["21x21", "21x26"]) {
 	}
 
 	const syllables = frozenDomain.pinyin;
-	const commonCodeList = frozenDomain.common399CodeList ?? frozenDomain.codeList;
+	const commonCodeList =
+		frozenDomain.common399CodeList ?? frozenDomain.codeList;
 	const payloadCodes = Object.fromEntries(
 		syllables.map((syllable, index) => [
 			syllable,

@@ -31,22 +31,11 @@
 			]
 		},
 		"snow_sanpin": {
-			"codes": [
-				"jmviuovuo",
-				"jniiuoviv",
-				"ekoeieua"
-			]
+			"codes": ["jmviuovuo", "jniiuoviv", "ekoeieua"]
 		},
 		"snow_sipin": {
-			"codes": [
-				"mo1ma",
-				"b1vouu",
-				"ba1vouu"
-			],
-			"rankTargets": [
-				"报",
-				"摩"
-			]
+			"codes": ["mo1ma", "b1vouu", "ba1vouu"],
+			"rankTargets": ["报", "摩"]
 		}
 	}
 }

@@ -9,6 +9,12 @@
 		"ignoreUnknown": false,
 		"includes": ["**", "!vendor/keymap-link-colors.js"]
 	},
+	"overrides": [
+		{
+			"includes": ["data/character-budgeted-probes.json"],
+			"files": { "maxSize": 2097152 }
+		}
+	],
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab"
