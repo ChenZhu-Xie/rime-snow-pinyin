@@ -26,10 +26,12 @@ local query = {}
 ---@class SbsQueryCache
 ---@field entries table<string, SbsQueryEntry>
 ---@field keys string[]
+---@field maximum_entries integer
 
+---@param maximum_entries? integer
 ---@return SbsQueryCache
-function query.new()
-  return { entries = {}, keys = {} }
+function query.new(maximum_entries)
+  return { entries = {}, keys = {}, maximum_entries = maximum_entries or 2 }
 end
 
 ---@param cache SbsQueryCache
@@ -59,8 +61,8 @@ function query.open(cache, native, proxy, segment, prefix, matches)
     if value == key then table.remove(cache.keys, index); break end
   end
   cache.keys[#cache.keys + 1] = key
-  -- 每个缓存只保留最近两个原生代理，不会按历史输入无限增长。
-  while #cache.keys > 2 do cache.entries[table.remove(cache.keys, 1)] = nil end
+  -- SBS 保留两个骨架；普通词最多同时命中 AUAU、AAAU 和 AAAA 三条代理。
+  while #cache.keys > cache.maximum_entries do cache.entries[table.remove(cache.keys, 1)] = nil end
   local current = entry
   local view
   if prefix and matches then

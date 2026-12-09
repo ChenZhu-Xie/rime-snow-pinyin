@@ -41,7 +41,7 @@ local env = {
   shape_elements = { lookup = function(_, character) return character end },
   shape_mapping = { ["甲"] = "oa", ["乙"] = "vu", ["丙"] = "ia", ["丁"] = "au" },
   memory = { decode = function(_, code) decoded = decoded + 1; return code end },
-  word_cache = cache_query.new(), sbs_cache = cache_query.new(),
+  word_cache = cache_query.new(3), sbs_cache = cache_query.new(),
 }
 local sources = {
   ["f g"] = { { "甲", 1 }, { "甲乙" }, { "不是" } },
@@ -51,6 +51,8 @@ local sources = {
   ["b f gp"] = { { "甲乙丙" } },
   ["BFGN"] = { { "甲乙丙丁" }, { "甲乙丙丁长词", nil, nil, "completion" } },
   ["B F G N"] = { { "甲乙丙丁" } },
+  ["bf gn"] = { { "甲乙" } },
+  ["b f gn"] = { { "甲乙丙" } },
 }
 env.translator = { query = function(_, proxy, segment)
   queries[proxy] = (queries[proxy] or 0) + 1
@@ -106,9 +108,11 @@ assert(queries["b f gp"] == 1, "AAAU 补辅不能改变原生代理")
 check("bfgnea", "甲乙丙丁", "b f g n 形[ea]")
 check("bfgne", "甲乙丙丁", "b f g n 形[e]")
 assert(queries["B F G N"] == 1)
+assert(queries["bf gn"] == 1 and queries["b f gn"] == 1,
+  "三条竞争词路必须同时留存，否则 AUAU、AAAU 和 AAAA 会在补辅／退格时互相驱逐")
 emitted = {}
 translator.func("bfgn", { start = 2, _end = 6 }, env)
-assert(#emitted == 2 and emitted[2].text == "甲乙丙丁长词", "裸四声母仍须查询原生长词补全")
+assert(#emitted == 4 and emitted[4].text == "甲乙丙丁长词", "裸四声母仍须查询原生长词补全并与二三字词合流")
 assert(queries["BFGN"] == 1, "裸四声母和补辅的代理不同，不得混用")
 
 -- 无辅码的内部菜单绕过提示计算，不能让它的前缀命中污染普通查询。
@@ -179,6 +183,7 @@ Projection = function() return {} end
 ReverseLookup = function() return {} end
 rime_api = { get_user_data_dir = function() return "." end }
 translator.init(env)
+assert(env.word_cache.maximum_entries == 3 and env.sbs_cache.maximum_entries == 2)
 for _, callback in ipairs(callbacks) do
   env.word_cache.entries.test, env.sbs_cache.entries.test = {}, {}
   callback()

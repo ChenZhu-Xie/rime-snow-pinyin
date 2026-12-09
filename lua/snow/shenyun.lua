@@ -557,7 +557,7 @@ function translator.init(env)
   env.translator = Component.Translator(env.engine, "shenyun", "script_translator")
   env.sbs_translator = Component.Translator(env.engine, "shenyun_sbs", "script_translator")
   env.sbs_cache = sbs_query.new()
-  env.word_cache = sbs_query.new()
+  env.word_cache = sbs_query.new(3)
   local function clear_query_caches()
     if env.sbs_cache then sbs_query.clear(env.sbs_cache) end
     if env.word_cache then sbs_query.clear(env.word_cache) end

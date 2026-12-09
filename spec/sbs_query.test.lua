@@ -112,3 +112,13 @@ while huge_next(huge_state) do total = total + 1 end
 assert(total == 8200 and #cache.entries["0\tB?F"].views.all.rows == 8192,
   "前缀索引超过留存上限仍完整输出，不能截断候选")
 print("sbs_query.test.lua: prefix hits, per-entry metadata, eviction, invalidation and non-truncating filtered streams passed")
+
+local ordinary = cache_query.new(3)
+for _, proxy in ipairs({ "rg kn", "r g kn", "R G K N" }) do
+  cache_query.open(ordinary, native, proxy, segment)
+end
+assert(#ordinary.keys == 3, "普通词查询的三条并行代理不能互相驱逐")
+cache_query.open(ordinary, native, "b d", segment)
+assert(#ordinary.keys == 3 and ordinary.entries["2\trg kn"] == nil, "三条代理仍按最近使用顺序有界淘汰")
+cache_query.clear(ordinary)
+assert(#ordinary.keys == 0 and ordinary.maximum_entries == 3, "学习失效后保持该缓存的容量约束")
