@@ -43,4 +43,37 @@ assert(run("wia", {{text="空"},{text="整"}}, "1", radical_env) == "空,整")
 assert(run("wia", {{text="空"},{text="整",type="user_phrase"}}, "1m", radical_env) == "空,整")
 assert(run("wia", {{text="空"},{text="整",comment="📌"}}, "1m", radical_env) == "空,整")
 assert(run("wia", {{text="空"}}, "1m", radical_env) == "空")
+-- 莲道末码的真实匹配可能刚好落在一百项未知部件候选之后。
+local lookups = 0
+local full_env = { layout = "21x21", shape_mode = true, schema_id = "snow_liandao",
+  elements = { lookup = function(_, text)
+    lookups = lookups + 1
+    return text == "呣" and "abcd" or ""
+  end }, mapping = env.mapping }
+local function blocked_match(unknown_count)
+  local candidates = {}
+  for _ = 1, unknown_count do candidates[#candidates + 1] = { text = "空" } end
+  candidates[#candidates + 1] = { text = "呣" }
+  return candidates
+end
+local candidates = blocked_match(102)
+local result = run("ms", candidates, "oaao", full_env)
+assert(result:sub(1, #"呣") == "呣" and lookups == 103)
+assert(select(2, result:gsub("空", "")) == 102) -- 未知部件候选全部保留。
+lookups = 0
+assert(run("ms", blocked_match(128), "oaao", full_env):sub(1, #"空") == "空")
+assert(lookups == 128) -- 末码也不无限查找。
+lookups = 0
+assert(run("ms", candidates, "oaa", full_env):sub(1, #"空") == "空" and lookups == 100)
+full_env.schema_id = "snow_landao"
+lookups = 0
+assert(run("ms", candidates, "oaao", full_env):sub(1, #"空") == "空" and lookups == 100)
+full_env.schema_id = "snow_liandao"
+for _, barrier in ipairs({ {text="整",comment="📌"}, {text="整",comment="📍"},
+    {text="整",type="user_phrase"}, {text="词语"} }) do
+  local guarded = blocked_match(101)
+  table.insert(guarded, 101, barrier)
+  lookups = 0
+  assert(run("ms", guarded, "oaao", full_env):sub(1, #"空") == "空" and lookups == 100)
+end
 print("single_auxiliary_priority: shape/stroke/radical ordering, fallback preservation and fixed/user barriers passed")

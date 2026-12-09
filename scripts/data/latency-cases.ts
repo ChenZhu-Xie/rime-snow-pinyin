@@ -40,6 +40,12 @@ export function chord(keys: string): string {
 export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 	snow_liandao: [
 		{
+			id: "single-four-aux-unknown-fallback",
+			keys: "msoaao",
+			page: "呣",
+			source: "spec/snow_liandao.test.yaml: full_shape_unknown_fallback",
+		},
+		{
 			id: "initial-pair-four-aux",
 			keys: "rgauia",
 			page: "如果",
