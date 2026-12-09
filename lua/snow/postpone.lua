@@ -14,6 +14,8 @@ local filter = {}
 ---@field long_word_pattern string|nil
 ---@field shortcut_owners ShortcutOwners|nil
 ---@field hard_short_codes table<string, string>|nil
+---@field keep_standard_pairs boolean|nil
+---@field known_short_pairs table<string, boolean>|nil
 
 ---@param env PostponeEnv
 function filter.init(env)
@@ -28,6 +30,8 @@ function filter.init(env)
     end
   end
   if config:get_string("word_length/layout") == "21x26" then
+    env.keep_standard_pairs = true
+    env.known_short_pairs = {}
     env.shortcut_owners = shortcut_priority.load(env.engine.schema.schema_id)
     local initials = config:get_string("speller/initials") or ""
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]+$"
@@ -83,6 +87,17 @@ local function publish(env)
   end
 end
 
+---@param candidate Candidate
+---@param input string
+---@param env PostponeEnv
+local function record(candidate, input, env)
+  if rime_api.regex_match(input, env.disable) then return end
+  env.known_candidates[candidate.text] = #input
+  if env.known_short_pairs then
+    env.known_short_pairs[candidate.text] = candidate.type == "short_pair" or nil
+  end
+end
+
 ---@param postponed_candidates Candidate[]
 ---@param regular_candidates Candidate[]
 ---@param final_table Candidate[]
@@ -115,9 +130,7 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
       or shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners)
   end, snow.placeholder)
   local first = final_table[1]
-  if not rime_api.regex_match(input, env.disable) then
-    env.known_candidates[first.text] = input:len()
-  end
+  record(first, input, env)
   publish(env)
   for _, candidate in ipairs(final_table) do
     if candidate.text ~= snow.placeholder then
@@ -134,7 +147,12 @@ function filter.func(translation, env)
   if context:get_property("snow_append_query") == "1" then
     local known = {}
     for word, length in pairs(env.known_candidates) do known[word] = length end
-    env = setmetatable({ known_candidates = known }, { __index = env })
+    local short_pairs
+    if env.known_short_pairs then
+      short_pairs = {}
+      for word, value in pairs(env.known_short_pairs) do short_pairs[word] = value end
+    end
+    env = setmetatable({ known_candidates = known, known_short_pairs = short_pairs }, { __index = env })
   end
   local segment = context.composition:toSegmentation():back()
   -- 取出输入中当前正在翻译的一部分
@@ -154,6 +172,7 @@ function filter.func(translation, env)
   for k, v in pairs(env.known_candidates) do
     if v >= full_input:len() then
       env.known_candidates[k] = nil
+      if env.known_short_pairs then env.known_short_pairs[k] = nil end
     end
   end
 
@@ -164,7 +183,12 @@ function filter.func(translation, env)
     local record = not rime_api.regex_match(full_input, env.disable)
     for candidate in translation:iter() do
       if first then
-        if record then env.known_candidates[candidate.text] = full_input:len() end
+        if record then
+          env.known_candidates[candidate.text] = full_input:len()
+          if env.known_short_pairs then
+            env.known_short_pairs[candidate.text] = candidate.type == "short_pair" or nil
+          end
+        end
         publish(env)
         first = false
       end
@@ -205,7 +229,10 @@ function filter.func(translation, env)
       yield(candidate)
     elseif candidate.comment:match("📌") or candidate.comment:match("📍") then -- 固定候选不调整位置
       final_table[seen_candidates + 1] = candidate
-    elseif (env.known_candidates[text] or math.huge) < full_input:len() then -- 如果这个候选词已经在首选中出现过，那么后置
+    elseif (env.known_candidates[text] or math.huge) < full_input:len()
+        and not (env.keep_standard_pairs and env.known_short_pairs and env.known_short_pairs[text]
+          and utf8.len(text) == 2 and candidate.type ~= "short_pair" and candidate.type ~= "initial_pair") then
+      -- ABA 转入标准声韵二字词码时重新开始后置历史；标准码继续补辅仍自然后置。
       table.insert(postponed_candidates, candidate)
     else -- 否则暂存
       table.insert(regular_candidates, candidate)

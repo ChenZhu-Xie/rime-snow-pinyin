@@ -119,4 +119,19 @@ apply_pipeline("bzxd", { candidate("冰雪", 4, true) })
 result = apply_pipeline("bzxdv", { candidate("冰雪", 5, true) })
 assert(#result == 1 and result[1].text == "冰雪")
 
+-- ABA 首选不能污染标准二字词的初始首选；标准码内部继续补辅仍自然后置。
+env.known_candidates, env.known_short_pairs, env.keep_standard_pairs = {}, {}, true
+local short = candidate("因为", 3)
+short.type = "short_pair"
+apply_postpone("wrj", { short, candidate("引进", 3) })
+result = apply_postpone("wrjw", { candidate("因为", 4), candidate("引进", 4) })
+assert(result[1].text == "因为", "标准二字词不应因 ABA 首选历史被后置")
+result = apply_postpone("wrjwe", { candidate("因为", 5), candidate("引进", 5) })
+assert(result[1].text == "引进" and result[2].text == "因为", "同一路径补辅仍自动后置")
+env.known_candidates, env.known_short_pairs = {}, {}
+apply_postpone("wrj", { short, candidate("引进", 3) })
+env.shortcut_owners = { words = {}, codes = {}, costs = {}, easy_words = { ["因为"] = "w[" } }
+result = apply_postpone("wrjw", { candidate("因为", 4), candidate("引进", 4) })
+assert(result[1].text == "引进", "易记白名单例外仍可让标准码让位")
+
 print("postpone-learning.test.lua: ok")

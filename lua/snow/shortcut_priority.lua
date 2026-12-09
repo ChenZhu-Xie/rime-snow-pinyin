@@ -1,5 +1,5 @@
 -- 二字及多字简词首选分工
--- 仅重排非标准路径；标准声韵二字词及补辅原样通过，不修改候选权重。
+-- 普通简词只在非标准路径分工；易记高频白名单可让标准路径让位，不修改权重。
 
 local snow = require "snow.snow"
 local order = require "snow.shortcut_order"
@@ -10,6 +10,7 @@ local filter = {}
 ---@field codes table<string, string>
 ---@field costs table<string, number>
 ---@field single_codes table<string, string>|nil
+---@field easy_words table<string, string>|nil
 
 ---@class ShortcutPriorityEnv: Env
 ---@field shortcut_owners ShortcutOwners|nil
@@ -31,6 +32,15 @@ function filter.load(schema)
     end
   end
   file:close()
+  local easy = io.open(rime_api.get_user_data_dir() .. "/lua/snow/easy_shortcuts/" .. schema .. ".txt", "r")
+  if easy then
+    data.easy_words = {}
+    for line in easy:lines() do
+      local code, word = line:match("^([^#\t]+)\t([^\t]+)\t")
+      if code and word then data.easy_words[word] = code end
+    end
+    easy:close()
+  end
   cache[schema] = data
   return data
 end
@@ -49,13 +59,19 @@ function filter.needs_postponing(candidate, input, context, data)
   end
   if not length or length < 2 then return false end
   local key = context:get_property("snow_connector") or ""
+  if key ~= "" and candidate.type ~= "connector_match" and candidate.type ~= "connector_fallback" then return false end
   local code, cost = input, math.max(3, #input)
+  local easy = data.easy_words and data.easy_words[candidate.text]
+  if easy then
+    local current = key ~= "" and input .. key:upper() or input
+    return current ~= easy
+  end
   if key ~= "" then
     if candidate.type ~= "connector_match" then return false end
     code = input .. key:upper()
     cost = #input + (key == "[" and 1 or 2)
   elseif candidate.type == "short_pair" then
-    cost = 4
+    return false -- ABA 不参加额外的固定归属分工，沿用自然词频与动态后置。
   elseif candidate.type == "short_phrase" then
     cost = #input + 1
   elseif candidate.type ~= "initial_pair" then

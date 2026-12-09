@@ -31,6 +31,17 @@ script: |
     return table.concat(parts, " | ")
   end
 deploy:
+  easy_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "r]"
+        assert: (commit == "人人") or error(failure_probe())
+      - send: "rkrk"
+        assert: (commit == nil and cand[1].text ~= "人人" and has("人人")) or error(failure_probe())
+      - send: "rjgk"
+        assert: (commit == nil and cand[1].text == "如果") or error(failure_probe())
   full_shape_unknown_fallback:
     patch:
       translator/enable_user_dict: false

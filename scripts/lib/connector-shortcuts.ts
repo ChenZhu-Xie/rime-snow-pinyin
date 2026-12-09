@@ -5,11 +5,7 @@ import { directShortcuts } from "./direct-shortcuts";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
-import {
-	initialPairCodes,
-	sbsCodes,
-	type BenchmarkSchemeId,
-} from "./benchmark-schemes";
+import { initialPairCodes, type BenchmarkSchemeId } from "./benchmark-schemes";
 import { rootPath } from "./paths";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -255,10 +251,7 @@ export function connectorShortcutPlan(
 			if (syllables.length > 2) {
 				if (syllables.length === 3)
 					add(codes.map((code) => code[0]).join(""), word, weight, "multi");
-				for (const candidate of sbsCodes(id, word, syllables)) {
-					if (candidate.code.length <= 3)
-						add(candidate.code, word, weight, "multi");
-				}
+				// SBS 与 ABA 混合入口共用物理前缀，沿用自然词频与动态后置。
 				continue;
 			}
 			const ss = codes[0][0] + codes[1][0];
@@ -284,7 +277,7 @@ export function connectorShortcutPlan(
 				}
 			}
 			if ("aeuio".includes(codes[0][1]))
-				add(codes[0] + codes[1][0], word, weight, "SBS");
+				zeroGainSbs.add(codes[0] + codes[1][0]);
 		}
 	}
 	// Connections participate at their real physical cost. Respect the existing hard tier wall.

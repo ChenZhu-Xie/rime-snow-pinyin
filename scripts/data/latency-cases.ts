@@ -708,3 +708,20 @@ for (const schema of ["snow_lanpin", "snow_sanpin"]) {
 		});
 	}
 }
+
+// 易记入口让标准路径让位时的扫描成本；六套串行测量，词仍保留在候选页。
+for (const [schema, keys] of [
+	["snow_landao", "rlrl"],
+	["snow_lanpin", "rlrl"],
+	["snow_liandao", "rkrk"],
+	["snow_hedao", "rdrd"],
+	["snow_hepin", "rdrd"],
+	["snow_huandao", "riri"],
+]) {
+	LATENCY_CASES[schema].push({
+		id: "easy-shortcut-standard",
+		keys,
+		page: "人人",
+		source: "docs/easy-shortcuts.md",
+	});
+}

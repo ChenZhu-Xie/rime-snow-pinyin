@@ -18,7 +18,7 @@ assert(run("wjoo","initial_pair",{"因为","因而","因此"})=="因而|因为|�
 assert(run("wjooa","initial_pair",{"因为","因而","引进"})=="引进|因为|因而")
 assert(run("wrjw","phrase",{"因为","因此"})=="因为|因此", "标准四码不让位")
 assert(run("wrjwe","phrase",{"因为","因此"})=="因为|因此", "标准四码补辅不让位")
-assert(run("wrj","short_pair",{"因为","引进"})=="引进|因为", "SBS 的二字简拼让位")
+assert(run("wrj","short_pair",{"因为","引进"})=="因为|引进", "ABA 不参加普通简词的跨入口人工分工")
 assert(run("wrj","phrase",{"我认为","因为"})=="我认为|因为", "三字词不受影响")
 assert(run("wr","connector_match",{"因为","因此"},"j")=="因此|因为")
 assert(run("wr","phrase",{"因为","因此"},"j")=="因为|因此", "连接前的底层翻译不重排")
@@ -64,3 +64,11 @@ assert(filter.needs_postponing({text="不然的话",type="connector_match"},"brd
 context.key = ""
 assert(filter.needs_postponing({text="不然的话",type="short_phrase"},"brdh",context,multi))
 assert(not filter.needs_postponing({text="不然的话",type="phrase"},"brdh",context,multi), "标准多字词路径保留")
+
+data.easy_words = { ["不是"] = "b[", ["人人"] = "r]" }
+assert(run("buvi", "phrase", {"不是", "不适"}) == "不适|不是", "易记高频白名单在标准路径让出首选并保留")
+assert(run("buvi", "phrase", {"因为", "不适"}) == "因为|不适", "普通简词不影响标准路径")
+assert(run("buv", "short_pair", {"不是", "不适"}) == "不适|不是", "ABA 也仅执行易记白名单例外")
+assert(run("b", "connector_match", {"不是", "必是"}, "[") == "不是|必是", "易记词保留自己的快捷入口")
+assert(run("bu", "connector_match", {"不是", "必是"}, "[") == "必是|不是", "多码连接让给已知的一键核心入口")
+assert(run("bu", "phrase", {"不是", "不适"}, "[") == "不是|不适", "连接前的底层翻译不受白名单干预")

@@ -38,6 +38,19 @@ script: |
   end
 
 deploy:
+  easy_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "r]"
+        assert: (commit == "人人") or error(failure_probe())
+      - send: "riri"
+        assert: (commit == nil and cand[1].text ~= "人人" and has("人人")) or error(failure_probe())
+      - send: "b["
+        assert: (commit == nil and cand[1].text == "不是") or error(failure_probe())
+      - send: "bhsf"
+        assert: (commit == nil and cand[1].text ~= "不是" and has("不是")) or error(failure_probe())
   multiword_shortcut_ownership:
     tests:
       - send: "sbs"
@@ -55,9 +68,9 @@ deploy:
   shortcut_route_priority:
     tests:
       - send: "yyoa"
-        assert: (cand[1].text == "永远" and commit == nil and not comment("永远"):find("📍",1,true)) or error(failure_probe())
+        assert: (cand[1].text == "语言" and commit == nil and not comment("语言"):find("📍",1,true)) or error(failure_probe())
       - send: "yyoab"
-        assert: (commit == "永远" and preedit == "b") or error(failure_probe())
+        assert: (commit == "语言" and preedit == "b") or error(failure_probe())
       - send: "yW"
         assert: (cand[1].text == "因为" and commit == nil) or error(failure_probe())
   connector_shortcut_dedup:
