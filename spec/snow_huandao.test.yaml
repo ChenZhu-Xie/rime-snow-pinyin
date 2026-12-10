@@ -366,7 +366,7 @@ deploy:
       - send: "bgeuue"
         assert: (cand[1].text == "布告") or error(failure_probe())
       - send: "bgeuue bg"
-        assert: (commit == "布告" and cand[1].text == "不敢" and has("布告")) or error(failure_probe())
+        assert: (commit == "布告" and cand[1].text == "不管" and cand[2].text == "布告") or error(failure_probe())
   reverse_lookup:
     tests:
       - send: "uwangyan"

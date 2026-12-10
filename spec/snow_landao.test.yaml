@@ -139,11 +139,11 @@ deploy:
     tests:
       # SS／SSB／SBB 联合去重：三键以内回收重复简词，四码以上声声补辅让位并保留，标准四码保留。
       - send: "yx"
-        assert: cand[1].text == "也许"
+        assert: cand[1].text == "有些"
       - send: "yxo"
-        assert: (cand[1].text == "影响" and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "也许" and not has("有些")) or error(pair_probe())
       - send: "yxi"
-        assert: (cand[1].text == "一些" and has("有些") and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "一些" and not has("有些") and not has("也许")) or error(pair_probe())
       - send: "yxoa"
         assert: (cand[1].text ~= "也许" and has("也许")) or error(pair_probe())
       - send: "yxoaai"
@@ -400,9 +400,9 @@ deploy:
       - send: yx
         assert: cand[2] ~= nil
       - send: yxo
-        assert: (cand[1].text == "影响" and not has("有些") and preedit == "y x 形[o]") or error(failure_probe())
+        assert: (cand[1].text == "也许" and not has("有些") and preedit == "y x 形[o]") or error(failure_probe())
       - send: yxi
-        assert: cand[1].text == "一些" and has("有些") and not has("也许")
+        assert: cand[1].text == "一些" and not has("有些") and not has("也许")
       - send: "yxo "
         assert: utf8.len(commit) == 2 and not commit:find("o", 1, true)
       - send: yxob
@@ -548,7 +548,7 @@ deploy:
       - send: yx
         assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[oa]", 1, true)
       - send: yxo
-        assert: cand[1].text == "影响" and not has("也许")
+        assert: cand[1].text == "也许" and not has("有些")
       - send: yxoa
         assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[ai]", 1, true)
       - send: yxoaa
