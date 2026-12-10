@@ -76,6 +76,15 @@ match, _, comment = filter.handle_candidate("甲", "vi", {}, sanpin_state)
 assert(match and comment == "vI", "Three-Code B2 must map horizontal-vertical strokes to VI")
 assert(not filter.handle_candidate("甲", "iv", {}, sanpin_state),
   "Three-Code B2 must not reuse the IV tone-key order for horizontal-vertical strokes")
+for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
+  for _, current in ipairs({ "bk", "bki" }) do
+    local accepted, prompt, hint = filter.handle_candidate("甲", "1ai", env,
+      { id = id, current = current, sanpin_passthrough = false })
+    local shown = #current == 3 and "aI" or "Ai"
+    assert(accepted and prompt == " 部首 " .. shown and hint == shown .. " rs",
+      id .. ": 部首辅码沿用可选声调之后的辅码序号")
+  end
+end
 
 local tone_env = {
   pinyin = { lookup = function(_, char)

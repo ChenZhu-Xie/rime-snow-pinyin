@@ -109,14 +109,14 @@ end
 --- @param text string
 --- @param partial_code string
 --- @param env ShapeFilterEnv
---- @param format_auxiliary? boolean
-local function radical_match(text, partial_code, env, format_auxiliary)
+--- @param case_offset? integer
+local function radical_match(text, partial_code, env, case_offset)
   local element = lookup(env.shape_elements, text)
   local code = encode(element, env.shape_mapping)
-  local shown = format_auxiliary and auxiliary_hint.format_codes(partial_code)
+  local shown = case_offset and auxiliary_hint.format_codes(partial_code, nil, case_offset)
       or partial_code:sub(1, 1):upper() .. partial_code:sub(2)
   local prompt = " 部首" .. (shown ~= "" and " " .. shown or "")
-  local comment = (format_auxiliary and auxiliary_hint.format_codes(code) or code) .. " " .. element
+  local comment = (case_offset and auxiliary_hint.format_codes(code, nil, case_offset) or code) .. " " .. element
   -- 查不到部首时 encode 返回空串；Lua 中空串为真，不能用 not code 判空。
   local match = code == "" or code:sub(1, #partial_code) == partial_code
   return match, prompt, comment
@@ -520,7 +520,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
       return true, nil, nil
     end
     if shape_input:sub(1, 1) == "1" then
-      return radical_match(text, shape_input:sub(2), env, true)
+      return radical_match(text, shape_input:sub(2), env, #state.current == 3 and 1 or 0)
     else
       return stroke_match(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, 1)
     end
