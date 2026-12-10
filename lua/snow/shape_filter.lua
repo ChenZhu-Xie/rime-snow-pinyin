@@ -127,6 +127,7 @@ end
 ---@param pair_standard_order? string
 ---@param three_word_order? string
 ---@param four_word_order? string
+---@return string, integer[]?
 local function jiandao_encode(text, current, radicals_map, map, cache, schema_id, pair_standard_order, three_word_order, four_word_order)
   -- 把 UTF-8 编码的词语拆成单个字符的列表
   ---@type string[]
@@ -173,10 +174,12 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
     positions = { #codes - 1, #codes }
   end
   local result = ""
+  local code_positions = {}
   for _, position in ipairs(positions) do
     result = result .. codes[position]
+    if codes[position] ~= "" then code_positions[#code_positions + 1] = position end
   end
-  return result
+  return result, code_positions
 end
 
 ---@param order string
@@ -520,13 +523,16 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
           return false, prompt, nil
         end
       end
-      local code = jiandao_encode(
+      local code, positions = jiandao_encode(
         text, state.current, env.shape_elements, env.shape_mapping, env.jiandao_shape_cache,
         state.id, env.pair_standard_order, env.three_word_order, env.four_word_order)
       local match = code == "" or code:sub(1, #shape_input) == shape_input
       local comment = code
       if not state.is_pinyin and state.current:len() == 1 then
         comment = "" -- 630 不需要提示
+      elseif positions and code ~= "" then
+        local remaining = auxiliary_hint.next_codes({ code }, shape_input)
+        comment = remaining ~= "" and auxiliary_hint.label("形", remaining, positions, #shape_input) or ""
       elseif utf8.len(text) == 1 and (state.show_chaifen or state.is_pinyin) then
         local chaifen = lookup(env.shape_elements, text)
         comment = comment .. " " .. chaifen

@@ -260,6 +260,17 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 三等分：实际 231 形辅为 uuv；sdfu 已消耗第二字首辅，提示只保留第三、一字。
+      - send: sdf
+        assert: has("三等分") and pair_comment("三等分"):find("形 U₂u₃", 1, true) ~= nil
+      - send: sdfu
+        assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
+      - send: sdfuu
+        assert: has("三等分") and pair_comment("三等分"):find("形 V₁", 1, true) ~= nil
+      - send: sdfuuv
+        assert: has("三等分") and not pair_comment("三等分"):find("形 ", 1, true)
+      - send: sdfuuv{BackSpace}{BackSpace}
+        assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
       # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
       - send: rloi
         assert: cand[1].text == "嗯"
