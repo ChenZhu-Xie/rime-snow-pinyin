@@ -6,7 +6,8 @@ local snow = require "snow.snow"
 local filter = {}
 
 ---@class FixEnv: Env
----@field dict table<string, string[]>
+---@field dict table<string, string|string[]>
+---@field dict_path string|nil
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string
 ---@field page_size integer
@@ -14,7 +15,8 @@ local filter = {}
 ---@param env FixEnv
 function filter.init(env)
   local config = env.engine.schema.config
-  env.dict = snow.read_dictionary(snow.get_dictionary_path(env))
+  env.dict_path = snow.get_dictionary_path(env)
+  env.dict = snow.acquire_tsv and snow.acquire_tsv(env.dict_path) or snow.read_dictionary(env.dict_path)
   env.page_size = config:get_int("menu/page_size") or 5
   if config:get_bool("translator/enable_schema_user_dict") then
     -- 记下方案名，fini 时 engine.schema 已是新方案，见 snow.get_db 的注释
@@ -54,8 +56,13 @@ end
 function filter.get_customized_list(env, input)
   ---@type string[]
   local fixed_phrases = {}
-  if env.dict[input] then
-    for _, phrase in ipairs(env.dict[input]) do
+  local entry = env.dict and env.dict[input]
+  if type(entry) == "string" then
+    for phrase in entry:gmatch("[^%s]+") do
+      table.insert(fixed_phrases, phrase)
+    end
+  elseif type(entry) == "table" then
+    for _, phrase in ipairs(entry) do
       table.insert(fixed_phrases, phrase)
     end
   end
@@ -202,6 +209,10 @@ end
 ---@param env FixEnv
 function filter.fini(env)
   env.dict = nil
+  if snow.release_tsv then
+    snow.release_tsv(env.dict_path)
+  end
+  env.dict_path = nil
   if env.user_dict then
     env.user_dict = nil
     snow.release_db(env.user_dict_name)

@@ -6,7 +6,8 @@ local filter = {}
 
 ---@class QingyunEnv: Env
 ---@field fixed table<string, string>
----@field reverse_lookup table<string, string[]>
+---@field fixed_path string|nil
+---@field reverse_lookup table<string, string>
 ---@field lookup_pinyin ReverseLookup|nil
 ---@field memory Memory
 ---@field chaifen ReverseLookup|nil
@@ -15,22 +16,34 @@ local filter = {}
 
 ---@param env QingyunEnv
 function filter.init(env)
-  env.fixed = snow.table_from_tsv(rime_api.get_user_data_dir() .. "/snow_qingyun.fixed.txt")
-  env.reverse_lookup = {}
+  env.fixed_path = rime_api.get_user_data_dir() .. "/snow_qingyun.fixed.txt"
+  env.fixed = snow.acquire_tsv and snow.acquire_tsv(env.fixed_path) or snow.table_from_tsv(env.fixed_path)
+  local reverse_lists = {}
   for code, content in pairs(env.fixed) do
     for word in content:gmatch("[^%s]+") do
-      if not env.reverse_lookup[word] then
-        env.reverse_lookup[word] = {}
+      local list = reverse_lists[word]
+      if not list then
+        list = {}
+        reverse_lists[word] = list
       end
-      table.insert(env.reverse_lookup[word], code)
-      table.sort(env.reverse_lookup[word])
+      list[#list + 1] = code
     end
   end
+  -- 反查值压平为空格分隔字符串，避免数千个常驻小表在每次按键翻译时拖慢 Lua GC。
+  env.reverse_lookup = {}
+  for word, list in pairs(reverse_lists) do
+    if #list > 1 then
+      table.sort(list)
+    end
+    env.reverse_lookup[word] = table.concat(list, " ")
+  end
+  reverse_lists = nil
   env.lookup_pinyin = ReverseLookup("snow_pinyin")
   env.memory = Memory(env.engine, env.engine.schema, "pinyin")
   env.chaifen = ReverseLookup("snow_qingyun_chaifen")
   env.chaifen_cache = {}
   env.preedit_cache = {}
+  collectgarbage()
 end
 
 ---@param candidate Candidate
@@ -80,7 +93,10 @@ function filter.func(translation, env)
   local buffered = context:get_option("buffered")
   local character_only = context:get_option("character")
   local show_chaifen = context:get_option("chaifen")
-  local is_short_code = rime_api.regex_match(input, "[bpmfdtnlgkhjqxzcsrvwy]{1,2}")
+  local input_len = #input
+  local is_short_code = (input_len == 1 or input_len == 2)
+      and consonants[input:sub(1, 1)] == true
+      and (input_len == 1 or consonants[input:sub(2, 2)] == true)
   local is_abc = segment and segment:has_tag("abc") or false
   for candidate in translation:iter() do
     -- 历史候选与其他方案共用同一套排序和选择行为，不受清韵的
@@ -152,15 +168,15 @@ function filter.func(translation, env)
     elseif utf8.len(candidate.text) == 1 and (is_pinyin(candidate) or (segment and (segment:has_tag("pinyin") or segment:has_tag("stroke")))) then -- 生成反查提示
       local codes = env.reverse_lookup[candidate.text]
       if codes then
-        snow.comment(candidate, table.concat(codes, " "))
+        snow.comment(candidate, codes)
       end
     else
       local codes = env.reverse_lookup[candidate.text]
       if codes then
         local shorter_codes = {}
-        for _, code in ipairs(codes) do
-          if code:len() < input:len() then
-            table.insert(shorter_codes, code)
+        for code in codes:gmatch("[^%s]+") do
+          if #code < input_len then
+            shorter_codes[#shorter_codes + 1] = code
           end
         end
         if #shorter_codes > 0 then
@@ -200,6 +216,10 @@ end
 ---@param env QingyunEnv
 function filter.fini(env)
   env.fixed = nil
+  if snow.release_tsv then
+    snow.release_tsv(env.fixed_path)
+  end
+  env.fixed_path = nil
   env.reverse_lookup = nil
   env.lookup_pinyin = nil
   env.memory = nil

@@ -215,10 +215,47 @@ end
 
 ---@type string
 snow.placeholder = "∅"
+---@type table<string, table<string, string>>
+snow.tsv_pool = snow.tsv_pool or {}
+---@type table<string, integer>
+snow.tsv_ref_counter = snow.tsv_ref_counter or {}
 ---@type table<string, LevelDb>
 snow.db_pool = snow.db_pool or {}
 ---@type table<string, integer>
 snow.ref_counter = snow.ref_counter or {}
+
+--- 多个组件共用同一份只读 TSV 表，避免重复加载并在 Lua 堆里堆积成千上万个子表。
+---@param path string
+---@return table<string, string>
+function snow.acquire_tsv(path)
+  local data = snow.tsv_pool[path]
+  if not data then
+    data = snow.table_from_tsv(path)
+    snow.tsv_pool[path] = data
+    snow.tsv_ref_counter[path] = 1
+  else
+    snow.tsv_ref_counter[path] = snow.tsv_ref_counter[path] + 1
+  end
+  return data
+end
+
+---@param path string|nil
+function snow.release_tsv(path)
+  if not path then
+    return
+  end
+  local count = snow.tsv_ref_counter[path]
+  if count == nil or count <= 0 then
+    return
+  end
+  count = count - 1
+  if count <= 0 then
+    snow.tsv_pool[path] = nil
+    snow.tsv_ref_counter[path] = nil
+  else
+    snow.tsv_ref_counter[path] = count
+  end
+end
 
 -- 调用方必须在 init 时把 name 记在 env 里，fini 时用记下的 name 来 release。
 -- 不能在 fini 里现取 env.engine.schema.schema_id：librime 的
