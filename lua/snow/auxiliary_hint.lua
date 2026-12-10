@@ -8,22 +8,25 @@ local subscripts = {
   ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
 }
 
---- 每个可选编码只大写首键；字位跟随待补字母，跳过已输入的辅码。
+--- 辅码奇数位大写、偶数位小写；已输入码、剩余提示与字位均沿用完整辅码序号。
 ---@param codes string
 ---@param positions? integer[]
 ---@param offset? integer
 ---@return string
 function auxiliary_hint.format_codes(codes, positions, offset)
   return (codes:gsub("[^/ ]+", function(code)
-    if not positions or #positions < 2 then
-      return code:sub(1, 1):upper() .. code:sub(2)
-    end
     local parts = {}
-    for index = 1, code:len() do
-      local key = code:sub(index, index)
-      local position = positions[(offset or 0) + index]
-      parts[#parts + 1] = (index == 1 and key:upper() or key)
-          .. (position and tostring(position):gsub("%d", subscripts) or "")
+    local index = 0
+    for key in code:gmatch(".") do
+      if key:match("[A-Za-z]") then
+        index = index + 1
+        local ordinal = (offset or 0) + index
+        local position = positions and #positions > 1 and positions[ordinal]
+        parts[#parts + 1] = (ordinal % 2 == 1 and key:upper() or key:lower())
+            .. (position and tostring(position):gsub("%d", subscripts) or "")
+      else
+        parts[#parts + 1] = key
+      end
     end
     return table.concat(parts)
   end))
@@ -86,12 +89,12 @@ function auxiliary_hint.format_preedit(proxy, suffix, mode, positions)
   for index = 1, attached do
     local position = positions[index]
     if groups[position] then
-      groups[position] = groups[position] .. suffix:sub(index, index)
+      groups[position] = groups[position] .. auxiliary_hint.format_codes(suffix:sub(index, index), nil, index - 1)
     end
   end
   local preedit = table.concat(groups, " ")
   if attached < suffix:len() then
-    preedit = preedit .. " " .. auxiliary_hint.label("笔", suffix:sub(attached + 1))
+    preedit = preedit .. " " .. auxiliary_hint.label("笔", suffix:sub(attached + 1), nil, attached)
   end
   return preedit
 end

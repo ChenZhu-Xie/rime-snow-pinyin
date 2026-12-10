@@ -51,6 +51,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bh[v{BackSpace}"
@@ -264,13 +268,13 @@ deploy:
       - send: sdf
         assert: has("三等分") and pair_comment("三等分"):find("形 U₂u₃", 1, true) ~= nil
       - send: sdfu
-        assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
+        assert: has("三等分") and pair_comment("三等分"):find("形 u₃V₁", 1, true) ~= nil
       - send: sdfuu
         assert: has("三等分") and pair_comment("三等分"):find("形 V₁", 1, true) ~= nil
       - send: sdfuuv
-        assert: has("三等分") and not pair_comment("三等分"):find("形 ", 1, true)
+        assert: has("三等分") and preedit == "s d f 形 UuV" and not pair_comment("三等分"):find("形 ", 1, true)
       - send: sdfuuv{BackSpace}{BackSpace}
-        assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
+        assert: has("三等分") and pair_comment("三等分"):find("形 u₃V₁", 1, true) ~= nil
       # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
       - send: rloi
         assert: cand[1].text == "嗯"
@@ -564,11 +568,11 @@ deploy:
       - send: yxvo
         assert: has("也需") and pair_comment("也需"):find("声声形 A₁i₁", 1, true)
       - send: yxvoa
-        assert: has("也需") and pair_comment("也需"):find("声声形 I₁", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 i₁", 1, true)
       - send: yxvoai
         assert: has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声形 ", 1, true) and commit == nil
       - send: yxvoai{BackSpace}
-        assert: has("也需") and pair_comment("也需"):find("声声形 I₁", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 i₁", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"

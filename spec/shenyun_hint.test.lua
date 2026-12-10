@@ -8,20 +8,26 @@ assert(auxiliary_hint.label("形", "o") == "形 O")
 assert(auxiliary_hint.label("声声形", "uo") == "声声形 Uo")
 assert(auxiliary_hint.label("形", "uo", { 1, 3 }) == "形 U₁o₃")
 assert(auxiliary_hint.label("形", "uo/ia", { 1, 3 }) == "形 U₁o₃/I₁a₃")
-assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 O₃")
+assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 o₃")
 assert(auxiliary_hint.label("形", "uo", { 1 }) == "形 Uo")
 assert(auxiliary_hint.label("形", "uo", { 10, 11 }) == "形 U₁₀o₁₁")
 assert(auxiliary_hint.label("声声", "") == "声声")
+assert(auxiliary_hint.format_codes("uova") == "UoVa")
+assert(auxiliary_hint.format_codes("UOVA") == "UoVa")
+assert(auxiliary_hint.format_codes("ova", nil, 1) == "oVa")
+assert(auxiliary_hint.format_codes("uova/iaui") == "UoVa/IaUi")
+assert(auxiliary_hint.format_codes("uo~") == "Uo~")
+assert(auxiliary_hint.label("形", "ova", { 2, 2, 1, 1 }, 1) == "形 o₂V₁a₁")
 
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "") == "ui/uo")
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "u") == "i/o")
 
 assert(auxiliary_hint.format_preedit("dk jw", "ui", "shape", { 1, 2 }) == "dk jw 形 Ui")
-assert(auxiliary_hint.format_preedit("dk jw", "ui", "tone", { 1, 2 }) == "dku jwi")
+assert(auxiliary_hint.format_preedit("dk jw", "ui", "tone", { 1, 2 }) == "dkU jwi")
 
-assert(auxiliary_hint.format_preedit("d k jw", "ui", "tone", { 2, 1 }) == "di ku jw")
+assert(auxiliary_hint.format_preedit("d k jw", "ui", "tone", { 2, 1 }) == "di kU jw")
 
-assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dku 笔 Ia")
+assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dkU 笔 iA")
 
 print("shenyun_hint.test.lua: ok")
 

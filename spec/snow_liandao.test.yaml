@@ -40,6 +40,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bw[v{BackSpace}"

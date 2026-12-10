@@ -84,7 +84,7 @@ end
 check_policy("bnyweo", "冰雪", "bn yw 形 Eo")
 check_policy("vrfpeu", "输入法", "v r fp 形 Eu")
 check_policy("rgxneu", "人工智能", "r g x n 形 Eu")
-check_policy("bdeuea", "不到", "b d 形 Euea")
+check_policy("bdeuea", "不到", "b d 形 EuEa")
 check_policy("vjkoi", "数据库", "v j k 形 Oi")
 print("鹮道 R2：标准词形辅 21/12/23、声声反序 1122 与 AAA+B 空桶路由通过")
 

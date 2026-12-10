@@ -87,15 +87,15 @@ end
 query("bef", { ["be f"] = { { "二字", 2 } }, ["B?F"] = { { "甲乙丙", 1 } } })
 assert(#emitted == 2 and emitted[1].text == "二字" and emitted[2].text == "甲乙丙")
 assert(emitted[1].preedit == "be f", "two-word B remains the first character's final")
-assert(emitted[2]._end == 5 and emitted[2].preedit == "b e f")
+assert(emitted[2]._end == 5 and emitted[2].preedit == "b E f")
 assert(emitted[2].comment:find("形 ", 1, true))
 -- 同一骨架连续补 0、1、2、3 辅和退格，必须刷新显示但不污染原生长度与质量。
 for _, case in ipairs({
-  { "befo", "b e f 形 O", "形 U₂i₃" },
-  { "befou", "b e f 形 Ou", "形 I₃" },
-  { "befoui", "b e f 形 Oui", "" },
-  { "befou", "b e f 形 Ou", "形 I₃" },
-  { "bef", "b e f", "形 O₁u₂" },
+  { "befo", "b E f 形 o", "形 U₂i₃" },
+  { "befou", "b E f 形 oU", "形 i₃" },
+  { "befoui", "b E f 形 oUi", "" },
+  { "befou", "b E f 形 oU", "形 i₃" },
+  { "bef", "b E f", "形 o₁U₂" },
 }) do
   emitted = {}
   translator.func(case[1], { start = 2, _end = 2 + #case[1] }, env)
@@ -107,7 +107,7 @@ for _, case in ipairs({
 end
 query("befo", { ["be fo"] = { { "二字", 2 } }, ["B?F"] = { { "甲乙丙", 1 } } })
 assert(#emitted == 2 and emitted[2].text == "甲乙丙", "fourth B continues three-word branch alongside full two-word code")
-assert(emitted[1].preedit == "be fo" and emitted[2].preedit == "b e f 形 O",
+assert(emitted[1].preedit == "be fo" and emitted[2].preedit == "b E f 形 o",
   "the same physical key must follow the selected word's route")
 query("befoo", { ["be fo"] = { { "甲乙" } } })
 assert(#emitted == 1 and emitted[1].preedit == "be fo 形 O")
@@ -117,16 +117,16 @@ query("befoui", { ["B?F"] = { { "甲乙丙" }, { "甲乙丙丁", 1 }, { "短", 1
 assert(#emitted == 1 and emitted[1].text == "甲乙丙" and emitted[1]._end == 8)
 query("befgoa", { ["B?FG"] = { { "甲乙丙丁" }, { "甲乙丙", 1 }, { "长词补全候选", 1 } } })
 assert(#emitted == 1 and emitted[1].text == "甲乙丙丁" and emitted[1]._end == 8)
-assert(emitted[1].preedit == "b e f g 形 Oa")
+assert(emitted[1].preedit == "b E f g 形 oA")
 assert(emitted[1].comment == "", "all 214 auxiliaries already consumed")
 query("befoua", { ["B?F"] = { { "甲乙丙" } } })
 assert(#emitted == 0, "wrong final auxiliary must remove the target")
 query("befg", { ["B?F"] = { { "甲乙丙" } }, ["B?FG"] = { { "甲乙丙丁" } } })
 assert(#emitted == 1 and emitted[1].text == "甲乙丙丁", "fourth S switches to four-character route")
-assert(emitted[1].preedit == "b e f g")
+assert(emitted[1].preedit == "b E f g")
 emitted = {}
 translator.func("befgo", { start = 2, _end = 7 }, env)
-assert(#emitted == 1 and emitted[1].preedit == "b e f g 形 O")
+assert(#emitted == 1 and emitted[1].preedit == "b E f g 形 o")
 query("bofoui", { ["B?F"] = { { "甲乙丙" } } })
 assert(#emitted == 0, "second-key auxiliary is mandatory")
 
@@ -135,10 +135,10 @@ env.auxiliary_mode, env.auxiliary_cache = "tone", {}
 query("befuui", { ["B?F"] = { { "甲乙丙" } } })
 local decoded_once = decodes
 assert(#emitted == 1 and emitted[1].text == "甲乙丙")
-assert(emitted[1].preedit == "b e f 调笔 Uui")
+assert(emitted[1].preedit == "b E f 调笔 uUi")
 for _, case in ipairs({
-  { "bef", "b e f" }, { "befu", "b e f 调笔 U" },
-  { "befuu", "b e f 调笔 Uu" }, { "befuui", "b e f 调笔 Uui" },
+  { "bef", "b E f" }, { "befu", "b E f 调笔 u" },
+  { "befuu", "b E f 调笔 uU" }, { "befuui", "b E f 调笔 uUi" },
 }) do
   emitted = {}
   translator.func(case[1], { start = 2, _end = 2 + #case[1] }, env)

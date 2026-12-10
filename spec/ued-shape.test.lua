@@ -60,6 +60,27 @@ for _, case in ipairs({
 end
 print("10aaf1dda23f：兰道 12/231/23 形辅过滤及兰道、兰拼（12/213/21）字位导航通过")
 
+-- 声辅辅固定词的已输入辅码和字位说明不能漏掉；普通候选不借用固定槽解释。
+for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpin", "snow_sanpin" }) do
+  local tone = id == "snow_lanpin" or id == "snow_sanpin"
+  local state = { id = id, current = tone and "buo" or "b" }
+  local accepted, prompt, hint, compact = filter.handle_candidate("甲乙", tone and "" or "uo", env, state,
+      { type = "fixed", comment = "📍" })
+  local label = tone and "调笔" or "形"
+  assert(accepted and compact and prompt == " " .. label .. " Uo" and hint == label .. " U₂o₂", id)
+end
+for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
+  local accepted, prompt = filter.handle_candidate("把", "", env,
+      { id = id, current = "buo" }, { type = "fixed", comment = "📍" })
+  assert(accepted and prompt == " 调 U 笔 o", id .. ": 调笔单字两组辅码沿用同一序号")
+end
+local accepted, _, hint = filter.handle_candidate("称得上", "", env,
+    { id = "snow_lanpin", current = "pvo" }, { type = "fixed", comment = "📍" })
+assert(accepted and hint == "调 V₂o₃", "兰拼声辅辅多字词按第二、三字取调")
+assert(not filter.handle_candidate("输入法", "uu", env,
+    { id = "snow_landao", current = "b", jiandao_active = true }, { type = "fixed", comment = "📍" }),
+  "固定词说明只能在原筛选通过后添加，不能放行不匹配的形辅")
+
 for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", "", env,

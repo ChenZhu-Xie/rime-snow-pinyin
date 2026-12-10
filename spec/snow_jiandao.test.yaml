@@ -39,6 +39,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bj[v{BackSpace}"
@@ -252,15 +256,15 @@ deploy:
       - send: yx
         assert: has("也许") and pair_comment("也许"):find("声声形 O₂a₂", 1, true)
       - send: yxo
-        assert: has("也许") and pair_comment("也许"):find("声声形 A₂a₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声形 a₂A₁", 1, true)
       - send: yxoa
         assert: has("也许") and pair_comment("也许"):find("声声形 A₁i₁", 1, true)
       - send: yxoaa
-        assert: has("也许") and pair_comment("也许"):find("声声形 I₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声形 i₁", 1, true)
       - send: yxoaai
         assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声形 ", 1, true) and commit == nil
       - send: yxoaai{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("声声形 I₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声形 i₁", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"

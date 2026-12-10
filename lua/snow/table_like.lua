@@ -6,6 +6,7 @@ local runtime = require "snow.runtime"
 local vacancy = require "snow.vacancy"
 local candidate_priority = require "snow.candidate_priority"
 local initial_pair_aux = require "snow.initial_pair_aux"
+local auxiliary_hint = require "snow.auxiliary_hint"
 
 ---@class TableLikeEnv: Env
 ---@field translator Translator
@@ -130,6 +131,8 @@ function t12.func(input, segment, env)
         return false
       end
       candidate._end = segment._end
+      candidate.preedit = input:sub(1, 2)
+          .. auxiliary_hint.format_codes(input:sub(tone_index, tone_index), nil, tone_index - 3)
       return true
     end)
     return
@@ -145,7 +148,15 @@ function t12.func(input, segment, env)
       -- 不应为补齐候选页穷举整个声母桶；完整候选和固顶仍由原链处理。
       local complete_only = env.short_aux_complete_only and env.engine.context:get_option("popping")
           and input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-      translate(input, segment, env, env.preserve_t12_proxy_quality, nil, complete_only)
+      local single_preedit = input:match("^[a-z][a-z][ivuao]$")
+          and input:sub(1, 2) .. auxiliary_hint.format_codes(input:sub(3))
+      translate(input, segment, env, env.preserve_t12_proxy_quality, single_preedit and function(candidate)
+        if candidate._end == segment._end and utf8.len(candidate.text) == 1
+            and not candidate.text:match("^[A-Za-z0-9]$") then
+          candidate.preedit = single_preedit
+        end
+        return true
+      end or nil, complete_only)
     end
     if initial_pair_vacant then
       local groups = { input:sub(1, 1), input:sub(2) }
@@ -180,8 +191,14 @@ function t12.func(input, segment, env)
       proxy = ("%s%s %s%s"):format(
         input:sub(1, 2), tones[1], input:sub(3, 4), tones[2])
     end
+    local preedit = auxiliary_hint.format_preedit(
+        input:sub(1, 2) .. " " .. input:sub(3, 4), input:sub(5), "tone",
+        initial_pair_aux.positions(env.pair_standard_order))
     translate(proxy, segment, env, env.preserve_t12_proxy_quality, function(candidate)
       local length = utf8.len(candidate.text)
+      if input:len() >= 5 and candidate._end == segment._end then
+        candidate.preedit = preedit
+      end
       if length == 1 and input:len() == 6 and candidate._end == segment.start + 3 then
         -- 首字只消耗连续的声韵两码，其声调仍留在原始输入的末尾。
         candidate._end = segment.start + 2
@@ -262,7 +279,10 @@ function jianpin.func(input, segment, env)
     end
   end
   local proxy = table.concat(groups)
+  local preedit = tones ~= "" and auxiliary_hint.format_preedit(
+      table.concat(groups, " "):gsub("%?[ivuao]", ""), tones, "tone", positions)
   translate(proxy, segment, env, false, function(candidate)
+    if preedit then candidate.preedit = preedit end
     return utf8.len(candidate.text) >= initial_count and candidate.type ~= "sentence"
   end, true)
 end

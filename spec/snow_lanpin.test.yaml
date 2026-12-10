@@ -99,7 +99,7 @@ deploy:
   tone_stroke_word_choice:
     tests:
       - send: juo
-        assert: cand[1].text == "精准"
+        assert: cand[1].text == "精准" and preedit == "j 调笔 Uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
   neutral_word_readings:
     tests:
       - send: doa
@@ -365,7 +365,7 @@ deploy:
       - send: erfai
         assert: page("输入法")
       - send: erfaiu
-        assert: page("输入法")
+        assert: page("输入法") and preedit == "ei rA fU"
       # 四字简码 4/5 与全码 6，前两个声调取第二、第一字。
       - send: pmxwu
         assert: page("充满希望")
@@ -667,11 +667,11 @@ deploy:
       - send: yxiv
         assert: (has("也需") and pair_comment("也需"):find("声声调笔 U₁a₁", 1, true)) or error(failure_probe())
       - send: yxivu
-        assert: (has("也需") and pair_comment("也需"):find("声声调笔 A₁", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声调笔 a₁", 1, true)) or error(failure_probe())
       - send: yxivua
         assert: (has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声调笔 ", 1, true) and commit == nil) or error(failure_probe())
       - send: yxivua{BackSpace}
-        assert: (has("也需") and pair_comment("也需"):find("声声调笔 A₁", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声调笔 a₁", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
