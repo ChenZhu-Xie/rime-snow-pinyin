@@ -31,11 +31,18 @@ const compare = (manifest: string, local: boolean) => {
 					: path;
 			const current = local && !isAbsolute(rel) ? join(ROOT, rel) : rel;
 			const actual = existsSync(current) ? sha(current) : null;
+			const matchesAfterLFNormalization =
+				actual !== null &&
+				/\.(?:yaml|txt|lua|ts|json)$/u.test(current) &&
+				createHash("sha256")
+					.update(readFileSync(current, "utf8").replaceAll("\r\n", "\n"))
+					.digest("hex") === expected;
 			return {
 				path: rel.replaceAll("\\", "/"),
 				expected,
 				actual,
 				unchanged: actual === expected,
+				matchesAfterLFNormalization,
 			};
 		},
 	);
