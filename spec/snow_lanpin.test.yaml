@@ -433,7 +433,7 @@ deploy:
       - send: nsym
         assert: cand[1].text == "那样"
       - send: tlvvi
-        assert: has("填") and cand[rank("填")].comment:find("vivv")
+        assert: (has("填") and cand[rank("填")].comment:find("vIvV", 1, true)) or error(failure_probe())
       # 首选后置
       - send: efef
         assert: cand[1].text == "事实"
