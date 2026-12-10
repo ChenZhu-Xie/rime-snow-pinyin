@@ -12,7 +12,12 @@ import {
 	orderCurrentSchemes,
 	table,
 	tonedFilterRows,
+	renderHistoricalBenchmark,
+	renderCurrentOverview,
+	renderCurrentReport,
+	additionalBenchmarkRows,
 } from "../../lib/current-layout-benchmark";
+import { readmeBenchmarkRows } from "../../lib/readme-benchmark-rows";
 import { rootPath } from "../../lib/paths";
 
 const snapshot = latestCurrentBenchmark()!;
@@ -453,7 +458,7 @@ test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", ()
 	}
 });
 
-test("生产报告保留迁移前完整表组并追加新方案整组，脚注互不覆盖", () => {
+test("生产报告保留历史原始快照与整组数据，只勘误展示定义及奖牌", () => {
 	const expected = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	assert.deepEqual(Object.keys(snapshot.layoutIds), expected);
 	assert.equal("legacyDetails" in snapshot, false);
@@ -487,9 +492,13 @@ test("生产报告保留迁移前完整表组并追加新方案整组，脚注�
 			entry.snapshotSha256,
 		);
 		assert.deepEqual(entry.layoutIds, entry.snapshot.layoutIds);
-		historicalPrefix += entry.markdown + "\n";
+		historicalPrefix +=
+			renderHistoricalBenchmark(entry, readmeBenchmarkRows) + "\n";
 	}
-	assert.ok(markdown.startsWith(historicalPrefix), "历史报告须逐字保留为前缀");
+	assert.ok(
+		markdown.startsWith(historicalPrefix),
+		"历史报告须保留完整勘误表组为前缀",
+	);
 	const current = markdown.slice(historicalPrefix.length);
 	assert.equal(current.split("新生产布局整组追加比较").length - 1, 1);
 	for (const heading of [
@@ -505,10 +514,138 @@ test("生产报告保留迁移前完整表组并追加新方案整组，脚注�
 		assert.ok(current.includes(heading), heading);
 	assert.match(historicalPrefix, /CR-REF-7e650f7a4c/u);
 	assert.match(current, /T2121-WSX4-G8-M15-NV-QR/u);
-	const definitions = new Set(
-		[...markdown.matchAll(/^\[\^([^\]]+)\]:/gm)].map((match) => match[1]),
+	assert.doesNotMatch(markdown, /\[\^/);
+});
+
+test("空码显式列键域分母；分布行在 README 与全部历史总览中均不颁奖", () => {
+	assert.equal(
+		formatCurrentMetric(
+			snapshot,
+			"staticVacancies",
+			"Huandao",
+			"vacancies",
+		).split("[^")[0],
+		"31 / 546 (5.678%)",
 	);
-	assert.equal(definitions.size, 3 * (snapshot.comparisonHistory.length + 1));
-	for (const [, id] of markdown.matchAll(/\[\^(zh-benchmark-[^\]]+)\]/g))
-		assert.ok(definitions.has(id), id);
+	assert.equal(
+		formatCurrentMetric(
+			snapshot,
+			"staticVacancies",
+			"Liandao",
+			"vacancies",
+		).split("[^")[0],
+		"15 / 441 (3.401%)",
+	);
+	for (const file of [
+		"README.md",
+		"README_CN.md",
+		"reports/shenyun-comparison.md",
+	]) {
+		const source = readFileSync(rootPath(file), "utf8");
+		const rows = source
+			.split("\n")
+			.filter(
+				(line) =>
+					line.startsWith("|") &&
+					/观察分布|Distribution only|觀察分布/.test(line),
+			);
+		assert.equal(rows.length, 12);
+		for (const row of rows) assert.doesNotMatch(row, /★|🔷|🔹|🥇/, row);
+	}
+});
+
+test("码位与音节数不能混排；记忆账本不同的带调值不获跨合同奖牌", () => {
+	const overview = renderCurrentOverview(snapshot, readmeBenchmarkRows, "zh");
+	const find = (key: string) =>
+		overview
+			.split("\n")
+			.find((line) => line.startsWith("|") && line.includes(`metric-${key})`))!
+			.split("|")
+			.slice(1, -1)
+			.map((cell) => cell.trim());
+	for (const key of [
+		"M-R2",
+		"common399UniqueCodes",
+		"common399CollisionBuckets",
+		"common399AffectedSyllables",
+	]) {
+		const row = find(key);
+		assert.doesNotMatch(row[1] + row[2], /★|🔷|🔹|🥇/, key);
+		assert.match(row[3], /★★ 🔷 🥇/, key);
+	}
+	assert.match(find("common399UniqueCodes")[6], /399 \/ 100\.000% 🥇/);
+	// 独立扰动显示计数，验证排名取比例字段而非较大的计数。
+	const varied = structuredClone(snapshot);
+	varied.metrics.common399UniqueCodes.RC26 = 300;
+	varied.metrics.common399UniqueRate.RC26 = 1;
+	varied.metrics.common399UniqueCodes.OC21 = 350;
+	varied.metrics.common399UniqueRate.OC21 = 0.9;
+	const row = renderCurrentOverview(varied, readmeBenchmarkRows, "zh")
+		.split("\n")
+		.find(
+			(line) =>
+				line.startsWith("|") && line.includes("metric-common399UniqueCodes)"),
+		)!;
+	assert.match(row, /\*\*300 \/ 100\.000%\*\* ★★ 🔷 🥇/);
+});
+
+test("每个指标在各语言有独立本地注释，所有注释链接唯一且可达", () => {
+	for (const file of [
+		"README.md",
+		"README_CN.md",
+		"reports/shenyun-comparison.md",
+	]) {
+		const source = readFileSync(rootPath(file), "utf8");
+		assert.doesNotMatch(source, /\[\^/);
+		const anchors = [...source.matchAll(/<a id="([^"]+)"/g)].map(
+			(match) => match[1],
+		);
+		assert.equal(new Set(anchors).size, anchors.length, `${file} 重复锚点`);
+		for (const [, id] of source.matchAll(/\]\(#([^)]*benchmark-[^)]*)\)/g))
+			assert.ok(anchors.includes(id), `${file}: ${id}`);
+	}
+	const source = readFileSync(rootPath("README.md"), "utf8");
+	for (const language of ["zh", "en", "zht"] as const) {
+		const anchors = [
+			...source.matchAll(
+				new RegExp(`<a id="${language}-benchmark-metric-([^\"]+)"`, "g"),
+			),
+		].map((match) => match[1]);
+		assert.deepEqual(
+			anchors,
+			[...readmeBenchmarkRows, ...additionalBenchmarkRows].map((row) => row[0]),
+		);
+		const sectionStart = source.indexOf(
+			`id="${language === "zh" ? "简体中文" : language === "en" ? "english" : "繁體中文"}"`,
+		);
+		assert.ok(sectionStart >= 0);
+		const end = source.indexOf("\n## ", sectionStart + 20);
+		for (const key of anchors) {
+			const at = source.indexOf(`id="${language}-benchmark-metric-${key}"`);
+			assert.ok(
+				at > sectionStart && (end < 0 || at < end),
+				`${language}/${key}`,
+			);
+		}
+	}
+});
+
+test("报告逐轨率按原值排名，不把舍入后相同的百分数误判为并列", () => {
+	const varied = structuredClone(snapshot);
+	varied.details.Huandao.adaptedV4.keytao.character.selectionRate = 0.00099999;
+	varied.details.Liandao.adaptedV4.keytao.character.selectionRate = 0.001;
+	const report = renderCurrentReport(
+		varied,
+		readmeBenchmarkRows,
+		["Huandao", "Liandao", "RC26", "OC21", "S005", "B04"],
+		"rounding-regression",
+	);
+	const section = report.split("### 冻结语料加权非首选率")[1].split("### ")[0];
+	const row = section
+		.split("\n")
+		.find((line) => line.startsWith("| keytao | character |"))!
+		.split("|");
+	assert.match(row[3], /0\.100%.*🔷 🥇/);
+	assert.match(row[4], /0\.100%.*🔹/);
+	assert.doesNotMatch(row[4], /🥇|🔷/);
 });

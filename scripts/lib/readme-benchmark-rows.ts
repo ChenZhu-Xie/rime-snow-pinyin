@@ -3,8 +3,16 @@ import type { BenchmarkRow } from "./current-layout-benchmark";
 export const readmeBenchmarkRows = [
 	[
 		"M-R2",
-		{ zh: "M-R2 记忆项", en: "M-R2 memory items", zht: "M-R2 記憶項" },
-		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
+		{
+			zh: "记忆账本 M-R2／M-T1",
+			en: "Memory ledger M-R2 / M-T1",
+			zht: "記憶帳本 M-R2／M-T1",
+		},
+		{
+			zh: "同账本越低越好；不跨 M-R2／M-T1",
+			en: "Lower within one ledger; no M-R2/M-T1 ranking",
+			zht: "同帳本越低越好；不跨 M-R2／M-T1",
+		},
 		"integer",
 	],
 	[
@@ -50,31 +58,43 @@ export const readmeBenchmarkRows = [
 	[
 		"common399UniqueCodes",
 		{
-			zh: "Common399 唯一码／唯一率",
-			en: "Common399 unique codes/rate",
-			zht: "Common399 唯一碼／唯一率",
+			zh: "已占用码位／音节数比 U/N（399／1407 域）",
+			en: "Occupied codes / syllable ratio U/N (399 / 1407 inventory)",
+			zht: "已占用碼位／音節數比 U/N（399／1407 域）",
 		},
-		{ zh: "越高越好", en: "Higher", zht: "越高越好" },
+		{
+			zh: "同音节域按比例越高越好",
+			en: "Higher rate within the same inventory",
+			zht: "同音節域按比例越高越好",
+		},
 		"unique",
 	],
 	[
 		"common399CollisionBuckets",
 		{
-			zh: "Common399 重码桶",
-			en: "Common399 collision buckets",
-			zht: "Common399 重碼桶",
+			zh: "音节重码桶（399／1407 域）",
+			en: "Syllable collision buckets (399 / 1407 inventory)",
+			zht: "音節重碼桶（399／1407 域）",
 		},
-		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
+		{
+			zh: "同音节域越低越好",
+			en: "Lower within the same inventory",
+			zht: "同音節域越低越好",
+		},
 		"integer",
 	],
 	[
 		"common399AffectedSyllables",
 		{
-			zh: "Common399 受影响音节／占比",
-			en: "Common399 affected syllables/rate",
-			zht: "Common399 受影響音節／占比",
+			zh: "受影响音节／占比（399／1407 域）",
+			en: "Affected syllables/rate (399 / 1407 inventory)",
+			zht: "受影響音節／占比（399／1407 域）",
 		},
-		{ zh: "越低越好", en: "Lower", zht: "越低越好" },
+		{
+			zh: "同音节域按比例越低越好",
+			en: "Lower rate within the same inventory",
+			zht: "同音節域按比例越低越好",
+		},
 		"affected",
 	],
 	[
@@ -300,9 +320,9 @@ export const readmeBenchmarkRows = [
 	[
 		"homeFloor20Contracts",
 		{
-			zh: "20 合同主键区下限",
-			en: "20-contract home-zone floor",
-			zht: "20 合同主鍵區下限",
+			zh: "完整两形辅主键区下限（字／二字词）",
+			en: "Full two-shape-auxiliary home-row floor (character / word2)",
+			zht: "完整兩形輔主鍵區下限（字／二字詞）",
 		},
 		{ zh: "越高越好", en: "Higher", zht: "越高越好" },
 		"percent",

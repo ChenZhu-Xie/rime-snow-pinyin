@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { updateGiteeReadme } from "./generate-gitee-readme";
 import {
 	latestCurrentBenchmark,
+	benchmarkSummaryLegend,
 	renderCurrentOverview,
 } from "./lib/current-layout-benchmark";
 import { readmeBenchmarkRows } from "./lib/readme-benchmark-rows";
@@ -11,11 +12,49 @@ import {
 	updateBenchmarkHeatmapReadme,
 } from "./lib/benchmark-heatmaps";
 import { rootPath } from "./lib/paths";
+import { localBenchmarkNotes } from "./lib/benchmark-metric-notes";
 import { linkReadmeFiles, linkShenyunTerms } from "./lib/shenyun-markdown";
 import { join } from "node:path";
 
 const root = rootPath();
 type ReadmeBenchmarkLanguage = "zh" | "en" | "zht";
+// 局部文档更新不依赖固顶、键位图等其他生成任务的当前工作状态。
+if (process.argv.includes("--benchmark-only")) {
+	const file = rootPath("README.md");
+	const source = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+	let count = 0;
+	const prepared = source
+		.replace(/^无调除首道外评星[^\n]*$/m, benchmarkSummaryLegend("zh"))
+		.replace(
+			/^Stars rank untoned layouts[^\n]*$/m,
+			benchmarkSummaryLegend("en"),
+		)
+		.replace(/^無調除首道外評星[^\n]*$/m, benchmarkSummaryLegend("zht"));
+	const output = localBenchmarkNotes(
+		prepared.replace(
+			/\| (指标|Metric|指標) \|[^\n]+\n[\s\S]*?(?=#### (?:完整测评报告|Complete benchmark reports|完整測評報告))/gu,
+			(_match, header: string) => {
+				count++;
+				const language = { 指标: "zh", Metric: "en", 指標: "zht" }[
+					header
+				] as ReadmeBenchmarkLanguage;
+				return (
+					linkShenyunTerms(
+						currentReadmeBenchmarkTable(language),
+						language,
+						"github",
+					) + "\n\n"
+				);
+			},
+		),
+	);
+	if (count !== 3) throw new Error(`预期三个语言表格，实际 ${count}`);
+	if (process.argv.includes("--check")) {
+		if (output !== source) throw new Error("README benchmark 表需要重新生成");
+	} else if (output !== source) writeFileSync(file, output, "utf8");
+	updateGiteeReadme(process.argv.includes("--check"));
+	process.exit(0);
+}
 function currentReadmeBenchmarkTable(language: ReadmeBenchmarkLanguage) {
 	const snapshot = latestCurrentBenchmark();
 	if (!snapshot) throw new Error("缺少当前生产布局 benchmark");
@@ -27,7 +66,7 @@ function finalizeReadme(markdown: string) {
 	output = linkReadmeFiles(output, "github");
 	for (const language of ["zh", "en", "zht"] as const)
 		output = linkShenyunTerms(output, language, "github");
-	return output;
+	return localBenchmarkNotes(output);
 }
 type ActiveLayoutDocumentation = {
 	initialMap: Record<string, string>;
@@ -308,13 +347,13 @@ function replaceCurrentLayoutDocumentation(
 	const enBenchmark = currentReadmeBenchmarkTable("en");
 	const zhtBenchmark = currentReadmeBenchmarkTable("zht");
 	const zhBenchmarkLegend = latestCurrentBenchmark()
-		? "无调除首道外评星；全部方案比较金牌；除首道外全部方案按排名标蓝色菱形（含无调与带调）。并列及可比性见表后图例和脚注。"
+		? benchmarkSummaryLegend("zh")
 		: "";
 	const enBenchmarkLegend = latestCurrentBenchmark()
-		? "Stars rank untoned layouts except B04; gold medals compare all layouts. Blue diamonds mark first/second among all layouts except B04, both untoned and toned. See the legend and comparability footnotes."
+		? benchmarkSummaryLegend("en")
 		: "";
 	const zhtBenchmarkLegend = latestCurrentBenchmark()
-		? "無調除首道外評星，全部方案比較金牌；除首道外全部方案按排名標藍色菱形（含無調與帶調）。並列與可比性見圖例及腳註。"
+		? benchmarkSummaryLegend("zht")
 		: "";
 	const zh = `### FINAL_M2_D2_CGX 21×26 双拼
 

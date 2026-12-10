@@ -264,9 +264,9 @@
 | 形义序（折横撇竖点） | `AEUIO` | `AVUIO` |
 | 研究音节／占用桶／静态空桶 | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | 运行时可用声声空桶 | 29 | 13 |
-| 记忆下限／守门 M-T1 | 15 / 19[1](#readme-note-zh-benchmark-toned) | 15 / 20[1](#readme-note-zh-benchmark-toned) |
+| 记忆下限／守门 M-T1 | 15 / 19[T](#zh-benchmark-toned) | 15 / 20[T](#zh-benchmark-toned) |
 | CKT 6.1 v7 | 8.321061 | 9.104905 |
-| CKT v5.2 | 8.637805[2](#readme-note-zh-benchmark-v52) | 9.203475[2](#readme-note-zh-benchmark-v52) |
+| CKT v5.2 | 8.637805[V](#zh-benchmark-v52) | 9.203475[V](#zh-benchmark-v52) |
 | 键位图 | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
 #### 冰雪莲道 · T2121-WSX4-G8-M15-NV-QR
@@ -362,99 +362,393 @@
 
 下表使用当前四份生产布局的冻结数据，并以原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 作为外部参照。
 
-无调除首道外评星；全部方案比较金牌；除首道外全部方案按排名标蓝色菱形（含无调与带调）。并列及可比性见表后图例和脚注。
+奖牌按各行「何为好」及可比性约束标记；记忆账本与音节域不跨口径，静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。
 
-| 指标 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26 | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21 | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何为好 |
+| 指标 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zh-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zh-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何为好 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M-R2 记忆项 | **15 / 19 (M-T1)**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **15 / 20 (M-T1)**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **40** ★★ | **41** ★ | 44 | 51 | 越低越好 |
-| 全声母／字母声母／传统声母／韵母乱序度 A/I/D/V | 5 / 2 / 2 / 5[1](#readme-note-zh-benchmark-toned) | 5 / 2 / 2 / 5[1](#readme-note-zh-benchmark-toned) | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 为诊断；仍按 D+V 越低越好 |
-| 飞键成分（声母／零声母组／韵母） | **0 / 0 / 0**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **0 / 0 / 0**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
-| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑审计 | **100.000000**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **100.000000**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
-| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑均匀度 | 75.121291[1](#readme-note-zh-benchmark-toned) | 74.831736[1](#readme-note-zh-benchmark-toned) | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越统一 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 唯一码／唯一率 | **515 / 36.603%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **426 / 30.277%**[1](#readme-note-zh-benchmark-toned) 🔹 | **399 / 100.000%** ★★ | 355 / 88.972% | **372 / 93.233%** ★ | 399 / 100.000% | 越高越好 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 重码桶 | 402[1](#readme-note-zh-benchmark-toned) | 378[1](#readme-note-zh-benchmark-toned) | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | 越低越好 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 受影响音节／占比 | 1294 / 91.969%[1](#readme-note-zh-benchmark-toned) | 1359 / 96.588%[1](#readme-note-zh-benchmark-toned) | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | 越低越好 |
-| 频率加权 S2 miss | 15.943%[1](#readme-note-zh-benchmark-toned) | 18.020%[1](#readme-note-zh-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | 越低越好 |
-| S2 补全平均码长 | 2.998938[1](#readme-note-zh-benchmark-toned) | 3.041963[1](#readme-note-zh-benchmark-toned) | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | 越低越好 |
-| S2 补全中心时间（ms） | 203.165[1](#readme-note-zh-benchmark-toned) | 209.892[1](#readme-note-zh-benchmark-toned) | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | 越低越好 |
-| S2 异键同指率 | 7.255%[1](#readme-note-zh-benchmark-toned) | 7.653%[1](#readme-note-zh-benchmark-toned) | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | 越低越好 |
-| 综合补全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) | **8.577115**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.923912**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
-| 综合补全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) | **8.683308**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 9.238595[1](#readme-note-zh-benchmark-toned) | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
-| 综合补全 CKT v5 | **8.616889**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 9.206413[1](#readme-note-zh-benchmark-toned) | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | 越低越好 |
-| 综合补全 CKT v5.1 | **8.625747**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 9.201277[1](#readme-note-zh-benchmark-toned) | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | 越低越好 |
-| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 | 10.836324[1](#readme-note-zh-benchmark-toned) | 10.987518[1](#readme-note-zh-benchmark-toned) | **10.621373** ★★ 🔷 | —[3](#readme-note-zh-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
-| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 | 10.882708[1](#readme-note-zh-benchmark-toned) | 11.046503[1](#readme-note-zh-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-zh-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
-| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 | **10.034586**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-zh-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
-| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
-| 八轨综合选重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
-| 八轨第一辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
-| 八轨第二辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
-| 日常左右手负载／左手占比 | **1099:1050 / 51.140%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-zh-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
-| 日常同手率 | 46.347%[1](#readme-note-zh-benchmark-toned) | 49.232%[1](#readme-note-zh-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非独立速度结论 |
-| 日常平均有效距离 | 0.725059[1](#readme-note-zh-benchmark-toned) | 0.806019[1](#readme-note-zh-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
-| 20 合同 QAZ 左小指组峰值 | **12.539%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **15.488%**[1](#readme-note-zh-benchmark-toned) 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | 越低越好 |
-| 20 合同 P 区右小指组峰值 | 3.355%[1](#readme-note-zh-benchmark-toned) | 4.516%[1](#readme-note-zh-benchmark-toned) | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | 越低越好 |
-| 20 合同最大单指峰值 | **28.218%**[1](#readme-note-zh-benchmark-toned) 🔹 | **25.279%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | 越低越好 |
-| 日常纯双拼移动手分数（含标点） | 126.615[1](#readme-note-zh-benchmark-toned) | 113.116[1](#readme-note-zh-benchmark-toned) | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | 越高越好 |
-| S2 主键区占比 | 41.966%[1](#readme-note-zh-benchmark-toned) | 40.977%[1](#readme-note-zh-benchmark-toned) | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | 越高越好 |
-| 20 合同 TYB 双食指组峰值 | **12.779%**[1](#readme-note-zh-benchmark-toned) 🔷 | 17.811%[1](#readme-note-zh-benchmark-toned) | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | 越低越好 |
-| 20 合同主键区下限 | 27.713%[1](#readme-note-zh-benchmark-toned) | 26.826%[1](#readme-note-zh-benchmark-toned) | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
-| 音节域大小（无调／带调） | 1407[1](#readme-note-zh-benchmark-toned) | 1407[1](#readme-note-zh-benchmark-toned) | 399 | 399 | 399 | 399 | 观察分布，不单独判优 |
-| 静态空码（399／1407 音节域） | 31[1](#readme-note-zh-benchmark-toned) | 15[1](#readme-note-zh-benchmark-toned) | **147** ★★ 🔷 | **86** ★ 🔹 | 69 | 277 🥇 | 越高越好 |
-| 综合补全 CKT 6.1 v7 | **8.321061**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 9.104905[1](#readme-note-zh-benchmark-toned) | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 认知成本 ×2 | **7.862209**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 8.874152[1](#readme-note-zh-benchmark-toned) | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 认知成本 ×3 | **7.563570**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 8.717146[1](#readme-note-zh-benchmark-toned) | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 认知成本 ×5 | **7.185562**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.513791**[1](#readme-note-zh-benchmark-toned) 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 综合补全 CKT v5.2[2](#readme-note-zh-benchmark-v52) | **8.637805**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 9.203475[1](#readme-note-zh-benchmark-toned) | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | 越低越好 |
-| CKT v5.2 认知成本 ×2 | **8.246902**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.949147**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | 越低越好 |
-| CKT v5.2 认知成本 ×3 | **7.983877**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.765617**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | 越低越好 |
-| CKT v5.2 认知成本 ×5 | **7.634934**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **8.516281**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | 越低越好 |
-| v5.2 加权运动耗时（ms） | **339.680**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 344.850[1](#readme-note-zh-benchmark-toned) | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | 越低越好 |
-| v5.2 加权认知耗时（ms） | **55.632**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 82.723[1](#readme-note-zh-benchmark-toned) | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | 越低越好 |
-| v5.2 加权有效耗时（ms） | **395.312**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 427.573[1](#readme-note-zh-benchmark-toned) | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | 越低越好 |
-| v5.2 第一辅键率 | **15.788%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 21.725%[1](#readme-note-zh-benchmark-toned) | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | 越低越好 |
-| v5.2 第二辅键率 | **2.352%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 4.719%[1](#readme-note-zh-benchmark-toned) | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | 越低越好 |
-| v5.2 第三辅键率 | **0.000%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 0.668%[1](#readme-note-zh-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | 越低越好 |
-| v5.2 终局选重率 | **0.184%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **0.209%**[1](#readme-note-zh-benchmark-toned) 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | 越低越好 |
-| v5.2 平均扫描排除候选数 | **0.002133**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **0.002551**[1](#readme-note-zh-benchmark-toned) 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | 越低越好 |
-| v5.2 平均翻页次数 | **0.000000**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 0.000007[1](#readme-note-zh-benchmark-toned) | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | 越低越好 |
-| v5.2 平均编码按键数 | **3.762088**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **3.771123**[1](#readme-note-zh-benchmark-toned) 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | 越低越好 |
-| v5.2 单倍成本点最优（非生产辅序） | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| v5.2 加倍成本点最优（非生产辅序） | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 未重选辅序[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| v5.2 终局主键区占比 | 41.602%[1](#readme-note-zh-benchmark-toned) | 40.387%[1](#readme-note-zh-benchmark-toned) | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | 越高越好 |
-| v5.2 终局上排占比 | 33.776%[1](#readme-note-zh-benchmark-toned) | 36.155%[1](#readme-note-zh-benchmark-toned) | 39.611% | 33.274% | 32.858% | 40.950% | 观察分布，不单独判优 |
-| v5.2 终局下排占比 | 24.622%[1](#readme-note-zh-benchmark-toned) | 23.458%[1](#readme-note-zh-benchmark-toned) | 22.180% | 22.684% | 22.382% | 22.656% | 观察分布，不单独判优 |
-| v5.2 终局左小指负载 | **8.407%**[1](#readme-note-zh-benchmark-toned) 🔹 | **7.801%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | 越低越好 |
-| v5.2 终局右小指负载 | 3.139%[1](#readme-note-zh-benchmark-toned) | 3.822%[1](#readme-note-zh-benchmark-toned) | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | 越低越好 |
-| v5.2 终局最大单指负载 | 27.387%[1](#readme-note-zh-benchmark-toned) | **24.561%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | 越低越好 |
-| v5.2 终局左手占比 | **52.407%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 57.458%[1](#readme-note-zh-benchmark-toned) | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | 越接近 50% 越平衡 |
-| v5.2 终局异键同指率 | 10.000%[1](#readme-note-zh-benchmark-toned) | 9.790%[1](#readme-note-zh-benchmark-toned) | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | 越低越好 |
-| v5.2 终局同指率 | 13.693%[1](#readme-note-zh-benchmark-toned) | 13.766%[1](#readme-note-zh-benchmark-toned) | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | 越低越好 |
-| v5.2 终局同手率 | 48.691%[1](#readme-note-zh-benchmark-toned) | 48.447%[1](#readme-note-zh-benchmark-toned) | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | 越低越好 |
-| v5.2 终局交替率 | 51.309%[1](#readme-note-zh-benchmark-toned) | 51.553%[1](#readme-note-zh-benchmark-toned) | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | 越高越好 |
-| 带调原生四轨主键区下限 | **35.628%**[1](#readme-note-zh-benchmark-toned) 🔹 | **37.645%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 越高越好 |
-| 带调原生四轨左小指峰值 | **10.461%**[1](#readme-note-zh-benchmark-toned) 🔹 | **9.049%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 带调原生四轨右小指峰值 | **3.393%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | **4.359%**[1](#readme-note-zh-benchmark-toned) 🔹 | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 带调原生四轨最大单指峰值 | **27.837%**[1](#readme-note-zh-benchmark-toned) 🔹 | **26.146%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 带调原生四轨 TYB 峰值 | **15.503%**[1](#readme-note-zh-benchmark-toned) 🔹 | **15.446%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 不适用[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 四码五截面平均跨词长受影响率 | **4.555%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 7.013%[1](#readme-note-zh-benchmark-toned) | **5.251%** ★★ 🔹 | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
-| 四码五截面平均跨词长首选损失率 | **1.334%**[1](#readme-note-zh-benchmark-toned) 🔷 🥇 | 2.137%[1](#readme-note-zh-benchmark-toned) | **1.821%** ★★ 🔹 | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | —[3](#readme-note-zh-benchmark-missing) | 越低越好 |
+| 记忆账本 M-R2／M-T1 [1](#zh-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | 同账本越低越好；不跨 M-R2／M-T1 |
+| 全声母／字母声母／传统声母／韵母乱序度 A/I/D/V [2](#zh-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 为诊断；仍按 D+V 越低越好 |
+| 飞键成分（声母／零声母组／韵母） [3](#zh-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
+| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑审计 [4](#zh-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
+| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑均匀度 [5](#zh-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越统一 |
+| 已占用码位／音节数比 U/N（399／1407 域） [6](#zh-benchmark-metric-common399UniqueCodes) | 515 / 36.603% | 426 / 30.277% | **399 / 100.000%** ★★ 🔷 🥇 | 355 / 88.972% | **372 / 93.233%** ★ 🔹 | 399 / 100.000% 🥇 | 同音节域按比例越高越好 |
+| 音节重码桶（399／1407 域） [7](#zh-benchmark-metric-common399CollisionBuckets) | 402 | 378 | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | 同音节域越低越好 |
+| 受影响音节／占比（399／1407 域） [8](#zh-benchmark-metric-common399AffectedSyllables) | 1294 / 91.969% | 1359 / 96.588% | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | 同音节域按比例越低越好 |
+| 频率加权 S2 miss [9](#zh-benchmark-metric-s2FrequencyWeightedMiss) | 15.943% | 18.020% | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | 越低越好 |
+| S2 补全平均码长 [10](#zh-benchmark-metric-s2CompletionMeanKeys) | 2.998938 | 3.041963 | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | 越低越好 |
+| S2 补全中心时间（ms） [11](#zh-benchmark-metric-s2CompletionCenterMs) | 203.165 | 209.892 | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | 越低越好 |
+| S2 异键同指率 [12](#zh-benchmark-metric-s2DifferentKeySameFingerRate) | 7.255% | 7.653% | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | 越低越好 |
+| 综合补全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) [13](#zh-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
+| 综合补全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) [14](#zh-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
+| 综合补全 CKT v5 [15](#zh-benchmark-metric-cktV5) | **8.616889** 🔷 🥇 | 9.206413 | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | 越低越好 |
+| 综合补全 CKT v5.1 [16](#zh-benchmark-metric-cktV51) | **8.625747** 🔷 🥇 | 9.201277 | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | 越低越好 |
+| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 [17](#zh-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#zh-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
+| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 [18](#zh-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#zh-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
+| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量 [19](#zh-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
+| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) [20](#zh-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
+| 八轨综合选重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [21](#zh-benchmark-metric-aggregateSelectionRate) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
+| 八轨第一辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [22](#zh-benchmark-metric-aggregateFirstAuxRate) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
+| 八轨第二辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [23](#zh-benchmark-metric-aggregateSecondAuxRate) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
+| 日常左右手负载／左手占比 [24](#zh-benchmark-metric-dailyLeftRightLoad) | **1099:1050 / 51.140%** 🔷 🥇 | 1281:868 / 59.609% | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
+| 日常同手率 [25](#zh-benchmark-metric-dailySameHandRate) | 46.347% | 49.232% | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非独立速度结论 |
+| 日常平均有效距离 [26](#zh-benchmark-metric-dailyMeanEffectiveDistance) | 0.725059 | 0.806019 | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
+| 20 合同 QAZ 左小指组峰值 [27](#zh-benchmark-metric-leftPinkyQAZPeak20Contracts) | **12.539%** 🔷 🥇 | **15.488%** 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | 越低越好 |
+| 20 合同 P 区右小指组峰值 [28](#zh-benchmark-metric-rightPinkyPeak20Contracts) | 3.355% | 4.516% | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | 越低越好 |
+| 20 合同最大单指峰值 [29](#zh-benchmark-metric-maxFingerPeak20Contracts) | **28.218%** 🔹 | **25.279%** 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | 越低越好 |
+| 日常纯双拼移动手分数（含标点） [30](#zh-benchmark-metric-dailyEightScenarioMovingHand) | 126.615 | 113.116 | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | 越高越好 |
+| S2 主键区占比 [31](#zh-benchmark-metric-homeShareS2) | 41.966% | 40.977% | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | 越高越好 |
+| 20 合同 TYB 双食指组峰值 [32](#zh-benchmark-metric-indexFingerTYBPeak20Contracts) | **12.779%** 🔷 | 17.811% | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | 越低越好 |
+| 完整两形辅主键区下限（字／二字词） [33](#zh-benchmark-metric-homeFloor20Contracts) | 27.713% | 26.826% | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
+| 音节域大小（无调／带调） [34](#zh-benchmark-metric-legalSyllables) | 1407 | 1407 | 399 | 399 | 399 | 399 | 观察分布，不单独判优 |
+| 静态空码（399／1407 音节域） [35](#zh-benchmark-metric-staticVacancies) | 31 / 546 (5.678%) | 15 / 441 (3.401%) | 147 / 546 (26.923%) | 86 / 441 (19.501%) | 69 / 441 (15.646%) | 277 / 676 (40.976%) | 观察分布，不单独判优 |
+| 综合补全 CKT 6.1 v7 [36](#zh-benchmark-metric-cktV61) | **8.321061** 🔷 🥇 | 9.104905 | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[?](#zh-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 认知成本 ×2 [37](#zh-benchmark-metric-cktV61CostDoubled) | **7.862209** 🔷 🥇 | 8.874152 | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[?](#zh-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 认知成本 ×3 [38](#zh-benchmark-metric-cktV61CostTripled) | **7.563570** 🔷 🥇 | 8.717146 | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[?](#zh-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 认知成本 ×5 [39](#zh-benchmark-metric-cktV61CostQuintupled) | **7.185562** 🔷 🥇 | **8.513791** 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[?](#zh-benchmark-missing) | 越低越好 |
+| 综合补全 CKT v5.2 [40](#zh-benchmark-metric-cktV52) | **8.637805** 🔷 🥇 | 9.203475 | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | 越低越好 |
+| CKT v5.2 认知成本 ×2 [41](#zh-benchmark-metric-cktV52CostDoubled) | **8.246902** 🔷 🥇 | **8.949147** 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | 越低越好 |
+| CKT v5.2 认知成本 ×3 [42](#zh-benchmark-metric-cktV52CostTripled) | **7.983877** 🔷 🥇 | **8.765617** 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | 越低越好 |
+| CKT v5.2 认知成本 ×5 [43](#zh-benchmark-metric-cktV52CostQuintupled) | **7.634934** 🔷 🥇 | **8.516281** 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | 越低越好 |
+| v5.2 加权运动耗时（ms） [44](#zh-benchmark-metric-v52MotorUpperMs) | **339.680** 🔷 🥇 | 344.850 | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | 越低越好 |
+| v5.2 加权认知耗时（ms） [45](#zh-benchmark-metric-v52CognitiveMs) | **55.632** 🔷 🥇 | 82.723 | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | 越低越好 |
+| v5.2 加权有效耗时（ms） [46](#zh-benchmark-metric-v52EffectiveMs) | **395.312** 🔷 🥇 | 427.573 | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | 越低越好 |
+| v5.2 第一辅键率 [47](#zh-benchmark-metric-v52FirstAuxRate) | **15.788%** 🔷 🥇 | 21.725% | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | 越低越好 |
+| v5.2 第二辅键率 [48](#zh-benchmark-metric-v52SecondAuxRate) | **2.352%** 🔷 🥇 | 4.719% | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | 越低越好 |
+| v5.2 第三辅键率 [49](#zh-benchmark-metric-v52ThirdAuxRate) | **0.000%** 🔷 🥇 | 0.668% | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | 越低越好 |
+| v5.2 终局选重率 [50](#zh-benchmark-metric-v52SelectionRate) | **0.184%** 🔷 🥇 | **0.209%** 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | 越低越好 |
+| v5.2 平均扫描排除候选数 [51](#zh-benchmark-metric-v52MeanRejectedCandidates) | **0.002133** 🔷 🥇 | **0.002551** 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | 越低越好 |
+| v5.2 平均翻页次数 [52](#zh-benchmark-metric-v52MeanPageActions) | **0.000000** 🔷 🥇 | 0.000007 | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | 越低越好 |
+| v5.2 平均编码按键数 [53](#zh-benchmark-metric-v52MeanKeys) | **3.762088** 🔷 🥇 | **3.771123** 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | 越低越好 |
+| v5.2 单倍成本点最优（非生产辅序） [54](#zh-benchmark-metric-v52PointOptimalDefault) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 越低越好 |
+| v5.2 加倍成本点最优（非生产辅序） [55](#zh-benchmark-metric-v52PointOptimalDoubled) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 未重选辅序[?](#zh-benchmark-missing) | 越低越好 |
+| v5.2 终局主键区占比 [56](#zh-benchmark-metric-terminalHome) | 41.602% | 40.387% | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | 越高越好 |
+| v5.2 终局上排占比 [57](#zh-benchmark-metric-terminalUpper) | 33.776% | 36.155% | 39.611% | 33.274% | 32.858% | 40.950% | 观察分布，不单独判优 |
+| v5.2 终局下排占比 [58](#zh-benchmark-metric-terminalLower) | 24.622% | 23.458% | 22.180% | 22.684% | 22.382% | 22.656% | 观察分布，不单独判优 |
+| v5.2 终局左小指负载 [59](#zh-benchmark-metric-terminalLeftPinky) | **8.407%** 🔹 | **7.801%** 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | 越低越好 |
+| v5.2 终局右小指负载 [60](#zh-benchmark-metric-terminalRightPinky) | 3.139% | 3.822% | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | 越低越好 |
+| v5.2 终局最大单指负载 [61](#zh-benchmark-metric-terminalMaxFinger) | 27.387% | **24.561%** 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | 越低越好 |
+| v5.2 终局左手占比 [62](#zh-benchmark-metric-terminalLeftShare) | **52.407%** 🔷 🥇 | 57.458% | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | 越接近 50% 越平衡 |
+| v5.2 终局异键同指率 [63](#zh-benchmark-metric-terminalDifferentKeySameFinger) | 10.000% | 9.790% | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | 越低越好 |
+| v5.2 终局同指率 [64](#zh-benchmark-metric-terminalSameFinger) | 13.693% | 13.766% | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | 越低越好 |
+| v5.2 终局同手率 [65](#zh-benchmark-metric-terminalSameHand) | 48.691% | 48.447% | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | 越低越好 |
+| v5.2 终局交替率 [66](#zh-benchmark-metric-terminalAlternation) | 51.309% | 51.553% | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | 越高越好 |
+| 带调原生四轨主键区下限 [67](#zh-benchmark-metric-nativeHomeFloor) | **35.628%** 🔹 | **37.645%** 🔷 🥇 | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 越高越好 |
+| 带调原生四轨左小指峰值 [68](#zh-benchmark-metric-nativeLeftPinkyPeak) | **10.461%** 🔹 | **9.049%** 🔷 🥇 | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 越低越好 |
+| 带调原生四轨右小指峰值 [69](#zh-benchmark-metric-nativeRightPinkyPeak) | **3.393%** 🔷 🥇 | **4.359%** 🔹 | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 越低越好 |
+| 带调原生四轨最大单指峰值 [70](#zh-benchmark-metric-nativeMaxFingerPeak) | **27.837%** 🔹 | **26.146%** 🔷 🥇 | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 越低越好 |
+| 带调原生四轨 TYB 峰值 [71](#zh-benchmark-metric-nativeTYBPeak) | **15.503%** 🔹 | **15.446%** 🔷 🥇 | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 不适用[?](#zh-benchmark-missing) | 越低越好 |
+| 四码五截面平均跨词长受影响率 [72](#zh-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | 越低越好 |
+| 四码五截面平均跨词长首选损失率 [73](#zh-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | 越低越好 |
 
-★★／★：仅在本表全部无调方案中评价，[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 除外，分别标记第一／第二名；🔷／🔹：比较本表除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的全部方案，分别标记第一／第二名，无调与带调均可获标；🥇：比较本表所有有效数值的方案（含首道与带调）。三个范围独立，可同时标记；并列采用竞赛排名，缺测／不适用不参评，分布说明项不判优。跨合同排名比较所列模型值，边界见脚注。
+★★／★：无调方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最优值。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。
 
 CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。
 
-<a id="readme-note-zh-benchmark-toned"></a>
+#### 本表指标注释（简体中文）
 
-**[1]** 带调列为页面原列公式的带调适配：声调在双拼主码内贡献，后置只有纯形笔辅；无调列是形辅／调辅两个成员的八轨系综，带调 v5～v5.2 是形辅四轨，词长权重均为 1:3:1:1。数值可以观察任务成本与取舍，不能作为相同编码合同下的布局或辅码消融排名。记忆项为 M-T1 下限／守门，与 M-R2 定义不同；A/I/D/V 均按实际键集是否为同名字母单键统计：D 计 18 个传统单字母声母，I 再纳入 W/Y，A 再纳入 A/E/O；带调 V 计任一合法声调的普通元音偏移。A/I 仅诊断，仍按 D+V 排名。[Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 对应列在带调方案中改用实际 1407 带调音节，『唯一码』指占用码位而非无碰撞音节数，分母与碰撞数不能直接横比。FA/LU、S2、A7E 与 20 合同负载均使用页面的带调适配；主码已包含的声调不重复击键，S2 补全使用各自五键枚举后缀，时间列的带调值为页面 sound.upperMs。[CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 使用页面 τ=600、首辅=300、次辅=300 ms 的适配八轨，v5 以后使用原生纯形四轨；20 合同负载与原生四轨终局负载分别列示。
+<a id="zh-benchmark-metric-M-R2"></a>
 
-<a id="readme-note-zh-benchmark-missing"></a>
+**[1] 记忆账本 M-R2／M-T1**：无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两种账本不同，带调值不参与本行奖牌；均不是实测学习时间。
 
-**[3]** 当前 v5.2 默认、×2／×3／×5、分轨耗时、前三辅率、选重及终局负载已覆盖全部六列：四个无调布局使用同一冻结语料和错误模型复算，两套带调布局使用其原生形辅四轨。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 行是页面参考辅序（形 12/213/24、调 12/213/23）。『不适用』表示不存在该生产合同（例如无调方案的带调原生四轨属性）；『未重选辅序』表示未另外搜索该方案的成本点最优值，不能用生产稳健辅序分数代填；其余『—』为来源未发布的审计量。以上均不等于 0，不参评。
+<a id="zh-benchmark-metric-initialDisorderAIDV"></a>
 
-<a id="readme-note-zh-benchmark-v52"></a>
+**[2] 全声母／字母声母／传统声母／韵母乱序度 A/I/D/V**：D 计 18 个传统单字母声母的原键偏移；I 在 D 外加入 W/Y，A 再加入 A/E/O 零声母载体；V 计 a/e/i/o/u 五类基础韵母的偏移。保留原键但另加飞键也算偏移；带调 V 在任一合法声调偏移即计一次。只按 D+V 排名，A/I 为诊断。
 
-**[2]** CKT v5.2 保留 v5.1 的主码、辅序、候选池及词长权重，对长码采用分块成功／错误成本；认知成本 ×2／×3／×5 时同时缩放候选与同模式 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 参考的全部认知项，保留运动项及生产辅序，再逐轨取四次幂均值。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 归一化为 10；不是实际用户输入速度或 5000 字实测码长。
+<a id="zh-benchmark-metric-flyingKeyComponents"></a>
+
+**[3] 飞键成分（声母／零声母组／韵母）**：依次为声母、零声母组、韵母中需要按上下文切换物理键的成分数，按三项之和判优；不是击键次数或飞键频率。
+
+<a id="zh-benchmark-metric-logicAuditFA1"></a>
+
+**[4] [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑审计**：按四种拆分模板分组，统计组内最常见物理键所覆盖的频率比例；100 表示该审计模板下完全一致。带调把韵部条件化为「韵部＋声调」；高分不等于易学程度或速度。
+
+<a id="zh-benchmark-metric-logicUniformityLUv1r"></a>
+
+**[5] [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑均匀度**：规则一致性综合分：55% 因子一致、30% 韵部规则支持、15% 声类规则性，满分 100。带调沿用模板及权重并条件化韵部；不是键频均匀度。
+
+<a id="zh-benchmark-metric-common399UniqueCodes"></a>
+
+**[6] 已占用码位／音节数比 U/N（399／1407 域）**：原称「唯一码」的 U 实为不同的已占用两键码位数，不是无碰撞音节数。比例为 U÷音节数：无调除以 399，带调除以 1407。仅在相同音节域内按比例越高越好；带调与无调不互评奖牌，避免把 515/1407 判成胜过 399/399。
+
+<a id="zh-benchmark-metric-common399CollisionBuckets"></a>
+
+**[7] 音节重码桶（399／1407 域）**：包含至少两个音节的两键码桶数量。同一音节域内越少越好；各桶大小不同，桶数不能替代受影响音节数。带调与无调音节域不同，不互评奖牌。
+
+<a id="zh-benchmark-metric-common399AffectedSyllables"></a>
+
+**[8] 受影响音节／占比（399／1407 域）**：所有重码桶内的音节总数及其占音节域的比例，包含各桶首选；不是「多出来的重码数」N−U。分母无调为 399、带调为 1407，只在相同音节域内判优，不跨域颁奖。
+
+<a id="zh-benchmark-metric-s2FrequencyWeightedMiss"></a>
+
+**[9] 频率加权 S2 miss**：S2 为裸两键音节轨；miss 为按冻结音节频率加权、目标不在该桶首选的质量占比。带调按同一无调音节的声调频率拆分权重；不是重码桶占比，也不是实际打字错误率。
+
+<a id="zh-benchmark-metric-s2CompletionMeanKeys"></a>
+
+**[10] S2 补全平均码长**：为消除音节桶重码，桶内所有音节（含首选）统一追加等宽五进制编号后缀，再按音节频率平均码长；后缀使用各方案五键枚举，不是实际形辅或重复加调。
+
+<a id="zh-benchmark-metric-s2CompletionCenterMs"></a>
+
+**[11] S2 补全中心时间（ms）**：上述规则补全码串的 CKT 模型中心耗时，单位毫秒；带调取来源的 sound.upperMs。同表比较任务成本，不能解释为输入一个汉字的真人耗时。
+
+<a id="zh-benchmark-metric-s2DifferentKeySameFingerRate"></a>
+
+**[12] S2 异键同指率**：裸音节两键中，两键不同但分配给同一手指的频率加权比例；不含相同键连按。减少它是局部人体工学目标，不单独证明更快。
+
+<a id="zh-benchmark-metric-cktV3"></a>
+
+**[13] 综合补全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)**：逐词长独立候选池的历史补全成本模型，使用旧 CKT 与辅码、选重认知成本，按 1:3:1:1 词长权重及四次幂归一化汇总，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 为 10；不含 v4 的跨词长联合竞争。
+
+<a id="zh-benchmark-metric-cktV4"></a>
+
+**[14] 综合补全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)**：引入原生路由、四码联合候选池、逐级补辅、扫描和翻页成本的模型分。运动耗时＋认知耗时逐轨相对 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 归一化，再取加权四次幂均值；越低代表本模型任务成本越小。
+
+<a id="zh-benchmark-metric-cktV5"></a>
+
+**[15] 综合补全 CKT v5**：延续 v4 的补全任务，以 v5 长码运动／错误模型计分；无调汇总形、调辅八轨，带调使用纯形四轨。各代分数的模型和参考不同，不能跨版本直接相减。
+
+<a id="zh-benchmark-metric-cktV51"></a>
+
+**[16] 综合补全 CKT v5.1**：v5.1 在本代发布的路由、候选池和辅序下计分；保留方案专属生产辅序。它是 v5.2 的对照基线，不能把更换辅序带来的收益称为纯声韵布局收益。
+
+<a id="zh-benchmark-metric-ensembleV3"></a>
+
+**[17] [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量**：[A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 为该历史版本对冻结编码合同的综合当量，混合公开击键当量与几何模型；不是补全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)。仅同版本同口径横比，缺测不补零。
+
+<a id="zh-benchmark-metric-ensembleV4"></a>
+
+**[18] [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量**：[A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 按本代冻结权重、参考前沿及四阶广义均值汇总，公开击键当量与几何模型各占一半。不是 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)，也不是毫秒。
+
+<a id="zh-benchmark-metric-ensembleV5"></a>
+
+**[19] [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系综当量**：[A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 仅用旧 CKT 对 20 个固定编码合同计分，沿用本代权重、长码保护和冻结参考；不是原生逐级补全 CKT v5。
+
+<a id="zh-benchmark-metric-ensembleV6CW150"></a>
+
+**[20] [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能)**：19 个字词合同（不含抽象 S2），各轨 CKT 加「150 ms×非首选率」，按字词平衡权重及四次幂均值汇总，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；150 ms 是情景参数。
+
+<a id="zh-benchmark-metric-aggregateSelectionRate"></a>
+
+**[21] 八轨综合选重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 终止阶段仍不是首选的频率质量占比；在形／调辅两模式、单字至四字八轨中按 1:3:1:1 汇总。不是 v5.2 选重率；带调缺少对应汇总时留空。
+
+<a id="zh-benchmark-metric-aggregateFirstAuxRate"></a>
+
+**[22] 八轨第一辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 八轨中实际需要第一辅键的频率加权比例，词长权重 1:3:1:1；较低表示较少触发该步骤，不代表总体速度一定更快。
+
+<a id="zh-benchmark-metric-aggregateSecondAuxRate"></a>
+
+**[23] 八轨第二辅键率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 八轨中实际需要第二辅键的频率加权比例，词长权重 1:3:1:1；它是所有词条中的比例，不是已用第一辅词条中的条件比例。
+
+<a id="zh-benchmark-metric-dailyLeftRightLoad"></a>
+
+**[24] 日常左右手负载／左手占比**：同一八场景文稿共 2149 击键，依次显示左手次数:右手次数／左手占比。含标点，不含辅码、空格及选重；仅以接近 50% 衡量双手均衡。
+
+<a id="zh-benchmark-metric-dailySameHandRate"></a>
+
+**[25] 日常同手率**：该日常文稿相邻击键由同一手完成的比例；低值表示更多换手。连按、滚动和键距仍会影响速度，不能单独用它作速度结论。
+
+<a id="zh-benchmark-metric-dailyMeanEffectiveDistance"></a>
+
+**[26] 日常平均有效距离**：moving-hand 模型逐键跟踪手的位置，取日常文稿的平均有效移动距离；为模型距离单位，不是厘米，也不是耗时。
+
+<a id="zh-benchmark-metric-leftPinkyQAZPeak20Contracts"></a>
+
+**[27] 20 合同 QAZ 左小指组峰值**：20 个冻结编码合同各自的 Q/A/Z 左小指键组击键占比，再取最大值；分母是该合同总击键，不是字数。降低它用于避免最坏场景负担。
+
+<a id="zh-benchmark-metric-rightPinkyPeak20Contracts"></a>
+
+**[28] 20 合同 P 区右小指组峰值**：20 合同各自 P 区右小指键组的击键占比最大值，包含模型分配的右侧标点键；不能只看字母 P 的次数。
+
+<a id="zh-benchmark-metric-maxFingerPeak20Contracts"></a>
+
+**[29] 20 合同最大单指峰值**：在每个合同统计每根手指的击键占比，再跨 20 合同和手指取最大值；降低它只表示减少负载集中，不保证其余手指更舒适。
+
+<a id="zh-benchmark-metric-dailyEightScenarioMovingHand"></a>
+
+**[30] 日常纯双拼移动手分数（含标点）**：同一 2149 键日常文稿的 moving-hand 综合模型分，按上游定义越高越好；包括标点，排除辅码、空格和选重，不是每分钟字数。
+
+<a id="zh-benchmark-metric-homeShareS2"></a>
+
+**[31] S2 主键区占比**：裸两键音节轨在模型主行键区上的击键占比，按冻结音节权重统计；较高表示较多击键留在主行，不是整体速度排名。
+
+<a id="zh-benchmark-metric-indexFingerTYBPeak20Contracts"></a>
+
+**[32] 20 合同 TYB 双食指组峰值**：20 合同中 T/Y/B 三个远伸食指键的合计击键占比最大值；不是双食指所有键的总负载，低值表示较少使用这组远键。
+
+<a id="zh-benchmark-metric-homeFloor20Contracts"></a>
+
+**[33] 完整两形辅主键区下限（字／二字词）**：来源保留的含形辅主行下限：min(C4-Snow.home, WX-Snow-12.home)，即完整两形辅的单字／二字词两合同中较低的主行击键占比；并非把 20 合同全部取最小，也不是 v5.2 逐级停码终局值。
+
+<a id="zh-benchmark-metric-legalSyllables"></a>
+
+**[34] 音节域大小（无调／带调）**：无调采用 [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 个音节，带调采用 1407 个合法带调音节；这是被编码对象的数量，不是键域容量，不单独判优。
+
+<a id="zh-benchmark-metric-staticVacancies"></a>
+
+**[35] 静态空码（399／1407 音节域）**：空码＝两键键域容量−已占用码位 U。显示「空码数／容量（空码率）」；当前冰雪鹮道为 31/546（21×26，5.678%），冰雪莲道为 15/441（21×21，3.401%），不是除以 1407。空码可留作快捷入口，但同域重码增加也会腾出空码，故不笼统判大／小优劣，不颁奖。研究音节域不同于实际系统词典，不等于运行时声声空桶。
+
+<a id="zh-benchmark-metric-cktV61"></a>
+
+**[36] 综合补全 CKT 6.1 v7**：修正后的 CKT 6.1 v7 使用单字、二／三／四／五字以上词五轨及按键域冻结的 q；每档认知倍率下，经典冰雪键道／冰雪三拼主分均值为 10。无调布局列取形、调两成员最终主分算术平均。[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺测；不与 v5.2 作差。
+
+<a id="zh-benchmark-metric-cktV61CostDoubled"></a>
+
+**[37] CKT 6.1 v7 认知成本 ×2**：CKT 6.1 v7 的认知成本 ×2 情景：候选与对应参考轨的全部认知项同时乘 2，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 2，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-cktV61CostTripled"></a>
+
+**[38] CKT 6.1 v7 认知成本 ×3**：CKT 6.1 v7 的认知成本 ×3 情景：候选与对应参考轨的全部认知项同时乘 3，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 3，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-cktV61CostQuintupled"></a>
+
+**[39] CKT 6.1 v7 认知成本 ×5**：CKT 6.1 v7 的认知成本 ×5 情景：候选与对应参考轨的全部认知项同时乘 5，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 5，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-cktV52"></a>
+
+**[40] 综合补全 CKT v5.2**：保持 v5.1 路由、候选池及生产辅序，长码采用分块成功／错误成本：Q5=Q4(ABCD)×Q2(DE)，Q6=Q4(ABCD)×Q3(DEF)。各轨相对 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 归一化后按四次幂均值汇总，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；不是实测速度。
+
+<a id="zh-benchmark-metric-cktV52CostDoubled"></a>
+
+**[41] CKT v5.2 认知成本 ×2**：CKT v5.2 的认知成本 ×2 情景：候选与对应参考轨的全部认知项同时乘 2，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 2，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-cktV52CostTripled"></a>
+
+**[42] CKT v5.2 认知成本 ×3**：CKT v5.2 的认知成本 ×3 情景：候选与对应参考轨的全部认知项同时乘 3，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 3，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-cktV52CostQuintupled"></a>
+
+**[43] CKT v5.2 认知成本 ×5**：CKT v5.2 的认知成本 ×5 情景：候选与对应参考轨的全部认知项同时乘 5，运动项及生产辅序不变，再按本版本归一化；不是总分直接乘 5，也不是重新搜索辅序。
+
+<a id="zh-benchmark-metric-v52MotorUpperMs"></a>
+
+**[44] v5.2 加权运动耗时（ms）**：v5.2 逐轨频率加权的编码运动与误击恢复模型耗时，再按 1:3:1:1 词长权重平均；不含辅码回忆、扫描及翻页认知项，不是输入法反馈延迟。
+
+<a id="zh-benchmark-metric-v52CognitiveMs"></a>
+
+**[45] v5.2 加权认知耗时（ms）**：加权辅码回忆与候选处理成本。默认每次辅码 300 ms、非首选决策 600 ms、每排除候选 50 ms、每翻页 300 ms，页长 6；这些是情景系数，不是真人测量常数。
+
+<a id="zh-benchmark-metric-v52EffectiveMs"></a>
+
+**[46] v5.2 加权有效耗时（ms）**：加权有效耗时＝加权运动耗时＋加权认知耗时，单位 ms／模型字词项。词长权重不是汉字字数分母，不能直接用 60000 除它得出每分钟字数。
+
+<a id="zh-benchmark-metric-v52FirstAuxRate"></a>
+
+**[47] v5.2 第一辅键率**：v5.2 中实际使用第 1 辅键的词条频率质量占比，分母为全体词条，非上一级残余词条；按 1:3:1:1 汇总。四码补主码阶段不算辅键；0 可能表示合同无此阶段或语料无需使用，不能与缺测混淆。
+
+<a id="zh-benchmark-metric-v52SecondAuxRate"></a>
+
+**[48] v5.2 第二辅键率**：v5.2 中实际使用第 2 辅键的词条频率质量占比，分母为全体词条，非上一级残余词条；按 1:3:1:1 汇总。四码补主码阶段不算辅键；0 可能表示合同无此阶段或语料无需使用，不能与缺测混淆。
+
+<a id="zh-benchmark-metric-v52ThirdAuxRate"></a>
+
+**[49] v5.2 第三辅键率**：v5.2 中实际使用第 3 辅键的词条频率质量占比，分母为全体词条，非上一级残余词条；按 1:3:1:1 汇总。四码补主码阶段不算辅键；0 可能表示合同无此阶段或语料无需使用，不能与缺测混淆。
+
+<a id="zh-benchmark-metric-v52SelectionRate"></a>
+
+**[50] v5.2 终局选重率**：v5.2 所有可用辅码走完后，目标仍非首选的频率加权比例。分母为全体词条质量，而非重码词条；不同于裸码 miss 或 v4 两辅观察面。
+
+<a id="zh-benchmark-metric-v52MeanRejectedCandidates"></a>
+
+**[51] v5.2 平均扫描排除候选数**：每项终局目标排名 r 之前需排除的候选数 r−1 的频率加权期望，包含首选项的 0；不是仅对选重项求平均，也不等于选重率。
+
+<a id="zh-benchmark-metric-v52MeanPageActions"></a>
+
+**[52] v5.2 平均翻页次数**：页长为 6，每项翻页次数 floor((r−1)/6) 的频率加权期望，包含不用翻页的 0；不能从平均候选排名直接推算。
+
+<a id="zh-benchmark-metric-v52MeanKeys"></a>
+
+**[53] v5.2 平均编码按键数**：模型各项实际停止阶段的编码串长度（主码与已用辅码）的加权均值，不含完整实战中的标点、Shift、空格和选重动作；不是每汉字实际总按键数。
+
+<a id="zh-benchmark-metric-v52PointOptimalDefault"></a>
+
+**[54] v5.2 单倍成本点最优（非生产辅序）**：只在默认认知成本点另行搜索辅序所得的 v5.2 最优情景分，可能不是生产稳健辅序；「未重选辅序」是缺测，不能拿生产分代填。
+
+<a id="zh-benchmark-metric-v52PointOptimalDoubled"></a>
+
+**[55] v5.2 加倍成本点最优（非生产辅序）**：只在两倍认知成本点重新搜索辅序所得的 v5.2 分数；与保持生产辅序的「认知成本 ×2」行不同，不代表实测速度。
+
+<a id="zh-benchmark-metric-terminalHome"></a>
+
+**[56] v5.2 终局主键区占比**：在 v5.2 各词条实际停止编码处累计击键后，主行键占总编码击键的比例；越高表示更少离开主行，仅为局部目标。
+
+<a id="zh-benchmark-metric-terminalUpper"></a>
+
+**[57] v5.2 终局上排占比**：v5.2 终局编码击键在键盘上排的比例；与主行、下排共同说明分布。不能脱离键位和手指负载，直接认为越少越好，故不颁奖。
+
+<a id="zh-benchmark-metric-terminalLower"></a>
+
+**[58] v5.2 终局下排占比**：v5.2 终局编码击键在键盘下排的比例，只展示分布；不能仅凭上下排比例判定舒适度或速度，故不颁奖。
+
+<a id="zh-benchmark-metric-terminalLeftPinky"></a>
+
+**[59] v5.2 终局左小指负载**：v5.2 终局编码中归属左小指键组的击键占比；含实际用到的辅键，不是 20 固定合同的最坏峰值。低值表示减轻此指负担。
+
+<a id="zh-benchmark-metric-terminalRightPinky"></a>
+
+**[60] v5.2 终局右小指负载**：v5.2 终局编码中归属右小指键组的击键占比；低值为该指减负目标，不保证总成本最优。
+
+<a id="zh-benchmark-metric-terminalMaxFinger"></a>
+
+**[61] v5.2 终局最大单指负载**：v5.2 终局各指击键占比的最大值，用来观察负载是否过度集中；不是对每个词条的最大值逐项平均。
+
+<a id="zh-benchmark-metric-terminalLeftShare"></a>
+
+**[62] v5.2 终局左手占比**：v5.2 终局总编码击键中左手承担的比例，按与 50% 的绝对差排名；不是比例越低越好，也不是比例越高越好。
+
+<a id="zh-benchmark-metric-terminalDifferentKeySameFinger"></a>
+
+**[63] v5.2 终局异键同指率**：v5.2 停码编码串内相邻两键不同但同指的加权比例，排除同键连按；低值只代表减少这类同指动作。
+
+<a id="zh-benchmark-metric-terminalSameFinger"></a>
+
+**[64] v5.2 终局同指率**：v5.2 终局相邻键同指比例，包括同键连按；因此通常高于异键同指率。低值是局部同指减负目标，并非每种同键连按都慢。
+
+<a id="zh-benchmark-metric-terminalSameHand"></a>
+
+**[65] v5.2 终局同手率**：v5.2 终局编码串内相邻击键同手的比例；与交替率互补。表中低值只表示较多换手，不单独断言更快。
+
+<a id="zh-benchmark-metric-terminalAlternation"></a>
+
+**[66] v5.2 终局交替率**：v5.2 终局相邻击键在左右手间切换的比例，等于 1−同手率；与同手率是一对互补指标，不能当作两份独立优势相加。
+
+<a id="zh-benchmark-metric-nativeHomeFloor"></a>
+
+**[67] 带调原生四轨主键区下限**：只看带调生产方案的单字、二／三／四字纯形四轨，取各轨主行击键占比的最小值；越高表示最差轨仍较少离开主行。无调不适用。
+
+<a id="zh-benchmark-metric-nativeLeftPinkyPeak"></a>
+
+**[68] 带调原生四轨左小指峰值**：带调原生纯形四轨中左小指击键占比的最大值；分母为各轨编码击键，非 20 合同峰值。
+
+<a id="zh-benchmark-metric-nativeRightPinkyPeak"></a>
+
+**[69] 带调原生四轨右小指峰值**：带调原生纯形四轨中右小指击键占比的最大值；低值表示最坏轨的此指负担更少。
+
+<a id="zh-benchmark-metric-nativeMaxFingerPeak"></a>
+
+**[70] 带调原生四轨最大单指峰值**：跨带调原生纯形四轨及所有手指取击键占比最大值；观察最坏轨的负载集中程度。
+
+<a id="zh-benchmark-metric-nativeTYBPeak"></a>
+
+**[71] 带调原生四轨 TYB 峰值**：带调原生纯形四轨中 T/Y/B 远伸食指键组的合计击键占比最大值；不等于两根食指总负载。
+
+<a id="zh-benchmark-metric-fourCodeCrossAffected"></a>
+
+**[72] 四码五截面平均跨词长受影响率**：各词长 Top 500/1000/2000/5000/10000 五个标准四码截面中，参与跨词长碰撞的词条比例，再对五截面平均；不是实际补辅终局选重率。
+
+<a id="zh-benchmark-metric-fourCodeCrossFirstChoiceLoss"></a>
+
+**[73] 四码五截面平均跨词长首选损失率**：同样五截面中，因为加入其他词长竞争而失去本词长首选的词条比例，取五截面平均；与「参与碰撞」不同，首选未变的词不计损失。
+
+<a id="zh-benchmark-toned"></a>
+
+**[T]** 带调主码含声调，后置为纯形辅；无调布局列通常汇总形／调辅两成员。v5～v5.2 无调八轨、带调纯形四轨，词长权重 1:3:1:1。表中是相应任务合同的模型值，不能将跨合同差异单独归因于声韵布局；各行边界见编号注释。
+
+<a id="zh-benchmark-missing"></a>
+
+**[?]** 「—」表示未发布或缺测，「不适用」表示不存在该生产合同，「未重选辅序」表示未做该成本点的独立搜索；均不是 0，不参评。单一有效列只能说明已知值，不能证明优于缺测方案。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 参考辅序为形 12/213/24、调 12/213/23。
+
+<a id="zh-benchmark-v52"></a>
+
+**[V]** v5.2 的具体定义见本行编号注释。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。
 
 #### 完整测评报告
 
@@ -806,9 +1100,9 @@ Numbers share the codes of their corresponding Han numerals. When Han candidates
 | Shape keys (bend/horizontal/left-falling/vertical/dot) | `AEUIO` | `AVUIO` |
 | Research syllables / occupied / vacant | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | Runtime vacant initial pairs | 29 | 13 |
-| M-T1 lower / guard | 15 / 19[1](#readme-note-en-benchmark-toned) | 15 / 20[1](#readme-note-en-benchmark-toned) |
+| M-T1 lower / guard | 15 / 19[T](#en-benchmark-toned) | 15 / 20[T](#en-benchmark-toned) |
 | CKT 6.1 v7 | 8.321061 | 9.104905 |
-| CKT v5.2 | 8.637805[2](#readme-note-en-benchmark-v52) | 9.203475[2](#readme-note-en-benchmark-v52) |
+| CKT v5.2 | 8.637805[V](#en-benchmark-v52) | 9.203475[V](#en-benchmark-v52) |
 | Keyboard map | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
 #### 冰雪莲道 · T2121-WSX4-G8-M15-NV-QR
@@ -902,99 +1196,393 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 This table uses frozen data for the four current production layouts, with KeyTao [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and Shoudao [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) as external controls.
 
-Stars rank untoned layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段); gold medals compare all layouts. Blue diamonds mark first/second among all layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), both untoned and toned. See the legend and comparability footnotes.
+Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
 
-| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26 | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21 | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
+| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M-R2 memory items | **15 / 19 (M-T1)**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **15 / 20 (M-T1)**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **40** ★★ | **41** ★ | 44 | 51 | Lower |
-| All/written/traditional-initial/final disorder A/I/D/V | 5 / 2 / 2 / 5[1](#readme-note-en-benchmark-toned) | 5 / 2 / 2 / 5[1](#readme-note-en-benchmark-toned) | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
-| Flying-key components (initials/zero-initial groups/finals) | **0 / 0 / 0**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **0 / 0 / 0**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | Lower |
-| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic audit | **100.000000**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **100.000000**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | Higher |
-| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic uniformity | 75.121291[1](#readme-note-en-benchmark-toned) | 74.831736[1](#readme-note-en-benchmark-toned) | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | Higher |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) unique codes/rate | **515 / 36.603%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **426 / 30.277%**[1](#readme-note-en-benchmark-toned) 🔹 | **399 / 100.000%** ★★ | 355 / 88.972% | **372 / 93.233%** ★ | 399 / 100.000% | Higher |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) collision buckets | 402[1](#readme-note-en-benchmark-toned) | 378[1](#readme-note-en-benchmark-toned) | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | Lower |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) affected syllables/rate | 1294 / 91.969%[1](#readme-note-en-benchmark-toned) | 1359 / 96.588%[1](#readme-note-en-benchmark-toned) | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | Lower |
-| Frequency-weighted S2 miss | 15.943%[1](#readme-note-en-benchmark-toned) | 18.020%[1](#readme-note-en-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | Lower |
-| S2 completion mean code length | 2.998938[1](#readme-note-en-benchmark-toned) | 3.041963[1](#readme-note-en-benchmark-toned) | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | Lower |
-| S2 completion center time (ms) | 203.165[1](#readme-note-en-benchmark-toned) | 209.892[1](#readme-note-en-benchmark-toned) | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | Lower |
-| S2 different-key same-finger rate | 7.255%[1](#readme-note-en-benchmark-toned) | 7.653%[1](#readme-note-en-benchmark-toned) | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | Lower |
-| [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) completion | **8.577115**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.923912**[1](#readme-note-en-benchmark-toned) 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | Lower |
-| [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) completion | **8.683308**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 9.238595[1](#readme-note-en-benchmark-toned) | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | Lower |
-| CKT v5 completion | **8.616889**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 9.206413[1](#readme-note-en-benchmark-toned) | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | Lower |
-| CKT v5.1 completion | **8.625747**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 9.201277[1](#readme-note-en-benchmark-toned) | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | Lower |
-| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent | 10.836324[1](#readme-note-en-benchmark-toned) | 10.987518[1](#readme-note-en-benchmark-toned) | **10.621373** ★★ 🔷 | —[3](#readme-note-en-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | Lower |
-| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent | 10.882708[1](#readme-note-en-benchmark-toned) | 11.046503[1](#readme-note-en-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-en-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | Lower |
-| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent | **10.034586**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-en-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | Lower |
-| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-en-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | Lower |
-| Eight-track aggregate selection rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
-| Eight-track first-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
-| Eight-track second-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
-| Daily left/right load and left share | **1099:1050 / 51.140%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-en-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | Closer to 50% |
-| Daily same-hand rate | 46.347%[1](#readme-note-en-benchmark-toned) | 49.232%[1](#readme-note-en-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | Lower; not a standalone speed claim |
-| Daily mean effective distance | 0.725059[1](#readme-note-en-benchmark-toned) | 0.806019[1](#readme-note-en-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | Lower |
-| 20-contract QAZ left-pinky peak | **12.539%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **15.488%**[1](#readme-note-en-benchmark-toned) 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | Lower |
-| 20-contract P-area right-pinky peak | 3.355%[1](#readme-note-en-benchmark-toned) | 4.516%[1](#readme-note-en-benchmark-toned) | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | Lower |
-| 20-contract maximum single-finger peak | **28.218%**[1](#readme-note-en-benchmark-toned) 🔹 | **25.279%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | Lower |
-| Daily pure-double-pinyin moving-hand score (punctuation included) | 126.615[1](#readme-note-en-benchmark-toned) | 113.116[1](#readme-note-en-benchmark-toned) | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | Higher |
-| S2 home-zone share | 41.966%[1](#readme-note-en-benchmark-toned) | 40.977%[1](#readme-note-en-benchmark-toned) | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | Higher |
-| 20-contract TYB index-finger peak | **12.779%**[1](#readme-note-en-benchmark-toned) 🔷 | 17.811%[1](#readme-note-en-benchmark-toned) | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | Lower |
-| 20-contract home-zone floor | 27.713%[1](#readme-note-en-benchmark-toned) | 26.826%[1](#readme-note-en-benchmark-toned) | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | Higher |
-| Inventory size (untoned / toned) | 1407[1](#readme-note-en-benchmark-toned) | 1407[1](#readme-note-en-benchmark-toned) | 399 | 399 | 399 | 399 | Distribution only |
-| Static vacancies (399 / 1407 inventory) | 31[1](#readme-note-en-benchmark-toned) | 15[1](#readme-note-en-benchmark-toned) | **147** ★★ 🔷 | **86** ★ 🔹 | 69 | 277 🥇 | Higher |
-| CKT 6.1 v7 completion | **8.321061**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 9.104905[1](#readme-note-en-benchmark-toned) | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[3](#readme-note-en-benchmark-missing) | Lower |
-| CKT 6.1 v7 cognitive costs ×2 | **7.862209**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 8.874152[1](#readme-note-en-benchmark-toned) | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[3](#readme-note-en-benchmark-missing) | Lower |
-| CKT 6.1 v7 cognitive costs ×3 | **7.563570**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 8.717146[1](#readme-note-en-benchmark-toned) | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[3](#readme-note-en-benchmark-missing) | Lower |
-| CKT 6.1 v7 cognitive costs ×5 | **7.185562**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.513791**[1](#readme-note-en-benchmark-toned) 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[3](#readme-note-en-benchmark-missing) | Lower |
-| CKT v5.2 completion[2](#readme-note-en-benchmark-v52) | **8.637805**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 9.203475[1](#readme-note-en-benchmark-toned) | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | Lower |
-| CKT v5.2 cognitive costs ×2 | **8.246902**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.949147**[1](#readme-note-en-benchmark-toned) 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | Lower |
-| CKT v5.2 cognitive costs ×3 | **7.983877**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.765617**[1](#readme-note-en-benchmark-toned) 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | Lower |
-| CKT v5.2 cognitive costs ×5 | **7.634934**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **8.516281**[1](#readme-note-en-benchmark-toned) 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | Lower |
-| v5.2 weighted motor time (ms) | **339.680**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 344.850[1](#readme-note-en-benchmark-toned) | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | Lower |
-| v5.2 weighted cognitive time (ms) | **55.632**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 82.723[1](#readme-note-en-benchmark-toned) | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | Lower |
-| v5.2 weighted effective time (ms) | **395.312**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 427.573[1](#readme-note-en-benchmark-toned) | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | Lower |
-| v5.2 first auxiliary rate | **15.788%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 21.725%[1](#readme-note-en-benchmark-toned) | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | Lower |
-| v5.2 second auxiliary rate | **2.352%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 4.719%[1](#readme-note-en-benchmark-toned) | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | Lower |
-| v5.2 third auxiliary rate | **0.000%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 0.668%[1](#readme-note-en-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | Lower |
-| v5.2 terminal selection rate | **0.184%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **0.209%**[1](#readme-note-en-benchmark-toned) 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | Lower |
-| v5.2 mean rejected candidates | **0.002133**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **0.002551**[1](#readme-note-en-benchmark-toned) 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | Lower |
-| v5.2 mean page actions | **0.000000**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 0.000007[1](#readme-note-en-benchmark-toned) | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | Lower |
-| v5.2 mean code keys | **3.762088**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **3.771123**[1](#readme-note-en-benchmark-toned) 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | Lower |
-| v5.2 point optimum ×1 (not production) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Lower |
-| v5.2 point optimum ×2 (not production) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Policy search not repeated[3](#readme-note-en-benchmark-missing) | Lower |
-| v5.2 terminal home-row share | 41.602%[1](#readme-note-en-benchmark-toned) | 40.387%[1](#readme-note-en-benchmark-toned) | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | Higher |
-| v5.2 terminal upper-row share | 33.776%[1](#readme-note-en-benchmark-toned) | 36.155%[1](#readme-note-en-benchmark-toned) | 39.611% | 33.274% | 32.858% | 40.950% | Distribution only |
-| v5.2 terminal lower-row share | 24.622%[1](#readme-note-en-benchmark-toned) | 23.458%[1](#readme-note-en-benchmark-toned) | 22.180% | 22.684% | 22.382% | 22.656% | Distribution only |
-| v5.2 terminal left-pinky load | **8.407%**[1](#readme-note-en-benchmark-toned) 🔹 | **7.801%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | Lower |
-| v5.2 terminal right-pinky load | 3.139%[1](#readme-note-en-benchmark-toned) | 3.822%[1](#readme-note-en-benchmark-toned) | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | Lower |
-| v5.2 terminal maximum finger load | 27.387%[1](#readme-note-en-benchmark-toned) | **24.561%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | Lower |
-| v5.2 terminal left-hand share | **52.407%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 57.458%[1](#readme-note-en-benchmark-toned) | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | Closer to 50% |
-| v5.2 terminal different-key same-finger rate | 10.000%[1](#readme-note-en-benchmark-toned) | 9.790%[1](#readme-note-en-benchmark-toned) | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | Lower |
-| v5.2 terminal same-finger rate | 13.693%[1](#readme-note-en-benchmark-toned) | 13.766%[1](#readme-note-en-benchmark-toned) | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | Lower |
-| v5.2 terminal same-hand rate | 48.691%[1](#readme-note-en-benchmark-toned) | 48.447%[1](#readme-note-en-benchmark-toned) | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | Lower |
-| v5.2 terminal hand alternation | 51.309%[1](#readme-note-en-benchmark-toned) | 51.553%[1](#readme-note-en-benchmark-toned) | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | Higher |
-| Toned native four-track home-row floor | **35.628%**[1](#readme-note-en-benchmark-toned) 🔹 | **37.645%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | Higher |
-| Toned native four-track left-pinky peak | **10.461%**[1](#readme-note-en-benchmark-toned) 🔹 | **9.049%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | Lower |
-| Toned native four-track right-pinky peak | **3.393%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | **4.359%**[1](#readme-note-en-benchmark-toned) 🔹 | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | Lower |
-| Toned native four-track maximum finger peak | **27.837%**[1](#readme-note-en-benchmark-toned) 🔹 | **26.146%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | Lower |
-| Toned native four-track TYB peak | **15.503%**[1](#readme-note-en-benchmark-toned) 🔹 | **15.446%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | N/A[3](#readme-note-en-benchmark-missing) | Lower |
-| Four-code five-cut mean cross-length affected rate | **4.555%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 7.013%[1](#readme-note-en-benchmark-toned) | **5.251%** ★★ 🔹 | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | Lower |
-| Four-code five-cut mean cross-length first-choice loss | **1.334%**[1](#readme-note-en-benchmark-toned) 🔷 🥇 | 2.137%[1](#readme-note-en-benchmark-toned) | **1.821%** ★★ 🔹 | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | —[3](#readme-note-en-benchmark-missing) | Lower |
+| Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | Lower within one ledger; no M-R2/M-T1 ranking |
+| All/written/traditional-initial/final disorder A/I/D/V [2](#en-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
+| Flying-key components (initials/zero-initial groups/finals) [3](#en-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | Lower |
+| FA-1 logic audit [4](#en-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | Higher |
+| LU-v1r logic uniformity [5](#en-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | Higher |
+| Occupied codes / syllable ratio U/N (399 / 1407 inventory) [6](#en-benchmark-metric-common399UniqueCodes) | 515 / 36.603% | 426 / 30.277% | **399 / 100.000%** ★★ 🔷 🥇 | 355 / 88.972% | **372 / 93.233%** ★ 🔹 | 399 / 100.000% 🥇 | Higher rate within the same inventory |
+| Syllable collision buckets (399 / 1407 inventory) [7](#en-benchmark-metric-common399CollisionBuckets) | 402 | 378 | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | Lower within the same inventory |
+| Affected syllables/rate (399 / 1407 inventory) [8](#en-benchmark-metric-common399AffectedSyllables) | 1294 / 91.969% | 1359 / 96.588% | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | Lower rate within the same inventory |
+| Frequency-weighted S2 miss [9](#en-benchmark-metric-s2FrequencyWeightedMiss) | 15.943% | 18.020% | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | Lower |
+| S2 completion mean code length [10](#en-benchmark-metric-s2CompletionMeanKeys) | 2.998938 | 3.041963 | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | Lower |
+| S2 completion center time (ms) [11](#en-benchmark-metric-s2CompletionCenterMs) | 203.165 | 209.892 | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | Lower |
+| S2 different-key same-finger rate [12](#en-benchmark-metric-s2DifferentKeySameFingerRate) | 7.255% | 7.653% | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | Lower |
+| CKT v3 completion [13](#en-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | Lower |
+| CKT v4 completion [14](#en-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | Lower |
+| CKT v5 completion [15](#en-benchmark-metric-cktV5) | **8.616889** 🔷 🥇 | 9.206413 | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | Lower |
+| CKT v5.1 completion [16](#en-benchmark-metric-cktV51) | **8.625747** 🔷 🥇 | 9.201277 | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | Lower |
+| A7E-v3 ensemble equivalent [17](#en-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | Lower |
+| A7E-v4 ensemble equivalent [18](#en-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | Lower |
+| A7E-v5 ensemble equivalent [19](#en-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | Lower |
+| A7E-v6-CW150 [20](#en-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | Lower |
+| Eight-track aggregate selection rate (CKT v4) [21](#en-benchmark-metric-aggregateSelectionRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
+| Eight-track first-auxiliary rate (CKT v4) [22](#en-benchmark-metric-aggregateFirstAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
+| Eight-track second-auxiliary rate (CKT v4) [23](#en-benchmark-metric-aggregateSecondAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
+| Daily left/right load and left share [24](#en-benchmark-metric-dailyLeftRightLoad) | **1099:1050 / 51.140%** 🔷 🥇 | 1281:868 / 59.609% | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | Closer to 50% |
+| Daily same-hand rate [25](#en-benchmark-metric-dailySameHandRate) | 46.347% | 49.232% | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | Lower; not a standalone speed claim |
+| Daily mean effective distance [26](#en-benchmark-metric-dailyMeanEffectiveDistance) | 0.725059 | 0.806019 | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | Lower |
+| 20-contract QAZ left-pinky peak [27](#en-benchmark-metric-leftPinkyQAZPeak20Contracts) | **12.539%** 🔷 🥇 | **15.488%** 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | Lower |
+| 20-contract P-area right-pinky peak [28](#en-benchmark-metric-rightPinkyPeak20Contracts) | 3.355% | 4.516% | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | Lower |
+| 20-contract maximum single-finger peak [29](#en-benchmark-metric-maxFingerPeak20Contracts) | **28.218%** 🔹 | **25.279%** 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | Lower |
+| Daily pure-double-pinyin moving-hand score (punctuation included) [30](#en-benchmark-metric-dailyEightScenarioMovingHand) | 126.615 | 113.116 | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | Higher |
+| S2 home-zone share [31](#en-benchmark-metric-homeShareS2) | 41.966% | 40.977% | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | Higher |
+| 20-contract TYB index-finger peak [32](#en-benchmark-metric-indexFingerTYBPeak20Contracts) | **12.779%** 🔷 | 17.811% | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | Lower |
+| Full two-shape-auxiliary home-row floor (character / word2) [33](#en-benchmark-metric-homeFloor20Contracts) | 27.713% | 26.826% | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | Higher |
+| Inventory size (untoned / toned) [34](#en-benchmark-metric-legalSyllables) | 1407 | 1407 | 399 | 399 | 399 | 399 | Distribution only |
+| Static vacancies (399 / 1407 inventory) [35](#en-benchmark-metric-staticVacancies) | 31 / 546 (5.678%) | 15 / 441 (3.401%) | 147 / 546 (26.923%) | 86 / 441 (19.501%) | 69 / 441 (15.646%) | 277 / 676 (40.976%) | Distribution only |
+| CKT 6.1 v7 completion [36](#en-benchmark-metric-cktV61) | **8.321061** 🔷 🥇 | 9.104905 | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[?](#en-benchmark-missing) | Lower |
+| CKT 6.1 v7 cognitive costs ×2 [37](#en-benchmark-metric-cktV61CostDoubled) | **7.862209** 🔷 🥇 | 8.874152 | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[?](#en-benchmark-missing) | Lower |
+| CKT 6.1 v7 cognitive costs ×3 [38](#en-benchmark-metric-cktV61CostTripled) | **7.563570** 🔷 🥇 | 8.717146 | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[?](#en-benchmark-missing) | Lower |
+| CKT 6.1 v7 cognitive costs ×5 [39](#en-benchmark-metric-cktV61CostQuintupled) | **7.185562** 🔷 🥇 | **8.513791** 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[?](#en-benchmark-missing) | Lower |
+| CKT v5.2 completion [40](#en-benchmark-metric-cktV52) | **8.637805** 🔷 🥇 | 9.203475 | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | Lower |
+| CKT v5.2 cognitive costs ×2 [41](#en-benchmark-metric-cktV52CostDoubled) | **8.246902** 🔷 🥇 | **8.949147** 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | Lower |
+| CKT v5.2 cognitive costs ×3 [42](#en-benchmark-metric-cktV52CostTripled) | **7.983877** 🔷 🥇 | **8.765617** 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | Lower |
+| CKT v5.2 cognitive costs ×5 [43](#en-benchmark-metric-cktV52CostQuintupled) | **7.634934** 🔷 🥇 | **8.516281** 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | Lower |
+| v5.2 weighted motor time (ms) [44](#en-benchmark-metric-v52MotorUpperMs) | **339.680** 🔷 🥇 | 344.850 | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | Lower |
+| v5.2 weighted cognitive time (ms) [45](#en-benchmark-metric-v52CognitiveMs) | **55.632** 🔷 🥇 | 82.723 | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | Lower |
+| v5.2 weighted effective time (ms) [46](#en-benchmark-metric-v52EffectiveMs) | **395.312** 🔷 🥇 | 427.573 | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | Lower |
+| v5.2 first auxiliary rate [47](#en-benchmark-metric-v52FirstAuxRate) | **15.788%** 🔷 🥇 | 21.725% | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | Lower |
+| v5.2 second auxiliary rate [48](#en-benchmark-metric-v52SecondAuxRate) | **2.352%** 🔷 🥇 | 4.719% | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | Lower |
+| v5.2 third auxiliary rate [49](#en-benchmark-metric-v52ThirdAuxRate) | **0.000%** 🔷 🥇 | 0.668% | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | Lower |
+| v5.2 terminal selection rate [50](#en-benchmark-metric-v52SelectionRate) | **0.184%** 🔷 🥇 | **0.209%** 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | Lower |
+| v5.2 mean rejected candidates [51](#en-benchmark-metric-v52MeanRejectedCandidates) | **0.002133** 🔷 🥇 | **0.002551** 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | Lower |
+| v5.2 mean page actions [52](#en-benchmark-metric-v52MeanPageActions) | **0.000000** 🔷 🥇 | 0.000007 | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | Lower |
+| v5.2 mean code keys [53](#en-benchmark-metric-v52MeanKeys) | **3.762088** 🔷 🥇 | **3.771123** 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | Lower |
+| v5.2 point optimum ×1 (not production) [54](#en-benchmark-metric-v52PointOptimalDefault) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Lower |
+| v5.2 point optimum ×2 (not production) [55](#en-benchmark-metric-v52PointOptimalDoubled) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Policy search not repeated[?](#en-benchmark-missing) | Lower |
+| v5.2 terminal home-row share [56](#en-benchmark-metric-terminalHome) | 41.602% | 40.387% | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | Higher |
+| v5.2 terminal upper-row share [57](#en-benchmark-metric-terminalUpper) | 33.776% | 36.155% | 39.611% | 33.274% | 32.858% | 40.950% | Distribution only |
+| v5.2 terminal lower-row share [58](#en-benchmark-metric-terminalLower) | 24.622% | 23.458% | 22.180% | 22.684% | 22.382% | 22.656% | Distribution only |
+| v5.2 terminal left-pinky load [59](#en-benchmark-metric-terminalLeftPinky) | **8.407%** 🔹 | **7.801%** 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | Lower |
+| v5.2 terminal right-pinky load [60](#en-benchmark-metric-terminalRightPinky) | 3.139% | 3.822% | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | Lower |
+| v5.2 terminal maximum finger load [61](#en-benchmark-metric-terminalMaxFinger) | 27.387% | **24.561%** 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | Lower |
+| v5.2 terminal left-hand share [62](#en-benchmark-metric-terminalLeftShare) | **52.407%** 🔷 🥇 | 57.458% | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | Closer to 50% |
+| v5.2 terminal different-key same-finger rate [63](#en-benchmark-metric-terminalDifferentKeySameFinger) | 10.000% | 9.790% | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | Lower |
+| v5.2 terminal same-finger rate [64](#en-benchmark-metric-terminalSameFinger) | 13.693% | 13.766% | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | Lower |
+| v5.2 terminal same-hand rate [65](#en-benchmark-metric-terminalSameHand) | 48.691% | 48.447% | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | Lower |
+| v5.2 terminal hand alternation [66](#en-benchmark-metric-terminalAlternation) | 51.309% | 51.553% | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | Higher |
+| Toned native four-track home-row floor [67](#en-benchmark-metric-nativeHomeFloor) | **35.628%** 🔹 | **37.645%** 🔷 🥇 | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | Higher |
+| Toned native four-track left-pinky peak [68](#en-benchmark-metric-nativeLeftPinkyPeak) | **10.461%** 🔹 | **9.049%** 🔷 🥇 | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | Lower |
+| Toned native four-track right-pinky peak [69](#en-benchmark-metric-nativeRightPinkyPeak) | **3.393%** 🔷 🥇 | **4.359%** 🔹 | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | Lower |
+| Toned native four-track maximum finger peak [70](#en-benchmark-metric-nativeMaxFingerPeak) | **27.837%** 🔹 | **26.146%** 🔷 🥇 | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | Lower |
+| Toned native four-track TYB peak [71](#en-benchmark-metric-nativeTYBPeak) | **15.503%** 🔹 | **15.446%** 🔷 🥇 | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | N/A[?](#en-benchmark-missing) | Lower |
+| Four-code five-cut mean cross-length affected rate [72](#en-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | Lower |
+| Four-code five-cut mean cross-length first-choice loss [73](#en-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | Lower |
 
-★★/★ rank all untoned layouts shown except Shoudao [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段). 🔷/🔹 mark first/second among every layout shown except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), including both untoned and toned layouts. 🥇 compares every valid value, including [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) and toned layouts. Groups are independent, ties use competition ranking, and missing/inapplicable values and distribution-only rows do not compete. Cross-contract rankings compare the stated model values; see footnotes.
+★★/★: first/second among untoned layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段). 🔷/🔹: first/second among comparable layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段). 🥇: best comparable valid value including [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.
 
 CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.
 
-<a id="readme-note-en-benchmark-toned"></a>
+#### Metric notes (English)
 
-**[1]** Toned columns adapt the page's original formulas: tone contributes inside the two-key main code, followed only by shape auxiliaries. Untoned layouts use eight shape/tone ensemble tracks; toned v5–v5.2 use four shape-only tracks, with 1:3:1:1 length weights. Values describe task costs across contracts, not a controlled layout/auxiliary ablation ranking. M-T1 lower/guard differs from M-R2; A/I/D/V count components whose actual key set differs from the same-letter home key: D covers 18 traditional single-letter initials; I adds W/Y and A adds A/E/O. Toned V counts a vowel displaced in any legal tone. A/I are diagnostic; ranking still uses D+V. The [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) cells use 1407 legal toned syllables for toned layouts; distinct codes mean occupied buckets, so denominators and collision counts differ. FA/LU, S2, A7E and 20-contract loads use the page's tone-aware adaptations without repeating embedded tone strokes. S2 completion uses each five-key enumeration suffix; toned time is sound.upperMs. [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 use the page's adapted eight tracks with τ=600 and first/second auxiliary costs of 300 ms; v5 onwards use native four-track shape-only contracts. Twenty-contract and native terminal loads are reported separately.
+<a id="en-benchmark-metric-M-R2"></a>
 
-<a id="readme-note-en-benchmark-missing"></a>
+**[1] Memory ledger M-R2 / M-T1**：Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Different ledgers: toned values do not compete here. Neither measures learning time.
 
-**[3]** All six columns now participate in v5.2 default/scaled costs, timing, auxiliary/selection rates and terminal loads. Four untoned layouts are replayed against the same frozen corpus and error model; toned layouts retain four native shape tracks. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 uses the frozen reference policies. N/A denotes a different/inapplicable contract. Policy search not repeated means no separate point-optimal policy search; production robust-policy scores are not substituted. Remaining dashes denote unpublished audit counts, not zero, and do not compete.
+<a id="en-benchmark-metric-initialDisorderAIDV"></a>
 
-<a id="readme-note-en-benchmark-v52"></a>
+**[2] All/written/traditional-initial/final disorder A/I/D/V**：D counts displaced traditional single-letter initials (18); I adds W/Y and A adds A/E/O carriers. V counts displaced a/e/i/o/u categories. Extra contextual keys also count as displacement; toned V counts any legal tone displacement once. Awards use D+V only; A/I are diagnostic.
 
-**[2]** CKT v5.2 preserves v5.1 routing, policies, pools and length weights while applying block success/error costs to long codes. Cost multipliers scale all cognitive terms for both candidate and same-mode [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) reference, keeping motor costs and production policies fixed, before trackwise fourth-power normalization. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 is 10. These are model costs, not human speed or 5000-character measured code lengths.
+<a id="en-benchmark-metric-flyingKeyComponents"></a>
+
+**[3] Flying-key components (initials/zero-initial groups/finals)**：Counts of initials / zero-initial groups / finals requiring context-dependent physical keys. Rank by their sum, not keystrokes or usage frequency.
+
+<a id="en-benchmark-metric-logicAuditFA1"></a>
+
+**[4] FA-1 logic audit**：Frequency-weighted dominant-key consistency over four decomposition templates; 100 is full consistency under these templates. Toned variants condition rhymes on tone. This is not learning difficulty or speed.
+
+<a id="en-benchmark-metric-logicUniformityLUv1r"></a>
+
+**[5] LU-v1r logic uniformity**：Rule-consistency score: 55% factor consistency, 30% rhyme-rule support and 15% onset regularity, out of 100. Toned variants retain templates and weights with tone-conditioned rhymes. Not key-load uniformity.
+
+<a id="en-benchmark-metric-common399UniqueCodes"></a>
+
+**[6] Occupied codes / syllable ratio U/N (399 / 1407 inventory)**：U (formerly unique codes) counts occupied distinct two-key buckets, not collision-free syllables. Rate = U / inventory size: 399 untoned, 1407 toned. Higher rate is better within the same inventory only; toned and untoned values do not compete. 515/1407 must not beat 399/399.
+
+<a id="en-benchmark-metric-common399CollisionBuckets"></a>
+
+**[7] Syllable collision buckets (399 / 1407 inventory)**：Number of two-key buckets containing at least two syllables. Lower within the same inventory; bucket sizes vary, so this is not the affected-syllable count. No toned/untoned awards across inventories.
+
+<a id="en-benchmark-metric-common399AffectedSyllables"></a>
+
+**[8] Affected syllables/rate (399 / 1407 inventory)**：Total syllables in collision buckets, including each bucket's first choice, and their inventory share. Not collision excess N−U. Denominator: 399 untoned, 1407 toned. Awards stay within the same inventory.
+
+<a id="en-benchmark-metric-s2FrequencyWeightedMiss"></a>
+
+**[9] Frequency-weighted S2 miss**：S2 is the bare two-key syllable track. Miss is frozen frequency mass not ranked first in its bucket. Toned variants split each untoned syllable's weight by tone frequency. Not collision-bucket share or human error rate.
+
+<a id="en-benchmark-metric-s2CompletionMeanKeys"></a>
+
+**[10] S2 completion mean code length**：Mean code length after appending equal-width base-five enumeration suffixes to every syllable in a colliding bucket, including its first choice. Frequency-weighted; uses each layout's five-key enumeration, not real shape auxiliaries or a repeated tone.
+
+<a id="en-benchmark-metric-s2CompletionCenterMs"></a>
+
+**[11] S2 completion center time (ms)**：CKT model time for the rule-completed S2 strings, in ms; toned values use source sound.upperMs. A task-cost comparison, not observed human time per Chinese character.
+
+<a id="en-benchmark-metric-s2DifferentKeySameFingerRate"></a>
+
+**[12] S2 different-key same-finger rate**：Frequency-weighted share of bare syllable pairs using different keys on the same finger; excludes repeated keys. Lower is an ergonomic objective, not proof of greater speed.
+
+<a id="en-benchmark-metric-cktV3"></a>
+
+**[13] CKT v3 completion**：Historical completion model with independent word-length pools, older CKT and auxiliary/selection cognition. Length weights 1:3:1:1, fourth-power normalization, [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. Does not include v4 cross-length competition.
+
+<a id="en-benchmark-metric-cktV4"></a>
+
+**[14] CKT v4 completion**：Model score with native routes, shared four-key pools, staged auxiliaries, scanning and paging. Motor plus cognitive costs are normalized per track against [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and combined by a weighted fourth-power mean. Lower means lower modeled task cost.
+
+<a id="en-benchmark-metric-cktV5"></a>
+
+**[15] CKT v5 completion**：Retains the v4 completion task with v5 long-code motor/error handling. Eight shape/tone tracks untoned, four shape-only tracks toned. Models and references differ across versions; do not subtract their scores.
+
+<a id="en-benchmark-metric-cktV51"></a>
+
+**[16] CKT v5.1 completion**：v5.1 uses its published routes, candidate pools and layout-specific production policies. It is the v5.2 comparison baseline; auxiliary-policy gains are not isolated initial/final-layout gains.
+
+<a id="en-benchmark-metric-ensembleV3"></a>
+
+**[17] A7E-v3 ensemble equivalent**：Historical A7E-v3 ensemble over frozen contracts, combining public keystroke-equivalent and geometry models. Not completion CKT v3. Compare within this version; missing values are not zero.
+
+<a id="en-benchmark-metric-ensembleV4"></a>
+
+**[18] A7E-v4 ensemble equivalent**：A7E-v4 uses its frozen contract weights, reference frontier and fourth-order generalized mean; public keystroke equivalents and geometry each contribute half. Not CKT v4 or milliseconds.
+
+<a id="en-benchmark-metric-ensembleV5"></a>
+
+**[19] A7E-v5 ensemble equivalent**：A7E-v5 scores 20 fixed encoding contracts using older CKT only, with its versioned weights, long-code guard and frozen references. Not native staged-completion CKT v5.
+
+<a id="en-benchmark-metric-ensembleV6CW150"></a>
+
+**[20] A7E-v6-CW150**：19 character/word contracts, excluding abstract S2. Each track adds 150 ms × non-first rate to CKT, then uses character/word-balanced weights and a fourth-power mean; [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. 150 ms is a scenario parameter.
+
+<a id="en-benchmark-metric-aggregateSelectionRate"></a>
+
+**[21] Eight-track aggregate selection rate (CKT v4)**：Frequency mass still non-first at the terminal CKT v4 stage, aggregated over eight shape/tone and length tracks with 1:3:1:1 weights. Not v5.2 selection; toned aggregates remain missing when unpublished.
+
+<a id="en-benchmark-metric-aggregateFirstAuxRate"></a>
+
+**[22] Eight-track first-auxiliary rate (CKT v4)**：Weighted frequency share needing the first auxiliary in the eight CKT v4 tracks; length weights 1:3:1:1. Lower means fewer such steps, not necessarily faster total input.
+
+<a id="en-benchmark-metric-aggregateSecondAuxRate"></a>
+
+**[23] Eight-track second-auxiliary rate (CKT v4)**：Weighted frequency share needing the second auxiliary in the eight CKT v4 tracks; weights 1:3:1:1. Denominator is all items, not just those using a first auxiliary.
+
+<a id="en-benchmark-metric-dailyLeftRightLoad"></a>
+
+**[24] Daily left/right load and left share**：Same daily eight-scenario corpus, 2149 strokes: left count:right count / left share. Includes punctuation, excludes auxiliaries, space and selection. Closeness to 50% measures hand balance only.
+
+<a id="en-benchmark-metric-dailySameHandRate"></a>
+
+**[25] Daily same-hand rate**：Share of adjacent daily-corpus strokes assigned to the same hand. Lower means more hand alternation; repeats, rolls and distances still affect speed.
+
+<a id="en-benchmark-metric-dailyMeanEffectiveDistance"></a>
+
+**[26] Daily mean effective distance**：Mean effective movement distance while the moving-hand model tracks hand positions through the daily corpus. Model distance units, not centimeters or time.
+
+<a id="en-benchmark-metric-leftPinkyQAZPeak20Contracts"></a>
+
+**[27] 20-contract QAZ left-pinky peak**：Maximum Q/A/Z left-pinky key-group share across 20 frozen contracts. Each share uses that contract's total strokes, not characters; lower limits worst-case burden.
+
+<a id="en-benchmark-metric-rightPinkyPeak20Contracts"></a>
+
+**[28] 20-contract P-area right-pinky peak**：Maximum right-pinky P-area stroke share across 20 contracts, including right-side punctuation keys assigned by the model. Not just the P key count.
+
+<a id="en-benchmark-metric-maxFingerPeak20Contracts"></a>
+
+**[29] 20-contract maximum single-finger peak**：Maximum per-finger stroke share over all fingers and all 20 contracts. Lower reduces concentration; it does not alone establish comfort for other fingers.
+
+<a id="en-benchmark-metric-dailyEightScenarioMovingHand"></a>
+
+**[30] Daily pure-double-pinyin moving-hand score (punctuation included)**：Moving-hand model score for the same 2149-stroke daily corpus; higher is better by the source definition. Includes punctuation, excludes auxiliaries, space and selection. Not characters per minute.
+
+<a id="en-benchmark-metric-homeShareS2"></a>
+
+**[31] S2 home-zone share**：Frozen-syllable-weighted stroke share on the model's home-row key set in bare S2. Higher means more home-row use, not greater overall speed.
+
+<a id="en-benchmark-metric-indexFingerTYBPeak20Contracts"></a>
+
+**[32] 20-contract TYB index-finger peak**：Maximum combined T/Y/B far-reach index-key share across 20 contracts. Not the load of all index-finger keys; lower means fewer strokes on this reach group.
+
+<a id="en-benchmark-metric-homeFloor20Contracts"></a>
+
+**[33] Full two-shape-auxiliary home-row floor (character / word2)**：Source shape-auxiliary home-row floor: min(C4-Snow.home, WX-Snow-12.home), the lower home-row share of full-two-shape-auxiliary character and two-word contracts. Not the minimum of all 20 contracts or the v5.2 stopping-stage result.
+
+<a id="en-benchmark-metric-legalSyllables"></a>
+
+**[34] Inventory size (untoned / toned)**：399 Common399 syllables untoned, 1407 legal tone-marked syllables toned. Counts encoded objects, not key-space capacity. Descriptive only.
+
+<a id="en-benchmark-metric-staticVacancies"></a>
+
+**[35] Static vacancies (399 / 1407 inventory)**：Vacancies = two-key capacity − occupied buckets U. Shown as empty/capacity (empty rate): current Huandao 31/546 (21×26, 5.678%), Liandao 15/441 (21×21, 3.401%), not /1407. Empty slots may host shortcuts, but collisions can also create vacancies; no monotonic quality ranking or awards. Research inventory differs from the runtime dictionary and onset-onset vacant buckets.
+
+<a id="en-benchmark-metric-cktV61"></a>
+
+**[36] CKT 6.1 v7 completion**：Corrected CKT 6.1 v7 uses five tracks, including words of 5+ characters, with capacity-specific frozen q. Classic Jiandao/Sanpin mean score is 10 at each cognitive multiplier. Untoned layout columns average final shape/tone member scores. [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) is missing; do not subtract v5.2 scores.
+
+<a id="en-benchmark-metric-cktV61CostDoubled"></a>
+
+**[37] CKT 6.1 v7 cognitive costs ×2**：CKT 6.1 v7 at cognitive costs ×2: scale all cognitive terms for both candidate and matching reference tracks by 2; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-cktV61CostTripled"></a>
+
+**[38] CKT 6.1 v7 cognitive costs ×3**：CKT 6.1 v7 at cognitive costs ×3: scale all cognitive terms for both candidate and matching reference tracks by 3; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-cktV61CostQuintupled"></a>
+
+**[39] CKT 6.1 v7 cognitive costs ×5**：CKT 6.1 v7 at cognitive costs ×5: scale all cognitive terms for both candidate and matching reference tracks by 5; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-cktV52"></a>
+
+**[40] CKT v5.2 completion**：Keeps v5.1 routing, pools and production policies; long codes use block success/error costs: Q5=Q4(ABCD)×Q2(DE), Q6=Q4(ABCD)×Q3(DEF). Fourth-power aggregation after per-track [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) normalization, [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. Not measured speed.
+
+<a id="en-benchmark-metric-cktV52CostDoubled"></a>
+
+**[41] CKT v5.2 cognitive costs ×2**：CKT v5.2 at cognitive costs ×2: scale all cognitive terms for both candidate and matching reference tracks by 2; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-cktV52CostTripled"></a>
+
+**[42] CKT v5.2 cognitive costs ×3**：CKT v5.2 at cognitive costs ×3: scale all cognitive terms for both candidate and matching reference tracks by 3; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-cktV52CostQuintupled"></a>
+
+**[43] CKT v5.2 cognitive costs ×5**：CKT v5.2 at cognitive costs ×5: scale all cognitive terms for both candidate and matching reference tracks by 5; keep motor costs and production policies fixed, then normalize within this version. Neither score multiplication nor policy reselection.
+
+<a id="en-benchmark-metric-v52MotorUpperMs"></a>
+
+**[44] v5.2 weighted motor time (ms)**：v5.2 frequency-weighted motor and error-recovery model time, then averaged with 1:3:1:1 length weights. Excludes auxiliary recall, scanning and paging cognition. Not input-method response latency.
+
+<a id="en-benchmark-metric-v52CognitiveMs"></a>
+
+**[45] v5.2 weighted cognitive time (ms)**：Weighted auxiliary recall and candidate handling. Defaults: 300 ms per auxiliary, 600 ms non-first decision, 50 ms per rejected candidate, 300 ms per page; page size 6. Scenario assumptions, not measured human constants.
+
+<a id="en-benchmark-metric-v52EffectiveMs"></a>
+
+**[46] v5.2 weighted effective time (ms)**：Weighted effective time = motor + cognitive time, ms per model item. Length weights are not a per-character denominator; 60000 divided by this is not Chinese characters per minute.
+
+<a id="en-benchmark-metric-v52FirstAuxRate"></a>
+
+**[47] v5.2 first auxiliary rate**：Frequency mass using auxiliary 1 in v5.2, over all items rather than previous-stage residuals; length weights 1:3:1:1. Main-code completion is not an auxiliary. Zero may mean no such stage or no demand, unlike missing data.
+
+<a id="en-benchmark-metric-v52SecondAuxRate"></a>
+
+**[48] v5.2 second auxiliary rate**：Frequency mass using auxiliary 2 in v5.2, over all items rather than previous-stage residuals; length weights 1:3:1:1. Main-code completion is not an auxiliary. Zero may mean no such stage or no demand, unlike missing data.
+
+<a id="en-benchmark-metric-v52ThirdAuxRate"></a>
+
+**[49] v5.2 third auxiliary rate**：Frequency mass using auxiliary 3 in v5.2, over all items rather than previous-stage residuals; length weights 1:3:1:1. Main-code completion is not an auxiliary. Zero may mean no such stage or no demand, unlike missing data.
+
+<a id="en-benchmark-metric-v52SelectionRate"></a>
+
+**[50] v5.2 terminal selection rate**：Frequency mass still non-first after all available v5.2 auxiliary stages, divided by all item mass. Not bare-code miss or the v4 two-auxiliary observation.
+
+<a id="en-benchmark-metric-v52MeanRejectedCandidates"></a>
+
+**[51] v5.2 mean rejected candidates**：Frequency-weighted expected rejected candidates r−1 before terminal target rank r, including zero for first choices. Not conditional on selection and not the selection rate.
+
+<a id="en-benchmark-metric-v52MeanPageActions"></a>
+
+**[52] v5.2 mean page actions**：Expected page actions floor((r−1)/6), frequency-weighted over all items including zeros. Cannot be recovered from mean candidate rank alone.
+
+<a id="en-benchmark-metric-v52MeanKeys"></a>
+
+**[53] v5.2 mean code keys**：Weighted code-string length at each modeled stopping stage, including main code and used auxiliaries. Excludes full-text punctuation, Shift, spaces and selection actions; not total physical strokes per character.
+
+<a id="en-benchmark-metric-v52PointOptimalDefault"></a>
+
+**[54] v5.2 point optimum ×1 (not production)**：v5.2 score after a separate auxiliary-policy search at default cognitive costs. May differ from the robust production policy. An unperformed search is missing data, not a production-score substitute.
+
+<a id="en-benchmark-metric-v52PointOptimalDoubled"></a>
+
+**[55] v5.2 point optimum ×2 (not production)**：v5.2 score from a separate policy search at doubled cognitive costs. Unlike the ×2 row, which retains production policies. Not measured speed.
+
+<a id="en-benchmark-metric-terminalHome"></a>
+
+**[56] v5.2 terminal home-row share**：Home-row share of code strokes accumulated at actual v5.2 stopping stages. Higher means less off-home-row use, a local ergonomic objective only.
+
+<a id="en-benchmark-metric-terminalUpper"></a>
+
+**[57] v5.2 terminal upper-row share**：Upper-row share of terminal v5.2 code strokes. Describes row distribution with home/lower shares; less is not automatically better without key/finger context. No awards.
+
+<a id="en-benchmark-metric-terminalLower"></a>
+
+**[58] v5.2 terminal lower-row share**：Lower-row share of terminal v5.2 code strokes, descriptive only. Row share alone does not establish comfort or speed. No awards.
+
+<a id="en-benchmark-metric-terminalLeftPinky"></a>
+
+**[59] v5.2 terminal left-pinky load**：Left-pinky share of terminal v5.2 code strokes, including used auxiliaries. Not the worst peak across 20 fixed contracts. Lower reduces this finger's burden.
+
+<a id="en-benchmark-metric-terminalRightPinky"></a>
+
+**[60] v5.2 terminal right-pinky load**：Right-pinky share of terminal v5.2 code strokes. Lower targets this finger's burden, not necessarily minimum total cost.
+
+<a id="en-benchmark-metric-terminalMaxFinger"></a>
+
+**[61] v5.2 terminal maximum finger load**：Largest finger share in the aggregate terminal v5.2 code load. Measures concentration; not the mean of per-item maximum finger shares.
+
+<a id="en-benchmark-metric-terminalLeftShare"></a>
+
+**[62] v5.2 terminal left-hand share**：Left-hand share of terminal v5.2 code strokes. Rank by absolute distance from 50%, not by raw ascending or descending share.
+
+<a id="en-benchmark-metric-terminalDifferentKeySameFinger"></a>
+
+**[63] v5.2 terminal different-key same-finger rate**：Weighted adjacent transitions within terminal v5.2 strings using different keys on the same finger; excludes repeated keys. Lower reduces this transition type only.
+
+<a id="en-benchmark-metric-terminalSameFinger"></a>
+
+**[64] v5.2 terminal same-finger rate**：Terminal v5.2 same-finger transition share, including repeated keys; therefore usually above different-key same-finger share. A local ergonomic target; repeated keys are not invariably slow.
+
+<a id="en-benchmark-metric-terminalSameHand"></a>
+
+**[65] v5.2 terminal same-hand rate**：Same-hand transition share within terminal v5.2 strings, complementary to alternation. Lower means more hand switching, not independently greater speed.
+
+<a id="en-benchmark-metric-terminalAlternation"></a>
+
+**[66] v5.2 terminal hand alternation**：Terminal v5.2 hand-switching share = 1 − same-hand share. Complementary measures, not two independent advantages to add together.
+
+<a id="en-benchmark-metric-nativeHomeFloor"></a>
+
+**[67] Toned native four-track home-row floor**：Minimum home-row stroke share over the four native toned shape tracks (character, word2/3/4). Higher improves the worst track's home-row use. Untoned: N/A.
+
+<a id="en-benchmark-metric-nativeLeftPinkyPeak"></a>
+
+**[68] Toned native four-track left-pinky peak**：Maximum left-pinky stroke share over the four native toned shape tracks. Each track uses code strokes as denominator; not the 20-contract peak.
+
+<a id="en-benchmark-metric-nativeRightPinkyPeak"></a>
+
+**[69] Toned native four-track right-pinky peak**：Maximum right-pinky stroke share over the four native toned shape tracks. Lower reduces this finger's worst-track burden.
+
+<a id="en-benchmark-metric-nativeMaxFingerPeak"></a>
+
+**[70] Toned native four-track maximum finger peak**：Maximum finger stroke share across all fingers and four native toned shape tracks. Measures worst-track load concentration.
+
+<a id="en-benchmark-metric-nativeTYBPeak"></a>
+
+**[71] Toned native four-track TYB peak**：Maximum combined T/Y/B reach-key share across four native toned shape tracks. Not the full load of both index fingers.
+
+<a id="en-benchmark-metric-fourCodeCrossAffected"></a>
+
+**[72] Four-code five-cut mean cross-length affected rate**：Mean over five standard four-key cuts (Top 500/1000/2000/5000/10000 per length) of the item share in cross-length collisions. Not actual terminal selection after auxiliaries.
+
+<a id="en-benchmark-metric-fourCodeCrossFirstChoiceLoss"></a>
+
+**[73] Four-code five-cut mean cross-length first-choice loss**：Mean share over the same five cuts losing their within-length first choice when other lengths join the pool. Unlike affected share, a collision with unchanged first choice is not a loss.
+
+<a id="en-benchmark-toned"></a>
+
+**[T]** Toned main codes include tone and use shape auxiliaries only; untoned layout columns usually aggregate shape/tone members. v5–v5.2 use eight untoned or four toned tracks, with 1:3:1:1 length weights. These are contract-specific model values; cross-contract differences do not isolate layout effects. See each numbered note.
+
+<a id="en-benchmark-missing"></a>
+
+**[?]** A dash means unpublished/missing; N/A means no such production contract; policy search not repeated means no separate search at that cost point. None is zero or eligible for awards. One available column does not establish superiority over missing layouts. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 uses reference policies shape 12/213/24 and tone 12/213/23.
+
+<a id="en-benchmark-v52"></a>
+
+**[V]** See the numbered v5.2 note for its definition. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.
 
 #### Complete benchmark reports
 
@@ -1240,9 +1828,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 形義序（折橫撇豎點） | `AEUIO` | `AVUIO` |
 | 研究音節／占用桶／靜態空桶 | 1407 / 515 / 31 | 1407 / 426 / 15 |
 | 執行時可用聲聲空桶 | 29 | 13 |
-| 記憶下限／守門 M-T1 | 15 / 19[1](#readme-note-zht-benchmark-toned) | 15 / 20[1](#readme-note-zht-benchmark-toned) |
+| 記憶下限／守門 M-T1 | 15 / 19[T](#zht-benchmark-toned) | 15 / 20[T](#zht-benchmark-toned) |
 | CKT 6.1 v7 | 8.321061 | 9.104905 |
-| CKT v5.2 | 8.637805[2](#readme-note-zht-benchmark-v52) | 9.203475[2](#readme-note-zht-benchmark-v52) |
+| CKT v5.2 | 8.637805[V](#zht-benchmark-v52) | 9.203475[V](#zht-benchmark-v52) |
 | 鍵位圖 | [SVG](lua/snow/keymaps/snow_huandao.svg) | [SVG](lua/snow/keymaps/snow_liandao.svg) |
 
 #### 冰雪莲道 · T2121-WSX4-G8-M15-NV-QR
@@ -1336,99 +1924,393 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 下表使用目前四份生產布局的凍結資料，並以原鍵道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 作為外部參照。
 
-無調除首道外評星，全部方案比較金牌；除首道外全部方案按排名標藍色菱形（含無調與帶調）。並列與可比性見圖例及腳註。
+獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
 
-| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26 | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21 | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
+| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M-R2 記憶項 | **15 / 19 (M-T1)**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **15 / 20 (M-T1)**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **40** ★★ | **41** ★ | 44 | 51 | 越低越好 |
-| 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V | 5 / 2 / 2 / 5[1](#readme-note-zht-benchmark-toned) | 5 / 2 / 2 / 5[1](#readme-note-zht-benchmark-toned) | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
-| 飛鍵成分（聲母／零聲母組／韻母） | **0 / 0 / 0**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **0 / 0 / 0**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
-| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯稽核 | **100.000000**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **100.000000**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
-| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯均勻度 | 75.121291[1](#readme-note-zht-benchmark-toned) | 74.831736[1](#readme-note-zht-benchmark-toned) | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越統一 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 唯一碼／唯一率 | **515 / 36.603%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **426 / 30.277%**[1](#readme-note-zht-benchmark-toned) 🔹 | **399 / 100.000%** ★★ | 355 / 88.972% | **372 / 93.233%** ★ | 399 / 100.000% | 越高越好 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 重碼桶 | 402[1](#readme-note-zht-benchmark-toned) | 378[1](#readme-note-zht-benchmark-toned) | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | 越低越好 |
-| [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 受影響音節／占比 | 1294 / 91.969%[1](#readme-note-zht-benchmark-toned) | 1359 / 96.588%[1](#readme-note-zht-benchmark-toned) | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | 越低越好 |
-| 頻率加權 S2 miss | 15.943%[1](#readme-note-zht-benchmark-toned) | 18.020%[1](#readme-note-zht-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | 越低越好 |
-| S2 補全平均碼長 | 2.998938[1](#readme-note-zht-benchmark-toned) | 3.041963[1](#readme-note-zht-benchmark-toned) | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | 越低越好 |
-| S2 補全中心時間（ms） | 203.165[1](#readme-note-zht-benchmark-toned) | 209.892[1](#readme-note-zht-benchmark-toned) | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | 越低越好 |
-| S2 異鍵同指率 | 7.255%[1](#readme-note-zht-benchmark-toned) | 7.653%[1](#readme-note-zht-benchmark-toned) | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | 越低越好 |
-| 綜合補全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) | **8.577115**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.923912**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
-| 綜合補全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) | **8.683308**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 9.238595[1](#readme-note-zht-benchmark-toned) | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
-| 綜合補全 CKT v5 | **8.616889**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 9.206413[1](#readme-note-zht-benchmark-toned) | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | 越低越好 |
-| 綜合補全 CKT v5.1 | **8.625747**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 9.201277[1](#readme-note-zht-benchmark-toned) | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | 越低越好 |
-| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 | 10.836324[1](#readme-note-zht-benchmark-toned) | 10.987518[1](#readme-note-zht-benchmark-toned) | **10.621373** ★★ 🔷 | —[3](#readme-note-zht-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
-| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 | 10.882708[1](#readme-note-zht-benchmark-toned) | 11.046503[1](#readme-note-zht-benchmark-toned) | **10.684496** ★★ 🔷 | —[3](#readme-note-zht-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
-| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 | **10.034586**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 10.419670[1](#readme-note-zht-benchmark-toned) | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
-| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) | **8.358413**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.695485**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
-| 八軌綜合選重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
-| 八軌第一輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
-| 八軌第二輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
-| 日常左右手負載／左手占比 | **1099:1050 / 51.140%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 1281:868 / 59.609%[1](#readme-note-zht-benchmark-toned) | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
-| 日常同手率 | 46.347%[1](#readme-note-zht-benchmark-toned) | 49.232%[1](#readme-note-zht-benchmark-toned) | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非獨立速度結論 |
-| 日常平均有效距離 | 0.725059[1](#readme-note-zht-benchmark-toned) | 0.806019[1](#readme-note-zht-benchmark-toned) | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
-| 20 合同 QAZ 左小指組峰值 | **12.539%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **15.488%**[1](#readme-note-zht-benchmark-toned) 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | 越低越好 |
-| 20 合同 P 區右小指組峰值 | 3.355%[1](#readme-note-zht-benchmark-toned) | 4.516%[1](#readme-note-zht-benchmark-toned) | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | 越低越好 |
-| 20 合同最大單指峰值 | **28.218%**[1](#readme-note-zht-benchmark-toned) 🔹 | **25.279%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | 越低越好 |
-| 日常純雙拼移動手分數（含標點） | 126.615[1](#readme-note-zht-benchmark-toned) | 113.116[1](#readme-note-zht-benchmark-toned) | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | 越高越好 |
-| S2 主鍵區占比 | 41.966%[1](#readme-note-zht-benchmark-toned) | 40.977%[1](#readme-note-zht-benchmark-toned) | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | 越高越好 |
-| 20 合同 TYB 雙食指組峰值 | **12.779%**[1](#readme-note-zht-benchmark-toned) 🔷 | 17.811%[1](#readme-note-zht-benchmark-toned) | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | 越低越好 |
-| 20 合同主鍵區下限 | 27.713%[1](#readme-note-zht-benchmark-toned) | 26.826%[1](#readme-note-zht-benchmark-toned) | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
-| 音節域大小（無調／帶調） | 1407[1](#readme-note-zht-benchmark-toned) | 1407[1](#readme-note-zht-benchmark-toned) | 399 | 399 | 399 | 399 | 觀察分布，不單獨判優 |
-| 靜態空碼（399／1407 音節域） | 31[1](#readme-note-zht-benchmark-toned) | 15[1](#readme-note-zht-benchmark-toned) | **147** ★★ 🔷 | **86** ★ 🔹 | 69 | 277 🥇 | 越高越好 |
-| 綜合補全 CKT 6.1 v7 | **8.321061**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 9.104905[1](#readme-note-zht-benchmark-toned) | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 認知成本 ×2 | **7.862209**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 8.874152[1](#readme-note-zht-benchmark-toned) | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 認知成本 ×3 | **7.563570**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 8.717146[1](#readme-note-zht-benchmark-toned) | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| CKT 6.1 v7 認知成本 ×5 | **7.185562**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.513791**[1](#readme-note-zht-benchmark-toned) 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 綜合補全 CKT v5.2[2](#readme-note-zht-benchmark-v52) | **8.637805**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 9.203475[1](#readme-note-zht-benchmark-toned) | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | 越低越好 |
-| CKT v5.2 認知成本 ×2 | **8.246902**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.949147**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | 越低越好 |
-| CKT v5.2 認知成本 ×3 | **7.983877**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.765617**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | 越低越好 |
-| CKT v5.2 認知成本 ×5 | **7.634934**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **8.516281**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | 越低越好 |
-| v5.2 加權運動耗時（ms） | **339.680**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 344.850[1](#readme-note-zht-benchmark-toned) | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | 越低越好 |
-| v5.2 加權認知耗時（ms） | **55.632**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 82.723[1](#readme-note-zht-benchmark-toned) | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | 越低越好 |
-| v5.2 加權有效耗時（ms） | **395.312**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 427.573[1](#readme-note-zht-benchmark-toned) | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | 越低越好 |
-| v5.2 第一輔鍵率 | **15.788%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 21.725%[1](#readme-note-zht-benchmark-toned) | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | 越低越好 |
-| v5.2 第二輔鍵率 | **2.352%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 4.719%[1](#readme-note-zht-benchmark-toned) | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | 越低越好 |
-| v5.2 第三輔鍵率 | **0.000%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 0.668%[1](#readme-note-zht-benchmark-toned) | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | 越低越好 |
-| v5.2 終局選重率 | **0.184%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **0.209%**[1](#readme-note-zht-benchmark-toned) 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | 越低越好 |
-| v5.2 平均掃描排除候選數 | **0.002133**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **0.002551**[1](#readme-note-zht-benchmark-toned) 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | 越低越好 |
-| v5.2 平均翻頁次數 | **0.000000**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 0.000007[1](#readme-note-zht-benchmark-toned) | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | 越低越好 |
-| v5.2 平均編碼按鍵數 | **3.762088**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **3.771123**[1](#readme-note-zht-benchmark-toned) 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | 越低越好 |
-| v5.2 單倍成本點最優（非生產輔序） | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| v5.2 加倍成本點最優（非生產輔序） | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 未重選輔序[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| v5.2 終局主鍵區占比 | 41.602%[1](#readme-note-zht-benchmark-toned) | 40.387%[1](#readme-note-zht-benchmark-toned) | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | 越高越好 |
-| v5.2 終局上排占比 | 33.776%[1](#readme-note-zht-benchmark-toned) | 36.155%[1](#readme-note-zht-benchmark-toned) | 39.611% | 33.274% | 32.858% | 40.950% | 觀察分布，不單獨判優 |
-| v5.2 終局下排占比 | 24.622%[1](#readme-note-zht-benchmark-toned) | 23.458%[1](#readme-note-zht-benchmark-toned) | 22.180% | 22.684% | 22.382% | 22.656% | 觀察分布，不單獨判優 |
-| v5.2 終局左小指負載 | **8.407%**[1](#readme-note-zht-benchmark-toned) 🔹 | **7.801%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | 越低越好 |
-| v5.2 終局右小指負載 | 3.139%[1](#readme-note-zht-benchmark-toned) | 3.822%[1](#readme-note-zht-benchmark-toned) | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | 越低越好 |
-| v5.2 終局最大單指負載 | 27.387%[1](#readme-note-zht-benchmark-toned) | **24.561%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | 越低越好 |
-| v5.2 終局左手占比 | **52.407%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 57.458%[1](#readme-note-zht-benchmark-toned) | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | 越接近 50% 越平衡 |
-| v5.2 終局異鍵同指率 | 10.000%[1](#readme-note-zht-benchmark-toned) | 9.790%[1](#readme-note-zht-benchmark-toned) | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | 越低越好 |
-| v5.2 終局同指率 | 13.693%[1](#readme-note-zht-benchmark-toned) | 13.766%[1](#readme-note-zht-benchmark-toned) | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | 越低越好 |
-| v5.2 終局同手率 | 48.691%[1](#readme-note-zht-benchmark-toned) | 48.447%[1](#readme-note-zht-benchmark-toned) | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | 越低越好 |
-| v5.2 終局交替率 | 51.309%[1](#readme-note-zht-benchmark-toned) | 51.553%[1](#readme-note-zht-benchmark-toned) | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | 越高越好 |
-| 帶調原生四軌主鍵區下限 | **35.628%**[1](#readme-note-zht-benchmark-toned) 🔹 | **37.645%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 越高越好 |
-| 帶調原生四軌左小指峰值 | **10.461%**[1](#readme-note-zht-benchmark-toned) 🔹 | **9.049%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 帶調原生四軌右小指峰值 | **3.393%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | **4.359%**[1](#readme-note-zht-benchmark-toned) 🔹 | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 帶調原生四軌最大單指峰值 | **27.837%**[1](#readme-note-zht-benchmark-toned) 🔹 | **26.146%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 帶調原生四軌 TYB 峰值 | **15.503%**[1](#readme-note-zht-benchmark-toned) 🔹 | **15.446%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 不適用[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 四碼五截面平均跨詞長受影響率 | **4.555%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 7.013%[1](#readme-note-zht-benchmark-toned) | **5.251%** ★★ 🔹 | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
-| 四碼五截面平均跨詞長首選損失率 | **1.334%**[1](#readme-note-zht-benchmark-toned) 🔷 🥇 | 2.137%[1](#readme-note-zht-benchmark-toned) | **1.821%** ★★ 🔹 | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | —[3](#readme-note-zht-benchmark-missing) | 越低越好 |
+| 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | 同帳本越低越好；不跨 M-R2／M-T1 |
+| 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V [2](#zht-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
+| 飛鍵成分（聲母／零聲母組／韻母） [3](#zht-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
+| FA-1 邏輯稽核 [4](#zht-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
+| LU-v1r 邏輯均勻度 [5](#zht-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越統一 |
+| 已占用碼位／音節數比 U/N（399／1407 域） [6](#zht-benchmark-metric-common399UniqueCodes) | 515 / 36.603% | 426 / 30.277% | **399 / 100.000%** ★★ 🔷 🥇 | 355 / 88.972% | **372 / 93.233%** ★ 🔹 | 399 / 100.000% 🥇 | 同音節域按比例越高越好 |
+| 音節重碼桶（399／1407 域） [7](#zht-benchmark-metric-common399CollisionBuckets) | 402 | 378 | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | 同音節域越低越好 |
+| 受影響音節／占比（399／1407 域） [8](#zht-benchmark-metric-common399AffectedSyllables) | 1294 / 91.969% | 1359 / 96.588% | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | 同音節域按比例越低越好 |
+| 頻率加權 S2 miss [9](#zht-benchmark-metric-s2FrequencyWeightedMiss) | 15.943% | 18.020% | **0.000%** ★★ 🔷 🥇 | 2.068% | **0.929%** ★ 🔹 | 0.000% 🥇 | 越低越好 |
+| S2 補全平均碼長 [10](#zht-benchmark-metric-s2CompletionMeanKeys) | 2.998938 | 3.041963 | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | 越低越好 |
+| S2 補全中心時間（ms） [11](#zht-benchmark-metric-s2CompletionCenterMs) | 203.165 | 209.892 | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | 越低越好 |
+| S2 異鍵同指率 [12](#zht-benchmark-metric-s2DifferentKeySameFingerRate) | 7.255% | 7.653% | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | 越低越好 |
+| 綜合補全 CKT v3 [13](#zht-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
+| 綜合補全 CKT v4 [14](#zht-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
+| 綜合補全 CKT v5 [15](#zht-benchmark-metric-cktV5) | **8.616889** 🔷 🥇 | 9.206413 | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | 越低越好 |
+| 綜合補全 CKT v5.1 [16](#zht-benchmark-metric-cktV51) | **8.625747** 🔷 🥇 | 9.201277 | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | 越低越好 |
+| A7E-v3 系綜當量 [17](#zht-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
+| A7E-v4 系綜當量 [18](#zht-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
+| A7E-v5 系綜當量 [19](#zht-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
+| A7E-v6-CW150 [20](#zht-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
+| 八軌綜合選重率（CKT v4） [21](#zht-benchmark-metric-aggregateSelectionRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
+| 八軌第一輔鍵率（CKT v4） [22](#zht-benchmark-metric-aggregateFirstAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
+| 八軌第二輔鍵率（CKT v4） [23](#zht-benchmark-metric-aggregateSecondAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
+| 日常左右手負載／左手占比 [24](#zht-benchmark-metric-dailyLeftRightLoad) | **1099:1050 / 51.140%** 🔷 🥇 | 1281:868 / 59.609% | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
+| 日常同手率 [25](#zht-benchmark-metric-dailySameHandRate) | 46.347% | 49.232% | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非獨立速度結論 |
+| 日常平均有效距離 [26](#zht-benchmark-metric-dailyMeanEffectiveDistance) | 0.725059 | 0.806019 | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
+| 20 合同 QAZ 左小指組峰值 [27](#zht-benchmark-metric-leftPinkyQAZPeak20Contracts) | **12.539%** 🔷 🥇 | **15.488%** 🔹 | 17.637% | **16.786%** ★★ | **17.160%** ★ | 16.661% | 越低越好 |
+| 20 合同 P 區右小指組峰值 [28](#zht-benchmark-metric-rightPinkyPeak20Contracts) | 3.355% | 4.516% | **3.150%** ★ 🔹 | 4.551% | **2.774%** ★★ 🔷 | 1.888% 🥇 | 越低越好 |
+| 20 合同最大單指峰值 [29](#zht-benchmark-metric-maxFingerPeak20Contracts) | **28.218%** 🔹 | **25.279%** 🔷 🥇 | 35.359% | **28.705%** ★★ | **29.531%** ★ | 29.271% | 越低越好 |
+| 日常純雙拼移動手分數（含標點） [30](#zht-benchmark-metric-dailyEightScenarioMovingHand) | 126.615 | 113.116 | **136.979** ★ 🔹 | 134.550 | **138.672** ★★ 🔷 🥇 | 135.310 | 越高越好 |
+| S2 主鍵區占比 [31](#zht-benchmark-metric-homeShareS2) | 41.966% | 40.977% | 40.342% | **51.374%** ★★ 🔷 🥇 | **49.001%** ★ 🔹 | 36.600% | 越高越好 |
+| 20 合同 TYB 雙食指組峰值 [32](#zht-benchmark-metric-indexFingerTYBPeak20Contracts) | **12.779%** 🔷 | 17.811% | **12.840%** ★★ 🔹 | 14.902% | **14.733%** ★ | 12.358% 🥇 | 越低越好 |
+| 完整兩形輔主鍵區下限（字／二字詞） [33](#zht-benchmark-metric-homeFloor20Contracts) | 27.713% | 26.826% | 29.717% | **34.748%** ★★ 🔷 🥇 | **30.815%** ★ 🔹 | 24.243% | 越高越好 |
+| 音節域大小（無調／帶調） [34](#zht-benchmark-metric-legalSyllables) | 1407 | 1407 | 399 | 399 | 399 | 399 | 觀察分布，不單獨判優 |
+| 靜態空碼（399／1407 音節域） [35](#zht-benchmark-metric-staticVacancies) | 31 / 546 (5.678%) | 15 / 441 (3.401%) | 147 / 546 (26.923%) | 86 / 441 (19.501%) | 69 / 441 (15.646%) | 277 / 676 (40.976%) | 觀察分布，不單獨判優 |
+| 綜合補全 CKT 6.1 v7 [36](#zht-benchmark-metric-cktV61) | **8.321061** 🔷 🥇 | 9.104905 | **8.814586** ★★ 🔹 | **9.487587** ★ | 10.000000 | —[?](#zht-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 認知成本 ×2 [37](#zht-benchmark-metric-cktV61CostDoubled) | **7.862209** 🔷 🥇 | 8.874152 | **8.659377** ★★ 🔹 | **9.480619** ★ | 10.000000 | —[?](#zht-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 認知成本 ×3 [38](#zht-benchmark-metric-cktV61CostTripled) | **7.563570** 🔷 🥇 | 8.717146 | **8.585231** ★★ 🔹 | **9.481779** ★ | 10.000000 | —[?](#zht-benchmark-missing) | 越低越好 |
+| CKT 6.1 v7 認知成本 ×5 [39](#zht-benchmark-metric-cktV61CostQuintupled) | **7.185562** 🔷 🥇 | **8.513791** 🔹 | **8.518130** ★★ | **9.489765** ★ | 10.000000 | —[?](#zht-benchmark-missing) | 越低越好 |
+| 綜合補全 CKT v5.2 [40](#zht-benchmark-metric-cktV52) | **8.637805** 🔷 🥇 | 9.203475 | **9.105623** ★★ 🔹 | **9.579658** ★ | 10.000000 | 9.208870 | 越低越好 |
+| CKT v5.2 認知成本 ×2 [41](#zht-benchmark-metric-cktV52CostDoubled) | **8.246902** 🔷 🥇 | **8.949147** 🔹 | **9.045474** ★★ | **9.556647** ★ | 10.000000 | 9.120877 | 越低越好 |
+| CKT v5.2 認知成本 ×3 [42](#zht-benchmark-metric-cktV52CostTripled) | **7.983877** 🔷 🥇 | **8.765617** 🔹 | **9.028431** ★★ | **9.542242** ★ | 10.000000 | 9.082275 | 越低越好 |
+| CKT v5.2 認知成本 ×5 [43](#zht-benchmark-metric-cktV52CostQuintupled) | **7.634934** 🔷 🥇 | **8.516281** 🔹 | **9.023525** ★★ | **9.525817** ★ | 10.000000 | 9.048291 | 越低越好 |
+| v5.2 加權運動耗時（ms） [44](#zht-benchmark-metric-v52MotorUpperMs) | **339.680** 🔷 🥇 | 344.850 | **340.210** ★★ 🔹 | **346.820** ★ | 358.648 | 344.268 | 越低越好 |
+| v5.2 加權認知耗時（ms） [45](#zht-benchmark-metric-v52CognitiveMs) | **55.632** 🔷 🥇 | 82.723 | **78.809** ★★ 🔹 | **98.764** ★ | 107.694 | 75.256 | 越低越好 |
+| v5.2 加權有效耗時（ms） [46](#zht-benchmark-metric-v52EffectiveMs) | **395.312** 🔷 🥇 | 427.573 | **419.019** ★★ 🔹 | **445.584** ★ | 466.343 | 419.524 | 越低越好 |
+| v5.2 第一輔鍵率 [47](#zht-benchmark-metric-v52FirstAuxRate) | **15.788%** 🔷 🥇 | 21.725% | **20.616%** ★★ 🔹 | **24.796%** ★ | 26.413% | 19.746% | 越低越好 |
+| v5.2 第二輔鍵率 [48](#zht-benchmark-metric-v52SecondAuxRate) | **2.352%** 🔷 🥇 | 4.719% | **4.350%** ★★ 🔹 | **6.209%** ★ | 7.087% | 4.116% | 越低越好 |
+| v5.2 第三輔鍵率 [49](#zht-benchmark-metric-v52ThirdAuxRate) | **0.000%** 🔷 🥇 | 0.668% | **0.000%** ★★ 🔷 🥇 | **0.814%** ★ | 1.060% | 0.000% 🥇 | 越低越好 |
+| v5.2 終局選重率 [50](#zht-benchmark-metric-v52SelectionRate) | **0.184%** 🔷 🥇 | **0.209%** 🔹 | **0.589%** ★ | **0.499%** ★★ | 0.604% | 0.553% | 越低越好 |
+| v5.2 平均掃描排除候選數 [51](#zht-benchmark-metric-v52MeanRejectedCandidates) | **0.002133** 🔷 🥇 | **0.002551** 🔹 | **0.007462** ★ | **0.006245** ★★ | 0.007673 | 0.007006 | 越低越好 |
+| v5.2 平均翻頁次數 [52](#zht-benchmark-metric-v52MeanPageActions) | **0.000000** 🔷 🥇 | 0.000007 | 0.000012 | **0.000006** ★★ 🔹 | **0.000011** ★ | 0.000009 | 越低越好 |
+| v5.2 平均編碼按鍵數 [53](#zht-benchmark-metric-v52MeanKeys) | **3.762088** 🔷 🥇 | **3.771123** 🔹 | **3.836429** ★ | **3.818193** ★★ | 3.845605 | 3.816075 | 越低越好 |
+| v5.2 單倍成本點最優（非生產輔序） [54](#zht-benchmark-metric-v52PointOptimalDefault) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 越低越好 |
+| v5.2 加倍成本點最優（非生產輔序） [55](#zht-benchmark-metric-v52PointOptimalDoubled) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 未重選輔序[?](#zht-benchmark-missing) | 越低越好 |
+| v5.2 終局主鍵區占比 [56](#zht-benchmark-metric-terminalHome) | 41.602% | 40.387% | 38.208% | **44.043%** ★ 🔹 | **44.760%** ★★ 🔷 🥇 | 36.394% | 越高越好 |
+| v5.2 終局上排占比 [57](#zht-benchmark-metric-terminalUpper) | 33.776% | 36.155% | 39.611% | 33.274% | 32.858% | 40.950% | 觀察分布，不單獨判優 |
+| v5.2 終局下排占比 [58](#zht-benchmark-metric-terminalLower) | 24.622% | 23.458% | 22.180% | 22.684% | 22.382% | 22.656% | 觀察分布，不單獨判優 |
+| v5.2 終局左小指負載 [59](#zht-benchmark-metric-terminalLeftPinky) | **8.407%** 🔹 | **7.801%** 🔷 🥇 | 10.236% | **8.522%** ★★ | **9.785%** ★ | 8.520% | 越低越好 |
+| v5.2 終局右小指負載 [60](#zht-benchmark-metric-terminalRightPinky) | 3.139% | 3.822% | **2.507%** ★ 🔹 | 3.315% | **2.004%** ★★ 🔷 | 1.539% 🥇 | 越低越好 |
+| v5.2 終局最大單指負載 [61](#zht-benchmark-metric-terminalMaxFinger) | 27.387% | **24.561%** 🔷 🥇 | 27.985% | **25.631%** ★★ 🔹 | **26.453%** ★ | 27.032% | 越低越好 |
+| v5.2 終局左手占比 [62](#zht-benchmark-metric-terminalLeftShare) | **52.407%** 🔷 🥇 | 57.458% | **53.831%** ★★ 🔹 | **57.412%** ★ | 57.638% | 53.750% | 越接近 50% 越平衡 |
+| v5.2 終局異鍵同指率 [63](#zht-benchmark-metric-terminalDifferentKeySameFinger) | 10.000% | 9.790% | **8.956%** ★★ 🔷 🥇 | **9.551%** ★ 🔹 | 10.536% | 10.581% | 越低越好 |
+| v5.2 終局同指率 [64](#zht-benchmark-metric-terminalSameFinger) | 13.693% | 13.766% | **12.635%** ★★ 🔷 🥇 | **13.506%** ★ 🔹 | 16.442% | 15.933% | 越低越好 |
+| v5.2 終局同手率 [65](#zht-benchmark-metric-terminalSameHand) | 48.691% | 48.447% | **43.210%** ★★ 🔷 🥇 | **47.071%** ★ 🔹 | 49.134% | 47.045% | 越低越好 |
+| v5.2 終局交替率 [66](#zht-benchmark-metric-terminalAlternation) | 51.309% | 51.553% | **56.790%** ★★ 🔷 🥇 | **52.929%** ★ 🔹 | 50.866% | 52.955% | 越高越好 |
+| 帶調原生四軌主鍵區下限 [67](#zht-benchmark-metric-nativeHomeFloor) | **35.628%** 🔹 | **37.645%** 🔷 🥇 | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 越高越好 |
+| 帶調原生四軌左小指峰值 [68](#zht-benchmark-metric-nativeLeftPinkyPeak) | **10.461%** 🔹 | **9.049%** 🔷 🥇 | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 越低越好 |
+| 帶調原生四軌右小指峰值 [69](#zht-benchmark-metric-nativeRightPinkyPeak) | **3.393%** 🔷 🥇 | **4.359%** 🔹 | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 越低越好 |
+| 帶調原生四軌最大單指峰值 [70](#zht-benchmark-metric-nativeMaxFingerPeak) | **27.837%** 🔹 | **26.146%** 🔷 🥇 | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 越低越好 |
+| 帶調原生四軌 TYB 峰值 [71](#zht-benchmark-metric-nativeTYBPeak) | **15.503%** 🔹 | **15.446%** 🔷 🥇 | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 不適用[?](#zht-benchmark-missing) | 越低越好 |
+| 四碼五截面平均跨詞長受影響率 [72](#zht-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
+| 四碼五截面平均跨詞長首選損失率 [73](#zht-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 
-★★／★：僅評本表全部無調方案，[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 除外，分別標第一／第二名；🔷／🔹：比較本表除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的全部方案，分別標第一／第二名，無調與帶調均可獲標；🥇：比較所有有效數值，包含首道與帶調。三組獨立，可同時標記；並列採競賽排名，缺測／不適用不參評，分布說明項不判優。跨合同排名的邊界見腳註。
+★★／★：無調方案中除首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
 
-CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
 
-<a id="readme-note-zht-benchmark-toned"></a>
+#### 本表指標註釋（繁體中文）
 
-**[1]** 帶調欄為頁面原欄公式的帶調適配：聲調在雙拼主碼內貢獻，後置只有純形筆輔；無調欄為形輔／調輔八軌系綜，帶調 v5～v5.2 為形輔四軌，詞長權重均為 1:3:1:1。可觀察任務成本及取捨，不可視為相同編碼合同的消融排名。M-T1 下限／守門與 M-R2 定義不同；A/I/D/V 均按實際鍵集是否為同名字母單鍵統計：D 計 18 個傳統單字母聲母，I 再納入 W/Y，A 再納入 A/E/O；帶調 V 計任一合法聲調的普通元音偏移。A/I 僅診斷，仍按 D+V 排名。[Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 對應欄在帶調方案使用 1407 個實際帶調音節，『唯一碼』指占用碼位，分母及碰撞數不能直接橫比。FA/LU、S2、A7E 與 20 合同負載依頁面帶調適配，主碼已含聲調不重複擊鍵；S2 補全使用各自五鍵枚舉後綴，帶調時間為 sound.upperMs。[CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)/v4 採 τ=600、首輔=300、次輔=300 ms 的適配八軌，v5 以後使用原生純形四軌；20 合同與原生四軌終局負載分列。
+<a id="zht-benchmark-metric-M-R2"></a>
 
-<a id="readme-note-zht-benchmark-missing"></a>
+**[1] 記憶帳本 M-R2／M-T1**：無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩種帳本不同，帶調值不參與本行獎牌；均不是實測學習時間。
 
-**[3]** 目前 v5.2 預設、×2／×3／×5、分軌耗時、前三輔率、選重與終局負載已涵蓋全部六欄：四個無調布局以同一凍結語料與錯誤模型複算，兩套帶調布局使用原生形輔四軌。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 行採頁面參考輔序（形 12/213/24、調 12/213/23）。『不適用』表示不存在該生產合同；『未重選輔序』表示未另行搜尋成本點最優輔序，不以生產穩健輔序分數代填；其餘『—』表示來源未發布的審計量。以上均不等於 0，不參評。
+<a id="zht-benchmark-metric-initialDisorderAIDV"></a>
 
-<a id="readme-note-zht-benchmark-v52"></a>
+**[2] 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V**：D 計 18 個傳統單字母聲母的原鍵偏移；I 在 D 外加入 W/Y，A 再加入 A/E/O 零聲母載體；V 計 a/e/i/o/u 五類基礎韻母的偏移。保留原鍵但另加飛鍵也算偏移；帶調 V 在任一合法聲調偏移即計一次。只按 D+V 排名，A/I 為診斷。
 
-**[2]** CKT v5.2 保留 v5.1 主碼、輔序、候選池及詞長權重，對長碼採分塊成功／錯誤成本。成本 ×2／×3／×5 同時縮放候選與同模式 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 參考的全部認知項，保留運動項與生產輔序，再逐軌取四次冪均值；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) v5.2 歸一化為 10。這些是模型成本，不是實際輸入速度或 5000 字實測碼長。
+<a id="zht-benchmark-metric-flyingKeyComponents"></a>
+
+**[3] 飛鍵成分（聲母／零聲母組／韻母）**：依次為聲母、零聲母組、韻母中需要按上下文切換物理鍵的成分數，按三項之和判優；不是擊鍵次數或飛鍵頻率。
+
+<a id="zht-benchmark-metric-logicAuditFA1"></a>
+
+**[4] FA-1 邏輯稽核**：按四種拆分模板分組，統計組內最常見物理鍵所覆蓋的頻率比例；100 表示該稽核模板下完全一致。帶調把韻部條件化為「韻部＋聲調」；高分不等於易學程度或速度。
+
+<a id="zht-benchmark-metric-logicUniformityLUv1r"></a>
+
+**[5] LU-v1r 邏輯均勻度**：規則一致性綜合分：55% 因子一致、30% 韻部規則支持、15% 聲類規則性，滿分 100。帶調沿用模板及權重並條件化韻部；不是鍵頻均勻度。
+
+<a id="zht-benchmark-metric-common399UniqueCodes"></a>
+
+**[6] 已占用碼位／音節數比 U/N（399／1407 域）**：原稱「唯一碼」的 U 實為不同的已占用兩鍵碼位數，不是無碰撞音節數。比例為 U÷音節數：無調除以 399，帶調除以 1407。僅在相同音節域內按比例越高越好；帶調與無調不互評獎牌，避免把 515/1407 判成勝過 399/399。
+
+<a id="zht-benchmark-metric-common399CollisionBuckets"></a>
+
+**[7] 音節重碼桶（399／1407 域）**：包含至少兩個音節的兩鍵碼桶數量。同一音節域內越少越好；各桶大小不同，桶數不能替代受影響音節數。帶調與無調音節域不同，不互評獎牌。
+
+<a id="zht-benchmark-metric-common399AffectedSyllables"></a>
+
+**[8] 受影響音節／占比（399／1407 域）**：所有重碼桶內的音節總數及其占音節域的比例，包含各桶首選；不是「多出來的重碼數」N−U。分母無調為 399、帶調為 1407，只在相同音節域內判優，不跨域頒獎。
+
+<a id="zht-benchmark-metric-s2FrequencyWeightedMiss"></a>
+
+**[9] 頻率加權 S2 miss**：S2 為裸兩鍵音節軌；miss 為按凍結音節頻率加權、目標不在該桶首選的質量占比。帶調按同一無調音節的聲調頻率拆分權重；不是重碼桶占比，也不是實際打字錯誤率。
+
+<a id="zht-benchmark-metric-s2CompletionMeanKeys"></a>
+
+**[10] S2 補全平均碼長**：為消除音節桶重碼，桶內所有音節（含首選）統一追加等寬五進位編號後綴，再按音節頻率平均碼長；後綴使用各方案五鍵列舉，不是實際形輔或重複加調。
+
+<a id="zht-benchmark-metric-s2CompletionCenterMs"></a>
+
+**[11] S2 補全中心時間（ms）**：上述規則補全碼串的 CKT 模型中心耗時，單位毫秒；帶調取來源的 sound.upperMs。同表比較任務成本，不能解釋為輸入一個漢字的真人耗時。
+
+<a id="zht-benchmark-metric-s2DifferentKeySameFingerRate"></a>
+
+**[12] S2 異鍵同指率**：裸音節兩鍵中，兩鍵不同但分配給同一手指的頻率加權比例；不含相同鍵連按。減少它是局部人體工學目標，不單獨證明更快。
+
+<a id="zht-benchmark-metric-cktV3"></a>
+
+**[13] 綜合補全 CKT v3**：逐詞長獨立候選池的歷史補全成本模型，使用舊 CKT 與輔碼、選重認知成本，按 1:3:1:1 詞長權重及四次冪歸一化彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 為 10；不含 v4 的跨詞長聯合競爭。
+
+<a id="zht-benchmark-metric-cktV4"></a>
+
+**[14] 綜合補全 CKT v4**：引入原生路由、四碼聯合候選池、逐級補輔、掃描和翻頁成本的模型分。運動耗時＋認知耗時逐軌相對 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 歸一化，再取加權四次冪均值；越低代表本模型任務成本越小。
+
+<a id="zht-benchmark-metric-cktV5"></a>
+
+**[15] 綜合補全 CKT v5**：延續 v4 的補全任務，以 v5 長碼運動／錯誤模型計分；無調彙總形、調輔八軌，帶調使用純形四軌。各代分數的模型和參考不同，不能跨版本直接相減。
+
+<a id="zht-benchmark-metric-cktV51"></a>
+
+**[16] 綜合補全 CKT v5.1**：v5.1 在本代發布的路由、候選池和輔序下計分；保留方案專屬生產輔序。它是 v5.2 的對照基線，不能把更換輔序帶來的收益稱為純聲韻布局收益。
+
+<a id="zht-benchmark-metric-ensembleV3"></a>
+
+**[17] A7E-v3 系綜當量**：A7E-v3 為該歷史版本對凍結編碼合同的綜合當量，混合公開擊鍵當量與幾何模型；不是補全 CKT v3。僅同版本同口徑橫比，缺測不補零。
+
+<a id="zht-benchmark-metric-ensembleV4"></a>
+
+**[18] A7E-v4 系綜當量**：A7E-v4 按本代凍結權重、參考前沿及四階廣義均值彙總，公開擊鍵當量與幾何模型各占一半。不是 CKT v4，也不是毫秒。
+
+<a id="zht-benchmark-metric-ensembleV5"></a>
+
+**[19] A7E-v5 系綜當量**：A7E-v5 僅用舊 CKT 對 20 個固定編碼合同計分，沿用本代權重、長碼保護和凍結參考；不是原生逐級補全 CKT v5。
+
+<a id="zht-benchmark-metric-ensembleV6CW150"></a>
+
+**[20] A7E-v6-CW150**：19 個字詞合同（不含抽象 S2），各軌 CKT 加「150 ms×非首選率」，按字詞平衡權重及四次冪均值彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；150 ms 是情景參數。
+
+<a id="zht-benchmark-metric-aggregateSelectionRate"></a>
+
+**[21] 八軌綜合選重率（CKT v4）**：CKT v4 終止階段仍不是首選的頻率質量占比；在形／調輔兩模式、單字至四字八軌中按 1:3:1:1 彙總。不是 v5.2 選重率；帶調缺少對應彙總時留空。
+
+<a id="zht-benchmark-metric-aggregateFirstAuxRate"></a>
+
+**[22] 八軌第一輔鍵率（CKT v4）**：CKT v4 八軌中實際需要第一輔鍵的頻率加權比例，詞長權重 1:3:1:1；較低表示較少觸發該步驟，不代表總體速度一定更快。
+
+<a id="zht-benchmark-metric-aggregateSecondAuxRate"></a>
+
+**[23] 八軌第二輔鍵率（CKT v4）**：CKT v4 八軌中實際需要第二輔鍵的頻率加權比例，詞長權重 1:3:1:1；它是所有詞條中的比例，不是已用第一輔詞條中的條件比例。
+
+<a id="zht-benchmark-metric-dailyLeftRightLoad"></a>
+
+**[24] 日常左右手負載／左手占比**：同一八場景文稿共 2149 擊鍵，依次顯示左手次數:右手次數／左手占比。含標點，不含輔碼、空格及選重；僅以接近 50% 衡量雙手均衡。
+
+<a id="zht-benchmark-metric-dailySameHandRate"></a>
+
+**[25] 日常同手率**：該日常文稿相鄰擊鍵由同一手完成的比例；低值表示更多換手。連按、滾動和鍵距仍會影響速度，不能單獨用它作速度結論。
+
+<a id="zht-benchmark-metric-dailyMeanEffectiveDistance"></a>
+
+**[26] 日常平均有效距離**：moving-hand 模型逐鍵追蹤手的位置，取日常文稿的平均有效移動距離；為模型距離單位，不是公分，也不是耗時。
+
+<a id="zht-benchmark-metric-leftPinkyQAZPeak20Contracts"></a>
+
+**[27] 20 合同 QAZ 左小指組峰值**：20 個凍結編碼合同各自的 Q/A/Z 左小指鍵組擊鍵占比，再取最大值；分母是該合同總擊鍵，不是字數。降低它用於避免最壞場景負擔。
+
+<a id="zht-benchmark-metric-rightPinkyPeak20Contracts"></a>
+
+**[28] 20 合同 P 區右小指組峰值**：20 合同各自 P 區右小指鍵組的擊鍵占比最大值，包含模型分配的右側標點鍵；不能只看字母 P 的次數。
+
+<a id="zht-benchmark-metric-maxFingerPeak20Contracts"></a>
+
+**[29] 20 合同最大單指峰值**：在每個合同統計每根手指的擊鍵占比，再跨 20 合同和手指取最大值；降低它只表示減少負載集中，不保證其餘手指更舒適。
+
+<a id="zht-benchmark-metric-dailyEightScenarioMovingHand"></a>
+
+**[30] 日常純雙拼移動手分數（含標點）**：同一 2149 鍵日常文稿的 moving-hand 綜合模型分，按上游定義越高越好；包括標點，排除輔碼、空格和選重，不是每分鐘字數。
+
+<a id="zht-benchmark-metric-homeShareS2"></a>
+
+**[31] S2 主鍵區占比**：裸兩鍵音節軌在模型主行鍵區上的擊鍵占比，按凍結音節權重統計；較高表示較多擊鍵留在主行，不是整體速度排名。
+
+<a id="zht-benchmark-metric-indexFingerTYBPeak20Contracts"></a>
+
+**[32] 20 合同 TYB 雙食指組峰值**：20 合同中 T/Y/B 三個遠伸食指鍵的合計擊鍵占比最大值；不是雙食指所有鍵的總負載，低值表示較少使用這組遠鍵。
+
+<a id="zht-benchmark-metric-homeFloor20Contracts"></a>
+
+**[33] 完整兩形輔主鍵區下限（字／二字詞）**：來源保留的含形輔主行下限：min(C4-Snow.home, WX-Snow-12.home)，即完整兩形輔的單字／二字詞兩合同中較低的主行擊鍵占比；並非把 20 合同全部取最小，也不是 v5.2 逐級停碼終局值。
+
+<a id="zht-benchmark-metric-legalSyllables"></a>
+
+**[34] 音節域大小（無調／帶調）**：無調採用 Common399 的 399 個音節，帶調採用 1407 個合法帶調音節；這是被編碼對象的數量，不是鍵域容量，不單獨判優。
+
+<a id="zht-benchmark-metric-staticVacancies"></a>
+
+**[35] 靜態空碼（399／1407 音節域）**：空碼＝兩鍵鍵域容量−已占用碼位 U。顯示「空碼數／容量（空碼率）」；目前冰雪鹮道為 31/546（21×26，5.678%），冰雪蓮道為 15/441（21×21，3.401%），不是除以 1407。空碼可留作快捷入口，但同域重碼增加也會騰出空碼，故不籠統判大／小優劣，不頒獎。研究音節域不同於實際系統詞典，不等於執行時聲聲空桶。
+
+<a id="zht-benchmark-metric-cktV61"></a>
+
+**[36] 綜合補全 CKT 6.1 v7**：修正後的 CKT 6.1 v7 使用單字、二／三／四／五字以上詞五軌及按鍵域凍結的 q；每檔認知倍率下，經典冰雪鍵道／冰雪三拼主分均值為 10。無調布局欄取形、調兩成員最終主分算術平均。[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺測；不與 v5.2 作差。
+
+<a id="zht-benchmark-metric-cktV61CostDoubled"></a>
+
+**[37] CKT 6.1 v7 認知成本 ×2**：CKT 6.1 v7 的認知成本 ×2 情景：候選與對應參考軌的全部認知項同時乘 2，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 2，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-cktV61CostTripled"></a>
+
+**[38] CKT 6.1 v7 認知成本 ×3**：CKT 6.1 v7 的認知成本 ×3 情景：候選與對應參考軌的全部認知項同時乘 3，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 3，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-cktV61CostQuintupled"></a>
+
+**[39] CKT 6.1 v7 認知成本 ×5**：CKT 6.1 v7 的認知成本 ×5 情景：候選與對應參考軌的全部認知項同時乘 5，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 5，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-cktV52"></a>
+
+**[40] 綜合補全 CKT v5.2**：保持 v5.1 路由、候選池及生產輔序，長碼採用分塊成功／錯誤成本：Q5=Q4(ABCD)×Q2(DE)，Q6=Q4(ABCD)×Q3(DEF)。各軌相對 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 歸一化後按四次冪均值彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；不是實測速度。
+
+<a id="zht-benchmark-metric-cktV52CostDoubled"></a>
+
+**[41] CKT v5.2 認知成本 ×2**：CKT v5.2 的認知成本 ×2 情景：候選與對應參考軌的全部認知項同時乘 2，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 2，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-cktV52CostTripled"></a>
+
+**[42] CKT v5.2 認知成本 ×3**：CKT v5.2 的認知成本 ×3 情景：候選與對應參考軌的全部認知項同時乘 3，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 3，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-cktV52CostQuintupled"></a>
+
+**[43] CKT v5.2 認知成本 ×5**：CKT v5.2 的認知成本 ×5 情景：候選與對應參考軌的全部認知項同時乘 5，運動項及生產輔序不變，再按本版本歸一化；不是總分直接乘 5，也不是重新搜尋輔序。
+
+<a id="zht-benchmark-metric-v52MotorUpperMs"></a>
+
+**[44] v5.2 加權運動耗時（ms）**：v5.2 逐軌頻率加權的編碼運動與誤擊恢復模型耗時，再按 1:3:1:1 詞長權重平均；不含輔碼回憶、掃描及翻頁認知項，不是輸入法回饋延遲。
+
+<a id="zht-benchmark-metric-v52CognitiveMs"></a>
+
+**[45] v5.2 加權認知耗時（ms）**：加權輔碼回憶與候選處理成本。預設每次輔碼 300 ms、非首選決策 600 ms、每排除候選 50 ms、每翻頁 300 ms，頁長 6；這些是情景係數，不是真人測量常數。
+
+<a id="zht-benchmark-metric-v52EffectiveMs"></a>
+
+**[46] v5.2 加權有效耗時（ms）**：加權有效耗時＝加權運動耗時＋加權認知耗時，單位 ms／模型字詞項。詞長權重不是漢字字數分母，不能直接用 60000 除它得出每分鐘字數。
+
+<a id="zht-benchmark-metric-v52FirstAuxRate"></a>
+
+**[47] v5.2 第一輔鍵率**：v5.2 中實際使用第 1 輔鍵的詞條頻率質量占比，分母為全體詞條，非上一級殘餘詞條；按 1:3:1:1 彙總。四碼補主碼階段不算輔鍵；0 可能表示合同無此階段或語料無需使用，不能與缺測混淆。
+
+<a id="zht-benchmark-metric-v52SecondAuxRate"></a>
+
+**[48] v5.2 第二輔鍵率**：v5.2 中實際使用第 2 輔鍵的詞條頻率質量占比，分母為全體詞條，非上一級殘餘詞條；按 1:3:1:1 彙總。四碼補主碼階段不算輔鍵；0 可能表示合同無此階段或語料無需使用，不能與缺測混淆。
+
+<a id="zht-benchmark-metric-v52ThirdAuxRate"></a>
+
+**[49] v5.2 第三輔鍵率**：v5.2 中實際使用第 3 輔鍵的詞條頻率質量占比，分母為全體詞條，非上一級殘餘詞條；按 1:3:1:1 彙總。四碼補主碼階段不算輔鍵；0 可能表示合同無此階段或語料無需使用，不能與缺測混淆。
+
+<a id="zht-benchmark-metric-v52SelectionRate"></a>
+
+**[50] v5.2 終局選重率**：v5.2 所有可用輔碼走完後，目標仍非首選的頻率加權比例。分母為全體詞條質量，而非重碼詞條；不同於裸碼 miss 或 v4 兩輔觀察面。
+
+<a id="zht-benchmark-metric-v52MeanRejectedCandidates"></a>
+
+**[51] v5.2 平均掃描排除候選數**：每項終局目標排名 r 之前需排除的候選數 r−1 的頻率加權期望，包含首選項的 0；不是僅對選重項求平均，也不等於選重率。
+
+<a id="zht-benchmark-metric-v52MeanPageActions"></a>
+
+**[52] v5.2 平均翻頁次數**：頁長為 6，每項翻頁次數 floor((r−1)/6) 的頻率加權期望，包含不用翻頁的 0；不能從平均候選排名直接推算。
+
+<a id="zht-benchmark-metric-v52MeanKeys"></a>
+
+**[53] v5.2 平均編碼按鍵數**：模型各項實際停止階段的編碼串長度（主碼與已用輔碼）的加權均值，不含完整實戰中的標點、Shift、空格和選重動作；不是每漢字實際總按鍵數。
+
+<a id="zht-benchmark-metric-v52PointOptimalDefault"></a>
+
+**[54] v5.2 單倍成本點最優（非生產輔序）**：只在預設認知成本點另行搜尋輔序所得的 v5.2 最優情景分，可能不是生產穩健輔序；「未重選輔序」是缺測，不能拿生產分代填。
+
+<a id="zht-benchmark-metric-v52PointOptimalDoubled"></a>
+
+**[55] v5.2 加倍成本點最優（非生產輔序）**：只在兩倍認知成本點重新搜尋輔序所得的 v5.2 分數；與保持生產輔序的「認知成本 ×2」行不同，不代表實測速度。
+
+<a id="zht-benchmark-metric-terminalHome"></a>
+
+**[56] v5.2 終局主鍵區占比**：在 v5.2 各詞條實際停止編碼處累計擊鍵後，主行鍵占總編碼擊鍵的比例；越高表示更少離開主行，僅為局部目標。
+
+<a id="zht-benchmark-metric-terminalUpper"></a>
+
+**[57] v5.2 終局上排占比**：v5.2 終局編碼擊鍵在鍵盤上排的比例；與主行、下排共同說明分布。不能脫離鍵位和手指負載，直接認為越少越好，故不頒獎。
+
+<a id="zht-benchmark-metric-terminalLower"></a>
+
+**[58] v5.2 終局下排占比**：v5.2 終局編碼擊鍵在鍵盤下排的比例，只展示分布；不能僅憑上下排比例判定舒適度或速度，故不頒獎。
+
+<a id="zht-benchmark-metric-terminalLeftPinky"></a>
+
+**[59] v5.2 終局左小指負載**：v5.2 終局編碼中歸屬左小指鍵組的擊鍵占比；含實際用到的輔鍵，不是 20 固定合同的最壞峰值。低值表示減輕此指負擔。
+
+<a id="zht-benchmark-metric-terminalRightPinky"></a>
+
+**[60] v5.2 終局右小指負載**：v5.2 終局編碼中歸屬右小指鍵組的擊鍵占比；低值為該指減負目標，不保證總成本最優。
+
+<a id="zht-benchmark-metric-terminalMaxFinger"></a>
+
+**[61] v5.2 終局最大單指負載**：v5.2 終局各指擊鍵占比的最大值，用來觀察負載是否過度集中；不是對每個詞條的最大值逐項平均。
+
+<a id="zht-benchmark-metric-terminalLeftShare"></a>
+
+**[62] v5.2 終局左手占比**：v5.2 終局總編碼擊鍵中左手承擔的比例，按與 50% 的絕對差排名；不是比例越低越好，也不是比例越高越好。
+
+<a id="zht-benchmark-metric-terminalDifferentKeySameFinger"></a>
+
+**[63] v5.2 終局異鍵同指率**：v5.2 停碼編碼串內相鄰兩鍵不同但同指的加權比例，排除同鍵連按；低值只代表減少這類同指動作。
+
+<a id="zht-benchmark-metric-terminalSameFinger"></a>
+
+**[64] v5.2 終局同指率**：v5.2 終局相鄰鍵同指比例，包括同鍵連按；因此通常高於異鍵同指率。低值是局部同指減負目標，並非每種同鍵連按都慢。
+
+<a id="zht-benchmark-metric-terminalSameHand"></a>
+
+**[65] v5.2 終局同手率**：v5.2 終局編碼串內相鄰擊鍵同手的比例；與交替率互補。表中低值只表示較多換手，不單獨斷言更快。
+
+<a id="zht-benchmark-metric-terminalAlternation"></a>
+
+**[66] v5.2 終局交替率**：v5.2 終局相鄰擊鍵在左右手間切換的比例，等於 1−同手率；與同手率是一對互補指標，不能當作兩份獨立優勢相加。
+
+<a id="zht-benchmark-metric-nativeHomeFloor"></a>
+
+**[67] 帶調原生四軌主鍵區下限**：只看帶調生產方案的單字、二／三／四字純形四軌，取各軌主行擊鍵占比的最小值；越高表示最差軌仍較少離開主行。無調不適用。
+
+<a id="zht-benchmark-metric-nativeLeftPinkyPeak"></a>
+
+**[68] 帶調原生四軌左小指峰值**：帶調原生純形四軌中左小指擊鍵占比的最大值；分母為各軌編碼擊鍵，非 20 合同峰值。
+
+<a id="zht-benchmark-metric-nativeRightPinkyPeak"></a>
+
+**[69] 帶調原生四軌右小指峰值**：帶調原生純形四軌中右小指擊鍵占比的最大值；低值表示最壞軌的此指負擔更少。
+
+<a id="zht-benchmark-metric-nativeMaxFingerPeak"></a>
+
+**[70] 帶調原生四軌最大單指峰值**：跨帶調原生純形四軌及所有手指取擊鍵占比最大值；觀察最壞軌的負載集中程度。
+
+<a id="zht-benchmark-metric-nativeTYBPeak"></a>
+
+**[71] 帶調原生四軌 TYB 峰值**：帶調原生純形四軌中 T/Y/B 遠伸食指鍵組的合計擊鍵占比最大值；不等於兩根食指總負載。
+
+<a id="zht-benchmark-metric-fourCodeCrossAffected"></a>
+
+**[72] 四碼五截面平均跨詞長受影響率**：各詞長 Top 500/1000/2000/5000/10000 五個標準四碼截面中，參與跨詞長碰撞的詞條比例，再對五截面平均；不是實際補輔終局選重率。
+
+<a id="zht-benchmark-metric-fourCodeCrossFirstChoiceLoss"></a>
+
+**[73] 四碼五截面平均跨詞長首選損失率**：同樣五截面中，因為加入其他詞長競爭而失去本詞長首選的詞條比例，取五截面平均；與「參與碰撞」不同，首選未變的詞不計損失。
+
+<a id="zht-benchmark-toned"></a>
+
+**[T]** 帶調主碼含聲調，後置為純形輔；無調布局欄通常彙總形／調輔兩成員。v5～v5.2 無調八軌、帶調純形四軌，詞長權重 1:3:1:1。表中是相應任務合同的模型值，不能將跨合同差異單獨歸因於聲韻布局；各行邊界見編號註釋。
+
+<a id="zht-benchmark-missing"></a>
+
+**[?]** 「—」表示未發布或缺測，「不適用」表示不存在該生產合同，「未重選輔序」表示未做該成本點的獨立搜尋；均不是 0，不參評。單一有效欄只能說明已知值，不能證明優於缺測方案。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 的 v5.2 參考輔序為形 12/213/24、調 12/213/23。
+
+<a id="zht-benchmark-v52"></a>
+
+**[V]** v5.2 的具體定義見本行編號註釋。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。
 
 #### 完整測評報告
 

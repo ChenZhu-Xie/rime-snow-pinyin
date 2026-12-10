@@ -3,6 +3,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { rootPath } from "./paths";
 import {
+	localBenchmarkNotes,
+	metricNoteId,
+	renderMetricNotes,
+} from "./benchmark-metric-notes";
+import {
 	loadCurrentV7,
 	validateCurrentV7,
 	currentV7Metrics,
@@ -714,8 +719,8 @@ export const additionalBenchmarkRows: BenchmarkRow[] = [
 		"静态空码（399／1407 音节域）",
 		"Static vacancies (399 / 1407 inventory)",
 		"靜態空碼（399／1407 音節域）",
-		"integer",
-		"max",
+		"vacancies",
+		"observe",
 	),
 	row(
 		"cktV61",
@@ -1116,7 +1121,10 @@ export function formatCurrentMetric(
 		text = `${value.left}:${value.right} / ${(100 * value.leftShare).toFixed(3)}%`;
 	else if (format === "unique" || format === "affected")
 		text = `${value} / ${(100 * snapshot.metrics[format === "unique" ? "common399UniqueRate" : "common399AffectedRate"][scheme]).toFixed(3)}%`;
-	else if (format === "percent")
+	else if (format === "vacancies") {
+		const capacity = value + snapshot.metrics.common399UniqueCodes[scheme];
+		text = `${value} / ${capacity} (${((100 * value) / capacity).toFixed(3)}%)`;
+	} else if (format === "percent")
 		text = `${(100 * numeric(value, key)).toFixed(3)}%`;
 	else
 		text = numeric(value, key).toFixed(
@@ -1163,9 +1171,17 @@ export function decorateCurrentValues(
 
 export function benchmarkRankingLegend(language: BenchmarkLanguage) {
 	return {
-		zh: "★★／★：仅在本表全部无调方案中评价，首道 B04 除外，分别标记第一／第二名；🔷／🔹：比较本表除首道 B04 外的全部方案，分别标记第一／第二名，无调与带调均可获标；🥇：比较本表所有有效数值的方案（含首道与带调）。三个范围独立，可同时标记；并列采用竞赛排名，缺测／不适用不参评，分布说明项不判优。跨合同排名比较所列模型值，边界见脚注。",
-		en: "★★/★ rank all untoned layouts shown except Shoudao B04. 🔷/🔹 mark first/second among every layout shown except B04, including both untoned and toned layouts. 🥇 compares every valid value, including B04 and toned layouts. Groups are independent, ties use competition ranking, and missing/inapplicable values and distribution-only rows do not compete. Cross-contract rankings compare the stated model values; see footnotes.",
-		zht: "★★／★：僅評本表全部無調方案，首道 B04 除外，分別標第一／第二名；🔷／🔹：比較本表除首道 B04 外的全部方案，分別標第一／第二名，無調與帶調均可獲標；🥇：比較所有有效數值，包含首道與帶調。三組獨立，可同時標記；並列採競賽排名，缺測／不適用不參評，分布說明項不判優。跨合同排名的邊界見腳註。",
+		zh: "★★／★：无调方案中除首道 B04 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最优值。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。",
+		en: "★★/★: first/second among untoned layouts except B04. 🔷/🔹: first/second among comparable layouts except B04. 🥇: best comparable valid value including B04. Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.",
+		zht: "★★／★：無調方案中除首道 B04 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。",
+	}[language];
+}
+
+export function benchmarkSummaryLegend(language: BenchmarkLanguage) {
+	return {
+		zh: "奖牌按各行「何为好」及可比性约束标记；记忆账本与音节域不跨口径，静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
+		en: "Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
+		zht: "獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
 	}[language];
 }
 
@@ -1180,8 +1196,20 @@ function rankedMetricCells(
 	return decorateCurrentValues(
 		schemes.map((scheme) => {
 			const value = snapshot.metrics[key]?.[scheme];
+			// 两种记忆账本与两种音节域不构成同一排名总体。
+			const incomparableToned =
+				(scheme === "Liandao" || scheme === "Huandao") &&
+				[
+					"M-R2",
+					"common399UniqueCodes",
+					"common399CollisionBuckets",
+					"common399AffectedSyllables",
+				].includes(key);
 			let score: number | null =
-				value === null || value === undefined || better === "Distribution only"
+				value === null ||
+				value === undefined ||
+				better === "Distribution only" ||
+				incomparableToned
 					? null
 					: typeof value === "number"
 						? value
@@ -1198,6 +1226,10 @@ function rankedMetricCells(
 										)
 									: Number.parseFloat(value)
 								: Math.abs(value.leftShare - 0.5);
+			if (score !== null && key === "common399UniqueCodes")
+				score = snapshot.metrics.common399UniqueRate[scheme];
+			if (score !== null && key === "common399AffectedSyllables")
+				score = snapshot.metrics.common399AffectedRate[scheme];
 			if (
 				score !== null &&
 				(better === "Higher" ||
@@ -1215,7 +1247,13 @@ function rankedMetricCells(
 				score = Math.abs(score - 0.5);
 			return {
 				scheme,
-				display: formatCurrentMetric(snapshot, key, scheme, format, language),
+				display: formatCurrentMetric(
+					snapshot,
+					key,
+					scheme,
+					format,
+					language,
+				).replace(/\[\^[^\]]+-benchmark-toned\]/g, ""),
 				score,
 			};
 		}),
@@ -1227,6 +1265,7 @@ export function renderCurrentOverview(
 	rows: readonly BenchmarkRow[],
 	language: BenchmarkLanguage,
 	schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"],
+	layoutLabels = currentLayoutLabels,
 ): string {
 	schemes = orderCurrentSchemes(schemes);
 	const headers = {
@@ -1234,17 +1273,24 @@ export function renderCurrentOverview(
 		en: ["Metric", "Better"],
 		zht: ["指標", "何者為佳"],
 	}[language];
-	const allRows = [...rows, ...additionalBenchmarkRows];
+	const allRows = [...rows, ...additionalBenchmarkRows].filter(
+		([key]) => snapshot.metrics[key],
+	);
 	const lines = [
 		table(
 			[
 				headers[0],
-				...schemes.map((scheme) => currentLayoutLabels[scheme]),
+				...schemes.map(
+					(scheme) =>
+						layoutLabels[scheme] +
+						(scheme === "Liandao" || scheme === "Huandao"
+							? `[^${language}-benchmark-toned]`
+							: ""),
+				),
 				headers[1],
 			],
-			allRows.map(([key, labels, better, format]) => [
-				labels[language] +
-					(key === "cktV52" ? `[^${language}-benchmark-v52]` : ""),
+			allRows.map(([key, labels, better, format], index) => [
+				`${labels[language]} [${index + 1}](#${metricNoteId(language, key)})`,
 				...rankedMetricCells(
 					snapshot,
 					key,
@@ -1257,32 +1303,40 @@ export function renderCurrentOverview(
 			]),
 		),
 		benchmarkRankingLegend(language),
+		snapshot.metrics.cktV61
+			? {
+					zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。",
+					en: "CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. B04 has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.",
+					zht: "CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 B04 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。",
+				}[language]
+			: "",
 		{
-			zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。",
-			en: "CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. B04 has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.",
-			zht: "CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 B04 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。",
+			zh: "#### 本表指标注释（简体中文）",
+			en: "#### Metric notes (English)",
+			zht: "#### 本表指標註釋（繁體中文）",
 		}[language],
+		renderMetricNotes(allRows, language),
 		currentBenchmarkNotes(language),
 	];
-	return lines.join("\n\n");
+	return localBenchmarkNotes(lines.filter(Boolean).join("\n\n"));
 }
 
 export function currentBenchmarkNotes(language: BenchmarkLanguage) {
 	const notes = {
 		zh: [
-			"带调列为页面原列公式的带调适配：声调在双拼主码内贡献，后置只有纯形笔辅；无调列是形辅／调辅两个成员的八轨系综，带调 v5～v5.2 是形辅四轨，词长权重均为 1:3:1:1。数值可以观察任务成本与取舍，不能作为相同编码合同下的布局或辅码消融排名。记忆项为 M-T1 下限／守门，与 M-R2 定义不同；A/I/D/V 均按实际键集是否为同名字母单键统计：D 计 18 个传统单字母声母，I 再纳入 W/Y，A 再纳入 A/E/O；带调 V 计任一合法声调的普通元音偏移。A/I 仅诊断，仍按 D+V 排名。Common399 对应列在带调方案中改用实际 1407 带调音节，『唯一码』指占用码位而非无碰撞音节数，分母与碰撞数不能直接横比。FA/LU、S2、A7E 与 20 合同负载均使用页面的带调适配；主码已包含的声调不重复击键，S2 补全使用各自五键枚举后缀，时间列的带调值为页面 sound.upperMs。CKT v3/v4 使用页面 τ=600、首辅=300、次辅=300 ms 的适配八轨，v5 以后使用原生纯形四轨；20 合同负载与原生四轨终局负载分别列示。",
-			"当前 v5.2 默认、×2／×3／×5、分轨耗时、前三辅率、选重及终局负载已覆盖全部六列：四个无调布局使用同一冻结语料和错误模型复算，两套带调布局使用其原生形辅四轨。S005 的 v5.2 行是页面参考辅序（形 12/213/24、调 12/213/23）。『不适用』表示不存在该生产合同（例如无调方案的带调原生四轨属性）；『未重选辅序』表示未另外搜索该方案的成本点最优值，不能用生产稳健辅序分数代填；其余『—』为来源未发布的审计量。以上均不等于 0，不参评。",
-			"CKT v5.2 保留 v5.1 的主码、辅序、候选池及词长权重，对长码采用分块成功／错误成本；认知成本 ×2／×3／×5 时同时缩放候选与同模式 S005 参考的全部认知项，保留运动项及生产辅序，再逐轨取四次幂均值。S005 v5.2 归一化为 10；不是实际用户输入速度或 5000 字实测码长。",
+			"带调主码含声调，后置为纯形辅；无调布局列通常汇总形／调辅两成员。v5～v5.2 无调八轨、带调纯形四轨，词长权重 1:3:1:1。表中是相应任务合同的模型值，不能将跨合同差异单独归因于声韵布局；各行边界见编号注释。",
+			"「—」表示未发布或缺测，「不适用」表示不存在该生产合同，「未重选辅序」表示未做该成本点的独立搜索；均不是 0，不参评。单一有效列只能说明已知值，不能证明优于缺测方案。S005 的 v5.2 参考辅序为形 12/213/24、调 12/213/23。",
+			"v5.2 的具体定义见本行编号注释。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。",
 		],
 		en: [
-			"Toned columns adapt the page's original formulas: tone contributes inside the two-key main code, followed only by shape auxiliaries. Untoned layouts use eight shape/tone ensemble tracks; toned v5–v5.2 use four shape-only tracks, with 1:3:1:1 length weights. Values describe task costs across contracts, not a controlled layout/auxiliary ablation ranking. M-T1 lower/guard differs from M-R2; A/I/D/V count components whose actual key set differs from the same-letter home key: D covers 18 traditional single-letter initials; I adds W/Y and A adds A/E/O. Toned V counts a vowel displaced in any legal tone. A/I are diagnostic; ranking still uses D+V. The Common399 cells use 1407 legal toned syllables for toned layouts; distinct codes mean occupied buckets, so denominators and collision counts differ. FA/LU, S2, A7E and 20-contract loads use the page's tone-aware adaptations without repeating embedded tone strokes. S2 completion uses each five-key enumeration suffix; toned time is sound.upperMs. CKT v3/v4 use the page's adapted eight tracks with τ=600 and first/second auxiliary costs of 300 ms; v5 onwards use native four-track shape-only contracts. Twenty-contract and native terminal loads are reported separately.",
-			"All six columns now participate in v5.2 default/scaled costs, timing, auxiliary/selection rates and terminal loads. Four untoned layouts are replayed against the same frozen corpus and error model; toned layouts retain four native shape tracks. S005 v5.2 uses the frozen reference policies. N/A denotes a different/inapplicable contract. Policy search not repeated means no separate point-optimal policy search; production robust-policy scores are not substituted. Remaining dashes denote unpublished audit counts, not zero, and do not compete.",
-			"CKT v5.2 preserves v5.1 routing, policies, pools and length weights while applying block success/error costs to long codes. Cost multipliers scale all cognitive terms for both candidate and same-mode S005 reference, keeping motor costs and production policies fixed, before trackwise fourth-power normalization. S005 v5.2 is 10. These are model costs, not human speed or 5000-character measured code lengths.",
+			"Toned main codes include tone and use shape auxiliaries only; untoned layout columns usually aggregate shape/tone members. v5–v5.2 use eight untoned or four toned tracks, with 1:3:1:1 length weights. These are contract-specific model values; cross-contract differences do not isolate layout effects. See each numbered note.",
+			"A dash means unpublished/missing; N/A means no such production contract; policy search not repeated means no separate search at that cost point. None is zero or eligible for awards. One available column does not establish superiority over missing layouts. S005 v5.2 uses reference policies shape 12/213/24 and tone 12/213/23.",
+			"See the numbered v5.2 note for its definition. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.",
 		],
 		zht: [
-			"帶調欄為頁面原欄公式的帶調適配：聲調在雙拼主碼內貢獻，後置只有純形筆輔；無調欄為形輔／調輔八軌系綜，帶調 v5～v5.2 為形輔四軌，詞長權重均為 1:3:1:1。可觀察任務成本及取捨，不可視為相同編碼合同的消融排名。M-T1 下限／守門與 M-R2 定義不同；A/I/D/V 均按實際鍵集是否為同名字母單鍵統計：D 計 18 個傳統單字母聲母，I 再納入 W/Y，A 再納入 A/E/O；帶調 V 計任一合法聲調的普通元音偏移。A/I 僅診斷，仍按 D+V 排名。Common399 對應欄在帶調方案使用 1407 個實際帶調音節，『唯一碼』指占用碼位，分母及碰撞數不能直接橫比。FA/LU、S2、A7E 與 20 合同負載依頁面帶調適配，主碼已含聲調不重複擊鍵；S2 補全使用各自五鍵枚舉後綴，帶調時間為 sound.upperMs。CKT v3/v4 採 τ=600、首輔=300、次輔=300 ms 的適配八軌，v5 以後使用原生純形四軌；20 合同與原生四軌終局負載分列。",
-			"目前 v5.2 預設、×2／×3／×5、分軌耗時、前三輔率、選重與終局負載已涵蓋全部六欄：四個無調布局以同一凍結語料與錯誤模型複算，兩套帶調布局使用原生形輔四軌。S005 的 v5.2 行採頁面參考輔序（形 12/213/24、調 12/213/23）。『不適用』表示不存在該生產合同；『未重選輔序』表示未另行搜尋成本點最優輔序，不以生產穩健輔序分數代填；其餘『—』表示來源未發布的審計量。以上均不等於 0，不參評。",
-			"CKT v5.2 保留 v5.1 主碼、輔序、候選池及詞長權重，對長碼採分塊成功／錯誤成本。成本 ×2／×3／×5 同時縮放候選與同模式 S005 參考的全部認知項，保留運動項與生產輔序，再逐軌取四次冪均值；S005 v5.2 歸一化為 10。這些是模型成本，不是實際輸入速度或 5000 字實測碼長。",
+			"帶調主碼含聲調，後置為純形輔；無調布局欄通常彙總形／調輔兩成員。v5～v5.2 無調八軌、帶調純形四軌，詞長權重 1:3:1:1。表中是相應任務合同的模型值，不能將跨合同差異單獨歸因於聲韻布局；各行邊界見編號註釋。",
+			"「—」表示未發布或缺測，「不適用」表示不存在該生產合同，「未重選輔序」表示未做該成本點的獨立搜尋；均不是 0，不參評。單一有效欄只能說明已知值，不能證明優於缺測方案。S005 的 v5.2 參考輔序為形 12/213/24、調 12/213/23。",
+			"v5.2 的具體定義見本行編號註釋。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。",
 		],
 	}[language];
 	return [
@@ -1340,7 +1394,7 @@ export function writeCurrentBenchmarkReport(
 				throw new Error("历史方案比较正文摘要不一致");
 			if (hash(JSON.stringify(entry.snapshot)) !== entry.snapshotSha256)
 				throw new Error("历史方案比较数据摘要不一致");
-			return entry.markdown + "\n";
+			return renderHistoricalBenchmark(entry, rows) + "\n";
 		})
 		.join("");
 	const output =
@@ -1360,6 +1414,46 @@ export function writeCurrentBenchmarkReport(
 		writeFileSync(path, output);
 	}
 	console.log("当前布局比较报告已同步。");
+}
+
+export function renderHistoricalBenchmark(
+	entry: BenchmarkSnapshot,
+	rows: readonly BenchmarkRow[],
+) {
+	const schemes = orderCurrentSchemes(Object.keys(entry.layoutIds));
+	const normalized = entry.markdown.replace(
+		/\[\^zh-benchmark-(toned|missing|v52)-[a-f0-9]+\]/g,
+		"[^zh-benchmark-$1]",
+	);
+	const overview = normalized.match(
+		/### Benchmark 总览\n\n([\s\S]*?)(?=### v5\.2)/,
+	);
+	if (!overview) throw new Error("历史报告缺少总览区间");
+	const header = overview[1]
+		.split("\n")[0]
+		.split("|")
+		.map((cell: string) => cell.trim());
+	const labels = Object.fromEntries(
+		schemes.map((scheme) => [
+			scheme,
+			header.find((cell: string) => cell.includes(entry.layoutIds[scheme]))!,
+		]),
+	);
+	if (Object.values(labels).some((label) => !label))
+		throw new Error("历史报告缺少方案表头");
+	// 原始正文、原始数值与摘要保留在 JSON；仅重渲染展示层以纠正定义及奖牌。
+	const corrected = normalized.replace(
+		overview[0],
+		"### Benchmark 总览\n\n历史展示勘误：保留本轮布局与全部原始数值，按现行指标定义校正名称、分母、方向和奖牌；原始正文及摘要仍保存在 JSON 的 comparisonHistory。\n\n" +
+			renderCurrentOverview(entry.snapshot, rows, "zh", schemes, labels) +
+			"\n\n",
+	);
+	return localBenchmarkNotes(
+		decorateReportPercentTables(corrected, schemes, entry.snapshot, labels),
+	).replaceAll(
+		"zh-benchmark-",
+		`zh-${entry.snapshotSha256.slice(0, 12)}-benchmark-`,
+	);
 }
 
 export function generateCurrentBenchmark(
@@ -1427,7 +1521,7 @@ export function renderCurrentReport(
 		`<!-- current-layout-benchmark:${identity} -->`,
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
 		`## 2026-12-09 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
-		"上文迁移前方案的整组表格及数值保持原样，本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用现行带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史正文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
+		"上文保留迁移前方案的整组表格及原始数值，仅校正展示定义和奖牌；本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用现行带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史原文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		`本节兰系全部表格采用 \`${snapshot.layoutIds.OC21}\`，对应页面 SHA-256：\`${snapshot.sourcesByScheme?.OC21?.sourceSha256 ?? snapshot.sourceSha256}\`。总览的三项八轨汇总率按当前 CKT v4 逐轨原值及 1:3:1:1 词长权重重算；v5.2 的第三辅与选重率另列，不能混用。上文 UED 表组属于历史快照。`,
 		"### 布局与生产合同",
@@ -1624,52 +1718,74 @@ export function renderCurrentReport(
 			]),
 		),
 	);
-	return decorateReportPercentTables(sections.join("\n\n"), schemes).replace(
-		/\[\^zh-benchmark-(toned|missing|v52)\]/g,
-		`[^zh-benchmark-$1-${identity.slice(0, 12)}]`,
-	);
+	return localBenchmarkNotes(
+		decorateReportPercentTables(sections.join("\n\n"), schemes, snapshot),
+	).replaceAll("zh-benchmark-", `zh-${identity.slice(0, 12)}-benchmark-`);
 }
 
-function decorateReportPercentTables(markdown: string, schemes: string[]) {
+function decorateReportPercentTables(
+	markdown: string,
+	schemes: string[],
+	snapshot: BenchmarkSnapshot,
+	labels = currentLayoutLabels,
+) {
 	return markdown.replace(
 		/\|[^\n]+\n\|[\s:|-]+\n(?:\|[^\n]+\n?)+/g,
-		(block) => {
+		(block, offset: number) => {
+			const heading = [
+				...markdown.slice(0, offset).matchAll(/^### (.+)$/gm),
+			].at(-1)?.[1];
+			const staged = heading === "逐级辅键后的加权残余非首选率（v4）";
+			if (!staged && heading !== "冻结语料加权非首选率（v4 终局两辅观察面）")
+				return block;
 			const lines = block.trimEnd().split("\n");
 			const headers = lines[0].split("|").map((cell) => cell.trim());
-			const indices = schemes.map((scheme) =>
-				headers.indexOf(currentLayoutLabels[scheme]),
-			);
+			const indices = schemes.map((scheme) => headers.indexOf(labels[scheme]));
 			if (indices.some((index) => index < 0)) return block;
 			for (let i = 2; i < lines.length; i++) {
-				if (/[★🔷🔹🥇]/u.test(lines[i])) continue;
 				const cells = lines[i].split("|").map((cell) => cell.trim());
+				const mode = cells[1];
+				const kind = cells[2];
+				const stageIndex = staged
+					? ["零辅后", "一辅后", "二辅后"].indexOf(cells[3])
+					: 2;
+				if (stageIndex < 0) throw new Error("报告非首选率阶段不明");
 				const values = schemes.map((scheme, index) => {
-					const display = cells[indices[index]];
-					const plain = display.replace(/\[\^[^\]]+\]/g, "");
+					const display = cells[indices[index]]
+						.replace(/\*\*|★|🔷|🔹|🥇/gu, "")
+						.trim();
+					const toned = scheme === "Huandao" || scheme === "Liandao";
+					// 显示百分数已舍入，不能用于并列判定；读取本轮冻结原值。
+					const score = toned
+						? snapshot.details[scheme].adaptedV4[mode][kind][
+								["firstAuxRate", "secondAuxRate", "selectionRate"][stageIndex]
+							]
+						: staged
+							? snapshot.v4Audits.stagedResidualNonfirstRates[mode][
+									kind === "character" ? "char" : kind
+								][["afterZeroAux", "afterOneAux", "afterTwoAux"][stageIndex]][
+									scheme
+								]
+							: snapshot.v4Audits.weightedNonfirstRates[mode][
+									kind === "character" ? "char" : kind
+								][scheme];
 					return {
 						scheme,
 						display,
-						score: /^\d+(?:\.\d+)?%$/.test(plain)
-							? Number.parseFloat(plain)
-							: null,
+						score: numeric(score, `${heading}/${scheme}/${mode}/${kind}`),
 					};
 				});
-				if (!values.some((value) => value.score !== null)) continue;
-				if (
-					values.some(
-						(value) =>
-							value.score === null &&
-							!value.display.includes("benchmark-missing"),
-					)
-				)
-					continue;
 				const decorated = decorateCurrentValues(values);
 				indices.forEach((index, j) => {
 					cells[index] = decorated[j];
 				});
 				lines[i] = `| ${cells.slice(1, -1).join(" | ")} |`;
 			}
-			return lines.join("\n") + (block.endsWith("\n") ? "\n" : "");
+			return (
+				"何为好：同一编码轨、词长与阶段下，频率加权非首选率越低越好；奖牌按未舍入原值计算，显示相同不一定并列。\n\n" +
+				lines.join("\n") +
+				(block.endsWith("\n") ? "\n" : "")
+			);
 		},
 	);
 }
