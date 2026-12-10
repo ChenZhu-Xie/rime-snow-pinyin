@@ -3,10 +3,9 @@ package.path = "./lua/?.lua;" .. package.path
 local auxiliary_hint = require "snow.auxiliary_hint"
 
 assert(auxiliary_hint.label("形", "uo") == "形 Uo")
-assert(auxiliary_hint.label("形", "uo/ia", { 1, 3 }) == "形 U₁o₃/I₁a₃")
-assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 O₃")
-assert(auxiliary_hint.label("形", "uo", { 1 }) == "形 Uo")
-assert(auxiliary_hint.label("形", "uo", { 10, 11 }) == "形 U₁₀o₁₁")
+assert(auxiliary_hint.label("形", "uo/ia") == "形 Uo/Ia")
+assert(auxiliary_hint.label("形", "o") == "形 O")
+assert(auxiliary_hint.label("声声形", "uo") == "声声形 Uo")
 assert(auxiliary_hint.label("声声", "") == "声声")
 
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "") == "ui/uo")

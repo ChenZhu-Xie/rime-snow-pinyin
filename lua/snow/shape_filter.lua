@@ -291,7 +291,7 @@ local function sanpin_auxiliary_hint(text, current, env, candidate)
   end
   local next_tones = auxiliary_hint.next_codes(codes, suffix)
   if next_tones == "" then return nil end
-  return auxiliary_hint.label("调", next_tones, positions, #suffix)
+  return auxiliary_hint.label("调", next_tones)
 end
 
 ---@param text string

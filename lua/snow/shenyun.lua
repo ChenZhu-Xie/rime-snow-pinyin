@@ -692,12 +692,6 @@ function translator.func(input, segment, env)
         -- 写入其 genuine Phrase，复用查询会在下次取出时恢复原生展示字段。
         local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
         display_candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
-        local length = utf8.len(candidate.text)
-        local positions
-        if length and length >= 2 then
-          positions = stream.route.family == "SBS" and sbs.positions(length)
-              or auxiliary_positions(length, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
-        end
         local label = (env.auxiliary_mode == "tone" and
           (stream.route.family == "SBS" and "调笔" or "调") or "形")
         if stream.route.family == "AA" then
@@ -713,7 +707,7 @@ function translator.func(input, segment, env)
             snow.comment(display_candidate, auxiliary_hint.label("声韵", code))
           end
         elseif stream.auxiliary ~= "" then
-          snow.comment(display_candidate, auxiliary_hint.label(label, stream.auxiliary, positions, #stream.route.suffix))
+          snow.comment(display_candidate, auxiliary_hint.label(label, stream.auxiliary))
         end
       end
       yield(candidate)

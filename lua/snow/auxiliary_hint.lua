@@ -3,40 +3,21 @@
 
 local auxiliary_hint = {}
 
-local subscripts = {
-  ["0"] = "₀", ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄",
-  ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
-}
-
---- 每个可选编码只大写首键；字位跟随待补字母，跳过已输入的辅码。
+--- 每个可选编码只大写首键；展示不加括号、字位下标或层级分隔点。
 ---@param codes string
----@param positions? integer[]
----@param offset? integer
 ---@return string
-function auxiliary_hint.format_codes(codes, positions, offset)
+function auxiliary_hint.format_codes(codes)
   return (codes:gsub("[^/ ]+", function(code)
-    if not positions or #positions < 2 then
-      return code:sub(1, 1):upper() .. code:sub(2)
-    end
-    local parts = {}
-    for index = 1, code:len() do
-      local key = code:sub(index, index)
-      local position = positions[(offset or 0) + index]
-      parts[#parts + 1] = (index == 1 and key:upper() or key)
-          .. (position and tostring(position):gsub("%d", subscripts) or "")
-    end
-    return table.concat(parts)
+    return code:sub(1, 1):upper() .. code:sub(2)
   end))
 end
 
 ---@param label string
 ---@param codes string
----@param positions? integer[]
----@param offset? integer
 ---@return string
-function auxiliary_hint.label(label, codes, positions, offset)
+function auxiliary_hint.label(label, codes)
   if codes == "" then return label end
-  return label .. " " .. auxiliary_hint.format_codes(codes, positions, offset)
+  return label .. " " .. auxiliary_hint.format_codes(codes)
 end
 
 ---@param codes string[]

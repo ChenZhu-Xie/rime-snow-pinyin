@@ -180,7 +180,7 @@ connector.filter.func(empty, fenv)
 assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
 ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxvi·W 续 E")
+assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxviW 续 E")
 assert(candidates[1].comment:find("续 O", 1, true))
 ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index
@@ -191,7 +191,7 @@ connector.filter.func({ iter = function() return function()
 end end }, fenv)
 assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
 assert(candidates[1].comment == "__让 形 E", "fallback preserves native auxiliary hints")
-assert(candidates[1].preedit == "x·R (x 形 A)")
+assert(candidates[1].preedit == "xR (x 形 A)")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
 -- All three 21x26 schemas share roles, but load their own legal codes and index.

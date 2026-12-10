@@ -226,9 +226,9 @@ deploy:
       - send: bg
         assert: has("冰") and comment("冰"):find("调 I", 1, true)
       - send: erf
-        assert: has("输入法") and comment("输入法"):find("调 A₂i₁", 1, true)
+        assert: has("输入法") and comment("输入法"):find("调 Ai", 1, true)
       - send: jjjj
-        assert: has("经济基础") and comment("经济基础"):find("调 A₂i₃", 1, true)
+        assert: has("经济基础") and comment("经济基础"):find("调 Ai", 1, true)
       - send: bgxh
         assert: has("冰雪")
       - send: jbekaa
@@ -310,23 +310,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 U₂o₂", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 Uo", 1, true)
       - send: yxu
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 O₂u₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 Ou", 1, true)
       - send: yxuo
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 U₁a₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 Ua", 1, true)
       - send: yxuou
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 A₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 A", 1, true)
       - send: yxuoua
-        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·调笔 ", 1, true) and commit == nil
+        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声调笔 ", 1, true) and commit == nil
       - send: yxuoua{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 A₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 A", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·调笔 U₁a₁", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声调笔 Ua", 1, true)
       - send: yxuauo
         assert: has("也许") and commit == nil
   initial_pair_learning:

@@ -159,9 +159,9 @@ deploy:
   connector_editing:
     tests:
       - send: "bkmoYao{BackSpace}"
-        assert: (cand[1].text == "并没有" and preedit == "bkmo·Y 续 A") or error(failure_probe())
+        assert: (cand[1].text == "并没有" and preedit == "bkmoY 续 A") or error(failure_probe())
       - send: "bkmoYao{BackSpace}{BackSpace}"
-        assert: (cand[1].text == "并没有" and preedit == "bkmo·Y") or error(failure_probe())
+        assert: (cand[1].text == "并没有" and preedit == "bkmoY") or error(failure_probe())
       - send: "bkmoYao{BackSpace}{BackSpace}{BackSpace}"
         assert: (not cand[1].comment:find("__",1,true)) or error(failure_probe())
       - send: "b[{BackSpace}"
@@ -177,17 +177,17 @@ deploy:
   sbs:
     tests:
       - send: "suf"
-        assert: (has("输入法") and comment("输入法"):find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形 Eo", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufe"
-        assert: (has("输入法") and comment("输入法"):find("形 O₂a₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形 Oa", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeo"
-        assert: (has("输入法") and comment("输入法"):find("形 A₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形 A", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeoa"
         assert: (cand[1].text == "输入法" and preedit == "s u f 形 Eoa" and not comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekn"
-        assert: (page("人工智能") and comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil) or error(failure_probe())
+        assert: (page("人工智能") and comment("人工智能"):find("形 Ia", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekni"
-        assert: (has("人工智能") and comment("人工智能"):find("形 A₄", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("人工智能") and comment("人工智能"):find("形 A", 1, true) and commit == nil) or error(failure_probe())
       - send: "reknia"
         assert: (has("人工智能") and commit == nil) or error(failure_probe())
       - send: "xox"
@@ -203,7 +203,7 @@ deploy:
       - send: "sufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: "suf"
-        assert: (cand[1].text == "输入法" and preedit == "s u f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s u f" and cand[1].comment:find("形 Eo", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_single_syllable:
     tests:
       - send: "yo"
@@ -336,17 +336,17 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: "bg"
-        assert: (has("不管") and comment("不管"):find("声声·形 E₁u₁",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声形 Eu",1,true) ~= nil) or error(failure_probe())
       - send: "bge"
         assert: (has("不管")) or error(failure_probe())
       - send: "bgeu"
-        assert: (has("不管") and comment("不管"):find("声声·形 U₂e₂",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声形 Ue",1,true) ~= nil) or error(failure_probe())
       - send: "bgeuu"
         assert: (has("不管")) or error(failure_probe())
       - send: "bgeuue"
-        assert: (has("不管") and comment("不管"):find("声声", 1, true) and not comment("不管"):find("声声·形 ",1,true)) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声", 1, true) and not comment("不管"):find("声声形 ",1,true)) or error(failure_probe())
       - send: "bgeuue{BackSpace}"
-        assert: (has("不管") and comment("不管"):find("声声·形 E₂",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声形 E",1,true) ~= nil) or error(failure_probe())
   six_code_popping:
     tests:
       - send: "bgeuue"
@@ -358,7 +358,7 @@ deploy:
       translator/word_auxiliary_order: "12"
     tests:
       - send: "bg"
-        assert: (has("不管") and comment("不管"):find("声声·形 U₂e₂",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声形 Ue",1,true) ~= nil) or error(failure_probe())
       - send: "bgueeu"
         assert: (has("不管") and commit == nil) or error(failure_probe())
   initial_pair_learning:

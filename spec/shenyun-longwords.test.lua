@@ -73,7 +73,7 @@ query("bpmfD", { BPMFD = {
 } })
 assert(#emitted == 2 and emitted[1].text == "科学发展观", "uppercase fifth initial must continue a long word")
 assert(emitted[1].preedit == "b p m f d" and emitted[1]._end == 7)
-assert(emitted[1].comment == "形 A₄u₅", "exact five-character long word must hint PL positions 4-5")
+assert(emitted[1].comment == "形 Au", "exact five-character long word must hint PL positions 4-5")
 assert(emitted[2].comment == "", "predictive longer completion must not show PL auxiliary hint")
 assert(#queries == 1 and queries[1] == "BPMFD", "native query must use equal-length uppercase initials without competing full-syllable edges")
 
@@ -81,7 +81,7 @@ query("bpmfDa", { ["B P M F D"] = {
   { "科学发展观" }, { "科学发展馆" }, { "科学发展观专题", "completion" },
 } })
 assert(#emitted == 2 and emitted[1].text == "科学发展观" and emitted[2].text == "科学发展馆")
-assert(emitted[1].preedit == "b p m f d 形 A" and emitted[1].comment == "形 U₅")
+assert(emitted[1].preedit == "b p m f d 形 A" and emitted[1].comment == "形 U")
 
 query("bpmfDae", { ["B P M F D"] = {
   { "科学发展观" }, { "科学发展馆" },
@@ -98,7 +98,7 @@ query("bpmfDTN", { BPMFDTN = {
   { "中华人民共和国" }, { "中华人民共和国万岁", "completion" },
 } })
 assert(#emitted == 2 and emitted[1].preedit == "b p m f d t n", "seven-character continuation must not inherit the six-key auxiliary ceiling")
-assert(emitted[1].comment == "形 I₆o₇", "exact seven-character long word must hint PL positions 6-7")
+assert(emitted[1].comment == "形 Io", "exact seven-character long word must hint PL positions 6-7")
 
 query("bpmfDTNie", { ["B P M F D T N"] = {
   { "中华人民共和国" }, { "中华人民共和馆" },

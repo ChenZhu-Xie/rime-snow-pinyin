@@ -282,10 +282,11 @@ end
 local function preedit(context, key)
   local input = context.input
   local base = context:get_property(base_property)
+  local binding = key == "[" and "·[" or key:upper()
   if base ~= "" and input:sub(1, #base) == base and #input > #base then
-    return base .. "·" .. key:upper() .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
+    return base .. binding .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
   end
-  return input .. "·" .. key:upper()
+  return input .. binding
 end
 
 ---@param text string
