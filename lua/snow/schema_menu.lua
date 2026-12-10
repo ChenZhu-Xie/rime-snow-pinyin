@@ -65,14 +65,14 @@ menu.entries = {
   {
     schema_id = "snow_hedao",
     name = "冰雪鹤道",
-    comment = "21¹26¹5⁴ 无重键道 没有 630",
-    aliases = { "bxhd", "hd", "wzjd", "myl", "bxhdwzjdmyl" },
+    comment = "21¹26¹5⁴ 无重兰道 没有 630",
+    aliases = { "bxhd", "hd", "wzld", "wzjd", "myl", "bxhdwzldmyl" },
   },
   {
     schema_id = "snow_hepin",
     name = "冰雪鹤拼",
-    comment = "21¹26¹5ⁿ 无重三拼 顶功版廿六",
-    aliases = { "bxhp", "hp", "wzsp", "dgbenl", "bxhpwzspdgbenl" },
+    comment = "21¹26¹5ⁿ 无重兰拼 顶功版廿六",
+    aliases = { "bxhp", "hp", "wzlp", "wzsp", "dgbenl", "bxhpwzlpdgbenl" },
   },
   {
     schema_id = "snow_sipin",

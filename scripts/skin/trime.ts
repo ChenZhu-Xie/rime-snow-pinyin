@@ -113,6 +113,10 @@ const keymapDirectory = join(
 	dirname(fileURLToPath(import.meta.url)),
 	"../../lua/snow/keymaps",
 );
+const coverDirectory = join(
+	dirname(fileURLToPath(import.meta.url)),
+	"../data/keymap-covers",
+);
 
 // 用 send 发送符号键，让 Rime 处理中文标点和顶功；symbol 键盘才直接上屏。
 const symbolKeys: Record<string, string> = {
@@ -539,10 +543,10 @@ export function generateTrimeSkin(
 		const backgrounds = join(prefix, "backgrounds");
 		mkdirSync(backgrounds, { recursive: true });
 		for (const image of images) {
-			copyFileSync(
-				join(keymapDirectory, `${image}.png`),
-				join(backgrounds, `${image}.png`),
-			);
+			const source = image.startsWith("cover_")
+				? join(coverDirectory, "dark", `${image.slice(6)}.png`)
+				: join(keymapDirectory, `${image}.png`);
+			copyFileSync(source, join(backgrounds, `${image}.png`));
 		}
 	}
 	writeFileSync(

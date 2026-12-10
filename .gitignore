@@ -53,8 +53,11 @@ program/generate_dict_code/jdh.dict.yaml
 *.[pP][nN][gG]
 !lua/snow/keymaps/*.png
 !scripts/assets/keymaps/*.png
+!scripts/data/keymap-covers/light/*.png
+!scripts/data/keymap-covers/dark/*.png
 *.[aA][pP][nN][gG]
 *.[jJ][pP][gG]
+!scripts/data/keymap-covers/raw/*.jpg
 *.[jJ][pP][eE][gG]
 *.[jJ][fF][iI][fF]
 *.[jJ][xX][lL]

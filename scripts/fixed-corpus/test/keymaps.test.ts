@@ -151,6 +151,20 @@ test("runtime keymaps include every configured SVG and PNG resource", () => {
 			`${image} should contain the keyboard`,
 		);
 	}
+	for (const [, , image] of schemes) {
+		const id = image.replace(".svg", "");
+		for (const mode of ["light", "dark"] as const) {
+			const cover = readFileSync(
+				join(root, "scripts", "data", "keymap-covers", mode, `${id}.png`),
+			);
+			assert.deepEqual(
+				[...cover.subarray(0, 8)],
+				[137, 80, 78, 71, 13, 10, 26, 10],
+			);
+			assert.equal(cover.readUInt32BE(16), 444);
+			assert.equal(cover.readUInt32BE(20), 260);
+		}
+	}
 });
 
 test("mobile skins expose all keymaps without stealing normal letter taps", () => {
@@ -212,6 +226,17 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			(hamsterMenu[key.action] as { size: { width: string } }).size.width,
 			"1/3",
 		);
+		assert.equal(
+			(hamsterMenu[key.action] as { backgroundStyle: string }).backgroundStyle,
+			"coverBackground",
+		);
+		assert.equal(key.image, `cover_${key.action.slice("!keymap_".length)}`);
+		assert.deepEqual(hamsterMenu[`${key.action}Image`], {
+			buttonStyleType: "fileImage",
+			insets: { left: 2, right: 2, top: 2, bottom: 2 },
+			contentMode: "scaleAspectFit",
+			normalImage: { file: key.image, image: key.image },
+		});
 	}
 
 	const trime = makeTrimeSkin("test", keyboards);
@@ -220,8 +245,11 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 		trime.preset_keyboards.keymaps.keys.map((key) => [
 			trime.preset_keys[key.click].label,
 			key.width,
+			key.key_back_color,
 		]),
-		keyboards.keymaps.keyInfos.flat().map((key) => [key.label, 100 / 3]),
+		keyboards.keymaps.keyInfos
+			.flat()
+			.map((key) => [key.label, 100 / 3, `${key.image}.png`]),
 	);
 	assert.equal(
 		trime.tool_bar.buttons.find(

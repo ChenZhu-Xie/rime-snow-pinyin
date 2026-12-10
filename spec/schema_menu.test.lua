@@ -86,8 +86,8 @@ local expected = {
   { "snow_sanpin", "冰雪三拼", "21²5ⁿ 经典三拼 单字简繁通打" },
   { "snow_landao", "冰雪兰道", "21²5⁴ 零飞键道 三四字词低重" },
   { "snow_lanpin", "冰雪兰拼", "21²5ⁿ 零飞三拼 人体工学" },
-  { "snow_hedao", "冰雪鹤道", "21¹26¹5⁴ 无重键道 没有 630" },
-  { "snow_hepin", "冰雪鹤拼", "21¹26¹5ⁿ 无重三拼 顶功版廿六" },
+  { "snow_hedao", "冰雪鹤道", "21¹26¹5⁴ 无重兰道 没有 630" },
+  { "snow_hepin", "冰雪鹤拼", "21¹26¹5ⁿ 无重兰拼 顶功版廿六" },
   { "snow_sipin", "冰雪四拼", "21¹5ⁿ 动态调频 多音节词王" },
   { "snow_yipin", "冰雪一拼", "1200ⁿ95ᵐ 顶功并击 带调音节/击" },
   { "snow_qingyun", "冰雪清韵", "21ᵐ9¹ 四码前缀 多字根字王" },
@@ -123,7 +123,9 @@ assert(names(menu.filter_entries("bxhd")) == "冰雪鹤道|冰雪鹮道", "全�
 assert(names(menu.filter_entries("bxhp")) == "冰雪鹤拼", "全称声母必须定位冰雪鹤拼")
 assert(names(menu.filter_entries("jdjd")) == "冰雪键道", "jdjd 必须定位经典键道")
 assert(names(menu.filter_entries("lfjd")) == "冰雪兰道", "lfjd 必须定位零飞键道")
-assert(names(menu.filter_entries("wzjd")) == "冰雪鹤道", "wzjd 必须定位无重键道")
+assert(names(menu.filter_entries("wzld")) == "冰雪鹤道", "wzld 必须定位无重兰道")
+assert(names(menu.filter_entries("wzjd")) == "冰雪鹤道", "旧别名 wzjd 仍兼容定位冰雪鹤道")
+assert(names(menu.filter_entries("wzlp")) == "冰雪鹤拼", "wzlp 必须定位无重兰拼")
 assert(names(menu.filter_entries("yp")) == "冰雪一拼", "yp 必须定位冰雪一拼")
 assert(names(menu.filter_entries("dgbj")) == "冰雪一拼", "描述声母必须定位顶功并击")
 assert(names(menu.filter_entries("dtyjj")) == "冰雪一拼", "描述声母必须定位带调音节每击")

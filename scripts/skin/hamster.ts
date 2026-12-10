@@ -20,6 +20,10 @@ const keymapDirectory = join(
 	dirname(fileURLToPath(import.meta.url)),
 	"../../lua/snow/keymaps",
 );
+const coverDirectory = join(
+	dirname(fileURLToPath(import.meta.url)),
+	"../data/keymap-covers",
+);
 
 export type HamsterSkinConfig = {
 	name: string; // 皮肤名称
@@ -530,7 +534,14 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		normalColor: altColor,
 		highlightColor: baseColor,
 	};
-	const styles: Collection = { mainBackground, fnBackground };
+	const coverBackground: GeometryStyle = {
+		buttonStyleType: "geometry",
+		insets: { left: 2, right: 2, top: 2, bottom: 2 },
+		normalColor: "00000000",
+		highlightColor: config.dark ? "ffffff18" : "00000014",
+		cornerRadius: 8,
+	};
+	const styles: Collection = { mainBackground, fnBackground, coverBackground };
 	// 无刻只隐藏颜色，保留与有刻相同的前景层和按键状态。
 	const mainColor = config.label
 		? config.dark
@@ -592,9 +603,13 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		const foregroundStyle: string[] = [];
 		if (key.image) {
 			const imageName = `${name}Image`;
+			const isCover = key.image.startsWith("cover_");
 			foregroundStyle.push(imageName);
 			styles[imageName] = {
 				buttonStyleType: "fileImage",
+				...(isCover
+					? { insets: { left: 2, right: 2, top: 2, bottom: 2 } }
+					: {}),
 				contentMode: "scaleAspectFit",
 				normalImage: { file: key.image, image: key.image },
 			};
@@ -644,7 +659,9 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 			swipeDownAction = parseAction(key.down, config.symbol);
 		}
 		let backgroundStyle: string;
-		if (isCharacter) {
+		if (key.image?.startsWith("cover_")) {
+			backgroundStyle = "coverBackground";
+		} else if (isCharacter) {
 			if (isAlphabet && config.colorful) {
 				const specialCharacters = config.specialCharacters ?? "aeiou";
 				backgroundStyle = specialCharacters.includes(key.action)
@@ -1236,7 +1253,13 @@ export function generateHamsterSkin(
 			const resources = join(modeFolder, "resources");
 			mkdirSync(resources, { recursive: true });
 			for (const image of images) {
-				const source = join(keymapDirectory, `${image}.png`);
+				const source = image.startsWith("cover_")
+					? join(
+							coverDirectory,
+							dark ? "dark" : "light",
+							`${image.slice(6)}.png`,
+						)
+					: join(keymapDirectory, `${image}.png`);
 				const png = readFileSync(source);
 				const width = png.readUInt32BE(16);
 				const height = png.readUInt32BE(20);

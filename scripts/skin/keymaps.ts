@@ -30,6 +30,7 @@ export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
 				row.map(([id, name]) => ({
 					action: `!keymap_${id}`,
 					label: name,
+					image: `cover_${id}`,
 					width: "1/3",
 				})),
 			),
