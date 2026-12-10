@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
+import { encodeQuantizedPng } from "./lib/png";
 
 export type CoverFrame = "classic" | "plain" | "toned";
 export type CoverBorderStyle = "double" | "solid" | "dashed";
@@ -558,12 +559,17 @@ function main() {
 						`封面尺寸异常：${outPath} 为 ${width}x${height}，应为 444x260`,
 					);
 				}
+				if (png[25] !== 3) {
+					throw new Error(
+						`封面产物未采用 256 色索引 PNG-8 压缩：${outPath}（colorType=${png[25]}）`,
+					);
+				}
 				continue;
 			}
 			const svg = renderCoverSvg(spec, artworkDataUri, dark);
-			const png = new Resvg(svg, { fitTo: { mode: "width", value: 444 } })
-				.render()
-				.asPng();
+			const png = encodeQuantizedPng(
+				new Resvg(svg, { fitTo: { mode: "width", value: 444 } }).render(),
+			);
 			mkdirSync(dirname(outPath), { recursive: true });
 			writeFileSync(outPath, png);
 			changed++;

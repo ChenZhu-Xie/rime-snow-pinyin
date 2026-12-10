@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { dump } from "js-yaml";
+import { encodeQuantizedPng } from "../lib/png";
 import { rainbow } from "./palette";
 import type { Config, KeyboardCollection, KeyInfo } from "./types";
 
@@ -1207,7 +1208,9 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 		return [...parts, "</g>"].join("");
 	});
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${header + height}" font-family="sans-serif">${panels.join("")}</svg>`;
-	return new Resvg(svg, { fitTo: { mode: "zoom", value: 2 } }).render().asPng();
+	return encodeQuantizedPng(
+		new Resvg(svg, { fitTo: { mode: "zoom", value: 2 } }).render(),
+	);
 }
 
 export function generateHamsterSkin(

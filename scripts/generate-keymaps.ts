@@ -6,6 +6,7 @@ import {
 	KEYMAP_LINK_COLOR_CONTRACT,
 	resolveMappingLinkColors,
 } from "./lib/keymap-link-colors";
+import { encodeQuantizedPng } from "./lib/png";
 
 type Mapping = {
 	initialMap: Record<string, string>;
@@ -1119,9 +1120,9 @@ for (const diagram of diagrams.filter(
 				? "shenyun-final-m2-d2-cgx-keyboard.svg"
 				: undefined;
 	if (readmeName) update(join(root, "docs", readmeName), svg);
-	const png = new Resvg(svg, { fitTo: { mode: "width", value: 1100 } })
-		.render()
-		.asPng();
+	const png = encodeQuantizedPng(
+		new Resvg(svg, { fitTo: { mode: "width", value: 1100 } }).render(),
+	);
 	update(join(outputDirectory, `${diagram.filename}.png`), png);
 }
 
