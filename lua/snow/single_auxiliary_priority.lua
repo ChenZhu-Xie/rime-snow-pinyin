@@ -118,7 +118,10 @@ function filter.func(translation, env)
     elseif is_pinned and #pending == 0 then
       -- 固顶槽保持绝对位置，但不中止其后首屏单字的补辅排序。
       yield(candidate)
-      if page_slots > 1 then page_slots = page_slots - 1 end
+      page_slots = page_slots - 1
+      if page_slots <= 0 then
+        emitted = true
+      end
     elseif utf8.len(candidate.text) ~= 1 or is_pinned then
       -- 不跨过固顶槽或词语移动单字，保持它们的绝对位置。
       flush_pending(pending)
@@ -127,13 +130,22 @@ function filter.func(translation, env)
       emitted = true
     else
       local rank = filter.rank(candidate, suffix, env, radical_aux)
-      pending[#pending + 1] = { candidate = candidate, rank = rank, order = #pending + 1 }
-      if rank == 0 then matched_count = matched_count + 1 end
-      -- 凑足首屏真实匹配或达到扫描上限后输出；首屏全为真实匹配时不额外预取后续候选。
-      if matched_count >= page_slots or #pending >= max_candidates then
-        flush_pending(pending)
-        pending = {}
-        emitted = true
+      if rank == 0 and #pending == 0 then
+        -- 尚未遇到待降权候选，直接流式输出并扣减首屏余量，避免无谓缓冲与排序。
+        yield(candidate)
+        page_slots = page_slots - 1
+        if page_slots <= 0 then
+          emitted = true
+        end
+      else
+        pending[#pending + 1] = { candidate = candidate, rank = rank, order = #pending + 1 }
+        if rank == 0 then matched_count = matched_count + 1 end
+        -- 凑足首屏真实匹配或达到扫描上限后输出；首屏全为真实匹配时不额外预取后续候选。
+        if matched_count >= page_slots or #pending >= max_candidates then
+          flush_pending(pending)
+          pending = {}
+          emitted = true
+        end
       end
     end
   end

@@ -33,14 +33,17 @@ local function run(input, candidates, shape_input, test_env)
   filter.func(translation, test_env)
   return table.concat(rows, ",")
 end
-assert(run("reoiav", {{text="空"},{text="长"},{text="整"}}) == "长,空,整")
+assert(run("reoiav", {{text="空"},{text="长"},{text="整"}}) == "长,整,空")
+assert(run("reoiav", {{text="空",type="user_phrase"},{text="长"},{text="整"}}) == "长,整,空")
+assert(run("reoiav", {{text="整",comment="📌"},{text="空",type="user_phrase"},{text="长"}}) == "整,长,空")
 assert(run("reoiav", {{text="空"},{text="整",comment="📌"},{text="长"}}) == "空,整,长")
 assert(run("reoiav", {{text="空"},{text="词语"},{text="整"}}) == "空,词语,整")
 assert(run("re", {{text="空"},{text="整"}}) == "空,整")
 local radical_env = { layout = "", shape_mode = false, schema_id = "snow_sipin", elements = env.elements, mapping = env.mapping }
 assert(run("wia", {{text="空"},{text="整"}}, "1m", radical_env) == "整,空")
 assert(run("wia", {{text="空"},{text="整"}}, "1", radical_env) == "空,整")
-assert(run("wia", {{text="空"},{text="整",type="user_phrase"}}, "1m", radical_env) == "空,整")
+assert(run("wia", {{text="空"},{text="整",type="user_phrase"}}, "1m", radical_env) == "整,空")
+assert(run("wia", {{text="空",type="user_phrase"},{text="整"}}, "1m", radical_env) == "整,空")
 assert(run("wia", {{text="空"},{text="整",comment="📌"}}, "1m", radical_env) == "空,整")
 assert(run("wia", {{text="空"}}, "1m", radical_env) == "空")
 -- 莲道末码的真实匹配可能刚好落在一百项未知部件候选之后。
@@ -69,11 +72,15 @@ full_env.schema_id = "snow_landao"
 lookups = 0
 assert(run("ms", candidates, "oaao", full_env):sub(1, #"空") == "空" and lookups == 100)
 full_env.schema_id = "snow_liandao"
-for _, barrier in ipairs({ {text="整",comment="📌"}, {text="整",comment="📍"},
-    {text="整",type="user_phrase"}, {text="词语"} }) do
+for _, barrier in ipairs({ {text="整",comment="📌"}, {text="整",comment="📍"}, {text="词语"} }) do
   local guarded = blocked_match(101)
   table.insert(guarded, 101, barrier)
   lookups = 0
   assert(run("ms", guarded, "oaao", full_env):sub(1, #"空") == "空" and lookups == 100)
 end
+-- 无记录的学习字（user_phrase）不是屏障，真实匹配仍须越过它提前。
+local unknown_user = blocked_match(101)
+table.insert(unknown_user, 101, {text="空",type="user_phrase"})
+lookups = 0
+assert(run("ms", unknown_user, "oaao", full_env):sub(1, #"呣") == "呣" and lookups == 103)
 print("single_auxiliary_priority: shape/stroke/radical ordering, fallback preservation and fixed/user barriers passed")
