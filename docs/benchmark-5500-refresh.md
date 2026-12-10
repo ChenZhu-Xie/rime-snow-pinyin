@@ -26,4 +26,4 @@
 
 已有的逐键前缀观测、按实际提交上界严格支配剪枝、按实际相邻首键求解、分方案检查点继续使用。不能用只读取最后候选页、预先按静态可顶属性裁剪、缩小候选范围或减少读音来换速度。更进一步的缓冲写盘、前缀提前提交推断及按方案收窄缓存失效范围，须分别做同输入前后结果对照；当前不把未验证的设想写成已实现收益。
 
-新评测入口与旧 `just benchmark-5500` 暂时并存；后者保留历史报告生成流程，不能把它的 `--reuse-unchanged` 当作自动来源审计。最终本轮结果写入 `reports/5500字_当前生产方案复测.md` 与同名 JSON，历史报告保留原口径。
+`just benchmark-5500`、`bun run --cwd scripts benchmark:5500` 和 `bun scripts/run-5500-benchmark.ts` 默认进入上述真实按键流程，可用 `--output-dir` 指定批次目录。历史报告生成流程移至 `run-5500-benchmark-legacy.ts`，仅显式添加 `--legacy-static` 时转入，不能把旧 `--reuse-unchanged` 当作自动来源审计。`just benchmark-current-5500` 直接接受 PowerShell 包装器参数。最终本轮结果写入 `reports/5500字_当前生产方案复测.md` 与同名 JSON，历史报告保留原口径。
