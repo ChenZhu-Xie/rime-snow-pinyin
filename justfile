@@ -2,6 +2,10 @@
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}
 
+# 当前生产规则：含标点5500字、真实后继边界、分方案恢复与独立回放。
+benchmark-current-5500 *args:
+    pwsh -NoProfile -File scripts/experiments/run-current-5500.ps1 {{args}}
+
 # 直接读取已验证的报告生成紫色全按键图；--check 校验图与文档。
 benchmark-heatmaps *args:
     bun scripts/generate-5500-keyboard-heatmaps.ts {{args}}

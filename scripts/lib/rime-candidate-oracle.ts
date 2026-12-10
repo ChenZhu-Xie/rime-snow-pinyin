@@ -310,6 +310,11 @@ export class RimeCandidateOracle {
 	private rejectedQueries = 0;
 	private schema = "";
 	private queryOptions: Record<string, boolean> = {};
+	private readonly boundaryStarts = new Map<
+		string,
+		{ commit: string; state: string }
+	>();
+	private boundaryStartHits = 0;
 
 	constructor(
 		schemas: string[],
@@ -414,6 +419,7 @@ export class RimeCandidateOracle {
 
 	selectSchema(schema: string): void {
 		if (schema === this.schema) return;
+		this.boundaryStarts.clear();
 		// 新会话隔离跨方案保留的选项、属性及 Lua 上下文。
 		if (this.schema !== "") {
 			this.library.symbols.RimeDestroySession(this.session);
@@ -502,7 +508,12 @@ export class RimeCandidateOracle {
 	}
 
 	/** 顶屏后必须留下与后继首键独立输入相同的状态。 */
-	boundaryMatches(input: string, key: string, word: string): boolean {
+	boundaryMatches(
+		input: string,
+		key: string,
+		word: string,
+		reuseStart = true,
+	): boolean {
 		const state = () => {
 			const context = new Uint8Array(88);
 			new DataView(context.buffer).setInt32(0, 84, true);
@@ -519,13 +530,28 @@ export class RimeCandidateOracle {
 				this.library.symbols.RimeFreeContext(context);
 			}
 		};
-		const start = this.observeUncached(key);
-		const expected = state();
+		let start = reuseStart ? this.boundaryStarts.get(key) : undefined;
+		if (start) this.boundaryStartHits++;
+		else {
+			const observation = this.observeUncached(key);
+			start = { commit: observation.commit, state: state() };
+			if (reuseStart) this.boundaryStarts.set(key, start);
+		}
+		// 同一只读方案的起始状态应恒定；长跑仍周期性独立重查。
+		if (
+			reuseStart &&
+			this.boundaryStartHits > 0 &&
+			this.boundaryStartHits % 1000 === 0
+		) {
+			const fresh = this.observeUncached(key);
+			if (fresh.commit !== start.commit || state() !== start.state)
+				throw new Error(`后继首键状态变化：${this.schema}/${key}`);
+		}
 		const end = this.observeUncached(input + key);
 		return (
 			end.completed &&
 			end.commit === word + start.commit &&
-			state() === expected
+			state() === start.state
 		);
 	}
 	private query(code: string): Omit<PersistentCacheRecord, "code"> {
@@ -716,6 +742,7 @@ export class RimeCandidateOracle {
 	}
 
 	setOptions(options: Record<string, boolean>): void {
+		this.boundaryStarts.clear();
 		if (
 			JSON.stringify(Object.entries(options).sort()) !==
 			JSON.stringify(Object.entries(this.queryOptions).sort())
@@ -799,12 +826,14 @@ export class RimeCandidateOracle {
 		misses: number;
 		audits: number;
 		rejected: number;
+		boundaryStartHits: number;
 	} {
 		return {
 			hits: this.cacheHits,
 			misses: this.cacheMisses,
 			audits: this.cacheAudits,
 			rejected: this.rejectedQueries,
+			boundaryStartHits: this.boundaryStartHits,
 		};
 	}
 

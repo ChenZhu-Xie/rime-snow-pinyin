@@ -26,9 +26,15 @@ const [id, outputArg = "output/corpus-benchmark-current"] =
 	process.argv.slice(2);
 const output = resolve(outputArg);
 mkdirSync(output, { recursive: true });
-const prepared = JSON.parse(
-	readFileSync(rootPath("output/append-generalization/corpora.json"), "utf8"),
-);
+const mixed5500 = process.env.BENCHMARK_CORPUS === "mixed5500";
+const prepared = mixed5500
+	? { corpora: [] }
+	: JSON.parse(
+			readFileSync(
+				rootPath("output/append-generalization/corpora.json"),
+				"utf8",
+			),
+		);
 const groups: Array<{ id: string; segments: string[]; hanCharacters: number }> =
 	[
 		{
@@ -40,9 +46,22 @@ const groups: Array<{ id: string; segments: string[]; hanCharacters: number }> =
 		},
 		...prepared.corpora.map((c: any) => ({ id: c.id, ...c.sample })),
 	];
+if (mixed5500)
+	groups.splice(
+		0,
+		groups.length,
+		...[...exact500Articles, exact500Articles[9]].map((article, index) => ({
+			id: `scene${index + 1}`,
+			hanCharacters: 500,
+			segments: article.lines,
+		})),
+	);
 for (const group of groups)
 	assert.equal(
-		group.segments.reduce((s, t) => s + [...t].length, 0),
+		group.segments.reduce(
+			(s, t) => s + (t.match(/\p{Script=Han}/gu) ?? []).length,
+			0,
+		),
 		group.hanCharacters,
 	);
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
@@ -87,6 +106,7 @@ if (scheme) {
 			);
 		};
 		const boundaries = new Map<string, boolean>();
+		let boundaryDifferentialChecks = 0;
 		const checkpoint = join(output, `${id}-validated-alternatives.json`);
 		const checkpointContract = createHash("sha256")
 			.update(readFileSync(join(output, "production-inputs.json")))
@@ -96,6 +116,7 @@ if (scheme) {
 					oracle.cacheDirectory(),
 					process.env.BENCHMARK_PHYSICAL,
 					process.env.BENCHMARK_SHORTEST,
+					process.env.BENCHMARK_CORPUS,
 				]),
 			)
 			.digest("hex");
@@ -142,6 +163,14 @@ if (scheme) {
 						if (boundaries.has(cacheKey)) return boundaries.get(cacheKey)!;
 						progress("boundary");
 						const result = oracle.boundaryMatches(input, key, word);
+						if (boundaryDifferentialChecks < 64) {
+							assert.equal(
+								result,
+								oracle.boundaryMatches(input, key, word, false),
+								`边界优化改变结果：${input}/${key}/${word}`,
+							);
+							boundaryDifferentialChecks++;
+						}
 						boundaries.set(cacheKey, result);
 						return result;
 					},
@@ -256,6 +285,7 @@ if (scheme) {
 			singleCharacterAudit: result.singleCharacterFirstChoiceAudit,
 			checkedSelections,
 			rejectedSelections,
+			boundaryDifferentialChecks,
 		};
 	} finally {
 		oracle.close();
@@ -309,7 +339,10 @@ for (const group of groups) {
 	summaries.push({
 		group: group.id,
 		requested: group.hanCharacters,
-		characters: selected.reduce((s, r) => s + [...r.text].length, 0),
+		characters: selected.reduce(
+			(s, r) => s + (r.text.match(/\p{Script=Han}/gu) ?? []).length,
+			0,
+		),
 		keys: selected.reduce((s, r) => s + r.keys, 0),
 		selections: selected.reduce((s, r) => s + r.selectionCount, 0),
 		excluded,
@@ -353,7 +386,10 @@ writeFileSync(
 				(process.env.BENCHMARK_PHYSICAL === "1"
 					? "；真实边界及末段确认"
 					: "；旧静态边界") +
-				"；纯汉字段；标点分界且最长80字；空词典关闭学习；缺测片段明确排除",
+				(mixed5500
+					? "；5500汉字及392标点；十一场景（第十篇重复计入）"
+					: "；纯汉字段；标点分界且最长80字") +
+				"；空词典关闭学习；缺测片段明确排除",
 			sampleSha256: createHash("sha256")
 				.update(JSON.stringify(groups))
 				.digest("hex"),

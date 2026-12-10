@@ -1,4 +1,5 @@
 import { terminalConnectorDominated } from "./lib/terminal-connector-pruning";
+import { bracketProbeCodes } from "./lib/benchmark-brackets";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import {
 	candidateSelection,
@@ -29,7 +30,6 @@ import {
 	suffixOutputCodes,
 	supportsStructuralAbbreviations,
 } from "./lib/benchmark-schemes";
-import { RimeCandidateOracle } from "./lib/rime-candidate-oracle";
 import { BenchmarkCachedOracle } from "./lib/benchmark-cached-oracle";
 import {
 	wordLengthAlternatives,
@@ -214,6 +214,8 @@ export function buildAlternatives(
 		if (!targetWords.has(alternative.word)) return;
 		if (
 			commitOracle &&
+			process.env.BENCHMARK_PHYSICAL !== "1" &&
+			process.env.BENCHMARK_SHORTEST !== "1" &&
 			(alternative.source === "结构略码" || alternative.source === "尾字键")
 		) {
 			const input = alternative.displayCode
@@ -409,6 +411,26 @@ export function buildAlternatives(
 		unresolvedExamples,
 	};
 
+	if (commitOracle && process.env.BENCHMARK_PHYSICAL === "1") {
+		for (const input of bracketProbeCodes(scheme, targetWords)) {
+			for (const [index, word] of candidateOracle(input)
+				.slice(0, 6)
+				.entries()) {
+				if (!targetWords.has(word)) continue;
+				add({
+					word,
+					displayCode: input + snowSelectionReplay(index + 1),
+					rawCode: input,
+					keyCost: input.length + Number(index > 0),
+					instant: index > 0,
+					popppable: false,
+					source: "结构略码",
+					shift: 0,
+					selectionCount: Number(index > 0),
+				});
+			}
+		}
+	}
 	const directSnapshot = new Map(
 		[...alternatives].map(([word, values]) => [word, [...values]]),
 	);
@@ -955,6 +977,7 @@ function aggregateStats(results: ArticleResult[], scheme: SchemeId) {
 }
 
 async function run() {
+	const { RimeCandidateOracle } = await import("./lib/rime-candidate-oracle");
 	const prewarmIndex = process.argv.indexOf("--prewarm");
 	const prewarmId =
 		prewarmIndex >= 0

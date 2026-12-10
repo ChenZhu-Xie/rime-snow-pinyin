@@ -78,10 +78,10 @@ const schemaPath = join(sourceDirectory, "schemas", "flypy.schema.toml");
 const mainWdat = join(sourceDirectory, "schemas", "flypy", "00_xh.wdat");
 if (!explicitCacheId && (!existsSync(schemaPath) || !existsSync(mainWdat)))
 	throw new Error(`找不到小鹤音形清风方案：${sourceDirectory}`);
-if (!explicitCacheId && !existsSync(wdatDump))
-	throw new Error(`找不到官方 wdat_dump：${wdatDump}`);
-
-const corpusText = exact500Articles.flatMap(({ lines }) => lines).join("\n");
+// 重复场景改变统计次数，不改变待排序词集合；保持原十篇的缓存身份。
+const corpusText = [
+	...new Set(exact500Articles.map(({ lines }) => lines.join("\n"))),
+].join("\n");
 const targetWords = benchmarkTargetWords(
 	exact500Articles.flatMap(({ lines }) => lines),
 );
@@ -132,6 +132,8 @@ if (existsSync(cachePath)) {
 	entryCount = cache.entryCount;
 	console.log(`复用小鹤音形缓存：${cachePath}`);
 } else {
+	if (!existsSync(wdatDump))
+		throw new Error(`找不到官方 wdat_dump：${wdatDump}`);
 	const dumped = Bun.spawnSync({
 		cmd: [wdatDump, mainWdat],
 		stdout: "pipe",
