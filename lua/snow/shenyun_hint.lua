@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local hints = require "snow.shenyun_hints"
+local auxiliary_hint = require "snow.auxiliary_hint"
 
 ---@class ShenyunHintEnv: Env
 ---@field hints table<string, ShenyunHint[]>
@@ -40,7 +41,7 @@ function filter.func(translation, env)
     index = index + 1
     if index == fixed_count then
       for _, hint in ipairs(env.hints[input] or {}) do
-        local completion = Candidate("hint", candidate._start, candidate._end, hint.text, "声声[" .. hint.code .. "]")
+        local completion = Candidate("hint", candidate._start, candidate._end, hint.text, auxiliary_hint.label("声声", hint.code))
         completion.preedit = input
         yield(completion)
       end

@@ -100,7 +100,7 @@ const actions: {
 	{ keys: "bkmoY", top: "并没有" },
 	{ keys: "bkmoaY", top: "并没有" },
 	{ keys: "bkmoaoY", top: "并没有" },
-	{ keys: "bkmoYao{BackSpace}", top: "并没有", preedit: "bkmo·Y 续[a]" },
+	{ keys: "bkmoYao{BackSpace}", top: "并没有", preedit: "bkmo·Y 续 A" },
 	{ keys: "bkmoYao{BackSpace}b", commit: "并没有", preedit: "b" },
 	{ keys: "becuY", top: "版权所有" },
 	{ keys: "becuaY", top: "版权所有" },

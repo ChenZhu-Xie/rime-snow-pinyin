@@ -317,11 +317,11 @@ local function format_preedit(route, mode, first_generation, pair_standard_order
         :gsub(".", "%0 "):sub(1, -2)
     local suffix = route.suffix:sub(2)
     return sounds .. (suffix ~= "" and
-      (mode == "tone" and " 调笔[" or " 形[") .. suffix .. "]" or "")
+      " " .. auxiliary_hint.label(mode == "tone" and "调笔" or "形", suffix) or "")
   end
   if route.family == "AA" then
     return route.proxy .. (route.suffix ~= "" and
-      (mode == "tone" and " 调笔[" or " 形[") .. route.suffix .. "]" or "")
+      " " .. auxiliary_hint.label(mode == "tone" and "调笔" or "形", route.suffix) or "")
   end
   ---@type string
   local proxy = route.proxy
@@ -693,18 +693,13 @@ function translator.func(input, segment, env)
         local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
         display_candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
         local length = utf8.len(candidate.text)
-        local order = ""
+        local positions
         if length and length >= 2 then
-          local positions = stream.route.family == "SBS" and sbs.positions(length)
+          positions = stream.route.family == "SBS" and sbs.positions(length)
               or auxiliary_positions(length, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
-          local raw_order = table.concat(positions)
-          order = raw_order:gsub("%d", {
-            ["0"] = "₀", ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄",
-            ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
-          })
         end
         local label = (env.auxiliary_mode == "tone" and
-          (stream.route.family == "SBS" and "调笔" or "调") or "形") .. order
+          (stream.route.family == "SBS" and "调笔" or "调") or "形")
         if stream.route.family == "AA" then
           candidate.type = "initial_pair"
           local codes = auxiliary_codes(candidate, env, true, nil, stream.metadata and stream.metadata() or nil)
@@ -715,10 +710,10 @@ function translator.func(input, segment, env)
           local spellings = actual_spellings(candidate, env)
           if spellings and spellings[1] then
             local code = env.vacancy_projection:apply(spellings[1])
-            snow.comment(display_candidate, ("声韵[%s]"):format(code))
+            snow.comment(display_candidate, auxiliary_hint.label("声韵", code))
           end
         elseif stream.auxiliary ~= "" then
-          snow.comment(display_candidate, ("%s[%s]"):format(label, stream.auxiliary))
+          snow.comment(display_candidate, auxiliary_hint.label(label, stream.auxiliary, positions, #stream.route.suffix))
         end
       end
       yield(candidate)

@@ -174,24 +174,24 @@ local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
 assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1, true) == 1)
-assert(candidates[1].comment:find("续[u]", 1, true), "next keys come from the static index")
+assert(candidates[1].comment:find("续 U", 1, true), "next keys come from the static index")
 ctx.input = "b";candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
 ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxvi·W 续[e]")
-assert(candidates[1].comment:find("续[o]", 1, true))
+assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxvi·W 续 E")
+assert(candidates[1].comment:find("续 O", 1, true))
 ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")
 local yielded = false
 connector.filter.func({ iter = function() return function()
-  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1, comment = "形[e]", preedit = "x 形[a]" }
+  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1, comment = "形 E", preedit = "x 形 A" }
 end end }, fenv)
 assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
-assert(candidates[1].comment == "__让 形[e]", "fallback preserves native auxiliary hints")
-assert(candidates[1].preedit == "x·R〔x 形[a]〕")
+assert(candidates[1].comment == "__让 形 E", "fallback preserves native auxiliary hints")
+assert(candidates[1].preedit == "x·R (x 形 A)")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
 -- All three 21x26 schemas share roles, but load their own legal codes and index.

@@ -84,7 +84,7 @@ local function stroke_match(text, partial_code, env, reverse_map, direct_map)
   ---@type string?
   local prompt = nil
   if partial_code:len() > 0 then
-    prompt = " 笔画 [" .. partial_code:gsub(".", reverse_map) .. "]"
+    prompt = " 笔画 " .. partial_code:gsub(".", reverse_map)
   end
   -- 未收录的字不做笔画过滤；已收录但没有启用任何来源的字不能匹配。
   local elements, known = bihua.codes(text, env)
@@ -110,7 +110,7 @@ end
 local function radical_match(text, partial_code, env)
   local element = lookup(env.shape_elements, text)
   local code = encode(element, env.shape_mapping)
-  local prompt = " 部首 [" .. partial_code .. "]"
+  local prompt = " " .. auxiliary_hint.label("部首", partial_code)
   local comment = code .. " " .. element
   -- 查不到部首时 encode 返回空串；Lua 中空串为真，不能用 not code 判空。
   local match = code == "" or code:sub(1, #partial_code) == partial_code
@@ -291,11 +291,7 @@ local function sanpin_auxiliary_hint(text, current, env, candidate)
   end
   local next_tones = auxiliary_hint.next_codes(codes, suffix)
   if next_tones == "" then return nil end
-  local order = #positions > 1 and table.concat(positions):gsub("%d", {
-    ["0"] = "₀", ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄",
-    ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
-  }) or ""
-  return ("调%s[%s]"):format(order, next_tones)
+  return auxiliary_hint.label("调", next_tones, positions, #suffix)
 end
 
 ---@param text string
@@ -435,11 +431,11 @@ local short_character_strokes = require "snow.short_character_strokes"
 
 local function short_character_prompt(id, code)
   local key = code:sub(2)
-  if not short_character_strokes[id] then return " 形[" .. key .. "]" end
+  if not short_character_strokes[id] then return " " .. auxiliary_hint.label("形", key) end
   if short_character_strokes[id] and not short_character_strokes[id][code] then
-    return " 调[" .. key .. "]"
+    return " " .. auxiliary_hint.label("调", key)
   end
-  return " 笔[" .. key .. "]"
+  return " " .. auxiliary_hint.label("笔", key)
 end
 
 ---@param text string
@@ -447,6 +443,7 @@ end
 ---@param env ShapeFilterEnv
 ---@param state? ShapeFilterState
 ---@param candidate? Candidate
+---@return boolean, string?, string?, boolean?
 function filter.handle_candidate(text, shape_input, env, state, candidate)
   state = state or current_state(env)
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
@@ -454,12 +451,13 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")
       and utf8.len(text) == 1 and candidate
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
-    return true, short_character_prompt(state.id, state.current), nil
+    return true, short_character_prompt(state.id, state.current), nil, true
   end
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$")
       and utf8.len(text) == 1 and candidate and candidate.type == "fixed" then
-    return true, " 调[" .. state.current:sub(2, 2) .. "] 笔[" .. state.current:sub(3) .. "]", nil
+    return true, " " .. auxiliary_hint.label("调", state.current:sub(2, 2))
+        .. " " .. auxiliary_hint.label("笔", state.current:sub(3)), nil, true
   end
   -- 固顶生成时已按本方案的读音或首笔验证声辅字。
   if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
@@ -468,7 +466,7 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       and shape_input:match("^[aviuo]$") and utf8.len(text) == 1
       and candidate and (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then
-    return true, short_character_prompt(state.id, state.current .. shape_input), nil
+    return true, short_character_prompt(state.id, state.current .. shape_input), nil, true
   end
   -- 明确加辅时，只保留完整输入码上显式固顶的英数。
   if shape_input ~= "" and text:match("^[A-Za-z0-9]+$") then
@@ -509,8 +507,7 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
   elseif state.id == "snow_landao"
       or state.id == "snow_jiandao" or state.id == "snow_liandao" then -- 冰雪兰道／冰雪键道／冰雪莲道
     if state.is_pinyin or state.jiandao_active then
-      local prompt = shape_input:len() > 0
-          and (state.initial_pair and " 形[" .. shape_input .. "]" or " 形 [" .. shape_input .. "]") or nil
+      local prompt = shape_input:len() > 0 and " " .. auxiliary_hint.label("形", shape_input) or nil
       if not state.is_pinyin and shape_input:len() > 0 then
         local groups = {}
         for group in state.current:gmatch("[bpmfdtnlgkhjqxzcsrywe][A-Z]?") do
@@ -548,7 +545,7 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
       partial_code = shape_input:sub(2, -2):gsub("([a-z])%1", function(a, b)
         return a:upper()
       end)
-      prompt = (" [" .. partial_code .. "]"):gsub("rj", "'")
+      prompt = (" " .. partial_code):gsub("rj", "'")
     end
     local match = partial_code == "" or code == partial_code
     return match, prompt, comment
@@ -569,15 +566,15 @@ function filter.func(translation, env)
   local first_preedit = nil
   for candidate in translation:iter() do
     has_candidate = true
-    local show, prompt, comment = filter.handle_candidate(candidate.text, shape_input, env, state, candidate)
+    local show, prompt, comment, short_character = filter.handle_candidate(candidate.text, shape_input, env, state, candidate)
     if not first_preedit and prompt then
       first_preedit = candidate.preedit .. prompt
     end
     if show then
       if comment then snow.comment(candidate, comment) end
       if prompt then
-        if utf8.len(candidate.text) == 1
-            and (prompt:match("^ 形%[") or prompt:match("^ 笔%[") or prompt:match("^ 调%[")) then
+        -- 声辅单字的缩写由路径决定，不能再依赖展示括号或空格来识别。
+        if short_character then
           candidate.preedit = state.current:sub(1, 1) .. prompt
         else
           candidate.preedit = candidate.preedit .. prompt

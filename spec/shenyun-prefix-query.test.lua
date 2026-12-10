@@ -47,7 +47,7 @@ assert(emitted[1].comment == "声声", "辅码用尽后仍须标明声声路径"
 emitted = {}
 translator.func("bd", { _end = 2 }, env)
 assert(#emitted == 2 and emitted[1].text == "不到" and emitted[2].text == "不打")
-assert(emitted[1].comment == "声声·形₂₂₁₁[ea]", "声声类别与待补辅码应分开标明")
+assert(emitted[1].comment == "声声·形 E₂a₂", "声声类别与待补辅码应分开标明")
 print("声声查询：前后夹杂的前缀不阻断完整词，排除前缀无需代理码修正")
 
 -- 使用可区分各字位的形码，核对鹮道 R2 的 21/12/23 与空桶反序 1122。
@@ -81,11 +81,11 @@ local function check_policy(input, text, preedit)
   assert(#emitted == 1 and emitted[1].text == text, input)
   assert(emitted[1].preedit == preedit, input .. ": " .. tostring(emitted[1].preedit))
 end
-check_policy("bnyweo", "冰雪", "bn yw 形[eo]")
-check_policy("vrfpeu", "输入法", "v r fp 形[eu]")
-check_policy("rgxneu", "人工智能", "r g x n 形[eu]")
-check_policy("bdeuea", "不到", "b d 形[euea]")
-check_policy("vjkoi", "数据库", "v j k 形[oi]")
+check_policy("bnyweo", "冰雪", "bn yw 形 Eo")
+check_policy("vrfpeu", "输入法", "v r fp 形 Eu")
+check_policy("rgxneu", "人工智能", "r g x n 形 Eu")
+check_policy("bdeuea", "不到", "b d 形 Euea")
+check_policy("vjkoi", "数据库", "v j k 形 Oi")
 print("鹮道 R2：标准词形辅 21/12/23、声声反序 1122 与 AAA+B 空桶路由通过")
 
 -- 内部无辅码试查只省略提示计算，不省略候选；实际有辅码时仍必须筛选。

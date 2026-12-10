@@ -110,7 +110,7 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: bi
-        assert: cand[1].text == "把" and preedit == "b 形[i]"
+        assert: cand[1].text == "把" and preedit == "b 形 I"
       - send: bib
         assert: commit == "把" and cand[1].text == "不"
       - send: "bi."
@@ -247,7 +247,7 @@ deploy:
       - send: rg
         assert: cand[1].text == "让给" or error(probe())
       - send: rga
-        assert: not has("如果") and comment(cand[1].text):find("形₁₁₂₂", 1, true) ~= nil
+        assert: not has("如果") and comment(cand[1].text):find("形 ", 1, true) ~= nil
       - send: rgau
         assert: has("如果")
       - send: rgaui

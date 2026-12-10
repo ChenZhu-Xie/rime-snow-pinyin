@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local defaults = require "snow.connector_config"
+local auxiliary_hint = require "snow.auxiliary_hint"
 
 ---@class ConnectorProcessorEnv: Env
 ---@field connector_defaults table<string, string>
@@ -282,7 +283,7 @@ local function preedit(context, key)
   local input = context.input
   local base = context:get_property(base_property)
   if base ~= "" and input:sub(1, #base) == base and #input > #base then
-    return base .. "·" .. key:upper() .. " 续[" .. input:sub(#base + 1) .. "]"
+    return base .. "·" .. key:upper() .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
   end
   return input .. "·" .. key:upper()
 end
@@ -313,7 +314,7 @@ function filter.func(translation, env)
       local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
         or "__" .. snow.sub(entry.text, -1, -1)
       if entry.next_keys ~= "" then
-        comment = comment .. " 续[" .. entry.next_keys:gsub(".", "%0/"):sub(1, -2) .. "]"
+        comment = comment .. " " .. auxiliary_hint.label("续", entry.next_keys:gsub(".", "%0/"):sub(1, -2))
       end
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
       candidate.preedit = preedit(context, key)
@@ -327,7 +328,7 @@ function filter.func(translation, env)
         local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, comment)
         candidate.preedit = preedit(context, key)
         if core.preedit and core.preedit ~= "" and core.preedit ~= input then
-          candidate.preedit = candidate.preedit .. "〔" .. core.preedit .. "〕"
+          candidate.preedit = candidate.preedit .. " (" .. core.preedit .. ")"
         end
         yield(candidate)
         count = count + 1

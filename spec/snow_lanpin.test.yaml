@@ -130,11 +130,11 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: mo
-        assert: cand[1].text == "们" and preedit == "m 调[o]"
+        assert: cand[1].text == "们" and preedit == "m 调 O"
       - send: bo
-        assert: cand[1].text == "必" and preedit == "b 笔[o]"
+        assert: cand[1].text == "必" and preedit == "b 笔 O"
       - send: bu
-        assert: (cand[1].text == "把" and preedit == "b 调[u]") or error(failure_probe())
+        assert: (cand[1].text == "把" and preedit == "b 调 U") or error(failure_probe())
       - send: bub
         assert: commit == "把" and cand[1].text == "不"
       - send: "bu."
@@ -290,11 +290,11 @@ deploy:
         assert: (cand[1].text == "冰") or error(failure_probe())
       # 未键入调辅时，单字、三字词、四字词分别提示下一至两个调辅键。
       - send: bp
-        assert: has("冰") and comment("冰"):find("调[i]", 1, true)
+        assert: has("冰") and comment("冰"):find("调 I", 1, true)
       - send: erf
-        assert: has("输入法") and comment("输入法"):find("调₂₁₃[ai]", 1, true)
+        assert: has("输入法") and comment("输入法"):find("调 A₂i₁", 1, true)
       - send: jjjp
-        assert: has("经济基础") and comment("经济基础"):find("调₂₁[ai]", 1, true)
+        assert: has("经济基础") and comment("经济基础"):find("调 A₂i₁", 1, true)
       # 单字 IR+B1+B2：冰首笔丶 → o；当首笔丨 → i。
       - send: bpio
         assert: has("冰")
@@ -539,7 +539,7 @@ deploy:
   initial_pair_and_mixed_spelling:
     tests:
       - send: yxu
-        assert: cand[1].text == "影响" and not has("一些") and preedit == "y x 调笔[u]"
+        assert: cand[1].text == "影响" and not has("一些") and preedit == "y x 调笔 U"
       # 必须按词条实际读音 xu1 筛选；大字集里的「需 ru2」不能让「也需」混入二声桶。
       - send: yxv
         assert: not has("也需")
@@ -661,23 +661,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[iv]", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔 I₂v₂", 1, true)) or error(failure_probe())
       - send: yxi
         assert: (cand[1].text == "有些" and has("也需")) or error(failure_probe())
       - send: yxiv
-        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[ua]", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔 U₁a₁", 1, true)) or error(failure_probe())
       - send: yxivu
-        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[a]", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔 A₁", 1, true)) or error(failure_probe())
       - send: yxivua
-        assert: (has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声·调笔₂₂₁₁", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声·调笔 ", 1, true) and commit == nil) or error(failure_probe())
       - send: yxivua{BackSpace}
-        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₂₂₁₁[a]", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔 A₁", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: (has("也需") and pair_comment("也需"):find("声声·调笔₁₁₂₂[ua]", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声·调笔 U₁a₁", 1, true)) or error(failure_probe())
       - send: yxuaiv
         assert: (has("也需") and commit == nil) or error(failure_probe())
   initial_pair_learning:

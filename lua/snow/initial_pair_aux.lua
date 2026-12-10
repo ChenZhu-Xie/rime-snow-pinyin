@@ -59,13 +59,13 @@ function initial_pair_aux.match(codes, suffix, mode, standard_order)
     end
   end
   local label = mode == "tone" and "调笔" or "形"
-  local prompt = suffix ~= "" and (" %s[%s]"):format(label, suffix) or ""
+  local prompt = suffix ~= "" and " " .. auxiliary_hint.label(label, suffix) or ""
   -- 稀疏四辅筛选会排除整桶中的多数词；它们无需生成后续提示和字位下标。
   if not matched then return false, prompt, "" end
   local next_codes = auxiliary_hint.next_codes(codes, suffix)
-  local order = standard_order:reverse():gsub("(.)", "%1%1")
-      :gsub("1", "₁"):gsub("2", "₂")
-  local comment = next_codes ~= "" and ("声声·%s%s[%s]"):format(label, order, next_codes) or "声声"
+  local positions = initial_pair_aux.positions(standard_order)
+  local order = { positions[2], positions[2], positions[1], positions[1] }
+  local comment = next_codes ~= "" and "声声·" .. auxiliary_hint.label(label, next_codes, order, #suffix) or "声声"
   return matched, prompt, comment
 end
 

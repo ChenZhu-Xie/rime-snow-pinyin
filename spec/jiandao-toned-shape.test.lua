@@ -43,7 +43,7 @@ match("人工智能", "rgkn", "va", false)
 state.initial_pair = true
 state.current = "rg"
 local accepted, _, comment = filter.handle_candidate("如果", "aui", env, state)
-assert(accepted and comment == "声声·形₁₁₂₂[a]")
+assert(accepted and comment == "声声·形 A₂")
 assert(not filter.handle_candidate("如果", "vu", env, state))
 -- 「人」仅有一辅，缺少第二辅时不能挪用「工」的形码补齐该字边界。
 assert(filter.handle_candidate("人工", "i", env, state))

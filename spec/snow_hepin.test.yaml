@@ -23,9 +23,9 @@ script: |
   function hint_codes()
     local codes = {}
     for index = 2, #cand do
-      local code = cand[index].comment:match("^声声%[([a-z][a-z])%]$")
+      local code = cand[index].comment:match("^声声 ([A-Z][a-z])$")
       if not code then break end
-      codes[#codes + 1] = code
+      codes[#codes + 1] = code:lower()
     end
     return table.concat(codes, " ")
   end
@@ -290,9 +290,9 @@ deploy:
       - send: "kyfqG"
         assert: commit == nil and cand[1].text == "科学发展观"
       - send: "hxviW"
-        assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find(" 续[", 1, true) ~= nil
+        assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find(" 续 ", 1, true) ~= nil
       - send: "hxviWae{BackSpace}"
-        assert: commit == nil and cand[1].text == "还是有" and preedit == "hxvi·W 续[a]"
+        assert: commit == nil and cand[1].text == "还是有" and preedit == "hxvi·W 续 A"
       - send: "hxviWae{BackSpace}{BackSpace}"
         assert: commit == nil and cand[1].text == "还是有" and preedit == "hxvi·W"
       - send: "hxviWae{BackSpace}{BackSpace}{BackSpace}"
@@ -323,19 +323,19 @@ deploy:
       - send: rug
         assert: has("如果") and commit == nil
       - send: vaf
-        assert: has("输入法") and comment("输入法"):find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
+        assert: has("输入法") and comment("输入法"):find("调笔 I₁u₂", 1, true) and commit == nil
       - send: vafi
-        assert: (has("输入法") and comment("输入法"):find("调笔₂₁₂₃[uu]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("调笔 U₂u₃", 1, true) and commit == nil) or error(failure_probe())
       # 五码已是免选重首选；继续补辅时沿用首选后置，六码仍须保留目标。
       - send: vafiu
-        assert: (cand[1].text == "输入法" and preedit == "v a f 调笔[iu]" and comment("输入法"):find("调笔₂₁₂₃[u]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v a f 调笔 Iu" and comment("输入法"):find("调笔 U₃", 1, true) and commit == nil) or error(failure_probe())
       - send: vafiuu
-        assert: (cand[1].text == "生化法" and rank("输入法") == 2 and not comment("输入法"):find("调笔₂₁₂₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "生化法" and rank("输入法") == 2 and not comment("输入法"):find("调笔 ", 1, true) and commit == nil) or error(failure_probe())
       - send: riqn
         # 与二字词混排；四字词类内首选由下方 < 上屏断言验证。
-        assert: (page("人工智能") and comment("人工智能"):find("调笔₂₁₄[ee]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (page("人工智能") and comment("人工智能"):find("调笔 E₁e₄", 1, true) and commit == nil) or error(failure_probe())
       - send: riqne
-        assert: (has("人工智能") and comment("人工智能"):find("调笔₂₁₄[e]", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("人工智能") and comment("人工智能"):find("调笔 E₄", 1, true) and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
       - send: riqnee
         assert: (has("人工智能") and commit == nil) or error(failure_probe())
@@ -348,7 +348,7 @@ deploy:
       - send: "vafiu "
         assert: commit == "输入法"
       - send: vaf
-        assert: cand[1].text == "输入法" and preedit == "v a f" and cand[1].comment:find("调笔₂₁₂₃[iu]", 1, true) and commit == nil
+        assert: cand[1].text == "输入法" and preedit == "v a f" and cand[1].comment:find("调笔 I₁u₂", 1, true) and commit == nil
   adaptive_append_shi:
     tests:
       - send: "b["
@@ -469,7 +469,7 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；七个桶按词频排列，第二页先显示第六、七桶，再按字频接单字。
       - send: q
-        assert: (cand[1].text == "中" and hint_codes() == "qb qw qz qc qf qv qq" and cand[2].text == "招标" and cand[3].text == "注意" and cand[8].text == "纸张" and cand[9].text == "这" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵[qh]", 1, true)) or error(failure_probe())
+        assert: (cand[1].text == "中" and hint_codes() == "qb qw qz qc qf qv qq" and cand[2].text == "招标" and cand[3].text == "注意" and cand[8].text == "纸张" and cand[9].text == "这" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qh", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
         assert: (cand[1].text == "是" and hint_codes() == "vf vv vw vm vb vz vq") or error(failure_probe())
@@ -504,12 +504,12 @@ deploy:
         assert: cand[1].text == "在"
       # 合法 AU 不得混入同键位的声声二字词。
       - send: be
-        assert: all_have_length(1) and has("冰") and comment("冰"):find("调[io]", 1, true) and preedit == "be"
-      # 冰 bing1 首 B=i（阴平），后续的 o/e 为前两笔（丶一）；调码归音节，笔画另入括号。
+        assert: all_have_length(1) and has("冰") and comment("冰"):find("调 Io", 1, true) and preedit == "be"
+      # 冰 bing1 首 B=i（阴平），后续的 o/e 为前两笔（丶一）；调码归音节，笔画另作一组显示。
       - send: bei
-        assert: has("冰") and comment("冰"):find("调[oe]", 1, true) and preedit == "bei"
+        assert: has("冰") and comment("冰"):find("调 Oe", 1, true) and preedit == "bei"
       - send: beio
-        assert: has("冰") and comment("冰"):find("调[ei]", 1, true) and preedit == "bei 笔[o]"
+        assert: has("冰") and comment("冰"):find("调 Ei", 1, true) and preedit == "bei 笔 O"
       # 四码顶的 AU→AUA 中间态不得把「测」顶屏；chvi 为「测试」，标准二字词辅序 21 先附于第二字。
       - send: chvi
         assert: commit == nil and has("测试") and preedit == "ch vi"
@@ -579,23 +579,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: cv
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₁₁₂₂[ee]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 E₁e₁", 1, true)
       - send: cve
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₁₁₂₂[ea]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 E₁a₂", 1, true)
       - send: cvee
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₁₁₂₂[ai]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 A₂i₂", 1, true)
       - send: cveea
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₁₁₂₂[i]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 I₂", 1, true)
       - send: cveeai
-        assert: has("才睡") and pair_comment("才睡"):find("声声", 1, true) and not pair_comment("才睡"):find("声声·调笔₁₁₂₂", 1, true) and commit == nil
+        assert: has("才睡") and pair_comment("才睡"):find("声声", 1, true) and not pair_comment("才睡"):find("声声·调笔 ", 1, true) and commit == nil
       - send: cveeai{BackSpace}
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₁₁₂₂[i]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 I₂", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "12"
     tests:
       - send: cv
-        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔₂₂₁₁[ai]", 1, true)
+        assert: has("才睡") and pair_comment("才睡"):find("声声·调笔 A₂i₂", 1, true)
       - send: cvaiee
         assert: (has("才睡") and commit == nil) or error(failure_probe())
   initial_pair_learning:

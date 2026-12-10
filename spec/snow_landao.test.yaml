@@ -117,7 +117,7 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: bi
-        assert: cand[1].text == "把" and preedit == "b 形[i]"
+        assert: cand[1].text == "把" and preedit == "b 形 I"
       - send: bib
         assert: commit == "把" and cand[1].text == "不"
       - send: "bi."
@@ -400,7 +400,7 @@ deploy:
       - send: yx
         assert: cand[2] ~= nil
       - send: yxo
-        assert: (cand[1].text == "影响" and not has("有些") and preedit == "y x 形[o]") or error(failure_probe())
+        assert: (cand[1].text == "影响" and not has("有些") and preedit == "y x 形 O") or error(failure_probe())
       - send: yxi
         assert: cand[1].text == "一些" and has("有些") and not has("也许")
       - send: "yxo "
@@ -546,23 +546,23 @@ deploy:
   initial_pair_four_aux:
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[oa]", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形 O₂a₂", 1, true)
       - send: yxo
         assert: cand[1].text == "影响" and not has("也许")
       - send: yxoa
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[ai]", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形 A₁i₁", 1, true)
       - send: yxoaa
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形 I₁", 1, true)
       - send: yxoaai
-        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·形₂₂₁₁", 1, true) and commit == nil
+        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·形 ", 1, true) and commit == nil
       - send: yxoaai{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形 I₁", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·形₁₁₂₂[ai]", 1, true)
+        assert: has("也许") and pair_comment("也许"):find("声声·形 A₁i₁", 1, true)
       - send: yxaioa
         assert: has("也许") and commit == nil
   initial_pair_learning:

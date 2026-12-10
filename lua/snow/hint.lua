@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local auxiliary_semantics = require "snow.auxiliary_semantics"
+local auxiliary_hint = require "snow.auxiliary_hint"
 
 local filter = {}
 
@@ -73,7 +74,7 @@ function filter.func(translation, env)
     for candidate in translation:iter() do
       if env.reverse_630[candidate.text] then
         local code = env.reverse_630[candidate.text]
-        snow.comment(candidate, ("[630: %s]"):format(code))
+        snow.comment(candidate, auxiliary_hint.label("630:", code))
       end
       yield(candidate)
     end

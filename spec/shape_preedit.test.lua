@@ -4,9 +4,22 @@ if not utf8 then
   utf8 = { len = function(text) local _, count = text:gsub("[^\128-\191]", ""); return count end }
 end
 package.loaded["snow.snow"] = { current = function(context) return context.input end }
-package.loaded["snow.bihua"] = {}
+package.loaded["snow.bihua"] = { codes = function() return { "12" }, true end }
 local filter = require "snow.shape_filter"
-local function check(text, current, original, prompt, expected)
+
+local auxiliary_env = {
+  shape_elements = { lookup = function() return "木" end },
+  shape_mapping = { ["木"] = "a" },
+}
+local accepted, prompt = filter.handle_candidate("某", "e", auxiliary_env, { id = "snow_sipin" })
+assert(accepted and prompt == " 笔画 一")
+accepted, prompt = filter.handle_candidate("某", "1a", auxiliary_env, { id = "snow_sipin" })
+assert(accepted and prompt == " 部首 A")
+auxiliary_env.shape_mapping["木"] = "A"
+accepted, prompt = filter.handle_candidate("某", "vaav", auxiliary_env, { id = "snow_yipin" })
+assert(accepted and prompt == " A", "冰雪一拼的重复键仍须转成有编码含义的大写字母")
+
+local function check(text, current, original, prompt, expected, short_character)
   local candidate = { text = text, preedit = original }
   local context = {
     input = current,
@@ -14,7 +27,7 @@ local function check(text, current, original, prompt, expected)
     composition = { toSegmentation = function() return { back = function() return nil end } end },
   }
   local env = { engine = { schema = { schema_id = "snow_landao" }, context = context } }
-  filter.handle_candidate = function() return true, prompt, nil end
+  filter.handle_candidate = function() return true, prompt, nil, short_character end
   local emitted = 0
   _G.yield = function(row)
     emitted = emitted + 1
@@ -26,9 +39,9 @@ local function check(text, current, original, prompt, expected)
   end }, env)
   assert(emitted == 1)
 end
-check("也许", "yx", "y x", " 形[o]", "y x 形[o]")
-check("把", "ba", "b a", " 形[a]", "b 形[a]")
-check("把", "ba", "b a", " 调[a]", "b 调[a]")
-check("把", "bo", "b o", " 笔[o]", "b 笔[o]")
-check("嗯", "re", "r e", " 形 [oi]", "r e 形 [oi]")
-print("shape preedit: 5 cases passed")
+check("也许", "yx", "y x", " 形 O", "y x 形 O")
+check("把", "ba", "b a", " 形 A", "b 形 A", true)
+check("把", "ba", "b a", " 调 A", "b 调 A", true)
+check("把", "bo", "b o", " 笔 O", "b 笔 O", true)
+check("嗯", "re", "r e", " 形 Oi", "r e 形 Oi")
+print("shape preedit: 声辅缩写、普通单字、二字词、笔画、部首及一拼编码大小写通过")

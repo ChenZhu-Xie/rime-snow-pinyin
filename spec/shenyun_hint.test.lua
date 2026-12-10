@@ -2,15 +2,22 @@ package.path = "./lua/?.lua;" .. package.path
 
 local auxiliary_hint = require "snow.auxiliary_hint"
 
+assert(auxiliary_hint.label("形", "uo") == "形 Uo")
+assert(auxiliary_hint.label("形", "uo/ia", { 1, 3 }) == "形 U₁o₃/I₁a₃")
+assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 O₃")
+assert(auxiliary_hint.label("形", "uo", { 1 }) == "形 Uo")
+assert(auxiliary_hint.label("形", "uo", { 10, 11 }) == "形 U₁₀o₁₁")
+assert(auxiliary_hint.label("声声", "") == "声声")
+
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "") == "ui/uo")
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "u") == "i/o")
 
-assert(auxiliary_hint.format_preedit("dk jw", "ui", "shape", { 1, 2 }) == "dk jw 形[ui]")
+assert(auxiliary_hint.format_preedit("dk jw", "ui", "shape", { 1, 2 }) == "dk jw 形 Ui")
 assert(auxiliary_hint.format_preedit("dk jw", "ui", "tone", { 1, 2 }) == "dku jwi")
 
 assert(auxiliary_hint.format_preedit("d k jw", "ui", "tone", { 2, 1 }) == "di ku jw")
 
-assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dku 笔[ia]")
+assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dku 笔 Ia")
 
 print("shenyun_hint.test.lua: ok")
 
@@ -41,7 +48,7 @@ local function collect(texts)
   end }
   yield = function(candidate)
     if candidate.type == "hint" then
-      assert(candidate.comment == (current == "q" and "声声[qz]" or "声声[sx]"))
+      assert(candidate.comment == (current == "q" and "声声 Qz" or "声声 Sx"))
       assert(candidate.preedit == current)
     end
     result[#result + 1] = candidate.text
