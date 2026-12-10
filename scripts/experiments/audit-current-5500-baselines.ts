@@ -15,7 +15,7 @@ const previous = resolve(previousArg);
 const previousRoot = resolve(previousRootArg);
 const sha = (path: string) =>
 	createHash("sha256").update(readFileSync(path)).digest("hex");
-const compare = (manifest: string, local: boolean) => {
+const compare = (manifest: string) => {
 	if (!existsSync(join(previous, manifest))) return undefined;
 	const source = join(previous, manifest);
 	const data = JSON.parse(readFileSync(source, "utf8"));
@@ -29,7 +29,7 @@ const compare = (manifest: string, local: boolean) => {
 					.startsWith(previousRoot.replaceAll("\\", "/").toLowerCase() + "/")
 					? relative(previousRoot, path)
 					: path;
-			const current = local && !isAbsolute(rel) ? join(ROOT, rel) : rel;
+			const current = !isAbsolute(rel) ? join(ROOT, rel) : rel;
 			const actual = existsSync(current) ? sha(current) : null;
 			const matchesAfterLFNormalization =
 				actual !== null &&
@@ -57,8 +57,8 @@ const compare = (manifest: string, local: boolean) => {
 	};
 };
 const result = {
-	production: compare("production-inputs.json", true),
-	external: compare("external-inputs.json", false),
+	production: compare("production-inputs.json"),
+	external: compare("external-inputs.json"),
 };
 writeFileSync(resolve(outputArg), JSON.stringify(result, null, 2) + "\n");
 console.log(
