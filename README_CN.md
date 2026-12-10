@@ -353,7 +353,7 @@
 
 普通声辅辅、声声、声声辅简词保留标准二字词路径的首选资格；ABA 沿用词频、学习和动态后置，不额外安排人工首选归属。仅少量高频、易记且输出稳定的标点快捷入口可以跨路径让位，逐码清单见[易记入口](docs/easy-shortcuts.md)，规则边界见[短路径归属](docs/shortcut-ownership.md)。
 
-- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、340 个二码单字、102／109 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
+- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、381 个二码单字、91／105 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
 - 冰雪鹤道另有 114 个三级单字固顶，冰雪鹮道另有 97 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼现含 443／449 个二码单字、79 个二简词、134／133 个声声辅简词，630 区均含 105 个声辅单字与 520／522 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
@@ -1187,7 +1187,7 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
-- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 340 two-key characters, 102/109 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
+- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 381 two-key characters, 91/105 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
 - 冰雪鹤道 additionally fixes 114 characters at three keys, and 冰雪鹮道 fixes 97. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
 - 冰雪兰道 and 冰雪兰拼 currently hold 443/449 two-key characters, 79 two-key word abbreviations, and 134/133 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 520/522 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
@@ -1915,7 +1915,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ### 固頂、空桶與逐級簡碼
 
-- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、340 個二碼單字、102／109 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
+- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、381 個二碼單字、91／105 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
 - 冰雪鶴道另有 114 個三級單字固頂，冰雪鹮道另有 97 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼現含 443／449 個二碼單字、79 個二簡詞、134／133 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 520／522 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
