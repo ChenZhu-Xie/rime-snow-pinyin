@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 
@@ -43,6 +43,14 @@ const blocks: Array<{
 	outputs: boolean[];
 }> = [];
 try {
+	const summary = JSON.parse(
+		readFileSync(join(base, `${id}-summary.json`), "utf8"),
+	);
+	assert.equal(
+		basename(oracle.cacheDirectory()),
+		basename(summary.evidence.cache),
+		"对照部署与采集部署指纹不一致",
+	);
 	oracle.selectSchema(scheme.schemaId);
 	oracle.setOptions({
 		popping: true,
