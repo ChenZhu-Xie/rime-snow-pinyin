@@ -547,23 +547,23 @@ deploy:
     tests:
       # 「也许」已有三键归属，不再要求其在两键入口重复出现；以未占短码的「也需」验证四辅提示。
       - send: yx
-        assert: has("也需") and pair_comment("也需"):find("声声形 Vo", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 V₂o₂", 1, true)
       - send: yxv
         assert: cand[1].text == "一下" and has("也需")
       - send: yxvo
-        assert: has("也需") and pair_comment("也需"):find("声声形 Ai", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 A₁i₁", 1, true)
       - send: yxvoa
-        assert: has("也需") and pair_comment("也需"):find("声声形 I", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 I₁", 1, true)
       - send: yxvoai
         assert: has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声形 ", 1, true) and commit == nil
       - send: yxvoai{BackSpace}
-        assert: has("也需") and pair_comment("也需"):find("声声形 I", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 I₁", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也需") and pair_comment("也需"):find("声声形 Ai", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声形 A₁i₁", 1, true)
       - send: yxaivo
         assert: has("也需") and commit == nil
   initial_pair_learning:

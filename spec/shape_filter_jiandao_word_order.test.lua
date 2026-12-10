@@ -98,7 +98,7 @@ tone_env.memory = nil
 
 sanpin_state.current = "xyz"
 match, _, comment = filter.handle_candidate("甲乙丙", "", tone_env, sanpin_state)
-assert(match and comment == "调 Vi",
+assert(match and comment == "调 V₂i₁",
   "three-initial word must hint the next two tones in 2-1-3 order")
 
 local classic_state = {
@@ -108,12 +108,12 @@ local classic_state = {
   sanpin_passthrough = true,
 }
 match, _, comment = filter.handle_candidate("甲乙丙丁", "", tone_env, classic_state)
-assert(match and comment == "调 Vu",
+assert(match and comment == "调 V₂u₃",
   "classic four-initial word must use the schema's IVUAO tone keys in 2-3 order")
 
 sanpin_state.current = "xyzwp"
 match, _, comment = filter.handle_candidate("甲乙丙丁戊", "", tone_env, sanpin_state)
-assert(match and comment == "调 Ai",
+assert(match and comment == "调 A₄i₅",
   "five-initial word must hint PL tones in 4-5 order")
 
 print("shape_filter Keytao word-order tests passed")

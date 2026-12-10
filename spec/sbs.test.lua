@@ -91,11 +91,11 @@ assert(emitted[2]._end == 5 and emitted[2].preedit == "b e f")
 assert(emitted[2].comment:find("形 ", 1, true))
 -- 同一骨架连续补 0、1、2、3 辅和退格，必须刷新显示但不污染原生长度与质量。
 for _, case in ipairs({
-  { "befo", "b e f 形 O", "形 Ui" },
-  { "befou", "b e f 形 Ou", "形 I" },
+  { "befo", "b e f 形 O", "形 U₂i₃" },
+  { "befou", "b e f 形 Ou", "形 I₃" },
   { "befoui", "b e f 形 Oui", "" },
-  { "befou", "b e f 形 Ou", "形 I" },
-  { "bef", "b e f", "形 Ou" },
+  { "befou", "b e f 形 Ou", "形 I₃" },
+  { "bef", "b e f", "形 O₁u₂" },
 }) do
   emitted = {}
   translator.func(case[1], { start = 2, _end = 2 + #case[1] }, env)

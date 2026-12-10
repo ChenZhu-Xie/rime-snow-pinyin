@@ -47,7 +47,7 @@ assert(emitted[1].comment == "声声", "辅码用尽后仍须标明声声路径"
 emitted = {}
 translator.func("bd", { _end = 2 }, env)
 assert(#emitted == 2 and emitted[1].text == "不到" and emitted[2].text == "不打")
-assert(emitted[1].comment == "声声形 Ea", "声声类别与待补辅码应分开标明")
+assert(emitted[1].comment == "声声形 E₂a₂", "声声类别与待补辅码应分开标明")
 print("声声查询：前后夹杂的前缀不阻断完整词，排除前缀无需代理码修正")
 
 -- 使用可区分各字位的形码，核对鹮道 R2 的 21/12/23 与空桶反序 1122。

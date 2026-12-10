@@ -89,7 +89,7 @@ end
 check("fg", "甲乙", "f g")
 check("fge", "甲乙", "f g 形 E")
 check("fgeuoa", "甲乙", "f g 形 Euoa")
-assert(check("fg", "甲乙").comment == "声声形 Eu", "退格不得残留已耗尽的提示")
+assert(check("fg", "甲乙").comment == "声声形 E₂u₂", "退格不得残留已耗尽的提示")
 assert(queries["f g"] == 1, "声声补辅及退格只能打开一次原生查询，且前缀不能截断后续完整词")
 assert(check("bef", "甲乙", "be f").type == "short_pair", "ABA 二字简词必须保留原类别")
 check("bef", "甲乙", "be f")
