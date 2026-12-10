@@ -137,15 +137,15 @@ deploy:
       - send: "bkmoaY"
         assert: (cand[1].text == "并没有") or error(failure_probe())
       - send: "bkmoaoY"
-        assert: (cand[1].text == "并没有") or error(failure_probe())
+        assert: (cand[1].text == "并没有" and preedit == "bkmoAoY") or error(failure_probe())
       - send: "bkmoaYo"
-        assert: (cand[1].text == "并没有") or error(failure_probe())
+        assert: (cand[1].text == "并没有" and preedit == "bkmoAY 续 o") or error(failure_probe())
       - send: "becuY"
         assert: (cand[1].text == "版权所有") or error(failure_probe())
       - send: "becuaY"
         assert: (cand[1].text == "版权所有") or error(failure_probe())
       - send: "becuauY"
-        assert: (cand[1].text == "版权所有") or error(failure_probe())
+        assert: (cand[1].text == "版权所有" and preedit == "bEcuAuY") or error(failure_probe())
       - send: "moyvG"
         assert: (cand[1].text == "每一个") or error(failure_probe())
       - send: "moyveG"

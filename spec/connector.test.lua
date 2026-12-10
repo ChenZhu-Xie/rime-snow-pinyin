@@ -174,14 +174,45 @@ local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
 assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1, true) == 1)
-assert(candidates[1].comment:find("续 U", 1, true), "next keys come from the static index")
+assert(candidates[1].comment:find("续 u", 1, true), "the single's second sound key stays lowercase")
 ctx.input = "b";candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
 ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxviW 续 E")
-assert(candidates[1].comment:find("续 O", 1, true))
+assert(candidates[1].comment:find("续 o", 1, true))
+for _, case in ipairs({
+  { "hxvieo", "hxvieo", "w", "hxviEoW" }, -- 标准二字词声韵码不计入辅序。
+  { "hxvieo", "hxvie", "w", "hxviEW 续 o" },
+  { "besuau", "besuau", "w", "bEsuAuW" }, -- 三字声辅声的第二键是第一辅。
+  { "besuau", "besua", "w", "bEsuAW 续 u" },
+  { "vydlae", "vydlae", "h", "vydlAeH" },
+}) do
+  ctx.input = case[1];ctx:set_property("snow_connector_base", case[2]);ctx:set_property("snow_connector", case[3]);candidates = {}
+  connector.filter.func(empty, fenv)
+  assert(candidates[1] and candidates[1].preedit == case[4], case[1])
+end
+-- 三字 AAAU 的第四键是韵码，AAA+B 的第四键是辅码；复用实际空桶判定。
+local vacancy = require "snow.vacancy"
+local original_is_empty = vacancy.is_empty
+fenv.vacancy_translator = {};fenv.vacancy_memory = {};fenv.vacancy_projection = {}
+fenv.connector_key = "w"
+fenv.connector_index = "\nxvfao\t2\t测试词有\t1\tpost\tu\n"
+for _, vacant in ipairs({ false, true }) do
+  vacancy.is_empty = function(input) assert(input == "fa");return vacant end
+  ctx.input = "xvfao";ctx:set_property("snow_connector_base", "xvfa");ctx:set_property("snow_connector", "w");candidates = {}
+  connector.filter.func(empty, fenv)
+  assert(candidates[1].preedit == (vacant and "xvfAW 续 o" or "xvfaW 续 O"))
+  assert(candidates[1].comment:find(vacant and "续 U" or "续 u", 1, true))
+end
+vacancy.is_empty = original_is_empty
+fenv.connector_key = "["
+fenv.connector_index = "\nbuua\t0\t不是\t1\tpost\tu\n"
+ctx.input = "buua";ctx:set_property("snow_connector_base", "b");ctx:set_property("snow_connector", "[");candidates = {}
+connector.filter.func(empty, fenv)
+assert(candidates[1].preedit == "b·[ 续 uUa", "a later sound key does not consume an auxiliary ordinal")
+assert(candidates[1].comment:find("续 U", 1, true))
 ctx.input = "x";ctx:set_property("snow_connector_base", "x")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")

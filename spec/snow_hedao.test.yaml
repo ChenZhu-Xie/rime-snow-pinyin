@@ -239,7 +239,7 @@ deploy:
       - send: "hxvieW"
         assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "hxvieoW"
-        assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find("__有", 1, true) == 1
+        assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "hxviEoW"
       - send: "hxvieWo"
         assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "hxvieoW{BackSpace}"
@@ -250,9 +250,9 @@ deploy:
       - send: "besuaW"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "besuauW"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAuW"
       - send: "besuaWu"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAW 续 u"
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "yitmQ"
         assert: commit == nil and cand[1].text == "系统中" and cand[1].comment:find("__中", 1, true) == 1
