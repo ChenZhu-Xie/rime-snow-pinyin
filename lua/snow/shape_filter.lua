@@ -509,11 +509,23 @@ function filter.handle_candidate(text, shape_input, env, state, candidate)
   elseif state.id == "snow_landao"
       or state.id == "snow_jiandao" or state.id == "snow_liandao" then -- 冰雪兰道／冰雪键道／冰雪莲道
     if state.is_pinyin or state.jiandao_active then
+      local prompt = shape_input:len() > 0
+          and (state.initial_pair and " 形[" .. shape_input .. "]" or " 形 [" .. shape_input .. "]") or nil
+      if not state.is_pinyin and shape_input:len() > 0 then
+        local groups = {}
+        for group in state.current:gmatch("[bpmfdtnlgkhjqxzcsrywe][A-Z]?") do
+          table.insert(groups, group)
+        end
+        local text_length = utf8.len(text)
+        -- 简拼补辅时不把辅序套到尚未输完声母的更长补全词上（如四声母加辅不放行五字以上补全）。
+        if #groups >= 3 and table.concat(groups) == state.current
+            and text_length and text_length > #groups then
+          return false, prompt, nil
+        end
+      end
       local code = jiandao_encode(
         text, state.current, env.shape_elements, env.shape_mapping, env.jiandao_shape_cache,
         state.id, env.pair_standard_order, env.three_word_order, env.four_word_order)
-      local prompt = shape_input:len() > 0
-          and (state.initial_pair and " 形[" .. shape_input .. "]" or " 形 [" .. shape_input .. "]") or nil
       local match = code == "" or code:sub(1, #shape_input) == shape_input
       local comment = code
       if not state.is_pinyin and state.current:len() == 1 then

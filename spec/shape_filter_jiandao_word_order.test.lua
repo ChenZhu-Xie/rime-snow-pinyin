@@ -51,6 +51,10 @@ assert(match and comment == "bca", "three-character Keytao order must be second,
 context.current = "xyzw"
 match, _, comment = filter.handle_candidate("甲乙丙丁", "bd", env, active_state("xyzw"))
 assert(match and comment == "bd", "four-character Keytao order must stop after second, fourth")
+assert(not filter.handle_candidate("甲乙丙丁戊", "df", env, active_state("xyzw")),
+  "four-initial auxiliary must not match an incomplete five-character completion")
+match = filter.handle_candidate("甲乙", "ab", env, active_state("xyzw"))
+assert(match, "four-letter two-character full code must remain matchable under auxiliary")
 
 context.current = "xyzwp"
 match, _, comment = filter.handle_candidate("甲乙丙丁戊", "df", env, active_state("xyzwp"))

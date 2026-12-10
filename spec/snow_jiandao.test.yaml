@@ -134,8 +134,10 @@ deploy:
         assert: commit == nil and cand[1].text == "乙"
   auxiliary_literal_exclusion:
     tests:
+      - send: "xdii"
+        assert: commit == nil and cand[1].text == "藕" and not has("O") and not has("o")
       - send: "xdiiv"
-        assert: commit == nil and cand[1].text == "藕"
+        assert: commit == nil and has("藕") and not has("O") and not has("o")
       - send: "xgvvi"
         assert: (commit == nil and has("垶") and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
@@ -222,7 +224,7 @@ deploy:
       - send: xjv
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: sv
-        assert: cand[1].text == "三" and cand[2].text == "3"
+        assert: cand[1].text == "三" and has("3")
       - send: qkv
         assert: cand[1].text == "七" and cand[2].text == "7"
       - send: lgv

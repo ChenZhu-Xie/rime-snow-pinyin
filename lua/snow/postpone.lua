@@ -16,15 +16,17 @@ local filter = {}
 ---@field hard_short_codes table<string, string>|nil
 ---@field keep_standard_pairs boolean|nil
 ---@field known_short_pairs table<string, boolean>|nil
+---@field publish_known boolean|nil
 
 ---@param env PostponeEnv
 function filter.init(env)
   env.known_candidates = {}
   env.disable = env.engine.schema.config:get_string("translator/disable_postpone_pattern") or ""
   local config = env.engine.schema.config
+  local id = env.engine.schema.schema_id
+  env.publish_known = id ~= "snow_qingyun" and id ~= "snow_yipin"
   if config:get_string("word_length/layout") == "21x21" then
     env.hard_short_codes = short_character.load_codes(env)
-    local id = env.engine.schema.schema_id
     if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
       env.shortcut_owners = shortcut_priority.load(id)
     end
@@ -69,6 +71,7 @@ end
 
 -- 供单音节快捷上屏读取当前后置状态，不触发菜单重建。
 local function publish(env)
+  if env.publish_known == false then return end
   local context = env.engine.context
   if not context.set_property then return end
   local values = {}
