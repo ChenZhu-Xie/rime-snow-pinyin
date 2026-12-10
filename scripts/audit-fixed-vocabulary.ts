@@ -1,5 +1,8 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { isGeneralFixedFile, isGeneralFixedWord } from "./lib/fixed-vocabulary";
+import {
+	isGeneralFixedFile,
+	fixedWordEligibility,
+} from "./lib/fixed-vocabulary";
 import { rootPath } from "./lib/paths";
 import { shortcutPreference } from "./lib/shortcut-preference";
 
@@ -24,7 +27,7 @@ for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile).sort()) {
 						.split(" ")
 						.filter((word) => /\p{Script=Han}/u.test(word)),
 		);
-	const invalid = words.filter((word) => !isGeneralFixedWord(word));
+	const invalid = words.filter((word) => !fixedWordEligibility(file)(word));
 	if (invalid.length)
 		throw new Error(`${file} 存在未获准固顶：${invalid.join("、")}`);
 	lines.push(

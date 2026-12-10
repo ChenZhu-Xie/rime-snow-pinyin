@@ -1,0 +1,89 @@
+// 八套双拼共用的通用功能表达资格与有限偏好。
+
+const existingLogicalShortcutWords = new Set(
+	`
+如果 假如 假若 倘若 若是 要是 只要 只有 除非 即使 即便 哪怕 无论 不论 不管
+因为 由于 因此 所以 因而 从而 于是 以致 致使 使得 为此 故而
+虽然 尽管 但是 然而 不过 可是 反而 反倒 却又 即便 仍然 依然 仍旧 还是
+而且 并且 况且 何况 以及 及其 同时 此外 另外 乃至 甚至 尤其 特别
+或者 或是 还是 要么 抑或 否则 不然
+首先 其次 然后 接着 最后 最终 起初 随后 此后 之前 之后 以前 以后 期间 当时 此时
+对于 关于 至于 相对 相比 比起 根据 依据 按照 依照 遵循 通过 经过 经由 借助 利用
+随着 随之 随即 除了 除去 包括 包含 排除 涉及 针对 面对 为了 以便 以免 免得
+直到 直至 自从 从此 自此 至今 迄今 至少 至多 至极
+总之 总体 总共 总是 总算 一般 通常 往往 经常 时常 常常 偶尔 有时 一向 一直 一旦
+其实 实际 当然 确实 的确 毕竟 究竟 到底 原来 本来 原本 本就 根本
+显然 明显 必然 必定 一定 必须 必要 务必 应当 应该 理应 应否 是否 能否 可否
+可能 也许 或许 大概 大约 大致 大体 几乎 差点 差些 未必 不必 不妨 不免 难免
+已经 正在 现在 即将 将要 尚未 还未 不再 再次 重新 继续 持续 逐渐 渐渐 逐步 日益 越发
+更加 更为 相当 比较 稍微 略微 尤为 格外 十分 非常 极其 极为 太过 过于 足够
+完全 全部 一切 一共 任何 各自 分别 彼此 互相 共同 一起 同样 同等 不同 相同 一致
+不仅 不但 不能 不会 不可 无法 无须 无需 没有 并非 并不 并未 未曾 不曾 从未
+能够 可以 得以 有助 有利 不利 便于 易于 难以 难于 取决 导致 引起 产生 造成 促使
+意味 表明 说明 证明 解释 推断 推论 推导 假设 设定 考虑 注意 认为 觉得 判断 比如 例如
+譬如 所谓 如此 这样 那样 怎么 怎样 如何 为何 哪些 这些 那些 什么 这里 那里
+有关 相关 对应 等于 大于 小于 等价 相反 反之 相应 类似 反复 直接 间接 主要 次要
+依次 同理 同上 结果
+既然 那么 反正 就是 只是 那就 好像 也是 更是 均为 均可 均有
+作为 用于 基于 随时 早已 不如 可见 只好 一律 足以 出于 只得 用以 从来 以至 何必 何以 无非
+不然的话 具体地说 之所以 如果说 无论如何 与此同时 总而言之 总的来说 换句话说 也就是说 说到底 说起来 归根结底 除此之外 不仅如此 从此以后 从今以后 要不然 要不是 只不过 不见得 不得不 不至于 以至于 这样的话 那样的话
+曾经 还有 只能 如今 而已 始终 正如 如同 而非 幸好 恰好 沿着 凭着 趁着 若非 再三 索性 未能 早就 从中 何时
+`
+		.trim()
+		.split(/\s+/u)
+		.filter((word) => [...word].length >= 2 && [...word].length <= 4),
+);
+
+// 2026-12-11 按跨场景搭配能力审阅；来源与取舍见 docs/fixed-vocabulary.md。
+// 资格与偏好共用此表，禁止把可构造的数量／词组模板自动扩展为固顶资格。
+export const reviewedFunctionalGroups = [
+	{
+		role: "承接条件",
+		preference: "logical",
+		words: "而是 与其 就算 要不 不光 不止 再说 而后 倒是 再者 宁可 宁愿",
+	},
+	{
+		role: "推测立场",
+		preference: "logical",
+		words:
+			"似乎 貌似 想必 恐怕 果然 难道 何尝 简直 竟然 居然 未免 难怪 无疑 分明 着实 恰巧 肯定 绝对 以为 不禁",
+	},
+	{
+		role: "时序进程",
+		preference: "logical",
+		words: "刚刚 暂且 尚且 以来 此前 事先 往后 往常 迟早 早晚 即刻",
+	},
+	{
+		role: "否定情态",
+		preference: "logical",
+		words:
+			"不想 不够 不知 不得 不肯 不愿 不该 不单 非但 即可 可供 可使 可知 堪称",
+	},
+	{
+		role: "前置范围程度",
+		preference: "logical",
+		words: "尽量 一概 一并 若干 有些 有点 全都",
+	},
+	{
+		role: "范围指代",
+		preference: "everyday",
+		words:
+			"唯一 无比 额外 二者 两者 前者 后者 之类 之一 以内 以外 以下 以上 至此 为止 诸如 其间 当中",
+	},
+] as const;
+
+export const logicalShortcutWords = new Set([
+	...existingLogicalShortcutWords,
+	...reviewedFunctionalGroups
+		.filter((g) => g.preference === "logical")
+		.flatMap((g) => g.words.split(" ")),
+]);
+export const reviewedEverydayFunctionalWords = new Set(
+	reviewedFunctionalGroups
+		.filter((g) => g.preference === "everyday")
+		.flatMap((g) => g.words.split(" ")),
+);
+export const functionalFixedWords = new Set([
+	...existingLogicalShortcutWords,
+	...reviewedFunctionalGroups.flatMap((g) => g.words.split(" ")),
+]);

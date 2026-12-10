@@ -5,6 +5,34 @@ import {
 	shortcutPreference,
 	logicalCharacters,
 } from "./lib/shortcut-preference";
+import { functionalFixedWords } from "./lib/functional-vocabulary";
+import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
+
+test("功能表达的资格与偏好来自同一份审阅数据，范围名词不一律取得最大偏好", () => {
+	for (const word of functionalFixedWords)
+		expect(isCurrentGeneralFixedWord(word)).toBe(true);
+	for (const word of [
+		"似乎",
+		"与其",
+		"就算",
+		"难道",
+		"果然",
+		"简直",
+		"恐怕",
+		"宁愿",
+		"可供",
+	])
+		expect(shortcutScore(word, 100000)).toBe(200000);
+	expect(shortcutScore("似乎", 9999)).toBe(9999);
+	for (const word of ["以上", "以内", "前者"])
+		expect(shortcutScore(word, 100000)).toBe(125000);
+	expect(shortcutScore("一旦", 500497)).toBeGreaterThan(
+		shortcutScore("以上", 503078),
+	);
+	expect(shortcutScore("因此", 502317)).toBeGreaterThan(
+		shortcutScore("以上", 503078),
+	);
+});
 
 test("broadly combinable expressions outrank an equal-weight everyday operation", () => {
 	for (const word of ["因为", "关于", "既然", "作为", "用于", "只是", "那么"]) {

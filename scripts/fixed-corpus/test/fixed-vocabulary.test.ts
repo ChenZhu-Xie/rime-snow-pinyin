@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import {
 	filterGeneralFixedContent,
+	fixedWordEligibility,
 	generalCharacterPriority,
 	isGeneralFixedFile,
 	isGeneralFixedWord,
@@ -82,8 +83,10 @@ test("专业词、专名和未经审阅的语料词不能因高频获准固顶",
 		"钥匙",
 		"饭菜",
 		"费用",
-		"二十一",
-		"星期一",
+		"似乎",
+		"四周",
+		"一次",
+		"万分",
 	])
 		assert.equal(isGeneralFixedWord(word), true, word);
 	assert.deepEqual(
@@ -96,6 +99,33 @@ test("专业词、专名和未经审阅的语料词不能因高频获准固顶",
 		),
 		new Map([["fdu", "费"]]),
 	);
+});
+
+test("八套双拼的数量与日期模板不自动获得短码资格，多义词逐词审阅", () => {
+	for (const schema of [
+		"landao",
+		"lanpin",
+		"jiandao",
+		"sanpin",
+		"liandao",
+		"hedao",
+		"hepin",
+		"huandao",
+	]) {
+		const eligible = fixedWordEligibility(`snow_${schema}.fixed.txt`);
+		for (const word of [
+			"百项",
+			"七五",
+			"五九",
+			"九三",
+			"二十一",
+			"星期一",
+			"零件",
+		])
+			assert.equal(eligible(word), false, `${schema}: ${word}`);
+		for (const word of ["一次", "四周", "万分", "一个", "似乎", "与其", "难道"])
+			assert.equal(eligible(word), true, `${schema}: ${word}`);
+	}
 });
 
 test("过滤保留非汉字入口，删除专业字后字母仍在第二、三位", () => {
@@ -126,7 +156,7 @@ test("八套双拼固顶及备用简词候选都采用审阅后的通用字词",
 		for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/u)) {
 			if (line.startsWith("#") || !line.includes("\t")) continue;
 			for (const word of line.split("\t")[1].split(" ").filter(Boolean))
-				assert.ok(isGeneralFixedWord(word), `${file}: ${line}`);
+				assert.ok(fixedWordEligibility(file)(word), `${file}: ${line}`);
 		}
 	}
 });

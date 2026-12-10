@@ -20,6 +20,7 @@ shengbi *args:
     bun scripts/generate-liandao-shortcut-owners.ts {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
     bun scripts/generate-easy-shortcuts.ts {{args}}
+    bun scripts/更新神韵README.ts --shortcuts-only {{args}}
 
 # 冰雪莲道带调布局及依赖产物；定向固顶不写其他方案。
 liandao *args:
@@ -56,6 +57,7 @@ general-fixed *args:
     bun scripts/generate-shenyun-hints.ts {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
     bun scripts/audit-fixed-vocabulary.ts {{args}}
+    bun scripts/更新神韵README.ts --shortcuts-only {{args}}
 
 # 冻结 CKT 6.1 v6 的扩样审计；依赖已有模板、评分输入与隔离源副本，不改评分器。
 ckt61-audit-catalog:

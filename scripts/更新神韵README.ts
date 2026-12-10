@@ -206,6 +206,33 @@ const findAliasCode = (aliases: Map<string, string[]>, wanted: string) => {
 	return entry[0];
 };
 
+function shortcutSummary(language: "zh" | "en" | "zht") {
+	return {
+		zh: `- 冰雪兰道、冰雪兰拼现含 ${qzLandaoTwoKeyCharacters}／${qzLanpinTwoKeyCharacters} 个二码单字、${qzTwoKeyWords} 个二简词、${qzLandaoSsbWords}／${qzLanpinSsbWords} 个声声辅简词，630 区均含 ${qzTwoKeySixThirty} 个声辅单字与 ${qzLandaoThreeKeySixThirty}／${qzLanpinThreeKeySixThirty} 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。`,
+		en: `- 冰雪兰道 and 冰雪兰拼 currently hold ${qzLandaoTwoKeyCharacters}/${qzLanpinTwoKeyCharacters} two-key characters, ${qzTwoKeyWords} two-key word abbreviations, and ${qzLandaoSsbWords}/${qzLanpinSsbWords} \`SSB\` word abbreviations; each 630 section comprises ${qzTwoKeySixThirty} single-character shortcuts and ${qzLandaoThreeKeySixThirty}/${qzLanpinThreeKeySixThirty} \`SBB\` word shortcuts, with strictly disjoint shortcut sets across all routes.`,
+		zht: `- 冰雪兰道、冰雪兰拼現含 ${qzLandaoTwoKeyCharacters}／${qzLanpinTwoKeyCharacters} 個二碼單字、${qzTwoKeyWords} 個二簡詞、${qzLandaoSsbWords}／${qzLanpinSsbWords} 個聲聲輔簡詞，630 區均含 ${qzTwoKeySixThirty} 個聲輔單字與 ${qzLandaoThreeKeySixThirty}／${qzLanpinThreeKeySixThirty} 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。`,
+	}[language];
+}
+// 局部短码修复只更新对应说明，避免连带改写冻结评测与英数字母文档。
+if (process.argv.includes("--shortcuts-only")) {
+	const path = rootPath("README.md");
+	const source = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+	let output = source;
+	for (const [language, pattern] of [
+		["zh", /^- 冰雪兰道、冰雪兰拼现含 [^\n]*$/mu],
+		["en", /^- 冰雪兰道 and 冰雪兰拼 currently hold [^\n]*$/mu],
+		["zht", /^- 冰雪兰道、冰雪兰拼現含 [^\n]*$/mu],
+	] as const) {
+		if (!pattern.test(output)) throw new Error(`缺少 ${language} 短码说明`);
+		output = output.replace(pattern, () => shortcutSummary(language));
+	}
+	if (process.argv.includes("--check")) {
+		if (output !== source) throw new Error("README 短码数量未同步");
+	} else if (output !== source) writeFileSync(path, output, "utf8");
+	updateGiteeReadme(process.argv.includes("--check"));
+	process.exit(0);
+}
+
 const d3LetterTable = (headers: [string, string, string]) => {
 	const rows: string[][] = [];
 	for (let index = 0; index < 13; index++) {
@@ -453,7 +480,7 @@ ${mappingTable(activeQzLayout.finalMap, ["韵母", "次键"])}
 
 - 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 ${d3FirstCodes} 个一级简码、${d3TwoKeyCharacters} 个二码单字、${d3ShapeTwoKeyWords}／${d3ToneTwoKeyWords} 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
 - 冰雪鹤道另有 ${d3ThreeKeyCharacters.toLocaleString("en-US")} 个三级单字固顶，冰雪鹮道另有 ${huandaoThreeKeyCharacters.toLocaleString("en-US")} 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼现含 ${qzLandaoTwoKeyCharacters}／${qzLanpinTwoKeyCharacters} 个二码单字、${qzTwoKeyWords} 个二简词、${qzLandaoSsbWords}／${qzLanpinSsbWords} 个声声辅简词，630 区均含 ${qzTwoKeySixThirty} 个声辅单字与 ${qzLandaoThreeKeySixThirty}／${qzLanpinThreeKeySixThirty} 个声辅辅二字词；各路径简码字词完全去重、交集为空，空槽不强填。
+${shortcutSummary("zh")}
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 \`A[U]A[U]A[U]\`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
 
 ### 现行双拼与原键道 S005、首道 B04 benchmark
@@ -568,7 +595,7 @@ Current 5,500-character replays and all-key frequencies are linked below.
 
 - Each current 冰雪鹤道/冰雪鹤拼 fixed table contains ${d3FirstCodes} one-key abbreviations, ${d3TwoKeyCharacters} two-key characters, ${d3ShapeTwoKeyWords}/${d3ToneTwoKeyWords} two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
 - 冰雪鹤道 additionally fixes ${d3ThreeKeyCharacters.toLocaleString("en-US")} characters at three keys, and 冰雪鹮道 fixes ${huandaoThreeKeyCharacters.toLocaleString("en-US")}. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
-- 冰雪兰道 and 冰雪兰拼 currently hold ${qzLandaoTwoKeyCharacters}/${qzLanpinTwoKeyCharacters} two-key characters, ${qzTwoKeyWords} two-key word abbreviations, and ${qzLandaoSsbWords}/${qzLanpinSsbWords} \`SSB\` word abbreviations; each 630 section comprises ${qzTwoKeySixThirty} single-character shortcuts and ${qzLandaoThreeKeySixThirty}/${qzLanpinThreeKeySixThirty} \`SBB\` word shortcuts, with strictly disjoint shortcut sets across all routes.
+${shortcutSummary("en")}
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use \`A[U]A[U]A[U]\`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
 
 ### Current double-pinyin layouts versus KeyTao S005 and Shoudao B04
@@ -683,7 +710,7 @@ ${mappingTable(activeQzLayout.finalMap, ["韻母", "次鍵"])}
 
 - 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 ${d3FirstCodes} 個一級簡碼、${d3TwoKeyCharacters} 個二碼單字、${d3ShapeTwoKeyWords}／${d3ToneTwoKeyWords} 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
 - 冰雪鶴道另有 ${d3ThreeKeyCharacters.toLocaleString("en-US")} 個三級單字固頂，冰雪鹮道另有 ${huandaoThreeKeyCharacters.toLocaleString("en-US")} 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼現含 ${qzLandaoTwoKeyCharacters}／${qzLanpinTwoKeyCharacters} 個二碼單字、${qzTwoKeyWords} 個二簡詞、${qzLandaoSsbWords}／${qzLanpinSsbWords} 個聲聲輔簡詞，630 區均含 ${qzTwoKeySixThirty} 個聲輔單字與 ${qzLandaoThreeKeySixThirty}／${qzLanpinThreeKeySixThirty} 個聲輔輔二字詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
+${shortcutSummary("zht")}
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 \`A[U]A[U]A[U]\`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
 
 ### 現行雙拼與原鍵道 S005、首道 B04 benchmark

@@ -116,10 +116,10 @@ deploy:
         assert: (cand[1].text == "高" and commit == nil) or error(failure_probe())
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
-      - send: "muo"
-        assert: cand[1].text == "弥补" and commit == nil
-      - send: "muob"
-        assert: commit == "弥补"
+      - send: "siu"
+        assert: cand[1].text == "似乎" and commit == nil
+      - send: "siub"
+        assert: commit == "似乎"
       - send: "yu"
         assert: cand[1].text == "以" and commit == nil
       - send: "du"
@@ -154,7 +154,7 @@ deploy:
       - send: "poab"
         assert: (commit == "称得上" and cand[1].text == "不") or error(failure_probe())
       - send: "biv"
-        assert: cand[1].text == "白天"
+        assert: cand[1].text == "不禁"
       - send: "bktl"
         assert: has("白天")
   unique_shortcut_ownership:
