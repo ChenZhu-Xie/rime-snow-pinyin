@@ -198,7 +198,7 @@ deploy:
       - send: "cvo"
         assert: commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)
       - send: "wg"
-        assert: (commit == nil and cand[1].text == "牙膏" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "一概" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "wG"
         assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
       - send: "cvob"
@@ -440,10 +440,10 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；七个桶按词频排列，第二页先显示第六、七桶，再按字频接单字。
       - send: q
-        assert: (cand[1].text == "中" and hint_codes() == "qb qw qz qc qf qv qq" and cand[2].text == "招标" and cand[8].text == "站着" and cand[9].text == "这" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qh", 1, true)) or error(failure_probe())
+        assert: (cand[1].text == "中" and hint_codes() == "qb qc qw qz qf qv qq" and cand[2].text == "招标" and cand[8].text == "站着" and cand[9].text == "这" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qh", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: (cand[1].text == "是" and hint_codes() == "vf vq vv vw vm vb vz") or error(failure_probe())
+        assert: (cand[1].text == "是" and hint_codes() == "vf vq vv vm vb vz vw") or error(failure_probe())
       # qb 固顶与提示须保持一致；qm 有单字，不显示空桶提示。
       - send: qb
         assert: cand[1].text == "招标"

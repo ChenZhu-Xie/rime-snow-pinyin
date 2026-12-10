@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { rootPath } from "./paths";
+import { functionalFixedWords } from "./functional-vocabulary";
 
 export function isGeneralFixedFile(name: string): boolean {
 	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao)\.fixed(?:\.\d+)?\.txt$/u.test(
@@ -38,11 +39,8 @@ for (const raw of readFileSync(
 export function isGeneralFixedWord(word: string): boolean {
 	if (!/\p{Script=Han}/u.test(word)) return true;
 	if ([...word].length === 1) return characters.has(word);
-	if (words.has(word)) return true;
-	// 数字及日期数量表达具有生产性，不逐项手写一到九十九。
-	return /^(第?[零一二两三四五六七八九十百千万亿]+[年月日天周次个份项件位点分秒岁]?|星期[一二三四五六日天]|周[一二三四五六日天])$/u.test(
-		word,
-	);
+	// 可组合的数量／日期不自动取得固顶资格；多义词也须逐词审阅。
+	return words.has(word) || functionalFixedWords.has(word);
 }
 
 // 六套现行布局的默认短码进一步排除领域对象；自然词典与经典兼容表保留。
@@ -77,16 +75,23 @@ export function isCurrentGeneralFixedWord(word: string): boolean {
 	return isGeneralFixedWord(word) && !domainWords.has(word);
 }
 
-export function filterGeneralFixedContent(source: string): string {
+export function fixedWordEligibility(file: string) {
+	return /^snow_(?:jiandao|sanpin)\.fixed(?:\.\d+)?\.txt$/u.test(file)
+		? isGeneralFixedWord
+		: isCurrentGeneralFixedWord;
+}
+
+export function filterGeneralFixedContent(
+	source: string,
+	eligible = isCurrentGeneralFixedWord,
+): string {
 	return source
 		.replace(/\r\n/gu, "\n")
 		.split("\n")
 		.flatMap((line) => {
 			if (line.startsWith("#") || !line.includes("\t")) return [line];
 			const [code, text] = line.split("\t");
-			const values = text
-				.split(" ")
-				.filter((word) => word && isGeneralFixedWord(word));
+			const values = text.split(" ").filter((word) => word && eligible(word));
 			if (
 				code.length === 3 &&
 				values[0] === "∅" &&

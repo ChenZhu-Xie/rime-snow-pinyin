@@ -25,14 +25,21 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 };
 
 test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空槽保持空置", () => {
-	const expectedVacant: Record<string, string[]> = {};
 	for (const [schema, data] of Object.entries(audit.schemas)) {
 		assert.equal(Object.keys(data.characters).length, 105, schema);
-		assert.deepEqual(
-			data.vacantWordCodes,
-			expectedVacant[schema] ?? [],
-			schema,
+		assert.equal(
+			new Set(data.vacantWordCodes).size,
+			data.vacantWordCodes.length,
 		);
+		for (const code of data.vacantWordCodes) {
+			assert.match(code, /^[bpmfdtnlgkhjqxzcsrywe][aiouv]{2}$/u);
+			assert.equal(data.words[code], undefined, `${schema}: ${code}`);
+			assert.equal(
+				data.fallbackCharacters[code],
+				undefined,
+				`${schema}: ${code}`,
+			);
+		}
 		assert.equal(
 			Object.keys(data.words).length +
 				Object.keys(data.fallbackCharacters).length +
@@ -232,7 +239,7 @@ test("声韵与声辅联合最大化频率乘积，已占字可沿多个声位�
 	});
 });
 
-test("拼系列 juo 使用精准，525 桶均为二字词，无单字补位", () => {
+test("拼系列 juo 使用精准，不用单字填充声辅辅空槽", () => {
 	for (const schema of ["snow_lanpin", "snow_sanpin"]) {
 		const data = audit.schemas[schema];
 		assert.deepEqual(data.fallbackCharacters, {});

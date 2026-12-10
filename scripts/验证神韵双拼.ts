@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
 import { firstStrokeKey, shengbiCharacters } from "./lib/shengbi";
-import { isGeneralFixedWord } from "./lib/fixed-vocabulary";
+import { fixedWordEligibility } from "./lib/fixed-vocabulary";
 import { initialPairCodes } from "./lib/benchmark-schemes";
 import {
 	jiandaoSupplementalCandidates,
@@ -332,7 +332,7 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 		);
 		for (const word of words) {
 			if (word === "∅") continue; // 透传原生首选的占位，不是固定汉字。
-			if (!isGeneralFixedWord(word))
+			if (!fixedWordEligibility(file)(word))
 				fixedFailures.push(`${code}→${word} 未通过通用固顶资格筛选`);
 			if (isSupplementalCandidate(file, section, code, word)) {
 				entries.push({ section, code, word });

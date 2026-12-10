@@ -126,9 +126,11 @@ deploy:
   shortcut_bucket_repair:
     tests:
       - send: "bgae"
-        assert: (commit == nil and cand[1].text == "报告") or error(failure_probe())
-      - send: "bgii"
+        assert: (commit == nil and cand[1].text == "不敢") or error(failure_probe())
+      - send: "bgi"
         assert: (commit == nil and cand[1].text == "悲观") or error(failure_probe())
+      - send: "bgii"
+        assert: (commit == nil and cand[1].text ~= "悲观" and has("悲观")) or error(failure_probe())
       - send: "ryQ"
         assert: (commit == nil and cand[1].text == "肉中") or error(failure_probe())
       - send: "wiB"
@@ -196,7 +198,7 @@ deploy:
       - send: "zl["
         assert: commit == nil and cand[1].text == "早上" and not cand[1].comment:find("📍", 1, true)
       - send: "zv"
-        assert: (commit == nil and cand[1].text == "走势" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "自身" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
   connector_shortcut_dedup:
     tests:
       - send: "cv"
@@ -315,7 +317,7 @@ deploy:
       - send: "besueuW{BackSpace}"
         assert: (commit == nil and tostring(#cand) == "0" and preedit == "besueu") or error(pair_probe())
       - send: "bY"
-        assert: (commit == nil and cand[1].text == "并未" and cand[2].text == "不想") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "不想" and cand[2].text == "并未") or error(pair_probe())
       - send: "bJ"
         assert: (commit == nil and cand[1].text == "比较") or error(pair_probe())
   sbs:
@@ -472,7 +474,7 @@ deploy:
         assert: (cand[1].text == "中" and hint_codes() == "qb qw qz qc qf qv qq" and cand[2].text == "招标" and cand[3].text == "注意" and cand[8].text == "纸张" and cand[9].text == "这" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qh", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: (cand[1].text == "是" and hint_codes() == "vf vv vw vm vb vz vq") or error(failure_probe())
+        assert: (cand[1].text == "是" and hint_codes() == "vf vv vm vb vz vq vw") or error(failure_probe())
       # qb 固顶与提示须保持一致；qm 有单字，不显示空桶提示。
       - send: qb
         assert: cand[1].text == "招标"

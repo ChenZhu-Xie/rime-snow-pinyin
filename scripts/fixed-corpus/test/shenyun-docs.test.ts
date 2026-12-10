@@ -187,18 +187,14 @@ test("两份 README 记录现行四份布局、带调对比与全量报告", () 
 		includes(readme, "docs/shenyun-10aaf1dda23f-keyboard.svg");
 		includes(readme, "docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg");
 		includes(readme, "docs/shenyun-10aaf1dda23f-keyboard-heat.svg");
-		includes(readme, "全部方案比较金牌");
+		includes(readme, "🥇：所有可比有效值（含首道）的最优值");
 		includes(readme, "CKT v5.2");
 		includes(readme, "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21");
 		includes(readme, "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26");
-		for (const id of ["zh-benchmark-toned", "zh-benchmark-v52"]) {
-			if (filename === "README_CN.md") {
-				includes(readme, `](#readme-note-${id})`);
-				includes(readme, `<a id="readme-note-${id}"></a>`);
-			} else {
-				includes(readme, `[^${id}]`);
-			}
-		}
+		// 现行比较表使用紧邻表格的逐项注释和原始数据链接。
+		includes(readme, "#### 本表指标注释（简体中文）");
+		includes(readme, "reports/shenyun-comparison.json");
+		includes(readme, "scripts/data/current-ckt61-v7.json");
 		if (filename === "README_CN.md") assert.ok(!readme.includes("[^"));
 	}
 });
@@ -314,7 +310,40 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		);
 		includes(readme, "### 固頂、空桶與逐級簡碼");
 		assert.match(readme, /21 个一级简码[^\n]+26 个字母入口/u);
-		includes(readme, "413／414 个二码单字、82 个二简词、206／197 个声声辅简词");
-		includes(readme, "105 个声辅单字与 525 个声辅辅词");
+		const audit = JSON.parse(read("config/shengbi-shortcuts.json")).schemas;
+		const landao = audit.snow_landao,
+			lanpin = audit.snow_lanpin;
+		const countCharacters = (schema: string) =>
+			[
+				...new Map(
+					read(`${schema}.fixed.txt`)
+						.split(/\r?\n/u)
+						.filter((line) => !line.startsWith("#") && line.includes("\t"))
+						.map((line) => line.split("\t") as [string, string]),
+				),
+			].reduce(
+				(sum, [code, text]) =>
+					sum +
+					(code.length === 2
+						? text
+								.split(" ")
+								.filter((word) => /^\p{Unified_Ideograph}$/u.test(word)).length
+						: 0),
+				0,
+			);
+		const countPairs = (
+			data: { initialPairs: Record<string, string> },
+			length: number,
+		) =>
+			Object.keys(data.initialPairs).filter((code) => code.length === length)
+				.length;
+		includes(
+			readme,
+			`${countCharacters("snow_landao")}／${countCharacters("snow_lanpin")} 个二码单字、${countPairs(landao, 2)} 个二简词、${countPairs(landao, 3)}／${countPairs(lanpin, 3)} 个声声辅简词`,
+		);
+		includes(
+			readme,
+			`105 个声辅单字与 ${Object.keys(landao.words).length}／${Object.keys(lanpin.words).length} 个声辅辅简词`,
+		);
 	}
 });

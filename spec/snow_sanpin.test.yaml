@@ -110,10 +110,10 @@ deploy:
         assert: cand[1].text == "高" and commit == nil
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
-      - send: "noi"
-        assert: cand[1].text == "你呢" and commit == nil
-      - send: "noib"
-        assert: commit == "你呢"
+      - send: "siu"
+        assert: cand[1].text == "似乎" and commit == nil
+      - send: "siub"
+        assert: commit == "似乎"
       - send: "yu"
         assert: cand[1].text == "以" and commit == nil
       - send: "du"
@@ -142,9 +142,10 @@ deploy:
       - send: "bsu"
         assert: cand[1].text ~= "把" and has("把")
       - send: "biv"
-        assert: cand[1].text == "白天"
+        assert: cand[1].text == "不禁"
       - send: "btiv"
-        assert: cand[1].text ~= "白天" and has("白天")
+        # 「白天」已让出声辅辅固顶，普通声声补辅仍可查询。
+        assert: has("白天")
       - send: "bhtm"
         assert: has("白天")
   shengbi_sentence:
@@ -295,7 +296,7 @@ deploy:
         assert: cand[2].text == "事实"
       # 顶功
       - send: bivbiv
-        assert: commit == "白天" and cand[1].text == "白天"
+        assert: commit == "不禁" and cand[1].text == "不禁"
       - send: bgixhu
         assert: (commit == "冰" and cand[1].text == "雪") or error(failure_probe())
       - send: pbyberf

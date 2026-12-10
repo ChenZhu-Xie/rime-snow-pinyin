@@ -116,10 +116,10 @@ deploy:
         assert: (cand[1].text == "高" and commit == nil) or error(failure_probe())
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
-      - send: "muo"
-        assert: cand[1].text == "弥补" and commit == nil
-      - send: "muob"
-        assert: commit == "弥补"
+      - send: "siu"
+        assert: cand[1].text == "似乎" and commit == nil
+      - send: "siub"
+        assert: commit == "似乎"
       - send: "yu"
         assert: cand[1].text == "以" and commit == nil
       - send: "du"
@@ -154,7 +154,7 @@ deploy:
       - send: "poab"
         assert: (commit == "称得上" and cand[1].text == "不") or error(failure_probe())
       - send: "biv"
-        assert: cand[1].text == "白天"
+        assert: cand[1].text == "不禁"
       - send: "bktl"
         assert: has("白天")
   unique_shortcut_ownership:
@@ -164,11 +164,11 @@ deploy:
     tests:
       # SS／SSB／SBB 联合去重：三键以内回收重复简词，四码以上声声补辅让位并保留，标准四码保留。
       - send: "yx"
-        assert: (cand[1].text == "一些") or error(failure_probe())
+        assert: (cand[1].text == "有些") or error(failure_probe())
       - send: "yxu"
         assert: (cand[1].text == "影响" and not has("也许")) or error(pair_probe())
       - send: "yxi"
-        assert: (cand[1].text == "有些" and not has("一些") and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "一些" and not has("有些") and not has("也许")) or error(pair_probe())
       - send: "yxuo"
         assert: (cand[1].text ~= "也许" and has("也许")) or error(pair_probe())
       - send: "yxuoua"
@@ -548,7 +548,7 @@ deploy:
       - send: yxub
         assert: utf8.len(commit) == 2 and not commit:find("u", 1, true)
       - send: yxi
-        assert: (cand[1].text == "有些" and not has("一些") and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "一些" and not has("有些") and not has("也许")) or error(pair_probe())
       - send: eHrf
         assert: has("输入法")
       - send: erfS
@@ -663,7 +663,7 @@ deploy:
       - send: yx
         assert: (has("也需") and pair_comment("也需"):find("声声·调笔 I₂v₂", 1, true)) or error(failure_probe())
       - send: yxi
-        assert: (cand[1].text == "有些" and has("也需")) or error(failure_probe())
+        assert: (cand[1].text == "一些" and has("也需")) or error(failure_probe())
       - send: yxiv
         assert: (has("也需") and pair_comment("也需"):find("声声·调笔 U₁a₁", 1, true)) or error(failure_probe())
       - send: yxivu
@@ -690,4 +690,4 @@ deploy:
       - send: "yxivua yxiv"
         assert: (cand[1].text == "也需") or error(pair_probe())
       - send: yxi
-        assert: (cand[1].text == "有些" and cand[2].text == "也需") or error(pair_probe())
+        assert: (cand[1].text == "一些" and cand[2].text == "也需") or error(pair_probe())

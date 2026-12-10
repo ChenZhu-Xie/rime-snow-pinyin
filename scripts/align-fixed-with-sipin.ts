@@ -9,6 +9,7 @@ import { selectCurrentCharacters } from "./lib/current-fixed-characters";
 import { addNumberAliases, numeralReadings } from "./lib/fixed-number-aliases";
 import {
 	filterGeneralFixedContent,
+	fixedWordEligibility,
 	isCurrentGeneralFixedWord,
 	normalizeFixedSections,
 } from "./lib/fixed-vocabulary";
@@ -403,7 +404,10 @@ function render21x26(
 
 export function alignFixedContent(fixed: string, _source = ""): string {
 	return normalizeFixedSections(
-		filterGeneralFixedContent(alignEligibleFixedContent(fixed)),
+		filterGeneralFixedContent(
+			alignEligibleFixedContent(fixed),
+			fixedWordEligibility(fixed),
+		),
 	);
 }
 

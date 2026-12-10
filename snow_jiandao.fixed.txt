@@ -479,7 +479,7 @@ by	必要
 cc	从此 C c
 cg	擦干
 cm	草莓
-cq	采取
+cq	此前
 cx	从而
 dx	东西
 ec	蔬菜 E e
@@ -496,7 +496,6 @@ je	产生
 jz	记载
 kk	可靠
 km	开门
-ln	两年
 mt	明天
 mx	明显
 my	没有
@@ -513,11 +512,9 @@ rh	任何
 rm	人们
 rq	日期
 rx	然而
-sc	三次 S s
-sg	三个
-sm	三秒
-sq	三七
-sx	三项
+sg	送给
+sq	俗气
+sx	索性
 tn	头脑
 tq	调整
 tx	同学
@@ -528,13 +525,14 @@ xr	显然
 yc	因此 Y y
 yj	以及
 ym	以免
-yn	一年
+yn	以内
 yq	一切
 yr	依然
-yx	也许
+yx	有些
 zc	再次 Z z
 zg	足够
 zm	怎么
+zq	暂且
 zx	遵循
 # 630
 ba	边
@@ -545,7 +543,6 @@ bau	比如
 bav	办法
 bi	把
 bia	不仅
-bii	八个
 bio	包含
 biu	包括
 biv	不会
@@ -556,11 +553,11 @@ boo	表情
 bou	不断
 bov	毕竟
 bu	白
-bua	必然
+bua	不够
 bui	被迫
 buo	部分
-buu	变得
-buv	不管
+buu	不得
+buv	不知
 bv	比
 bva	比较
 bvi	不过
@@ -604,7 +601,7 @@ dao	都能
 dau	动力
 dav	登录
 di	当
-dia	第四
+dia	当中
 dii	段落
 dio	地位
 diu	多少
@@ -706,7 +703,7 @@ goo	感觉
 gou	更为
 gov	改变
 gu	各
-gua	更多
+gua	果然
 gui	各自
 guo	感受
 guu	公斤
@@ -750,7 +747,7 @@ hvv	活动
 ja	出
 jaa	继续
 jai	句子
-jao	交流
+jao	绝对
 jau	假如
 jav	记录
 ji	见
@@ -761,12 +758,12 @@ jiu	间接
 jiv	即使
 jo	将
 joa	结论
-joi	及时
+joi	尽量
 joo	产品
 jou	均为
 jov	即将
 ju	几
-jua	既然
+jua	竟然
 jui	健身
 juo	解释
 juu	觉得
@@ -774,7 +771,7 @@ juv	尽管
 jv	成
 jva	计划
 jvi	极其
-jvo	均可
+jvo	即可
 jvu	均有
 jvv	基于
 ka	孔
@@ -792,7 +789,7 @@ kiv	考虑
 ko	口
 koa	考试
 koi	咖啡
-koo	恐怕
+koo	肯定
 kou	看着
 kov	开放
 ku	靠
@@ -817,22 +814,20 @@ li	里
 lia	类似
 lii	两个
 lio	萝卜
-liu	零件
+liu	老师
 liv	路上
 lo	离
 loa	来说
-loi	六日
 loo	厉害
 lou	厘米
 lov	立刻
 lu	老
 lua	利用
 lui	来自
-luo	六十
+luo	两者
 luu	略微
 luv	礼物
 lv	两
-lva	两万
 lvi	留下
 lvo	立场
 lvu	里面
@@ -844,7 +839,7 @@ mao	面对
 mau	美好
 mav	免费
 mi	命
-mia	毛巾
+mia	貌似
 mii	每个
 mio	目光
 miu	模拟
@@ -883,7 +878,7 @@ no	哪
 noa	年初
 noi	难题
 noo	内容
-nou	拿着
+nou	难道
 nov	那就
 nu	年
 nua	那么
@@ -948,7 +943,7 @@ qov	全部
 qu	气
 qua	准备
 qui	全身
-quo	区分
+quo	全都
 quu	取得
 quv	全程
 qv	去
@@ -994,29 +989,22 @@ sao	所以
 sau	酸奶
 sav	随即
 si	四 4
-sia	三岁
 sii	送花
-sio	四位
 siu	随手
 siv	随便
 so	虽
 soa	所谓
 soi	随时
-soo	索性
 sou	塑料
 sov	速度
 su	色
 sua	虽然
 sui	碎片
-suo	思考
+suo	似乎
 suu	随后
-suv	三年
 sv	三 3
-sva	三万
-svi	四五
 svo	扫地
 svu	所有
-svv	三天
 ta	她
 taa	体验
 tai	团队
@@ -1055,7 +1043,7 @@ wau	我没
 wav	无法
 wi	位
 wia	位置
-wii	五个
+wii	问候
 wio	往常
 wiu	文件
 wiv	为何
@@ -1066,17 +1054,16 @@ woo	物品
 wou	传递
 wov	重新
 wu	外
-wua	吃饭
+wua	无疑
 wui	温泉
 wuo	充分
 wuu	无须
-wuv	五年
+wuv	问我
 wv	无
-wva	完毕
+wva	无比
 wvi	车票
 wvo	未来
 wvu	完成
-wvv	五天
 xa	消
 xaa	详细
 xai	儿子
@@ -1118,7 +1105,7 @@ yia	原因
 yii	一个
 yio	应当
 yiu	依据
-yiv	以便
+yiv	有点
 yo	意
 yoa	应该
 yoi	一旦
@@ -1184,6 +1171,7 @@ mc	苗 M m
 nc	∅ N n
 pc	飘 P p
 qc	瞧 Q q
+sc	∅ S s
 tc	条 T t
 xc	笑 X x
 xd	些 O o
