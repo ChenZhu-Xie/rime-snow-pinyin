@@ -59,8 +59,9 @@ function filter.func(translation, env)
           local code = full_input .. letter
           local word = env.fixed[code]
           if word then
-            local hint_candidate = Candidate("hint", candidate._start, candidate._end, word, code)
-            hint_candidate.preedit = full_input
+            local shown = code:sub(1, 1) .. auxiliary_hint.format_codes(code:sub(2))
+            local hint_candidate = Candidate("hint", candidate._start, candidate._end, word, shown)
+            hint_candidate.preedit = full_input:sub(1, 1) .. auxiliary_hint.format_codes(full_input:sub(2))
             yield(hint_candidate)
           end
         end
@@ -74,7 +75,7 @@ function filter.func(translation, env)
     for candidate in translation:iter() do
       if env.reverse_630[candidate.text] then
         local code = env.reverse_630[candidate.text]
-        snow.comment(candidate, auxiliary_hint.label("630:", code))
+        snow.comment(candidate, "630: " .. code:sub(1, 1) .. auxiliary_hint.format_codes(code:sub(2)))
       end
       yield(candidate)
     end

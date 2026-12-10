@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local query = require "snow.bracket_query"
+local auxiliary_hint = require "snow.auxiliary_hint"
 
 ---@class BracketEnv: Env
 ---@field bracket_query BracketQueryEnv
@@ -173,10 +174,18 @@ end
 function filter.func(translation, env)
   local context = env.engine.context
   local input = full_input(context)
+  -- 21×21 的五辅键不属于声韵键：第二键是五辅时为声辅入口，否则前两键是声韵。
+  -- 21×26 的第二键可以是韵母或声调合韵，仍保留为音码。
+  local id = env.engine.schema.schema_id
+  local auxiliary_start = (id == "snow_landao" or id == "snow_jiandao" or id == "snow_liandao"
+      or id == "snow_lanpin" or id == "snow_sanpin")
+      and input:sub(2, 2):match("^[aviuo]$") and 2 or 3
+  local preedit = input:sub(1, auxiliary_start - 1)
+      .. auxiliary_hint.format_codes(input:sub(auxiliary_start)) .. "·["
   local result = query.candidates(env.bracket_query, input)
   local function emit(text, kind, tail, hint)
     local candidate = Candidate(kind, 0, #context.input, text, "__" .. tail .. (hint or ""))
-    candidate.preedit = input .. "·["
+    candidate.preedit = preedit
     yield(candidate)
   end
   if #result > 0 then
