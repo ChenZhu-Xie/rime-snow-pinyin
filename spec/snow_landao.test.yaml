@@ -545,26 +545,27 @@ deploy:
         assert: not has("令")
   initial_pair_four_aux:
     tests:
+      # 「也许」已有三键归属，不再要求其在两键入口重复出现；以未占短码的「也需」验证四辅提示。
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[oa]", 1, true)
-      - send: yxo
-        assert: cand[1].text == "也许" and not has("有些")
-      - send: yxoa
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[ai]", 1, true)
-      - send: yxoaa
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
-      - send: yxoaai
-        assert: has("也许") and pair_comment("也许"):find("声声", 1, true) and not pair_comment("也许"):find("声声·形₂₂₁₁", 1, true) and commit == nil
-      - send: yxoaai{BackSpace}
-        assert: has("也许") and pair_comment("也许"):find("声声·形₂₂₁₁[i]", 1, true)
+        assert: has("也需") and pair_comment("也需"):find("声声·形₂₂₁₁[vo]", 1, true)
+      - send: yxv
+        assert: cand[1].text == "一下" and has("也需")
+      - send: yxvo
+        assert: has("也需") and pair_comment("也需"):find("声声·形₂₂₁₁[ai]", 1, true)
+      - send: yxvoa
+        assert: has("也需") and pair_comment("也需"):find("声声·形₂₂₁₁[i]", 1, true)
+      - send: yxvoai
+        assert: has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声·形₂₂₁₁", 1, true) and commit == nil
+      - send: yxvoai{BackSpace}
+        assert: has("也需") and pair_comment("也需"):find("声声·形₂₂₁₁[i]", 1, true)
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"
     tests:
       - send: yx
-        assert: has("也许") and pair_comment("也许"):find("声声·形₁₁₂₂[ai]", 1, true)
-      - send: yxaioa
-        assert: has("也许") and commit == nil
+        assert: has("也需") and pair_comment("也需"):find("声声·形₁₁₂₂[ai]", 1, true)
+      - send: yxaivo
+        assert: has("也需") and commit == nil
   initial_pair_learning:
     tests:
       # 先证明确实需要学习，再从四辅全码上屏，确认下一次短辅码前移：非固顶两辅升至首选，固顶单辅后紧跟第二位。
