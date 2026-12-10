@@ -21,18 +21,18 @@
 
 ## 小狼毫字体
 
-中文、英文和数字下标统一使用 `Sarasa Term SC Nerd Font`（更纱黑体 Term SC 的 Nerd Font 版本）。本机 Ghostty 使用同一字体，实测中文字宽为 1000，英文字母与数字下标字宽为 500，满足中英 2:1 等宽排版。
+仅英文字母 `A–Z`、`a–z` 使用本机 Ghostty 同款 `Sarasa Term SC Nerd Font`（更纱黑体 Term SC 的 Nerd Font 版本）。中文、标点、数字和数字下标沿用本机原来的 `Microsoft YaHei`；其他机器应将配置末尾的 `Microsoft YaHei` 换成原来使用的字体。
 
 字体由小狼毫前端加载；其他机器须先安装同名字体，再将以下配置合并到 `weasel.custom.yaml` 的 `patch` 下并重新部署。字体文件不随方案分发，本机配置文件也不纳入 Git。字体家族名、字符范围和回退规则见[小狼毫字体设置](https://github.com/rime/weasel/wiki/字體設定)。
 
 ```yaml
 patch:
-  "style/font_face": Sarasa Term SC Nerd Font
-  "style/label_font_face": Sarasa Term SC Nerd Font
-  "style/comment_font_face": Sarasa Term SC Nerd Font
+  "style/font_face": "Sarasa Term SC Nerd Font:41:5A, Sarasa Term SC Nerd Font:61:7A, Microsoft YaHei"
+  "style/label_font_face": "Sarasa Term SC Nerd Font:41:5A, Sarasa Term SC Nerd Font:61:7A, Microsoft YaHei"
+  "style/comment_font_face": "Sarasa Term SC Nerd Font:41:5A, Sarasa Term SC Nerd Font:61:7A, Microsoft YaHei"
 ```
 
-`font_face` 同时用于候选正文和小狼毫窗口内的预编辑文字，`label_font_face` 用于序号，`comment_font_face` 用于注释；行内预编辑的字体仍由宿主应用决定。
+范围采用十六进制 Unicode 码位：`41:5A` 对应 `A–Z`，`61:7A` 对应 `a–z`。`font_face` 同时用于候选正文和小狼毫窗口内的预编辑文字，`label_font_face` 用于序号，`comment_font_face` 用于注释；行内预编辑的字体仍由宿主应用决定。
 
 ## 小狼毫间距
 
