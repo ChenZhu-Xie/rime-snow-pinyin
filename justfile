@@ -1,6 +1,10 @@
-# 十个冰雪方案（除一拼）＋声笔小鹤＋小鹤音形（清风版）；各阶段串行、自动复用缓存。
+# 当前十二方案：真实后继边界、段尾确认与独立回放；按输入摘要自动恢复。
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}
+
+# 当前生产规则：含标点5500字、真实后继边界、分方案恢复与独立回放。
+benchmark-current-5500 *args:
+    pwsh -NoProfile -File scripts/experiments/run-current-5500.ps1 {{args}}
 
 # 直接读取已验证的报告生成紫色全按键图；--check 校验图与文档。
 benchmark-heatmaps *args:

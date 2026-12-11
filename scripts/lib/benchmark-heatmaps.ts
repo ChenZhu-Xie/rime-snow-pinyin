@@ -236,16 +236,16 @@ export function updateBenchmarkHeatmapReadme(
 						: "zh";
 			const title =
 				language === "en"
-					? "**All-key frequency maps over eleven scenarios and 5,500 Chinese characters**"
+					? "**Historical all-key frequency maps over eleven scenarios and 5,500 Chinese characters**"
 					: language === "zht"
-						? "**十一場景 5500 字最優路徑全按鍵鍵頻圖**"
-						: `**${benchmarkHeatmapTitle}**`;
+						? "**歷史十一場景 5500 字最優路徑全按鍵鍵頻圖**"
+						: `**历史${benchmarkHeatmapTitle}**`;
 			const intro =
 				language === "en"
-					? "Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario."
+					? "These maps preserve the historical report's paths and key counts, including auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario."
 					: language === "zht"
-						? "依目前最優路徑統計全部實際按鍵，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。"
-						: "按当前最优路径统计全部实际按键，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。";
+						? "以下圖表保留歷史報告的路徑與鍵數，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。"
+						: "以下图表保留历史报告的路径与键数，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。";
 			const maps = ids.flatMap((id) => {
 				const scheme = report.schemes[id];
 				assert.ok(scheme, `缺少热力图方案 ${id}`);
@@ -266,10 +266,10 @@ export function updateBenchmarkHeatmapReadme(
 					)
 						? [
 								language === "en"
-									? "**Previous-layout measurements:** these two maps belong to UED-3158ce08b5bc; 10aaf1dda23f awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Old key counts are not current-production results."
+									? "**Previous-layout measurements:** these two maps belong to UED-3158ce08b5bc; the current 10aaf1dda23f results are in the linked remeasurement report below."
 									: language === "zht"
-										? "**舊布局實測：** 以下兩圖屬於 UED-3158ce08b5bc；目前 10aaf1dda23f 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。"
-										: "**旧布局实测：** 以下两图属于 UED-3158ce08b5bc；当前 10aaf1dda23f 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。",
+										? "**舊布局實測：** 以下兩圖屬於 UED-3158ce08b5bc；目前 10aaf1dda23f 的成績見下方目前復測連結。"
+										: "**旧布局实测：** 以下两图属于 UED-3158ce08b5bc；当前 10aaf1dda23f 的成绩见下方当前复测链接。",
 							]
 						: []),
 					...(id === "huandao" &&
@@ -283,10 +283,10 @@ export function updateBenchmarkHeatmapReadme(
 					)
 						? [
 								language === "en"
-									? "**Previous-layout measurements:** this map belongs to the R2 layout. RP34-ER awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions; the old key count is not its production result."
+									? "**Previous-layout measurements:** this map belongs to the R2 layout; current RP34-ER results are in the linked remeasurement report below."
 									: language === "zht"
-										? "**舊布局實測：** 本圖屬於 R2；目前 RP34-ER 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。"
-										: "**旧布局实测：** 本图属于 R2；当前 RP34-ER 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。",
+										? "**舊布局實測：** 本圖屬於 R2；目前 RP34-ER 的成績見下方目前復測連結。"
+										: "**旧布局实测：** 本图属于 R2；当前 RP34-ER 的成绩见下方当前复测链接。",
 							]
 						: []),
 					...(id === "liandao" &&
@@ -300,10 +300,10 @@ export function updateBenchmarkHeatmapReadme(
 					)
 						? [
 								language === "en"
-									? "**Previous-layout measurements:** this map belongs to CR-REF; the current WSX layout awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Its old key count is not a current-production result."
+									? "**Previous-layout measurements:** this map belongs to CR-REF; current WSX results are in the linked remeasurement report below."
 									: language === "zht"
-										? "**舊布局實測：** 本圖屬於 CR-REF；目前 WSX 布局尚待 GitHub Actions 採集候選並重測 5000／5500 字，不將舊鍵數作為目前生產成績。"
-										: "**旧布局实测：** 本图属于 CR-REF；当前 WSX 布局尚待 GitHub Actions 采集候选并重测 5000／5500 字，不将旧键数作为当前生产成绩。",
+										? "**舊布局實測：** 本圖屬於 CR-REF；目前 WSX 布局的成績見下方目前復測連結。"
+										: "**旧布局实测：** 本图属于 CR-REF；当前 WSX 布局的成绩见下方当前复测链接。",
 							]
 						: []),
 					`**${scheme.name}** · ${stats}`,
@@ -312,10 +312,10 @@ export function updateBenchmarkHeatmapReadme(
 			});
 			const links =
 				language === "en"
-					? `[All twelve schemes](${benchmarkHeatmapReport}#实际击键热力图) · [Raw key counts](${benchmarkHeatmapData})`
+					? `[Current 5,500-character results](reports/5500字_当前生产方案复测.md) · [Historical twelve-scheme heatmaps](${benchmarkHeatmapReport}#实际击键热力图) · [Historical key counts](${benchmarkHeatmapData})`
 					: language === "zht"
-						? `[十二方案完整熱力圖](${benchmarkHeatmapReport}#实际击键热力图) · [原始鍵頻資料](${benchmarkHeatmapData})`
-						: `[十二方案完整热力图](${benchmarkHeatmapReport}#实际击键热力图) · [原始键频数据](${benchmarkHeatmapData})`;
+						? `[目前 5500 字復測](reports/5500字_当前生产方案复测.md) · [歷史十二方案熱力圖](${benchmarkHeatmapReport}#实际击键热力图) · [歷史鍵頻資料](${benchmarkHeatmapData})`
+						: `[当前 5500 字复测](reports/5500字_当前生产方案复测.md) · [历史十二方案热力图](${benchmarkHeatmapReport}#实际击键热力图) · [历史键频数据](${benchmarkHeatmapData})`;
 			return (
 				prefix +
 				[

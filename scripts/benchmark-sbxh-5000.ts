@@ -25,6 +25,7 @@ import {
 } from "./lib/benchmark-replay";
 import { ROOT } from "./lib/paths";
 import { RimeCandidateOracle } from "./lib/rime-candidate-oracle";
+import { withReadOnlySbxhSource } from "./lib/sbxh-benchmark-source";
 import { BenchmarkCachedOracle } from "./lib/benchmark-cached-oracle";
 import { sbxhIsPoppable, sbxhSupplementalStrokes } from "./lib/sbxh-benchmark";
 
@@ -239,9 +240,13 @@ const oracle =
 				resolve(process.argv[reuseIndex + 1] ?? ""),
 				"sbxh",
 			)
-		: new RimeCandidateOracle(["sbxh"], {
-				externalSbxhDirectory: sourceDirectory,
-			});
+		: withReadOnlySbxhSource(
+				sourceDirectory,
+				(directory) =>
+					new RimeCandidateOracle(["sbxh"], {
+						externalSbxhDirectory: directory,
+					}),
+			);
 try {
 	if (oracle instanceof RimeCandidateOracle) oracle.selectSchema("sbxh");
 	const candidates = (code: string): string[] => {
@@ -346,7 +351,7 @@ try {
 			const starts = chars.map((c, i) => {
 				const keys = new Set<string>();
 				if (!/\p{Script=Han}/u.test(c))
-					keys.add(c === "，" ? "," : c === "。" ? "." : c === "、" ? "\\" : c);
+					keys.add(c === "，" ? "," : c === "。" ? "." : c === "、" ? "/" : c);
 				for (let j = i + 1; j <= Math.min(i + 12, chars.length); j++)
 					for (const key of firstKeys.get(chars.slice(i, j).join("")) ?? [])
 						keys.add(key);
@@ -576,7 +581,7 @@ if (process.env.BENCHMARK_ALTERNATIVES) {
 
 	const articleResults = exact500Articles.map((article) => {
 		const paths = article.lines.map((line) =>
-			optimizeBenchmarkLine(line, alternatives),
+			optimizeBenchmarkLine(line, alternatives, { "、": "/" }),
 		);
 		return { article, paths, stat: analyzePaths(article, paths) };
 	});

@@ -99,7 +99,11 @@ export function preferredRankedCodes<
 	return result;
 }
 
-function punctuationCode(character: string): string {
+function punctuationCode(
+	character: string,
+	codes?: Readonly<Record<string, string>>,
+): string {
+	if (codes?.[character]) return codes[character];
 	if (character === "，") return ",";
 	if (character === "。") return ".";
 	if (character === "、") return "\\";
@@ -109,6 +113,7 @@ function punctuationCode(character: string): string {
 export function optimizeBenchmarkLine<Source extends string>(
 	text: string,
 	alternatives: Map<string, BenchmarkAlternative<Source>[]>,
+	punctuationCodes?: Readonly<Record<string, string>>,
 ): BenchmarkPathResult<Source> {
 	if (
 		process.env.BENCHMARK_SHORTEST === "1" ||
@@ -118,6 +123,7 @@ export function optimizeBenchmarkLine<Source extends string>(
 			text,
 			alternatives,
 			process.env.BENCHMARK_SHORTEST !== "1",
+			punctuationCodes,
 		);
 	const characters = [...text];
 	const best: Array<BenchmarkPathResult<Source> | undefined> = new Array(
@@ -137,7 +143,7 @@ export function optimizeBenchmarkLine<Source extends string>(
 		if (!/\p{Script=Han}/u.test(character)) {
 			const rest = best[start + 1];
 			if (!rest) continue;
-			const code = punctuationCode(character);
+			const code = punctuationCode(character, punctuationCodes);
 			best[start] = {
 				tokens: [
 					{
@@ -224,6 +230,7 @@ export function shortestBenchmarkLine<S extends string>(
 	text: string,
 	alternatives: Map<string, BenchmarkAlternative<S>[]>,
 	preferSelection = false,
+	punctuationCodes?: Readonly<Record<string, string>>,
 ): BenchmarkPathResult<S> {
 	const chars = [...text];
 	const suffix = Array.from(
@@ -256,7 +263,7 @@ export function shortestBenchmarkLine<S extends string>(
 				: [
 						{
 							word,
-							displayCode: punctuationCode(word),
+							displayCode: punctuationCode(word, punctuationCodes),
 							rawCode: word,
 							keyCost: 1,
 							instant: true,

@@ -1,0 +1,7232 @@
+{
+  "contract": "mixed-5500-physical-v1",
+  "sourceCommit": "f6a1958",
+  "inputManifestSha256": "b5c2a8ad9f8e84952f4b912bd6e23076585bf100786c90b5b45f19bf8c829789",
+  "corpus": {
+    "hanCharacters": 5500,
+    "punctuationCharacters": 392,
+    "scenes": 11
+  },
+  "schemes": {
+    "sipin": {
+      "id": "sipin",
+      "name": "冰雪四拼",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 467.999,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\sipin\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 27817,
+          "misses": 52440,
+          "audits": 16,
+          "rejected": 4848,
+          "boundaryStartHits": 25312
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 354,
+          "mainCodeFirst": 301,
+          "promotedByAuxiliaryLength": {
+            "1": 330,
+            "2": 178,
+            "3": 17,
+            "4": 2
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmua1c[>3]→mua1ca[>3]→mua1cau[>3]\t幕/慕/暮"
+          ]
+        },
+        "checkedSelections": 143,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 727,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 937,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1134,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 833,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 838,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 728,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 877,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 855,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 906,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 902,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 902,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9639,
+        "spaces": 313,
+        "shifts": 137,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 2,
+          "]": 6,
+          ";": 184,
+          "/": 17,
+          "<": 0,
+          ">": 0
+        },
+        "frequencies": {
+          "1": 94,
+          "Z": 203,
+          "Space": 313,
+          "X": 378,
+          "V": 357,
+          "D": 353,
+          "A": 658,
+          "I": 688,
+          ";": 184,
+          "F": 559,
+          "W": 348,
+          "J": 397,
+          "Y": 220,
+          "O": 526,
+          ",": 213,
+          "T": 179,
+          "G": 230,
+          "Shift": 137,
+          "L": 305,
+          "Q": 179,
+          "M": 170,
+          "E": 563,
+          "R": 214,
+          "S": 280,
+          ".": 154,
+          "B": 227,
+          "N": 94,
+          "U": 678,
+          "C": 92,
+          "K": 259,
+          "H": 252,
+          "\\": 25,
+          "P": 85,
+          "/": 17,
+          "]": 6,
+          "[": 2
+        },
+        "averageLength": 1.7525454545454546
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2229,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8797,
+          "averageEncodingLength": 3.9466128308658592,
+          "codeLengths": {
+            "1": {
+              "count": 77,
+              "rate": 0.03454463885150292
+            },
+            "2": {
+              "count": 320,
+              "rate": 0.14356213548676536
+            },
+            "3": {
+              "count": 490,
+              "rate": 0.21982951996410946
+            },
+            "4": {
+              "count": 528,
+              "rate": 0.23687752355316286
+            },
+            "5": {
+              "count": 473,
+              "rate": 0.21220278151637506
+            },
+            "6": {
+              "count": 267,
+              "rate": 0.11978465679676985
+            },
+            "7": {
+              "count": 61,
+              "rate": 0.02736653207716465
+            },
+            "8": {
+              "count": 13,
+              "rate": 0.005832211754149843
+            }
+          },
+          "inputKeys": 9247,
+          "averageCodeLength": 4.148497083894123,
+          "keyLengths": {
+            "1": {
+              "count": 6,
+              "rate": 0.0026917900403768506
+            },
+            "2": {
+              "count": 241,
+              "rate": 0.10812023328847016
+            },
+            "3": {
+              "count": 558,
+              "rate": 0.2503364737550471
+            },
+            "4": {
+              "count": 599,
+              "rate": 0.2687303723642889
+            },
+            "5": {
+              "count": 432,
+              "rate": 0.19380888290713325
+            },
+            "6": {
+              "count": 285,
+              "rate": 0.1278600269179004
+            },
+            "7": {
+              "count": 65,
+              "rate": 0.029161058770749215
+            },
+            "8": {
+              "count": 35,
+              "rate": 0.01570210856886496
+            },
+            "9": {
+              "count": 2,
+              "rate": 0.0008972633467922835
+            },
+            "10": {
+              "count": 2,
+              "rate": 0.0008972633467922835
+            },
+            "11": {
+              "count": 2,
+              "rate": 0.0008972633467922835
+            },
+            "12": {
+              "count": 2,
+              "rate": 0.0008972633467922835
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 313,
+          "shifts": 137,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 2,
+            "]": 6,
+            ";": 184,
+            "/": 17,
+            "<": 0,
+            ">": 0
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 441,
+            "tokenRate": 0.19784656796769853,
+            "hanCharacters": 441,
+            "codeKeys": 1152,
+            "averageEncodingLength": 2.6122448979591835,
+            "codeLengths": {
+              "1": {
+                "count": 77,
+                "rate": 0.1746031746031746
+              },
+              "2": {
+                "count": 144,
+                "rate": 0.32653061224489793
+              },
+              "3": {
+                "count": 127,
+                "rate": 0.28798185941043086
+              },
+              "4": {
+                "count": 62,
+                "rate": 0.14058956916099774
+              },
+              "5": {
+                "count": 28,
+                "rate": 0.06349206349206349
+              },
+              "6": {
+                "count": 3,
+                "rate": 0.006802721088435374
+              }
+            },
+            "inputKeys": 1245,
+            "averageCodeLength": 2.82312925170068,
+            "keyLengths": {
+              "1": {
+                "count": 6,
+                "rate": 0.013605442176870748
+              },
+              "2": {
+                "count": 215,
+                "rate": 0.4875283446712018
+              },
+              "3": {
+                "count": 117,
+                "rate": 0.2653061224489796
+              },
+              "4": {
+                "count": 63,
+                "rate": 0.14285714285714285
+              },
+              "5": {
+                "count": 34,
+                "rate": 0.07709750566893424
+              },
+              "6": {
+                "count": 6,
+                "rate": 0.013605442176870748
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 93,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 998,
+            "tokenRate": 0.4477344100493495,
+            "hanCharacters": 1996,
+            "codeKeys": 3796,
+            "averageEncodingLength": 3.8036072144288577,
+            "codeLengths": {
+              "2": {
+                "count": 176,
+                "rate": 0.17635270541082165
+              },
+              "3": {
+                "count": 275,
+                "rate": 0.2755511022044088
+              },
+              "4": {
+                "count": 229,
+                "rate": 0.22945891783567135
+              },
+              "5": {
+                "count": 205,
+                "rate": 0.20541082164328658
+              },
+              "6": {
+                "count": 113,
+                "rate": 0.11322645290581163
+              }
+            },
+            "inputKeys": 3947,
+            "averageCodeLength": 3.9549098196392785,
+            "keyLengths": {
+              "2": {
+                "count": 26,
+                "rate": 0.026052104208416832
+              },
+              "3": {
+                "count": 424,
+                "rate": 0.4248496993987976
+              },
+              "4": {
+                "count": 230,
+                "rate": 0.23046092184368738
+              },
+              "5": {
+                "count": 205,
+                "rate": 0.20541082164328658
+              },
+              "6": {
+                "count": 113,
+                "rate": 0.11322645290581163
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 150,
+            "shifts": 1,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 2,
+              "]": 6,
+              ";": 21,
+              "/": 6,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 301,
+            "tokenRate": 0.13503813369223866,
+            "hanCharacters": 903,
+            "codeKeys": 1329,
+            "averageEncodingLength": 4.415282392026578,
+            "codeLengths": {
+              "3": {
+                "count": 88,
+                "rate": 0.292358803986711
+              },
+              "4": {
+                "count": 79,
+                "rate": 0.26245847176079734
+              },
+              "5": {
+                "count": 67,
+                "rate": 0.22259136212624583
+              },
+              "6": {
+                "count": 55,
+                "rate": 0.18272425249169436
+              },
+              "7": {
+                "count": 12,
+                "rate": 0.03986710963455149
+              }
+            },
+            "inputKeys": 1401,
+            "averageCodeLength": 4.6544850498338874,
+            "keyLengths": {
+              "3": {
+                "count": 17,
+                "rate": 0.05647840531561462
+              },
+              "4": {
+                "count": 149,
+                "rate": 0.4950166112956811
+              },
+              "5": {
+                "count": 68,
+                "rate": 0.22591362126245848
+              },
+              "6": {
+                "count": 55,
+                "rate": 0.18272425249169436
+              },
+              "7": {
+                "count": 12,
+                "rate": 0.03986710963455149
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 70,
+            "shifts": 2,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 74,
+              "/": 8,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 336,
+            "tokenRate": 0.15074024226110364,
+            "hanCharacters": 1344,
+            "codeKeys": 1642,
+            "averageEncodingLength": 4.886904761904762,
+            "codeLengths": {
+              "4": {
+                "count": 158,
+                "rate": 0.47023809523809523
+              },
+              "5": {
+                "count": 97,
+                "rate": 0.28869047619047616
+              },
+              "6": {
+                "count": 46,
+                "rate": 0.13690476190476192
+              },
+              "7": {
+                "count": 31,
+                "rate": 0.09226190476190477
+              },
+              "8": {
+                "count": 4,
+                "rate": 0.011904761904761904
+              }
+            },
+            "inputKeys": 1643,
+            "averageCodeLength": 4.8898809523809526,
+            "keyLengths": {
+              "4": {
+                "count": 157,
+                "rate": 0.46726190476190477
+              },
+              "5": {
+                "count": 98,
+                "rate": 0.2916666666666667
+              },
+              "6": {
+                "count": 46,
+                "rate": 0.13690476190476192
+              },
+              "7": {
+                "count": 31,
+                "rate": 0.09226190476190477
+              },
+              "8": {
+                "count": 4,
+                "rate": 0.011904761904761904
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 1,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 19,
+              "/": 2,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 153,
+            "tokenRate": 0.06864064602960969,
+            "hanCharacters": 816,
+            "codeKeys": 878,
+            "averageEncodingLength": 5.738562091503268,
+            "codeLengths": {
+              "5": {
+                "count": 76,
+                "rate": 0.49673202614379086
+              },
+              "6": {
+                "count": 50,
+                "rate": 0.32679738562091504
+              },
+              "7": {
+                "count": 18,
+                "rate": 0.11764705882352941
+              },
+              "8": {
+                "count": 9,
+                "rate": 0.058823529411764705
+              }
+            },
+            "inputKeys": 1011,
+            "averageCodeLength": 6.607843137254902,
+            "keyLengths": {
+              "5": {
+                "count": 27,
+                "rate": 0.17647058823529413
+              },
+              "6": {
+                "count": 65,
+                "rate": 0.42483660130718953
+              },
+              "7": {
+                "count": 22,
+                "rate": 0.1437908496732026
+              },
+              "8": {
+                "count": 31,
+                "rate": 0.20261437908496732
+              },
+              "9": {
+                "count": 2,
+                "rate": 0.013071895424836602
+              },
+              "10": {
+                "count": 2,
+                "rate": 0.013071895424836602
+              },
+              "11": {
+                "count": 2,
+                "rate": 0.013071895424836602
+              },
+              "12": {
+                "count": 2,
+                "rate": 0.013071895424836602
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 133,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 70,
+              "/": 1,
+              "<": 0,
+              ">": 0
+            }
+          }
+        ]
+      }
+    },
+    "oc21-shape": {
+      "id": "oc21-shape",
+      "name": "冰雪兰道",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 764.373,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\oc21-shape\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 81077,
+          "misses": 29583,
+          "audits": 16,
+          "rejected": 0,
+          "boundaryStartHits": 14434
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 405,
+          "mainCodeFirst": 12,
+          "promotedByAuxiliaryLength": {
+            "1": 316,
+            "2": 336,
+            "3": 106,
+            "4": 7
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmhii[>3]→mhiii[3]→mhiiia[2]\t幕/苜/坶"
+          ]
+        },
+        "checkedSelections": 14,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 728,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 882,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1003,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 799,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 835,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 727,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 835,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 838,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 857,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 915,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 915,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9334,
+        "spaces": 271,
+        "shifts": 304,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 9,
+          "]": 0,
+          ";": 176,
+          "/": 19,
+          "<": 0,
+          ">": 18
+        },
+        "frequencies": {
+          "Z": 254,
+          "Space": 271,
+          "X": 377,
+          "Shift": 304,
+          "B": 309,
+          "E": 417,
+          "D": 462,
+          ";": 176,
+          "F": 413,
+          "K": 410,
+          "J": 417,
+          "P": 319,
+          ",": 213,
+          "T": 241,
+          "G": 261,
+          "L": 456,
+          "A": 214,
+          "V": 303,
+          "Q": 232,
+          "M": 246,
+          "Y": 523,
+          "R": 323,
+          "W": 235,
+          ".": 172,
+          "U": 214,
+          "N": 189,
+          "I": 216,
+          "C": 223,
+          "O": 238,
+          "S": 265,
+          "H": 388,
+          "\\": 25,
+          "/": 19,
+          "[": 9
+        },
+        "averageLength": 1.697090909090909
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2173,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8367,
+          "averageEncodingLength": 3.850437183617119,
+          "codeLengths": {
+            "1": {
+              "count": 99,
+              "rate": 0.04555913483663138
+            },
+            "2": {
+              "count": 214,
+              "rate": 0.09848136217211229
+            },
+            "3": {
+              "count": 372,
+              "rate": 0.17119190059825126
+            },
+            "4": {
+              "count": 861,
+              "rate": 0.39622641509433965
+            },
+            "5": {
+              "count": 491,
+              "rate": 0.22595490105844454
+            },
+            "6": {
+              "count": 127,
+              "rate": 0.05844454670961804
+            },
+            "7": {
+              "count": 9,
+              "rate": 0.0041417395306028535
+            }
+          },
+          "inputKeys": 8942,
+          "averageCodeLength": 4.115048320294524,
+          "keyLengths": {
+            "1": {
+              "count": 18,
+              "rate": 0.008283479061205707
+            },
+            "2": {
+              "count": 198,
+              "rate": 0.09111826967326277
+            },
+            "3": {
+              "count": 396,
+              "rate": 0.18223653934652553
+            },
+            "4": {
+              "count": 899,
+              "rate": 0.41371375977910724
+            },
+            "5": {
+              "count": 341,
+              "rate": 0.15692590888173033
+            },
+            "6": {
+              "count": 256,
+              "rate": 0.11780947998159227
+            },
+            "7": {
+              "count": 24,
+              "rate": 0.011044638748274275
+            },
+            "8": {
+              "count": 36,
+              "rate": 0.016566958122411414
+            },
+            "9": {
+              "count": 3,
+              "rate": 0.0013805798435342844
+            },
+            "10": {
+              "count": 2,
+              "rate": 0.0009203865623561896
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 271,
+          "shifts": 304,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 9,
+            "]": 0,
+            ";": 176,
+            "/": 19,
+            "<": 0,
+            ">": 18
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 396,
+            "tokenRate": 0.18223653934652553,
+            "hanCharacters": 396,
+            "codeKeys": 832,
+            "averageEncodingLength": 2.101010101010101,
+            "codeLengths": {
+              "1": {
+                "count": 99,
+                "rate": 0.25
+              },
+              "2": {
+                "count": 186,
+                "rate": 0.4696969696969697
+              },
+              "3": {
+                "count": 87,
+                "rate": 0.2196969696969697
+              },
+              "4": {
+                "count": 20,
+                "rate": 0.050505050505050504
+              },
+              "5": {
+                "count": 4,
+                "rate": 0.010101010101010102
+              }
+            },
+            "inputKeys": 998,
+            "averageCodeLength": 2.5202020202020203,
+            "keyLengths": {
+              "1": {
+                "count": 18,
+                "rate": 0.045454545454545456
+              },
+              "2": {
+                "count": 182,
+                "rate": 0.4595959595959596
+              },
+              "3": {
+                "count": 172,
+                "rate": 0.43434343434343436
+              },
+              "4": {
+                "count": 20,
+                "rate": 0.050505050505050504
+              },
+              "5": {
+                "count": 4,
+                "rate": 0.010101010101010102
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 166,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 2,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 955,
+            "tokenRate": 0.4394845835250805,
+            "hanCharacters": 1910,
+            "codeKeys": 3672,
+            "averageEncodingLength": 3.845026178010471,
+            "codeLengths": {
+              "2": {
+                "count": 28,
+                "rate": 0.02931937172774869
+              },
+              "3": {
+                "count": 203,
+                "rate": 0.21256544502617802
+              },
+              "4": {
+                "count": 622,
+                "rate": 0.6513089005235602
+              },
+              "5": {
+                "count": 93,
+                "rate": 0.09738219895287958
+              },
+              "6": {
+                "count": 9,
+                "rate": 0.009424083769633508
+              }
+            },
+            "inputKeys": 3684,
+            "averageCodeLength": 3.857591623036649,
+            "keyLengths": {
+              "2": {
+                "count": 16,
+                "rate": 0.016753926701570682
+              },
+              "3": {
+                "count": 215,
+                "rate": 0.225130890052356
+              },
+              "4": {
+                "count": 622,
+                "rate": 0.6513089005235602
+              },
+              "5": {
+                "count": 93,
+                "rate": 0.09738219895287958
+              },
+              "6": {
+                "count": 9,
+                "rate": 0.009424083769633508
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 12,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 6,
+              "]": 0,
+              ";": 21,
+              "/": 4,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 326,
+            "tokenRate": 0.1500230096640589,
+            "hanCharacters": 978,
+            "codeKeys": 1370,
+            "averageEncodingLength": 4.2024539877300615,
+            "codeLengths": {
+              "3": {
+                "count": 82,
+                "rate": 0.25153374233128833
+              },
+              "4": {
+                "count": 116,
+                "rate": 0.3558282208588957
+              },
+              "5": {
+                "count": 108,
+                "rate": 0.3312883435582822
+              },
+              "6": {
+                "count": 20,
+                "rate": 0.06134969325153374
+              }
+            },
+            "inputKeys": 1518,
+            "averageCodeLength": 4.656441717791411,
+            "keyLengths": {
+              "3": {
+                "count": 9,
+                "rate": 0.027607361963190184
+              },
+              "4": {
+                "count": 154,
+                "rate": 0.4723926380368098
+              },
+              "5": {
+                "count": 106,
+                "rate": 0.32515337423312884
+              },
+              "6": {
+                "count": 54,
+                "rate": 0.1656441717791411
+              },
+              "7": {
+                "count": 3,
+                "rate": 0.009202453987730062
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 93,
+            "shifts": 55,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 3,
+              "]": 0,
+              ";": 71,
+              "/": 10,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 331,
+            "tokenRate": 0.15232397606994938,
+            "hanCharacters": 1324,
+            "codeKeys": 1581,
+            "averageEncodingLength": 4.77643504531722,
+            "codeLengths": {
+              "4": {
+                "count": 103,
+                "rate": 0.311178247734139
+              },
+              "5": {
+                "count": 200,
+                "rate": 0.6042296072507553
+              },
+              "6": {
+                "count": 27,
+                "rate": 0.08157099697885196
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0030211480362537764
+              }
+            },
+            "inputKeys": 1674,
+            "averageCodeLength": 5.057401812688822,
+            "keyLengths": {
+              "4": {
+                "count": 103,
+                "rate": 0.311178247734139
+              },
+              "5": {
+                "count": 116,
+                "rate": 0.3504531722054381
+              },
+              "6": {
+                "count": 104,
+                "rate": 0.31419939577039274
+              },
+              "7": {
+                "count": 6,
+                "rate": 0.01812688821752266
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.006042296072507553
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 93,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 19,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 165,
+            "tokenRate": 0.07593189139438564,
+            "hanCharacters": 892,
+            "codeKeys": 912,
+            "averageEncodingLength": 5.527272727272727,
+            "codeLengths": {
+              "5": {
+                "count": 86,
+                "rate": 0.5212121212121212
+              },
+              "6": {
+                "count": 71,
+                "rate": 0.4303030303030303
+              },
+              "7": {
+                "count": 8,
+                "rate": 0.048484848484848485
+              }
+            },
+            "inputKeys": 1068,
+            "averageCodeLength": 6.472727272727273,
+            "keyLengths": {
+              "5": {
+                "count": 22,
+                "rate": 0.13333333333333333
+              },
+              "6": {
+                "count": 89,
+                "rate": 0.5393939393939394
+              },
+              "7": {
+                "count": 15,
+                "rate": 0.09090909090909091
+              },
+              "8": {
+                "count": 34,
+                "rate": 0.20606060606060606
+              },
+              "9": {
+                "count": 3,
+                "rate": 0.01818181818181818
+              },
+              "10": {
+                "count": 2,
+                "rate": 0.012121212121212121
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 156,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 63,
+              "/": 2,
+              "<": 0,
+              ">": 18
+            }
+          }
+        ]
+      }
+    },
+    "oc21-tone": {
+      "id": "oc21-tone",
+      "name": "冰雪兰拼",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 1041.039,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\oc21-tone\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 29151,
+          "misses": 77622,
+          "audits": 16,
+          "rejected": 9346,
+          "boundaryStartHits": 13934
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 376,
+          "mainCodeFirst": 1,
+          "promotedByAuxiliaryLength": {
+            "1": 292,
+            "2": 337,
+            "3": 138,
+            "4": 30
+          },
+          "unresolved": 9,
+          "unresolvedWithFourAuxiliaries": 9,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 12,
+          "unresolvedExamples": [
+            "功\tgeiv[>3]→geivi[3]→geiviv[>3]\t⼯/攻/工",
+            "淅\txfioo[>3]→xfioov[3]\t溪/汐/淅",
+            "黛\tdkau[>3]→dkaui[3]→dkauiv[3]\t袋/代/黛",
+            "幕\tmnav[>3]→mnavi[>3]→mnavii[3]\t𬜬/蔓/幕",
+            "弈\tyfaovu[>3]\t奕/亦/裔",
+            "苜\tmhavii[>3]\t慕/暮/墓",
+            "励\tlfav[>3]→lfavu[3]→lfavuv[2]\t厉/励/勵",
+            "逝\tefavi[>3]→efaviv[>3]\t士/誓/势",
+            "秩\tkfau[>3]→kfauv[>3]→kfauvi[2]\t稚/秩/秲"
+          ]
+        },
+        "checkedSelections": 51,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 734,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 900,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 998,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 805,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 840,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 744,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 839,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 860,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 869,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 924,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 924,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9437,
+        "spaces": 343,
+        "shifts": 329,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 9,
+          "]": 0,
+          ";": 166,
+          "/": 18,
+          "<": 0,
+          ">": 17
+        },
+        "frequencies": {
+          "Z": 268,
+          "Space": 343,
+          "X": 374,
+          "O": 93,
+          "E": 439,
+          "D": 464,
+          "F": 419,
+          "Shift": 329,
+          "K": 432,
+          "J": 422,
+          "P": 324,
+          ",": 213,
+          "T": 260,
+          "G": 262,
+          "L": 479,
+          "U": 211,
+          "A": 297,
+          "Q": 231,
+          "M": 258,
+          ";": 166,
+          "Y": 523,
+          "R": 333,
+          "W": 257,
+          ".": 171,
+          "B": 309,
+          "I": 203,
+          "N": 197,
+          "C": 216,
+          "H": 408,
+          "S": 259,
+          "\\": 25,
+          "V": 225,
+          "/": 18,
+          "[": 9
+        },
+        "averageLength": 1.715818181818182
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2203,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8373,
+          "averageEncodingLength": 3.8007262823422607,
+          "codeLengths": {
+            "1": {
+              "count": 100,
+              "rate": 0.04539264639128461
+            },
+            "2": {
+              "count": 294,
+              "rate": 0.13345438039037677
+            },
+            "3": {
+              "count": 311,
+              "rate": 0.14117113027689515
+            },
+            "4": {
+              "count": 890,
+              "rate": 0.403994552882433
+            },
+            "5": {
+              "count": 469,
+              "rate": 0.21289151157512484
+            },
+            "6": {
+              "count": 126,
+              "rate": 0.05719473445301861
+            },
+            "7": {
+              "count": 13,
+              "rate": 0.005901044030866999
+            }
+          },
+          "inputKeys": 9045,
+          "averageCodeLength": 4.105764866091693,
+          "keyLengths": {
+            "1": {
+              "count": 16,
+              "rate": 0.007262823422605538
+            },
+            "2": {
+              "count": 209,
+              "rate": 0.09487063095778484
+            },
+            "3": {
+              "count": 408,
+              "rate": 0.1852019972764412
+            },
+            "4": {
+              "count": 892,
+              "rate": 0.4049024058102587
+            },
+            "5": {
+              "count": 375,
+              "rate": 0.1702224239673173
+            },
+            "6": {
+              "count": 233,
+              "rate": 0.10576486609169315
+            },
+            "7": {
+              "count": 26,
+              "rate": 0.011802088061733999
+            },
+            "8": {
+              "count": 36,
+              "rate": 0.016341352700862462
+            },
+            "9": {
+              "count": 4,
+              "rate": 0.0018157058556513845
+            },
+            "10": {
+              "count": 4,
+              "rate": 0.0018157058556513845
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 343,
+          "shifts": 329,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 9,
+            "]": 0,
+            ";": 166,
+            "/": 18,
+            "<": 0,
+            ">": 17
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 425,
+            "tokenRate": 0.1929187471629596,
+            "hanCharacters": 425,
+            "codeKeys": 837,
+            "averageEncodingLength": 1.9694117647058824,
+            "codeLengths": {
+              "1": {
+                "count": 100,
+                "rate": 0.23529411764705882
+              },
+              "2": {
+                "count": 262,
+                "rate": 0.6164705882352941
+              },
+              "3": {
+                "count": 42,
+                "rate": 0.0988235294117647
+              },
+              "4": {
+                "count": 18,
+                "rate": 0.042352941176470586
+              },
+              "5": {
+                "count": 3,
+                "rate": 0.007058823529411765
+              }
+            },
+            "inputKeys": 1077,
+            "averageCodeLength": 2.5341176470588236,
+            "keyLengths": {
+              "1": {
+                "count": 16,
+                "rate": 0.03764705882352941
+              },
+              "2": {
+                "count": 190,
+                "rate": 0.4470588235294118
+              },
+              "3": {
+                "count": 198,
+                "rate": 0.46588235294117647
+              },
+              "4": {
+                "count": 18,
+                "rate": 0.042352941176470586
+              },
+              "5": {
+                "count": 3,
+                "rate": 0.007058823529411765
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 240,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 2,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 963,
+            "tokenRate": 0.43713118474807083,
+            "hanCharacters": 1926,
+            "codeKeys": 3717,
+            "averageEncodingLength": 3.8598130841121496,
+            "codeLengths": {
+              "2": {
+                "count": 32,
+                "rate": 0.033229491173416406
+              },
+              "3": {
+                "count": 187,
+                "rate": 0.19418483904465214
+              },
+              "4": {
+                "count": 640,
+                "rate": 0.6645898234683282
+              },
+              "5": {
+                "count": 92,
+                "rate": 0.09553478712357218
+              },
+              "6": {
+                "count": 12,
+                "rate": 0.012461059190031152
+              }
+            },
+            "inputKeys": 3730,
+            "averageCodeLength": 3.87331256490135,
+            "keyLengths": {
+              "2": {
+                "count": 19,
+                "rate": 0.01973001038421599
+              },
+              "3": {
+                "count": 200,
+                "rate": 0.20768431983385255
+              },
+              "4": {
+                "count": 640,
+                "rate": 0.6645898234683282
+              },
+              "5": {
+                "count": 92,
+                "rate": 0.09553478712357218
+              },
+              "6": {
+                "count": 12,
+                "rate": 0.012461059190031152
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 13,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 6,
+              "]": 0,
+              ";": 24,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 336,
+            "tokenRate": 0.1525192918747163,
+            "hanCharacters": 1008,
+            "codeKeys": 1405,
+            "averageEncodingLength": 4.181547619047619,
+            "codeLengths": {
+              "3": {
+                "count": 82,
+                "rate": 0.24404761904761904
+              },
+              "4": {
+                "count": 127,
+                "rate": 0.37797619047619047
+              },
+              "5": {
+                "count": 111,
+                "rate": 0.33035714285714285
+              },
+              "6": {
+                "count": 16,
+                "rate": 0.047619047619047616
+              }
+            },
+            "inputKeys": 1582,
+            "averageCodeLength": 4.708333333333333,
+            "keyLengths": {
+              "3": {
+                "count": 10,
+                "rate": 0.02976190476190476
+              },
+              "4": {
+                "count": 129,
+                "rate": 0.38392857142857145
+              },
+              "5": {
+                "count": 147,
+                "rate": 0.4375
+              },
+              "6": {
+                "count": 49,
+                "rate": 0.14583333333333334
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.002976190476190476
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 90,
+            "shifts": 87,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 3,
+              "]": 0,
+              ";": 67,
+              "/": 10,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 321,
+            "tokenRate": 0.1457103949160236,
+            "hanCharacters": 1284,
+            "codeKeys": 1539,
+            "averageEncodingLength": 4.794392523364486,
+            "codeLengths": {
+              "4": {
+                "count": 105,
+                "rate": 0.32710280373831774
+              },
+              "5": {
+                "count": 179,
+                "rate": 0.557632398753894
+              },
+              "6": {
+                "count": 35,
+                "rate": 0.10903426791277258
+              },
+              "7": {
+                "count": 2,
+                "rate": 0.006230529595015576
+              }
+            },
+            "inputKeys": 1625,
+            "averageCodeLength": 5.062305295950155,
+            "keyLengths": {
+              "4": {
+                "count": 105,
+                "rate": 0.32710280373831774
+              },
+              "5": {
+                "count": 113,
+                "rate": 0.35202492211838005
+              },
+              "6": {
+                "count": 88,
+                "rate": 0.27414330218068533
+              },
+              "7": {
+                "count": 9,
+                "rate": 0.028037383177570093
+              },
+              "8": {
+                "count": 5,
+                "rate": 0.01557632398753894
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.003115264797507788
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 86,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 15,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 158,
+            "tokenRate": 0.07172038129822969,
+            "hanCharacters": 857,
+            "codeKeys": 875,
+            "averageEncodingLength": 5.537974683544304,
+            "codeLengths": {
+              "5": {
+                "count": 84,
+                "rate": 0.5316455696202531
+              },
+              "6": {
+                "count": 63,
+                "rate": 0.3987341772151899
+              },
+              "7": {
+                "count": 11,
+                "rate": 0.06962025316455696
+              }
+            },
+            "inputKeys": 1031,
+            "averageCodeLength": 6.525316455696203,
+            "keyLengths": {
+              "5": {
+                "count": 20,
+                "rate": 0.12658227848101267
+              },
+              "6": {
+                "count": 84,
+                "rate": 0.5316455696202531
+              },
+              "7": {
+                "count": 16,
+                "rate": 0.10126582278481013
+              },
+              "8": {
+                "count": 31,
+                "rate": 0.1962025316455696
+              },
+              "9": {
+                "count": 3,
+                "rate": 0.0189873417721519
+              },
+              "10": {
+                "count": 4,
+                "rate": 0.02531645569620253
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 156,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 58,
+              "/": 2,
+              "<": 0,
+              ">": 17
+            }
+          }
+        ]
+      }
+    },
+    "qingyun": {
+      "id": "qingyun",
+      "name": "冰雪清韵",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 230.943,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\qingyun\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 10422,
+          "misses": 9297,
+          "audits": 16,
+          "rejected": 2,
+          "boundaryStartHits": 8150
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 1180,
+          "mainCodeFirst": 0,
+          "promotedByAuxiliaryLength": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "unresolved": 3,
+          "unresolvedWithFourAuxiliaries": 0,
+          "unresolvedWithoutFourAuxiliaries": 3,
+          "unresolvedOccurrences": 3,
+          "unresolvedExamples": [
+            "戈\tkqi[2]\t汽/戈/空气",
+            "绚\tvksr[2]\t绪/绚/缗",
+            "艰\tvg.[2]\t限/艰/耳根"
+          ]
+        },
+        "checkedSelections": 1044,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 905,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1145,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1305,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1016,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 983,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 843,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1111,
+          "selections": 1,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1128,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1162,
+          "selections": 1,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1063,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1063,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 11724,
+        "spaces": 1277,
+        "shifts": 153,
+        "selections": 2,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 7,
+          "]": 0,
+          ";": 216,
+          "/": 180,
+          "<": 0,
+          ">": 0
+        },
+        "frequencies": {
+          "0": 1,
+          "9": 1,
+          ";": 216,
+          "X": 362,
+          "S": 467,
+          "D": 550,
+          "I": 265,
+          "E": 389,
+          "F": 374,
+          "Z": 433,
+          "J": 465,
+          "C": 279,
+          "Space": 1277,
+          ",": 363,
+          "T": 288,
+          "G": 338,
+          "Shift": 153,
+          "L": 524,
+          "Q": 234,
+          "N": 318,
+          "U": 252,
+          "O": 207,
+          "Y": 426,
+          "R": 315,
+          "W": 317,
+          ".": 277,
+          "B": 335,
+          "/": 180,
+          "M": 329,
+          "V": 353,
+          "K": 614,
+          "P": 215,
+          "H": 397,
+          "\\": 25,
+          "A": 178,
+          "[": 7
+        },
+        "averageLength": 2.1316363636363636
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 3692,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 9900,
+          "averageEncodingLength": 2.6814734561213434,
+          "codeLengths": {
+            "1": {
+              "count": 409,
+              "rate": 0.11078006500541712
+            },
+            "2": {
+              "count": 1192,
+              "rate": 0.3228602383531961
+            },
+            "3": {
+              "count": 1410,
+              "rate": 0.3819068255687974
+            },
+            "4": {
+              "count": 589,
+              "rate": 0.159534127843987
+            },
+            "5": {
+              "count": 49,
+              "rate": 0.013271939328277357
+            },
+            "6": {
+              "count": 32,
+              "rate": 0.00866738894907909
+            },
+            "7": {
+              "count": 5,
+              "rate": 0.0013542795232936078
+            },
+            "8": {
+              "count": 5,
+              "rate": 0.0013542795232936078
+            },
+            "9": {
+              "count": 1,
+              "rate": 0.00027085590465872155
+            }
+          },
+          "inputKeys": 11332,
+          "averageCodeLength": 3.0693391115926327,
+          "keyLengths": {
+            "1": {
+              "count": 280,
+              "rate": 0.07583965330444203
+            },
+            "2": {
+              "count": 758,
+              "rate": 0.20530877573131096
+            },
+            "3": {
+              "count": 1388,
+              "rate": 0.37594799566630555
+            },
+            "4": {
+              "count": 1172,
+              "rate": 0.3174431202600217
+            },
+            "5": {
+              "count": 2,
+              "rate": 0.0005417118093174431
+            },
+            "6": {
+              "count": 49,
+              "rate": 0.013271939328277357
+            },
+            "8": {
+              "count": 32,
+              "rate": 0.00866738894907909
+            },
+            "10": {
+              "count": 5,
+              "rate": 0.0013542795232936078
+            },
+            "12": {
+              "count": 5,
+              "rate": 0.0013542795232936078
+            },
+            "14": {
+              "count": 1,
+              "rate": 0.00027085590465872155
+            }
+          },
+          "selections": 2,
+          "selectionRate": 0.0005417118093174431,
+          "spaces": 1277,
+          "shifts": 153,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 7,
+            "]": 0,
+            ";": 216,
+            "/": 180,
+            "<": 0,
+            ">": 0
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 2751,
+            "tokenRate": 0.745124593716143,
+            "hanCharacters": 2751,
+            "codeKeys": 6577,
+            "averageEncodingLength": 2.390766993820429,
+            "codeLengths": {
+              "1": {
+                "count": 409,
+                "rate": 0.14867320974191203
+              },
+              "2": {
+                "count": 1174,
+                "rate": 0.4267539076699382
+              },
+              "3": {
+                "count": 852,
+                "rate": 0.30970556161395857
+              },
+              "4": {
+                "count": 316,
+                "rate": 0.11486732097419121
+              }
+            },
+            "inputKeys": 7769,
+            "averageCodeLength": 2.8240639767357325,
+            "keyLengths": {
+              "1": {
+                "count": 280,
+                "rate": 0.10178117048346055
+              },
+              "2": {
+                "count": 740,
+                "rate": 0.2689930934205743
+              },
+              "3": {
+                "count": 915,
+                "rate": 0.3326063249727372
+              },
+              "4": {
+                "count": 816,
+                "rate": 0.2966194111232279
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 1192,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 131,
+              "/": 101,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 491,
+            "tokenRate": 0.1329902491874323,
+            "hanCharacters": 982,
+            "codeKeys": 1457,
+            "averageEncodingLength": 2.9674134419551934,
+            "codeLengths": {
+              "2": {
+                "count": 18,
+                "rate": 0.03665987780040733
+              },
+              "3": {
+                "count": 471,
+                "rate": 0.9592668024439919
+              },
+              "4": {
+                "count": 2,
+                "rate": 0.004073319755600814
+              }
+            },
+            "inputKeys": 1457,
+            "averageCodeLength": 2.9674134419551934,
+            "keyLengths": {
+              "2": {
+                "count": 18,
+                "rate": 0.03665987780040733
+              },
+              "3": {
+                "count": 471,
+                "rate": 0.9592668024439919
+              },
+              "4": {
+                "count": 2,
+                "rate": 0.004073319755600814
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 7,
+              "]": 0,
+              ";": 66,
+              "/": 75,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 186,
+            "tokenRate": 0.05037919826652221,
+            "hanCharacters": 558,
+            "codeKeys": 657,
+            "averageEncodingLength": 3.532258064516129,
+            "codeLengths": {
+              "3": {
+                "count": 87,
+                "rate": 0.46774193548387094
+              },
+              "4": {
+                "count": 99,
+                "rate": 0.532258064516129
+              }
+            },
+            "inputKeys": 742,
+            "averageCodeLength": 3.989247311827957,
+            "keyLengths": {
+              "3": {
+                "count": 2,
+                "rate": 0.010752688172043012
+              },
+              "4": {
+                "count": 184,
+                "rate": 0.989247311827957
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 85,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 19,
+              "/": 4,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 172,
+            "tokenRate": 0.04658721560130011,
+            "hanCharacters": 688,
+            "codeKeys": 688,
+            "averageEncodingLength": 4,
+            "codeLengths": {
+              "4": {
+                "count": 172,
+                "rate": 1
+              }
+            },
+            "inputKeys": 690,
+            "averageCodeLength": 4.011627906976744,
+            "keyLengths": {
+              "4": {
+                "count": 170,
+                "rate": 0.9883720930232558
+              },
+              "5": {
+                "count": 2,
+                "rate": 0.011627906976744186
+              }
+            },
+            "selections": 2,
+            "selectionRate": 0.011627906976744186,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 92,
+            "tokenRate": 0.024918743228602384,
+            "hanCharacters": 521,
+            "codeKeys": 521,
+            "averageEncodingLength": 5.663043478260869,
+            "codeLengths": {
+              "5": {
+                "count": 49,
+                "rate": 0.532608695652174
+              },
+              "6": {
+                "count": 32,
+                "rate": 0.34782608695652173
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.05434782608695652
+              },
+              "8": {
+                "count": 5,
+                "rate": 0.05434782608695652
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.010869565217391304
+              }
+            },
+            "inputKeys": 674,
+            "averageCodeLength": 7.326086956521739,
+            "keyLengths": {
+              "6": {
+                "count": 49,
+                "rate": 0.532608695652174
+              },
+              "8": {
+                "count": 32,
+                "rate": 0.34782608695652173
+              },
+              "10": {
+                "count": 5,
+                "rate": 0.05434782608695652
+              },
+              "12": {
+                "count": 5,
+                "rate": 0.05434782608695652
+              },
+              "14": {
+                "count": 1,
+                "rate": 0.010869565217391304
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 153,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          }
+        ]
+      }
+    },
+    "rc26-shape": {
+      "id": "rc26-shape",
+      "name": "冰雪鹤道",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 5694.894,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\rc26-shape\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 24584,
+          "misses": 61108,
+          "audits": 16,
+          "rejected": 2600,
+          "boundaryStartHits": 17587
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 365,
+          "mainCodeFirst": 14,
+          "promotedByAuxiliaryLength": {
+            "1": 332,
+            "2": 362,
+            "3": 101,
+            "4": 8
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmuii[>3]→muiii[3]→muiiia[2]\t幕/苜"
+          ]
+        },
+        "checkedSelections": 118,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 709,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 899,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1010,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 815,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 844,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 725,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 843,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 864,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 859,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 916,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 916,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9400,
+        "spaces": 351,
+        "shifts": 266,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 8,
+          "]": 7,
+          ";": 183,
+          "/": 22,
+          "<": 6,
+          ">": 6
+        },
+        "frequencies": {
+          "Z": 245,
+          "Space": 351,
+          "Y": 579,
+          "O": 352,
+          "D": 428,
+          "I": 477,
+          ";": 183,
+          "F": 387,
+          "A": 251,
+          "J": 498,
+          "X": 268,
+          "Q": 346,
+          ",": 219,
+          "T": 177,
+          "G": 284,
+          "Shift": 266,
+          "L": 341,
+          "V": 341,
+          "E": 427,
+          "S": 208,
+          "K": 157,
+          "R": 189,
+          ".": 160,
+          "B": 255,
+          "U": 339,
+          "N": 165,
+          "W": 526,
+          "C": 133,
+          "\\": 25,
+          "H": 326,
+          "P": 224,
+          "M": 236,
+          "/": 22,
+          "]": 7,
+          "[": 8
+        },
+        "averageLength": 1.709090909090909
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2152,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8391,
+          "averageEncodingLength": 3.899163568773234,
+          "codeLengths": {
+            "1": {
+              "count": 65,
+              "rate": 0.03020446096654275
+            },
+            "2": {
+              "count": 202,
+              "rate": 0.09386617100371747
+            },
+            "3": {
+              "count": 452,
+              "rate": 0.2100371747211896
+            },
+            "4": {
+              "count": 820,
+              "rate": 0.38104089219330856
+            },
+            "5": {
+              "count": 413,
+              "rate": 0.19191449814126393
+            },
+            "6": {
+              "count": 179,
+              "rate": 0.08317843866171004
+            },
+            "7": {
+              "count": 21,
+              "rate": 0.009758364312267658
+            }
+          },
+          "inputKeys": 9008,
+          "averageCodeLength": 4.185873605947956,
+          "keyLengths": {
+            "1": {
+              "count": 10,
+              "rate": 0.004646840148698885
+            },
+            "2": {
+              "count": 71,
+              "rate": 0.032992565055762084
+            },
+            "3": {
+              "count": 448,
+              "rate": 0.20817843866171004
+            },
+            "4": {
+              "count": 988,
+              "rate": 0.4591078066914498
+            },
+            "5": {
+              "count": 336,
+              "rate": 0.15613382899628253
+            },
+            "6": {
+              "count": 243,
+              "rate": 0.1129182156133829
+            },
+            "7": {
+              "count": 29,
+              "rate": 0.013475836431226766
+            },
+            "8": {
+              "count": 25,
+              "rate": 0.011617100371747211
+            },
+            "9": {
+              "count": 1,
+              "rate": 0.00046468401486988845
+            },
+            "10": {
+              "count": 1,
+              "rate": 0.00046468401486988845
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 351,
+          "shifts": 266,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 8,
+            "]": 7,
+            ";": 183,
+            "/": 22,
+            "<": 6,
+            ">": 6
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 319,
+            "tokenRate": 0.14823420074349442,
+            "hanCharacters": 319,
+            "codeKeys": 719,
+            "averageEncodingLength": 2.2539184952978055,
+            "codeLengths": {
+              "1": {
+                "count": 65,
+                "rate": 0.20376175548589343
+              },
+              "2": {
+                "count": 133,
+                "rate": 0.4169278996865204
+              },
+              "3": {
+                "count": 98,
+                "rate": 0.3072100313479624
+              },
+              "4": {
+                "count": 21,
+                "rate": 0.06583072100313479
+              },
+              "5": {
+                "count": 2,
+                "rate": 0.006269592476489028
+              }
+            },
+            "inputKeys": 898,
+            "averageCodeLength": 2.8150470219435735,
+            "keyLengths": {
+              "1": {
+                "count": 10,
+                "rate": 0.03134796238244514
+              },
+              "2": {
+                "count": 64,
+                "rate": 0.2006269592476489
+              },
+              "3": {
+                "count": 222,
+                "rate": 0.6959247648902821
+              },
+              "4": {
+                "count": 21,
+                "rate": 0.06583072100313479
+              },
+              "5": {
+                "count": 2,
+                "rate": 0.006269592476489028
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 179,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 1,
+              "/": 1,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 1048,
+            "tokenRate": 0.48698884758364314,
+            "hanCharacters": 2096,
+            "codeKeys": 3912,
+            "averageEncodingLength": 3.732824427480916,
+            "codeLengths": {
+              "2": {
+                "count": 69,
+                "rate": 0.06583969465648855
+              },
+              "3": {
+                "count": 268,
+                "rate": 0.25572519083969464
+              },
+              "4": {
+                "count": 594,
+                "rate": 0.566793893129771
+              },
+              "5": {
+                "count": 108,
+                "rate": 0.10305343511450382
+              },
+              "6": {
+                "count": 9,
+                "rate": 0.008587786259541985
+              }
+            },
+            "inputKeys": 4089,
+            "averageCodeLength": 3.9017175572519083,
+            "keyLengths": {
+              "2": {
+                "count": 7,
+                "rate": 0.006679389312977099
+              },
+              "3": {
+                "count": 218,
+                "rate": 0.20801526717557253
+              },
+              "4": {
+                "count": 703,
+                "rate": 0.6708015267175572
+              },
+              "5": {
+                "count": 111,
+                "rate": 0.10591603053435114
+              },
+              "6": {
+                "count": 9,
+                "rate": 0.008587786259541985
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 108,
+            "shifts": 69,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 6,
+              "]": 7,
+              ";": 20,
+              "/": 4,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 334,
+            "tokenRate": 0.15520446096654275,
+            "hanCharacters": 1002,
+            "codeKeys": 1457,
+            "averageEncodingLength": 4.362275449101796,
+            "codeLengths": {
+              "3": {
+                "count": 86,
+                "rate": 0.25748502994011974
+              },
+              "4": {
+                "count": 80,
+                "rate": 0.23952095808383234
+              },
+              "5": {
+                "count": 130,
+                "rate": 0.38922155688622756
+              },
+              "6": {
+                "count": 37,
+                "rate": 0.11077844311377245
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0029940119760479044
+              }
+            },
+            "inputKeys": 1560,
+            "averageCodeLength": 4.6706586826347305,
+            "keyLengths": {
+              "3": {
+                "count": 8,
+                "rate": 0.023952095808383235
+              },
+              "4": {
+                "count": 149,
+                "rate": 0.44610778443113774
+              },
+              "5": {
+                "count": 125,
+                "rate": 0.37425149700598803
+              },
+              "6": {
+                "count": 50,
+                "rate": 0.1497005988023952
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0029940119760479044
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.0029940119760479044
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 64,
+            "shifts": 39,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 2,
+              "]": 0,
+              ";": 79,
+              "/": 14,
+              "<": 0,
+              ">": 5
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 280,
+            "tokenRate": 0.13011152416356878,
+            "hanCharacters": 1120,
+            "codeKeys": 1359,
+            "averageEncodingLength": 4.853571428571429,
+            "codeLengths": {
+              "4": {
+                "count": 124,
+                "rate": 0.44285714285714284
+              },
+              "5": {
+                "count": 76,
+                "rate": 0.2714285714285714
+              },
+              "6": {
+                "count": 77,
+                "rate": 0.275
+              },
+              "7": {
+                "count": 3,
+                "rate": 0.010714285714285714
+              }
+            },
+            "inputKeys": 1380,
+            "averageCodeLength": 4.928571428571429,
+            "keyLengths": {
+              "4": {
+                "count": 114,
+                "rate": 0.40714285714285714
+              },
+              "5": {
+                "count": 79,
+                "rate": 0.28214285714285714
+              },
+              "6": {
+                "count": 81,
+                "rate": 0.2892857142857143
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.017857142857142856
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.0035714285714285713
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 21,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 17,
+              "/": 2,
+              "<": 6,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 171,
+            "tokenRate": 0.07946096654275094,
+            "hanCharacters": 963,
+            "codeKeys": 944,
+            "averageEncodingLength": 5.52046783625731,
+            "codeLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.005847953216374269
+              },
+              "5": {
+                "count": 97,
+                "rate": 0.5672514619883041
+              },
+              "6": {
+                "count": 56,
+                "rate": 0.32748538011695905
+              },
+              "7": {
+                "count": 17,
+                "rate": 0.09941520467836257
+              }
+            },
+            "inputKeys": 1081,
+            "averageCodeLength": 6.321637426900585,
+            "keyLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.005847953216374269
+              },
+              "5": {
+                "count": 19,
+                "rate": 0.1111111111111111
+              },
+              "6": {
+                "count": 103,
+                "rate": 0.6023391812865497
+              },
+              "7": {
+                "count": 23,
+                "rate": 0.13450292397660818
+              },
+              "8": {
+                "count": 23,
+                "rate": 0.13450292397660818
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.005847953216374269
+              },
+              "10": {
+                "count": 1,
+                "rate": 0.005847953216374269
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 137,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 66,
+              "/": 1,
+              "<": 0,
+              ">": 1
+            }
+          }
+        ]
+      }
+    },
+    "rc26-tone": {
+      "id": "rc26-tone",
+      "name": "冰雪鹤拼",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 3771.679,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\rc26-tone\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 56381,
+          "misses": 30560,
+          "audits": 16,
+          "rejected": 1896,
+          "boundaryStartHits": 13648
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 289,
+          "mainCodeFirst": 14,
+          "promotedByAuxiliaryLength": {
+            "1": 331,
+            "2": 366,
+            "3": 143,
+            "4": 30
+          },
+          "unresolved": 10,
+          "unresolvedWithFourAuxiliaries": 10,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 15,
+          "unresolvedExamples": [
+            "功\tgmie[>3]→gmiei[3]→gmieie[>3]\t⼯/工/攻",
+            "淅\tyiioo[>3]→yiiooe[3]\t溪/汐/淅",
+            "黛\tdxau[>3]→dxaui[3]→dxauie[3]\t袋/代/黛",
+            "幕\tmoae[>3]→moaei[>3]→moaeii[3]\t𬜬/蔓/幕",
+            "弈\twiaoeu[>3]\t奕/亦/裔",
+            "势\tviae[>3]→viaei[>3]→viaeie[3]\t士/誓/势",
+            "苜\tmuaeii[>3]\t慕/暮/墓",
+            "励\tliae[>3]→liaeu[3]→liaeue[2]\t厉/励/勵",
+            "逝\tviaei[>3]→viaeie[>3]\t士/誓/势",
+            "秩\tqiau[>3]→qiaue[>3]→qiauei[2]\t稚/秩/秲"
+          ]
+        },
+        "checkedSelections": 162,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 720,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 904,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1029,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 824,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 851,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 732,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 852,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 873,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 878,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 919,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 919,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9501,
+        "spaces": 377,
+        "shifts": 278,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 8,
+          "]": 8,
+          ";": 176,
+          "/": 19,
+          "<": 11,
+          ">": 5
+        },
+        "frequencies": {
+          "Z": 247,
+          "Space": 377,
+          "Y": 595,
+          "V": 340,
+          "D": 433,
+          "X": 271,
+          "I": 521,
+          ";": 176,
+          "F": 390,
+          "U": 407,
+          "J": 504,
+          "Q": 348,
+          ",": 224,
+          "T": 179,
+          "G": 290,
+          "Shift": 278,
+          "L": 346,
+          "M": 244,
+          "A": 385,
+          "S": 212,
+          "K": 161,
+          "R": 191,
+          ".": 159,
+          "B": 251,
+          "O": 167,
+          "N": 167,
+          "W": 527,
+          "C": 141,
+          "E": 351,
+          "\\": 25,
+          "H": 324,
+          "P": 235,
+          "/": 19,
+          "]": 8,
+          "[": 8
+        },
+        "averageLength": 1.7274545454545454
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2182,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8454,
+          "averageEncodingLength": 3.8744271310724105,
+          "codeLengths": {
+            "1": {
+              "count": 68,
+              "rate": 0.031164069660861594
+            },
+            "2": {
+              "count": 217,
+              "rate": 0.09945004582951421
+            },
+            "3": {
+              "count": 464,
+              "rate": 0.21264894592117323
+            },
+            "4": {
+              "count": 825,
+              "rate": 0.3780934922089826
+            },
+            "5": {
+              "count": 416,
+              "rate": 0.19065077910174152
+            },
+            "6": {
+              "count": 164,
+              "rate": 0.07516040329972502
+            },
+            "7": {
+              "count": 28,
+              "rate": 0.012832263978001834
+            }
+          },
+          "inputKeys": 9109,
+          "averageCodeLength": 4.174610449129239,
+          "keyLengths": {
+            "1": {
+              "count": 8,
+              "rate": 0.0036663611365719525
+            },
+            "2": {
+              "count": 76,
+              "rate": 0.034830430797433545
+            },
+            "3": {
+              "count": 455,
+              "rate": 0.20852428964252978
+            },
+            "4": {
+              "count": 1018,
+              "rate": 0.4665444546287809
+            },
+            "5": {
+              "count": 336,
+              "rate": 0.153987167736022
+            },
+            "6": {
+              "count": 228,
+              "rate": 0.10449129239230064
+            },
+            "7": {
+              "count": 29,
+              "rate": 0.013290559120073327
+            },
+            "8": {
+              "count": 29,
+              "rate": 0.013290559120073327
+            },
+            "9": {
+              "count": 1,
+              "rate": 0.00045829514207149406
+            },
+            "10": {
+              "count": 2,
+              "rate": 0.0009165902841429881
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 377,
+          "shifts": 278,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 8,
+            "]": 8,
+            ";": 176,
+            "/": 19,
+            "<": 11,
+            ">": 5
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 327,
+            "tokenRate": 0.14986251145737856,
+            "hanCharacters": 327,
+            "codeKeys": 742,
+            "averageEncodingLength": 2.2691131498470947,
+            "codeLengths": {
+              "1": {
+                "count": 68,
+                "rate": 0.20795107033639143
+              },
+              "2": {
+                "count": 139,
+                "rate": 0.42507645259938837
+              },
+              "3": {
+                "count": 89,
+                "rate": 0.27217125382262997
+              },
+              "4": {
+                "count": 26,
+                "rate": 0.07951070336391437
+              },
+              "5": {
+                "count": 5,
+                "rate": 0.01529051987767584
+              }
+            },
+            "inputKeys": 933,
+            "averageCodeLength": 2.853211009174312,
+            "keyLengths": {
+              "1": {
+                "count": 8,
+                "rate": 0.024464831804281346
+              },
+              "2": {
+                "count": 68,
+                "rate": 0.20795107033639143
+              },
+              "3": {
+                "count": 220,
+                "rate": 0.672782874617737
+              },
+              "4": {
+                "count": 26,
+                "rate": 0.07951070336391437
+              },
+              "5": {
+                "count": 5,
+                "rate": 0.01529051987767584
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 191,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 1,
+              "/": 1,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 1096,
+            "tokenRate": 0.5022914757103575,
+            "hanCharacters": 2192,
+            "codeKeys": 4081,
+            "averageEncodingLength": 3.7235401459854014,
+            "codeLengths": {
+              "2": {
+                "count": 78,
+                "rate": 0.07116788321167883
+              },
+              "3": {
+                "count": 286,
+                "rate": 0.26094890510948904
+              },
+              "4": {
+                "count": 608,
+                "rate": 0.5547445255474452
+              },
+              "5": {
+                "count": 109,
+                "rate": 0.09945255474452555
+              },
+              "6": {
+                "count": 15,
+                "rate": 0.013686131386861315
+              }
+            },
+            "inputKeys": 4284,
+            "averageCodeLength": 3.908759124087591,
+            "keyLengths": {
+              "2": {
+                "count": 8,
+                "rate": 0.0072992700729927005
+              },
+              "3": {
+                "count": 227,
+                "rate": 0.2071167883211679
+              },
+              "4": {
+                "count": 734,
+                "rate": 0.6697080291970803
+              },
+              "5": {
+                "count": 111,
+                "rate": 0.10127737226277372
+              },
+              "6": {
+                "count": 16,
+                "rate": 0.014598540145985401
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 125,
+            "shifts": 78,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 7,
+              "]": 8,
+              ";": 20,
+              "/": 2,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 328,
+            "tokenRate": 0.15032080659945005,
+            "hanCharacters": 984,
+            "codeKeys": 1435,
+            "averageEncodingLength": 4.375,
+            "codeLengths": {
+              "3": {
+                "count": 89,
+                "rate": 0.27134146341463417
+              },
+              "4": {
+                "count": 70,
+                "rate": 0.21341463414634146
+              },
+              "5": {
+                "count": 130,
+                "rate": 0.39634146341463417
+              },
+              "6": {
+                "count": 35,
+                "rate": 0.10670731707317073
+              },
+              "7": {
+                "count": 4,
+                "rate": 0.012195121951219513
+              }
+            },
+            "inputKeys": 1532,
+            "averageCodeLength": 4.670731707317073,
+            "keyLengths": {
+              "3": {
+                "count": 8,
+                "rate": 0.024390243902439025
+              },
+              "4": {
+                "count": 146,
+                "rate": 0.4451219512195122
+              },
+              "5": {
+                "count": 126,
+                "rate": 0.38414634146341464
+              },
+              "6": {
+                "count": 44,
+                "rate": 0.13414634146341464
+              },
+              "7": {
+                "count": 2,
+                "rate": 0.006097560975609756
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.006097560975609756
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 61,
+            "shifts": 36,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 1,
+              "]": 0,
+              ";": 81,
+              "/": 14,
+              "<": 0,
+              ">": 4
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 268,
+            "tokenRate": 0.1228230980751604,
+            "hanCharacters": 1072,
+            "codeKeys": 1297,
+            "averageEncodingLength": 4.83955223880597,
+            "codeLengths": {
+              "4": {
+                "count": 120,
+                "rate": 0.44776119402985076
+              },
+              "5": {
+                "count": 76,
+                "rate": 0.2835820895522388
+              },
+              "6": {
+                "count": 67,
+                "rate": 0.25
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.018656716417910446
+              }
+            },
+            "inputKeys": 1322,
+            "averageCodeLength": 4.932835820895522,
+            "keyLengths": {
+              "4": {
+                "count": 111,
+                "rate": 0.4141791044776119
+              },
+              "5": {
+                "count": 76,
+                "rate": 0.2835820895522388
+              },
+              "6": {
+                "count": 71,
+                "rate": 0.26492537313432835
+              },
+              "7": {
+                "count": 8,
+                "rate": 0.029850746268656716
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.007462686567164179
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 25,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 17,
+              "/": 1,
+              "<": 11,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 163,
+            "tokenRate": 0.07470210815765353,
+            "hanCharacters": 925,
+            "codeKeys": 899,
+            "averageEncodingLength": 5.515337423312883,
+            "codeLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.006134969325153374
+              },
+              "5": {
+                "count": 96,
+                "rate": 0.588957055214724
+              },
+              "6": {
+                "count": 47,
+                "rate": 0.2883435582822086
+              },
+              "7": {
+                "count": 19,
+                "rate": 0.1165644171779141
+              }
+            },
+            "inputKeys": 1038,
+            "averageCodeLength": 6.368098159509202,
+            "keyLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.006134969325153374
+              },
+              "5": {
+                "count": 18,
+                "rate": 0.11042944785276074
+              },
+              "6": {
+                "count": 97,
+                "rate": 0.5950920245398773
+              },
+              "7": {
+                "count": 19,
+                "rate": 0.1165644171779141
+              },
+              "8": {
+                "count": 25,
+                "rate": 0.15337423312883436
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.006134969325153374
+              },
+              "10": {
+                "count": 2,
+                "rate": 0.012269938650306749
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 139,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 57,
+              "/": 1,
+              "<": 0,
+              ">": 1
+            }
+          }
+        ]
+      }
+    },
+    "liandao": {
+      "id": "liandao",
+      "name": "冰雪莲道",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 1329.841,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\liandao\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 38137,
+          "misses": 74255,
+          "audits": 16,
+          "rejected": 2302,
+          "boundaryStartHits": 15245
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 430,
+          "mainCodeFirst": 15,
+          "promotedByAuxiliaryLength": {
+            "1": 351,
+            "2": 319,
+            "3": 62,
+            "4": 5
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmwii[>3]→mwiii[3]→mwiiia[2]\t幕/苜/嘐"
+          ]
+        },
+        "checkedSelections": 13,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 743,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 887,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1002,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 797,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 837,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 734,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 840,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 846,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 850,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 927,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 927,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9390,
+        "spaces": 275,
+        "shifts": 332,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 9,
+          "]": 0,
+          ";": 177,
+          "/": 18,
+          "<": 0,
+          ">": 17
+        },
+        "frequencies": {
+          "Z": 237,
+          "Space": 275,
+          "X": 399,
+          "E": 430,
+          "D": 506,
+          "Shift": 332,
+          "Y": 587,
+          ";": 177,
+          "F": 270,
+          "K": 468,
+          "J": 431,
+          "P": 298,
+          ",": 213,
+          "T": 256,
+          "G": 340,
+          "L": 393,
+          "A": 173,
+          "V": 273,
+          "Q": 283,
+          "M": 286,
+          "R": 294,
+          "H": 311,
+          "W": 317,
+          "O": 216,
+          ".": 171,
+          "B": 314,
+          "U": 169,
+          "I": 191,
+          "N": 206,
+          "C": 220,
+          "S": 302,
+          "\\": 25,
+          "/": 18,
+          "[": 9
+        },
+        "averageLength": 1.7072727272727273
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2167,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8391,
+          "averageEncodingLength": 3.8721735117674205,
+          "codeLengths": {
+            "1": {
+              "count": 99,
+              "rate": 0.04568527918781726
+            },
+            "2": {
+              "count": 212,
+              "rate": 0.09783110290724505
+            },
+            "3": {
+              "count": 333,
+              "rate": 0.15366866635902168
+            },
+            "4": {
+              "count": 894,
+              "rate": 0.4125519150899862
+            },
+            "5": {
+              "count": 494,
+              "rate": 0.22796492847254268
+            },
+            "6": {
+              "count": 123,
+              "rate": 0.05676049838486387
+            },
+            "7": {
+              "count": 11,
+              "rate": 0.005076142131979695
+            },
+            "8": {
+              "count": 1,
+              "rate": 0.00046146746654360867
+            }
+          },
+          "inputKeys": 8998,
+          "averageCodeLength": 4.152284263959391,
+          "keyLengths": {
+            "1": {
+              "count": 15,
+              "rate": 0.00692201199815413
+            },
+            "2": {
+              "count": 199,
+              "rate": 0.09183202584217813
+            },
+            "3": {
+              "count": 357,
+              "rate": 0.1647438855560683
+            },
+            "4": {
+              "count": 929,
+              "rate": 0.42870327641901246
+            },
+            "5": {
+              "count": 338,
+              "rate": 0.15597600369173972
+            },
+            "6": {
+              "count": 251,
+              "rate": 0.11582833410244578
+            },
+            "7": {
+              "count": 38,
+              "rate": 0.01753576372865713
+            },
+            "8": {
+              "count": 32,
+              "rate": 0.014766958929395477
+            },
+            "9": {
+              "count": 2,
+              "rate": 0.0009229349330872173
+            },
+            "10": {
+              "count": 5,
+              "rate": 0.0023073373327180432
+            },
+            "12": {
+              "count": 1,
+              "rate": 0.00046146746654360867
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 275,
+          "shifts": 332,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 9,
+            "]": 0,
+            ";": 177,
+            "/": 18,
+            "<": 0,
+            ">": 17
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 394,
+            "tokenRate": 0.18181818181818182,
+            "hanCharacters": 394,
+            "codeKeys": 807,
+            "averageEncodingLength": 2.048223350253807,
+            "codeLengths": {
+              "1": {
+                "count": 99,
+                "rate": 0.2512690355329949
+              },
+              "2": {
+                "count": 199,
+                "rate": 0.5050761421319797
+              },
+              "3": {
+                "count": 78,
+                "rate": 0.19796954314720813
+              },
+              "4": {
+                "count": 15,
+                "rate": 0.03807106598984772
+              },
+              "5": {
+                "count": 2,
+                "rate": 0.005076142131979695
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0025380710659898475
+              }
+            },
+            "inputKeys": 988,
+            "averageCodeLength": 2.5076142131979697,
+            "keyLengths": {
+              "1": {
+                "count": 15,
+                "rate": 0.03807106598984772
+              },
+              "2": {
+                "count": 186,
+                "rate": 0.4720812182741117
+              },
+              "3": {
+                "count": 175,
+                "rate": 0.44416243654822335
+              },
+              "4": {
+                "count": 15,
+                "rate": 0.03807106598984772
+              },
+              "5": {
+                "count": 2,
+                "rate": 0.005076142131979695
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0025380710659898475
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 181,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 2,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 949,
+            "tokenRate": 0.4379326257498846,
+            "hanCharacters": 1898,
+            "codeKeys": 3689,
+            "averageEncodingLength": 3.887249736564805,
+            "codeLengths": {
+              "2": {
+                "count": 13,
+                "rate": 0.0136986301369863
+              },
+              "3": {
+                "count": 175,
+                "rate": 0.18440463645943098
+              },
+              "4": {
+                "count": 671,
+                "rate": 0.7070600632244468
+              },
+              "5": {
+                "count": 86,
+                "rate": 0.09062170706006323
+              },
+              "6": {
+                "count": 4,
+                "rate": 0.004214963119072708
+              }
+            },
+            "inputKeys": 3689,
+            "averageCodeLength": 3.887249736564805,
+            "keyLengths": {
+              "2": {
+                "count": 13,
+                "rate": 0.0136986301369863
+              },
+              "3": {
+                "count": 175,
+                "rate": 0.18440463645943098
+              },
+              "4": {
+                "count": 671,
+                "rate": 0.7070600632244468
+              },
+              "5": {
+                "count": 86,
+                "rate": 0.09062170706006323
+              },
+              "6": {
+                "count": 4,
+                "rate": 0.004214963119072708
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 7,
+              "]": 0,
+              ";": 20,
+              "/": 4,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 322,
+            "tokenRate": 0.148592524227042,
+            "hanCharacters": 966,
+            "codeKeys": 1349,
+            "averageEncodingLength": 4.1894409937888195,
+            "codeLengths": {
+              "3": {
+                "count": 80,
+                "rate": 0.2484472049689441
+              },
+              "4": {
+                "count": 113,
+                "rate": 0.35093167701863354
+              },
+              "5": {
+                "count": 117,
+                "rate": 0.36335403726708076
+              },
+              "6": {
+                "count": 12,
+                "rate": 0.037267080745341616
+              }
+            },
+            "inputKeys": 1504,
+            "averageCodeLength": 4.670807453416149,
+            "keyLengths": {
+              "3": {
+                "count": 7,
+                "rate": 0.021739130434782608
+              },
+              "4": {
+                "count": 148,
+                "rate": 0.45962732919254656
+              },
+              "5": {
+                "count": 114,
+                "rate": 0.35403726708074534
+              },
+              "6": {
+                "count": 50,
+                "rate": 0.15527950310559005
+              },
+              "7": {
+                "count": 3,
+                "rate": 0.009316770186335404
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 94,
+            "shifts": 61,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 2,
+              "]": 0,
+              ";": 70,
+              "/": 9,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 337,
+            "tokenRate": 0.15551453622519612,
+            "hanCharacters": 1348,
+            "codeKeys": 1626,
+            "averageEncodingLength": 4.824925816023739,
+            "codeLengths": {
+              "4": {
+                "count": 95,
+                "rate": 0.2818991097922849
+              },
+              "5": {
+                "count": 207,
+                "rate": 0.6142433234421365
+              },
+              "6": {
+                "count": 34,
+                "rate": 0.10089020771513353
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.002967359050445104
+              }
+            },
+            "inputKeys": 1731,
+            "averageCodeLength": 5.136498516320475,
+            "keyLengths": {
+              "4": {
+                "count": 95,
+                "rate": 0.2818991097922849
+              },
+              "5": {
+                "count": 116,
+                "rate": 0.34421364985163205
+              },
+              "6": {
+                "count": 113,
+                "rate": 0.3353115727002967
+              },
+              "7": {
+                "count": 11,
+                "rate": 0.032640949554896145
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.005934718100890208
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 105,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 20,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 165,
+            "tokenRate": 0.07614213197969544,
+            "hanCharacters": 894,
+            "codeKeys": 920,
+            "averageEncodingLength": 5.575757575757576,
+            "codeLengths": {
+              "5": {
+                "count": 82,
+                "rate": 0.49696969696969695
+              },
+              "6": {
+                "count": 72,
+                "rate": 0.43636363636363634
+              },
+              "7": {
+                "count": 10,
+                "rate": 0.06060606060606061
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.006060606060606061
+              }
+            },
+            "inputKeys": 1086,
+            "averageCodeLength": 6.581818181818182,
+            "keyLengths": {
+              "5": {
+                "count": 20,
+                "rate": 0.12121212121212122
+              },
+              "6": {
+                "count": 83,
+                "rate": 0.503030303030303
+              },
+              "7": {
+                "count": 24,
+                "rate": 0.14545454545454545
+              },
+              "8": {
+                "count": 30,
+                "rate": 0.18181818181818182
+              },
+              "9": {
+                "count": 2,
+                "rate": 0.012121212121212121
+              },
+              "10": {
+                "count": 5,
+                "rate": 0.030303030303030304
+              },
+              "12": {
+                "count": 1,
+                "rate": 0.006060606060606061
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 166,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 65,
+              "/": 2,
+              "<": 0,
+              ">": 17
+            }
+          }
+        ]
+      }
+    },
+    "huandao": {
+      "id": "huandao",
+      "name": "冰雪鹮道",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 4514.669,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\huandao\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 25308,
+          "misses": 61168,
+          "audits": 16,
+          "rejected": 2028,
+          "boundaryStartHits": 19017
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 403,
+          "mainCodeFirst": 20,
+          "promotedByAuxiliaryLength": {
+            "1": 369,
+            "2": 322,
+            "3": 64,
+            "4": 4
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmhii[>3]→mhiii[3]→mhiiia[2]\t幕/苜"
+          ]
+        },
+        "checkedSelections": 76,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 693,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 882,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 992,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 793,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 853,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 726,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 838,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 850,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 858,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 918,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 918,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9321,
+        "spaces": 311,
+        "shifts": 300,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 11,
+          "]": 6,
+          ";": 174,
+          "/": 21,
+          "<": 5,
+          ">": 8
+        },
+        "frequencies": {
+          "Z": 263,
+          "Space": 311,
+          "X": 375,
+          "O": 316,
+          "D": 411,
+          "I": 346,
+          ";": 174,
+          "F": 277,
+          "A": 203,
+          "J": 486,
+          "V": 276,
+          "K": 440,
+          ",": 218,
+          "T": 215,
+          "G": 247,
+          "Shift": 300,
+          "L": 397,
+          "S": 373,
+          "Q": 251,
+          "E": 298,
+          "H": 386,
+          "R": 334,
+          "W": 214,
+          ".": 162,
+          "B": 271,
+          "U": 241,
+          "M": 309,
+          "Y": 528,
+          "C": 221,
+          "P": 226,
+          "N": 189,
+          "\\": 25,
+          "/": 21,
+          "]": 6,
+          "[": 11
+        },
+        "averageLength": 1.6947272727272726
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2115,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8318,
+          "averageEncodingLength": 3.9328605200945628,
+          "codeLengths": {
+            "1": {
+              "count": 58,
+              "rate": 0.027423167848699765
+            },
+            "2": {
+              "count": 212,
+              "rate": 0.10023640661938535
+            },
+            "3": {
+              "count": 341,
+              "rate": 0.1612293144208038
+            },
+            "4": {
+              "count": 911,
+              "rate": 0.4307328605200946
+            },
+            "5": {
+              "count": 406,
+              "rate": 0.19196217494089834
+            },
+            "6": {
+              "count": 170,
+              "rate": 0.08037825059101655
+            },
+            "7": {
+              "count": 17,
+              "rate": 0.008037825059101654
+            }
+          },
+          "inputKeys": 8929,
+          "averageCodeLength": 4.2217494089834515,
+          "keyLengths": {
+            "1": {
+              "count": 12,
+              "rate": 0.005673758865248227
+            },
+            "2": {
+              "count": 73,
+              "rate": 0.03451536643026005
+            },
+            "3": {
+              "count": 342,
+              "rate": 0.16170212765957448
+            },
+            "4": {
+              "count": 1068,
+              "rate": 0.5049645390070922
+            },
+            "5": {
+              "count": 331,
+              "rate": 0.15650118203309693
+            },
+            "6": {
+              "count": 228,
+              "rate": 0.10780141843971631
+            },
+            "7": {
+              "count": 40,
+              "rate": 0.018912529550827423
+            },
+            "8": {
+              "count": 20,
+              "rate": 0.009456264775413711
+            },
+            "10": {
+              "count": 1,
+              "rate": 0.00047281323877068556
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 311,
+          "shifts": 300,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 11,
+            "]": 6,
+            ";": 174,
+            "/": 21,
+            "<": 5,
+            ">": 8
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 314,
+            "tokenRate": 0.14846335697399526,
+            "hanCharacters": 314,
+            "codeKeys": 704,
+            "averageEncodingLength": 2.2420382165605095,
+            "codeLengths": {
+              "1": {
+                "count": 58,
+                "rate": 0.18471337579617833
+              },
+              "2": {
+                "count": 140,
+                "rate": 0.445859872611465
+              },
+              "3": {
+                "count": 101,
+                "rate": 0.321656050955414
+              },
+              "4": {
+                "count": 13,
+                "rate": 0.041401273885350316
+              },
+              "5": {
+                "count": 1,
+                "rate": 0.0031847133757961785
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0031847133757961785
+              }
+            },
+            "inputKeys": 876,
+            "averageCodeLength": 2.789808917197452,
+            "keyLengths": {
+              "1": {
+                "count": 12,
+                "rate": 0.03821656050955414
+              },
+              "2": {
+                "count": 60,
+                "rate": 0.1910828025477707
+              },
+              "3": {
+                "count": 227,
+                "rate": 0.7229299363057324
+              },
+              "4": {
+                "count": 13,
+                "rate": 0.041401273885350316
+              },
+              "5": {
+                "count": 1,
+                "rate": 0.0031847133757961785
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0031847133757961785
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 172,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 4,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 979,
+            "tokenRate": 0.4628841607565012,
+            "hanCharacters": 1958,
+            "codeKeys": 3667,
+            "averageEncodingLength": 3.745658835546476,
+            "codeLengths": {
+              "2": {
+                "count": 72,
+                "rate": 0.0735444330949949
+              },
+              "3": {
+                "count": 160,
+                "rate": 0.1634320735444331
+              },
+              "4": {
+                "count": 693,
+                "rate": 0.7078651685393258
+              },
+              "5": {
+                "count": 53,
+                "rate": 0.054136874361593465
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0010214504596527069
+              }
+            },
+            "inputKeys": 3841,
+            "averageCodeLength": 3.923391215526047,
+            "keyLengths": {
+              "2": {
+                "count": 13,
+                "rate": 0.013278855975485188
+              },
+              "3": {
+                "count": 107,
+                "rate": 0.10929519918283963
+              },
+              "4": {
+                "count": 803,
+                "rate": 0.8202247191011236
+              },
+              "5": {
+                "count": 54,
+                "rate": 0.05515832482124617
+              },
+              "6": {
+                "count": 2,
+                "rate": 0.0020429009193054137
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 81,
+            "shifts": 93,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 9,
+              "]": 6,
+              ";": 16,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 348,
+            "tokenRate": 0.16453900709219857,
+            "hanCharacters": 1044,
+            "codeKeys": 1530,
+            "averageEncodingLength": 4.396551724137931,
+            "codeLengths": {
+              "3": {
+                "count": 80,
+                "rate": 0.22988505747126436
+              },
+              "4": {
+                "count": 81,
+                "rate": 0.23275862068965517
+              },
+              "5": {
+                "count": 156,
+                "rate": 0.4482758620689655
+              },
+              "6": {
+                "count": 31,
+                "rate": 0.08908045977011494
+              }
+            },
+            "inputKeys": 1632,
+            "averageCodeLength": 4.689655172413793,
+            "keyLengths": {
+              "3": {
+                "count": 8,
+                "rate": 0.022988505747126436
+              },
+              "4": {
+                "count": 140,
+                "rate": 0.40229885057471265
+              },
+              "5": {
+                "count": 158,
+                "rate": 0.4540229885057471
+              },
+              "6": {
+                "count": 36,
+                "rate": 0.10344827586206896
+              },
+              "7": {
+                "count": 6,
+                "rate": 0.017241379310344827
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 58,
+            "shifts": 44,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 2,
+              "]": 0,
+              ";": 81,
+              "/": 12,
+              "<": 0,
+              ">": 4
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 298,
+            "tokenRate": 0.1408983451536643,
+            "hanCharacters": 1192,
+            "codeKeys": 1454,
+            "averageEncodingLength": 4.879194630872483,
+            "codeLengths": {
+              "4": {
+                "count": 123,
+                "rate": 0.412751677852349
+              },
+              "5": {
+                "count": 91,
+                "rate": 0.3053691275167785
+              },
+              "6": {
+                "count": 81,
+                "rate": 0.27181208053691275
+              },
+              "7": {
+                "count": 3,
+                "rate": 0.010067114093959731
+              }
+            },
+            "inputKeys": 1476,
+            "averageCodeLength": 4.953020134228188,
+            "keyLengths": {
+              "4": {
+                "count": 111,
+                "rate": 0.3724832214765101
+              },
+              "5": {
+                "count": 97,
+                "rate": 0.32550335570469796
+              },
+              "6": {
+                "count": 84,
+                "rate": 0.28187919463087246
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.016778523489932886
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.003355704697986577
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 22,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 13,
+              "/": 4,
+              "<": 5,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 176,
+            "tokenRate": 0.08321513002364066,
+            "hanCharacters": 992,
+            "codeKeys": 963,
+            "averageEncodingLength": 5.471590909090909,
+            "codeLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.005681818181818182
+              },
+              "5": {
+                "count": 105,
+                "rate": 0.5965909090909091
+              },
+              "6": {
+                "count": 56,
+                "rate": 0.3181818181818182
+              },
+              "7": {
+                "count": 14,
+                "rate": 0.07954545454545454
+              }
+            },
+            "inputKeys": 1104,
+            "averageCodeLength": 6.2727272727272725,
+            "keyLengths": {
+              "4": {
+                "count": 1,
+                "rate": 0.005681818181818182
+              },
+              "5": {
+                "count": 21,
+                "rate": 0.11931818181818182
+              },
+              "6": {
+                "count": 105,
+                "rate": 0.5965909090909091
+              },
+              "7": {
+                "count": 29,
+                "rate": 0.16477272727272727
+              },
+              "8": {
+                "count": 19,
+                "rate": 0.10795454545454546
+              },
+              "10": {
+                "count": 1,
+                "rate": 0.005681818181818182
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 141,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 60,
+              "/": 2,
+              "<": 0,
+              ">": 4
+            }
+          }
+        ]
+      }
+    },
+    "classic-shape": {
+      "id": "classic-shape",
+      "name": "冰雪键道",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 1508.194,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\classic-shape\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 37517,
+          "misses": 76343,
+          "audits": 16,
+          "rejected": 2158,
+          "boundaryStartHits": 14644
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 409,
+          "mainCodeFirst": 10,
+          "promotedByAuxiliaryLength": {
+            "1": 313,
+            "2": 339,
+            "3": 102,
+            "4": 9
+          },
+          "unresolved": 1,
+          "unresolvedWithFourAuxiliaries": 1,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 1,
+          "unresolvedExamples": [
+            "苜\tmjii[>3]→mjiii[3]→mjiiia[2]\t幕/苜/坶"
+          ]
+        },
+        "checkedSelections": 16,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 747,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 902,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1008,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 814,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 843,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 749,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 844,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 854,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 859,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 916,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 916,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9452,
+        "spaces": 271,
+        "shifts": 331,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 11,
+          "]": 0,
+          ";": 183,
+          "/": 20,
+          "<": 0,
+          ">": 15
+        },
+        "frequencies": {
+          "Z": 250,
+          "Space": 271,
+          "X": 460,
+          "Shift": 331,
+          "B": 323,
+          "E": 406,
+          "D": 449,
+          ";": 183,
+          "F": 503,
+          "Q": 332,
+          "J": 679,
+          ",": 213,
+          "T": 221,
+          "G": 336,
+          "L": 443,
+          "A": 189,
+          "V": 278,
+          "M": 273,
+          "H": 332,
+          "Y": 576,
+          "R": 208,
+          "W": 318,
+          ".": 169,
+          "N": 158,
+          "I": 230,
+          "C": 145,
+          "O": 229,
+          "K": 375,
+          "\\": 25,
+          "P": 154,
+          "S": 178,
+          "U": 184,
+          "/": 20,
+          "[": 11
+        },
+        "averageLength": 1.7185454545454546
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2184,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8458,
+          "averageEncodingLength": 3.8727106227106227,
+          "codeLengths": {
+            "1": {
+              "count": 95,
+              "rate": 0.043498168498168496
+            },
+            "2": {
+              "count": 223,
+              "rate": 0.1021062271062271
+            },
+            "3": {
+              "count": 357,
+              "rate": 0.16346153846153846
+            },
+            "4": {
+              "count": 849,
+              "rate": 0.38873626373626374
+            },
+            "5": {
+              "count": 519,
+              "rate": 0.23763736263736263
+            },
+            "6": {
+              "count": 132,
+              "rate": 0.06043956043956044
+            },
+            "7": {
+              "count": 9,
+              "rate": 0.004120879120879121
+            }
+          },
+          "inputKeys": 9060,
+          "averageCodeLength": 4.148351648351649,
+          "keyLengths": {
+            "1": {
+              "count": 15,
+              "rate": 0.006868131868131868
+            },
+            "2": {
+              "count": 195,
+              "rate": 0.08928571428571429
+            },
+            "3": {
+              "count": 400,
+              "rate": 0.18315018315018314
+            },
+            "4": {
+              "count": 883,
+              "rate": 0.4043040293040293
+            },
+            "5": {
+              "count": 345,
+              "rate": 0.15796703296703296
+            },
+            "6": {
+              "count": 269,
+              "rate": 0.12316849816849818
+            },
+            "7": {
+              "count": 38,
+              "rate": 0.0173992673992674
+            },
+            "8": {
+              "count": 34,
+              "rate": 0.015567765567765568
+            },
+            "9": {
+              "count": 4,
+              "rate": 0.0018315018315018315
+            },
+            "10": {
+              "count": 1,
+              "rate": 0.0004578754578754579
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 271,
+          "shifts": 331,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 11,
+            "]": 0,
+            ";": 183,
+            "/": 20,
+            "<": 0,
+            ">": 15
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 398,
+            "tokenRate": 0.18223443223443223,
+            "hanCharacters": 398,
+            "codeKeys": 840,
+            "averageEncodingLength": 2.1105527638190953,
+            "codeLengths": {
+              "1": {
+                "count": 95,
+                "rate": 0.23869346733668342
+              },
+              "2": {
+                "count": 192,
+                "rate": 0.4824120603015075
+              },
+              "3": {
+                "count": 89,
+                "rate": 0.2236180904522613
+              },
+              "4": {
+                "count": 17,
+                "rate": 0.04271356783919598
+              },
+              "5": {
+                "count": 4,
+                "rate": 0.010050251256281407
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.002512562814070352
+              }
+            },
+            "inputKeys": 1005,
+            "averageCodeLength": 2.5251256281407035,
+            "keyLengths": {
+              "1": {
+                "count": 15,
+                "rate": 0.03768844221105527
+              },
+              "2": {
+                "count": 187,
+                "rate": 0.46984924623115576
+              },
+              "3": {
+                "count": 174,
+                "rate": 0.4371859296482412
+              },
+              "4": {
+                "count": 17,
+                "rate": 0.04271356783919598
+              },
+              "5": {
+                "count": 4,
+                "rate": 0.010050251256281407
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.002512562814070352
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 165,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 1,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 972,
+            "tokenRate": 0.44505494505494503,
+            "hanCharacters": 1944,
+            "codeKeys": 3747,
+            "averageEncodingLength": 3.8549382716049383,
+            "codeLengths": {
+              "2": {
+                "count": 31,
+                "rate": 0.03189300411522634
+              },
+              "3": {
+                "count": 194,
+                "rate": 0.19958847736625515
+              },
+              "4": {
+                "count": 639,
+                "rate": 0.6574074074074074
+              },
+              "5": {
+                "count": 101,
+                "rate": 0.10390946502057613
+              },
+              "6": {
+                "count": 7,
+                "rate": 0.00720164609053498
+              }
+            },
+            "inputKeys": 3770,
+            "averageCodeLength": 3.8786008230452675,
+            "keyLengths": {
+              "2": {
+                "count": 8,
+                "rate": 0.00823045267489712
+              },
+              "3": {
+                "count": 217,
+                "rate": 0.22325102880658437
+              },
+              "4": {
+                "count": 639,
+                "rate": 0.6574074074074074
+              },
+              "5": {
+                "count": 101,
+                "rate": 0.10390946502057613
+              },
+              "6": {
+                "count": 7,
+                "rate": 0.00720164609053498
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 23,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 8,
+              "]": 0,
+              ";": 22,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 328,
+            "tokenRate": 0.15018315018315018,
+            "hanCharacters": 984,
+            "codeKeys": 1405,
+            "averageEncodingLength": 4.283536585365853,
+            "codeLengths": {
+              "3": {
+                "count": 74,
+                "rate": 0.22560975609756098
+              },
+              "4": {
+                "count": 106,
+                "rate": 0.3231707317073171
+              },
+              "5": {
+                "count": 129,
+                "rate": 0.3932926829268293
+              },
+              "6": {
+                "count": 19,
+                "rate": 0.057926829268292686
+              }
+            },
+            "inputKeys": 1545,
+            "averageCodeLength": 4.710365853658536,
+            "keyLengths": {
+              "3": {
+                "count": 9,
+                "rate": 0.027439024390243903
+              },
+              "4": {
+                "count": 140,
+                "rate": 0.4268292682926829
+              },
+              "5": {
+                "count": 118,
+                "rate": 0.3597560975609756
+              },
+              "6": {
+                "count": 59,
+                "rate": 0.1798780487804878
+              },
+              "7": {
+                "count": 2,
+                "rate": 0.006097560975609756
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 83,
+            "shifts": 57,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 3,
+              "]": 0,
+              ";": 73,
+              "/": 12,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 321,
+            "tokenRate": 0.14697802197802198,
+            "hanCharacters": 1284,
+            "codeKeys": 1547,
+            "averageEncodingLength": 4.8193146417445485,
+            "codeLengths": {
+              "4": {
+                "count": 87,
+                "rate": 0.27102803738317754
+              },
+              "5": {
+                "count": 205,
+                "rate": 0.6386292834890965
+              },
+              "6": {
+                "count": 29,
+                "rate": 0.09034267912772585
+              }
+            },
+            "inputKeys": 1663,
+            "averageCodeLength": 5.1806853582554515,
+            "keyLengths": {
+              "4": {
+                "count": 87,
+                "rate": 0.27102803738317754
+              },
+              "5": {
+                "count": 103,
+                "rate": 0.32087227414330216
+              },
+              "6": {
+                "count": 118,
+                "rate": 0.367601246105919
+              },
+              "7": {
+                "count": 12,
+                "rate": 0.037383177570093455
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.003115264797507788
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 116,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 19,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 165,
+            "tokenRate": 0.07554945054945054,
+            "hanCharacters": 890,
+            "codeKeys": 919,
+            "averageEncodingLength": 5.569696969696969,
+            "codeLengths": {
+              "5": {
+                "count": 80,
+                "rate": 0.48484848484848486
+              },
+              "6": {
+                "count": 76,
+                "rate": 0.46060606060606063
+              },
+              "7": {
+                "count": 9,
+                "rate": 0.05454545454545454
+              }
+            },
+            "inputKeys": 1077,
+            "averageCodeLength": 6.527272727272727,
+            "keyLengths": {
+              "5": {
+                "count": 19,
+                "rate": 0.11515151515151516
+              },
+              "6": {
+                "count": 84,
+                "rate": 0.509090909090909
+              },
+              "7": {
+                "count": 24,
+                "rate": 0.14545454545454545
+              },
+              "8": {
+                "count": 33,
+                "rate": 0.2
+              },
+              "9": {
+                "count": 4,
+                "rate": 0.024242424242424242
+              },
+              "10": {
+                "count": 1,
+                "rate": 0.006060606060606061
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 158,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 68,
+              "/": 2,
+              "<": 0,
+              ">": 15
+            }
+          }
+        ]
+      }
+    },
+    "classic-tone": {
+      "id": "classic-tone",
+      "name": "冰雪三拼",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 1009.361,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\current-5500\\cache\\classic-tone\\8b764099cb6719e241f0c2ba3a4e029341afb956292c23814a6591ddbb5047ed",
+        "stats": {
+          "hits": 29810,
+          "misses": 80023,
+          "audits": 16,
+          "rejected": 9829,
+          "boundaryStartHits": 13939
+        },
+        "singleCharacterAudit": {
+          "targetCharacters": 1183,
+          "fixedCodeFirst": 373,
+          "mainCodeFirst": 1,
+          "promotedByAuxiliaryLength": {
+            "1": 301,
+            "2": 333,
+            "3": 138,
+            "4": 29
+          },
+          "unresolved": 8,
+          "unresolvedWithFourAuxiliaries": 8,
+          "unresolvedWithoutFourAuxiliaries": 0,
+          "unresolvedOccurrences": 11,
+          "unresolvedExamples": [
+            "淅\txkioo[>3]→xkioov[3]\t溪/汐/淅",
+            "黛\tdhau[>3]→dhaui[3]→dhauiv[3]\t袋/代/黛",
+            "幕\tmfav[>3]→mfavi[>3]→mfavii[3]\t𬜬/蔓/幕",
+            "弈\tykaovu[>3]\t奕/亦/裔",
+            "苜\tmjavii[>3]\t慕/暮/墓",
+            "励\tlkav[>3]→lkavu[3]→lkavuv[2]\t厉/励/勵",
+            "逝\tekavi[>3]→ekaviv[>3]\t士/誓/势",
+            "秩\tfkau[>3]→fkauv[>3]→fkauvi[2]\t稚/秩/秲"
+          ]
+        },
+        "checkedSelections": 41,
+        "rejectedSelections": 0,
+        "boundaryDifferentialChecks": 64
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 748,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 914,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1006,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 827,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 847,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 754,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 845,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 861,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 874,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 923,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 923,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 9522,
+        "spaces": 313,
+        "shifts": 354,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 9,
+          "]": 0,
+          ";": 171,
+          "/": 20,
+          "<": 0,
+          ">": 14
+        },
+        "frequencies": {
+          "Z": 263,
+          "Space": 313,
+          "X": 470,
+          "O": 80,
+          "E": 398,
+          "D": 479,
+          "F": 512,
+          "Shift": 354,
+          "Q": 323,
+          "J": 695,
+          "V": 236,
+          ",": 213,
+          "T": 225,
+          "G": 344,
+          "L": 448,
+          "U": 211,
+          "A": 282,
+          "M": 284,
+          "H": 352,
+          ";": 171,
+          "Y": 591,
+          "R": 210,
+          "W": 307,
+          ".": 168,
+          "B": 325,
+          "N": 160,
+          "I": 213,
+          "C": 142,
+          "K": 365,
+          "\\": 25,
+          "P": 162,
+          "S": 172,
+          "/": 20,
+          "[": 9
+        },
+        "averageLength": 1.7312727272727273
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2183,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 8463,
+          "averageEncodingLength": 3.8767750801649106,
+          "codeLengths": {
+            "1": {
+              "count": 86,
+              "rate": 0.03939532753092075
+            },
+            "2": {
+              "count": 276,
+              "rate": 0.12643151626202473
+            },
+            "3": {
+              "count": 293,
+              "rate": 0.1342189647274393
+            },
+            "4": {
+              "count": 875,
+              "rate": 0.40082455336692624
+            },
+            "5": {
+              "count": 490,
+              "rate": 0.2244617498854787
+            },
+            "6": {
+              "count": 147,
+              "rate": 0.0673385249656436
+            },
+            "7": {
+              "count": 14,
+              "rate": 0.00641319285387082
+            },
+            "8": {
+              "count": 2,
+              "rate": 0.0009161704076958314
+            }
+          },
+          "inputKeys": 9130,
+          "averageCodeLength": 4.18231791113147,
+          "keyLengths": {
+            "1": {
+              "count": 12,
+              "rate": 0.005497022446174988
+            },
+            "2": {
+              "count": 189,
+              "rate": 0.08657810352725608
+            },
+            "3": {
+              "count": 389,
+              "rate": 0.17819514429683922
+            },
+            "4": {
+              "count": 882,
+              "rate": 0.4040311497938617
+            },
+            "5": {
+              "count": 378,
+              "rate": 0.17315620705451215
+            },
+            "6": {
+              "count": 242,
+              "rate": 0.1108566193311956
+            },
+            "7": {
+              "count": 37,
+              "rate": 0.01694915254237288
+            },
+            "8": {
+              "count": 46,
+              "rate": 0.021071919377004124
+            },
+            "9": {
+              "count": 6,
+              "rate": 0.002748511223087494
+            },
+            "10": {
+              "count": 1,
+              "rate": 0.0004580852038479157
+            },
+            "12": {
+              "count": 1,
+              "rate": 0.0004580852038479157
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 313,
+          "shifts": 354,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 9,
+            "]": 0,
+            ";": 171,
+            "/": 20,
+            "<": 0,
+            ">": 14
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 387,
+            "tokenRate": 0.17727897388914338,
+            "hanCharacters": 387,
+            "codeKeys": 768,
+            "averageEncodingLength": 1.9844961240310077,
+            "codeLengths": {
+              "1": {
+                "count": 86,
+                "rate": 0.2222222222222222
+              },
+              "2": {
+                "count": 246,
+                "rate": 0.6356589147286822
+              },
+              "3": {
+                "count": 35,
+                "rate": 0.09043927648578812
+              },
+              "4": {
+                "count": 16,
+                "rate": 0.041343669250646
+              },
+              "5": {
+                "count": 3,
+                "rate": 0.007751937984496124
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.002583979328165375
+              }
+            },
+            "inputKeys": 982,
+            "averageCodeLength": 2.537467700258398,
+            "keyLengths": {
+              "1": {
+                "count": 12,
+                "rate": 0.031007751937984496
+              },
+              "2": {
+                "count": 180,
+                "rate": 0.46511627906976744
+              },
+              "3": {
+                "count": 175,
+                "rate": 0.45219638242894056
+              },
+              "4": {
+                "count": 16,
+                "rate": 0.041343669250646
+              },
+              "5": {
+                "count": 3,
+                "rate": 0.007751937984496124
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.002583979328165375
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 214,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 1,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 981,
+            "tokenRate": 0.4493815849748053,
+            "hanCharacters": 1962,
+            "codeKeys": 3805,
+            "averageEncodingLength": 3.8786952089704383,
+            "codeLengths": {
+              "2": {
+                "count": 30,
+                "rate": 0.03058103975535168
+              },
+              "3": {
+                "count": 185,
+                "rate": 0.18858307849133538
+              },
+              "4": {
+                "count": 650,
+                "rate": 0.6625891946992865
+              },
+              "5": {
+                "count": 106,
+                "rate": 0.10805300713557595
+              },
+              "6": {
+                "count": 10,
+                "rate": 0.010193679918450561
+              }
+            },
+            "inputKeys": 3826,
+            "averageCodeLength": 3.9001019367991847,
+            "keyLengths": {
+              "2": {
+                "count": 9,
+                "rate": 0.009174311926605505
+              },
+              "3": {
+                "count": 206,
+                "rate": 0.20998980632008155
+              },
+              "4": {
+                "count": 650,
+                "rate": 0.6625891946992865
+              },
+              "5": {
+                "count": 106,
+                "rate": 0.10805300713557595
+              },
+              "6": {
+                "count": 10,
+                "rate": 0.010193679918450561
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 21,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 6,
+              "]": 0,
+              ";": 24,
+              "/": 3,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 335,
+            "tokenRate": 0.15345854328905176,
+            "hanCharacters": 1005,
+            "codeKeys": 1422,
+            "averageEncodingLength": 4.244776119402985,
+            "codeLengths": {
+              "3": {
+                "count": 73,
+                "rate": 0.21791044776119403
+              },
+              "4": {
+                "count": 123,
+                "rate": 0.36716417910447763
+              },
+              "5": {
+                "count": 123,
+                "rate": 0.36716417910447763
+              },
+              "6": {
+                "count": 16,
+                "rate": 0.04776119402985075
+              }
+            },
+            "inputKeys": 1588,
+            "averageCodeLength": 4.740298507462686,
+            "keyLengths": {
+              "3": {
+                "count": 8,
+                "rate": 0.023880597014925373
+              },
+              "4": {
+                "count": 130,
+                "rate": 0.3880597014925373
+              },
+              "5": {
+                "count": 147,
+                "rate": 0.4388059701492537
+              },
+              "6": {
+                "count": 45,
+                "rate": 0.13432835820895522
+              },
+              "7": {
+                "count": 2,
+                "rate": 0.005970149253731343
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.005970149253731343
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.0029850746268656717
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 78,
+            "shifts": 88,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 3,
+              "]": 0,
+              ";": 70,
+              "/": 11,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 318,
+            "tokenRate": 0.1456710948236372,
+            "hanCharacters": 1272,
+            "codeKeys": 1561,
+            "averageEncodingLength": 4.908805031446541,
+            "codeLengths": {
+              "4": {
+                "count": 86,
+                "rate": 0.27044025157232704
+              },
+              "5": {
+                "count": 179,
+                "rate": 0.5628930817610063
+              },
+              "6": {
+                "count": 49,
+                "rate": 0.1540880503144654
+              },
+              "7": {
+                "count": 4,
+                "rate": 0.012578616352201259
+              }
+            },
+            "inputKeys": 1666,
+            "averageCodeLength": 5.238993710691824,
+            "keyLengths": {
+              "4": {
+                "count": 86,
+                "rate": 0.27044025157232704
+              },
+              "5": {
+                "count": 105,
+                "rate": 0.330188679245283
+              },
+              "6": {
+                "count": 103,
+                "rate": 0.3238993710691824
+              },
+              "7": {
+                "count": 14,
+                "rate": 0.0440251572327044
+              },
+              "8": {
+                "count": 9,
+                "rate": 0.02830188679245283
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.0031446540880503146
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 105,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 15,
+              "/": 4,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 162,
+            "tokenRate": 0.07420980302336234,
+            "hanCharacters": 874,
+            "codeKeys": 907,
+            "averageEncodingLength": 5.598765432098766,
+            "codeLengths": {
+              "5": {
+                "count": 79,
+                "rate": 0.4876543209876543
+              },
+              "6": {
+                "count": 71,
+                "rate": 0.4382716049382716
+              },
+              "7": {
+                "count": 10,
+                "rate": 0.06172839506172839
+              },
+              "8": {
+                "count": 2,
+                "rate": 0.012345679012345678
+              }
+            },
+            "inputKeys": 1068,
+            "averageCodeLength": 6.592592592592593,
+            "keyLengths": {
+              "5": {
+                "count": 17,
+                "rate": 0.10493827160493827
+              },
+              "6": {
+                "count": 83,
+                "rate": 0.5123456790123457
+              },
+              "7": {
+                "count": 21,
+                "rate": 0.12962962962962962
+              },
+              "8": {
+                "count": 35,
+                "rate": 0.21604938271604937
+              },
+              "9": {
+                "count": 4,
+                "rate": 0.024691358024691357
+              },
+              "10": {
+                "count": 1,
+                "rate": 0.006172839506172839
+              },
+              "12": {
+                "count": 1,
+                "rate": 0.006172839506172839
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 161,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 61,
+              "/": 2,
+              "<": 0,
+              ">": 14
+            }
+          }
+        ]
+      }
+    },
+    "sbxh": {
+      "id": "sbxh",
+      "name": "声笔小鹤",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 277.113,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\benchmark-rime-cache\\081faa857f725ed6d3bb869708cb53735afd74450eb5aaac4f54e5ba8bd26c4d"
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 827,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 961,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1109,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 875,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 932,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 815,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 917,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 977,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 956,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 995,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 995,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 10359,
+        "spaces": 431,
+        "shifts": 0,
+        "selections": 0,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 0,
+          "]": 0,
+          ";": 0,
+          "/": 25,
+          "<": 0,
+          ">": 0
+        },
+        "frequencies": {
+          "Z": 638,
+          "Space": 431,
+          "X": 418,
+          "S": 576,
+          "D": 633,
+          "F": 278,
+          "J": 530,
+          "C": 407,
+          ",": 213,
+          "T": 196,
+          "G": 309,
+          "L": 386,
+          "E": 611,
+          "I": 621,
+          "A": 257,
+          "Q": 197,
+          "M": 294,
+          "U": 556,
+          "Y": 530,
+          "R": 220,
+          "W": 229,
+          "O": 375,
+          ".": 154,
+          "B": 295,
+          "N": 140,
+          "K": 228,
+          "H": 336,
+          "/": 25,
+          "P": 132,
+          "V": 144
+        },
+        "averageLength": 1.8834545454545455
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 2531,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 9536,
+          "averageEncodingLength": 3.7676807585934413,
+          "codeLengths": {
+            "1": {
+              "count": 252,
+              "rate": 0.09956538917423943
+            },
+            "2": {
+              "count": 189,
+              "rate": 0.07467404188067957
+            },
+            "3": {
+              "count": 268,
+              "rate": 0.10588700118530225
+            },
+            "4": {
+              "count": 1222,
+              "rate": 0.48281311734492294
+            },
+            "5": {
+              "count": 439,
+              "rate": 0.17344922955353614
+            },
+            "6": {
+              "count": 119,
+              "rate": 0.047016989332279734
+            },
+            "7": {
+              "count": 32,
+              "rate": 0.012643224022125641
+            },
+            "8": {
+              "count": 9,
+              "rate": 0.0035559067562228367
+            },
+            "9": {
+              "count": 1,
+              "rate": 0.0003951007506914263
+            }
+          },
+          "inputKeys": 9967,
+          "averageCodeLength": 3.937969182141446,
+          "keyLengths": {
+            "1": {
+              "count": 5,
+              "rate": 0.0019755037534571317
+            },
+            "2": {
+              "count": 275,
+              "rate": 0.10865270644014223
+            },
+            "3": {
+              "count": 428,
+              "rate": 0.16910312129593047
+            },
+            "4": {
+              "count": 1213,
+              "rate": 0.47925721058870013
+            },
+            "5": {
+              "count": 443,
+              "rate": 0.17502963255630186
+            },
+            "6": {
+              "count": 120,
+              "rate": 0.047412090082971155
+            },
+            "7": {
+              "count": 37,
+              "rate": 0.014618727775582773
+            },
+            "8": {
+              "count": 8,
+              "rate": 0.0031608060055314103
+            },
+            "9": {
+              "count": 2,
+              "rate": 0.0007902015013828526
+            }
+          },
+          "selections": 0,
+          "selectionRate": 0,
+          "spaces": 431,
+          "shifts": 0,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 0,
+            "]": 0,
+            ";": 0,
+            "/": 0,
+            "<": 0,
+            ">": 0
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 565,
+            "tokenRate": 0.22323192414065587,
+            "hanCharacters": 565,
+            "codeKeys": 1079,
+            "averageEncodingLength": 1.9097345132743362,
+            "codeLengths": {
+              "1": {
+                "count": 252,
+                "rate": 0.44601769911504424
+              },
+              "2": {
+                "count": 164,
+                "rate": 0.2902654867256637
+              },
+              "3": {
+                "count": 119,
+                "rate": 0.21061946902654868
+              },
+              "4": {
+                "count": 14,
+                "rate": 0.024778761061946902
+              },
+              "5": {
+                "count": 11,
+                "rate": 0.019469026548672566
+              },
+              "6": {
+                "count": 4,
+                "rate": 0.007079646017699115
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0017699115044247787
+              }
+            },
+            "inputKeys": 1467,
+            "averageCodeLength": 2.5964601769911506,
+            "keyLengths": {
+              "1": {
+                "count": 5,
+                "rate": 0.008849557522123894
+              },
+              "2": {
+                "count": 270,
+                "rate": 0.4778761061946903
+              },
+              "3": {
+                "count": 260,
+                "rate": 0.46017699115044247
+              },
+              "4": {
+                "count": 14,
+                "rate": 0.024778761061946902
+              },
+              "5": {
+                "count": 11,
+                "rate": 0.019469026548672566
+              },
+              "6": {
+                "count": 4,
+                "rate": 0.007079646017699115
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0017699115044247787
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 388,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 1375,
+            "tokenRate": 0.5432635322007112,
+            "hanCharacters": 2750,
+            "codeKeys": 5539,
+            "averageEncodingLength": 4.028363636363636,
+            "codeLengths": {
+              "2": {
+                "count": 25,
+                "rate": 0.01818181818181818
+              },
+              "3": {
+                "count": 149,
+                "rate": 0.10836363636363637
+              },
+              "4": {
+                "count": 998,
+                "rate": 0.7258181818181818
+              },
+              "5": {
+                "count": 172,
+                "rate": 0.12509090909090909
+              },
+              "6": {
+                "count": 27,
+                "rate": 0.019636363636363636
+              },
+              "7": {
+                "count": 4,
+                "rate": 0.002909090909090909
+              }
+            },
+            "inputKeys": 5569,
+            "averageCodeLength": 4.0501818181818185,
+            "keyLengths": {
+              "2": {
+                "count": 5,
+                "rate": 0.0036363636363636364
+              },
+              "3": {
+                "count": 168,
+                "rate": 0.12218181818181818
+              },
+              "4": {
+                "count": 994,
+                "rate": 0.722909090909091
+              },
+              "5": {
+                "count": 174,
+                "rate": 0.12654545454545454
+              },
+              "6": {
+                "count": 29,
+                "rate": 0.02109090909090909
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.0036363636363636364
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 30,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 283,
+            "tokenRate": 0.11181351244567364,
+            "hanCharacters": 849,
+            "codeKeys": 1361,
+            "averageEncodingLength": 4.809187279151944,
+            "codeLengths": {
+              "4": {
+                "count": 98,
+                "rate": 0.3462897526501767
+              },
+              "5": {
+                "count": 144,
+                "rate": 0.508833922261484
+              },
+              "6": {
+                "count": 38,
+                "rate": 0.13427561837455831
+              },
+              "7": {
+                "count": 3,
+                "rate": 0.01060070671378092
+              }
+            },
+            "inputKeys": 1368,
+            "averageCodeLength": 4.833922261484099,
+            "keyLengths": {
+              "4": {
+                "count": 95,
+                "rate": 0.33568904593639576
+              },
+              "5": {
+                "count": 145,
+                "rate": 0.5123674911660777
+              },
+              "6": {
+                "count": 38,
+                "rate": 0.13427561837455831
+              },
+              "7": {
+                "count": 5,
+                "rate": 0.0176678445229682
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 7,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 255,
+            "tokenRate": 0.10075069142631371,
+            "hanCharacters": 1020,
+            "codeKeys": 1271,
+            "averageEncodingLength": 4.984313725490196,
+            "codeLengths": {
+              "4": {
+                "count": 98,
+                "rate": 0.3843137254901961
+              },
+              "5": {
+                "count": 92,
+                "rate": 0.3607843137254902
+              },
+              "6": {
+                "count": 43,
+                "rate": 0.16862745098039217
+              },
+              "7": {
+                "count": 16,
+                "rate": 0.06274509803921569
+              },
+              "8": {
+                "count": 5,
+                "rate": 0.0196078431372549
+              },
+              "9": {
+                "count": 1,
+                "rate": 0.00392156862745098
+              }
+            },
+            "inputKeys": 1277,
+            "averageCodeLength": 5.007843137254902,
+            "keyLengths": {
+              "4": {
+                "count": 96,
+                "rate": 0.3764705882352941
+              },
+              "5": {
+                "count": 93,
+                "rate": 0.36470588235294116
+              },
+              "6": {
+                "count": 42,
+                "rate": 0.16470588235294117
+              },
+              "7": {
+                "count": 18,
+                "rate": 0.07058823529411765
+              },
+              "8": {
+                "count": 4,
+                "rate": 0.01568627450980392
+              },
+              "9": {
+                "count": 2,
+                "rate": 0.00784313725490196
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 6,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 53,
+            "tokenRate": 0.020940339786645595,
+            "hanCharacters": 316,
+            "codeKeys": 286,
+            "averageEncodingLength": 5.39622641509434,
+            "codeLengths": {
+              "4": {
+                "count": 14,
+                "rate": 0.2641509433962264
+              },
+              "5": {
+                "count": 20,
+                "rate": 0.37735849056603776
+              },
+              "6": {
+                "count": 7,
+                "rate": 0.1320754716981132
+              },
+              "7": {
+                "count": 8,
+                "rate": 0.1509433962264151
+              },
+              "8": {
+                "count": 4,
+                "rate": 0.07547169811320754
+              }
+            },
+            "inputKeys": 286,
+            "averageCodeLength": 5.39622641509434,
+            "keyLengths": {
+              "4": {
+                "count": 14,
+                "rate": 0.2641509433962264
+              },
+              "5": {
+                "count": 20,
+                "rate": 0.37735849056603776
+              },
+              "6": {
+                "count": 7,
+                "rate": 0.1320754716981132
+              },
+              "7": {
+                "count": 8,
+                "rate": 0.1509433962264151
+              },
+              "8": {
+                "count": 4,
+                "rate": 0.07547169811320754
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          }
+        ]
+      }
+    },
+    "flypy": {
+      "id": "flypy",
+      "name": "小鹤音形（清风版）",
+      "definition": "已枚举路径内先最少选重再最少按键；真实边界及末段确认；5500汉字及392标点；十一场景（第十篇重复计入）；空词典关闭学习；缺测片段明确排除",
+      "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "elapsedSeconds": 0.084,
+      "evidence": {
+        "cache": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\output\\benchmark-flypy-cache\\7fbdb7203833b2184ed351fd8c2b015c90144d666a914d04cf8b7b05d4912ba0.json"
+      },
+      "summaries": [
+        {
+          "group": "scene1",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1055,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene2",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1108,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene3",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1302,
+          "selections": 2,
+          "excluded": []
+        },
+        {
+          "group": "scene4",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1093,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene5",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1051,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene6",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1061,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene7",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1117,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene8",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1093,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene9",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1142,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene10",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1112,
+          "selections": 0,
+          "excluded": []
+        },
+        {
+          "group": "scene11",
+          "requested": 500,
+          "characters": 500,
+          "keys": 1112,
+          "selections": 0,
+          "excluded": []
+        }
+      ],
+      "total": {
+        "keys": 12246,
+        "spaces": 1324,
+        "shifts": 0,
+        "selections": 2,
+        "pageTurns": 0,
+        "functionKeys": {
+          "[": 0,
+          "]": 0,
+          ";": 0,
+          "/": 0,
+          "<": 0,
+          ">": 0
+        },
+        "frequencies": {
+          "Z": 356,
+          "Space": 1324,
+          "X": 482,
+          "B": 372,
+          "U": 820,
+          "I": 898,
+          "D": 737,
+          "F": 365,
+          "A": 215,
+          "V": 509,
+          "J": 639,
+          "G": 395,
+          "S": 348,
+          ",": 213,
+          "T": 243,
+          "L": 463,
+          "Q": 219,
+          "R": 311,
+          "M": 400,
+          "E": 243,
+          "O": 172,
+          "Y": 589,
+          "C": 261,
+          "W": 313,
+          ".": 154,
+          "N": 202,
+          "K": 357,
+          "H": 436,
+          "\\": 25,
+          "P": 183,
+          "Candidate2": 2
+        },
+        "averageLength": 2.2265454545454544
+      },
+      "wordStatistics": {
+        "total": {
+          "label": "合计",
+          "tokens": 3316,
+          "tokenRate": 1,
+          "hanCharacters": 5500,
+          "codeKeys": 10528,
+          "averageEncodingLength": 3.174909529553679,
+          "codeLengths": {
+            "1": {
+              "count": 365,
+              "rate": 0.11007237635705669
+            },
+            "2": {
+              "count": 574,
+              "rate": 0.17310012062726177
+            },
+            "3": {
+              "count": 499,
+              "rate": 0.15048250904704463
+            },
+            "4": {
+              "count": 1876,
+              "rate": 0.5657418576598311
+            },
+            "6": {
+              "count": 1,
+              "rate": 0.00030156815440289503
+            },
+            "8": {
+              "count": 1,
+              "rate": 0.00030156815440289503
+            }
+          },
+          "inputKeys": 11854,
+          "averageCodeLength": 3.574788902291918,
+          "keyLengths": {
+            "1": {
+              "count": 10,
+              "rate": 0.0030156815440289505
+            },
+            "2": {
+              "count": 404,
+              "rate": 0.1218335343787696
+            },
+            "3": {
+              "count": 580,
+              "rate": 0.17490952955367914
+            },
+            "4": {
+              "count": 2319,
+              "rate": 0.6993365500603136
+            },
+            "5": {
+              "count": 1,
+              "rate": 0.00030156815440289503
+            },
+            "7": {
+              "count": 1,
+              "rate": 0.00030156815440289503
+            },
+            "8": {
+              "count": 1,
+              "rate": 0.00030156815440289503
+            }
+          },
+          "selections": 2,
+          "selectionRate": 0.0006031363088057901,
+          "spaces": 1324,
+          "shifts": 0,
+          "pageTurns": 0,
+          "functionKeys": {
+            "[": 0,
+            "]": 0,
+            ";": 0,
+            "/": 0,
+            "<": 0,
+            ">": 0
+          }
+        },
+        "groups": [
+          {
+            "label": "单字",
+            "tokens": 1331,
+            "tokenRate": 0.4013872135102533,
+            "hanCharacters": 1331,
+            "codeKeys": 2903,
+            "averageEncodingLength": 2.18106686701728,
+            "codeLengths": {
+              "1": {
+                "count": 365,
+                "rate": 0.2742299023290759
+              },
+              "2": {
+                "count": 448,
+                "rate": 0.33658903080390684
+              },
+              "3": {
+                "count": 436,
+                "rate": 0.3275732531930879
+              },
+              "4": {
+                "count": 80,
+                "rate": 0.06010518407212622
+              },
+              "6": {
+                "count": 1,
+                "rate": 0.0007513148009015778
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.0007513148009015778
+              }
+            },
+            "inputKeys": 4066,
+            "averageCodeLength": 3.054845980465815,
+            "keyLengths": {
+              "1": {
+                "count": 10,
+                "rate": 0.007513148009015778
+              },
+              "2": {
+                "count": 385,
+                "rate": 0.2892561983471074
+              },
+              "3": {
+                "count": 466,
+                "rate": 0.3501126972201352
+              },
+              "4": {
+                "count": 467,
+                "rate": 0.35086401202103684
+              },
+              "5": {
+                "count": 1,
+                "rate": 0.0007513148009015778
+              },
+              "7": {
+                "count": 1,
+                "rate": 0.0007513148009015778
+              },
+              "8": {
+                "count": 1,
+                "rate": 0.0007513148009015778
+              }
+            },
+            "selections": 2,
+            "selectionRate": 0.0015026296018031556,
+            "spaces": 1161,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "二字",
+            "tokens": 1854,
+            "tokenRate": 0.5591073582629674,
+            "hanCharacters": 3708,
+            "codeKeys": 7113,
+            "averageEncodingLength": 3.836569579288026,
+            "codeLengths": {
+              "2": {
+                "count": 126,
+                "rate": 0.06796116504854369
+              },
+              "3": {
+                "count": 51,
+                "rate": 0.02750809061488673
+              },
+              "4": {
+                "count": 1677,
+                "rate": 0.9045307443365695
+              }
+            },
+            "inputKeys": 7265,
+            "averageCodeLength": 3.918554476806904,
+            "keyLengths": {
+              "2": {
+                "count": 19,
+                "rate": 0.010248112189859764
+              },
+              "3": {
+                "count": 113,
+                "rate": 0.06094929881337648
+              },
+              "4": {
+                "count": 1722,
+                "rate": 0.9288025889967637
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 152,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "三字",
+            "tokens": 63,
+            "tokenRate": 0.018998793727382387,
+            "hanCharacters": 189,
+            "codeKeys": 240,
+            "averageEncodingLength": 3.8095238095238093,
+            "codeLengths": {
+              "3": {
+                "count": 12,
+                "rate": 0.19047619047619047
+              },
+              "4": {
+                "count": 51,
+                "rate": 0.8095238095238095
+              }
+            },
+            "inputKeys": 251,
+            "averageCodeLength": 3.984126984126984,
+            "keyLengths": {
+              "3": {
+                "count": 1,
+                "rate": 0.015873015873015872
+              },
+              "4": {
+                "count": 62,
+                "rate": 0.9841269841269841
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 11,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "四字",
+            "tokens": 68,
+            "tokenRate": 0.020506634499396863,
+            "hanCharacters": 272,
+            "codeKeys": 272,
+            "averageEncodingLength": 4,
+            "codeLengths": {
+              "4": {
+                "count": 68,
+                "rate": 1
+              }
+            },
+            "inputKeys": 272,
+            "averageCodeLength": 4,
+            "keyLengths": {
+              "4": {
+                "count": 68,
+                "rate": 1
+              }
+            },
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          },
+          {
+            "label": "五字及以上",
+            "tokens": 0,
+            "tokenRate": 0,
+            "hanCharacters": 0,
+            "codeKeys": 0,
+            "averageEncodingLength": 0,
+            "codeLengths": {},
+            "inputKeys": 0,
+            "averageCodeLength": 0,
+            "keyLengths": {},
+            "selections": 0,
+            "selectionRate": 0,
+            "spaces": 0,
+            "shifts": 0,
+            "pageTurns": 0,
+            "functionKeys": {
+              "[": 0,
+              "]": 0,
+              ";": 0,
+              "/": 0,
+              "<": 0,
+              ">": 0
+            }
+          }
+        ]
+      }
+    }
+  }
+}

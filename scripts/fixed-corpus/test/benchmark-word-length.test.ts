@@ -75,3 +75,24 @@ test("直选只纳入真实提交的目标词，计两键并立即上屏，不�
 	assert.equal(routes[0].instant, true);
 	assert.equal(routes[0].selectionCount, 0);
 });
+
+test("词长直选可输出另一个目标词，不能用生成探针的种子词成本证明裁剪", () => {
+	const entry = {
+		word: "中华人民共和国",
+		syllables: ["zhong1", "hua2", "ren2", "min2", "gong4", "he2", "guo2"],
+		weight: 1,
+	};
+	const codes = wordLengthProbeCodes("rc26-shape", [entry]);
+	assert.deepEqual(codes, ["qhrm"]);
+	const actualWord = "中华人民";
+	const result = wordLengthAlternatives(
+		codes,
+		new Set([entry.word, actualWord]),
+		(input) => (input === "qhrm<" ? actualWord : ""),
+	);
+	assert.equal(result[0].word, actualWord);
+	assert.deepEqual(
+		wordLengthProbeCodes("rc26-shape", [entry], () => 5),
+		[],
+	);
+});

@@ -31,6 +31,21 @@ function ranked(word: string, code: string, rank: number): RankedBenchmarkCode {
 	};
 }
 
+test("外部方案按实际顿号键求解，同时保持冰雪默认键不变", () => {
+	const values = new Map([
+		["甲", [alternative("甲", "qa", { popBefore: "/" })]],
+		["乙", [alternative("乙", "yb", { instant: true })]],
+	]);
+	const original = shortestBenchmarkLine("甲、乙", values, true);
+	const external = shortestBenchmarkLine("甲、乙", values, true, { "、": "/" });
+	assert.equal(original.tokens[1].displayCode, "\\");
+	assert.equal(original.tokens[0].separator, true);
+	assert.equal(external.tokens[1].displayCode, "/");
+	assert.equal(external.tokens[0].separator, false);
+	assert.equal(external.keys, original.keys - 1);
+	assert.equal(external.tokens.map((t) => t.word).join(""), "甲、乙");
+});
+
 function alternative(
 	word: string,
 	rawCode: string,
