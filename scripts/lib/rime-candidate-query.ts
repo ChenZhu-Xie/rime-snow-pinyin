@@ -5,6 +5,47 @@ export interface RimeCandidateQueryDriver {
 	takeCommit(): string;
 }
 
+/** 仅续按当前真实会话刚生成的字母码预览；其他会话操作必须使它失效。 */
+export class RimeCandidatePreview {
+	private code: string | undefined;
+	hits = 0;
+	invalidate(): void {
+		this.code = undefined;
+	}
+	query(
+		code: string,
+		driver: RimeCandidateQueryDriver,
+		observePrefix?: Parameters<typeof queryRimeCandidates>[2],
+		reuse = true,
+	): ReturnType<typeof queryRimeCandidates> {
+		const previous = this.code;
+		this.invalidate();
+		let result: ReturnType<typeof queryRimeCandidates>;
+		if (reuse && previous !== undefined && code === previous + " ") {
+			if (driver.takeCommit() !== "")
+				throw new Error(`确认前有未消费的上屏文本：${code}`);
+			driver.processKey(32, 0);
+			const candidates = driver.readCandidates(),
+				commit = driver.takeCommit();
+			result = {
+				candidates: commit ? [] : candidates,
+				commit,
+				completed: true,
+			};
+			observePrefix?.(code, { ...result, candidates: [...result.candidates] });
+			this.hits++;
+		} else result = queryRimeCandidates(code, driver, observePrefix);
+		if (
+			/^[a-zA-Z]+$/u.test(code) &&
+			result.completed &&
+			!result.commit &&
+			result.candidates.length
+		)
+			this.code = code;
+		return result;
+	}
+}
+
 /** 每键读取完整候选页，并拒绝中途上屏后只剩尾段的伪候选。 */
 export function queryRimeCandidates(
 	code: string,

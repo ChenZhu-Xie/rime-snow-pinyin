@@ -106,7 +106,9 @@ const lines = [
 	"| 方案 | 总按键 | 均键 | 空格 | Shift | 选重 |",
 	"| --- | ---: | ---: | ---: | ---: | ---: |",
 ];
-for (const id of ids) {
+for (const id of [...ids].sort(
+	(a, b) => schemes[a].total.averageLength - schemes[b].total.averageLength,
+)) {
 	const s = schemes[id];
 	lines.push(
 		`| ${s.name} | ${s.total.keys} | ${s.total.averageLength.toFixed(5)} | ${s.total.spaces} | ${s.total.shifts} | ${s.total.selections} |`,

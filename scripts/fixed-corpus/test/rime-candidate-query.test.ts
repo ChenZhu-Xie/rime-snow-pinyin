@@ -1,6 +1,80 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { queryRimeCandidates } from "../../lib/rime-candidate-query";
+import {
+	queryRimeCandidates,
+	RimeCandidatePreview,
+} from "../../lib/rime-candidate-query";
+
+function previewDriver() {
+	let typed = "",
+		pending = "";
+	const events: string[] = [];
+	const driver = {
+		clearComposition() {
+			typed = "";
+			events.push("clear");
+		},
+		processKey(key: number) {
+			const char = String.fromCodePoint(key);
+			events.push(char);
+			if (char === " ") {
+				pending = "确认";
+				typed = "";
+			} else {
+				typed += char;
+				if (typed === "z") {
+					pending = "直出";
+					typed = "";
+				}
+			}
+		},
+		readCandidates: () => (typed ? [typed] : []),
+		takeCommit() {
+			const result = pending;
+			pending = "";
+			return result;
+		},
+	};
+	return { driver, events };
+}
+
+test("真实字母预览续按 Space 与清空重输一致，保留提交及前缀观测", () => {
+	for (const code of ["a", "ab", "aB", "abcd"]) {
+		const { driver, events } = previewDriver(),
+			runner = new RimeCandidatePreview();
+		runner.query(code, driver);
+		events.length = 0;
+		const observed: unknown[] = [];
+		const actual = runner.query(code + " ", driver, (prefix, row) =>
+			observed.push([prefix, row]),
+		);
+		const expected = queryRimeCandidates(code + " ", previewDriver().driver);
+		assert.deepEqual(actual, expected);
+		assert.deepEqual(events, [" "]);
+		assert.equal(runner.hits, 1);
+		assert.deepEqual(observed, [[code + " ", expected]]);
+	}
+});
+
+test("失效、非字母码、提前提交、不同前缀和对照模式均重输", () => {
+	for (const [code, next, invalidate, reuse] of [
+		["ab", "ab ", true, true],
+		["ab[", "ab[ ", false, true],
+		["zq", "zq ", false, true],
+		["ab", "ac ", false, true],
+		["ab", "ab ", false, false],
+	] as const) {
+		const { driver, events } = previewDriver(),
+			runner = new RimeCandidatePreview();
+		runner.query(code, driver);
+		if (invalidate) runner.invalidate();
+		events.length = 0;
+		const actual = runner.query(next, driver, undefined, reuse);
+		assert.deepEqual(actual, queryRimeCandidates(next, previewDriver().driver));
+		assert.equal(events[0], "clear");
+		assert.equal(runner.hits, 0);
+	}
+});
 
 test("前缀观测在提前上屏处终止，并保存独立的候选数组", () => {
 	let typed = "";

@@ -1,0 +1,362 @@
+{
+  "contract": "preview-confirm-production-v1",
+  "definition": "默认真实查询器确认续按；冻结语料内全部符合条件的字母码预览／确认对与旧观测逐项一致，另验证会话操作失效。仅改变已完整核对的确认分支，候选生成器、求解器、词典和语料不变，原成绩保持。性能仅为确认阶段。",
+  "sourceResultSha256": "a28eead84799ef35fba829837c257c8ac5b9291ff3aa24362c90f6760baa82c4",
+  "sourceInputManifestSha256": "b5c2a8ad9f8e84952f4b912bd6e23076585bf100786c90b5b45f19bf8c829789",
+  "sourceImplementationChanges": [
+    {
+      "path": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\scripts\\lib\\rime-candidate-oracle.ts",
+      "original": "f36ddccc4a6e2608ef100c1f22d10113d15ab10704d8085db1e65a974a8a1792",
+      "current": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09"
+    },
+    {
+      "path": "D:\\C2D\\Documents\\rime-snow-pinyin-bench\\scripts\\lib\\rime-candidate-query.ts",
+      "original": "63b30eac720749e6b1aa8decea76e5f39f3bd71da357cc90d1732c7fb74b9b0f",
+      "current": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b"
+    }
+  ],
+  "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+  "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+  "totalPairs": 75765,
+  "nativeVerification": [
+    {
+      "id": "sipin",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 5021,
+      "originalSha256": "df8517f102fe04af2394cb01f316a80aa586a1d872e02d9d9c9894ea8dd05309",
+      "optimizedSha256": "df8517f102fe04af2394cb01f316a80aa586a1d872e02d9d9c9894ea8dd05309",
+      "unchanged": true,
+      "observationCacheSha256": "e37ff44ab90bda4bc741df31829bfb1ec6c77b3300700b2155d6325f13dd85d6",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 5021
+      },
+      "profile": []
+    },
+    {
+      "id": "oc21-shape",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 8017,
+      "originalSha256": "98ce35f197f875235436e3571c400b3ff10450bce5228b3fce51de2fe599ca63",
+      "optimizedSha256": "98ce35f197f875235436e3571c400b3ff10450bce5228b3fce51de2fe599ca63",
+      "unchanged": true,
+      "observationCacheSha256": "1569cbe0f997e4e68fa103bf5332bf0a231374c43cd5162218820f7d115fa640",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 8017
+      },
+      "profile": [
+        {
+          "round": 0,
+          "reuse": false,
+          "milliseconds": 3403.1395000000193,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 0,
+          "reuse": true,
+          "milliseconds": 1864.620900000009,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 1,
+          "reuse": true,
+          "milliseconds": 1726.499199999991,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 1,
+          "reuse": false,
+          "milliseconds": 3233.6344999999856,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 2,
+          "reuse": false,
+          "milliseconds": 3568.1712999999872,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 2,
+          "reuse": true,
+          "milliseconds": 1648.0902999999817,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 3,
+          "reuse": true,
+          "milliseconds": 1602.9760999999999,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        },
+        {
+          "round": 3,
+          "reuse": false,
+          "milliseconds": 3663.133999999991,
+          "sha256": "015616299760ad1f1303ea6dc4d6a8281a7169762f524440770e5530a73aa0dc"
+        }
+      ]
+    },
+    {
+      "id": "oc21-tone",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 7144,
+      "originalSha256": "e3fffaeb4e43305f5060b884030c690ab611f82053f2b6217aa22be2f6f44ac8",
+      "optimizedSha256": "e3fffaeb4e43305f5060b884030c690ab611f82053f2b6217aa22be2f6f44ac8",
+      "unchanged": true,
+      "observationCacheSha256": "5ce738acebc647e3ae6bd190fd6ea8324c92c5ea15cda686ece29f55e6588b48",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 7144
+      },
+      "profile": []
+    },
+    {
+      "id": "qingyun",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 2385,
+      "originalSha256": "e04ae5628d6f32d1a1ee3209a2217e664b640f5d31150814043fe6dc576f39b9",
+      "optimizedSha256": "e04ae5628d6f32d1a1ee3209a2217e664b640f5d31150814043fe6dc576f39b9",
+      "unchanged": true,
+      "observationCacheSha256": "c966e40a6c35b909052805bc1817809b425bf89cd1910740ec157ee4b2a48e24",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 2385
+      },
+      "profile": []
+    },
+    {
+      "id": "rc26-shape",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 8257,
+      "originalSha256": "a98ecc46cd7746a32f2cd2e0e90b7f25c32aa5d022f899f7bf5f94fc9e5793b9",
+      "optimizedSha256": "a98ecc46cd7746a32f2cd2e0e90b7f25c32aa5d022f899f7bf5f94fc9e5793b9",
+      "unchanged": true,
+      "observationCacheSha256": "485b6cd885b34427ef1dd6dca26a64e1bf66219f5dfb9f2b133597ac5ba1ae99",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 8257
+      },
+      "profile": [
+        {
+          "round": 0,
+          "reuse": false,
+          "milliseconds": 6359.324200000032,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 0,
+          "reuse": true,
+          "milliseconds": 4310.754299999971,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 1,
+          "reuse": true,
+          "milliseconds": 5126.259399999981,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 1,
+          "reuse": false,
+          "milliseconds": 6068.533699999971,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 2,
+          "reuse": false,
+          "milliseconds": 5122.8421999999555,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 2,
+          "reuse": true,
+          "milliseconds": 3788.287299999967,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 3,
+          "reuse": true,
+          "milliseconds": 4017.478999999992,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        },
+        {
+          "round": 3,
+          "reuse": false,
+          "milliseconds": 5353.403300000005,
+          "sha256": "1e8fd83277801c5c5595d4e96453ed4659097d62af26621e3c8c8241a8c7d653"
+        }
+      ]
+    },
+    {
+      "id": "rc26-tone",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 7457,
+      "originalSha256": "0b85234faf009b535b69ed13a3c7efb7bf24cfe3858c3797bc02f0b26286412b",
+      "optimizedSha256": "0b85234faf009b535b69ed13a3c7efb7bf24cfe3858c3797bc02f0b26286412b",
+      "unchanged": true,
+      "observationCacheSha256": "21953297a890d18029072cf5167a3867f74c98680dfc48976a718f4e80050261",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 7457
+      },
+      "profile": []
+    },
+    {
+      "id": "liandao",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 8268,
+      "originalSha256": "c6f7ad2c304b5b46201a95b8c67bf59e5caedbc19c2377827f3511af055fac27",
+      "optimizedSha256": "c6f7ad2c304b5b46201a95b8c67bf59e5caedbc19c2377827f3511af055fac27",
+      "unchanged": true,
+      "observationCacheSha256": "b6f1f79ed751c95198c96bba65253c7f5c936821422f8b8efbc2018954367f31",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 8268
+      },
+      "profile": []
+    },
+    {
+      "id": "huandao",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 8569,
+      "originalSha256": "8ba51d20090c9f75bc863455e26f24dfdac0fcf95d25f5b130dcc5a527147ea5",
+      "optimizedSha256": "8ba51d20090c9f75bc863455e26f24dfdac0fcf95d25f5b130dcc5a527147ea5",
+      "unchanged": true,
+      "observationCacheSha256": "2d19af93a785cffd208deae65c93799b173820e16f7200a942418807b5cb125b",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 8569
+      },
+      "profile": []
+    },
+    {
+      "id": "classic-shape",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 8109,
+      "originalSha256": "b1b45bf62ba4e28793cae538fc8d05355175a66f0fd7865ca6639162d5b0635a",
+      "optimizedSha256": "b1b45bf62ba4e28793cae538fc8d05355175a66f0fd7865ca6639162d5b0635a",
+      "unchanged": true,
+      "observationCacheSha256": "b385b8973929cb2bffb5b5a86508dd62ae91ca8c82d24309e67fdb939b573f9c",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 8109
+      },
+      "profile": []
+    },
+    {
+      "id": "classic-tone",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 7201,
+      "originalSha256": "d1de0c0c282cb45c99880f91e5fb77362fb9cad188f3aae554e70d066a5a8693",
+      "optimizedSha256": "d1de0c0c282cb45c99880f91e5fb77362fb9cad188f3aae554e70d066a5a8693",
+      "unchanged": true,
+      "observationCacheSha256": "2114b489ae9d8e22daa04bc3d722d3150cb66383d885a23967a794b55a85efd8",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 7201
+      },
+      "profile": []
+    },
+    {
+      "id": "sbxh",
+      "definition": "冻结5500字语料全部符合条件的字母码预览及确认与历史真实观测逐项一致；生产默认路径开启续按；性能为代表方案512对输入/模式的确认阶段，不外推全程",
+      "tested": 5337,
+      "originalSha256": "cc2a2778494ba9beb93db1d119c3fa495f6f1376e20d6f527b59834de891f1b5",
+      "optimizedSha256": "cc2a2778494ba9beb93db1d119c3fa495f6f1376e20d6f527b59834de891f1b5",
+      "unchanged": true,
+      "observationCacheSha256": "6a7333c6f5a0130f9fb2e831d50bbc0dbbc240083714d3e115a613df21009000",
+      "oracleSha256": "b998b0ee4fe103479c3fe9d119c6b8201d7b9f9d957cbaebbebb6505fa126b09",
+      "querySha256": "3561ac88456b89f39b8935e7831ed6167f07d09c7c451a3b2529b19b2f956f1b",
+      "stats": {
+        "hits": 0,
+        "misses": 0,
+        "audits": 0,
+        "rejected": 0,
+        "boundaryStartHits": 0,
+        "previewConfirmationHits": 5337
+      },
+      "profile": []
+    }
+  ],
+  "profiles": [
+    {
+      "id": "oc21-shape",
+      "checksPerMode": 512,
+      "originalMilliseconds": 13868.079299999983,
+      "optimizedMilliseconds": 6842.186499999982,
+      "reduction": 0.5066233505024744
+    },
+    {
+      "id": "rc26-shape",
+      "checksPerMode": 512,
+      "originalMilliseconds": 22904.103399999964,
+      "optimizedMilliseconds": 17242.77999999991,
+      "reduction": 0.2471750716947978
+    }
+  ],
+  "resources": {
+    "peakWorkerBytes": 1178640384,
+    "updatedAt": "2026-12-11T08:36:42.4357056Z",
+    "stage": "complete"
+  }
+}

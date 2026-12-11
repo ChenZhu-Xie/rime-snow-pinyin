@@ -131,7 +131,25 @@ writeFileSync(
 );
 const reportPath = rootPath("reports/5500字_当前生产方案复测.md");
 const marker = "\n## 来源与提速对照\n";
-const report = readFileSync(reportPath, "utf8").split(marker)[0].trimEnd();
+const previousReport = readFileSync(reportPath, "utf8");
+const report = previousReport.split(marker)[0].trimEnd();
+const adoptionMarker = "\n## 默认查询器的确认续按\n";
+const adoptionTail = previousReport.split(adoptionMarker)[1];
+const adoptionPath = rootPath(
+	"reports/5500字_当前生产方案复测_确认续按采用证据.json",
+);
+let preservedAdoption = "";
+if (adoptionTail && existsSync(adoptionPath)) {
+	const adoption = json(adoptionPath);
+	if (
+		adoption.sourceResultSha256 === evidence.resultSha256 &&
+		adoption.oracleSha256 ===
+			sha(rootPath("scripts/lib/rime-candidate-oracle.ts")) &&
+		adoption.querySha256 ===
+			sha(rootPath("scripts/lib/rime-candidate-query.ts"))
+	)
+		preservedAdoption = adoptionMarker + adoptionTail;
+}
 const speedLines = [
 	marker,
 	`生产源码锚点为 \`${results.sourceCommit}\`，与其他工作树后续改动隔离。评测实现、DLL、发布文件及语料的 SHA-256 见[封存证据](./5500字_当前生产方案复测_来源与提速证据.json)。独立 DLL 回放用于此次评测；Mira 候选回归仅在 GitHub Actions 执行。`,
@@ -213,5 +231,8 @@ if (terminalAbbreviationAudits.length) {
 	}
 	speedLines.push("");
 }
-writeFileSync(reportPath, report + "\n" + speedLines.join("\n"));
+writeFileSync(
+	reportPath,
+	report + "\n" + speedLines.join("\n") + preservedAdoption,
+);
 console.log(`已封存十二套来源、回放、${profiles.length} 组耗时对照及前缀审计`);

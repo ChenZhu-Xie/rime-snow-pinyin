@@ -16,7 +16,10 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { copyRimeDependencies } from "./rime-dependencies";
 import { ROOT } from "./paths";
-import { queryRimeCandidates } from "./rime-candidate-query";
+import {
+	queryRimeCandidates,
+	RimeCandidatePreview,
+} from "./rime-candidate-query";
 import {
 	collectCandidatePages,
 	type CandidatePage,
@@ -315,10 +318,14 @@ export class RimeCandidateOracle {
 		{ commit: string; state: string }
 	>();
 	private boundaryStartHits = 0;
+	private readonly preview = new RimeCandidatePreview();
+	private readonly reusePreviewConfirmation: boolean;
 
 	constructor(
 		schemas: string[],
 		options: {
+			/** 对照实验可关闭续按；正常查询默认使用已验证的真实预览。 */
+			reusePreviewConfirmation?: boolean;
 			/** 实验使用的冻结源码副本；默认仍读取当前仓库。 */
 			sourceDirectory?: string;
 			/** 仅在隔离部署中更换 / 的追加字。 */
@@ -333,6 +340,7 @@ export class RimeCandidateOracle {
 			disabledFilters?: Array<"snow.length_balance" | "snow.fix">;
 		} = {},
 	) {
+		this.reusePreviewConfirmation = options.reusePreviewConfirmation ?? true;
 		const dll = findRimeDll();
 		this.runtimeDll = dll;
 		const shared = findSharedData(dll);
@@ -418,6 +426,7 @@ export class RimeCandidateOracle {
 	}
 
 	selectSchema(schema: string): void {
+		this.preview.invalidate();
 		if (schema === this.schema) return;
 		this.boundaryStarts.clear();
 		// 新会话隔离跨方案保留的选项、属性及 Lua 上下文。
@@ -488,6 +497,7 @@ export class RimeCandidateOracle {
 
 	/** 连续回放全部按键，累计每次上屏，不在首次提交处截断。 */
 	replayCommittedText(code: string): string {
+		this.preview.invalidate();
 		this.library.symbols.RimeClearComposition(this.session);
 		if (this.takeCommit()) throw new Error("Unconsumed commit before replay");
 		let committed = "";
@@ -595,6 +605,7 @@ export class RimeCandidateOracle {
 		observePrefix?: Parameters<typeof queryRimeCandidates>[2],
 	): Omit<PersistentCacheRecord, "code"> {
 		if (freshSession) {
+			this.preview.invalidate();
 			this.library.symbols.RimeDestroySession(this.session);
 			this.session = this.library.symbols.RimeCreateSession();
 			if (
@@ -607,7 +618,7 @@ export class RimeCandidateOracle {
 				throw new Error("无法建立独立查询会话");
 			this.setOptions(this.queryOptions);
 		}
-		return queryRimeCandidates(
+		return this.preview.query(
 			code,
 			{
 				clearComposition: () =>
@@ -619,12 +630,14 @@ export class RimeCandidateOracle {
 				takeCommit: () => this.takeCommit(),
 			},
 			observePrefix,
+			this.reusePreviewConfirmation,
 		);
 	}
 
 	/** Normal-size menus, with real PageDown events; never alters page_size. */
 	observePages(code: string, maxPageKeys: number) {
 		const observation = this.observeUncached(code);
+		this.preview.invalidate();
 		if (!observation.completed || observation.commit)
 			return { ...observation, pages: [] };
 		const pages = collectCandidatePages(
@@ -666,6 +679,7 @@ export class RimeCandidateOracle {
 		remainingPreedit: string;
 	} {
 		const observation = this.observeUncached(code, false);
+		this.preview.invalidate();
 		let commit = observation.commit;
 		if (observation.completed && !commit && observation.candidates.length) {
 			this.library.symbols.RimeProcessKey(this.session, 32, 0);
@@ -742,6 +756,7 @@ export class RimeCandidateOracle {
 	}
 
 	setOptions(options: Record<string, boolean>): void {
+		this.preview.invalidate();
 		this.boundaryStarts.clear();
 		if (
 			JSON.stringify(Object.entries(options).sort()) !==
@@ -810,6 +825,7 @@ export class RimeCandidateOracle {
 	}
 
 	close(): void {
+		this.preview.invalidate();
 		this.library.symbols.RimeDestroySession(this.session);
 		this.library.symbols.RimeFinalize();
 		this.library.close();
@@ -827,6 +843,7 @@ export class RimeCandidateOracle {
 		audits: number;
 		rejected: number;
 		boundaryStartHits: number;
+		previewConfirmationHits: number;
 	} {
 		return {
 			hits: this.cacheHits,
@@ -834,6 +851,7 @@ export class RimeCandidateOracle {
 			audits: this.cacheAudits,
 			rejected: this.rejectedQueries,
 			boundaryStartHits: this.boundaryStartHits,
+			previewConfirmationHits: this.preview.hits,
 		};
 	}
 
