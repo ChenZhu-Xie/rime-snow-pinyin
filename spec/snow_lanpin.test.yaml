@@ -99,7 +99,7 @@ deploy:
   tone_stroke_word_choice:
     tests:
       - send: juo
-        assert: cand[1].text == "精准"
+        assert: cand[1].text == "精准" and preedit == "j 调笔 Uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
   neutral_word_readings:
     tests:
       - send: doa
@@ -365,7 +365,7 @@ deploy:
       - send: erfai
         assert: page("输入法")
       - send: erfaiu
-        assert: page("输入法")
+        assert: page("输入法") and preedit == "ei rA fU"
       # 四字简码 4/5 与全码 6，前两个声调取第二、第一字。
       - send: pmxwu
         assert: page("充满希望")
@@ -433,7 +433,7 @@ deploy:
       - send: nsym
         assert: cand[1].text == "那样"
       - send: tlvvi
-        assert: has("填") and cand[rank("填")].comment:find("vivv")
+        assert: (has("填") and cand[rank("填")].comment:find("ViVv", 1, true)) or error(failure_probe())
       # 首选后置
       - send: efef
         assert: cand[1].text == "事实"

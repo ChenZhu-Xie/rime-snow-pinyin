@@ -4,6 +4,7 @@
 local snow = require "snow.snow"
 local defaults = require "snow.connector_config"
 local auxiliary_hint = require "snow.auxiliary_hint"
+local vacancy = require "snow.vacancy"
 
 ---@class ConnectorProcessorEnv: Env
 ---@field connector_defaults table<string, string>
@@ -26,6 +27,10 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field connector_schema string
 ---@field connector_key string|nil
 ---@field connector_index string
+---@field vacancy_translator Translator|nil
+---@field vacancy_memory Memory|nil
+---@field vacancy_projection Projection|nil
+---@field vacancy_cache table<string, boolean>
 
 local processor = {}
 local filter = {}
@@ -231,6 +236,7 @@ function filter.init(env)
   env.connector_schema = env.engine.schema.schema_id
   env.connector_defaults = defaults[env.connector_schema] or {}
   env.connector_index = ""
+  env.vacancy_cache = {}
 end
 
 ---@param segment Segment
@@ -276,17 +282,53 @@ local function lookup(index, input)
   return entries
 end
 
+---@param input string
+---@param length integer
+---@param env ConnectorFilterEnv
+---@return string
+local function display_core(input, length, env)
+  local start = length == 1 and 3 or 5
+  local offset = 0
+  local prefix = input
+  if length == 2 and input:sub(3, 3):match("^[aeuio]$") then
+    start = 3 -- 声声空桶。
+  elseif length >= 3 and input:sub(2, 2):match("^[aeuio]$") then
+    -- 声辅声的首辅嵌在第二键，后补辅仍延续同一序列。
+    prefix = input:sub(1, 1) .. auxiliary_hint.format_codes(input:sub(2, 2)) .. input:sub(3)
+    start = length == 3 and 4 or 5
+    offset = 1
+  elseif length == 3 and input:sub(4, 4):match("^[aeuio]$") then
+    -- AAA+B 与 AAAU 的第四键角色取决于实际音节是否占桶，与主翻译器共用判定。
+    if not env.vacancy_translator then
+      local schema = env.engine.schema
+      env.vacancy_translator = Component.Translator(env.engine, "vacancy", "script_translator")
+      env.vacancy_memory = Memory(env.engine, schema, "vacancy")
+      env.vacancy_projection = Projection(schema.config:get_list("vacancy/canonical_format") or {})
+    end
+    local segment = env.engine.context.composition:toSegmentation():back()
+    if segment and env.vacancy_memory and env.vacancy_projection
+        and vacancy.is_empty(input:sub(3, 4), segment, env.vacancy_translator,
+          env.vacancy_memory, env.vacancy_projection, env.vacancy_cache) then
+      start = 4
+    end
+  end
+  return prefix:sub(1, start - 1) .. auxiliary_hint.format_codes(input:sub(start), nil, offset)
+end
+
 ---@param context Context
 ---@param key string
+---@param length integer
+---@param env ConnectorFilterEnv
 ---@return string
-local function preedit(context, key)
+local function preedit(context, key, length, env)
   local input = context.input
   local base = context:get_property(base_property)
   local binding = key == "[" and "·[" or key:upper()
+  local display = display_core(input, length, env)
   if base ~= "" and input:sub(1, #base) == base and #input > #base then
-    return base .. binding .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
+    return display:sub(1, #base) .. binding .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
   end
-  return input .. binding
+  return display .. binding
 end
 
 ---@param text string
@@ -315,10 +357,11 @@ function filter.func(translation, env)
       local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
         or "__" .. snow.sub(entry.text, -1, -1)
       if entry.next_keys ~= "" then
-        comment = comment .. " " .. auxiliary_hint.label("续", entry.next_keys:gsub(".", "%0/"):sub(1, -2))
+        local next_keys = entry.next_keys:gsub(".", "%0/"):sub(1, -2)
+        comment = comment .. " " .. auxiliary_hint.label("续", next_keys)
       end
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
-      candidate.preedit = preedit(context, key)
+      candidate.preedit = preedit(context, key, entry.tier + 1, env)
       yield(candidate)
     end
   else
@@ -327,7 +370,7 @@ function filter.func(translation, env)
       if core._end == #input and han(core.text) and (key ~= "[" or utf8.len(core.text) == 1) then
         local comment = "__" .. tail .. (core.comment and core.comment ~= "" and " " .. core.comment or "")
         local candidate = Candidate("connector_fallback", 0, #input, core.text .. tail, comment)
-        candidate.preedit = preedit(context, key)
+        candidate.preedit = preedit(context, key, utf8.len(core.text) or 1, env)
         if core.preedit and core.preedit ~= "" and core.preedit ~= input then
           candidate.preedit = candidate.preedit .. " (" .. core.preedit .. ")"
         end
@@ -342,6 +385,10 @@ end
 ---@param env ConnectorFilterEnv
 function filter.fini(env)
   env.connector_index = ""
+  env.vacancy_translator = nil
+  env.vacancy_memory = nil
+  env.vacancy_projection = nil
+  collectgarbage()
 end
 
 return { processor = processor, filter = filter, legal = legal }

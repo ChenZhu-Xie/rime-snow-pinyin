@@ -40,6 +40,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bw[v{BackSpace}"
@@ -121,10 +125,28 @@ deploy:
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "hav"
         assert: cand[1].text == "合法"
+      - send: "hav{Page_Down}{Page_Up}"
+        assert: cand[1].text == "合法"
+      - send: "hav{BackSpace}"
+        assert: cand[1].text == "好"
+      - send: "havb"
+        assert: commit == "合法" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "hlfsai"
         assert: cand[1].text == "合法" or error(probe())
       - send: "hlfs"
         assert: has("合法")
+  short_aux_unpin:
+    tests:
+      - send: "hav{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "hav"
+        assert: tostring(#cand) == "0"
+      - send: "hav{BackSpace}"
+        assert: cand[1].text == "好"
   shengbi_sentence:
     options:
       popping: false

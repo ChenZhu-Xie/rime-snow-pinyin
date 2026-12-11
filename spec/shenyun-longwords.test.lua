@@ -111,7 +111,7 @@ query("bpmfDae", { ["B P M F D"] = {
   { "科学发展观" }, { "科学发展馆" },
 } })
 assert(#emitted == 1 and emitted[1].text == "科学发展馆")
-assert(emitted[1].preedit == "b p m fa de", "tone-mode long-word preedit must attach PL tones to the last two initials")
+assert(emitted[1].preedit == "b p m fA de", "tone-mode long-word preedit must attach PL tones to the last two initials")
 env.auxiliary_mode = "shape"
 
 for _, input in ipairs({ "bpmfd", "bpmfA", "bpafD" }) do

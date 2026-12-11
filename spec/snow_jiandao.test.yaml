@@ -39,6 +39,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bj[v{BackSpace}"
@@ -97,10 +101,28 @@ deploy:
         assert: cand[1].text ~= "把" and has("把")
       - send: "bvv"
         assert: cand[1].text == "便于"
+      - send: "bvv{Page_Down}{Page_Up}"
+        assert: cand[1].text == "便于"
+      - send: "bvv{BackSpace}"
+        assert: cand[1].text == "比"
+      - send: "bvvb"
+        assert: commit == "便于" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "byvv"
         assert: cand[1].text ~= "便于" and has("便于")
       - send: "bmyl"
         assert: has("便于")
+  short_aux_unpin:
+    tests:
+      - send: "bvv{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "bvv"
+        assert: tostring(#cand) == "0"
+      - send: "bvv{BackSpace}"
+        assert: cand[1].text == "比"
   shengbi_sentence:
     options:
       popping: false

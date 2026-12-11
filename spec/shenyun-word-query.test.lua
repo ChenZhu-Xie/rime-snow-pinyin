@@ -88,7 +88,7 @@ local function check(input, text, preedit)
 end
 check("fg", "甲乙", "f g")
 check("fge", "甲乙", "f g 形 E")
-check("fgeuoa", "甲乙", "f g 形 Euoa")
+check("fgeuoa", "甲乙", "f g 形 EuOa")
 assert(check("fg", "甲乙").comment == "声声形 E₂u₂", "退格不得残留已耗尽的提示")
 assert(queries["f g"] == 1, "声声补辅及退格只能打开一次原生查询，且前缀不能截断后续完整词")
 assert(check("bef", "甲乙", "be f").type == "short_pair", "ABA 二字简词必须保留原类别")
@@ -127,8 +127,8 @@ local before = decoded
 check("fg", "甲乙")
 assert(decoded == before, "内部无辅码查询不应为提示解码")
 internal = false
-check("fgeeue", "甲乙", "f g 调笔 Eeue")
-check("fgieue", "甲乙", "f g 调笔 Ieue")
+check("fgeeue", "甲乙", "f g 调笔 EeUe")
+check("fgieue", "甲乙", "f g 调笔 IeUe")
 local after = decoded
 assert(after == before + 2, "同文不同读音必须各解码一次，不能按文本合并")
 check("fge", "甲乙", "f g 调笔 E")

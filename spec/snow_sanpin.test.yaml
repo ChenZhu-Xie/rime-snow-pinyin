@@ -89,7 +89,9 @@ deploy:
   tone_stroke_word_choice:
     tests:
       - send: juo
-        assert: cand[1].text == "精准"
+        assert: cand[1].text == "精准" and preedit == "j 调笔 Uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
+      - send: erfaiu
+        assert: has("输入法") and preedit == "ei rA fU"
   neutral_word_readings:
     tests:
       - send: rov

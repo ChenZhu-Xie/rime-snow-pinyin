@@ -64,6 +64,7 @@ input("bh"); bracket.processor.func(key("["), env)
 bracket.processor.func(key("v"), env)
 assert(properties.shape_input == "v" and context.input == "bh", "21×21 补辅不能塞进主音码")
 assert(menu()[1].text == "不是" and #emitted == 1, "补辅按实际字形过滤，不能混用同音字的形码")
+assert(emitted[1].preedit == "bhV·[", "单字连接的形辅同样大写第一辅")
 bracket.processor.func(key(snow.kBackSpace), env)
 assert(properties.shape_input == "" and properties.snow_bracket == "1")
 bracket.processor.func(key(snow.kBackSpace), env)
@@ -99,8 +100,38 @@ bracket.processor.func(key("a"), env)
 assert(context.input == "bha" and properties.shape_input == "")
 bracket.processor.func(key("v"), env)
 assert(context.input == "bha" and properties.shape_input == "v")
+assert(menu()[1].preedit == "bhAv·[", "单字连接的调码与笔画按完整辅码序列连续计数")
 bracket.processor.func(key(snow.kBackSpace), env)
 bracket.processor.func(key(snow.kBackSpace), env)
 assert(context.input == "bh" and properties.snow_bracket == "1")
 bracket.processor.fini(env)
 print("bracket: 静态桶间回退、读音／形码隔离、补辅撤销、顶屏确认及不访问学习接口通过")
+
+-- 简词预览和 630 说明只格式化声母之后的辅码，不把声母计为第一辅。
+local saved_rime_api = rime_api
+rime_api = rime_api or {}
+local regex_match = rime_api.regex_match
+rime_api.regex_match = function(_, pattern) return pattern == "short" end
+properties.snow_bracket, properties.shape_input = "", "u"
+input("b")
+local henv = { engine = env.engine, shortcut_pattern = "short", phrase_pattern = "phrase",
+  shortcut_keys = "o", fixed = { buo = "不要" }, reverse_630 = { ["不要"] = "buo" } }
+local function hints()
+  local done = false
+  emitted = {}
+  hint.func({ iter = function() return function()
+    if done then return nil end
+    done = true
+    return Candidate("phrase", 0, #context.input, "不要", "")
+  end end }, henv)
+end
+hints()
+assert(#emitted == 2 and emitted[2].comment == "bUo" and emitted[2].preedit == "bU")
+properties.shape_input = ""
+input("bdfg")
+rime_api.regex_match = function(_, pattern) return pattern == "phrase" end
+hints()
+assert(#emitted == 1 and emitted[1].comment == "630: bUo")
+rime_api.regex_match = regex_match
+rime_api = saved_rime_api
+print("hint auxiliary display: short-word previews and 630 hints preserve initial and auxiliary ordinals")

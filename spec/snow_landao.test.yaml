@@ -51,6 +51,10 @@ script: |
   end
 
 deploy:
+  auxiliary_display:
+    tests:
+      - send: bav
+        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bh[v{BackSpace}"
@@ -128,10 +132,29 @@ deploy:
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "bva"
         assert: (cand[1].text == "比较") or error(failure_probe())
+      - send: "bva{Page_Down}{Page_Up}"
+        assert: cand[1].text == "比较"
+      - send: "bva{BackSpace}"
+        assert: cand[1].text == "比"
+      - send: "bvab"
+        assert: commit == "比较" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "bjva"
         assert: (cand[1].text ~= "比较" and has("比较")) or error(pair_probe())
       - send: "bfjq"
         assert: has("比较")
+  short_aux_unpin:
+    tests:
+      # 取消声辅辅的默认固顶后，原生单字填充会被词长过滤，不留下「∅」占位。
+      - send: "bva{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "bva"
+        assert: tostring(#cand) == "0"
+      - send: "bva{BackSpace}"
+        assert: cand[1].text == "比"
   unique_shortcut_ownership:
     patch:
       translator/enable_user_dict: false
@@ -268,7 +291,7 @@ deploy:
       - send: sdfuu
         assert: has("三等分") and pair_comment("三等分"):find("形 V₁", 1, true) ~= nil
       - send: sdfuuv
-        assert: has("三等分") and not pair_comment("三等分"):find("形 ", 1, true)
+        assert: has("三等分") and preedit == "s d f 形 UuV" and not pair_comment("三等分"):find("形 ", 1, true)
       - send: sdfuuv{BackSpace}{BackSpace}
         assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
       # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。

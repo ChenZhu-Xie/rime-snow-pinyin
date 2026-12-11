@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       schema:
-        description: 单个 schema_id；double 测八套双拼，sbs 测三套 21×26，current 测六套现行双拼（留空完整门禁）
+        description: 单个 schema_id；21x21 测五套 630，double 测八套双拼，sbs 测三套 21×26，current 测六套现行双拼（留空完整门禁）
         type: string
         default: ""
       case:
@@ -81,7 +81,10 @@ jobs:
           SNOW_SHORT_PROFILE: ${{ inputs.profile_short && '1' || '' }}
         run: |
           args=(--ci)
-          if [ "$TARGET_SCHEMA" = double ]; then
+          if [ "$TARGET_SCHEMA" = 21x21 ]; then
+            args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            printf '本次串行复测五套 21×21 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$TARGET_SCHEMA" = double ]; then
             args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测八套双拼的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = sbs ]; then
@@ -97,7 +100,8 @@ jobs:
           if [ -n "$COMPARE_REF" ]; then
             test -n "$TARGET_SCHEMA"
             test -n "$TARGET_CASE"
-            bun scripts/benchmark-latency.ts "${args[@]}" --ref "$COMPARE_REF" --console output/latency-runtime/build/bin/rime_api_console --shared-data output/latency-runtime/librime/data/minimal --output-dir output/latency-baseline
+            # 旧基线可超预算，但必须完成全部采样及候选校验、生成有效报告；当前代码仍严格检查。
+            bun scripts/benchmark-latency.ts "${args[@]}" --ref "$COMPARE_REF" --console output/latency-runtime/build/bin/rime_api_console --shared-data output/latency-runtime/librime/data/minimal --output-dir output/latency-baseline || test -s output/latency-baseline/report.json
           fi
           bun scripts/benchmark-latency.ts "${args[@]}" --console output/latency-runtime/build/bin/rime_api_console --shared-data output/latency-runtime/librime/data/minimal --output-dir output/latency-ci
       - name: 展示性能结果

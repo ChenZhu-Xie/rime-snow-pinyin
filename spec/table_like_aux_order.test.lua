@@ -90,3 +90,39 @@ table_like.t12.func("xkiu", { start = 2, _end = 6 }, env)
 assert(queries[1] == "xku", "selected-first continuation must skip the retained first-character tone")
 
 print("table_like auxiliary-order tests passed")
+
+-- 保持查询代理与实际编码不变，仅统一真实候选的辅码展示。
+utf8.len = function(text) local _, count = text:gsub("[^\128-\191]", ""); return count end
+context.composition = { toSegmentation = function() return { get_at = function() return nil end } end }
+package.loaded["snow.snow"].prepare = function(candidate, proxy)
+  candidate._end = candidate._start + #proxy:gsub("[ ?~]", "")
+  return candidate
+end
+local emitted = {}
+local text = "甲"
+env.translator = { query = function(_, proxy, current_segment)
+  local done = false
+  return { iter = function() return function()
+    if done then return nil end
+    done = true
+    local candidate = { text = text, type = "phrase", _start = current_segment.start,
+      _end = current_segment.start + #proxy, quality = 1 }
+    candidate.get_genuine = function(self) return self end
+    return candidate
+  end end }
+end }
+yield = function(candidate) emitted[#emitted + 1] = candidate end
+env.pattern, env.pattern2 = "main", "pair"
+rime_api.regex_match = function(input, pattern)
+  return pattern == "main" and #input == 3 or pattern == "pair" and #input >= 4
+end
+table_like.t12.func("bpi", { start = 0, _end = 3 }, env)
+assert(#emitted == 1 and emitted[1].preedit == "bpI", "普通单字的调辅在音节后大写")
+text, emitted = "甲乙", {}
+table_like.t12.func("btxkiu", { start = 0, _end = 6 }, env)
+assert(#emitted == 1 and emitted[1].preedit == "btI xku", "标准二字词的两个调辅按 1/2 位大小写")
+text, emitted = "甲乙丙", {}
+rime_api.regex_match = function() return true end
+table_like.jianpin.func("erfaiu", { start = 0, _end = 6 }, env)
+assert(#emitted == 1 and emitted[1].preedit == "ei rA fU", "三字词调辅按实际 213 字位和 1/2/3 位大小写显示")
+print("table_like auxiliary display: native single, pair and three-word tone paths passed")

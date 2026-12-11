@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { LATENCY_CASES } from "../../data/latency-cases";
 import { SpellingAlgebra } from "../../lib/algebra";
@@ -42,3 +43,23 @@ for (const schema of ["snow_landao", "snow_lanpin"]) {
 		);
 	});
 }
+
+test("三套道系延迟用例覆盖实码固顶、空槽与回删", () => {
+	const audit = JSON.parse(
+		readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"),
+	);
+	for (const schema of ["snow_landao", "snow_liandao", "snow_jiandao"]) {
+		const cases = LATENCY_CASES[schema];
+		for (const id of ["short-aux-three", "short-aux-neutral"]) {
+			const row = cases.find((row) => row.id === id)!;
+			assert.equal(audit.schemas[schema].words[row.keys], row.page);
+		}
+		const empty = cases.find((row) => row.id === "short-aux-empty")!;
+		assert.ok(audit.schemas[schema].vacantWordCodes.includes(empty.keys));
+		const editing = cases.find((row) => row.id === "short-aux-editing")!;
+		assert.equal(
+			audit.schemas[schema].characters[editing.keys.slice(0, 2)],
+			editing.page,
+		);
+	}
+});

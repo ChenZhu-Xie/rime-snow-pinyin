@@ -524,7 +524,7 @@ test("Three-Code derives stroke assist codes from AVUIO shape meanings", () => {
 	assert.match(filter, /sanpin_semantics = auxiliary_semantics\["21x21"\]/u);
 	assert.match(
 		filter,
-		/elseif state\.id == "snow_lanpin"[\s\S]+stroke_match\(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map\)/u,
+		/elseif state\.id == "snow_lanpin"[\s\S]+stroke_match\(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true\)/u,
 	);
 	const semantics = read("lua/snow/auxiliary_semantics.lua");
 	assert.match(semantics, /stroke_keys_by_stroke = "viuoa"/u);
