@@ -112,6 +112,9 @@ const evidence = {
 	sbxhReadOnlyMigration: existsSync(join(base, "sbxh-readonly-migration.json"))
 		? json(join(base, "sbxh-readonly-migration.json"))
 		: undefined,
+	punctuationMigration: existsSync(join(base, "punctuation-migration.json"))
+		? json(join(base, "punctuation-migration.json"))
+		: undefined,
 	prefixInferenceAudit: json(join(base, "prefix-inference-audit.json")),
 	baselineAudits: [
 		"baseline-audit-nov26.json",
@@ -143,6 +146,13 @@ if (evidence.sbxhReadOnlyMigration)
 		3,
 		0,
 		"声笔小鹤的原生 translator 学习开关未覆盖 Lua 的 extended Memory；前缀一致性检查发现选重会改变候选，因此停止该方案。新评测副本显式设置 translator/stop_change=true、extended/enable_user_dict=false，并在真实选重回归中确认候选不变。旧声笔观测未复用；十套已完成内部方案输入和查询器不变，按文件哈希迁移，仍保留原始批次与迁移证明。",
+		"",
+	);
+if (evidence.punctuationMigration)
+	speedLines.splice(
+		3,
+		0,
+		"声笔顿号来自其原配置的 / 键，通用求解器现按显式方案映射枚举，后继边界也使用 /。修正前17行独立回放失败的结果未被接受；内部十套默认路径重新求解的2000行与冻结结果逐项一致，迁移回执随证据保存。",
 		"",
 	);
 if (evidence.pruningMigration)

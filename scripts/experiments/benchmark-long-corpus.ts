@@ -321,7 +321,11 @@ for (const group of groups) {
 	const selected: any[] = [];
 	for (const [index, text] of group.segments.entries()) {
 		try {
-			const path = optimizeBenchmarkLine(text, alternatives);
+			const path = optimizeBenchmarkLine(
+				text,
+				alternatives,
+				id === "sbxh" ? { "、": "/" } : undefined,
+			);
 			assert.equal(path.tokens.map((t) => t.word).join(""), text);
 			const counts = countBenchmarkKeys(
 				path.tokens.map((t) => t.displayCode + (t.separator ? "_" : "")),
