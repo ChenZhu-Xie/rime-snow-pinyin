@@ -77,7 +77,6 @@ type ActiveLetterDocumentation = {
 	letters: Array<{
 		letter: string;
 		code: string;
-		naturalTop3: Array<{ text: string }>;
 	}>;
 };
 
@@ -121,6 +120,8 @@ const fixedAliases = (filename: string) =>
 
 const qzJiandaoAliases = fixedAliases("snow_landao.fixed.txt");
 const qzSanpinAliases = fixedAliases("snow_lanpin.fixed.txt");
+const d3ShapeAliases = fixedAliases("snow_hedao.fixed.txt");
+const d3ToneAliases = fixedAliases("snow_hepin.fixed.txt");
 
 // 与运行时一致：同码后行覆盖前行；字母、数字入口中的固定汉字也计入。
 const countFixedCharacters = (filename: string, length: number) =>
@@ -251,7 +252,17 @@ if (process.argv.includes("--shortcuts-only")) {
 	process.exit(0);
 }
 
-const d3LetterTable = (headers: [string, string, string]) => {
+const d3LetterTable = (
+	headers: [string, string, string],
+	nativeFirst: string,
+) => {
+	const preservedFirst = (code: string) => {
+		const shape = d3ShapeAliases.get(code),
+			tone = d3ToneAliases.get(code);
+		if (!shape?.[0] || shape[0] !== tone?.[0])
+			throw new Error(`${code} 的两套字母入口首选不一致，应分列说明。`);
+		return shape[0] === "∅" ? nativeFirst : shape[0];
+	};
 	const rows: string[][] = [];
 	for (let index = 0; index < 13; index++) {
 		const left = activeD3Letters.letters[index];
@@ -260,10 +271,10 @@ const d3LetterTable = (headers: [string, string, string]) => {
 		rows.push([
 			left.letter.toUpperCase(),
 			`\`${left.code}\``,
-			left.naturalTop3[0]?.text ?? "—",
+			preservedFirst(left.code),
 			right.letter.toUpperCase(),
 			`\`${right.code}\``,
-			right.naturalTop3[0]?.text ?? "—",
+			preservedFirst(right.code),
 		]);
 	}
 	return [
@@ -408,9 +419,9 @@ function replaceCurrentLayoutDocumentation(
 
 #### 英数入口
 
-两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + \`n\`”，其中 \`D/X/Y\` 分别使用 \`db/xk/yj\`；五个元音字母使用 \`x\` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的“原首选”由当前冻结词典与映射计算，完整审计数据见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
+两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + \`n\`”，其中 \`D/X/Y\` 分别使用 \`db/xk/yj\`；五个元音字母使用 \`x\` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的「保留首选」读取当前两份 fixed 表；「原生首选」表示 ∅ 占位，由原生候选填充，不将历史词频快照中的某个字固定为当前首选。字母映射与历史桶审计见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
 
-${d3LetterTable(["字母", "输入码", "原首选"])}
+${d3LetterTable(["字母", "输入码", "保留首选"], "原生首选")}
 
 三套 21×26 方案的 0～10 数字固顶别名均已启用。优先复用对应汉字数字已有的最短固顶码；没有三码以内固顶时，使用该字的主码加第一形辅／调辅。已有汉字首选与字母第 2、3 位保持不变，数字追加在其后；不占用声声空桶。
 
@@ -496,6 +507,8 @@ ${mappingTable(activeQzLayout.finalMap, ["韵母", "次键"])}
 
 ### 固顶、空桶与逐级简码
 
+普通声辅辅、声声、声声辅简词保留标准二字词路径的首选资格；ABA 沿用词频、学习和动态后置，不额外安排人工首选归属。仅少量高频、易记且输出稳定的标点快捷入口可以跨路径让位，逐码清单见[易记入口](docs/easy-shortcuts.md)，规则边界见[短路径归属](docs/shortcut-ownership.md)。
+
 ${wordSummary21x26("zh")}
 - 冰雪鹤道另有 ${d3ThreeKeyCharacters.toLocaleString("en-US")} 个三级单字固顶，冰雪鹮道另有 ${huandaoThreeKeyCharacters.toLocaleString("en-US")} 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
 ${shortcutSummary("zh")}
@@ -525,9 +538,9 @@ The five auxiliary semantics remain bend/horizontal/left-falling/vertical/dot→
 
 #### Letter and number entry
 
-Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus \`n\`; \`D/X/Y\` instead use \`db/xk/yj\`. The five vowels use the \`x\` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. “Original first” below is calculated from the current frozen dictionaries and mapping; see the complete [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
+Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus \`n\`; \`D/X/Y\` instead use \`db/xk/yj\`. The five vowels use the \`x\` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. The preserved first candidate below comes from the current fixed tables. Native first candidate denotes the ∅ placeholder, filled by the native candidate rather than a fixed character from a historical frequency snapshot. Letter mappings and historical bucket audits are in the [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
 
-${d3LetterTable(["Letter", "Input", "Original first"])}
+${d3LetterTable(["Letter", "Input", "Preserved first"], "Native first candidate")}
 
 All three 21×26 schemes enable fixed numeral aliases from 0 through 10. They reuse the corresponding Han numeral’s shortest fixed code, or its main code plus the first shape or tone auxiliary when no fixed code of at most three keys exists. Existing Han first choices and letter positions 2 and 3 stay in place; digits follow them. No vacant initial-pair bucket is consumed.
 
@@ -638,9 +651,9 @@ Reproducible current production layout comparisons and external controls are in 
 
 #### 英數入口
 
-兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + \`n\`」，其中 \`D/X/Y\` 分別使用 \`db/xk/yj\`；五個母音字母使用 \`x\` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「原首選」由目前凍結詞典與映射計算，完整稽核資料見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
+兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + \`n\`」，其中 \`D/X/Y\` 分別使用 \`db/xk/yj\`；五個母音字母使用 \`x\` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「保留首選」讀取目前兩份 fixed 表；「原生首選」表示 ∅ 占位，由原生候選填充，不將歷史詞頻快照中的某個字固定為目前首選。字母映射與歷史桶稽核見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
 
-${d3LetterTable(["字母", "輸入碼", "原首選"])}
+${d3LetterTable(["字母", "輸入碼", "保留首選"], "原生首選")}
 
 三套 21×26 方案的 0～10 數字固頂別名均已啟用。優先重用對應漢字數字已有的最短固頂碼；沒有三碼以內固頂時，使用該字的主碼加第一形輔／調輔。已有漢字首選與字母第 2、3 位保持不變，數字追加在其後；不占用聲聲空桶。
 

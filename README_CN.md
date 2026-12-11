@@ -121,36 +121,36 @@
 
 #### 英数入口
 
-两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + `n`”，其中 `D/X/Y` 分别使用 `db/xk/yj`；五个元音字母使用 `x` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的“原首选”由当前冻结词典与映射计算，完整审计数据见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
+两个 21×26 方案共用同一套字母入口。21 个辅音字母通常使用“字母原键 + `n`”，其中 `D/X/Y` 分别使用 `db/xk/yj`；五个元音字母使用 `x` 载体。入口只借用已有汉字候选的占用桶，不消耗空码；原汉字保持首选，大写、小写字母固定为第 2、3 候选。下表的「保留首选」读取当前两份 fixed 表；「原生首选」表示 ∅ 占位，由原生候选填充，不将历史词频快照中的某个字固定为当前首选。字母映射与历史桶审计见 [字母桶配置](config/shenyun-21x26-letter-buckets.json)。
 
-| 字母 | 输入码 | 原首选 | 字母 | 输入码 | 原首选 |
+| 字母 | 输入码 | 保留首选 | 字母 | 输入码 | 保留首选 |
 | --- | :---: | :---: | --- | :---: | :---: |
-| A | `xe` | 踹 | N | `nn` | 囊 |
+| A | `xe` | 原生首选 | N | `nn` | 原生首选 |
 | B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 胖 |
-| D | `db` | 嗲 | Q | `qn` | 张 |
-| E | `xp` | 吹 | R | `rn` | 让 |
-| F | `fn` | 放 | S | `sn` | 桑 |
+| C | `cn` | 藏 | P | `pn` | 旁 |
+| D | `db` | 原生首选 | Q | `qn` | 张 |
+| E | `xp` | 垂 | R | `rn` | 让 |
+| F | `fn` | 方 | S | `sn` | 原生首选 |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
-| J | `jn` | 昂 | W | `wn` | 养 |
-| K | `kn` | 扛 | X | `xk` | 戳 |
-| L | `ln` | 狼 | Y | `yj` | 嗡 |
+| J | `jn` | 昂 | W | `wn` | 样 |
+| K | `kn` | 康 | X | `xk` | 原生首选 |
+| L | `ln` | 浪 | Y | `yj` | 原生首选 |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
 三套 21×26 方案的 0～10 数字固顶别名均已启用。优先复用对应汉字数字已有的最短固顶码；没有三码以内固顶时，使用该字的主码加第一形辅／调辅。已有汉字首选与字母第 2、3 位保持不变，数字追加在其后；不占用声声空桶。
 
 | 数字 | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `le` | `le` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 零／0 | `lee` | `lee` | `lie` |
+| 一／1 | `w` | `w` | `y` |
 | 二／2 | `jce` | `jca` | `ra` |
-| 三／3 | `s` | `s` | `cm` |
-| 四／4 | `si` | `si` | `cfi` |
-| 五／5 | `yu` | `yu` | `wy` |
+| 三／3 | `so` | `so` | `cm` |
+| 四／4 | `sii` | `sia` | `cfi` |
+| 五／5 | `yue` | `yuu` | `wye` |
 | 六／6 | `lqo` | `lqa` | `lg` |
-| 七／7 | `fie` | `fii` | `qv` |
+| 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
 | 九／9 | `jq` | `jq` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
@@ -242,14 +242,14 @@
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
 | 一／1 | `y` | `y` |
-| 二／2 | `ry` | `ry` |
-| 三／3 | `sn` | `sn` |
+| 二／2 | `ryv` | `rya` |
+| 三／3 | `sn` | `sni` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `whv` | `whu` |
+| 五／5 | `wh` | `whu` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jgu` | `jgu` |
+| 九／9 | `jg` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### 带调双拼：冰雪莲道与冰雪鹮道
@@ -356,7 +356,7 @@
 普通声辅辅、声声、声声辅简词保留标准二字词路径的首选资格；ABA 沿用词频、学习和动态后置，不额外安排人工首选归属。仅少量高频、易记且输出稳定的标点快捷入口可以跨路径让位，逐码清单见[易记入口](docs/easy-shortcuts.md)，规则边界见[短路径归属](docs/shortcut-ownership.md)。
 
 - 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、381 个二码单字、91／105 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
-- 冰雪鹤道另有 114 个三级单字固顶，冰雪鹮道另有 97 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
+- 冰雪鹤道另有 140 个三级单字固顶，冰雪鹮道另有 136 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼现含 443／449 个二码单字、79 个二简词、134／133 个声声辅简词，630 区均含 105 个声辅单字与 520／522 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
 
@@ -960,36 +960,36 @@ Finals use these second keys; `v/van/ve/vn` denote the ü series:
 
 #### Letter and number entry
 
-Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus `n`; `D/X/Y` instead use `db/xk/yj`. The five vowels use the `x` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. “Original first” below is calculated from the current frozen dictionaries and mapping; see the complete [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
+Both 21×26 schemes share one letter-entry map. The 21 consonant letters normally use their own key plus `n`; `D/X/Y` instead use `db/xk/yj`. The five vowels use the `x` carrier. These entries reuse occupied Han-character buckets and consume no vacant codes: the existing Han candidate stays first, with uppercase and lowercase in positions 2 and 3. The preserved first candidate below comes from the current fixed tables. Native first candidate denotes the ∅ placeholder, filled by the native candidate rather than a fixed character from a historical frequency snapshot. Letter mappings and historical bucket audits are in the [letter-bucket configuration](config/shenyun-21x26-letter-buckets.json).
 
-| Letter | Input | Original first | Letter | Input | Original first |
+| Letter | Input | Preserved first | Letter | Input | Preserved first |
 | --- | :---: | :---: | --- | :---: | :---: |
-| A | `xe` | 踹 | N | `nn` | 囊 |
+| A | `xe` | Native first candidate | N | `nn` | Native first candidate |
 | B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 胖 |
-| D | `db` | 嗲 | Q | `qn` | 张 |
-| E | `xp` | 吹 | R | `rn` | 让 |
-| F | `fn` | 放 | S | `sn` | 桑 |
+| C | `cn` | 藏 | P | `pn` | 旁 |
+| D | `db` | Native first candidate | Q | `qn` | 张 |
+| E | `xp` | 垂 | R | `rn` | 让 |
+| F | `fn` | 方 | S | `sn` | Native first candidate |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
-| J | `jn` | 昂 | W | `wn` | 养 |
-| K | `kn` | 扛 | X | `xk` | 戳 |
-| L | `ln` | 狼 | Y | `yj` | 嗡 |
+| J | `jn` | 昂 | W | `wn` | 样 |
+| K | `kn` | 康 | X | `xk` | Native first candidate |
+| L | `ln` | 浪 | Y | `yj` | Native first candidate |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
 All three 21×26 schemes enable fixed numeral aliases from 0 through 10. They reuse the corresponding Han numeral’s shortest fixed code, or its main code plus the first shape or tone auxiliary when no fixed code of at most three keys exists. Existing Han first choices and letter positions 2 and 3 stay in place; digits follow them. No vacant initial-pair bucket is consumed.
 
 | Number | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `le` | `le` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 零／0 | `lee` | `lee` | `lie` |
+| 一／1 | `w` | `w` | `y` |
 | 二／2 | `jce` | `jca` | `ra` |
-| 三／3 | `s` | `s` | `cm` |
-| 四／4 | `si` | `si` | `cfi` |
-| 五／5 | `yu` | `yu` | `wy` |
+| 三／3 | `so` | `so` | `cm` |
+| 四／4 | `sii` | `sia` | `cfi` |
+| 五／5 | `yue` | `yuu` | `wye` |
 | 六／6 | `lqo` | `lqa` | `lg` |
-| 七／7 | `fie` | `fii` | `qv` |
+| 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
 | 九／9 | `jq` | `jq` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
@@ -1081,14 +1081,14 @@ Numbers share the codes of their corresponding Han numerals. When Han candidates
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
 | 一／1 | `y` | `y` |
-| 二／2 | `ry` | `ry` |
-| 三／3 | `sn` | `sn` |
+| 二／2 | `ryv` | `rya` |
+| 三／3 | `sn` | `sni` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `whv` | `whu` |
+| 五／5 | `wh` | `whu` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jgu` | `jgu` |
+| 九／9 | `jg` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### Tone-in-main double pinyin: 冰雪莲道 and 冰雪鹮道
@@ -1193,7 +1193,7 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
 - Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 381 two-key characters, 91/105 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
-- 冰雪鹤道 additionally fixes 114 characters at three keys, and 冰雪鹮道 fixes 97. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
+- 冰雪鹤道 additionally fixes 140 characters at three keys, and 冰雪鹮道 fixes 136. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
 - 冰雪兰道 and 冰雪兰拼 currently hold 443/449 two-key characters, 79 two-key word abbreviations, and 134/133 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 520/522 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
 
@@ -1203,13 +1203,13 @@ This table uses frozen data for the four current production layouts, with KeyTao
 
 Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
 
-| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
+| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | Lower within one ledger; no M-R2/M-T1 ranking |
 | All/written/traditional-initial/final disorder A/I/D/V [2](#en-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
 | Flying-key components (initials/zero-initial groups/finals) [3](#en-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | Lower |
-| FA-1 logic audit [4](#en-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | Higher |
-| LU-v1r logic uniformity [5](#en-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | Higher |
+| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic audit [4](#en-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | Higher |
+| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic uniformity [5](#en-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | Higher |
 | Occupied codes / syllable ratio U/N (399 / 1407 inventory) [6](#en-benchmark-metric-common399UniqueCodes) | 515 / 36.603% | 426 / 30.277% | **399 / 100.000%** ★★ 🔷 🥇 | 355 / 88.972% | **372 / 93.233%** ★ 🔹 | 399 / 100.000% 🥇 | Higher rate within the same inventory |
 | Syllable collision buckets (399 / 1407 inventory) [7](#en-benchmark-metric-common399CollisionBuckets) | 402 | 378 | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | Lower within the same inventory |
 | Affected syllables/rate (399 / 1407 inventory) [8](#en-benchmark-metric-common399AffectedSyllables) | 1294 / 91.969% | 1359 / 96.588% | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | Lower rate within the same inventory |
@@ -1217,17 +1217,17 @@ Awards follow each row's direction and comparability limits. Different memory le
 | S2 completion mean code length [10](#en-benchmark-metric-s2CompletionMeanKeys) | 2.998938 | 3.041963 | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | Lower |
 | S2 completion center time (ms) [11](#en-benchmark-metric-s2CompletionCenterMs) | 203.165 | 209.892 | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | Lower |
 | S2 different-key same-finger rate [12](#en-benchmark-metric-s2DifferentKeySameFingerRate) | 7.255% | 7.653% | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | Lower |
-| CKT v3 completion [13](#en-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | Lower |
-| CKT v4 completion [14](#en-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | Lower |
+| [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) completion [13](#en-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | Lower |
+| [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) completion [14](#en-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | Lower |
 | CKT v5 completion [15](#en-benchmark-metric-cktV5) | **8.616889** 🔷 🥇 | 9.206413 | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | Lower |
 | CKT v5.1 completion [16](#en-benchmark-metric-cktV51) | **8.625747** 🔷 🥇 | 9.201277 | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | Lower |
-| A7E-v3 ensemble equivalent [17](#en-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | Lower |
-| A7E-v4 ensemble equivalent [18](#en-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | Lower |
-| A7E-v5 ensemble equivalent [19](#en-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | Lower |
-| A7E-v6-CW150 [20](#en-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | Lower |
-| Eight-track aggregate selection rate (CKT v4) [21](#en-benchmark-metric-aggregateSelectionRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
-| Eight-track first-auxiliary rate (CKT v4) [22](#en-benchmark-metric-aggregateFirstAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
-| Eight-track second-auxiliary rate (CKT v4) [23](#en-benchmark-metric-aggregateSecondAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
+| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent [17](#en-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | Lower |
+| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent [18](#en-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#en-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | Lower |
+| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent [19](#en-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | Lower |
+| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) [20](#en-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | Lower |
+| Eight-track aggregate selection rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) [21](#en-benchmark-metric-aggregateSelectionRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | Lower |
+| Eight-track first-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) [22](#en-benchmark-metric-aggregateFirstAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | Lower |
+| Eight-track second-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)) [23](#en-benchmark-metric-aggregateSecondAuxRate) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | Lower |
 | Daily left/right load and left share [24](#en-benchmark-metric-dailyLeftRightLoad) | **1099:1050 / 51.140%** 🔷 🥇 | 1281:868 / 59.609% | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | Closer to 50% |
 | Daily same-hand rate [25](#en-benchmark-metric-dailySameHandRate) | 46.347% | 49.232% | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | Lower; not a standalone speed claim |
 | Daily mean effective distance [26](#en-benchmark-metric-dailyMeanEffectiveDistance) | 0.725059 | 0.806019 | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | Lower |
@@ -1299,11 +1299,11 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-metric-logicAuditFA1"></a>
 
-**[4] FA-1 logic audit**：Frequency-weighted dominant-key consistency over four decomposition templates; 100 is full consistency under these templates. Toned variants condition rhymes on tone. This is not learning difficulty or speed.
+**[4] [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic audit**：Frequency-weighted dominant-key consistency over four decomposition templates; 100 is full consistency under these templates. Toned variants condition rhymes on tone. This is not learning difficulty or speed.
 
 <a id="en-benchmark-metric-logicUniformityLUv1r"></a>
 
-**[5] LU-v1r logic uniformity**：Rule-consistency score: 55% factor consistency, 30% rhyme-rule support and 15% onset regularity, out of 100. Toned variants retain templates and weights with tone-conditioned rhymes. Not key-load uniformity.
+**[5] [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic uniformity**：Rule-consistency score: 55% factor consistency, 30% rhyme-rule support and 15% onset regularity, out of 100. Toned variants retain templates and weights with tone-conditioned rhymes. Not key-load uniformity.
 
 <a id="en-benchmark-metric-common399UniqueCodes"></a>
 
@@ -1335,11 +1335,11 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-metric-cktV3"></a>
 
-**[13] CKT v3 completion**：Historical completion model with independent word-length pools, older CKT and auxiliary/selection cognition. Length weights 1:3:1:1, fourth-power normalization, [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. Does not include v4 cross-length competition.
+**[13] [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) completion**：Historical completion model with independent word-length pools, older CKT and auxiliary/selection cognition. Length weights 1:3:1:1, fourth-power normalization, [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. Does not include v4 cross-length competition.
 
 <a id="en-benchmark-metric-cktV4"></a>
 
-**[14] CKT v4 completion**：Model score with native routes, shared four-key pools, staged auxiliaries, scanning and paging. Motor plus cognitive costs are normalized per track against [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and combined by a weighted fourth-power mean. Lower means lower modeled task cost.
+**[14] [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) completion**：Model score with native routes, shared four-key pools, staged auxiliaries, scanning and paging. Motor plus cognitive costs are normalized per track against [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and combined by a weighted fourth-power mean. Lower means lower modeled task cost.
 
 <a id="en-benchmark-metric-cktV5"></a>
 
@@ -1351,31 +1351,31 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-metric-ensembleV3"></a>
 
-**[17] A7E-v3 ensemble equivalent**：Historical A7E-v3 ensemble over frozen contracts, combining public keystroke-equivalent and geometry models. Not completion CKT v3. Compare within this version; missing values are not zero.
+**[17] [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent**：Historical [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble over frozen contracts, combining public keystroke-equivalent and geometry models. Not completion [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md). Compare within this version; missing values are not zero.
 
 <a id="en-benchmark-metric-ensembleV4"></a>
 
-**[18] A7E-v4 ensemble equivalent**：A7E-v4 uses its frozen contract weights, reference frontier and fourth-order generalized mean; public keystroke equivalents and geometry each contribute half. Not CKT v4 or milliseconds.
+**[18] [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent**：[A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) uses its frozen contract weights, reference frontier and fourth-order generalized mean; public keystroke equivalents and geometry each contribute half. Not [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) or milliseconds.
 
 <a id="en-benchmark-metric-ensembleV5"></a>
 
-**[19] A7E-v5 ensemble equivalent**：A7E-v5 scores 20 fixed encoding contracts using older CKT only, with its versioned weights, long-code guard and frozen references. Not native staged-completion CKT v5.
+**[19] [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) ensemble equivalent**：[A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) scores 20 fixed encoding contracts using older CKT only, with its versioned weights, long-code guard and frozen references. Not native staged-completion CKT v5.
 
 <a id="en-benchmark-metric-ensembleV6CW150"></a>
 
-**[20] A7E-v6-CW150**：19 character/word contracts, excluding abstract S2. Each track adds 150 ms × non-first rate to CKT, then uses character/word-balanced weights and a fourth-power mean; [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. 150 ms is a scenario parameter.
+**[20] [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能)**：19 character/word contracts, excluding abstract S2. Each track adds 150 ms × non-first rate to CKT, then uses character/word-balanced weights and a fourth-power mean; [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10. 150 ms is a scenario parameter.
 
 <a id="en-benchmark-metric-aggregateSelectionRate"></a>
 
-**[21] Eight-track aggregate selection rate (CKT v4)**：Frequency mass still non-first at the terminal CKT v4 stage, aggregated over eight shape/tone and length tracks with 1:3:1:1 weights. Not v5.2 selection; toned aggregates remain missing when unpublished.
+**[21] Eight-track aggregate selection rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md))**：Frequency mass still non-first at the terminal [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) stage, aggregated over eight shape/tone and length tracks with 1:3:1:1 weights. Not v5.2 selection; toned aggregates remain missing when unpublished.
 
 <a id="en-benchmark-metric-aggregateFirstAuxRate"></a>
 
-**[22] Eight-track first-auxiliary rate (CKT v4)**：Weighted frequency share needing the first auxiliary in the eight CKT v4 tracks; length weights 1:3:1:1. Lower means fewer such steps, not necessarily faster total input.
+**[22] Eight-track first-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md))**：Weighted frequency share needing the first auxiliary in the eight [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) tracks; length weights 1:3:1:1. Lower means fewer such steps, not necessarily faster total input.
 
 <a id="en-benchmark-metric-aggregateSecondAuxRate"></a>
 
-**[23] Eight-track second-auxiliary rate (CKT v4)**：Weighted frequency share needing the second auxiliary in the eight CKT v4 tracks; weights 1:3:1:1. Denominator is all items, not just those using a first auxiliary.
+**[23] Eight-track second-auxiliary rate ([CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md))**：Weighted frequency share needing the second auxiliary in the eight [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) tracks; weights 1:3:1:1. Denominator is all items, not just those using a first auxiliary.
 
 <a id="en-benchmark-metric-dailyLeftRightLoad"></a>
 
@@ -1419,7 +1419,7 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-metric-legalSyllables"></a>
 
-**[34] Inventory size (untoned / toned)**：399 Common399 syllables untoned, 1407 legal tone-marked syllables toned. Counts encoded objects, not key-space capacity. Descriptive only.
+**[34] Inventory size (untoned / toned)**：399 [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) syllables untoned, 1407 legal tone-marked syllables toned. Counts encoded objects, not key-space capacity. Descriptive only.
 
 <a id="en-benchmark-metric-staticVacancies"></a>
 
@@ -1691,36 +1691,36 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 #### 英數入口
 
-兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + `n`」，其中 `D/X/Y` 分別使用 `db/xk/yj`；五個母音字母使用 `x` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「原首選」由目前凍結詞典與映射計算，完整稽核資料見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
+兩個 21×26 方案共用同一套字母入口。21 個輔音字母通常使用「字母原鍵 + `n`」，其中 `D/X/Y` 分別使用 `db/xk/yj`；五個母音字母使用 `x` 載體。入口只借用已有漢字候選的占用桶，不消耗空碼；原漢字保持首選，大寫、小寫字母固定為第 2、3 候選。下表的「保留首選」讀取目前兩份 fixed 表；「原生首選」表示 ∅ 占位，由原生候選填充，不將歷史詞頻快照中的某個字固定為目前首選。字母映射與歷史桶稽核見[字母桶設定](config/shenyun-21x26-letter-buckets.json)。
 
-| 字母 | 輸入碼 | 原首選 | 字母 | 輸入碼 | 原首選 |
+| 字母 | 輸入碼 | 保留首選 | 字母 | 輸入碼 | 保留首選 |
 | --- | :---: | :---: | --- | :---: | :---: |
-| A | `xe` | 踹 | N | `nn` | 囊 |
+| A | `xe` | 原生首選 | N | `nn` | 原生首選 |
 | B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 胖 |
-| D | `db` | 嗲 | Q | `qn` | 张 |
-| E | `xp` | 吹 | R | `rn` | 让 |
-| F | `fn` | 放 | S | `sn` | 桑 |
+| C | `cn` | 藏 | P | `pn` | 旁 |
+| D | `db` | 原生首選 | Q | `qn` | 张 |
+| E | `xp` | 垂 | R | `rn` | 让 |
+| F | `fn` | 方 | S | `sn` | 原生首選 |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
-| J | `jn` | 昂 | W | `wn` | 养 |
-| K | `kn` | 扛 | X | `xk` | 戳 |
-| L | `ln` | 狼 | Y | `yj` | 嗡 |
+| J | `jn` | 昂 | W | `wn` | 样 |
+| K | `kn` | 康 | X | `xk` | 原生首選 |
+| L | `ln` | 浪 | Y | `yj` | 原生首選 |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
 三套 21×26 方案的 0～10 數字固頂別名均已啟用。優先重用對應漢字數字已有的最短固頂碼；沒有三碼以內固頂時，使用該字的主碼加第一形輔／調輔。已有漢字首選與字母第 2、3 位保持不變，數字追加在其後；不占用聲聲空桶。
 
 | 數字 | 冰雪鶴道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `le` | `le` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 零／0 | `lee` | `lee` | `lie` |
+| 一／1 | `w` | `w` | `y` |
 | 二／2 | `jce` | `jca` | `ra` |
-| 三／3 | `s` | `s` | `cm` |
-| 四／4 | `si` | `si` | `cfi` |
-| 五／5 | `yu` | `yu` | `wy` |
+| 三／3 | `so` | `so` | `cm` |
+| 四／4 | `sii` | `sia` | `cfi` |
+| 五／5 | `yue` | `yuu` | `wye` |
 | 六／6 | `lqo` | `lqa` | `lg` |
-| 七／7 | `fie` | `fii` | `qv` |
+| 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
 | 九／9 | `jq` | `jq` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
@@ -1812,14 +1812,14 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
 | 一／1 | `y` | `y` |
-| 二／2 | `ry` | `ry` |
-| 三／3 | `sn` | `sn` |
+| 二／2 | `ryv` | `rya` |
+| 三／3 | `sn` | `sni` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `whv` | `whu` |
+| 五／5 | `wh` | `whu` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jgu` | `jgu` |
+| 九／9 | `jg` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### 帶調雙拼：冰雪蓮道與冰雪鹮道
@@ -1924,7 +1924,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 ### 固頂、空桶與逐級簡碼
 
 - 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、381 個二碼單字、91／105 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
-- 冰雪鶴道另有 114 個三級單字固頂，冰雪鹮道另有 97 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
+- 冰雪鶴道另有 140 個三級單字固頂，冰雪鹮道另有 136 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼現含 443／449 個二碼單字、79 個二簡詞、134／133 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 520／522 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
 
@@ -1934,13 +1934,13 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
 
-| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
+| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | 同帳本越低越好；不跨 M-R2／M-T1 |
 | 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V [2](#zht-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
 | 飛鍵成分（聲母／零聲母組／韻母） [3](#zht-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
-| FA-1 邏輯稽核 [4](#zht-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
-| LU-v1r 邏輯均勻度 [5](#zht-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越統一 |
+| [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯稽核 [4](#zht-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
+| [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯均勻度 [5](#zht-benchmark-metric-logicUniformityLUv1r) | 75.121291 | 74.831736 | **83.486154** ★★ 🔷 🥇 | **79.385336** ★ 🔹 | 78.897555 | 83.107434 | 越高越統一 |
 | 已占用碼位／音節數比 U/N（399／1407 域） [6](#zht-benchmark-metric-common399UniqueCodes) | 515 / 36.603% | 426 / 30.277% | **399 / 100.000%** ★★ 🔷 🥇 | 355 / 88.972% | **372 / 93.233%** ★ 🔹 | 399 / 100.000% 🥇 | 同音節域按比例越高越好 |
 | 音節重碼桶（399／1407 域） [7](#zht-benchmark-metric-common399CollisionBuckets) | 402 | 378 | **0** ★★ 🔷 🥇 | 43 | **27** ★ 🔹 | 0 🥇 | 同音節域越低越好 |
 | 受影響音節／占比（399／1407 域） [8](#zht-benchmark-metric-common399AffectedSyllables) | 1294 / 91.969% | 1359 / 96.588% | **0 / 0.000%** ★★ 🔷 🥇 | 87 / 21.805% | **54 / 13.534%** ★ 🔹 | 0 / 0.000% 🥇 | 同音節域按比例越低越好 |
@@ -1948,17 +1948,17 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | S2 補全平均碼長 [10](#zht-benchmark-metric-s2CompletionMeanKeys) | 2.998938 | 3.041963 | **2.000000** ★★ 🔷 🥇 | 2.097424 | **2.072546** ★ 🔹 | 2.000000 🥇 | 越低越好 |
 | S2 補全中心時間（ms） [11](#zht-benchmark-metric-s2CompletionCenterMs) | 203.165 | 209.892 | **69.451** ★★ 🔷 🥇 | **89.817** ★ 🔹 | 90.257 | 79.890 | 越低越好 |
 | S2 異鍵同指率 [12](#zht-benchmark-metric-s2DifferentKeySameFingerRate) | 7.255% | 7.653% | **4.642%** ★★ 🔷 🥇 | **5.989%** ★ 🔹 | 11.638% | 11.343% | 越低越好 |
-| 綜合補全 CKT v3 [13](#zht-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
-| 綜合補全 CKT v4 [14](#zht-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
+| 綜合補全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md) [13](#zht-benchmark-metric-cktV3) | **8.577115** 🔷 🥇 | **8.923912** 🔹 | **9.589625** ★★ | **9.685188** ★ | 10.000000 | 9.461105 | 越低越好 |
+| 綜合補全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) [14](#zht-benchmark-metric-cktV4) | **8.683308** 🔷 🥇 | 9.238595 | **9.080591** ★★ 🔹 | **9.576771** ★ | 10.000000 | 9.184607 | 越低越好 |
 | 綜合補全 CKT v5 [15](#zht-benchmark-metric-cktV5) | **8.616889** 🔷 🥇 | 9.206413 | **9.092312** ★★ 🔹 | **9.578674** ★ | 10.000000 | 9.195422 | 越低越好 |
 | 綜合補全 CKT v5.1 [16](#zht-benchmark-metric-cktV51) | **8.625747** 🔷 🥇 | 9.201277 | **9.101838** ★★ 🔹 | **9.578674** ★ | 9.999357 | 9.202834 | 越低越好 |
-| A7E-v3 系綜當量 [17](#zht-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
-| A7E-v4 系綜當量 [18](#zht-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
-| A7E-v5 系綜當量 [19](#zht-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
-| A7E-v6-CW150 [20](#zht-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
-| 八軌綜合選重率（CKT v4） [21](#zht-benchmark-metric-aggregateSelectionRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
-| 八軌第一輔鍵率（CKT v4） [22](#zht-benchmark-metric-aggregateFirstAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
-| 八軌第二輔鍵率（CKT v4） [23](#zht-benchmark-metric-aggregateSecondAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
+| [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 [17](#zht-benchmark-metric-ensembleV3) | 10.836324 | 10.987518 | **10.621373** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.740028** ★ 🔹 | 10.519452 🥇 | 越低越好 |
+| [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 [18](#zht-benchmark-metric-ensembleV4) | 10.882708 | 11.046503 | **10.684496** ★★ 🔷 | —[?](#zht-benchmark-missing) | **10.805830** ★ 🔹 | 10.583290 🥇 | 越低越好 |
+| [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量 [19](#zht-benchmark-metric-ensembleV5) | **10.034586** 🔷 🥇 | 10.419670 | **10.315249** ★★ 🔹 | **11.108142** ★ | 11.478960 | 11.091225 | 越低越好 |
+| [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) [20](#zht-benchmark-metric-ensembleV6CW150) | **8.358413** 🔷 🥇 | **8.695485** 🔹 | **9.368877** ★★ | **9.830891** ★ | 10.000000 | 9.589632 | 越低越好 |
+| 八軌綜合選重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [21](#zht-benchmark-metric-aggregateSelectionRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **0.609%** ★★ 🔷 | **1.230%** ★ 🔹 | 1.532% | 0.572% 🥇 | 越低越好 |
+| 八軌第一輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [22](#zht-benchmark-metric-aggregateFirstAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **20.616%** ★★ 🔷 | **24.796%** ★ 🔹 | 26.413% | 19.746% 🥇 | 越低越好 |
+| 八軌第二輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)） [23](#zht-benchmark-metric-aggregateSecondAuxRate) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | **4.387%** ★★ 🔷 | **6.310%** ★ 🔹 | 7.201% | 4.158% 🥇 | 越低越好 |
 | 日常左右手負載／左手占比 [24](#zht-benchmark-metric-dailyLeftRightLoad) | **1099:1050 / 51.140%** 🔷 🥇 | 1281:868 / 59.609% | **997:1152 / 46.394%** ★ | 1258:891 / 58.539% | **1121:1028 / 52.164%** ★★ 🔹 | 1004:1145 / 46.719% | 越接近 50% 越平衡 |
 | 日常同手率 [25](#zht-benchmark-metric-dailySameHandRate) | 46.347% | 49.232% | **39.739%** ★★ 🔷 🥇 | 47.929% | **45.882%** ★ 🔹 | 45.416% | 越低越好；非獨立速度結論 |
 | 日常平均有效距離 [26](#zht-benchmark-metric-dailyMeanEffectiveDistance) | 0.725059 | 0.806019 | **0.685068** ★ 🔹 | 0.697238 | **0.679555** ★★ 🔷 🥇 | 0.701172 | 越低越好 |
@@ -2010,9 +2010,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 四碼五截面平均跨詞長受影響率 [72](#zht-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 | 四碼五截面平均跨詞長首選損失率 [73](#zht-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 
-★★／★：無調方案中除首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
+★★／★：無調方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
 
-CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
 
 #### 本表指標註釋（繁體中文）
 
@@ -2030,11 +2030,11 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-metric-logicAuditFA1"></a>
 
-**[4] FA-1 邏輯稽核**：按四種拆分模板分組，統計組內最常見物理鍵所覆蓋的頻率比例；100 表示該稽核模板下完全一致。帶調把韻部條件化為「韻部＋聲調」；高分不等於易學程度或速度。
+**[4] [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯稽核**：按四種拆分模板分組，統計組內最常見物理鍵所覆蓋的頻率比例；100 表示該稽核模板下完全一致。帶調把韻部條件化為「韻部＋聲調」；高分不等於易學程度或速度。
 
 <a id="zht-benchmark-metric-logicUniformityLUv1r"></a>
 
-**[5] LU-v1r 邏輯均勻度**：規則一致性綜合分：55% 因子一致、30% 韻部規則支持、15% 聲類規則性，滿分 100。帶調沿用模板及權重並條件化韻部；不是鍵頻均勻度。
+**[5] [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯均勻度**：規則一致性綜合分：55% 因子一致、30% 韻部規則支持、15% 聲類規則性，滿分 100。帶調沿用模板及權重並條件化韻部；不是鍵頻均勻度。
 
 <a id="zht-benchmark-metric-common399UniqueCodes"></a>
 
@@ -2066,11 +2066,11 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-metric-cktV3"></a>
 
-**[13] 綜合補全 CKT v3**：逐詞長獨立候選池的歷史補全成本模型，使用舊 CKT 與輔碼、選重認知成本，按 1:3:1:1 詞長權重及四次冪歸一化彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 為 10；不含 v4 的跨詞長聯合競爭。
+**[13] 綜合補全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)**：逐詞長獨立候選池的歷史補全成本模型，使用舊 CKT 與輔碼、選重認知成本，按 1:3:1:1 詞長權重及四次冪歸一化彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 為 10；不含 v4 的跨詞長聯合競爭。
 
 <a id="zht-benchmark-metric-cktV4"></a>
 
-**[14] 綜合補全 CKT v4**：引入原生路由、四碼聯合候選池、逐級補輔、掃描和翻頁成本的模型分。運動耗時＋認知耗時逐軌相對 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 歸一化，再取加權四次冪均值；越低代表本模型任務成本越小。
+**[14] 綜合補全 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)**：引入原生路由、四碼聯合候選池、逐級補輔、掃描和翻頁成本的模型分。運動耗時＋認知耗時逐軌相對 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 歸一化，再取加權四次冪均值；越低代表本模型任務成本越小。
 
 <a id="zht-benchmark-metric-cktV5"></a>
 
@@ -2082,31 +2082,31 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-metric-ensembleV3"></a>
 
-**[17] A7E-v3 系綜當量**：A7E-v3 為該歷史版本對凍結編碼合同的綜合當量，混合公開擊鍵當量與幾何模型；不是補全 CKT v3。僅同版本同口徑橫比，缺測不補零。
+**[17] [A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量**：[A7E-v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 為該歷史版本對凍結編碼合同的綜合當量，混合公開擊鍵當量與幾何模型；不是補全 [CKT v3](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)。僅同版本同口徑橫比，缺測不補零。
 
 <a id="zht-benchmark-metric-ensembleV4"></a>
 
-**[18] A7E-v4 系綜當量**：A7E-v4 按本代凍結權重、參考前沿及四階廣義均值彙總，公開擊鍵當量與幾何模型各占一半。不是 CKT v4，也不是毫秒。
+**[18] [A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量**：[A7E-v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 按本代凍結權重、參考前沿及四階廣義均值彙總，公開擊鍵當量與幾何模型各占一半。不是 [CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)，也不是毫秒。
 
 <a id="zht-benchmark-metric-ensembleV5"></a>
 
-**[19] A7E-v5 系綜當量**：A7E-v5 僅用舊 CKT 對 20 個固定編碼合同計分，沿用本代權重、長碼保護和凍結參考；不是原生逐級補全 CKT v5。
+**[19] [A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 系綜當量**：[A7E-v5](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 僅用舊 CKT 對 20 個固定編碼合同計分，沿用本代權重、長碼保護和凍結參考；不是原生逐級補全 CKT v5。
 
 <a id="zht-benchmark-metric-ensembleV6CW150"></a>
 
-**[20] A7E-v6-CW150**：19 個字詞合同（不含抽象 S2），各軌 CKT 加「150 ms×非首選率」，按字詞平衡權重及四次冪均值彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；150 ms 是情景參數。
+**[20] [A7E-v6-CW150](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能)**：19 個字詞合同（不含抽象 S2），各軌 CKT 加「150 ms×非首選率」，按字詞平衡權重及四次冪均值彙總，[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)=10；150 ms 是情景參數。
 
 <a id="zht-benchmark-metric-aggregateSelectionRate"></a>
 
-**[21] 八軌綜合選重率（CKT v4）**：CKT v4 終止階段仍不是首選的頻率質量占比；在形／調輔兩模式、單字至四字八軌中按 1:3:1:1 彙總。不是 v5.2 選重率；帶調缺少對應彙總時留空。
+**[21] 八軌綜合選重率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 終止階段仍不是首選的頻率質量占比；在形／調輔兩模式、單字至四字八軌中按 1:3:1:1 彙總。不是 v5.2 選重率；帶調缺少對應彙總時留空。
 
 <a id="zht-benchmark-metric-aggregateFirstAuxRate"></a>
 
-**[22] 八軌第一輔鍵率（CKT v4）**：CKT v4 八軌中實際需要第一輔鍵的頻率加權比例，詞長權重 1:3:1:1；較低表示較少觸發該步驟，不代表總體速度一定更快。
+**[22] 八軌第一輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 八軌中實際需要第一輔鍵的頻率加權比例，詞長權重 1:3:1:1；較低表示較少觸發該步驟，不代表總體速度一定更快。
 
 <a id="zht-benchmark-metric-aggregateSecondAuxRate"></a>
 
-**[23] 八軌第二輔鍵率（CKT v4）**：CKT v4 八軌中實際需要第二輔鍵的頻率加權比例，詞長權重 1:3:1:1；它是所有詞條中的比例，不是已用第一輔詞條中的條件比例。
+**[23] 八軌第二輔鍵率（[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)）**：[CKT v4](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 八軌中實際需要第二輔鍵的頻率加權比例，詞長權重 1:3:1:1；它是所有詞條中的比例，不是已用第一輔詞條中的條件比例。
 
 <a id="zht-benchmark-metric-dailyLeftRightLoad"></a>
 
@@ -2150,7 +2150,7 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-metric-legalSyllables"></a>
 
-**[34] 音節域大小（無調／帶調）**：無調採用 Common399 的 399 個音節，帶調採用 1407 個合法帶調音節；這是被編碼對象的數量，不是鍵域容量，不單獨判優。
+**[34] 音節域大小（無調／帶調）**：無調採用 [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 個音節，帶調採用 1407 個合法帶調音節；這是被編碼對象的數量，不是鍵域容量，不單獨判優。
 
 <a id="zht-benchmark-metric-staticVacancies"></a>
 
