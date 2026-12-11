@@ -58,6 +58,10 @@ plugin({
 			{ filter: /generate_full_benchmark_reports\.ts$/u },
 			({ path }) => {
 				let source = readFileSync(path, "utf8");
+				source = source.replace(
+					/\t{5}\/\/ BEGIN terminal abbreviation pruning\n[\s\S]*?\t{5}\/\/ END terminal abbreviation pruning\n/u,
+					"",
+				);
 				const marker =
 					"\t\t\t\t\tconst trigger = shifted ? `⇧${generated.trigger}` : generated.trigger;";
 				assert.equal(

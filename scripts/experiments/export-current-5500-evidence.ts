@@ -106,6 +106,9 @@ const evidence = {
 	artifacts,
 	profiles,
 	terminalAbbreviationAudits,
+	pruningMigration: existsSync(join(base, "pruning-migration.json"))
+		? json(join(base, "pruning-migration.json"))
+		: undefined,
 	prefixInferenceAudit: json(join(base, "prefix-inference-audit.json")),
 	baselineAudits: [
 		"baseline-audit-nov26.json",
@@ -132,6 +135,13 @@ const speedLines = [
 	"| 方案 | 对照阶段 | 每种算法检查数 | 原算法 ms | 复用版 ms | 阶段耗时变化 |",
 	"| --- | --- | ---: | ---: | ---: | ---: |",
 ];
+if (evidence.pruningMigration)
+	speedLines.splice(
+		3,
+		0,
+		"六套已完成方案经原版／剪枝版完整缓存对照，候选池与逐行路径完全一致后迁入本批次；原批次继续保留。未完成方案只复用同部署、同查询器的原始观测，重新生成并独立回放。输入清单只改变生成器中的严格支配剪枝块，部署、词典、DLL和查询实现未改，逐文件迁移回执随封存证据保存。",
+		"",
+	);
 for (const profile of profiles) {
 	const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === profile.id)!;
 	const optimized =
@@ -167,7 +177,10 @@ speedLines.push(
 );
 if (terminalAbbreviationAudits.length) {
 	speedLines.push(
-		"严格支配剪枝另做只读生成器对照：对结构略码的末端派生，仅在同词、同首键、同选重数下，已有已验证路径的显式确认上界严格小于新路径最低成本时跳过提交查询；选重优先时也允许已有更少选重的已验证路径支配。可能继续派生目标尾字的路径保留。下列原版和试验版的完整候选池、逐行路径、总键数与选重数 SHA-256／数值均一致；只报告少发的回调请求，不能等同于少调用引擎或全程耗时收益，本轮冻结采集未接入。",
+		"严格支配剪枝另做只读生成器对照：对结构略码的末端派生，仅在同词、同首键、同选重数下，已有已验证路径的显式确认上界严格小于新路径最低成本时跳过提交查询；选重优先时也允许已有更少选重的已验证路径支配。可能继续派生目标尾字的路径保留。下列原版和试验版的完整候选池、逐行路径、总键数与选重数 SHA-256／数值均一致；只报告少发的回调请求，不能等同于少调用引擎或全程耗时收益。" +
+			(evidence.pruningMigration
+				? "六套完成方案通过对照后，新批次将该裁剪接入未完成方案；已完成项按等价证明迁移。"
+				: "本轮冻结采集未接入。"),
 		"",
 		"| 方案 | 原提交回调 | 试验提交回调 | 跳过派生 | 有效路径与全句结果 |",
 		"| --- | ---: | ---: | ---: | --- |",

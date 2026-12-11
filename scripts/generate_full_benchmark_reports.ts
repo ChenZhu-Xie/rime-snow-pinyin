@@ -447,6 +447,23 @@ export function buildAlternatives(
 				for (const alternative of baseAlternatives) {
 					const shifted = /^[A-Z]$/u.test(generated.trigger);
 					const trigger = shifted ? `⇧${generated.trigger}` : generated.trigger;
+					// BEGIN terminal abbreviation pruning
+					if (
+						commitOracle &&
+						process.env.BENCHMARK_PHYSICAL === "1" &&
+						terminalConnectorDominated(
+							alternatives.get(generated.word) ?? [],
+							alternative.displayCode + trigger,
+							alternative.selectionCount,
+							alternative.keyCost + (shifted ? 2 : 1),
+							[...suffixOutputCodes(scheme)].some(([tail]) =>
+								targetWords.has(generated.word + tail),
+							),
+							process.env.BENCHMARK_SHORTEST !== "1",
+						)
+					)
+						continue;
+					// END terminal abbreviation pruning
 					add({
 						word: generated.word,
 						displayCode: alternative.displayCode + trigger,
