@@ -110,7 +110,7 @@ stroke:
   enable_completion: true
   prefix: "u"
   suffix: "'"
-  tips: 〔笔画·部件〕
+  tips: 〔笔·部件〕
   preedit_format:
     - xlit/eiuoa/一丨丿丶乙/
   comment_format:
