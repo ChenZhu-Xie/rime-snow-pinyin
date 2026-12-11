@@ -1606,6 +1606,3216 @@
           }
         }
       ]
+    },
+    {
+      "id": "20261209T095108Z-28476b6-5ccf88",
+      "archiveBranch": "main",
+      "archiveHead": "28476b688fbd6f7833baa3e5ca9bb8d451029c4f",
+      "documentation": "docs/cold-storage-round8.md",
+      "documentationReceipt": "completion.json",
+      "indexSha256": "bc054607cd1649d14911cdfed665d75c53fff421dc5df11ec3f5a1502cc0ee5b",
+      "bundles": [
+        {
+          "name": "repository",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/bundles/repository.bundle",
+          "bytes": 95087123,
+          "sha256": "aee0fb4e99655bd5124438749ff30bb9cc1bc145a589f27a5ab1e98ef2216f71",
+          "prerequisiteFreeVerified": true,
+          "sourceHead": "28476b688fbd6f7833baa3e5ca9bb8d451029c4f",
+          "heads": "ad30f660b098da27ff3b735d69ba75fe70baf946 refs/heads/audit/hepin-six-key-coverage\n85d2c10da466c33e96f192db538a8ba5414dabdc refs/heads/codex/ckt6-production-score\ndac32745b7a74cc837872869081fe0e458eb3572 refs/heads/codex/everyday-shortcuts-20261202\nb416010c0ee1c097aad5892767a296aa1ddc9e26 refs/heads/codex/huandao-rp34-er\nec83e35cbc7ca3d7321617ed16c75c0f532edc38 refs/heads/codex/liandao-wsx4-nv-qr\na138b769f98eca54411c1d89712d41b7b4d28e14 refs/heads/codex/merge-upstream-main-20261013\n068aa5a332107e124e73d7dff8d7fa525c2b7be4 refs/heads/codex/merge-upstream-main-20261013-v2\na573616c341b15efbdda4bb4dddff82b5d4f0adf refs/heads/codex/merge-upstream-main-20261028\nfb89a7457eb0bdf72933cbfed5993fc63f721e96 refs/heads/codex/next-generation-shuangpin\n38b66f31658a99ac66069ac1f2530deee7363dd4 refs/heads/codex/shenyun-r10-21x26\n27d592396c2692e4819a93d3f43aec3574ef8bea refs/heads/codex/verified-mira-runtimes\n70b618fdf415c847632638e681417f151de41c7e refs/heads/feat/logical-code-navigation\n39c7b8b1841b2e550e94bd8ef3d53ef135d35843 refs/heads/feat/restore-rc26-hedao-hepin\n2545c6b8c547e351612626a71bf373932453661c refs/heads/feat/shengbi-21x21\n65457f59eb7e97f576b8ab9d4acf69c1db3fa1dc refs/heads/feat/snow-jiandao-toned\n7008a48c99c75eea8f10c0769184ec0e90a472d9 refs/heads/feat/snow-liandao-cr-lan\nd52712528504264c370e47f09ba59a9b48cb63e2 refs/heads/feat/snow-zhudao\nc1d6ba0ad321ae056ca655ebfe60e64c7306afe2 refs/heads/feat/um40-hedao-hepin\n4ddd60336b32d573fdf2079e65b5df7e4d82ad53 refs/heads/feat/word-length-selection\n78ccdbc2dbca5966887142d2c1eb7011d845b633 refs/heads/fix/qingyun-reverse\n28476b688fbd6f7833baa3e5ca9bb8d451029c4f refs/heads/main\nf007905daeb7fec1ba12d3b262d42c789c06b93b refs/heads/trial/pending-connectors\n48e3d0b61c90708eed6c221250d0bb41b7c9da55 refs/remotes/origin/HEAD\n4536e1d17f750f39a57d86e5c8e13ae9eedd3ba4 refs/remotes/origin/audit/hepin-six-key-coverage\n85d2c10da466c33e96f192db538a8ba5414dabdc refs/remotes/origin/codex/ckt6-production-score\ndac32745b7a74cc837872869081fe0e458eb3572 refs/remotes/origin/codex/everyday-shortcuts-20261202\na138b769f98eca54411c1d89712d41b7b4d28e14 refs/remotes/origin/codex/merge-upstream-main-20261013\n068aa5a332107e124e73d7dff8d7fa525c2b7be4 refs/remotes/origin/codex/merge-upstream-main-20261013-v2\na573616c341b15efbdda4bb4dddff82b5d4f0adf refs/remotes/origin/codex/merge-upstream-main-20261028\nfb89a7457eb0bdf72933cbfed5993fc63f721e96 refs/remotes/origin/codex/next-generation-shuangpin\n38b66f31658a99ac66069ac1f2530deee7363dd4 refs/remotes/origin/codex/shenyun-r10-21x26\n9805c48568ce5b5ad80a9ac849382f496d5fb624 refs/remotes/origin/diagnose/upstream-qingyun-20261105\n70b618fdf415c847632638e681417f151de41c7e refs/remotes/origin/feat/logical-code-navigation\n39c7b8b1841b2e550e94bd8ef3d53ef135d35843 refs/remotes/origin/feat/restore-rc26-hedao-hepin\n2545c6b8c547e351612626a71bf373932453661c refs/remotes/origin/feat/shengbi-21x21\n65457f59eb7e97f576b8ab9d4acf69c1db3fa1dc refs/remotes/origin/feat/snow-jiandao-toned\n7008a48c99c75eea8f10c0769184ec0e90a472d9 refs/remotes/origin/feat/snow-liandao-cr-lan\nd52712528504264c370e47f09ba59a9b48cb63e2 refs/remotes/origin/feat/snow-zhudao\nc1d6ba0ad321ae056ca655ebfe60e64c7306afe2 refs/remotes/origin/feat/um40-hedao-hepin\n4ddd60336b32d573fdf2079e65b5df7e4d82ad53 refs/remotes/origin/feat/word-length-selection\n7b982ea03256f865f71a6fffd97f245f54dfc917 refs/remotes/origin/fix/liandao-full-aux-scan\n78ccdbc2dbca5966887142d2c1eb7011d845b633 refs/remotes/origin/fix/qingyun-reverse\n48e3d0b61c90708eed6c221250d0bb41b7c9da55 refs/remotes/origin/main\nf007905daeb7fec1ba12d3b262d42c789c06b93b refs/remotes/origin/trial/pending-connectors\n89a9590acd8355232a3717ce4379388911a94d26 refs/remotes/upstream-tags/v0.1.0\n4d55c1e48ebaa49c331d85ba09e6b1469eaf09d0 refs/remotes/upstream-tags/v0.2.0\n16034c42340c4d6795f78c7b730763b9c8b73fcb refs/remotes/upstream-tags/v0.2.0-rc.1\n7ac437f1bd4b3cccc662eca36109755866b4ffca refs/remotes/upstream-tags/v0.2.0-rc.2\n2225cbeb46b6cff9d7cb3f149a86b715ed4d2a58 refs/remotes/upstream-tags/v0.2.0-rc.3\n89f3610d895cbd8302d5b536be98a28f62f19a19 refs/remotes/upstream-tags/v0.2.0-rc.4\neeb16adb3983d33dcde27559413963fb524176dc refs/remotes/upstream-tags/v0.2.1\n012a606d7997733984a1588a2cfcd270cd664e1f refs/remotes/upstream-tags/v0.2.2\n9a32187f14280dc2d3ffb8a1372858161eff2a8b refs/remotes/upstream-tags/v0.2.3\nc366d82385166f52a72734bffd2d31eb88fd2d19 refs/remotes/upstream-tags/v0.2.4\n1b3fda46c9245df2c20f5e85821839b4322dec76 refs/remotes/upstream-tags/v0.2.5\n06ab5f55ac4f62cac88274f476af48c417b19b4e refs/remotes/upstream-tags/v0.3.0\n3f13af30a19bb0e6e369e477eaa2993df646ab21 refs/remotes/upstream-tags/v0.3.1\n1ca9f223e12e8ea99e397472c393187a12ca6afd refs/remotes/upstream-tags/v0.3.10\nf697667041bd0d411051d956c78daf7046ae2526 refs/remotes/upstream-tags/v0.3.11\nf6e760cdcc842ed479f3da03d87c7c86ea6323c7 refs/remotes/upstream-tags/v0.3.12\n99684002c9472a59517a85154a9e9cd4852111cd refs/remotes/upstream-tags/v0.3.13\ne23f78387023f62a6eacf4f6fa813be76948b9ef refs/remotes/upstream-tags/v0.3.14\nf66cecdb3b01be6ea782bf2adfeabbf49361212f refs/remotes/upstream-tags/v0.3.2\n2f4425d1b80b043d4ff7b269acdab179d9d92d59 refs/remotes/upstream-tags/v0.3.3\n5c6ca34c573eddd809250a0ea68d8f744991728c refs/remotes/upstream-tags/v0.3.4\nbc23e24eff39ca5d9b1929ffc3241fc711b573a1 refs/remotes/upstream-tags/v0.3.5\n8e87a323aed7f290595e974007024cd944c8cc5d refs/remotes/upstream-tags/v0.3.6\n73e24487aaa9732d53df35c8ee81611be88b3d95 refs/remotes/upstream-tags/v0.3.7\ne035ce73d491b3e58a72af383cdb5147c9893117 refs/remotes/upstream-tags/v0.3.8\n340168ab05d3fa8bc1112206555cbaad6ffa19e2 refs/remotes/upstream-tags/v0.3.9\nec256a5d0bcef3862f7badfd53707b6db0935e4d refs/remotes/upstream/main\nd7c77c73800aa6cebb362bb0545e687c7f47c435 refs/stash\n89a9590acd8355232a3717ce4379388911a94d26 refs/tags/upstream/v0.1.0\n4d55c1e48ebaa49c331d85ba09e6b1469eaf09d0 refs/tags/upstream/v0.2.0\n16034c42340c4d6795f78c7b730763b9c8b73fcb refs/tags/upstream/v0.2.0-rc.1\n7ac437f1bd4b3cccc662eca36109755866b4ffca refs/tags/upstream/v0.2.0-rc.2\n2225cbeb46b6cff9d7cb3f149a86b715ed4d2a58 refs/tags/upstream/v0.2.0-rc.3\n89f3610d895cbd8302d5b536be98a28f62f19a19 refs/tags/upstream/v0.2.0-rc.4\neeb16adb3983d33dcde27559413963fb524176dc refs/tags/upstream/v0.2.1\n012a606d7997733984a1588a2cfcd270cd664e1f refs/tags/upstream/v0.2.2\n9a32187f14280dc2d3ffb8a1372858161eff2a8b refs/tags/upstream/v0.2.3\nc366d82385166f52a72734bffd2d31eb88fd2d19 refs/tags/upstream/v0.2.4\n1b3fda46c9245df2c20f5e85821839b4322dec76 refs/tags/upstream/v0.2.5\n06ab5f55ac4f62cac88274f476af48c417b19b4e refs/tags/upstream/v0.3.0\n3f13af30a19bb0e6e369e477eaa2993df646ab21 refs/tags/upstream/v0.3.1\n1ca9f223e12e8ea99e397472c393187a12ca6afd refs/tags/upstream/v0.3.10\nf697667041bd0d411051d956c78daf7046ae2526 refs/tags/upstream/v0.3.11\nf6e760cdcc842ed479f3da03d87c7c86ea6323c7 refs/tags/upstream/v0.3.12\nf66cecdb3b01be6ea782bf2adfeabbf49361212f refs/tags/upstream/v0.3.2\n2f4425d1b80b043d4ff7b269acdab179d9d92d59 refs/tags/upstream/v0.3.3\n5c6ca34c573eddd809250a0ea68d8f744991728c refs/tags/upstream/v0.3.4\nbc23e24eff39ca5d9b1929ffc3241fc711b573a1 refs/tags/upstream/v0.3.5\n8e87a323aed7f290595e974007024cd944c8cc5d refs/tags/upstream/v0.3.6\n73e24487aaa9732d53df35c8ee81611be88b3d95 refs/tags/upstream/v0.3.7\ne035ce73d491b3e58a72af383cdb5147c9893117 refs/tags/upstream/v0.3.8\n340168ab05d3fa8bc1112206555cbaad6ffa19e2 refs/tags/upstream/v0.3.9\n89a9590acd8355232a3717ce4379388911a94d26 refs/tags/v0.1.0\n4d55c1e48ebaa49c331d85ba09e6b1469eaf09d0 refs/tags/v0.2.0\n16034c42340c4d6795f78c7b730763b9c8b73fcb refs/tags/v0.2.0-rc.1\n7ac437f1bd4b3cccc662eca36109755866b4ffca refs/tags/v0.2.0-rc.2\n2225cbeb46b6cff9d7cb3f149a86b715ed4d2a58 refs/tags/v0.2.0-rc.3\n89f3610d895cbd8302d5b536be98a28f62f19a19 refs/tags/v0.2.0-rc.4\neeb16adb3983d33dcde27559413963fb524176dc refs/tags/v0.2.1\n012a606d7997733984a1588a2cfcd270cd664e1f refs/tags/v0.2.2\n9a32187f14280dc2d3ffb8a1372858161eff2a8b refs/tags/v0.2.3\nc366d82385166f52a72734bffd2d31eb88fd2d19 refs/tags/v0.2.4\n1b3fda46c9245df2c20f5e85821839b4322dec76 refs/tags/v0.2.5\n06ab5f55ac4f62cac88274f476af48c417b19b4e refs/tags/v0.3.0\n3f13af30a19bb0e6e369e477eaa2993df646ab21 refs/tags/v0.3.1\n3207a5d64a26f711fd684c92b566ba6b0df83d32 refs/tags/v0.3.10\nf697667041bd0d411051d956c78daf7046ae2526 refs/tags/v0.3.11\nf6e760cdcc842ed479f3da03d87c7c86ea6323c7 refs/tags/v0.3.12\n655c5f1c8d381b1c53114eae94b1ad1199915aee refs/tags/v0.3.13\n132bd1cf858ae44fda25406617f4c3c46256658c refs/tags/v0.3.14\nf66cecdb3b01be6ea782bf2adfeabbf49361212f refs/tags/v0.3.2\n2f4425d1b80b043d4ff7b269acdab179d9d92d59 refs/tags/v0.3.3\n5c6ca34c573eddd809250a0ea68d8f744991728c refs/tags/v0.3.4\nbc23e24eff39ca5d9b1929ffc3241fc711b573a1 refs/tags/v0.3.5\n8e87a323aed7f290595e974007024cd944c8cc5d refs/tags/v0.3.6\n73e24487aaa9732d53df35c8ee81611be88b3d95 refs/tags/v0.3.7\ne035ce73d491b3e58a72af383cdb5147c9893117 refs/tags/v0.3.8\n78596700656283cc11703d3863cb98541751325c refs/tags/v0.3.9\n89a9590acd8355232a3717ce4379388911a94d26 refs/upstream-tags/v0.1.0\n4d55c1e48ebaa49c331d85ba09e6b1469eaf09d0 refs/upstream-tags/v0.2.0\n16034c42340c4d6795f78c7b730763b9c8b73fcb refs/upstream-tags/v0.2.0-rc.1\n7ac437f1bd4b3cccc662eca36109755866b4ffca refs/upstream-tags/v0.2.0-rc.2\n2225cbeb46b6cff9d7cb3f149a86b715ed4d2a58 refs/upstream-tags/v0.2.0-rc.3\n89f3610d895cbd8302d5b536be98a28f62f19a19 refs/upstream-tags/v0.2.0-rc.4\neeb16adb3983d33dcde27559413963fb524176dc refs/upstream-tags/v0.2.1\n012a606d7997733984a1588a2cfcd270cd664e1f refs/upstream-tags/v0.2.2\n9a32187f14280dc2d3ffb8a1372858161eff2a8b refs/upstream-tags/v0.2.3\nc366d82385166f52a72734bffd2d31eb88fd2d19 refs/upstream-tags/v0.2.4\n1b3fda46c9245df2c20f5e85821839b4322dec76 refs/upstream-tags/v0.2.5\n06ab5f55ac4f62cac88274f476af48c417b19b4e refs/upstream-tags/v0.3.0\n3f13af30a19bb0e6e369e477eaa2993df646ab21 refs/upstream-tags/v0.3.1\n1ca9f223e12e8ea99e397472c393187a12ca6afd refs/upstream-tags/v0.3.10\nf697667041bd0d411051d956c78daf7046ae2526 refs/upstream-tags/v0.3.11\nf6e760cdcc842ed479f3da03d87c7c86ea6323c7 refs/upstream-tags/v0.3.12\n99684002c9472a59517a85154a9e9cd4852111cd refs/upstream-tags/v0.3.13\ne23f78387023f62a6eacf4f6fa813be76948b9ef refs/upstream-tags/v0.3.14\nf66cecdb3b01be6ea782bf2adfeabbf49361212f refs/upstream-tags/v0.3.2\n2f4425d1b80b043d4ff7b269acdab179d9d92d59 refs/upstream-tags/v0.3.3\n5c6ca34c573eddd809250a0ea68d8f744991728c refs/upstream-tags/v0.3.4\nbc23e24eff39ca5d9b1929ffc3241fc711b573a1 refs/upstream-tags/v0.3.5\n8e87a323aed7f290595e974007024cd944c8cc5d refs/upstream-tags/v0.3.6\n73e24487aaa9732d53df35c8ee81611be88b3d95 refs/upstream-tags/v0.3.7\ne035ce73d491b3e58a72af383cdb5147c9893117 refs/upstream-tags/v0.3.8\n340168ab05d3fa8bc1112206555cbaad6ffa19e2 refs/upstream-tags/v0.3.9\n28476b688fbd6f7833baa3e5ca9bb8d451029c4f HEAD\n85d2c10da466c33e96f192db538a8ba5414dabdc worktrees/rime-snow-pinyin-ckt6-score/HEAD\nb416010c0ee1c097aad5892767a296aa1ddc9e26 worktrees/rime-snow-pinyin-huandao-rp34-er/HEAD\nec83e35cbc7ca3d7321617ed16c75c0f532edc38 worktrees/rime-snow-pinyin-landao-wsx4/HEAD\n27d592396c2692e4819a93d3f43aec3574ef8bea worktrees/rime-snow-pinyin-mira-runtimes/HEAD\ndac32745b7a74cc837872869081fe0e458eb3572 worktrees/rime-snow-pinyin-shortcuts/HEAD"
+        },
+        {
+          "name": "rime-ice",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/bundles/rime-ice.bundle",
+          "bytes": 248737468,
+          "sha256": "67c4ba29e481f737782e6e045f083b5892b98cb19f38e95c79566718da0ab492",
+          "prerequisiteFreeVerified": true,
+          "sourceHead": "18b74f86df44282c6d00cd09af5e497e011f2521",
+          "heads": "99662ba01e3affa6a0f009174ca530b887bac3b6 refs/heads/main\n99662ba01e3affa6a0f009174ca530b887bac3b6 refs/remotes/origin/HEAD\n99662ba01e3affa6a0f009174ca530b887bac3b6 refs/remotes/origin/main\nea7770e408ffebada5da5079f4af0275837a3591 refs/tags/2024.05.21\nea74e40bec2bd6580fa8d807075cd107739ba6cd refs/tags/2024.09.25\n6871a0eaf9ca9feba70fc8dba74ecb308ad4b1c9 refs/tags/2024.11.29\nd660c791843909184aa04b7e7fff3dd7911b6402 refs/tags/2024.12.12\na5f5404e369100fcfc5562f86f1205827453e31c refs/tags/2025.04.06\n5bc4d3057a1953c3d273fb3408ac4e13f2f593b6 refs/tags/2025.12.08\n07eca7256d0bae6948dcf3838e14910dbe3b00be refs/tags/2026.03.26\n871df5de2f3727ead826ccd08c50c7e9c3b7dbfa refs/tags/2026.06.03\n6810e8916d160498620a16fef2135956fecbd485 refs/tags/2026.06.30\na71a234aed131ffe2abdabff6daf50adc192964f refs/tags/nightly\n8c23525cfa1554001012b7bcf1119fab40cad214 refs/tags/tools\n18b74f86df44282c6d00cd09af5e497e011f2521 HEAD"
+        },
+        {
+          "name": "rime-easy-en",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/bundles/rime-easy-en.bundle",
+          "bytes": 4230874,
+          "sha256": "4c06c851ba782cb03bda9b50c2306f2cad937f9f41871c65f8a911fe5c13aa88",
+          "prerequisiteFreeVerified": true,
+          "sourceHead": "54a4a07289412efc54134092c0d945f895a71ed3",
+          "heads": "54a4a07289412efc54134092c0d945f895a71ed3 refs/heads/master\n54a4a07289412efc54134092c0d945f895a71ed3 refs/remotes/origin/HEAD\n54a4a07289412efc54134092c0d945f895a71ed3 refs/remotes/origin/master\n54a4a07289412efc54134092c0d945f895a71ed3 HEAD"
+        },
+        {
+          "name": "rime-radical-pinyin",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/bundles/rime-radical-pinyin.bundle",
+          "bytes": 5349353,
+          "sha256": "cb8afe86d78e06031a79ceb3be0420d8305fe6bc2618af3fcde9852703841204",
+          "prerequisiteFreeVerified": true,
+          "sourceHead": "87e73d7182916f3db9dbc0b6a4d18a78a775b298",
+          "heads": "87e73d7182916f3db9dbc0b6a4d18a78a775b298 refs/heads/master\n87e73d7182916f3db9dbc0b6a4d18a78a775b298 refs/remotes/origin/HEAD\n87e73d7182916f3db9dbc0b6a4d18a78a775b298 refs/remotes/origin/master\n8128c2b99e544dce60191883f3119baf96c98483 refs/remotes/origin/nil\ndc123d04fceca1a9a06a46359531ca7df96afa15 refs/tags/1.0.4\n368c2f942ddcab26527aaee0e12413387da3d7f1 refs/tags/1.1.0\nd23c3dbf23884b944f368df3b52e845bb5a79941 refs/tags/1.1.1\n22f9ce4c0ca4d47ab451a774f98865aed484543c refs/tags/2.1.0\n1426bea0043161b1fbde2f9028a299f6871819b1 refs/tags/2.1.1\nec1ae99bc36223ff17c9b6363d2dd07f9505f041 refs/tags/3.0.0\ne014262a2038c4217cf61351edd6416ced8529d1 refs/tags/3.1.1\nf527d9b4f5ba855a94b1a3f7dffd90f41b205db9 refs/tags/nightly\n87e73d7182916f3db9dbc0b6a4d18a78a775b298 HEAD"
+        }
+      ],
+      "entries": [
+        {
+          "original": "sibling-worktrees/rime-snow-pinyin-huandao-rp34-er/output",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/sibling-worktrees/rime-snow-pinyin-huandao-rp34-er/output",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 569,
+          "bytes": 321449435,
+          "manifest": "57fc7d3b8df8e0e1.files.jsonl",
+          "manifestSha256": "d466a7d203c655af93c008423b8046e435226e895a21080694b51d9d1f7b1d67",
+          "sourceHead": "b416010c0ee1c097aad5892767a296aa1ddc9e26",
+          "provenance": {
+            "sourceCommit": "b416010c0ee1c097aad5892767a296aa1ddc9e26",
+            "sourceBranch": "codex/huandao-rp34-er",
+            "absoluteOriginal": "D:/C2D/Documents/rime-snow-pinyin-huandao-rp34-er/output",
+            "basis": "Clean sibling worktree output archived before removing checkout; disposable build/tool caches pruned per user A3.",
+            "prunedFiles": 956,
+            "prunedBytes": 910925967
+          }
+        },
+        {
+          "original": "sibling-worktrees/rime-snow-pinyin-landao-wsx4/output",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/sibling-worktrees/rime-snow-pinyin-landao-wsx4/output",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 479,
+          "bytes": 38528192,
+          "manifest": "263130d3687a53f5.files.jsonl",
+          "manifestSha256": "0df10a74e884d2fe4ac8fe5273fdcb70c1fcd4598926e4362820acd9156ce2cc",
+          "sourceHead": "ec83e35cbc7ca3d7321617ed16c75c0f532edc38",
+          "provenance": {
+            "sourceCommit": "ec83e35cbc7ca3d7321617ed16c75c0f532edc38",
+            "sourceBranch": "codex/liandao-wsx4-nv-qr",
+            "absoluteOriginal": "D:/C2D/Documents/rime-snow-pinyin-landao-wsx4/output",
+            "basis": "Clean sibling worktree output archived before removing checkout; disposable build/tool caches pruned per user A3.",
+            "prunedFiles": 17,
+            "prunedBytes": 3688997
+          }
+        },
+        {
+          "original": "sibling-worktrees/rime-snow-pinyin-shortcuts/output",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/sibling-worktrees/rime-snow-pinyin-shortcuts/output",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 96,
+          "bytes": 17314626,
+          "manifest": "a723974362ec5fc4.files.jsonl",
+          "manifestSha256": "a06385b7515045966f80831c09c192d6b39302f25cfe491b250aa17eb56feba6",
+          "sourceHead": "dac32745b7a74cc837872869081fe0e458eb3572",
+          "provenance": {
+            "sourceCommit": "dac32745b7a74cc837872869081fe0e458eb3572",
+            "sourceBranch": "codex/everyday-shortcuts-20261202",
+            "absoluteOriginal": "D:/C2D/Documents/rime-snow-pinyin-shortcuts/output",
+            "basis": "Clean sibling worktree output archived before removing checkout; disposable build/tool caches pruned per user A3.",
+            "prunedFiles": 0,
+            "prunedBytes": 0
+          }
+        },
+        {
+          "original": "sibling-worktrees/rime-snow-pinyin-mira-runtimes/output",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/sibling-worktrees/rime-snow-pinyin-mira-runtimes/output",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 6681,
+          "manifest": "47e755284b9166fb.files.jsonl",
+          "manifestSha256": "cf8f12c0be8103d141e1fe8d4a92d1635f1fe267b7c9f17ab7f5dfa604bc067a",
+          "sourceHead": "27d592396c2692e4819a93d3f43aec3574ef8bea",
+          "provenance": {
+            "sourceCommit": "27d592396c2692e4819a93d3f43aec3574ef8bea",
+            "sourceBranch": "codex/verified-mira-runtimes",
+            "absoluteOriginal": "D:/C2D/Documents/rime-snow-pinyin-mira-runtimes/output",
+            "basis": "Clean sibling worktree output archived before removing checkout; disposable build/tool caches pruned per user A3.",
+            "prunedFiles": 0,
+            "prunedBytes": 0
+          }
+        },
+        {
+          "original": "output/CR-REF-7e650f7a4c.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/CR-REF-7e650f7a4c.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 20127568,
+          "manifest": "d8c20c38297237de.files.jsonl",
+          "manifestSha256": "2a295d4d02bbb40ab333ae602720c992105bc385418c7f487f1ec62457acc53a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/T2126-V52-M4-ec60a3637a99.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/T2126-V52-M4-ec60a3637a99.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 20317770,
+          "manifest": "6f0d08a516b4be25.files.jsonl",
+          "manifestSha256": "8f2f7caeec22547bebf7a1e60fa133aa562b44fbff2f997b5b1d07adcf0f3f50",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/allocation-build",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/allocation-build",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 8,
+          "bytes": 549828,
+          "manifest": "81c06f1733a33f96.files.jsonl",
+          "manifestSha256": "9ac01a0fb0e0356799d4d8e7db9ba350de4d374f38d04cae7ebbdf27b54ef194",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/alt-shortcuts-20261127",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/alt-shortcuts-20261127",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 13,
+          "bytes": 83420,
+          "manifest": "d337e53809a569a5.files.jsonl",
+          "manifestSha256": "5f88ff54970d17ddfd1c728ec3accab7d1fc4f5b1efaa2f1b6a98fa0967ced12",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/append-characters",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/append-characters",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 36,
+          "bytes": 17702151,
+          "manifest": "3cbc3fd4e23e2bb4.files.jsonl",
+          "manifestSha256": "49f1b03ab86e278a5fc734259eed5bed63abcd3c71687bb54e1d5e941d728496",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/append-failed-snow-sanpin",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/append-failed-snow-sanpin",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 120984,
+          "manifest": "1c4ee6407d2aefbe.files.jsonl",
+          "manifestSha256": "6ecaf9b52fe1dc47f924378910fd90290a53d92e2f49ae13282f0ca806a61781",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/append-shi-optimization",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/append-shi-optimization",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 13,
+          "bytes": 3076201,
+          "manifest": "fb8b046750e20060.files.jsonl",
+          "manifestSha256": "8f4304d1a53e7776c9aa292b550f6a0f65818fac3f52e4415a593fcd1c4f2554",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/aux-check",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/aux-check",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 57,
+          "bytes": 553054,
+          "manifest": "095017babae45e31.files.jsonl",
+          "manifestSha256": "173b84636355f91bba5a148211773ca736bd719d3de7e8ccf0777e90f8ee6288",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/bench-transfer",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/bench-transfer",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 40,
+          "bytes": 17404474,
+          "manifest": "c8f952eec8e06f56.files.jsonl",
+          "manifestSha256": "3788c59a5106b252a06ec0f251262e9975e8b4e41296e78af7aab18060d5bc69",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 37842,
+          "manifest": "9646714661a1a0a1.files.jsonl",
+          "manifestSha256": "54e38f94da2c89487bf8e0ae9e1af15d127024ca32a9647ae9e1b6be879846af",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-luals-baseline",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-luals-baseline",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 64,
+          "bytes": 4360767,
+          "manifest": "dfd284d0a86232de.files.jsonl",
+          "manifestSha256": "d6f499ad729670e1b441237e76f00b56c8b92e8ff2241ddd01af0b9c87630a2c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-luals-baseline-log",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-luals-baseline-log",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 40006,
+          "manifest": "fcdd585a3b442415.files.jsonl",
+          "manifestSha256": "bfa84c5c27c331bffa0973c88af46cbbcf95042f3ff3832a0c556380e5fba96b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-luals-full",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-luals-full",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 38130,
+          "manifest": "73760029e36f42a6.files.jsonl",
+          "manifestSha256": "1fa05eb2ac5952fd4799e21a4be6bdef063fd9d56e2ee7346570e3742daf044f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-readonly-regression",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-readonly-regression",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 982,
+          "manifest": "8bfe42efa5926740.files.jsonl",
+          "manifestSha256": "8e23f1b1f2cb4669ef25dd00e9f440669b00051286c24f652b0125fee94455f8",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-replays",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-replays",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 881781,
+          "manifest": "0174a6f468c31539.files.jsonl",
+          "manifestSha256": "0ba6100ffd31901f20e19813c00dd77041e3bc1c6628809360491e8d66e544cf",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/benchmark-runs",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/benchmark-runs",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 51,
+          "bytes": 565529,
+          "manifest": "9e02a1df6b29516d.files.jsonl",
+          "manifestSha256": "19b566e2a06b725a9199e7e3085cb732f4f1def2926399bd31f52623f5deac92",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-budgeted-merged",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-budgeted-merged",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 21750028,
+          "manifest": "93785158c97facc8.files.jsonl",
+          "manifestSha256": "f332418157d8e62c9ea07e26da2ba53e898f6cd25d06863e978a9a1bb28245df",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-budgeted-round1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-budgeted-round1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 7414875,
+          "manifest": "49c96568c724848d.files.jsonl",
+          "manifestSha256": "2456a5ed9ca38fedcb786d624b923924983b382dee8a758db45258e23406e7c9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-current-no-selection",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-current-no-selection",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 96,
+          "bytes": 132363704,
+          "manifest": "f318278192793781.files.jsonl",
+          "manifestSha256": "a239e98d0e130fc469fd06256d3cf4772b720d2c55aee00513e72e0e95a804b9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-first-choice",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-first-choice",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 36001962,
+          "manifest": "3cc43f4bb8d43444.files.jsonl",
+          "manifestSha256": "b445862a42d74961d42c2c2d177f74ec68ee1d4106ea0ed8204fa8a68fbc6b44",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-first-choice-current",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-first-choice-current",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 4351310,
+          "manifest": "2bd87ebdb0216891.files.jsonl",
+          "manifestSha256": "dbc6970c0994bc35d07b59bf4f61de4d03ee5a967786eb994828e1828a444601",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-first-choice-fix-sipin",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-first-choice-fix-sipin",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 287632,
+          "manifest": "3efdf210332a6204.files.jsonl",
+          "manifestSha256": "1c98def54e900f7a6c5348a6c61194580ae473cede0aef90fc1feb08c1b49691",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-merge-conflict-fixture",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-merge-conflict-fixture",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 14867525,
+          "manifest": "8f03785139f595b3.files.jsonl",
+          "manifestSha256": "a33cec5fc358218146e26535ad5180587aaeaf1cba2902f0b971a6fe59bc3271",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-merge-selfcheck",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-merge-selfcheck",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 37202749,
+          "manifest": "ba511c8a0b15d9a1.files.jsonl",
+          "manifestSha256": "7af2adb0ab6f426629d31101bf67abab01dc2fa96066f0f2aaa477c6f22affb3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-standard-sets",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-standard-sets",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 34,
+          "bytes": 112706593,
+          "manifest": "e423f5f612ed0c25.files.jsonl",
+          "manifestSha256": "91b2582cfc4f0ef7e102a6fcb20679807dc8c6d5bd89e03f23e14e8dc03e8e1a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-verification-after-round1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-verification-after-round1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 21620034,
+          "manifest": "2c846ffcdbb2e72b.files.jsonl",
+          "manifestSha256": "cf8abf62d4f894a43e0da4c08af03081ef60809aaa91f99907b2ad3c2b3d0aa5",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-verification-plan",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-verification-plan",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 11674366,
+          "manifest": "6702fc1679c36799.files.jsonl",
+          "manifestSha256": "e2848d44eafcfc68f3275c160d101860a69b7d50a2955e86980495109137bd85",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/character-verification-risk-plan",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/character-verification-risk-plan",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 21877389,
+          "manifest": "db0f847f7d1daea9.files.jsonl",
+          "manifestSha256": "55f71caecb138f0ca1687b24af1cb1a2574eaf9ecea5220b354336a5577be309",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ci-menu-786c032",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ci-menu-786c032",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 2522,
+          "manifest": "177806d36ad3edb9.files.jsonl",
+          "manifestSha256": "1787d5c6a65b327aab82364693958d086c18e0ccf2a7ff1d63dc97c1610f13ea",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ci-menu-cee01c1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ci-menu-cee01c1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 8135,
+          "manifest": "0fdfbff88edf5f8c.files.jsonl",
+          "manifestSha256": "a8123d6b123de0843ef7fac84096573f79d762bf27c901f37d73de7a1ad2e1f6",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-approximation",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-approximation",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 35275,
+          "manifest": "e5e18fc81650b83b.files.jsonl",
+          "manifestSha256": "faf7325b7a3c049b9fd9450d96dbd56d9f86da457bdf71560880c649ab76ad4a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-equivalence",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-equivalence",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 33,
+          "bytes": 14410189,
+          "manifest": "c6fe0d1bc084f0b7.files.jsonl",
+          "manifestSha256": "bc675f1c743227cf5f1997b429bd84e9ff4c00c80aa5bbbe8e576c8fb770ce82",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 32,
+            "prunedBytes": 906423665,
+            "prunedCategories": [
+              "ckt_bin_template"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt-v6-keydomains-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-keydomains-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 13558,
+          "manifest": "9a7ad0ca23bda1c1.files.jsonl",
+          "manifestSha256": "aed6600465085a5ffbb24f68110a4e5780bb9e21ce5e2b25c2b376da8c55868a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-complete-routes",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-complete-routes",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 76003,
+          "manifest": "beb638485abba48c.files.jsonl",
+          "manifestSha256": "a86665b292bfc4ef0d885a33a868de3782991b31de082e0a9924a1f409161e94",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-physical",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-physical",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 6,
+          "bytes": 81994,
+          "manifest": "b78071d13209212b.files.jsonl",
+          "manifestSha256": "70e93d5e2cbb24362d795295f8ec075e1855b322981ff5661c4a090b7e817cff",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-physical-v2",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-physical-v2",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 12,
+          "bytes": 158776,
+          "manifest": "10aea0df60721e49.files.jsonl",
+          "manifestSha256": "4eed8edff19c6c971b380c120eae6c3619ca5974da1d70607711107465b18b1b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-physical-v3",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-physical-v3",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 38,
+          "bytes": 50826276,
+          "manifest": "e8ea1eadb5622934.files.jsonl",
+          "manifestSha256": "79cc2325f41cdc3810a4f01584561ab839afda1fbb4374bea6c1dda3563c3c3c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-physical-v4",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-physical-v4",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 54,
+          "bytes": 151973793,
+          "manifest": "0cfaee8f6d915718.files.jsonl",
+          "manifestSha256": "08e68dc8c36ac408703cdddfa34f9c67be65a7be4861955a5a60085b4d63ff04",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-physical-v5",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-physical-v5",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 71,
+          "bytes": 155409573,
+          "manifest": "d8d4f8a040a03cbc.files.jsonl",
+          "manifestSha256": "8ef12087edd7a58c315192ed13166a09d5a8c0de7c9ba2ce16cdef5e6a6effd4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 107,
+            "prunedBytes": 545753160,
+            "prunedCategories": [
+              "rime_compiled_bin"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-production",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-production",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 22,
+          "bytes": 109148860,
+          "manifest": "b780bf9865a2867d.files.jsonl",
+          "manifestSha256": "1757fa897b0c28ee7d52e58ce18ec0d0f8d444826b7e7457b300cde5c0306bba",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-long-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-long-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 8,
+          "bytes": 87638,
+          "manifest": "a6876e8db1e16300.files.jsonl",
+          "manifestSha256": "99360be0c352d22d775079540047140e88d2ab7aa65d747d038f209246d78e08",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-priority-5500",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-priority-5500",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 21,
+          "bytes": 2226109,
+          "manifest": "cf1e260b4b914bbd.files.jsonl",
+          "manifestSha256": "7095e8692175b63a9336045099b506063b86d38a293220a7b701ca9c5278a18c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-production-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-production-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 72,
+          "bytes": 76614402,
+          "manifest": "bc1135d5339a69cf.files.jsonl",
+          "manifestSha256": "e5e3c77385c6f866bcd3ecf3f074c35edfff1a9a551f8a3a79f13bce381eba45",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt-v6-shortcut-overlap-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt-v6-shortcut-overlap-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 97119260,
+          "manifest": "e544db722270795f.files.jsonl",
+          "manifestSha256": "bff7e5a5cdde88fc92653c01b60272d17b43063fb06bdbcbb613701276b6ef3e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt5-nested-dry-run",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt5-nested-dry-run",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 4369,
+          "manifest": "9aa07038352d8d30.files.jsonl",
+          "manifestSha256": "c498f3d5df378be9e1bbb3d0cd7087ffc28faa9b4f28e97a6c76379dafcd88bd",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt5-nested-memory-gate",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt5-nested-memory-gate",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 592,
+          "manifest": "92412a2461f7aa80.files.jsonl",
+          "manifestSha256": "218d05d3e2ffd9b152d9596b9542ca22b64f766caa273975a49d5b713435c2a9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt5-nested-smoke",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt5-nested-smoke",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 64743,
+          "manifest": "7a9453ac31ca7f0f.files.jsonl",
+          "manifestSha256": "54ae85d7f54f7cb082627c5424828e7728f733dd15c451abc8cc631fa611546a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt51-aux-order-components.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt51-aux-order-components.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 2830658,
+          "manifest": "a0d81b58fd2b03c2.files.jsonl",
+          "manifestSha256": "5b1e308f277f3c4719635b077cc6898ab107dfc21ff092267860f9aabe5f8413",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt52-aba",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt52-aba",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 19875,
+          "manifest": "3f87a337315504b1.files.jsonl",
+          "manifestSha256": "8208cbb389a87d103e35f0d7b7a2b805d226098e6374165d6bd35e2606fc320f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt53-character-study",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt53-character-study",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 55,
+          "bytes": 3769340,
+          "manifest": "1979533669f366f9.files.jsonl",
+          "manifestSha256": "e302b1c97797cee79d5e9913e5cec220177b4ca3b58b95f41671f8fd9efc1fb8",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-aba",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-aba",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 14,
+          "bytes": 512045,
+          "manifest": "9e2e171761c6cdbb.files.jsonl",
+          "manifestSha256": "5ae438097c6c63030c78fb31693a9550a3b35a03b7db8780484ca29d21640d7d",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 10,
+            "prunedBytes": 634264339,
+            "prunedCategories": [
+              "ckt_bin_template",
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-base99",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-base99",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 17,
+          "bytes": 294989,
+          "manifest": "8a729eee742862cb.files.jsonl",
+          "manifestSha256": "5555b1f9ed28dbe67bc3b4f32c52f1e7b428b7a5fcaa605338d158400ab11c0c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 18,
+            "prunedBytes": 1260186791,
+            "prunedCategories": [
+              "ckt_bin_template",
+              "ckt_paths_jsonl"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-current",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-current",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 147533,
+          "manifest": "49d81886cf6f0eee.files.jsonl",
+          "manifestSha256": "de52d1c54d6d94fcf0a0c5f02850313f67c11a10f2d1c5637c1f448972767ee9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 1,
+            "prunedBytes": 53593182,
+            "prunedCategories": [
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-fix-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-fix-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 4955022,
+          "manifest": "6effe067b1e226a4.files.jsonl",
+          "manifestSha256": "45b037b25066bd8d406c9c36810935780a88079adc2b4a61dba699d5ee68ccdb",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-pair-merge-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-pair-merge-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 102,
+          "bytes": 192013364,
+          "manifest": "df85f9b757bb54f5.files.jsonl",
+          "manifestSha256": "20f57861f7c2e51433b55c02d7ab2a636aeea379df16343b4f2689360a0fd465",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 6,
+            "prunedBytes": 523015960,
+            "prunedCategories": [
+              "build_or_tool_cache",
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-progressive",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-progressive",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 324,
+          "bytes": 133069609,
+          "manifest": "f1d90900aa394802.files.jsonl",
+          "manifestSha256": "bfac4d0ed659a9b4a5a464288a26e1e5d52ac95a05760dafac5545c25d3339f2",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 25,
+            "prunedBytes": 1779644551,
+            "prunedCategories": [
+              "ckt_bin_template",
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-rust",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-rust",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 8,
+          "bytes": 195746,
+          "manifest": "332a468ad0725d28.files.jsonl",
+          "manifestSha256": "a1d61bac8864b4ebc6532988f3f525902b3b82ef0716c837975e4fa42ff4c184",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 8,
+            "prunedBytes": 407222774,
+            "prunedCategories": [
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-samecol-2121-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-samecol-2121-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 78,
+          "bytes": 98804521,
+          "manifest": "481c8b432b0cb124.files.jsonl",
+          "manifestSha256": "8e3eb966c522ef5c0c94bb901547d6aa9362188cd6f43bbb5df0ab65292f8822",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 74,
+            "prunedBytes": 346606897,
+            "prunedCategories": [
+              "ckt_huge_compiled_input",
+              "rime_compiled_bin"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-samecol-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-samecol-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 39,
+          "bytes": 111944883,
+          "manifest": "f2f3943aecd384ba.files.jsonl",
+          "manifestSha256": "77c20c03e1b1500adb67de2bd4d71474c02cb57716e64503a0c1d4b9ccbcef8d",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 2,
+            "prunedBytes": 298352388,
+            "prunedCategories": [
+              "ckt_huge_compiled_input"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-session-retained-20261208",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-session-retained-20261208",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 7,
+          "bytes": 50709400,
+          "manifest": "125ebc64e81e35bb.files.jsonl",
+          "manifestSha256": "04ae6ff9be9abeab5824777168bd673cc1ebe69dfb7386679ad60aa08648a96b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-single-main",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-single-main",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 249,
+          "bytes": 202036219,
+          "manifest": "61e81264b81ace74.files.jsonl",
+          "manifestSha256": "632b441587342d89485c38eae1b430b3565b73af6e700d141a70dcf4576a0dba",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-single-methods",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-single-methods",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 21,
+          "bytes": 46489025,
+          "manifest": "c4a06e42a10e833b.files.jsonl",
+          "manifestSha256": "f3f37a73cdbf166299a2d0dc9bd94571fa7dd40442f2bbfb0eb66f39cd098036",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-single-policy",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-single-policy",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 8026,
+          "manifest": "08ca1e8471492566.files.jsonl",
+          "manifestSha256": "5bd753c50b868c40b4ca7811e15041116bc58d8ef451d9342393446ddc4e5284",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-speed",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-speed",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 6,
+          "bytes": 88369,
+          "manifest": "3162dde854958bfd.files.jsonl",
+          "manifestSha256": "d3d1a1651406c5a6764a7169aaf3897fc711238bf28cff3fc1ca02860d45bd06",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 676,
+            "prunedBytes": 1066158476,
+            "prunedCategories": [
+              "build_or_tool_cache",
+              "ckt_bin_template",
+              "ckt_paths_jsonl"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-static-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-static-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 60380,
+          "manifest": "96d1d37aa5cadc69.files.jsonl",
+          "manifestSha256": "b5f57c40342a383687ea5dbe7f9b4287fbd6bd3ad1814958a75b148cd11c11ee",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 1,
+            "prunedBytes": 112384315,
+            "prunedCategories": [
+              "ckt_paths_jsonl"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-static-v2",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-static-v2",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 1268,
+          "manifest": "558022b112b8f50f.files.jsonl",
+          "manifestSha256": "a4a20060791c12586f2e6ea59ac194032dd346c63bbddd0588e089b0410d203e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-static-v3",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-static-v3",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 20,
+          "bytes": 903192,
+          "manifest": "ba286732e39b1aa0.files.jsonl",
+          "manifestSha256": "97e0aab2adcf5c2a4bbc4dce15a61f66f35100b27d61ee65f59ac9c02ab68f04",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 8,
+            "prunedBytes": 899384626,
+            "prunedCategories": [
+              "ckt_paths_jsonl"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-static-v4-block",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-static-v4-block",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 29,
+          "bytes": 915575,
+          "manifest": "e7c47a41af1820c8.files.jsonl",
+          "manifestSha256": "afa6a5d76d4c196608ea3be288f8f7c2487c84f7be13ef67170e4f5b27f3b07a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 8,
+            "prunedBytes": 899385534,
+            "prunedCategories": [
+              "ckt_paths_jsonl"
+            ]
+          }
+        },
+        {
+          "original": "output/ckt61-tail-audit",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-tail-audit",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 5633466,
+          "manifest": "bf2370e3e7e37559.files.jsonl",
+          "manifestSha256": "937822876f95ab86b75635336cd4ee2322c5b4bd68d57dfdcc635544cf6318cb",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-wsx4-deeper-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-wsx4-deeper-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 38,
+          "bytes": 2043164,
+          "manifest": "e7cc94306577420b.files.jsonl",
+          "manifestSha256": "063ba94f3640128dce780f0c8ed5195ff1943da3fff4c4ec5d4d9c186cba1006",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-wsx4-fivefold-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-wsx4-fivefold-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 35,
+          "bytes": 2010966,
+          "manifest": "765b97d9cc4fe376.files.jsonl",
+          "manifestSha256": "3342ca7b34dd3c754e624bd58f64a0ba12a529bf88bde01dba73bb473f69097f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ckt61-wsx4-local-v7",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ckt61-wsx4-local-v7",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 31,
+          "bytes": 1918054,
+          "manifest": "fabf9eb5dc9d8dec.files.jsonl",
+          "manifestSha256": "d98bb32dedb8e8f871dc67380f422990758515e70670fbc4520e116fdc27252d",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/connection-study",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connection-study",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 19,
+          "bytes": 156862874,
+          "manifest": "6941afce51903796.files.jsonl",
+          "manifestSha256": "c52ed9292c2b170a3f846c2b0e78c52d3c790d53ce61003c06e7e59973114247",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/connector-runtime",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connector-runtime",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 4184485,
+          "manifest": "8b4951b2d3cd3642.files.jsonl",
+          "manifestSha256": "5ea814fb91fad20a920889704bf6c63f88278262d61d15c40866e926506543a0",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 2,
+            "prunedBytes": 4536,
+            "prunedCategories": [
+              "build_or_tool_cache"
+            ]
+          }
+        },
+        {
+          "original": "output/connector-shortcut-audit",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connector-shortcut-audit",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 4631,
+          "manifest": "a7479aa63c7fa8e6.files.jsonl",
+          "manifestSha256": "854a81e226be64d26366515b60c823677b20d5a263bcb01e5c86f8af328509bd",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/connector-shortcuts",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connector-shortcuts",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 7,
+          "bytes": 363609,
+          "manifest": "369e3956e5c71337.files.jsonl",
+          "manifestSha256": "3a9549897cfd04bc5a49c4f56cbbf20920090a2ab3cd01c73db58200f57cfe64",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/connector-shortcuts-before-logical",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connector-shortcuts-before-logical",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 64140,
+          "manifest": "4312a663f80e225b.files.jsonl",
+          "manifestSha256": "44fc2b16fb3fb406ec272bc233ba6659d59e36a0b8e89506c1ce3d0a9fe34b22",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/connector-study-v2",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/connector-study-v2",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 544,
+          "bytes": 695604020,
+          "manifest": "219ffe148a8b6e66.files.jsonl",
+          "manifestSha256": "9617466fa0a9726f90c39a51b5396fcf23fb75f4f09f1bf73ac7727070b99412",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately.",
+            "prunedFiles": 7,
+            "prunedBytes": 51094,
+            "prunedCategories": [
+              "build_or_tool_cache"
+            ]
+          }
+        },
+        {
+          "original": "output/corpus-benchmark-append-shi",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/corpus-benchmark-append-shi",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 26,
+          "bytes": 26782730,
+          "manifest": "875b9be5a4b5dc51.files.jsonl",
+          "manifestSha256": "d9c678944b8a796dc4b8a6890da8b391335609d59d43ec460ea1ab8b235af863",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/data",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/data",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 115646,
+          "manifest": "339ade22565c19e5.files.jsonl",
+          "manifestSha256": "989705e44b8b96f2c1d3863972f63cdb538a18966a2cf3967e5e6baa1454f910",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/desktop-delivery-archive-2026-11-05-1538",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/desktop-delivery-archive-2026-11-05-1538",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 52,
+          "bytes": 1758520,
+          "manifest": "d3b608c05a7068f8.files.jsonl",
+          "manifestSha256": "97e57aec1b4ff0edecd66faa0e26e0d29e8cc11ed361d2dfce432a84e1484429",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/external-multidomain",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/external-multidomain",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 7844427,
+          "manifest": "129178fd8799b927.files.jsonl",
+          "manifestSha256": "ddb7beae9a9685795cdde67d2c4c97e7d1350ee52a2b45f3036b1387bb404308",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/first-choice-regressions",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/first-choice-regressions",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 28,
+          "bytes": 68196,
+          "manifest": "369ccf757f8a00a3.files.jsonl",
+          "manifestSha256": "9fcf130cf922c2ad2428af35d5540e13aaa5665baa968b7f32773c549d7dd21a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/fixed-reading-generated",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/fixed-reading-generated",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 34489,
+          "manifest": "5f076aaf155e11e8.files.jsonl",
+          "manifestSha256": "de5f558e4ecc6e8deb7fb92e458df743784d50ed401fa58e30b13096388eb5e9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/fixed-reading-generated-bun",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/fixed-reading-generated-bun",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 34489,
+          "manifest": "2d43ddf36894415f.files.jsonl",
+          "manifestSha256": "f3d0fa7c9c54fb4dd5e9c6c8362a219b35851ae9f9d37341d0e4311b9205f8e4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/full8k-input-sipin.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/full8k-input-sipin.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 14940578,
+          "manifest": "f1402796253bd305.files.jsonl",
+          "manifestSha256": "227502e3b99dbc45cc1c7c498504660d7a454f45e6a35fd28a69c6e2d6fe0e76",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/grid-keymap-preview",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/grid-keymap-preview",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 106331,
+          "manifest": "b158271f6b5dd53d.files.jsonl",
+          "manifestSha256": "84b71af0609f04ecaaf6ed8cb11aed5855fcc485dda15d207617218f7c259abe",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/heatmap-preview",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/heatmap-preview",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 340768,
+          "manifest": "1fac67b267142c30.files.jsonl",
+          "manifestSha256": "f4ed475a595b6305779686f671e1dc38011c1990e6a144e61a140ae43b0cdbcc",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/historical-benchmarks",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/historical-benchmarks",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 60255,
+          "manifest": "6c3ce7ff8a50fa91.files.jsonl",
+          "manifestSha256": "b6af47513c2bf879ee90df9cfb57675cd42c32bd648eb1d8dcaa5a18f82606e1",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/huandao-rp34-er-diagnostic",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/huandao-rp34-er-diagnostic",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 25555,
+          "manifest": "c37d37a652d41122.files.jsonl",
+          "manifestSha256": "cdf374673d8683f0f6c8675a78344ece143b30da6da78905d3ce4a2b9db9c0a1",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/keydomain-ckt-v6",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/keydomain-ckt-v6",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 81796,
+          "manifest": "80a13938d3b7753c.files.jsonl",
+          "manifestSha256": "090d814e6461cb30399833d52b74942ef56d1da023041557d0729ab318f5011f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/keymap-tone-checks",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/keymap-tone-checks",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 1232,
+          "manifest": "c12ef541cdd00dc8.files.jsonl",
+          "manifestSha256": "8e51f17a6bdab3b84f41668cdb4052c624211740d65e72dc47469c99be39ac84",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/keytao-reference",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/keytao-reference",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 34,
+          "bytes": 131612,
+          "manifest": "bc5134a045660264.files.jsonl",
+          "manifestSha256": "92fbce61c6850fcfa73a9ae99a24cf8245fd04a83b697809781807721e59dff8",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/layout-benchmark-source.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/layout-benchmark-source.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 19981141,
+          "manifest": "ccfd5bc4272efe74.files.jsonl",
+          "manifestSha256": "1b84b8cdb34e71fa49f98261e0e349cee07e885844af27e26262226842814bb1",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-disambiguation-a-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-disambiguation-a-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 11203,
+          "manifest": "fc21da36977835ac.files.jsonl",
+          "manifestSha256": "70362672ed076c3782115d701672fa17be6d827cb0ee8d8051a09260264ad2f4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-disambiguation-a-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-disambiguation-a-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 11201,
+          "manifest": "ad94869705828786.files.jsonl",
+          "manifestSha256": "12275a3101d07b69fbbb7bc7cbfc74c052180255854e9a05f6d15c2d5783d70e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-disambiguation-b-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-disambiguation-b-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 10998,
+          "manifest": "66a08fb74829af44.files.jsonl",
+          "manifestSha256": "cad6339700adb52b7a9cdccda730f307334fd49498176a7f3f57c868606f49ae",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-disambiguation-b-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-disambiguation-b-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 10998,
+          "manifest": "5b2e6c65800a2c4d.files.jsonl",
+          "manifestSha256": "cf5e7a38a541f8efe99b1b67c883ff09bbeb84dd3d61df44fe99ca67687cb49c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-quality-baseline-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-quality-baseline-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 20,
+          "bytes": 1210531,
+          "manifest": "b1a32f110c894c32.files.jsonl",
+          "manifestSha256": "957a7490e70f9e8366205720def89607fa648dc7927072803f691a49a3365c86",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/legacy-quality-baseline-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/legacy-quality-baseline-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 20,
+          "bytes": 1193199,
+          "manifest": "fbf10551b0ce9265.files.jsonl",
+          "manifestSha256": "33e56ba87e18c7eda4d2bd3217e78c09635f3a42b9e6446a4749059ba7c4a7a8",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/liandao-wsx4-verification",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/liandao-wsx4-verification",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 2782,
+          "manifest": "b7ddc7c1bd3f76ba.files.jsonl",
+          "manifestSha256": "c63faa7570dc5ae2e961838cbe1731d2b52e83bceada0d8500b36ff338566933",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/literal-fix-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/literal-fix-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 15859,
+          "manifest": "ada13091132bfb91.files.jsonl",
+          "manifestSha256": "dab627e4f153ef069c97a77fe1defdbac53c19d09347914b734fc697074f71b8",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-all-check",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-all-check",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 30439,
+          "manifest": "e1a7144b55533f88.files.jsonl",
+          "manifestSha256": "756fc2f5c4d96a4b77473e7897fa5a703258c4fd6959532ec1f0ca16112792ed",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-baseline",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-baseline",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 41,
+          "bytes": 291233,
+          "manifest": "5c2075bb5518a6fb.files.jsonl",
+          "manifestSha256": "5a5dac539255c654e893d5982b54f89d889e9a6830770bdbef26918bb10938e9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-baseline-check",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-baseline-check",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 31397,
+          "manifest": "f2e0e08c066156b0.files.jsonl",
+          "manifestSha256": "50ba8858952d48e86057e9eca16534fc19308776c6e3c4ea66a57b5d2b41eb19",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-bracket",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-bracket",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 27428,
+          "manifest": "1f8ed198d03fe013.files.jsonl",
+          "manifestSha256": "fe0dd47adc98653391a14f3d712b0d1b6a0745f35ea0d1372d3d18b598be5034",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-check",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-check",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 19348,
+          "manifest": "fb3760f506da63fe.files.jsonl",
+          "manifestSha256": "9e09068c65ca753d957db72d0bf9144264afb284ad8e893590e3ed3081a86575",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/luals-log",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/luals-log",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 68370,
+          "manifest": "ca1d022063c206ec.files.jsonl",
+          "manifestSha256": "78de1bd27abb7f2c4c49ed64d1c0c6398b4f93c329c58a5d146abaf7325b8f27",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-final-1.13.1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-final-1.13.1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "ad543fbc4e2a2076.files.jsonl",
+          "manifestSha256": "0cfbeee1cc614d64df465471939625ac0028ebf9a1e849bc67bffb71ca9770c6",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-final-1.17.0",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-final-1.17.0",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "972d0483c49b9f4f.files.jsonl",
+          "manifestSha256": "295d9c41b0de650a1ccc47206d7292c4e36fcd9d394aabd195b743d080fc0c63",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-first-1.13.1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-first-1.13.1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "21c58d9e5ee2a033.files.jsonl",
+          "manifestSha256": "14f2156f9d25c6c25392afae1081577358dc62d02dbdc4b7cf6930061be1b1fc",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-first-1.17.0",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-first-1.17.0",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "7cee777955a842b1.files.jsonl",
+          "manifestSha256": "f1fad16348454be62c45d49ada5c21077ea7a14deb3c76b65196d9a517cbfcca",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-latest-1.13.1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-latest-1.13.1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "beafc26963484e3a.files.jsonl",
+          "manifestSha256": "e57f23f1ae84b13dc3072651d9970b472107a0ff672c1afa3ff8729f8a4c02b4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-latest-1.17.0",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-latest-1.17.0",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 689,
+          "manifest": "fd4b26b76a5a022c.files.jsonl",
+          "manifestSha256": "d0cd0bc3033ab45863085f633decce861995a784498799ccb6946e057028a8de",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-qingyun-fork-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-qingyun-fork-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 9381,
+          "manifest": "8c24fae6c638161d.files.jsonl",
+          "manifestSha256": "4ff15583f03db4d4b7402d5fe40ef68eed38a643d73a200e5182cc1f5a248627",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-qingyun-fork-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-qingyun-fork-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 9433,
+          "manifest": "4f2ec48844201fea.files.jsonl",
+          "manifestSha256": "1028634da0bd0e353f94281165061e55f39cc50ca313533f55c16e9dcdfbcc5b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-qingyun-upstream-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-qingyun-upstream-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 7622,
+          "manifest": "8d5f71a8599f1aa2.files.jsonl",
+          "manifestSha256": "6eda2c42108a2bac0cd2ada8d70ccee63d3f14ddb07433f47035e9bef3eabbcb",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-qingyun-upstream-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-qingyun-upstream-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 7698,
+          "manifest": "4523ab13f27ffc5f.files.jsonl",
+          "manifestSha256": "102458be76d97e2211d994db5e7c59a43009e083d32c925bf44511fb3596db1c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-sipin-fork-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-sipin-fork-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 12968,
+          "manifest": "9b8c8e2e23cc4c15.files.jsonl",
+          "manifestSha256": "654ead4a622f3aecf9b4dac8e0df967b48215ed61a02a58bd9a7c1578e46bdea",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-sipin-fork-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-sipin-fork-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 12969,
+          "manifest": "b7e074843049da3b.files.jsonl",
+          "manifestSha256": "d942cadaca1380d6f133be9b21eefd0d4d39128eba3ad4e99c7213294ce1401c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-sipin-upstream-1131",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-sipin-upstream-1131",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 11375,
+          "manifest": "e2365ad3ff90a266.files.jsonl",
+          "manifestSha256": "fd452d26821e9a185c35e8d6c62604cb301ed15fdd092e1fe4b7a67da352469b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/mira-dual-sipin-upstream-1170",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/mira-dual-sipin-upstream-1170",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 11376,
+          "manifest": "7149523dfcf7b0fa.files.jsonl",
+          "manifestSha256": "858133d6dd2e1b28b83631c6f0d598451072edbb0d66ee032961c2d3c9f2c5fe",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/missing-landao-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/missing-landao-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 1005,
+          "manifest": "54c8d2a2c745a34c.files.jsonl",
+          "manifestSha256": "d5bca7969a6bdd221a131e77da2cd19b2b808b4d1fded622fc40b7a3063d22b3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/normative-official.pdf",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/normative-official.pdf",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 5382635,
+          "manifest": "238c5e1dca7025e6.files.jsonl",
+          "manifestSha256": "4c6cc91059184da0bd2a3906ba03f65b00ad06fb9f1090484cab4f9cfe1acf07",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/production-compare",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/production-compare",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 60,
+          "bytes": 436474,
+          "manifest": "400d8512ee07496f.files.jsonl",
+          "manifestSha256": "52b27e11e21e1e1326d19b7ec05932e5ca7da03610254c1a59096e604bd54473",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/production-final-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/production-final-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 21,
+          "bytes": 205791,
+          "manifest": "b2d9b3fdf6d687b6.files.jsonl",
+          "manifestSha256": "9e85a73889dd736890337541c93e3e2a3c1736f9f9dcc639d5defc1c9240677a",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/production-final-upstream",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/production-final-upstream",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 65160,
+          "manifest": "bc05d290bcd33fc7.files.jsonl",
+          "manifestSha256": "92d7c8ac626ef64a053af1ec4178d5945372f5c52a5ff3c2009f48d954e97f50",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/production-final-upstream-17",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/production-final-upstream-17",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 65146,
+          "manifest": "b862e6f6829a9685.files.jsonl",
+          "manifestSha256": "f5c94e25e9c5479b28d205a203471d0a24bfca2ccfb0ae4c0c9a5038f2eaa8f0",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/production-fixes-review",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/production-fixes-review",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 216747,
+          "manifest": "a119d7f6f0e1378c.files.jsonl",
+          "manifestSha256": "380a6bc6384ee74ec0c83c8e57c31efc1d7e217a5d1c918c2d6007e4f497b0a9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/qingyun-continuation",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/qingyun-continuation",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 23726,
+          "manifest": "42eaa9424f23bd37.files.jsonl",
+          "manifestSha256": "21a241f240b528c7d7352f817415f9297acd8231e3359d8d9ff435e68a7e3800",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/readme-review",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/readme-review",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 1727901,
+          "manifest": "f80e9c76871d1e94.files.jsonl",
+          "manifestSha256": "b4c37d22b3cc6dd53c46af5a7307937abfcdcbb425f147476dfa9c34477472ef",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/release-v0.3.14-20261130",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/release-v0.3.14-20261130",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 13397,
+          "manifest": "e28aa5fcd20f6a49.files.jsonl",
+          "manifestSha256": "8f874eecb65a106b687cd5170fe0904c562b8b21948e6e9e5e00589680e49eef",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/release-v0.3.14-current",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/release-v0.3.14-current",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 99695659,
+          "manifest": "f5eec5dece657fd7.files.jsonl",
+          "manifestSha256": "8086c6288b5d793be55b7537fffceba5078068984a31aba43822dd890cfe7c61",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/release-v0.3.14-main-20261201",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/release-v0.3.14-main-20261201",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 111996930,
+          "manifest": "298618130c08448a.files.jsonl",
+          "manifestSha256": "be0ce9eb23a4f4551b3e0835faa368ddd78ac7f6199aa9ca8415fc40fce576f9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/remove-schemes-script-build",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/remove-schemes-script-build",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 415437,
+          "manifest": "4c1b5ac07341b92b.files.jsonl",
+          "manifestSha256": "c9e1ce1f7a32290cb863dc360ee7c1dea81cc571daf85c275134132d60dfadb9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/reordered-keymap-preview",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/reordered-keymap-preview",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 106483,
+          "manifest": "439e601661ba805d.files.jsonl",
+          "manifestSha256": "93cd1c34438f82aded29a4867e5742b9efdabb47dfe4de6d67ebae8f9dd7f93d",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/report-cleanup",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/report-cleanup",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 11,
+          "bytes": 209157,
+          "manifest": "a77d4c1cf84fc1d9.files.jsonl",
+          "manifestSha256": "da7ac05d13639796e60033f6dab2afc578e1b83efe8a539366045f3e03ec545c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbs-aux-order-study-20261128",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbs-aux-order-study-20261128",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 233867,
+          "manifest": "841159b5f8bb0bc0.files.jsonl",
+          "manifestSha256": "c54a15f1893d6ba537b56148b2d99c145fa530aab85a15c7bb25a033132a10f3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbs-ci-latency-5140760",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbs-ci-latency-5140760",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 4308990,
+          "manifest": "c900df52ff7517dc.files.jsonl",
+          "manifestSha256": "d918469d6edb0a66b783f82b9817de23c2fc5980124377dc2434fcdf64c85ac6",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbs-implementation-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbs-implementation-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 48873,
+          "manifest": "14bb85f6a009ec29.files.jsonl",
+          "manifestSha256": "163e1f39c7eb78dbe68d3e96b2627b651747bfdc4c856b96204735ada4a8cca2",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbs-performance-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbs-performance-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 48861,
+          "manifest": "30ba7dd9c8c02fd1.files.jsonl",
+          "manifestSha256": "93bfc0058cb977d155bb5e97f02b3a55466d00278f4a9c99caf523a388452bf7",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbs-reuse-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbs-reuse-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 48999,
+          "manifest": "f78e2b35b09eb22c.files.jsonl",
+          "manifestSha256": "8f0b28391c05f41c33cd5dd266c0af49790206cdaabc7980ac11b782f49a52bb",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbxh-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbxh-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 9132,
+          "manifest": "41ba819e0af47334.files.jsonl",
+          "manifestSha256": "c3c8a5aa250d010f41bea3ed1009afa6564daae314c7c29010d3631efcba8d20",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/sbxh-selection",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/sbxh-selection",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 9308,
+          "manifest": "f6c6db5a8b8cfc2f.files.jsonl",
+          "manifestSha256": "39a494c6988c9064562b7d165fc0080a1eb399f79b0acb5ccf709eda7a54f2cf",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/selection-stream-check",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/selection-stream-check",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 4826239,
+          "manifest": "a79304823871c44f.files.jsonl",
+          "manifestSha256": "b69ed5e5a8be24fec77ce34dfaef2a6f8bf4e8ffb5a5abaf4cf5550b0da5c111",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shengfufu-audit",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shengfufu-audit",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 10764,
+          "manifest": "aeffa3aa2320e780.files.jsonl",
+          "manifestSha256": "2edff0b9066131951551bee37a986eefebc92b1c23e13dbc260658b0e6bd43a9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/short-shape-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/short-shape-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 21,
+          "bytes": 197784,
+          "manifest": "377753a00b546989.files.jsonl",
+          "manifestSha256": "53c7dc8429ae37aa632298a1d60289bbcbb76913b799e37cca437d9e736f2501",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/short-shape-upstream",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/short-shape-upstream",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 64732,
+          "manifest": "7815f1e09a98d7f9.files.jsonl",
+          "manifestSha256": "ceb1563387279a7a8ccf36706ead8ff0bc7e6c175ca65a8954733794f38afaa4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortcut-common-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortcut-common-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 26651,
+          "manifest": "035ba9fb1b6caf42.files.jsonl",
+          "manifestSha256": "3324fa5f7fd8ca7b4165c6de62ee6c661020d1520b0d26197a4471b63ec60394",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortcut-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortcut-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 26456,
+          "manifest": "ef3841cd5f1e1db7.files.jsonl",
+          "manifestSha256": "e1d4b46afa7873967b81c3bdd88419d1270c27340f0134f662bdb8ab22dbd61f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortcut-preference-audit",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortcut-preference-audit",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 4,
+          "bytes": 25195,
+          "manifest": "b93fcbed1c09cc60.files.jsonl",
+          "manifestSha256": "b415fa4847090b4f25eca2e76ed6944ab7e1d285534bf0fc836ba020437d6614",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortest-2545c6b-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortest-2545c6b-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 31645,
+          "manifest": "2475b8bb87f4ae27.files.jsonl",
+          "manifestSha256": "71d8a940baa903f9f80c504f2102af261d17d9c2b70d90f022c025a3ab4f7057",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortest-9b2b7bc-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortest-9b2b7bc-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 9801065,
+          "manifest": "fdee5f0fb8e52852.files.jsonl",
+          "manifestSha256": "06d49dcfd711aa9fc884fcd5cd851c3f126b057e6ce09b666e5798941efd7baf",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortest-dac3274-v1",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortest-dac3274-v1",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 7,
+          "bytes": 117455662,
+          "manifest": "caef19c7515088a6.files.jsonl",
+          "manifestSha256": "b7510194be505f1db43dcba2d28d8f009cf8b78f737db5503ee438045312463e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortest-dac3274-v2",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortest-dac3274-v2",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 116838,
+          "manifest": "4180021932e6ab16.files.jsonl",
+          "manifestSha256": "baf60e140a6c3c016a321fbe9e25fc2ed279663367d41d7eede696a10031d779",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/shortest-dac3274-v3",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/shortest-dac3274-v3",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 15,
+          "bytes": 12073711,
+          "manifest": "3ac514b372964d3d.files.jsonl",
+          "manifestSha256": "25ffe3072d0a8bc03c5495b463f39cec5d920ffb5e7585b4e61884dfac708aac",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-6638",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-6638",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 15448872,
+          "manifest": "91f288108283354d.files.jsonl",
+          "manifestSha256": "d4c4daa20d33e19b98164a66c45ce3930b15856b94074f1d3e689be8ee24ed88",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-6638-final",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-6638-final",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 9648151,
+          "manifest": "5593a7462951a4cd.files.jsonl",
+          "manifestSha256": "01a7d805063b86685a3a9632ce2d0f5f714bab034eb1a51b8b6c4739a26f1aca",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-6638-search",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-6638-search",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 873665,
+          "manifest": "edcb2a9b735abdf9.files.jsonl",
+          "manifestSha256": "198fe0b7ab2718a5c4b25ab7937821c214e5881bc5028dbd979a1e87dc5a15a6",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-6638-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-6638-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 7,
+          "bytes": 8612476,
+          "manifest": "30ddac57206576f1.files.jsonl",
+          "manifestSha256": "c6fc3c14b4f0b3674943a8c9cda6246b466b26d01ad00cff75b6d7f902b227ef",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-build",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-build",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 56320,
+          "manifest": "65e19ba6de867bc7.files.jsonl",
+          "manifestSha256": "86fe48901c77fc9b7e9f485b37d8087a0fc8a1b31e9861bcb078fd7cb27056b9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-closure",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-closure",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 14978485,
+          "manifest": "4ef0f860b34068a3.files.jsonl",
+          "manifestSha256": "38f1c6f6d9c22a4f28399df3cb69ad2f71729267c42d967d8ea856ea2ba8ed8e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-closure-search",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-closure-search",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 670601,
+          "manifest": "26fe26ecb75535c4.files.jsonl",
+          "manifestSha256": "d8ee24932bdb12d611f966ec7e112a2df8c8b2376ca2e47b35e2786b8b27b4e3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-closure-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-closure-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 9,
+          "bytes": 8211815,
+          "manifest": "1f623391e1acd2a9.files.jsonl",
+          "manifestSha256": "7f0937803471cc699f1de8b8fe7fd5b6fdccf9c718727193f29096f0c05401c4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-expanded",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-expanded",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 10,
+          "bytes": 15601705,
+          "manifest": "9cb3f8f39b571639.files.jsonl",
+          "manifestSha256": "476120df0470675ab7df9464828bdbd2cf926f43b1545cb8c42ac28524e68e68",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-expanded-search",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-expanded-search",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 1042662,
+          "manifest": "14091b3f938d1075.files.jsonl",
+          "manifestSha256": "7458aa4d48a3ab1354cc174307018b18fd320214fe4c0b4fe2175a136fd92fa1",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-expanded-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-expanded-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 7965682,
+          "manifest": "a01583e5e115c227.files.jsonl",
+          "manifestSha256": "fd4d28b6cd53fad0e0d517377fb6fa1e9ab7d11e27c2e33572d0c6a3954b4cfb",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-guarded",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-guarded",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 619064,
+          "manifest": "e0c797cb86ca13bc.files.jsonl",
+          "manifestSha256": "1eee8d1695d60590fe85c2bfb06c037bbcd06a29dd5d6046cfbc733d2b8a95c4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-guarded-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-guarded-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 6,
+          "bytes": 8162857,
+          "manifest": "b64dab5399374c19.files.jsonl",
+          "manifestSha256": "fd5175a8e90560a1ad17766ef86479941f3be7c6a7a70629670dae2413a6c4ff",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-stateful",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-stateful",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 16,
+          "bytes": 498002,
+          "manifest": "dfb7af708b38a320.files.jsonl",
+          "manifestSha256": "551808d031f10ba2d675762e4f01212210cb2a9c40e7ca580077a6cc5280b261",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-stateful-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-stateful-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 5,
+          "bytes": 7223563,
+          "manifest": "1f670cff72a86fcd.files.jsonl",
+          "manifestSha256": "f03cc2eefea7b8db630ed04636c5c0e3308832ca7c3f7b5abbc56c042b16adf3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-allocation-verified",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-allocation-verified",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 8,
+          "bytes": 7256961,
+          "manifest": "12124818a0cede7e.files.jsonl",
+          "manifestSha256": "5e955633cb35b36aea7278576608561cdb38b38017aae7a1287e8d80745cc742",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-bench-current",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-bench-current",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 42,
+          "bytes": 29357925,
+          "manifest": "cb6be527e86f9da0.files.jsonl",
+          "manifestSha256": "61febf042bb61914cd26256a264f3c45adc01086cd8b1ab6f56b4b3043519a33",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-repair-final",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-repair-final",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 7,
+          "bytes": 61362032,
+          "manifest": "aa28752d1163abdc.files.jsonl",
+          "manifestSha256": "0f568dc94d091c42b853f565bbac3963e96b204b35b899521ab8cda2d5786bf4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-repair-probe",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-repair-probe",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 49,
+          "bytes": 323624,
+          "manifest": "44bccb5963d4b7c7.files.jsonl",
+          "manifestSha256": "556f20ac289936e1f7eba745a33f70b2bd0d1e7afa0cb3985d6053faac32a29d",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-repair-v2",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-repair-v2",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 6,
+          "bytes": 4534478,
+          "manifest": "781e3077550faa2d.files.jsonl",
+          "manifestSha256": "3f4f563d896b216f81dd2a491a5351243ad8f0d1def018c5fed3923aa8e1718c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-repair-v3",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-repair-v3",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 39,
+          "bytes": 25672643,
+          "manifest": "20cae5c45e1829bc.files.jsonl",
+          "manifestSha256": "feff1c948cc68447876b55346775800e5475b377752a96ba62eba02dc60d79d3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-route-audit-build",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-route-audit-build",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 152180,
+          "manifest": "f72f8cc8f3e1441b.files.jsonl",
+          "manifestSha256": "c1725a4300facac120b94c5eb093af9926548f2ff865e8e79454321b75773d0f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/single-scan-limit",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/single-scan-limit",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 8,
+          "bytes": 31888,
+          "manifest": "41c5e9463edd524d.files.jsonl",
+          "manifestSha256": "dce4d501e5f052c4ae5114671e873e2e643b7e2d1e5fc5db94b6941398e4dba5",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/stroke-source-reconstructed.tsv",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/stroke-source-reconstructed.tsv",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 4334887,
+          "manifest": "56e8779912c48fce.files.jsonl",
+          "manifestSha256": "535a36c52fba10d10ce4710f0a7d93e676df807df008257f358723fbbbabff6c",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/strokes-regenerated.yaml",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/strokes-regenerated.yaml",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 2558385,
+          "manifest": "1f3582c95d283247.files.jsonl",
+          "manifestSha256": "95670dbf04a6137855bde73a9543fd5c3cab658ace5d491c5ccab78f769dcfa3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/strokes-roundtrip.tsv",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/strokes-roundtrip.tsv",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 4334890,
+          "manifest": "f8ca144a17a5fe1d.files.jsonl",
+          "manifestSha256": "47ddffff72e3b669ca23d9e1a374e7c58d65672e04856ab87752b456aac98d2e",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/summary-validation-fixture",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/summary-validation-fixture",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 29,
+          "bytes": 226837,
+          "manifest": "bc81bb9427ba109e.files.jsonl",
+          "manifestSha256": "fb9f5984b11eaee0b19193a8f1ec176d1276454a2cb0ea01e1107a4b3e5cd7b3",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ued-luals",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ued-luals",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 90460,
+          "manifest": "3e0c46db2cd1d940.files.jsonl",
+          "manifestSha256": "037429e534a76ab592b502ddbac553e0b30a6334422c7707b3e6769793fa466f",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ued-luals-clean",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ued-luals-clean",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 86515,
+          "manifest": "f09ef5ece3983e82.files.jsonl",
+          "manifestSha256": "1351750ecfabaa2ca050c6885e277dea99e593da5a5cdb73d32ddb76e6fa0f22",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ued-luals-final",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ued-luals-final",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 87379,
+          "manifest": "1233a31ba7e4bd8b.files.jsonl",
+          "manifestSha256": "1be5416ccde9bf219ddc8041b2bafd83252dc9bf1c918e6a5b486fe9a959a863",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ued-luals-last",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ued-luals-last",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 3,
+          "bytes": 85995,
+          "manifest": "d09d539a7c70e82c.files.jsonl",
+          "manifestSha256": "8679947ef839c44f66bef360c119d105e3c7ee29f66d62d6b11b621d4f37da2b",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/ued-native-deploy",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/ued-native-deploy",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 76359,
+          "manifest": "6ca0df6d3c1bc258.files.jsonl",
+          "manifestSha256": "2de14489e8995b0264646c32b41629b22c1e42283d2c2c8b3392b0a80f12d013",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/verify-5500-build",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/verify-5500-build",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 182310,
+          "manifest": "e2c6ba1fa11f66b6.files.jsonl",
+          "manifestSha256": "166449799e8c9208109dc8bed5bf80a606da5b626491980dfffc167e69985774",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/weasel-alt-src",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/weasel-alt-src",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 20,
+          "bytes": 1820490,
+          "manifest": "d0f58b545cbd061e.files.jsonl",
+          "manifestSha256": "f5f319d3e24bdf48823bee5b4bd31891f6c125de770ff3348646caae2cf0a9d9",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/worktree-review",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/worktree-review",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 14,
+          "bytes": 2934928,
+          "manifest": "165568407adf3028.files.jsonl",
+          "manifestSha256": "3bf79787f7e51dfb2a239da7af457b85af71f01ca56c992d2c1ba6223b13fb78",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/zhudao-deployment-fix",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/zhudao-deployment-fix",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2,
+          "bytes": 20725,
+          "manifest": "c48abf2ba375adb5.files.jsonl",
+          "manifestSha256": "0ce92bc07d00fd6045e120ef1698a457b39db61588faba6c8b1167f70f1cf078",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/zhudao-selected-source.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/zhudao-selected-source.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 18855553,
+          "manifest": "d3649d555b740d36.files.jsonl",
+          "manifestSha256": "4c3422ea4330822cfdae7c66778480c0689b12c11304fadeca490b4aacb364e4",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/zhudao-source.json",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/zhudao-source.json",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1,
+          "bytes": 18734025,
+          "manifest": "f5df62dd3dd7090d.files.jsonl",
+          "manifestSha256": "9a5cdd88085154027ef699344fbfe8a24f34660c4eea70e50b85bcf841e69afa",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Historical standalone file in output/ archived before hot cleanup; archive HEAD recorded separately."
+          }
+        },
+        {
+          "original": "output/_historical-loose-files-20261208",
+          "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output-loose-files",
+          "action": "move",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 719,
+          "bytes": 32951788,
+          "manifest": "af1f4a464c4f79f1.files.jsonl",
+          "manifestSha256": "44a6e868d4b8c7f98e1a2bb1a30a16e398b2d12f7dd50243487d0663e0e98449",
+          "provenance": {
+            "sourceCommit": null,
+            "sourceBranch": null,
+            "basis": "Bundled historical loose files (< 1 MiB) from output/ root prior to 2026-12-09 active work."
+          }
+        }
+      ],
+      "deduplicated": [
+        {
+          "original": "output/character-full-current",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/character-full-current"
+          },
+          "files": 135,
+          "bytes": 155055036
+        },
+        {
+          "original": "output/character-full-local",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/character-full-local"
+          },
+          "files": 145,
+          "bytes": 183148360
+        },
+        {
+          "original": "output/qingyun-130",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/qingyun-130"
+          },
+          "files": 72,
+          "bytes": 233873550
+        },
+        {
+          "original": "output/qingyun-character-full",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/qingyun-character-full"
+          },
+          "files": 48,
+          "bytes": 113387610
+        },
+        {
+          "original": "output/filter-disabled-recheck",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/filter-disabled-recheck"
+          },
+          "files": 56,
+          "bytes": 178137690
+        },
+        {
+          "original": "output/four-character-compare",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T201322Z-1383691-bc1ccb/backups/output/four-character-compare"
+          },
+          "files": 144,
+          "bytes": 186379293
+        },
+        {
+          "original": "output/userdb-reset-20261109-004923",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T202610Z-947a840-a9104d/backups/output/userdb-reset-20261109-004923"
+          },
+          "files": 36,
+          "bytes": 65166929
+        },
+        {
+          "original": "output/weasel-upgrade-backup-20261111-181151.zip",
+          "retained": {
+            "location": "cold",
+            "path": "20261127T202610Z-947a840-a9104d/backups/output/weasel-upgrade-backup-20261111-181151.zip"
+          },
+          "files": 1,
+          "bytes": 73540
+        }
+      ]
     }
   ]
 }
