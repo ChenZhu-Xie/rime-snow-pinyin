@@ -85,7 +85,7 @@ local function stroke_match(text, partial_code, env, reverse_map, direct_map, fo
   ---@type string?
   local prompt = nil
   if partial_code:len() > 0 then
-    prompt = " 笔画 " .. partial_code:gsub(".", reverse_map)
+    prompt = " 笔 " .. partial_code:gsub(".", reverse_map)
   end
   -- 未收录的字不做笔画过滤；已收录但没有启用任何来源的字不能匹配。
   local elements, known = bihua.codes(text, env)

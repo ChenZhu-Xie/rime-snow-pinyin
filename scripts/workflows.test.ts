@@ -68,6 +68,23 @@ test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	);
 });
 
+test("超越包在安装依赖后、预览包裁剪前生成，并纳入日常检查", () => {
+	const workflow = read(".github/workflows/release.yml");
+	const packaging = workflow.indexOf(
+		"bun scripts/package-chaoyue.ts snow-pinyin-chaoyue.zip",
+	);
+	expect(packaging).toBeGreaterThan(
+		workflow.indexOf("bun install --cwd scripts --frozen-lockfile"),
+	);
+	expect(packaging).toBeLessThan(
+		workflow.indexOf("预览安装包去掉腾讯词库和笔画"),
+	);
+	expect(read(".github/workflows/functional.yml")).toContain(
+		"scripts/package-chaoyue.test.ts",
+	);
+	expect(read(".github/workflows/test.yml")).toContain("config/chaoyue/**");
+});
+
 test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 	const workflow = read(".github/workflows/test.yml");
 	expect(workflow).toContain("pull_request:");

@@ -12,7 +12,11 @@ local auxiliary_env = {
   shape_mapping = { ["木"] = "a" },
 }
 local accepted, prompt = filter.handle_candidate("某", "e", auxiliary_env, { id = "snow_sipin" })
-assert(accepted and prompt == " 笔画 一")
+assert(accepted and prompt == " 笔 一")
+for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
+  accepted, prompt = filter.handle_candidate("某", "v", auxiliary_env, { id = id, current = "mou" })
+  assert(accepted and prompt == " 笔 一", id .. ": " .. tostring(prompt))
+end
 accepted, prompt = filter.handle_candidate("某", "1a", auxiliary_env, { id = "snow_sipin" })
 assert(accepted and prompt == " 部首 A")
 auxiliary_env.shape_mapping["木"] = "A"

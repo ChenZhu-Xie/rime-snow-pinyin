@@ -34,6 +34,8 @@ on:
       - 'scripts/version*.ts'
       - 'scripts/workflows.test.ts'
       - 'scripts/ci-scope*.ts'
+      - 'scripts/package-chaoyue*.ts'
+      - 'config/chaoyue/**'
       - 'scripts/research/calculate_shenyun_21x26_letter_buckets.ts'
       - 'scripts/generate-shenyun-letters.ts'
       - 'scripts/generate-shenyun-hints.ts'

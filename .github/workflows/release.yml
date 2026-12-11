@@ -105,6 +105,10 @@ jobs:
           zip -r snow-pinyin.zip snow_* radical_pinyin.*.yaml lua
       - name: 安装皮肤生成依赖
         run: bun install --cwd scripts --frozen-lockfile
+      - name: 生成并检查超越输入法鸿蒙专用包
+        run: |
+          bun test scripts/package-chaoyue.test.ts
+          bun scripts/package-chaoyue.ts snow-pinyin-chaoyue.zip
       - name: 检查九个发布方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 生成并打包皮肤
