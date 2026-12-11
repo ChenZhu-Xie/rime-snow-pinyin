@@ -25,6 +25,7 @@ import {
 } from "./lib/benchmark-replay";
 import { ROOT } from "./lib/paths";
 import { RimeCandidateOracle } from "./lib/rime-candidate-oracle";
+import { withReadOnlySbxhSource } from "./lib/sbxh-benchmark-source";
 import { BenchmarkCachedOracle } from "./lib/benchmark-cached-oracle";
 import { sbxhIsPoppable, sbxhSupplementalStrokes } from "./lib/sbxh-benchmark";
 
@@ -239,9 +240,13 @@ const oracle =
 				resolve(process.argv[reuseIndex + 1] ?? ""),
 				"sbxh",
 			)
-		: new RimeCandidateOracle(["sbxh"], {
-				externalSbxhDirectory: sourceDirectory,
-			});
+		: withReadOnlySbxhSource(
+				sourceDirectory,
+				(directory) =>
+					new RimeCandidateOracle(["sbxh"], {
+						externalSbxhDirectory: directory,
+					}),
+			);
 try {
 	if (oracle instanceof RimeCandidateOracle) oracle.selectSchema("sbxh");
 	const candidates = (code: string): string[] => {

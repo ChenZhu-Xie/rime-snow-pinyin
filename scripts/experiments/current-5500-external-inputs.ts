@@ -76,6 +76,8 @@ export function checkExternalInputs(output: string) {
 		"scripts/experiments/current-5500-external-inputs.ts",
 		"scripts/experiments/run-current-5500.ps1",
 		"scripts/experiments/summarize-current-5500.ts",
+		"scripts/experiments/verify-long-replay.ts",
+		"scripts/lib/sbxh-benchmark-source.ts",
 		"docs/shenyun-10aaf1dda23f-mapping.json",
 		"scripts/data/legacy-schemes/3658e22/schemas/snow_sanpin.schema.yaml",
 	])

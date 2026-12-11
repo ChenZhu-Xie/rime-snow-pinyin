@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, join, basename } from "node:path";
 import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
+import { withReadOnlySbxhSource } from "../lib/sbxh-benchmark-source";
 
 const [id, directory = "output/ckt-v6-long-production"] = process.argv.slice(2);
 const base = resolve(directory);
@@ -16,12 +17,21 @@ const rows = readFileSync(join(base, `${id}-paths.jsonl`), "utf8")
 	.map((line) => JSON.parse(line));
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
 assert.ok(scheme || id === "sbxh", "小鹤为静态码表，不冒充 Rime 重放");
-const oracle = new RimeCandidateOracle([scheme?.schemaId ?? "sbxh"], {
-	externalSbxhDirectory:
-		id === "sbxh" ? join(process.env.APPDATA!, "Rime") : undefined,
+const options = {
 	cacheRoot: join(base, "replay-cache", id),
 	compiledCacheRoot: join(base, "compiled", id),
-});
+};
+const oracle =
+	id === "sbxh"
+		? withReadOnlySbxhSource(
+				join(process.env.APPDATA!, "Rime"),
+				(directory) =>
+					new RimeCandidateOracle(["sbxh"], {
+						...options,
+						externalSbxhDirectory: directory,
+					}),
+			)
+		: new RimeCandidateOracle([scheme!.schemaId], options);
 const failures: any[] = [];
 let tested = 0;
 try {
@@ -35,12 +45,11 @@ try {
 			full_shape: false,
 			traditionalization: false,
 		});
-	if (scheme)
-		assert.equal(
-			basename(oracle.cacheDirectory()),
-			basename(summary.evidence.cache),
-			"部署指纹变化，不能验证旧结果",
-		);
+	assert.equal(
+		basename(oracle.cacheDirectory()),
+		basename(summary.evidence.cache),
+		"部署指纹变化，不能验证旧结果",
+	);
 	for (const row of rows) {
 		const keys = row.tokens
 			.map(
