@@ -2,6 +2,10 @@
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}
 
+# 十二方案单字：先对照验证，再采集当前生产配置。
+benchmark-single *args:
+    bun scripts/run-single-benchmark.ts {{args}}
+
 # 当前生产规则：含标点5500字、真实后继边界、分方案恢复与独立回放。
 benchmark-current-5500 *args:
     pwsh -NoProfile -File scripts/experiments/run-current-5500.ps1 {{args}}
