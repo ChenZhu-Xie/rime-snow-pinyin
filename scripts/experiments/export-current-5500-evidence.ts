@@ -103,4 +103,50 @@ writeFileSync(
 	rootPath("reports/5500字_当前生产方案复测_来源与提速证据.json"),
 	JSON.stringify(evidence, null, 2) + "\n",
 );
+const reportPath = rootPath("reports/5500字_当前生产方案复测.md");
+const marker = "\n## 来源与提速对照\n";
+const report = readFileSync(reportPath, "utf8").split(marker)[0].trimEnd();
+const speedLines = [
+	marker,
+	`生产源码锚点为 \`${results.sourceCommit}\`，与其他工作树后续改动隔离。评测实现、DLL、发布文件及语料的 SHA-256 见[封存证据](./5500字_当前生产方案复测_来源与提速证据.json)。独立 DLL 回放用于此次评测；Mira 候选回归仅在 GitHub Actions 执行。`,
+	"",
+	"同一隔离部署先预热 16 个输入，再交替执行原算法和实验算法各四轮，保留全部轮次，不择优。下面只比较对应阶段的累计耗时，不能外推为完整 5500 字流程的提速率；两种算法的结果逐项一致。",
+	"",
+	"| 方案 | 对照阶段 | 每种算法检查数 | 原算法 ms | 复用版 ms | 阶段耗时变化 |",
+	"| --- | --- | ---: | ---: | ---: | ---: |",
+];
+for (const profile of profiles) {
+	const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === profile.id)!;
+	const optimized =
+		profile.kind === "boundary"
+			? profile.optimizedMilliseconds
+			: profile.continuePreviewMilliseconds;
+	const change = 1 - optimized / profile.originalMilliseconds;
+	speedLines.push(
+		`| ${scheme.shortName} | ${profile.kind === "boundary" ? "后继首键基准复用（本轮已采用）" : "预览后续按确认（仅隔离实验）"} | ${profile.checksPerMode ?? profile.comparisonsPerMode} | ${profile.originalMilliseconds.toFixed(2)} | ${optimized.toFixed(2)} | ${change >= 0 ? "减少" : "增加"} ${(Math.abs(change) * 100).toFixed(2)}% |`,
+	);
+}
+speedLines.push(
+	"",
+	"首键基准只在同方案、同开关的只读状态内复用，切换或设置开关即清空，长跑每千次命中重查；每套采集前 64 个边界另与原算法对照。完整前词加后继键仍逐次实查，整行独立回放保留。预览续按实验只验证当前会话中刚生成且未上屏的候选；没有接入本轮冻结查询器，也不据样本一致宣称可以任意跨请求复用状态。",
+	"",
+	"清风版重复的第十一场景与十篇原文共享排序缓存，仍按十一场景计入；反查与官方码表按真实来源、语料及缓存合同匹配，不重新导出相同数据。外部发布数据与历史清单逐项一致；冰雪四拼存在候选过滤变化需要重测，冰雪清韵固顶内容未变（LF／CRLF 导致原始哈希不同），但为验证当前完整配置也做了重新采集。",
+	"",
+	"提前上屏的真前缀可用于快速拒绝剩余输入。下表是逐条只读审计的可推导记录数，包含缓存记录而非独立请求，不能等同于省去的实际引擎调用或耗时；本轮未将该实验接入冻结查询器。",
+	"",
+	"| 方案 | 可由此前观测推导的拒绝记录 | 冲突 |",
+	"| --- | ---: | ---: |",
+);
+for (const row of evidence.prefixInferenceAudit.results) {
+	const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === row.id)!;
+	speedLines.push(
+		`| ${scheme.shortName} | ${row.caches.reduce((n: number, cache: any) => n + cache.inferable, 0)} | ${row.caches.reduce((n: number, cache: any) => n + cache.conflicts, 0)} |`,
+	);
+}
+speedLines.push(
+	"",
+	"继续提速应优先验证有效预览的确认续按、提前提交前缀推导及跨运行的分阶段恢复。不能按种子词已有短码直接裁剪词长直选探针，因为同一码可能直选另一个目标词；本仓库已有此反例回归。也不能跳过中间候选页、缩小候选范围或减少读音来换速度。",
+	"",
+);
+writeFileSync(reportPath, report + "\n" + speedLines.join("\n"));
 console.log(`已封存十二套来源、回放、${profiles.length} 组耗时对照及前缀审计`);
