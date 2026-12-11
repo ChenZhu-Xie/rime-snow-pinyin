@@ -81,7 +81,7 @@ query("bpmfDa", { ["B P M F D"] = {
   { "科学发展观" }, { "科学发展馆" }, { "科学发展观专题", "completion" },
 } })
 assert(#emitted == 2 and emitted[1].text == "科学发展观" and emitted[2].text == "科学发展馆")
-assert(emitted[1].preedit == "b p m f d 形 A" and emitted[1].comment == "形 u₅")
+assert(emitted[1].preedit == "b p m f d 形 A" and emitted[1].comment == "形 U₅")
 
 query("bpmfDae", { ["B P M F D"] = {
   { "科学发展观" }, { "科学发展馆" },

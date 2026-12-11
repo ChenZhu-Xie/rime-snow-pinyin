@@ -433,7 +433,7 @@ deploy:
       - send: nsym
         assert: cand[1].text == "那样"
       - send: tlvvi
-        assert: (has("填") and cand[rank("填")].comment:find("vIvV", 1, true)) or error(failure_probe())
+        assert: (has("填") and cand[rank("填")].comment:find("ViVv", 1, true)) or error(failure_probe())
       # 首选后置
       - send: efef
         assert: cand[1].text == "事实"
@@ -667,11 +667,11 @@ deploy:
       - send: yxiv
         assert: (has("也需") and pair_comment("也需"):find("声声调笔 U₁a₁", 1, true)) or error(failure_probe())
       - send: yxivu
-        assert: (has("也需") and pair_comment("也需"):find("声声调笔 a₁", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声调笔 A₁", 1, true)) or error(failure_probe())
       - send: yxivua
         assert: (has("也需") and pair_comment("也需"):find("声声", 1, true) and not pair_comment("也需"):find("声声调笔 ", 1, true) and commit == nil) or error(failure_probe())
       - send: yxivua{BackSpace}
-        assert: (has("也需") and pair_comment("也需"):find("声声调笔 a₁", 1, true)) or error(failure_probe())
+        assert: (has("也需") and pair_comment("也需"):find("声声调笔 A₁", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"

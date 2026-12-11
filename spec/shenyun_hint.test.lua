@@ -8,16 +8,25 @@ assert(auxiliary_hint.label("形", "o") == "形 O")
 assert(auxiliary_hint.label("声声形", "uo") == "声声形 Uo")
 assert(auxiliary_hint.label("形", "uo", { 1, 3 }) == "形 U₁o₃")
 assert(auxiliary_hint.label("形", "uo/ia", { 1, 3 }) == "形 U₁o₃/I₁a₃")
-assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 o₃")
+assert(auxiliary_hint.label("形", "o", { 1, 3 }, 1) == "形 O₃")
 assert(auxiliary_hint.label("形", "uo", { 1 }) == "形 Uo")
 assert(auxiliary_hint.label("形", "uo", { 10, 11 }) == "形 U₁₀o₁₁")
 assert(auxiliary_hint.label("声声", "") == "声声")
 assert(auxiliary_hint.format_codes("uova") == "UoVa")
 assert(auxiliary_hint.format_codes("UOVA") == "UoVa")
 assert(auxiliary_hint.format_codes("ova", nil, 1) == "oVa")
+assert(auxiliary_hint.format_codes("ova", { 2, 2, 1, 1 }, 1, 0) == "O₂v₁A₁")
 assert(auxiliary_hint.format_codes("uova/iaui") == "UoVa/IaUi")
 assert(auxiliary_hint.format_codes("uo~") == "Uo~")
-assert(auxiliary_hint.label("形", "ova", { 2, 2, 1, 1 }, 1) == "形 o₂V₁a₁")
+assert(auxiliary_hint.label("形", "ova", { 2, 2, 1, 1 }, 1) == "形 O₂v₁A₁")
+-- 剩余提示独立从大写开始；只有字位跳过已消耗的码，UTF-8 下标不占字母序号。
+for offset = 0, 7 do
+  local positions = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }
+  local actual = auxiliary_hint.label("形", "uova/iaui", positions, offset)
+  local subscript = tostring(offset + 1):gsub("%d", { ["1"] = "₁", ["2"] = "₂", ["3"] = "₃", ["4"] = "₄", ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈" })
+  assert(actual:find("形 U" .. subscript, 1, true) == 1)
+  assert(actual:find("/I" .. subscript, 1, true))
+end
 
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "") == "ui/uo")
 assert(auxiliary_hint.next_codes({ "ui", "uo" }, "u") == "i/o")
@@ -27,7 +36,7 @@ assert(auxiliary_hint.format_preedit("dk jw", "ui", "tone", { 1, 2 }) == "dkU jw
 
 assert(auxiliary_hint.format_preedit("d k jw", "ui", "tone", { 2, 1 }) == "di kU jw")
 
-assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dkU 笔 iA")
+assert(auxiliary_hint.format_preedit("dk", "uia", "tone", { 1 }) == "dkU 笔 Ia")
 
 print("shenyun_hint.test.lua: ok")
 

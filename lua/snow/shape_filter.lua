@@ -80,8 +80,8 @@ local sanpin_reverse_stroke_map, sanpin_direct_stroke_map = stroke_maps(sanpin_s
 --- @param env ShapeFilterEnv
 --- @param reverse_map table<string, string>
 --- @param direct_map table<string, string>
---- @param case_offset? integer
-local function stroke_match(text, partial_code, env, reverse_map, direct_map, case_offset)
+--- @param format_auxiliary? boolean
+local function stroke_match(text, partial_code, env, reverse_map, direct_map, format_auxiliary)
   ---@type string?
   local prompt = nil
   if partial_code:len() > 0 then
@@ -102,21 +102,21 @@ local function stroke_match(text, partial_code, env, reverse_map, direct_map, ca
     match = match or code:sub(1, #partial_code) == partial_code
   end
   local comment = table.concat(codes, " ")
-  if case_offset then comment = auxiliary_hint.format_codes(comment, nil, case_offset) end
+  if format_auxiliary then comment = auxiliary_hint.format_codes(comment) end
   return match, prompt, comment
 end
 
 --- @param text string
 --- @param partial_code string
 --- @param env ShapeFilterEnv
---- @param case_offset? integer
-local function radical_match(text, partial_code, env, case_offset)
+--- @param format_auxiliary? boolean
+local function radical_match(text, partial_code, env, format_auxiliary)
   local element = lookup(env.shape_elements, text)
   local code = encode(element, env.shape_mapping)
-  local shown = case_offset and auxiliary_hint.format_codes(partial_code, nil, case_offset)
+  local shown = format_auxiliary and auxiliary_hint.format_codes(partial_code)
       or partial_code:sub(1, 1):upper() .. partial_code:sub(2)
   local prompt = " 部首" .. (shown ~= "" and " " .. shown or "")
-  local comment = (case_offset and auxiliary_hint.format_codes(code, nil, case_offset) or code) .. " " .. element
+  local comment = (format_auxiliary and auxiliary_hint.format_codes(code) or code) .. " " .. element
   -- 查不到部首时 encode 返回空串；Lua 中空串为真，不能用 not code 判空。
   local match = code == "" or code:sub(1, #partial_code) == partial_code
   return match, prompt, comment
@@ -520,9 +520,9 @@ local function match_candidate(text, shape_input, env, state, candidate)
       return true, nil, nil
     end
     if shape_input:sub(1, 1) == "1" then
-      return radical_match(text, shape_input:sub(2), env, #state.current == 3 and 1 or 0)
+      return radical_match(text, shape_input:sub(2), env, true)
     else
-      return stroke_match(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, 1)
+      return stroke_match(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true)
     end
   elseif state.id == "snow_landao"
       or state.id == "snow_jiandao" or state.id == "snow_liandao" then -- 冰雪兰道／冰雪键道／冰雪莲道

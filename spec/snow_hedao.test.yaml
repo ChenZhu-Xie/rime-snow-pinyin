@@ -252,7 +252,7 @@ deploy:
       - send: "besuauW"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAuW"
       - send: "besuaWu"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAW 续 u"
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAW 续 U"
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "yitmQ"
         assert: commit == nil and cand[1].text == "系统中" and cand[1].comment:find("__中", 1, true) == 1
@@ -310,15 +310,15 @@ deploy:
       - send: rug
         assert: has("如果") and commit == nil
       - send: vuf
-        assert: (has("输入法") and pair_comment("输入法"):find("形 e₁O₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and pair_comment("输入法"):find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
       - send: vufe
         assert: (has("输入法") and pair_comment("输入法"):find("形 O₂a₃", 1, true) and commit == nil) or error(failure_probe())
       - send: vufeo
-        assert: (has("输入法") and pair_comment("输入法"):find("形 a₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and pair_comment("输入法"):find("形 A₃", 1, true) and commit == nil) or error(failure_probe())
       - send: vufeoa
-        assert: (cand[1].text == "输入法" and preedit == "v U f 形 eOa" and not pair_comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v U f 形 EoA" and not pair_comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: reqn
-        assert: cand[1].text == "人工智能" and preedit == "r E q n" and pair_comment("人工智能"):find("形 i₁A₄", 1, true) and commit == nil
+        assert: cand[1].text == "人工智能" and preedit == "r E q n" and pair_comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil
       - send: reqni
         assert: (has("人工智能") and pair_comment("人工智能"):find("形 A₄", 1, true) and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
@@ -333,7 +333,7 @@ deploy:
       - send: "vufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: vuf
-        assert: (cand[1].text == "输入法" and preedit == "v U f" and cand[1].comment:find("形 e₁O₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v U f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["
@@ -537,15 +537,15 @@ deploy:
       - send: cv
         assert: has("测试") and pair_comment("测试"):find("声声形 O₂a₂", 1, true)
       - send: cvo
-        assert: has("测试") and pair_comment("测试"):find("声声形 a₂A₁", 1, true)
+        assert: has("测试") and pair_comment("测试"):find("声声形 A₂a₁", 1, true)
       - send: cvoa
         assert: has("测试") and pair_comment("测试"):find("声声形 A₁a₁", 1, true)
       - send: cvoaa
-        assert: (has("测试") and pair_comment("测试"):find("声声形 a₁", 1, true)) or error(failure_probe())
+        assert: (has("测试") and pair_comment("测试"):find("声声形 A₁", 1, true)) or error(failure_probe())
       - send: cvoaaa
         assert: (has("测试") and preedit == "c v 形 OaAa" and pair_comment("测试"):find("声声", 1, true) and not pair_comment("测试"):find("声声形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: cvoaaa{BackSpace}
-        assert: (has("测试") and pair_comment("测试"):find("声声形 a₁", 1, true)) or error(failure_probe())
+        assert: (has("测试") and pair_comment("测试"):find("声声形 A₁", 1, true)) or error(failure_probe())
   initial_pair_reverse_policy:
     patch:
       translator/word_auxiliary_order: "21"

@@ -326,7 +326,7 @@ local function preedit(context, key, length, env)
   local binding = key == "[" and "·[" or key:upper()
   local display = display_core(input, length, env)
   if base ~= "" and input:sub(1, #base) == base and #input > #base then
-    return display:sub(1, #base) .. binding .. " 续 " .. display:sub(#base + 1)
+    return display:sub(1, #base) .. binding .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))
   end
   return display .. binding
 end
@@ -357,10 +357,8 @@ function filter.func(translation, env)
       local comment = entry.side == "pre" and snow.sub(entry.text, 1, 1) .. "_"
         or "__" .. snow.sub(entry.text, -1, -1)
       if entry.next_keys ~= "" then
-        local next_keys = entry.next_keys:gsub(".", function(key)
-          return display_core(input .. key, entry.tier + 1, env):sub(#input + 1) .. "/"
-        end):sub(1, -2)
-        comment = comment .. " 续 " .. next_keys
+        local next_keys = entry.next_keys:gsub(".", "%0/"):sub(1, -2)
+        comment = comment .. " " .. auxiliary_hint.label("续", next_keys)
       end
       local candidate = Candidate("connector_match", 0, #input, entry.text, comment)
       candidate.preedit = preedit(context, key, entry.tier + 1, env)

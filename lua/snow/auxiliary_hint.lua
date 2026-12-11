@@ -8,12 +8,13 @@ local subscripts = {
   ["5"] = "₅", ["6"] = "₆", ["7"] = "₇", ["8"] = "₈", ["9"] = "₉",
 }
 
---- 辅码奇数位大写、偶数位小写；已输入码、剩余提示与字位均沿用完整辅码序号。
+--- 辅码奇数位大写、偶数位小写；字位推进与显示片段的大小写起点分开计算。
 ---@param codes string
 ---@param positions? integer[]
 ---@param offset? integer
+---@param case_offset? integer
 ---@return string
-function auxiliary_hint.format_codes(codes, positions, offset)
+function auxiliary_hint.format_codes(codes, positions, offset, case_offset)
   return (codes:gsub("[^/ ]+", function(code)
     local parts = {}
     local index = 0
@@ -22,7 +23,8 @@ function auxiliary_hint.format_codes(codes, positions, offset)
         index = index + 1
         local ordinal = (offset or 0) + index
         local position = positions and #positions > 1 and positions[ordinal]
-        parts[#parts + 1] = (ordinal % 2 == 1 and key:upper() or key:lower())
+        local case_ordinal = (case_offset or offset or 0) + index
+        parts[#parts + 1] = (case_ordinal % 2 == 1 and key:upper() or key:lower())
             .. (position and tostring(position):gsub("%d", subscripts) or "")
       else
         parts[#parts + 1] = key
@@ -39,7 +41,8 @@ end
 ---@return string
 function auxiliary_hint.label(label, codes, positions, offset)
   if codes == "" then return label end
-  return label .. " " .. auxiliary_hint.format_codes(codes, positions, offset)
+  -- 每段独立提示从大写开始；offset 只跳过已消耗的字位，不移动大小写起点。
+  return label .. " " .. auxiliary_hint.format_codes(codes, positions, offset, 0)
 end
 
 ---@param codes string[]

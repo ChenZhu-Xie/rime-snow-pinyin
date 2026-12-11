@@ -72,7 +72,7 @@ end
 for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   local accepted, prompt = filter.handle_candidate("把", "", env,
       { id = id, current = "buo" }, { type = "fixed", comment = "📍" })
-  assert(accepted and prompt == " 调 U 笔 o", id .. ": 调笔单字两组辅码沿用同一序号")
+  assert(accepted and prompt == " 调 U 笔 O", id .. ": 调笔单字两组辅码沿用同一序号")
 end
 local accepted, _, hint = filter.handle_candidate("称得上", "", env,
     { id = "snow_lanpin", current = "pvo" }, { type = "fixed", comment = "📍" })

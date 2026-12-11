@@ -139,7 +139,7 @@ deploy:
       - send: "bkmoaoY"
         assert: (cand[1].text == "并没有" and preedit == "bkmoAoY") or error(failure_probe())
       - send: "bkmoaYo"
-        assert: (cand[1].text == "并没有" and preedit == "bkmoAY 续 o") or error(failure_probe())
+        assert: (cand[1].text == "并没有" and preedit == "bkmoAY 续 O") or error(failure_probe())
       - send: "becuY"
         assert: (cand[1].text == "版权所有") or error(failure_probe())
       - send: "becuaY"
@@ -177,15 +177,15 @@ deploy:
   sbs:
     tests:
       - send: "suf"
-        assert: (has("输入法") and comment("输入法"):find("形 e₁O₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufe"
         assert: (has("输入法") and comment("输入法"):find("形 O₂a₃", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeo"
-        assert: (has("输入法") and comment("输入法"):find("形 a₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (has("输入法") and comment("输入法"):find("形 A₃", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeoa"
-        assert: (cand[1].text == "输入法" and preedit == "s U f 形 eOa" and not comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s U f 形 EoA" and not comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekn"
-        assert: (page("人工智能") and comment("人工智能"):find("形 i₁A₄", 1, true) and commit == nil) or error(failure_probe())
+        assert: (page("人工智能") and comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekni"
         assert: (has("人工智能") and comment("人工智能"):find("形 A₄", 1, true) and commit == nil) or error(failure_probe())
       - send: "reknia"
@@ -203,7 +203,7 @@ deploy:
       - send: "sufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: "suf"
-        assert: (cand[1].text == "输入法" and preedit == "s U f" and cand[1].comment:find("形 e₁O₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s U f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_single_syllable:
     tests:
       - send: "yo"
@@ -346,7 +346,7 @@ deploy:
       - send: "bgeuue"
         assert: (has("不管") and preedit == "b g 形 EuUe" and comment("不管"):find("声声", 1, true) and not comment("不管"):find("声声形 ",1,true)) or error(failure_probe())
       - send: "bgeuue{BackSpace}"
-        assert: (has("不管") and comment("不管"):find("声声形 e₂",1,true) ~= nil) or error(failure_probe())
+        assert: (has("不管") and comment("不管"):find("声声形 E₂",1,true) ~= nil) or error(failure_probe())
   six_code_popping:
     tests:
       - send: "bgeuue"
