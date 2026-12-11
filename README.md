@@ -64,9 +64,9 @@
 
 <!-- benchmark-heatmaps:shenyun-final-m2-d2-cgx -->
 
-**十一场景 5500 字最优路径全按键键频图**
+**历史十一场景 5500 字最优路径全按键键频图**
 
-按当前最优路径统计全部实际按键，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
+以下图表保留历史报告的路径与键数，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
 
 **冰雪鹤道（RC26-39a5bfdc045342cd 21×26）** · 9615 键；Space 395、Shift 158、选重 0。
 
@@ -76,7 +76,7 @@
 
 ![冰雪鹤拼（RC26-39a5bfdc045342cd 21×26） · 5500](docs/benchmark-rc26-tone-5500-keyboard-heat.svg)
 
-[十二方案完整热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
+[当前 5500 字复测](reports/5500字_当前生产方案复测.md) · [历史十二方案热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [历史键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -175,11 +175,11 @@
 
 <!-- benchmark-heatmaps:shenyun-10aaf1dda23f -->
 
-**十一场景 5500 字最优路径全按键键频图**
+**历史十一场景 5500 字最优路径全按键键频图**
 
-按当前最优路径统计全部实际按键，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
+以下图表保留历史报告的路径与键数，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
 
-**旧布局实测：** 以下两图属于 UED-3158ce08b5bc；当前 10aaf1dda23f 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。
+**旧布局实测：** 以下两图属于 UED-3158ce08b5bc；当前 10aaf1dda23f 的成绩见下方当前复测链接。
 
 **冰雪兰道（UED-3158ce08b5bc 21×21）** · 9404 键；Space 343、Shift 259、选重 0。
 
@@ -189,7 +189,7 @@
 
 ![冰雪兰拼（UED-3158ce08b5bc 21×21） · 5500](docs/benchmark-oc21-tone-5500-keyboard-heat.svg)
 
-[十二方案完整热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
+[当前 5500 字复测](reports/5500字_当前生产方案复测.md) · [历史十二方案热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [历史键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -281,17 +281,17 @@
 
 <!-- benchmark-heatmaps:liandao -->
 
-**十一场景 5500 字最优路径全按键键频图**
+**历史十一场景 5500 字最优路径全按键键频图**
 
-按当前最优路径统计全部实际按键，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
+以下图表保留历史报告的路径与键数，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
 
-**旧布局实测：** 本图属于 CR-REF；当前 WSX 布局尚待 GitHub Actions 采集候选并重测 5000／5500 字，不将旧键数作为当前生产成绩。
+**旧布局实测：** 本图属于 CR-REF；当前 WSX 布局的成绩见下方当前复测链接。
 
 **冰雪莲道（CR-REF-7e650f7a4c 21×21 带调）** · 9437 键；Space 341、Shift 301、选重 0。
 
 ![冰雪莲道（CR-REF-7e650f7a4c 21×21 带调） · 5500](docs/benchmark-liandao-5500-keyboard-heat.svg)
 
-[十二方案完整热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
+[当前 5500 字复测](reports/5500字_当前生产方案复测.md) · [历史十二方案热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [历史键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -320,17 +320,17 @@
 
 <!-- benchmark-heatmaps:huandao -->
 
-**十一场景 5500 字最优路径全按键键频图**
+**历史十一场景 5500 字最优路径全按键键频图**
 
-按当前最优路径统计全部实际按键，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
+以下图表保留历史报告的路径与键数，包含辅码、Space、Shift、标点、词长直选与选重；每键显示次数及占总按键的百分比，颜色按本图最高键频归一化。第十篇与独立赛文按两个场景计入。
 
-**旧布局实测：** 本图属于 R2；当前 RP34-ER 尚待 GitHub Actions 采集候选并重测 5000／5500 字，旧键数不作当前生产成绩。
+**旧布局实测：** 本图属于 R2；当前 RP34-ER 的成绩见下方当前复测链接。
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 键；Space 387、Shift 177、选重 0。
 
 ![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
-[十二方案完整热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
+[当前 5500 字复测](reports/5500字_当前生产方案复测.md) · [历史十二方案热力图](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [历史键频数据](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -754,7 +754,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-f8bc97276c76)。
 
-当前校正后的测评：[5500 字十二方案与 11 个场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
+当前测评：[5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)（含按均键排序的完整统计表与提速验证）、[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料：[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
 
 ### 快捷键
@@ -858,8 +858,9 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
 - [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
-- [当前十二方案 5500 字评测](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿与独立赛文共十一场景，包含实际按键热力图；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
-- [当前十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
+- [当前十二方案 5500 字真实按键复测](reports/5500字_当前生产方案复测.md)：5500 汉字与 392 标点，包含按均键升序排列的完整统计表、真实边界与独立回放验证、查询器提速对照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[来源证据](reports/5500字_当前生产方案复测_来源与提速证据.json)、[确认续按采用证据](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
+- [历史 5500 字热力图与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留旧布局和旧评测口径的图表；[历史键频 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
+- [历史十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [经典键道、三拼上游迁移审计](reports/经典键道三拼上游迁移审计.md)：仍在发布的两套经典布局如何接入当前功能与候选合同。
 
 ### 关于词库的说明
@@ -903,9 +904,9 @@ The map is exported directly from the current layout through the benchmark page'
 
 <!-- benchmark-heatmaps:shenyun-final-m2-d2-cgx -->
 
-**All-key frequency maps over eleven scenarios and 5,500 Chinese characters**
+**Historical all-key frequency maps over eleven scenarios and 5,500 Chinese characters**
 
-Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
+These maps preserve the historical report's paths and key counts, including auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
 
 **冰雪鹤道（RC26-39a5bfdc045342cd 21×26）** · 9615 keys; Space 395, Shift 158, selections 0.
 
@@ -915,7 +916,7 @@ Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation an
 
 ![冰雪鹤拼（RC26-39a5bfdc045342cd 21×26） · 5500](docs/benchmark-rc26-tone-5500-keyboard-heat.svg)
 
-[All twelve schemes](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Raw key counts](reports/5500字_当前十二方案最优切分实测结果.json)
+[Current 5,500-character results](reports/5500字_当前生产方案复测.md) · [Historical twelve-scheme heatmaps](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Historical key counts](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1014,11 +1015,11 @@ The map is exported directly from the current layout through the benchmark page'
 
 <!-- benchmark-heatmaps:shenyun-10aaf1dda23f -->
 
-**All-key frequency maps over eleven scenarios and 5,500 Chinese characters**
+**Historical all-key frequency maps over eleven scenarios and 5,500 Chinese characters**
 
-Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
+These maps preserve the historical report's paths and key counts, including auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
 
-**Previous-layout measurements:** these two maps belong to UED-3158ce08b5bc; 10aaf1dda23f awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Old key counts are not current-production results.
+**Previous-layout measurements:** these two maps belong to UED-3158ce08b5bc; the current 10aaf1dda23f results are in the linked remeasurement report below.
 
 **冰雪兰道（UED-3158ce08b5bc 21×21）** · 9404 keys; Space 343, Shift 259, selections 0.
 
@@ -1028,7 +1029,7 @@ Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation an
 
 ![冰雪兰拼（UED-3158ce08b5bc 21×21） · 5500](docs/benchmark-oc21-tone-5500-keyboard-heat.svg)
 
-[All twelve schemes](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Raw key counts](reports/5500字_当前十二方案最优切分实测结果.json)
+[Current 5,500-character results](reports/5500字_当前生产方案复测.md) · [Historical twelve-scheme heatmaps](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Historical key counts](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1120,17 +1121,17 @@ The same frozen 2,149-keystroke daily corpus is used. Tone is embedded in the tw
 
 <!-- benchmark-heatmaps:liandao -->
 
-**All-key frequency maps over eleven scenarios and 5,500 Chinese characters**
+**Historical all-key frequency maps over eleven scenarios and 5,500 Chinese characters**
 
-Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
+These maps preserve the historical report's paths and key counts, including auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
 
-**Previous-layout measurements:** this map belongs to CR-REF; the current WSX layout awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions. Its old key count is not a current-production result.
+**Previous-layout measurements:** this map belongs to CR-REF; current WSX results are in the linked remeasurement report below.
 
 **冰雪莲道（CR-REF-7e650f7a4c 21×21 带调）** · 9437 keys; Space 341, Shift 301, selections 0.
 
 ![冰雪莲道（CR-REF-7e650f7a4c 21×21 带调） · 5500](docs/benchmark-liandao-5500-keyboard-heat.svg)
 
-[All twelve schemes](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Raw key counts](reports/5500字_当前十二方案最优切分实测结果.json)
+[Current 5,500-character results](reports/5500字_当前生产方案复测.md) · [Historical twelve-scheme heatmaps](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Historical key counts](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1159,17 +1160,17 @@ The same frozen 2,149-keystroke daily corpus is used. Tone is embedded in the tw
 
 <!-- benchmark-heatmaps:huandao -->
 
-**All-key frequency maps over eleven scenarios and 5,500 Chinese characters**
+**Historical all-key frequency maps over eleven scenarios and 5,500 Chinese characters**
 
-Actual optimal-path keystrokes include auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
+These maps preserve the historical report's paths and key counts, including auxiliaries, Space, Shift, punctuation and selection. Each key shows its count and share of all keystrokes; colors are normalized within each map. Article 10 is also counted as the standalone scenario.
 
-**Previous-layout measurements:** this map belongs to the R2 layout. RP34-ER awaits candidate collection and 5,000/5,500-character remeasurement in GitHub Actions; the old key count is not its production result.
+**Previous-layout measurements:** this map belongs to the R2 layout; current RP34-ER results are in the linked remeasurement report below.
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 keys; Space 387, Shift 177, selections 0.
 
 ![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
-[All twelve schemes](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Raw key counts](reports/5500字_当前十二方案最优切分实测结果.json)
+[Current 5,500-character results](reports/5500字_当前生产方案复测.md) · [Historical twelve-scheme heatmaps](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [Historical key counts](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1597,8 +1598,9 @@ Reproducible current production layout comparisons and external controls are in 
 These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
 - [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md#current-layout-f8bc97276c76): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
-- [Current twelve-scheme 5,500-character benchmark](reports/十一场景_5500字_当前十二方案对比评测.md): eleven scenarios, actual keystrokes and heatmaps; [raw JSON](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
-- [Current twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
+- [Current twelve-scheme 5,500-character remeasurement](reports/5500字_当前生产方案复测.md): 5,500 Chinese characters and 392 punctuation marks, the full table sorted by average keystrokes, physical boundaries, independent replays, and query optimization comparisons; [raw JSON](reports/5500字_当前生产方案复测.json), [source evidence](reports/5500字_当前生产方案复测_来源与提速证据.json), [confirmation reuse evidence](reports/5500字_当前生产方案复测_确认续按采用证据.json).
+- [Historical 5,500-character heatmaps and scenario replays](reports/十一场景_5500字_当前十二方案对比评测.md): figures from previous layouts and evaluation contracts; [historical key counts](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
+- [Historical twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
 - [Classic KeyTao / Three-Code upstream integration audit](reports/经典键道三拼上游迁移审计.md): current features and candidate contracts for the two supported classic layouts.
 
 ### Dictionaries
@@ -1634,9 +1636,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 <!-- benchmark-heatmaps:shenyun-final-m2-d2-cgx -->
 
-**十一場景 5500 字最優路徑全按鍵鍵頻圖**
+**歷史十一場景 5500 字最優路徑全按鍵鍵頻圖**
 
-依目前最優路徑統計全部實際按鍵，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
+以下圖表保留歷史報告的路徑與鍵數，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
 
 **冰雪鹤道（RC26-39a5bfdc045342cd 21×26）** · 9615 鍵；Space 395、Shift 158、選重 0。
 
@@ -1646,7 +1648,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ![冰雪鹤拼（RC26-39a5bfdc045342cd 21×26） · 5500](docs/benchmark-rc26-tone-5500-keyboard-heat.svg)
 
-[十二方案完整熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
+[目前 5500 字復測](reports/5500字_当前生产方案复测.md) · [歷史十二方案熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [歷史鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1745,11 +1747,11 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 <!-- benchmark-heatmaps:shenyun-10aaf1dda23f -->
 
-**十一場景 5500 字最優路徑全按鍵鍵頻圖**
+**歷史十一場景 5500 字最優路徑全按鍵鍵頻圖**
 
-依目前最優路徑統計全部實際按鍵，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
+以下圖表保留歷史報告的路徑與鍵數，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
 
-**舊布局實測：** 以下兩圖屬於 UED-3158ce08b5bc；目前 10aaf1dda23f 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。
+**舊布局實測：** 以下兩圖屬於 UED-3158ce08b5bc；目前 10aaf1dda23f 的成績見下方目前復測連結。
 
 **冰雪兰道（UED-3158ce08b5bc 21×21）** · 9404 鍵；Space 343、Shift 259、選重 0。
 
@@ -1759,7 +1761,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ![冰雪兰拼（UED-3158ce08b5bc 21×21） · 5500](docs/benchmark-oc21-tone-5500-keyboard-heat.svg)
 
-[十二方案完整熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
+[目前 5500 字復測](reports/5500字_当前生产方案复测.md) · [歷史十二方案熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [歷史鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1851,17 +1853,17 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 <!-- benchmark-heatmaps:liandao -->
 
-**十一場景 5500 字最優路徑全按鍵鍵頻圖**
+**歷史十一場景 5500 字最優路徑全按鍵鍵頻圖**
 
-依目前最優路徑統計全部實際按鍵，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
+以下圖表保留歷史報告的路徑與鍵數，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
 
-**舊布局實測：** 本圖屬於 CR-REF；目前 WSX 布局尚待 GitHub Actions 採集候選並重測 5000／5500 字，不將舊鍵數作為目前生產成績。
+**舊布局實測：** 本圖屬於 CR-REF；目前 WSX 布局的成績見下方目前復測連結。
 
 **冰雪莲道（CR-REF-7e650f7a4c 21×21 带调）** · 9437 鍵；Space 341、Shift 301、選重 0。
 
 ![冰雪莲道（CR-REF-7e650f7a4c 21×21 带调） · 5500](docs/benchmark-liandao-5500-keyboard-heat.svg)
 
-[十二方案完整熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
+[目前 5500 字復測](reports/5500字_当前生产方案复测.md) · [歷史十二方案熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [歷史鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1890,17 +1892,17 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 <!-- benchmark-heatmaps:huandao -->
 
-**十一場景 5500 字最優路徑全按鍵鍵頻圖**
+**歷史十一場景 5500 字最優路徑全按鍵鍵頻圖**
 
-依目前最優路徑統計全部實際按鍵，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
+以下圖表保留歷史報告的路徑與鍵數，包含輔碼、Space、Shift、標點、詞長直選與選重；每鍵顯示次數及占總按鍵的百分比，顏色按本圖最高鍵頻歸一化。第十篇與獨立賽文按兩個場景計入。
 
-**舊布局實測：** 本圖屬於 R2；目前 RP34-ER 尚待 GitHub Actions 採集候選並重測 5000／5500 字，舊鍵數不作目前生產成績。
+**舊布局實測：** 本圖屬於 R2；目前 RP34-ER 的成績見下方目前復測連結。
 
 **冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调）** · 9598 鍵；Space 387、Shift 177、選重 0。
 
 ![冰雪鹮道（T2126-V52-M4-ec60a3637a99 21×26 带调） · 5500](docs/benchmark-huandao-5500-keyboard-heat.svg)
 
-[十二方案完整熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [原始鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
+[目前 5500 字復測](reports/5500字_当前生产方案复测.md) · [歷史十二方案熱力圖](reports/十一场景_5500字_当前十二方案对比评测.md#实际击键热力图) · [歷史鍵頻資料](reports/5500字_当前十二方案最优切分实测结果.json)
 
 <!-- /benchmark-heatmaps -->
 
@@ -2328,8 +2330,9 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
 - [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
-- [目前十二方案 5500 字評測](reports/十一场景_5500字_当前十二方案对比评测.md)：十篇文稿與獨立賽文共十一場景，包含實際按鍵熱力圖；[原始 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
-- [目前十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
+- [目前十二方案 5500 字真實按鍵復測](reports/5500字_当前生产方案复测.md)：5500 漢字與 392 標點，包含按均鍵升序排列的完整統計表、真實邊界與獨立回放驗證、查詢器提速對照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[來源證據](reports/5500字_当前生产方案复测_来源与提速证据.json)、[確認續按採用證據](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
+- [歷史 5500 字熱力圖與場景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留舊布局和舊評測口徑的圖表；[歷史鍵頻 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
+- [歷史十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [經典鍵道、三拼上游遷移稽核](reports/经典键道三拼上游迁移审计.md)：仍在發布的兩套經典布局如何接入目前功能與候選合同。
 
 ### 詞庫說明
