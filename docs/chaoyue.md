@@ -1,6 +1,6 @@
 # 鸿蒙超越输入法安装包
 
-超越输入法通过 ZIP 导入一组 Rime 方案。本仓库单独生成 `snow-pinyin-chaoyue.zip`，在 ZIP 根目录加入 `info.yaml` 和 `default.yaml`；十一套正式方案全部列入 `schema_list`，反查、简拼和拆分等依赖只随包携带。它使用当前仓库的方案、Lua 和词典，不沿用旧手工包的十八项方案名单。
+超越输入法通过 ZIP 导入一组 Rime 方案。本仓库的 `snow-pinyin-chaoyue.zip` 是注册结构验证用的源码包，在 ZIP 根目录加入 `info.yaml` 和 `default.yaml`；十一套正式方案全部列入 `schema_list`，反查、简拼和拆分等依赖只随包携带。它使用当前仓库的方案、Lua 和词典，不沿用旧手工包的十八项方案名单。针对当前候选异常，优先试用下文经云端验证的 `snow-pinyin-chaoyue-prebuilt.zip`，不要把注册结构验证等同于词库加载问题已修复。
 
 ## 生成与导入
 
@@ -37,3 +37,11 @@ bun scripts/package-chaoyue.ts
 `spec/snow_liandao.test.yaml` 的 `mobile_word_packs` 检查正常词库中的上述两例，`mobile_missing_word_packs` 禁用分包，检验能否重现用户报告。两者各用独立部署和空用户词典，仅由 Actions 运行。
 
 手动运行「超越输入法词库打包验证」工作流会在两个固定内核下分别验证源码、实际 ZIP 回读，以及分包源文件未被前端部署时的预编译表兜底。它生成待真机核验的 `snow-pinyin-chaoyue-prebuilt.zip`：只额外携带同一轮部署产生的五份 `build/snow_pinyin*.table.bin`，逐字节核对原有方案、Lua、词典和配置未被改写；不合并词库，不调整词频，不替换布局、翻译器或过滤器。包、日志及指纹保存在 Actions artifact，不直接覆盖公开 Release。设备导入后的 `lrxg` 与 `pwm` 通过前，不宣称鸿蒙适配完成。
+
+## 2026-12-11 云端验证结果
+
+[莲道双内核对照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48795062577)已通过：两版内核加载正常词库时 `lrxg` 首选「练习」、`pwm` 含「崇文门」；仅禁用分包后，分别变成首选「乱洗」及无候选，完整复现用户报告的两种症状。因此优先排查词库分包部署与加载；设备上的具体失败环节仍须真机确认，不能推断是布局变化或盲目替换编码。
+
+[实际压缩包及交叉内核验证](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48796551409)的 `chaoyue-1.13.1` 构件包含当前推荐试装包：从提交 `9cd9889e0a255412ca907c0d716b1179c75f9479` 构建，241 个文件、67,076,690 字节，SHA-256 为 `a0f7eddd341d3ed08d5e753b435f8f44de0dea577fe0afd2fcf073fc86b40695`。同一个包在 librime 1.13.1 与 1.17.0 中通过正常源码及缺少分包源文件的两组候选验证。构件中的 `verification.json` 另记录五份表的独立哈希；它们与方案主词典必须来自同一轮编译，不要跨包混搭。
+
+真机验收先选「冰雪莲道」，依次检查 `lrxg` 的首选和 `pwm` 的候选。若仍异常，保留这两条实际预编辑、首页候选及部署日志，再核对五个 `snow_pinyin*.table.bin` 是否出现在实际运行目录中；不要因能显示家族名称或能出单字而判定成功。该包尚未完成鸿蒙超越真机验收，也未覆盖公开 Release。
