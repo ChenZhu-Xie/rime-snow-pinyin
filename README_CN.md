@@ -13,6 +13,8 @@
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
+当前十二套方案的 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
+
 六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通话拼音为基础的中文输入方案。它们充分利用汉字的字音信息来实现自然优雅的编码；它们使用先进的离散优化技术和顶功技术来设计，使得编码十分高效；它们配备了智能算法，通过学习用户的语言习惯来个性化输入体验。
@@ -880,6 +882,8 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 Recipe: ℞ **snow-pinyin**
 
+The [current 5,500-character benchmark](reports/5500字_当前生产方案复测.md) compares eight double-pinyin schemes, Snow Four-Code, Snow Qingyun, and two external baselines. See the [benchmark notes](docs/benchmark-5500-refresh.md) for shortcut handling, cache reuse, and validation of optimizations.
+
 [Snow Pinyin](https://input.tansongchen.com) is a family of Mandarin-based Chinese input methods. It combines phonetic information, discrete optimization, top-up coding, and adaptive learning for natural, efficient, and personalized input. The release includes [Snow Four-Code](https://input.tansongchen.com/snow4/), [冰雪兰拼](https://input.tansongchen.com/snow3/), [Snow One-Code](https://input.tansongchen.com/snow1/), [冰雪兰道](https://input.tansongchen.com/snow-jiandao/), [Snow Qingyun](https://input.tansongchen.com/snow-qingyun/), [冰雪鹤道](snow_hedao.schema.yaml), [冰雪鹤拼](snow_hepin.schema.yaml), and the classic [冰雪键道](snow_jiandao.schema.yaml) and [冰雪三拼](snow_sanpin.schema.yaml).
 
 ### FINAL_M2_D2_CGX 21×26 double pinyin
@@ -1607,6 +1611,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 ## 繁體中文
 
 配方： ℞ **snow-pinyin**
+
+目前十二套方案的 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通話拼音為基礎的中文輸入方案，結合字音資訊、離散最佳化、頂功技術與使用習慣學習，提供自然、高效且個人化的輸入體驗。發布列表包含[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪兰拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪兰道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韻](https://input.tansongchen.com/snow-qingyun/)、[冰雪鶴道](snow_hedao.schema.yaml)、[冰雪鹤拼](snow_hepin.schema.yaml)，以及經典的[冰雪鍵道](snow_jiandao.schema.yaml)與[冰雪三拼](snow_sanpin.schema.yaml)。
 
