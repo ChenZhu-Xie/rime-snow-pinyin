@@ -73,6 +73,22 @@ assert.ok(
 );
 assert.ok(profiles.every((profile) => profile.unchanged === true));
 const production = json(join(base, "production-inputs.json"));
+const terminalAbbreviationAudits = internalIds.flatMap((id) => {
+	const path = join(base, `${id}-terminal-abbreviations-pruned.json`);
+	if (!existsSync(path)) return [];
+	const pruned = json(path),
+		original = json(join(base, `${id}-terminal-abbreviations-original.json`));
+	for (const field of [
+		"observationSha256",
+		"checkpointSha256",
+		"alternativesSha256",
+		"pathsSha256",
+		"keys",
+		"selections",
+	])
+		assert.equal(pruned[field], original[field], `剪枝对照改变${id}/${field}`);
+	return [{ id, original, pruned }];
+});
 assert.equal(
 	sha(join(base, "production-inputs.json")),
 	results.inputManifestSha256,
@@ -89,6 +105,7 @@ const evidence = {
 	externalInputManifest: json(join(base, "external-inputs.json")),
 	artifacts,
 	profiles,
+	terminalAbbreviationAudits,
 	prefixInferenceAudit: json(join(base, "prefix-inference-audit.json")),
 	baselineAudits: [
 		"baseline-audit-nov26.json",
@@ -148,5 +165,20 @@ speedLines.push(
 	"继续提速应优先验证有效预览的确认续按、提前提交前缀推导及跨运行的分阶段恢复。不能按种子词已有短码直接裁剪词长直选探针，因为同一码可能直选另一个目标词；本仓库已有此反例回归。也不能跳过中间候选页、缩小候选范围或减少读音来换速度。",
 	"",
 );
+if (terminalAbbreviationAudits.length) {
+	speedLines.push(
+		"严格支配剪枝另做只读生成器对照：对结构略码的末端派生，仅在同词、同首键、同选重数下，已有已验证路径的显式确认上界严格小于新路径最低成本时跳过提交查询；选重优先时也允许已有更少选重的已验证路径支配。可能继续派生目标尾字的路径保留。下列原版和试验版的完整候选池、逐行路径、总键数与选重数 SHA-256／数值均一致；只报告少发的回调请求，不能等同于少调用引擎或全程耗时收益，本轮冻结采集未接入。",
+		"",
+		"| 方案 | 原提交回调 | 试验提交回调 | 跳过派生 | 有效路径与全句结果 |",
+		"| --- | ---: | ---: | ---: | --- |",
+	);
+	for (const row of terminalAbbreviationAudits) {
+		const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === row.id)!;
+		speedLines.push(
+			`| ${scheme.shortName} | ${row.original.commits} | ${row.pruned.commits} | ${row.pruned.skipped} | 完全一致 |`,
+		);
+	}
+	speedLines.push("");
+}
 writeFileSync(reportPath, report + "\n" + speedLines.join("\n"));
 console.log(`已封存十二套来源、回放、${profiles.length} 组耗时对照及前缀审计`);
