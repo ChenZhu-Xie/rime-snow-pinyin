@@ -18,7 +18,7 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   assert(accepted and prompt == " 笔 一", id .. ": " .. tostring(prompt))
 end
 accepted, prompt = filter.handle_candidate("某", "1a", auxiliary_env, { id = "snow_sipin" })
-assert(accepted and prompt == " 部首 A")
+assert(accepted and prompt == " 部 A")
 auxiliary_env.shape_mapping["木"] = "A"
 accepted, prompt = filter.handle_candidate("某", "vaav", auxiliary_env, { id = "snow_yipin" })
 assert(accepted and prompt == " A", "冰雪一拼的重复键仍须转成有编码含义的大写字母")

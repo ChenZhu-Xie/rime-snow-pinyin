@@ -115,7 +115,7 @@ local function radical_match(text, partial_code, env, format_auxiliary)
   local code = encode(element, env.shape_mapping)
   local shown = format_auxiliary and auxiliary_hint.format_codes(partial_code)
       or partial_code:sub(1, 1):upper() .. partial_code:sub(2)
-  local prompt = " 部首" .. (shown ~= "" and " " .. shown or "")
+  local prompt = " 部" .. (shown ~= "" and " " .. shown or "")
   local comment = (format_auxiliary and auxiliary_hint.format_codes(code) or code) .. " " .. element
   -- 查不到部首时 encode 返回空串；Lua 中空串为真，不能用 not code 判空。
   local match = code == "" or code:sub(1, #partial_code) == partial_code

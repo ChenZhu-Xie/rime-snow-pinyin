@@ -110,7 +110,7 @@ stroke:
   enable_completion: true
   prefix: "u"
   suffix: "'"
-  tips: 〔笔·部件〕
+  tips: 〔笔·部〕
   preedit_format:
     - xlit/eiuoa/一丨丿丶乙/
   comment_format:
@@ -140,7 +140,7 @@ pinyin:
   enable_sentence: false
   prefix: "a"
   suffix: "'"
-  tips: 〔拼音〕
+  tips: 〔音〕
 
 history:
   tag: history
