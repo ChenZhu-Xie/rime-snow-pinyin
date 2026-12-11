@@ -1,11 +1,7 @@
 // 仅在 Actions 中运行真实 Mira；比较原始源码、实际 ZIP 与缺少分包源文件时的预编译兜底。
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import {
-	mkdirSync,
-	readFileSync,
-	writeFileSync,
-} from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { dump } from "js-yaml";
 import { unzipSync, zipSync } from "fflate";
@@ -87,6 +83,21 @@ function run(
 	if (result.status !== 0)
 		throw new Error(`${name} 的候选验证失败，见 ${dir}/mira.log`);
 	return join(temp, "mira", "data", "build");
+}
+
+const suppliedArchive =
+	process.argv[2] === "--archive" ? process.argv[3] : undefined;
+if (suppliedArchive) {
+	const restored = unzipSync(readFileSync(resolve(suppliedArchive)));
+	validateChaoyueFiles(restored);
+	for (const [name, bytes] of Object.entries(original)) {
+		if (!Buffer.from(bytes).equals(Buffer.from(restored[name])))
+			throw new Error(`ZIP 改写了 ${name}`);
+	}
+	run("cross-version-archive", restored);
+	run("cross-version-without-pack-sources", restored, true);
+	console.log("✓ 另一内核构建的同一压缩包及其分包源文件缺失对照通过");
+	process.exit(0);
 }
 
 const compiled = run("source", original);
