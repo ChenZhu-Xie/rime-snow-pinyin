@@ -139,6 +139,14 @@ deploy:
         assert: cand[1].text == "合法" or error(probe())
       - send: "hlfs"
         assert: has("合法")
+  short_aux_unpin:
+    tests:
+      - send: "hav{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "hav"
+        assert: tostring(#cand) == "0"
+      - send: "hav{BackSpace}"
+        assert: cand[1].text == "好"
   shengbi_sentence:
     options:
       popping: false

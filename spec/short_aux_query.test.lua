@@ -36,18 +36,19 @@ assert(run("jju",true,true,{full,partial}) == "精准|精", "标准音码不受�
 assert(run("juo",false,true,{full,partial}) == "精准|精", "其他方案不受影响")
 print("short auxiliary query: 7 cases passed")
 
--- 道系把辅键存入 shape_input；完整声辅辅只由固顶表供词，不能再查声母桶。
+-- 道系把辅键存入 shape_input；保留固定器的前 100 项匹配范围，不扫描整个声母桶。
 local main = require "snow.table_like".main
 for _, id in ipairs({ "snow_landao", "snow_liandao", "snow_jiandao", "snow_lanpin", "snow_hedao" }) do
-  local queries, output, shape, popping = 0, {}, "uo", true
+  local queries, examined, output, shape, popping = 0, 0, {}, "uo", true
   Component = { Translator = function()
     return { query = function()
       queries = queries + 1
       return { iter = function()
-        local done = false
+        local count = 0
         return function()
-          if done then return nil end
-          done = true
+          count = count + 1
+          if count > 110 then return nil end
+          examined = examined + 1
           return { text = "精", _start = 0, _end = 1, quality = 0 }
         end
       end }
@@ -61,9 +62,10 @@ for _, id in ipairs({ "snow_landao", "snow_liandao", "snow_jiandao", "snow_lanpi
   yield = function(c) output[#output + 1] = c.text end
   main.func("j", { start = 0, _end = 1 }, env)
   local shape_shortcut = id == "snow_landao" or id == "snow_liandao" or id == "snow_jiandao"
-  assert(queries == (shape_shortcut and 0 or 1), id .. " 完整声辅辅不能查询声母桶")
+  assert(queries == 1)
+  assert(examined == (shape_shortcut and 100 or 110), id .. " 完整声辅辅不能穷举声母桶")
   if shape_shortcut then
-    assert(#output == 0)
+    assert(#output == 100)
     -- 回删到声辅、声母，或处于标准音码、声声补辅、整句，均保留原生查询。
     for _, suffix in ipairs({ "", "u", "uoa", "u1" }) do
       shape = suffix
@@ -73,7 +75,7 @@ for _, id in ipairs({ "snow_landao", "snow_liandao", "snow_jiandao", "snow_lanpi
     main.func("jj", { start = 0, _end = 2 }, env)
     popping = false
     main.func("j", { start = 0, _end = 1 }, env)
-    assert(queries == 6 and #output == 6, id .. " 其他路径不得截断")
+    assert(queries == 7 and #output == 760, id .. " 其他路径不得截断")
   end
 end
-print("shape short auxiliary query: three layouts skip the bucket, other paths preserved")
+print("shape short auxiliary query: three layouts cap the bucket, other paths preserved")

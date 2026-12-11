@@ -23,7 +23,7 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field four_word_order string
 ---@field pair_translator Translator
 ---@field short_aux_complete_only boolean
----@field shape_short_aux_fixed_only boolean
+---@field shape_short_aux_bounded boolean
 
 ---@param candidate Candidate
 ---@param proxy string
@@ -54,12 +54,14 @@ end
 ---@param accept? fun(candidate: Candidate): boolean
 ---@param complete_only? boolean
 ---@param translator? Translator
-local function translate(proxy, segment, env, preserve_proxy_quality, accept, complete_only, translator)
+---@param maximum_candidates? integer
+local function translate(proxy, segment, env, preserve_proxy_quality, accept, complete_only, translator, maximum_candidates)
   -- 代理码不是合法拼写时 query 返回 nil，这一路当作没有候选
   local translation = (translator or env.translator):query(proxy, segment)
   if not translation then
     return
   end
+  local examined = 0
   for candidate in translation:iter() do
     -- 原生 script_translator 按消耗长度降序输出；简拼只查完整编码，
     -- 遇到短片段即可结束，避免把大量前缀候选取到 Lua 再逐个丢弃。
@@ -70,6 +72,8 @@ local function translate(proxy, segment, env, preserve_proxy_quality, accept, co
     if not accept or accept(candidate) then
       yield(candidate)
     end
+    examined = examined + 1
+    if maximum_candidates and examined >= maximum_candidates then return end
   end
 end
 
@@ -81,21 +85,19 @@ local main = {}
 function main.init(env)
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
   local id = env.engine.schema.schema_id
-  env.shape_short_aux_fixed_only = id == "snow_landao" or id == "snow_liandao" or id == "snow_jiandao"
+  env.shape_short_aux_bounded = id == "snow_landao" or id == "snow_liandao" or id == "snow_jiandao"
 end
 
 ---@param input string
 ---@param segment Segment
 ---@param env TableLikeEnv
 function main.func(input, segment, env)
-  -- 道系声辅辅只有固定简词。两个辅键在属性里，原生只会收到一个声母，
-  -- 扫出的整桶单字最终都会被 short_character 丢弃；固顶与用户固顶由 fix 生成。
-  if env.shape_short_aux_fixed_only and env.engine.context:get_option("popping")
+  -- 道系的两个辅键在属性里，原生只会收到一个声母。只保留 fix 原有的
+  -- 前 100 项匹配及占位填充范围，其后的单字必被声辅辅词长过滤丢弃。
+  local bounded = env.shape_short_aux_bounded and env.engine.context:get_option("popping")
       and input:match("^[bpmfdtnlgkhjqxzcsrywe]$")
-      and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") then
-    return
-  end
-  translate(input, segment, env, false)
+      and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") ~= nil
+  translate(input, segment, env, false, nil, nil, nil, bounded and 100 or nil)
 end
 
 ---@param env TableLikeEnv

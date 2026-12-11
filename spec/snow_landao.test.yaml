@@ -146,6 +146,15 @@ deploy:
         assert: (cand[1].text ~= "比较" and has("比较")) or error(pair_probe())
       - send: "bfjq"
         assert: has("比较")
+  short_aux_unpin:
+    tests:
+      # 取消声辅辅的默认固顶后，原生单字填充会被词长过滤，不留下「∅」占位。
+      - send: "bva{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "bva"
+        assert: tostring(#cand) == "0"
+      - send: "bva{BackSpace}"
+        assert: cand[1].text == "比"
   unique_shortcut_ownership:
     patch:
       translator/enable_user_dict: false

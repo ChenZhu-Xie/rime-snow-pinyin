@@ -115,6 +115,14 @@ deploy:
         assert: cand[1].text ~= "便于" and has("便于")
       - send: "bmyl"
         assert: has("便于")
+  short_aux_unpin:
+    tests:
+      - send: "bvv{Control+slash}"
+        assert: tostring(#cand) == "0"
+      - send: "bvv"
+        assert: tostring(#cand) == "0"
+      - send: "bvv{BackSpace}"
+        assert: cand[1].text == "比"
   shengbi_sentence:
     options:
       popping: false
