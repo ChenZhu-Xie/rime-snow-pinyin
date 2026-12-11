@@ -765,6 +765,25 @@ for (const schema of ["snow_lanpin", "snow_sanpin"]) {
 	}
 }
 
+// 道系辅键独立存储：第三键不得继续遍历声母桶；同时覆盖回删、翻页与空槽。
+for (const schema of ["snow_landao", "snow_liandao", "snow_jiandao"]) {
+	for (const [id, keys, page] of [
+		["short-aux-two", "bi", "把"],
+		["short-aux-three", "juo", "解释"],
+		["short-aux-neutral", "doa", "电话"],
+		["short-aux-editing", "juo{BackSpace}", "几"],
+		["short-aux-paging", "juo{Page_Down}{Page_Up}", "解释"],
+		["short-aux-empty", "bii", undefined],
+	] as const) {
+		LATENCY_CASES[schema].push({
+			id,
+			keys,
+			page,
+			source: "config/shengbi-shortcuts.json",
+		});
+	}
+}
+
 // 易记入口让标准路径让位时的扫描成本；六套串行测量，词仍保留在候选页。
 for (const [schema, keys] of [
 	["snow_landao", "rlrl"],

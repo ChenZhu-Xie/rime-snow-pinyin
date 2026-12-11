@@ -101,6 +101,16 @@ deploy:
         assert: cand[1].text ~= "把" and has("把")
       - send: "bvv"
         assert: cand[1].text == "便于"
+      - send: "bvv{Page_Down}{Page_Up}"
+        assert: cand[1].text == "便于"
+      - send: "bvv{BackSpace}"
+        assert: cand[1].text == "比"
+      - send: "bvvb"
+        assert: commit == "便于" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "byvv"
         assert: cand[1].text ~= "便于" and has("便于")
       - send: "bmyl"

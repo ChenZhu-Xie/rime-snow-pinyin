@@ -125,6 +125,16 @@ deploy:
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "hav"
         assert: cand[1].text == "合法"
+      - send: "hav{Page_Down}{Page_Up}"
+        assert: cand[1].text == "合法"
+      - send: "hav{BackSpace}"
+        assert: cand[1].text == "好"
+      - send: "havb"
+        assert: commit == "合法" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "hlfsai"
         assert: cand[1].text == "合法" or error(probe())
       - send: "hlfs"

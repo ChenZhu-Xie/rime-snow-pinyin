@@ -16,6 +16,11 @@ test("性能对照在同一控制台与宿主机串行执行，并分开保留�
 		workflow.indexOf("--output-dir output/latency-ci"),
 	);
 	expect(workflow).toContain('"${args[@]}" --ref "$COMPARE_REF"');
+	expect(workflow).toContain("|| test -s output/latency-baseline/report.json");
+	expect(workflow).toContain('"$TARGET_SCHEMA" = 21x21');
+	expect(workflow).toContain(
+		'args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)',
+	);
 	expect(workflow).toContain(
 		"name: latency-baseline-${{ github.run_id }}-${{ github.run_attempt }}",
 	);

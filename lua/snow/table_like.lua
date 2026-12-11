@@ -23,6 +23,7 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field four_word_order string
 ---@field pair_translator Translator
 ---@field short_aux_complete_only boolean
+---@field shape_short_aux_fixed_only boolean
 
 ---@param candidate Candidate
 ---@param proxy string
@@ -79,12 +80,21 @@ local main = {}
 ---@param env TableLikeEnv
 function main.init(env)
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
+  local id = env.engine.schema.schema_id
+  env.shape_short_aux_fixed_only = id == "snow_landao" or id == "snow_liandao" or id == "snow_jiandao"
 end
 
 ---@param input string
 ---@param segment Segment
 ---@param env TableLikeEnv
 function main.func(input, segment, env)
+  -- 道系声辅辅只有固定简词。两个辅键在属性里，原生只会收到一个声母，
+  -- 扫出的整桶单字最终都会被 short_character 丢弃；固顶与用户固顶由 fix 生成。
+  if env.shape_short_aux_fixed_only and env.engine.context:get_option("popping")
+      and input:match("^[bpmfdtnlgkhjqxzcsrywe]$")
+      and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") then
+    return
+  end
   translate(input, segment, env, false)
 end
 

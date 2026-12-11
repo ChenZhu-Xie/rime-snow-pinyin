@@ -132,6 +132,16 @@ deploy:
         assert: (cand[1].text ~= "把" and has("把")) or error(failure_probe())
       - send: "bva"
         assert: (cand[1].text == "比较") or error(failure_probe())
+      - send: "bva{Page_Down}{Page_Up}"
+        assert: cand[1].text == "比较"
+      - send: "bva{BackSpace}"
+        assert: cand[1].text == "比"
+      - send: "bvab"
+        assert: commit == "比较" and cand[1].text == "不"
+      - send: "bii"
+        assert: tostring(#cand) == "0"
+      - send: "bii{BackSpace}"
+        assert: cand[1].text == "把"
       - send: "bjva"
         assert: (cand[1].text ~= "比较" and has("比较")) or error(pair_probe())
       - send: "bfjq"
