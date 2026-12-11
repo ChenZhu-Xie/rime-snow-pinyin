@@ -1,0 +1,38 @@
+name: 超越输入法词库打包验证
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    name: 词库与实际 ZIP / librime ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.13.1', '1.17.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --cwd scripts --frozen-lockfile
+      - uses: ./.github/actions/setup-mira
+        with:
+          version: ${{ matrix.version }}
+      - name: 对照源码、实际 ZIP 及分包编译兜底
+        env:
+          MIRA_VERSION: ${{ matrix.version }}
+        run: bun scripts/verify-chaoyue-package.ts
+      - name: 保留待真机核验的包、候选日志与指纹
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaoyue-${{ matrix.version }}
+          path: |
+            output/chaoyue/*.zip
+            output/chaoyue/verification.json
+            output/chaoyue/*/mira.log
+          if-no-files-found: warn
