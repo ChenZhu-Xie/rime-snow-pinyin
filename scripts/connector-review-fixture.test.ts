@@ -73,6 +73,11 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 		join(samples, "observations.jsonl"),
 		records.map((r) => JSON.stringify(r)).join("\n") + "\n",
 	);
+	mkdirSync(join(samples, "audit-original"));
+	writeFileSync(
+		join(samples, "audit-original/observations.jsonl"),
+		"not a complete batch\n",
+	);
 	const run = () =>
 		spawnSync(
 			process.execPath,
@@ -102,4 +107,22 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 	const invalid = run();
 	expect(invalid.status).not.toBe(0);
 	expect(invalid.stderr).toContain("输入已变化");
+	save(join(samples, "manifest.json"), {
+		...manifest,
+		collectionContract: "bare-final-menu",
+	});
+	const oldContract = run();
+	expect(oldContract.status).not.toBe(0);
+	expect(oldContract.stderr).toContain("禁止混入未读取逐键菜单的旧采集");
+	save(join(samples, "manifest.json"), manifest);
+	writeFileSync(
+		join(samples, "observations.jsonl"),
+		records
+			.filter((row) => row.code !== "c[")
+			.map((row) => JSON.stringify(row))
+			.join("\n") + "\n",
+	);
+	const incomplete = run();
+	expect(incomplete.status).not.toBe(0);
+	expect(incomplete.stderr).toContain("缺连接请求");
 });
