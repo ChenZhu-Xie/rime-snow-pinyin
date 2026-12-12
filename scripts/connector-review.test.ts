@@ -68,6 +68,24 @@ test("重叠词不能重复累计省键；已有更短词时新连接没有增�
 	expect(reviewSegmentCost("甲乙丙", costs)).toBe(4);
 	expect(reviewSegmentCost("甲丁", costs)).toBeNull();
 });
+test("追加候选继承的固顶标记保护首选，但不能跨过已后置候选抢位", () => {
+	const menu = [{ ...entry("不从", 0), pinned: true }, entry("别从", 0)];
+	const schema = { owners: {}, easy: { 不从: "other" } };
+	expect(reviewFirst(menu, "b", "c", schema, true)?.word).toBe("不从");
+	expect(
+		reviewFirst(
+			[
+				entry("不从", 0),
+				{ ...entry("别从", 0), pinned: true },
+				entry("本从", 0),
+			],
+			"b",
+			"c",
+			schema,
+			true,
+		)?.word,
+	).toBe("本从");
+});
 test("邻域不重复字，默认字与匹配桶独立，零收益可保留原配置", () => {
 	const variants = reviewNeighbours(key, ["是", "上", "来"], true);
 	expect(

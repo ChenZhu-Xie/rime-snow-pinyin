@@ -6,6 +6,7 @@ export type ReviewEntry = {
 	tier: number;
 	side: string;
 	priority?: number;
+	pinned?: boolean;
 };
 export type ReviewKey = {
 	default: string;
@@ -98,7 +99,8 @@ export function reviewFirst(
 		const owner = owners.get(entry.word);
 		return owner !== undefined && owner.code !== code && owner.cost <= cost;
 	};
-	return menu.find((entry) => !blocked(entry)) ?? menu[0];
+	if (menu[0]?.pinned) return menu[0];
+	return menu.find((entry) => !entry.pinned && !blocked(entry)) ?? menu[0];
 }
 
 /** 必须覆盖完整片段；缺字不赋无限收益，调用者应排除同一个未覆盖片段。 */

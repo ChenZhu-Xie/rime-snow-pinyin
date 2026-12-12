@@ -16,6 +16,7 @@ import {
 	reviewBuckets,
 	type ReviewSchema,
 	type ReviewKey,
+	type ReviewEntry,
 } from "../lib/connector-review";
 import {
 	pronunciationCodes,
@@ -144,8 +145,10 @@ for (const [schema, observed] of contexts) {
 		string,
 		Map<string, { cost: number; input: string }>
 	>();
-	const fallbacks = new Map<string, string[]>(),
+	const fallbacks = new Map<string, Array<{ word: string; pinned: boolean }>>(),
 		usable = new Map<string, string[]>();
+	const fallbackId = (core: string, key: string) =>
+		`${key === "[" ? "single" : "any"}\t${core}`;
 	const mismatches: any[] = [];
 	for (const key of keys) {
 		const routes = new Map<string, { cost: number; input: string }>(),
@@ -172,18 +175,24 @@ for (const [schema, observed] of contexts) {
 			}
 			if (!menu.length && key === "[")
 				fallbacks.set(
-					core,
+					fallbackId(core, key),
 					raw.candidates
 						.filter((c: any) => c.text.endsWith(config.keys[key].default))
-						.map((c: any) => c.text.slice(0, -1))
-						.filter((w: string) => [...w].length === 1),
+						.map((c: any) => ({
+							word: c.text.slice(0, -1),
+							pinned: /[📌📍]/u.test(c.comment),
+						}))
+						.filter((r: any) => [...r.word].length === 1),
 				);
 			if (key === "c" && !menu.length)
 				fallbacks.set(
-					core,
+					fallbackId(core, key),
 					raw.candidates
 						.filter((c: any) => c.text.endsWith(config.keys[key].default))
-						.map((c: any) => c.text.slice(0, -1)),
+						.map((c: any) => ({
+							word: c.text.slice(0, -1),
+							pinned: /[📌📍]/u.test(c.comment),
+						})),
 				);
 			const cost = core.length + (key === "[" ? 1 : 2) + 1;
 			if (
@@ -195,6 +204,28 @@ for (const [schema, observed] of contexts) {
 		actualRoutes.set(key, routes);
 		usable.set(key, cores);
 	}
+	for (const key of keys)
+		for (const core of usable.get(key)!) {
+			if (
+				reviewMenu(pools.get(key)!, config.keys[key], core).length ||
+				!fallbacks.has(fallbackId(core, key))
+			)
+				continue;
+			const menu = fallbacks
+				.get(fallbackId(core, key))!
+				.map(({ word, pinned }) => ({
+					word: word + config.keys[key].default,
+					pinned,
+					weight: 0,
+					tier: 0,
+					side: "post",
+				}));
+			const predicted = reviewFirst(menu, core, key, config, true)?.word;
+			const input = core + key.toUpperCase(),
+				actual = observed.get(input).candidates[0].text;
+			if (predicted !== actual)
+				mismatches.push({ input, predicted, actual, fallback: true });
+		}
 	writeFileSync(
 		join(resultDirectory, `${schema}-calibration.json`),
 		JSON.stringify(
@@ -275,13 +306,16 @@ for (const [schema, observed] of contexts) {
 		for (const core of usable.get(key)!) {
 			const menu = reviewMenu(pools.get(key)!, setting, core);
 			const fallback = !menu.length;
-			const entries = fallback
-				? (fallbacks.get(core) ?? []).map((word) => ({
-						word: word + setting.default,
-						weight: 0,
-						tier: 0,
-						side: "post",
-					}))
+			const entries: ReviewEntry[] = fallback
+				? (fallbacks.get(fallbackId(core, key)) ?? []).map(
+						({ word, pinned }) => ({
+							word: word + setting.default,
+							pinned,
+							weight: 0,
+							tier: 0,
+							side: "post",
+						}),
+					)
 				: menu;
 			const first = reviewFirst(entries, core, key, config, fallback)?.word;
 			if (!first || !targets.has(first)) continue;
