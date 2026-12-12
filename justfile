@@ -28,6 +28,9 @@ connector-review-check-model *args:
 connector-review-analyze *args:
     bun scripts/experiments/analyze-connector-review.ts {{args}}
 
+connector-review-report *args:
+    bun scripts/experiments/summarize-connector-review.ts {{args}}
+
 # 冷存地址查询与清单核验；只读，--full 重读文件哈希。
 cold-storage *args:
     bun scripts/cold-storage.ts {{args}}

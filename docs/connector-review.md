@@ -29,6 +29,7 @@ bun test scripts/connector-review.test.ts scripts/connector-review-fixture.test.
 ```powershell
 just connector-review-analyze --directory output/connector-review --samples output/connector-review/samples --runtime 1.17.0 --calibrate-only
 just connector-review-analyze --directory output/connector-review --samples output/connector-review/samples --runtime 1.17.0
+just connector-review-report output/connector-review
 ```
 
 分析器要求 `per-key-menu-v1` 采集合同和独立会话交叉核验，拒绝不同生产资源、不同内核或互相矛盾的重复采集。正式筛选前必须复现现有菜单首选及可复现的默认回退；有不一致时先修正模型，不能继续输出看似精确的选优成绩。单字与任意完整核心的默认回退分别记录，保留原候选继承的固顶标记。`--schema` 可分别处理方案；原始采集与内核结果不得混为一份。
