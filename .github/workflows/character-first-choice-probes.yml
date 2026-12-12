@@ -23,6 +23,10 @@ on:
         description: 可选，scripts/data 下已提交的诊断 JSON
         type: string
         default: ''
+      exact_codes:
+        description: 按请求逐条采集，不自动追加前缀或逐键跟踪（连接字桶研究）
+        type: boolean
+        default: false
       source:
         description: 对照来源
         type: choice
@@ -80,6 +84,7 @@ jobs:
           PRODUCTION_CASES: ${{ inputs.production_cases }}
           CODES_JSON: ${{ inputs.codes_json }}
           CASES_FILE: ${{ inputs.cases_file }}
+          EXACT_CODES: ${{ inputs.exact_codes }}
           NORMATIVE_8105: ${{ inputs.normative_8105 }}
         run: |
           extra=()
@@ -92,7 +97,12 @@ jobs:
             exit 0
           elif [ -n "$CASES_FILE" ]; then
             [[ "$CASES_FILE" =~ ^scripts/data/[a-z0-9-]+\.json$ ]]
-            extra=(--cases "fork/$CASES_FILE" --default-only --details)
+            extra=(--cases "fork/$CASES_FILE" --default-only)
+            if [ "$EXACT_CODES" = true ]; then
+              extra+=(--exact-codes --no-trace)
+            else
+              extra+=(--details)
+            fi
           elif [ -n "$CODES_JSON" ]; then
             python3 - <<'PY'
           import json, os, re
