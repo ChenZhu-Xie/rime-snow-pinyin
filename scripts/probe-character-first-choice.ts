@@ -317,6 +317,11 @@ return filter
 		};
 		const specPath = join(directory, "probe.test.yaml");
 		writeFileSync(specPath, dump(spec, { lineWidth: -1, noRefs: true }));
+		// 运行超时也保留请求及来源，便于核对已落盘事实后仅补采缺口。
+		writeFileSync(
+			join(output, "manifest.json"),
+			JSON.stringify(manifest, null, 2) + "\n",
+		);
 		if (prepareOnly) continue;
 		const temporary = join(directory, "tmp");
 		mkdirSync(temporary, { recursive: true });

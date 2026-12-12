@@ -35,7 +35,7 @@ assert.deepEqual(
 	lock.domainIds,
 );
 domains.push({
-	id: "heldout5500",
+	id: "control5500",
 	segments: [...exact500Articles, exact500Articles[9]].flatMap((a) =>
 		a.lines.flatMap((s) => s.match(/\p{Script=Han}{1,80}/gu) ?? []),
 	),
@@ -147,6 +147,9 @@ for (const file of ["base", "ext", "tencent", "user"]) {
 							rs.slice(0, -1),
 						).filter((c) => c.length <= 2);
 			for (const core of cores) {
+				// 二字核心的 SS 空桶不一定对应任何单字读音，也必须单独采集。
+				if (settings.schemas[schema] && legalCore(core))
+					state.coreCodes.add(core);
 				const key = `${main[0]}\t${chars[last]}\t${core}`;
 				const words = (state.menus[key] ??= {});
 				words[word] = Math.max(words[word] ?? 0, weight);
@@ -242,6 +245,17 @@ for (const schema of selected) {
 	console.log(
 		`${schema}: ${all.length} 原始／确认请求，${Object.keys(state.menus).length} 单字桶`,
 	);
+}
+if (process.argv.includes("--exclude-requests")) {
+	const prior = JSON.parse(
+		readFileSync(resolve(arg("--exclude-requests")), "utf8"),
+	);
+	for (const [schema, entry] of Object.entries(requests.schemas)) {
+		const seen = new Set(prior.schemas[schema]?.codes ?? []);
+		(entry as { codes: string[] }).codes = (
+			entry as { codes: string[] }
+		).codes.filter((c) => !seen.has(c));
+	}
 }
 writeFileSync(join(out, "model.json"), JSON.stringify(model) + "\n");
 writeFileSync(join(out, "requests.json"), JSON.stringify(requests) + "\n");

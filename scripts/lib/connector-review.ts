@@ -24,6 +24,10 @@ export type ReviewSchema = {
 	easy: Record<string, string>;
 };
 export type Pool = Map<string, Map<string, ReviewEntry[]>>;
+const ownerCache = new WeakMap<
+	object,
+	Map<string, { code: string; cost: number }>
+>();
 
 export function reviewPools(schema: ReviewSchema, key: string): Pool {
 	const result: Pool = new Map();
@@ -81,10 +85,18 @@ export function reviewFirst(
 		if (fallback) return false;
 		const selected = schema.owners[code];
 		if (selected) return selected.word !== entry.word;
-		return Object.entries(schema.owners).some(
-			([owner, row]) =>
-				row.word === entry.word && owner !== code && row.cost <= cost,
-		);
+		let owners = ownerCache.get(schema);
+		if (!owners) {
+			owners = new Map(
+				Object.entries(schema.owners).map(([code, row]) => [
+					row.word,
+					{ code, cost: row.cost },
+				]),
+			);
+			ownerCache.set(schema, owners);
+		}
+		const owner = owners.get(entry.word);
+		return owner !== undefined && owner.code !== code && owner.cost <= cost;
 	};
 	return menu.find((entry) => !blocked(entry)) ?? menu[0];
 }

@@ -5,7 +5,7 @@
 		"sha256": "1e311dde70553410e70a04f31776bc110453211431288f7be38949662f41e7e2",
 		"manifestSha256": "9617466fa0a9726f90c39a51b5396fcf23fb75f4f09f1bf73ac7727070b99412"
 	},
-	"scope": "历史人工审阅的功能／搭配字读音及当前配置的并集；这里只枚举后置完整词，不继承前置标签、声辅位置倍率或声笔参考频率；默认追加另行评估。",
+	"scope": "历史人工审阅角色、当前配置与本轮明确后置／补语／关系语素的并集。只枚举完整词库中的合法后置完整词；不继承旧前置标签、声辅位置倍率或声笔参考频率。新增字义与读音列于 manualAdditions，不假称来自历史归档。的／了保留现有尾字键；默认追加另评。",
 	"roles": [
 		{
 			"char": "一",
@@ -48,8 +48,16 @@
 			"readings": ["wei2", "wei4"]
 		},
 		{
+			"char": "么",
+			"readings": ["me5"]
+		},
+		{
 			"char": "也",
 			"readings": ["ye3"]
+		},
+		{
+			"char": "于",
+			"readings": ["yu2"]
 		},
 		{
 			"char": "些",
@@ -80,6 +88,14 @@
 			"readings": ["dan4"]
 		},
 		{
+			"char": "住",
+			"readings": ["zhu4"]
+		},
+		{
+			"char": "何",
+			"readings": ["he2"]
+		},
+		{
 			"char": "你",
 			"readings": ["ni3"]
 		},
@@ -108,8 +124,16 @@
 			"readings": ["ping2"]
 		},
 		{
+			"char": "出",
+			"readings": ["chu1"]
+		},
+		{
 			"char": "别",
 			"readings": ["bie2"]
+		},
+		{
+			"char": "到",
+			"readings": ["dao4"]
 		},
 		{
 			"char": "前",
@@ -118,6 +142,10 @@
 		{
 			"char": "勿",
 			"readings": ["wu4"]
+		},
+		{
+			"char": "化",
+			"readings": ["hua4"]
 		},
 		{
 			"char": "却",
@@ -130,6 +158,10 @@
 		{
 			"char": "又",
 			"readings": ["you4"]
+		},
+		{
+			"char": "及",
+			"readings": ["ji2"]
 		},
 		{
 			"char": "只",
@@ -188,12 +220,24 @@
 			"readings": ["ma5"]
 		},
 		{
+			"char": "回",
+			"readings": ["hui2"]
+		},
+		{
 			"char": "在",
 			"readings": ["zai4"]
 		},
 		{
 			"char": "地",
 			"readings": ["de5"]
+		},
+		{
+			"char": "型",
+			"readings": ["xing2"]
+		},
+		{
+			"char": "处",
+			"readings": ["chu4"]
 		},
 		{
 			"char": "外",
@@ -218,6 +262,10 @@
 		{
 			"char": "它",
 			"readings": ["ta1"]
+		},
+		{
+			"char": "完",
+			"readings": ["wan2"]
 		},
 		{
 			"char": "对",
@@ -248,6 +296,14 @@
 			"readings": ["ying1"]
 		},
 		{
+			"char": "开",
+			"readings": ["kai1"]
+		},
+		{
+			"char": "式",
+			"readings": ["shi4"]
+		},
+		{
 			"char": "很",
 			"readings": ["hen3"]
 		},
@@ -256,12 +312,20 @@
 			"readings": ["de5", "dei3"]
 		},
 		{
+			"char": "性",
+			"readings": ["xing4"]
+		},
+		{
 			"char": "想",
 			"readings": ["xiang3"]
 		},
 		{
 			"char": "愿",
 			"readings": ["yuan4"]
+		},
+		{
+			"char": "成",
+			"readings": ["cheng2"]
 		},
 		{
 			"char": "我",
@@ -288,8 +352,16 @@
 			"readings": ["ting3"]
 		},
 		{
+			"char": "掉",
+			"readings": ["diao4"]
+		},
+		{
 			"char": "敢",
 			"readings": ["gan3"]
+		},
+		{
+			"char": "旁",
+			"readings": ["pang2"]
 		},
 		{
 			"char": "无",
@@ -332,6 +404,14 @@
 			"readings": ["mou3"]
 		},
 		{
+			"char": "样",
+			"readings": ["yang4"]
+		},
+		{
+			"char": "次",
+			"readings": ["ci4"]
+		},
+		{
 			"char": "正",
 			"readings": ["zheng4"]
 		},
@@ -360,6 +440,10 @@
 			"readings": ["lve4"]
 		},
 		{
+			"char": "番",
+			"readings": ["fan1"]
+		},
+		{
 			"char": "真",
 			"readings": ["zhen1"]
 		},
@@ -372,12 +456,24 @@
 			"readings": ["shao1"]
 		},
 		{
+			"char": "等",
+			"readings": ["deng3"]
+		},
+		{
+			"char": "类",
+			"readings": ["lei4"]
+		},
+		{
 			"char": "经",
 			"readings": ["jing1"]
 		},
 		{
 			"char": "给",
 			"readings": ["gei3"]
+		},
+		{
+			"char": "者",
+			"readings": ["zhe3"]
 		},
 		{
 			"char": "而",
@@ -416,6 +512,14 @@
 			"readings": ["gai1"]
 		},
 		{
+			"char": "走",
+			"readings": ["zou3"]
+		},
+		{
+			"char": "起",
+			"readings": ["qi3"]
+		},
+		{
 			"char": "趁",
 			"readings": ["chen4"]
 		},
@@ -432,6 +536,10 @@
 			"readings": ["jiao4"]
 		},
 		{
+			"char": "边",
+			"readings": ["bian1"]
+		},
+		{
 			"char": "过",
 			"readings": ["guo4", "guo5"]
 		},
@@ -444,8 +552,16 @@
 			"readings": ["zhe4"]
 		},
 		{
+			"char": "进",
+			"readings": ["jin4"]
+		},
+		{
 			"char": "连",
 			"readings": ["lian2"]
+		},
+		{
+			"char": "遍",
+			"readings": ["bian4"]
 		},
 		{
 			"char": "那",
@@ -460,6 +576,10 @@
 			"readings": ["li3"]
 		},
 		{
+			"char": "间",
+			"readings": ["jian1"]
+		},
+		{
 			"char": "除",
 			"readings": ["chu2"]
 		},
@@ -472,8 +592,163 @@
 			"readings": ["fei1"]
 		},
 		{
+			"char": "面",
+			"readings": ["mian4"]
+		},
+		{
 			"char": "须",
 			"readings": ["xu1"]
+		}
+	],
+	"manualAdditions": [
+		{
+			"category": "趋向或结果补语",
+			"roles": [
+				{
+					"char": "到",
+					"readings": ["dao4"]
+				},
+				{
+					"char": "起",
+					"readings": ["qi3"]
+				},
+				{
+					"char": "出",
+					"readings": ["chu1"]
+				},
+				{
+					"char": "进",
+					"readings": ["jin4"]
+				},
+				{
+					"char": "回",
+					"readings": ["hui2"]
+				},
+				{
+					"char": "住",
+					"readings": ["zhu4"]
+				},
+				{
+					"char": "开",
+					"readings": ["kai1"]
+				},
+				{
+					"char": "完",
+					"readings": ["wan2"]
+				},
+				{
+					"char": "成",
+					"readings": ["cheng2"]
+				},
+				{
+					"char": "掉",
+					"readings": ["diao4"]
+				},
+				{
+					"char": "走",
+					"readings": ["zou3"]
+				}
+			]
+		},
+		{
+			"category": "方位与范围",
+			"roles": [
+				{
+					"char": "旁",
+					"readings": ["pang2"]
+				},
+				{
+					"char": "边",
+					"readings": ["bian1"]
+				},
+				{
+					"char": "间",
+					"readings": ["jian1"]
+				},
+				{
+					"char": "处",
+					"readings": ["chu4"]
+				},
+				{
+					"char": "面",
+					"readings": ["mian4"]
+				}
+			]
+		},
+		{
+			"category": "关系与指代衔接",
+			"roles": [
+				{
+					"char": "于",
+					"readings": ["yu2"]
+				},
+				{
+					"char": "者",
+					"readings": ["zhe3"]
+				},
+				{
+					"char": "等",
+					"readings": ["deng3"]
+				},
+				{
+					"char": "及",
+					"readings": ["ji2"]
+				},
+				{
+					"char": "何",
+					"readings": ["he2"]
+				},
+				{
+					"char": "么",
+					"readings": ["me5"]
+				},
+				{
+					"char": "样",
+					"readings": ["yang4"]
+				}
+			]
+		},
+		{
+			"category": "可生产的名词化后缀",
+			"roles": [
+				{
+					"char": "性",
+					"readings": ["xing4"]
+				},
+				{
+					"char": "化",
+					"readings": ["hua4"]
+				},
+				{
+					"char": "式",
+					"readings": ["shi4"]
+				},
+				{
+					"char": "型",
+					"readings": ["xing2"]
+				},
+				{
+					"char": "类",
+					"readings": ["lei4"]
+				}
+			]
+		},
+		{
+			"category": "次数与程度补足",
+			"roles": [
+				{
+					"char": "次",
+					"readings": ["ci4"]
+				},
+				{
+					"char": "遍",
+					"readings": ["bian4"]
+				},
+				{
+					"char": "番",
+					"readings": ["fan1"]
+				}
+			]
 		}
 	]
 }
