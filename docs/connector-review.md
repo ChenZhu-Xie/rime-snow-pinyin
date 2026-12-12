@@ -20,7 +20,7 @@ bun test scripts/connector-review.test.ts scripts/connector-review-fixture.test.
 
 `--corpus` 必须显式提供，按 `scripts/data/multidomain-lock.json` 核对摘要；没有语料时不能悄悄使用同名新文件。研究模型记录规范化为 UTF-8／LF 后的生产 YAML、fixed 与 Lua／TXT 指纹。准备操作只读词库、写研究输出，不部署 Rime。
 
-请求分别冻结为 `scripts/data/connector-review-probes.json` 与 `connector-review-supplement-probes.json`，提交后通过「当前连接字桶逐键采集」工作流按方案运行。该工作流合并两份请求，保留末尾空格，不自动追加前缀。采集器链接已核验的两个 librime，核对实际加载库的版本、路径与摘要，每键读取菜单，记录首屏、累计上屏与预编辑；原生学习关闭。本机不执行采集器或 Mira。
+请求分别冻结为 `scripts/data/connector-review-probes.json` 与 `connector-review-supplement-probes.json`，提交后通过「单字首选隔离诊断」工作流按方案运行，设置 `source=fork`、`connector_review=true`。该工作流合并两份请求，保留末尾空格，不自动追加前缀。采集器链接已核验的两个 librime，核对实际加载库的版本、路径与摘要，每键读取菜单，记录首屏、累计上屏与预编辑；原生学习关闭。本机不执行采集器或 Mira。
 
 最初的「单字首选隔离诊断」长批次出现中途退出，且只在整串结束后读取菜单，不符合本轮逐键显示的动态后置合同。原始记录只作排错，禁止混入正式比较。新采集器先做分布于全部请求的正序／反序抽样：独立会话与清空后复用会话的首屏、累计上屏、预编辑必须逐项相等；批量结果里相同请求还需再次相等，否则停止。复用仅用于此关闭学习的研究，审计通过不能推广为任意方案或选项都可复用。
 

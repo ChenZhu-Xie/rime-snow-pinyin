@@ -27,6 +27,10 @@ on:
         description: 按请求逐条采集，不自动追加前缀或逐键跟踪（连接字桶研究）
         type: boolean
         default: false
+      connector_review:
+        description: 当前连接字桶逐键采集，先核对独立会话与清空后复用结果
+        type: boolean
+        default: false
       source:
         description: 对照来源
         type: choice
@@ -79,6 +83,7 @@ jobs:
         working-directory: fork
         run: lua5.4 spec/postpone-display-order.test.lua
       - name: 独立会话、空白用户词典、单变量采集
+        if: ${{ !inputs.connector_review }}
         env:
           PROBE_SCHEMA: ${{ inputs.schema }}
           PRODUCTION_CASES: ${{ inputs.production_cases }}
@@ -119,6 +124,21 @@ jobs:
             extra=(--cases 'fork/scripts/data/character-production-${{ matrix.source }}-probes.json' --default-only)
           fi
           bun fork/scripts/probe-character-first-choice.ts --source '${{ matrix.source }}' --label '${{ matrix.source }}' --runtime '${{ matrix.runtime }}' --mira ./mira --schema "$PROBE_SCHEMA" --output 'output/${{ matrix.source }}-${{ matrix.runtime }}' "${extra[@]}"
+      - name: 编译逐键采集器并交叉核验会话
+        if: inputs.connector_review
+        env:
+          SCHEMA: ${{ inputs.schema }}
+          VERSION: ${{ matrix.runtime }}
+        run: |
+          set -euo pipefail
+          test '${{ matrix.source }}' = fork
+          [[ "$SCHEMA" =~ ^snow_(hedao|hepin|huandao|landao|lanpin|liandao|jiandao|sanpin)$ ]]
+          mkdir -p output/connector-native
+          revision=$(jq -r --arg version "$VERSION" '.runtimes[$version]' fork/config/mira-runtimes.json)
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/rime/librime/$revision/src/rime_api.h" -o output/connector-native/rime_api.h
+          runtime="$RUNNER_TEMP/snow-mira-$VERSION"
+          g++ -std=c++17 -O2 -Ioutput/connector-native fork/scripts/ci/connector-query.cpp -L"$runtime/lib" -Wl,-rpath,"$runtime/lib" -lrime -ldl -o output/connector-native/query
+          bun fork/scripts/ci/collect-connector-review.ts "$SCHEMA" "$VERSION" output/connector-native/query "$runtime/lib/librime.so.1" "output/connector-review/$SCHEMA-$VERSION"
       - name: 保存候选、注释与诊断输入
         if: always()
         uses: actions/upload-artifact@v4
@@ -134,5 +154,7 @@ jobs:
             output/**/short-input.json
             output/**/long-input.json
             output/**/audit.json
+            output/**/identity.json
+            output/**/codes.txt
             output/**/mira.log
             output/**/probe.test.yaml
