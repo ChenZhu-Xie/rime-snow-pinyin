@@ -4,6 +4,7 @@ import {
 	ALL_BENCHMARK_SCHEMES,
 	type BenchmarkSchemeId,
 } from "./benchmark-schemes";
+import { bracketSettings } from "./bracket-settings";
 
 /** 静态单字 [ 不依赖原单字首选；补辅可在 [ 前后输入。候选仍交给真实引擎。 */
 export function bracketProbeCodes(
@@ -12,9 +13,17 @@ export function bracketProbeCodes(
 ): string[] {
 	const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === id)!;
 	if (scheme.capacity !== "21x21") return [];
+	const setting = bracketSettings.schemas[scheme.schemaId];
+	if (!setting) return [];
+	const tails = new Set([
+		setting.default,
+		...setting.roles.map((role) => role.char),
+	]);
 	const heads = new Set(
 		[...targets]
-			.filter((word) => /^\p{Script=Han}[是上]$/u.test(word))
+			.filter(
+				(word) => /^\p{Script=Han}{2}$/u.test(word) && tails.has([...word][1]),
+			)
 			.map((word) => [...word][0]),
 	);
 	const result = new Set<string>();

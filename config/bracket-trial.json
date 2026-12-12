@@ -1,0 +1,201 @@
+{
+	"candidateLimit": 6,
+	"schemas": {
+		"snow_landao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是",
+					"们"
+				],
+				[
+					"上",
+					"边"
+				]
+			]
+		},
+		"snow_lanpin": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "个",
+					"readings": [
+						"ge4",
+						"ge5"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是",
+					"个",
+					"边"
+				],
+				[
+					"上"
+				]
+			]
+		},
+		"snow_liandao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是",
+					"们"
+				],
+				[
+					"上",
+					"边"
+				]
+			]
+		},
+		"snow_jiandao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是",
+					"们"
+				],
+				[
+					"上",
+					"边"
+				]
+			]
+		},
+		"snow_sanpin": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
+					]
+				},
+				{
+					"char": "出",
+					"readings": [
+						"chu1"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上",
+					"边",
+					"出"
+				]
+			]
+		}
+	}
+}

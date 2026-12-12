@@ -2,6 +2,40 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { bracketSchemas, bracketSingleCodes } from "./generate-brackets";
 import { rootPath } from "./lib/paths";
+import { validateBracketSetting } from "./lib/bracket-settings";
+
+test("可配置连接桶支持同桶竞争、明确读音与独立默认字，拒绝遗漏或重复角色", () => {
+	const setting = {
+		default: "是",
+		roles: [
+			{ char: "是", readings: ["shi4"] },
+			{ char: "个", readings: ["ge4", "ge5"] },
+			{ char: "边", readings: ["bian1"] },
+			{ char: "上", readings: ["shang4"] },
+		],
+		buckets: [["是", "个", "边"], ["上"]],
+	};
+	expect(() => validateBracketSetting(setting)).not.toThrow();
+	expect(() =>
+		validateBracketSetting({ ...setting, buckets: [["是", "个"], ["边"]] }),
+	).toThrow("一一对应");
+	expect(() =>
+		validateBracketSetting({
+			...setting,
+			buckets: [
+				["是", "个", "边"],
+				["上", "个"],
+			],
+		}),
+	).toThrow("多个桶");
+	expect(() =>
+		validateBracketSetting({
+			...setting,
+			roles: [{ char: "是", readings: [] }],
+			buckets: [["是"]],
+		}),
+	).toThrow("合法读音");
+});
 
 test("五套 21×21 单字 [ 路由按实际布局及辅码生成，不借用其他方案的物理码", () => {
 	for (const [id, leaf] of [

@@ -117,6 +117,25 @@ q.bracket_words = { ["bu4 shang4"] = { ["不上"] = 1 } }; q.bracket_result_inpu
 bracket.processor.func(key("["), env)
 assert(menu()[1].text == "不上")
 bracket.processor.func(key(snow.kEscape), env)
+-- 同桶按完整词频竞争；前桶非空继续保护，读音相同的另一个字不能混入。
+local original_config = q.bracket_config
+q.bracket_config = { default = "们", limit = 6, roles = { ["是"] = {"shi4"}, ["个"] = {"ge4", "ge5"}, ["上"] = {"shang4"} }, buckets = {{"是", "个"}, {"上"}} }
+q.bracket_words = { ["bu4 shi4"] = {["不是"] = 100}, ["bu4 ge4"] = {["不个"] = 200, ["不各"] = 1e9}, ["bu4 shang4"] = {["不上"] = 1e10} }
+q.bracket_result_input = nil
+input("b"); bracket.processor.func(key("["), env)
+assert(menu()[1].text == "不个" and #emitted == 2, "混合桶按词频竞争，后桶仍硬回退，同音尾字不能串桶")
+assert(query.default(q) == "们", "默认追加与匹配桶独立")
+q.bracket_words = {}; q.bracket_result_input = nil
+local once = false
+emitted = {}
+bracket.filter.func({iter = function() return function()
+  if once then return nil end
+  once = true; return Candidate("phrase", 0, #context.input, "不", "")
+end end}, fenv)
+assert(emitted[1].text == "不们" and emitted[1].comment == "__们", "无匹配时读取配置默认字")
+bracket.processor.func(key(snow.kEscape), env)
+q.bracket_config = original_config
+q.bracket_words = { ["bu4 shang4"] = { ["不上"] = 1 } }; q.bracket_result_input = nil
 -- 三拼前两码补调进入原始音码；之后笔画进入 shape_input。
 env.engine.schema.schema_id = "snow_lanpin"
 input("bh"); q.bracket_routes = "\nbhavi\tbu4\t不\n"; q.bracket_route_input = nil

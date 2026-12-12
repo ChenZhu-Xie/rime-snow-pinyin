@@ -28,7 +28,8 @@ test("五套21×21连接枚举独立于普通字首选，并覆盖标记前后�
 		assert.equal(new Set(codes).size, codes.length);
 	}
 	assert.deepEqual(bracketProbeCodes("sipin", new Set(["他是"])), []);
-	assert.deepEqual(bracketProbeCodes("oc21-shape", new Set(["他们"])), []);
+	assert.ok(bracketProbeCodes("oc21-shape", new Set(["他们"])).includes("t["));
+	assert.deepEqual(bracketProbeCodes("oc21-shape", new Set(["他到"])), []);
 });
 
 test("待确认连接按真实提交接纳，段末加空格，顶屏按后继首键，次选单独计键", () => {
