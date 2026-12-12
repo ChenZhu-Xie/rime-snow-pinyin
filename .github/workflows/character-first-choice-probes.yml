@@ -129,6 +129,7 @@ jobs:
         env:
           SCHEMA: ${{ inputs.schema }}
           VERSION: ${{ matrix.runtime }}
+          CONNECTOR_CODES_JSON: ${{ inputs.codes_json }}
         run: |
           set -euo pipefail
           test '${{ matrix.source }}' = fork

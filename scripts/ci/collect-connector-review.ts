@@ -30,6 +30,23 @@ for (const name of [
 	for (const code of data.schemas[schema]?.codes ?? []) requests.add(code);
 }
 assert(requests.size > 0);
+if (process.env.CONNECTOR_CODES_JSON) {
+	const custom: unknown = JSON.parse(process.env.CONNECTOR_CODES_JSON);
+	assert(
+		Array.isArray(custom) && custom.length > 0 && custom.length <= 50,
+		"定向探查最多 50 条输入",
+	);
+	assert(
+		custom.every(
+			(code) =>
+				typeof code === "string" &&
+				/^[\x20-\x7e]{1,30}$/u.test(code) &&
+				!/[{}]/u.test(code),
+		),
+	);
+	requests.clear();
+	for (const code of custom) requests.add(code);
+}
 const codes = [...requests];
 const input = join(output, "input.json");
 writeFileSync(
