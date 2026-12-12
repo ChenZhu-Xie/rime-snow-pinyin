@@ -120,6 +120,7 @@ for _, schema_id in ipairs({ "snow_sipin", "snow_qingyun", "snow_yipin" }) do
         input = "bingwxuex",
         caret_pos = 9,
         is_composing = function() return true end,
+        get_property = function() return "" end,
         composition = {
           toSegmentation = function()
             return { back = function() return { start = 0, _end = 9 } end }
@@ -151,3 +152,29 @@ for _, schema_id in ipairs({ "snow_sipin", "snow_qingyun", "snow_yipin" }) do
 end
 
 print("code_navigator tests passed")
+
+-- 实际编码导航退出两类连接；候选导航组合键只透传，不能刷新或回退。
+for _, property in ipairs({ "snow_bracket", "snow_connector" }) do
+  local props = { [property] = property == "snow_bracket" and "1" or "y" }
+  local refreshes, current_text = 0, "不是"
+  local ctx = {
+    input = "b", caret_pos = 1,
+    is_composing = function() return true end,
+    get_property = function(_, name) return props[name] or "" end,
+    set_property = function(_, name, value) props[name] = value end,
+    get_selected_candidate = function() return { text = current_text } end,
+    composition = { toSegmentation = function() return { back = function() return { start = 0, _end = 1 } end } end },
+    refresh_non_confirmed_composition = function() refreshes = refreshes + 1; current_text = "不" end,
+  }
+  local active_env = { engine = { context = ctx, schema = { schema_id = "snow_landao" } } }
+  navigator.init(active_env)
+  local function event(repr)
+    return { modifier = 4, keycode = repr:byte(-1), release = function() return false end,
+      eq = function(_, other) return repr == other end }
+  end
+  assert(navigator.func(event("Control+j"), active_env) == 2 and refreshes == 0)
+  assert(props[property] ~= "" and ctx.input == "b")
+  assert(navigator.func(event("Control+y"), active_env) == 1)
+  assert(props[property] == "" and refreshes == 1 and ctx.input == "b" and ctx.caret_pos == 0)
+  assert(#active_env.positions == 1, "快照使用恢复后的单字候选，而不是连接词字数")
+end

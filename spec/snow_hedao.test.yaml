@@ -76,6 +76,10 @@ script: |
 deploy:
   connection_navigation:
     tests:
+      - send: "b[{Left}{Right} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+y}{Control+o} "
+        assert: connection_navigation(false)
       - send: "b[{Down} "
         assert: connection_navigation(true)
       - send: "b[{Control+j} "
