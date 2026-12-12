@@ -38,7 +38,9 @@ if (process.env.CONNECTOR_CASES_FILE) {
 	const data = JSON.parse(
 		readFileSync(rootPath(process.env.CONNECTOR_CASES_FILE), "utf8"),
 	);
-	const custom: unknown = data.schemas[schema]?.codes;
+	const custom: unknown =
+		data.schemas[schema]?.runtimeCodes?.[runtime] ??
+		data.schemas[schema]?.codes;
 	assert(
 		Array.isArray(custom) &&
 			custom.length > 0 &&
@@ -70,8 +72,14 @@ if (process.env.CONNECTOR_CODES_JSON) {
 	requests.clear();
 	for (const code of custom) requests.add(code);
 }
+const queryGroup = (code: string) => {
+	const raw = code.replace(/ $/u, ""),
+		tail = raw.at(-1)!;
+	return /[A-Z]/u.test(tail) ? `2${tail}` : tail === "[" ? "1[" : "0";
+};
 const codes = [...requests].sort(
 	(a, b) =>
+		queryGroup(a).localeCompare(queryGroup(b)) ||
 		a.replace(/ $/u, "").localeCompare(b.replace(/ $/u, "")) ||
 		Number(a.endsWith(" ")) - Number(b.endsWith(" ")),
 );

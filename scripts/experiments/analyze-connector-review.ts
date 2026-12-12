@@ -32,7 +32,12 @@ const model = JSON.parse(readFileSync(join(directory, "model.json"), "utf8"));
 const samples = resolve(arg("--samples", join(directory, "samples"))!);
 const runtime = arg("--runtime", "1.17.0")!;
 const only = arg("--schema");
-const resultDirectory = join(directory, `analysis-${runtime}`);
+const label = arg("--label");
+assert(!label || /^[a-z0-9-]+$/u.test(label), "无效分析标签");
+const resultDirectory = join(
+	directory,
+	`analysis-${runtime}${label ? "-" + label : ""}`,
+);
 mkdirSync(resultDirectory, { recursive: true });
 const contexts = new Map<string, Map<string, any>>();
 for (const name of readdirSync(samples, { recursive: true })) {
@@ -353,7 +358,26 @@ for (const [schema, observed] of contexts) {
 		}
 		return result;
 	};
-	for (let pass = 0; pass < 2; pass++)
+	const evaluation = arg("--evaluate-proposal")
+		? JSON.parse(readFileSync(resolve(arg("--evaluate-proposal")!), "utf8"))
+		: undefined;
+	if (evaluation) {
+		const proposal =
+			evaluation.schemas?.[schema]?.proposal ??
+			evaluation.schemas?.[schema] ??
+			(evaluation.schema === schema ? evaluation.proposal : undefined);
+		assert(proposal, `缺指定提案：${schema}`);
+		assert.deepEqual(
+			Object.keys(proposal).sort(),
+			keys.toSorted(),
+			"提案连接键不匹配",
+		);
+		for (const key of keys) {
+			selected[key] = proposal[key];
+			routes.set(key, projected(key, selected[key]));
+		}
+	}
+	for (let pass = 0; pass < (evaluation ? 0 : 2); pass++)
 		for (const key of keys) {
 			const original = selected[key],
 				current = evaluate(costsWith(routes), excluded).values;
@@ -480,6 +504,10 @@ for (const [schema, observed] of contexts) {
 			"当前生产配置与简词归属暂冻结；提案需补验长核心与重分配",
 		],
 		calibrationMismatches: 0,
+		evaluatedProposal: !!evaluation,
+		allDomainsNonRegressing: before.every(
+			(n: number, i: number) => n >= after[i],
+		),
 		corpusSha256: model.corpusSha256,
 		sourceFingerprint: model.sources,
 		excluded: [...excluded],

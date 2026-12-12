@@ -44,6 +44,7 @@ for (const area of [
 	"seed-samples",
 	"normal-samples",
 	"partial-native",
+	"partial-seed",
 ]) {
 	const parent = join(directory, area);
 	if (!existsSync(parent)) continue;
