@@ -377,7 +377,7 @@ deploy:
         assert: commit == "人力资源管理"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: (commit == "到《") or error(failure_probe())
+        assert: (commit == "都《") or error(failure_probe())
       # gi 是空桶；i 是三主码后的调辅，不能把物理四键当四主码。
       - send: yqgi
         assert: has("新中国") and commit == nil

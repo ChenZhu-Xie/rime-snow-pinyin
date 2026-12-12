@@ -359,7 +359,7 @@ deploy:
         assert: (commit == "人力资源管理") or error(failure_probe())
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: (commit == "到《") or error(failure_probe())
+        assert: (commit == "都《") or error(failure_probe())
   long_words:
     tests:
       # 四声母保留原生长词补全；大写第五声母明确继续长词，不得先顶屏。

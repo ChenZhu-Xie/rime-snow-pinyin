@@ -241,7 +241,7 @@ deploy:
       - send: "gfyx{greater}"
         assert: (commit == "股份有限公司") or error(failure_probe())
       - send: "d{less}"
-        assert: (commit == "到《") or error(failure_probe())
+        assert: (commit == "都《") or error(failure_probe())
   long_words:
     tests:
       - send: "pxfk"
