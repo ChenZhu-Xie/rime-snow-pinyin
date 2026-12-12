@@ -1,6 +1,6 @@
 # 鸿蒙超越输入法安装包
 
-超越输入法通过 ZIP 导入一组 Rime 方案。本仓库的 `snow-pinyin-chaoyue.zip` 是注册结构验证用的源码包，在 ZIP 根目录加入 `info.yaml` 和 `default.yaml`；十一套正式方案全部列入 `schema_list`，反查、简拼和拆分等依赖只随包携带。它使用当前仓库的方案、Lua 和词典，不沿用旧手工包的十八项方案名单。针对当前候选异常，优先试用下文经云端验证的 `snow-pinyin-chaoyue-prebuilt.zip`，不要把注册结构验证等同于词库加载问题已修复。
+超越输入法通过 ZIP 导入一组 Rime 方案。本仓库的正式附件 `snow-pinyin-chaoyue.zip` 在 ZIP 根目录加入 `info.yaml` 和 `default.yaml`；十一套正式方案全部列入 `schema_list`，反查、简拼和拆分等依赖只随包携带。它使用当前仓库的方案、Lua 和词典，并额外携带同轮编译的五份词库表，保证分包加载兜底。群友已确认此前相同打包方式的包在鸿蒙超越输入法上通过真机验证；每次发布会从当前提交重新构建，并完成下述双内核及交叉内核检查。
 
 ## 生成与导入
 
@@ -18,7 +18,7 @@ bun scripts/package-chaoyue.ts
 
 `info.yaml` 版本读取唯一版本来源 `lua/snow/snow.lua`。`default.yaml` 模板位于 `config/chaoyue/default.yaml`，当前 `config_version` 为 `2026-12-11-3`，高于本次记录中的旧手工包 `2026-12-11-2` 及官方共享文件 `2025-02-24`。以后更改全局配置时同步提高该配置版本；它不替代方案发布版本。正式方案名单复用 `scripts/ci-scope.ts`，原生选单热键复用 `snow_schema_menu_default_patch.yaml`。
 
-这些注册文件只进入专用包，不应复制到桌面通用包或仓库根目录覆盖用户的全局配置。发布工作流从本次改动起额外生成这一附件；既有 Release 尚未重建时可先使用上述命令生成。
+这些注册文件只进入专用包，不应复制到桌面通用包或仓库根目录覆盖用户的全局配置。上述命令生成结构检查用的源码包，不含预编译表。正式 Release 使用云端验证工作流产生的预编译包，不能用源码包替代。
 
 ## 适配依据与验证边界
 
@@ -36,7 +36,7 @@ bun scripts/package-chaoyue.ts
 
 `spec/snow_liandao.test.yaml` 的 `mobile_word_packs` 检查正常词库中的上述两例，`mobile_missing_word_packs` 禁用分包，检验能否重现用户报告。两者各用独立部署和空用户词典，仅由 Actions 运行。
 
-手动运行「超越输入法词库打包验证」工作流会在两个固定内核下分别验证源码、实际 ZIP 回读，以及分包源文件未被前端部署时的预编译表兜底。它生成待真机核验的 `snow-pinyin-chaoyue-prebuilt.zip`：只额外携带同一轮部署产生的五份 `build/snow_pinyin*.table.bin`，逐字节核对原有方案、Lua、词典和配置未被改写；不合并词库，不调整词频，不替换布局、翻译器或过滤器。包、日志及指纹保存在 Actions artifact，不直接覆盖公开 Release。设备导入后的 `lrxg` 与 `pwm` 通过前，不宣称鸿蒙适配完成。
+手动运行「超越输入法词库打包验证」工作流会在两个固定内核下分别验证源码、实际 ZIP 回读，以及分包源文件未被前端部署时的预编译表兜底。它生成 `snow-pinyin-chaoyue-prebuilt.zip`：只额外携带同一轮部署产生的五份 `build/snow_pinyin*.table.bin`，逐字节核对原有方案、Lua、词典和配置未被改写；不合并词库，不调整词频，不替换布局、翻译器或过滤器。包、日志及指纹保存在 Actions artifact；发布工作流将 librime 1.13.1 构件中的同一个 ZIP 原样重命名为 `snow-pinyin-chaoyue.zip`，待全部发布门禁通过后上传。
 
 ## 2026-12-11 云端验证结果
 
@@ -44,4 +44,4 @@ bun scripts/package-chaoyue.ts
 
 [实际压缩包及交叉内核验证](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48796551409)的 `chaoyue-1.13.1` 构件包含当前推荐试装包：从提交 `9cd9889e0a255412ca907c0d716b1179c75f9479` 构建，241 个文件、67,076,690 字节，SHA-256 为 `a0f7eddd341d3ed08d5e753b435f8f44de0dea577fe0afd2fcf073fc86b40695`。同一个包在 librime 1.13.1 与 1.17.0 中通过正常源码及缺少分包源文件的两组候选验证。构件中的 `verification.json` 另记录五份表的独立哈希；它们与方案主词典必须来自同一轮编译，不要跨包混搭。
 
-真机验收先选「冰雪莲道」，依次检查 `lrxg` 的首选和 `pwm` 的候选。若仍异常，保留这两条实际预编辑、首页候选及部署日志，再核对五个 `snow_pinyin*.table.bin` 是否出现在实际运行目录中；不要因能显示家族名称或能出单字而判定成功。该包尚未完成鸿蒙超越真机验收，也未覆盖公开 Release。
+真机验收先选「冰雪莲道」，依次检查 `lrxg` 的首选和 `pwm` 的候选。若仍异常，保留这两条实际预编辑、首页候选及部署日志，再核对五个 `snow_pinyin*.table.bin` 是否出现在实际运行目录中；不要因能显示家族名称或能出单字而判定成功。用户已于 2026-12-12 反馈群友真机验证通过；正式发布沿用这一携带预编译词库表的方式。云端 `verification.json` 只记录自动验证证据，真机反馈单独记录于此。

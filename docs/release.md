@@ -9,7 +9,7 @@
 公开发布物固定为：
 
 - `snow-pinyin.zip`：用户安装包，必须包含 `deps/rime-radical-pinyin` 中的 `radical_pinyin.schema.yaml` 和 `radical_pinyin.dict.yaml`。
-- `snow-pinyin-chaoyue.zip`：鸿蒙超越输入法专用包，根目录包含 `info.yaml`、`default.yaml` 和十一套正式方案及其依赖；由 `bun scripts/package-chaoyue.ts snow-pinyin-chaoyue.zip` 生成，结构与验证边界见[鸿蒙安装说明](chaoyue.md)。不得把专用全局配置混入通用包。
+- `snow-pinyin-chaoyue.zip`：鸿蒙超越输入法专用包，根目录包含 `info.yaml`、`default.yaml` 和十一套正式方案及其依赖；由发布工作流复用鸿蒙验证工作流生成，额外携带同轮编译的五份 `build/snow_pinyin*.table.bin`；使用 librime 1.13.1 的构件，在 1.13.1 与 1.17.0 下验证同一 ZIP 的正常部署和缺分包源码兜底，通过后将 `snow-pinyin-chaoyue-prebuilt.zip` 原样重命名为正式附件，结构与验证边界见[鸿蒙安装说明](chaoyue.md)。不得把专用全局配置混入通用包。
 - `snow-pinyin-build.zip`：从隔离目录编译出的预览包，不得使用正在运行的小狼毫用户目录。
 - `snow-pinyin-skins-hamster.zip`：元书皮肤包。
 - `snow-pinyin-skins-trime.zip`：同文皮肤包。
