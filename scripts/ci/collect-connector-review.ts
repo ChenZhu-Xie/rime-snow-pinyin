@@ -30,6 +30,29 @@ for (const name of [
 	for (const code of data.schemas[schema]?.codes ?? []) requests.add(code);
 }
 assert(requests.size > 0);
+if (process.env.CONNECTOR_CASES_FILE) {
+	assert(
+		/^scripts\/data\/[a-z0-9-]+\.json$/u.test(process.env.CONNECTOR_CASES_FILE),
+		"只能使用仓库中的诊断请求",
+	);
+	const data = JSON.parse(
+		readFileSync(rootPath(process.env.CONNECTOR_CASES_FILE), "utf8"),
+	);
+	const custom: unknown = data.schemas[schema]?.codes;
+	assert(
+		Array.isArray(custom) &&
+			custom.length > 0 &&
+			custom.every(
+				(code) =>
+					typeof code === "string" &&
+					/^[\x20-\x7e]{1,60}$/u.test(code) &&
+					!/[{}]/u.test(code),
+			),
+		"无效诊断请求",
+	);
+	requests.clear();
+	for (const code of custom) requests.add(code);
+}
 if (process.env.CONNECTOR_CODES_JSON) {
 	const custom: unknown = JSON.parse(process.env.CONNECTOR_CODES_JSON);
 	assert(

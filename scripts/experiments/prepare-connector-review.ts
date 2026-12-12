@@ -11,6 +11,7 @@ import { bracketSchemas } from "../generate-brackets";
 import { connectionCodes, legalCore } from "../generate-connectors";
 import { exact500Articles } from "../exact_500_articles";
 import { rootPath } from "../lib/paths";
+import { bracketSettings } from "../lib/bracket-settings";
 
 const arg = (key: string) => process.argv[process.argv.indexOf(key) + 1];
 assert(process.argv.includes("--corpus"), "必须显式指定冻结的多领域语料");
@@ -218,11 +219,7 @@ for (const schema of selected) {
 			owners[code] = { word, cost: Number(cost) };
 		}
 	const keys = settings.schemas[schema]?.keys ?? {
-		"[": {
-			default: "是",
-			ordered: true,
-			roles: [{ char: "是" }, { char: "上" }],
-		},
+		"[": bracketSettings.schemas[schema],
 	};
 	const easy: Record<string, string> = {};
 	if (settings.schemas[schema])
