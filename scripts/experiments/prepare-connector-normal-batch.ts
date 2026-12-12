@@ -194,8 +194,8 @@ for (const schema of schemas) {
 	}
 	pending.sort(
 		(a, b) =>
-			Number(b.single) - Number(a.single) ||
 			a.code.length - b.code.length ||
+			Number(b.single) - Number(a.single) ||
 			b.frequency - a.frequency ||
 			a.code.localeCompare(b.code),
 	);
