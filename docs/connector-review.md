@@ -31,7 +31,9 @@ just connector-review-analyze --directory output/connector-review --samples outp
 just connector-review-analyze --directory output/connector-review --samples output/connector-review/samples --runtime 1.17.0
 ```
 
-分析器要求 `per-key-menu-v1` 采集合同和独立会话交叉核验，拒绝不同生产资源、不同内核或互相矛盾的重复采集。正式筛选前必须复现现有菜单首选；有不一致时先修正模型，不能继续输出看似精确的选优成绩。`--schema` 可分别处理方案；原始采集与内核结果不得混为一份。
+分析器要求 `per-key-menu-v1` 采集合同和独立会话交叉核验，拒绝不同生产资源、不同内核或互相矛盾的重复采集。正式筛选前必须复现现有菜单首选及可复现的默认回退；有不一致时先修正模型，不能继续输出看似精确的选优成绩。单字与任意完整核心的默认回退分别记录，保留原候选继承的固顶标记。`--schema` 可分别处理方案；原始采集与内核结果不得混为一份。
+
+两个内核若覆盖了不同片段，先取两份报告 `excluded` 的并集保存为字符串数组，再分别用 `--exclude-segments <并集.json>` 重算，不能直接比较不同文本上的总键数。报告记录字库与语料摘要，`changedEntries` 列出全部改变的首选入口，提案探查同时包含这些入口的预览和确认请求，不能只验证收益词。
 
 ## 筛选口径与迁移边界
 

@@ -297,27 +297,50 @@ for (const [schema, observed] of contexts) {
 		return costs;
 	};
 	// 排除集合只由普通基线确定，不能靠连接补齐缺测字符后伪造更高覆盖率。
-	const excluded = new Set(evaluate(base).missing.map((x: any) => x.id));
+	const excluded = new Set<string>(
+		evaluate(base).missing.map((x: any) => x.id),
+	);
+	if (arg("--exclude-segments")) {
+		const extra: unknown = JSON.parse(
+			readFileSync(resolve(arg("--exclude-segments")!), "utf8"),
+		);
+		assert(
+			Array.isArray(extra) && extra.every((id) => typeof id === "string"),
+			"排除片段必须是字符串数组",
+		);
+		const valid = new Set(
+			encodedDomains.flatMap((d: any) =>
+				d.segments.map((_: unknown, i: number) => `${d.id}/${i}`),
+			),
+		);
+		for (const id of extra) {
+			assert(valid.has(id), `未知片段：${id}`);
+			excluded.add(id);
+		}
+	}
 	const ordinary = evaluate(base, excluded).values,
 		before = evaluate(costsWith(routes), excluded).values;
 	const perKey: any[] = [];
+	const predict = (key: string, setting: ReviewKey, core: string) => {
+		const menu = reviewMenu(pools.get(key)!, setting, core);
+		const fallback = !menu.length;
+		const entries: ReviewEntry[] = fallback
+			? (fallbacks.get(fallbackId(core, key)) ?? []).map(
+					({ word, pinned }) => ({
+						word: word + setting.default,
+						pinned,
+						weight: 0,
+						tier: 0,
+						side: "post",
+					}),
+				)
+			: menu;
+		return reviewFirst(entries, core, key, config, fallback)?.word;
+	};
 	const projected = (key: string, setting: ReviewKey) => {
 		const result = new Map<string, { cost: number; input: string }>();
 		for (const core of usable.get(key)!) {
-			const menu = reviewMenu(pools.get(key)!, setting, core);
-			const fallback = !menu.length;
-			const entries: ReviewEntry[] = fallback
-				? (fallbacks.get(fallbackId(core, key)) ?? []).map(
-						({ word, pinned }) => ({
-							word: word + setting.default,
-							pinned,
-							weight: 0,
-							tier: 0,
-							side: "post",
-						}),
-					)
-				: menu;
-			const first = reviewFirst(entries, core, key, config, fallback)?.word;
+			const first = predict(key, setting, core);
 			if (!first || !targets.has(first)) continue;
 			const cost = core.length + (key === "[" ? 1 : 2) + 1;
 			if (!result.has(first) || result.get(first)!.cost > cost)
@@ -414,6 +437,32 @@ for (const [schema, observed] of contexts) {
 	const planned = [...routes].flatMap(([key, rows]) =>
 		[...rows].map(([word, r]) => ({ key, word, ...r })),
 	);
+	const changedEntries = keys
+		.filter(
+			(key) =>
+				JSON.stringify([
+					reviewBuckets(config.keys[key]),
+					config.keys[key].default,
+				]) !==
+				JSON.stringify([reviewBuckets(selected[key]), selected[key].default]),
+		)
+		.flatMap((key) =>
+			usable.get(key)!.flatMap((core) => {
+				const input = core + key.toUpperCase(),
+					before = observed.get(input).candidates[0].text,
+					after = predict(key, selected[key], core);
+				return before === after
+					? []
+					: [
+							{
+								input,
+								before,
+								after: after ?? null,
+								unmodeledFallback: after === undefined,
+							},
+						];
+			}),
+		);
 	const report = {
 		schema,
 		runtime,
@@ -426,6 +475,8 @@ for (const [schema, observed] of contexts) {
 			"当前生产配置与简词归属暂冻结；提案需补验长核心与重分配",
 		],
 		calibrationMismatches: 0,
+		corpusSha256: model.corpusSha256,
+		sourceFingerprint: model.sources,
 		excluded: [...excluded],
 		domains: encodedDomains.map((d: any, i: number) => ({
 			id: d.id,
@@ -437,6 +488,7 @@ for (const [schema, observed] of contexts) {
 		perKey,
 		proposal,
 		planned,
+		changedEntries,
 	};
 	writeFileSync(
 		join(resultDirectory, `${schema}.json`),
@@ -448,7 +500,12 @@ for (const [schema, observed] of contexts) {
 		changes: perKey.filter((k) => k.selected),
 		excluded: excluded.size,
 	});
-	const codes = [...new Set(planned.map((r: any) => r.input))];
+	const codes = [
+		...new Set([
+			...planned.map((r: any) => r.input),
+			...changedEntries.flatMap((row) => [row.input, row.input + " "]),
+		]),
+	];
 	writeFileSync(
 		join(resultDirectory, `${schema}-proposal-probes.json`),
 		JSON.stringify({ schemas: { [schema]: { codes } } }) + "\n",
