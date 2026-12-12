@@ -80,6 +80,36 @@ test("普通路径裁剪须覆盖同码的每个目标，且只采用完整上�
 		expect(proof.schemas[schema].pending).toBe(2);
 	}
 	expect(existsSync(join(dir, "normal-1.17.0/model.json"))).toBe(false);
+	// 在途码仅跳过重复调度，不能把它们作为已完成结果。
+	save("inflight.json", {
+		schemas: Object.fromEntries(
+			schemas.map((schema) => [
+				schema,
+				{ runtimeCodes: { "1.17.0": ["bb", "bb ", "ccc", "ccc "] } },
+			]),
+		),
+	});
+	const inflight = spawnSync(
+		process.execPath,
+		[
+			rootPath("scripts/experiments/prepare-connector-normal-batch.ts"),
+			dir,
+			"1.17.0",
+			"100",
+			join(dir, "inflight.json"),
+		],
+		{ cwd: ROOT, encoding: "utf8" },
+	);
+	expect(inflight.status, inflight.stderr).toBe(0);
+	proof = JSON.parse(
+		readFileSync(join(dir, "normal-1.17.0/proof.json"), "utf8"),
+	);
+	for (const schema of schemas) {
+		expect(proof.schemas[schema].pending).toBe(2);
+		expect(proof.schemas[schema].held).toBe(2);
+		expect(proof.schemas[schema].selected).toEqual([]);
+	}
+	expect(existsSync(join(dir, "normal-1.17.0/model.json"))).toBe(false);
 	facts.push({ code: "rrr", commit: "再见", candidates: [], preedit: null });
 	records();
 	result = run();

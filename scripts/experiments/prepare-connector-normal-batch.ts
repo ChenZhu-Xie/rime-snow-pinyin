@@ -18,6 +18,20 @@ const directory = resolve(
 const runtime = process.argv[3] ?? "1.17.0";
 const max = Number(process.argv[4] ?? "3000");
 assert(Number.isInteger(max) && max > 0);
+const excludeFiles = process.argv.slice(5);
+const scheduled = new Map<string, Set<string>>();
+for (const file of excludeFiles) {
+	const prior = JSON.parse(readFileSync(resolve(file), "utf8"));
+	for (const [schema, entry] of Object.entries(prior.schemas) as Array<
+		[string, any]
+	>) {
+		const codes = entry.runtimeCodes?.[runtime] ?? entry.codes ?? [];
+		assert(Array.isArray(codes) && codes.every((q) => typeof q === "string"));
+		const seen = scheduled.get(schema) ?? new Set<string>();
+		for (const code of codes) seen.add(code);
+		scheduled.set(schema, seen);
+	}
+}
 const model = JSON.parse(readFileSync(join(directory, "model.json"), "utf8"));
 const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
 const targets = new Set<string>(),
@@ -205,16 +219,22 @@ for (const schema of schemas) {
 			b.frequency - a.frequency ||
 			a.code.localeCompare(b.code),
 	);
-	const selected = pending.slice(0, max),
+	// 仅从本轮调度排除在途请求；它们仍属于未决项，不能因此输出完整模型。
+	const held = scheduled.get(schema) ?? new Set<string>();
+	const available = pending.filter((row) =>
+		[row.code, row.code + " "].some((q) => !s.facts.has(q) && !held.has(q)),
+	);
+	const selected = available.slice(0, max),
 		codes = selected
 			.flatMap((row) => [row.code, row.code + " "])
-			.filter((q) => !s.facts.has(q));
+			.filter((q) => !s.facts.has(q) && !held.has(q));
 	for (const code of [";", "/"]) if (!s.facts.has(code)) codes.push(code);
 	requests.schemas[schema] = { codes };
 	proof.schemas[schema] = {
 		actualFacts: s.facts.size,
 		knownWords: s.costs.size,
 		pending: pending.length,
+		held: pending.length - available.length,
 		selected,
 		pruned,
 	};
