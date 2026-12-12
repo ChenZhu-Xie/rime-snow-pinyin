@@ -218,5 +218,18 @@ writeFileSync(
 	JSON.stringify(requests) + "\n",
 );
 console.log(
-	JSON.stringify(reports.map(({ replays, sourceFingerprint, ...row }) => row)),
+	JSON.stringify(
+		reports.map((row) => ({
+			schema: row.schema,
+			label: row.label,
+			runtime: row.runtime,
+			explicit: row.explicit,
+			keys: row.keys,
+			boundaries: row.boundaries,
+			saved: row.saved,
+			reusedOrdinary: row.ordinaryReuseProof?.count ?? 0,
+			failures: row.failures.length,
+			productionReady: row.productionReady,
+		})),
+	),
 );

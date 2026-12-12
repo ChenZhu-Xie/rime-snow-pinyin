@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
+import { createHash } from "node:crypto";
 const [reportArg, samplesArg] = process.argv.slice(2);
 const report = JSON.parse(readFileSync(resolve(reportArg), "utf8"));
 const samples = resolve(samplesArg);
@@ -74,7 +75,20 @@ const output = join(
 	dirname(resolve(reportArg)),
 	`${report.reports[0].schema}-${report.reports[0].label}-${report.reports[0].runtime}-replay-verification.json`,
 );
-writeFileSync(output, JSON.stringify({ results }, null, 2) + "\n");
+writeFileSync(
+	output,
+	JSON.stringify(
+		{
+			reportSha256: createHash("sha256")
+				.update(readFileSync(resolve(reportArg)))
+				.digest("hex"),
+			corpusSha256: report.corpusSha256,
+			results,
+		},
+		null,
+		2,
+	) + "\n",
+);
 console.log(JSON.stringify(results.map(({ failures, ...r }) => r)));
 assert(
 	results.every((r) => r.errors === 0),
