@@ -615,6 +615,30 @@ LATENCY_CASES.snow_hedao.push(
 	},
 );
 
+// 复筛后的混桶和后桶必须实际经过新尾字，再测下一声母顶屏。
+for (const [schema, code, word] of [
+	["snow_landao", "t[", "他们"],
+	["snow_lanpin", "n[", "那个"],
+	["snow_liandao", "t[", "他们"],
+	["snow_jiandao", "t[", "他们"],
+	["snow_sanpin", "bs[", "拔出"],
+]) {
+	LATENCY_CASES[schema].push(
+		{
+			id: "bracket-reviewed-bucket",
+			keys: code,
+			page: word,
+			source: "docs/adaptive-append-shi.md",
+		},
+		{
+			id: "bracket-reviewed-bucket-next",
+			keys: code + "b",
+			commit: word,
+			source: "docs/adaptive-append-shi.md",
+		},
+	);
+}
+
 for (const [schema, second, word] of [
 	["snow_hepin", "ba[", "坝上"],
 	["snow_huandao", "bp[", "摆上"],
