@@ -126,16 +126,16 @@
 | 字母 | 输入码 | 保留首选 | 字母 | 输入码 | 保留首选 |
 | --- | :---: | :---: | --- | :---: | :---: |
 | A | `xe` | 原生首选 | N | `nn` | 原生首选 |
-| B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 旁 |
+| B | `bn` | 帮 | O | `xi` | 迟 |
+| C | `cn` | 藏 | P | `pn` | 胖 |
 | D | `db` | 原生首选 | Q | `qn` | 张 |
-| E | `xp` | 垂 | R | `rn` | 让 |
-| F | `fn` | 方 | S | `sn` | 原生首选 |
+| E | `xp` | 捶 | R | `rn` | 让 |
+| F | `fn` | 放 | S | `sn` | 原生首选 |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
 | J | `jn` | 昂 | W | `wn` | 样 |
-| K | `kn` | 康 | X | `xk` | 原生首选 |
+| K | `kn` | 抗 | X | `xk` | 原生首选 |
 | L | `ln` | 浪 | Y | `yj` | 原生首选 |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
@@ -143,8 +143,8 @@
 
 | 数字 | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `lee` | `lee` | `lie` |
-| 一／1 | `w` | `w` | `y` |
+| 零／0 | `le` | `le` | `li` |
+| 一／1 | `wie` | `wii` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -152,7 +152,7 @@
 | 六／6 | `lqo` | `lqa` | `lg` |
 | 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
-| 九／9 | `jq` | `jq` | `jt` |
+| 九／9 | `jqu` | `jqu` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
 
 字母和数字均不侵占 `ABA` 的 `21×5×21=2205` 个状态，既有 `AAB`、`AAAB` 路由也保持不变。
@@ -240,16 +240,16 @@
 
 | 数字 | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
-| 零／0 | `lpv` | `lpv` |
-| 一／1 | `y` | `y` |
-| 二／2 | `ryv` | `rya` |
-| 三／3 | `sn` | `sni` |
+| 零／0 | `lp` | `lp` |
+| 一／1 | `yfv` | `yfi` |
+| 二／2 | `ry` | `ry` |
+| 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `wh` | `whu` |
+| 五／5 | `wh` | `wh` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jg` | `jgu` |
+| 九／9 | `jgu` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### 带调双拼：冰雪莲道与冰雪鹮道
@@ -966,16 +966,16 @@ Both 21×26 schemes share one letter-entry map. The 21 consonant letters normall
 | Letter | Input | Preserved first | Letter | Input | Preserved first |
 | --- | :---: | :---: | --- | :---: | :---: |
 | A | `xe` | Native first candidate | N | `nn` | Native first candidate |
-| B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 旁 |
+| B | `bn` | 帮 | O | `xi` | 迟 |
+| C | `cn` | 藏 | P | `pn` | 胖 |
 | D | `db` | Native first candidate | Q | `qn` | 张 |
-| E | `xp` | 垂 | R | `rn` | 让 |
-| F | `fn` | 方 | S | `sn` | Native first candidate |
+| E | `xp` | 捶 | R | `rn` | 让 |
+| F | `fn` | 放 | S | `sn` | Native first candidate |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
 | J | `jn` | 昂 | W | `wn` | 样 |
-| K | `kn` | 康 | X | `xk` | Native first candidate |
+| K | `kn` | 抗 | X | `xk` | Native first candidate |
 | L | `ln` | 浪 | Y | `yj` | Native first candidate |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
@@ -983,8 +983,8 @@ All three 21×26 schemes enable fixed numeral aliases from 0 through 10. They re
 
 | Number | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `lee` | `lee` | `lie` |
-| 一／1 | `w` | `w` | `y` |
+| 零／0 | `le` | `le` | `li` |
+| 一／1 | `wie` | `wii` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -992,7 +992,7 @@ All three 21×26 schemes enable fixed numeral aliases from 0 through 10. They re
 | 六／6 | `lqo` | `lqa` | `lg` |
 | 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
-| 九／9 | `jq` | `jq` | `jt` |
+| 九／9 | `jqu` | `jqu` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
 
 Neither the letters nor the numbers consume the `21×5×21=2205` `ABA` states; the existing `AAB` and `AAAB` routes are also preserved.
@@ -1080,16 +1080,16 @@ Numbers share the codes of their corresponding Han numerals. When Han candidates
 
 | Number | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
-| 零／0 | `lpv` | `lpv` |
-| 一／1 | `y` | `y` |
-| 二／2 | `ryv` | `rya` |
-| 三／3 | `sn` | `sni` |
+| 零／0 | `lp` | `lp` |
+| 一／1 | `yfv` | `yfi` |
+| 二／2 | `ry` | `ry` |
+| 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `wh` | `whu` |
+| 五／5 | `wh` | `wh` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jg` | `jgu` |
+| 九／9 | `jgu` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### Tone-in-main double pinyin: 冰雪莲道 and 冰雪鹮道
@@ -1698,16 +1698,16 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 字母 | 輸入碼 | 保留首選 | 字母 | 輸入碼 | 保留首選 |
 | --- | :---: | :---: | --- | :---: | :---: |
 | A | `xe` | 原生首選 | N | `nn` | 原生首選 |
-| B | `bn` | 帮 | O | `xi` | 吃 |
-| C | `cn` | 藏 | P | `pn` | 旁 |
+| B | `bn` | 帮 | O | `xi` | 迟 |
+| C | `cn` | 藏 | P | `pn` | 胖 |
 | D | `db` | 原生首選 | Q | `qn` | 张 |
-| E | `xp` | 垂 | R | `rn` | 让 |
-| F | `fn` | 方 | S | `sn` | 原生首選 |
+| E | `xp` | 捶 | R | `rn` | 让 |
+| F | `fn` | 放 | S | `sn` | 原生首選 |
 | G | `gn` | 刚 | T | `tn` | 躺 |
 | H | `hn` | 行 | U | `xg` | 床 |
 | I | `xx` | 拆 | V | `vn` | 上 |
 | J | `jn` | 昂 | W | `wn` | 样 |
-| K | `kn` | 康 | X | `xk` | 原生首選 |
+| K | `kn` | 抗 | X | `xk` | 原生首選 |
 | L | `ln` | 浪 | Y | `yj` | 原生首選 |
 | M | `mn` | 忙 | Z | `zn` | 脏 |
 
@@ -1715,8 +1715,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 | 數字 | 冰雪鶴道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
-| 零／0 | `lee` | `lee` | `lie` |
-| 一／1 | `w` | `w` | `y` |
+| 零／0 | `le` | `le` | `li` |
+| 一／1 | `wie` | `wii` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -1724,7 +1724,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 六／6 | `lqo` | `lqa` | `lg` |
 | 七／7 | `fie` | `fii` | `qve` |
 | 八／8 | `bau` | `bai` | `bzu` |
-| 九／9 | `jq` | `jq` | `jt` |
+| 九／9 | `jqu` | `jqu` | `jt` |
 | 十／10 | `viu` | `vie` | `sru` |
 
 字母和數字均不侵占 `ABA` 的 `21×5×21=2205` 個狀態，既有 `AAB`、`AAAB` 路由也保持不變。
@@ -1812,16 +1812,16 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 | 數字 | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
-| 零／0 | `lpv` | `lpv` |
-| 一／1 | `y` | `y` |
-| 二／2 | `ryv` | `rya` |
-| 三／3 | `sn` | `sni` |
+| 零／0 | `lp` | `lp` |
+| 一／1 | `yfv` | `yfi` |
+| 二／2 | `ry` | `ry` |
+| 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
-| 五／5 | `wh` | `whu` |
+| 五／5 | `wh` | `wh` |
 | 六／6 | `lgo` | `lga` |
 | 七／7 | `qfv` | `qfi` |
 | 八／8 | `bsu` | `bsi` |
-| 九／9 | `jg` | `jgu` |
+| 九／9 | `jgu` | `jgu` |
 | 十／10 | `efu` | `efv` |
 
 ### 帶調雙拼：冰雪蓮道與冰雪鹮道

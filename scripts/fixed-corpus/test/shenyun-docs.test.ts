@@ -290,13 +290,13 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		includes(readme, "M=40、无飞键、无音节重码、无 630");
 		assert.ok(!readme.includes("M=36、无飞键、无音节重码、无 630"));
 		includes(readme, "`D/X/Y` 分别使用 `db/xk/yj`");
-		includes(readme, "| D | `db` | 嗲 | Q | `qn` | 张 |");
+		includes(readme, "| D | `db` | 原生首选 | Q | `qn` | 张 |");
 		includes(readme, "三套 21×26 方案的 0～10 数字固顶别名均已启用");
-		includes(readme, "| 四／4 | `si` | `si` | `cfi` |");
+		includes(readme, "| 四／4 | `sii` | `sia` | `cfi` |");
 		includes(readme, "| 四／4 | `sfi` | `sfa` |");
-		includes(readme, "| 零／0 | `lpv` | `lpv` |");
+		includes(readme, "| 零／0 | `lp` | `lp` |");
 		assert.ok(!readme.includes("| D | `dj`"));
-		assert.ok(!readme.includes("| 四／4 | `sii` | `sia` |"));
+		assert.ok(!readme.includes("| 四／4 | `si` | `si` |"));
 
 		includes(readme, "| `q` | `F` | `x` | `Y` | `zh` | `Q` |");
 		includes(readme, "| `A` | `R` | `E` | `R` | `O` | `R` |");
