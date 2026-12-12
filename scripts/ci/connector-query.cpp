@@ -32,6 +32,7 @@ static std::string drain(RimeApi* api, RimeSessionId session) {
 }
 static void options(RimeApi* api, RimeSessionId session) {
   api->set_option(session, "popping", true);
+  api->set_option(session, "connector_mode", true);
   for (const char* name : {"buffered", "character", "ascii_mode", "full_shape", "traditionalization"})
     api->set_option(session, name, false);
 }

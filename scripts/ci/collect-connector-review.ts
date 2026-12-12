@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
-import { join, resolve, dirname } from "node:path";
+import { join, resolve } from "node:path";
 import { load, dump } from "js-yaml";
 import { rootPath } from "../lib/paths";
 
@@ -129,11 +129,24 @@ for (const kind of [
 const audit = [...auditCodes, ...auditCodes.toReversed()];
 const isolated = run("audit-isolated", audit, "isolated");
 const reused = run("audit-reused", audit, "reuse");
-assert.deepEqual(
-	reused.rows,
-	isolated.rows,
-	"重用会话改变了首屏、上屏或预编辑，禁止继续批量采集",
+reused.rows.forEach((row: any, i: number) =>
+	assert.deepEqual(row, isolated.rows[i], `会话复用改变请求：${row.code}`),
 );
+assert(
+	isolated.rows.some(
+		(row: any) =>
+			row.code.includes("[") && row.candidates[0]?.comment.startsWith("__"),
+	),
+	"审计未进入单字连接面板",
+);
+if (["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema))
+	assert(
+		isolated.rows.some(
+			(row: any) =>
+				/[A-Z]/u.test(row.code) && row.candidates[0]?.comment.startsWith("__"),
+		),
+		"审计未进入大写连接面板",
+	);
 writeFileSync(
 	join(output, "audit.json"),
 	JSON.stringify(
@@ -149,6 +162,15 @@ writeFileSync(
 	) + "\n",
 );
 manifest.collectionContract = "per-key-menu-v1";
+manifest.samplingOptions = {
+	popping: true,
+	connector_mode: true,
+	buffered: false,
+	character: false,
+	ascii_mode: false,
+	full_shape: false,
+	traditionalization: false,
+};
 manifest.sessionAudit = { requests: audit.length, isolatedEqualsReused: true };
 manifest.collectorSha256 = sha(
 	readFileSync(rootPath("scripts/ci/connector-query.cpp")),

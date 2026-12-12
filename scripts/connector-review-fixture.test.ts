@@ -43,6 +43,7 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 	const manifest = {
 		runtime: "1.17.0",
 		collectionContract: "per-key-menu-v1",
+		samplingOptions: { connector_mode: true },
 		sessionAudit: { requests: 1, isolatedEqualsReused: true },
 		exactCodes: true,
 		sourceHashFormat: "utf8-lf-sha256",

@@ -48,6 +48,12 @@ for (const name of readdirSync(samples, { recursive: true })) {
 		"per-key-menu-v1",
 		"禁止混入未读取逐键菜单的旧采集",
 	);
+	if (manifest.samplingOptions)
+		assert.equal(
+			manifest.samplingOptions.connector_mode,
+			true,
+			"要求启用大写连接",
+		);
 	assert(
 		manifest.sessionAudit?.isolatedEqualsReused &&
 			manifest.sessionAudit.requests > 0,
@@ -148,7 +154,7 @@ for (const [schema, observed] of contexts) {
 			const input = core + key.toUpperCase(),
 				raw = observed.get(input),
 				confirmed = observed.get(input + " ");
-			if (!raw || !confirmed) continue;
+			assert(raw && confirmed, `缺连接请求：${schema}/${input}`);
 			if (raw.commit || !raw.candidates[0]?.comment.startsWith("__")) continue;
 			const top = raw.candidates[0].text;
 			assert.equal(confirmed.commit, top, `连接确认失败：${schema}/${input}`);
