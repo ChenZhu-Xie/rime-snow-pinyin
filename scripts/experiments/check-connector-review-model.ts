@@ -39,11 +39,20 @@ for (const [schema, value] of Object.entries(model.schemas)) {
 		const pool = reviewPools(config, "[");
 		for (const core of new Set([...routes.keys(), ...config.coreCodes])) {
 			let expected: string[] = [];
-			for (const tail of ["shi4", "shang4"]) {
+			const setting = config.keys["["];
+			const buckets =
+				setting.buckets ??
+				(setting.ordered
+					? setting.roles.map((role) => [role.char])
+					: [setting.roles.map((role) => role.char)]);
+			for (const bucket of buckets) {
 				const candidates = new Map<string, number>();
 				for (const [reading, word, last, weight] of words)
 					if (
-						last === tail &&
+						bucket.includes([...word][1]) &&
+						setting.roles
+							.find((role) => role.char === [...word][1])
+							?.readings?.includes(last) &&
 						routes
 							.get(core)
 							?.get(reading)
