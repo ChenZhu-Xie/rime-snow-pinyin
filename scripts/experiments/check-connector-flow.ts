@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
+import { assertConnectorObservationProof } from "../lib/connector-observation-proof";
 const [planArg, samplesArg, label, runtime = "1.17.0", ordinaryBaseline] =
 	process.argv.slice(2);
 assert(label === "before" || label === "after");
@@ -20,7 +21,7 @@ for (const samples of samplesArg.split("|").map((p) => resolve(p))) {
 		const m = JSON.parse(readFileSync(mp, "utf8"));
 		if (m.runtime !== runtime || m.collectionContract !== "per-key-menu-v1")
 			continue;
-		assert(m.sessionAudit.isolatedEqualsReused);
+		assertConnectorObservationProof(m);
 		const allowedTrialChanges = new Set([
 			"lua/snow/bracket.lua",
 			"lua/snow/bracket_query.lua",
@@ -70,7 +71,7 @@ if (ordinaryBaseline) {
 			const m = JSON.parse(readFileSync(mp, "utf8"));
 			if (m.runtime !== runtime || m.collectionContract !== "per-key-menu-v1")
 				continue;
-			assert(m.sessionAudit.isolatedEqualsReused);
+			assertConnectorObservationProof(m);
 			for (const [path, hash] of Object.entries(plan.sourceFingerprint))
 				assert.equal(m.sources[path], hash, `普通路径原配置变化：${path}`);
 			for (const line of readFileSync(file, "utf8")
@@ -171,6 +172,7 @@ for (const [schema, value] of Object.entries(plan.schemas) as Array<
 		schema,
 		label,
 		runtime,
+		sessionPolicy: "isolated-per-request",
 		explicit,
 		keys,
 		boundaries,

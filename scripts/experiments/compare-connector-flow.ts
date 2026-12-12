@@ -24,6 +24,11 @@ const reports = ["before", "after"].map((label) => {
 	const report = document.reports[0];
 	assert.equal(report.schema, schema);
 	assert.equal(report.runtime, runtime);
+	assert.equal(
+		report.sessionPolicy,
+		"isolated-per-request",
+		"旧复用会话连续输入评分已撤回",
+	);
 	assert.equal(report.label, label);
 	assert.equal(proof.corpusSha256, document.corpusSha256);
 	assert.equal(proof.results.length, 1);

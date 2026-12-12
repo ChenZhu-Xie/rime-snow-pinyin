@@ -38,7 +38,8 @@ test("真实后继边界节省一个确认键，残留菜单不同则必须保�
 		revision: "fixture",
 		sources: { "snow.schema.yaml": "frozen" },
 		collectionContract: "per-key-menu-v1",
-		sessionAudit: { isolatedEqualsReused: true },
+		sessionPolicy: "isolated-per-request",
+		sessionAudit: { isolatedOrderInvariant: true },
 		probes: [{ schema: "fixture" }],
 	});
 	const rows = [

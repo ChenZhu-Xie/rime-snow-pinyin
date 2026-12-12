@@ -44,7 +44,8 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 		runtime: "1.17.0",
 		collectionContract: "per-key-menu-v1",
 		samplingOptions: { connector_mode: true },
-		sessionAudit: { requests: 1, isolatedEqualsReused: true },
+		sessionPolicy: "isolated-per-request",
+		sessionAudit: { requests: 1, isolatedOrderInvariant: true },
 		exactCodes: true,
 		sourceHashFormat: "utf8-lf-sha256",
 		sources: model.sources,
@@ -114,6 +115,14 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 	const oldContract = run();
 	expect(oldContract.status).not.toBe(0);
 	expect(oldContract.stderr).toContain("禁止混入未读取逐键菜单的旧采集");
+	save(join(samples, "manifest.json"), {
+		...manifest,
+		sessionPolicy: undefined,
+		sessionAudit: { requests: 1, isolatedEqualsReused: true },
+	});
+	const reused = run();
+	expect(reused.status).not.toBe(0);
+	expect(reused.stderr).toContain("禁止使用长批次复用会话数据");
 	save(join(samples, "manifest.json"), manifest);
 	writeFileSync(
 		join(samples, "observations.jsonl"),

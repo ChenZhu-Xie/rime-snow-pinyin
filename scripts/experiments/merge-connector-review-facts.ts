@@ -8,6 +8,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { join, resolve, dirname } from "node:path";
+import { assertConnectorObservationProof } from "../lib/connector-observation-proof";
 const directory = resolve(
 	process.argv[2] ?? "output/connector-review-complete",
 );
@@ -36,7 +37,7 @@ for (const area of [
 		if (!existsSync(mp)) continue;
 		const m = JSON.parse(readFileSync(mp, "utf8"));
 		if (m.collectionContract !== "per-key-menu-v1") continue;
-		assert(m.sessionAudit.isolatedEqualsReused);
+		assertConnectorObservationProof(m);
 		for (const [path, hash] of Object.entries(model.sources))
 			assert.equal(m.sources[path], hash, `输入资源变化：${path}`);
 		for (const line of readFileSync(file, "utf8")

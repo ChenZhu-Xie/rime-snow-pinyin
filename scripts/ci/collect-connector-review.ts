@@ -1,4 +1,4 @@
-/** Actions-only, per-key menus; reuse is accepted only after an isolated-session audit. */
+/** Actions-only, per-key menus, a fresh engine/session for every complete request. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -162,7 +162,7 @@ const run = (name: string, selected: string[], mode: string) => {
 		0,
 		`采集器失败：${name}/${collected.signal ?? collected.error?.message ?? collected.status}`,
 	);
-	identity(proof);
+	assert.equal(identity(proof).sessionMode, "isolated", "禁止会话复用采集");
 	const rows = readFileSync(result, "utf8")
 		.trim()
 		.split(/\r?\n/u)
@@ -195,10 +195,16 @@ const audit = [...auditCodes, ...auditCodes.toReversed()];
 for (const code of ["b", "b ", "b[", "b[ ", "bC", "bC "])
 	if (codes.includes(code)) audit.push(code);
 const isolated = run("audit-isolated", audit, "isolated");
-const reused = run("audit-reused", audit, "reuse");
-reused.rows.forEach((row: any, i: number) =>
-	assert.deepEqual(row, isolated.rows[i], `会话复用改变请求：${row.code}`),
-);
+const reversed = run("audit-isolated-reverse", audit.toReversed(), "isolated");
+reversed.rows
+	.toReversed()
+	.forEach((row: any, i: number) =>
+		assert.deepEqual(
+			row,
+			isolated.rows[i],
+			`独立会话顺序改变请求：${row.code}`,
+		),
+	);
 assert(
 	isolated.rows.some(
 		(row: any) =>
@@ -220,7 +226,8 @@ writeFileSync(
 		{
 			contract: "per-key-menu-v1",
 			requests: audit.length,
-			isolatedEqualsReused: true,
+			isolatedOrderInvariant: true,
+			sessionPolicy: "isolated-per-request",
 			requestSha256: sha(audit.join("\n")),
 			librarySha256: sha(readFileSync(library)),
 		},
@@ -238,7 +245,11 @@ manifest.samplingOptions = {
 	full_shape: false,
 	traditionalization: false,
 };
-manifest.sessionAudit = { requests: audit.length, isolatedEqualsReused: true };
+manifest.sessionPolicy = "isolated-per-request";
+manifest.sessionAudit = {
+	requests: audit.length,
+	isolatedOrderInvariant: true,
+};
 manifest.collectorSha256 = sha(
 	readFileSync(rootPath("scripts/ci/connector-query.cpp")),
 );
@@ -247,7 +258,7 @@ writeFileSync(
 	join(output, "manifest.json"),
 	JSON.stringify(manifest, null, 2) + "\n",
 );
-const collected = run("bulk", codes, "reuse");
+const collected = run("bulk", codes, "isolated");
 // Compare bulk observations of audit inputs, as well as the separate reverse-order audit.
 const expected = new Map(isolated.rows.map((row: any) => [row.code, row]));
 for (const row of collected.rows)
@@ -255,5 +266,5 @@ for (const row of collected.rows)
 		assert.deepEqual(row, expected.get(row.code), `批量会话漂移：${row.code}`);
 cpSync(collected.result, join(output, "observations.jsonl"));
 console.log(
-	`${schema}/${runtime}: ${codes.length} 条逐键菜单事实，${audit.length} 条独立会话交叉核验通过`,
+	`${schema}/${runtime}: ${codes.length} 条逐键独立会话事实，${audit.length} 条正反序交叉核验通过`,
 );

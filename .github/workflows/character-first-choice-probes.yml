@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       connector_review:
-        description: 当前连接字桶逐键采集，先核对独立会话与清空后复用结果
+        description: 逐请求独立会话、逐键菜单采集，并核对正反序结果
         type: boolean
         default: false
       source:
@@ -124,7 +124,7 @@ jobs:
             extra=(--cases 'fork/scripts/data/character-production-${{ matrix.source }}-probes.json' --default-only)
           fi
           bun fork/scripts/probe-character-first-choice.ts --source '${{ matrix.source }}' --label '${{ matrix.source }}' --runtime '${{ matrix.runtime }}' --mira ./mira --schema "$PROBE_SCHEMA" --output 'output/${{ matrix.source }}-${{ matrix.runtime }}' "${extra[@]}"
-      - name: 编译逐键采集器并交叉核验会话
+      - name: 编译逐请求独立会话采集器并核验顺序
         if: inputs.connector_review
         env:
           SCHEMA: ${{ inputs.schema }}

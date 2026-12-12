@@ -8,6 +8,7 @@ import {
 	existsSync,
 } from "node:fs";
 import { join, resolve, dirname } from "node:path";
+import { assertConnectorObservationProof } from "../lib/connector-observation-proof";
 import {
 	reviewPools,
 	reviewMenu,
@@ -49,22 +50,14 @@ for (const name of readdirSync(samples, { recursive: true })) {
 	const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 	if (manifest.runtime !== runtime) continue;
 	if (only && !manifest.probes.some((p: any) => p.schema === only)) continue;
-	assert.equal(
-		manifest.collectionContract,
-		"per-key-menu-v1",
-		"禁止混入未读取逐键菜单的旧采集",
-	);
+	assertConnectorObservationProof(manifest);
 	if (manifest.samplingOptions)
 		assert.equal(
 			manifest.samplingOptions.connector_mode,
 			true,
 			"要求启用大写连接",
 		);
-	assert(
-		manifest.sessionAudit?.isolatedEqualsReused &&
-			manifest.sessionAudit.requests > 0,
-		"缺少独立会话交叉核验",
-	);
+	assert(manifest.sessionAudit.requests > 0, "缺少独立会话交叉核验");
 	assert(
 		manifest.exactCodes && manifest.sourceHashFormat === "utf8-lf-sha256",
 		"要求逐条采集及可核对的 LF 指纹",
@@ -509,6 +502,7 @@ for (const [schema, observed] of contexts) {
 			(n: number, i: number) => n >= after[i],
 		),
 		corpusSha256: model.corpusSha256,
+		sessionPolicy: "isolated-per-request",
 		sourceFingerprint: model.sources,
 		excluded: [...excluded],
 		domains: encodedDomains.map((d: any, i: number) => ({

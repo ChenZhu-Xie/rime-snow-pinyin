@@ -49,6 +49,11 @@ for (const schema of Object.keys(model.schemas)) {
 		const report = JSON.parse(readFileSync(file, "utf8"));
 		assert.equal(report.schema, schema);
 		assert.equal(report.runtime, runtime);
+		assert.equal(
+			report.sessionPolicy,
+			"isolated-per-request",
+			"旧复用会话评分已撤回，须重新独立采集",
+		);
 		assert.equal(report.calibrationMismatches, 0);
 		assert.equal(report.contract, "explicit-confirmation-short-core-screen-v1");
 		assert.deepEqual(report.sourceFingerprint, model.sources);

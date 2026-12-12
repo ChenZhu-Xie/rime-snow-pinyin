@@ -1,5 +1,5 @@
 // Actions-only research driver. Same locked librime, real menu read after every key.
-// Reusing an engine requires the independent-session audit in collect-connector-review.ts.
+// Research scoring requires isolated mode; reuse remains only for archived diagnosis.
 #include "rime_api.h"
 #include <dlfcn.h>
 #include <cstdlib>
@@ -48,7 +48,8 @@ int main(int argc, char** argv) {
     if (!api->get_version || std::string(api->get_version()) != expected) throw std::runtime_error("Runtime version mismatch");
     Dl_info loaded{};
     if (!dladdr(reinterpret_cast<void*>(rime_get_api), &loaded)) throw std::runtime_error("No loaded library identity");
-    std::ofstream(argv[7]) << "{\"version\":" << quote(api->get_version()) << ",\"library\":" << quote(fs::canonical(loaded.dli_fname).string()) << "}\n";
+    std::ofstream(argv[7]) << "{\"version\":" << quote(api->get_version()) << ",\"library\":" << quote(fs::canonical(loaded.dli_fname).string())
+      << ",\"sessionMode\":" << quote(argv[6]) << "}\n";
     RIME_STRUCT(RimeTraits, traits);
     traits.shared_data_dir = data.c_str(); traits.user_data_dir = data.c_str();
     traits.app_name = "rime.snow.connector.review"; traits.min_log_level = 2;

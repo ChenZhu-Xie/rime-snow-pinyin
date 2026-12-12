@@ -16,6 +16,7 @@ test("完整回放比较拒绝领域退步、覆盖变更和过期证明，并�
 		ids = ["daily/0", "daily/1", "work/0"],
 	) => {
 		const report = {
+			sessionPolicy: "isolated-per-request",
 			schema,
 			runtime,
 			label,

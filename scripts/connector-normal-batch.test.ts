@@ -38,7 +38,8 @@ test("普通路径裁剪须覆盖同码的每个目标，且只采用完整上�
 	save("samples/manifest.json", {
 		runtime: "1.17.0",
 		collectionContract: "per-key-menu-v1",
-		sessionAudit: { isolatedEqualsReused: true },
+		sessionPolicy: "isolated-per-request",
+		sessionAudit: { isolatedOrderInvariant: true },
 		sources,
 	});
 	const facts = [

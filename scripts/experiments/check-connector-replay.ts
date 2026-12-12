@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import { assertConnectorObservationProof } from "../lib/connector-observation-proof";
 const [reportArg, samplesArg] = process.argv.slice(2);
 const report = JSON.parse(readFileSync(resolve(reportArg), "utf8"));
 const samples = resolve(samplesArg);
@@ -15,7 +16,7 @@ for (const name of readdirSync(samples, { recursive: true })) {
 	if (!existsSync(mp)) continue;
 	const m = JSON.parse(readFileSync(mp, "utf8"));
 	if (m.collectionContract !== "per-key-menu-v1") continue;
-	assert(m.sessionAudit.isolatedEqualsReused);
+	assertConnectorObservationProof(m);
 	const expected = report.reports.filter(
 		(r: any) =>
 			r.runtime === m.runtime &&

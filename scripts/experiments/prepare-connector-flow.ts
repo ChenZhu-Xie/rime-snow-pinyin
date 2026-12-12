@@ -34,6 +34,11 @@ for (const schema of schemas) {
 		),
 	);
 	assert.deepEqual(report.sourceFingerprint, model.sources);
+	assert.equal(
+		report.sessionPolicy,
+		"isolated-per-request",
+		"旧复用会话评分已撤回",
+	);
 	assert(report.ordinaryRoutes?.length);
 	const codes = new Set<string>(),
 		ex = new Set(report.excluded),
