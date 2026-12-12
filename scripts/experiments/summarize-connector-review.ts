@@ -6,6 +6,21 @@ const directory = resolve(
 	process.argv[2] ?? "output/connector-review-complete",
 );
 const model = JSON.parse(readFileSync(join(directory, "model.json"), "utf8"));
+const reportMap = process.argv[3]
+	? JSON.parse(readFileSync(resolve(process.argv[3]), "utf8"))
+	: {};
+const segmentLengths = new Map<string, number>(
+	model.domains.flatMap((domain: any) =>
+		domain.segments.map((text: string, index: number) => [
+			`${domain.id}/${index}`,
+			[...text].length,
+		]),
+	),
+);
+const corpusCharacters = [...segmentLengths.values()].reduce(
+	(a, b) => a + b,
+	0,
+);
 const names: Record<string, string> = {
 	snow_hedao: "冰雪鹤道",
 	snow_hepin: "冰雪鹤拼",
@@ -27,7 +42,9 @@ const buckets = (key: any) =>
 for (const schema of Object.keys(model.schemas)) {
 	const reports: any = {};
 	for (const runtime of ["1.13.1", "1.17.0"]) {
-		const file = join(directory, `analysis-${runtime}`, `${schema}.json`);
+		const file = reportMap[schema]?.[runtime]
+			? resolve(reportMap[schema][runtime])
+			: join(directory, `analysis-${runtime}`, `${schema}.json`);
 		if (!existsSync(file)) continue;
 		const report = JSON.parse(readFileSync(file, "utf8"));
 		assert.equal(report.schema, schema);
@@ -36,6 +53,9 @@ for (const schema of Object.keys(model.schemas)) {
 		assert.equal(report.contract, "explicit-confirmation-short-core-screen-v1");
 		assert.deepEqual(report.sourceFingerprint, model.sources);
 		assert.equal(report.corpusSha256, model.corpusSha256);
+		for (const id of report.excluded)
+			assert(segmentLengths.has(id), `未知片段：${id}`);
+		report.reviewReportFile = file;
 		reports[runtime] = report;
 	}
 	const first = reports["1.13.1"],
@@ -54,10 +74,17 @@ for (const schema of Object.keys(model.schemas)) {
 			Object.entries(reports).map(([runtime, r]: [string, any]) => [
 				runtime,
 				{
+					reportFile: r.reviewReportFile,
 					before: r.domains.reduce((n: number, d: any) => n + d.before, 0),
 					gain: r.domains.reduce((n: number, d: any) => n + d.gain, 0),
 					worstDomainGain: Math.min(...r.domains.map((d: any) => d.gain)),
 					excluded: r.excluded.length,
+					coveredCharacters:
+						corpusCharacters -
+						r.excluded.reduce(
+							(n: number, id: string) => n + segmentLengths.get(id)!,
+							0,
+						),
 					changedInputs: r.changedEntries?.length ?? null,
 					changes: Object.entries(r.proposal).flatMap(
 						([key, setting]: [string, any]) => {
@@ -86,7 +113,7 @@ for (const schema of Object.keys(model.schemas)) {
 const md = [
 	"# 当前连接字桶筛选进度",
 	"",
-	"本表只汇总短核心、逐词显式空格确认的筛选成绩。缺测片段统一排除后才能作双内核对照；尚未完成长核心、真实后继边界与联合归属验证，生产配置未调整。",
+	"本表只汇总短核心、逐词显式空格确认的筛选成绩。缺测片段统一排除后才能作双内核对照；不将其他长核心、后继边界或整段回放结果混入本表，生产配置未调整。交叉验证后选定的共同提案可显式通过第二个参数传入报告路径映射，JSON 保留各报告来源。",
 	"",
 	"| 方案 | 1.13.1 试算省键 | 1.17.0 试算省键 | 同一覆盖片段 | 同一提案 |",
 	"| --- | ---: | ---: | --- | --- |",
@@ -105,7 +132,7 @@ for (const row of rows)
 		[string, any]
 	>) {
 		md.push(
-			`- ${row.name}／${runtime}：基线 ${r.before} 键，试算少 ${r.gain} 键（${((100 * r.gain) / r.before).toFixed(3)}%），改变 ${r.changedInputs ?? "未知"} 个短入口首选，排除 ${r.excluded} 个片段。`,
+			`- ${row.name}／${runtime}：基线 ${r.before} 键，试算少 ${r.gain} 键（${((100 * r.gain) / r.before).toFixed(3)}%），改变 ${r.changedInputs ?? "未知"} 个短入口首选，排除 ${r.excluded} 个片段，实际比较 ${r.coveredCharacters} 汉字。`,
 		);
 		for (const c of r.changes)
 			md.push(
@@ -114,7 +141,7 @@ for (const row of rows)
 	}
 md.push(
 	"",
-	"这些是待验证的研究提案，不是推荐直接更换的生产名单。单字 `[` 若保持「是→上」固定含义，其他尾字试算只作反事实对照；大写连接字桶与默认追加独立审查。",
+	"用户已允许单字 `[` 的其他后置字参与按收益重筛；大写连接字桶与默认追加独立审查。研究提案是否完成实现与迁移，仍须查阅对应试验分支的功能、长核心及整段回放证明，不能由本表的显式确认成绩直接推断。",
 	"",
 );
 writeFileSync(
