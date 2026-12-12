@@ -11,18 +11,32 @@
 					]
 				},
 				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
 					"char": "上",
 					"readings": [
 						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
 					]
 				}
 			],
 			"buckets": [
 				[
-					"是"
+					"是",
+					"们"
 				],
 				[
-					"上"
+					"上",
+					"边"
 				]
 			]
 		},
@@ -76,18 +90,32 @@
 					]
 				},
 				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
 					"char": "上",
 					"readings": [
 						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
 					]
 				}
 			],
 			"buckets": [
 				[
-					"是"
+					"是",
+					"们"
 				],
 				[
-					"上"
+					"上",
+					"边"
 				]
 			]
 		},
@@ -101,18 +129,32 @@
 					]
 				},
 				{
+					"char": "们",
+					"readings": [
+						"men5"
+					]
+				},
+				{
 					"char": "上",
 					"readings": [
 						"shang4"
+					]
+				},
+				{
+					"char": "边",
+					"readings": [
+						"bian1"
 					]
 				}
 			],
 			"buckets": [
 				[
-					"是"
+					"是",
+					"们"
 				],
 				[
-					"上"
+					"上",
+					"边"
 				]
 			]
 		},

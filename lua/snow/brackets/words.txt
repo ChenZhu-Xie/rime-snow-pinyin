@@ -10,6 +10,7 @@ an1	安上	shang4	7740
 an1	安个	ge4	3333
 an1	安边	bian1	1145
 an1	鞍上	shang4	1555
+an3	俺们	men5	47775
 an3	俺是	shi4	23965
 an4	岸上	shang4	3172
 an4	岸边	bian1	58770
@@ -397,6 +398,7 @@ gao3	搞出	chu1	18460
 gao4	告上	shang4	14175
 ge1	割出	chu1	1620
 ge1	割边	bian1	1118
+ge1	哥们	men5	90020
 ge2	隔上	shang4	1005
 ge2	隔出	chu1	2250
 ge2	革出	chu1	180
@@ -578,6 +580,7 @@ jie1	街上	shang4	117880
 jie1	街边	bian1	23065
 jie2	杰出	chu1	80770
 jie2	结上	shang4	2300
+jie3	姐们	men5	7700
 jie3	解出	chu1	7040
 jie4	介个	ge4	11
 jie4	借个	ge4	3955
@@ -808,14 +811,17 @@ neng2	能出	chu1	31195
 neng2	能是	shi4	5555
 ni3	你上	shang4	25145
 ni3	你个	ge4	9999
+ni3	你们	men5	501135
 ni3	你是	shi4	500439
 ni3	拟个	ge4	333
 ni3	拟出	chu1	11205
 nian3	撵上	shang4	3385
 nian3	撵出	chu1	1805
 nian4	念出	chu1	9480
+niang2	娘们	men5	12475
 niang4	酿出	chu1	3620
 nie1	捏个	ge4	9999
+nin2	您们	men5	25260
 nin2	您是	shi4	500593
 ning2	拧上	shang4	1515
 ning3	拧出	chu1	1465
@@ -931,6 +937,7 @@ qie4	切上	shang4	830
 qie4	切个	ge4	3333
 qie4	切边	bian1	4530
 qin1	亲个	ge4	1325
+qin1	亲们	men5	9999
 qing1	倾出	chu1	1720
 qing1	清出	chu1	6220
 qing3	请上	shang4	3227
@@ -954,6 +961,7 @@ ran3	染上	shang4	40990
 rang4	让出	chu1	17760
 re3	惹上	shang4	1111
 re3	惹出	chu1	8955
+ren2	人们	men5	501365
 ren2	人是	shi4	369325
 ren4	任上	shang4	1111
 ren4	认出	chu1	62570
@@ -1006,6 +1014,7 @@ she4	射出	chu1	6342
 she4	设个	ge4	1111
 shei2	谁上	shang4	3065
 shei2	谁个	ge4	1905
+shei2	谁们	men5	3333
 shei2	谁出	chu1	5700
 shei2	谁是	shi4	105460
 shei2	谁边	bian1	9
@@ -1067,6 +1076,7 @@ shuang1	双上	shang4	84
 shuang1	双边	bian1	53705
 shui2	谁上	shang4	3065
 shui2	谁个	ge4	190
+shui2	谁们	men5	2
 shui2	谁出	chu1	5700
 shui2	谁是	shi4	105460
 shui2	谁边	bian1	9
@@ -1099,11 +1109,14 @@ suo3	锁上	shang4	15590
 suo3	锁边	bian1	1175
 ta1	他上	shang4	19625
 ta1	他个	ge4	9999
+ta1	他们	men5	504296
 ta1	他出	chu1	25530
 ta1	他是	shi4	500307
 ta1	她上	shang4	16100
+ta1	她们	men5	50040
 ta1	她出	chu1	19630
 ta1	她是	shi4	350895
+ta1	它们	men5	5006
 ta1	它是	shi4	100307
 ta3	塔上	shang4	7035
 ta4	榻上	shang4	6595
@@ -1225,6 +1238,7 @@ wen4	问上	shang4	2330
 wen4	问个	ge4	12030
 wen4	问出	chu1	12455
 wo3	我上	shang4	47575
+wo3	我们	men5	509405
 wo3	我出	chu1	39230
 wo3	我是	shi4	500692
 wu1	屋上	shang4	3920
@@ -1331,6 +1345,7 @@ yao4	要上	shang4	39900
 yao4	要个	ge4	14210
 yao4	要出	chu1	31845
 yao4	要是	shi4	451000
+ye2	爷们	men5	18560
 ye3	也上	shang4	9999
 ye3	也出	chu1	68290
 ye3	也是	shi4	502261
@@ -1415,6 +1430,7 @@ zai4	再上	shang4	79620
 zai4	再出	chu1	35550
 zai4	在上	shang4	181175
 zai4	载出	chu1	510
+zan2	咱们	men5	423235
 zao2	凿出	chu1	3100
 zao3	早上	shang4	370500
 zao3	早出	chu1	6675
