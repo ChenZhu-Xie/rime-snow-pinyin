@@ -489,6 +489,14 @@ for (const [schema, observed] of contexts) {
 		proposal,
 		planned,
 		changedEntries,
+		ordinaryRoutes: [...routeInputs].map(([word, input]) => ({
+			word,
+			input,
+			cost: base[wordId.get(word)!],
+		})),
+		currentConnectionRoutes: [...actualRoutes].flatMap(([key, rows]) =>
+			[...rows].map(([word, row]) => ({ key, word, ...row })),
+		),
 	};
 	writeFileSync(
 		join(resultDirectory, `${schema}.json`),
