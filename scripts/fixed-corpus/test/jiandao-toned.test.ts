@@ -184,8 +184,8 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 		new Set(shortcuts.map(([, text]) => text)).size,
 		shortcuts.length,
 	);
-	assert.equal(fixed.get("d"), "到");
-	assert.equal(fixed.get("cm"), "聪");
+	assert.equal(fixed.get("d"), "都");
+	assert.equal(fixed.get("cm"), "坡");
 	assert.equal(fixed.get("rg"), "让给");
 	assert.equal(fixed.get("ria"), "如果");
 	assert.deepEqual(fixed.get("xd")?.split(" ").slice(-2), ["O", "o"]);

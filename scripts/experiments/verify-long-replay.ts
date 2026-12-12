@@ -24,7 +24,7 @@ const options = {
 const oracle =
 	id === "sbxh"
 		? withReadOnlySbxhSource(
-				join(process.env.APPDATA!, "Rime"),
+				process.env.SBXH_SOURCE_DIR ?? join(process.env.APPDATA!, "Rime"),
 				(directory) =>
 					new RimeCandidateOracle(["sbxh"], {
 						...options,

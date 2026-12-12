@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
 import { allocateUnique } from "./shortcut-allocation";
 import { compareFunctional } from "./shortcut-preference";
@@ -7,20 +6,8 @@ import { rootPath } from "./paths";
 import { readDictionary } from "../固顶编译器";
 
 const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
-const frequencies = new Map(
-	readFileSync(rootPath("scripts/data/shengbi-character-frequency.tsv"), "utf8")
-		.split(/\r?\n/u)
-		.filter((line) => !line.startsWith("#") && line.includes("\t"))
-		.map((line) => {
-			const [word, weight] = line.split("\t");
-			return [word, Number(weight)] as const;
-		}),
-);
-const maximum = new Map<string, number>();
-for (const entry of characters)
-	maximum.set(entry.word, Math.max(entry.weight, maximum.get(entry.word) ?? 0));
 
-/** 当前读音按本字最高读音折算独立字频，稀有异读不能继承全字高频。 */
+/** 使用上游词典中本字本读音的一字词权重，不混入外部单字参考频率。 */
 export function currentCharacterCandidates(algebra: SpellingAlgebra) {
 	const sounds = new Map<string, string>();
 	return characters.flatMap((entry) => {
@@ -42,15 +29,13 @@ export function currentCharacterCandidates(algebra: SpellingAlgebra) {
 				word: entry.word,
 				reading,
 				sound,
-				weight:
-					((frequencies.get(entry.word) ?? entry.weight) * entry.weight) /
-					maximum.get(entry.word)!,
+				weight: entry.weight,
 			},
 		];
 	});
 }
 
-/** 一简先于标准两码；只使用本布局合法读音，不继承其他方案固定表。 */
+/** 一简只比上游字音权重，其他简字可取有限功能偏好；不继承其他方案固定表。 */
 export function selectCurrentCharacters(
 	algebra: SpellingAlgebra,
 	length: 1 | 2,
@@ -73,7 +58,11 @@ export function selectCurrentCharacters(
 			...allocateUnique(
 				pools,
 				() => length,
-				compareFunctional,
+				length === 1
+					? (a, b) =>
+							b.weight - a.weight ||
+							(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
+					: compareFunctional,
 				new Set([...reserved, ...locked.values()]),
 			),
 		].map(([code, entry]) => [code, entry.word] as const),

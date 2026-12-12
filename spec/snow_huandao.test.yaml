@@ -241,7 +241,7 @@ deploy:
       - send: "gfyx{greater}"
         assert: (commit == "股份有限公司") or error(failure_probe())
       - send: "d{less}"
-        assert: (commit == "到《") or error(failure_probe())
+        assert: (commit == "都《") or error(failure_probe())
   long_words:
     tests:
       - send: "pxfk"
@@ -285,6 +285,8 @@ deploy:
         assert: (cand[1].text == "來") or error(failure_probe())
   popping:
     tests:
+      - send: h
+        assert: cand[1].text == "和"
       - send: "jnve"
         assert: (cand[1].text == "经常" and commit == nil) or error(failure_probe())
       - send: "jnvei"

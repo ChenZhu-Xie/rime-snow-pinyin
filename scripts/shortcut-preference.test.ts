@@ -66,6 +66,16 @@ test("functional character preference is bounded by frequency", () => {
 	).toBe("文");
 });
 
+test("和作为高频连接字与会按相同倍率竞争，低频异读不继承加成", () => {
+	expect(logicalCharacters.has("和")).toBe(true);
+	expect(isCurrentGeneralFixedWord("和")).toBe(true);
+	expect(shortcutScore("和", 2250796)).toBe(4501592);
+	expect(shortcutScore("和", 2250796)).toBeGreaterThan(
+		shortcutScore("会", 494735),
+	);
+	expect(shortcutScore("和", 9999)).toBe(9999);
+});
+
 test("real character frequencies retain common 用 over 愈 and 送 over 遂", () => {
 	const pick = (
 		a: { word: string; weight: number },

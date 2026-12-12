@@ -62,7 +62,7 @@ const sourceArgument = process.argv.indexOf("--source-dir");
 const sourceDirectory = resolve(
 	sourceArgument >= 0
 		? (process.argv[sourceArgument + 1] ?? "")
-		: join(process.env.APPDATA ?? "", "Rime"),
+		: (process.env.SBXH_SOURCE_DIR ?? join(process.env.APPDATA ?? "", "Rime")),
 );
 if (!existsSync(join(sourceDirectory, "sbxh.schema.yaml")))
 	throw new Error(`找不到声笔小鹤方案：${sourceDirectory}`);

@@ -65,6 +65,7 @@ const knownSourceDirectories = [
 const explicitCacheId = argument("--cache-id");
 const sourceDirectory = resolve(
 	argument("--source-dir") ??
+		process.env.FLYPY_SOURCE_DIR ??
 		knownSourceDirectories.find((value) =>
 			existsSync(join(value, "schemas", "flypy.schema.toml")),
 		) ??
@@ -72,6 +73,7 @@ const sourceDirectory = resolve(
 );
 const wdatDump = resolve(
 	argument("--wdat-dump") ??
+		process.env.FLYPY_WDAT_DUMP ??
 		"D:\\C2D\\Temp\\WindInput-v0.130.1\\wind_input\\target\\release\\examples\\wdat_dump.exe",
 );
 const schemaPath = join(sourceDirectory, "schemas", "flypy.schema.toml");

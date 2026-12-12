@@ -65,12 +65,14 @@ for (const group of groups)
 		group.hanCharacters,
 	);
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
+const legacyNoOpt = process.env.BENCHMARK_LEGACY_NO_OPT === "1";
 let alternatives: Map<string, BenchmarkAlternative[]>;
 let evidence: unknown;
 const started = Date.now();
 if (scheme) {
 	const corpus = buildBenchmarkCorpus(groups.flatMap((g) => g.segments));
 	const oracle = new RimeCandidateOracle([scheme.schemaId], {
+		reusePreviewConfirmation: !legacyNoOpt,
 		cacheRoot: join(process.env.BENCHMARK_CACHE_BASE ?? output, "cache", id),
 		compiledCacheRoot: join(
 			process.env.BENCHMARK_CACHE_BASE ?? output,
@@ -117,6 +119,7 @@ if (scheme) {
 					process.env.BENCHMARK_PHYSICAL,
 					process.env.BENCHMARK_SHORTEST,
 					process.env.BENCHMARK_CORPUS,
+					process.env.BENCHMARK_LEGACY_NO_OPT,
 				]),
 			)
 			.digest("hex");
@@ -162,8 +165,13 @@ if (scheme) {
 						const cacheKey = JSON.stringify([input, key, word]);
 						if (boundaries.has(cacheKey)) return boundaries.get(cacheKey)!;
 						progress("boundary");
-						const result = oracle.boundaryMatches(input, key, word);
-						if (boundaryDifferentialChecks < 64) {
+						const result = oracle.boundaryMatches(
+							input,
+							key,
+							word,
+							!legacyNoOpt,
+						);
+						if (!legacyNoOpt && boundaryDifferentialChecks < 64) {
 							assert.equal(
 								result,
 								oracle.boundaryMatches(input, key, word, false),
