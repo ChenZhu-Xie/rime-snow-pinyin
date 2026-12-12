@@ -771,7 +771,11 @@ for (const schema of ["snow_landao", "snow_liandao", "snow_jiandao"]) {
 		["short-aux-two", "bi", "把"],
 		["short-aux-three", "juo", "解释"],
 		["short-aux-neutral", "doa", "电话"],
-		["short-aux-editing", "juo{BackSpace}", "几"],
+		[
+			"short-aux-editing",
+			"juo{BackSpace}",
+			schema === "snow_jiandao" ? "长" : "教",
+		],
 		["short-aux-paging", "juo{Page_Down}{Page_Up}", "解释"],
 		["short-aux-empty", "bii", undefined],
 	] as const) {

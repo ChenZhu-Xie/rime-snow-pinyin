@@ -410,7 +410,14 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 	);
 	assert.ok((sanpin.get("# 单字") ?? []).some(([code]) => code.length === 2));
 	assert.equal(sanpin.get("# 字母")?.length, 26);
-	assert.equal(sanpin.get("# 数字")?.length, 10);
+	// 数字复用最短汉字入口，可能位于单字、声辅或数字段，不能固定段内行数。
+	assert.equal(
+		[...sanpin.values()]
+			.flat()
+			.filter(([, values]) => values.some((value) => /^\d+$/u.test(value)))
+			.length,
+		11,
+	);
 	const candidatesAt = (
 		sections: Map<string, Array<[string, string[]]>>,
 		code: string,
@@ -441,17 +448,17 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["y", ["一", "1"], "一", "yi1"],
-		["xjv", ["二", "2"], "二", "er4"],
+		["ykv", ["一", "1"], "一", "yi1"],
+		["xj", ["二", "2"], "二", "er4"],
 		["sv", ["三", "3"], "三", "san1"],
-		["si", ["四", "4"], "四", "si4"],
+		["ski", ["四", "4"], "四", "si4"],
 		["wj", ["五", "5"], "五", "wu3"],
 		["lqo", ["六", "6"], "六", "liu4"],
 		["qkv", ["七", "7"], "七", "qi1"],
 		["bsu", ["八", "8"], "八", "ba1"],
-		["jq", ["九", "9"], "九", "jiu3"],
+		["jqu", ["九", "9"], "九", "jiu3"],
 		["eku", ["十", "10"], "十", "shi2"],
-		["lgv", ["零", "0"], "零", "ling2"],
+		["lg", ["零", "0"], "零", "ling2"],
 	] as const) {
 		assert.equal(candidatesAt(jiandao, code)?.at(-1), expected.at(-1), code);
 		assert.ok(
@@ -462,17 +469,17 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["y", ["一", "1"], "一", "yi1"],
-		["xja", ["二", "2"], "二", "er4"],
-		["sfi", ["三", "3"], "三", "san1"],
-		["ska", ["四", "4"], "四", "si4"],
-		["wju", ["五", "5"], "五", "wu3"],
+		["yki", ["一", "1"], "一", "yi1"],
+		["xj", ["二", "2"], "二", "er4"],
+		["sf", ["三", "3"], "三", "san1"],
+		["sk", ["四", "4"], "四", "si4"],
+		["wj", ["五", "5"], "五", "wu3"],
 		["lqa", ["六", "6"], "六", "liu4"],
 		["qki", ["七", "7"], "七", "qi1"],
 		["bsi", ["八", "8"], "八", "ba1"],
 		["jqu", ["九", "9"], "九", "jiu3"],
 		["ekv", ["十", "10"], "十", "shi2"],
-		["lgv", ["零", "0"], "零", "ling2"],
+		["lg", ["零", "0"], "零", "ling2"],
 	] as const) {
 		assert.equal(candidatesAt(sanpin, code)?.at(-1), expected.at(-1), code);
 		assert.ok(
@@ -482,10 +489,6 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 			`${word}: ${code}`,
 		);
 	}
-	assert.ok(
-		sanpin
-			.get("# 单字")
-			?.find(([candidateCode]) => candidateCode === "y")?.[1]
-			.includes("1"),
-	);
+	assert.ok(candidatesAt(sanpin, "yki")?.includes("1"));
+	assert.ok(!candidatesAt(sanpin, "y")?.includes("1"));
 });

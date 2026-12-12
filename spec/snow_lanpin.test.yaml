@@ -219,7 +219,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: (commit == "到《") or error(failure_probe())
+        assert: (commit == "都《") or error(failure_probe())
   entry_contract:
     tests:
       # 生僻字移出默认固顶，词典输入路径仍保留。
@@ -443,7 +443,7 @@ deploy:
       # 顶功
       - send: yfgdyfgd
         assert: commit == "一个" and cand[1].text == "一个"
-      - send: bpixku
+      - send: bpixk
         assert: (commit == "冰" and cand[1].text == "雪") or error(failure_probe())
       - send: cbyberf
         assert: commit == "拼音" and cand[1].text == "输入法"
@@ -462,7 +462,7 @@ deploy:
       - send: xkbg
         assert: commit == nil or commit == ""
       - send: "xk "
-        assert: commit == "学"
+        assert: commit == "雪"
       - send: erfb
         assert: commit == nil or commit == ""
       - send: "erf "
@@ -503,7 +503,7 @@ deploy:
   # 上游 buffered：分片组词、字母候选与英数混输；本地选择 o 命令切换缓冲。
   buffered:
     tests:
-      - send: "o pmv{Down}{space}mz  pmmz"
+      - send: "o pv mv  pmmz"
         assert: (cand[1].text == "长毛") or error(failure_probe())
       - send: "o bpxkerf  bxerF"
         assert: cand[1].text == "冰雪输入法"
@@ -528,7 +528,7 @@ deploy:
       - send: xho
         assert: cand[1].text == "U" and cand[2].text == "u"
       # 中文数词、字母与汉字共同造词。
-      - send: "o whu gco teiaoia{Down} xba  wgtx"
+      - send: "o wh gco teiaoia{Down} xba  wgtx"
         assert: (cand[1].text == "五G通信") or error(failure_probe())
       # 哆 dji、啦 lso 和 A xwo 取首选，梦 mta 选第二候选，再按 dlxm 验证英数混输造词。
       - send: lso

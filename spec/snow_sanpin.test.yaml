@@ -191,7 +191,7 @@ deploy:
         assert: commit == "科学发展观"
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
-        assert: commit == "到《"
+        assert: commit == "都《"
   entry_contract:
     tests:
       # 生僻字移出默认固顶，词典输入路径仍保留。
@@ -275,7 +275,7 @@ deploy:
         assert: commit == "跑跑"
       - send: "p["
         assert: commit == nil and cand[1].text == "怕是"
-      - send: xv
+      - send: xhv
         assert: cand[1].text == "学"
       - send: be
         assert: (cand[1].text == "表示") or error(failure_probe())
@@ -307,7 +307,7 @@ deploy:
       - send: "ekekaiekek"
         assert: cand[1].text == "誓师"
       # 缓冲造词
-      - send: "{Control+b}jpvuvao mz  jpmz"
+      - send: "{Control+b}jv mv  jpmz"
         assert: (cand[1].text == "长毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
