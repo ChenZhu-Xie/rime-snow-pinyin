@@ -14,7 +14,7 @@ import {
 	normalizeFixedSections,
 } from "./lib/fixed-vocabulary";
 import {
-	jointToneCharacters,
+	toneCharacters,
 	migrateShengbiFixed,
 	shengbiAudit,
 	shengbiCharacters,
@@ -423,24 +423,12 @@ function alignEligibleFixedContent(fixed: string): string {
 		const classic =
 			fixed === "snow_jiandao.fixed.txt" || fixed === "snow_sanpin.fixed.txt";
 		const ones = oneKeyReferences(algebra);
-		// 声韵槽来自本布局的合法读音，联合匹配不依赖上次生成的占位。
-		const soundSlots = [
-			...new Set(
-				readingPriorities.map((e) => algebra.apply(e.reading).slice(0, 2)),
-			),
-		];
-		const seed = soundSlots.map((code) => `${code}\t字`).join("\n");
-		const joint =
+		const toneSelection =
 			target.auxiliary === "tone"
-				? jointToneCharacters(
-						algebra,
-						[...ones.values(), "的", "了"],
-						seed,
-						true,
-					)
+				? toneCharacters(algebra, [...ones.values(), "的", "了"], true)
 				: undefined;
 		const short =
-			joint?.short ??
+			toneSelection?.short ??
 			shengbiCharacters(
 				algebra,
 				[...ones.values(), "的", "了"],
@@ -448,11 +436,10 @@ function alignEligibleFixedContent(fixed: string): string {
 				"",
 				true,
 			);
-		const bases = baseReferences(
-			algebra,
-			[...ones.values(), ...short.values()],
-			joint?.standard,
-		);
+		const bases = baseReferences(algebra, [
+			...ones.values(),
+			...short.values(),
+		]);
 		const letters = new Map(
 			[...keytaoLetterByCode].map(([code, letter]) => [
 				target.auxiliary === "tone" ? `${code}o` : code,

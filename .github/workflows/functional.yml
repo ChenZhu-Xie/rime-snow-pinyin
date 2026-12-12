@@ -149,7 +149,7 @@ jobs:
           bun scripts/align-fixed-with-sipin.ts --check
           bun scripts/generate-shortcut-owners.ts --check
           bun scripts/generate-easy-shortcuts.ts --check
-          bun test ./scripts/connector-shortcuts.test.ts ./scripts/shortcut-allocation.test.ts ./scripts/shortcut-preference.test.ts
+          bun test ./scripts/connector-shortcuts.test.ts ./scripts/shortcut-allocation.test.ts ./scripts/shortcut-preference.test.ts ./scripts/character-shortcut-preference.test.ts
           bun scripts/generate-shengbi-doc.ts --check
           bun test --cwd scripts fixed-corpus/test/shengbi.test.ts
           bun scripts/生成神韵映射.ts --check

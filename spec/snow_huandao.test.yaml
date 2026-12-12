@@ -285,6 +285,8 @@ deploy:
         assert: (cand[1].text == "來") or error(failure_probe())
   popping:
     tests:
+      - send: h
+        assert: cand[1].text == "和"
       - send: "jnve"
         assert: (cand[1].text == "经常" and commit == nil) or error(failure_probe())
       - send: "jnvei"

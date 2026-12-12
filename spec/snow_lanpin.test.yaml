@@ -113,7 +113,7 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: (cand[1].text == "高" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "该" and commit == nil) or error(failure_probe())
       - send: "yv"
         assert: cand[1].text == "于" and commit == nil
       - send: "siu"
@@ -121,7 +121,7 @@ deploy:
       - send: "siub"
         assert: commit == "似乎"
       - send: "yu"
-        assert: cand[1].text == "以" and commit == nil
+        assert: cand[1].text == "也" and commit == nil
       - send: "du"
         assert: cand[1].text == "打" and commit == nil
   shengbi_shortcuts:
@@ -130,9 +130,9 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: mo
-        assert: cand[1].text == "们" and preedit == "m 调 O"
-      - send: bo
-        assert: cand[1].text == "必" and preedit == "b 笔 O"
+        assert: cand[1].text == "吗" and preedit == "m 调 O"
+      - send: co
+        assert: cand[1].text == "曾" and preedit == "c 笔 O"
       - send: bu
         assert: (cand[1].text == "把" and preedit == "b 调 U") or error(failure_probe())
       - send: bub
@@ -372,18 +372,18 @@ deploy:
       - send: pmxwui
         assert: page("充满希望")
       # 一码固顶
-      - send: b
-        assert: cand[1].text == "不"
+      - send: h
+        assert: cand[1].text == "和"
       - send: w
         assert: cand[1].text == "我"
-      - send: y
+      - send: yfi
         assert: (cand[1].text == "一" and has("1")) or error(failure_probe())
       - send: bg
         assert: (cand[1].text == "波") or error(failure_probe())
       # 固顶词
       - send: c
-        assert: (cand[1].text == "此") or error(failure_probe())
-      - send: xk
+        assert: (cand[1].text == "从") or error(failure_probe())
+      - send: xv
         assert: cand[1].text == "学"
       - send: bhyz
         assert: cand[1].text == "不要"
@@ -393,7 +393,7 @@ deploy:
         assert: not has("(sei1)")
       - send: syu
         assert: not has("(sei3)")
-      - send: gy
+      - send: gu
         assert: (cand[1].text == "给") or error(failure_probe())
       # 字母入口与键道共享 c 列，三拼统一追加轻声键 o。
       - send: gc
@@ -402,9 +402,9 @@ deploy:
         assert: cand[1].text == "G" and cand[2].text == "g"
       - send: gca
         assert: not has("G") and not has("g")
-      - send: "rya"
+      - send: ry
         assert: cand[1].text == "二" and cand[2].text == "2"
-      - send: "sni"
+      - send: sn
         assert: cand[1].text == "三" and cand[2].text == "3"
       - send: sfa
         assert: cand[1].text == "四" and cand[2].text == "4"
@@ -427,7 +427,7 @@ deploy:
         assert: commit == "个"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "c]"
-        assert: (commit == "此此") or error(failure_probe())
+        assert: (commit == "从从") or error(failure_probe())
       - send: "c["
         assert: commit == nil and cand[1].text == "才是"
       - send: nsym
@@ -453,7 +453,7 @@ deploy:
       - send: yfgd/
         assert: commit == "一个了"
       - send: d
-        assert: (cand[1].text == "到") or error(failure_probe())
+        assert: (cand[1].text == "都") or error(failure_probe())
       - send: e
         assert: cand[1].text == "是"
       # 短码不能被后续声母顶出。

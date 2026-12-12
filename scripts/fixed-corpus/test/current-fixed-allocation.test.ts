@@ -6,8 +6,12 @@ import {
 	eligibleToneMultiword,
 } from "../../lib/shengbi-words";
 import { isCurrentGeneralFixedWord } from "../../lib/fixed-vocabulary";
-import { toneMultiwordCode } from "../../lib/shengbi";
-import { selectCurrentCharacters } from "../../lib/current-fixed-characters";
+import { shengbiCharacters, toneMultiwordCode } from "../../lib/shengbi";
+import {
+	currentCharacterCandidates,
+	selectCurrentCharacters,
+} from "../../lib/current-fixed-characters";
+import { shortcutScore } from "../../lib/shortcut-preference";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
 import { directShortcuts } from "../../lib/direct-shortcuts";
@@ -70,6 +74,12 @@ test("八套双拼均独立选满一简且单字排除领域字并无重复占�
 		const ones = selectCurrentCharacters(algebra, 1);
 		assert.equal(ones.size, 21, schema);
 		assert.equal(new Set(ones.values()).size, 21, schema);
+		assert.equal(ones.get("h"), "和", `${schema} 高频连接字应取得一简`);
+		assert.equal(
+			ones.get(algebra.apply("you3")[0]),
+			"有",
+			`${schema} 一简不得因「也」的功能倍率覆盖更高的一字词频`,
+		);
 		for (const [code, word] of ones)
 			assert.equal(rows.get(code)?.split(" ")[0], word, schema + code);
 		const seen = new Set<string>();
@@ -84,6 +94,64 @@ test("八套双拼均独立选满一简且单字排除领域字并无重复占�
 				assert.ok(!seen.has(word), `${schema} ${word} 重复占码`);
 				seen.add(word);
 			}
+	}
+});
+
+test("单字只用上游本读音权重，功能偏好保留给一简以外的入口", () => {
+	const algebra = new SpellingAlgebra(
+		rootPath("snow_landao.schema.yaml"),
+		"speller/algebra",
+		{ derive: false },
+	);
+	const candidates = currentCharacterCandidates(algebra);
+	for (const [word, reading, weight] of [
+		["和", "he2", 2250796],
+		["会", "hui4", 494735],
+		["地", "de5", 124608],
+	] as const)
+		assert.equal(
+			candidates.find(
+				(entry) => entry.word === word && entry.reading === reading,
+			)?.weight,
+			weight,
+			`${word} ${reading}`,
+		);
+	assert.ok(
+		!candidates.some(
+			(entry) => entry.word === "和" && entry.reading === "huo2",
+		),
+	);
+	assert.ok(shortcutScore("也", 1066007) > shortcutScore("有", 1182046));
+	assert.equal(selectCurrentCharacters(algebra, 1).get("y"), "有");
+});
+
+test("五套21×21先独立选声辅再分二简，普通声韵槽不能抢走声辅字", () => {
+	for (const id of ["landao", "lanpin", "liandao", "jiandao", "sanpin"]) {
+		const schema = `snow_${id}`;
+		const algebra = new SpellingAlgebra(
+			rootPath(`${schema}.schema.yaml`),
+			"speller/algebra",
+			{ derive: false },
+		);
+		const ones = selectCurrentCharacters(algebra, 1);
+		const short = shengbiCharacters(
+			algebra,
+			[...ones.values(), "的", "了"],
+			id === "lanpin" || id === "sanpin" ? "tone" : "shape",
+			"",
+			true,
+		);
+		const rows = new Map(
+			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
+				.split(/\r?\n/u)
+				.filter((line) => !line.startsWith("#") && line.includes("\t"))
+				.map((line) => line.split("\t") as [string, string]),
+		);
+		assert.equal(short.size, 105, schema);
+		for (const [code, word] of short) {
+			assert.equal(rows.get(code)?.split(" ")[0], word, `${schema} ${code}`);
+			assert.ok(![...ones.values()].includes(word), `${schema} 声辅不得抢一简`);
+		}
 	}
 });
 

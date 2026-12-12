@@ -97,9 +97,9 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "高" and commit == nil
+        assert: cand[1].text == "跟" and commit == nil
       - send: "yv"
-        assert: cand[1].text == "有" and commit == nil
+        assert: cand[1].text == "要" and commit == nil
       - send: "suo"
         assert: cand[1].text == "似乎" and commit == nil
       - send: "suob"
@@ -107,7 +107,7 @@ deploy:
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
-        assert: cand[1].text == "得" and commit == nil
+        assert: cand[1].text == "多" and commit == nil
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
@@ -230,7 +230,7 @@ deploy:
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       - send: cm
-        assert: cand[1].text == "聪" and has("拼")
+        assert: cand[1].text == "坡" and has("拼")
       - send: qx
         assert: cand[1].text == "秋" and has("掐")
       - send: qn
@@ -253,8 +253,8 @@ deploy:
       - send: xlvoava
         assert: has("雪") and not preedit:find("voava", 1, true)
       # 630 按新声母重映射兰道；每类固顶仅选一例。
-      - send: c
-        assert: (cand[1].text == "此") or error(failure_probe())
+      - send: h
+        assert: (cand[1].text == "和") or error(failure_probe())
   learned_postponement:
     tests:
       - send: "bmxl bmxl"
@@ -304,26 +304,26 @@ deploy:
         assert: commit == "I"
       - send: "xl3"
         assert: commit == "i"
-      # y 后先显示五个声辅提示；数字 1 位于第二页首位，不能用 2 选中提示字。
-      - send: "y{Page_Down}{space}"
+      # 「一」迁到标准二码 yb，数字别名仍紧随其后。
+      - send: "yb2"
         assert: commit == "1"
       - send: "js2"
         assert: commit == "9"
-      - send: "xlo"
+      - send: "xo"
         assert: (cand[1].text == "写") or error(failure_probe())
   top:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
       - send: bmxlcm
-        assert: commit == "冰雪" and cand[1].text == "聪"
+        assert: commit == "冰雪" and cand[1].text == "坡"
       # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
       - send: bmxlbmxl
         assert: commit == "冰雪" and cand[1].text == "冰雪"
       - send: erfuavbmxl
         assert: commit == "输入法" and cand[1].text == "冰雪"
-      # 写在 xlo 有明确三级固顶，下一声母顶出后显示新的二码固顶。
-      - send: xlocm
-        assert: (commit == "写" and cand[1].text == "聪") or error(failure_probe())
+      # 「写」迁到声辅 xo，改用三级固顶 bri「便」验证补辅后顶屏。
+      - send: bricm
+        assert: (commit == "便" and cand[1].text == "坡") or error(failure_probe())
       - send: bmxl;
         assert: commit == "冰雪的"
       - send: bmxl/

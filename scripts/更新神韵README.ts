@@ -221,6 +221,16 @@ function wordSummary21x26(language: "zh" | "en" | "zht") {
 	}[language];
 }
 
+function shapeSummary21x26(language: "zh" | "en" | "zht") {
+	const shape = d3ThreeKeyCharacters.toLocaleString("en-US");
+	const tonedShape = huandaoThreeKeyCharacters.toLocaleString("en-US");
+	return {
+		zh: `- 冰雪鹤道另有 ${shape} 个三级单字固顶，冰雪鹮道另有 ${tonedShape} 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。`,
+		en: `- 冰雪鹤道 additionally fixes ${shape} characters at three keys, and 冰雪鹮道 fixes ${tonedShape}. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).`,
+		zht: `- 冰雪鶴道另有 ${shape} 個三級單字固頂，冰雪鹮道另有 ${tonedShape} 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。`,
+	}[language];
+}
+
 // 局部短码修复只更新对应说明，避免连带改写冻结评测与英数字母文档。
 if (process.argv.includes("--shortcuts-only")) {
 	const path = rootPath("README.md");
@@ -242,6 +252,15 @@ if (process.argv.includes("--shortcuts-only")) {
 		if (!pattern.test(output))
 			throw new Error(`缺少 ${language} 21×26短码说明`);
 		output = output.replace(pattern, () => wordSummary21x26(language));
+	}
+	for (const [language, pattern] of [
+		["zh", /^- 冰雪鹤道另有 [^\n]*$/mu],
+		["en", /^- 冰雪鹤道 additionally fixes [^\n]*$/mu],
+		["zht", /^- 冰雪鶴道另有 [^\n]*$/mu],
+	] as const) {
+		if (!pattern.test(output))
+			throw new Error(`缺少 ${language} 21×26三级简字说明`);
+		output = output.replace(pattern, () => shapeSummary21x26(language));
 	}
 
 	if (process.argv.includes("--check")) {

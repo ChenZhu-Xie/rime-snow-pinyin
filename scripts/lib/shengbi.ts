@@ -4,11 +4,12 @@ import { SpellingAlgebra } from "./algebra";
 import { loadAuxiliarySemantics } from "./auxiliary-semantics";
 import { rootPath } from "./paths";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
+import { compareFunctional } from "./shortcut-preference";
 import {
-	compareFunctional,
-	functionalFrequencyFloor,
-	shortcutScore,
-} from "./shortcut-preference";
+	characterPositionRank,
+	compareShengbiCharacters,
+	shengbiCharacterScore,
+} from "./character-shortcut-preference";
 import {
 	isGeneralFixedWord,
 	isCurrentGeneralFixedWord,
@@ -30,15 +31,6 @@ const strokeKeys = Object.fromEntries(
 	]),
 );
 const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
-const characterFrequency = new Map(
-	read("scripts/data/shengbi-character-frequency.tsv")
-		.split(/\r?\n/u)
-		.filter((line) => !line.startsWith("#") && line.includes("\t"))
-		.map((line) => {
-			const [word, weight] = line.split("\t");
-			return [word, Number(weight)];
-		}),
-);
 const strokes = new Map<string, string>();
 for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
 	const [word, code] = line.split("\t");
@@ -114,15 +106,20 @@ export const shengbiAudit = new Map<
 
 // Each augmentation maximizes the change in the sum of log weights. A path can
 // reassign already occupied slots, including readings shared across initials.
-export function maximumProduct(pools: Map<string, Map<string, number>>) {
+export function maximumProduct(
+	pools: Map<string, Map<string, number>>,
+	positions: ReadonlyMap<string, ReadonlyMap<string, number>> = new Map(),
+) {
 	const owner = new Map<string, string>();
 	const chosen = new Map<string, string>();
 	for (const start of [...pools.keys()].sort()) {
 		const gain = new Map([[start, 0]]);
+		const positionGain = new Map([[start, 0]]);
 		const parent = new Map<string, string>();
 		const queue = [start];
 		const pending = new Set(queue);
 		let best = -Infinity,
+			bestPosition = -Infinity,
 			last = "",
 			free = "";
 		for (let i = 0; i < queue.length; i++) {
@@ -130,18 +127,33 @@ export function maximumProduct(pools: Map<string, Map<string, number>>) {
 			pending.delete(code);
 			for (const [word, score] of pools.get(code)!) {
 				const value = gain.get(code)! + score;
+				const positionValue =
+					positionGain.get(code)! + (positions.get(code)?.get(word) ?? 0);
 				const previous = owner.get(word);
 				if (!previous) {
-					if (value > best + 1e-10) {
+					if (
+						value > best + 1e-10 ||
+						(Math.abs(value - best) <= 1e-10 && positionValue > bestPosition)
+					) {
 						best = value;
+						bestPosition = positionValue;
 						last = code;
 						free = word;
 					}
 					continue;
 				}
 				const delta = value - pools.get(previous)!.get(word)!;
-				if (delta <= (gain.get(previous) ?? -Infinity) + 1e-10) continue;
+				const positionDelta =
+					positionValue - (positions.get(previous)?.get(word) ?? 0);
+				const previousGain = gain.get(previous) ?? -Infinity;
+				if (
+					delta < previousGain - 1e-10 ||
+					(Math.abs(delta - previousGain) <= 1e-10 &&
+						positionDelta <= (positionGain.get(previous) ?? -Infinity))
+				)
+					continue;
 				gain.set(previous, delta);
+				positionGain.set(previous, positionDelta);
 				parent.set(previous, code);
 				if (!pending.has(previous)) {
 					queue.push(previous);
@@ -162,48 +174,42 @@ export function maximumProduct(pools: Map<string, Map<string, number>>) {
 	return chosen;
 }
 
-// Independently used words that can introduce a wide range of phrases.
-// Compound-initial characters alone do not qualify for the positional bonus.
-const preceding = new Set([
-	..."把被将从向对给让使与和及并且而但若如因虽即则才仅只亦仍更还就都很最别为以按凭据经",
-]);
-const particles = new Set([..."吧吗呢啊呀嘛啦呗哟哦罢"]);
-export function jointToneCharacters(
+export function toneCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
-	source: string,
 	current = false,
 ) {
 	const used = new Set([...reserved, ..."零一二三四五六七八九十"]);
-	const bases = new Set<string>();
-	for (const line of source.split(/\r?\n/u)) {
-		const [code, text] = line.split("\t");
-		if (
-			/^[bpmfdtnlgkhjqxzcsrywe]{2}$/u.test(code) &&
-			text &&
-			/^\p{Script=Han}$/u.test(text.split(" ")[0]) &&
-			!/ (?:10|[0-9])(?: |$)/u.test(text)
-		)
-			bases.add(code);
-	}
 	const pools = new Map<string, Map<string, number>>();
 	const byStroke = new Map<string, Map<string, number>>();
 	const neutralWeights = new Map<string, Map<string, number>>();
 	const pointWeights = new Map<string, number>();
-	const maximum = new Map<string, number>();
-	for (const e of characters)
-		maximum.set(e.word, Math.max(e.weight, maximum.get(e.word) ?? 0));
+	const positionTables = new Map<
+		typeof pools,
+		Map<string, Map<string, number>>
+	>();
 	function add(
 		table: typeof pools,
 		code: string,
 		word: string,
 		weight: number,
+		position: number,
 	) {
 		const options = table.get(code) ?? new Map<string, number>();
-		options.set(
-			word,
-			Math.max(options.get(word) ?? -Infinity, Math.log(weight)),
-		);
+		const positions =
+			positionTables.get(table) ?? new Map<string, Map<string, number>>();
+		const ranks = positions.get(code) ?? new Map<string, number>();
+		const score = Math.log(weight),
+			previous = options.get(word) ?? -Infinity;
+		if (
+			score > previous ||
+			(score === previous && position > (ranks.get(word) ?? -Infinity))
+		) {
+			options.set(word, score);
+			ranks.set(word, position);
+		}
+		positions.set(code, ranks);
+		positionTables.set(table, positions);
 		table.set(code, options);
 	}
 	for (const e of characters) {
@@ -220,59 +226,47 @@ export function jointToneCharacters(
 			sound = algebra.apply(reading);
 		const tone = Number(toneOf(reading));
 		if (!tone || !sound) continue;
-		const weight =
-			((characterFrequency.get(e.word) ?? e.weight) * e.weight) /
-			maximum.get(e.word)!;
-		const score = shortcutScore(e.word, weight);
-		const base = sound.slice(0, 2),
-			initial = sound[0];
-		if (bases.has(base))
-			add(
-				pools,
-				base,
-				e.word,
-				score *
-					(weight >= functionalFrequencyFloor && particles.has(e.word) ? 2 : 1),
-			);
-		const pop =
-			score *
-			(weight >= functionalFrequencyFloor && preceding.has(e.word) ? 2 : 1);
+		const weight = e.weight;
+		const pop = shengbiCharacterScore(e.word, reading, weight);
+		const position = characterPositionRank(e.word, reading);
+		const initial = sound[0];
 		add(
 			pools,
 			initial + semantics.toneKeysByTone[tone - 1],
 			e.word,
-			pop * (tone === 5 ? 2 : 1),
+			pop,
+			position,
 		);
 		const stroke = firstStrokeKey(e.word);
-		if (tone === 5) add(neutralWeights, initial + "o", e.word, weight);
+		if (tone === 5)
+			add(neutralWeights, initial + "o", e.word, weight, position);
 		if (stroke === "o")
 			pointWeights.set(
 				initial + "o",
 				Math.max(pointWeights.get(initial + "o") ?? 0, weight),
 			);
-		if (stroke) add(byStroke, initial + stroke, e.word, pop);
+		if (stroke) add(byStroke, initial + stroke, e.word, pop, position);
 	}
 	for (const [code, options] of byStroke) {
-		if (!pools.has(code)) pools.set(code, options);
-		else if (code[1] === "o") {
+		if (!pools.has(code)) {
+			pools.set(code, options);
+			positionTables
+				.get(pools)!
+				.set(code, positionTables.get(byStroke)!.get(code)!);
+		} else if (code[1] === "o") {
 			const target = pools.get(code)!;
 			for (const [word, logWeight] of neutralWeights.get(code) ?? []) {
 				if (Math.exp(logWeight) * 2 < (pointWeights.get(code) ?? 0))
 					target.delete(word);
 			}
-			for (const [word, value] of options)
-				target.set(word, Math.max(target.get(word) ?? -Infinity, value));
+			for (const [word, value] of options) {
+				const rank = positionTables.get(byStroke)!.get(code)!.get(word)!;
+				add(pools, code, word, Math.exp(value), rank);
+			}
 		}
 	}
-	// An optional sound slot may require an uncommon reading from the standard allocator.
-	for (const code of bases) add(pools, code, "#" + code, 1);
-	const solution = maximumProduct(pools);
-	const short = new Map<string, string>(),
-		standard = new Map<string, string>();
-	for (const [code, word] of solution) {
-		if (word.startsWith("#")) continue;
-		(bases.has(code) ? standard : short).set(code, word);
-	}
+	// 先确定全部声辅字，普通声韵二码只能使用其余字。
+	const short = maximumProduct(pools, positionTables.get(pools));
 	if (short.size !== 105) throw new Error(`调辅单字只有 ${short.size} 槽`);
 	const strokeCodes = [...short]
 		.filter(([code, word]) => {
@@ -287,20 +281,20 @@ export function jointToneCharacters(
 		})
 		.map(([code]) => code)
 		.sort();
-	return { short, standard, strokeCodes };
+	return { short, strokeCodes };
 }
 
 export function shengbiCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
 	auxiliary: "shape" | "tone",
-	source = "",
+	_source = "",
 	current = false,
 ) {
 	if (auxiliary === "tone")
-		return jointToneCharacters(algebra, reserved, source, current).short;
+		return toneCharacters(algebra, reserved, current).short;
 	const used = new Set(reserved);
-	type Choice = { word: string; weight: number };
+	type Choice = { word: string; reading: string; weight: number };
 	const pool = new Map<string, Choice[]>();
 	for (const entry of current
 		? currentCharacterCandidates(algebra).map((e) => ({
@@ -318,14 +312,13 @@ export function shengbiCharacters(
 		const stroke = shapes.get(entry.word)?.[0];
 		const first = algebra.apply(entry.syllables[0])[0];
 		if (!first) continue;
-		const weight = current
-			? entry.weight
-			: (characterFrequency.get(entry.word) ?? entry.weight);
+		const weight = entry.weight;
 		if (!stroke) continue;
 		const code = first + stroke;
 		const values = pool.get(code) ?? [];
 		values.push({
 			word: entry.word,
+			reading: entry.syllables[0],
 			weight,
 		});
 		pool.set(code, values);
@@ -336,7 +329,7 @@ export function shengbiCharacters(
 	)) {
 		const selected = pool
 			.get(code)!
-			.sort(compareFunctional)
+			.sort(compareShengbiCharacters)
 			.find((entry) => !used.has(entry.word));
 		if (!selected) continue;
 		result.set(code, selected.word);
@@ -376,13 +369,12 @@ export function migrateShengbiFixed(
 	const current = ["snow_landao", "snow_lanpin", "snow_liandao"].includes(
 		schema,
 	);
-	// 五套 21×21 的 105 个声辅单字统一按本布局折算字频与通用单字白名单独立生成。
-	const joint =
-		auxiliary === "tone"
-			? jointToneCharacters(algebra, reserved, source, true)
-			: undefined;
+	// 五套 21×21 的 105 个声辅单字统一按本布局上游字音权重与通用单字白名单独立生成。
+	const toneSelection =
+		auxiliary === "tone" ? toneCharacters(algebra, reserved, true) : undefined;
 	const shengbi =
-		joint?.short ?? shengbiCharacters(algebra, reserved, "shape", "", true);
+		toneSelection?.short ??
+		shengbiCharacters(algebra, reserved, "shape", "", true);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();
@@ -689,7 +681,7 @@ export function migrateShengbiFixed(
 					]),
 			),
 		}),
-		...(joint && { strokeCodes: joint.strokeCodes }),
+		...(toneSelection && { strokeCodes: toneSelection.strokeCodes }),
 		characters: Object.fromEntries([...shengbi].sort()),
 		fallbackCharacters: Object.fromEntries(fallbackCharacters),
 		words: Object.fromEntries(

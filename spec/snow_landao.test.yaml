@@ -96,9 +96,9 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "高" and commit == nil
+        assert: cand[1].text == "跟" and commit == nil
       - send: "yv"
-        assert: (cand[1].text == "有" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "要" and commit == nil) or error(failure_probe())
       - send: "suo"
         assert: cand[1].text == "似乎" and commit == nil
       - send: "suob"
@@ -106,15 +106,15 @@ deploy:
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
-        assert: cand[1].text == "得" and commit == nil
+        assert: cand[1].text == "多" and commit == nil
   standard_base_promotion:
     tests:
       - send: "rt"
-        assert: cand[1].text == "仍"
+        assert: cand[1].text == "扔"
       - send: "wy"
-        assert: cand[1].text == "未"
+        assert: cand[1].text == "喂"
       - send: "xl"
-        assert: (cand[1].text == "现") or error(failure_probe())
+        assert: (cand[1].text == "先") or error(failure_probe())
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
@@ -195,7 +195,7 @@ deploy:
       - send: "l/"
         assert: commit == "来了"
       - send: "d;"
-        assert: (commit == "到的") or error(failure_probe())
+        assert: (commit == "都的") or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["
@@ -301,7 +301,7 @@ deploy:
       - send: r
         assert: page("人") and has("日")
       # r5 并入 er5 后，无调键道仍可在 er 的本地 ry 码页查询「儿」。
-      - send: "ryv"
+      - send: "ry"
         assert: cand[1].text == "二" and cand[2].text == "2"
       # 组词规则
       - send: bpxk
@@ -346,8 +346,8 @@ deploy:
       - send: bfksEiu
         assert: cand[1].text == "百分之四十"
       # 固顶词
-      - send: c
-        assert: (cand[1].text == "此") or error(failure_probe())
+      - send: h
+        assert: (cand[1].text == "和") or error(failure_probe())
       - send: xk
         assert: cand[1].text == "学"
       - send: bpov
@@ -377,7 +377,7 @@ deploy:
         assert: (cand[1].text == "别" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
         assert: (cand[1].text == "修" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
-      - send: "ryv"
+      - send: "ry"
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: sn
         assert: cand[1].text == "三" and cand[2].text == "3"
@@ -406,7 +406,7 @@ deploy:
         assert: commit == "个"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "c]"
-        assert: (commit == "此此") or error(failure_probe())
+        assert: (commit == "从从") or error(failure_probe())
       - send: "c["
         assert: commit == nil and cand[1].text == "才是"
       # 首选后置
@@ -421,13 +421,13 @@ deploy:
         assert: commit == "冰" and cand[1].text == "雪"
       - send: cbyberf
         assert: commit == "拼音" and cand[1].text == "输入法"
-      # 强制上屏尾字；当前独立分配的一简 d 首选「到」
+      # 强制上屏尾字；一简 d 按上游一字词频选「都」。
       - send: yfgd;
         assert: commit == "一个的"
       - send: yfgd/
         assert: commit == "一个了"
       - send: d
-        assert: (cand[1].text == "到") or error(failure_probe())
+        assert: (cand[1].text == "都") or error(failure_probe())
       - send: e
         assert: cand[1].text == "是"
       # 声声二字词按标准二字词辅序反向，每字连续两辅，辅码不进入上屏文本。

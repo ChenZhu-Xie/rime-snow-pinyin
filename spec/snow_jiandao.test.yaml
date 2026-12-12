@@ -73,9 +73,9 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "go"
-        assert: cand[1].text == "高" and commit == nil
+        assert: cand[1].text == "跟" and commit == nil
       - send: "yv"
-        assert: cand[1].text == "有" and commit == nil
+        assert: cand[1].text == "要" and commit == nil
       - send: "suo"
         assert: cand[1].text == "似乎" and commit == nil
       - send: "suob"
@@ -83,7 +83,7 @@ deploy:
       - send: "yu"
         assert: cand[1].text == "用" and commit == nil
       - send: "du"
-        assert: cand[1].text == "得" and commit == nil
+        assert: cand[1].text == "多" and commit == nil
   shengbi_shortcuts:
     patch:
       translator/enable_user_dict: false
@@ -222,16 +222,16 @@ deploy:
       - send: zKxGwE
         assert: has("自行车")
       # 固顶词
-      - send: d
-        assert: cand[1].text == "到"
+      - send: h
+        assert: cand[1].text == "和"
       - send: p
-        assert: cand[1].text == "平"
+        assert: cand[1].text == "跑"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "p]"
-        assert: commit == "平平"
+        assert: commit == "跑跑"
       - send: "p["
         assert: commit == nil and cand[1].text == "怕是"
-      - send: xh
+      - send: xho
         assert: cand[1].text == "学"
       - send: bgov
         assert: cand[1].text == "冰"
@@ -241,15 +241,15 @@ deploy:
       - send: bc
         assert: cand[1].text == "表" and cand[2].text == "B" and cand[3].text == "b"
       - send: xg
-        assert: (cand[1].text == "性" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
+        assert: (cand[1].text == "醒" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       # 阿拉伯数字紧跟对应汉字数字，不覆盖原有首选。
-      - send: xjv
+      - send: xj
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: sv
         assert: cand[1].text == "三" and has("3")
       - send: qkv
         assert: cand[1].text == "七" and cand[2].text == "7"
-      - send: lgv
+      - send: lg
         assert: cand[1].text == "零" and cand[2].text == "0"
       # 首选后置
       - send: ekek
