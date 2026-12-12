@@ -134,6 +134,22 @@ for (const [schema, value] of Object.entries(plan.schemas) as Array<
 }
 assert(reports.length);
 const out = dirname(resolve(planArg));
+for (const row of reports) {
+	writeFileSync(
+		join(out, `${row.schema}-${label}-${runtime}.json`),
+		JSON.stringify(
+			{ corpusSha256: plan.corpusSha256, reports: [row] },
+			null,
+			2,
+		) + "\n",
+	);
+	writeFileSync(
+		join(out, `${row.schema}-${label}-${runtime}-replay-requests.json`),
+		JSON.stringify({
+			schemas: { [row.schema]: requests.schemas[row.schema] },
+		}) + "\n",
+	);
+}
 writeFileSync(
 	join(out, `${label}-${runtime}.json`),
 	JSON.stringify({ corpusSha256: plan.corpusSha256, reports }, null, 2) + "\n",

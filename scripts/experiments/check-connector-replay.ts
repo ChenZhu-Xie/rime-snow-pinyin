@@ -72,7 +72,7 @@ for (const r of report.reports) {
 assert(results.length, "没有同源码、同内核的完整回放");
 const output = join(
 	dirname(resolve(reportArg)),
-	`${report.reports[0].label}-${report.reports[0].runtime}-replay-verification.json`,
+	`${report.reports[0].schema}-${report.reports[0].label}-${report.reports[0].runtime}-replay-verification.json`,
 );
 writeFileSync(output, JSON.stringify({ results }, null, 2) + "\n");
 console.log(JSON.stringify(results.map(({ failures, ...r }) => r)));
