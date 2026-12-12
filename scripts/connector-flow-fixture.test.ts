@@ -23,6 +23,7 @@ test("真实后继边界节省一个确认键，残留菜单不同则必须保�
 	];
 	save("plan.json", {
 		contract: "fixture",
+		runtime: "1.17.0",
 		sourceFingerprint: { "snow.schema.yaml": "frozen" },
 		schemas: {
 			fixture: {

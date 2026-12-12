@@ -5,6 +5,7 @@ import { resolve, join, dirname } from "node:path";
 const [planArg, samplesArg, label, runtime = "1.17.0"] = process.argv.slice(2);
 assert(label === "before" || label === "after");
 const plan = JSON.parse(readFileSync(resolve(planArg), "utf8"));
+assert.equal(plan.runtime, runtime, "连续路径必须使用生成分词时的同一内核");
 const samples = resolve(samplesArg);
 const contexts = new Map<string, Map<string, any>>();
 const manifests = new Map<string, any>();
@@ -141,4 +142,6 @@ writeFileSync(
 	join(out, `${label}-${runtime}-replay-requests.json`),
 	JSON.stringify(requests) + "\n",
 );
-console.log(JSON.stringify(reports.map(({ replays, ...row }) => row)));
+console.log(
+	JSON.stringify(reports.map(({ replays, sourceFingerprint, ...row }) => row)),
+);
