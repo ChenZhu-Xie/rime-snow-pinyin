@@ -114,6 +114,7 @@ jobs:
           lua5.4 spec/keymap.test.lua
           bun scripts/generate-append-shi.ts --check
           bun scripts/generate-brackets.ts --check
+          bun test ./scripts/generate-brackets.test.ts ./scripts/fixed-corpus/test/benchmark-brackets.test.ts
           bun test ./scripts/generate-append-shi.test.ts
           bun scripts/generate-connectors.ts --check
           bun test ./scripts/generate-connectors.test.ts

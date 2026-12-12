@@ -106,8 +106,14 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 	expect(workflow).toContain("scripts/benchmark-latency*.ts");
 	expect(workflow).toContain("scripts/version*.ts");
 	expect(workflow).toContain(".github/workflows/**");
+	expect(workflow).toContain("config/bracket-trial.json");
+	expect(workflow).toContain("scripts/generate-brackets.ts");
+	expect(workflow).toContain("scripts/generate-brackets.test.ts");
 
 	const functional = read(".github/workflows/functional.yml");
+	expect(functional).toContain(
+		"bun test ./scripts/generate-brackets.test.ts ./scripts/fixed-corpus/test/benchmark-brackets.test.ts",
+	);
 	for (const schema of [
 		"snow_sipin",
 		"snow_lanpin",
