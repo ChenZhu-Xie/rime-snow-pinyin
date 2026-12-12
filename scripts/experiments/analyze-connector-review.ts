@@ -1,6 +1,12 @@
 /** 仅消费云端候选事实；显式确认口径用于筛选，生产迁移另验顶屏与长核心。 */
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+	readFileSync,
+	readdirSync,
+	writeFileSync,
+	mkdirSync,
+	existsSync,
+} from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import {
 	reviewPools,
@@ -32,11 +38,21 @@ for (const name of readdirSync(samples, { recursive: true })) {
 	if (typeof name !== "string" || !name.endsWith("observations.jsonl"))
 		continue;
 	const file = join(samples, name),
-		manifest = JSON.parse(
-			readFileSync(join(dirname(file), "manifest.json"), "utf8"),
-		);
+		manifestPath = join(dirname(file), "manifest.json");
+	if (!existsSync(manifestPath)) continue; // 子目录的审计原件不是完整批量结果。
+	const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 	if (manifest.runtime !== runtime) continue;
 	if (only && !manifest.probes.some((p: any) => p.schema === only)) continue;
+	assert.equal(
+		manifest.collectionContract,
+		"per-key-menu-v1",
+		"禁止混入未读取逐键菜单的旧采集",
+	);
+	assert(
+		manifest.sessionAudit?.isolatedEqualsReused &&
+			manifest.sessionAudit.requests > 0,
+		"缺少独立会话交叉核验",
+	);
 	assert(
 		manifest.exactCodes && manifest.sourceHashFormat === "utf8-lf-sha256",
 		"要求逐条采集及可核对的 LF 指纹",

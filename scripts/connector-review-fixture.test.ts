@@ -42,6 +42,8 @@ test("离线研究的完整管线保留零收益旧桶，并拒绝跨源码混�
 	save(join(directory, "model.json"), model);
 	const manifest = {
 		runtime: "1.17.0",
+		collectionContract: "per-key-menu-v1",
+		sessionAudit: { requests: 1, isolatedEqualsReused: true },
 		exactCodes: true,
 		sourceHashFormat: "utf8-lf-sha256",
 		sources: model.sources,

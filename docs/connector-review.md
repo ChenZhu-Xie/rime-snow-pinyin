@@ -20,7 +20,9 @@ bun test scripts/connector-review.test.ts scripts/connector-review-fixture.test.
 
 `--corpus` 必须显式提供，按 `scripts/data/multidomain-lock.json` 核对摘要；没有语料时不能悄悄使用同名新文件。研究模型记录规范化为 UTF-8／LF 后的生产 YAML、fixed 与 Lua／TXT 指纹。准备操作只读词库、写研究输出，不部署 Rime。
 
-把 `output/connector-review/requests.json` 冻结为 `scripts/data/connector-review-probes.json`，提交后通过「单字首选隔离诊断」工作流按方案运行，设置 `source=fork`、`cases_file=scripts/data/connector-review-probes.json`、`exact_codes=true`。该模式保留末尾空格和组合键，不自动生成无意义的中间前缀，不增加逐键跟踪。两个内核分别记录 `observations.jsonl` 和 `manifest.json`，先核验实际加载运行时，再采集候选；本机禁止运行 Mira。
+请求分别冻结为 `scripts/data/connector-review-probes.json` 与 `connector-review-supplement-probes.json`，提交后通过「当前连接字桶逐键采集」工作流按方案运行。该工作流合并两份请求，保留末尾空格，不自动追加前缀。采集器链接已核验的两个 librime，核对实际加载库的版本、路径与摘要，每键读取菜单，记录首屏、累计上屏与预编辑；原生学习关闭。本机不执行采集器或 Mira。
+
+最初的「单字首选隔离诊断」长批次出现中途退出，且只在整串结束后读取菜单，不符合本轮逐键显示的动态后置合同。原始记录只作排错，禁止混入正式比较。新采集器先做分布于全部请求的正序／反序抽样：独立会话与清空后复用会话的首屏、累计上屏、预编辑必须逐项相等；批量结果里相同请求还需再次相等，否则停止。复用仅用于此关闭学习的研究，审计通过不能推广为任意方案或选项都可复用。
 
 下载构件后，保持每份 observations 与其 manifest 位于同一目录：
 
@@ -29,7 +31,7 @@ just connector-review-analyze --directory output/connector-review --samples outp
 just connector-review-analyze --directory output/connector-review --samples output/connector-review/samples --runtime 1.17.0
 ```
 
-分析器拒绝不同生产资源、不同内核或互相矛盾的重复采集。正式筛选前必须复现现有菜单首选；有不一致时先修正模型，不能继续输出看似精确的选优成绩。`--schema` 可分别处理方案；原始采集与内核结果不得混为一份。
+分析器要求 `per-key-menu-v1` 采集合同和独立会话交叉核验，拒绝不同生产资源、不同内核或互相矛盾的重复采集。正式筛选前必须复现现有菜单首选；有不一致时先修正模型，不能继续输出看似精确的选优成绩。`--schema` 可分别处理方案；原始采集与内核结果不得混为一份。
 
 ## 筛选口径与迁移边界
 
