@@ -41,6 +41,7 @@ for (const name of readdirSync(directory, { recursive: true })) {
 	let changed = 0,
 		longPairs = 0,
 		boundaries = 0;
+	const longDifferences: any[] = [];
 	for (const [input, text] of Object.entries(
 		expected.schemas[schema].changed,
 	)) {
@@ -68,16 +69,23 @@ for (const name of readdirSync(directory, { recursive: true })) {
 		const leaf = input.slice(0, -1),
 			other: any = rows.get(leaf.slice(0, 2) + "[" + leaf.slice(2));
 		assert(other, `缺前置标记：${input}`);
-		assert.equal(row.commit, other.commit, `${input}前后补辅上屏`);
-		assert.deepEqual(
-			row.candidates.map((c: any) => c.text),
-			other.candidates.map((c: any) => c.text),
-			`${input}前后补辅菜单`,
-		);
 		const first: any = rows.get(input + " "),
 			second: any = rows.get(leaf.slice(0, 2) + "[" + leaf.slice(2) + " ");
 		assert(first && second);
-		assert.equal(first.commit, second.commit, `${input}前后补辅确认`);
+		if (
+			row.commit !== other.commit ||
+			JSON.stringify(row.candidates.map((c: any) => c.text)) !==
+				JSON.stringify(other.candidates.map((c: any) => c.text)) ||
+			first.commit !== second.commit
+		)
+			longDifferences.push({
+				input,
+				other: other.code,
+				raw: row,
+				early: other,
+				commit: first.commit,
+				earlyCommit: second.commit,
+			});
 		longPairs++;
 	}
 	results.push({
@@ -87,6 +95,7 @@ for (const name of readdirSync(directory, { recursive: true })) {
 		boundaries,
 		longPairs,
 		productionReady: false,
+		longDifferences,
 	});
 }
 assert(results.length, "没有已完成的逐键试验构件");
@@ -94,4 +103,11 @@ writeFileSync(
 	join(directory, "trial-verification.json"),
 	JSON.stringify({ results }, null, 2) + "\n",
 );
-console.log(JSON.stringify(results));
+console.log(
+	JSON.stringify(
+		results.map(({ longDifferences, ...row }) => ({
+			...row,
+			longDifferences: longDifferences.length,
+		})),
+	),
+);

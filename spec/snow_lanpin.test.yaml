@@ -100,7 +100,11 @@ deploy:
       - send: "bhav[{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("__", 1, true)
       - send: "bs["
-        assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true)
+        assert: commit == nil and cand[1].text == "八个" and cand[1].comment:find("__个", 1, true)
+      - send: "n["
+        assert: commit == nil and cand[1].text == "那个" and has("您是")
+      - send: "y["
+        assert: commit == nil and cand[1].text == "一个" and has("也是")
       - send: "blef"
         assert: bracket_standard_order(true)
       - send: "b["

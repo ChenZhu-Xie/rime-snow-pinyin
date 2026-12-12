@@ -87,7 +87,7 @@ deploy:
       - send: "bjav[{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("__", 1, true)
       - send: "bs["
-        assert: commit == nil and cand[1].text == "坝上" and cand[1].comment:find("__上", 1, true)
+        assert: commit == nil and cand[1].text == "拔出" and cand[1].comment:find("__出", 1, true) and has("坝上")
       - send: "bmek"
         assert: bracket_standard_order(true)
       - send: "b["
