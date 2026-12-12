@@ -156,9 +156,10 @@ deploy:
         assert: commit == nil and cand[1].text == "乙"
   auxiliary_literal_exclusion:
     tests:
-      - send: "xdii"
-        assert: (commit == nil and cand[1].text == "藕" and not has("O") and not has("o")) or error(failure_probe())
+      # xdi 固顶为「些」，xdii 先出现「偶」；补第三辅后「藕」成为首选。
       - send: "xdiiv"
+        assert: (commit == nil and cand[1].text == "藕" and not has("O") and not has("o")) or error(failure_probe())
+      - send: "xdiivv"
         assert: commit == nil and has("藕") and not has("O") and not has("o")
       - send: "xgvvi"
         assert: (commit == nil and has("垶") and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
