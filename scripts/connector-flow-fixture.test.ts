@@ -82,4 +82,51 @@ test("真实后继边界节省一个确认键，残留菜单不同则必须保�
 		.reports[0];
 	expect(r.keys).toBe(6);
 	expect(r.saved).toBe(0);
+	const plan = JSON.parse(readFileSync(join(dir, "plan.json"), "utf8"));
+	plan.schemas.fixture.cases[0].after = plan.schemas.fixture.cases[0].before;
+	save("plan.json", plan);
+	const baseline = join(dir, "baseline");
+	mkdirSync(baseline);
+	const manifest = JSON.parse(
+		readFileSync(join(samples, "manifest.json"), "utf8"),
+	);
+	save("baseline/manifest.json", manifest);
+	writeFileSync(
+		join(baseline, "observations.jsonl"),
+		[rows[2], { ...rows[0], candidates: [{ text: "不应复用的连接" }] }]
+			.map((row) => JSON.stringify(row))
+			.join("\n") + "\n",
+	);
+	writeFileSync(
+		join(samples, "observations.jsonl"),
+		rows
+			.filter((row) => row.code !== "b")
+			.map((row) => JSON.stringify(row))
+			.join("\n") + "\n",
+	);
+	const after = () =>
+		spawnSync(
+			process.execPath,
+			[
+				rootPath("scripts/experiments/check-connector-flow.ts"),
+				join(dir, "plan.json"),
+				samples,
+				"after",
+				"1.17.0",
+				baseline,
+			],
+			{ cwd: ROOT, encoding: "utf8" },
+		);
+	expect(after().status).toBe(0);
+	r = JSON.parse(readFileSync(join(dir, "after-1.17.0.json"), "utf8"))
+		.reports[0];
+	expect(r.ordinaryReuseProof.count).toBe(1);
+	writeFileSync(
+		join(samples, "observations.jsonl"),
+		rows
+			.filter((row) => row.code !== "b" && row.code !== "b[")
+			.map((row) => JSON.stringify(row))
+			.join("\n") + "\n",
+	);
+	expect(after().status).not.toBe(0);
 });
