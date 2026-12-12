@@ -38,7 +38,38 @@ script: |
     return value == bracket_standard
   end
 
+  function connection_navigation(remember)
+    local state = { tostring(commit), tostring(preedit) }
+    for _, candidate in ipairs(cand) do state[#state + 1] = candidate.text .. "/" .. candidate.comment end
+    local value = table.concat(state, "|")
+    if remember then connection_navigation_state = value; return commit ~= nil end
+    return value == connection_navigation_state
+  end
+
 deploy:
+  connection_navigation:
+    tests:
+      - send: "b[{Down} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j}{Control+k} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Down}{Up}{Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+l}{Control+h} "
+        assert: connection_navigation(false)
+      - send: "b[{Page_Down}{Page_Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+comma}{Control+m} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Up}{BackSpace} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j}{Control+k}{BackSpace} "
+        assert: connection_navigation(false)
+
   auxiliary_display:
     tests:
       - send: bav

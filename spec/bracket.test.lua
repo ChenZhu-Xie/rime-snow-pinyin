@@ -13,7 +13,7 @@ local context = { input = "b", caret_pos = 1 }
 function context:get_property(k) return properties[k] or "" end
 function context:set_property(k, v) properties[k] = v end
 function context:get_option(k) return options[k] or false end
-function context:refresh_non_confirmed_composition() end
+function context:refresh_non_confirmed_composition() self.refreshes = (self.refreshes or 0) + 1 end
 function context:push_input(s) self.input = self.input .. s; self.caret_pos = #self.input; segment._end = #self.input end
 function context:pop_input(n) self.input = self.input:sub(1, #self.input - n); self.caret_pos = #self.input; segment._end = #self.input end
 function context:clear() self.input = ""; self.caret_pos = 0; segment._end = 0 end
@@ -50,6 +50,30 @@ local function input(code)
 end
 assert(bracket.processor.func(key("["), env) == snow.kAccepted and #commits == 0)
 assert(menu()[1].text == "不是" and #emitted == 3, "是桶非空时，上桶不参与，所有候选可选")
+local function navigation_keeps_binding()
+  local original_input, original_shape = context.input, context:get_property("shape_input")
+  local original_refreshes, original_selection = context.refreshes, segment.selected_index
+  local original_base = context:get_property("snow_bracket_base")
+  local original_binding = context:get_property("snow_bracket")
+  for _, modifier in ipairs({ "ctrl", "alt", "super" }) do
+    for _, code in ipairs({ "j", "k", "h", "l", "m", ",", 0xffe3, 0xffe9, 0xffeb }) do
+      local event = key(code)
+      event[modifier] = function() return true end
+      assert(bracket.processor.func(event, env) == snow.kNoop)
+      assert(context:get_property("snow_bracket") == original_binding and context:get_property("snow_bracket_base") == original_base,
+        "组合键不能清除连接或其撤销基码")
+      assert(context.input == original_input and context:get_property("shape_input") == original_shape
+        and context.refreshes == original_refreshes and segment.selected_index == original_selection,
+        "组合键不能编辑输入、刷新菜单或重置选中项")
+    end
+  end
+  for _, code in ipairs({ 0xff52, 0xff54, 0xff55, 0xff56 }) do
+    assert(bracket.processor.func(key(code), env) == snow.kNoop)
+    assert(context:get_property("snow_bracket") == original_binding and context.refreshes == original_refreshes,
+      "原生上下及翻页键保留连接菜单")
+  end
+end
+navigation_keeps_binding()
 local hint = require "snow.hint"
 local original = emitted
 emitted = {}
@@ -63,6 +87,7 @@ bracket.processor.func(key(snow.kBackSpace), env)
 input("bh"); bracket.processor.func(key("["), env)
 bracket.processor.func(key("v"), env)
 assert(properties.shape_input == "v" and context.input == "bh", "21×21 补辅不能塞进主音码")
+navigation_keeps_binding()
 assert(menu()[1].text == "不是" and #emitted == 1, "补辅按实际字形过滤，不能混用同音字的形码")
 assert(emitted[1].preedit == "bhV·[", "单字连接的形辅同样大写第一辅")
 bracket.processor.func(key(snow.kBackSpace), env)

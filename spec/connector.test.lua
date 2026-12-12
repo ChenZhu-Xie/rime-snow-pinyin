@@ -47,6 +47,30 @@ ctx.input = "s";ctx.caret_pos = 1;segment._end = 1
 assert(connector.processor.func(key("]"), env) == snow.kNoop, "right bracket must reach single-character repetition")
 assert(connector.processor.func(key("["), env) == snow.kAccepted)
 assert(ctx:get_property("snow_connector") == "[" and #output == 0)
+local function navigation_keeps_binding()
+  local original_input, original_shape = ctx.input, ctx:get_property("shape_input")
+  local original_refreshes, original_selection = ctx.refreshes, segment.selected_index
+  local original_base = ctx:get_property("snow_connector_base")
+  local original_binding = ctx:get_property("snow_connector")
+  for _, modifier in ipairs({ "ctrl", "alt", "super" }) do
+    for _, code in ipairs({ "j", "k", "h", "l", "m", ",", 0xffe3, 0xffe9, 0xffeb }) do
+      local event = key(code)
+      event[modifier] = function() return true end
+      assert(connector.processor.func(event, env) == snow.kNoop)
+      assert(ctx:get_property("snow_connector") == original_binding and ctx:get_property("snow_connector_base") == original_base,
+        "组合键不能清除连接或其撤销基码")
+      assert(ctx.input == original_input and ctx:get_property("shape_input") == original_shape
+        and ctx.refreshes == original_refreshes and segment.selected_index == original_selection,
+        "组合键不能编辑输入、刷新菜单或重置选中项")
+    end
+  end
+  for _, code in ipairs({ 0xff52, 0xff54, 0xff55, 0xff56 }) do
+    assert(connector.processor.func(key(code), env) == snow.kNoop)
+    assert(ctx:get_property("snow_connector") == original_binding and ctx.refreshes == original_refreshes,
+      "原生上下及翻页键保留连接菜单")
+  end
+end
+navigation_keeps_binding()
 connector.processor.func(key("a"), env)
 assert(ctx.input == "sa" and ctx:get_property("snow_connector") == "[")
 connector.processor.func(key(snow.kBackSpace), env)
@@ -59,8 +83,10 @@ ctx.input = "x";ctx.caret_pos = 1;segment._end = 1
 ctx.options.connector_mode = true
 assert(connector.processor.func(key("J"), env) == snow.kAccepted)
 assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
+navigation_keeps_binding()
 connector.processor.func(key("a"), env)
 assert(ctx.input == "xa" and #output == 0)
+navigation_keeps_binding()
 connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "x" and ctx:get_property("snow_connector") == "j" and #output == 0)
 connector.processor.func(key(snow.kBackSpace), env)
