@@ -1,7 +1,8 @@
 -- 单字连接静态查询
--- 按实际读音和单字形辅筛选，桶间先是后上，桶内按系统词频，不读写用户词典。
+-- 按实际读音和单字形辅筛选，桶间硬回退，桶内按系统词频，不读写用户词典。
 
 local snow = require "snow.snow"
+local settings = require "snow.bracket_config"
 local query = {}
 
 ---@class BracketQueryEnv: Env
@@ -21,6 +22,7 @@ end
 
 ---@param env BracketQueryEnv
 function query.load(env)
+  env.bracket_config = env.bracket_config or assert(settings[env.engine.schema.schema_id], "Missing bracket configuration")
   if env.bracket_routes then return end
   env.bracket_routes = read(env.engine.schema.schema_id)
   env.bracket_words = {}
@@ -29,6 +31,11 @@ function query.load(env)
     env.bracket_words[code] = env.bracket_words[code] or {}
     env.bracket_words[code][word] = tonumber(weight) or 0
   end
+end
+
+function query.default(env)
+  query.load(env)
+  return env.bracket_config.default
 end
 
 ---@param env BracketQueryEnv
@@ -64,11 +71,17 @@ function query.candidates(env, input)
   if env.bracket_result_input == input then return env.bracket_result end
   local routes = query.routes(env, input)
   local result = {}
-  for _, tail in ipairs({ { "是", "shi4" }, { "上", "shang4" } }) do
+  for _, bucket in ipairs(env.bracket_config.buckets) do
     local words = {}
-    for reading, route in pairs(routes) do
-      for word, weight in pairs(env.bracket_words[reading .. " " .. tail[2]] or {}) do
-        if route.characters[snow.sub(word, 1, 1)] then words[word] = math.max(words[word] or weight, weight) end
+    for _, tail in ipairs(bucket) do
+      for _, last in ipairs(env.bracket_config.roles[tail]) do
+        for reading, route in pairs(routes) do
+          for word, weight in pairs(env.bracket_words[reading .. " " .. last] or {}) do
+            if snow.sub(word, -1, -1) == tail and route.characters[snow.sub(word, 1, 1)] then
+              words[word] = math.max(words[word] or weight, weight)
+            end
+          end
+        end
       end
     end
     for word, weight in pairs(words) do result[#result + 1] = { text = word, weight = weight } end
@@ -76,7 +89,7 @@ function query.candidates(env, input)
       table.sort(result, function(a, b)
         return a.weight > b.weight or a.weight == b.weight and a.text > b.text
       end)
-      while #result > 6 do table.remove(result) end
+      while #result > env.bracket_config.limit do table.remove(result) end
       break
     end
   end

@@ -198,8 +198,9 @@ function filter.func(translation, env)
     local count = 0
     for core in translation:iter() do
       if core._end == #context.input and utf8.len(core.text) == 1 and core.text:match("^[^%w%p%s]+$") then
-        local text = core.text .. "是"
-        emit(text, "bracket_fallback", "是", core.comment ~= "" and " " .. core.comment or "")
+        local tail = query.default(env.bracket_query)
+        local text = core.text .. tail
+        emit(text, "bracket_fallback", tail, core.comment ~= "" and " " .. core.comment or "")
         count = count + 1
         if count == 6 then break end
       end

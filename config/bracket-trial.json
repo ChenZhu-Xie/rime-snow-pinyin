@@ -1,0 +1,130 @@
+{
+	"candidateLimit": 6,
+	"schemas": {
+		"snow_landao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上"
+				]
+			]
+		},
+		"snow_lanpin": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上"
+				]
+			]
+		},
+		"snow_liandao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上"
+				]
+			]
+		},
+		"snow_jiandao": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上"
+				]
+			]
+		},
+		"snow_sanpin": {
+			"default": "是",
+			"roles": [
+				{
+					"char": "是",
+					"readings": [
+						"shi4"
+					]
+				},
+				{
+					"char": "上",
+					"readings": [
+						"shang4"
+					]
+				}
+			],
+			"buckets": [
+				[
+					"是"
+				],
+				[
+					"上"
+				]
+			]
+		}
+	}
+}
