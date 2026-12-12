@@ -296,7 +296,8 @@ deploy:
       - send: eBrWfS
         assert: has("输入法")
       # 本词不在原词典；本部署先缓冲组合并学习，再验证含字母 X 载体的简拼。
-      - send: "o dmouao lxo xw2mv  dlxm"
+      # dm 固顶「蹲」已让位，dmo 首选「哆」即停止补辅；梦使用声辅 mv。
+      - send: "o dmo lxo xw2mv  dlxm"
         assert: (cand[1].text == "哆啦A梦" and commit == "哆啦A梦") or error(failure_probe())
   letters_and_numbers:
     tests:
