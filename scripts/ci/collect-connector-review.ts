@@ -70,7 +70,11 @@ if (process.env.CONNECTOR_CODES_JSON) {
 	requests.clear();
 	for (const code of custom) requests.add(code);
 }
-const codes = [...requests];
+const codes = [...requests].sort(
+	(a, b) =>
+		a.replace(/ $/u, "").localeCompare(b.replace(/ $/u, "")) ||
+		Number(a.endsWith(" ")) - Number(b.endsWith(" ")),
+);
 // Whole-segment replays finish with an empty menu; keep explicit preview controls for the audit.
 if (process.env.CONNECTOR_CASES_FILE) {
 	for (const code of [

@@ -62,16 +62,20 @@ int main(int argc, char** argv) {
     auto session = reuse ? create() : 0;
     std::ifstream input(argv[4]); std::ofstream output(argv[5]);
     if (!input || !output) throw std::runtime_error("Cannot open query files");
-    std::string code; size_t count = 0;
+    std::string code, preview_code; bool preview_active = false; size_t count = 0;
     while (std::getline(input, code)) {
       if (!code.empty() && code.back() == '\r') code.pop_back();
       if (code.empty()) throw std::runtime_error("Empty input");
       if (!reuse) session = create();
-      api->clear_composition(session);
-      if (!drain(api, session).empty()) throw std::runtime_error("Unconsumed commit before request");
-      options(api, session);
+      const bool confirm_preview = reuse && preview_active && code == preview_code + " ";
+      if (!confirm_preview) {
+        api->clear_composition(session);
+        if (!drain(api, session).empty()) throw std::runtime_error("Unconsumed commit before request");
+        options(api, session);
+      }
       std::string committed, preedit; std::vector<std::pair<std::string,std::string>> candidates;
-      for (unsigned char key : code) {
+      const std::string events = confirm_preview ? " " : code;
+      for (unsigned char key : events) {
         if (key < 32 || key > 126 || key == '{' || key == '}') throw std::runtime_error("Only literal ASCII requests supported");
         api->process_key(session, key, key >= 'A' && key <= 'Z' ? 1 : 0);
         // Reading each menu preserves lazy filters' prefix history, as a front end does.
@@ -95,6 +99,8 @@ int main(int argc, char** argv) {
         output << "{\"text\":" << quote(candidates[i].first) << ",\"comment\":" << quote(candidates[i].second) << '}';
       }
       output << "]}\n"; output.flush();
+      preview_code = code;
+      preview_active = committed.empty() && !candidates.empty() && code.back() != ' ';
       if (!reuse) api->destroy_session(session);
       if (++count % 1000 == 0) std::cout << "Observed " << count << " requests\n" << std::flush;
     }

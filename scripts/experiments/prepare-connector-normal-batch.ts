@@ -161,6 +161,7 @@ if (existsSync(cache)) {
 }
 const requests: any = { schemas: {} },
 	proof: any = { runtime, sourceFingerprint: model.sources, schemas: {} };
+const completed: string[] = [];
 for (const schema of schemas) {
 	const s = states[schema],
 		pending: any[] = [],
@@ -210,6 +211,7 @@ for (const schema of schemas) {
 		selected,
 		pruned,
 	};
+	if (pending.length === 0) completed.push(schema);
 	console.log(
 		`${schema}: 已知 ${s.costs.size} 字词；支配 ${pruned.length}，待查 ${pending.length}，本批 ${codes.length}`,
 	);
@@ -218,3 +220,24 @@ const out = join(directory, `normal-${runtime}`);
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "requests.json"), JSON.stringify(requests) + "\n");
 writeFileSync(join(out, "proof.json"), JSON.stringify(proof) + "\n");
+if (completed.length) {
+	const projected = structuredClone(model);
+	projected.schemas = Object.fromEntries(
+		completed.map((schema) => [
+			schema,
+			{
+				...model.schemas[schema],
+				codes: [...states[schema].facts.keys()]
+					.filter(
+						(code: any) =>
+							/^[a-z]+$/u.test(code) && states[schema].facts.has(code + " "),
+					)
+					.sort(),
+			},
+		]),
+	);
+	projected.limits.push(
+		"普通编码按已验证确认路径的组合上界逐项裁剪；仅在潜在改善查询全部完成时输出此模型，证据见 normal proof",
+	);
+	writeFileSync(join(out, "model.json"), JSON.stringify(projected) + "\n");
+}

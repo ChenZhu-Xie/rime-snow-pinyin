@@ -127,6 +127,11 @@ for (const [schema, observed] of contexts) {
 		}
 	};
 	for (const code of [...config.codes, ";", "/"]) {
+		if (
+			process.argv.includes("--calibrate-only") &&
+			(!observed.has(code) || !observed.has(code + " "))
+		)
+			continue;
 		assert(
 			(observed.has(code) && observed.has(code + " ")) ||
 				[";", "/"].includes(code),
