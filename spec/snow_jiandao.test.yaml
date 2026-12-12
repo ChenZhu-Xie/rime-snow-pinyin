@@ -268,7 +268,8 @@ deploy:
       - send: "ekekiiekek"
         assert: cand[1].text == "誓师"
       # 缓冲造词
-      - send: "{Control+b}jpioia mz  jpmz"
+      # jp 固顶「唱」让位后，jpi 首选「常」即停止补辅。
+      - send: "{Control+b}jpi mz  jpmz"
         assert: (cand[1].text == "常毛") or error(failure_probe())
   initial_pair_four_aux:
     tests:
