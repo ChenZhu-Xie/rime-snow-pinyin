@@ -63,3 +63,18 @@ test("三套道系延迟用例覆盖实码固顶、空槽与回删", () => {
 		);
 	}
 });
+
+test("声辅延迟用例按当前归属校验轻声、功能字及补位字", () => {
+	const audit = JSON.parse(
+		readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"),
+	);
+	for (const [schema, mapping] of Object.entries(audit.schemas)) {
+		const characters = (mapping as { characters: Record<string, string> })
+			.characters;
+		for (const row of LATENCY_CASES[schema].filter((item) =>
+			["functional-character", "shengbi", "short-aux-two"].includes(item.id),
+		)) {
+			assert.equal(row.page, characters[row.keys], `${schema}/${row.id}`);
+		}
+	}
+});

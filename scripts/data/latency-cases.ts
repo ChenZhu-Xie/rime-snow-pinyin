@@ -744,7 +744,7 @@ for (const schema of [
 	LATENCY_CASES[schema].push({
 		id: "functional-character",
 		keys: "yu",
-		page: schema === "snow_lanpin" || schema === "snow_sanpin" ? "以" : "用",
+		page: schema === "snow_lanpin" || schema === "snow_sanpin" ? "也" : "用",
 		source: "docs/shengbi.md",
 	});
 }
