@@ -451,6 +451,7 @@ export function buildAlternatives(
 					if (
 						commitOracle &&
 						process.env.BENCHMARK_PHYSICAL === "1" &&
+						process.env.BENCHMARK_LEGACY_NO_OPT !== "1" &&
 						terminalConnectorDominated(
 							alternatives.get(generated.word) ?? [],
 							alternative.displayCode + trigger,

@@ -23,11 +23,13 @@ const ids = [
 	"huandao",
 	"classic-shape",
 	"classic-tone",
+	"sbxh",
+	"flypy",
 ];
-const [id, outputArg = "output/ckt-v6-multidomain-v1"] = process.argv.slice(2);
+const [id, outputArg = "output/ckt-v6-multidomain-v2"] = process.argv.slice(2);
 assert.ok(
 	id === "--check" || ids.includes(id),
-	"Only the ten internal schemes are allowed",
+	"Only the twelve supported benchmark schemes are allowed",
 );
 const base = resolve(outputArg);
 const hash = (bytes: string | Buffer) =>
@@ -46,7 +48,20 @@ assert.deepEqual(
 	prepared.corpora.map((c: any) => c.id),
 	lock.domainIds,
 );
-for (const c of prepared.corpora) {
+const requestedDomains = process.env.BENCHMARK_DOMAINS
+	? process.env.BENCHMARK_DOMAINS.split(",")
+			.map((s) => s.trim())
+			.filter(Boolean)
+	: undefined;
+if (requestedDomains) {
+	assert.ok(requestedDomains.length > 0, "BENCHMARK_DOMAINS cannot be empty");
+	for (const domain of requestedDomains)
+		assert.ok(lock.domainIds.includes(domain), `Unknown domain: ${domain}`);
+}
+const selectedCorpora = requestedDomains
+	? prepared.corpora.filter((c: any) => requestedDomains.includes(c.id))
+	: prepared.corpora;
+for (const c of selectedCorpora) {
 	assert.equal(
 		c.sample.hanCharacters,
 		c.sample.segments.reduce((n: number, t: string) => n + [...t].length, 0),
@@ -56,14 +71,18 @@ for (const c of prepared.corpora) {
 	);
 }
 const sampleSha256 = hash(
-	JSON.stringify(prepared.corpora.map((c: any) => ({ id: c.id, ...c.sample }))),
+	JSON.stringify(selectedCorpora.map((c: any) => ({ id: c.id, ...c.sample }))),
 );
-const scope = {
+const scope: Record<string, unknown> = {
 	corpusSha256: lock.corpusSha256,
 	sampleSha256,
 	wrapperSha256: hash(readFileSync(import.meta.path)),
 	physical: "1",
 	shortest: "0",
+	...(requestedDomains
+		? { domains: selectedCorpora.map((c: any) => c.id) }
+		: {}),
+	...(process.env.BENCHMARK_LEGACY_NO_OPT === "1" ? { legacyNoOpt: true } : {}),
 };
 mkdirSync(base, { recursive: true });
 const scopeFile = join(base, "corpus-scope.json");
@@ -84,14 +103,17 @@ if (id === "--check")
 	console.log(
 		JSON.stringify({
 			scope,
-			domains: prepared.corpora.length,
-			hanCharacters: prepared.corpora.reduce(
+			domains: selectedCorpora.length,
+			hanCharacters: selectedCorpora.reduce(
 				(n: number, c: any) => n + c.sample.hanCharacters,
 				0,
 			),
 		}),
 	);
 else {
+	const selectedDomainIds = requestedDomains
+		? selectedCorpora.map((c: any) => c.id)
+		: undefined;
 	plugin({
 		name: "frozen-multidomain",
 		setup(builder) {
@@ -105,7 +127,13 @@ else {
 				);
 				const marker = "for (const group of groups)";
 				assert.ok(source.includes(marker));
-				source = source.replace(marker, "groups.splice(0, 1);\n" + marker);
+				const domainFilter = selectedDomainIds
+					? `const __selectedDomains = new Set(${JSON.stringify(selectedDomainIds)});\ngroups.splice(0, groups.length, ...groups.filter((g) => __selectedDomains.has(g.id)));\n`
+					: "";
+				source = source.replace(
+					marker,
+					`groups.splice(0, 1);\n${domainFilter}${marker}`,
+				);
 				const contract =
 					'.update(readFileSync(join(output, "production-inputs.json")))';
 				assert.equal(source.split(contract).length, 2);

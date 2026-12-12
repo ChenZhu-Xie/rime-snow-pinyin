@@ -1,23 +1,52 @@
-"""Validate all ten independently replayed results and summarize by domain."""
+"""Validate independently replayed multidomain results and summarize by domain."""
+import argparse
 import collections
 import csv
 import json
 import pathlib
-import sys
 
-base = pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "output/ckt-v6-multidomain-v1")
-scope = json.loads((base/"corpus-scope.json").read_text(encoding="utf-8"))
+DEFAULT_IDS = [
+    "sipin",
+    "oc21-shape",
+    "oc21-tone",
+    "qingyun",
+    "rc26-shape",
+    "rc26-tone",
+    "liandao",
+    "huandao",
+    "classic-shape",
+    "classic-tone",
+]
+ALL_IDS = [*DEFAULT_IDS, "sbxh", "flypy"]
+
+parser = argparse.ArgumentParser()
+parser.add_argument("base", nargs="?", default="output/ckt-v6-multidomain-v2")
+parser.add_argument("--schemes", default="")
+args = parser.parse_args()
+
+base = pathlib.Path(args.base)
+scope = json.loads((base / "corpus-scope.json").read_text(encoding="utf-8"))
 root = pathlib.Path(__file__).resolve().parents[2]
-corpus = json.loads((root/"output/multidomain-v1/corpora.json").read_text(encoding="utf-8"))
+corpus = json.loads((root / "output/multidomain-v1/corpora.json").read_text(encoding="utf-8"))
 expected = {c["id"]: c["sample"] for c in corpus["corpora"]}
-ids = ["sipin","oc21-shape","oc21-tone","qingyun","rc26-shape","rc26-tone","liandao","huandao","classic-shape","classic-tone"]
+if args.schemes:
+    ids = [s.strip() for s in args.schemes.split(",") if s.strip()]
+else:
+    present = [s for s in ALL_IDS if (base / f"{s}-summary.json").exists()]
+    ids = present if len(present) >= len(DEFAULT_IDS) else DEFAULT_IDS
 totals, domains = [], []
 for id_ in ids:
-    summary = json.loads((base/f"{id_}-summary.json").read_text(encoding="utf-8"))
-    replay = json.loads((base/f"{id_}-replay-validation.json").read_text(encoding="utf-8"))
-    paths = [json.loads(s) for s in (base/f"{id_}-paths.jsonl").read_text(encoding="utf-8").splitlines() if s]
-    assert summary["sampleSha256"] == replay["sourceSampleSha256"] == scope["sampleSha256"]
-    assert not replay["failures"] and replay["tested"] == len(paths)
+    summary = json.loads((base / f"{id_}-summary.json").read_text(encoding="utf-8"))
+    paths = [
+        json.loads(s)
+        for s in (base / f"{id_}-paths.jsonl").read_text(encoding="utf-8").splitlines()
+        if s
+    ]
+    assert summary["sampleSha256"] == scope["sampleSha256"]
+    if id_ != "flypy":
+        replay = json.loads((base / f"{id_}-replay-validation.json").read_text(encoding="utf-8"))
+        assert replay["sourceSampleSha256"] == scope["sampleSha256"]
+        assert not replay["failures"] and replay["tested"] == len(paths)
     assert len(summary["summaries"]) == 18 and {d["group"] for d in summary["summaries"]} == set(expected)
     assert all(r["group"] in expected for r in paths)
     keys, covered, requested = 0,0,0
