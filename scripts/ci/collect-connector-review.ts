@@ -45,7 +45,7 @@ if (process.env.CONNECTOR_CASES_FILE) {
 			custom.every(
 				(code) =>
 					typeof code === "string" &&
-					/^[\x20-\x7e]{1,60}$/u.test(code) &&
+					/^[\x20-\x7e]{1,1024}$/u.test(code) &&
 					!/[{}]/u.test(code),
 			),
 		"无效诊断请求",
@@ -71,6 +71,19 @@ if (process.env.CONNECTOR_CODES_JSON) {
 	for (const code of custom) requests.add(code);
 }
 const codes = [...requests];
+// Whole-segment replays finish with an empty menu; keep explicit preview controls for the audit.
+if (process.env.CONNECTOR_CASES_FILE) {
+	for (const code of [
+		"b",
+		"b ",
+		"b[",
+		"b[ ",
+		...(["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)
+			? ["bC", "bC "]
+			: []),
+	])
+		if (!codes.includes(code)) codes.push(code);
+}
 const input = join(output, "input.json");
 writeFileSync(
 	input,
@@ -167,6 +180,8 @@ for (const kind of [
 }
 // Reverse and repeat boundaries to catch state inherited from different preceding codes.
 const audit = [...auditCodes, ...auditCodes.toReversed()];
+for (const code of ["b", "b ", "b[", "b[ ", "bC", "bC "])
+	if (codes.includes(code)) audit.push(code);
 const isolated = run("audit-isolated", audit, "isolated");
 const reused = run("audit-reused", audit, "reuse");
 reused.rows.forEach((row: any, i: number) =>
