@@ -6,6 +6,7 @@ import {
 	existsSync,
 	mkdirSync,
 	writeFileSync,
+	rmSync,
 } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { pronunciationCodes } from "../lib/benchmark-schemes";
@@ -79,7 +80,12 @@ for (const area of [
 					`重复采集不一致：${row.schema}/${row.code}`,
 				);
 			s.facts.set(row.code, row);
-			if (row.commit && targets.has(row.commit) && !row.candidates.length) {
+			if (
+				row.commit &&
+				targets.has(row.commit) &&
+				!row.candidates.length &&
+				!row.preedit
+			) {
 				const cost = row.code.length;
 				s.costs.set(
 					row.commit,
@@ -221,6 +227,8 @@ const out = join(directory, `normal-${runtime}`);
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "requests.json"), JSON.stringify(requests) + "\n");
 writeFileSync(join(out, "proof.json"), JSON.stringify(proof) + "\n");
+// 新一轮缺测时不能残留上一轮标成完整的模型。
+rmSync(join(out, "model.json"), { force: true });
 if (completed.length) {
 	const projected = structuredClone(model);
 	projected.schemas = Object.fromEntries(
