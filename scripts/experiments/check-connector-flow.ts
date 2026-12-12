@@ -2,53 +2,104 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
-const [planArg, samplesArg, label, runtime = "1.17.0"] = process.argv.slice(2);
+const [planArg, samplesArg, label, runtime = "1.17.0", ordinaryBaseline] =
+	process.argv.slice(2);
 assert(label === "before" || label === "after");
 const plan = JSON.parse(readFileSync(resolve(planArg), "utf8"));
 assert.equal(plan.runtime, runtime, "连续路径必须使用生成分词时的同一内核");
-const samples = resolve(samplesArg);
 const contexts = new Map<string, Map<string, any>>();
 const manifests = new Map<string, any>();
-for (const name of readdirSync(samples, { recursive: true })) {
-	if (typeof name !== "string" || !name.endsWith("observations.jsonl"))
-		continue;
-	const file = join(samples, name),
-		mp = join(dirname(file), "manifest.json");
-	if (!existsSync(mp)) continue;
-	const m = JSON.parse(readFileSync(mp, "utf8"));
-	if (m.runtime !== runtime || m.collectionContract !== "per-key-menu-v1")
-		continue;
-	assert(m.sessionAudit.isolatedEqualsReused);
-	const allowedTrialChanges = new Set([
-		"lua/snow/bracket.lua",
-		"lua/snow/bracket_query.lua",
-		"lua/snow/brackets/words.txt",
-	]);
-	for (const [path, hash] of Object.entries(plan.sourceFingerprint))
-		if (label === "before" || !allowedTrialChanges.has(path))
-			assert.equal(m.sources[path], hash, `输入资源变化：${path}`);
-	for (const probe of m.probes) {
-		const previous = manifests.get(probe.schema);
-		if (previous)
-			assert.deepEqual(
-				previous.sources,
-				m.sources,
-				"同方案不能混用不同源码的边界事实",
-			);
-		else manifests.set(probe.schema, m);
+const reusedOrdinary = new Map<string, number>();
+for (const samples of samplesArg.split("|").map((p) => resolve(p))) {
+	for (const name of readdirSync(samples, { recursive: true })) {
+		if (typeof name !== "string" || !name.endsWith("observations.jsonl"))
+			continue;
+		const file = join(samples, name),
+			mp = join(dirname(file), "manifest.json");
+		if (!existsSync(mp)) continue;
+		const m = JSON.parse(readFileSync(mp, "utf8"));
+		if (m.runtime !== runtime || m.collectionContract !== "per-key-menu-v1")
+			continue;
+		assert(m.sessionAudit.isolatedEqualsReused);
+		const allowedTrialChanges = new Set([
+			"lua/snow/bracket.lua",
+			"lua/snow/bracket_query.lua",
+			"lua/snow/brackets/words.txt",
+		]);
+		for (const [path, hash] of Object.entries(plan.sourceFingerprint))
+			if (label === "before" || !allowedTrialChanges.has(path))
+				assert.equal(m.sources[path], hash, `输入资源变化：${path}`);
+		for (const probe of m.probes) {
+			const previous = manifests.get(probe.schema);
+			if (previous)
+				assert.deepEqual(
+					previous.sources,
+					m.sources,
+					"同方案不能混用不同源码的边界事实",
+				);
+			else manifests.set(probe.schema, m);
+		}
+		for (const l of readFileSync(file, "utf8").trim().split(/\r?\n/u)) {
+			const row = JSON.parse(l);
+			if (!plan.schemas[row.schema]) continue;
+			const rows = contexts.get(row.schema) ?? new Map();
+			if (rows.has(row.code))
+				assert.deepEqual(
+					rows.get(row.code),
+					row,
+					`来源或重复候选不一致：${row.code}`,
+				);
+			rows.set(row.code, row);
+			contexts.set(row.schema, rows);
+		}
 	}
-	for (const l of readFileSync(file, "utf8").trim().split(/\r?\n/u)) {
-		const row = JSON.parse(l);
-		if (!plan.schemas[row.schema]) continue;
-		const rows = contexts.get(row.schema) ?? new Map();
-		if (rows.has(row.code))
-			assert.deepEqual(
-				rows.get(row.code),
-				row,
-				`来源或重复候选不一致：${row.code}`,
-			);
-		rows.set(row.code, row);
-		contexts.set(row.schema, rows);
+}
+if (ordinaryBaseline) {
+	assert.equal(label, "after", "普通路径复用仅用于只改连接模块的试验");
+	for (const ordinaryRoot of ordinaryBaseline
+		.split("|")
+		.map((p) => resolve(p))) {
+		for (const name of readdirSync(ordinaryRoot, {
+			recursive: true,
+		})) {
+			if (typeof name !== "string" || !name.endsWith("observations.jsonl"))
+				continue;
+			const file = join(ordinaryRoot, name),
+				mp = join(dirname(file), "manifest.json");
+			if (!existsSync(mp)) continue;
+			const m = JSON.parse(readFileSync(mp, "utf8"));
+			if (m.runtime !== runtime || m.collectionContract !== "per-key-menu-v1")
+				continue;
+			assert(m.sessionAudit.isolatedEqualsReused);
+			for (const [path, hash] of Object.entries(plan.sourceFingerprint))
+				assert.equal(m.sources[path], hash, `普通路径原配置变化：${path}`);
+			for (const line of readFileSync(file, "utf8")
+				.split(/\r?\n/u)
+				.filter(Boolean)) {
+				const row = JSON.parse(line);
+				if (
+					!plan.schemas[row.schema] ||
+					!manifests.has(row.schema) ||
+					!/^[a-z;/ ]+$/u.test(row.code)
+				)
+					continue;
+				const rows = contexts.get(row.schema) ?? new Map();
+				if (rows.has(row.code))
+					assert.deepEqual(
+						rows.get(row.code),
+						row,
+						`普通路径复用不等价：${row.code}`,
+					);
+				else {
+					rows.set(row.code, row);
+					reusedOrdinary.set(
+						row.schema,
+						(reusedOrdinary.get(row.schema) ?? 0) + 1,
+					);
+				}
+				contexts.set(row.schema, rows);
+			}
+		}
 	}
 }
 const requests: any = { schemas: {} },
@@ -128,6 +179,14 @@ for (const [schema, value] of Object.entries(plan.schemas) as Array<
 		failures,
 		contract: plan.contract,
 		productionReady: false,
+		ordinaryReuseProof: reusedOrdinary.has(schema)
+			? {
+					count: reusedOrdinary.get(schema),
+					sourceFingerprint: plan.sourceFingerprint,
+					guard:
+						"只允许不含连接键的 a-z;/空格 输入；仅 bracket.lua、bracket_query.lua、brackets/words.txt 可变化，其他既有资源必须相同",
+				}
+			: null,
 		sourceFingerprint: manifests.get(schema).sources,
 		revision: manifests.get(schema).revision,
 	});

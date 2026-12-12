@@ -8,6 +8,9 @@ const directory = resolve(
 );
 const runtime = process.argv[3] ?? "1.17.0";
 const schemas = (process.argv[4] ?? "snow_lanpin,snow_sanpin").split(",");
+const reportMap = process.argv[6]
+	? JSON.parse(readFileSync(resolve(process.argv[6]), "utf8"))
+	: {};
 const model = JSON.parse(readFileSync(join(directory, "model.json"), "utf8"));
 const requests: any = { schemas: {} };
 const plans: any = {
@@ -24,7 +27,9 @@ const plans: any = {
 for (const schema of schemas) {
 	const report = JSON.parse(
 		readFileSync(
-			join(directory, `analysis-${runtime}`, `${schema}.json`),
+			reportMap[schema]
+				? resolve(reportMap[schema])
+				: join(directory, `analysis-${runtime}`, `${schema}.json`),
 			"utf8",
 		),
 	);
@@ -112,7 +117,9 @@ for (const schema of schemas) {
 		`${schema}: ${cases.length} 同覆盖片段，${codes.size} 后继／确认请求`,
 	);
 }
-const out = join(directory, "flow");
+const out = process.argv[5]
+	? resolve(process.argv[5])
+	: join(directory, "flow");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "requests.json"), JSON.stringify(requests) + "\n");
 writeFileSync(join(out, "plan.json"), JSON.stringify(plans) + "\n");
