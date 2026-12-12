@@ -355,7 +355,7 @@ for (const [schema, observed] of contexts) {
 			const variants = reviewNeighbours(
 				original,
 				[...pools.get(key)!.keys()].sort(),
-				key !== "[",
+				key !== "[" || process.argv.includes("--review-bracket-default"),
 			);
 			let winner: ReviewKey | undefined,
 				winnerRoutes: Map<string, { cost: number; input: string }> | undefined,
