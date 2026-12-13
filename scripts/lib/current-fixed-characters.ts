@@ -76,6 +76,7 @@ export function selectCurrentCharacters(
 	length: 1 | 2,
 	reserved: Iterable<string> = [],
 	locked: ReadonlyMap<string, string> = new Map(),
+	softFilterExemptions: ReadonlySet<string> = new Set(),
 ) {
 	type Choice = ReturnType<typeof currentCharacterCandidates>[number];
 	const pools = new Map<string, Choice[]>();
@@ -140,6 +141,8 @@ export function selectCurrentCharacters(
 			}
 		}
 	}
+	const isSoft = (word: string) =>
+		isSoftFilteredShortcutCharacter(word) && !softFilterExemptions.has(word);
 	return new Map([
 		...locked,
 		...[
@@ -151,8 +154,7 @@ export function selectCurrentCharacters(
 							b.weight - a.weight ||
 							(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
 					: (a, b) =>
-							Number(isSoftFilteredShortcutCharacter(a.word)) -
-								Number(isSoftFilteredShortcutCharacter(b.word)) ||
+							Number(isSoft(a.word)) - Number(isSoft(b.word)) ||
 							compareFunctional(a, b),
 				new Set([...reserved, ...locked.values()]),
 			),

@@ -28,15 +28,19 @@ z	在
 ba	把
 bao	吧
 bc	被
+bco	呗
 bd	本
 be	并
+beo	病
 bf	宾
 bi	比
 bj	蹦
 bk	波
 bl	抱
+blo	爆
 blu	包
 bo	办
+bou	版
 bs	变
 bsa	边
 bsi	便
@@ -87,6 +91,7 @@ du	读
 duo	度
 dw	跌
 dx	带
+dxo	呆
 dxu	戴
 dy	抖
 dz	掉
@@ -103,6 +108,7 @@ fg	强
 fgi	抢
 fi	起
 fj	风
+fjo	疯
 fk	佛
 fm	穷
 fo	饭
@@ -132,6 +138,7 @@ gm	供
 go	干
 goa	敢
 gp	贵
+gpo	跪
 gr	管
 gs	挂
 gt	滚
@@ -203,6 +210,7 @@ jy	偶
 jz	叫
 jzu	教
 ka	卡
+kao	咯
 kd	肯
 ke	快
 kee	块
@@ -222,6 +230,7 @@ ku	苦
 kx	开
 ky	口
 la	拉
+lao	啦
 lb	俩
 lc	累
 le	另
@@ -263,9 +272,11 @@ mf	民
 mh	么
 mi	米
 mj	梦
+mji	萌
 mk	摸
 ml	毛
 mo	满
+moo	蛮
 ms	面
 mu	母
 mw	灭
@@ -308,6 +319,7 @@ pk	破
 pl	抛
 po	盘
 ps	片
+psa	骗
 pu	铺
 puo	谱
 pw	撇
@@ -334,6 +346,8 @@ qr	转
 qs	抓
 qt	准
 qu	住
+quo	祝
+quu	煮
 qx	宅
 qy	周
 rd	任
@@ -381,12 +395,15 @@ tr	团
 ts	天
 tt	吞
 tu	图
+tuo	吐
 tw	贴
 tx	太
 ty	头
 tz	跳
 tzu	条
 va	沙
+vao	啥
+vau	杀
 vc	谁
 vd	神
 ve	帅
@@ -412,6 +429,7 @@ wa	呀
 we	赢
 wf	因
 wh	也
+whe	耶
 wi	已
 wia	以
 wie	一 1
@@ -419,12 +437,14 @@ wk	哟
 wl	要
 wlo	咬
 wm	用
+wno	养
 wo	眼
 wp	与
 wpe	于
 wr	远
 wre	元
 wt	云
+wto	晕
 wv	越
 wva	约
 wvu	月
@@ -445,12 +465,14 @@ xy	抽
 xya	丑
 ya	哇
 yb	下
+ybi	瞎
 ybo	吓
 yc	为
 yco	喂
 ycu	微
 yd	问
 ye	醒
+yee	型
 yf	新
 yfi	信
 yfo	心
@@ -473,6 +495,7 @@ yr	选
 ys	先
 yt	寻
 yu	无
+yuo	唔
 yv	学
 yw	写
 ywi	些
@@ -480,6 +503,7 @@ yx	外
 yz	小
 yzu	笑
 za	扎
+zao	咋
 zc	贼
 zd	怎
 zh	则

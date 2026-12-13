@@ -316,8 +316,10 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(liandao.get("ks"), "轴");
 	assert.equal(liandao.get("mt"), "幂");
 	assert.equal(liandao.get("fl"), "肥");
+	assert.equal(liandao.get("fd"), "逢");
 	assert.equal(liandao.get("fe"), "缝");
 	assert.equal(liandao.get("py"), "踹");
+	assert.equal(liandao.get("yl"), "耶");
 	const huandao = readFixed("snow_huandao");
 	assert.equal(huandao.get("dg"), "斗");
 	assert.equal(huandao.get("hs"), "号");
@@ -328,9 +330,11 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(huandao.get("kt"), "轴");
 	assert.equal(huandao.get("mf"), "幂");
 	assert.equal(huandao.get("rx"), "凹");
-	assert.equal(huandao.get("fo"), "逢");
+	assert.equal(huandao.get("fo"), "肥");
 	assert.equal(huandao.get("hb"), "嗨");
 	assert.equal(huandao.get("qc"), "枪");
+	assert.equal(huandao.get("bko"), "病");
+	assert.equal(landao.get("bpo"), "病");
 	const jiandao = readFixed("snow_jiandao");
 	assert.equal(jiandao.get("dd"), "跌");
 	assert.equal(jiandao.get("gj"), "谷");

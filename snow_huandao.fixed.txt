@@ -36,15 +36,19 @@ bj	变
 bja	办
 bji	便
 bk	并
+bko	病
 bl	被
 bm	边
+bmo	呗
 bn	冰
 bo	别
 bp	白
 bq	把
 br	比
 bs	抱
+bso	爆
 bu	板
+buu	版
 bv	逼
 bw	表
 bx	包
@@ -77,6 +81,7 @@ cy	俗
 cz	擦
 da	大
 db	丢
+dbo	呆
 dd	档
 de	挡
 df	地
@@ -119,9 +124,10 @@ fk	份
 fl	费
 fm	非
 fma	飞
+fmo	疯
 fmu	风
 fn	分
-fo	逢
+fo	肥
 fq	法
 ft	否
 fu	反
@@ -137,8 +143,10 @@ gj	干
 gk	过
 gl	更
 gli	贵
+glo	跪
 glu	各
 gm	歌
+gme	哥
 gn	跟
 go	给
 gp	改
@@ -215,6 +223,7 @@ ke	涨
 kf	至
 kg	皱
 kh	住
+kho	祝
 ki	准
 kj	站
 kk	震
@@ -233,6 +242,7 @@ ku	转
 kv	之
 kx	招
 ky	主
+kyu	煮
 kz	抓
 la	辣
 lb	溜
@@ -261,6 +271,7 @@ lw	老
 lwe	聊
 lx	捞
 lz	拉
+lzo	啦
 ma	骂
 me	忙
 mf	幂
@@ -273,18 +284,21 @@ mla	妹
 mm	么
 mn	们
 mo	每
+moi	萌
 mp	买
 mq	码
 mr	米
 ms	冒
 mt	某
 mu	满
+muo	蛮
 mw	毛
 mwu	秒
 my	母
 mz	吗
 mza	妈
 na	弄
+nao	呐
 ne	娘
 nf	逆
 nh	怒
@@ -316,6 +330,7 @@ ph	快
 phe	块
 pi	瓶
 pj	片
+pja	骗
 pk	破
 pl	课
 pm	坑
@@ -326,6 +341,7 @@ poa	陪
 pp	排
 pq	爬
 pqi	卡
+pqo	咯
 pr	皮
 ps	靠
 pt	口
@@ -413,6 +429,7 @@ so	谁
 soa	水
 sp	甩
 sq	耍
+sqo	啥
 sr	时
 st	手
 su	闪
@@ -421,6 +438,7 @@ sw	少
 sx	烧
 sy	属
 sz	刷
+szu	杀
 ta	痛
 tb	偷
 td	烫
@@ -447,6 +465,7 @@ tv	踢
 tw	条
 tx	挑
 ty	图
+tyo	吐
 tz	她
 tzo	它
 va	差
@@ -491,6 +510,7 @@ wq	瓦
 wu	玩
 wuo	完
 wy	无
+wyo	唔
 wz	哇
 xa	下
 xao	吓
@@ -502,6 +522,7 @@ xe	响
 xf	系
 xg	秀
 xi	醒
+xie	型
 xj	线
 xk	性
 xl	谢
@@ -515,10 +536,13 @@ xu	选
 xv	西
 xx	消
 xz	胸
+xzi	瞎
 ya	用
 yb	因
+ybo	晕
 yd	样
 ye	阳
+yeo	养
 yf	亿
 yg	又
 yh	印
@@ -532,6 +556,7 @@ ylu	月
 ym	约
 yn	哟
 yo	也
+yoe	耶
 yp	云
 yq	勇
 yr	已
@@ -560,6 +585,7 @@ zn	租
 zo	嘴
 zp	载
 zq	总
+zqo	咋
 zr	子
 zs	造
 zt	走

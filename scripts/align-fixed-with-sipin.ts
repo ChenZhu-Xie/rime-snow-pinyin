@@ -164,8 +164,15 @@ function baseReferences(
 	targetAlgebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
 	locked = new Map<string, string>(),
+	softFilterExemptions?: ReadonlySet<string>,
 ): Map<string, string> {
-	return selectCurrentCharacters(targetAlgebra, 2, reservedWords, locked);
+	return selectCurrentCharacters(
+		targetAlgebra,
+		2,
+		reservedWords,
+		locked,
+		softFilterExemptions,
+	);
 }
 
 function occupiedBases(targetAlgebra: SpellingAlgebra): Set<string> {
@@ -491,7 +498,13 @@ function alignEligibleFixedContent(fixed: string): string {
 		return generated;
 	}
 	const ones = oneKeyReferences(algebra);
-	const bases = baseReferences(algebra, ones.values());
+	// 仅冰雪鹮道 fo 桶允许「肥」压过「逢」；冰雪兰道 fy 等其他方案仍保留「费」。
+	const bases = baseReferences(
+		algebra,
+		ones.values(),
+		undefined,
+		target.fixed === "snow_huandao.fixed.txt" ? new Set(["肥"]) : undefined,
+	);
 	let generated = render21x26(
 		target.schema.replace(".schema.yaml", ""),
 		"",
