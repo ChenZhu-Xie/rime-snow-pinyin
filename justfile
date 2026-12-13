@@ -18,6 +18,19 @@ benchmark-heatmaps *args:
 brackets *args:
     bun scripts/generate-brackets.ts {{args}}
 
+# 当前字桶复筛：显式传入冻结语料，不在本机运行 Rime。
+connector-review-prepare *args:
+    bun scripts/experiments/prepare-connector-review.ts {{args}}
+
+connector-review-check-model *args:
+    bun scripts/experiments/check-connector-review-model.ts {{args}}
+
+connector-review-analyze *args:
+    bun scripts/experiments/analyze-connector-review.ts {{args}}
+
+connector-review-report *args:
+    bun scripts/experiments/summarize-connector-review.ts {{args}}
+
 # 冷存地址查询与清单核验；只读，--full 重读文件哈希。
 cold-storage *args:
     bun scripts/cold-storage.ts {{args}}

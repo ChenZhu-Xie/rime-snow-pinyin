@@ -13,6 +13,11 @@
 		{
 			"includes": ["data/character-budgeted-probes.json"],
 			"files": { "maxSize": 2097152 }
+		},
+		{
+			"includes": ["data/connector-review-probes.json"],
+			"files": { "maxSize": 8388608 },
+			"formatter": { "enabled": false }
 		}
 	],
 	"formatter": {
