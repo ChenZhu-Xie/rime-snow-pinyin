@@ -123,6 +123,7 @@ export function jointMatchedSlots(
 			} else if (menu.length) {
 				slots.push({
 					stage: "uppercase",
+					unassignedWord: menu[0].word,
 					code,
 					cost: 5,
 					candidates: menu

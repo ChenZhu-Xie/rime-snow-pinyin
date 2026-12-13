@@ -21,6 +21,8 @@ export type StageSlot = {
 	candidates: StageCandidate[];
 	/** 一简／声辅／[ 等已确定结果锁定；无匹配追加也保留组合语义。 */
 	fixed?: boolean;
+	/** 全部候选让位而无可替换首选时，运行时仍保留的原首选。 */
+	unassignedWord?: string;
 };
 export type StageAssignment = {
 	stage: ConnectorStage;
@@ -112,6 +114,22 @@ export type BaselineRoute = {
 	kind: "natural" | "existing-fixed";
 };
 
+/** 归属去重不是删入口：没有可替换候选时，运行时仍输出原首选。 */
+export function physicalStageRoutes(
+	slots: readonly StageSlot[],
+	selected: readonly StageAssignment[],
+) {
+	const byCode = new Map(selected.map((row) => [row.code, row]));
+	return slots.flatMap((slot) => {
+		const choice = byCode.get(slot.code);
+		if (choice) return [choice];
+		const word = slot.unassignedWord ?? slot.candidates[0]?.word;
+		return word
+			? [{ stage: slot.stage, code: slot.code, cost: slot.cost, word }]
+			: [];
+	});
+}
+
 /** 选桶阶段禁止把现有二三简固顶当成不可变的竞争约束。 */
 export function stagedConnectorCosts(
 	baseline: readonly BaselineRoute[],
@@ -144,17 +162,7 @@ export function evaluateConnectorStages(
 ) {
 	const plan = allocateConnectorStages(slots);
 	// 归属去重不是删除实测固定路径；默认追加和 [ 别名仍可实际输入。
-	const physical = [
-		...plan.selected,
-		...slots
-			.filter((slot) => slot.fixed)
-			.map((slot) => ({
-				stage: slot.stage,
-				code: slot.code,
-				cost: slot.cost,
-				word: slot.candidates[0].word,
-			})),
-	];
+	const physical = physicalStageRoutes(slots, plan.selected);
 	const before = stagedConnectorCosts(baseline, physical, "bracket");
 	const uppercase = stagedConnectorCosts(baseline, physical, "uppercase");
 	const complete = stagedConnectorCosts(baseline, physical, "three");

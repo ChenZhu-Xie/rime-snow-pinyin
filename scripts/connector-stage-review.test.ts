@@ -24,6 +24,19 @@ test("固定[语义不得作为可移动候选重筛", () => {
 	).toThrow("固定语义");
 });
 
+test("匹配桶全部让位仍保留原首选，不把未分配入口视为删除", () => {
+	const result = evaluateConnectorStages(
+		[
+			slot("bracket", "abcd[", 6, ["你是"], true),
+			{ ...slot("uppercase", "nS", 4, []), unassignedWord: "你是" },
+		],
+		[],
+		["你是"],
+	);
+	expect(result.blocked.some((entry) => entry.code === "nS")).toBe(true);
+	expect(result.segments[0].uppercase).toBe(4);
+});
+
 test("同层较长默认追加不反抢较短匹配入口，同成本仍保留固定组合", () => {
 	const result = allocateConnectorStages([
 		slot("uppercase", "abM", 5, ["你们"], true),

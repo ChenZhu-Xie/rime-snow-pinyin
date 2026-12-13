@@ -123,6 +123,7 @@ export function observedStageInputs(
 				code,
 				cost: core.length + (key === "[" ? 1 : 2) + 1,
 				fixed,
+				unassignedWord: actual,
 				candidates,
 			});
 		}
