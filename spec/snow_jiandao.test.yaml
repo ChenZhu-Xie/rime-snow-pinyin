@@ -285,7 +285,7 @@ deploy:
         assert: cand[1].text == "三" and has("3")
       - send: qkv
         assert: cand[1].text == "七" and cand[2].text == "7"
-      - send: lg
+      - send: lgv
         assert: cand[1].text == "零" and cand[2].text == "0"
       # 首选后置
       - send: ekek

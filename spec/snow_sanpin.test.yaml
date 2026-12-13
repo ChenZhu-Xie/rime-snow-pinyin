@@ -324,7 +324,7 @@ deploy:
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: wj
         assert: cand[1].text == "五" and cand[2].text == "5"
-      - send: lg
+      - send: lgv
         assert: cand[1].text == "零" and cand[2].text == "0"
       # 首选后置
       - send: ekek

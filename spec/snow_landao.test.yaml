@@ -415,7 +415,7 @@ deploy:
       - send: bc
         assert: (cand[1].text == "别" and cand[2].text == "B" and cand[3].text == "b") or error(failure_probe())
       - send: xg
-        assert: (cand[1].text == "修" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
+        assert: (cand[1].text == "秀" and cand[2].text == "V" and cand[3].text == "v") or error(failure_probe())
       - send: "ry"
         assert: cand[1].text == "二" and cand[2].text == "2"
       - send: sn
@@ -423,7 +423,7 @@ deploy:
       - send: w
         assert: cand[1].text == "我" and not has("3")
       - send: xh
-        assert: cand[1].text == "旬" and cand[2].text == "U" and cand[3].text == "u"
+        assert: cand[1].text == "寻" and cand[2].text == "U" and cand[3].text == "u"
       - send: xw
         assert: cand[1].text == "希望" and cand[2].text == "A" and cand[3].text == "a"
       - send: si

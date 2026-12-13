@@ -290,7 +290,7 @@ deploy:
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       - send: cm
-        assert: cand[1].text == "坡" and has("拼")
+        assert: cand[1].text == "拼" and has("坡")
       - send: qx
         assert: cand[1].text == "秋" and has("掐")
       - send: qn
@@ -368,7 +368,7 @@ deploy:
       # 「一」迁到标准二码 yb，数字别名仍紧随其后。
       - send: "yb2"
         assert: commit == "1"
-      - send: "js2"
+      - send: "jsu2"
         assert: commit == "9"
       - send: "xo"
         assert: (cand[1].text == "写") or error(failure_probe())
@@ -376,7 +376,7 @@ deploy:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
       - send: bmxlcm
-        assert: commit == "冰雪" and cand[1].text == "坡"
+        assert: commit == "冰雪" and cand[1].text == "拼"
       # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
       - send: bmxlbmxl
         assert: commit == "冰雪" and cand[1].text == "冰雪"

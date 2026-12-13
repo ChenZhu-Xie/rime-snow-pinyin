@@ -528,8 +528,8 @@ deploy:
       - send: be
         assert: all_have_length(1) and has("冰") and preedit == "be"
       - send: beo
-        assert: (cand[1].text == "病" and not cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "be 形 O") or error(failure_probe())
-      # 「病」已退出固顶；继续补辅时，「冰」升首选，「病」按短码首选后置。
+        assert: (cand[1].text == "病" and cand[1].comment:find("📌", 1, true) and has("冰") and preedit == "be 形 O") or error(failure_probe())
+      # 「病」已在三级固顶；继续补辅时，「冰」升首选，「病」按短码首选后置。
       - send: beoe
         assert: (cand[1].text == "冰" and rank("病") == 2 and not cand[rank("病")].comment:find("📌", 1, true)) or error(failure_probe())
       # 四码顶的 AU→AUA 中间态不得把「测」顶屏；chvi 为「测试」。

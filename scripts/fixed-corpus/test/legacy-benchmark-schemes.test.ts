@@ -458,7 +458,7 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		["bsu", ["八", "8"], "八", "ba1"],
 		["jqu", ["九", "9"], "九", "jiu3"],
 		["eku", ["十", "10"], "十", "shi2"],
-		["lg", ["零", "0"], "零", "ling2"],
+		["lgv", ["零", "0"], "零", "ling2"],
 	] as const) {
 		assert.equal(candidatesAt(jiandao, code)?.at(-1), expected.at(-1), code);
 		assert.ok(
@@ -479,7 +479,7 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		["bsi", ["八", "8"], "八", "ba1"],
 		["jqu", ["九", "9"], "九", "jiu3"],
 		["ekv", ["十", "10"], "十", "shi2"],
-		["lg", ["零", "0"], "零", "ling2"],
+		["lgv", ["零", "0"], "零", "ling2"],
 	] as const) {
 		assert.equal(candidatesAt(sanpin, code)?.at(-1), expected.at(-1), code);
 		assert.ok(
