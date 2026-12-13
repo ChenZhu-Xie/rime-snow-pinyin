@@ -1,6 +1,7 @@
 # 按当前布局、通用字词与频率独立生成；一简、声辅、声辅辅先行，声声简词避让。
 # 单字
 b	不
+bb	逼
 bd	表
 be	抱
 bf	板
@@ -11,7 +12,7 @@ bk	本
 bl	别
 bm	冰
 bn	帮
-bp	背
+bp	倍
 bq	并
 br	变
 bs	拔
@@ -19,7 +20,7 @@ bt	必
 bw	爸
 bx	吧
 by	棒
-bz	悲
+bz	背
 c	从
 cb	粗
 cd	跑
@@ -29,8 +30,8 @@ cg	此
 ch	踩
 cj	普
 ck	瓶
-cl	赔
-cm	坡
+cl	陪
+cm	拼
 cn	拍
 cp	测
 cq	错
@@ -38,6 +39,7 @@ cr	片
 cs	爬
 ct	次
 cw	怕
+cx	趴
 cy	胖
 cz	催
 d	都
@@ -47,7 +49,7 @@ de	掉
 df	点
 dg	底
 dh	挡
-dj	独
+dj	堵
 dk	懂
 dl	得
 dm	蹲
@@ -68,7 +70,7 @@ ee	剩
 ef	闪
 eg	时
 eh	爽
-ej	数
+ej	属
 ek	神
 el	谁
 em	深
@@ -95,14 +97,14 @@ fr	饭
 fs	法
 fw	富
 g	个
-gb	姑
+gb	估
 gd	搞
 ge	更
 gf	敢
 gh	改
 gj	谷
 gk	滚
-gl	格
+gl	隔
 gm	根
 gn	该
 gp	各
@@ -114,9 +116,9 @@ gx	沟
 gy	怪
 gz	歌
 h	和
-hb	乎
+hb	呼
 hd	横
-he	耗
+he	号
 hf	喊
 hh	行
 hj	胡
@@ -124,6 +126,7 @@ hk	活
 hl	回
 hm	婚
 hn	慌
+hp	吓
 hq	或
 hr	换
 hs	滑
@@ -139,13 +142,13 @@ jf	剪
 jg	急
 jh	讲
 jk	仅
-jl	姐
+jl	觉
 jm	金
 jn	间
 jp	借
 jq	近
 jr	见
-js	九 9
+js	久
 jt	既
 jw	救
 jx	家
@@ -161,15 +164,15 @@ kh	宅
 kj	主
 kk	准
 kl	者
-km	终
+km	捉
 kn	装
 kq	种
 kr	站
-ks	扎
+ks	轴
 kt	至
 kw	住
 kx	抓
-ky	幢
+ky	撞
 kz	着
 l	来
 ld	冷
@@ -180,7 +183,7 @@ lh	两
 lk	零 0
 ll	雷
 lp	累
-lq	落
+lq	另
 lr	乱
 ls	俩
 lt	利
@@ -189,7 +192,7 @@ lx	拉
 ly	亮
 m	没
 md	毛
-me	帽
+me	冒
 mf	满
 mg	米
 mh	忙
@@ -197,11 +200,11 @@ mj	母
 mk	门
 ml	美
 mm	摸
-mp	妹
+mp	灭
 mq	命
 mr	面
 ms	某
-mt	密
+mt	幂
 mw	骂
 mx	妈
 my	卖
@@ -231,15 +234,15 @@ pg	迟
 ph	床
 pj	处
 pk	重
-pl	捶
-pm	春
+pl	扯
+pm	戳
 pn	穿
 pp	撤
 pq	趁
 pr	串
 ps	丑
-pw	臭
-px	差
+pw	差
+px	抽
 pz	车
 q	去
 qb	期
@@ -252,7 +255,7 @@ qk	请
 ql	且
 qm	清
 qn	千
-qp	切
+qp	却
 qq	亲
 qr	欠
 qs	求
@@ -263,7 +266,7 @@ qz	缺
 r	人
 rd	儿
 re	二 2
-rf	俺
+rf	软
 rh	矮
 rk	哦
 rl	额
@@ -289,7 +292,7 @@ sk	锁
 sl	渴
 sm	空
 sn	开
-sp	碎
+sp	课
 sq	送
 sr	算
 ss	卡
@@ -306,13 +309,13 @@ tf	谈
 tg	提
 th	躺
 tj	图
-tk	停
+tk	挺
 tl	铁
 tm	听
 tn	天
 tp	特
 tq	痛
-tr	叹
+tr	探
 ts	头
 tt	替
 tw	透
@@ -321,17 +324,17 @@ ty	烫
 tz	贴
 w	我
 wf	玩
-wh	亡
+wh	网
 wj	五 5
 wk	文
-wl	伪
+wl	唯
 wm	喔
 wn	歪
 wp	喂
 wq	问
 wr	万
 ws	瓦
-ww	雾
+ww	勿
 wx	哇
 wy	忘
 wz	危
@@ -370,7 +373,7 @@ yx	压
 yy	样
 yz	约
 z	在
-zb	资
+zb	租
 zd	早
 ze	造
 zf	咱
@@ -387,9 +390,12 @@ zr	赞
 zs	走
 zt	字
 zw	奏
+zx	扎
 zy	藏
 bna	边
 bri	便
+cjo	谱
+cmo	喷
 cqv	破
 dbi	低
 ddi	倒
@@ -402,6 +408,7 @@ dzu	的
 ela	水
 ewu	受
 exa	刷
+eyi	帅
 gfu	管
 gpi	贵
 hhv	黄
@@ -410,17 +417,23 @@ hko	火
 hqo	恨
 hwv	画
 hzo	喝
+jla	姐
 jra	贱
 jri	件
 kzu	追
 ldu	老
 ldv	聊
+lra	练
 lsu	留
 lsv	楼
 lza	了
 mdu	秒
+mpa	妹
 nsi	拿
+pzo	吹
 qko	情
+qsv	球
+rfi	俺
 rmo	噢
 rpo	呃
 rpu	饿
@@ -428,6 +441,7 @@ rqa	弱
 snv	三 3
 tdu	条
 wfo	完
+wzu	微
 xmo	心
 ydo	咬
 ydv	于
@@ -1086,6 +1100,7 @@ zvv	昨天
 lwo	六 6
 qbv	七 7
 bxu	八 8
+jsu	九 9
 egu	十 10
 # 字母
 bc	包 B b
@@ -1097,7 +1112,7 @@ gc	高 G g
 hc	哼 H h
 jc	交 J j
 kc	招 K k
-lc	∅ L l
+lc	捞 L l
 mc	∅ M m
 nc	∅ N n
 pc	超 P p
@@ -1111,6 +1126,6 @@ xd	小 O o
 xg	喜 V v
 xh	响 U u
 xl	学 I i
-xw	夏 A a
+xw	秀 A a
 yc	腰 Y y
 zc	遭 Z z

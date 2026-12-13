@@ -2,6 +2,7 @@ import { shortcutScore } from "./shortcut-preference";
 import {
 	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
+	isSoftFilteredShortcutCharacter,
 } from "./fixed-vocabulary";
 
 export interface ThreeKeyFixedCandidate {
@@ -18,6 +19,8 @@ function compareCandidates(
 	b: ThreeKeyFixedCandidate,
 ) {
 	return (
+		Number(isSoftFilteredShortcutCharacter(a.word)) -
+			Number(isSoftFilteredShortcutCharacter(b.word)) ||
 		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
 		b.weight - a.weight ||
 		(a.sipinLevel ?? 100) - (b.sipinLevel ?? 100) ||

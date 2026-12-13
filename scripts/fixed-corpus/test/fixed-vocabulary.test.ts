@@ -5,9 +5,11 @@ import {
 	filterGeneralFixedContent,
 	fixedWordEligibility,
 	generalCharacterPriority,
+	isCoreFixedCharacter,
 	isExcludedShortcutCharacter,
 	isGeneralFixedFile,
 	isGeneralFixedWord,
+	isSoftFilteredShortcutCharacter,
 	normalizeFixedSections,
 } from "../../lib/fixed-vocabulary";
 import { selectThreeKeyFixed } from "../../lib/three-key-fixed";
@@ -183,5 +185,34 @@ test("候选黑名单字不参与二简与三级单字固顶频率比较，词�
 			[],
 		),
 		new Map([["dzu", "跌"]]),
+	);
+});
+
+test("软过滤字同桶降级且不腾空，二三简扩展白名单不改变核心单字池", () => {
+	assert.equal(isGeneralFixedWord("却"), true);
+	assert.equal(isCoreFixedCharacter("却"), false);
+	assert.equal(isGeneralFixedWord("凹"), true);
+	assert.equal(isCoreFixedCharacter("凹"), false);
+	assert.equal(isSoftFilteredShortcutCharacter("谷"), false);
+	assert.equal(isSoftFilteredShortcutCharacter("古"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("逼"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("姐"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("泥"), true);
+	assert.deepEqual(
+		selectThreeKeyFixed(
+			[
+				{ code: "jwa", word: "姐", reading: "jie3", weight: 13717 },
+				{ code: "jwa", word: "接", reading: "jie1", weight: 7347 },
+			],
+			[],
+		),
+		new Map([["jwa", "接"]]),
+	);
+	assert.deepEqual(
+		selectThreeKeyFixed(
+			[{ code: "nga", word: "泥", reading: "ni2", weight: 2251 }],
+			[],
+		),
+		new Map([["nga", "泥"]]),
 	);
 });

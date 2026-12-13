@@ -90,7 +90,7 @@ fr	全
 fs	前
 ft	群
 fu	副
-fv	缺
+fv	却
 fw	且
 fy	否
 fz	瞧
@@ -142,12 +142,12 @@ jk	哦
 jl	熬
 jo	按
 jp	句
-jq	救
+jq	久
 jr	卷
 js	见
 jt	均
 jv	觉
-jw	姐
+jw	接
 jx	爱
 jy	偶
 jz	叫
@@ -160,7 +160,7 @@ kj	坑
 kk	阔
 kl	靠
 km	空
-ko	坎
+ko	砍
 kp	亏
 kr	款
 ks	夸
@@ -171,7 +171,7 @@ ky	口
 la	拉
 lb	俩
 lc	累
-le	零 0
+le	另
 lf	林
 lg	亮
 lh	乐
@@ -179,7 +179,7 @@ li	里
 lj	冷
 lk	落
 ll	老
-lm	弄
+lm	龙
 lo	蓝
 lp	绿
 lq	留
@@ -204,7 +204,7 @@ mk	摸
 ml	毛
 mo	满
 ms	面
-mu	木
+mu	母
 mw	灭
 mx	买
 my	某
@@ -216,11 +216,11 @@ ne	宁
 nf	您
 ng	娘
 nh	呢
-ni	泥
+ni	逆
 nj	能
 nk	诺
 nl	闹
-nm	浓
+nm	弄
 no	难
 np	女
 nq	扭
@@ -230,10 +230,10 @@ nu	怒
 nw	捏
 nx	乃
 pa	怕
-pc	赔
-pd	盆
+pc	陪
+pd	喷
 pe	瓶
-pf	品
+pf	拼
 pi	皮
 pj	碰
 pk	破
@@ -246,11 +246,12 @@ px	拍
 pz	票
 qa	查
 qd	真
+qe	拽
 qg	装
 qh	着
 qi	只
 qj	正
-qk	桌
+qk	捉
 ql	找
 qm	中
 qo	站
@@ -309,7 +310,7 @@ tz	跳
 va	沙
 vc	谁
 vd	神
-ve	摔
+ve	帅
 vg	双
 vh	设
 vi	时
@@ -346,9 +347,9 @@ xm	重
 xn	长
 xo	缠
 xr	穿
-xt	春
+xt	纯
 xu	出
-xy	丑
+xy	抽
 ya	哇
 yb	下
 yc	为
@@ -362,10 +363,10 @@ ym	胸
 yn	往
 yo	玩
 yp	需
-yq	修
+yq	秀
 yr	选
 ys	先
-yt	旬
+yt	寻
 yu	无
 yv	学
 yw	写
@@ -764,6 +765,7 @@ zwa	作用
 zwe	足以
 zwu	怎样
 # 数字
+lee	零 0
 wii	一 1
 jca	二 2
 sia	四 4
@@ -778,7 +780,7 @@ xe	∅ A a
 bn	帮 B b
 cn	藏 C c
 db	∅ D d
-xp	捶 E e
+xp	吹 E e
 fn	放 F f
 gn	刚 G g
 hn	行 H h
@@ -797,6 +799,6 @@ tn	躺 T t
 xg	床 U u
 vn	上 V v
 wn	样 W w
-xk	∅ X x
+xk	戳 X x
 yj	∅ Y y
 zn	脏 Z z

@@ -15,14 +15,28 @@ export function generalCharacterPriority(word: string): number {
 	return broadCharacters.has(word) ? 1 : 0;
 }
 
-// 不参与二简、三级单字固顶频率比较的候选黑名单；词典与自然输入仍保留。
+// 不参与二简、三级单字固顶频率比较的候选硬黑名单；词典与自然输入仍保留。
 export const excludedShortcutCharacters = new Set(["爹", "豆"]);
 export function isExcludedShortcutCharacter(word: string): boolean {
 	return excludedShortcutCharacters.has(word);
 }
 
+// 软过滤名单（同桶梯队降级，绝不腾空）：偏具体对象、亲属称谓、方言偏科、低独立率单字，
+// 以及在数理/工程常用但不宜在二简中挤占高频日常字的候选；
+// 同桶存在其他正常白名单字时自动让出，无替代或三级无冲突时照常占位。
+export const softFilteredShortcutCharacters = new Set([
+	..."俺悲木雾泥叹姐妹",
+	..."娘爷姑夫",
+	..."牙盆袖帽桌古喷",
+	..."逼素射顶谱微碳斤",
+]);
+export function isSoftFilteredShortcutCharacter(word: string): boolean {
+	return softFilteredShortcutCharacters.has(word);
+}
+
 // 白名单只决定固顶资格；不裁剪词典、自然候选或用户学习。
 const characters = new Set<string>();
+const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
 let section = "";
 for (const raw of readFileSync(
@@ -35,16 +49,28 @@ for (const raw of readFileSync(
 		section = line;
 		continue;
 	}
-	for (const value of section === "[characters]"
+	const isCharSection =
+		section === "[characters]" || section === "[shortcut-characters]";
+	for (const value of isCharSection
 		? [...line.replace(/\s/gu, "")]
 		: line.split(/\s+/u)) {
-		(section === "[characters]" ? characters : words).add(value);
+		(section === "[characters]"
+			? characters
+			: section === "[shortcut-characters]"
+				? shortcutCharacters
+				: words
+		).add(value);
 	}
+}
+
+export function isCoreFixedCharacter(word: string): boolean {
+	return characters.has(word);
 }
 
 export function isGeneralFixedWord(word: string): boolean {
 	if (!/\p{Script=Han}/u.test(word)) return true;
-	if ([...word].length === 1) return characters.has(word);
+	if ([...word].length === 1)
+		return characters.has(word) || shortcutCharacters.has(word);
 	// 可组合的数量／日期不自动取得固顶资格；多义词也须逐词审阅。
 	return words.has(word) || functionalFixedWords.has(word);
 }

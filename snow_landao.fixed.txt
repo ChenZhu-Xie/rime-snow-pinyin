@@ -13,10 +13,10 @@ bp	并
 bq	表
 bs	吧
 bt	蹦
-by	悲
+by	背
 bz	抱
 c	从
-cb	品
+cb	拼
 cd	测
 ce	聪
 cf	此
@@ -34,7 +34,7 @@ cs	怕
 ct	碰
 cw	凑
 cx	存
-cy	赔
+cy	陪
 cz	跑
 d	都
 db	短
@@ -63,9 +63,9 @@ ef	时
 eh	输
 ek	晒
 el	神
-em	尚
+em	伤
 en	删
-ep	摔
+ep	帅
 eq	双
 er	睡
 es	沙
@@ -118,12 +118,12 @@ ht	哼
 hw	后
 hx	混
 hy	黑
-hz	耗
+hz	号
 j	就
 jb	近
 jd	家
 jf	急
-jg	救
+jg	久
 jh	均
 jk	觉
 jl	见
@@ -138,11 +138,12 @@ kd	着
 ke	种
 kf	之
 kh	住
-kj	桌
+kj	捉
 kk	宅
 kl	针
 km	涨
 kn	站
+kp	拽
 kq	装
 kr	追
 ks	查
@@ -153,14 +154,16 @@ kz	找
 l	来
 lb	乱
 ld	俩
+le	龙
 lf	离
 lg	留
+lh	录
 lj	落
 lk	略
-ll	廉
+ll	练
 lm	亮
 ln	蓝
-lp	零 0
+lp	另
 lq	聊
 lr	绿
 ls	拉
@@ -174,7 +177,7 @@ mb	民
 md	么
 mf	米
 mg	摸
-mh	木
+mh	母
 mk	卖
 ml	面
 mm	忙
@@ -182,13 +185,14 @@ mn	满
 mp	名
 mq	秒
 ms	妈
+mt	猛
 mw	某
-my	妹
+my	美
 mz	毛
 n	你
 nb	暖
 ne	浓
-nf	泥
+nf	逆
 ng	扭
 nh	怒
 nj	诺
@@ -207,16 +211,17 @@ pd	车
 pe	重
 pf	迟
 ph	处
+pj	戳
 pk	拆
 pl	趁
 pm	场
 pn	缠
 pq	床
-pr	捶
+pr	吹
 ps	差
 pt	城
-pw	丑
-px	春
+pw	抽
+px	纯
 pz	超
 q	去
 qb	亲
@@ -225,7 +230,7 @@ qe	穷
 qf	其
 qg	求
 qh	群
-qk	缺
+qk	却
 ql	钱
 qm	抢
 qp	请
@@ -243,7 +248,7 @@ rj	若
 rk	哎
 rl	恩
 rm	昂
-rn	俺
+rn	安
 rr	锐
 rs	啊
 rt	扔
@@ -253,7 +258,7 @@ ry	二 2
 rz	熬
 s	看
 sb	算
-sd	色
+sd	课
 se	送
 sf	死
 sh	苦
@@ -277,7 +282,7 @@ te	痛
 tf	提
 th	图
 tj	拖
-tk	抬
+tk	台
 tl	天
 tm	躺
 tn	谈
@@ -320,7 +325,7 @@ ym	样
 yn	眼
 yp	赢
 yr	与
-ys	牙
+ys	压
 yt	远
 yw	又
 yz	咬
@@ -329,7 +334,7 @@ zb	钻
 zd	则
 ze	总
 zf	字
-zh	足
+zh	租
 zj	坐
 zk	载
 zl	怎
@@ -346,6 +351,8 @@ bli	便
 blv	本
 bzu	包
 cfo	次
+cho	谱
+clo	喷
 csu	爬
 ddu	的
 dfa	滴
@@ -365,6 +372,7 @@ gzo	高
 hci	花
 hja	活
 hjo	火
+jca	姐
 jla	贱
 jli	件
 jqu	脚
@@ -375,8 +383,11 @@ lda	了
 lmv	两
 mlo	门
 mso	骂
+mya	妹
 nsi	拿
 nso	哪
+pwa	丑
+qgv	球
 qpo	情
 rdi	热
 rdo	呃
@@ -384,12 +395,16 @@ rdu	饿
 rgo	噢
 rja	弱
 rko	唉
+rni	俺
 rwi	偶
 ryu	儿
 szu	考
+tpi	挺
 tqu	条
+wmi	网
 wno	完
 wnv	万
+wyu	微
 xbi	信
 xbo	心
 xqu	笑
@@ -1242,6 +1257,7 @@ zvo	怎样
 zvu	造成
 zvv	昨天
 # 数字
+lpv	零 0
 sfi	四 4
 lgo	六 6
 qfv	七 7
@@ -1255,7 +1271,7 @@ dc	跌 D d
 ec	刷 E e
 gc	挂 G g
 hc	画 H h
-jc	姐 J j
+jc	接 J j
 kc	抓 K k
 lc	列 L l
 mc	灭 M m
@@ -1264,7 +1280,7 @@ qc	且 Q q
 sc	夸 S s
 tc	贴 T t
 xc	些 X x
-xd	夏 O o
-xg	修 V v
-xh	旬 U u
+xd	吓 O o
+xg	秀 V v
+xh	寻 U u
 xl	线 I i

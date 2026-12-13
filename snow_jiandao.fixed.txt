@@ -14,7 +14,7 @@ bn	本
 bp	帮
 br	蹦
 bs	吧
-bw	悲
+bw	背
 bz	抱
 c	从
 cb	催
@@ -53,12 +53,12 @@ eb	睡
 ed	手
 ee	设
 ef	删
-eg	摔
+eg	帅
 eh	晒
 ej	输
 ek	时
 en	神
-ep	尚
+ep	伤
 eq	刷
 er	省
 es	沙
@@ -70,10 +70,11 @@ fb	追
 fd	周
 fe	着
 ff	饭
+fg	拽
 fh	宅
 fj	副
 fk	之
-fl	桌
+fl	捉
 fn	粉
 fp	放
 fq	抓
@@ -120,10 +121,10 @@ ht	换
 hw	黑
 hx	黄
 hy	红
-hz	耗
+hz	号
 j	就
 jb	进
-jd	姐
+jd	接
 jf	缠
 jg	经
 jh	觉
@@ -133,17 +134,17 @@ jl	句
 jm	见
 jn	趁
 jp	唱
-jq	救
+jq	久
 jr	城
 js	家
 jt	卷
-jw	春
+jw	纯
 jx	讲
 k	看
 kb	亏
 kd	口
-ke	客
-kf	坎
+ke	课
+kf	砍
 kg	块
 kh	开
 kj	哭
@@ -163,11 +164,12 @@ lb	林
 ld	楼
 le	乐
 lf	蓝
-lg	零 0
+lg	另
 lh	略
+lj	录
 lk	离
 ll	落
-lm	廉
+lm	练
 lp	浪
 lq	留
 lr	冷
@@ -175,6 +177,7 @@ ls	拉
 lt	乱
 lw	累
 lx	亮
+ly	龙
 lz	老
 m	没
 mb	民
@@ -183,14 +186,15 @@ me	么
 mf	满
 mg	名
 mh	卖
-mj	木
+mj	母
 mk	米
 ml	摸
 mm	面
 mn	门
 mp	忙
+mr	猛
 ms	妈
-mw	妹
+mw	美
 mz	毛
 n	你
 nd	捏
@@ -198,7 +202,7 @@ nf	难
 ng	宁
 nh	乃
 nj	怒
-nk	泥
+nk	逆
 nl	女
 nm	念
 nn	嫩
@@ -210,27 +214,27 @@ nx	娘
 ny	浓
 nz	闹
 p	跑
-pb	品
+pb	拼
 pd	撇
 pf	盘
 pg	瓶
 ph	排
 pj	铺
 pk	批
-pl	坡
+pl	颇
 pm	片
-pn	盆
+pn	喷
 pp	旁
 pr	碰
 ps	爬
-pw	赔
+pw	陪
 pz	抛
 q	去
 qb	亲
 qd	且
 qf	站
 qg	请
-qh	缺
+qh	却
 qj	住
 qk	起
 ql	趣
@@ -277,7 +281,7 @@ td	贴
 te	特
 tf	谈
 tg	听
-th	抬
+th	台
 tj	图
 tk	提
 tl	拖
@@ -290,8 +294,8 @@ tw	吞
 ty	痛
 tz	套
 w	我
-wb	捶
-wd	臭
+wb	吹
+wd	抽
 we	车
 wf	玩
 wh	外
@@ -309,13 +313,13 @@ wz	超
 x	想
 xb	新
 xe	额
-xf	俺
+xf	安
 xj	二 2
 xk	系
 xm	线
 xn	恩
 xp	昂
-xq	修
+xq	秀
 xs	下
 xt	选
 xx	像
@@ -331,7 +335,7 @@ yh	越
 yk	已
 yl	与
 yp	样
-ys	牙
+ys	压
 yt	远
 yw	云
 yy	勇
@@ -342,7 +346,7 @@ zd	走
 ze	则
 zf	赞
 zh	载
-zj	足
+zj	租
 zk	字
 zl	坐
 zn	怎
@@ -382,30 +386,40 @@ hlo	火
 hqi	花
 jbu	近
 jcu	教
+jda	姐
 jma	贱
 jmi	件
 lea	了
 lsi	俩
 lxv	两
 mso	骂
+mwa	妹
 nsi	拿
 nso	哪
+pjo	谱
 qgo	情
+qqv	球
 qxi	抢
 tcu	条
 tdo	头
+tgi	挺
 wfo	完
 wfv	万
+wla	戳
+wpi	网
 wso	差
+wwu	微
 xbi	信
 xbo	心
 xcu	笑
 xdi	些
 xeo	呃
 xeu	饿
+xfi	俺
 xho	学
 xju	儿
 xlo	噢
+xso	吓
 xxu	向
 yha	约
 yhu	月
@@ -1100,6 +1114,7 @@ zvo	怎样
 zvu	造成
 zvv	昨天
 # 数字
+lgv	零 0
 ski	四 4
 lqo	六 6
 qkv	七 7
@@ -1124,4 +1139,4 @@ xd	写 O o
 xg	醒 V v
 xh	爱 U u
 xl	哦 I i
-xw	旬 A a
+xw	寻 A a

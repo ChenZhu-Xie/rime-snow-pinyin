@@ -3,8 +3,10 @@ import { SpellingAlgebra } from "./algebra";
 import { allocateUnique } from "./shortcut-allocation";
 import { compareFunctional } from "./shortcut-preference";
 import {
+	isCoreFixedCharacter,
 	isCurrentGeneralFixedWord,
 	isExcludedShortcutCharacter,
+	isSoftFilteredShortcutCharacter,
 } from "./fixed-vocabulary";
 import { rootPath } from "./paths";
 import { readDictionary } from "../固顶编译器";
@@ -37,13 +39,17 @@ function baseWordReadingWeights(): ReadonlyMap<string, number> {
 }
 
 /** 使用上游词典中本字本读音的一字词权重，不混入外部单字参考频率。 */
-export function currentCharacterCandidates(algebra: SpellingAlgebra) {
+export function currentCharacterCandidates(
+	algebra: SpellingAlgebra,
+	includeShortcutExtension = false,
+) {
 	const sounds = new Map<string, string>();
 	return characters.flatMap((entry) => {
 		if (
 			entry.weight <= 2 ||
 			!/^\p{Script=Han}$/u.test(entry.word) ||
 			!isCurrentGeneralFixedWord(entry.word) ||
+			(!includeShortcutExtension && !isCoreFixedCharacter(entry.word)) ||
 			"的了".includes(entry.word)
 		)
 			return [];
@@ -64,7 +70,7 @@ export function currentCharacterCandidates(algebra: SpellingAlgebra) {
 	});
 }
 
-/** 一简只比上游字音权重，其他简字可取有限功能偏好；不继承其他方案固定表。 */
+/** 一简只比上游字音权重，其他简字可取有限功能偏好与同桶软过滤降级；不继承其他方案固定表。 */
 export function selectCurrentCharacters(
 	algebra: SpellingAlgebra,
 	length: 1 | 2,
@@ -73,7 +79,7 @@ export function selectCurrentCharacters(
 ) {
 	type Choice = ReturnType<typeof currentCharacterCandidates>[number];
 	const pools = new Map<string, Choice[]>();
-	for (const choice of currentCharacterCandidates(algebra)) {
+	for (const choice of currentCharacterCandidates(algebra, length === 2)) {
 		if (!/^[a-z]{2,3}$/u.test(choice.sound)) continue;
 		if (length === 2 && isExcludedShortcutCharacter(choice.word)) continue;
 		const code = choice.sound.slice(0, length);
@@ -144,7 +150,10 @@ export function selectCurrentCharacters(
 					? (a, b) =>
 							b.weight - a.weight ||
 							(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
-					: compareFunctional,
+					: (a, b) =>
+							Number(isSoftFilteredShortcutCharacter(a.word)) -
+								Number(isSoftFilteredShortcutCharacter(b.word)) ||
+							compareFunctional(a, b),
 				new Set([...reserved, ...locked.values()]),
 			),
 		].map(([code, entry]) => [code, entry.word] as const),

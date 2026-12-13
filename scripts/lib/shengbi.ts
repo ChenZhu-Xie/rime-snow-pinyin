@@ -11,6 +11,7 @@ import {
 	shengbiCharacterScore,
 } from "./character-shortcut-preference";
 import {
+	isCoreFixedCharacter,
 	isGeneralFixedWord,
 	isCurrentGeneralFixedWord,
 } from "./fixed-vocabulary";
@@ -216,6 +217,7 @@ export function toneCharacters(
 		if (
 			e.weight <= 2 ||
 			used.has(e.word) ||
+			!isCoreFixedCharacter(e.word) ||
 			!(current
 				? isCurrentGeneralFixedWord(e.word)
 				: isGeneralFixedWord(e.word)) ||

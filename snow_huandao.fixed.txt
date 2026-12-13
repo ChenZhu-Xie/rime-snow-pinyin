@@ -45,6 +45,7 @@ bq	把
 br	比
 bs	抱
 bu	板
+bv	逼
 bw	表
 bx	包
 by	补
@@ -76,6 +77,7 @@ cy	俗
 cz	擦
 da	大
 db	丢
+dd	档
 de	挡
 df	地
 dfu	第
@@ -126,7 +128,7 @@ fy	服
 ga	挂
 gb	该
 gd	逛
-ge	岗
+ge	广
 gg	够
 gh	怪
 gi	滚
@@ -167,9 +169,9 @@ hn	婚
 ho	回
 hp	还
 hq	红
-hs	好
+hs	号
 hu	喊
-hw	毫
+hw	好
 hy	胡
 hz	花
 ja	价
@@ -188,12 +190,13 @@ jk	句
 jl	借
 jm	接
 jn	经
-jo	姐
+jo	觉
+joa	姐
 jp	仅
 jq	假
 jr	急
 js	叫
-jt	九 9
+jt	久
 ju	剪
 jv	机
 jw	脚
@@ -204,7 +207,7 @@ ka	中
 kb	周
 kc	装
 kca	张
-kd	幢
+kd	撞
 ke	涨
 kf	至
 kg	皱
@@ -222,6 +225,7 @@ kq	种
 kr	只
 kra	纸
 ks	照
+kt	轴
 ku	转
 kv	之
 kx	招
@@ -236,7 +240,8 @@ lg	六 6
 lh	路
 li	零 0
 lj	乱
-lk	落
+lja	练
+lk	另
 ll	累
 lma	了
 lo	冷
@@ -251,10 +256,11 @@ lu	连
 luu	脸
 lw	老
 lwe	聊
+lx	捞
 lz	拉
 ma	骂
 me	忙
-mf	密
+mf	幂
 mh	卖
 mi	门
 mj	面
@@ -265,9 +271,9 @@ mm	么
 mn	们
 mo	每
 mp	买
-mq	麻
+mq	码
 mr	米
-ms	帽
+ms	冒
 mt	某
 mu	满
 mw	毛
@@ -308,10 +314,12 @@ phe	块
 pi	瓶
 pj	片
 pk	破
-pl	碰
+pl	课
 pm	坑
 pn	哭
+pno	喷
 po	可
+poa	陪
 pp	排
 pq	爬
 pqi	卡
@@ -324,6 +332,7 @@ pw	跑
 pwu	考
 px	飘
 py	苦
+pyo	谱
 pz	空
 qa	恰
 qb	亲
@@ -334,7 +343,7 @@ qi	请
 qio	情
 qj	欠
 qk	趣
-ql	切
+ql	却
 qm	缺
 qn	区
 qo	且
@@ -342,6 +351,7 @@ qp	群
 qq	穷
 qr	起
 qt	求
+qte	球
 qu	前
 qui	全
 qv	期
@@ -371,8 +381,10 @@ rq	而
 rqu	儿
 rs	绕
 rt	偶
-ru	俺
+ru	软
+rui	俺
 rw	熬
+rx	凹
 ry	如
 rz	啊
 sb	收
@@ -382,6 +394,7 @@ sf	事
 sg	瘦
 sgu	受
 sh	晒
+shi	帅
 si	神
 sj	善
 sk	甚
@@ -400,7 +413,7 @@ su	闪
 sv	师
 sw	少
 sx	烧
-sy	数
+sy	属
 sz	刷
 ta	痛
 tb	偷
@@ -409,8 +422,8 @@ te	躺
 tf	替
 tg	透
 th	太
-ti	停
-tj	叹
+ti	挺
+tj	探
 tk	拓
 tl	特
 tm	天
@@ -418,7 +431,7 @@ tma	贴
 tn	听
 to	腿
 too	疼
-tp	抬
+tp	台
 tq	同
 tr	提
 ts	跳
@@ -431,17 +444,19 @@ ty	图
 tz	她
 tzo	它
 va	差
-vb	拆
+vb	抽
 vd	唱
 ve	长
 vg	臭
 vh	处
-vi	晨
+vi	纯
 vj	串
 vk	趁
 vl	撤
 vm	车
+vmo	吹
 vn	出
+vna	戳
 vo	成
 vq	重
 vr	迟
@@ -450,31 +465,36 @@ vu	传
 vw	吵
 vx	超
 vy	除
+vz	冲
 wa	袜
 wb	歪
 wd	忘
 we	往
+wei	网
 wh	外
 wi	文
 wj	万
 wk	问
-wl	喂
+wl	为
+wlo	喂
 wm	弯
+wmu	微
 wn	喔
-wo	为
+wo	唯
 wq	瓦
 wu	玩
 wuo	完
 wy	无
 wz	哇
 xa	下
+xao	吓
 xb	新
 xbo	心
 xd	像
 xdu	向
 xe	响
 xf	系
-xg	袖
+xg	秀
 xi	醒
 xj	线
 xk	性
@@ -495,7 +515,7 @@ yd	样
 ye	阳
 yf	亿
 yg	又
-yh	运
+yh	印
 yi	与
 yie	于
 yio	赢
@@ -507,7 +527,7 @@ ym	约
 yn	哟
 yo	也
 yp	云
-yq	牙
+yq	勇
 yr	已
 yra	以
 ys	要
@@ -530,7 +550,7 @@ zk	做
 zki	坐
 zl	最
 zm	钻
-zn	尊
+zn	租
 zo	嘴
 zp	载
 zq	总
@@ -636,13 +656,14 @@ cfi	四 4
 wye	五 5
 qve	七 7
 bzu	八 8
+jtu	九 9
 sru	十 10
 # 字母
 xt	∅ A a
 bc	帮 B b
 cc	∅ C c
 dc	当 D d
-xp	旬 E e
+xp	寻 E e
 fc	方 F f
 gc	刚 G g
 hc	慌 H h
@@ -656,7 +677,7 @@ xs	笑 O o
 pc	康 P p
 qc	∅ Q q
 rc	∅ R r
-sc	双 S s
+sc	伤 S s
 tc	汤 T t
 xh	信 U u
 vc	窗 V v
