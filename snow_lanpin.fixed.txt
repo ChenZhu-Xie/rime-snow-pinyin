@@ -53,7 +53,7 @@ dq	掉
 dr	队
 ds	大
 dt	等
-dw	豆
+dw	抖
 dx	蹲
 dz	到
 e	是

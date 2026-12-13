@@ -250,10 +250,12 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 		"snow_sanpin",
 	]) {
 		const rows = readFixed(schema);
-		assert.ok(
-			![...rows.values()].includes("爹"),
-			`${schema} 候选黑名单字不得进入固顶`,
-		);
+		for (const excluded of ["爹", "豆"]) {
+			assert.ok(
+				![...rows.values()].includes(excluded),
+				`${schema} 候选黑名单字「${excluded}」不得进入固顶`,
+			);
+		}
 	}
 	for (const schema of ["snow_hedao", "snow_hepin"]) {
 		const rows = readFixed(schema);
@@ -261,19 +263,23 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 		assert.equal(rows.get("dh"), "地", schema);
 		assert.equal(rows.get("di"), "第", schema);
 		assert.equal(rows.get("dw"), "跌", schema);
+		assert.equal(rows.get("dy"), "抖", schema);
 	}
 	const landao = readFixed("snow_landao");
 	assert.equal(landao.get("dy"), "得");
 	assert.equal(landao.get("dd"), "地");
 	assert.equal(landao.get("df"), "第");
 	assert.equal(landao.get("dc"), "跌");
+	assert.equal(landao.get("dw"), "抖");
 	const lanpin = readFixed("snow_lanpin");
 	assert.equal(lanpin.get("dc"), "跌");
 	assert.equal(lanpin.get("df"), "第");
+	assert.equal(lanpin.get("dw"), "抖");
 	assert.equal(lanpin.get("dd"), undefined);
 	assert.equal(readFixed("snow_liandao").get("dz"), "跌");
-	assert.equal(readFixed("snow_jiandao").get("dd"), "豆");
+	assert.equal(readFixed("snow_huandao").get("dg"), "斗");
+	assert.equal(readFixed("snow_jiandao").get("dd"), "跌");
 	const sanpin = readFixed("snow_sanpin");
-	assert.equal(sanpin.get("dd"), "豆");
+	assert.equal(sanpin.get("dd"), "跌");
 	assert.equal(sanpin.get("dk"), "第");
 });

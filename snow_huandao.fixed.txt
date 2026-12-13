@@ -79,7 +79,7 @@ db	丢
 de	挡
 df	地
 dfu	第
-dg	豆
+dg	斗
 dh	带
 dho	度
 dhu	戴

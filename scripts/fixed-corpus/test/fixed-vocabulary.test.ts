@@ -171,11 +171,13 @@ test("冰雪兰道 fei 桶保留通用字费与声辅字飞，不固定器官或
 
 test("候选黑名单字不参与二简与三级单字固顶频率比较，词典保留自然输入", () => {
 	assert.equal(isExcludedShortcutCharacter("爹"), true);
+	assert.equal(isExcludedShortcutCharacter("豆"), true);
 	assert.equal(isExcludedShortcutCharacter("跌"), false);
 	assert.deepEqual(
 		selectThreeKeyFixed(
 			[
 				{ code: "dzu", word: "爹", reading: "die1", weight: 13093 },
+				{ code: "dzu", word: "豆", reading: "dou4", weight: 4021 },
 				{ code: "dzu", word: "跌", reading: "die1", weight: 3230 },
 			],
 			[],

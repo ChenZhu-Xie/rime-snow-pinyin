@@ -71,7 +71,7 @@ dt	蹲
 du	读
 dw	跌
 dx	带
-dy	豆
+dy	抖
 dz	掉
 fa	发
 fb	恰

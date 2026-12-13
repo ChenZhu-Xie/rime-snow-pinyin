@@ -16,7 +16,7 @@ export function generalCharacterPriority(word: string): number {
 }
 
 // 不参与二简、三级单字固顶频率比较的候选黑名单；词典与自然输入仍保留。
-export const excludedShortcutCharacters = new Set(["爹"]);
+export const excludedShortcutCharacters = new Set(["爹", "豆"]);
 export function isExcludedShortcutCharacter(word: string): boolean {
 	return excludedShortcutCharacters.has(word);
 }

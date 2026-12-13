@@ -33,7 +33,7 @@ cz	草
 d	都
 db	队
 dc	掉
-dd	豆
+dd	跌
 df	但
 dg	定
 dh	带
