@@ -86,7 +86,7 @@ fj	风
 fk	佛
 fm	穷
 fo	饭
-fp	趣
+fp	娶
 fq	求
 fr	全
 fs	前
@@ -335,7 +335,7 @@ wi	已
 wk	哟
 wl	要
 wm	用
-wo	眼
+wo	演
 wp	与
 wr	远
 wt	云
@@ -375,7 +375,7 @@ yv	学
 yw	写
 yx	外
 yz	小
-za	扎
+za	砸
 zc	贼
 zd	怎
 zh	则

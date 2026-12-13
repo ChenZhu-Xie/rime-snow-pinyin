@@ -246,7 +246,7 @@ qg	请
 qh	却
 qj	住
 qk	其
-ql	趣
+ql	娶
 qm	钱
 qn	针
 qp	张
@@ -348,7 +348,7 @@ y	有
 yb	因
 yd	又
 ye	夜
-yf	眼
+yf	演
 yg	赢
 yh	越
 yk	已
@@ -371,7 +371,7 @@ zl	做
 zn	怎
 zp	脏
 zr	赠
-zs	扎
+zs	砸
 zw	贼
 zy	纵
 zz	早

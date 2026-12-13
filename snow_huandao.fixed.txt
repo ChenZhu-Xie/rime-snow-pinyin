@@ -114,7 +114,7 @@ dvi	低
 dw	倒
 dx	刀
 dy	读
-dz	东
+dz	搭
 fd	放
 fe	房
 fh	副
@@ -332,7 +332,7 @@ pi	瓶
 pj	片
 pja	骗
 pk	破
-pl	课
+pl	配
 pm	坑
 pn	哭
 pno	喷
@@ -433,7 +433,7 @@ sqo	啥
 sr	时
 st	手
 su	闪
-sv	师
+sv	诗
 sw	少
 sx	烧
 sy	属

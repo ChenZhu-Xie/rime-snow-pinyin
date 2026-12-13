@@ -6,7 +6,7 @@ bd	表
 be	抱
 bf	板
 bg	笔
-bh	百
+bh	摆
 bj	补
 bk	本
 bl	别
@@ -33,7 +33,7 @@ ck	瓶
 cl	陪
 cm	拼
 cn	拍
-cp	测
+cp	配
 cq	错
 cr	片
 cs	爬
@@ -250,7 +250,7 @@ py	踹
 pz	车
 q	去
 qb	期
-qd	瞧
+qd	娶
 qe	趣
 qf	钱
 qg	其
@@ -360,7 +360,7 @@ xz	些
 y	有
 yb	一 1
 yd	与
-ye	遇
+ye	药
 yf	远
 yg	已
 yh	阳

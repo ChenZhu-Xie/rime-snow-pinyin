@@ -112,7 +112,7 @@ fjo	疯
 fk	佛
 fm	穷
 fo	饭
-fp	趣
+fp	娶
 fq	求
 fqe	球
 fr	全
@@ -438,7 +438,7 @@ wl	要
 wlo	咬
 wm	用
 wno	养
-wo	眼
+wo	演
 wp	与
 wpe	于
 wr	远
@@ -502,7 +502,7 @@ ywi	些
 yx	外
 yz	小
 yzu	笑
-za	扎
+za	砸
 zao	咋
 zc	贼
 zd	怎

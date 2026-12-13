@@ -5,7 +5,7 @@ bb	宾
 bf	必
 bg	波
 bh	部
-bk	百
+bk	摆
 bl	变
 bm	帮
 bn	班
@@ -237,7 +237,7 @@ ql	钱
 qm	抢
 qp	请
 qq	瞧
-qr	趣
+qr	娶
 qt	劝
 r	人
 rb	软
@@ -324,7 +324,7 @@ yg	哟
 yh	云
 yk	越
 ym	样
-yn	眼
+yn	演
 yp	赢
 yr	与
 ys	压
@@ -343,7 +343,7 @@ zl	怎
 zm	脏
 zn	赞
 zr	嘴
-zs	扎
+zs	砸
 zt	赠
 zw	走
 zx	尊

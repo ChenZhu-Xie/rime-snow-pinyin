@@ -228,7 +228,7 @@ pn	缠
 pp	踹
 pq	床
 pr	吹
-ps	查
+ps	茶
 pt	成
 pw	抽
 px	纯
@@ -246,7 +246,7 @@ ql	钱
 qm	强
 qp	请
 qq	瞧
-qr	趣
+qr	娶
 qt	劝
 r	人
 rb	软
@@ -340,7 +340,7 @@ yg	哟
 yh	云
 yk	越
 ym	样
-yn	眼
+yn	演
 yp	赢
 yr	与
 ys	压
@@ -358,7 +358,7 @@ zl	怎
 zm	脏
 zn	赞
 zr	最
-zs	扎
+zs	砸
 zt	赠
 zw	走
 zx	尊

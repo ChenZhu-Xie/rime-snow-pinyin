@@ -5,7 +5,7 @@ bb	宾
 bd	别
 bf	班
 bg	并
-bh	百
+bh	摆
 bj	部
 bk	必
 bl	波
@@ -239,7 +239,7 @@ qg	请
 qh	却
 qj	住
 qk	起
-ql	趣
+ql	娶
 qm	钱
 qn	针
 qp	涨
@@ -333,7 +333,7 @@ y	有
 yb	因
 yd	又
 ye	夜
-yf	眼
+yf	演
 yg	赢
 yh	越
 yk	已
@@ -356,7 +356,7 @@ zl	坐
 zn	怎
 zp	脏
 zr	赠
-zs	扎
+zs	砸
 zt	钻
 zw	贼
 zy	总
