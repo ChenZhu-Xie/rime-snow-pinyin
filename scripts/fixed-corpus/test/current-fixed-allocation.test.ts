@@ -273,6 +273,8 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 		assert.equal(rows.get("pd"), "喷", schema);
 		assert.equal(rows.get("ni"), "逆", schema);
 		assert.equal(rows.get("gu"), "谷", schema);
+		assert.equal(rows.get("qa"), "炸", schema);
+		assert.equal(rows.get("xe"), "踹", schema);
 	}
 	const landao = readFixed("snow_landao");
 	assert.equal(landao.get("dy"), "得");
@@ -292,6 +294,9 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(landao.get("nf"), "逆");
 	assert.equal(landao.get("gh"), "谷");
 	assert.equal(landao.get("bf"), "必");
+	assert.equal(landao.get("ks"), "炸");
+	assert.equal(landao.get("pp"), "踹");
+	assert.equal(landao.get("fy"), "费");
 	const lanpin = readFixed("snow_lanpin");
 	assert.equal(lanpin.get("dc"), "跌");
 	assert.equal(lanpin.get("df"), "第");
@@ -299,7 +304,9 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(lanpin.get("le"), "龙");
 	assert.equal(lanpin.get("ne"), "弄");
 	assert.equal(lanpin.get("gh"), "谷");
-	assert.equal(lanpin.get("dd"), undefined);
+	assert.equal(lanpin.get("dd"), "德");
+	assert.equal(lanpin.get("ks"), "炸");
+	assert.equal(lanpin.get("rs"), "阿");
 	const liandao = readFixed("snow_liandao");
 	assert.equal(liandao.get("dz"), "跌");
 	assert.equal(liandao.get("qp"), "却");
@@ -308,6 +315,9 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(liandao.get("bb"), "逼");
 	assert.equal(liandao.get("ks"), "轴");
 	assert.equal(liandao.get("mt"), "幂");
+	assert.equal(liandao.get("fl"), "肥");
+	assert.equal(liandao.get("fe"), "缝");
+	assert.equal(liandao.get("py"), "踹");
 	const huandao = readFixed("snow_huandao");
 	assert.equal(huandao.get("dg"), "斗");
 	assert.equal(huandao.get("hs"), "号");
@@ -318,12 +328,19 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(huandao.get("kt"), "轴");
 	assert.equal(huandao.get("mf"), "幂");
 	assert.equal(huandao.get("rx"), "凹");
+	assert.equal(huandao.get("fo"), "逢");
+	assert.equal(huandao.get("hb"), "嗨");
+	assert.equal(huandao.get("qc"), "枪");
 	const jiandao = readFixed("snow_jiandao");
 	assert.equal(jiandao.get("dd"), "跌");
 	assert.equal(jiandao.get("gj"), "谷");
 	assert.equal(jiandao.get("bk"), "必");
+	assert.equal(jiandao.get("cr"), "蹭");
+	assert.equal(jiandao.get("wg"), "踹");
 	const sanpin = readFixed("snow_sanpin");
 	assert.equal(sanpin.get("dd"), "跌");
 	assert.equal(sanpin.get("dk"), "第");
 	assert.equal(sanpin.get("gj"), "谷");
+	assert.equal(sanpin.get("de"), "德");
+	assert.equal(sanpin.get("sd"), "艘");
 });

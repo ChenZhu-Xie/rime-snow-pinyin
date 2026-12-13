@@ -86,10 +86,12 @@ ey	晒
 f	发
 fb	夫
 fd	逢
+fe	缝
 ff	反
 fh	房
 fj	服
 fk	粉
+fl	肥
 fn	翻
 fp	费
 fq	份
@@ -182,6 +184,7 @@ lg	离
 lh	两
 lk	零 0
 ll	雷
+lm	拎
 lp	累
 lq	另
 lr	乱
@@ -243,6 +246,7 @@ pr	串
 ps	丑
 pw	差
 px	抽
+py	踹
 pz	车
 q	去
 qb	期
@@ -268,6 +272,7 @@ rd	儿
 re	二 2
 rf	软
 rh	矮
+rj	乳
 rk	哦
 rl	额
 rm	恩
@@ -438,6 +443,7 @@ rmo	噢
 rpo	呃
 rpu	饿
 rqa	弱
+rxa	阿
 snv	三 3
 tdu	条
 wfo	完

@@ -48,6 +48,7 @@ cl	草
 cm	聪
 co	惨
 cp	催
+cr	攒
 ct	存
 cu	粗
 cx	才
@@ -82,6 +83,7 @@ ff	亲
 fg	强
 fi	起
 fj	风
+fk	佛
 fm	穷
 fo	饭
 fp	趣
@@ -227,6 +229,7 @@ nq	扭
 nr	暖
 ns	年
 nu	怒
+nv	虐
 nw	捏
 nx	乃
 pa	怕
@@ -244,7 +247,7 @@ pu	铺
 pw	撇
 px	拍
 pz	票
-qa	查
+qa	炸
 qd	真
 qe	拽
 qg	装
@@ -373,6 +376,7 @@ yw	写
 yx	外
 yz	小
 za	扎
+zc	贼
 zd	怎
 zh	则
 zi	字
@@ -776,7 +780,7 @@ bai	八 8
 jqu	九 9
 vie	十 10
 # 字母
-xe	∅ A a
+xe	踹 A a
 bn	帮 B b
 cn	藏 C c
 db	∅ D d

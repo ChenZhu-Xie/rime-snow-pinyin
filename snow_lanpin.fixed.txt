@@ -24,6 +24,7 @@ ce	聪
 cf	此
 cg	破
 ch	粗
+cj	搓
 ck	拍
 cl	片
 cm	胖
@@ -40,6 +41,7 @@ cz	草
 d	都
 db	短
 dc	跌
+dd	德
 de	懂
 df	第
 dg	丢
@@ -75,6 +77,7 @@ ew	手
 ex	顺
 ez	烧
 f	发
+fg	佛
 fh	副
 fl	分
 fm	房
@@ -150,6 +153,7 @@ kn	站
 kp	拽
 kq	装
 kr	追
+ks	炸
 kt	整
 kw	周
 kx	准
@@ -221,6 +225,7 @@ pk	拆
 pl	趁
 pm	场
 pn	缠
+pp	踹
 pq	床
 pr	吹
 ps	查
@@ -256,6 +261,7 @@ rl	恩
 rm	昂
 rn	按
 rr	锐
+rs	阿
 rt	扔
 rw	肉
 rx	润
@@ -356,6 +362,7 @@ zs	扎
 zt	赠
 zw	走
 zx	尊
+zy	贼
 zz	早
 # 二简词
 bd	不但

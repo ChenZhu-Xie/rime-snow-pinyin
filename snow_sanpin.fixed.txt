@@ -25,9 +25,11 @@ cf	惨
 ch	踩
 cj	粗
 ck	次
+cl	搓
 cp	藏
 cr	层
 cs	擦
+ct	攒
 cw	存
 cy	聪
 cz	草
@@ -35,6 +37,7 @@ d	都
 db	队
 dc	掉
 dd	跌
+de	德
 df	但
 dg	定
 dh	带
@@ -270,6 +273,7 @@ ry	容
 rz	绕
 s	所
 sb	碎
+sd	艘
 se	色
 sf	三 3
 sh	塞
@@ -306,6 +310,7 @@ wb	吹
 wd	抽
 we	车
 wf	玩
+wg	踹
 wh	外
 wj	五 5
 wk	迟
@@ -367,7 +372,7 @@ zn	怎
 zp	脏
 zr	赠
 zs	扎
-zw	尊
+zw	贼
 zy	纵
 zz	早
 # 二简词

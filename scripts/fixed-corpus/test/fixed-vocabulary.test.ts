@@ -196,6 +196,9 @@ test("软过滤字同桶降级且不腾空，二三简扩展白名单不改变�
 	assert.equal(isSoftFilteredShortcutCharacter("谷"), false);
 	assert.equal(isSoftFilteredShortcutCharacter("古"), true);
 	assert.equal(isSoftFilteredShortcutCharacter("逼"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("野"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("肥"), true);
+	assert.equal(isSoftFilteredShortcutCharacter("炸"), false);
 	assert.equal(isSoftFilteredShortcutCharacter("姐"), true);
 	assert.equal(isSoftFilteredShortcutCharacter("泥"), true);
 	assert.deepEqual(

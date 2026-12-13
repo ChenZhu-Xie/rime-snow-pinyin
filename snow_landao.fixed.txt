@@ -75,6 +75,7 @@ ex	顺
 ey	谁
 ez	少
 f	发
+fg	佛
 fh	服
 fl	粉
 fm	房
@@ -146,7 +147,7 @@ kn	站
 kp	拽
 kq	装
 kr	追
-ks	查
+ks	炸
 kt	整
 kw	周
 kx	准
@@ -216,6 +217,7 @@ pk	拆
 pl	趁
 pm	场
 pn	缠
+pp	踹
 pq	床
 pr	吹
 ps	差
@@ -345,6 +347,7 @@ zs	扎
 zt	赠
 zw	走
 zx	尊
+zy	贼
 zz	早
 bla	边
 bli	便
@@ -396,6 +399,7 @@ rgo	噢
 rja	弱
 rko	唉
 rni	俺
+rsa	阿
 rwi	偶
 ryu	儿
 szu	考

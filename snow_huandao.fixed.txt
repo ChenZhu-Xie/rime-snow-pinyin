@@ -94,6 +94,7 @@ dm	得
 dmu	的
 dn	多
 do	等
+dp	逮
 dq	打
 dqo	懂
 dr	底
@@ -151,6 +152,7 @@ gy	谷
 gz	供
 ha	话
 hae	画
+hb	嗨
 hd	晃
 he	行
 hee	黄
@@ -170,6 +172,7 @@ ho	回
 hp	还
 hq	红
 hs	号
+ht	吼
 hu	喊
 hw	好
 hy	胡
@@ -350,6 +353,7 @@ qo	且
 qp	群
 qq	穷
 qr	起
+qs	翘
 qt	求
 qte	球
 qu	前
@@ -357,6 +361,7 @@ qui	全
 qv	期
 qw	瞧
 qx	敲
+qz	掐
 ra	二 2
 rb	哎
 rd	让
@@ -387,6 +392,7 @@ rw	熬
 rx	凹
 ry	如
 rz	啊
+rza	阿
 sb	收
 sd	上
 se	爽
@@ -661,7 +667,7 @@ sru	十 10
 # 字母
 xt	∅ A a
 bc	帮 B b
-cc	∅ C c
+cc	舱 C c
 dc	当 D d
 xp	寻 E e
 fc	方 F f
@@ -675,7 +681,7 @@ mc	∅ M m
 nc	∅ N n
 xs	笑 O o
 pc	康 P p
-qc	∅ Q q
+qc	枪 Q q
 rc	∅ R r
 sc	伤 S s
 tc	汤 T t

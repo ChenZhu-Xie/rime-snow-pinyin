@@ -26,6 +26,8 @@ cj	粗
 ck	此
 cl	错
 cp	藏
+cr	蹭
+ct	攒
 cw	存
 cy	聪
 cz	草
@@ -253,6 +255,7 @@ rb	锐
 rd	肉
 re	热
 rf	染
+rj	乳
 rk	日
 rl	弱
 rn	任
@@ -298,6 +301,7 @@ wb	吹
 wd	抽
 we	车
 wf	玩
+wg	踹
 wh	外
 wj	五 5
 wk	吃
@@ -354,7 +358,7 @@ zp	脏
 zr	赠
 zs	扎
 zt	钻
-zw	尊
+zw	贼
 zy	总
 zz	早
 bma	边
@@ -419,6 +423,7 @@ xfi	俺
 xho	学
 xju	儿
 xlo	噢
+xsa	阿
 xso	吓
 xxu	向
 yha	约

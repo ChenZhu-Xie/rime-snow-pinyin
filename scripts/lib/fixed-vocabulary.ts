@@ -29,6 +29,7 @@ export const softFilteredShortcutCharacters = new Set([
 	..."娘爷姑夫",
 	..."牙盆袖帽桌古喷",
 	..."逼素射顶谱微碳斤",
+	..."野嗨阿枪肥吼蹭掐",
 ]);
 export function isSoftFilteredShortcutCharacter(word: string): boolean {
 	return softFilteredShortcutCharacters.has(word);
