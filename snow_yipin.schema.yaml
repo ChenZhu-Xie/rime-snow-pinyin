@@ -30,6 +30,7 @@ engine:
     - recognizer
     - lua_processor@*snow.user_dict
     - lua_processor@*snow.code_navigator
+    - lua_processor@*snow.ascii_guard
     - key_binder
     - speller
     - punctuator

@@ -16,6 +16,7 @@ engine:
   processors:
     - ascii_composer
     - recognizer
+    - lua_processor@*snow.ascii_guard
     - key_binder
     - lua_processor@*snow.popping
     - speller

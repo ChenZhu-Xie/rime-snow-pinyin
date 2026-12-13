@@ -37,15 +37,21 @@ deploy:
       - send: "{Control+grave}l{Release+l}f{Release+f}j{Release+j}d{Release+d}{space}{Release+space}"
         assert: commit == nil and preedit == nil
       # 原生 switcher 在 engine 级处理，Mira 场景不暴露其状态；Ctrl+Shift+grave 由固定语料测试核对。
-  schema_menu_ascii:
+  ascii_shortcuts:
     options:
       ascii_mode: true
     tests:
+      # 西文模式下 Ctrl+`、F4 放行给前台编辑器，不得打开选单。
       - send: "{Control+grave}l{Release+l}f{Release+f}j{Release+j}d{Release+d}"
-        assert: cand[1].text == "冰雪兰道" and cand[2] == nil
-      - send: "{Escape}abc"
-        # 英文直通交给前端，Mira 的 get_commit 不包含这些按键。
         assert: commit == nil and preedit == nil and cand[1] == nil
+      - send: "{F4}l{Release+l}f{Release+f}j{Release+j}d{Release+d}"
+        assert: commit == nil and preedit == nil and cand[1] == nil
+      # 西文模式下 Ctrl+b/q 不得触发缓冲或 Unicode 开关；Ctrl+Shift+2 仍可切回中文并保持顶屏。
+      - send: "{Control+b}{Control+q}{Control+Shift+2}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
+        assert: commit == "冰" and cand[1].text == "雪"
+      # 切回中文后，Ctrl+` 正常呼出方案选单。
+      - send: "{Control+Shift+2}{Control+grave}l{Release+l}f{Release+f}j{Release+j}d{Release+d}"
+        assert: cand[1].text == "冰雪兰道" and cand[2] == nil
   select_character:
     tests:
       # 单字定字：] 重复该字，[ 在该字后追加「是」

@@ -264,17 +264,21 @@ deploy:
       - send: "{Control+grave}lfjd{space}"
         assert: commit == nil and preedit == nil
       # 原生 switcher 在 engine 级处理，Mira 场景不暴露其状态；Ctrl+Shift+grave 由固定语料测试核对。
-  schema_menu_ascii:
+  ascii_shortcuts:
     options:
       ascii_mode: true
     tests:
+      # 西文模式下 Ctrl+`、F4 放行给前台编辑器，不得打开选单。
       - send: "{Control+grave}lfjd"
-        assert: cand[1].text == "冰雪兰道" and cand[2] == nil
-      - send: "{Escape}abc"
-        # 英文直通交给前端，Mira 的 get_commit 不包含这些按键。
         assert: commit == nil and preedit == nil and cand[1] == nil
-      - send: "{Control+grave}lfjd{space}"
-        assert: commit == nil and preedit == nil
+      - send: "{F4}lfjd"
+        assert: commit == nil and preedit == nil and cand[1] == nil
+      # 西文模式下 Ctrl+b/q/s 及 Ctrl+Shift+3/4/5 不得触发 Rime 开关；Ctrl+Shift+2 仍可切回中文。
+      - send: "{Control+b}{Control+q}{Control+s}{Control+Shift+3}{Control+Shift+4}{Control+Shift+5}{Control+Shift+2}o"
+        assert: cand[1].text == "📝 开启缓冲" and commit == nil
+      # 切回中文后，Ctrl+` 正常呼出方案选单。
+      - send: "{Control+Shift+2}{Control+grave}lfjd"
+        assert: cand[1].text == "冰雪兰道" and cand[2] == nil
   sentence:
     patch:
       'switches/@4/reset': 0

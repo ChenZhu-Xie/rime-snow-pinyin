@@ -318,6 +318,49 @@ test("the searchable schema menu owns F4 and Ctrl+grave in every released scheme
 	}
 });
 
+test("every schema guards key_binder shortcuts and schema menu in ascii_mode", () => {
+	const guardProcessor = "lua_processor@*snow.ascii_guard";
+	for (const schema of [
+		"snow_pinyin.schema.yaml",
+		"snow_sipin.schema.yaml",
+		"snow_lanpin.schema.yaml",
+		"snow_yipin.schema.yaml",
+		"snow_landao.schema.yaml",
+		"snow_qingyun.schema.yaml",
+		"snow_shenyun_common.yaml",
+		"snow_jiandao.schema.yaml",
+		"snow_sanpin.schema.yaml",
+		"snow_yingpin.schema.yaml",
+		"snow_bihua.schema.yaml",
+	]) {
+		const content = load(read(schema)) as {
+			engine: { processors: string[] };
+		};
+		const processors = content.engine.processors;
+		const guardIndex = processors.indexOf(guardProcessor);
+		const keyBinderIndex = processors.indexOf("key_binder");
+		assert.ok(guardIndex >= 0, `${schema} must include ${guardProcessor}`);
+		assert.equal(
+			guardIndex + 1,
+			keyBinderIndex,
+			`${schema} must place ${guardProcessor} immediately before key_binder`,
+		);
+		const userDictIndex = processors.indexOf("lua_processor@*snow.user_dict");
+		if (userDictIndex >= 0) {
+			assert.ok(
+				userDictIndex < guardIndex,
+				`${schema} must keep user_dict before ${guardProcessor}`,
+			);
+		}
+	}
+
+	const schemaMenu = read("lua/snow/schema_menu.lua");
+	assert.match(
+		schemaMenu,
+		/if not active and context:get_option\("ascii_mode"\) then/u,
+	);
+});
+
 test("the shared key binder does not alias Ctrl+F to an arrow key", () => {
 	const schema = load(read("snow_pinyin.schema.yaml")) as {
 		key_binder: {

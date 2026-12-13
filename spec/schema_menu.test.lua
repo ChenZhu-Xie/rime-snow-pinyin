@@ -221,23 +221,15 @@ assert(menu.processor.func(KeyEvent("Escape"), processor_env) == 1 and context.i
 local translator_env = { engine = engine }
 menu.translator.init(translator_env)
 
--- 英文直通会把选单前缀分成 raw；选单期间必须暂停，退出后恢复。
-for _, closing_key in ipairs({ "Escape", "Control+grave", "BackSpace" }) do
+-- 西文模式下 F4 与 Ctrl+` 必须放行给前台应用，不得打开选单或篡改 ascii_mode。
+for _, open_key in ipairs({ "F4", "Control+grave" }) do
   switch_values.ascii_mode = true
   context:clear()
-  assert(menu.processor.func(KeyEvent("Control+grave"), processor_env) == 1)
-  assert(context.input == "~~'" and not context:get_option("ascii_mode"),
-    "英文模式打开选单时必须停用英文直通，供原生分段器生成候选")
-  assert(menu.processor.func(KeyEvent("l"), processor_env) == 1 and context.input == "~~'l")
-  menu.processor.func(KeyEvent("Release+l"), processor_env)
-  menu.processor.func(KeyEvent("BackSpace"), processor_env)
-  menu.processor.func(KeyEvent(closing_key), processor_env)
+  assert(menu.processor.func(KeyEvent(open_key), processor_env) == 2,
+    "西文模式不得呼出选单：" .. open_key)
   assert(context.input == "" and context:get_option("ascii_mode"),
-    "取消选单必须恢复原来的英文模式：" .. closing_key)
+    "西文模式按选单热键不得修改输入或中英状态：" .. open_key)
 end
-menu.processor.func(KeyEvent("Control+grave"), processor_env)
-context:clear()
-assert(context:get_option("ascii_mode"), "外部清空选单也必须恢复英文模式")
 switch_values.ascii_mode = false
 
 local segment = {
@@ -255,7 +247,6 @@ menu.translator.func("qqqq", segment, translator_env)
 assert(#yielded == 0, "无匹配时不得回落普通候选")
 
 yielded = {}
-switch_values.ascii_mode = true
 menu.processor.func(KeyEvent("Control+grave"), processor_env)
 menu.translator.func("'", segment, translator_env)
 assert(#yielded == #menu.entries + 1 and yielded[1].text == "方案选项", "空查询首项必须是方案选项，随后显示全部方案")
@@ -265,7 +256,6 @@ context.select_notifier.callbacks[1](context)
 assert(switch_values._auto_commit == false, "选项入口不能上屏")
 context.select_notifier.callbacks[2](context)
 assert(properties.snow_menu_options == "1" and context.input == "~~'", "首项进入当前方案选项")
-assert(not context:get_option("ascii_mode"), "进入子菜单不得提前恢复英文直通")
 yielded = {}
 menu.translator.func("'", segment, translator_env)
 assert(#yielded == 1 and yielded[1].text == "字词 → 单字", "子菜单必须读取实际方案开关")
@@ -273,7 +263,6 @@ selected_candidate = yielded[1]
 context.select_notifier.callbacks[1](context)
 context.select_notifier.callbacks[2](context)
 assert(switch_values.character and context.input == "" and properties.snow_menu_options == "", "选择单字应切换选项且不输出文字")
-assert(context:get_option("ascii_mode"), "切换普通选项后必须恢复原来的英文模式")
 
 menu_switch_name = "ascii_mode"
 menu_switch_states = { "中文", "西文" }
@@ -281,16 +270,15 @@ menu.processor.func(KeyEvent("Control+grave"), processor_env)
 properties.snow_menu_options = "1"
 yielded = {}
 menu.translator.func("'", segment, translator_env)
-assert(yielded[1].text == "西文 → 中文", "中英选项必须显示进入选单前的真实状态")
+assert(yielded[1].text == "中文 → 西文", "中英选项必须显示当前状态")
 selected_candidate = yielded[1]
 context.select_notifier.callbacks[1](context)
 context.select_notifier.callbacks[2](context)
-assert(not context:get_option("ascii_mode"), "明确切回中文时不得恢复旧的英文状态")
+assert(context:get_option("ascii_mode"), "通过方案选项切到西文必须生效")
+switch_values.ascii_mode = false
 menu_switch_name = "character"
 menu_switch_states = { "字词", "单字" }
 
-
-switch_values.ascii_mode = true
 menu.processor.func(KeyEvent("Control+grave"), processor_env)
 selected_candidate = Candidate("schema_menu", 0, 3, "冰雪清韵", "")
 context.input = "~~'bxqy"
@@ -298,9 +286,6 @@ context.select_notifier.callbacks[1](context)
 context.select_notifier.callbacks[2](context)
 assert(selected_schema == "snow_qingyun" and context.input == "",
   "选择候选必须清空菜单并切换方案")
-assert(context:get_option("ascii_mode") and properties.snow_menu_ascii_mode == "",
-  "切换方案前必须结束临时模式并清除恢复标记")
-switch_values.ascii_mode = false
 
 yielded = {}
 menu.translator.func("dtld", segment, translator_env)

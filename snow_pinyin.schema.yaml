@@ -31,6 +31,7 @@ engine:
     - ascii_composer
     - recognizer
     - lua_processor@*snow.history
+    - lua_processor@*snow.ascii_guard
     - key_binder
     - speller
     - punctuator
