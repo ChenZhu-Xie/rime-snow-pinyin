@@ -5,6 +5,7 @@ import {
 	filterGeneralFixedContent,
 	fixedWordEligibility,
 	generalCharacterPriority,
+	isExcludedShortcutCharacter,
 	isGeneralFixedFile,
 	isGeneralFixedWord,
 	normalizeFixedSections,
@@ -166,4 +167,19 @@ test("冰雪兰道 fei 桶保留通用字费与声辅字飞，不固定器官或
 	assert.match(fixed, /^fy\t费\r?$/mu);
 	assert.match(fixed, /^fa\t飞\r?$/mu);
 	assert.doesNotMatch(fixed, /\t(?:肥|肺)(?: |\r?$)/mu);
+});
+
+test("候选黑名单字不参与二简与三级单字固顶频率比较，词典保留自然输入", () => {
+	assert.equal(isExcludedShortcutCharacter("爹"), true);
+	assert.equal(isExcludedShortcutCharacter("跌"), false);
+	assert.deepEqual(
+		selectThreeKeyFixed(
+			[
+				{ code: "dzu", word: "爹", reading: "die1", weight: 13093 },
+				{ code: "dzu", word: "跌", reading: "die1", weight: 3230 },
+			],
+			[],
+		),
+		new Map([["dzu", "跌"]]),
+	);
 });

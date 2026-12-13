@@ -227,3 +227,53 @@ test("直接短路径计入三四字词，叠字和尾字键只计一次实际�
 		"自适应×是需检查实际匹配与学习结果，不能由一简字直接推断",
 	);
 });
+
+test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一归属并级联释放 de/di", () => {
+	const readFixed = (schema: string) =>
+		new Map(
+			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
+				.split(/\r?\n/u)
+				.filter((line) => !line.startsWith("#") && line.includes("\t"))
+				.map((line) => {
+					const [code, text] = line.split("\t");
+					return [code, text.split(" ")[0]] as const;
+				}),
+		);
+	for (const schema of [
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+		"snow_landao",
+		"snow_lanpin",
+		"snow_liandao",
+		"snow_jiandao",
+		"snow_sanpin",
+	]) {
+		const rows = readFixed(schema);
+		assert.ok(
+			![...rows.values()].includes("爹"),
+			`${schema} 候选黑名单字不得进入固顶`,
+		);
+	}
+	for (const schema of ["snow_hedao", "snow_hepin"]) {
+		const rows = readFixed(schema);
+		assert.equal(rows.get("dc"), "得", schema);
+		assert.equal(rows.get("dh"), "地", schema);
+		assert.equal(rows.get("di"), "第", schema);
+		assert.equal(rows.get("dw"), "跌", schema);
+	}
+	const landao = readFixed("snow_landao");
+	assert.equal(landao.get("dy"), "得");
+	assert.equal(landao.get("dd"), "地");
+	assert.equal(landao.get("df"), "第");
+	assert.equal(landao.get("dc"), "跌");
+	const lanpin = readFixed("snow_lanpin");
+	assert.equal(lanpin.get("dc"), "跌");
+	assert.equal(lanpin.get("df"), "第");
+	assert.equal(lanpin.get("dd"), undefined);
+	assert.equal(readFixed("snow_liandao").get("dz"), "跌");
+	assert.equal(readFixed("snow_jiandao").get("dd"), "豆");
+	const sanpin = readFixed("snow_sanpin");
+	assert.equal(sanpin.get("dd"), "豆");
+	assert.equal(sanpin.get("dk"), "第");
+});

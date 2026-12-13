@@ -61,13 +61,13 @@ cxu	猜
 cy	凑
 da	打
 dae	大
+dc	得
 de	定
-dh	得
+dh	地
 dhu	的
-di	地
+di	第
 dia	滴
 dii	低
-diu	第
 dj	等
 dk	多
 dl	到
@@ -84,7 +84,7 @@ dso	店
 dt	蹲
 du	读
 duo	度
-dw	爹
+dw	跌
 dx	带
 dxu	戴
 dy	豆

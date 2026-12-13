@@ -31,7 +31,7 @@ cy	聪
 cz	草
 d	都
 db	队
-dd	爹
+dd	豆
 de	得
 df	淡
 dg	定

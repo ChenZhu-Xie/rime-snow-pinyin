@@ -60,7 +60,7 @@ dt	地
 dw	大
 dx	丢
 dy	带
-dz	爹
+dz	跌
 e	是
 eb	输
 ed	少

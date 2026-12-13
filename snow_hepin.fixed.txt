@@ -53,9 +53,10 @@ cu	粗
 cx	才
 cy	凑
 da	打
+dc	得
 de	定
-dh	得
-di	地
+dh	地
+di	第
 dj	等
 dk	多
 dl	到
@@ -68,7 +69,7 @@ dr	短
 ds	点
 dt	蹲
 du	读
-dw	爹
+dw	跌
 dx	带
 dy	豆
 dz	掉

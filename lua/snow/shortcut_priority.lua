@@ -56,9 +56,15 @@ end
 function filter.needs_postponing(candidate, input, context, data)
   if not data or not candidate then return false end
   local length = utf8.len(candidate.text)
-  if length == 1 and data.single_codes then
-    local short = data.single_codes[candidate.text]
-    return short ~= nil and short ~= input
+  if length == 1 then
+    if (candidate.text == "的" or candidate.text == "了") and #input <= 2 then
+      return true
+    end
+    if data.single_codes then
+      local short = data.single_codes[candidate.text]
+      return short ~= nil and short ~= input
+    end
+    return false
   end
   if not length or length < 2 then return false end
   local key = context:get_property("snow_connector") or ""

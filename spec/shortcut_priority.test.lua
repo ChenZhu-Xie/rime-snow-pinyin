@@ -56,6 +56,10 @@ local one_key = { words = {}, codes = {}, costs = {}, single_codes = { ["我"] =
 assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "y", context, one_key))
 assert(filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, one_key))
 assert(not filter.needs_postponing({ text = "我", type = "phrase" }, "wo", context, { words = {}, codes = {}, costs = {} }))
+assert(filter.needs_postponing({ text = "的", type = "phrase" }, "dh", context, one_key), "21×26 二码时「的」必须让位")
+assert(filter.needs_postponing({ text = "了", type = "phrase" }, "lm", context, one_key), "21×26 二码时「了」必须让位")
+assert(not filter.needs_postponing({ text = "的", type = "phrase" }, "dhu", context, one_key), "三码起「的」不再让位")
+assert(not filter.needs_postponing({ text = "了", type = "phrase" }, "lma", context, one_key), "三码起「了」不再让位")
 
 local multi = { words = { ["不然的话"] = "brH" }, codes = { brH = "不然的话" }, costs = { ["不然的话"] = 4 } }
 context.key = "h"

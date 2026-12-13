@@ -38,9 +38,9 @@ cy	赔
 cz	草
 d	都
 db	短
-dc	爹
+dc	跌
 de	懂
-df	滴
+df	第
 dg	丢
 dh	读
 dj	躲

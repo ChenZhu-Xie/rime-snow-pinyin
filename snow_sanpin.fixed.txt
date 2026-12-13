@@ -33,12 +33,12 @@ cz	草
 d	都
 db	队
 dc	掉
-dd	爹
+dd	豆
 df	但
 dg	定
 dh	带
 dj	读
-dk	滴
+dk	第
 dl	躲
 dm	点
 dp	当

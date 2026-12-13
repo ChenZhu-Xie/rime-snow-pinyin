@@ -15,6 +15,12 @@ export function generalCharacterPriority(word: string): number {
 	return broadCharacters.has(word) ? 1 : 0;
 }
 
+// 不参与二简、三级单字固顶频率比较的候选黑名单；词典与自然输入仍保留。
+export const excludedShortcutCharacters = new Set(["爹"]);
+export function isExcludedShortcutCharacter(word: string): boolean {
+	return excludedShortcutCharacters.has(word);
+}
+
 // 白名单只决定固顶资格；不裁剪词典、自然候选或用户学习。
 const characters = new Set<string>();
 const words = new Set<string>();

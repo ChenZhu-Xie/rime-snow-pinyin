@@ -38,9 +38,9 @@ cy	赔
 cz	跑
 d	都
 db	短
-dd	得
+dd	地
 de	懂
-df	地
+df	第
 dg	丢
 dh	度
 dj	躲
@@ -55,6 +55,7 @@ ds	打
 dt	等
 dw	豆
 dx	蹲
+dy	得
 dz	倒
 e	是
 ed	设
@@ -349,7 +350,6 @@ csu	爬
 ddu	的
 dfa	滴
 dfi	低
-dfu	第
 dku	戴
 dlo	店
 dsv	大
@@ -1251,7 +1251,7 @@ efu	十 10
 # 字母
 bc	别 B b
 cc	撇 C c
-dc	爹 D d
+dc	跌 D d
 ec	刷 E e
 gc	挂 G g
 hc	画 H h

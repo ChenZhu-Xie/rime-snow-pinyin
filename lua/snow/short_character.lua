@@ -48,10 +48,14 @@ end
 ---@param short_codes table<string, string>
 ---@return boolean
 function filter.needs_postponing(candidate, input, context, short_codes)
-  local code = short_codes[candidate.text]
+  local text = candidate.text
+  if (text == "的" or text == "了") and #input <= 2 then
+    return true
+  end
+  local code = short_codes[text]
   local pair = context:get_property("shape_status") == "initial_pair"
       or candidate.type == "initial_pair"
-  return code ~= nil and code ~= input and (utf8.len(candidate.text) == 1
+  return code ~= nil and code ~= input and (utf8.len(text) == 1
       or pair and input:len() >= 4)
 end
 

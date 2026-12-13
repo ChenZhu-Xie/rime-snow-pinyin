@@ -54,7 +54,7 @@ export function shortcutScore(word: string, weight: number): number {
 export const functionalFrequencyFloor = 10_000;
 export const logicalCharacters = new Set([
 	..."而且并或若如因故则但却仍乃及与于以由从向对为把被按据至自当虽即既只仅就才更最很太甚亦也又再还都全各每任无未非莫别勿能可须应该将会曾已正尚犹总常往渐越愈必竟便遂让使所之其此彼何怎哪谁几多少这那不前后内外上下中除随经沿靠离比替给用",
-	..."得着到起里过等跟像凭趁连和",
+	..."得着到起里过等跟像凭趁连和第",
 ]);
 export function functionalTier(word: string, weight: number): number {
 	return weight >= functionalFrequencyFloor &&

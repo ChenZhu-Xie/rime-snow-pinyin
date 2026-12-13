@@ -1,5 +1,8 @@
 import { shortcutScore } from "./shortcut-preference";
-import { isGeneralFixedWord } from "./fixed-vocabulary";
+import {
+	isExcludedShortcutCharacter,
+	isGeneralFixedWord,
+} from "./fixed-vocabulary";
 
 export interface ThreeKeyFixedCandidate {
 	code: string;
@@ -33,6 +36,7 @@ export function selectThreeKeyFixed(
 	for (const candidate of candidates) {
 		if (
 			!isGeneralFixedWord(candidate.word) ||
+			isExcludedShortcutCharacter(candidate.word) ||
 			usedWords.has(candidate.word) ||
 			candidate.weight < minimumWeight
 		)
