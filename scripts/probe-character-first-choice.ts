@@ -18,6 +18,7 @@ import defaultCases from "./data/character-first-choice-probes.json";
 import { makeMiraDefaultCustomization } from "./lib/mira-default-custom";
 import { ROOT } from "./lib/paths";
 import { copyRimeDependencies } from "./lib/rime-dependencies";
+import { probeRequestCodes } from "./lib/probe-requests";
 
 const argument = (name: string) => {
 	const index = process.argv.indexOf(name);
@@ -46,13 +47,16 @@ const onlySchema = argument("--schema");
 const prepareOnly = process.argv.includes("--prepare-only");
 const traceEnabled = !process.argv.includes("--no-trace");
 const detailsEnabled = process.argv.includes("--details");
+const exactCodes = process.argv.includes("--exact-codes");
 assert.ok(
 	prepareOnly || process.env.GITHUB_ACTIONS === "true",
 	"真实候选采集仅允许 GitHub Actions，本地请用 --prepare-only",
 );
 mkdirSync(output, { recursive: true });
 const hash = (file: string) =>
-	createHash("sha256").update(readFileSync(file)).digest("hex");
+	createHash("sha256")
+		.update(readFileSync(file, "utf8").replaceAll("\r\n", "\n"))
+		.digest("hex");
 const revision = spawnSync("git", ["rev-parse", "HEAD"], {
 	cwd: source,
 	encoding: "utf8",
@@ -65,12 +69,18 @@ const manifest: {
 	label: string;
 	revision: string;
 	runtime: string;
+	requestSha256: string | null;
+	exactCodes: boolean;
+	sourceHashFormat: string;
 	sources: Record<string, string>;
 	probes: Array<{ schema: string; variant: string; codes: string[] }>;
 } = {
 	label,
 	revision: revision.stdout.trim(),
 	runtime: argument("--runtime") ?? "prepare-only",
+	requestSha256: casesPath ? hash(resolve(casesPath)) : null,
+	exactCodes,
+	sourceHashFormat: "utf8-lf-sha256",
 	sources: {},
 	probes: [],
 };
@@ -200,6 +210,13 @@ for (const [schema, entry] of Object.entries(cases.schemas)) {
 			manifest.sources[item] = hash(join(source, item));
 		}
 		cpSync(join(source, "lua"), join(staging, "lua"), { recursive: true });
+		for (const name of readdirSync(join(source, "lua"), { recursive: true })) {
+			if (typeof name === "string" && /\.(?:lua|txt)$/u.test(name)) {
+				manifest.sources[`lua/${name.replaceAll("\\", "/")}`] = hash(
+					join(source, "lua", name),
+				);
+			}
+		}
 		// 仅修改诊断副本：观察后置表何时更新，不改动生产模块。
 		const postponePath = join(staging, "lua/snow/postpone.lua");
 		const postponeSource = readFileSync(postponePath, "utf8");
@@ -274,15 +291,7 @@ return filter
 			patch["engine/translators"] = ["script_translator@qingyun"];
 		if (variant === "pinyin-only")
 			patch["engine/translators"] = ["script_translator"];
-		const codes = [
-			...new Set(
-				entry.codes.flatMap((code) =>
-					Array.from({ length: code.length }, (_, index) =>
-						code.slice(0, index + 1),
-					),
-				),
-			),
-		];
+		const codes = probeRequestCodes(entry.codes, exactCodes);
 		manifest.probes.push({ schema, variant, codes });
 		const spec = {
 			schema,
@@ -308,6 +317,11 @@ return filter
 		};
 		const specPath = join(directory, "probe.test.yaml");
 		writeFileSync(specPath, dump(spec, { lineWidth: -1, noRefs: true }));
+		// 运行超时也保留请求及来源，便于核对已落盘事实后仅补采缺口。
+		writeFileSync(
+			join(output, "manifest.json"),
+			JSON.stringify(manifest, null, 2) + "\n",
+		);
 		if (prepareOnly) continue;
 		const temporary = join(directory, "tmp");
 		mkdirSync(temporary, { recursive: true });
@@ -352,7 +366,7 @@ if (!prepareOnly && manifest.probes.length > 0) {
 		records.length,
 		manifest.probes.reduce((sum, probe) => sum + probe.codes.length, 0),
 	);
-	if (label === "fork") {
+	if (label === "fork" && !casesPath) {
 		const required: Record<string, string> = {
 			mjv: "摩",
 			mjvo: "魔",

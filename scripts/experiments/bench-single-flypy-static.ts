@@ -1,3 +1,7 @@
+import {
+	singleBenchmarkCharacters,
+	singleSample,
+} from "../lib/single-benchmark-input";
 import { preferredSingleRoutes } from "../lib/single-route-cost";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -43,15 +47,9 @@ const schemaPath = join(sourceDirectory, "schemas", "flypy.schema.toml");
 const mainWdat = join(sourceDirectory, "schemas", "flypy", "00_xh.wdat");
 if (!explicitCacheId && (!existsSync(schemaPath) || !existsSync(mainWdat)))
 	throw new Error(`找不到小鹤音形清风方案：${sourceDirectory}`);
-if (!explicitCacheId && !existsSync(wdatDump))
-	throw new Error(`找不到官方 wdat_dump：${wdatDump}`);
 
-const audit = JSON.parse(
-	readFileSync(
-		join(ROOT, "output/single-repair-v4/run/snow_landao/audit.json"),
-		"utf8",
-	),
-).results[0].characters.filter((r: any) => r.rank > 0);
+const audit = singleBenchmarkCharacters();
+const selected = singleSample(audit);
 const targetWords = new Set<string>(audit.map((r: any) => r.text));
 const corpusText = [...targetWords].join("\n");
 const extraLayers = [
@@ -100,6 +98,8 @@ if (existsSync(cachePath)) {
 	entryCount = cache.entryCount;
 	console.log(`复用小鹤音形缓存：${cachePath}`);
 } else {
+	if (!existsSync(wdatDump))
+		throw new Error(`找不到官方 wdat_dump：${wdatDump}`);
 	const dumped = Bun.spawnSync({
 		cmd: [wdatDump, mainWdat],
 		stdout: "pipe",
@@ -166,7 +166,7 @@ for (const r of ranked) {
 	});
 	byText.set(r.word, routes);
 }
-const rows = audit.map((r: any) => {
+const rows = selected.map((r: any) => {
 	const choice = preferredSingleRoutes(byText.get(r.text) ?? [], {
 		spaceEveryCharacter: true,
 	});
@@ -201,7 +201,9 @@ const stats = (rs: any[]) =>
 			];
 		}),
 	);
-const output = join(ROOT, "output/single-bench-static/flypy");
+const output = resolve(
+	argument("--output-dir") ?? join(ROOT, "output/single-bench-static/flypy"),
+);
 mkdirSync(output, { recursive: true });
 const report = {
 	schema: "flypy",

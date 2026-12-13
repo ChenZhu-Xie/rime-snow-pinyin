@@ -290,6 +290,16 @@ function navigator.func(key, env)
   if is_direct and not context:has_menu() then
     return snow.kNoop
   end
+  -- 只有实际移动编码光标时才退出连接；Ctrl 候选导航仍保留原菜单。
+  -- 先恢复核心候选，再按字数还原字位，避免把连接追加的字也算进编码。
+  if context:get_property("snow_bracket") == "1" or context:get_property("snow_connector") ~= "" then
+    for _, name in ipairs({ "snow_bracket", "snow_bracket_base", "snow_bracket_shape",
+        "snow_connector", "snow_connector_base" }) do
+      context:set_property(name, "")
+    end
+    context:refresh_non_confirmed_composition()
+    clear_snapshot(env)
+  end
   if not prepare_snapshot(context, env) then
     return snow.kNoop
   end

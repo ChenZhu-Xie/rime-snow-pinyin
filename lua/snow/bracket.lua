@@ -87,9 +87,12 @@ end
 ---@param env BracketEnv
 function processor.func(key_event, env)
   local context = env.engine.context
-  if snow.redispatching or key_event:release() then return snow.kNoop end
+  -- 组合键交给后续 key_binder；导航与翻页不能撤销待确认的连接。
+  -- 真正的编辑键由重派发后的 Home／Delete 等分支处理，模式切换由 notifier 清理。
+  if snow.redispatching or key_event:release() or key_event:ctrl()
+      or key_event:alt() or key_event:super() then return snow.kNoop end
   local active = context:get_property(active_property) == "1"
-  if context:get_option("ascii_mode") or key_event:ctrl() or key_event:alt() or key_event:super() or key_event:caps() then
+  if context:get_option("ascii_mode") or key_event:caps() then
     if active then reset(context); context:refresh_non_confirmed_composition() end
     return snow.kNoop
   end

@@ -1,6 +1,7 @@
 """同一前N字集下：等权与两套字频 × 两条成本轨，六面板比较。"""
 import csv
 import json
+import os
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -8,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE=ROOT/"output/single-bench-static"
+BASE=Path(os.environ.get("SINGLE_BENCH_PLOT_BASE", str(ROOT/"output/single-bench-static")))
 SCHEMAS=["snow_landao","snow_lanpin","snow_hedao","snow_hepin","snow_liandao","snow_huandao","snow_jiandao","snow_sanpin","snow_sipin","snow_qingyun","flypy","sbxh"]
 reports=[json.loads((BASE/s/"bench.json").read_text(encoding="utf-8")) for s in SCHEMAS]
 alternate=[json.loads((BASE/"frequency-blcu"/s/"bench.json").read_text(encoding="utf-8")) for s in SCHEMAS]
@@ -76,6 +77,9 @@ for order,order_name,out in [(old,"原独立单字频序",BASE/"charts"),(new,"�
     fig.tight_layout(rect=[0,.09,1,.94])
     for ext in ["png","svg"]:fig.savefig(out/("top-n-curves."+ext),dpi=160)
     plt.close(fig)
-    with (out/"README.md").open("a",encoding="utf-8") as f:
+    readme = out/"README.md"
+    existing = readme.read_text(encoding="utf-8").split("\n## 六面板合并版\n")[0] if readme.exists() else ""
+    readme.write_text(existing, encoding="utf-8")
+    with readme.open("a",encoding="utf-8") as f:
         f.write("\n## 六面板合并版\n\n运行 `python scripts/experiments/plot-single-combined.py` 生成当前两张图。三行：等权、原独立单字权重、北语文学字频权重；两列：纯编码、单字流。本目录的六面板使用同一字集，前N统一按"+order_name+"排序，不能把排序口径与加权口径混为一谈。原四面板CSV仍保留；当前六面板对应 combined-metrics.csv。热图统一色阶，只在同列内表示相对差异；曲线方案色固定。\n")
     print(out)

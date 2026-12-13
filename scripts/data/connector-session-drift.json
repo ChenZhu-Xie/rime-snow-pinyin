@@ -1,0 +1,109 @@
+{
+	"run": 49016778015,
+	"job": 150769137165,
+	"runtime": "1.17.0",
+	"schema": "snow_hedao",
+	"collectorSha256": "25771ba7b1d52ce4a9015699c15e1752a0d98a2469aaccb0f7073b9912459014",
+	"librarySha256": "b729712e088e8f2e386be474b59e6b7dc332097acd0d1615d072e730e26ee18b",
+	"sourcesSha256": "ff82055a55a5b6176d9719673b03ec56459f036befc2eb3669daba6b1d7ac5c6",
+	"observations": {
+		"audit-isolated": [
+			{
+				"index": 19,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif ",
+				"preedit": null,
+				"commit": "工业区",
+				"ranks": {},
+				"candidates": []
+			},
+			{
+				"index": 382,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif ",
+				"preedit": null,
+				"commit": "工业区",
+				"ranks": {},
+				"candidates": []
+			}
+		],
+		"audit-reused": [
+			{
+				"index": 19,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif ",
+				"preedit": null,
+				"commit": "工业区",
+				"ranks": {},
+				"candidates": []
+			},
+			{
+				"index": 382,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif ",
+				"preedit": null,
+				"commit": "工业区",
+				"ranks": {},
+				"candidates": []
+			}
+		],
+		"bulk": [
+			{
+				"index": 778,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif",
+				"preedit": "g I f",
+				"commit": null,
+				"ranks": {},
+				"candidates": [
+					{
+						"text": "高峰期",
+						"comment": "形 O₁a₂"
+					},
+					{
+						"text": "工业区",
+						"comment": "形 E₁i₂"
+					},
+					{
+						"text": "干扰器",
+						"comment": "形 E₁u₂"
+					},
+					{
+						"text": "工作服",
+						"comment": "形 E₁u₂"
+					},
+					{
+						"text": "各县区",
+						"comment": "形 U₁a₂"
+					},
+					{
+						"text": "工作区",
+						"comment": "形 E₁u₂"
+					}
+				]
+			},
+			{
+				"index": 779,
+				"label": "fork",
+				"schema": "snow_hedao",
+				"variant": "default",
+				"code": "gif ",
+				"preedit": null,
+				"commit": "高峰期",
+				"ranks": {},
+				"candidates": []
+			}
+		]
+	},
+	"result": "Small isolated/reused audits agreed, but long bulk did not. All previous reused-session screening and flow scores are withdrawn pending per-request isolated collection."
+}

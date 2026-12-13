@@ -76,7 +76,9 @@ plt.close(fig)
 lines=["# 前 N 字静态单字比较", "", "前 N 按 bench 的冻结字频降序 rank，十二套使用相同字集和频率。主结果优先无选重；含选重全局最短对照保存于 CSV。GB2312∩通用规范 6638 是独立集合，不等于前6638。", "", "![曲线](top-n-curves.png)", "", "![数值表](top-n-table.png)", "", "## 前 N 字频覆盖", "", "| N | 累计频率占比 |", "| --- | ---: |"]
 total=sum(r["frequency"] for r in reference)
 for n in N:lines.append(f"| {n} | {sum(r['frequency'] for r in reference[:n])/total:.4%} |")
-lines += ["", f"全表 {sum(r['frequency']==0 for r in reference)} 字权重为零；加权均码不能反映这些字的难度，不能等同普遍中文或长文实际均码。各轨分别优化，所以两轨差值不严格等于某一固定打法的空格率。", "", "五套道系列使用隔离实验分配；其余使用各自冻结配置。小鹤为官方码表静态排序，其他为隔离 Rime 采集。声笔未覆盖「尢」，仅按覆盖子集求均值。", "", "来源指纹："]
+experimental = [r["name"] for r in REPORTS if r.get("variant", "").startswith("isolated-")]
+allocation_note = ("隔离实验分配方案：" + "、".join(experimental) + "；其余使用各自冻结配置。") if experimental else "本轮各方案均使用生产配置，学习在独立评测副本中冻结。"
+lines += ["", f"全表 {sum(r['frequency']==0 for r in reference)} 字权重为零；加权均码不能反映这些字的难度，不能等同普遍中文或长文实际均码。各轨分别优化，所以两轨差值不严格等于某一固定打法的空格率。", "", f"{allocation_note}小鹤为官方码表静态排序，其他为隔离 Rime 采集。声笔未覆盖「尢」，仅按覆盖子集求均值。", "", "来源指纹："]
 for s in SCHEMAS:lines.append(f"- `{s}/bench.json` SHA256 `{hashlib.sha256((BASE/s/'bench.json').read_bytes()).hexdigest()}`")
 (OUT/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 print(OUT)

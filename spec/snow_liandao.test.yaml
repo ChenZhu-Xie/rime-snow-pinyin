@@ -39,7 +39,67 @@ script: |
     return value == bracket_standard
   end
 
+  function connection_navigation(remember)
+    local state = { tostring(commit), tostring(preedit) }
+    for _, candidate in ipairs(cand) do state[#state + 1] = candidate.text .. "/" .. candidate.comment end
+    local value = table.concat(state, "|")
+    if remember then connection_navigation_state = value; return commit ~= nil end
+    return value == connection_navigation_state
+  end
+
 deploy:
+  connection_navigation:
+    tests:
+      - send: "b[{Left}{Right} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+y}{Control+o} "
+        assert: connection_navigation(false)
+      - send: "b[{Down} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j}{Control+k} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Down}{Up}{Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+l}{Control+h} "
+        assert: connection_navigation(false)
+      - send: "b[{Page_Down}{Page_Up} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+comma}{Control+m} "
+        assert: connection_navigation(false)
+      - send: "b[{Down}{Up}{BackSpace} "
+        assert: connection_navigation(true)
+      - send: "b[{Control+j}{Control+k}{BackSpace} "
+        assert: connection_navigation(false)
+
+  mobile_word_packs:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 鸿蒙报告的两个最小复现。lian4/luan4 与 xi2/xi3 各自同桶，必须使用词库中的整词。
+      - send: lrxg
+        assert: (cand[1].text == "练习" and commit == nil) or error(failure_probe())
+      # 本地声母 ch/w/m 的三字简拼，基础词库中有「崇文门」。
+      - send: pwm
+        assert: (has("崇文门") and commit == nil) or error(failure_probe())
+  mobile_missing_word_packs:
+    patch:
+      translator/packs: []
+      jianpin/packs: []
+      vacancy/packs: []
+      pinyin/packs: []
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      # 故障注入：证明缺少词典分包是否能复现手机上的退化，而不是修改声韵映射。
+      - send: lrxg
+        assert: (cand[1].text == "乱洗" and not has("练习") and commit == nil) or error(failure_probe())
+      - send: pwm
+        assert: (tostring(#cand) == "0" and commit == nil) or error(failure_probe())
   auxiliary_display:
     tests:
       - send: bav

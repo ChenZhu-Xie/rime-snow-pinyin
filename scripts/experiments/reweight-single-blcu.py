@@ -7,9 +7,10 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "output/single-bench-static"
+BASE = Path(os.environ.get("SINGLE_BENCH_PLOT_BASE", str(ROOT / "output/single-bench-static")))
 OUT = BASE / "frequency-blcu"
-SOURCE = OUT / "source.xlsx"
+OUT.mkdir(parents=True, exist_ok=True)
+SOURCE = Path(os.environ.get("SINGLE_BENCH_BLCU_SOURCE", str(OUT / "source.xlsx")))
 URL = "https://faculty.blcu.edu.cn/xinghb/zh_CN/article/167473/content/1437.htm"
 rows = list(openpyxl.load_workbook(SOURCE, read_only=True, data_only=True).active.values)
 data = [r for r in rows if isinstance(r[0], int) and isinstance(r[1], str) and len(r[1]) == 1 and isinstance(r[2], (int, float))]

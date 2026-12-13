@@ -23,22 +23,40 @@ import {
 	bestSingleRoutes,
 	preferredSingleRoutes,
 } from "../lib/single-route-cost";
+import {
+	reusableSingleObservation,
+	singleObservationBudget,
+} from "../lib/single-observation-cache";
+import { singleArgument, singleSample } from "../lib/single-benchmark-input";
 const [schema, planArg, outputRoot = "output/single-bench-static"] =
 	process.argv.slice(2);
 const planPath = planArg && planArg !== "-" ? resolve(planArg) : null;
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.schemaId === schema)!;
 assert.ok(scheme);
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const inputPath = singleArgument("--input")
+	? resolve(singleArgument("--input")!)
+	: undefined;
 const base = rootPath("output/single-repair-v4");
-const input = json(join(base, "input.json")).schemas[schema];
-const audit = json(
-	join(
-		base,
-		"run",
-		["snow_sipin", "snow_qingyun"].includes(schema) ? "snow_landao" : schema,
-		"audit.json",
-	),
-).results[0].characters;
+const input = json(inputPath ?? join(base, "input.json")).schemas[schema];
+assert.ok(input, `输入没有方案 ${schema}`);
+const audit: any[] = inputPath
+	? Object.entries(input.targets).map(([text, row]: [string, any]) => ({
+			text,
+			...row,
+		}))
+	: json(
+			join(
+				base,
+				"run",
+				["snow_sipin", "snow_qingyun"].includes(schema)
+					? "snow_landao"
+					: schema,
+				"audit.json",
+			),
+		).results[0].characters;
+const selected = singleSample(audit.filter((r: any) => r.rank > 0));
+const referenceCache = process.argv.includes("--reference-cache");
 const output = resolve(outputRoot, schema),
 	source = join(output, "source");
 mkdirSync(output, { recursive: true });
@@ -140,26 +158,47 @@ assert.equal(
 const oracle = new RimeCandidateOracle([schema], {
 	sourceDirectory: source,
 	cacheRoot: join(output, "cache"),
-	compiledCacheRoot: rootPath("output/oracle-comparison/compiled"),
+	compiledCacheRoot: resolve(
+		singleArgument("--compiled-cache-root") ??
+			rootPath("output/oracle-comparison/compiled", schema),
+	),
 });
+const users = new Map<string, number>();
+for (const row of selected) {
+	const prefixes = new Set<string>();
+	for (const route of input.targets[row.text].routes)
+		for (let n = 1; n <= route.length; n++) prefixes.add(route.slice(0, n));
+	for (const prefix of prefixes)
+		users.set(prefix, (users.get(prefix) ?? 0) + 1);
+}
 const observed = new Map<string, any>();
 let executions = 0;
-function observe(code: string, budget: number) {
+function observe(code: string, budget: number, target: string) {
 	const cached = observed.get(code);
-	if (cached && cached.budget >= budget) return cached.result;
+	if (reusableSingleObservation(cached, budget, referenceCache, target))
+		return cached.result;
 	executions++;
-	const result = oracle.observePages(code, budget);
-	observed.set(code, { budget, result });
+	const queryBudget = singleObservationBudget(
+		budget,
+		physicalKeys(code),
+		(users.get(code) ?? 0) > 1,
+		referenceCache,
+	);
+	const result = oracle.observePages(code, queryBudget);
+	observed.set(code, { budget: queryBudget, result });
 	return result;
 }
 const rows: any[] = [];
+const startedAt = performance.now();
+let queryStartedAt = 0;
 try {
 	oracle.selectSchema(schema);
 	oracle.setOptions({
 		...allocationOptions,
 		character: schema === "snow_qingyun",
 	});
-	for (const row of audit.filter((r: any) => r.rank > 0)) {
+	queryStartedAt = performance.now();
+	for (const row of selected) {
 		const codes = new Set<string>();
 		for (const route of input.targets[row.text].routes)
 			for (let n = 1; n <= route.length; n++) codes.add(route.slice(0, n));
@@ -184,7 +223,7 @@ try {
 						preferred.preferred.stream?.keys ?? Infinity,
 					);
 			if (encodingKeys > Math.max(bound, firstBound)) break;
-			const result = observe(code, Math.max(0, bound - encodingKeys));
+			const result = observe(code, Math.max(0, bound - encodingKeys), row.text);
 			if (!result.completed) continue;
 			if (result.commit === row.text)
 				routes.push({
@@ -279,8 +318,12 @@ try {
 				];
 			}),
 		);
-	assert.equal(rows.length, 8105);
-	assert.equal(rows.filter((r) => r.gbIntersection).length, 6638);
+	const queryMs = performance.now() - queryStartedAt;
+	assert.equal(rows.length, selected.length);
+	if (!singleArgument("--sample")) {
+		assert.equal(rows.length, 8105);
+		assert.equal(rows.filter((r) => r.gbIntersection).length, 6638);
+	}
 	const report = {
 		schema,
 		name: scheme.shortName,
@@ -289,11 +332,23 @@ try {
 			"static-single-v2-first-choice-priority: both tracks include selection and page keys; stream adds one space iff not poppable; first-choice routes preferred; selection fallback only if absent; global optimum separate; initial search bound 12 encoding / 13 stream keys, unresolved characters explicitly reported",
 		options: { ...allocationOptions, character: schema === "snow_qingyun" },
 		fingerprint: oracle.cacheDirectory().split(/[\\/]/).at(-1),
+		runtimeDll: oracle.runtimeDll,
+		runtimeDllSha256: createHash("sha256")
+			.update(readFileSync(oracle.runtimeDll))
+			.digest("hex"),
 		planSha256:
 			planArg && plan
 				? createHash("sha256").update(readFileSync(planPath!)).digest("hex")
 				: null,
 		executions,
+		queryMs,
+		searchAndReportMs: performance.now() - startedAt,
+		cacheStrategy: referenceCache
+			? "reference"
+			: "target-pages-and-one-page-prefetch",
+		inputSha256: inputPath
+			? createHash("sha256").update(readFileSync(inputPath)).digest("hex")
+			: null,
 		observedCodes: observed.size,
 		selectionFallbackCount: rows.filter((r: any) => r.selectionFallback).length,
 		sets: {

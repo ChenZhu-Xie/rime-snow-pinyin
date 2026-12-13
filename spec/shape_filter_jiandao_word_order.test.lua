@@ -81,7 +81,7 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
     local accepted, prompt, hint = filter.handle_candidate("甲", "1ai", env,
       { id = id, current = current, sanpin_passthrough = false })
     local shown = "Ai"
-    assert(accepted and prompt == " 部首 " .. shown and hint == shown .. " rs",
+    assert(accepted and prompt == " 部 " .. shown and hint == shown .. " rs",
       id .. ": 独立部首提示始终从大写开始，不继承前面的声调序号")
   end
 end

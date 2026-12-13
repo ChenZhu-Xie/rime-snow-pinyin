@@ -21,6 +21,9 @@ jobs:
   latency:
     name: 发布前性能门禁
     uses: ./.github/workflows/latency.yml
+  chaoyue:
+    name: 鸿蒙超越安装包与交叉内核门禁
+    uses: ./.github/workflows/chaoyue.yml
   keymap-helper:
     name: 键位图 helper（${{ matrix.platform }}）
     strategy:
@@ -74,7 +77,7 @@ jobs:
           if-no-files-found: error
   build:
     name: 发布
-    needs: [functional, latency, keymap-helper]
+    needs: [functional, latency, keymap-helper, chaoyue]
     runs-on: ubuntu-26.04
     steps:
       - name: 获取代码
@@ -105,6 +108,13 @@ jobs:
           zip -r snow-pinyin.zip snow_* radical_pinyin.*.yaml lua
       - name: 安装皮肤生成依赖
         run: bun install --cwd scripts --frozen-lockfile
+      - name: 下载通过双内核验证的鸿蒙超越安装包
+        uses: actions/download-artifact@v5
+        with:
+          name: chaoyue-1.13.1
+          path: output/chaoyue-release
+      - name: 纳入正式鸿蒙超越附件
+        run: cp output/chaoyue-release/snow-pinyin-chaoyue-prebuilt.zip snow-pinyin-chaoyue.zip
       - name: 检查九个发布方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 生成并打包皮肤

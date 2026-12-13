@@ -85,7 +85,7 @@ local function stroke_match(text, partial_code, env, reverse_map, direct_map, fo
   ---@type string?
   local prompt = nil
   if partial_code:len() > 0 then
-    prompt = " 笔画 " .. partial_code:gsub(".", reverse_map)
+    prompt = " 笔 " .. partial_code:gsub(".", reverse_map)
   end
   -- 未收录的字不做笔画过滤；已收录但没有启用任何来源的字不能匹配。
   local elements, known = bihua.codes(text, env)
@@ -115,7 +115,7 @@ local function radical_match(text, partial_code, env, format_auxiliary)
   local code = encode(element, env.shape_mapping)
   local shown = format_auxiliary and auxiliary_hint.format_codes(partial_code)
       or partial_code:sub(1, 1):upper() .. partial_code:sub(2)
-  local prompt = " 部首" .. (shown ~= "" and " " .. shown or "")
+  local prompt = " 部" .. (shown ~= "" and " " .. shown or "")
   local comment = (format_auxiliary and auxiliary_hint.format_codes(code) or code) .. " " .. element
   -- 查不到部首时 encode 返回空串；Lua 中空串为真，不能用 not code 判空。
   local match = code == "" or code:sub(1, #partial_code) == partial_code

@@ -38,7 +38,7 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpi
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", key, env,
       { id = id, current = "b" }, { comment = "📌" })
-    local tone = (id == "snow_lanpin" or id == "snow_sanpin") and key ~= "o"
+    local tone = id == "snow_lanpin" or id == "snow_sanpin"
     assert(accepted and prompt == (tone and " 调 " or ((id == "snow_lanpin" or id == "snow_sanpin") and " 笔 " or " 形 ")) .. key:upper(), id .. ": " .. key)
   end
 end
@@ -85,6 +85,15 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", "", env,
       { id = id, current = "b" .. key }, { comment = "📌" })
-    assert(accepted and prompt == (key == "o" and " 笔 " or " 调 ") .. key:upper(), id .. ": embedded " .. key)
+    assert(accepted and prompt == " 调 " .. key:upper(), id .. ": embedded " .. key)
+  end
+end
+
+-- b+轻声键本轮分配为轻声字，c+同键则按首笔补位；不能把整列固定视为笔画。
+for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
+  for _, embedded in ipairs({ false, true }) do
+    local accepted, prompt = filter.handle_candidate("曾", embedded and "" or "o", env,
+      { id = id, current = embedded and "co" or "c" }, { comment = "📌" })
+    assert(accepted and prompt == " 笔 O", id .. ": 点起笔补位须显示笔画")
   end
 end
