@@ -137,3 +137,41 @@ export function jointMatchedSlots(
 	}
 	return { slots, missingFallbacks, unavailableBrackets, verifiedMenus };
 }
+
+/** 无索引入口必须逐条观测；不能从另一个尾字键推导默认组合。 */
+export function observedFallbackSlots(
+	config: ReviewSchema,
+	codes: readonly string[],
+	observed: ReadonlyMap<string, StageObservation>,
+) {
+	const slots: StageSlot[] = [];
+	const unavailable: string[] = [];
+	assert.equal(new Set(codes).size, codes.length, "默认追加请求重复");
+	for (const code of codes) {
+		assert(/^[a-z]{2}[A-Z]$/.test(code), `非二键默认入口：${code}`);
+		const key = code.slice(-1).toLowerCase(),
+			setting = config.keys[key];
+		assert(setting, `未知默认键：${key}`);
+		const raw = observed.get(code),
+			end = observed.get(code + " ");
+		assert(raw && end, `缺默认追加观测：${code}`);
+		if (raw.commit || !raw.candidates[0]?.comment.startsWith("__")) {
+			unavailable.push(code);
+			continue;
+		}
+		const word = raw.candidates[0].text;
+		assert(
+			word.endsWith(setting.default) && word.length > setting.default.length,
+			`默认尾字不符：${code}`,
+		);
+		assert.equal(confirmedHan(end), word, `默认追加未完全确认：${code}`);
+		slots.push({
+			stage: "uppercase",
+			code,
+			cost: 5,
+			fixed: true,
+			candidates: [{ word, rank: 0 }],
+		});
+	}
+	return { slots, unavailable };
+}

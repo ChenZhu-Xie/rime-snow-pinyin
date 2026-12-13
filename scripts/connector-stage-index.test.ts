@@ -3,10 +3,63 @@ import {
 	visibleConnectorIndex,
 	jointMatchedSlots,
 	jointOwnershipText,
+	observedFallbackSlots,
 } from "./lib/connector-stage-index";
 import { allocateConnectorStages } from "./lib/connector-stage-review";
 import type { StageObservation } from "./lib/connector-stage-observations";
 import type { ReviewSchema } from "./lib/connector-review";
+
+test("默认追加逐入口核验尾字和完整确认，不把未激活入口当候选", () => {
+	const config = { keys: { m: { default: "们" } } } as unknown as ReviewSchema;
+	const raw: StageObservation = {
+		code: "abM",
+		commit: "",
+		preedit: "abM",
+		candidates: [{ text: "他们", comment: "__们" }],
+		traceSha256: "a".repeat(64),
+	};
+	const end: StageObservation = {
+		...raw,
+		code: "abM ",
+		commit: "他们",
+		preedit: "",
+		candidates: [],
+	};
+	const obs = new Map([
+		[raw.code, raw],
+		[end.code, end],
+	]);
+	expect(
+		observedFallbackSlots(config, [raw.code], obs).slots[0].candidates[0].word,
+	).toBe("他们");
+	expect(() =>
+		observedFallbackSlots(
+			config,
+			[raw.code],
+			new Map([
+				[raw.code, raw],
+				[end.code, { ...end, preedit: "M" }],
+			]),
+		),
+	).toThrow("未完全确认");
+	expect(() =>
+		observedFallbackSlots(
+			{ ...config, keys: { m: { default: "吗", roles: [] } } },
+			[raw.code],
+			obs,
+		),
+	).toThrow("尾字不符");
+	expect(
+		observedFallbackSlots(
+			config,
+			[raw.code],
+			new Map([
+				[raw.code, { ...raw, commit: "他" }],
+				[end.code, end],
+			]),
+		).unavailable,
+	).toEqual([raw.code]);
+});
 
 test("重复固定[入口仍被导出，最短归属最后写入且不改变确认成本口径", () => {
 	const slots = ["d[", "do["].map((code) => ({

@@ -67,34 +67,39 @@ export function allocateConnectorStages(slots: readonly StageSlot[]) {
 			owners.set(word, entry);
 			selected.push(entry);
 		};
-		// 明确锁定的语义不随槽位遍历次序改变，冲突需显式处理。
-		for (const slot of group
-			.filter((slot) => slot.fixed)
-			.sort((a, b) => a.cost - b.cost || a.code.localeCompare(b.code))) {
-			const word = slot.candidates[0].word;
-			if (owners.has(word)) {
-				blocked.push({ stage, code: slot.code, words: [word] });
-				continue;
+		// 同层仍按成本，较长默认追加不能反抢较短匹配入口。
+		for (const cost of [...new Set(group.map((slot) => slot.cost))].sort(
+			(a, b) => a - b,
+		)) {
+			const tier = group.filter((slot) => slot.cost === cost);
+			for (const slot of tier
+				.filter((slot) => slot.fixed)
+				.sort((a, b) => a.code.localeCompare(b.code))) {
+				const word = slot.candidates[0].word;
+				if (owners.has(word)) {
+					blocked.push({ stage, code: slot.code, words: [word] });
+					continue;
+				}
+				record(slot, word);
 			}
-			record(slot, word);
-		}
-		const movable = group.filter((slot) => !slot.fixed);
-		const byCode = new Map(movable.map((slot) => [slot.code, slot]));
-		const plan = allocateUnique(
-			new Map(movable.map((slot) => [slot.code, slot.candidates])),
-			(code) => byCode.get(code)!.cost,
-			(a, b) => a.rank - b.rank || a.word.localeCompare(b.word),
-			new Set(owners.keys()),
-		);
-		for (const slot of movable) {
-			const choice = plan.get(slot.code);
-			if (choice) record(slot, choice.word);
-			else
-				blocked.push({
-					stage,
-					code: slot.code,
-					words: slot.candidates.map((c) => c.word),
-				});
+			const movable = tier.filter((slot) => !slot.fixed);
+			const byCode = new Map(movable.map((slot) => [slot.code, slot]));
+			const plan = allocateUnique(
+				new Map(movable.map((slot) => [slot.code, slot.candidates])),
+				(code) => byCode.get(code)!.cost,
+				(a, b) => a.rank - b.rank || a.word.localeCompare(b.word),
+				new Set(owners.keys()),
+			);
+			for (const slot of movable) {
+				const choice = plan.get(slot.code);
+				if (choice) record(slot, choice.word);
+				else
+					blocked.push({
+						stage,
+						code: slot.code,
+						words: slot.candidates.map((c) => c.word),
+					});
+			}
 		}
 	}
 	return { selected, blocked };
@@ -138,9 +143,21 @@ export function evaluateConnectorStages(
 	segments: readonly string[],
 ) {
 	const plan = allocateConnectorStages(slots);
-	const before = stagedConnectorCosts(baseline, plan.selected, "bracket");
-	const uppercase = stagedConnectorCosts(baseline, plan.selected, "uppercase");
-	const complete = stagedConnectorCosts(baseline, plan.selected, "three");
+	// 归属去重不是删除实测固定路径；默认追加和 [ 别名仍可实际输入。
+	const physical = [
+		...plan.selected,
+		...slots
+			.filter((slot) => slot.fixed)
+			.map((slot) => ({
+				stage: slot.stage,
+				code: slot.code,
+				cost: slot.cost,
+				word: slot.candidates[0].word,
+			})),
+	];
+	const before = stagedConnectorCosts(baseline, physical, "bracket");
+	const uppercase = stagedConnectorCosts(baseline, physical, "uppercase");
+	const complete = stagedConnectorCosts(baseline, physical, "three");
 	return {
 		contract: "one-aux-bracket-uppercase-two-three-v1",
 		status: "model-only-requires-final-runtime-validation",

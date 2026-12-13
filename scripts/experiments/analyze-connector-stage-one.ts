@@ -12,6 +12,10 @@ import {
 import { allocateConnectorStages } from "../lib/connector-stage-review";
 import type { ReviewSchema } from "../lib/connector-review";
 import { rootPath } from "../lib/paths";
+import {
+	assertPrivateObservation,
+	assertUserDictionariesDisabled,
+} from "../lib/connector-isolation";
 
 const [modelArg, auditArg, overlayArg, outputArg] = process.argv.slice(2);
 assert(
@@ -68,9 +72,13 @@ for (const schema of BASELINE_SCHEMAS) {
 	const samples = [];
 	for (const order of ["forward", "reverse"]) {
 		const directory = join(audit, `stage-one-${schema}-${order}`);
+		const actualRequests: string[] = JSON.parse(
+			read(join(directory, "requests.json")),
+		);
+		const pairedRequests = requests.filter((code) => code.endsWith(" "));
 		assert.deepEqual(
-			JSON.parse(read(join(directory, "requests.json"))),
-			order === "forward" ? requests : requests.toReversed(),
+			actualRequests,
+			order === "forward" ? pairedRequests : pairedRequests.toReversed(),
 		);
 		for (const entry of overlayManifest.files) {
 			assert.equal(sha(readFileSync(rootPath(entry.path))), entry.sourceSha256);
@@ -89,6 +97,8 @@ for (const schema of BASELINE_SCHEMAS) {
 					file,
 				);
 		const sample = JSON.parse(read(join(directory, "observations.json")));
+		assertPrivateObservation(sample, join(directory, "data"));
+		assert.equal(read(join(directory, "stderr.log")), "", "采集原生错误");
 		assert.equal(sample.version, "1.17.0");
 		assert.equal(
 			sha(readFileSync(sample.dll)),
@@ -102,6 +112,7 @@ for (const schema of BASELINE_SCHEMAS) {
 		read(join(audit, `${schema}-forward/data/build/${schema}.schema.yaml`)),
 	) as any;
 	assert.equal(built.word_length.layout, "21x26");
+	assertUserDictionariesDisabled(built);
 	for (const name of ["translator", "initial_pair", "jianpin", "shenyun"])
 		assert.equal(
 			built[name].enable_user_dict,
