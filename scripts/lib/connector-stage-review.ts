@@ -68,7 +68,9 @@ export function allocateConnectorStages(slots: readonly StageSlot[]) {
 			selected.push(entry);
 		};
 		// 明确锁定的语义不随槽位遍历次序改变，冲突需显式处理。
-		for (const slot of group.filter((slot) => slot.fixed)) {
+		for (const slot of group
+			.filter((slot) => slot.fixed)
+			.sort((a, b) => a.cost - b.cost || a.code.localeCompare(b.code))) {
 			const word = slot.candidates[0].word;
 			if (owners.has(word)) {
 				blocked.push({ stage, code: slot.code, words: [word] });
