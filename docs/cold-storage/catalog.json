@@ -4816,6 +4816,199 @@
           "bytes": 73540
         }
       ]
+    },
+    {
+      "id": "20261213T070320Z-38a05c3-20de75",
+      "archiveBranch": "docs/bracket-semantics-review",
+      "archiveHead": "38a05c339d0f5f54b69cb194b4465d5cf8be695d",
+      "indexSha256": "b78db7b6f1475b72f4d083eca23aecb88e1d0a1b87263f47bba0b4a9d4974943",
+      "evidenceManifestSha256": "7157b32f1621c8558c34f9e3d5124a6c5a7cf13aa45fde77d5bbf4fe268f8f6c",
+      "bundles": [
+        {
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/bundles/repository.bundle",
+          "bytes": 112023540,
+          "sha256": "c8f854a31a9abc6ce198c2c64fd26553f5fa5ce9e0572a0b91e76568e3d38a09",
+          "prerequisiteFreeVerified": true
+        }
+      ],
+      "entries": [
+        {
+          "original": "sibling-worktrees/rime-snow-pinyin-release",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/sibling-worktrees/rime-snow-pinyin-release",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1280,
+          "bytes": 166634145,
+          "manifest": "00.files.jsonl",
+          "manifestSha256": "0f39e2c945069b0fe654f4607491aa9be79ba0dce7f4b1902544eef59cdec971",
+          "sourceHead": "cc831a2375d2929655da9bd1ae41c7ec59278ce0",
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin-release",
+            "sourceBranch": "codex/release-v0.3.14-f6a1958",
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/connector-production-review",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/connector-production-review",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1328,
+          "bytes": 167870976,
+          "manifest": "01.files.jsonl",
+          "manifestSha256": "da56dc8c233a50c9a4552316a63c7061173ada8fda6aaa3a0e117f4c3f9a3394",
+          "sourceHead": "cd2282b65a4287e3e5f3cdc103ed4fddb0cd9b97",
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\connector-production-review",
+            "sourceBranch": "fix/reviewed-bracket-buckets",
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/connector-review-trial",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/connector-review-trial",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1431,
+          "bytes": 193538770,
+          "manifest": "02.files.jsonl",
+          "manifestSha256": "251086668ce14a0cb292a74ba13f903303914af750e6359338f522baa2b5278a",
+          "sourceHead": "33a873823c4a85be0237736af485129f1fbeeb98",
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\connector-review-trial",
+            "sourceBranch": "research/connector-bucket-trial",
+            "dirty": true,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/release-short-aux/dispatch",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-short-aux/dispatch",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1281,
+          "bytes": 166828580,
+          "manifest": "03.files.jsonl",
+          "manifestSha256": "92695e68e8196f10bbe3e272be2b5bc78e93b8e735eb3ceb317b67effe523866",
+          "sourceHead": "b0b05010fb6bf9fcd0cc4ad15a4bd80c6d91cbc0",
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-short-aux\\dispatch",
+            "sourceBranch": "codex/release-v0.3.14-3e917d1",
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/release-20261212/output/connector-review",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-20261212/output/connector-review",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 778,
+          "bytes": 440424541,
+          "manifest": "04.files.jsonl",
+          "manifestSha256": "74779fa503dfb2eefbd89e728eee1b363ab3f4dc67070106ab3a73a3c942a2eb",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-20261212\\output\\connector-review",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/release-20261212/output/connector-review-complete",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-20261212/output/connector-review-complete",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1209,
+          "bytes": 1480540234,
+          "manifest": "05.files.jsonl",
+          "manifestSha256": "8bbe316be80e38ab2e90fcc5a92c96adc5ca5e9fc5ea5e3ef8ee6eafa989d86f",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-20261212\\output\\connector-review-complete",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/release-20261212/output/release-final",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-20261212/output/release-final",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 39,
+          "bytes": 1134785128,
+          "manifest": "06.files.jsonl",
+          "manifestSha256": "15ef2a333b422716df7568a4b07d3b9081287307334f726476e7243b6fbd364c",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-20261212\\output\\release-final",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/easy-shortcut-latency-baseline",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/easy-shortcut-latency-baseline",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 13,
+          "bytes": 461750660,
+          "manifest": "07.files.jsonl",
+          "manifestSha256": "9a839c770ffbed8f346841e8c00523f16e94b044706d93755b5aca0ca6b07585",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\easy-shortcut-latency-baseline",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/auxiliary-check",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/auxiliary-check",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 20,
+          "bytes": 541755897,
+          "manifest": "08.files.jsonl",
+          "manifestSha256": "d9b5677a35cf89f3da04a1fe71c62bd410dbdbeef4fcb4ce0a383382c3c55747",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\auxiliary-check",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/short-aux-latency",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/short-aux-latency",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 28,
+          "bytes": 616725987,
+          "manifest": "09.files.jsonl",
+          "manifestSha256": "a368a1098daed99113cdec3e642ffb0146dfa0fecf6c385335604ef9fbb3946e",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\short-aux-latency",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        },
+        {
+          "original": "output/release-v0.3.14-f6a1958",
+          "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-v0.3.14-f6a1958",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 22,
+          "bytes": 293720961,
+          "manifest": "10.files.jsonl",
+          "manifestSha256": "51868f9d9c3baa9fcb0c6b07e85a897e8d7655af0f8994fcf99e1681d2d7627f",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-v0.3.14-f6a1958",
+            "sourceBranch": null,
+            "dirty": false,
+            "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
+          }
+        }
+      ]
     }
   ]
 }
