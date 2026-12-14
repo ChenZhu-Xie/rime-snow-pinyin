@@ -73,7 +73,7 @@ fd	周
 fe	着
 ff	饭
 fg	拽
-fh	宅
+fh	摘
 fj	副
 fk	之
 fl	捉

@@ -348,7 +348,7 @@ qt	准
 qu	住
 quo	祝
 quu	煮
-qx	宅
+qx	摘
 qy	周
 rd	任
 rh	热
