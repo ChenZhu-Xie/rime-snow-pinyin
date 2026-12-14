@@ -6,6 +6,11 @@ import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { characterReadingPriorities } from "./lib/character-reading-priorities";
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { selectCurrentCharacters } from "./lib/current-fixed-characters";
+import {
+	schemaOneKeyOverrides,
+	schemaShengbiOverrides,
+	schemaSoftFilterOverrides,
+} from "./lib/schema-character-overrides";
 import { addNumberAliases, numeralReadings } from "./lib/fixed-number-aliases";
 import {
 	filterGeneralFixedContent,
@@ -156,22 +161,32 @@ const keytaoLetterByCode = new Map(
 	].map((entry) => [entry.code, entry.letter]),
 );
 
-function oneKeyReferences(targetAlgebra: SpellingAlgebra): Map<string, string> {
-	return selectCurrentCharacters(targetAlgebra, 1);
+function oneKeyReferences(
+	targetAlgebra: SpellingAlgebra,
+	schema: string,
+): Map<string, string> {
+	return selectCurrentCharacters(
+		targetAlgebra,
+		1,
+		[],
+		schemaOneKeyOverrides(schema),
+	);
 }
 
 function baseReferences(
 	targetAlgebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
+	schema: string,
 	locked = new Map<string, string>(),
-	softFilterExemptions?: ReadonlySet<string>,
 ): Map<string, string> {
+	const { exemptions, additions } = schemaSoftFilterOverrides(schema);
 	return selectCurrentCharacters(
 		targetAlgebra,
 		2,
 		reservedWords,
 		locked,
-		softFilterExemptions,
+		exemptions,
+		additions,
 	);
 }
 
@@ -426,13 +441,20 @@ function alignEligibleFixedContent(fixed: string): string {
 		"speller/algebra",
 		{ derive: false },
 	);
+	const schema = target.schema.replace(".schema.yaml", "");
 	if (target.kind === "21x21") {
 		const classic =
 			fixed === "snow_jiandao.fixed.txt" || fixed === "snow_sanpin.fixed.txt";
-		const ones = oneKeyReferences(algebra);
+		const ones = oneKeyReferences(algebra, schema);
+		const shengbiLocked = schemaShengbiOverrides(schema);
 		const toneSelection =
 			target.auxiliary === "tone"
-				? toneCharacters(algebra, [...ones.values(), "的", "了"], true)
+				? toneCharacters(
+						algebra,
+						[...ones.values(), "的", "了"],
+						true,
+						shengbiLocked,
+					)
 				: undefined;
 		const short =
 			toneSelection?.short ??
@@ -442,11 +464,13 @@ function alignEligibleFixedContent(fixed: string): string {
 				"shape",
 				"",
 				true,
+				shengbiLocked,
 			);
-		const bases = baseReferences(algebra, [
-			...ones.values(),
-			...short.values(),
-		]);
+		const bases = baseReferences(
+			algebra,
+			[...ones.values(), ...short.values()],
+			schema,
+		);
 		const letters = new Map(
 			[...keytaoLetterByCode].map(([code, letter]) => [
 				target.auxiliary === "tone" ? `${code}o` : code,
@@ -497,14 +521,8 @@ function alignEligibleFixedContent(fixed: string): string {
 		generated = numberAliases(target, generated, shortByWord).content;
 		return generated;
 	}
-	const ones = oneKeyReferences(algebra);
-	// 仅冰雪鹮道 fo 桶允许「肥」压过「逢」；冰雪兰道 fy 等其他方案仍保留「费」。
-	const bases = baseReferences(
-		algebra,
-		ones.values(),
-		undefined,
-		target.fixed === "snow_huandao.fixed.txt" ? new Set(["肥"]) : undefined,
-	);
+	const ones = oneKeyReferences(algebra, schema);
+	const bases = baseReferences(algebra, ones.values(), schema);
 	let generated = render21x26(
 		target.schema.replace(".schema.yaml", ""),
 		"",

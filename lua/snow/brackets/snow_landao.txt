@@ -7735,7 +7735,9 @@ ltvovo	leng4	堎
 ltvvou	leng1	棱
 ltvvou	leng2	棱
 ltvvou	leng4	棱
-lu	lian3	脸
+lu	liu2	留
+lu	liu3	留
+lu	liu4	留
 lv	lian2	连
 lv	lian3	连
 lv	lian4	连
@@ -8908,7 +8910,7 @@ nzvuau	nao1	孬
 nzvuui	nao2	硇
 nzvvaa	nao3	瑙
 nzvvau	nao2	桡
-pa	chu1	出
+pa	chu2	除
 pb	chuan1	⼮䆤䆥剶巛灥猭瑏釧鐉𠛖𠯀𠾮𡃕𡿦𣷁𤰏𥅂𥐣𥥢𥥯𥫨𥬂𧈶𧤸𨩴𨯭𩂍𩃯𩭁𩵙𪡢𪯠𪱵𫇨𲡙
 pb	chuan2	㯌㼷䁣傳剶團暷椯歂猭甎篅縳膞舡舩諯輲𠇇𡈬𣍬𣖃𣛹𣜅𣤀𤜼𤮍𤰌𤷭𥬵𥳙𦟹𦤉𦵓𧍒𧢸𧽪𨒎𨔡𨖇𨖺𨘼𪫖𫀿𫝊𲦩
 pb	chuan3	⾇㱛僢歂膞荈踳𠈞𠽴𡄠𣤀𣧒𣧘𤾯𥬫𦯢𧍒𨃏𨅱𨳤𫝣𬴛𰑇
@@ -9336,7 +9338,7 @@ pnvuiv	chan1	梴
 pnvvii	chan1	刬
 pnvvii	chan3	刬
 pnvvii	chan4	刬
-po	chang4	唱
+po	chi1	吃
 pp	chuai1	扡𢯯𢲽𢵦𦊚
 pp	chuai2	㪓腄膗𢶀𢶓𦡘
 pp	chuai3	㪜挅𢭍𢰚𢵦𢶀𣛹𣲂𦊚𧍒
@@ -12365,7 +12367,7 @@ ttuoaa	teng2	滕縢腾
 ttuoaa	teng5	腾
 ttuoia	teng2	螣
 ttuoua	teng2	䲢
-tu	tui3	腿
+tu	te4	特
 tv	ta1	太
 tv	tai4	太
 tv	tai5	太
@@ -12598,7 +12600,7 @@ whvvua	wu4	杌
 whvvvi	wu2	珸
 whvvvv	wu3	珷
 whvvvv	wu4	珷
-wi	wo4	握
+wi	wei4	位
 wk	wai1	㖞㗏䴜咼喎瀤竵𠁆𣖍𤟷𥫀𥫇𦝽𨵞𩰬𪉭𫣀𱿯𲀊
 wk	wai3	𢱉𨂿𨈕𲦟
 wk	wai4	䠿䶐夘顡𠨃𠰻𡖄𡖦𤤫𤬒𤷹𦘍𩔀𩔒𩕑𩕕𩕺𪑷𫊰𫒓𫝢𫟌𱐿

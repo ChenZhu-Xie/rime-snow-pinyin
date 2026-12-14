@@ -19046,7 +19046,7 @@ ftuviavvviviavvivovio	zhuan3	轉
 ftuviavvvivvao	zhuan3	転
 ftuvivviaooooviavvviviavvivovio	zhuan3	𩧜
 fu	zhi3	只
-fv	zhai2	宅
+fv	zhi2	值
 fwa	fei4	㾱𠾚𥝇𥣾𦕚𦘧𦚃𦻥𧶁𨯪𩭜𪰂𫅿𰣱𣏕
 fwaaaaiavviaivo	fei4	𥜿
 fwaaaauivvavvuiauovuivavviaivo	fei4	𢀏
@@ -93817,8 +93817,7 @@ ztuvivvvaouuuvvuovvuoiavvvuo	zuan3	𩯳
 ztuvivvvaouvivuauvivuaiavvvuo	zuan3	𨳄
 ztuvivvvaovvuovvuoiavvvuo	zuan3	𨲽
 zu	zong3	总
-zv	za2	咱
-zv	zan2	咱
+zv	ze2	则
 zwa	zun4	𥭃
 zwaaavuavaiavv	zun4	𦈏
 zwaaivuavao	zun4	𤕱

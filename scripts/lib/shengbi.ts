@@ -16,6 +16,7 @@ import {
 	isCurrentGeneralFixedWord,
 } from "./fixed-vocabulary";
 import { currentCharacterCandidates } from "./current-fixed-characters";
+import { schemaShengbiOverrides } from "./schema-character-overrides";
 import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
 import { cheaperDirectWords } from "./direct-shortcuts";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
@@ -179,8 +180,13 @@ export function toneCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
 	current = false,
+	locked: ReadonlyMap<string, string> = new Map(),
 ) {
-	const used = new Set([...reserved, ..."零一二三四五六七八九十"]);
+	const used = new Set([
+		...reserved,
+		...locked.values(),
+		..."零一二三四五六七八九十",
+	]);
 	const pools = new Map<string, Map<string, number>>();
 	const byStroke = new Map<string, Map<string, number>>();
 	const neutralWeights = new Map<string, Map<string, number>>();
@@ -267,11 +273,16 @@ export function toneCharacters(
 			}
 		}
 	}
+	for (const [code] of locked) pools.delete(code);
 	// 先确定全部声辅字，普通声韵二码只能使用其余字。
-	const short = maximumProduct(pools, positionTables.get(pools));
+	const short = new Map([
+		...locked,
+		...maximumProduct(pools, positionTables.get(pools)),
+	]);
 	if (short.size !== 105) throw new Error(`调辅单字只有 ${short.size} 槽`);
 	const strokeCodes = [...short]
 		.filter(([code, word]) => {
+			if (locked.has(code)) return false;
 			if (code[1] === "o") {
 				const logWeight = neutralWeights.get(code)?.get(word);
 				return (
@@ -292,10 +303,11 @@ export function shengbiCharacters(
 	auxiliary: "shape" | "tone",
 	_source = "",
 	current = false,
+	locked: ReadonlyMap<string, string> = new Map(),
 ) {
 	if (auxiliary === "tone")
-		return toneCharacters(algebra, reserved, current).short;
-	const used = new Set(reserved);
+		return toneCharacters(algebra, reserved, current, locked).short;
+	const used = new Set([...reserved, ...locked.values()]);
 	type Choice = { word: string; reading: string; weight: number };
 	const pool = new Map<string, Choice[]>();
 	for (const entry of current
@@ -325,10 +337,11 @@ export function shengbiCharacters(
 		});
 		pool.set(code, values);
 	}
-	const result = new Map<string, string>();
+	const result = new Map<string, string>(locked);
 	for (const code of [...pool.keys()].sort(
 		(a, b) => pool.get(a)!.length - pool.get(b)!.length || a.localeCompare(b),
 	)) {
+		if (result.has(code)) continue;
 		const selected = pool
 			.get(code)!
 			.sort(compareShengbiCharacters)
@@ -371,12 +384,15 @@ export function migrateShengbiFixed(
 	const current = ["snow_landao", "snow_lanpin", "snow_liandao"].includes(
 		schema,
 	);
+	const shengbiLocked = schemaShengbiOverrides(schema);
 	// 五套 21×21 的 105 个声辅单字统一按本布局上游字音权重与通用单字白名单独立生成。
 	const toneSelection =
-		auxiliary === "tone" ? toneCharacters(algebra, reserved, true) : undefined;
+		auxiliary === "tone"
+			? toneCharacters(algebra, reserved, true, shengbiLocked)
+			: undefined;
 	const shengbi =
 		toneSelection?.short ??
-		shengbiCharacters(algebra, reserved, "shape", "", true);
+		shengbiCharacters(algebra, reserved, "shape", "", true, shengbiLocked);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();

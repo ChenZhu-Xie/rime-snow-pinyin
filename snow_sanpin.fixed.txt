@@ -97,7 +97,7 @@ ge	各
 gf	干
 gg	怪
 gh	改
-gj	谷
+gj	故
 gl	果
 gn	跟
 gp	岗
@@ -175,7 +175,7 @@ lh	略
 lj	录
 lk	力
 ll	落
-lm	脸
+lm	练
 lp	浪
 lq	留
 lr	冷
@@ -209,7 +209,7 @@ nf	难
 ng	宁
 nh	乃
 nj	怒
-nk	逆
+nk	拟
 nl	女
 nm	年
 nn	嫩
@@ -314,7 +314,7 @@ wg	踹
 wh	外
 wj	五 5
 wk	迟
-wl	喔
+wl	戳
 wn	文
 wp	忘
 ws	哇
@@ -362,7 +362,7 @@ yz	咬
 z	在
 zb	最
 zd	走
-ze	则
+ze	泽
 zf	赞
 zh	载
 zj	组
@@ -584,7 +584,7 @@ fui	这里
 fuo	方法
 fuu	致使
 fuv	只有
-fv	宅
+fv	值
 fva	只能
 fvi	非常
 fvo	之前
@@ -1059,7 +1059,7 @@ zui	作品
 zuo	做法
 zuu	总体
 zuv	座椅
-zv	咱
+zv	则
 zva	总结
 zvi	自由
 zvo	作为

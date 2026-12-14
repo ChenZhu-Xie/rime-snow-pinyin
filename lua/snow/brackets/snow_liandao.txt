@@ -7722,7 +7722,7 @@ ltvuva	li4	厉
 ltvuvu	li4	砺
 ltvvau	li4	珕
 ltvvua	li4	枥珞𬍛
-lu	lian3	脸
+lu	lao3	老
 lv	lian2	连
 lv	lian3	连
 lv	lian4	连
@@ -8907,7 +8907,7 @@ nziuio	nie1	捻
 nziuoi	nie1	捏
 nzoavu	ne5	呢
 nzoiau	ne5	呐
-pa	chu1	出
+pa	chu2	除
 pb	chi1	㰞㰟㷰㺈㾙䄜䇪䜉䟳䧝䬜䲭侙卨呞喫噄噭妛彨彲扲攡樆殦癡瞝粚絺胵脪腟蚳訵誺離鴟鵄麶黐齝齹𠈴𠯏𠯡𠰆𠱟𠷣𠹙𠻑𠿊𡁒𡄊𡖟𡟎𡴥𡼁𢣕𢮚𢱟𢲹𣉽𣐃𣘜𣣷𤡢𤢌𤭏𤵑𤶢𥄇𥄏𥉍𥔍𥭘𥹗𥺡𥼝𥿸𦆤𦇲𦐉𦐼𦑡𦙆𦜓𦞲𦡬𦢯𦯫𧈨𧉌𧏬𧒯𧔜𧙗𧩚𧩴𧪡𧴁𧴐𧺿𨋻𨒬𨣤𨾦𨾽𩗨𩘉𩤖𩧾𩯯𩱹𩲶𩳀𩳦𩳩𩴭𩵷𩵻𩶅𩶪𩿒𩿨𪂑𪌹𪏸𪐑𪗪𪗺𪘓𪘠𪘡𪙉𪙋𪙐𪙸𪙼𪱩𫂴𫍧𫪻𬤓𬤘𬹿𮱓喫蚩𲗁離
 pb	chi5	麶
 pb	chu1	㗙㯉䃼䇬䞷䥚嘔岀摢榋橻櫖璴誳貙趎踰齣𠁉𠜆𠫎𠰕𠿝𡔈𢀯𢀰𢇿𣦂𣭑𤙟𤚂𤚄𤠾𥘉𥘨𥝢𦐣𧲰𧺖𨭊𩙙𩨸𩷞𪁲𪨀𫋶𫠚𬍐𬮉𭖏𮁽𮔻𰱗𲿔
@@ -9369,7 +9369,7 @@ pnvoau	chang1	场
 pnvuiv	chan1	梴
 pnvvii	chan1	刬
 pnvvui	chuang1	舂
-po	chang4	唱
+po	chi1	吃
 pp	che4	⼬㒤㔭㚲㤴㥉㭯㱌㳧㾝㿭䁤䊞䑲䒆䚢䛸䜠䞣䧪勶呫喢屮徹揊摰烢烲焎爡瞮硩聅詀謵轍迠頙𠕋𠖢𠝚𠯦𠾀𡍔𡍩𡡠𡢲𡣀𡫠𢇛𢊏𢔼𢕴𢕹𢕿𢖉𢗠𢛁𢛏𢫳𢮓𢯪𢳅𢳊𢳐𢾇𢾿𣂙𣨊𣰪𤁲𤇚𤊿𤕛𤖴𤖷𤗙𤢉𤹞𥇁𥊔𥌳𥓊𥯥𥿊𦈈𦌧𦎚𦔞𦛖𦹄𧙝𧤇𧤈𧮪𧶋𧼳𨀠𨅊𨇂𨏁𨏣𨹡𩂻𩍒𩎚𩑠𩗙𪎺𪘔𪮌𪷘𪹲𠕋屮𰞛𱩠𲘸宅屮
 pp	chui4	㿷䕓䦤䶴諈龡𠷕𠻕𠽶𣟈𥀞𥙋𥞃𪙦𪛐𪛑𲎯
 ppaaia	che4	池
@@ -12370,7 +12370,7 @@ ttviav	ti4	肆
 ttvoao	ti4	趯
 ttvuoa	ti4	达
 ttvvoi	ti4	替
-tu	tui3	腿
+tu	te4	特
 tv	ta1	太
 tv	tai4	太
 tv	tai5	太

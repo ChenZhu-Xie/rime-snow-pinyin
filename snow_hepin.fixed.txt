@@ -13,14 +13,14 @@ k	看
 l	来
 m	没
 n	你
-p	跑
+p	派
 q	这
 r	人
 s	所
 t	他
 v	是
 w	有
-x	吃
+x	出
 y	我
 z	在
 # 单字
@@ -110,7 +110,7 @@ gp	贵
 gr	管
 gs	挂
 gt	滚
-gu	谷
+gu	故
 gx	该
 gy	够
 ha	哈
@@ -156,7 +156,7 @@ jz	叫
 ka	卡
 kd	肯
 ke	快
-kg	狂
+kg	框
 kh	可
 kj	坑
 kk	阔
@@ -218,7 +218,7 @@ ne	宁
 nf	您
 ng	娘
 nh	呢
-ni	逆
+ni	拟
 nj	能
 nk	诺
 nl	闹
@@ -240,7 +240,7 @@ pf	拼
 pi	皮
 pj	碰
 pk	破
-pl	抛
+pl	跑
 po	盘
 ps	片
 pu	铺
@@ -263,7 +263,7 @@ qr	转
 qs	抓
 qt	准
 qu	住
-qx	宅
+qx	摘
 qy	周
 rd	任
 rh	热
@@ -301,7 +301,7 @@ tk	拖
 tl	套
 tm	同
 to	谈
-tp	腿
+tp	推
 tr	团
 ts	天
 tt	吞
@@ -351,7 +351,7 @@ xn	长
 xo	缠
 xr	穿
 xt	纯
-xu	出
+xu	处
 xy	抽
 ya	哇
 yb	下
@@ -361,7 +361,7 @@ ye	醒
 yf	新
 yg	想
 yi	洗
-yk	喔
+yk	握
 ym	胸
 yn	往
 yo	玩
@@ -794,8 +794,8 @@ kn	抗 K k
 ln	浪 L l
 mn	忙 M m
 nn	∅ N n
-xi	迟 O o
-pn	胖 P p
+xi	吃 O o
+pn	旁 P p
 qn	张 Q q
 rn	让 R r
 sn	∅ S s

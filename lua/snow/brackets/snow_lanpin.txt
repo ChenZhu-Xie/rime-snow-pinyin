@@ -18787,7 +18787,7 @@ ftvvivuauiavivo	feng2	堸
 ftvvivvvaouaovvvioao	feng2	𨲫
 ftvvivvvvi	feng2	𢪋
 ftvvvivuaovvvioao	feng2	㻱
-fu	fen3	粉
+fu	fan3	反
 fv	fan2	烦
 fwa	fou4	復
 fwaoviaviavuao	fou4	𡕨
@@ -39009,7 +39009,7 @@ ktuvouviuoauviviv	zheng3	𠢫
 ktuvouviuoiioaoo	zheng3	𢝗
 ktvvi	zheng2	丁
 ku	zhi3	只
-kv	zhai2	宅
+kv	zhi2	直
 kwa	zhou4	䓓𠷵𣅯𤭰𦁮𦁯𦚲𧕬𪤻𪼸𫈛𬗣𭡒書𰤠𰤤𰤧𰤮𲊜𲺱祝喙
 kwaaaooooauoauo	zhou4	𥿷
 kwaaaooooavaivv	zhou4	𥿲
@@ -54584,7 +54584,7 @@ phvvuviavouvvio	chu2	厨
 phvvuviviavouvvio	chu2	㕑
 phvvvviuoiavvv	chu2	耝
 phvvvviuoiavvvau	chu2	耡
-pi	chu1	出
+pi	chi1	吃
 pja	chuo4	𠼆𡝁𣤕𨇸𨺑𩸴𬒶辶
 pjaaaooooaoaoaoao	chuo4	綴
 pjaaaooooiviavvvi	chuo4	綽
@@ -56652,7 +56652,7 @@ ptvvuiavuaavvi	cheng2	碀
 ptvvvivaivvvauo	cheng2	𮴤
 ptvvviviavvviv	cheng2	珵
 ptvvvivvuaauo	cheng2	珹
-pu	chou3	丑
+pu	chang3	场
 pv	chang2	长
 pwa	chou4	𣗬𦤀𪳳𳁒臭
 pwaaaviaviv	chou4	䌷
@@ -64073,7 +64073,7 @@ rtvviuoau	reng2	㭁
 rtvviuoiavvvivai	reng2	𣗐
 rtvvivau	reng2	扔
 rtvvivvvuauo	reng2	𢫨
-ru	an3	俺
+ru	ruan3	软
 rv	er2	而
 rwa	rou4	𧻣
 rwaaaooooavuvaoviv	ou4	䌂
@@ -68850,7 +68850,7 @@ stuviavvvivvivo	keng3	𨋔
 stuvivaivuuaaoviavvvi	keng3	䡰
 stuvivvaaaviv	keng3	挳
 su	ke3	可
-sv	kuang2	狂
+sv	sui2	随
 swa	kou4	𡥯𦵛𦶲𧥔𧪾𧺚𪄓𪧊𫃜𫅖𫅟
 swa	sou4	𥓅𲠜搜
 swaavaiavivao	kou4	𪪾
@@ -74218,8 +74218,7 @@ whvvviviavvvuo	wu2	㻍
 whvvvivuvviiiivoooo	wu2	璑
 whvvvivviaviav	wu2	珸
 whvvvua	wu2	⽆无
-wi	wo1	喔
-wi	wu1	喔
+wi	wen1	温
 wka	wai4	𫒓𫝢𱐿
 wkaiaouvivvooooivauvaiai	wai4	𪑷
 wkaiavivauuaoio	wai4	𠨃
@@ -92104,8 +92103,7 @@ ztivvivouiaiouviavv	zeng1	璔
 ztuiavivouiaiouviavv	zeng3	㽪
 ztuviaviaouviuoaiuouao	zeng3	鬷
 zu	zong3	总
-zv	za2	咱
-zv	zan2	咱
+zv	ze2	则
 zwa	zou4	𦚲𦥇𦴺𫝤𬍴
 zwaaiuaiaovuovi	zou4	𡴝
 zwaaiuaiuaiiaiuovi	zou4	𡴨

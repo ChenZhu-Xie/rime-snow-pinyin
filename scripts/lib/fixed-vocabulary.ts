@@ -31,6 +31,7 @@ export const softFilteredShortcutCharacters = new Set([
 	..."逼素射顶谱微碳斤",
 	..."野嗨阿枪肥吼蹭掐",
 	..."祝煮爆哥版蛮呆疯萌骗养型杀瞎晕呗咯咋啦啥呐唔耶",
+	..."宅喔狂腿脸胖丑",
 ]);
 export function isSoftFilteredShortcutCharacter(word: string): boolean {
 	return softFilteredShortcutCharacters.has(word);

@@ -25,7 +25,7 @@ ch	粗
 cj	错
 ck	拍
 cl	片
-cm	胖
+cm	藏
 cn	盘
 cp	瓶
 cq	票
@@ -140,7 +140,7 @@ ke	种
 kf	之
 kh	住
 kj	捉
-kk	宅
+kk	摘
 kl	针
 km	涨
 kn	站
@@ -157,7 +157,7 @@ lb	乱
 ld	俩
 le	龙
 lf	离
-lg	留
+lg	流
 lh	录
 lj	落
 lk	略
@@ -206,7 +206,7 @@ nr	女
 ns	那
 ny	内
 nz	闹
-p	吃
+p	出
 pb	穿
 pd	车
 pe	重
@@ -215,7 +215,7 @@ ph	处
 pj	戳
 pk	拆
 pl	趁
-pm	场
+pm	唱
 pn	缠
 pp	踹
 pq	床
@@ -270,7 +270,7 @@ sl	肯
 sm	抗
 sn	三 3
 sp	块
-sq	狂
+sq	框
 sr	碎
 ss	卡
 st	坑
@@ -279,7 +279,6 @@ sx	困
 sz	靠
 t	他
 tb	团
-td	特
 te	痛
 tf	提
 th	图
@@ -291,13 +290,13 @@ tn	谈
 tp	听
 tq	跳
 tr	推
-ts	踏
+ts	塔
 tt	疼
 tw	头
 tx	吞
 tz	套
 w	我
-wg	喔
+wg	握
 wh	五 5
 wk	外
 wl	问
@@ -318,7 +317,7 @@ xt	选
 y	有
 yb	因
 yd	夜
-ye	勇
+ye	永
 yf	已
 yg	哟
 yh	云
@@ -361,6 +360,7 @@ cfo	次
 cho	谱
 cla	骗
 clo	喷
+cmu	胖
 csu	爬
 ddu	的
 dfa	滴
@@ -395,6 +395,7 @@ kho	祝
 khu	煮
 kzo	照
 lda	了
+llu	脸
 lmv	两
 lso	啦
 mlo	门
@@ -422,6 +423,8 @@ szu	考
 tho	吐
 tpi	挺
 tqu	条
+tru	腿
+wgo	喔
 who	唔
 wmi	网
 wno	完
@@ -945,7 +948,7 @@ loa	来说
 loo	厉害
 lou	厘米
 lov	立刻
-lu	脸
+lu	留
 lua	利用
 lui	来自
 luo	两者
@@ -1016,7 +1019,7 @@ nvi	难过
 nvo	那样
 nvu	能否
 nvv	难于
-pa	出
+pa	除
 paa	持续
 pai	充满
 pao	畅通
@@ -1028,7 +1031,7 @@ pii	乘坐
 pio	出错
 piu	查看
 piv	除非
-po	唱
+po	吃
 poa	尝试
 poi	差距
 poo	产品
@@ -1153,7 +1156,7 @@ toi	同时
 too	同学
 tou	提前
 tov	提高
-tu	腿
+tu	特
 tua	突然
 tui	图片
 tuo	投入
@@ -1171,7 +1174,7 @@ wai	尾巴
 wao	未能
 wau	我没
 wav	无法
-wi	握
+wi	位
 wia	位置
 wii	问候
 wio	我们

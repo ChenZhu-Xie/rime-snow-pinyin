@@ -40,7 +40,7 @@ cs	爬
 ct	次
 cw	怕
 cx	趴
-cy	胖
+cy	派
 cz	催
 d	都
 db	滴
@@ -162,7 +162,7 @@ kd	找
 ke	照
 kf	转
 kg	纸
-kh	宅
+kh	涨
 kj	主
 kk	准
 kl	者
@@ -216,7 +216,7 @@ n	你
 nd	女
 ne	闹
 nf	难
-ng	泥
+ng	拟
 nh	乃
 nj	努
 nk	浓
@@ -229,7 +229,7 @@ nw	怒
 nx	那
 ny	耐
 nz	捏
-p	吃
+p	出
 pb	初
 pd	城
 pf	船
@@ -243,10 +243,10 @@ pn	穿
 pp	撤
 pq	趁
 pr	串
-ps	丑
+ps	茶
 pw	差
 px	抽
-py	踹
+py	唱
 pz	车
 q	去
 qb	期
@@ -258,7 +258,7 @@ qh	抢
 qk	请
 ql	且
 qm	清
-qn	千
+qn	圈
 qp	却
 qq	亲
 qr	欠
@@ -318,7 +318,7 @@ tk	挺
 tl	铁
 tm	听
 tn	天
-tp	特
+tp	退
 tq	痛
 tr	探
 ts	头
@@ -333,7 +333,7 @@ wh	网
 wj	五 5
 wk	文
 wl	唯
-wm	喔
+wm	温
 wn	歪
 wp	喂
 wq	问
@@ -407,6 +407,7 @@ cjo	谱
 cmo	喷
 cqv	破
 cra	骗
+cyu	胖
 dbi	低
 ddi	倒
 deo	道
@@ -439,8 +440,8 @@ jri	件
 kju	煮
 kwo	祝
 kzu	追
-ldu	老
 ldv	聊
+lfu	脸
 lra	练
 lsu	留
 lsv	楼
@@ -452,6 +453,7 @@ mfo	蛮
 mpa	妹
 nsi	拿
 nwo	呐
+psa	丑
 pzo	吹
 qko	情
 qsv	球
@@ -465,8 +467,10 @@ snv	三 3
 sso	咯
 tdu	条
 tjo	吐
+tlu	腿
 wfo	完
 wjo	唔
+wmo	喔
 wzu	微
 xkv	型
 xmo	心
@@ -788,7 +792,7 @@ loa	来说
 loo	厉害
 lou	厘米
 lov	立刻
-lu	脸
+lu	老
 lua	利用
 lui	来自
 luo	两者
@@ -859,7 +863,7 @@ nvi	难过
 nvo	那样
 nvu	能否
 nvv	难于
-pa	出
+pa	除
 paa	持续
 pai	充满
 pao	畅通
@@ -871,7 +875,7 @@ pii	乘坐
 pio	出错
 piu	查看
 piv	除非
-po	唱
+po	吃
 poa	尝试
 poi	差距
 poo	产品
@@ -996,7 +1000,7 @@ toi	同时
 too	同学
 tou	提前
 tov	提高
-tu	腿
+tu	特
 tua	突然
 tui	图片
 tuo	投入

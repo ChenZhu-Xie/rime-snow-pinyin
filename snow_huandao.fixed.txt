@@ -19,7 +19,7 @@ q	去
 r	人
 s	是
 t	他
-v	吃
+v	出
 w	我
 x	想
 y	有
@@ -232,7 +232,7 @@ km	着
 kmu	追
 kn	真
 ko	者
-kp	宅
+kp	窄
 kq	种
 kr	只
 kra	纸
@@ -312,7 +312,7 @@ no	能
 np	您
 nq	哪
 nqi	拿
-nr	泥
+nr	拟
 ns	闹
 nt	扭
 nu	年
@@ -323,8 +323,9 @@ nz	那
 pa	怕
 pb	开
 pbi	拍
-pd	胖
-pe	狂
+pd	抗
+pdu	胖
+pe	旁
 pg	扣
 ph	快
 phe	块
@@ -453,8 +454,8 @@ tl	特
 tm	天
 tma	贴
 tn	听
-to	腿
-too	疼
+to	疼
+tou	腿
 tp	台
 tq	同
 tr	提
@@ -480,13 +481,14 @@ vk	趁
 vl	撤
 vm	车
 vmo	吹
-vn	出
-vna	戳
+vn	戳
 vo	成
 vq	重
 vr	迟
-vt	丑
+vt	愁
+vta	丑
 vu	传
+vv	吃
 vw	吵
 vx	超
 vy	除
@@ -504,7 +506,8 @@ wl	为
 wlo	喂
 wm	弯
 wmu	微
-wn	喔
+wn	屋
+wno	喔
 wo	唯
 wq	瓦
 wu	玩
@@ -558,7 +561,7 @@ yn	哟
 yo	也
 yoe	耶
 yp	云
-yq	勇
+yq	永
 yr	已
 yra	以
 ys	要

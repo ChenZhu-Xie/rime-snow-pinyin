@@ -27,7 +27,7 @@ ch	粗
 cj	搓
 ck	拍
 cl	片
-cm	胖
+cm	藏
 cn	盘
 cp	瓶
 cq	票
@@ -91,7 +91,7 @@ gb	管
 gc	挂
 gd	各
 ge	供
-gh	谷
+gh	故
 gj	果
 gk	改
 gl	跟
@@ -168,7 +168,7 @@ lg	留
 lh	录
 lj	落
 lk	略
-ll	脸
+ll	练
 lm	亮
 ln	蓝
 lp	另
@@ -201,7 +201,7 @@ mz	冒
 n	你
 nb	您
 ne	弄
-nf	逆
+nf	拟
 ng	扭
 nh	怒
 nj	诺
@@ -214,7 +214,7 @@ nr	女
 ns	拿
 ny	内
 nz	闹
-p	吃
+p	出
 pb	穿
 pd	车
 pe	重
@@ -223,7 +223,7 @@ ph	处
 pj	戳
 pk	拆
 pl	趁
-pm	场
+pm	常
 pn	缠
 pp	踹
 pq	床
@@ -249,7 +249,6 @@ qq	瞧
 qr	娶
 qt	劝
 r	人
-rb	软
 rd	额
 re	容
 rf	日
@@ -348,7 +347,7 @@ yt	远
 yw	又
 yz	咬
 z	在
-zd	则
+zd	泽
 ze	纵
 zf	自
 zh	组
@@ -717,7 +716,7 @@ foi	付吧
 foo	放着
 fou	分得
 fov	分寸
-fu	粉
+fu	反
 fua	发展
 fui	防止
 fuo	分享
@@ -843,7 +842,7 @@ kui	这里
 kuo	撰写
 kuu	致使
 kuv	只有
-kv	宅
+kv	直
 kva	只能
 kvi	证明
 kvo	之前
@@ -944,7 +943,7 @@ pai	差距
 pao	程度
 pau	查看
 pav	出去
-pi	出
+pi	吃
 pia	出发
 pii	除非
 pio	重新
@@ -956,7 +955,7 @@ poi	吃吧
 poo	穿着
 pou	掺和
 pov	差事
-pu	丑
+pu	场
 pua	车子
 pui	产品
 puo	充满
@@ -1014,7 +1013,7 @@ roi	人呢
 roo	忍着
 rou	人们
 rov	揉搓
-ru	俺
+ru	软
 rua	而已
 rui	如果
 ruo	爱美
@@ -1050,7 +1049,7 @@ sui	况且
 suo	看法
 suu	可使
 suv	所有
-sv	狂
+sv	随
 sva	可能
 svi	随时
 svo	空调
@@ -1092,7 +1091,7 @@ wai	位置
 wao	无论
 wau	文件
 wav	维护
-wi	喔
+wi	温
 wia	未经
 wii	无非
 wio	文章
@@ -1200,7 +1199,7 @@ zui	作品
 zuo	做法
 zuu	总体
 zuv	作者
-zv	咱
+zv	则
 zva	总结
 zvi	自由
 zvo	作为

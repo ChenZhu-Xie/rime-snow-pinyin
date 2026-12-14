@@ -507,7 +507,7 @@ deploy:
       - send: h
         assert: (cand[1].text == "和" and cand[1].comment:find("📌", 1, true) and not cand[2].comment:find("📌", 1, true)) or error(failure_probe())
       - send: p
-        assert: (cand[1].text == "跑") or error(failure_probe())
+        assert: (cand[1].text == "片") or error(failure_probe())
       - send: j
         assert: cand[1].text == "就"
       - send: y

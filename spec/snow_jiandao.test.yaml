@@ -261,10 +261,10 @@ deploy:
       - send: h
         assert: cand[1].text == "和"
       - send: p
-        assert: cand[1].text == "跑"
+        assert: cand[1].text == "配"
       # 单字定字：] 重复该字，[ 在该字后追加「是」
       - send: "p]"
-        assert: commit == "跑跑"
+        assert: commit == "配配"
       - send: "p["
         assert: commit == nil and cand[1].text == "怕是"
       - send: xho

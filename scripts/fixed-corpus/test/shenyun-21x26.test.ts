@@ -842,14 +842,14 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 		l: "来",
 		m: "没",
 		n: "你",
-		p: "跑",
+		p: "片",
 		q: "这",
 		r: "人",
 		s: "所",
 		t: "他",
 		v: "是",
 		w: "有",
-		x: "吃",
+		x: "出",
 		y: "我",
 		z: "在",
 	} as Record<string, string>;
@@ -866,7 +866,7 @@ test("冰雪鹤道/调 21×26 一级简码与单字候选列表完备性", () =>
 	for (const filename of ["snow_hedao.fixed.txt", "snow_hepin.fixed.txt"]) {
 		const expected: Record<string, string> = {
 			...expectedFirst,
-			p: expectedFirst.p,
+			p: filename === "snow_hedao.fixed.txt" ? "片" : "派",
 		};
 		const content = read(filename);
 		const oneKeySection = content
