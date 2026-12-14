@@ -74,6 +74,28 @@ export function shortcutScore(word: string, weight: number): number {
 	return base;
 }
 
+// 不可顶路径（二码声声词 SS）：打完须按空格或标点确认，更适合后置词、名词与句尾常用实词；
+// 强前置虚词主动降权，让位给可顶的声辅辅（SBB）或声声辅（SSB）路径。
+export function nonPoppingShortcutScore(word: string, weight: number): number {
+	if (word.length === 1) return shortcutScore(word, weight);
+	const base = Math.pow(effectiveWordWeight(weight), 0.38);
+	if (weight < functionalFrequencyFloor) return base;
+	if (
+		posteriorScopeWords.has(word) ||
+		posteriorOrNominalLogicalWords.has(word)
+	) {
+		return base * 1.4;
+	}
+	const category = shortcutPreference(word);
+	if (category === "logical") {
+		return base * 0.45;
+	}
+	if (highFreqBidirectionalWords.has(word) || category === "everyday") {
+		return base * 1.25;
+	}
+	return base;
+}
+
 // Classification for audit only; never use this as a hard ordering tier.
 export const functionalFrequencyFloor = 10_000;
 export const logicalCharacters = new Set([
@@ -94,6 +116,17 @@ export function compareFunctional(
 ): number {
 	return (
 		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
+		b.weight - a.weight ||
+		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
+	);
+}
+export function compareNonPoppingFunctional(
+	a: { word: string; weight: number },
+	b: { word: string; weight: number },
+): number {
+	return (
+		nonPoppingShortcutScore(b.word, b.weight) -
+			nonPoppingShortcutScore(a.word, a.weight) ||
 		b.weight - a.weight ||
 		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0)
 	);

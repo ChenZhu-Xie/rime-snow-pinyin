@@ -4,7 +4,10 @@ import { SpellingAlgebra } from "./algebra";
 import { loadAuxiliarySemantics } from "./auxiliary-semantics";
 import { rootPath } from "./paths";
 import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
-import { compareFunctional } from "./shortcut-preference";
+import {
+	compareFunctional,
+	compareNonPoppingFunctional,
+} from "./shortcut-preference";
 import {
 	characterPositionRank,
 	compareShengbiCharacters,
@@ -585,6 +588,7 @@ export function migrateShengbiFixed(
 												: isGeneralFixedWord(word)),
 									)
 									.map(([word, weight]) => ({
+										code,
 										word,
 										weight,
 										preferred: fixedRows.get(code) === word,
@@ -594,7 +598,9 @@ export function migrateShengbiFixed(
 						(code) => code.length,
 						(a, b) =>
 							Number(b.preferred) - Number(a.preferred) ||
-							compareFunctional(a, b),
+							(a.code.length === 2
+								? compareNonPoppingFunctional(a, b)
+								: compareFunctional(a, b)),
 						new Set([...firstShortcuts.values()].map((e) => e.word)),
 					),
 				].map(([code, choice]) => [code, choice.word]),

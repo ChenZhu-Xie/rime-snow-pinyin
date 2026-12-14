@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { SpellingAlgebra } from "../../lib/algebra";
+import { loadAuxiliarySemantics } from "../../lib/auxiliary-semantics";
 import { initialPairCodes } from "../../lib/benchmark-schemes";
 import { rootPath } from "../../lib/paths";
+import { firstShapeKey, firstStrokeKey } from "../../lib/shengbi";
+import { toneOf } from "../../固顶编译器";
 
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
 const auditAll = JSON.parse(read("config/shengbi-shortcuts.json")).schemas;
@@ -99,6 +102,49 @@ for (const [schema, schemeId] of [
 						reading.split(" "),
 					]);
 			}
+		const semantics = loadAuxiliarySemantics("21x21");
+		const spellings = new SpellingAlgebra(
+			rootPath(`${schema}.schema.yaml`),
+			"speller/algebra",
+		);
+		const matchesInitialPair = (
+			code: string,
+			word: string,
+			reading: string[],
+		) => {
+			if ([...word].length === 2) {
+				if (
+					initialPairCodes(schemeId, word, reading).some(
+						(entry) => entry.code === code,
+					)
+				)
+					return true;
+				if (schemeId === "oc21-tone" && code.length === 3) {
+					const i1 = spellings.applyAll(reading[0]).map((c) => c[0]);
+					const i2 = spellings.applyAll(reading[1]).map((c) => c[0]);
+					const stroke = firstStrokeKey([...word][1]);
+					return (
+						i1.includes(code[0]) && i2.includes(code[1]) && stroke === code[2]
+					);
+				}
+				return false;
+			}
+			if (
+				code.length === 3 &&
+				[...word].length >= 3 &&
+				[...word].length <= 4 &&
+				reading.length === [...word].length
+			) {
+				const i1 = spellings.applyAll(reading[0]).map((c) => c[0]);
+				const i2 = spellings.applyAll(reading[1]).map((c) => c[0]);
+				const aux =
+					schemeId === "oc21-shape"
+						? firstShapeKey([...word][2])
+						: semantics.toneKeysByTone[Number(toneOf(reading[2])) - 1];
+				return i1.includes(code[0]) && i2.includes(code[1]) && aux === code[2];
+			}
+			return false;
+		};
 		for (const [code, word] of Object.entries(audit.initialPairs) as [
 			string,
 			string,
@@ -106,11 +152,7 @@ for (const [schema, schemeId] of [
 			assert.ok(
 				readings
 					.get(word)
-					?.some((reading) =>
-						initialPairCodes(schemeId, word, reading).some(
-							(entry) => entry.code === code,
-						),
-					),
+					?.some((reading) => matchesInitialPair(code, word, reading)),
 				`${schema}: ${code} ${word} 真实音形/调码`,
 			);
 			assert.equal(audit.coveredWithinThreeKeys[word], code);

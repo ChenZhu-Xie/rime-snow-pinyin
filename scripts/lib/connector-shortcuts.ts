@@ -1,5 +1,5 @@
 import { allocateUnique } from "./shortcut-allocation";
-import { shortcutScore } from "./shortcut-preference";
+import { nonPoppingShortcutScore, shortcutScore } from "./shortcut-preference";
 import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
 import {
 	isSsbFallbackEligible,
@@ -202,6 +202,10 @@ export function allocateShortcuts(
 		...covered,
 		...[...connected.values()].map((entry) => entry.word),
 	]);
+	const ordinaryScore = (entry: Shortcut) =>
+		entry.route === "SS"
+			? nonPoppingShortcutScore(entry.word, entry.weight)
+			: shortcutScore(entry.word, entry.weight);
 	return [
 		...connected.values(),
 		...allocateUnique(
@@ -211,8 +215,7 @@ export function allocateShortcuts(
 			(a, b) =>
 				(a.rank !== undefined && b.rank !== undefined
 					? a.rank - b.rank
-					: shortcutScore(b.word, b.weight) -
-						shortcutScore(a.word, a.weight)) ||
+					: ordinaryScore(b) - ordinaryScore(a)) ||
 				b.weight - a.weight ||
 				(a.word < b.word ? -1 : a.word > b.word ? 1 : 0),
 			reserved,

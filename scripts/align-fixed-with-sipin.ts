@@ -25,7 +25,7 @@ import {
 	shengbiAudit,
 	shengbiCharacters,
 } from "./lib/shengbi";
-import { compareFunctional } from "./lib/shortcut-preference";
+import { compareNonPoppingFunctional } from "./lib/shortcut-preference";
 import {
 	selectThreeKeyFixed,
 	type ThreeKeyFixedCandidate,
@@ -234,7 +234,7 @@ function phraseReferences(
 				!bracketUpper.has(entry.word) &&
 				entry.weight >= 1000,
 		)
-		.sort(compareFunctional)) {
+		.sort(compareNonPoppingFunctional)) {
 		const code = entry.syllables
 			.map((reading) => targetAlgebra.apply(reading)[0])
 			.join("");

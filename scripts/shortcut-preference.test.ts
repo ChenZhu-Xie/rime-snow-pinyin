@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
 import {
 	compareFunctional,
+	compareNonPoppingFunctional,
 	effectiveWordWeight,
+	nonPoppingShortcutScore,
 	shortcutScore,
 	shortcutPreference,
 	logicalCharacters,
@@ -119,4 +121,44 @@ test("real character frequencies retain common 用 over 愈 and 送 over 遂", (
 	expect(
 		pick({ word: "文化", weight: 500000 }, { word: "故而", weight: 20000 }),
 	).toBe("文化");
+});
+
+test("不可顶二码声声词偏好后置与常用实词，强前置词降权让位给可顶声声辅或声辅辅", () => {
+	// 可顶路径（SSB/SBB）：强前置词「否则／或者／甚至／不够」胜过同桶实词／后置词。
+	expect(shortcutScore("否则", 300000)).toBeGreaterThan(
+		shortcutScore("市场", 500000),
+	);
+	expect(shortcutScore("或者", 501500)).toBeGreaterThan(
+		shortcutScore("后者", 500500),
+	);
+	expect(shortcutScore("不够", 500600)).toBeGreaterThan(
+		shortcutScore("报告", 501500),
+	);
+	// 不可顶路径（二码 SS）：强前置词主动降权，后置词、日常词与常用实词优先。
+	expect(nonPoppingShortcutScore("市场", 500000)).toBeGreaterThan(
+		nonPoppingShortcutScore("否则", 300000),
+	);
+	expect(nonPoppingShortcutScore("后者", 500500)).toBeGreaterThan(
+		nonPoppingShortcutScore("或者", 501500),
+	);
+	expect(nonPoppingShortcutScore("报告", 501500)).toBeGreaterThan(
+		nonPoppingShortcutScore("不够", 500600),
+	);
+	expect(nonPoppingShortcutScore("测试", 501000)).toBeGreaterThan(
+		nonPoppingShortcutScore("促使", 400000),
+	);
+	// 极端词频差距下仍保底，不把二码 SS 浪费给冷门低频实词。
+	expect(nonPoppingShortcutScore("如果", 505000)).toBeGreaterThan(
+		nonPoppingShortcutScore("人瓜", 2000),
+	);
+	const pickNonPopping = (
+		a: { word: string; weight: number },
+		b: { word: string; weight: number },
+	) => [a, b].sort(compareNonPoppingFunctional)[0].word;
+	expect(
+		pickNonPopping(
+			{ word: "否则", weight: 300000 },
+			{ word: "市场", weight: 500000 },
+		),
+	).toBe("市场");
 });

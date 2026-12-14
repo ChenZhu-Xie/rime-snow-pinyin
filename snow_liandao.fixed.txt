@@ -488,8 +488,8 @@ gg	更改
 gt	给他
 hg	后果
 ht	话题
-jj	究竟
-qj	迄今
+jj	解决
+qj	其间
 rg	让给
 wg	外观
 wt	外套
@@ -528,14 +528,14 @@ htu	和他
 htv	核桃
 jja	经济
 jji	拒绝
-jjo	间接
-jju	解决
+jjo	究竟
+jju	积极
 jjv	境界
 qja	强劲
 qji	全局
 qjo	前景
-qju	秋季
-qjv	其间
+qju	迄今
+qjv	奇迹
 rga	绕过
 rgi	人工
 rgo	昂贵
@@ -567,7 +567,7 @@ baa	步骤
 bai	包子
 bao	不能
 bau	比如
-bav	办法
+bav	不敢
 bi	把
 bia	并且
 bii	毕业
@@ -581,7 +581,7 @@ boo	必定
 bou	不曾
 bov	毕竟
 bu	白
-bua	不够
+bua	不用
 bui	本身
 buo	部分
 buu	必须
@@ -885,7 +885,7 @@ mua	面包
 mui	明白
 muo	满分
 muu	免得
-muv	名称
+muv	某种
 mv	梦
 mva	买到
 mvi	没事
@@ -1136,7 +1136,7 @@ ya	也
 yaa	已经
 yai	样子
 yao	用以
-yau	越发
+yau	一边
 yav	一张
 yi	由
 yia	原因

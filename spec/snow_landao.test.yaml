@@ -89,7 +89,7 @@ deploy:
   auxiliary_display:
     tests:
       - send: bav
-        assert: cand[1].text == "办法" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
+        assert: cand[1].text == "不敢" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bh[v{BackSpace}"
@@ -197,11 +197,11 @@ deploy:
     tests:
       # SS／SSB／SBB 联合去重：三键以内回收重复简词，四码以上声声补辅让位并保留，标准四码保留。
       - send: "yx"
-        assert: cand[1].text == "有些"
+        assert: cand[1].text == "一些"
       - send: "yxo"
-        assert: (cand[1].text == "也许" and not has("有些")) or error(pair_probe())
+        assert: (cand[1].text == "也许" and not has("一些")) or error(pair_probe())
       - send: "yxi"
-        assert: (cand[1].text == "一些" and not has("有些") and not has("也许")) or error(pair_probe())
+        assert: (cand[1].text == "有些" and not has("一些") and not has("也许")) or error(pair_probe())
       - send: "yxoa"
         assert: (cand[1].text ~= "也许" and has("也许")) or error(pair_probe())
       - send: "yxoaai"
@@ -473,9 +473,9 @@ deploy:
       - send: yx
         assert: cand[2] ~= nil
       - send: yxo
-        assert: (cand[1].text == "也许" and not has("有些") and preedit == "y x 形 O") or error(failure_probe())
+        assert: (cand[1].text == "也许" and not has("一些") and preedit == "y x 形 O") or error(failure_probe())
       - send: yxi
-        assert: cand[1].text == "一些" and not has("有些") and not has("也许")
+        assert: cand[1].text == "有些" and not has("一些") and not has("也许")
       - send: "yxo "
         assert: utf8.len(commit) == 2 and not commit:find("o", 1, true)
       - send: yxob

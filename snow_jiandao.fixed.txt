@@ -462,18 +462,18 @@ zfo	咱
 zso	咋
 # 二简词
 be	表示
-bq	并且
+bq	标准
 bt	不同
-bx	必须
-by	必要
-cc	从此 C c
+bx	表现
+by	毕业
+cc	此次 C c
 cg	擦干
 cm	草莓
 cq	采取
-cx	从而
+cx	从小
 dx	东西
 ec	蔬菜 E e
-em	什么
+em	上面
 ey	使用
 fc	这次 F f
 fm	方面
@@ -483,22 +483,22 @@ gm	哥们
 hc	画册 H h
 hk	何况
 hm	后面
-je	产生
+je	介绍
 jz	记载
 kc	库存 K k
 kk	可靠
 km	开门
 ln	理念
 mt	每天
-mx	明显
+mx	描写
 my	没有
 pe	平时
 pq	脾气
 pt	普通
 px	平行
 py	朋友
-qe	其实
-qz	正在
+qe	全身
+qz	亲自
 rc	如此 R r
 rg	如果
 rh	任何
@@ -516,29 +516,29 @@ tq	调整
 tx	同学
 wc	为此 W w
 wm	我们
-wq	完全
-xr	显然
-yc	因此 Y y
-yj	以及
-ym	以免
+wq	文章
+xr	信任
+yc	一次 Y y
+yj	研究
+ym	一面
 yn	一年
-yq	一切
-yr	依然
-yx	有些
-zc	再次 Z z
-zg	足够
-zm	怎么
+yq	要求
+yr	有人
+yx	一些
+zc	早餐 Z z
+zg	走过
+zm	咱们
 zq	暂且
-zx	遵循
+zx	仔细
 # 630
 ba	办
 baa	步骤
 bai	包子
 bao	不能
 bau	比如
-bav	办法
+bav	不敢
 bi	把
-bia	不仅
+bia	并且
 bii	补偿
 bio	包含
 biu	包括
@@ -571,8 +571,8 @@ ci	擦
 cia	从中
 cii	村落
 cio	存储
-ciu	从小
-civ	促使
+ciu	操持
+civ	从此
 co	曾
 coa	测试
 coi	此时
@@ -640,7 +640,7 @@ eoo	事实
 eou	试卷
 eov	双方
 eu	生
-eua	涉及
+eua	什么
 eui	手段
 euo	十分
 euu	使得
@@ -764,7 +764,7 @@ jua	竟然
 jui	健身
 juo	解释
 juu	觉得
-juv	尽管
+juv	产生
 jv	成
 jva	计划
 jvi	经过
@@ -854,7 +854,7 @@ mua	面包
 mui	明白
 muo	满分
 muu	免得
-muv	名称
+muv	某种
 mv	梦
 mva	买到
 mvi	没事
@@ -936,12 +936,12 @@ qiv	逐步
 qo	前
 qoa	确认
 qoi	证明
-qoo	确实
+qoo	其实
 qou	清单
 qov	全部
 qu	真
 qua	准备
-qui	全身
+qui	起身
 quo	全都
 quu	取得
 quv	去年
@@ -949,7 +949,7 @@ qv	正
 qva	汽车
 qvi	主要
 qvo	起来
-qvu	全面
+qvu	正在
 qvv	主动
 ra	如
 raa	容纳
@@ -1105,22 +1105,22 @@ ya	也
 yaa	一级
 yai	样子
 yao	用以
-yau	越发
+yau	一边
 yav	用法
 yi	由
 yia	原因
 yii	一个
 yio	应当
 yiu	依据
-yiv	有点
+yiv	因此
 yo	呀
 yoa	应该
 yoi	一旦
 yoo	一定
 you	因为
-yov	一次
+yov	意味
 yu	用
-yua	要么
+yua	以免
 yui	一向
 yuo	一直
 yuu	一般
@@ -1148,7 +1148,7 @@ zoa	总之
 zoi	早晚
 zoo	作品
 zou	作为
-zov	早就
+zov	再次
 zu	自
 zua	作用
 zui	自身

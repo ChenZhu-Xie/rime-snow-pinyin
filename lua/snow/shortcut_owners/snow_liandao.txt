@@ -2,7 +2,7 @@ baa	步骤	3
 bai	包子	3
 bao	不能	3
 bau	比如	3
-bav	办法	3
+bav	不敢	3
 bia	并且	3
 bii	毕业	3
 bio	包含	3
@@ -13,7 +13,7 @@ boi	表明	3
 boo	必定	3
 bou	不曾	3
 bov	毕竟	3
-bua	不够	3
+bua	不用	3
 bui	本身	3
 buo	部分	3
 buu	必须	3
@@ -219,11 +219,11 @@ jii	假若	3
 jio	经常	3
 jiu	减少	3
 jiv	即使	3
-jj	究竟	3
+jj	解决	3
 jja	经济	3
 jji	拒绝	3
-jjo	间接	3
-jju	解决	3
+jjo	究竟	3
+jju	积极	3
 jjv	境界	3
 joa	假设	3
 joi	尽量	3
@@ -309,7 +309,7 @@ mua	面包	3
 mui	明白	3
 muo	满分	3
 muu	免得	3
-muv	名称	3
+muv	某种	3
 mva	买到	3
 mvi	没事	3
 mvo	描述	3
@@ -375,12 +375,12 @@ qii	企业	3
 qio	确保	3
 qiu	前提	3
 qiv	全体	3
-qj	迄今	3
+qj	其间	3
 qja	强劲	3
 qji	全局	3
 qjo	前景	3
-qju	秋季	3
-qjv	其间	3
+qju	迄今	3
+qjv	奇迹	3
 qoa	确认	3
 qoi	期间	3
 qoo	其实	3
@@ -548,7 +548,7 @@ xvv	小于	3
 yaa	已经	3
 yai	样子	3
 yao	用以	3
-yau	越发	3
+yau	一边	3
 yav	一张	3
 yia	原因	3
 yii	一个	3

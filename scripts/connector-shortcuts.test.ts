@@ -131,15 +131,20 @@ test("append-enabled schemes do not reserve 的 or 了 as one-key first choices"
 });
 
 test("common vocabulary has bounded frequency preference", () => {
-	const candidate = (word: string, weight: number): Shortcut => ({
-		code: "xx",
+	const candidate = (
+		word: string,
+		weight: number,
+		route: "SS" | "SSB" = "SSB",
+	): Shortcut => ({
+		code: route === "SS" ? "xx" : "xxa",
 		word,
 		weight,
-		route: "SS",
+		route,
 		cost: 3,
 	});
 	const choose = (...entries: Shortcut[]) =>
-		allocateShortcuts(new Map([["xx", entries]]), new Set())[0].word;
+		allocateShortcuts(new Map([[entries[0].code, entries]]), new Set())[0].word;
+	// 可顶路径（SSB）优先强前置功能词，同时受词频差距约束。
 	expect(choose(candidate("市场", 500000), candidate("否则", 300000))).toBe(
 		"否则",
 	);
@@ -152,9 +157,31 @@ test("common vocabulary has bounded frequency preference", () => {
 	expect(choose(candidate("市场", 500000), candidate("帮忙", 450000))).toBe(
 		"帮忙",
 	);
+	// 不可顶路径（SS）偏好实词与后置词，将强前置词让给同桶可顶 SSB。
+	const split = allocateShortcuts(
+		new Map([
+			[
+				"xx",
+				[candidate("市场", 500000, "SS"), candidate("否则", 300000, "SS")],
+			],
+			[
+				"xxa",
+				[candidate("市场", 500000, "SSB"), candidate("否则", 300000, "SSB")],
+			],
+		]),
+		new Set(),
+	);
+	expect(
+		Object.fromEntries(split.map((entry) => [entry.code, entry.word])),
+	).toEqual({
+		xx: "市场",
+		xxa: "否则",
+	});
 	expect(
 		allocateShortcuts(
-			new Map([["xx", [candidate("否则", 500000), candidate("市场", 500000)]]]),
+			new Map([
+				["xxa", [candidate("否则", 500000), candidate("市场", 500000)]],
+			]),
 			new Set(["否则"]),
 		)[0].word,
 	).toBe("市场");

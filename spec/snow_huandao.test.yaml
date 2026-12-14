@@ -156,9 +156,11 @@ deploy:
   connector_shortcut_dedup:
     tests:
       - send: "yy"
-        assert: (cand[1].text == "由于") or error(failure_probe())
-      - send: "yye"
         assert: (cand[1].text == "一样") or error(failure_probe())
+      - send: "yye"
+        assert: (cand[1].text == "原因") or error(failure_probe())
+      - send: "yyi"
+        assert: (cand[1].text == "由于") or error(failure_probe())
       - send: "xox"
         assert: (cand[1].text == "学校") or error(failure_probe())
       - send: "xoxr"

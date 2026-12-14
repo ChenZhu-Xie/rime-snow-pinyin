@@ -57,12 +57,13 @@ export const reviewedFunctionalGroups = [
 		role: "否定情态",
 		preference: "logical",
 		words:
-			"不想 不够 不知 不得 不肯 不愿 不该 不单 非但 即可 可供 可使 可知 堪称",
+			"不想 不够 不知 不得 不肯 不愿 不该 不敢 不要 不用 不单 非但 即可 可供 可使 可知 堪称",
 	},
 	{
 		role: "前置范围程度",
 		preference: "logical",
-		words: "尽量 一概 一并 若干 有些 有点 全都 某些",
+		words:
+			"尽量 一概 一并 若干 有些 有点 全都 某些 这个 那个 这种 那种 所有 各种 某种 一边 一面",
 	},
 	{
 		role: "范围指代",
@@ -95,7 +96,7 @@ export const posteriorScopeWords = new Set(
 // 超高频双向核心表达（可前可后，但前置使用量依然极高）：给予高于普通日常词、低于纯前置词的有限倍率。
 export const highFreqBidirectionalWords = new Set(
 	`
-自己 我们 你们 他们 她们 它们 大家 别人 什么 怎么 这样 那样 这个 那个 这些 那些
+自己 我们 你们 他们 她们 它们 大家 别人 什么 怎么 这样 那样 这些 那些
 没有 可以 已经 现在 知道 觉得 时候 时间 问题 方式 方法 东西 事情 地方 一起 一直 一定 一般
 `
 		.trim()
