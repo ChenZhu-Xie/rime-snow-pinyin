@@ -1,6 +1,84 @@
 node_modules
+__pycache__/
+*.py[cod]
 diff
+cache
+# 固顶候选语料、公共仓库缓存与详细测量报告（均可重建）
+/cache/fixed-corpus/
 stroke.*
+
+# Project exclude paths
+/venv/
+/cn_dicts_dazhu/
+/cn_dicts_temp/
+/cn_dicts_sancang/
+/cn_dicts_xh_cangjie/
+sancang.dict.yaml
+.DS_Store
+.antigravitycli/
+/build/
+/tools/keymap-helper/target/
+/lua/snow/bin/
+
+# IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/
+
+# Weasel编译的文件(实际读取的配置)
+build/
+sync/
+# 生成的用户设置(中英文状态, 简繁体状态, emoji开关状态等)
+/user.yaml
+# 自动生成的Weasel版本信息等(没啥用)
+/installation.yaml
+
+# 用户词库(自动调频, 生成的文件)
+*.userdb/
+*.userdb.*
+
+# 用户自定义配置
+*.custom.yaml
+*.custom.*
+program/generate_dict_code/jdh.dict.yaml
+
+# 压缩包
+*.zip
+
+# 图片（SVG 为可审查的文本格式，继续纳入版本控制）
+*.[pP][nN][gG]
+!lua/snow/keymaps/*.png
+!scripts/assets/keymaps/*.png
+!scripts/data/keymap-covers/light/*.png
+!scripts/data/keymap-covers/dark/*.png
+*.[aA][pP][nN][gG]
+*.[jJ][pP][gG]
+!scripts/data/keymap-covers/raw/*.jpg
+*.[jJ][pP][eE][gG]
+*.[jJ][fF][iI][fF]
+*.[jJ][xX][lL]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[bB][mM][pP]
+*.[iI][cC][oO]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[aA][vV][iI][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[dD][dD][sS]
+*.[pP][sS][dD]
+
+# 临时垃圾桶
+trash/
+/research-notes/data/
+/.research-cache/
+.verysync/
+# 上游生成文件（任意层级）
 build
 *.userdb
 installation.yaml
@@ -8,3 +86,13 @@ user.yaml
 output/
 radical_pinyin.schema.yaml
 radical_pinyin.dict.yaml
+# 上游已将这两个旧子模块替换为仓内生成产物；保留本地检出供历史研究脚本使用。
+/pinyin-data/
+/rime-stroke/
+
+/schema-id-migration-backup/
+snow_connector_preferences.yaml
+
+# 候选索引由 bun scripts/prepare-runtime-assets.ts 生成，随安装包发布。
+/lua/snow/brackets/*.txt
+/lua/snow/connectors/*.txt
