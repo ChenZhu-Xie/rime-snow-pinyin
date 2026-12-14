@@ -174,7 +174,7 @@ deploy:
       - send: "bvab"
         assert: commit == "比较" and cand[1].text == "不"
       - send: "bii"
-        assert: tostring(#cand) == "0"
+        assert: cand[1].text == "毕业"
       - send: "bii{BackSpace}"
         assert: cand[1].text == "把"
       - send: "bjva"
@@ -425,7 +425,7 @@ deploy:
       - send: xh
         assert: cand[1].text == "寻" and cand[2].text == "U" and cand[3].text == "u"
       - send: xw
-        assert: cand[1].text == "希望" and cand[2].text == "A" and cand[3].text == "a"
+        assert: cand[1].text == "行为" and cand[2].text == "A" and cand[3].text == "a"
       - send: si
         assert: (cand[1].text ~= "四" and has("四")) or error(failure_probe())
       - send: sfi

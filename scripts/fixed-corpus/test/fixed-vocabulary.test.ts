@@ -13,6 +13,7 @@ import {
 	normalizeFixedSections,
 } from "../../lib/fixed-vocabulary";
 import { selectThreeKeyFixed } from "../../lib/three-key-fixed";
+import { isSsbFallbackEligible } from "../../lib/ssb-fallback";
 import { rootPath } from "../../lib/paths";
 
 test("同音桶短码优先广泛用字，具体名词仍可使用补辅码", () => {
@@ -156,10 +157,21 @@ test("数字入口在删除首字及重复生成后仍固定第二、三候选",
 
 test("八套双拼固顶及备用简词候选都采用审阅后的通用字词", () => {
 	for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile)) {
+		let section = "";
 		for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/u)) {
-			if (line.startsWith("#") || !line.includes("\t")) continue;
-			for (const word of line.split("\t")[1].split(" ").filter(Boolean))
-				assert.ok(fixedWordEligibility(file)(word), `${file}: ${line}`);
+			if (line.startsWith("#")) {
+				section = line.slice(1).trim();
+				continue;
+			}
+			if (!line.includes("\t")) continue;
+			const [code, rest] = line.split("\t");
+			const allowSsbFallback = section === "声声辅简词" && code.length === 3;
+			for (const word of rest.split(" ").filter(Boolean))
+				assert.ok(
+					fixedWordEligibility(file)(word) ||
+						(allowSsbFallback && isSsbFallbackEligible(word)),
+					`${file}: ${line}`,
+				);
 		}
 	}
 });

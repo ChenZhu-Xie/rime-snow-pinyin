@@ -469,7 +469,7 @@ by	必要
 cc	从此 C c
 cg	擦干
 cm	草莓
-cq	此前
+cq	采取
 cx	从而
 dx	东西
 ec	蔬菜 E e
@@ -480,13 +480,16 @@ fm	方面
 gc	刚才 G g
 gk	赶快
 gm	哥们
+hc	画册 H h
 hk	何况
 hm	后面
 je	产生
 jz	记载
+kc	库存 K k
 kk	可靠
 km	开门
-mt	明天
+ln	理念
+mt	每天
 mx	明显
 my	没有
 pe	平时
@@ -501,10 +504,13 @@ rg	如果
 rh	任何
 rm	人们
 rq	日期
+rs	染色
 rx	然而
+sc	色彩 S s
 sg	送给
-sq	俗气
-sx	索性
+sm	扫描
+sq	索取
+sx	思想
 tn	头脑
 tq	调整
 tx	同学
@@ -515,7 +521,7 @@ xr	显然
 yc	因此 Y y
 yj	以及
 ym	以免
-yn	以内
+yn	一年
 yq	一切
 yr	依然
 yx	有些
@@ -533,14 +539,15 @@ bau	比如
 bav	办法
 bi	把
 bia	不仅
+bii	补偿
 bio	包含
 biu	包括
 biv	不会
 bo	被
 boa	不必
 boi	表明
-boo	表情
-bou	不断
+boo	必定
+bou	不曾
 bov	毕竟
 bu	白
 bua	不够
@@ -583,7 +590,7 @@ cva	参与
 cvi	次要
 cvo	从来
 cvu	存在
-cvv	促进
+cvv	从未
 da	对
 daa	大约
 dai	电子
@@ -592,16 +599,16 @@ dau	动力
 dav	登录
 di	但
 dia	当中
-dii	段落
+dii	等价
 dio	地位
 diu	多少
-div	地上
+div	大体
 do	读
 doa	电话
 doi	当时
 doo	大家
 dou	当前
-dov	到底
+dov	地方
 du	多
 dua	当然
 dui	独自
@@ -629,7 +636,7 @@ eiv	身上
 eo	说
 eoa	申请
 eoi	说明
-eoo	设定
+eoo	事实
 eou	试卷
 eov	双方
 eu	生
@@ -649,7 +656,7 @@ faa	父母
 fai	发出
 fao	只能
 fau	只好
-fav	发展
+fav	方法
 fi	中
 fia	这里
 fii	这个
@@ -660,14 +667,14 @@ fo	只
 foa	分别
 foi	之间
 foo	方案
-fou	之前
+fou	知道
 fov	反应
 fu	分
 fua	费用
 fui	方向
 fuo	指南
-fuu	附近
-fuv	反复
+fuu	只得
+fuv	这种
 fv	转
 fva	直到
 fvi	只要
@@ -702,23 +709,23 @@ gv	过
 gva	赶到
 gvi	根本
 gvo	过去
-gvu	更大
+gvu	故而
 gvv	关于
 ha	好
 haa	活泼
 hai	孩子
-hao	很难
+hao	何以
 hau	很好
 hav	合法
 hi	会
 hia	花园
 hii	喝茶
-hio	伙伴
+hio	何尝
 hiu	合作
 hiv	好些
 ho	话
 hoa	或许
-hoi	话题
+hoi	何时
 hoo	回家
 hou	合并
 hov	回应
@@ -741,15 +748,15 @@ jao	绝对
 jau	假如
 jav	记录
 ji	假
-jia	结果
-jii	乘坐
+jia	借助
+jii	假若
 jio	经常
-jiu	间接
+jiu	减少
 jiv	即使
 jo	将
-joa	结论
+joa	假设
 joi	尽量
-joo	产品
+joo	决定
 jou	均为
 jov	即将
 ju	长
@@ -760,9 +767,9 @@ juu	觉得
 juv	尽管
 jv	成
 jva	计划
-jvi	极其
+jvi	经过
 jvo	即可
-jvu	均有
+jvu	价格
 jvv	基于
 ka	孔
 kaa	考验
@@ -792,7 +799,7 @@ kv	可
 kva	看到
 kvi	课本
 kvo	看来
-kvu	客厅
+kvu	可否
 kvv	款式
 la	力
 laa	老婆
@@ -808,9 +815,10 @@ liu	老师
 liv	路上
 lo	路
 loa	来说
+loi	力量
 loo	厉害
 lou	厘米
-lov	立刻
+lov	理应
 lu	乱
 lua	利用
 lui	来自
@@ -818,10 +826,11 @@ luo	两者
 luu	略微
 luv	礼物
 lv	连
+lva	来到
 lvi	留下
 lvo	立场
 lvu	里面
-lvv	离开
+lvv	类型
 ma	买
 maa	卖给
 mai	卖出
@@ -833,7 +842,7 @@ mia	貌似
 mii	每个
 mio	目光
 miu	模拟
-miv	马上
+miv	莫非
 mo	吗
 moa	面试
 moi	每日
@@ -844,7 +853,7 @@ mu	每
 mua	面包
 mui	明白
 muo	满分
-muu	矛盾
+muu	免得
 muv	名称
 mv	梦
 mva	买到
@@ -856,7 +865,7 @@ na	能
 naa	年纪
 nai	女孩
 nao	难以
-nau	能力
+nau	努力
 nav	弄清
 ni	您
 nia	那里
@@ -886,7 +895,7 @@ pa	皮
 paa	批驳
 pai	排除
 pao	平淡
-pau	旁边
+pau	譬如
 pav	啤酒
 pi	拍
 pia	苹果
@@ -920,13 +929,13 @@ qau	正如
 qav	逐渐
 qi	全
 qia	其他
-qii	整个
+qii	企业
 qio	正常
 qiu	前提
 qiv	逐步
 qo	前
 qoa	确认
-qoi	期间
+qoi	证明
 qoo	确实
 qou	清单
 qov	全部
@@ -935,7 +944,7 @@ qua	准备
 qui	全身
 quo	全都
 quu	取得
-quv	全程
+quv	去年
 qv	正
 qva	汽车
 qvi	主要
@@ -970,7 +979,7 @@ rv	软
 rva	柔软
 rvi	若要
 rvo	认可
-rvu	忍耐
+rvu	如不
 rvv	若干
 sa	随
 saa	思绪
@@ -979,12 +988,15 @@ sao	所以
 sau	酸奶
 sav	随即
 si	岁
+sia	送回
 sii	送花
+sio	搜集
 siu	随手
 siv	随便
 so	送
 soa	所谓
 soi	随时
+soo	索性
 sou	塑料
 sov	速度
 su	算
@@ -992,19 +1004,23 @@ sua	虽然
 sui	碎片
 suo	似乎
 suu	随后
+suv	损失
 sv	三 3
-svo	扫地
+sva	送到
+svi	所要
+svo	送来
 svu	所有
+svv	森林
 ta	她
 taa	体验
 tai	团队
 tao	团购
 tau	添加
-tav	推迟
+tav	推导
 ti	同
 tia	题目
 tii	倘若
-tio	通常
+tio	他们
 tiu	条件
 tiv	提供
 to	它
@@ -1040,8 +1056,8 @@ wiv	为何
 wo	为
 woa	无论
 woi	问题
-woo	物品
-wou	传递
+woo	稳定
+wou	未曾
 wov	重新
 wu	往
 wua	无疑
@@ -1051,44 +1067,45 @@ wuu	无须
 wuv	问我
 wv	无
 wva	无比
-wvi	车票
-wvo	未来
+wvi	文档
+wvo	无需
 wvu	完成
+wvv	位于
 xa	洗
 xaa	详细
 xai	儿子
 xao	相对
-xau	爱好
-xav	而已
+xau	幸好
+xav	修改
 xi	按
 xia	而且
 xii	细节
 xio	相当
 xiu	选择
-xiv	学会
+xiv	而非
 xo	啊
-xoa	信心
+xoa	想必
 xoi	按照
 xoo	习惯
 xou	相关
-xov	相应
+xov	希望
 xu	先
 xua	偶尔
 xui	信息
 xuo	享受
-xuu	相反
+xuu	而后
 xuv	学生
 xv	而
 xva	相比
 xvi	需要
 xvo	学校
 xvu	现在
-xvv	显示
+xvv	小于
 ya	也
 yaa	一级
 yai	样子
-yao	原则
-yau	一边
+yao	用以
+yau	越发
 yav	用法
 yi	由
 yia	原因
@@ -1101,15 +1118,15 @@ yoa	应该
 yoi	一旦
 yoo	一定
 you	因为
-yov	愿意
+yov	一次
 yu	用
-yua	颜色
-yui	一段
+yua	要么
+yui	一向
 yuo	一直
 yuu	一般
 yuv	一种
 yv	要
-yva	一致
+yva	以致
 yvi	尤其
 yvo	一起
 yvu	因而
@@ -1119,7 +1136,7 @@ zaa	最终
 zai	做出
 zao	足以
 zau	增加
-zav	早已
+zav	自己
 zi	做
 zia	自由
 zii	自从
@@ -1128,14 +1145,14 @@ ziu	责任
 ziv	总体
 zo	最
 zoa	总之
-zoi	暂时
+zoi	早晚
 zoo	作品
 zou	作为
 zov	早就
 zu	自
 zua	作用
 zui	自身
-zuo	遭受
+zuo	再者
 zuu	最后
 zuv	总算
 zv	再
@@ -1143,7 +1160,7 @@ zva	做到
 zvi	总共
 zvo	怎样
 zvu	造成
-zvv	昨天
+zvv	自动
 # 数字
 lgv	零 0
 ski	四 4
@@ -1155,15 +1172,12 @@ eku	十 10
 # 字母
 bc	表 B b
 dc	掉 D d
-hc	∅ H h
 jc	叫 J j
-kc	∅ K k
 lc	聊 L l
 mc	秒 M m
 nc	∅ N n
 pc	票 P p
 qc	瞧 Q q
-sc	∅ S s
 tc	跳 T t
 xc	小 X x
 xd	写 O o

@@ -40,13 +40,13 @@ export const reviewedFunctionalGroups = [
 	{
 		role: "承接条件",
 		preference: "logical",
-		words: "而是 与其 就算 要不 不光 不止 再说 而后 倒是 再者 宁可 宁愿",
+		words: "而是 与其 就算 要不 不光 不止 再说 而后 倒是 再者 宁可 宁愿 如不",
 	},
 	{
 		role: "推测立场",
 		preference: "logical",
 		words:
-			"似乎 貌似 想必 恐怕 果然 难道 何尝 简直 竟然 居然 未免 难怪 无疑 分明 着实 恰巧 肯定 绝对 以为 不禁",
+			"似乎 貌似 想必 恐怕 果然 难道 何尝 简直 竟然 居然 未免 难怪 无疑 分明 着实 恰巧 肯定 绝对 以为 不禁 莫非",
 	},
 	{
 		role: "时序进程",
@@ -62,7 +62,7 @@ export const reviewedFunctionalGroups = [
 	{
 		role: "前置范围程度",
 		preference: "logical",
-		words: "尽量 一概 一并 若干 有些 有点 全都",
+		words: "尽量 一概 一并 若干 有些 有点 全都 某些",
 	},
 	{
 		role: "范围指代",
@@ -71,6 +71,36 @@ export const reviewedFunctionalGroups = [
 			"唯一 无比 额外 二者 两者 前者 后者 之类 之一 以内 以外 以下 以上 至此 为止 诸如 其间 当中",
 	},
 ] as const;
+
+// 偏后置或名词化用法显著的逻辑词：保留通用资格与日常偏好，不占用强前置 SBB 的最高倍率。
+export const posteriorOrNominalLogicalWords = new Set(
+	`
+结果 主要 次要 同上 同理 而已 相关 有关 对应 相反 相应 类似 直接 间接 反复 依次
+一样 一致 相同 不同 同等 这里 那里 期间 当时 此时 之前 之后 以前 以后 以来 此前
+`
+		.trim()
+		.split(/\s+/u),
+);
+
+// 纯后置范围／指代词：通常接在对象之后，在可顶屏 SBB 中不加前置倍率。
+export const posteriorScopeWords = new Set(
+	`
+以上 以下 以内 以外 之中 之上 之下 之间 之内 之外 为止 之类 之一
+前者 后者 二者 两者 其间 当中 至此
+`
+		.trim()
+		.split(/\s+/u),
+);
+
+// 超高频双向核心表达（可前可后，但前置使用量依然极高）：给予高于普通日常词、低于纯前置词的有限倍率。
+export const highFreqBidirectionalWords = new Set(
+	`
+自己 我们 你们 他们 她们 它们 大家 别人 什么 怎么 这样 那样 这个 那个 这些 那些
+没有 可以 已经 现在 知道 觉得 时候 时间 问题 方式 方法 东西 事情 地方 一起 一直 一定 一般
+`
+		.trim()
+		.split(/\s+/u),
+);
 
 export const logicalShortcutWords = new Set([
 	...existingLogicalShortcutWords,

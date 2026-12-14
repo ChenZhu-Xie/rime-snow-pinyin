@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SpellingAlgebra } from "./lib/algebra";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
+import { bracketCoveredUpperWords } from "./lib/bracket-shortcuts";
 import { characterReadingPriorities } from "./lib/character-reading-priorities";
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { selectCurrentCharacters } from "./lib/current-fixed-characters";
@@ -215,8 +216,12 @@ function occupiedBases(targetAlgebra: SpellingAlgebra): Set<string> {
 	return result;
 }
 
-function phraseReferences(targetAlgebra: SpellingAlgebra): Map<string, string> {
+function phraseReferences(
+	targetAlgebra: SpellingAlgebra,
+	schema: string,
+): Map<string, string> {
 	const occupied = occupiedBases(targetAlgebra);
+	const bracketUpper = bracketCoveredUpperWords(schema);
 	const result = new Map<string, string>();
 	const used = new Set<string>();
 	for (const entry of replacementDictionaryEntries()
@@ -226,6 +231,7 @@ function phraseReferences(targetAlgebra: SpellingAlgebra): Map<string, string> {
 				/^\p{Script=Han}{2}$/u.test(entry.word) &&
 				isCurrentGeneralFixedWord(entry.word) &&
 				!isDirectlyComposableFixedWord(entry.word) &&
+				!bracketUpper.has(entry.word) &&
 				entry.weight >= 1000,
 		)
 		.sort(compareFunctional)) {
@@ -478,7 +484,7 @@ function alignEligibleFixedContent(fixed: string): string {
 			]),
 		);
 		const classicPhrases = classic
-			? phraseReferences(algebra)
+			? phraseReferences(algebra, schema)
 			: new Map<string, string>();
 		const content =
 			[

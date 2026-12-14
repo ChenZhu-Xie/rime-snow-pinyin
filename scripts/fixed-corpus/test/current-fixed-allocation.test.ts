@@ -6,6 +6,7 @@ import {
 	eligibleToneMultiword,
 } from "../../lib/shengbi-words";
 import { isCurrentGeneralFixedWord } from "../../lib/fixed-vocabulary";
+import { isSsbFallbackEligible } from "../../lib/ssb-fallback";
 import { shengbiCharacters, toneMultiwordCode } from "../../lib/shengbi";
 import {
 	currentCharacterCandidates,
@@ -91,13 +92,29 @@ test("八套双拼均独立选满一简且单字排除领域字并无重复占�
 		);
 		for (const [code, word] of ones)
 			assert.equal(rows.get(code)?.split(" ")[0], word, schema + code);
+		const ssbCodes = new Set<string>();
+		let currentSection = "";
+		for (const line of readFileSync(
+			rootPath(`${schema}.fixed.txt`),
+			"utf8",
+		).split(/\r?\n/u)) {
+			if (line.startsWith("#")) {
+				currentSection = line.slice(1).trim();
+				continue;
+			}
+			if (!line.includes("\t")) continue;
+			const code = line.split("\t")[0];
+			if (currentSection === "声声辅简词" && code.length === 3)
+				ssbCodes.add(code);
+		}
 		const seen = new Set<string>();
 		for (const [code, values] of rows)
 			for (const word of values.split(" ")) {
 				if (!/^\p{Script=Han}+$/u.test(word)) continue;
 				if (currentOnly.has(id) || [...word].length === 1)
 					assert.ok(
-						isCurrentGeneralFixedWord(word),
+						isCurrentGeneralFixedWord(word) ||
+							(ssbCodes.has(code) && isSsbFallbackEligible(word)),
 						`${schema} ${code} ${word}`,
 					);
 				assert.ok(!seen.has(word), `${schema} ${word} 重复占码`);

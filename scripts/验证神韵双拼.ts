@@ -9,6 +9,7 @@ import { SpellingAlgebra } from "./lib/algebra";
 import { firstStrokeKey, shengbiCharacters } from "./lib/shengbi";
 import { schemaShengbiOverrides } from "./lib/schema-character-overrides";
 import { fixedWordEligibility } from "./lib/fixed-vocabulary";
+import { isSsbFallbackEligible } from "./lib/ssb-fallback";
 import { initialPairCodes } from "./lib/benchmark-schemes";
 import {
 	jiandaoSupplementalCandidates,
@@ -147,6 +148,29 @@ function fixedCodeMatches(
 	if (section === "# 二简词" || section === "# 声声辅简词") {
 		const secondSound = sounds[1];
 		if (!secondSound) return false;
+		if (
+			section === "# 声声辅简词" &&
+			pinyin.length >= 3 &&
+			pinyin.length <= 4 &&
+			wordLength(word) === pinyin.length &&
+			firstSound[0] + secondSound[0] === code.slice(0, 2)
+		) {
+			if (file === "snow_lanpin.fixed.txt") {
+				return code[2] === toneKey(pinyin[2]);
+			}
+			const thirdShape = shapeCodes.get([...word][2])?.[0];
+			return Boolean(thirdShape && code[2] === thirdShape);
+		}
+		if (
+			section === "# 声声辅简词" &&
+			file === "snow_lanpin.fixed.txt" &&
+			pinyin.length === 2 &&
+			wordLength(word) === 2 &&
+			firstSound[0] + secondSound[0] === code.slice(0, 2) &&
+			code[2] === firstStrokeKey([...word][1])
+		) {
+			return true;
+		}
 		return (
 			pinyin.length === 2 &&
 			wordLength(word) === 2 &&
@@ -335,7 +359,11 @@ for (const file of ["snow_lanpin.fixed.txt", "snow_landao.fixed.txt"]) {
 		);
 		for (const word of words) {
 			if (word === "∅") continue; // 透传原生首选的占位，不是固定汉字。
-			if (!fixedWordEligibility(file)(word))
+			const ssbFallbackAllowed =
+				section === "# 声声辅简词" &&
+				code.length === 3 &&
+				isSsbFallbackEligible(word);
+			if (!fixedWordEligibility(file)(word) && !ssbFallbackAllowed)
 				fixedFailures.push(`${code}→${word} 未通过通用固顶资格筛选`);
 			if (isSupplementalCandidate(file, section, code, word)) {
 				entries.push({ section, code, word });

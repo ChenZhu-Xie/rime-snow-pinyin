@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
 	compareFunctional,
+	effectiveWordWeight,
 	shortcutScore,
 	shortcutPreference,
 	logicalCharacters,
@@ -11,6 +12,7 @@ import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
 test("功能表达的资格与偏好来自同一份审阅数据，范围名词不一律取得最大偏好", () => {
 	for (const word of functionalFixedWords)
 		expect(isCurrentGeneralFixedWord(word)).toBe(true);
+	const base100k = Math.pow(effectiveWordWeight(100000), 0.38);
 	for (const word of [
 		"似乎",
 		"与其",
@@ -21,29 +23,53 @@ test("功能表达的资格与偏好来自同一份审阅数据，范围名词�
 		"恐怕",
 		"宁愿",
 		"可供",
+		"某些",
+		"如不",
 	])
-		expect(shortcutScore(word, 100000)).toBe(200000);
-	expect(shortcutScore("似乎", 9999)).toBe(9999);
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 3, 8);
+	expect(shortcutScore("似乎", 9999)).toBeCloseTo(
+		Math.pow(effectiveWordWeight(9999), 0.38),
+		8,
+	);
 	for (const word of ["以上", "以内", "前者"])
-		expect(shortcutScore(word, 100000)).toBe(125000);
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k, 8);
 	expect(shortcutScore("一旦", 500497)).toBeGreaterThan(
 		shortcutScore("以上", 503078),
 	);
 	expect(shortcutScore("因此", 502317)).toBeGreaterThan(
 		shortcutScore("以上", 503078),
 	);
+	// 还原 50 万平台期平移与人工调权：超高频双向「自己」胜过低频纯前置「早已」，
+	// 同时高频纯前置「甚至／更加／从此」胜过人工拉权的「实现／公司／苹果」。
+	expect(shortcutScore("自己", 507135)).toBeGreaterThan(
+		shortcutScore("早已", 484805),
+	);
+	expect(shortcutScore("甚至", 501319)).toBeGreaterThan(
+		shortcutScore("实现", 1062326),
+	);
+	expect(shortcutScore("更加", 500714)).toBeGreaterThan(
+		shortcutScore("公司", 1321922),
+	);
+	expect(shortcutScore("从此", 469670)).toBeGreaterThan(
+		shortcutScore("苹果", 1143881),
+	);
 });
 
 test("broadly combinable expressions outrank an equal-weight everyday operation", () => {
+	const base100k = Math.pow(effectiveWordWeight(100000), 0.38);
 	for (const word of ["因为", "关于", "既然", "作为", "用于", "只是", "那么"]) {
 		expect(shortcutPreference(word)).toBe("logical");
-		expect(shortcutScore(word, 100000)).toBe(200000);
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 3, 8);
 	}
-	expect(shortcutScore("保存", 100000)).toBe(125000);
-	expect(shortcutScore("条件", 100000)).toBe(125000);
-	expect(shortcutScore("证券", 100000)).toBe(100000);
-	for (const word of ["故而", "倘若", "遂"])
-		expect(shortcutScore(word, 9999)).toBe(9999);
+	expect(shortcutScore("保存", 100000)).toBeCloseTo(base100k * 1.25, 8);
+	expect(shortcutScore("条件", 100000)).toBeCloseTo(base100k * 1.25, 8);
+	expect(shortcutScore("证券", 100000)).toBeCloseTo(base100k, 8);
+	for (const word of ["故而", "倘若"])
+		expect(shortcutScore(word, 9999)).toBeCloseTo(
+			Math.pow(effectiveWordWeight(9999), 0.38),
+			8,
+		);
+	expect(shortcutScore("遂", 9999)).toBe(9999);
 	for (const word of [..."得着到起里过等跟像凭趁连用"])
 		expect(logicalCharacters.has(word)).toBe(true);
 });

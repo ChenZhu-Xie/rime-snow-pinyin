@@ -173,7 +173,7 @@ deploy:
   functional_shortcuts:
     tests:
       - send: "yy"
-        assert: (cand[1].text == "学校" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "信息" and commit == nil) or error(failure_probe())
   shortcut_bucket_repair:
     tests:
       - send: "bgae"
@@ -249,7 +249,7 @@ deploy:
       - send: "zl["
         assert: commit == nil and cand[1].text == "早上" and not cand[1].comment:find("📍", 1, true)
       - send: "zv"
-        assert: (commit == nil and cand[1].text == "自身" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "再说" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
   connector_shortcut_dedup:
     tests:
       - send: "cv"
@@ -257,7 +257,7 @@ deploy:
       - send: "cva"
         assert: commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)
       - send: "wgi"
-        assert: (commit == nil and cand[1].text == "一个" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "一共" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "wG"
         assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
       - send: "cvab"
@@ -522,13 +522,13 @@ deploy:
         assert: all_have_length(2) and commit == nil
       # 每个声声空桶只取首选词；七个桶按词频排列，第二页先显示第六、七桶，再按字频接单字。
       - send: q
-        assert: (cand[1].text == "这" and hint_codes() == "qb qw qz qc qf qv qq" and cand[2].text == "招标" and cand[3].text == "注意" and cand[8].text == "纸张" and cand[9].text == "中" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qm", 1, true)) or error(failure_probe())
+        assert: (cand[1].text == "这" and hint_codes() == "qw qz qc qf qv qb qq" and cand[2].text == "这样" and cand[3].text == "正在" and cand[8].text == "直至" and cand[9].text == "中" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qm", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: (cand[1].text == "是" and hint_codes() == "vf vv vm vb vz vq vw") or error(failure_probe())
+        assert: (cand[1].text == "是" and hint_codes() == "vv vw vm vf vq vb vz") or error(failure_probe())
       # qb 固顶与提示须保持一致；qm 有单字，不显示空桶提示。
       - send: qb
-        assert: cand[1].text == "招标"
+        assert: cand[1].text == "逐步"
       - send: qm
         assert: (cand[1].text == "中" and all_have_length(1)) or error(failure_probe())
       # 输入统计沿用公共 lua 前缀 o。

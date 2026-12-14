@@ -44,18 +44,21 @@ for (const schema of ["snow_landao", "snow_lanpin"]) {
 	});
 }
 
-test("三套道系延迟用例覆盖实码固顶、空槽与回删", () => {
+test("三套道系延迟用例覆盖实码固顶、满槽与回删", () => {
 	const audit = JSON.parse(
 		readFileSync(rootPath("config/shengbi-shortcuts.json"), "utf8"),
 	);
 	for (const schema of ["snow_landao", "snow_liandao", "snow_jiandao"]) {
 		const cases = LATENCY_CASES[schema];
-		for (const id of ["short-aux-three", "short-aux-neutral"]) {
+		for (const id of [
+			"short-aux-three",
+			"short-aux-neutral",
+			"short-aux-filled",
+		]) {
 			const row = cases.find((row) => row.id === id)!;
 			assert.equal(audit.schemas[schema].words[row.keys], row.page);
 		}
-		const empty = cases.find((row) => row.id === "short-aux-empty")!;
-		assert.ok(audit.schemas[schema].vacantWordCodes.includes(empty.keys));
+		assert.equal(audit.schemas[schema].vacantWordCodes.length, 0);
 		const editing = cases.find((row) => row.id === "short-aux-editing")!;
 		assert.equal(
 			audit.schemas[schema].characters[editing.keys.slice(0, 2)],

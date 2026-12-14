@@ -3,7 +3,10 @@ import { preferredEverydayWords } from "../固顶选优策略";
 // Explicit, reviewable vocabulary preference; no substring-based POS guessing.
 // Weights are system dictionary weights, not measured usage probabilities.
 import {
+	highFreqBidirectionalWords,
 	logicalShortcutWords,
+	posteriorOrNominalLogicalWords,
+	posteriorScopeWords,
 	reviewedEverydayFunctionalWords,
 } from "./functional-vocabulary";
 export { logicalShortcutWords } from "./functional-vocabulary";
@@ -38,16 +41,37 @@ export function shortcutPreference(
 			: "other";
 }
 
-// Frequency first: useful expressions receive at most a twofold preference.
+// 还原雾凇词库多字词的非线性权重分段：
+// - < 500,000：次高频区，约按 2000 倍缩放到 0..250；
+// - 500,000..510,500：核心高频区，真实频次加上了 500,000 常数偏移（250..10,500）；
+// - > 510,500：少数手工同音调权词（如 公司/苹果/实现），压缩至合理高频区间，避免异常碾压前置词。
+export function effectiveWordWeight(weight: number): number {
+	if (weight <= 0) return 0;
+	if (weight < 500_000) return weight / 2000;
+	if (weight <= 510_500) return Math.max(250, weight - 500_000);
+	return Math.min(2000, 800 + Math.log10(weight / 510_500) * 800);
+}
+
+// Frequency first: useful expressions receive bounded position-aware preference.
 // Very rare preferred terms receive no boost, preventing low-frequency slot filling.
-// 一简直接比较上游字音权重，不调用此函数；单字功能倍率仅用于其他简字路径。
+// 一简直接比较上游字音权重，不调用此函数；单字功能倍率仅用于其他简字路径且保持线性权重不变。
 export function shortcutScore(word: string, weight: number): number {
-	if (weight < functionalFrequencyFloor) return weight;
+	if (word.length === 1) {
+		if (weight < functionalFrequencyFloor) return weight;
+		return weight * (logicalCharacters.has(word) ? 2 : 1);
+	}
+	const base = Math.pow(effectiveWordWeight(weight), 0.38);
+	if (weight < functionalFrequencyFloor) return base;
+	if (posteriorScopeWords.has(word)) return base;
 	const category = shortcutPreference(word);
-	if (word.length === 1) return weight * (logicalCharacters.has(word) ? 2 : 1);
-	return (
-		weight * (category === "logical" ? 2 : category === "everyday" ? 1.25 : 1)
-	);
+	if (category === "logical" && !posteriorOrNominalLogicalWords.has(word)) {
+		return base * 3;
+	}
+	if (highFreqBidirectionalWords.has(word)) return base * 1.5;
+	if (category === "everyday" || posteriorOrNominalLogicalWords.has(word)) {
+		return base * 1.25;
+	}
+	return base;
 }
 
 // Classification for audit only; never use this as a hard ordering tier.

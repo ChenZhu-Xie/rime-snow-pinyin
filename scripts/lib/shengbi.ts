@@ -18,7 +18,13 @@ import {
 import { currentCharacterCandidates } from "./current-fixed-characters";
 import { schemaShengbiOverrides } from "./schema-character-overrides";
 import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
+import { bracketCoveredUpperWords } from "./bracket-shortcuts";
 import { cheaperDirectWords } from "./direct-shortcuts";
+import {
+	isSsbFallbackEligible,
+	ssbFallbackMinWeight,
+	ssbFallbackWeightTiers,
+} from "./ssb-fallback";
 import { readDictionary, readShapeCodes, toneOf } from "../固顶编译器";
 import { isDirectlyComposableFixedWord } from "../固顶替代";
 import { rejectedFixedWords } from "../固顶选优策略";
@@ -58,6 +64,24 @@ const shapes = readShapeCodes(
 export function firstShapeKey(word: string) {
 	return shapes.get(word)?.[0];
 }
+const baseTwoCharWords = readDictionary(
+	rootPath("snow_pinyin.base.dict.yaml"),
+).filter(
+	(entry) =>
+		/^\p{Script=Han}{2}$/u.test(entry.word) &&
+		entry.syllables.length === 2 &&
+		entry.weight >= ssbFallbackMinWeight &&
+		isSsbFallbackEligible(entry.word),
+);
+const baseMultiWords = readDictionary(
+	rootPath("snow_pinyin.base.dict.yaml"),
+).filter(
+	(entry) =>
+		/^\p{Script=Han}{3,4}$/u.test(entry.word) &&
+		entry.syllables.length === [...entry.word].length &&
+		entry.weight >= ssbFallbackMinWeight &&
+		isSsbFallbackEligible(entry.word),
+);
 const allWords = ["base", "ext", "user"]
 	.flatMap((name) => readDictionary(rootPath(`snow_pinyin.${name}.dict.yaml`)))
 	.filter(
@@ -394,6 +418,7 @@ export function migrateShengbiFixed(
 		toneSelection?.short ??
 		shengbiCharacters(algebra, reserved, "shape", "", true, shengbiLocked);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
+	const bracketUpper = bracketCoveredUpperWords(schema);
 	const used = new Set<string>();
 	const covered = new Map<string, string>();
 	const firstShortcuts = new Map<string, { word: string; weight: number }>();
@@ -404,7 +429,8 @@ export function migrateShengbiFixed(
 			if (
 				entry.weight < 1_000 ||
 				!isCurrentGeneralFixedWord(entry.word) ||
-				composed.has(entry.word)
+				composed.has(entry.word) ||
+				bracketUpper.has(entry.word)
 			)
 				continue;
 			const first = algebra.apply(entry.syllables[0])[0];
@@ -553,6 +579,7 @@ export function migrateShengbiFixed(
 									.filter(
 										([word, weight]) =>
 											weight >= 1_000 &&
+											!bracketUpper.has(word) &&
 											(current
 												? isCurrentGeneralFixedWord(word)
 												: isGeneralFixedWord(word)),
@@ -573,6 +600,132 @@ export function migrateShengbiFixed(
 				].map(([code, choice]) => [code, choice.word]),
 			)
 		: undefined;
+	// 白名单分完 SBB／SS／第一轮 SSB 后，仍空的 3 码 SSB 槽按阶梯门槛（10,000 → 5,000 → 1,000）
+	// 从 snow_pinyin.base 依次以「二字常规 → 三四字常规 →（拼系）二字首笔」去重补满。
+	if (uniquePairs) {
+		const reservedAll = new Set([
+			...[...firstShortcuts.values()].map((e) => e.word),
+			...uniquePairs.values(),
+		]);
+		const fillSsbPool = (source: Map<string, Map<string, number>>) => {
+			for (const [code, choice] of allocateUnique(
+				new Map(
+					[...source]
+						.filter(([code]) => !uniquePairs.has(code))
+						.map(([code, pool]) => [
+							code,
+							[...pool].map(([word, weight]) => ({ word, weight })),
+						]),
+				),
+				() => 3,
+				compareFunctional,
+				reservedAll,
+			)) {
+				uniquePairs.set(code, choice.word);
+				reservedAll.add(choice.word);
+			}
+		};
+		for (const minWeight of ssbFallbackWeightTiers) {
+			const fallbackPools = new Map<string, Map<string, number>>();
+			for (const entry of baseTwoCharWords) {
+				if (entry.weight < minWeight || bracketUpper.has(entry.word)) continue;
+				const firstAuxiliary =
+					auxiliary === "shape"
+						? shapes.get([...entry.word][firstAuxiliaryPosition])?.[0]
+						: semantics.toneKeysByTone[
+								Number(toneOf(entry.syllables[firstAuxiliaryPosition])) - 1
+							];
+				if (!firstAuxiliary) continue;
+				for (const first of initialsFor(entry.syllables[0])) {
+					for (const second of initialsFor(entry.syllables[1])) {
+						const main = first + second;
+						const code = main + firstAuxiliary;
+						if (
+							occupied.has(main) ||
+							reservedPairs?.test(main) ||
+							reservedLetters?.test(code) ||
+							uniquePairs.has(code)
+						)
+							continue;
+						const pool = fallbackPools.get(code) ?? new Map<string, number>();
+						pool.set(
+							entry.word,
+							Math.max(pool.get(entry.word) ?? 0, entry.weight),
+						);
+						fallbackPools.set(code, pool);
+					}
+				}
+			}
+			fillSsbPool(fallbackPools);
+
+			const multiSsbPools = new Map<string, Map<string, number>>();
+			for (const entry of baseMultiWords) {
+				if (entry.weight < minWeight || reservedAll.has(entry.word)) continue;
+				const auxKey =
+					auxiliary === "shape"
+						? shapes.get([...entry.word][2])?.[0]
+						: semantics.toneKeysByTone[Number(toneOf(entry.syllables[2])) - 1];
+				if (!auxKey) continue;
+				for (const first of initialsFor(entry.syllables[0])) {
+					for (const second of initialsFor(entry.syllables[1])) {
+						const main = first + second;
+						const code = main + auxKey;
+						if (
+							occupied.has(main) ||
+							reservedPairs?.test(main) ||
+							reservedLetters?.test(code) ||
+							uniquePairs.has(code)
+						)
+							continue;
+						const pool = multiSsbPools.get(code) ?? new Map<string, number>();
+						pool.set(
+							entry.word,
+							Math.max(pool.get(entry.word) ?? 0, entry.weight),
+						);
+						multiSsbPools.set(code, pool);
+					}
+				}
+			}
+			fillSsbPool(multiSsbPools);
+
+			if (auxiliary === "tone") {
+				const strokeSsbPools = new Map<string, Map<string, number>>();
+				for (const entry of baseTwoCharWords) {
+					if (
+						entry.weight < minWeight ||
+						bracketUpper.has(entry.word) ||
+						reservedAll.has(entry.word)
+					)
+						continue;
+					const strokeKey = firstStrokeKey(
+						[...entry.word][firstAuxiliaryPosition],
+					);
+					if (!strokeKey) continue;
+					for (const first of initialsFor(entry.syllables[0])) {
+						for (const second of initialsFor(entry.syllables[1])) {
+							const main = first + second;
+							const code = main + strokeKey;
+							if (
+								occupied.has(main) ||
+								reservedPairs?.test(main) ||
+								reservedLetters?.test(code) ||
+								uniquePairs.has(code)
+							)
+								continue;
+							const pool =
+								strokeSsbPools.get(code) ?? new Map<string, number>();
+							pool.set(
+								entry.word,
+								Math.max(pool.get(entry.word) ?? 0, entry.weight),
+							);
+							strokeSsbPools.set(code, pool);
+						}
+					}
+				}
+				fillSsbPool(strokeSsbPools);
+			}
+		}
+	}
 	if (uniquePairs) {
 		used.clear();
 		for (const [word, code] of covered)
@@ -618,7 +771,12 @@ export function migrateShengbiFixed(
 	const pools = new Map<string, Array<{ word: string; weight: number }>>();
 	for (const entry of current ? [] : words) {
 		// 不为填槽采用「啊嗷／吧务」等低频项；沿用原调辅简词的千频门槛。
-		if (used.has(entry.word) || entry.weight < 1_000) continue;
+		if (
+			used.has(entry.word) ||
+			entry.weight < 1_000 ||
+			bracketUpper.has(entry.word)
+		)
+			continue;
 		const first = initial(entry.syllables[0]);
 		const suffix =
 			auxiliary === "shape"

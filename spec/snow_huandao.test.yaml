@@ -142,9 +142,9 @@ deploy:
       - send: "fyZ"
         assert: (cand[1].text == "伏在" and commit == nil) or error(failure_probe())
       - send: "fp"
-        assert: (cand[1].text == "放开") or error(failure_probe())
-      - send: "fpi"
         assert: (cand[1].text == "付款") or error(failure_probe())
+      - send: "fpi"
+        assert: (cand[1].text == "俯瞰") or error(failure_probe())
   shortcut_route_priority:
     tests:
       - send: "yyoa"
@@ -156,9 +156,9 @@ deploy:
   connector_shortcut_dedup:
     tests:
       - send: "yy"
-        assert: (cand[1].text == "愿意") or error(failure_probe())
+        assert: (cand[1].text == "由于") or error(failure_probe())
       - send: "yye"
-        assert: (cand[1].text == "原因") or error(failure_probe())
+        assert: (cand[1].text == "一样") or error(failure_probe())
       - send: "xox"
         assert: (cand[1].text == "学校") or error(failure_probe())
       - send: "xoxr"

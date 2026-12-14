@@ -77,13 +77,13 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 		{
 			id: "single-initial",
 			keys: "f",
-			page: "非法",
+			page: "方式",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
 			keys: "f{Page_Down}{Page_Up}",
-			page: "非法",
+			page: "方式",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/huandao.md" },
@@ -367,25 +367,25 @@ for (const schema of ["snow_hedao", "snow_hepin"]) {
 		{
 			id: "single-initial",
 			keys: "q",
-			page: schema === "snow_hedao" ? "招标" : "注意",
+			page: "这样",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "many-vacant-buckets",
 			keys: "b",
-			page: schema === "snow_hedao" ? "保证" : "标准",
+			page: "必须",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
 			keys: "q{Page_Down}{Page_Up}",
-			page: schema === "snow_hedao" ? "招标" : "注意",
+			page: "这样",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "double",
 			keys: "cv",
-			page: schema === "snow_hedao" ? "措施" : "促使",
+			page: "促使",
 			source: `spec/${schema}.test.yaml`,
 		},
 	];
@@ -696,9 +696,9 @@ for (const schema of [
 }
 
 for (const [schema, ss, word, ssb, extended] of [
-	["snow_hedao", "cv", "措施", "cvo", "测试"],
+	["snow_hedao", "cv", "促使", "cvo", "测试"],
 	["snow_hepin", "cv", "促使", "cva", "测试"],
-	["snow_huandao", "yy", "愿意", "yye", "原因"],
+	["snow_huandao", "yy", "由于", "yye", "一样"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -777,7 +777,7 @@ for (const schema of ["snow_landao", "snow_liandao", "snow_jiandao"]) {
 			schema === "snow_jiandao" ? "长" : "教",
 		],
 		["short-aux-paging", "juo{Page_Down}{Page_Up}", "解释"],
-		["short-aux-empty", "bii", undefined],
+		["short-aux-filled", "bii", schema === "snow_jiandao" ? "补偿" : "毕业"],
 	] as const) {
 		LATENCY_CASES[schema].push({
 			id,

@@ -499,6 +499,14 @@ local function match_candidate(text, shape_input, env, state, candidate)
         or state.sanpin_initial_pair) then
     if initial_pair_aux.is_composable(text) then return false, nil, nil end
     local matched, prompt, comment = initial_pair_match(text, shape_input, env, candidate)
+    -- 空置声声辅（SSB）显式固顶允许以三四字词或首笔点兜底：常规匹配失败时对单辅固顶兜底放行。
+    if not matched and #shape_input == 1 and candidate
+        and (candidate.type == "fixed" or candidate.comment:find("📌", 1, true)
+          or candidate.comment:find("📍", 1, true)) then
+      local tone_mode = state.id == "snow_lanpin" or state.id == "snow_sanpin"
+      local label = tone_mode and (utf8.len(text) == 2 and "调笔" or "调") or "形"
+      return true, " " .. auxiliary_hint.label(label, shape_input), nil
+    end
     return matched, prompt ~= "" and prompt or nil, comment
   end
   if state.id == "snow_sipin" then -- 冰雪四拼

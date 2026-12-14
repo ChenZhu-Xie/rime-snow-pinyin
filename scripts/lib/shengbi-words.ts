@@ -13,7 +13,7 @@ export function eligibleToneMultiword(
 		length <= 4 &&
 		entry.syllables.length === length &&
 		/^\p{Script=Han}+$/u.test(entry.word) &&
-		!/[的了]$/u.test(entry.word) &&
+		!/[的了是]$/u.test(entry.word) &&
 		entry.weight >= 1_000 &&
 		isCurrentGeneralFixedWord(entry.word)
 	);

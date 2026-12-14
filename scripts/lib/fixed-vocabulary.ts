@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { rootPath } from "./paths";
 import { functionalFixedWords } from "./functional-vocabulary";
+import { isSsbFallbackEligible } from "./ssb-fallback";
 
 export function isGeneralFixedFile(name: string): boolean {
 	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao)\.fixed(?:\.\d+)?\.txt$/u.test(
@@ -120,13 +121,23 @@ export function filterGeneralFixedContent(
 	source: string,
 	eligible = isCurrentGeneralFixedWord,
 ): string {
+	let section = "";
 	return source
 		.replace(/\r\n/gu, "\n")
 		.split("\n")
 		.flatMap((line) => {
-			if (line.startsWith("#") || !line.includes("\t")) return [line];
+			if (line.startsWith("#")) {
+				section = line.slice(1).trim();
+				return [line];
+			}
+			if (!line.includes("\t")) return [line];
 			const [code, text] = line.split("\t");
-			const values = text.split(" ").filter((word) => word && eligible(word));
+			const allow = (word: string) =>
+				eligible(word) ||
+				(section === "声声辅简词" &&
+					code.length === 3 &&
+					isSsbFallbackEligible(word));
+			const values = text.split(" ").filter((word) => word && allow(word));
 			if (
 				code.length === 3 &&
 				values[0] === "∅" &&
