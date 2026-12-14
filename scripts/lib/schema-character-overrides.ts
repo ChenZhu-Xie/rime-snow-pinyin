@@ -65,14 +65,16 @@ const softFilterBySchema: Readonly<
 		}
 	>
 > = {
-	snow_hedao: { additions: ["故"] },
-	snow_hepin: { additions: ["逆"] },
-	// 仅冰雪鹮道 fo 桶允许「肥」压过「逢」，同时 qm 保留「缺」。
+	snow_hedao: { exemptions: ["狂", "胖"], additions: ["故"] },
+	snow_hepin: { exemptions: ["胖"], additions: ["逆"] },
+	// 仅冰雪鹮道 fo 桶允许「肥」压过「逢」，同时 qm 保留「缺」、pe 保留「旁」、pd 保留「抗」。
 	snow_huandao: { exemptions: ["肥"], additions: ["圈"] },
-	snow_landao: { additions: ["故"] },
+	// 无调道系保留「练」「藏」（「脸」「胖」稳居三简），拼系二简优先给高频「脸」。
+	snow_landao: { exemptions: ["狂"], additions: ["故", "脸"] },
 	snow_lanpin: { additions: ["逆", "塔"] },
-	snow_liandao: {},
-	snow_jiandao: { additions: ["永", "故"] },
+	// 冰雪莲道 tl 允许「腿」压过低频「铁」，lf 用「脸」替「蓝」，同时保留 cy「派」、kh「涨」。
+	snow_liandao: { exemptions: ["腿"], additions: ["宅"] },
+	snow_jiandao: { additions: ["永", "故", "脸"] },
 	snow_sanpin: { additions: ["逆", "派", "塔"] },
 };
 

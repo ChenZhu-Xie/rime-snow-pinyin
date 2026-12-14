@@ -232,7 +232,7 @@ km	着
 kmu	追
 kn	真
 ko	者
-kp	窄
+kp	宅
 kq	种
 kr	只
 kra	纸

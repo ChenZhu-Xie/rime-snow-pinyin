@@ -179,7 +179,7 @@ kz	着
 l	来
 ld	冷
 le	绿
-lf	蓝
+lf	脸
 lg	离
 lh	两
 lk	零 0
@@ -315,7 +315,7 @@ tg	提
 th	躺
 tj	图
 tk	挺
-tl	铁
+tl	腿
 tm	听
 tn	天
 tp	退
@@ -441,7 +441,6 @@ kju	煮
 kwo	祝
 kzu	追
 ldv	聊
-lfu	脸
 lra	练
 lsu	留
 lsv	楼
@@ -467,7 +466,6 @@ snv	三 3
 sso	咯
 tdu	条
 tjo	吐
-tlu	腿
 wfo	完
 wjo	唔
 wmo	喔

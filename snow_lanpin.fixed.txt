@@ -146,7 +146,7 @@ ke	种
 kf	之
 kh	住
 kj	捉
-kk	摘
+kk	宅
 kl	真
 km	张
 kn	站
@@ -168,7 +168,7 @@ lg	留
 lh	录
 lj	落
 lk	略
-ll	练
+ll	脸
 lm	亮
 ln	蓝
 lp	另

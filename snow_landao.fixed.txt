@@ -140,7 +140,7 @@ ke	种
 kf	之
 kh	住
 kj	捉
-kk	摘
+kk	宅
 kl	针
 km	涨
 kn	站
@@ -270,7 +270,7 @@ sl	肯
 sm	抗
 sn	三 3
 sp	块
-sq	框
+sq	狂
 sr	碎
 ss	卡
 st	坑

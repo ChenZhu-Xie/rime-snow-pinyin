@@ -76,7 +76,7 @@ fd	周
 fe	者
 ff	饭
 fg	拽
-fh	摘
+fh	宅
 fj	副
 fk	之
 fl	捉
@@ -175,7 +175,7 @@ lh	略
 lj	录
 lk	力
 ll	落
-lm	练
+lm	脸
 lp	浪
 lq	留
 lr	冷

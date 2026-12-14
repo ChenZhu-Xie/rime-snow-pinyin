@@ -214,7 +214,7 @@ kao	咯
 kd	肯
 ke	快
 kee	块
-kg	框
+kg	狂
 kh	可
 kj	坑
 kk	阔
@@ -317,7 +317,6 @@ pi	皮
 pj	碰
 pk	破
 pl	跑
-pnu	胖
 po	盘
 ps	篇
 psa	骗
@@ -349,7 +348,7 @@ qt	准
 qu	住
 quo	祝
 quu	煮
-qx	摘
+qx	宅
 qy	周
 rd	任
 rh	热
@@ -966,7 +965,7 @@ ln	浪 L l
 mn	忙 M m
 nn	∅ N n
 xi	吃 O o
-pn	旁 P p
+pn	胖 P p
 qn	张 Q q
 rn	让 R r
 sn	∅ S s
