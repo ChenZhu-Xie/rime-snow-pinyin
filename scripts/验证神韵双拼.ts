@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
 import { firstStrokeKey, shengbiCharacters } from "./lib/shengbi";
+import { schemaShengbiOverrides } from "./lib/schema-character-overrides";
 import { fixedWordEligibility } from "./lib/fixed-vocabulary";
 import { initialPairCodes } from "./lib/benchmark-schemes";
 import {
@@ -110,11 +111,12 @@ for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
 		.split(/\r?\n/u)
 		.filter((line) => /^[a-z]\t/u.test(line))
 		.map((line) => line.split("\t")[1].split(" ")[0]);
+	const schema = file.replace(".fixed.txt", "");
 	expectedShengbi.set(
 		file,
 		shengbiCharacters(
 			new SpellingAlgebra(
-				join(scriptDirectory, "..", file.replace(".fixed.txt", ".schema.yaml")),
+				join(scriptDirectory, "..", `${schema}.schema.yaml`),
 				"speller/algebra",
 				{ derive: false },
 			),
@@ -122,6 +124,7 @@ for (const file of ["snow_landao.fixed.txt", "snow_lanpin.fixed.txt"]) {
 			file.includes("lanpin") ? "tone" : "shape",
 			readFileSync(join(scriptDirectory, "..", file), "utf8"),
 			true,
+			schemaShengbiOverrides(schema),
 		),
 	);
 }
