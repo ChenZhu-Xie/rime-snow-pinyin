@@ -371,7 +371,7 @@ deploy:
       - send: "bd"
         assert: (not has("不到")) or error(failure_probe())
       - send: "f"
-        assert: (cand[1].text == "发" and cand[2].text == "非法" and cand[2].comment == "声声 Ff") or error(failure_probe())
+        assert: (cand[1].text == "发" and cand[2].text == "方式" and cand[2].comment == "声声 Fs" and cand[3].text == "方法" and cand[3].comment == "声声 Ff") or error(failure_probe())
       - send: "bnxo;"
         assert: (commit == "冰雪的") or error(failure_probe())
       - send: "bnxo/"
@@ -419,7 +419,7 @@ deploy:
       - send: "bgeuue"
         assert: (cand[1].text == "布告") or error(failure_probe())
       - send: "bgeuue bg"
-        assert: (commit == "布告" and cand[1].text == "不管" and cand[2].text == "布告") or error(failure_probe())
+        assert: (commit == "布告" and cand[1].text == "不够" and cand[2].text == "布告") or error(failure_probe())
   reverse_lookup:
     tests:
       - send: "uwangyan"

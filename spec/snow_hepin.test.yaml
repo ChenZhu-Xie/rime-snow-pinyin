@@ -177,7 +177,7 @@ deploy:
   shortcut_bucket_repair:
     tests:
       - send: "bgae"
-        assert: (commit == nil and cand[1].text == "不敢") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "不该") or error(failure_probe())
       - send: "bgi"
         assert: (commit == nil and cand[1].text == "悲观") or error(failure_probe())
       - send: "bgii"
@@ -229,7 +229,7 @@ deploy:
       - send: "qbaa"
         assert: commit == nil and cand[1].text == "骤变"
       - send: "rbae"
-        assert: (commit == nil and cand[1].text == "热泵") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "若不" and has("热泵")) or error(failure_probe())
       - send: "sbaa"
         assert: commit == nil and cand[1].text == "肃北"
       - send: "tbaa"
@@ -628,9 +628,9 @@ deploy:
   initial_hint_selection:
     tests:
       - send: "q2"
-        assert: (commit == "招标") or error(failure_probe())
+        assert: (commit == "这样") or error(failure_probe())
       - send: "q{Page_Down} "
-        assert: (commit == "致使") or error(failure_probe())
+        assert: (commit == "逐步") or error(failure_probe())
   initial_pair_four_aux:
     tests:
       - send: cv

@@ -579,10 +579,10 @@ deploy:
   initial_hint_selection:
     tests:
       - send: "q2"
-        assert: (commit == "招标") or error(failure_probe())
-      # 七个空桶按频次顺延；第二页第一项为第六个桶 qq，不是同桶内的下一个词。
+        assert: (commit == "这样") or error(failure_probe())
+      # 七个空桶按频次顺延；第二页第一项为第六个桶 qb，不是同桶内的下一个词。
       - send: "q{Page_Down} "
-        assert: (commit == "致使") or error(failure_probe())
+        assert: (commit == "逐步") or error(failure_probe())
   initial_pair_four_aux:
     tests:
       - send: cv
