@@ -40,30 +40,32 @@ export const reviewedFunctionalGroups = [
 	{
 		role: "承接条件",
 		preference: "logical",
-		words: "而是 与其 就算 要不 不光 不止 再说 而后 倒是 再者 宁可 宁愿 如不",
+		words:
+			"而是 与其 就算 要不 不光 不止 再说 而后 倒是 再者 宁可 宁愿 如不 万一 就会 都有 都会 还要 就像 就要 就有 还会",
 	},
 	{
 		role: "推测立场",
 		preference: "logical",
 		words:
-			"似乎 貌似 想必 恐怕 果然 难道 何尝 简直 竟然 居然 未免 难怪 无疑 分明 着实 恰巧 肯定 绝对 以为 不禁 莫非",
+			"似乎 貌似 想必 恐怕 果然 难道 何尝 简直 竟然 居然 未免 难怪 无疑 分明 着实 恰巧 肯定 绝对 以为 不禁 莫非 终于 实在 值得 可惜 据说 赶紧 多么 难得 起码 显得 正好",
 	},
 	{
 		role: "时序进程",
 		preference: "logical",
-		words: "刚刚 暂且 尚且 以来 此前 事先 往后 往常 迟早 早晚 即刻",
+		words:
+			"刚刚 暂且 尚且 以来 此前 事先 往后 往常 迟早 早晚 即刻 不断 暂时 连续 随机",
 	},
 	{
 		role: "否定情态",
 		preference: "logical",
 		words:
-			"不想 不够 不知 不得 不肯 不愿 不该 不敢 不要 不用 不单 非但 即可 可供 可使 可知 堪称",
+			"不想 不够 不知 不得 不肯 不愿 不该 不敢 不要 不用 不单 非但 即可 可供 可使 可知 堪称 属于 不到 不让 还能",
 	},
 	{
 		role: "前置范围程度",
 		preference: "logical",
 		words:
-			"尽量 一概 一并 若干 有些 有点 全都 某些 这个 那个 这种 那种 所有 各种 某种 一边 一面",
+			"尽量 一概 一并 若干 有些 有点 全都 某些 这个 那个 这种 那种 所有 各种 某种 一边 一面 许多 更多 整个",
 	},
 	{
 		role: "范围指代",
@@ -87,7 +89,7 @@ export const posteriorOrNominalLogicalWords = new Set(
 export const posteriorScopeWords = new Set(
 	`
 以上 以下 以内 以外 之中 之上 之下 之间 之内 之外 为止 之类 之一
-前者 后者 二者 两者 其间 当中 至此
+前者 后者 二者 两者 其间 当中 至此 的话
 `
 		.trim()
 		.split(/\s+/u),

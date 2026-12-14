@@ -22,8 +22,8 @@ local hints = {
       { code = "bp", text = "被迫", weight = 163890 },
     },
     c = {
+      { code = "cw", text = "采用", weight = 501740 },
       { code = "cz", text = "存在", weight = 501272 },
-      { code = "cw", text = "参与", weight = 501001 },
       { code = "cf", text = "采取", weight = 500842 },
       { code = "cv", text = "测试", weight = 500807 },
       { code = "cc", text = "此次", weight = 500428 },
@@ -44,10 +44,10 @@ local hints = {
     },
     g = {
       { code = "gz", text = "工作", weight = 506154 },
+      { code = "gq", text = "关注", weight = 500876 },
       { code = "gb", text = "改变", weight = 500843 },
       { code = "gf", text = "过去", weight = 500769 },
       { code = "gv", text = "改善", weight = 500600 },
-      { code = "gq", text = "观众", weight = 500378 },
       { code = "gw", text = "公园", weight = 488385 },
     },
     h = {
@@ -144,7 +144,7 @@ local hints = {
       { code = "vf", text = "事情", weight = 500900 },
       { code = "vm", text = "上面", weight = 500494 },
       { code = "vb", text = "身边", weight = 500416 },
-      { code = "vz", text = "绳子", weight = 70385 },
+      { code = "vz", text = "实在", weight = 500359 },
     },
     w = {
       { code = "wg", text = "一个", weight = 508964 },
@@ -176,8 +176,8 @@ local hints = {
     z = {
       { code = "zq", text = "作者", weight = 503455 },
       { code = "zw", text = "作用", weight = 501594 },
+      { code = "zf", text = "增强", weight = 500644 },
       { code = "zv", text = "自身", weight = 500422 },
-      { code = "zf", text = "做法", weight = 500367 },
       { code = "zz", text = "坐在", weight = 500324 },
       { code = "zg", text = "足够", weight = 492845 },
       { code = "zb", text = "左边", weight = 132640 },
@@ -198,8 +198,8 @@ local hints = {
       { code = "bp", text = "被迫", weight = 163890 },
     },
     c = {
+      { code = "cw", text = "采用", weight = 501740 },
       { code = "cz", text = "存在", weight = 501272 },
-      { code = "cw", text = "参与", weight = 501001 },
       { code = "cf", text = "采取", weight = 500842 },
       { code = "cv", text = "测试", weight = 500807 },
       { code = "cc", text = "此次", weight = 500428 },
@@ -220,10 +220,10 @@ local hints = {
     },
     g = {
       { code = "gz", text = "工作", weight = 506154 },
+      { code = "gq", text = "关注", weight = 500876 },
       { code = "gb", text = "改变", weight = 500843 },
       { code = "gf", text = "过去", weight = 500769 },
       { code = "gv", text = "改善", weight = 500600 },
-      { code = "gq", text = "观众", weight = 500378 },
       { code = "gw", text = "公园", weight = 488385 },
     },
     h = {
@@ -320,7 +320,7 @@ local hints = {
       { code = "vf", text = "事情", weight = 500900 },
       { code = "vm", text = "上面", weight = 500494 },
       { code = "vb", text = "身边", weight = 500416 },
-      { code = "vz", text = "绳子", weight = 70385 },
+      { code = "vz", text = "实在", weight = 500359 },
     },
     w = {
       { code = "wg", text = "一个", weight = 508964 },
@@ -352,8 +352,8 @@ local hints = {
     z = {
       { code = "zq", text = "作者", weight = 503455 },
       { code = "zw", text = "作用", weight = 501594 },
+      { code = "zf", text = "增强", weight = 500644 },
       { code = "zv", text = "自身", weight = 500422 },
-      { code = "zf", text = "做法", weight = 500367 },
       { code = "zz", text = "坐在", weight = 500324 },
       { code = "zg", text = "足够", weight = 492845 },
       { code = "zb", text = "左边", weight = 132640 },
@@ -391,8 +391,8 @@ local hints = {
       { code = "qy", text = "企业", weight = 506151 },
     },
     r = {
+      { code = "rr", text = "让人", weight = 500554 },
       { code = "rv", text = "日常", weight = 435275 },
-      { code = "rr", text = "柔软", weight = 216020 },
     },
     w = {
       { code = "wt", text = "问题", weight = 504561 },

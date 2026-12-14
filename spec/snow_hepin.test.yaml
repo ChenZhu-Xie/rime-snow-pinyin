@@ -661,4 +661,4 @@ deploy:
       - send: cveeai
         assert: (cand[1].text == "才睡") or error(pair_probe())
       - send: "cveeai cve"
-        assert: (cand[1].text == "藏身" and cand[2].text == "才睡") or error(pair_probe())
+        assert: (cand[1].text == "从事" and cand[2].text == "才睡") or error(pair_probe())

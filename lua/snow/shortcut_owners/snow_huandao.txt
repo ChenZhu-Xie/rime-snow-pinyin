@@ -28,6 +28,7 @@ bpq	不客气	4
 bpy	不可以	4
 bQ	并且	3
 bqv	不清楚	4
+bR	不让	3
 bt	不同	3
 bta	波涛	3
 bte	标题	3
@@ -75,6 +76,7 @@ dpy	都可以	4
 dQ	当前	3
 dS	当时	3
 dw[	倒是	3
+dY	都有	3
 dyx	等一下	4
 fB	分别	3
 ff	方法	3
@@ -169,6 +171,7 @@ hM	还没	3
 hmY	还没有	4
 hN	还能	3
 hoL	回来	4
+hpY	还要	4
 hr	忽然	3
 hra	好啊	3
 hre	环绕	3
@@ -209,8 +212,9 @@ jyei	检验	4
 jyeo	均有	4
 jyi	节约	3
 jyie	借用	4
-jyo	将要	3
+jyo	就要	3
 jyoa	记忆	4
+jyoe	就有	4
 jyu	教育	3
 k[	只是	2
 kaY	重要	4
@@ -239,6 +243,7 @@ mbf	没办法	4
 mF	莫非	3
 mG	每个	3
 mgx	没关系	4
+mjQ	面前	4
 mL	买来	3
 mmL	慢慢来	4
 mN	没能	3
@@ -294,9 +299,10 @@ rM	人们	3
 rN	若能	3
 rQ	而且	3
 rqH	而后	4
-rr	柔软	3
+rr	让人	3
 rR	然而	3
-rra	如若	3
+rra	柔软	3
+rrau	如若	4
 rre	融入	3
 rri	仍然	3
 rrii	偶尔	4
@@ -329,6 +335,7 @@ sty	晒太阳	4
 sV	删除	3
 sW	尚未	3
 sX	首先	3
+sZ	实在	3
 tB	特别	3
 tD	太多	3
 tdd	听得懂	4

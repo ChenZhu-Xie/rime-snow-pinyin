@@ -543,7 +543,7 @@ cg	擦干
 cq	参照
 cs	参赛
 cv	测试
-cw	参与
+cw	采用
 cz	存在
 df	地方
 dg	大概
@@ -553,7 +553,7 @@ fl	分类
 fx	汽车
 gb	改变
 gf	过去
-gq	观众
+gq	关注
 gv	改善
 gw	公园
 gz	工作
@@ -628,7 +628,7 @@ vm	上面
 vq	甚至
 vv	事实
 vw	使用
-vz	绳子
+vz	实在
 wb	一般
 wc	一次
 wd	一点
@@ -651,7 +651,7 @@ yh	喜欢
 yl	网络
 yy	信息
 zb	左边
-zf	做法
+zf	增强
 zg	足够
 zq	作者
 zs	总算
@@ -692,7 +692,7 @@ bqu	不知
 bra	比如
 bre	变软
 bri	本人
-bro	不让
+bro	本日
 bru	必然
 bta	不通
 bte	白天
@@ -745,10 +745,10 @@ cvi	促使
 cvo	措施
 cvu	侧身
 cwa	测验
-cwe	次要
+cwe	参与
 cwi	才艺
 cwo	词语
-cwu	采用
+cwu	餐饮
 cza	村子
 cze	曾在
 czi	操作
@@ -796,7 +796,7 @@ gfo	感情
 gfu	过分
 gqa	故障
 gqe	改正
-gqi	甘蔗
+gqi	观众
 gqo	跟着
 gqu	各种
 gva	供水
@@ -1165,12 +1165,12 @@ vvi	身上
 vvo	实施
 vvu	上升
 vwa	实验
-vwe	刷牙
+vwe	属于
 vwi	事业
 vwo	上衣
 vwu	试用
-vza	勺子
-vze	实在
+vza	绳子
+vze	是在
 vzi	视作
 vzo	数字
 vzu	擅自
@@ -1284,7 +1284,7 @@ zbe	坐标
 zbi	再把
 zbo	走吧
 zbu	自卑
-zfa	增强
+zfa	做法
 zfe	作坊
 zfi	增幅
 zfo	造访

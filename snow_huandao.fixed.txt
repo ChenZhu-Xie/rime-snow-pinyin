@@ -616,7 +616,7 @@ hr	忽然
 hv	火车
 jy	经验
 qy	企业
-rr	柔软
+rr	让人
 rv	日常
 wf	无法
 wg	外观
@@ -707,14 +707,14 @@ hvu	很长
 jya	建议
 jye	基于
 jyi	节约
-jyo	将要
+jyo	就要
 jyu	教育
 qya	汽油
 qye	却又
 qyi	全员
 qyo	请与
 qyu	迁移
-rra	如若
+rra	柔软
 rre	融入
 rri	仍然
 rro	容忍

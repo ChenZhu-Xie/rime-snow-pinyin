@@ -443,13 +443,13 @@ yx	一些
 zc	早餐
 zg	走过
 zm	咱们
-zq	暂且
+zq	增强
 zx	仔细
 # 630
 ba	被
 baa	不对
 bai	帮助
-bao	毕竟
+bao	不断
 bau	不会
 bav	包括
 bi	帮
@@ -510,7 +510,7 @@ da	对
 daa	登录
 dai	第四
 dao	电话
-dau	地位
+dau	都会
 dav	导致
 di	多
 dia	大约
@@ -522,14 +522,14 @@ do	地
 doa	肚子
 doi	对吧
 doo	带着
-dou	懂得
+dou	多么
 dov	打扮
 du	打
 dua	电子
 dui	多少
 duo	到底
 duu	电脑
-duv	读者
+duv	都有
 dv	得
 dva	都能
 dvi	当时
@@ -594,12 +594,12 @@ fv	值
 fva	只能
 fvi	非常
 fvo	之前
-fvu	只得
-fvv	至于
+fvu	值得
+fvv	终于
 ga	过
 gaa	故障
 gai	关照
-gao	改变
+gao	关注
 gau	工作
 gav	根据
 gi	刚
@@ -616,7 +616,7 @@ gou	规矩
 gov	功夫
 gu	给
 gua	更改
-gui	观点
+gui	赶紧
 guo	感染
 guu	各种
 guv	根本
@@ -630,8 +630,8 @@ ha	会
 haa	花费
 hai	活跃
 hao	何必
-hau	合作
-hav	活动
+hau	还会
+hav	还要
 hi	黑
 hia	回收
 hii	好些
@@ -651,7 +651,7 @@ huo	合法
 huu	很久
 huv	或者
 hv	还
-hva	很难
+hva	还能
 hvi	何时
 hvo	还没
 hvu	欢迎
@@ -660,7 +660,7 @@ ja	叫
 jaa	继续
 jai	尽量
 jao	均为
-jau	解释
+jau	就会
 jav	经过
 ji	加
 jia	出发
@@ -695,7 +695,7 @@ kav	看到
 ki	开
 kia	客观
 kii	咖啡
-kio	开关
+kio	可惜
 kiu	可供
 kiv	开车
 ko	快
@@ -717,7 +717,7 @@ kvo	空调
 kvu	客人
 kvv	看来
 la	路
-laa	浪费
+laa	连续
 lai	力量
 lao	立刻
 lau	利用
@@ -735,7 +735,7 @@ loo	留着
 lou	懒得
 lov	拉扯
 lu	里
-lua	例子
+lua	良好
 lui	路口
 luo	厘米
 luu	了解
@@ -744,7 +744,7 @@ lv	连
 lva	例如
 lvi	理由
 lvo	来源
-lvu	老人
+lvu	令人
 lvv	类型
 ma	卖
 maa	面对
@@ -772,7 +772,7 @@ muu	某种
 muv	密码
 mv	毛
 mva	没能
-mvi	每回
+mvi	满足
 mvo	目前
 mvu	每年
 mvv	买来
@@ -804,7 +804,7 @@ nv	能
 nva	女孩
 nvi	年龄
 nvo	内容
-nvu	那儿
+nvu	难得
 nvv	难于
 pa	胖
 paa	排队
@@ -840,7 +840,7 @@ qa	正
 qaa	针对
 qai	逐步
 qao	全部
-qau	准备
+qau	整个
 qav	正在
 qi	真
 qia	取出
@@ -855,11 +855,11 @@ qoo	站着
 qou	亲们
 qov	丈夫
 qu	起
-qua	恰好
+qua	正好
 qui	缺点
 quo	清洗
 quu	整体
-quv	整理
+quv	起码
 qv	全
 qva	正如
 qvi	证明
@@ -907,7 +907,7 @@ sia	算出
 sii	三只
 sio	随之
 siu	似乎
-siv	送花
+siv	随机
 so	送
 soa	嗓子
 soi	算啦
@@ -933,7 +933,7 @@ tao	讨论
 tau	条件
 tav	通过
 ti	她
-tia	添加
+tia	提出
 tii	途中
 tio	提高
 tiu	提供
@@ -967,7 +967,7 @@ wia	未经
 wii	无非
 wio	重新
 wiu	无须
-wiv	无需
+wiv	万一
 wo	问
 woa	尾巴
 woi	我呢
@@ -996,7 +996,7 @@ xi	先
 xia	喜欢
 xii	相当
 xio	相关
-xiu	信息
+xiu	许多
 xiv	夏天
 xo	啊
 xoa	鞋子
@@ -1014,7 +1014,7 @@ xv	而
 xva	学习
 xvi	相同
 xvo	行为
-xvu	新年
+xvu	安全
 xvv	选择
 ya	要
 yaa	一对
@@ -1071,7 +1071,7 @@ zuu	总体
 zuv	再者
 zv	则
 zva	总结
-zvi	自由
+zvi	暂时
 zvo	作为
 zvu	遵循
 zvv	造成
