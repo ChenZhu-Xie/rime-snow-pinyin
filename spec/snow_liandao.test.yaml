@@ -384,7 +384,7 @@ deploy:
         assert: commit == "输入法" and cand[1].text == "冰雪"
       # 「写」迁到声辅 xo，改用三级固顶 bri「便」验证补辅后顶屏。
       - send: bricm
-        assert: (commit == "便" and cand[1].text == "坡") or error(failure_probe())
+        assert: (commit == "便" and cand[1].text == "拼") or error(failure_probe())
       - send: bmxl;
         assert: commit == "冰雪的"
       - send: bmxl/
