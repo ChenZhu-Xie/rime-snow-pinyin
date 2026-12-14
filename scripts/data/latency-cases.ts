@@ -367,25 +367,25 @@ for (const schema of ["snow_hedao", "snow_hepin"]) {
 		{
 			id: "single-initial",
 			keys: "q",
-			page: "这样",
+			page: "这种",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "many-vacant-buckets",
 			keys: "b",
-			page: "必须",
+			page: "标准",
 			source: "lua/snow/shenyun_hints.lua",
 		},
 		{
 			id: "vacant-paging",
 			keys: "q{Page_Down}{Page_Up}",
-			page: "这样",
+			page: "这种",
 			source: `spec/${schema}.test.yaml`,
 		},
 		{
 			id: "double",
 			keys: "cv",
-			page: "促使",
+			page: "测试",
 			source: `spec/${schema}.test.yaml`,
 		},
 	];
@@ -696,9 +696,9 @@ for (const schema of [
 }
 
 for (const [schema, ss, word, ssb, extended] of [
-	["snow_hedao", "cv", "促使", "cvo", "测试"],
-	["snow_hepin", "cv", "促使", "cva", "测试"],
-	["snow_huandao", "yy", "由于", "yye", "一样"],
+	["snow_hedao", "cv", "测试", "cvo", "措施"],
+	["snow_hepin", "cv", "测试", "cva", "促使"],
+	["snow_huandao", "yy", "一样", "yye", "原因"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
