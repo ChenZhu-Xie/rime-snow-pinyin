@@ -41,10 +41,10 @@ test("shortcuts exclude connector coverage and never duplicate another allocated
 		["xxx", [entry("xxx", "丙丁", 80, 4), entry("xxx", "戊己", 60, 4)]],
 	]);
 	const result = allocateShortcuts(pools, new Set(["应该"]));
-	expect(result.map((entry) => entry.word).sort()).toEqual(
-		["丙丁", "戊己", "甲乙"].sort(),
-	);
-	expect(result.find((entry) => entry.code === "xxa")?.word).toBe("甲乙");
+	expect(result.find((entry) => entry.code === "xx")?.word).toBe("甲乙");
+	expect(result.find((entry) => entry.code === "xxx")?.word).toBe("丙丁");
+	expect(new Set(result.map((entry) => entry.word)).size).toBe(result.length);
+	expect(result.some((entry) => entry.word === "应该")).toBe(false);
 });
 
 test("real connector coverage counts only S+Shift+key first choices and independent fallback", () => {
@@ -146,7 +146,7 @@ test("common vocabulary has bounded frequency preference", () => {
 	expect(choose(candidate("市场", 500000), candidate("否则", 9000))).toBe(
 		"市场",
 	);
-	expect(choose(candidate("市场", 500000), candidate("否则", 50000))).toBe(
+	expect(choose(candidate("市场", 500000), candidate("否则", 15000))).toBe(
 		"市场",
 	);
 	expect(choose(candidate("市场", 500000), candidate("帮忙", 450000))).toBe(

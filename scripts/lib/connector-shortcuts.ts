@@ -479,13 +479,16 @@ export function connectorShortcutPlan(
 		source: Map<string, Map<string, Shortcut>>,
 		minWeight: number,
 	) => {
-		const remaining = new Map(
+		const remaining = new Map<string, Shortcut[]>(
 			[...source]
 				.filter(([code]) => !usedCodes.has(code))
-				.map(([code, pool]) => [
-					code,
-					[...pool.values()].filter((item) => item.weight >= minWeight),
-				])
+				.map(
+					([code, pool]) =>
+						[
+							code,
+							[...pool.values()].filter((item) => item.weight >= minWeight),
+						] as const,
+				)
 				.filter(([, list]) => list.length > 0),
 		);
 		const picked = [

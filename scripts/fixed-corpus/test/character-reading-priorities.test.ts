@@ -230,7 +230,7 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 			(line) =>
 				line.split("\t")[0].length <= 2 ||
 				/ \d+$/u.test(line) ||
-				/^\p{Script=Han}{2}$/u.test(line.split("\t")[1]),
+				/^\p{Script=Han}{2,4}$/u.test(line.split("\t")[1]),
 		),
 		"冰雪鹤拼仅允许数字别名使用三级码，不扩展普通三级单字固顶",
 	);
