@@ -41,7 +41,7 @@ bx	白
 bz	表
 ca	擦
 ch	测
-ci	此
+ci	次
 cj	曾
 ck	错
 cl	草
@@ -76,7 +76,7 @@ dy	抖
 dz	掉
 fa	发
 fb	恰
-fc	非
+fc	飞
 fd	分
 fe	请
 ff	亲
@@ -331,7 +331,7 @@ wa	呀
 we	赢
 wf	因
 wh	也
-wi	已
+wi	一 1
 wk	哟
 wl	要
 wm	用
@@ -421,7 +421,7 @@ gb	改变
 gf	过去
 gq	关注
 gv	改善
-gw	公园
+gw	关于
 gz	工作
 hb	合并
 hf	恢复
@@ -476,7 +476,7 @@ sb	散步
 sc	色彩
 sf	算法
 sg	送给
-sq	四周
+sq	随着
 ss	搜索
 sv	损失
 sw	所以
@@ -489,7 +489,7 @@ tg	提供
 tq	调整
 tv	特殊
 vb	身边
-vf	事情
+vf	申请
 vm	上面
 vq	甚至
 vv	事实
@@ -605,7 +605,7 @@ cse	才算
 csi	沧桑
 cso	测算
 csu	彩色
-cva	促使
+cva	措施
 cve	从事
 cvi	参数
 cvo	才使得
@@ -672,7 +672,7 @@ gvo	干什么
 gvu	感受
 gwa	过于
 gwe	国语
-gwi	关于
+gwi	公园
 gwo	供应
 gwu	敢于
 gza	各自
@@ -734,7 +734,7 @@ kva	课时
 kve	考试成绩
 kvi	开设
 kvo	看什么
-kvu	可使
+kvu	考试
 kwa	跨越
 kwe	狂野
 kwi	科研
@@ -776,7 +776,7 @@ mri	闷热
 mro	敏锐地
 mru	每人
 mta	命题
-mte	媒体
+mte	明天
 mti	摩托车
 mto	煤炭
 mtu	码头
@@ -945,8 +945,8 @@ sge	塑钢门窗
 sgi	丝瓜
 sgo	塑钢
 sgu	扫过
-sqa	扫帚
-sqe	随着
+sqa	四周
+sqe	随之
 sqi	三只
 sqo	送至
 squ	锁着
@@ -1012,7 +1012,7 @@ vbo	舍不得
 vbu	鼠标
 vfa	是否
 vfe	十分
-vfi	申请
+vfi	双方
 vfo	杀青了吧
 vfu	守法
 vma	是吗
@@ -1101,7 +1101,7 @@ xci	车次
 xco	纯粹
 xcu	尺寸
 xfa	触发
-xfe	除去
+xfe	厨房
 xfi	充分
 xfo	充分地
 xfu	处罚
@@ -1134,14 +1134,14 @@ yha	为何
 yhe	维护
 yhi	相互
 yho	喜欢的人
-yhu	往后
+yhu	小孩
 yla	下来
 yle	无论
 yli	心里
 ylo	训练
 ylu	我来
 yya	现象
-yye	无须
+yye	学习
 yyi	希望
 yyo	为我们
 yyu	想象
@@ -1187,7 +1187,6 @@ zzo	再怎么
 zzu	早在
 # 数字
 lee	零 0
-wii	一 1
 jca	二 2
 sia	四 4
 yuu	五 5

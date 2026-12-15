@@ -182,8 +182,8 @@ hS	何时	3
 hv	火车	3
 hva	好处	3
 hve	灰尘	3
-hvi	何尝	3
-hvie	何处	4
+hvi	何处	3
+hvie	何尝	4
 hvo	喝茶	3
 hvu	很长	3
 hW	还未	3
@@ -475,9 +475,10 @@ yya	已有	3
 yye	原因	3
 yyeu	愿意	4
 yyi	由于	3
-yyo	易于	3
+yyo	意义	3
 yyoa	语言	4
-yyoe	意义	4
+yyoe	意愿	4
+yyoi	易于	4
 yyu	用于	3
 yyua	用以	4
 z[	总是	2

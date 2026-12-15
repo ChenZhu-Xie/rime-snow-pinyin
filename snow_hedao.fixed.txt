@@ -50,8 +50,8 @@ bx	白
 bz	表
 ca	擦
 ch	测
-ci	此
-cio	次
+ci	次
+cii	此
 cj	曾
 ck	错
 cl	草
@@ -97,8 +97,8 @@ dy	抖
 dz	掉
 fa	发
 fb	恰
-fc	非
-fca	飞
+fc	飞
+fci	非
 fd	分
 fdo	粉
 fe	请
@@ -431,9 +431,8 @@ we	赢
 wf	因
 wh	也
 whe	耶
-wi	已
-wia	以
-wie	一 1
+wi	一 1
+wia	已
 wk	哟
 wl	要
 wlo	咬
@@ -555,7 +554,7 @@ gb	改变
 gf	过去
 gq	关注
 gv	改善
-gw	公园
+gw	关于
 gz	工作
 hb	合并
 hf	恢复
@@ -610,7 +609,7 @@ sb	随便
 sc	色彩
 sf	算法
 sg	送给
-sq	四周
+sq	随着
 ss	搜索
 sv	损失
 sw	所以
@@ -623,7 +622,7 @@ tg	提供
 tq	调整
 tv	特殊
 vb	身边
-vf	事情
+vf	申请
 vm	上面
 vq	甚至
 vv	事实
@@ -805,8 +804,8 @@ gvi	高手
 gvo	共识
 gvu	感受
 gwa	干预
-gwe	关于
-gwi	工业
+gwe	过于
+gwi	公园
 gwo	供应
 gwu	公用
 gza	规则
@@ -1047,7 +1046,7 @@ rvu	忍受
 rwa	乳液
 rwe	若要
 rwi	肉眼
-rwo	日益
+rwo	容易
 rwu	日月
 rxa	认出
 rxe	入场
@@ -1082,8 +1081,8 @@ sgu	丝瓜
 sqa	扫帚
 sqe	送至
 sqi	三中
-sqo	随着
-squ	素质
+sqo	随之
+squ	四周
 ssa	搜索引擎
 sse	色素
 ssi	三思
@@ -1117,7 +1116,7 @@ tcu	体裁
 tda	团队
 tde	听到
 tdi	替代
-tdo	推断
+tdo	态度
 tdu	同等
 tfa	头发
 tfe	提取
@@ -1147,7 +1146,7 @@ vbu	设备
 vfa	收费
 vfe	是否
 vfi	尚且
-vfo	申请
+vfo	事情
 vfu	十分
 vma	市民
 vme	数码
@@ -1200,7 +1199,7 @@ wji	依据
 wjo	一家
 wju	以及
 wqa	一张
-wqe	以致
+wqe	一致
 wqi	有助
 wqo	依照
 wqu	一直
@@ -1235,14 +1234,14 @@ xci	除此
 xco	纯粹
 xcu	出彩
 xfa	出发
-xfe	除去
+xfe	出去
 xfi	处罚
 xfo	厨房
 xfu	充分
 xqa	常驻
 xqe	纯正
 xqi	城镇
-xqo	趁着
+xqo	穿着
 xqu	沉重
 xsa	长丝
 xse	穿梭
@@ -1266,7 +1265,7 @@ xzo	迟早
 xzu	出自
 yha	幸好
 yhe	相互
-yhi	为何
+yhi	维护
 yho	信号
 yhu	往后
 yla	心灵
@@ -1275,10 +1274,10 @@ yli	心里
 ylo	无论
 ylu	旋律
 yya	学习
-yye	无需
+yye	学校
 yyi	相信
 yyo	希望
-yyu	无须
+yyu	现象
 zba	嘴巴
 zbe	坐标
 zbi	再把

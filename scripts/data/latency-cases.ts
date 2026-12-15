@@ -697,7 +697,7 @@ for (const schema of [
 
 for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "测试", "cvo", "措施"],
-	["snow_hepin", "cv", "测试", "cva", "促使"],
+	["snow_hepin", "cv", "测试", "cva", "措施"],
 	["snow_huandao", "yy", "一样", "yye", "原因"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -724,7 +724,7 @@ for (const [schema, ss, word, ssb, extended] of [
 
 for (const [schema, code, word] of [
 	["snow_hedao", "cvoa", "曾说"],
-	["snow_hepin", "cvae", "措施"],
+	["snow_hepin", "cvau", "促使"],
 	["snow_huandao", "yyoa", "永远"],
 ])
 	LATENCY_CASES[schema].push({

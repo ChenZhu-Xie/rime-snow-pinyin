@@ -11,10 +11,11 @@ import {
 import { functionalFixedWords } from "./lib/functional-vocabulary";
 import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
 
-test("功能表达的资格与偏好来自同一份审阅数据，范围名词不一律取得最大偏好", () => {
+test("功能表达的资格与偏好来自同一份审阅数据，正交两维乘积区分位置与日常度", () => {
 	for (const word of functionalFixedWords)
 		expect(isCurrentGeneralFixedWord(word)).toBe(true);
-	const base100k = Math.pow(effectiveWordWeight(100000), 0.38);
+	const base100k = Math.sqrt(effectiveWordWeight(100000));
+	// 日常强前置：位置 1.6 × 日常 1.35 = 2.16
 	for (const word of [
 		"似乎",
 		"与其",
@@ -24,25 +25,33 @@ test("功能表达的资格与偏好来自同一份审阅数据，范围名词�
 		"简直",
 		"恐怕",
 		"宁愿",
-		"可供",
 		"某些",
-		"如不",
 	])
-		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 3, 8);
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 1.6 * 1.35, 8);
+	// 书面强前置：位置 1.6 × 非日常 1.0 = 1.6
+	for (const word of ["基于", "可供", "如不", "故而", "譬如"])
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 1.6, 8);
 	expect(shortcutScore("似乎", 9999)).toBeCloseTo(
-		Math.pow(effectiveWordWeight(9999), 0.38),
+		Math.sqrt(effectiveWordWeight(9999)),
 		8,
 	);
-	for (const word of ["以上", "以内", "前者"])
-		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k, 8);
+	// 纯后置范围词：位置 0.85，不叠加日常度
+	for (const word of ["以上", "以内", "前者", "的话"])
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 0.85, 8);
 	expect(shortcutScore("一旦", 500497)).toBeGreaterThan(
 		shortcutScore("以上", 503078),
 	);
 	expect(shortcutScore("因此", 502317)).toBeGreaterThan(
 		shortcutScore("以上", 503078),
 	);
-	// 还原 50 万平台期平移与人工调权：超高频双向「自己」胜过低频纯前置「早已」，
-	// 同时高频纯前置「甚至／更加／从此」胜过人工拉权的「实现／公司／苹果」。
+	// 正交两维乘积：高频日常双向词「今天／昨天／自己」胜过书面强前置「基于／早已」与非日常词「自动」，
+	// 同时高频日常强前置「甚至／更加／从此」胜过人工调权的「实现／公司／苹果」。
+	expect(shortcutScore("今天", 501272)).toBeGreaterThan(
+		shortcutScore("基于", 500435),
+	);
+	expect(shortcutScore("昨天", 500375)).toBeGreaterThan(
+		shortcutScore("自动", 500838),
+	);
 	expect(shortcutScore("自己", 507135)).toBeGreaterThan(
 		shortcutScore("早已", 484805),
 	);
@@ -58,17 +67,19 @@ test("功能表达的资格与偏好来自同一份审阅数据，范围名词�
 });
 
 test("broadly combinable expressions outrank an equal-weight everyday operation", () => {
-	const base100k = Math.pow(effectiveWordWeight(100000), 0.38);
-	for (const word of ["因为", "关于", "既然", "作为", "用于", "只是", "那么"]) {
+	const base100k = Math.sqrt(effectiveWordWeight(100000));
+	for (const word of ["因为", "关于", "既然", "作为", "只是", "那么"]) {
 		expect(shortcutPreference(word)).toBe("logical");
-		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 3, 8);
+		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 1.6 * 1.35, 8);
 	}
-	expect(shortcutScore("保存", 100000)).toBeCloseTo(base100k * 1.25, 8);
-	expect(shortcutScore("条件", 100000)).toBeCloseTo(base100k * 1.25, 8);
+	expect(shortcutPreference("用于")).toBe("logical");
+	expect(shortcutScore("用于", 100000)).toBeCloseTo(base100k * 1.6, 8);
+	expect(shortcutScore("保存", 100000)).toBeCloseTo(base100k * 1.35, 8);
+	expect(shortcutScore("条件", 100000)).toBeCloseTo(base100k * 1.35, 8);
 	expect(shortcutScore("证券", 100000)).toBeCloseTo(base100k, 8);
 	for (const word of ["故而", "倘若"])
 		expect(shortcutScore(word, 9999)).toBeCloseTo(
-			Math.pow(effectiveWordWeight(9999), 0.38),
+			Math.sqrt(effectiveWordWeight(9999)),
 			8,
 		);
 	expect(shortcutScore("遂", 9999)).toBe(9999);
@@ -97,11 +108,36 @@ test("functional character preference is bounded by frequency", () => {
 test("和作为高频连接字与会按相同倍率竞争，低频异读不继承加成", () => {
 	expect(logicalCharacters.has("和")).toBe(true);
 	expect(isCurrentGeneralFixedWord("和")).toBe(true);
-	expect(shortcutScore("和", 2250796)).toBe(4501592);
+	expect(shortcutScore("和", 2250796)).toBeCloseTo(2250796 * 1.85, 6);
 	expect(shortcutScore("和", 2250796)).toBeGreaterThan(
 		shortcutScore("会", 494735),
 	);
 	expect(shortcutScore("和", 9999)).toBe(9999);
+	// 不可顶普通二码：现代核心 1.85×、偏书面功能 1.28×、普通与句末语气词 1.00×
+	expect(shortcutScore("一", 147982)).toBeGreaterThan(
+		shortcutScore("已", 82340),
+	);
+	expect(shortcutScore("把", 247782)).toBeGreaterThan(
+		shortcutScore("吧", 390861),
+	);
+	expect(shortcutScore("第", 20388)).toBeGreaterThan(
+		shortcutScore("滴", 36256),
+	);
+	expect(shortcutScore("各", 10358)).toBeGreaterThan(
+		shortcutScore("贵", 16487),
+	);
+	expect(shortcutScore("往", 11361)).toBeGreaterThan(
+		shortcutScore("忘", 19506),
+	);
+	expect(shortcutScore("此", 12142)).toBeGreaterThan(
+		shortcutScore("死", 15344),
+	);
+	expect(shortcutScore("次", 15674)).toBeGreaterThan(
+		shortcutScore("此", 12142),
+	);
+	expect(shortcutScore("飞", 18306)).toBeGreaterThan(
+		shortcutScore("非", 13259),
+	);
 });
 
 test("real character frequencies retain common 用 over 愈 and 送 over 遂", () => {

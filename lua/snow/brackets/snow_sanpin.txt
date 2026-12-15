@@ -21393,7 +21393,7 @@ ghuuvvvauauavviauuvvi	gai3	𨱕
 ghuviiui	gai3	𦫻
 ghuvivvvaoaoao	gai3	𨱣
 ghvuovviouvuoviaiouviavv	gue2	𨭗
-gi	gang1	刚
+gi	gen1	跟
 gja	gu4	𡟁𡹍𣾟𤊎𦝊𧖦𩍢𩜫𪆑𪞎𫆣𫆤𫮆頋𲌪頋
 gjaaiuviviav	gu4	䧊
 gjaiaiiaviiavv	gu4	崓崮
@@ -53603,8 +53603,7 @@ nzvvuiavuivvavviaaovuvvauo	nao2	𥗰
 nzvvuiavvvivivavauouao	nao2	夒
 nzvvvivvuiavvoauaivivuauao	nao2	𤫘
 nzvvvivvuiavvvivivavauouao	nao2	𤫕
-pa	pan4	胖
-pa	pang4	胖
+pa	po4	破
 pba	pin4	𦬑𧼍𬫙𮩲
 pbaauviavivva	pin4	娉
 pbaauviavviiav	pin4	𡞐
@@ -70407,7 +70406,7 @@ ttvvivvvao	tuan2	抟
 ttvvoaiooooviavvivo	tuan2	𩃘
 ttvvoaiooooviavvivovio	tuan2	𩅂
 ttvvuiavviavvivovio	tuan2	磚
-tu	tui3	腿
+tu	tang3	躺
 tv	tong2	同
 twaiaouvivvoooooviavaiv	tun4	𪑒
 twaiavivivvvuoiav	tun4	𨁇
@@ -73975,8 +73974,7 @@ wnvvvivovuo	wen2	玟
 wnvvvivovuouuu	wen2	珳
 wnvvvivuavaiavv	wen2	琘
 wnvvvivvaua	wen2	𤤍
-wo	wen4	问
-wo	wen5	问
+wo	wan2	完
 wpa	wang4	㤀𢙗𣵅𦹑𧴽𨓒𪛟𪤀𫈘𫐬𫒥𫙜望𱞂𱮻𱮼𱯀𱯁𱷤望
 wpaaoiauo	wang4	𠫣
 wpaiavovauavvvviv	wang4	𠻾
@@ -76106,7 +76104,7 @@ wzvviuoaaaiavvviuo	chao2	樔
 wzvvivaaaiavvviuo	chao2	𡏮
 wzvvivviiiaviaviavviuo	chao2	㩰
 wzvvuiavaaaiavvviuo	chao2	𥕘
-xa	xia4	下
+xa	xiang4	像
 xba	xin4	龱𠇅𢚘𣔀𤷶𤺮𦥓𦦟𨂼𪲼𫈝𬒘
 xbaaiavi	xin4	阠
 xbaaivoaoo	xin4	孞
@@ -92626,7 +92624,7 @@ zhuvuoviiavvaoavvu	zai3	𡙺
 zhuvuviavvvi	zai3	𨊦
 zhuvviuovuaauouo	zai3	𠎶
 zhuvvivauoviavvvi	zai3	𨌏
-zi	zuan1	钻
+zi	zao1	遭
 zjaaaviavvv	zu4	驵
 zjaivauvaiavvviavvv	zu4	𧇣
 zjaivauvauaoiavvv	zu4	𧇈

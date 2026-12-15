@@ -147,7 +147,7 @@ test("单字只用上游本读音权重，功能偏好保留给一简以外的�
 			(entry) => entry.word === "和" && entry.reading === "huo2",
 		),
 	);
-	assert.ok(shortcutScore("也", 1066007) > shortcutScore("有", 1182046));
+	assert.ok(shortcutScore("把", 247782) > shortcutScore("吧", 390861));
 	assert.equal(selectCurrentCharacters(algebra, 1).get("y"), "有");
 });
 
@@ -172,6 +172,7 @@ test("五套21×21先独立选声辅再分二简，普通声韵槽不能抢走�
 			"",
 			true,
 			schemaShengbiOverrides(schema),
+			schema,
 		);
 		const rows = new Map(
 			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
@@ -355,7 +356,9 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(lanpin.get("nf"), "拟");
 	assert.equal(lanpin.get("dd"), "德");
 	assert.equal(lanpin.get("ks"), "炸");
-	assert.equal(lanpin.get("rs"), "阿");
+	assert.equal(lanpin.get("rs"), "啊");
+	assert.equal(lanpin.get("ro"), "让");
+	assert.equal(lanpin.get("ra"), "按");
 	assert.equal(lanpin.get("ts"), "踏");
 	const liandao = readFixed("snow_liandao");
 	assert.equal(liandao.get("p"), "出");

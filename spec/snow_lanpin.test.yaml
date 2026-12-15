@@ -411,7 +411,7 @@ deploy:
         assert: cand[1].text == "和"
       - send: w
         assert: cand[1].text == "我"
-      - send: yfi
+      - send: yf
         assert: (cand[1].text == "一" and has("1")) or error(failure_probe())
       - send: bg
         assert: (cand[1].text == "波") or error(failure_probe())

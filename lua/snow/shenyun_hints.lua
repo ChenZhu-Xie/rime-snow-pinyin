@@ -44,11 +44,11 @@ local hints = {
     },
     g = {
       { code = "gz", text = "工作", weight = 506154 },
+      { code = "gw", text = "关于", weight = 501823 },
       { code = "gq", text = "关注", weight = 500876 },
       { code = "gb", text = "改变", weight = 500843 },
       { code = "gf", text = "过去", weight = 500769 },
       { code = "gv", text = "改善", weight = 500600 },
-      { code = "gw", text = "公园", weight = 488385 },
     },
     h = {
       { code = "hq", text = "或者", weight = 504213 },
@@ -119,11 +119,11 @@ local hints = {
     },
     s = {
       { code = "sw", text = "所以", weight = 502905 },
+      { code = "sq", text = "随着", weight = 501068 },
       { code = "ss", text = "搜索", weight = 500944 },
       { code = "sc", text = "色彩", weight = 500479 },
       { code = "sv", text = "损失", weight = 500466 },
       { code = "sb", text = "随便", weight = 379325 },
-      { code = "sq", text = "四周", weight = 295070 },
       { code = "sg", text = "送给", weight = 256600 },
       { code = "sf", text = "算法", weight = 201525 },
       { code = "sz", text = "嗓子", weight = 56150 },
@@ -140,8 +140,8 @@ local hints = {
     v = {
       { code = "vv", text = "事实", weight = 510349 },
       { code = "vw", text = "使用", weight = 504528 },
+      { code = "vf", text = "申请", weight = 501552 },
       { code = "vq", text = "甚至", weight = 501319 },
-      { code = "vf", text = "事情", weight = 500900 },
       { code = "vm", text = "上面", weight = 500494 },
       { code = "vb", text = "身边", weight = 500416 },
       { code = "vz", text = "实在", weight = 500359 },
@@ -220,11 +220,11 @@ local hints = {
     },
     g = {
       { code = "gz", text = "工作", weight = 506154 },
+      { code = "gw", text = "关于", weight = 501823 },
       { code = "gq", text = "关注", weight = 500876 },
       { code = "gb", text = "改变", weight = 500843 },
       { code = "gf", text = "过去", weight = 500769 },
       { code = "gv", text = "改善", weight = 500600 },
-      { code = "gw", text = "公园", weight = 488385 },
     },
     h = {
       { code = "hq", text = "或者", weight = 504213 },
@@ -295,10 +295,10 @@ local hints = {
     },
     s = {
       { code = "sw", text = "所以", weight = 502905 },
+      { code = "sq", text = "随着", weight = 501068 },
       { code = "ss", text = "搜索", weight = 500944 },
       { code = "sc", text = "色彩", weight = 500479 },
       { code = "sv", text = "损失", weight = 500466 },
-      { code = "sq", text = "四周", weight = 295070 },
       { code = "sg", text = "送给", weight = 256600 },
       { code = "sf", text = "算法", weight = 201525 },
       { code = "sb", text = "散步", weight = 101880 },
@@ -316,8 +316,8 @@ local hints = {
     v = {
       { code = "vv", text = "事实", weight = 510349 },
       { code = "vw", text = "使用", weight = 504528 },
+      { code = "vf", text = "申请", weight = 501552 },
       { code = "vq", text = "甚至", weight = 501319 },
-      { code = "vf", text = "事情", weight = 500900 },
       { code = "vm", text = "上面", weight = 500494 },
       { code = "vb", text = "身边", weight = 500416 },
       { code = "vz", text = "实在", weight = 500359 },

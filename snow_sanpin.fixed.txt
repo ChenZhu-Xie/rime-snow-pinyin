@@ -86,7 +86,7 @@ fq	抓
 fr	风
 fs	发
 ft	转
-fw	非
+fw	飞
 fx	装
 fy	种
 fz	找
@@ -99,8 +99,8 @@ gg	怪
 gh	改
 gj	故
 gl	果
-gn	跟
-gp	岗
+gn	根
+gp	刚
 gq	挂
 gr	更
 gt	管
@@ -229,7 +229,7 @@ pg	瓶
 ph	排
 pj	铺
 pk	皮
-pl	破
+pl	颇
 pm	片
 pn	喷
 pp	旁
@@ -298,7 +298,7 @@ tj	图
 tk	提
 tl	拖
 tm	天
-tp	躺
+tp	汤
 tr	疼
 ts	踏
 tt	团
@@ -315,7 +315,7 @@ wh	外
 wj	五 5
 wk	迟
 wl	戳
-wn	文
+wn	问
 wp	忘
 ws	哇
 wt	穿
@@ -338,10 +338,10 @@ xm	线
 xn	恩
 xp	昂
 xq	秀
-xs	吓
+xs	下
 xt	选
 xw	寻
-xx	像
+xx	向
 xy	胸
 xz	熬
 y	有
@@ -351,7 +351,7 @@ ye	夜
 yf	演
 yg	赢
 yh	越
-yk	已
+yk	一 1
 yl	与
 yp	样
 ys	压
@@ -372,6 +372,7 @@ zn	怎
 zp	脏
 zr	赠
 zs	砸
+zt	钻
 zw	贼
 zy	纵
 zz	早
@@ -385,7 +386,7 @@ cc	此次
 cg	擦干
 cm	草莓
 cq	采取
-cx	从小
+cx	从而
 dx	东西
 ec	蔬菜
 em	上面
@@ -455,7 +456,7 @@ bav	包括
 bi	帮
 bia	爸妈
 bii	并非
-bio	不该
+bio	包装
 biu	不知
 biv	不禁
 bo	吧
@@ -473,15 +474,15 @@ buv	不可
 bv	别
 bva	不能
 bvi	表明
-bvo	不曾
+bvo	表情
 bvu	不得
-bvv	便于
+bvv	保持
 ca	错
 caa	采纳
 cai	参照
 cao	测试
 cau	此外
-cav	从未
+cav	存在
 ci	猜
 cia	曾经
 cii	从中
@@ -585,7 +586,7 @@ foo	指着
 fou	这么
 fov	状元
 fu	只
-fua	只好
+fua	发展
 fui	这里
 fuo	方法
 fuu	这种
@@ -602,7 +603,7 @@ gai	关照
 gao	关注
 gau	工作
 gav	根据
-gi	刚
+gi	跟
 gia	更加
 gii	高中
 gio	关心
@@ -623,15 +624,15 @@ guv	根本
 gv	国
 gva	姑娘
 gvi	共同
-gvo	更为
-gvu	果然
+gvo	感觉
+gvu	个人
 gvv	关于
 ha	会
 haa	花费
 hai	活跃
-hao	何必
-hau	还会
-hav	还要
+hao	合并
+hau	合作
+hav	活动
 hi	黑
 hia	回收
 hii	好些
@@ -652,14 +653,14 @@ huu	很久
 huv	或者
 hv	还
 hva	还能
-hvi	何时
+hvi	话题
 hvo	还没
 hvu	欢迎
 hvv	后来
 ja	叫
 jaa	继续
 jai	尽量
-jao	均为
+jao	决定
 jau	就会
 jav	经过
 ji	加
@@ -679,11 +680,11 @@ jua	交给
 jui	结果
 juo	精准
 juu	尽管
-juv	即可
+juv	处理
 jv	长
 jva	假如
 jvi	经常
-jvo	极为
+jvo	解决
 jvu	进行
 jvv	及其
 ka	靠
@@ -754,7 +755,7 @@ mau	每个
 mav	明确
 mi	妈
 mia	卖出
-mii	莫非
+mii	目光
 mio	母亲
 miu	名称
 miv	目标
@@ -806,7 +807,7 @@ nvi	年龄
 nvo	内容
 nvu	难得
 nvv	难于
-pa	胖
+pa	破
 paa	排队
 pai	拍照
 pao	判断
@@ -838,7 +839,7 @@ pvu	配合
 pvv	葡萄
 qa	正
 qaa	针对
-qai	逐步
+qai	企业
 qao	全部
 qau	整个
 qav	正在
@@ -847,7 +848,7 @@ qia	取出
 qii	其中
 qio	期间
 qiu	其他
-qiv	全都
+qiv	汽车
 qo	前
 qoa	裙子
 qoi	去吧
@@ -859,7 +860,7 @@ qua	正好
 qui	缺点
 quo	清洗
 quu	整体
-quv	起码
+quv	整理
 qv	全
 qva	正如
 qvi	证明
@@ -868,7 +869,7 @@ qvu	取得
 qvv	起来
 ra	若
 raa	容纳
-rai	仍旧
+rai	容易
 rao	日益
 rau	软件
 rav	如不
@@ -892,7 +893,7 @@ ruu	让我
 ruv	认可
 rv	如
 rva	若能
-rvi	如同
+rvi	人员
 rvo	认为
 rvu	仍然
 rvv	让其
@@ -944,7 +945,7 @@ toi	听吧
 too	躺着
 tou	他们
 tov	突地
-tu	腿
+tu	躺
 tua	推导
 tui	特点
 tuo	听懂
@@ -967,8 +968,8 @@ wia	未经
 wii	无非
 wio	重新
 wiu	无须
-wiv	万一
-wo	问
+wiv	唯一
+wo	完
 woa	尾巴
 woi	我呢
 woo	望着
@@ -976,21 +977,21 @@ wou	我么
 wov	挖苦
 wu	往
 wua	车子
-wui	差点
+wui	窗口
 wuo	无法
-wuu	未免
+wuu	问我
 wuv	完整
 wv	无
-wva	未能
+wva	超级
 wvi	问题
 wvo	未曾
 wvu	为何
 wvv	完成
-xa	下
+xa	像
 xaa	相对
 xai	按照
 xao	希望
-xau	而后
+xau	现象
 xav	现在
 xi	先
 xia	喜欢
@@ -1021,7 +1022,7 @@ yaa	一对
 yai	一旦
 yao	因为
 yau	一个
-yav	依据
+yav	一样
 yi	约
 yia	已经
 yii	应当
@@ -1035,7 +1036,7 @@ yoo	沿着
 you	爷们
 yov	应酬
 yu	也
-yua	用以
+yua	样子
 yui	有点
 yuo	也许
 yuu	一种
@@ -1051,7 +1052,7 @@ zai	总量
 zao	再次
 zau	最后
 zav	怎样
-zi	钻
+zi	遭
 zia	最终
 zii	做些
 zio	总之
@@ -1068,16 +1069,15 @@ zua	自己
 zui	作品
 zuo	做法
 zuu	总体
-zuv	再者
+zuv	座椅
 zv	则
 zva	总结
 zvi	暂时
 zvo	作为
-zvu	遵循
+zvu	自然
 zvv	造成
 # 数字
 lgv	零 0
-yki	一 1
 lqa	六 6
 qki	七 7
 bsi	八 8

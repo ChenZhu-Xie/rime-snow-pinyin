@@ -188,10 +188,10 @@ deploy:
         assert: (commit == nil and cand[1].text == "一别") or error(failure_probe())
   shortcut_route_priority:
     tests:
-      - send: "cvae"
-        assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
-      - send: "cvaeb"
-        assert: commit == "措施"
+      - send: "cvau"
+        assert: commit == nil and cand[1].text == "促使" and not cand[1].comment:find("📍", 1, true)
+      - send: "cvaub"
+        assert: commit == "促使"
       - send: "biW"
         assert: (commit == nil and cand[1].text == "必要" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       # 标准四码二字词及其补辅按 21 辅序保留，不受简码分工让位影响。
@@ -255,13 +255,13 @@ deploy:
       - send: "cv"
         assert: (commit == nil and cand[1].text == "测试" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "cva"
-        assert: commit == nil and cand[1].text == "促使" and not cand[1].comment:find("📍", 1, true)
+        assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
       - send: "wgi"
         assert: (commit == nil and cand[1].text == "一共" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "wG"
         assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
       - send: "cvab"
-        assert: commit == "促使"
+        assert: commit == "措施"
       - send: "cv "
         assert: (commit == "测试") or error(failure_probe())
   connector_trial:
@@ -525,7 +525,7 @@ deploy:
         assert: (cand[1].text == "这" and hint_codes() == "qq qw qz qb qc qf qv" and cand[2].text == "这种" and cand[3].text == "之一" and cand[8].text == "重视" and cand[9].text == "中" and cand[10].text == "着" and cand[11].text == "真" and cand[12].text == "只" and cand[13].text == "找" and cand[9].comment:find("声韵 Qm", 1, true)) or error(failure_probe())
       # v 是声母；普通声韵桶 ve/vi 不得混入空桶提示。
       - send: v
-        assert: (cand[1].text == "是" and hint_codes() == "vv vw vq vf vm vb vz") or error(failure_probe())
+        assert: (cand[1].text == "是" and hint_codes() == "vv vw vf vq vm vb vz") or error(failure_probe())
       # qb 固顶与提示须保持一致；qm 有单字，不显示空桶提示。
       - send: qb
         assert: cand[1].text == "准备"

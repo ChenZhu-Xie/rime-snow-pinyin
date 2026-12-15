@@ -3,6 +3,7 @@ import { preferredEverydayWords } from "../固顶选优策略";
 // Explicit, reviewable vocabulary preference; no substring-based POS guessing.
 // Weights are system dictionary weights, not measured usage probabilities.
 import {
+	bookishLogicalWords,
 	highFreqBidirectionalWords,
 	logicalShortcutWords,
 	posteriorOrNominalLogicalWords,
@@ -52,55 +53,77 @@ export function effectiveWordWeight(weight: number): number {
 	return Math.min(2000, 800 + Math.log10(weight / 510_500) * 800);
 }
 
-// Frequency first: useful expressions receive bounded position-aware preference.
-// Very rare preferred terms receive no boost, preventing low-frequency slot filling.
-// 一简直接比较上游字音权重，不调用此函数；单字功能倍率仅用于其他简字路径且保持线性权重不变。
+// 多字词采用正交两维乘积期望省键模型（EKS）：sqrt(effectiveWordWeight) × M_pos(p_pre) × M_everyday。
+// - 位置维 M_pos 按可顶 3 码相对常规 4 码的期望省键归一化：强前置 1.60、双向核心 1.25、中性 1.00、纯后置 0.85；
+// - 日常维 M_everyday 校正单语料新闻偏差（纯后置范围词不叠加）：日常核心 1.35、非日常／书面 1.00。
+// 一简直接比较上游字音权重，不调用此函数；不可顶单字（普通二码／三码）按线性字频区分现代核心（1.85×）、
+// 偏书面功能字（1.28×）与普通实词／纯句末语气词（1.00×），避免书面虚字或已压过高频日常字（如「一」）。
 export function shortcutScore(word: string, weight: number): number {
 	if (word.length === 1) {
-		if (weight < functionalFrequencyFloor) return weight;
-		return weight * (logicalCharacters.has(word) ? 2 : 1);
+		if (weight < functionalFrequencyFloor || sentenceFinalCharacters.has(word))
+			return weight;
+		if (modernCoreFunctionalCharacters.has(word)) return weight * 1.85;
+		if (bookishFunctionalCharacters.has(word)) return weight * 1.28;
+		return weight;
 	}
-	const base = Math.pow(effectiveWordWeight(weight), 0.38);
+	const base = Math.sqrt(effectiveWordWeight(weight));
 	if (weight < functionalFrequencyFloor) return base;
-	if (posteriorScopeWords.has(word)) return base;
+	if (posteriorScopeWords.has(word)) return base * 0.85;
 	const category = shortcutPreference(word);
-	if (category === "logical" && !posteriorOrNominalLogicalWords.has(word)) {
-		return base * 3;
-	}
-	if (highFreqBidirectionalWords.has(word)) return base * 1.5;
-	if (category === "everyday" || posteriorOrNominalLogicalWords.has(word)) {
-		return base * 1.25;
-	}
-	return base;
+	const isStrongPre =
+		category === "logical" && !posteriorOrNominalLogicalWords.has(word);
+	const mPos = isStrongPre
+		? 1.6
+		: highFreqBidirectionalWords.has(word)
+			? 1.25
+			: 1.0;
+	const isEveryday =
+		everydayShortcutWords.has(word) ||
+		highFreqBidirectionalWords.has(word) ||
+		posteriorOrNominalLogicalWords.has(word) ||
+		(isStrongPre && !bookishLogicalWords.has(word));
+	const mEveryday = isEveryday ? 1.35 : 1.0;
+	return base * mPos * mEveryday;
 }
 
-// 不可顶路径（二码声声词 SS）：打完须按空格或标点确认，更适合后置词、名词与句尾常用实词；
-// 强前置虚词主动降权，让位给可顶的声辅辅（SBB）或声声辅（SSB）路径。
+// 不可顶路径（二码声声词 SS）：采用同一 sqrt(eff) 基底与对称正交乘积。
+// 二码打完须按空格或标点确认，更适合后置词（1.45×）、日常与高频实词（1.20×）；
+// 强前置虚词按 0.38× 降权且不叠加日常度（sqrt 下等效约 7 倍频次门槛），主动让位给可顶的声辅辅（SBB）或声声辅（SSB）路径。
 export function nonPoppingShortcutScore(word: string, weight: number): number {
 	if (word.length === 1) return shortcutScore(word, weight);
-	const base = Math.pow(effectiveWordWeight(weight), 0.38);
+	const base = Math.sqrt(effectiveWordWeight(weight));
 	if (weight < functionalFrequencyFloor) return base;
-	if (
-		posteriorScopeWords.has(word) ||
-		posteriorOrNominalLogicalWords.has(word)
-	) {
-		return base * 1.4;
+	const isPosterior =
+		posteriorScopeWords.has(word) || posteriorOrNominalLogicalWords.has(word);
+	if (isPosterior) {
+		return base * 1.45;
 	}
 	const category = shortcutPreference(word);
 	if (category === "logical") {
-		return base * 0.45;
+		return base * 0.38;
 	}
-	if (highFreqBidirectionalWords.has(word) || category === "everyday") {
-		return base * 1.25;
-	}
-	return base;
+	const mEveryday =
+		highFreqBidirectionalWords.has(word) || category === "everyday" ? 1.2 : 1.0;
+	return base * mEveryday;
 }
 
 // Classification for audit only; never use this as a hard ordering tier.
 export const functionalFrequencyFloor = 10_000;
+export const sentenceFinalCharacters = new Set([..."吧吗呢啊呀嘛啦呗哟哦罢"]);
 export const logicalCharacters = new Set([
 	..."而且并或若如因故则但却仍乃及与于以由从向对为把被按据至自当虽即既只仅就才更最很太甚亦也又再还都全各每任无未非莫别勿能可须应该将会曾已正尚犹总常往渐越愈必竟便遂让使所之其此彼何怎哪谁几多少这那不前后内外上下中除随经沿靠离比替给用",
 	..."得着到起里过等跟像凭趁连和第",
+]);
+// 偏书面／文言单字功能词：保留有限功能偏好（SR 1.28× / SB 1.15×），不与现代高频日常核心字同档。
+export const bookishFunctionalCharacters = new Set([
+	..."此彼其之所非无未若如因故则却仍乃及与于以由至自当虽即既仅甚亦任莫勿须曾尚犹常渐愈必竟便遂使经沿凭趁何且据",
+]);
+// 现代高频核心功能单字（含「一」「各」「往」「第」「把」「哪」「越」及常用代副词）：SR 1.85× / SB 1.30×。
+export const modernCoreFunctionalCharacters = new Set([
+	...[...logicalCharacters].filter(
+		(char) => !bookishFunctionalCharacters.has(char),
+	),
+	..."一在有是没这那我你他她它先刚",
 ]);
 export function functionalTier(word: string, weight: number): number {
 	return weight >= functionalFrequencyFloor &&

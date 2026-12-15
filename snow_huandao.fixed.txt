@@ -122,8 +122,8 @@ fi	粉
 fj	饭
 fk	份
 fl	费
-fm	非
-fma	飞
+fm	飞
+fmi	非
 fmo	疯
 fmu	风
 fn	分
@@ -701,7 +701,7 @@ hro	火热
 hru	后人
 hva	好处
 hve	灰尘
-hvi	何尝
+hvi	何处
 hvo	喝茶
 hvu	很长
 jya	建议
@@ -772,7 +772,7 @@ xyu	协议
 yya	已有
 yye	原因
 yyi	由于
-yyo	易于
+yyo	意义
 yyu	用于
 # 数字
 cfi	四 4

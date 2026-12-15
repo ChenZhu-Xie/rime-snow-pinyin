@@ -20618,7 +20618,7 @@ ghvouvvvuiaaoaiavv	gu2	𦎰
 ghvuoouauuiaaoaiavv	gu2	𧳸
 ghvuvvvaviiav	gu2	钴
 ghvvivviaooooiaaoaiavv	gu2	䮩
-gi	gang1	刚
+gi	gen1	跟
 gja	guo4	𥃞𥖤𥶤𧼽𨆔𨊐𳃆
 gjaiaaiaiavoao	guo4	過
 gjaiaaiaiavoaouiavvvaoooo	guo4	𪆹
@@ -61747,7 +61747,7 @@ qtvvvivuiavviauo	quan2	瑔
 qtvvvviuouovviv	quan2	𦓰
 qu	qi3	起
 qv	quan2	全
-ra	rang4	让
+ra	an4	按
 rbaaaoooovuiaiivuo	ruan4	緛
 rbaoaiuovuiaiivuo	ruan4	䙇
 rbauovviouviavviavvvviv	ruan4	𨬔
@@ -62832,7 +62832,7 @@ rhvvuiaiivuiaiiuiavvuaao	ru2	䰭
 rhvvuiaiivuiaiivuiavvvuo	ru2	䫱
 rhvvvivvuiaiivuo	ru2	瑌
 rhvvvviuoauviav	ru2	𦓲
-ri	ai1	哎
+ri	en1	恩
 rja	ruo4	𠭞𠺁𢏻𣑚𤑔𥮂𥮷𧼼𨔏𨪤𨷊𩫛𪴰𪻷𫸼若𲦻𲵷若溺
 rjaaaooooviivuiav	ruo4	𦂍
 rjaaiiaiiaiiaiivauaiiao	ruo4	𧁇
@@ -63885,7 +63885,7 @@ rnvvivvvaouuuiavv	ran2	髥
 rnvvoaiooooviivv	an2	雸
 rnvvuiavvauuvvi	ran2	𤙼
 rnvvvivviivv	an2	玵
-ro	a5	啊
+ro	rang4	让
 rra	rui4	𠏻𠮈𠮏𢿶𣤝𣦲𤀹𤂓𤧿𤨈𥇨𥔗𥵇𦬨𧇋𧇗𧇩𧇪𧢕𧷁𨔾𨬴𩓷𪞗𪢆𫒵𬝎𰛷𱲲
 rraaavouiavua	rui4	䌼
 rraaiuivavvuo	rui4	𨺺
@@ -72953,7 +72953,7 @@ ttvviiuouviuooaoo	teng2	𦸝
 ttvvivviaooooouvvuoiovuo	teng2	𩥱
 ttvvivviaooooouvvuovivviaoooo	teng2	驣
 ttvvivviaoooouviuouououoaaoiuo	teng2	𩧖
-tu	tui3	腿
+tu	tang3	躺
 tv	tong2	同
 twa	tou4	𣝥𦄭𬨩
 twaaaoooouviuoau	tou4	綉
@@ -75076,8 +75076,7 @@ wnvvvuauaiavuao	wan2	𠒢
 wnvvvuavio	wan2	㝴
 wnvvvuavuiauo	wan2	顽
 wnvvvuavuiavvvuo	wan2	頑
-wo	wen4	问
-wo	wen5	问
+wo	wan2	完
 wsa	wa4	𠭪𢱑𧙕𩙻𫀇𫃟殟𲵀嗢
 wsaaaoooovviuo	wa4	𥿉
 wsaaiviavvaiviiiaiivvuoauo	wa4	韤
@@ -76075,7 +76074,7 @@ wyvvvi	wei2	于
 wyvvviaaiviavvaiv	wei2	𠄿
 wyvvvivaaoooouiovvviv	wei2	𮴷
 wyvvvivuiovvviv	wei2	琟
-xa	xia4	下
+xa	xiang4	像
 xba	xin4	龱𠇅𢚘𣔀𤷶𤺮𦥓𦦟𨂼𪲼𫈝𬒘
 xbaaiavi	xin4	阠
 xbaaivoaoo	xin4	孞
@@ -91146,7 +91145,7 @@ zhvvuiavovauuvuvvuo	zu2	䃚
 zhvvuiavvuaauo	zu2	𥓉
 zhvvuivviuoauoiav	zu2	㗤
 zhvvvivuo	zu2	𤴕
-zi	zuan1	钻
+zi	zao1	遭
 zja	zuo4	𠔫𠖽𠼏𡉡𡋏𡋐𡋑𡍂𡜏𢉰𢌣𢜉𢰴𦙐𧚙𧼄𨓕𨣋𨥽𪠶𪯕𪰦𪶶𫝶𫝷𬥗𬫛𱵇
 zjaaaoooouvivv	zuo4	䋏
 zjaaiuvivv	zuo4	阼

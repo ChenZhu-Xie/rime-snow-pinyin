@@ -11,15 +11,22 @@ import {
 import {
 	characterPositionRank,
 	compareShengbiCharacters,
+	modalCharacters,
 	shengbiCharacterScore,
+	type ShengbiSrContext,
 } from "./character-shortcut-preference";
 import {
 	isCoreFixedCharacter,
+	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
 	isCurrentGeneralFixedWord,
+	isSoftFilteredShortcutCharacter,
 } from "./fixed-vocabulary";
 import { currentCharacterCandidates } from "./current-fixed-characters";
-import { schemaShengbiOverrides } from "./schema-character-overrides";
+import {
+	schemaShengbiOverrides,
+	schemaSoftFilterOverrides,
+} from "./schema-character-overrides";
 import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
 import { bracketCoveredUpperWords } from "./bracket-shortcuts";
 import { cheaperDirectWords } from "./direct-shortcuts";
@@ -203,124 +210,221 @@ export function maximumProduct(
 	return chosen;
 }
 
+// 为可顶声辅选字构建普通声韵二码（SR）桶序索引，供孤峰塌方保护（w2 < 500）与高频阻塞补救使用。
+function buildSrBucketIndex(
+	algebra: SpellingAlgebra,
+	reserved: ReadonlySet<string>,
+	current: boolean,
+	isSoft: (word: string) => boolean,
+) {
+	const buckets = new Map<string, Array<{ word: string; weight: number }>>();
+	for (const e of characters) {
+		if (
+			e.weight <= 2 ||
+			reserved.has(e.word) ||
+			!/^\p{Script=Han}$/u.test(e.word) ||
+			!(current
+				? isCurrentGeneralFixedWord(e.word)
+				: isGeneralFixedWord(e.word)) ||
+			isExcludedShortcutCharacter(e.word) ||
+			isSoft(e.word)
+		)
+			continue;
+		const sound = algebra.apply(e.syllables[0]);
+		if (!/^[a-z]{2,3}$/u.test(sound)) continue;
+		const code = sound.slice(0, 2);
+		const list = buckets.get(code) ?? [];
+		list.push({ word: e.word, weight: e.weight });
+		buckets.set(code, list);
+	}
+	for (const [code, list] of buckets) {
+		list.sort((a, b) => b.weight - a.weight);
+		const seen = new Set<string>();
+		buckets.set(
+			code,
+			list.filter(
+				(item) => !seen.has(item.word) && (seen.add(item.word), true),
+			),
+		);
+	}
+	return buckets;
+}
+
+function resolveSrContext(
+	word: string,
+	sound: string,
+	srBuckets: ReadonlyMap<
+		string,
+		ReadonlyArray<{ word: string; weight: number }>
+	>,
+	takenInSb: ReadonlySet<string>,
+	isSoft: (word: string) => boolean,
+): ShengbiSrContext | undefined {
+	if (isSoft(word)) {
+		return { isTopInSr: false, replacementWeight: 0, isSoftFiltered: true };
+	}
+	if (!/^[a-z]{2,3}$/u.test(sound)) return undefined;
+	const bucket = (srBuckets.get(sound.slice(0, 2)) ?? []).filter(
+		(item) => !takenInSb.has(item.word),
+	);
+	if (bucket.length === 0) return undefined;
+	if (bucket[0].word === word) {
+		return { isTopInSr: true, replacementWeight: bucket[1]?.weight ?? 0 };
+	}
+	return { isTopInSr: false, replacementWeight: 0 };
+}
+
+function makeSoftFilterPredicate(schema: string) {
+	const overrides = schemaSoftFilterOverrides(schema);
+	return (word: string) =>
+		(isSoftFilteredShortcutCharacter(word) || overrides.additions.has(word)) &&
+		!overrides.exemptions.has(word);
+}
+
 export function toneCharacters(
 	algebra: SpellingAlgebra,
 	reserved: Iterable<string>,
 	current = false,
 	locked: ReadonlyMap<string, string> = new Map(),
+	schema = "",
 ) {
+	const reservedSet = new Set(reserved);
+	const isSoft = makeSoftFilterPredicate(schema);
+	const srBuckets = buildSrBucketIndex(algebra, reservedSet, current, isSoft);
 	const used = new Set([
-		...reserved,
+		...reservedSet,
 		...locked.values(),
 		..."零一二三四五六七八九十",
 	]);
-	const pools = new Map<string, Map<string, number>>();
-	const byStroke = new Map<string, Map<string, number>>();
-	const neutralWeights = new Map<string, Map<string, number>>();
-	const pointWeights = new Map<string, number>();
-	const positionTables = new Map<
-		typeof pools,
-		Map<string, Map<string, number>>
-	>();
-	function add(
-		table: typeof pools,
-		code: string,
-		word: string,
-		weight: number,
-		position: number,
-	) {
-		const options = table.get(code) ?? new Map<string, number>();
-		const positions =
-			positionTables.get(table) ?? new Map<string, Map<string, number>>();
-		const ranks = positions.get(code) ?? new Map<string, number>();
-		const score = Math.log(weight),
-			previous = options.get(word) ?? -Infinity;
-		if (
-			score > previous ||
-			(score === previous && position > (ranks.get(word) ?? -Infinity))
+	let short = new Map<string, string>();
+	let strokeCodes: string[] = [];
+	let prevTaken = new Set<string>(locked.values());
+	// 两轮迭代感知同 SR 桶动态占用，避免声辅连抽同音桶造成次高字误判。
+	for (let iter = 0; iter < 2; iter++) {
+		const pools = new Map<string, Map<string, number>>();
+		const byStroke = new Map<string, Map<string, number>>();
+		const neutralWeights = new Map<string, Map<string, number>>();
+		const pointWeights = new Map<string, number>();
+		const positionTables = new Map<
+			typeof pools,
+			Map<string, Map<string, number>>
+		>();
+		function add(
+			table: typeof pools,
+			code: string,
+			word: string,
+			weight: number,
+			position: number,
 		) {
-			options.set(word, score);
-			ranks.set(word, position);
+			const options = table.get(code) ?? new Map<string, number>();
+			const positions =
+				positionTables.get(table) ?? new Map<string, Map<string, number>>();
+			const ranks = positions.get(code) ?? new Map<string, number>();
+			const score = Math.log(Math.max(1, weight)),
+				previous = options.get(word) ?? -Infinity;
+			if (
+				score > previous ||
+				(score === previous && position > (ranks.get(word) ?? -Infinity))
+			) {
+				options.set(word, score);
+				ranks.set(word, position);
+			}
+			positions.set(code, ranks);
+			positionTables.set(table, positions);
+			table.set(code, options);
 		}
-		positions.set(code, ranks);
-		positionTables.set(table, positions);
-		table.set(code, options);
-	}
-	for (const e of characters) {
-		if (
-			e.weight <= 2 ||
-			used.has(e.word) ||
-			!isCoreFixedCharacter(e.word) ||
-			!(current
-				? isCurrentGeneralFixedWord(e.word)
-				: isGeneralFixedWord(e.word)) ||
-			!/^\p{Script=Han}$/u.test(e.word)
-		)
-			continue;
-		const reading = e.syllables[0],
-			sound = algebra.apply(reading);
-		const tone = Number(toneOf(reading));
-		if (!tone || !sound) continue;
-		const weight = e.weight;
-		const pop = shengbiCharacterScore(e.word, reading, weight);
-		const position = characterPositionRank(e.word, reading);
-		const initial = sound[0];
-		add(
-			pools,
-			initial + semantics.toneKeysByTone[tone - 1],
-			e.word,
-			pop,
-			position,
-		);
-		const stroke = firstStrokeKey(e.word);
-		if (tone === 5)
-			add(neutralWeights, initial + "o", e.word, weight, position);
-		if (stroke === "o")
-			pointWeights.set(
-				initial + "o",
-				Math.max(pointWeights.get(initial + "o") ?? 0, weight),
+		for (const e of characters) {
+			if (
+				e.weight <= 2 ||
+				used.has(e.word) ||
+				!isCoreFixedCharacter(e.word) ||
+				!(current
+					? isCurrentGeneralFixedWord(e.word)
+					: isGeneralFixedWord(e.word)) ||
+				!/^\p{Script=Han}$/u.test(e.word)
+			)
+				continue;
+			const reading = e.syllables[0],
+				sound = algebra.apply(reading);
+			const tone = Number(toneOf(reading));
+			if (!tone || !sound) continue;
+			const isModal = modalCharacters.has(e.word);
+			// 声辅字一般不放语气词；仅拼系轻声（tone === 5）在无更强点笔字时兜底保留。
+			if (isModal && tone !== 5) continue;
+			const weight = e.weight;
+			const takenOthers = new Set(iter === 0 ? locked.values() : prevTaken);
+			takenOthers.delete(e.word);
+			const srContext = resolveSrContext(
+				e.word,
+				sound,
+				srBuckets,
+				takenOthers,
+				isSoft,
 			);
-		if (stroke) add(byStroke, initial + stroke, e.word, pop, position);
-	}
-	for (const [code, options] of byStroke) {
-		if (!pools.has(code)) {
-			pools.set(code, options);
-			positionTables
-				.get(pools)!
-				.set(code, positionTables.get(byStroke)!.get(code)!);
-		} else if (code[1] === "o") {
-			const target = pools.get(code)!;
-			for (const [word, logWeight] of neutralWeights.get(code) ?? []) {
-				if (Math.exp(logWeight) * 2 < (pointWeights.get(code) ?? 0))
-					target.delete(word);
-			}
-			for (const [word, value] of options) {
-				const rank = positionTables.get(byStroke)!.get(code)!.get(word)!;
-				add(pools, code, word, Math.exp(value), rank);
+			const pop = shengbiCharacterScore(e.word, reading, weight, srContext);
+			const position = characterPositionRank(e.word, reading);
+			const initial = sound[0];
+			add(
+				pools,
+				initial + semantics.toneKeysByTone[tone - 1],
+				e.word,
+				pop,
+				position,
+			);
+			const stroke = firstStrokeKey(e.word);
+			if (tone === 5)
+				add(neutralWeights, initial + "o", e.word, weight, position);
+			if (stroke === "o" && !isModal)
+				pointWeights.set(
+					initial + "o",
+					Math.max(pointWeights.get(initial + "o") ?? 0, weight),
+				);
+			if (stroke && !isModal)
+				add(byStroke, initial + stroke, e.word, pop, position);
+		}
+		for (const [code, options] of byStroke) {
+			if (!pools.has(code)) {
+				pools.set(code, options);
+				positionTables
+					.get(pools)!
+					.set(code, positionTables.get(byStroke)!.get(code)!);
+			} else if (code[1] === "o") {
+				const target = pools.get(code)!;
+				for (const [word, logWeight] of neutralWeights.get(code) ?? []) {
+					if (Math.exp(logWeight) * 2 < (pointWeights.get(code) ?? 0))
+						target.delete(word);
+				}
+				for (const [word, value] of options) {
+					const rank = positionTables.get(byStroke)!.get(code)!.get(word)!;
+					add(pools, code, word, Math.exp(value), rank);
+				}
 			}
 		}
+		for (const [code] of locked) pools.delete(code);
+		// 先确定全部声辅字，普通声韵二码只能使用其余字。
+		short = new Map([
+			...locked,
+			...maximumProduct(pools, positionTables.get(pools)),
+		]);
+		if (short.size !== 105) throw new Error(`调辅单字只有 ${short.size} 槽`);
+		prevTaken = new Set(short.values());
+		if (iter === 1) {
+			strokeCodes = [...short]
+				.filter(([code, word]) => {
+					if (locked.has(code)) return false;
+					if (code[1] === "o") {
+						const logWeight = neutralWeights.get(code)?.get(word);
+						return (
+							logWeight === undefined ||
+							Math.exp(logWeight) * 2 < (pointWeights.get(code) ?? 0)
+						);
+					}
+					return pools.get(code) === byStroke.get(code);
+				})
+				.map(([code]) => code)
+				.sort();
+		}
 	}
-	for (const [code] of locked) pools.delete(code);
-	// 先确定全部声辅字，普通声韵二码只能使用其余字。
-	const short = new Map([
-		...locked,
-		...maximumProduct(pools, positionTables.get(pools)),
-	]);
-	if (short.size !== 105) throw new Error(`调辅单字只有 ${short.size} 槽`);
-	const strokeCodes = [...short]
-		.filter(([code, word]) => {
-			if (locked.has(code)) return false;
-			if (code[1] === "o") {
-				const logWeight = neutralWeights.get(code)?.get(word);
-				return (
-					logWeight === undefined ||
-					Math.exp(logWeight) * 2 < (pointWeights.get(code) ?? 0)
-				);
-			}
-			return pools.get(code) === byStroke.get(code);
-		})
-		.map(([code]) => code)
-		.sort();
 	return { short, strokeCodes };
 }
 
@@ -331,11 +435,20 @@ export function shengbiCharacters(
 	_source = "",
 	current = false,
 	locked: ReadonlyMap<string, string> = new Map(),
+	schema = "",
 ) {
 	if (auxiliary === "tone")
-		return toneCharacters(algebra, reserved, current, locked).short;
-	const used = new Set([...reserved, ...locked.values()]);
-	type Choice = { word: string; reading: string; weight: number };
+		return toneCharacters(algebra, reserved, current, locked, schema).short;
+	const reservedSet = new Set(reserved);
+	const isSoft = makeSoftFilterPredicate(schema);
+	const srBuckets = buildSrBucketIndex(algebra, reservedSet, current, isSoft);
+	const used = new Set([...reservedSet, ...locked.values()]);
+	type Choice = {
+		word: string;
+		reading: string;
+		sound: string;
+		weight: number;
+	};
 	const pool = new Map<string, Choice[]>();
 	for (const entry of current
 		? currentCharacterCandidates(algebra).map((e) => ({
@@ -347,11 +460,13 @@ export function shengbiCharacters(
 			entry.weight <= 2 ||
 			!isGeneralFixedWord(entry.word) ||
 			used.has(entry.word) ||
+			modalCharacters.has(entry.word) ||
 			!/^\p{Script=Han}$/u.test(entry.word)
 		)
 			continue;
 		const stroke = shapes.get(entry.word)?.[0];
-		const first = algebra.apply(entry.syllables[0])[0];
+		const sound = algebra.apply(entry.syllables[0]);
+		const first = sound[0];
 		if (!first) continue;
 		const weight = entry.weight;
 		if (!stroke) continue;
@@ -360,22 +475,35 @@ export function shengbiCharacters(
 		values.push({
 			word: entry.word,
 			reading: entry.syllables[0],
+			sound,
 			weight,
 		});
 		pool.set(code, values);
 	}
 	const result = new Map<string, string>(locked);
+	const takenInSb = new Set<string>(locked.values());
 	for (const code of [...pool.keys()].sort(
 		(a, b) => pool.get(a)!.length - pool.get(b)!.length || a.localeCompare(b),
 	)) {
 		if (result.has(code)) continue;
 		const selected = pool
 			.get(code)!
-			.sort(compareShengbiCharacters)
-			.find((entry) => !used.has(entry.word));
+			.filter((entry) => !used.has(entry.word))
+			.map((entry) => ({
+				...entry,
+				srContext: resolveSrContext(
+					entry.word,
+					entry.sound,
+					srBuckets,
+					takenInSb,
+					isSoft,
+				),
+			}))
+			.sort(compareShengbiCharacters)[0];
 		if (!selected) continue;
 		result.set(code, selected.word);
 		used.add(selected.word);
+		takenInSb.add(selected.word);
 	}
 	if (result.size !== 105)
 		throw new Error(
@@ -415,11 +543,19 @@ export function migrateShengbiFixed(
 	// 五套 21×21 的 105 个声辅单字统一按本布局上游字音权重与通用单字白名单独立生成。
 	const toneSelection =
 		auxiliary === "tone"
-			? toneCharacters(algebra, reserved, true, shengbiLocked)
+			? toneCharacters(algebra, reserved, true, shengbiLocked, schema)
 			: undefined;
 	const shengbi =
 		toneSelection?.short ??
-		shengbiCharacters(algebra, reserved, "shape", "", true, shengbiLocked);
+		shengbiCharacters(
+			algebra,
+			reserved,
+			"shape",
+			"",
+			true,
+			shengbiLocked,
+			schema,
+		);
 	const shortWords = new Set([...ones.values(), ...shengbi.values()]);
 	const bracketUpper = bracketCoveredUpperWords(schema);
 	const used = new Set<string>();
