@@ -28,7 +28,7 @@
 
 ## 当前字表
 
-物理大写键、匹配字桶与兜底字由 [config/connector-trial.json](../config/connector-trial.json) 定义；逐键操作表见[冰雪鹤道教程](https://input.tansongchen.com/snow-hedao/advanced#大写连接)、[冰雪鹤拼教程](https://input.tansongchen.com/snow-hepin/advanced#大写连接)和[冰雪鹮道教程](https://input.tansongchen.com/snow-huandao/advanced#大写连接)。桌面快捷键表从同一配置生成。
+物理大写键、匹配字桶与兜底字由 [config/connector-trial.json](../config/connector-trial.json) 定义；逐键操作表见[冰雪鹤道教程](https://input.tansongchen.com/snow-hedao/advanced#大写连接)、[冰雪鹤拼教程](https://input.tansongchen.com/snow-hepin/advanced#大写连接)和[冰雪鹮道教程](https://input.tansongchen.com/snow-huandao/advanced#大写连接)。键位图底部的大写横表从同一配置生成。
 
 单字 `[` 的字桶序为「是→上」。大写「时→是」位于冰雪鹤道、冰雪鹤拼的 `V` 与冰雪鹮道的 `S`；两种连接入口分别处理，均不读取或写入普通词码学习。
 

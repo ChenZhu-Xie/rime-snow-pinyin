@@ -6,10 +6,7 @@
 
 冰雪拼音是一系列基于 [Rime](https://rime.im) 的中文输入方案，涵盖音码、音形码和形码，通过顶功、并击和个性化词频提升输入效率。
 
-[使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://github.com/rimeinn/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
-
-> [!TIP]
-> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部两行说明下方。
+[使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://gitee.com/xie-chenzhu/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
 
 ## 输入方案
 
@@ -39,7 +36,7 @@
 ## 下载安装
 
 1. 安装所在平台的 Rime 前端，例如 Windows 小狼毫、macOS 或 Linux 小企鹅、iOS 或 Android 元书、Android 同文、HarmonyOS 超越输入法；下载入口见[使用文档](https://input.tansongchen.com/#下载安装)。
-2. 从[发布页面](https://github.com/rimeinn/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。
+2. 从[发布页面](https://gitee.com/xie-chenzhu/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。
 3. 在 `default.custom.yaml` 的 `patch/schema_list` 中加入所需方案，执行「重新部署」，再从方案选单中选择。
 
 例如，启用冰雪四拼和冰雪三拼：
@@ -58,6 +55,9 @@ patch:
 已有同一轮发布主包的用户，也可将 `snow-pinyin-extra.zip` 解压合并到主包所在的用户文件夹，并把所需的 `schema_id` 加入上述列表后重新部署。extra 不能单独安装；元书分别下载或导入两个 ZIP 时，不应假定它们会自动合并到同一目录。仅安装主包即可使用原有五套方案。手机皮肤共用，无需另装番外皮肤包。
 
 冰雪四拼、冰雪三拼和冰雪键道可用 `u` 引导部件全拼反查，例如输入 `uwangyan` 查「琰」（王＋炎），候选旁显示 `yan3`；冰雪清韵用反引号引导，例如 `` `wangyan ``。此入口同时保留原有笔画反查，冰雪清韵还可查拼音。部件词库来自 [rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin)，发布包已包含所需文件。
+
+> [!TIP]
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部两行说明下方。
 
 ## 手机皮肤
 
