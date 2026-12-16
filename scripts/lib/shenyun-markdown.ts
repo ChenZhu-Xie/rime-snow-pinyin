@@ -294,6 +294,10 @@ export function linkShenyunTerms(
 }
 
 export function linkReadmeFiles(markdown: string, host: LinkHost) {
+	const schemaBranch =
+		markdown.match(
+			/https:\/\/github\.com\/ChenZhu-Xie\/rime-snow-pinyin\/blob\/(main|send|send_prepare)\/snow_[a-z]+\.schema\.yaml/u,
+		)?.[1] ?? "main";
 	const benchmark =
 		host === "gitee"
 			? "https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/a7_CKT_R11.html"
@@ -303,6 +307,15 @@ export function linkReadmeFiles(markdown: string, host: LinkHost) {
 	return markdown
 		.replace(/(?<!\[)`snow_hedao`/gu, "[`snow_hedao`](snow_hedao.schema.yaml)")
 		.replace(/(?<!\[)`snow_hepin`/gu, "[`snow_hepin`](snow_hepin.schema.yaml)")
+		.replace(/^\|.*$/gmu, (row) =>
+			row.replace(
+				/\[`(snow_[a-z]+)`\]\([^\n)]*\)|`(snow_[a-z]+)`/gu,
+				(_match, linked: string | undefined, bare: string | undefined) => {
+					const schema = linked ?? bare;
+					return `[\`${schema}\`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/${schemaBranch}/${schema}.schema.yaml)`;
+				},
+			),
+		)
 		.replace(
 			/(?<!\[)`SNOW-SHENYUN-21X26-PRODUCTION`/gu,
 			"[`SNOW-SHENYUN-21X26-PRODUCTION`](config/shenyun-21x26-mapping.json)",

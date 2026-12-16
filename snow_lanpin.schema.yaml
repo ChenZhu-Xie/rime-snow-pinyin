@@ -8,6 +8,7 @@ schema:
   name: 冰雪兰拼
   version: "0.3.14"
   author:
+    - 谢尘竹 <chzh_xie@foxmail.com>
     - 谭淞宸 <i@tansongchen.com>
   description: |
     带调拼音词顶功输入方案
