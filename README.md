@@ -4,10 +4,17 @@
 
 [简体中文](#简体中文) · [English](#english) · [繁體中文](#繁體中文) · [下载 Release](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)
 
+> [!NOTE]
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
+>
+> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键，以及本方案大写连字、结构略码等功能的按键与对应文字；输入过程中也能查看，再按一次隐藏。全部十一套方案支持；macOS 使用 Control（⌃）。详见[快捷键表](docs/desktop-shortcuts.md)，首次安装或更新请使用[新版桌面安装包](#安装包与手机皮肤)。
+
 <a id="简体中文"></a>
 ## 简体中文
 
 配方： ℞ **snow-pinyin**
+
+本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于六套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
@@ -19,23 +26,59 @@
 
 ### 输入方案
 
-本仓库提供以下五个主方案，以及缩进标注的六个番外方案，点击名称查看教程：
+各方案教程见下方的主方案与番外方案入口，更多文档见[方案入口总览](https://github.com/ChenZhu-Xie/input/tree/send#方案入口)；本仓库实际发布的十一套方案及其联系见[方案关系总表](#方案关系总表)。
 
-↪️ 标记兰系，🪽 标记鹤系，🎵 表示声调合入双拼第二码。
+#### 主方案入口
+
+| 方案 | 主要特点 | 文档 |
+| --- | --- | --- |
+| 🍀 冰雪四拼 | 带调音码，以词为单位，支持顶功输入 | [教程](https://input.tansongchen.com/snow4/) |
+| 🔱 冰雪三拼 | 使用声调取代键道辅助码，以词为单位 | [教程](https://input.tansongchen.com/snow3/) |
+| ✌️ 冰雪二拼 | 带调拼音与字根辅助相结合，提供多种顶功模式 | [教程](https://input.tansongchen.com/snow2/) |
+| 🤝 冰雪一拼 | 双手并击输入带调音节，采用顶功规则 | [教程](https://input.tansongchen.com/snow1/) |
+| 🎹 冰雪键道 | 基于星空键道，提供自动造词、动态码长与动态调频 | [教程](https://input.tansongchen.com/snow-jiandao/) |
+| 🎐 冰雪清韵 | 音码词语与形码单字相结合，采用前缀码 | [教程](https://input.tansongchen.com/snow-qingyun/) |
+| 🌸 冰雪飞花 | 以声母和字根编码，提供多种顶功模式 | [教程](https://input.tansongchen.com/snow-feihua/) |
+
+上表为主方案教程入口；本仓库当前收录冰雪四拼、冰雪三拼、冰雪一拼、冰雪键道和冰雪清韵，尚未打包冰雪二拼与冰雪飞花。
+
+#### 番外方案入口
+
+| 方案 | 主要特点 | 文档 |
+| --- | --- | --- |
+| 🌺 冰雪兰拼 | 使用声调取代兰道辅助码，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-lanpin/index.md) |
+| 🌺 冰雪兰道 | 基于冰雪键道，重排双拼至没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-landao/index.md) |
+| 🎵 冰雪莲道 | 基于兰道声母，韵母带调，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-liandao/index.md) |
+| 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-hepin/index.md) |
+| 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-hedao/index.md) |
+| 🎵 冰雪鹮道 | 极低记忆量、小键域的带调双拼，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-huandao/index.md) |
+
+六套番外均随本仓库发布；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪莲道](docs/liandao.md)和[冰雪鹮道](docs/huandao.md)。
+
+#### 方案关系总表
+
+下表按衍生关系排列本仓库当前发布的十一套方案，缩进表示方案之间的联系，`schema_id` 可用于启用对应方案；共用布局、辅码差别与带调变体见表后说明。
 
 | 方案 | 特点 | schema_id |
 | --- | --- | --- |
-| [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
-| [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
-| &emsp;↪️ [冰雪兰拼](docs/landao.md) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
-| &emsp;🪽 [冰雪鹤拼](docs/hedao.md) | 二码无调、三码带调音节无重的兰拼<br>（廿六双拼的顶功版） | [`snow_hepin`](snow_hepin.schema.yaml) |
-| [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
-| [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
-| &emsp;↪️ [冰雪兰道](docs/landao.md) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
-| &emsp;&emsp;&emsp;🎵 [冰雪莲道](docs/liandao.md) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
-| &emsp;🪽 [冰雪鹤道](docs/hedao.md) | 相同鹤拼布局、399 音节无重的兰道<br>（声笔小鹤的加强版） | [`snow_hedao`](snow_hedao.schema.yaml) |
-| &emsp;&emsp;&emsp;🎵 [冰雪鹮道](docs/huandao.md) | 带调双拼的鹤道，最低记忆量<br>（最小 21×26 键域的二拼） | `snow_huandao` |
-| [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
+| 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
+| 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
+| &#x2004;├─ 🌺 [冰雪兰拼](https://github.com/ChenZhu-Xie/input/blob/send/snow-lanpin/index.md) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
+| &#x2004;└─ 🪽 [冰雪鹤拼](https://github.com/ChenZhu-Xie/input/blob/send/snow-hepin/index.md) | 二码无调、三码带调音节无重的兰拼 | `snow_hepin` |
+| 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
+| 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
+| &#x2004;├─ 🌺 [冰雪兰道](https://github.com/ChenZhu-Xie/input/blob/send/snow-landao/index.md) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
+| &#x2004;│　  └─ 🎵 [冰雪莲道](https://github.com/ChenZhu-Xie/input/blob/send/snow-liandao/index.md) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
+| &#x2004;└─ 🪽 [冰雪鹤道](https://github.com/ChenZhu-Xie/input/blob/send/snow-hedao/index.md) | 相同鹤拼布局、399 音节无重的兰道 | `snow_hedao` |
+| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://github.com/ChenZhu-Xie/input/blob/send/snow-huandao/index.md) | 带调双拼的鹤道，最低记忆量 | `snow_huandao` |
+| 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
+
+> [!NOTE]
+> 🌺 标记兰系，🪽 标记鹤系，🎵 表示声调合入双拼第二码。
+>
+> - 🪽 冰雪鹤拼是[廿六双拼](https://github.com/arsenali/rime-triple-pinyin-lishi26)的顶功版。
+> - 🪽 冰雪鹤道是[声笔小鹤](https://sbxlm.github.io/sbxh/)的加强版。
+> - 🎵 冰雪鹮道是 21×26 尺寸的[冰雪二拼](https://input.tansongchen.com/snow2/)。
 
 六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 10aaf1dda23f 21×21，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。
 
@@ -1034,6 +1077,8 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 
 Recipe: ℞ **snow-pinyin**
 
+This fork focuses on developing and evaluating the six additional schemes, maintains compatibility and upgrades for the five bundled main schemes, and feeds applicable fixes and improvements back to the main schemes. See the [scheme entries and relationship table](#输入方案).
+
 The [current 5,500-character benchmark](reports/5500字_当前生产方案复测.md) compares eight double-pinyin schemes, Snow Four-Code, Snow Qingyun, and two external baselines. See the [benchmark notes](docs/benchmark-5500-refresh.md) for shortcut handling, cache reuse, and validation of optimizations.
 
 [Snow Pinyin](https://input.tansongchen.com) is a family of Mandarin-based Chinese input methods. It combines phonetic information, discrete optimization, top-up coding, and adaptive learning for natural, efficient, and personalized input. The five main schemes are [Snow Four-Code](https://input.tansongchen.com/snow4/), [Snow Three-Code](https://input.tansongchen.com/snow3/), [Snow One-Code](https://input.tansongchen.com/snow1/), [Snow KeyTao](https://input.tansongchen.com/snow-jiandao/), and [Snow Qingyun](https://input.tansongchen.com/snow-qingyun/). The six additional schemes are [冰雪兰拼 and 冰雪兰道](docs/landao.md), [冰雪鹤拼 and 冰雪鹤道](docs/hedao.md), [冰雪莲道](docs/liandao.md), and [冰雪鹮道](docs/huandao.md).
@@ -1769,6 +1814,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 ## 繁體中文
 
 配方： ℞ **snow-pinyin**
+
+本倉庫專注於六套番外方案的設計、實作與評測，同時維護原有五套主方案的相容與升級，也會將適用的通用修復與功能改進回饋給主方案；各方案的教程入口與衍生關係見[輸入方案](#输入方案)。
 
 目前十二套方案的 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
