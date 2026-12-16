@@ -393,7 +393,7 @@ patch:
     - { when: always, accept: "Control+q", toggle: unicode }
     - { when: composing, accept: bracketright, send: Page_Down }
     - { when: composing, accept: bracketleft, send: Page_Up }
-  menu/alternative_select_keys: null
+  menu/alternative_select_keys: "_23890"
   # combo_popping 会吞掉 o，所以 lua 翻译器的命令改用 i 引导，和符号一致
   lua/input: "i"
   translator/shape_elements: snow_xingpang

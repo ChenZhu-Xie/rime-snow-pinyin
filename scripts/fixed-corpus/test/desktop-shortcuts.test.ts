@@ -18,6 +18,11 @@ test("全部十一套方案启用 Ctrl+F，统计在首位，帮助早于并击�
 	for (const schema of shortcutSchemas) {
 		const file = `${schema}.schema.yaml`;
 		assert.equal(schemaSetting(file, "shortcuts/key"), "Control+f", schema);
+		assert.equal(
+			schemaSetting(file, "menu/alternative_select_keys"),
+			"_23890",
+			schema,
+		);
 		const processors = schemaSetting(file, "engine/processors") as string[];
 		assert.equal(processors[0], "lua_processor@*snow.statistics*processor");
 		const index = processors.indexOf("lua_processor@*snow.keymap*shortcuts");
@@ -47,7 +52,8 @@ test("快捷键表按方案真实模块和绑定筛选，不向一拼、清韵�
 	const yipin = all("snow_yipin");
 	assert.ok(yipin.some((row) => row.keys === "jio 并击"));
 	assert.ok(!yipin.some((row) => /打开输入历史|键位图|反查/.test(row.action)));
-	assert.ok(yipin.some((row) => row.keys === "1 / 2 / 3 / 4 / 5 / 6"));
+	assert.ok(yipin.some((row) => row.keys === "2 / 3 / 8 / 9 / 0"));
+	assert.ok(!yipin.some((row) => row.keys === "1 / 2 / 3 / 4 / 5 / 6"));
 	const qingyun = all("snow_qingyun");
 	assert.ok(
 		qingyun.some((row) => row.keys === "`" && row.action === "打开输入历史"),
