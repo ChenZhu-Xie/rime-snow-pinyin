@@ -3,6 +3,12 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { Resvg } from "@resvg/resvg-js";
+import { uppercaseSections } from "../../lib/desktop-uppercase";
+import {
+	uppercaseDetailPages,
+	uppercaseDetailSvg,
+} from "../../lib/keymap-uppercase";
 import { load } from "js-yaml";
 import { keymapLinkColorDistance } from "../../lib/keymap-link-colors";
 import { makeHamsterSkin } from "../../skin/hamster";
@@ -175,7 +181,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			keyInfos: [[{ action: "e" }, { action: "v" }]],
 		},
 	});
-	assert.equal(Object.keys(keyboards).length, 11);
+	assert.equal(Object.keys(keyboards).length, 18);
 	assert.deepEqual(
 		keyboards.keymaps.keyInfos.map((row) => row.map((key) => key.label)),
 		[
@@ -971,4 +977,98 @@ test("scheme initialization reuses the desktop helper without launching a proces
 	assert.doesNotMatch(init, /launch\(env\)/u);
 	assert.match(processor, /env\.command_path \.\. "\.alive"/u);
 	assert.match(processor, /not helper_alive\(env\)/u);
+});
+
+test("大写表完整位于键位图底部图例之后，手机详情保留全部按键", () => {
+	for (const [schema] of schemes) {
+		const id = schema.replace(".schema.yaml", "");
+		const svg = read(`lua/snow/keymaps/${id}.svg`);
+		const sections = uppercaseSections(id);
+		const bands = [
+			...svg.matchAll(
+				/<g aria-label="[^"]+" data-uppercase-kind="([^"]+)">([\s\S]*?)<\/g>/gu,
+			),
+		];
+		assert.equal(bands.length, sections.length);
+		assert.ok(
+			svg.indexOf("data-uppercase-kind=") > svg.indexOf('<text x="24" y="559"'),
+		);
+		const height = Number(svg.match(/viewBox="0 0 1040 ([\d.]+)"/)?.[1]);
+		for (const [index, section] of sections.entries()) {
+			const band = bands[index];
+			assert.equal(band[1], section.kind);
+			assert.ok(Number(band[2].match(/<rect x="24" y="([\d.]+)"/)?.[1]) >= 590);
+			const keys = [
+				...band[2].matchAll(
+					/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([A-Z])<\/text>/gu,
+				),
+			];
+			assert.deepEqual(
+				keys.map((key) => key[3]),
+				section.keys,
+			);
+			assert.ok(new Set(keys.map((key) => key[2])).size <= 1);
+			assert.ok(
+				keys.every(
+					(key, i) => i === 0 || Number(key[1]) > Number(keys[i - 1][1]),
+				),
+			);
+		}
+		assert.ok(
+			[...svg.matchAll(/<text[^>]* y="([\d.]+)"/gu)].every(
+				(match) => Number(match[1]) < height - 8,
+			),
+		);
+		for (const { image, section } of uppercaseDetailPages(id)) {
+			const detail = uppercaseDetailSvg(id, section.kind);
+			assert.deepEqual(
+				[...detail.matchAll(/data-uppercase-key="([A-Z])"/gu)].map(
+					(match) => match[1],
+				),
+				section.keys,
+			);
+			const png = readFileSync(join(root, `lua/snow/keymaps/${image}.png`));
+			assert.equal(png.readUInt32BE(16), 1100);
+			assert.ok(png.readUInt32BE(20) >= 590);
+			const rendered = new Resvg(detail, {
+				font: { loadSystemFonts: false },
+			}).render();
+			assert.ok(rendered.height >= 590);
+		}
+	}
+});
+
+test("元书与同文完整图、详情页下滑循环且上滑均返回输入", () => {
+	const keyboards = withKeymaps({
+		pinyin: {
+			colorful: false,
+			label: true,
+			keyInfos: [[{ action: "e" }, { action: "v" }]],
+		},
+	});
+	const trime = makeTrimeSkin("test", keyboards);
+	for (const [schema] of schemes) {
+		const id = schema.replace(".schema.yaml", "");
+		const images = [id, ...uppercaseDetailPages(id).map((page) => page.image)];
+		for (const [index, image] of images.entries()) {
+			const key = keyboards[`keymap_${image}`].keyInfos[0][0];
+			const hamster = makeHamsterSkin({
+				...keyboards[`keymap_${image}`],
+				dark: false,
+			});
+			const hamsterKey = hamster[`${image}_image`] as {
+				swipeUpAction: unknown;
+				swipeDownAction?: unknown;
+			};
+			assert.deepEqual(hamsterKey.swipeUpAction, { keyboardType: "pinyin" });
+			const trimeKey = trime.preset_keyboards[`keymap_${image}`].keys[0];
+			assert.equal(trime.preset_keys[trimeKey.swipe_up!].select, "pinyin");
+			if (images.length > 1) {
+				const next = `keymap_${images[(index + 1) % images.length]}`;
+				assert.equal(key.down, `!${next}`);
+				assert.deepEqual(hamsterKey.swipeDownAction, { keyboardType: next });
+				assert.equal(trime.preset_keys[trimeKey.swipe_down!].select, next);
+			} else assert.equal(key.down, undefined);
+		}
+	}
 });

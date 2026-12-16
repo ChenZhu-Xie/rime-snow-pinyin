@@ -12,9 +12,7 @@ Windows 小狼毫、macOS 鼠须管和 Linux Fcitx／IBus 下，在中文模式�
 
 表格从各方案的仓库默认配置读取处理器、翻译器、按键绑定和继承关系，按实际功能筛选：冰雪一拼显示功能并击，不显示输入历史、反查或键位图；十一套方案均用空格确认当前高亮候选、`2/3/8/9/0` 选择本页第 2～6 项。冰雪清韵显示 `Shift+Tab` 临时单字切换，不显示简繁开关；八套双拼区分四主码词长直选规则和单字连接条件。
 
-六组快捷键下方使用浅蓝底的独立横表，大写键横向排列，对应文字放在下方：冰雪鹤道、冰雪鹤拼、冰雪鹮道按各自配置列出 21 个大写后置连字键的「匹配字桶」和「兜底追加」。同格并列字属于同一字桶，`→` 表示前桶无完整匹配时依次回退，`—` 表示该键只做兜底追加。
-
-冰雪四拼另外列出大写结构略码的生成形式，如「词的词」「词着词着」；冰雪鹤道、冰雪鹤拼、冰雪鹮道也列出关闭「大写连接」后可用的结构略码。其他方案注明大写补韵、续写或并击用途，不套用固定后接字。
+各方案的大写连字与结构略码列在 `e`／`v` [键位图](keymaps.md)底部两行说明下方，可与快捷键表同时查看。
 
 表格提供默认配置参考，不实时读取用户的 `.custom.yaml`；自定义按键以实际部署结果为准。
 
@@ -39,7 +37,7 @@ patch:
 
 ## 开发与验证
 
-默认数据与分组逻辑位于 `scripts/lib/desktop-shortcuts.ts`，大写横表逻辑位于 `scripts/lib/desktop-uppercase.ts`，从 `config/connector-trial.json` 和 `lua/snow/abbreviation.lua` 读取字表与插字略码，SVG 生成器为 `scripts/generate-desktop-shortcuts.ts`；运行 `just desktop-shortcuts` 重建十一份表格，运行 `just desktop-shortcuts --check` 检查一致性，不生成移动皮肤资源。
+默认数据与分组逻辑位于 `scripts/lib/desktop-shortcuts.ts`，SVG 生成器为 `scripts/generate-desktop-shortcuts.ts`；运行 `just desktop-shortcuts` 重建十一份表格，运行 `just desktop-shortcuts --check` 检查一致性，不生成移动皮肤资源。
 
 ```powershell
 lua spec/desktop_shortcuts.test.lua

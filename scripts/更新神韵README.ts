@@ -781,7 +781,7 @@ ${zhtBenchmark}
 `;
 	let replaced = markdown
 		.replace(
-			/^### (?:RC26-39a5bfdc045342cd|FINAL_M2_D2_CGX) 21×26 双拼\n[\s\S]*?(?=^### 快捷键$)/mu,
+			/^### (?:RC26-39a5bfdc045342cd|FINAL_M2_D2_CGX) 21×26 双拼\n[\s\S]*?(?=^### (?:英数编码补充|快捷键)$)/mu,
 			zh,
 		)
 		.replace(

@@ -248,43 +248,13 @@ test("结构略码横表区分开关模式，其他方案不显示固定连字",
 	}
 });
 
-test("每个分组只出现一次，大写键横排，十一份 SVG 与生成器一致且可实际栅格化", () => {
+test("每个分组只出现一次，快捷键表不含大写横表，十一份 SVG 与生成器一致且可实际栅格化", () => {
 	for (const schema of shortcutSchemas) {
 		const groups = shortcutGroups(schema);
 		assert.equal(groups.length, 6);
 		assert.equal(new Set(groups.map((group) => group.title)).size, 6);
 		const svg = shortcutSvg(schema);
-		const bands = [
-			...svg.matchAll(
-				/<g aria-label="[^"]+" data-uppercase-kind="([^"]+)">([\s\S]*?)<\/g>/gu,
-			),
-		];
-		const sections = uppercaseSections(schema);
-		assert.equal(bands.length, sections.length);
-		for (const [index, section] of sections.entries()) {
-			const band = bands[index];
-			assert.equal(band[1], section.kind);
-			assert.match(band[2], /fill="#eef3f6"/);
-			const keys = [
-				...band[2].matchAll(
-					/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([A-Z])<\/text>/gu,
-				),
-			];
-			assert.deepEqual(
-				keys.map((key) => key[3]),
-				section.keys,
-			);
-			assert.ok(
-				new Set(keys.map((key) => key[2])).size <= 1,
-				"大写键应位于同一横行",
-			);
-			assert.ok(
-				keys.every(
-					(key, i) => i === 0 || Number(key[1]) > Number(keys[i - 1][1]),
-				),
-				"大写键应从左向右排列",
-			);
-		}
+		assert.doesNotMatch(svg, /data-uppercase-kind=/);
 		assert.equal(
 			readFileSync(join(ROOT, "lua/snow/shortcuts", `${schema}.svg`), "utf8"),
 			svg,

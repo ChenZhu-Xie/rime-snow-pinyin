@@ -1,3 +1,4 @@
+import { uppercaseDetailPages } from "../lib/keymap-uppercase";
 import type { KeyboardCollection } from "./types";
 
 const keymapRows = [
@@ -21,6 +22,16 @@ const keymapRows = [
 export const keymapSchemes = keymapRows.flat();
 
 export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
+	const pages = keymapSchemes.flatMap(([id]) =>
+		[id, ...uppercaseDetailPages(id).map((page) => page.image)].map(
+			(image, index, images) => ({
+				image,
+				next:
+					images.length > 1 ? images[(index + 1) % images.length] : undefined,
+			}),
+		),
+	);
+
 	return {
 		...keyboards,
 		keymaps: {
@@ -36,7 +47,7 @@ export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
 			),
 		},
 		...Object.fromEntries(
-			keymapSchemes.map(([id]) => [
+			pages.map(({ image: id, next }) => [
 				`keymap_${id}`,
 				{
 					colorful: false,
@@ -48,6 +59,9 @@ export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
 								name: `${id}_image`,
 								image: id,
 								up: "!pinyin",
+								...(next
+									? { down: `!keymap_${next}`, downLabel: "大写键" }
+									: {}),
 								hold: "#空操作",
 							},
 						],

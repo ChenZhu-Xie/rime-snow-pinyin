@@ -4,11 +4,6 @@
 
 [简体中文](#简体中文) · [English](#english) · [繁體中文](#繁體中文) · [下载 Release](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)
 
-> [!NOTE]
-> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
->
-> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键，以及本方案大写连字、结构略码等功能的按键与对应文字；输入过程中也能查看，再按一次隐藏。全部十一套方案支持；macOS 使用 Control（⌃）。详见[快捷键表](docs/desktop-shortcuts.md)，首次安装或更新请使用[新版桌面安装包](#安装包与手机皮肤)。
-
 <a id="简体中文"></a>
 ## 简体中文
 
@@ -68,12 +63,12 @@
 | 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
 | 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
 | &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
-| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | `snow_hepin` |
+| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | [`snow_hepin`](snow_hepin.schema.yaml) |
 | 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
 | 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
 | &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
 | &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
-| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | `snow_hedao` |
+| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](snow_hedao.schema.yaml) |
 | &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | `snow_huandao` |
 | 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
 
@@ -96,7 +91,7 @@
 
 桌面端将通用包内容合并到现有 Rime 用户目录，不另套仓库目录，也不要删除个人补丁和用户词典；启用方案后重新部署。源码克隆或 GitHub 的源码 ZIP 不含发布时注入的桌面 helper；源码安装还须初始化部件反查依赖、生成运行时索引，构建方法见[键位图](docs/keymaps.md)，安装包划分见[发布与安装包](docs/release.md)。
 
-三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格及九张键位图，从同一发布页面下载：
+三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格、九张完整键位图及大写键详情页，从同一发布页面下载：
 
 | 前端 | 下载文件 | 使用方式 |
 | --- | --- | --- |
@@ -128,6 +123,11 @@
 例如，部件「王＋炎」连续写成 `wangyan`，上述九套以 `u` 引导部件反查的方案输入 `uwangyan` 可查「琰」；冰雪清韵输入 `` `wangyan``。候选注释显示目标字拼音，如 `yan3`。上述以 `a` 引导的方案可输入 `ashi` 按拼音反查「是」；`ueiuoa` 是使用 `eiuoa` 笔画序方案的「横竖撇点折」反查。冰雪清韵对应输入 `` `shi`` 与 `` `eiuoa``。
 
 部件词库来自 [rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin)，发布包已包含所需文件。直接把源码仓库作为 Rime 用户目录时，先初始化子模块并运行 `bun scripts/link.ts link`，再重新部署以生成部件词典。
+
+> [!NOTE]
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
+>
+> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十一套方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
 
 ### FINAL_M2_D2_CGX 21×26 双拼
 
@@ -875,7 +875,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 以下集中列出方案层快捷键；公共编辑与翻页键由各方案继承，历史和方案固定词等功能只在加载相应模块的方案中出现。
 
-Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏；下方另有浅蓝底的大写键横表，列出本方案的后置连字字桶与兜底字、结构略码或大写编码用途。全部十一套方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
+Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏。各方案的后置连字字桶与兜底字、结构略码或大写编码用途，列在 `e`／`v` 键位图底部两行说明下方的浅蓝横表中。全部十一套方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
 
 #### 候选选择与翻页
 
@@ -1096,7 +1096,10 @@ The [current 5,500-character benchmark](reports/5500字_当前生产方案复测
 
 Download `snow-pinyin-full.zip` to install all eleven schemes. The main ZIP contains five schemes; the extra ZIP requires the main package from the same release and must be extracted into the same Rime user directory. Mobile skins are installed separately, and HarmonyOS Beyond uses the dedicated `snow-pinyin-chaoyue.zip`; see [package details](docs/release.md).
 
-On Windows, macOS and Linux, `Ctrl+F` toggles the current scheme's grouped [shortcut sheet](docs/desktop-shortcuts.md) in Chinese mode, including during composition; on macOS, Ctrl means Control, not Command. The [shortcut reference](#快捷键) also covers uppercase append buckets and the context-dependent `[` / `]` keys; the [additional letter and numeral tables](#英数编码补充) cover the classic and toned schemes. In English mode, modified shortcuts pass through to the foreground application except the binding that returns to Chinese mode.
+> [!NOTE]
+> **On desktop, remember `Ctrl+F`: open the current scheme’s shortcut sheet whenever needed.**
+>
+> In Chinese mode on Windows, macOS and Linux, `Ctrl+F` toggles the grouped [shortcut sheet](docs/desktop-shortcuts.md), including during composition. All eleven schemes support it; macOS uses Control (⌃). Uppercase connector and abbreviation tables appear below the bottom legends of the `e` / `v` [keymap](docs/keymaps.md). See the [shortcut reference](#快捷键) for individual operations and [package details](docs/release.md) for installation.
 
 ### FINAL_M2_D2_CGX 21×26 double pinyin
 
@@ -1414,7 +1417,7 @@ This table uses frozen data for the four current production layouts, with KeyTao
 
 Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
 
-| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) | Better |
+| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) | Better |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | Lower within one ledger; no M-R2/M-T1 ranking |
 | All/written/traditional-initial/final disorder A/I/D/V [2](#en-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
@@ -1837,7 +1840,10 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 下載 `snow-pinyin-full.zip` 可一次安裝十一套方案；主包含五套，extra 須與同輪主包合併至同一 Rime 使用者目錄，手機主題另行安裝。鴻蒙超越使用專用 `snow-pinyin-chaoyue.zip`，詳見[安裝包說明](docs/release.md)。
 
-Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目前方案的[分組快捷鍵表](docs/desktop-shortcuts.md)，輸入過程中也可查看；macOS 使用 Control 而非 Command。[快捷鍵說明](#快捷键)另有大寫後置連字表，以及 `[`／`]` 在不同編碼、候選與模式下的功能；經典與帶調方案的英數碼見[補充表](#英数编码补充)。西文模式除切回中文的綁定外，修飾鍵組合交給前景應用。
+> [!NOTE]
+> **桌面端先記住 `Ctrl+F`：隨時查看目前方案的快捷鍵總表。**
+>
+> Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分組的[快捷鍵表](docs/desktop-shortcuts.md)；輸入過程中也能查看，再按一次隱藏。全部十一套方案支援；macOS 使用 Control（⌃）。各方案的大寫連字與結構略碼列在 `e`／`v` [鍵位圖](docs/keymaps.md)底部說明下方。各項操作見[快捷鍵說明](#快捷键)，安裝見[安裝包說明](docs/release.md)。
 
 ### FINAL_M2_D2_CGX 21×26 雙拼
 
@@ -2155,7 +2161,7 @@ Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目
 
 獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
 
-| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) | 何者為佳 |
+| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) | 何者為佳 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | 同帳本越低越好；不跨 M-R2／M-T1 |
 | 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V [2](#zht-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
@@ -2231,9 +2237,9 @@ Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目
 | 四碼五截面平均跨詞長受影響率 [72](#zht-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 | 四碼五截面平均跨詞長首選損失率 [73](#zht-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 
-★★／★：無調方案中除首道 [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
+★★／★：無調方案中除[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
 
-CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
 
 #### 本表指標註釋（繁體中文）
 

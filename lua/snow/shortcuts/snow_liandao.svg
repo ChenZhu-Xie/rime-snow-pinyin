@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1271" viewBox="0 0 1800 1271" role="img" aria-labelledby="title"><title id="title">冰雪莲道 · 快捷键</title><rect width="1800" height="1271" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif"><g aria-label="候选选择与翻页"><rect x="24" y="104" width="573.3333333333334" height="520" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1183" viewBox="0 0 1800 1183" role="img" aria-labelledby="title"><title id="title">冰雪莲道 · 快捷键</title><rect width="1800" height="1183" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif"><g aria-label="候选选择与翻页"><rect x="24" y="104" width="573.3333333333334" height="520" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
 <text x="40" y="132" font-size="19" fill="#46675e" font-weight="bold">候选选择与翻页</text>
 <rect x="32" y="150" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
 <text x="42" y="173" font-size="16" fill="#755437" font-weight="600">Space</text>
@@ -203,11 +203,7 @@
 <text x="1427.6666666666667" y="933" font-size="16" fill="#343d46" font-weight="normal">单字预览「是→上」连接；可补辅撤销</text>
 <text x="1427.6666666666667" y="955" font-size="13" fill="#737d84" font-weight="normal">单字候选</text>
 </g>
-<g aria-label="本方案的大写键用途" data-uppercase-kind="coding"><rect x="24" y="1132" width="1752" height="74" rx="10" fill="#eef3f6" stroke="#b7cbd6"/>
-<text x="40" y="1160" font-size="20" fill="#3f5965" font-weight="bold">本方案的大写键用途</text>
-<text x="40" y="1192" font-size="14" fill="#5a6e77" font-weight="normal">大写韵键用于三字及以上简拼补韵，四声母后可大写续写长词，没有固定的大写后接字。</text>
-</g>
 <text x="28" y="40" font-size="27" fill="#343d46" font-weight="bold">冰雪莲道 · 快捷键</text>
 <text x="28" y="73" font-size="16" fill="#68766f" font-weight="normal">中文模式可随时查看 · 分组列出本方案默认功能 · 灰字为使用条件</text>
-<text x="28" y="1235" font-size="14" fill="#68766f" font-weight="normal">再次按唤起键隐藏 · 浮窗获得焦点后 Esc / 右键关闭 · 左键拖动 · 滚轮缩放</text>
-<text x="28" y="1257" font-size="14" fill="#68766f" font-weight="normal">macOS 的 Ctrl 指 Control（⌃）；本表为仓库默认值，用户自定义绑定以实际配置为准。</text></g></svg>
+<text x="28" y="1147" font-size="14" fill="#68766f" font-weight="normal">再次按唤起键隐藏 · 浮窗获得焦点后 Esc / 右键关闭 · 左键拖动 · 滚轮缩放</text>
+<text x="28" y="1169" font-size="14" fill="#68766f" font-weight="normal">macOS 的 Ctrl 指 Control（⌃）；本表为仓库默认值，用户自定义绑定以实际配置为准。</text></g></svg>

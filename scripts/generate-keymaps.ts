@@ -7,6 +7,11 @@ import {
 	resolveMappingLinkColors,
 } from "./lib/keymap-link-colors";
 import { encodeQuantizedPng } from "./lib/png";
+import {
+	keymapUppercase,
+	uppercaseDetailPages,
+	uppercaseDetailSvg,
+} from "./lib/keymap-uppercase";
 
 type Mapping = {
 	initialMap: Record<string, string>;
@@ -1011,7 +1016,9 @@ function render(diagram: Diagram) {
 	const foregroundLegend = diagram.keyTones
 		? "同韵组跨排同色 · 0＝轻声；笔画绿框、单辅键码根棕、双辅键码根紫。"
 		: "Morandi semantic map · 韵母前景色按 i/u/ü/a/e/o/*n/*ng 音系族分组";
-	return `<svg xmlns="http://www.w3.org/2000/svg" class="keysvg nf4-keysvg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">${semanticPatterns}<title id="title">${escapeXml(diagram.title)}键位映射图</title><desc id="desc">${escapeXml(diagram.subtitle)}</desc><rect width="${width}" height="${height}" rx="14" fill="#f5f2ec"/>${text(24, 34, diagram.title, { size: 23, fill: "#445650", weight: 760 })}${text(24, 58, diagram.subtitle, { size: 13, fill: "#767a73" })}${groups.join("")}${text(24, 535, semanticLegend, { size: 14, fill: "#5f5862" })}${text(24, 559, foregroundLegend, { size: 12, fill: "#74717a" })}</svg>\n`;
+	const uppercase = keymapUppercase(diagram.filename, width, height);
+	const imageHeight = uppercase.bottom + 8;
+	return `<svg xmlns="http://www.w3.org/2000/svg" class="keysvg nf4-keysvg" viewBox="0 0 ${width} ${imageHeight}" role="img" aria-labelledby="title desc">${semanticPatterns}<title id="title">${escapeXml(diagram.title)}键位映射图</title><desc id="desc">${escapeXml(diagram.subtitle)}</desc><rect width="${width}" height="${imageHeight}" rx="14" fill="#f5f2ec"/>${text(24, 34, diagram.title, { size: 23, fill: "#445650", weight: 760 })}${text(24, 58, diagram.subtitle, { size: 13, fill: "#767a73" })}${groups.join("")}${text(24, 535, semanticLegend, { size: 14, fill: "#5f5862" })}${text(24, 559, foregroundLegend, { size: 12, fill: "#74717a" })}${uppercaseDetailPages(diagram.filename).length ? text(24, 581, "手机：下滑查看大写键详情，上滑返回中文键盘。", { size: 12, fill: "#74717a" }) : ""}${uppercase.svg}</svg>\n`;
 }
 
 function styleInitialLinks(svg: string, mapping?: Mapping) {
@@ -1124,6 +1131,13 @@ for (const diagram of diagrams.filter(
 		new Resvg(svg, { fitTo: { mode: "width", value: 1100 } }).render(),
 	);
 	update(join(outputDirectory, `${diagram.filename}.png`), png);
+	for (const page of uppercaseDetailPages(diagram.filename)) {
+		const detail = uppercaseDetailSvg(diagram.filename, page.section.kind);
+		const detailPng = encodeQuantizedPng(
+			new Resvg(detail, { fitTo: { mode: "width", value: 1100 } }).render(),
+		);
+		update(join(outputDirectory, `${page.image}.png`), detailPng);
+	}
 }
 
 console.log(
