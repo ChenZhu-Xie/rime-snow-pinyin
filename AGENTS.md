@@ -321,26 +321,28 @@ echo '{"diagnostics.groupFileStatus":{"strict":"Any","strong":"Any"},"diagnostic
 
 ## processors 顺序
 
-十一个发布方案共用一套相对顺序，新增或移动处理器时按下表对齐；方案专属组件仍按表中注释增减：
+十一个发布方案按下表保持相对顺序，方案专属组件按注释增减。冰雪一拼的数字选择须先于 `chord_composer`，否则会先上屏首选再输入数字；带空格并击仍由并击处理器处理。
 
 ```yaml
   processors:
     - lua_processor@*snow.statistics*processor
     - ascii_composer
+    - lua_processor@*snow.keymap*shortcuts     # 中文模式查看桌面快捷键表
     - lua_processor@*snow.schema_menu*processor # 仅冰雪一拼；须先于 chord_composer 接收筛选字母
+    - selector                              # 仅冰雪一拼；数字选词先于并击
     - chord_composer                        # 仅冰雪一拼
     - lua_processor@*snow.shape_processor    # 冰雪清韵无
-    - lua_processor@*snow.abbreviation      # 仅冰雪四拼、冰雪鹤道、冰雪鹤拼
-    - lua_processor@*snow.select_character  # 冰雪一拼无
+    - lua_processor@*snow.abbreviation      # 仅冰雪四拼、冰雪鹤道、冰雪鹤拼、冰雪鹮道
+    - lua_processor@*snow.select_character
     - lua_processor@*snow.popping           # 冰雪一拼用 combo_popping
     - recognizer
     - lua_processor@*snow.schema_menu*processor # 除冰雪一拼外的发布方案
-    - lua_processor@*snow.user_dict         # 冰雪一拼无
+    - lua_processor@*snow.user_dict
     - key_binder
     - lua_processor@*snow.editor            # 仅冰雪四拼、冰雪清韵
     - speller
     - punctuator
-    - selector
+    - selector                              # 冰雪一拼已在并击前处理
     - navigator
     - express_editor
 ```
@@ -369,7 +371,7 @@ echo '{"diagnostics.groupFileStatus":{"strict":"Any","strong":"Any"},"diagnostic
 
 ### 验证
 
-改动 processors 后先完成本地静态、生成和语料检查，推送分支，再确认 GitHub Actions 中两个 Mira 版本的全部九份发布方案 spec 均通过；本机不运行 Mira。
+改动 processors 后先确定受影响方案，完成本地静态、生成和语料检查，推送分支，再确认 GitHub Actions 中两个 Mira 版本的相关方案 spec 通过；无法可靠界定影响范围时扩大验证，不为单方案局部改动默认重跑全量。本机不运行 Mira。
 
 手工逐键探查用 `~/Public/librime` build 里的 `rime_console -i`（带 librime-lua）：把仓库 rsync 到临时目录，补上 `default.yaml`／`essay.txt` 和只含待测方案的 `default.custom.yaml`。每行一个按键，非字母键写成 `{bracketleft}`、`{Control+bracketleft}`；输出的 `comp. : [{abc,jianpin}dejx=>得奖]` 会显示当前段的 tag。
 
@@ -421,7 +423,7 @@ echo '{"diagnostics.groupFileStatus":{"strict":"Any","strong":"Any"},"diagnostic
 
 ## 一致性自查
 
-改完任一段落后跑一遍，四个段落都应为 0。它只报「两个组件在不同方案里前后相反」，不报缺组件（多数是刻意的）。
+改完任一段落后跑一遍，四个段落都应为 0。它只报「两个组件在不同方案里前后相反」，不报缺组件（多数是刻意的）；冰雪一拼前置的数字选择是明确例外，不参与跨方案 selector 顺序比较。
 
 ```sh
 python3 - <<'PY'
@@ -432,6 +434,8 @@ for sec in ("processors", "segmentors", "translators", "filters"):
     for s in S:
         m = re.search(r"(?m)^  %s:\n((?:    - .*\n)+)" % sec, open(s + ".schema.yaml").read())
         L[s] = [l.strip()[2:] for l in m.group(1).rstrip("\n").split("\n")]
+        if sec == "processors" and s == "snow_yipin":
+            L[s].remove("selector")
     allc = sorted({c for v in L.values() for c in v})
     bad = [(a, b) for a, b in itertools.combinations(allc, 2)
            if any(a in v and b in v and v.index(a) < v.index(b) for v in L.values())
