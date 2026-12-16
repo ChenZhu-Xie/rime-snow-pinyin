@@ -9,6 +9,7 @@ schema:
   version: "0.3.14"
   author:
     - 谭淞宸 <i@tansongchen.com>
+    - 谢尘竹 <chzh_xie@foxmail.com>
   description: |
     带调拼音词顶功输入方案
     基于键道双拼改编
