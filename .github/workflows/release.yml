@@ -45,9 +45,9 @@ jobs:
         n        }\\n'\nassert function in after and statement in after\nassert after.replace(function,'').replace(statement,'')\
         \ == before, 'macOS runtime differs beyond the reviewed window title'\nhelper_jobs = api('actions/runs/48981205615/jobs?per_page=100')['jobs']\n\
         assert any(j['conclusion']=='success' and j['name']=='键位图 helper（macOS Intel／Apple silicon）' for j in helper_jobs)\n\
-        assert api('git/ref/tags/v0.3.14')['object']['sha'] == '5607667979906e299c6983bf60de6bf0cb61a79d'\nprint('31 non-macOS\
-        \ checks passed; 22 dual-runtime candidates and latency passed. Reusing SHA-pinned macOS helper with reviewed title-only\
-        \ difference.')\nPY"
+        tag = api('git/ref/tags/v0.3.14')['object']\nwhile tag['type'] == 'tag':\n    tag = api('git/tags/' + tag['sha'])['object']\n\
+        assert tag['sha'] == '5607667979906e299c6983bf60de6bf0cb61a79d'\nprint('31 non-macOS checks passed; 22 dual-runtime\
+        \ candidates and latency passed. Reusing SHA-pinned macOS helper with reviewed title-only difference.')\nPY"
   chaoyue:
     name: 鸿蒙超越安装包与交叉内核门禁
     uses: ./.github/workflows/chaoyue.yml
