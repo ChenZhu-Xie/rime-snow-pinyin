@@ -124,7 +124,7 @@
 
 部件词库来自 [rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin)，发布包已包含所需文件。直接把源码仓库作为 Rime 用户目录时，先初始化子模块并运行 `bun scripts/link.ts link`，再重新部署以生成部件词典。
 
-> [!NOTE]
+> [!TIP]
 > **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
 >
 > Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十一套方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
@@ -1096,7 +1096,7 @@ The [current 5,500-character benchmark](reports/5500字_当前生产方案复测
 
 Download `snow-pinyin-full.zip` to install all eleven schemes. The main ZIP contains five schemes; the extra ZIP requires the main package from the same release and must be extracted into the same Rime user directory. Mobile skins are installed separately, and HarmonyOS Beyond uses the dedicated `snow-pinyin-chaoyue.zip`; see [package details](docs/release.md).
 
-> [!NOTE]
+> [!TIP]
 > **On desktop, remember `Ctrl+F`: open the current scheme’s shortcut sheet whenever needed.**
 >
 > In Chinese mode on Windows, macOS and Linux, `Ctrl+F` toggles the grouped [shortcut sheet](docs/desktop-shortcuts.md), including during composition. All eleven schemes support it; macOS uses Control (⌃). Uppercase connector and abbreviation tables appear below the bottom legends of the `e` / `v` [keymap](docs/keymaps.md). See the [shortcut reference](#快捷键) for individual operations and [package details](docs/release.md) for installation.
@@ -1840,7 +1840,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 下載 `snow-pinyin-full.zip` 可一次安裝十一套方案；主包含五套，extra 須與同輪主包合併至同一 Rime 使用者目錄，手機主題另行安裝。鴻蒙超越使用專用 `snow-pinyin-chaoyue.zip`，詳見[安裝包說明](docs/release.md)。
 
-> [!NOTE]
+> [!TIP]
 > **桌面端先記住 `Ctrl+F`：隨時查看目前方案的快捷鍵總表。**
 >
 > Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分組的[快捷鍵表](docs/desktop-shortcuts.md)；輸入過程中也能查看，再按一次隱藏。全部十一套方案支援；macOS 使用 Control（⌃）。各方案的大寫連字與結構略碼列在 `e`／`v` [鍵位圖](docs/keymaps.md)底部說明下方。各項操作見[快捷鍵說明](#快捷键)，安裝見[安裝包說明](docs/release.md)。

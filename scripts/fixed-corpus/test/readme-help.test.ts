@@ -15,7 +15,7 @@ test("三语 Ctrl+F 大提示位于总述末尾与首个详细布局标题之间
 	assert.equal(intros.length, 3);
 	for (const intro of intros) {
 		const firstLayout = intro.indexOf("### FINAL_M2_D2_CGX");
-		const note = intro.lastIndexOf("> [!NOTE]", firstLayout);
+		const note = intro.lastIndexOf("> [!TIP]", firstLayout);
 		assert.ok(note > 0 && firstLayout > note);
 		assert.match(intro.slice(note, firstLayout), /\*\*[^\n]*Ctrl\+F/);
 		assert.ok(
