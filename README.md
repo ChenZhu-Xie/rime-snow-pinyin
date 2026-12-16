@@ -41,11 +41,13 @@
 
 双拼迁移前最后一个完整版本 `3658e22` 的冰雪键道与冰雪三拼已作为[经典 benchmark 快照](scripts/data/legacy-schemes/3658e22/README.md)纳入仓库，包含当时的 schema、fixed 表和影响动态码长、首选后置、辅码过滤及顶功的 Lua 合同；两者也以独立 schema_id 进入发布列表，与现行方案共享系统词典及对应的现有用户词典，并可按同一模型独立复算。
 
-经典发布版只保留迁移前声韵布局，不冻结旧功能：冰雪键道与冰雪兰道共用辅序 `12/231/24`，冰雪三拼与冰雪兰拼共用辅序 `12/213/23`；AA/AAB 动态空桶、三字及以上简拼大写补韵、630、字母、临时数字、生僻字补空及上游通用修复均按经典音码重新迁移，详见[上游迁移审计](reports/经典键道三拼上游迁移审计.md)。
+经典发布版保留迁移前声韵布局，同时接入当前通用功能：冰雪键道的形辅序为 `12/231/24`，冰雪三拼的调辅序为 `12/213/23`；现行冰雪兰道、冰雪兰拼分别为 `12/231/23`、`12/213/21`，不能混用。AA/AAB 动态空桶、三字及以上简拼大写补韵、630、字母、临时数字、生僻字补空及上游通用修复均按各自音码迁移，详见[上游迁移审计](reports/经典键道三拼上游迁移审计.md)。
 
 ### 安装包与手机皮肤
 
 从[本仓库发布页面](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，一次安装全部十一套方案；元书用户直接导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署。仅需原有五套方案时可选 `snow-pinyin.zip`；已有同一轮发布主包的用户，可将 `snow-pinyin-extra.zip` 解压合并到同一个 Rime 用户目录，再启用所需番外方案。extra 不能单独安装，也不保证能叠加任意旧版上游包；元书分别导入两个 ZIP 不保证自动合并。
+
+桌面端将通用包内容合并到现有 Rime 用户目录，不另套仓库目录，也不要删除个人补丁和用户词典；启用方案后重新部署。源码克隆或 GitHub 的源码 ZIP 不含发布时注入的桌面 helper；源码安装还须初始化部件反查依赖、生成运行时索引，构建方法见[键位图](docs/keymaps.md)，安装包划分见[发布与安装包](docs/release.md)。
 
 三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格及九张键位图，从同一发布页面下载：
 
@@ -59,13 +61,13 @@
 
 皮肤与输入方案需分别安装，布局应与方案匹配；这些触屏布局未提供冰雪一拼专用的并击键盘。布局预览、选择与导入说明见[手机皮肤](https://input.tansongchen.com/#手机皮肤)。
 
-鸿蒙超越输入法的专用包与当前词库加载问题见[鸿蒙适配验证说明](docs/chaoyue.md)。生成器附带家族注册文件和十一套正式方案列表，但注册与部署成功不等于候选正确；目前须验证冰雪莲道 `lrxg` 首选「练习」及 `pwm` 含「崇文门」，尚未宣称真机适配完成。预编译词库对照包仅通过 Actions artifact 提供，不直接覆盖公开 Release。
+鸿蒙超越使用独立的 `snow-pinyin-chaoyue.zip`，不能用通用包叠加代替。正式包附带家族注册文件、十一套方案和同轮编译的五份词库表，已通过双内核及缺分包源码兜底验证；2026-12-12 已收到此前同种打包方式的真机通过反馈。历史缺词原因、云端证据与验收边界见[鸿蒙适配说明](docs/chaoyue.md)。方案包验证与七款主题的真机验收分别记录；更新后仍可用冰雪莲道 `lrxg` 首选「练习」、`pwm` 含「崇文门」检查词库是否完整。
 
 九个需要记忆布局的方案内置[键位图](docs/keymaps.md)：桌面端在空输入时以独立的 `e`／`v` 切换 SVG 浮窗；本项目的元书皮肤上滑工具栏「中文」、同文主题长按「中文」、超越主题点击「键位图」即可进入九方案 PNG 键位图页。桌面浮窗由无控制台的跨平台常驻 helper 显示，不再启动 PowerShell。
 
 ### 反查入口
 
-以下引导键均为小写。拼音反查输入普通话全拼；笔画码按“横、竖、撇、点、折”的顺序列出；部件反查连续输入各部件的全拼，不加分隔符。反查码末尾可选加 `'` 结束当前反查段。
+以下引导键均为小写。拼音反查输入普通话全拼；笔画码按「横、竖、撇、点、折」的顺序列出；部件反查连续输入各部件的全拼，不加分隔符。反查码末尾可选加 `'` 结束当前反查段。
 
 | 方案 | 拼音反查 | 笔画反查 | 部件全拼反查 |
 | --- | --- | --- | --- |
@@ -76,7 +78,7 @@
 | 冰雪清韵 | 反引号＋全拼 | 反引号＋`eiuoa` | 反引号＋连续部件全拼 |
 | 冰雪一拼 | 不提供 | 不提供 | 不提供 |
 
-例如，部件“王＋炎”连续写成 `wangyan`，在冰雪四拼、冰雪兰拼、冰雪兰道、冰雪键道、冰雪三拼、冰雪鹤道、冰雪鹤拼中输入 `uwangyan` 可查“琰”；冰雪清韵输入 `` `wangyan``。候选注释显示目标字拼音，如 `yan3`。上述以 `a` 引导的方案可输入 `ashi` 按拼音反查“是”；`ueiuoa` 是使用 `eiuoa` 笔画序方案的“横竖撇点折”反查。冰雪清韵对应输入 `` `shi`` 与 `` `eiuoa``。
+例如，部件「王＋炎」连续写成 `wangyan`，上述九套以 `u` 引导部件反查的方案输入 `uwangyan` 可查「琰」；冰雪清韵输入 `` `wangyan``。候选注释显示目标字拼音，如 `yan3`。上述以 `a` 引导的方案可输入 `ashi` 按拼音反查「是」；`ueiuoa` 是使用 `eiuoa` 笔画序方案的「横竖撇点折」反查。冰雪清韵对应输入 `` `shi`` 与 `` `eiuoa``。
 
 部件词库来自 [rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin)，发布包已包含所需文件。直接把源码仓库作为 Rime 用户目录时，先初始化子模块并运行 `bun scripts/link.ts link`，再重新部署以生成部件词典。
 
@@ -791,6 +793,35 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 当前测评：[5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)（含按均键排序的完整统计表与提速验证）、[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料：[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
 
+### 英数编码补充
+
+前文的两组英数表分别适用于冰雪兰道／冰雪兰拼、冰雪鹤道／冰雪鹤拼，21×26 数字表也包含冰雪鹮道。以下补齐其他方案；码串都是小写，候选中的大写、小写字母由选词键选择，不是按住 Shift 输入码串。
+
+| 方案 | 字母入口 | 候选位置 |
+| --- | --- | --- |
+| 冰雪四拼 | 除 `A/E/I/O/U` 外，字母原键＋`oo`；`A=sea、E=see、I=sei、O=seo、U=seu` | `J/K/Q/X` 分别保留「卷／元／全／选」首选，字母在其后；其他字母码直接提供大写、小写 |
+| 冰雪清韵 | 除 `A/E/I/O/U` 外，字母原键＋`.`；`A=ma、E=me、I=mi、O=mo、U=mu` | 保留原固顶候选，大写、小写为第 2、3 候选 |
+| 冰雪键道、冰雪莲道 | 除 `A/I/O/U/V` 外，字母原键＋`c`；`A=xw、I=xl、O=xd、U=xh、V=xg` | 保留原汉字／词首选，大写、小写为第 2、3 候选 |
+| 冰雪三拼 | 与冰雪键道相同的基码，再加 `o`，如 `B=bco、A=xwo` | 大写、小写为第 1、2 候选；音码和辅码仍按经典三拼解释 |
+| 冰雪鹮道 | 除 `A/E/I/O/U` 外，字母原键＋`c`，但 `K=kw`；`A=xt、E=xp、I=xw、O=xs、U=xh` | 保留原汉字首选，大写、小写为第 2、3 候选；详见[本方案字母桶](config/snow-huandao-letter-buckets.json) |
+| 冰雪一拼 | 未配置以上固定英文字母别名 | 直接输入英数可切换西文模式 |
+
+以下列出前文数字表之外的固定数字别名，逐项取自各方案当前 `.fixed.txt`。`／` 表示同一数字有多个入口，「—」表示没有固定别名；选中数字候选即可上屏，原汉字候选保留。冰雪一拼没有这组固定数字别名。
+
+| 数字 | 冰雪四拼 | 冰雪清韵 | 冰雪键道 | 冰雪三拼 | 冰雪莲道 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | `lie` | `l/` | `lgv` | `lgv` | `lk` |
+| 1 | `fii` | `yi` | `yk` | `yk` | `yb` |
+| 2 | `lue`／`ria` | `vi` | `xj` | `xj` | `re` |
+| 3 | `heu`／`sao` | `s;` | `sv` | `sf` | `snv` |
+| 4 | `sia` | `si` | `ski` | `sk` | `st` |
+| 5 | `gue`／`suu` | `wu` | `wj` | `wj` | `wj` |
+| 6 | `lou` | `la` | `lqo` | `lqa` | `lwo` |
+| 7 | `qii` | `qi` | `qkv` | `qki` | `qbv` |
+| 8 | `bai` | `ba` | `bsu` | `bsi` | `bxu` |
+| 9 | `jou` | `ja` | `jqu` | `jqu` | `jsu` |
+| 10 | `vie` | — | `eku` | `ekv` | `egu` |
+
 ### 快捷键
 
 以下集中列出方案层快捷键；公共编辑与翻页键由各方案继承，历史和方案固定词等功能只在加载相应模块的方案中出现。
@@ -804,11 +835,12 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 确认当前高亮候选 | `Space` |
 | 四主码阶段选择四字词首选 | `Shift+,`，即 `<`／《 |
 | 四主码阶段按词长优先选择 | `Shift+.`，即 `>`／》；21×21 为五字及以上优先、二字兜底，21×26 为三字优先、五字及以上兜底 |
-| 选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0` |
+| 除冰雪一拼外，选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0` |
+| 冰雪一拼选择当前页第 1～6 候选 | `1 / 2 / 3 / 4 / 5 / 6`，与其他十套方案的选词数字不同 |
 | 上移/下移一个候选 | `Up` / `Down`，或 `Ctrl+K` / `Ctrl+J` |
 | 上移/下移两个候选 | `Ctrl+H` / `Ctrl+L` |
 | 下一页 | `Tab`、`Ctrl+,` 或 `Page_Down` |
-| 上一页 | `Ctrl+M` 或 `Page_Up`；翻页后也可用 `Shift+Tab` |
+| 上一页 | `Ctrl+M` 或 `Page_Up`；除冰雪清韵外，翻页后也可用 `Shift+Tab` |
 
 上述词长直选适用于八套双拼方案，补韵大写不计主码、补辅后仍可用；续写第五字后恢复书名号。21×26 同时支持四声母长词补全与大写续写长词，编码与完整边界见[四主码词长直选](docs/word-length-selection.md)。
 
@@ -824,7 +856,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 输入码物理左移/右移一位并在边界循环 | `Ctrl+Y` / `Ctrl+O` |
 | 上一个/下一个逻辑字位或音节 | `Ctrl+U` / `Ctrl+I` |
 | 定位或推进到第 1～4 字位/输入末尾 | `1 / 4 / 5 / 6 / 7` |
-| 撤销最近一次选词，否则删除光标前一个输入码 | `BackSpace` |
+| 撤销最近一次选词，否则删除光标前一个输入码 | `BackSpace`；冰雪一拼默认回退一个音节 |
 | 回退一个音节 | `Ctrl+BackSpace` |
 | 删除光标后的输入码 | `Delete` 或 `Ctrl+D` |
 | 清空当前输入 | `Escape` |
@@ -841,26 +873,33 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 上屏原始输入码 | `Enter` |
 | 上屏转换后的脚本文本 | `Ctrl+Enter` |
 | 上屏当前候选的注释 | `Ctrl+Shift+Enter` |
-| 上屏当前首选并切换中/西文 | 单击左/右 `Shift`；右 `Shift` 与上游相同，左 `Shift` 相比上游由行内临时英文改为此功能，因而多了一个首选上屏入口 |
+| 单击 `Shift` 切换中／西文 | 行为由前端的 `ascii_composer/switch_key_bindings` 决定；设为 `commit_text` 时上屏首选并切换，设为 `inline_ascii` 时进入行内临时西文，不能假定所有安装的左右 Shift 相同 |
 
 #### 输入模式与方案开关
 
 | 功能 | 快捷键 |
 | --- | --- |
+| 桌面分组快捷键表 | 中文模式按 `Ctrl+F`，再次按下隐藏；输入过程中也可查看，支持十一套方案 |
+| 桌面键位图 | 中文且空输入时，冰雪四拼、冰雪鹤道、冰雪鹤拼、冰雪鹮道按 `e`，冰雪兰道、冰雪兰拼、冰雪莲道、冰雪键道、冰雪三拼按 `v`；再次按下隐藏 |
 | 切换结束/缓冲 | 所有方案用 `Ctrl+B`；除冰雪清韵、冰雪一拼外，也可输入 `o` 后选择「开启缓冲」或「关闭缓冲」；冰雪一拼的 `jio` 并击等效于 `Ctrl+B` |
 | 可筛选方案菜单 | `F4` 或 `Ctrl+反引号`；输入 `ld` 同时显示冰雪兰道和冰雪莲道，输入 `dtld` 单独定位冰雪莲道，输入 `hd` 同时显示冰雪鹤道和冰雪鹮道，输入 `dthd` 单独定位冰雪鹮道。仅允许切换当前 `schema_list` 中已启用并部署的方案；未启用的方案仍显示名称与提示，旧编译文件不会使其重新可选 |
 | 原生方案选单 | `Ctrl+Shift+反引号`；将 `snow_schema_menu_default_patch.yaml` 合并到 `default.custom.yaml` 后重新部署，同时兼容 `grave` 和小狼毫传入的 `asciitilde` |
 | 切换到下一个输入方案 | `Ctrl+Shift+1` |
 | 切换中/西文 | `Ctrl+Shift+2` |
 | 切换半角/全角 | `Ctrl+Shift+3` |
-| 切换简体/繁体 | `Ctrl+Shift+4` |
+| 切换简体/繁体 | `Ctrl+Shift+4`；冰雪清韵简繁通打，不设此开关 |
 | 切换中文/西文标点 | `Ctrl+Shift+5` |
-| 显示/隐藏拆分提示 | `Ctrl+S`（冰雪兰道、冰雪键道、冰雪清韵） |
+| 显示/隐藏 Unicode 注解 | `Ctrl+Q`；除三套 21×26 方案外的八套方案提供，注解开关不等于提供 Unicode 输入入口 |
+| 显示/隐藏拆分提示 | `Ctrl+S`（冰雪兰道、冰雪莲道、冰雪键道、冰雪清韵） |
+| 临时切换字词／单字 | 冰雪清韵有候选时按 `Shift+Tab`，本次上屏后恢复原设置 |
+
+在西文模式下，除切回中文的绑定外，Ctrl／Alt／Super 组合键交给前台应用，不触发这些方案功能。桌面浮窗须安装新版 helper，手机端不接管 `Ctrl+F` 或独立 `e`／`v`。
 
 #### 历史、删词与方案固定词
 
 | 功能 | 快捷键 |
 | --- | --- |
+| 打开输入历史 | 除冰雪一拼外，普通方案以 `i` 引导，冰雪清韵以单个反引号引导；清韵与反查共享前缀，历史、反查候选按各自路由出现 |
 | 在历史面板选择第 2～6 项 | `Ctrl+2/3/8/9/0` |
 | 删除高亮的普通 Rime 用户词 | `Ctrl+Delete` |
 | 固定/取消固定当前候选 | `Ctrl+/` |
@@ -868,9 +907,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 将已固定候选上移/下移一位 | `Ctrl+[` / `Ctrl+]` |
 | 重置当前编码下的方案固定候选 | `Ctrl+\` |
 
-十一套方案的单字候选仍统一用 `]` 重复，多字、多音节编码用 `[`／`]` 分别取首字／末字。五套 21×21 双拼的合法单字核心按 `[` 后，进入可撤销的「是→上」待确认连接；三套 21×26 开启「大写连接」时使用相同交互。支持继续补辅、空格或选词数字确认、下一声母顶屏，不立即上屏。详见[单字连接](docs/adaptive-append-shi.md)与[大写连接](docs/connector-trial.md)。
-
-连接结果按静态系统词频和字桶顺序排列，不读取或写入标准词码的学习。标准词码继续独立学习，`[` 默认结果不要求它强制让位。无完整连接匹配时，用普通单字核心追加「是」兜底。冰雪四拼、冰雪清韵、冰雪一拼及 21×26 关闭连接模式时保留原兼容行为。
+`[`／`]` 的具体行为按下方条件表区分；单字待确认连接与大写连字均按静态系统词频和字桶顺序排列，不读取或写入标准词码学习。标准词码继续独立学习，使用连接入口不会强制改变标准码首选。
 
 普通 Rime 用户词和方案固定词是两套机制：前者使用 `Ctrl+Delete` 删除；通过 `Ctrl+.` 手动加入的方案固定词，选中后使用 `Ctrl+/` 取消或禁用。静态 YAML 词典中的正式词条不能通过快捷键删除。
 
@@ -885,9 +922,89 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 冰雪四拼 | 保留结构略码：候选少于四字、当前输入尚未达到四个连续小写码时，`A/D/L/B/F/R/U/K/J/P/N/G/E/T/Y/I/O/W/Q` 等键可直接生成叠词或插字结构；达到四个小写码后，大写声母转为继续编码。实验性 `Alt+A` 复用大写 `A` 的完整重复功能，例如 `wg` 后按 `Alt+A` 输出「这个这个」；仅当前端实际传入该按键时有效，普通小狼毫尚不能保证支持，见 [Windows 左 Alt 调查记录](docs/windows-alt-shortcuts.md)。 |
 | 冰雪兰拼 | 不作结构略码。前三个声母后的大写字母用于补该字韵母；第四字起只取声母，已有四个小写声母后，大写字母作为下一字声母继续编码。 |
 | 冰雪兰道 | 与冰雪兰拼相同：大写用于三字及以上简拼补韵，不作结构略码。 |
+| 冰雪莲道 | 沿用冰雪兰道的大写补韵和长词续写，第二码按本方案带调布局解释；不使用下表的大写连接字桶。 |
 | 冰雪三拼 | 与冰雪兰拼功能相同，但按经典双拼布局解释大写韵键。 |
 | 冰雪键道 | 与冰雪兰道功能相同，但按经典双拼布局解释大写韵键。 |
+| 冰雪鹤道、冰雪鹤拼、冰雪鹮道 | 「大写连接」模式按下表预览后置连接；切回「大写略码」时使用结构略码。裸四声母及已有大写续写链仍保留长词续写，补辅后的四字词可连接。 |
 | 冰雪清韵 | 不作结构略码。大写声母或韵键用于四码后的继续编码及回头补码，随后按对应小写编码处理。 |
+| 冰雪一拼 | 按并击音节和功能并击解释按键，不使用大写连字表。 |
+
+#### 大写后置连字：21 键对照
+
+大写连字仅适用于冰雪鹤道、冰雪鹤拼、冰雪鹮道。在方案菜单选择「大写连接」；未保存过选择时默认开启，已有选择按方案保存在 `snow_connector_preferences.yaml`，切换方案、重新打开会话和重新部署后恢复。
+
+输入合法核心编码后按对应大写声母键，在候选区预览「核心＋后置字」，不会立即上屏；继续补辅可筛选，空格、回车或选词数字确认，下一小写声母可提交并开始下一词。静态匹配会按核心的真实读音和辅码查找完整词语，不只是把当前首选机械拼上一个字；没有完整匹配时才用普通候选追加「兜底字」。连接结果不自动造词或调频。
+
+下表逐项取自[当前连字配置](config/connector-trial.json)，按物理大写键排列，每个方案占「匹配字桶」「兜底字」两列。`（甲、乙）` 表示同桶按系统词频竞争，`甲→乙` 表示前桶没有完整匹配时才查后桶，「—」表示只做默认追加；兜底字不一定属于匹配桶。三个方案的声母布局不同，不能把同一行理解为同一个拼音声母；例如冰雪鹮道「时→是」在 `S`，冰雪鹤道、冰雪鹤拼在 `V`。
+
+<!-- uppercase-connectors -->
+| 大写键 | 冰雪鹤道·匹配字桶 | 冰雪鹤道·兜底字 | 冰雪鹤拼·匹配字桶 | 冰雪鹤拼·兜底字 | 冰雪鹮道·匹配字桶 | 冰雪鹮道·兜底字 |
+| :---: | --- | :---: | --- | :---: | --- | :---: |
+| `B` | 别 | 不 | （便、别） | 不 | （不、别） | 不 |
+| `C` | — | 从 | — | 从 | — | 从 |
+| `D` | 多 | 地 | 多 | 到 | 多 | 到 |
+| `F` | （且、前、非） | 去 | （且、前、非） | 去 | 非 | 非 |
+| `G` | （该、过） | 过 | （该、过） | 过 | （个、过） | 过 |
+| `H` | 后 | 后 | 后 | 后 | 后 | 后 |
+| `J` | （较、而） | 就 | （较、而） | 就 | （经、较） | 就 |
+| `K` | — | 可 | — | 可 | 这 | 中 |
+| `L` | 来 | 来 | 来 | 来 | 来 | 来 |
+| `M` | — | 们 | 们→没 | 吗 | 们→没 | 们 |
+| `N` | 能 | 内 | 能 | 内 | 能 | 内 |
+| `P` | — | 凭 | — | 凭 | — | 可 |
+| `Q` | 中 | 中 | （中、这） | 中 | （且、前） | 去 |
+| `R` | — | 让 | — | 让 | 而 | 让 |
+| `S` | — | 所 | — | 所 | 时→是 | 时 |
+| `T` | 他 | 他 | 挺→他 | 他 | 挺 | 他 |
+| `V` | 时→是 | 时 | 时→是 | 时 | 除 | 出 |
+| `W` | （愿、有）→要 | 有 | （有、要） | 有 | （为、未）→我 | 外 |
+| `X` | 除 | 超 | 除 | 超 | （些、先、须） | 想 |
+| `Y` | （外、未、些、先）→为 | 我 | （外、未、些、想） | 我 | （有、由、要） | 由 |
+| `Z` | 最 | 再 | 最 | 再 | （再、在） | 在 |
+<!-- /uppercase-connectors -->
+
+例如冰雪鹤道、冰雪鹤拼输入 `xY` 预览「除外」，再按 `BackSpace` 取消连接并保留 `x`，按 `b` 则提交「除外」并开始下一词；冰雪鹮道输入 `bS` 预览「不时」、`bkmoY` 预览「并没有」。示例按各方案分别编码，不能跨布局直接套用。
+
+大写连接覆盖单一完整 abc 段的一至四字核心及允许的辅码，完整连接结果最多五字；冰雪鹤拼还允许长单字调笔码。缓冲模式、光标中部、已确认片段、反查与独立部件辅码不接入；裸四声母及其大写续写链优先保留长词续写，四字核心补辅后仍可连接。按键接管范围、补码提示与完整边界见[大写连接](docs/connector-trial.md)。
+
+#### 方括号：单字、词语与连接状态
+
+下表中的「单字核心」是本方案能解析为一个字的合法编码，包括一简、声辅及完整音形／调笔码；它不是「普通首选刚好只有一个字」。同样，一个声母也可能首选多字简词，所以只数输入字母或表面音节并不能决定 `[` 的行为。
+
+| 当前输入与候选条件 | 适用方案／状态 | `[` | `]` |
+| --- | --- | --- | --- |
+| 合法单字核心，未进入连接 | 冰雪兰道、冰雪兰拼、冰雪莲道、冰雪键道、冰雪三拼 | 预览「是→上」二字连接，不立即上屏；无完整匹配时普通单字加「是」兜底 | 当前高亮候选是单字时重复该字并上屏；是多字候选时取末字 |
+| 合法单字核心，未进入连接 | 冰雪鹤道、冰雪鹤拼、冰雪鹮道，且开启「大写连接」 | 同上，必须是合法单字核心，不允许把多字词核心冒充单字 | 同上 |
+| 当前高亮候选为单字，未进入静态连接 | 冰雪四拼、冰雪清韵、冰雪一拼，或双拼不满足上面接管条件 | 保留原「×是」兼容查询／上屏 | 重复该字并上屏 |
+| 二字词编码，无合法单字核心接管 | 所有十一套方案 | 取当前高亮二字词的首字并上屏 | 取末字并上屏 |
+| 三字及以上词、或多音节句子候选，无合法单字核心接管 | 所有十一套方案 | 取当前高亮候选首字并上屏，不是逐音节翻页 | 取末字并上屏 |
+| 已处于 `[` 或大写连接待确认状态 | 八套双拼的相应连接入口 | 先确认当前连接结果，再按普通方括号／标点路径处理 | 同左；此时不是重复连接前的单字 |
+| 没有可供选择的候选 | 所有方案 | 不触发以词定字或单字连接，交给原生按键／标点规则 | 同左；冰雪一拼另有输入中方括号翻页绑定，仅在前面的候选处理未接管时适用 |
+
+单字 `[` 的字桶顺序统一为「是→上」；大写表中「时→是」是另一个入口。五套 21×21 不需要打开大写连接开关；三套 21×26 关闭大写连接后，单字 `[` 也回到原兼容行为。静态连接不接管缓冲、反查、光标中部及独立部件辅码；条件不满足时以普通候选操作为准。详见[单字连接](docs/adaptive-append-shi.md)。
+
+| 连接预览后的操作 | 行为 |
+| --- | --- |
+| 合法的五辅键 | 继续细化连接核心；无效补码不提交旧结果 |
+| `BackSpace` | 先逐键删除连接后补入的码；删完后再次按下才取消连接，保留原核心及连接前已有辅码 |
+| `Esc` | 清空当前输入，不提交连接结果 |
+| `Space`、`Enter`、`2/3/8/9/0` | 确认当前或对应连接候选 |
+| 下一小写声母 | 提交连接结果，再以该键开始下一词 |
+| 上下、翻页及 `Ctrl+J/K/H/L/M`、`Ctrl+,` | 在连接菜单选词与翻页，保留连接及补辅 |
+| 左右、`Home/End/Delete` 及相应编码光标移动键 | 解除连接，恢复核心候选后再执行编辑 |
+| 另一个大写声母 | 大写连接可替换连接键，不叠加第二个字；单字 `[` 状态不把大写键当作续接第二个字 |
+
+`Ctrl+[`／`Ctrl+]` 是固定候选上移／下移，与不带修饰键的 `[`／`]` 分开；`Shift+[`／`Shift+]` 输入的花括号也不属于这里的方括号功能。
+
+#### 功能命令与冰雪一拼的并击
+
+| 功能 | 常规串击方案 | 冰雪清韵 | 冰雪一拼 |
+| --- | --- | --- | --- |
+| 今日／总计／历史输入统计 | `otj`／`otjf`／`otjh` | 双反引号＋`tj`／`tjf`／`tjh` | `jkl`／`uio`／`m,.` 并击，分别生成 `itj`／`itjf`／`itjh` |
+| 日期／时间／日期时间 | `orq`／`osj`／`ors` | 双反引号＋`rq`／`sj`／`rs` | 不提供这些翻译器入口 |
+| 数字转中文／计算器 | 如 `o123`／`o1+2` | 如双反引号＋`123`／`1+2` | 不提供这些翻译器入口 |
+| 按 Unicode 码点输入 | 如 `o4e2d` 输入「中」；三套 21×26 不加载此翻译器 | 如双反引号＋`4e2d` | 不提供 Unicode 输入 |
+| 切换缓冲 | `Ctrl+B`，支持的方案也可选 `o` 菜单项 | `Ctrl+B` | `Ctrl+B` 或 `jio` 并击 |
 
 ### 研究报告与审计资料
 
@@ -907,7 +1024,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 2. 持续更新：上游[雾凇拼音](https://github.com/iDvel/rime-ice)更新后，本仓库也会随之更新
 3. 单字读音遵循《通用规范汉字字典》规范
 4. 词语读音尽可能使用单字已有的读音，便于自动造词。这意味着
-    - 不考虑因弱化产生的轻声，如「知识」为 `zhī shí`，不为 `zhī shi`
+    - 以上游本调为基础，不自动给所有词添加弱化轻声；本仓库另按[常用词轻声兼读名单](scripts/data/neutral-word-readings.tsv)补充「包子」等明确读法，保留原本调词条及其权重
     - 不考虑连读变调，如「一个」为 `yī gè`，不为 `yí gè`
     - 部分专有名词中的专用音允许例外，例如「冒顿」可以是 `mò dú`
 
@@ -920,7 +1037,11 @@ Recipe: ℞ **snow-pinyin**
 
 The [current 5,500-character benchmark](reports/5500字_当前生产方案复测.md) compares eight double-pinyin schemes, Snow Four-Code, Snow Qingyun, and two external baselines. See the [benchmark notes](docs/benchmark-5500-refresh.md) for shortcut handling, cache reuse, and validation of optimizations.
 
-[Snow Pinyin](https://input.tansongchen.com) is a family of Mandarin-based Chinese input methods. It combines phonetic information, discrete optimization, top-up coding, and adaptive learning for natural, efficient, and personalized input. The release includes [Snow Four-Code](https://input.tansongchen.com/snow4/), [冰雪兰拼](https://input.tansongchen.com/snow3/), [Snow One-Code](https://input.tansongchen.com/snow1/), [冰雪兰道](https://input.tansongchen.com/snow-jiandao/), [Snow Qingyun](https://input.tansongchen.com/snow-qingyun/), [冰雪鹤道](snow_hedao.schema.yaml), [冰雪鹤拼](snow_hepin.schema.yaml), and the classic [冰雪键道](snow_jiandao.schema.yaml) and [冰雪三拼](snow_sanpin.schema.yaml).
+[Snow Pinyin](https://input.tansongchen.com) is a family of Mandarin-based Chinese input methods. It combines phonetic information, discrete optimization, top-up coding, and adaptive learning for natural, efficient, and personalized input. The five main schemes are [Snow Four-Code](https://input.tansongchen.com/snow4/), [Snow Three-Code](https://input.tansongchen.com/snow3/), [Snow One-Code](https://input.tansongchen.com/snow1/), [Snow KeyTao](https://input.tansongchen.com/snow-jiandao/), and [Snow Qingyun](https://input.tansongchen.com/snow-qingyun/). The six additional schemes are [冰雪兰拼 and 冰雪兰道](docs/landao.md), [冰雪鹤拼 and 冰雪鹤道](docs/hedao.md), [冰雪莲道](docs/liandao.md), and [冰雪鹮道](docs/huandao.md).
+
+Download `snow-pinyin-full.zip` to install all eleven schemes. The main ZIP contains five schemes; the extra ZIP requires the main package from the same release and must be extracted into the same Rime user directory. Mobile skins are installed separately, and HarmonyOS Beyond uses the dedicated `snow-pinyin-chaoyue.zip`; see [package details](docs/release.md).
+
+On Windows, macOS and Linux, `Ctrl+F` toggles the current scheme's grouped [shortcut sheet](docs/desktop-shortcuts.md) in Chinese mode, including during composition; on macOS, Ctrl means Control, not Command. The [shortcut reference](#快捷键) also covers uppercase append buckets and the context-dependent `[` / `]` keys; the [additional letter and numeral tables](#英数编码补充) cover the classic and toned schemes. In English mode, modified shortcuts pass through to the foreground application except the binding that returns to Chinese mode.
 
 ### FINAL_M2_D2_CGX 21×26 double pinyin
 
@@ -1641,7 +1762,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ### Dictionaries
 
-[Snow Pinyin](https://input.tansongchen.com) follows the vocabulary scope of [Rime Ice](https://github.com/iDvel/rime-ice): roughly 1.8 million shared entries, continuous upstream synchronization, standard single-character readings, and predictable word pronunciations suitable for user-defined words.
+[Snow Pinyin](https://input.tansongchen.com) follows the vocabulary scope of [Rime Ice](https://github.com/iDvel/rime-ice): roughly 1.8 million shared entries, continuous upstream synchronization, standard single-character readings, and predictable word pronunciations suitable for user-defined words. This fork additionally accepts the explicitly listed [neutral-tone word variants](scripts/data/neutral-word-readings.tsv), preserving the original full-tone entries and their weights rather than deriving neutral readings for every word.
 
 ---
 
@@ -1652,7 +1773,11 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 目前十二套方案的 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
-[冰雪拼音](https://input.tansongchen.com)是一系列以普通話拼音為基礎的中文輸入方案，結合字音資訊、離散最佳化、頂功技術與使用習慣學習，提供自然、高效且個人化的輸入體驗。發布列表包含[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪兰拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪兰道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韻](https://input.tansongchen.com/snow-qingyun/)、[冰雪鶴道](snow_hedao.schema.yaml)、[冰雪鹤拼](snow_hepin.schema.yaml)，以及經典的[冰雪鍵道](snow_jiandao.schema.yaml)與[冰雪三拼](snow_sanpin.schema.yaml)。
+[冰雪拼音](https://input.tansongchen.com)是一系列以普通話拼音為基礎的中文輸入方案，結合字音資訊、離散最佳化、頂功技術與使用習慣學習，提供自然、高效且個人化的輸入體驗。五套主方案為[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪三拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪鍵道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韻](https://input.tansongchen.com/snow-qingyun/)；六套番外為[冰雪蘭拼、冰雪蘭道](docs/landao.md)、[冰雪鶴拼、冰雪鶴道](docs/hedao.md)、[冰雪蓮道](docs/liandao.md)與[冰雪鹮道](docs/huandao.md)。
+
+下載 `snow-pinyin-full.zip` 可一次安裝十一套方案；主包含五套，extra 須與同輪主包合併至同一 Rime 使用者目錄，手機主題另行安裝。鴻蒙超越使用專用 `snow-pinyin-chaoyue.zip`，詳見[安裝包說明](docs/release.md)。
+
+Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目前方案的[分組快捷鍵表](docs/desktop-shortcuts.md)，輸入過程中也可查看；macOS 使用 Control 而非 Command。[快捷鍵說明](#快捷键)另有大寫後置連字表，以及 `[`／`]` 在不同編碼、候選與模式下的功能；經典與帶調方案的英數碼見[補充表](#英数编码补充)。西文模式除切回中文的綁定外，修飾鍵組合交給前景應用。
 
 ### FINAL_M2_D2_CGX 21×26 雙拼
 
@@ -2373,7 +2498,7 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 ### 詞庫說明
 
-[冰雪拼音](https://input.tansongchen.com)的收詞範圍與[霧凇拼音](https://github.com/iDvel/rime-ice)相同，包含約 180 萬共享詞條、持續上游同步、規範單字讀音，以及適合自動造詞的穩定詞語讀音。
+[冰雪拼音](https://input.tansongchen.com)的收詞範圍與[霧凇拼音](https://github.com/iDvel/rime-ice)相同，包含約 180 萬共享詞條、持續上游同步、規範單字讀音，以及適合自動造詞的穩定詞語讀音。本倉庫另按[明確名單](scripts/data/neutral-word-readings.tsv)補充常用詞輕聲兼讀，保留原本調詞條及其權重，不對全部詞語自動派生輕聲。
 
 ## 方案标识升级
 
