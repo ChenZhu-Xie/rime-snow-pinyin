@@ -10,6 +10,7 @@ import {
 	shortcutSchemas,
 } from "../../lib/desktop-shortcuts";
 import { ROOT } from "../../lib/paths";
+import { uppercaseSections } from "../../lib/desktop-uppercase";
 
 const all = (schema: string) =>
 	shortcutGroups(schema).flatMap((group) => group.rows);
@@ -80,12 +81,197 @@ test("快捷键表按方案真实模块和绑定筛选，不向一拼、清韵�
 	);
 });
 
-test("每个分组只出现一次，已提交的十一份 SVG 与生成器一致且可实际栅格化", () => {
+test("三套大写连字横表保留各自的字桶、回退顺序与兜底字", () => {
+	const fixtures = {
+		snow_hedao: {
+			b: "别/不",
+			c: "—/从",
+			d: "多/地",
+			f: "且前非/去",
+			g: "该过/过",
+			h: "后/后",
+			j: "较而/就",
+			k: "—/可",
+			l: "来/来",
+			m: "—/们",
+			n: "能/内",
+			p: "—/凭",
+			q: "中/中",
+			r: "—/让",
+			s: "—/所",
+			t: "他/他",
+			v: "时→是/时",
+			w: "愿有→要/有",
+			x: "除/超",
+			y: "外未些先→为/我",
+			z: "最/再",
+		},
+		snow_hepin: {
+			b: "便别/不",
+			c: "—/从",
+			d: "多/到",
+			f: "且前非/去",
+			g: "该过/过",
+			h: "后/后",
+			j: "较而/就",
+			k: "—/可",
+			l: "来/来",
+			m: "们→没/吗",
+			n: "能/内",
+			p: "—/凭",
+			q: "中这/中",
+			r: "—/让",
+			s: "—/所",
+			t: "挺→他/他",
+			v: "时→是/时",
+			w: "有要/有",
+			x: "除/超",
+			y: "外未些想/我",
+			z: "最/再",
+		},
+		snow_huandao: {
+			b: "不别/不",
+			c: "—/从",
+			d: "多/到",
+			f: "非/非",
+			g: "个过/过",
+			h: "后/后",
+			j: "经较/就",
+			k: "这/中",
+			l: "来/来",
+			m: "们→没/们",
+			n: "能/内",
+			p: "—/可",
+			q: "且前/去",
+			r: "而/让",
+			s: "时→是/时",
+			t: "挺/他",
+			v: "除/出",
+			w: "为未→我/外",
+			x: "些先须/想",
+			y: "有由要/由",
+			z: "再在/在",
+		},
+	};
+	for (const [schema, expected] of Object.entries(fixtures)) {
+		const section = uppercaseSections(schema).find(
+			(row) => row.kind === "connectors",
+		)!;
+		assert.match(section.title, /开启「大写连接」/);
+		assert.equal(section.keys.length, 21);
+		assert.ok(!section.keys.includes("["));
+		assert.deepEqual(
+			section.rows.map((row) => row.label),
+			["匹配字桶", "兜底追加"],
+		);
+		assert.deepEqual(
+			Object.fromEntries(
+				section.keys.map((key, i) => [
+					key.toLowerCase(),
+					`${section.rows[0].values[i]}/${section.rows[1].values[i]}`,
+				]),
+			),
+			expected,
+			schema,
+		);
+	}
+});
+
+test("结构略码横表区分开关模式，其他方案不显示固定连字", () => {
+	const expected = {
+		A: "词词",
+		D: "词的词",
+		L: "词了词",
+		B: "词不词",
+		F: "词一词",
+		R: "词啊词",
+		U: "词呀词",
+		K: "词了一词",
+		J: "首了词",
+		P: "首不词",
+		N: "首里词",
+		G: "字个／首个余",
+		E: "首词",
+		T: "末词",
+		Y: "词首",
+		I: "词末",
+		O: "首词末",
+		W: "词着词着",
+		Q: "词来词去",
+	};
+	for (const schema of shortcutSchemas) {
+		const sections = uppercaseSections(schema);
+		const abbreviations = sections.find(
+			(section) => section.kind === "abbreviations",
+		);
+		if (
+			["snow_sipin", "snow_hedao", "snow_hepin", "snow_huandao"].includes(
+				schema,
+			)
+		) {
+			assert.ok(abbreviations);
+			assert.deepEqual(
+				Object.fromEntries(
+					abbreviations.keys.map((key, i) => [
+						key,
+						abbreviations.rows[0].values[i],
+					]),
+				),
+				expected,
+				schema,
+			);
+			assert.match(
+				abbreviations.title,
+				schema === "snow_sipin" ? /即时上屏/ : /关闭「大写连接」/,
+			);
+		} else {
+			assert.equal(abbreviations, undefined);
+			assert.deepEqual(
+				sections.map((section) => section.kind),
+				["coding"],
+			);
+			assert.match(sections[0].notes[0], /没有固定的大写后[接置]/);
+		}
+	}
+});
+
+test("每个分组只出现一次，大写键横排，十一份 SVG 与生成器一致且可实际栅格化", () => {
 	for (const schema of shortcutSchemas) {
 		const groups = shortcutGroups(schema);
 		assert.equal(groups.length, 6);
 		assert.equal(new Set(groups.map((group) => group.title)).size, 6);
 		const svg = shortcutSvg(schema);
+		const bands = [
+			...svg.matchAll(
+				/<g aria-label="[^"]+" data-uppercase-kind="([^"]+)">([\s\S]*?)<\/g>/gu,
+			),
+		];
+		const sections = uppercaseSections(schema);
+		assert.equal(bands.length, sections.length);
+		for (const [index, section] of sections.entries()) {
+			const band = bands[index];
+			assert.equal(band[1], section.kind);
+			assert.match(band[2], /fill="#eef3f6"/);
+			const keys = [
+				...band[2].matchAll(
+					/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([A-Z])<\/text>/gu,
+				),
+			];
+			assert.deepEqual(
+				keys.map((key) => key[3]),
+				section.keys,
+			);
+			assert.ok(
+				new Set(keys.map((key) => key[2])).size <= 1,
+				"大写键应位于同一横行",
+			);
+			assert.ok(
+				keys.every(
+					(key, i) => i === 0 || Number(key[1]) > Number(keys[i - 1][1]),
+				),
+				"大写键应从左向右排列",
+			);
+		}
 		assert.equal(
 			readFileSync(join(ROOT, "lua/snow/shortcuts", `${schema}.svg`), "utf8"),
 			svg,

@@ -7,6 +7,7 @@ import {
 	type ShortcutGroup,
 } from "./lib/desktop-shortcuts";
 import { ROOT } from "./lib/paths";
+import { uppercaseSections } from "./lib/desktop-uppercase";
 
 const escape = (text: string) =>
 	text
@@ -34,6 +35,9 @@ function lines(text: string, limit: number): string[] {
 }
 
 export function shortcutSvg(schema: string): string {
+	const width = 1800;
+	const cardWidth = (width - 80) / 3;
+	const actionX = 225;
 	const name = schemaSetting(`${schema}.schema.yaml`, "schema/name") as string;
 	const groups = shortcutGroups(schema);
 	const parts: string[] = [];
@@ -56,24 +60,29 @@ export function shortcutSvg(schema: string): string {
 		let offset = 46;
 		for (const [index, row] of group.rows.entries()) {
 			const keys = lines(row.keys, 11);
-			const actions = lines(row.action, 13);
-			const conditions = row.condition ? lines(row.condition, 16) : [];
+			const actions = lines(
+				row.action,
+				Math.floor((cardWidth - actionX - 18) / 16),
+			);
+			const conditions = row.condition
+				? lines(row.condition, Math.floor((cardWidth - actionX - 18) / 13))
+				: [];
 			const height =
 				Math.max(keys.length, actions.length) * 22 +
 				(conditions.length ? conditions.length * 16 + 3 : 0) +
 				12;
 			parts.push(
-				`<rect x="${x + 8}" y="${y + offset}" width="424" height="${height}" rx="5" fill="${index % 2 ? "#f9f8f5" : "#eeefeb"}"/>`,
+				`<rect x="${x + 8}" y="${y + offset}" width="${cardWidth - 16}" height="${height}" rx="5" fill="${index % 2 ? "#f9f8f5" : "#eeefeb"}"/>`,
 			);
 			keys.forEach((line, i) =>
 				text(x + 18, y + offset + 23 + i * 22, line, 16, "#755437", "600"),
 			);
 			actions.forEach((line, i) =>
-				text(x + 210, y + offset + 23 + i * 22, line),
+				text(x + actionX, y + offset + 23 + i * 22, line),
 			);
 			conditions.forEach((line, i) =>
 				text(
-					x + 210,
+					x + actionX,
 					y + offset + Math.max(keys.length, actions.length) * 22 + 23 + i * 16,
 					line,
 					13,
@@ -84,7 +93,7 @@ export function shortcutSvg(schema: string): string {
 		}
 		content.push(...parts.splice(start));
 		parts.push(
-			`<g aria-label="${escape(group.title)}"><rect x="${x}" y="${y}" width="440" height="${offset + 10}" rx="10" fill="#ffffff" stroke="#d8dfd8"/>`,
+			`<g aria-label="${escape(group.title)}"><rect x="${x}" y="${y}" width="${cardWidth}" height="${offset + 10}" rx="10" fill="#ffffff" stroke="#d8dfd8"/>`,
 			...content,
 			"</g>",
 		);
@@ -96,9 +105,85 @@ export function shortcutSvg(schema: string): string {
 		[groups[3], groups[2]],
 	];
 	const bottoms = columns.map((column, index) =>
-		column.reduce((y, group) => card(group, 24 + index * 456, y), 104),
+		column.reduce(
+			(y, group) => card(group, 24 + index * (cardWidth + 16), y),
+			104,
+		),
 	);
-	const height = Math.max(...bottoms) + 51;
+	let bottom = Math.max(...bottoms);
+	for (const section of uppercaseSections(schema)) {
+		const start = parts.length;
+		const x = 24;
+		const y = bottom;
+		const innerWidth = width - 48;
+		const labelWidth = 100;
+		const cellWidth = section.keys.length
+			? (innerWidth - labelWidth - 16) / section.keys.length
+			: 0;
+		const fontSize = 16;
+		text(x + 16, y + 28, section.title, 20, "#3f5965", "bold");
+		let offset = 42;
+		if (section.keys.length) {
+			parts.push(
+				`<rect x="${x + 8}" y="${y + offset}" width="${innerWidth - 16}" height="30" rx="4" fill="#dce7ed"/>`,
+			);
+			text(x + 20, y + offset + 21, "大写键", 14, "#4d6572", "bold");
+			section.keys.forEach((key, i) =>
+				text(
+					x + labelWidth + i * cellWidth + 10,
+					y + offset + 22,
+					key,
+					20,
+					"#755437",
+					"bold",
+				),
+			);
+			offset += 30;
+			for (const row of section.rows) {
+				const wrapped = row.values.map((value) =>
+					lines(value, (cellWidth - 16) / fontSize),
+				);
+				const rowHeight =
+					Math.max(...wrapped.map((value) => value.length)) * 19 + 12;
+				text(x + 20, y + offset + 23, row.label, 14, "#4d6572", "bold");
+				wrapped.forEach((value, i) =>
+					value.forEach((line, lineIndex) =>
+						text(
+							x + labelWidth + i * cellWidth + 10,
+							y + offset + 23 + lineIndex * 19,
+							line,
+							fontSize,
+						),
+					),
+				);
+				offset += rowHeight;
+				parts.push(
+					`<path d="M ${x + 8} ${y + offset} H ${x + innerWidth - 8}" stroke="#ccd9df"/>`,
+				);
+			}
+			for (let i = 0; i <= section.keys.length; i++) {
+				const divider = x + labelWidth + i * cellWidth;
+				parts.push(
+					`<path d="M ${divider} ${y + 42} V ${y + offset}" stroke="#ccd9df"/>`,
+				);
+			}
+			offset += 8;
+		}
+		for (const note of section.notes) {
+			for (const line of lines(note, (innerWidth - 32) / 14)) {
+				text(x + 16, y + offset + 18, line, 14, "#5a6e77");
+				offset += 20;
+			}
+		}
+		const content = parts.splice(start);
+		parts.push(
+			`<g aria-label="${escape(section.title)}" data-uppercase-kind="${section.kind}"><rect x="${x}" y="${y}" width="${innerWidth}" height="${offset + 12}" rx="10" fill="#eef3f6" stroke="#b7cbd6"/>`,
+			...content,
+			"</g>",
+		);
+		bottom += offset + 26;
+	}
+	const height = bottom + 51;
 	const title = `${name} · 快捷键`;
 	text(28, 40, title, 27, "#343d46", "bold");
 	text(
@@ -122,7 +207,7 @@ export function shortcutSvg(schema: string): string {
 		14,
 		"#68766f",
 	);
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="${height}" viewBox="0 0 1400 ${height}" role="img" aria-labelledby="title"><title id="title">${escape(title)}</title><rect width="1400" height="${height}" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">${parts.join("\n")}</g></svg>\n`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title"><title id="title">${escape(title)}</title><rect width="${width}" height="${height}" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">${parts.join("\n")}</g></svg>\n`;
 }
 
 if (import.meta.main) {
