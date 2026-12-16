@@ -14,17 +14,17 @@
 
 | 方案 | 特点 | schema_id |
 | --- | --- | --- |
-| 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
-| 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
-| &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
-| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | `snow_hepin` |
-| 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
-| 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
-| &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
-| &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
-| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | `snow_hedao` |
-| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | `snow_huandao` |
-| 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
+| 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | [`snow_sipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_sipin.schema.yaml) |
+| 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | [`snow_sanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_sanpin.schema.yaml) |
+| &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | [`snow_lanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_lanpin.schema.yaml) |
+| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | [`snow_hepin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_hepin.schema.yaml) |
+| 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | [`snow_yipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_yipin.schema.yaml) |
+| 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | [`snow_jiandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_jiandao.schema.yaml) |
+| &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | [`snow_landao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_landao.schema.yaml) |
+| &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | [`snow_liandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_liandao.schema.yaml) |
+| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_hedao.schema.yaml) |
+| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_huandao.schema.yaml) |
+| 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_qingyun.schema.yaml) |
 
 > [!NOTE]
 > 🌺 标记兰系，🪽 标记鹤系，🎵 表示声调合入双拼第二码。

@@ -8,6 +8,7 @@ schema:
   name: 冰雪鹤道
   version: "0.3.14"
   author:
+    - 谢尘竹 <chzh_xie@foxmail.com>
     - 谭淞宸 <i@tansongchen.com>
   description: |
     AUBBBB 飞花式 21×26 顶功方案
