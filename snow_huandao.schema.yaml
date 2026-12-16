@@ -9,8 +9,9 @@ schema:
   name: 冰雪鹮道
   version: "0.3.14"
   author:
-    - 谢尘竹 <chzh_xie@foxmail.com>
+    - 吅吅大山
     - 谭淞宸 <i@tansongchen.com>
+    - 谢尘竹 <chzh_xie@foxmail.com>
   description: |
     带调双拼＋键道形辅的 21×26 飞码式四码顶方案
     T2126-QAZ7-M15-RP34-ER：qaz7 七列，记忆量 15/19，上排二三声、中排四声、下排一轻声
