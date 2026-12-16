@@ -46,12 +46,12 @@
 
 | 方案 | 主要特点 | 文档 |
 | --- | --- | --- |
-| 🌺 冰雪兰拼 | 使用声调取代兰道辅助码，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-lanpin/index.md) |
-| 🌺 冰雪兰道 | 基于冰雪键道，重排双拼至没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-landao/index.md) |
-| 🎵 冰雪莲道 | 基于兰道声母，韵母带调，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-liandao/index.md) |
-| 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-hepin/index.md) |
-| 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-hedao/index.md) |
-| 🎵 冰雪鹮道 | 极低记忆量、小键域的带调双拼，没有飞键 | [教程](https://github.com/ChenZhu-Xie/input/blob/send/snow-huandao/index.md) |
+| 🌺 冰雪兰拼 | 使用声调取代兰道辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-lanpin/) |
+| 🌺 冰雪兰道 | 基于冰雪键道，重排双拼至没有飞键 | [教程](https://input.tansongchen.com/snow-landao/) |
+| 🎵 冰雪莲道 | 基于兰道声母，韵母带调，没有飞键 | [教程](https://input.tansongchen.com/snow-liandao/) |
+| 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
+| 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
+| 🎵 冰雪鹮道 | 极低记忆量、小键域的带调双拼，没有飞键 | [教程](https://input.tansongchen.com/snow-huandao/) |
 
 六套番外均随本仓库发布；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪莲道](docs/liandao.md)和[冰雪鹮道](docs/huandao.md)。
 
@@ -63,14 +63,14 @@
 | --- | --- | --- |
 | 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
 | 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
-| &#x2004;├─ 🌺 [冰雪兰拼](https://github.com/ChenZhu-Xie/input/blob/send/snow-lanpin/index.md) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
-| &#x2004;└─ 🪽 [冰雪鹤拼](https://github.com/ChenZhu-Xie/input/blob/send/snow-hepin/index.md) | 二码无调、三码带调音节无重的兰拼 | `snow_hepin` |
+| &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
+| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | `snow_hepin` |
 | 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
 | 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
-| &#x2004;├─ 🌺 [冰雪兰道](https://github.com/ChenZhu-Xie/input/blob/send/snow-landao/index.md) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
-| &#x2004;│　  └─ 🎵 [冰雪莲道](https://github.com/ChenZhu-Xie/input/blob/send/snow-liandao/index.md) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
-| &#x2004;└─ 🪽 [冰雪鹤道](https://github.com/ChenZhu-Xie/input/blob/send/snow-hedao/index.md) | 相同鹤拼布局、399 音节无重的兰道 | `snow_hedao` |
-| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://github.com/ChenZhu-Xie/input/blob/send/snow-huandao/index.md) | 带调双拼的鹤道，最低记忆量 | `snow_huandao` |
+| &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
+| &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
+| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | `snow_hedao` |
+| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | `snow_huandao` |
 | 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
 
 > [!NOTE]
