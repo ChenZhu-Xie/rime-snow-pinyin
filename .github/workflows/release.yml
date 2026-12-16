@@ -1,177 +1,254 @@
-on:
-  push:
-    tags:
-      - "*"
+name: 发布
+'on':
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 覆盖附件的既有 Release 标签（标签本身不会移动）
+        description: 既有标签；不移动标签
         required: true
         type: string
-
-name: 发布
-
+        default: v0.3.14
 permissions:
   contents: write
-
+  actions: read
+concurrency:
+  group: release-v0.3.14
+  cancel-in-progress: false
+env:
+  SOURCE_SHA: 39aa426b379e04988b86aa6ced814c006e55788c
 jobs:
-  functional:
-    name: 发布前功能门禁
-    uses: ./.github/workflows/functional.yml
-  latency:
-    name: 发布前性能门禁
-    uses: ./.github/workflows/latency.yml
+  verify:
+    name: 核对已通过门禁与 macOS 复用范围
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ env.SOURCE_SHA }}
+        fetch-depth: 0
+    - name: 核验固定源码与非 macOS 门禁
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: "python3 - <<'PY'\nimport json, os, re, subprocess\nrepo = os.environ['GITHUB_REPOSITORY']\nassert repo == 'ChenZhu-Xie/rime-snow-pinyin'\n\
+        def api(path):\n    return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/{path}']))\nsource = os.environ['SOURCE_SHA']\n\
+        run = api('actions/runs/49830968639/attempts/1')\nassert run['head_sha'] == '1df7380bb994629bd87c0a179a22d52d4facc4b2'\n\
+        jobs = api('actions/runs/49830968639/attempts/1/jobs?per_page=100')['jobs']\nrequired = [j for j in jobs if not j['name'].startswith('功能门禁\
+        \ / 键位图桌面 helper 与移动皮肤（macos-')]\nassert len(required) == 31 and all(j['conclusion'] == 'success' for j in required),\
+        \ [(j['name'],j['conclusion']) for j in required]\nnames = {j['name'] for j in required}\nfor scheme in ['冰雪四拼','冰雪兰拼','冰雪一拼','冰雪兰道','冰雪清韵','冰雪鹤道','冰雪鹤拼','冰雪键道','冰雪三拼','冰雪莲道','冰雪鹮道']:\n\
+        \    for version in ['1.13.1','1.17.0']:\n        assert f'功能门禁 / {scheme} / librime {version}' in names\nassert '性能门禁\
+        \ / 按键反馈统一延迟预算' in names\nchanged = subprocess.check_output(['git','diff','--name-only',run['head_sha'],source]).decode().splitlines()\n\
+        assert set(changed) <= {'README.md','README_CN.md'}, changed\nold = '2b7c25e7ba040115c54c2abe3d95dcacdf02b0e7'\nfor\
+        \ path in ['Cargo.toml','Cargo.lock','build-macos.sh']:\n    def blob(sha): return subprocess.check_output(['git','show',f'{sha}:tools/keymap-helper/{path}'])\n\
+        \    assert blob(old) == blob(source), path\ndef production(sha):\n    text = subprocess.check_output(['git','show',f'{sha}:tools/keymap-helper/src/main.rs']).decode()\n\
+        \    return text.split('#[cfg(test)]')[0]\nbefore, after = production(old), production(source)\nfunction = 'fn document_title(path:\
+        \ &Path) -> &\\'static str {\\n    if path\\n        .parent()\\n        .and_then(Path::file_name)\\n        .is_some_and(|name|\
+        \ name == \"shortcuts\")\\n    {\\n        \"冰雪拼音快捷键\"\\n    } else {\\n        \"冰雪拼音键位图\"\\n    }\\n}\\n\\n'\nstatement\
+        \ = '        if document_title(&command.image_path) == \"冰雪拼音快捷键\" {\\n            window.set_title(\"冰雪拼音快捷键\");\\\
+        n        }\\n'\nassert function in after and statement in after\nassert after.replace(function,'').replace(statement,'')\
+        \ == before, 'macOS runtime differs beyond the reviewed window title'\nhelper_jobs = api('actions/runs/48981205615/jobs?per_page=100')['jobs']\n\
+        assert any(j['conclusion']=='success' and j['name']=='键位图 helper（macOS Intel／Apple silicon）' for j in helper_jobs)\n\
+        assert api('git/ref/tags/v0.3.14')['object']['sha'] == '5607667979906e299c6983bf60de6bf0cb61a79d'\nprint('31 non-macOS\
+        \ checks passed; 22 dual-runtime candidates and latency passed. Reusing SHA-pinned macOS helper with reviewed title-only\
+        \ difference.')\nPY"
   chaoyue:
     name: 鸿蒙超越安装包与交叉内核门禁
     uses: ./.github/workflows/chaoyue.yml
+    needs:
+    - verify
   keymap-helper:
     name: 键位图 helper（${{ matrix.platform }}）
     strategy:
       matrix:
         include:
-          - platform: Windows x64
-            os: windows-2025
-            output: snow-keymap-windows.exe
-          - platform: macOS Intel／Apple silicon
-            os: macos-15-intel
-            output: snow-keymap-macos
-          - platform: Linux x64
-            os: ubuntu-22.04
-            output: snow-keymap-linux
+        - platform: Windows x64
+          os: windows-2025
+          output: snow-keymap-windows.exe
+        - platform: Linux x64
+          os: ubuntu-22.04
+          output: snow-keymap-linux
     runs-on: ${{ matrix.os }}
     steps:
-      - name: 获取代码
-        uses: actions/checkout@v7
-      - name: 安装 Rust
-        uses: dtolnay/rust-toolchain@stable
-      - name: 编译
-        if: runner.os != 'macOS'
-        run: cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
-      - name: 编译 macOS 双架构产物
-        if: runner.os == 'macOS'
-        run: bash tools/keymap-helper/build-macos.sh
-      - name: 整理 Windows 产物
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Path helper-dist | Out-Null
-          Copy-Item tools/keymap-helper/target/release/snow-keymap.exe "helper-dist/${{ matrix.output }}"
-          Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll helper-dist/
-      - name: 整理 Linux 产物
-        if: runner.os == 'Linux'
-        run: |
-          mkdir -p helper-dist
-          cp tools/keymap-helper/target/release/snow-keymap "helper-dist/${{ matrix.output }}"
-          chmod +x "helper-dist/${{ matrix.output }}"
-      - name: 整理 macOS 产物
-        if: runner.os == 'macOS'
-        run: |
-          mkdir -p helper-dist
-          cp tools/keymap-helper/target/universal/snow-keymap "helper-dist/${{ matrix.output }}"
-          chmod +x "helper-dist/${{ matrix.output }}"
-      - name: 上传产物
-        uses: actions/upload-artifact@v4
-        with:
-          name: keymap-helper-${{ runner.os }}
-          path: helper-dist/*
-          if-no-files-found: error
+    - name: 获取代码
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ env.SOURCE_SHA }}
+    - name: 安装 Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: 编译
+      if: runner.os != 'macOS'
+      run: cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
+    - name: 整理 Windows 产物
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: 'New-Item -ItemType Directory -Path helper-dist | Out-Null
+
+        Copy-Item tools/keymap-helper/target/release/snow-keymap.exe "helper-dist/${{ matrix.output }}"
+
+        Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll helper-dist/
+
+        '
+    - name: 整理 Linux 产物
+      if: runner.os == 'Linux'
+      run: 'mkdir -p helper-dist
+
+        cp tools/keymap-helper/target/release/snow-keymap "helper-dist/${{ matrix.output }}"
+
+        chmod +x "helper-dist/${{ matrix.output }}"
+
+        '
+    - name: 上传产物
+      uses: actions/upload-artifact@v4
+      with:
+        name: keymap-helper-${{ runner.os }}
+        path: helper-dist/*
+        if-no-files-found: error
+    needs:
+    - verify
   build:
     name: 发布
     if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'
-    needs: [functional, latency, keymap-helper, chaoyue]
-    runs-on: ubuntu-26.04
+    needs:
+    - verify
+    - keymap-helper
+    - chaoyue
+    runs-on: ubuntu-24.04
     steps:
-      - name: 获取代码
-        uses: actions/checkout@v7
-        with:
-          submodules: true
-      - name: 下载键位图 helper
-        uses: actions/download-artifact@v5
-        with:
-          pattern: keymap-helper-*
-          path: lua/snow/bin
-          merge-multiple: true
-      - name: 恢复 Unix helper 执行权限
-        run: chmod +x lua/snow/bin/snow-keymap-macos lua/snow/bin/snow-keymap-linux
-      - name: 安装 Rime 输入法用于编译
-        run: sudo apt install -y --no-install-recommends librime-bin rime-prelude
-      - name: 安装 Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.14
-      - name: 核对发布标签和全部版本号
-        env:
-          RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-        run: bun scripts/version.ts --check "$RELEASE_VERSION"
-      - name: 安装打包依赖
-        run: bun install --cwd scripts --frozen-lockfile
-      - name: 生成候选索引并打包主包、番外包与完整版
-        run: |
-          bun scripts/prepare-runtime-assets.ts
-          bun test scripts/package-release.test.ts
-          bun scripts/package-release.ts --require-helpers --output-dir=.
-          cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
-      - name: 安装皮肤生成依赖
-        run: bun install --cwd scripts --frozen-lockfile
-      - name: 下载通过双内核验证的鸿蒙超越安装包
-        uses: actions/download-artifact@v5
-        with:
-          name: chaoyue-1.13.1
-          path: output/chaoyue-release
-      - name: 纳入正式鸿蒙超越附件
-        run: cp output/chaoyue-release/snow-pinyin-chaoyue-prebuilt.zip snow-pinyin-chaoyue.zip
-      - name: 检查十一个发布方案的全部拼音音节编码
-        run: bun scripts/check-pinyin-dict.ts
-      - name: 生成并打包皮肤
-        run: |
-          bun scripts/generate-skins.ts skins
-          (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip ./*.cskin)
-          (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
-          cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
-      - name: 预览安装包去掉腾讯词库和笔画
-        run: |
-          # rime-prelude 自带 default.yaml，仓库的 default.yaml 会被部署器当作过时副本移进 trash/
-          echo -e "patch:\n  schema_list:\n    - { schema: snow_sipin }\n    - { schema: snow_lanpin }\n    - { schema: snow_yipin }\n    - { schema: snow_landao }\n    - { schema: snow_qingyun }\n    - { schema: snow_hedao }\n    - { schema: snow_hepin }\n    - { schema: snow_jiandao }\n    - { schema: snow_sanpin }\n    - { schema: snow_liandao }\n    - { schema: snow_huandao }" > default.custom.yaml
-          sed -i -E '/^ *- snow_pinyin\.tencent$/d' snow_*.schema.yaml
-          # 部件反查共用 stroke 段，保留入口和分段器，只移除笔画词库与翻译器。
-          sed -i -E '/^ *- (snow_bihua|snow_landao_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d' snow_*.schema.yaml
-      - name: 编译
-        run: rime_deployer --build . /usr/share/rime-data/
-      - name: 打包预览安装包
-        run: |
-          zip -r snow-pinyin-build.zip build lua *.txt
-      - name: 读取标签中的发布说明
-        if: github.event_name == 'push'
-        run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md
-      - name: 发布
-        if: github.event_name == 'push'
-        uses: comnoco/create-release-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref_name }}
-          release_name: 冰雪拼音 ${{ github.ref_name }}
-          body_path: release-notes.md
-      - name: 上传
-        if: github.event_name == 'push'
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: "*.zip"
-          file_glob: true
-          tag: ${{ github.ref }}
-          overwrite: true
-      - name: 覆盖指定 Release 的附件
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
-          gh release upload "$RELEASE_TAG" ./*.zip --repo "$GITHUB_REPOSITORY" --clobber
-      - name: 同步八个附件到 Gitee 并核对双端 SHA-256
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-        run: bun scripts/publish-gitee-release.ts
+    - name: 获取代码
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ env.SOURCE_SHA }}
+        submodules: true
+    - name: 下载键位图 helper
+      uses: actions/download-artifact@v5
+      with:
+        pattern: keymap-helper-*
+        path: lua/snow/bin
+        merge-multiple: true
+    - name: 下载已验证 macOS 双架构 helper
+      uses: actions/download-artifact@v4
+      with:
+        run-id: 48981205615
+        github-token: ${{ github.token }}
+        name: keymap-helper-macOS
+        path: lua/snow/bin
+    - name: 核对 macOS 二进制哈希
+      run: echo '1272a9158f19875ffeb2b21759a51c73d24b71e014e28b80271ce27dc7224cce  lua/snow/bin/snow-keymap-macos' | sha256sum
+        --check
+    - name: 恢复 Unix helper 执行权限
+      run: chmod +x lua/snow/bin/snow-keymap-macos lua/snow/bin/snow-keymap-linux
+    - name: 安装 Rime 输入法用于编译
+      run: 'sudo apt-get -o Acquire::Retries=3 update
+
+        sudo apt-get install -y --no-install-recommends librime-bin rime-prelude fonts-noto-cjk zip'
+    - name: 安装 Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.14
+    - name: 核对发布标签和全部版本号
+      env:
+        RELEASE_VERSION: ${{ inputs.release_tag }}
+      run: bun scripts/version.ts --check "$RELEASE_VERSION"
+    - name: 安装打包依赖
+      run: bun install --cwd scripts --frozen-lockfile
+    - name: 生成候选索引并打包主包、番外包与完整版
+      run: 'bun scripts/prepare-runtime-assets.ts
+
+        bun test scripts/package-release.test.ts
+
+        bun scripts/package-release.ts --require-helpers --output-dir=.
+
+        cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
+
+        '
+    - name: 安装皮肤生成依赖
+      run: bun install --cwd scripts --frozen-lockfile
+    - name: 下载通过双内核验证的鸿蒙超越安装包
+      uses: actions/download-artifact@v5
+      with:
+        name: chaoyue-1.13.1
+        path: output/chaoyue-release
+    - name: 纳入正式鸿蒙超越附件
+      run: cp output/chaoyue-release/snow-pinyin-chaoyue-prebuilt.zip snow-pinyin-chaoyue.zip
+    - name: 检查十一个发布方案的全部拼音音节编码
+      run: bun scripts/check-pinyin-dict.ts
+    - name: 生成并打包皮肤
+      run: 'bun scripts/generate-skins.ts skins
+
+        (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip ./*.cskin)
+
+        (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
+
+        cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
+
+        '
+    - name: 预览安装包去掉腾讯词库和笔画
+      run: '# rime-prelude 自带 default.yaml，仓库的 default.yaml 会被部署器当作过时副本移进 trash/
+
+        echo -e "patch:\n  schema_list:\n    - { schema: snow_sipin }\n    - { schema: snow_lanpin }\n    - { schema: snow_yipin
+        }\n    - { schema: snow_landao }\n    - { schema: snow_qingyun }\n    - { schema: snow_hedao }\n    - { schema: snow_hepin
+        }\n    - { schema: snow_jiandao }\n    - { schema: snow_sanpin }\n    - { schema: snow_liandao }\n    - { schema:
+        snow_huandao }" > default.custom.yaml
+
+        sed -i -E ''/^ *- snow_pinyin\.tencent$/d'' snow_*.schema.yaml
+
+        # 部件反查共用 stroke 段，保留入口和分段器，只移除笔画词库与翻译器。
+
+        sed -i -E ''/^ *- (snow_bihua|snow_landao_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d''
+        snow_*.schema.yaml
+
+        '
+    - name: 编译
+      run: rime_deployer --build . /usr/share/rime-data/
+    - name: 打包预览安装包
+      run: 'zip -r snow-pinyin-build.zip build lua *.txt
+
+        '
+    - name: 准备发布说明与附件摘要
+      run: 'cat > release-notes.md <<''NOTES''
+
+        桌面端在中文模式按 `Ctrl+F` 查看当前方案的分组快捷键表，输入过程中也可查看；各方案的大写连字与结构略码见 `e`／`v` 键位图底部。元书、同文与鸿蒙超越七款皮肤均含完整图和大写键详情页，下滑切页、上滑返回中文键盘。
+
+
+        安装全部十一套方案请下载 `snow-pinyin-full.zip`；原有五套方案使用 `snow-pinyin.zip`，六套番外可用同轮 `snow-pinyin-extra.zip` 叠加。元书、同文、超越皮肤分别下载对应
+        skin 包，鸿蒙超越方案使用专用 `snow-pinyin-chaoyue.zip`。
+
+
+        八个附件：`snow-pinyin.zip`、`snow-pinyin-extra.zip`、`snow-pinyin-full.zip`、`snow-pinyin-build.zip`、`snow-pinyin-chaoyue.zip`、`snow-pinyin-skins-hamster.zip`、`snow-pinyin-skins-trime.zip`、`snow-pinyin-skins-chaoyue.zip`。GitHub
+        与 Gitee 提供同一批文件并逐项核对 SHA-256。
+
+
+        验证：[main 非 macOS 门禁](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/49830968639/attempts/1) 31 项通过，包括十一套方案
+        × librime 1.13.1／1.17.0、统一延迟预算、脚本与映射检查、Windows/Linux 桌面及皮肤验证。macOS runner 因 GitHub 容量不足未获调度，本轮按用户要求不等待、不宣称其通过。Windows/Linux
+        helper 从本次源码重新构建；macOS 双架构 helper 复用 [48981205615](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48981205615)
+        的成功构件（SHA-256 `1272a9158f19875ffeb2b21759a51c73d24b71e014e28b80271ce27dc7224cce`），与当前 macOS 实现只相差快捷键窗口标题，命令协议、绘图及交互逻辑一致。鸿蒙安装包另通过同包双内核和交叉加载验证。
+
+
+        附件源码：`39aa426b379e04988b86aa6ced814c006e55788c`（main）；标签仍指向 `5607667979906e299c6983bf60de6bf0cb61a79d`。自动生成的源码归档对应原标签，附件对应以上构建提交。手机皮肤实际导入与手势仍需真机验收。
+
+        NOTES
+
+        sha256sum ./*.zip | tee release-sha256.txt'
+    - name: 保留本次八个正式发布物
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-v0.3.14-keymaps-20261217
+        path: '*.zip
+
+          release-sha256.txt
+
+          release-notes.md'
+        if-no-files-found: error
+    - name: 覆盖指定 Release 的附件
+      if: github.event_name == 'workflow_dispatch'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEASE_TAG: ${{ inputs.release_tag }}
+      run: 'gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
+
+        gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "冰雪拼音 $RELEASE_TAG" --notes-file release-notes.md
+
+        gh release upload "$RELEASE_TAG" ./*.zip --repo "$GITHUB_REPOSITORY" --clobber'
+    - name: 同步八个附件到 Gitee 并核对双端 SHA-256
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        RELEASE_TAG: ${{ inputs.release_tag }}
+      run: bun scripts/publish-gitee-release.ts
