@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1553" viewBox="0 0 1800 1553" role="img" aria-labelledby="title"><title id="title">冰雪鹤道 · 快捷键</title><rect width="1800" height="1553" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif"><g aria-label="候选选择与翻页"><rect x="24" y="104" width="573.3333333333334" height="520" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="40" y="132" font-size="19" fill="#46675e" font-weight="bold">候选选择与翻页</text>
+<rect x="32" y="150" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="173" font-size="16" fill="#755437" font-weight="600">Space</text>
+<text x="249" y="173" font-size="16" fill="#343d46" font-weight="normal">确认当前高亮候选</text>
+<text x="249" y="195" font-size="13" fill="#737d84" font-weight="normal">有候选</text>
+<rect x="32" y="203" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="42" y="226" font-size="16" fill="#755437" font-weight="600">2 / 3 / 8 / 9 / 0</text>
+<text x="249" y="226" font-size="16" fill="#343d46" font-weight="normal">选择本页第 2～6 候选</text>
+<text x="249" y="248" font-size="13" fill="#737d84" font-weight="normal">有候选</text>
+<rect x="32" y="256" width="557.3333333333334" height="56" rx="5" fill="#eeefeb"/>
+<text x="42" y="279" font-size="16" fill="#755437" font-weight="600">↑ / ↓ · Ctrl+K / </text>
+<text x="42" y="301" font-size="16" fill="#755437" font-weight="600">J</text>
+<text x="249" y="279" font-size="16" fill="#343d46" font-weight="normal">上移／下移一个候选</text>
+<rect x="32" y="312" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="42" y="335" font-size="16" fill="#755437" font-weight="600">Ctrl+H / L</text>
+<text x="249" y="335" font-size="16" fill="#343d46" font-weight="normal">上移／下移两个候选</text>
+<rect x="32" y="346" width="557.3333333333334" height="75" rx="5" fill="#eeefeb"/>
+<text x="42" y="369" font-size="16" fill="#755437" font-weight="600">Tab · Ctrl+, · </text>
+<text x="42" y="391" font-size="16" fill="#755437" font-weight="600">PageDown</text>
+<text x="249" y="369" font-size="16" fill="#343d46" font-weight="normal">下一页</text>
+<text x="249" y="413" font-size="13" fill="#737d84" font-weight="normal">有候选</text>
+<rect x="32" y="421" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="42" y="444" font-size="16" fill="#755437" font-weight="600">Ctrl+M · PageUp</text>
+<text x="249" y="444" font-size="16" fill="#343d46" font-weight="normal">上一页</text>
+<rect x="32" y="455" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="478" font-size="16" fill="#755437" font-weight="600">Shift+Tab</text>
+<text x="249" y="478" font-size="16" fill="#343d46" font-weight="normal">上一页</text>
+<text x="249" y="500" font-size="13" fill="#737d84" font-weight="normal">已经翻页</text>
+<rect x="32" y="508" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="42" y="531" font-size="16" fill="#755437" font-weight="600">Shift+,（&lt;）</text>
+<text x="249" y="531" font-size="16" fill="#343d46" font-weight="normal">优先选择四字词</text>
+<text x="249" y="553" font-size="13" fill="#737d84" font-weight="normal">四主码阶段</text>
+<rect x="32" y="561" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="584" font-size="16" fill="#755437" font-weight="600">Shift+.（&gt;）</text>
+<text x="249" y="584" font-size="16" fill="#343d46" font-weight="normal">优先三字词，五字及以上兜底</text>
+<text x="249" y="606" font-size="13" fill="#737d84" font-weight="normal">四主码阶段</text>
+</g>
+<g aria-label="方案专属入口"><rect x="24" y="640" width="573.3333333333334" height="423" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="40" y="668" font-size="19" fill="#46675e" font-weight="bold">方案专属入口</text>
+<rect x="32" y="686" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="709" font-size="16" fill="#755437" font-weight="600">o</text>
+<text x="249" y="709" font-size="16" fill="#343d46" font-weight="normal">选择开启／关闭缓冲</text>
+<text x="249" y="731" font-size="13" fill="#737d84" font-weight="normal">功能菜单</text>
+<rect x="32" y="739" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="42" y="762" font-size="16" fill="#755437" font-weight="600">otj / otjf / otjh</text>
+<text x="249" y="762" font-size="16" fill="#343d46" font-weight="normal">统计：本机／各设备／设备合计</text>
+<rect x="32" y="773" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="42" y="796" font-size="16" fill="#755437" font-weight="600">orq / osj / ors</text>
+<text x="249" y="796" font-size="16" fill="#343d46" font-weight="normal">日期／时间／日期时间</text>
+<rect x="32" y="807" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="42" y="830" font-size="16" fill="#755437" font-weight="600">o123</text>
+<text x="249" y="830" font-size="16" fill="#343d46" font-weight="normal">数字转中文大小写</text>
+<text x="249" y="852" font-size="13" fill="#737d84" font-weight="normal">示例，数字可替换</text>
+<rect x="32" y="860" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="883" font-size="16" fill="#755437" font-weight="600">o1+2</text>
+<text x="249" y="883" font-size="16" fill="#343d46" font-weight="normal">计算表达式</text>
+<text x="249" y="905" font-size="13" fill="#737d84" font-weight="normal">示例，表达式可替换</text>
+<rect x="32" y="913" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="42" y="936" font-size="16" fill="#755437" font-weight="600">a</text>
+<text x="249" y="936" font-size="16" fill="#343d46" font-weight="normal">全拼反查</text>
+<text x="249" y="958" font-size="13" fill="#737d84" font-weight="normal">空输入入口</text>
+<rect x="32" y="966" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="42" y="989" font-size="16" fill="#755437" font-weight="600">u</text>
+<text x="249" y="989" font-size="16" fill="#343d46" font-weight="normal">笔画／部件反查</text>
+<text x="249" y="1011" font-size="13" fill="#737d84" font-weight="normal">空输入入口</text>
+<rect x="32" y="1019" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="42" y="1042" font-size="16" fill="#755437" font-weight="600">大写字母</text>
+<text x="249" y="1042" font-size="16" fill="#343d46" font-weight="normal">按开关使用结构略码／大写连接</text>
+</g>
+<g aria-label="输入码编辑与定位"><rect x="613.3333333333334" y="104" width="573.3333333333334" height="456" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="629.3333333333334" y="132" font-size="19" fill="#46675e" font-weight="bold">输入码编辑与定位</text>
+<rect x="621.3333333333334" y="150" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="173" font-size="16" fill="#755437" font-weight="600">← / →</text>
+<text x="838.3333333333334" y="173" font-size="16" fill="#343d46" font-weight="normal">光标左移／右移一位</text>
+<text x="838.3333333333334" y="195" font-size="13" fill="#737d84" font-weight="normal">有编码</text>
+<rect x="621.3333333333334" y="203" width="557.3333333333334" height="56" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="226" font-size="16" fill="#755437" font-weight="600">Home / End · </text>
+<text x="631.3333333333334" y="248" font-size="16" fill="#755437" font-weight="600">Ctrl+N / E</text>
+<text x="838.3333333333334" y="226" font-size="16" fill="#343d46" font-weight="normal">移到输入码开头／末尾</text>
+<rect x="621.3333333333334" y="259" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="282" font-size="16" fill="#755437" font-weight="600">Ctrl+P</text>
+<text x="838.3333333333334" y="282" font-size="16" fill="#343d46" font-weight="normal">从开头右移两位</text>
+<rect x="621.3333333333334" y="293" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="316" font-size="16" fill="#755437" font-weight="600">Ctrl+Y / O</text>
+<text x="838.3333333333334" y="316" font-size="16" fill="#343d46" font-weight="normal">物理左移／右移一位，边界循环</text>
+<rect x="621.3333333333334" y="327" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="350" font-size="16" fill="#755437" font-weight="600">Ctrl+U / I</text>
+<text x="838.3333333333334" y="350" font-size="16" fill="#343d46" font-weight="normal">上一个／下一个逻辑字位</text>
+<rect x="621.3333333333334" y="361" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="384" font-size="16" fill="#755437" font-weight="600">1 / 4 / 5 / 6 / 7</text>
+<text x="838.3333333333334" y="384" font-size="16" fill="#343d46" font-weight="normal">定位／推进第 1～4 字位／末尾</text>
+<text x="838.3333333333334" y="406" font-size="13" fill="#737d84" font-weight="normal">多字编码</text>
+<rect x="621.3333333333334" y="414" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="437" font-size="16" fill="#755437" font-weight="600">BackSpace</text>
+<text x="838.3333333333334" y="437" font-size="16" fill="#343d46" font-weight="normal">撤销选词或删除前一个输入码</text>
+<rect x="621.3333333333334" y="448" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="471" font-size="16" fill="#755437" font-weight="600">Ctrl+BackSpace</text>
+<text x="838.3333333333334" y="471" font-size="16" fill="#343d46" font-weight="normal">回退一个音节</text>
+<rect x="621.3333333333334" y="482" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="505" font-size="16" fill="#755437" font-weight="600">Delete · Ctrl+D</text>
+<text x="838.3333333333334" y="505" font-size="16" fill="#343d46" font-weight="normal">删除光标后的输入码</text>
+<rect x="621.3333333333334" y="516" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="539" font-size="16" fill="#755437" font-weight="600">Esc</text>
+<text x="838.3333333333334" y="539" font-size="16" fill="#343d46" font-weight="normal">清空输入；加词过程中取消加词</text>
+</g>
+<g aria-label="历史、用户词与固定词"><rect x="613.3333333333334" y="576" width="573.3333333333334" height="354" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="629.3333333333334" y="604" font-size="19" fill="#46675e" font-weight="bold">历史、用户词与固定词</text>
+<rect x="621.3333333333334" y="622" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="645" font-size="16" fill="#755437" font-weight="600">i</text>
+<text x="838.3333333333334" y="645" font-size="16" fill="#343d46" font-weight="normal">打开输入历史</text>
+<text x="838.3333333333334" y="667" font-size="13" fill="#737d84" font-weight="normal">空输入</text>
+<rect x="621.3333333333334" y="675" width="557.3333333333334" height="75" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="698" font-size="16" fill="#755437" font-weight="600">Ctrl+2 / 3 / 8 / 9 </text>
+<text x="631.3333333333334" y="720" font-size="16" fill="#755437" font-weight="600">/ 0</text>
+<text x="838.3333333333334" y="698" font-size="16" fill="#343d46" font-weight="normal">选择历史第 2～6 项</text>
+<text x="838.3333333333334" y="742" font-size="13" fill="#737d84" font-weight="normal">历史面板</text>
+<rect x="621.3333333333334" y="750" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="773" font-size="16" fill="#755437" font-weight="600">Ctrl+Delete</text>
+<text x="838.3333333333334" y="773" font-size="16" fill="#343d46" font-weight="normal">删除高亮的普通 Rime 用户词</text>
+<rect x="621.3333333333334" y="784" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="807" font-size="16" fill="#755437" font-weight="600">Ctrl+.</text>
+<text x="838.3333333333334" y="807" font-size="16" fill="#343d46" font-weight="normal">开始手动加词；上屏文字后再按保存</text>
+<rect x="621.3333333333334" y="818" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="841" font-size="16" fill="#755437" font-weight="600">Ctrl+/</text>
+<text x="838.3333333333334" y="841" font-size="16" fill="#343d46" font-weight="normal">固定／取消固定当前候选</text>
+<rect x="621.3333333333334" y="852" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="875" font-size="16" fill="#755437" font-weight="600">Ctrl+[ / ]</text>
+<text x="838.3333333333334" y="875" font-size="16" fill="#343d46" font-weight="normal">已固定候选上移／下移一位</text>
+<rect x="621.3333333333334" y="886" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="909" font-size="16" fill="#755437" font-weight="600">Ctrl+\</text>
+<text x="838.3333333333334" y="909" font-size="16" fill="#343d46" font-weight="normal">重置当前编码下的固定候选</text>
+</g>
+<g aria-label="模式、开关与帮助"><rect x="1202.6666666666667" y="104" width="573.3333333333334" height="453" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="1218.6666666666667" y="132" font-size="19" fill="#46675e" font-weight="bold">模式、开关与帮助</text>
+<rect x="1210.6666666666667" y="150" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="173" font-size="16" fill="#755437" font-weight="600">Ctrl+F</text>
+<text x="1427.6666666666667" y="173" font-size="16" fill="#343d46" font-weight="normal">显示／隐藏本方案快捷键表</text>
+<text x="1427.6666666666667" y="195" font-size="13" fill="#737d84" font-weight="normal">中文模式</text>
+<rect x="1210.6666666666667" y="203" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="226" font-size="16" fill="#755437" font-weight="600">e</text>
+<text x="1427.6666666666667" y="226" font-size="16" fill="#343d46" font-weight="normal">显示／隐藏本方案键位图</text>
+<text x="1427.6666666666667" y="248" font-size="13" fill="#737d84" font-weight="normal">中文且空输入</text>
+<rect x="1210.6666666666667" y="256" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="279" font-size="16" fill="#755437" font-weight="600">F4 · Ctrl+`</text>
+<text x="1427.6666666666667" y="279" font-size="16" fill="#343d46" font-weight="normal">打开可筛选方案菜单</text>
+<rect x="1210.6666666666667" y="290" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="313" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+`</text>
+<text x="1427.6666666666667" y="313" font-size="16" fill="#343d46" font-weight="normal">原生方案选单</text>
+<text x="1427.6666666666667" y="335" font-size="13" fill="#737d84" font-weight="normal">须安装 default 选单补丁</text>
+<rect x="1210.6666666666667" y="343" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="366" font-size="16" fill="#755437" font-weight="600">Ctrl+B</text>
+<text x="1427.6666666666667" y="366" font-size="16" fill="#343d46" font-weight="normal">切换结束／缓冲</text>
+<rect x="1210.6666666666667" y="377" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="400" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+1</text>
+<text x="1427.6666666666667" y="400" font-size="16" fill="#343d46" font-weight="normal">切换下一个方案</text>
+<rect x="1210.6666666666667" y="411" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="434" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+2</text>
+<text x="1427.6666666666667" y="434" font-size="16" fill="#343d46" font-weight="normal">切换中／西文</text>
+<rect x="1210.6666666666667" y="445" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="468" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+3</text>
+<text x="1427.6666666666667" y="468" font-size="16" fill="#343d46" font-weight="normal">切换半角／全角</text>
+<rect x="1210.6666666666667" y="479" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="502" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+4</text>
+<text x="1427.6666666666667" y="502" font-size="16" fill="#343d46" font-weight="normal">切换简体／繁体</text>
+<rect x="1210.6666666666667" y="513" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="536" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+5</text>
+<text x="1427.6666666666667" y="536" font-size="16" fill="#343d46" font-weight="normal">切换中文／西文标点</text>
+</g>
+<g aria-label="上屏与以词定字"><rect x="1202.6666666666667" y="573" width="573.3333333333334" height="332" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<text x="1218.6666666666667" y="601" font-size="19" fill="#46675e" font-weight="bold">上屏与以词定字</text>
+<rect x="1210.6666666666667" y="619" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="642" font-size="16" fill="#755437" font-weight="600">Enter</text>
+<text x="1427.6666666666667" y="642" font-size="16" fill="#343d46" font-weight="normal">上屏原始输入码</text>
+<rect x="1210.6666666666667" y="653" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="676" font-size="16" fill="#755437" font-weight="600">Ctrl+Enter</text>
+<text x="1427.6666666666667" y="676" font-size="16" fill="#343d46" font-weight="normal">上屏转换后的脚本文本</text>
+<rect x="1210.6666666666667" y="687" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="710" font-size="16" fill="#755437" font-weight="600">Ctrl+Shift+Enter</text>
+<text x="1427.6666666666667" y="710" font-size="16" fill="#343d46" font-weight="normal">上屏当前候选注释</text>
+<rect x="1210.6666666666667" y="721" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="744" font-size="16" fill="#755437" font-weight="600">单击左／右 Shift</text>
+<text x="1427.6666666666667" y="744" font-size="16" fill="#343d46" font-weight="normal">上屏首选并切换中／西文</text>
+<rect x="1210.6666666666667" y="755" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="778" font-size="16" fill="#755437" font-weight="600">[ / ]</text>
+<text x="1427.6666666666667" y="778" font-size="16" fill="#343d46" font-weight="normal">多字候选取首字／末字</text>
+<rect x="1210.6666666666667" y="789" width="557.3333333333334" height="53" rx="5" fill="#f9f8f5"/>
+<text x="1220.6666666666667" y="812" font-size="16" fill="#755437" font-weight="600">]</text>
+<text x="1427.6666666666667" y="812" font-size="16" fill="#343d46" font-weight="normal">重复上屏单字候选</text>
+<text x="1427.6666666666667" y="834" font-size="13" fill="#737d84" font-weight="normal">单字候选</text>
+<rect x="1210.6666666666667" y="842" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="1220.6666666666667" y="865" font-size="16" fill="#755437" font-weight="600">[</text>
+<text x="1427.6666666666667" y="865" font-size="16" fill="#343d46" font-weight="normal">单字预览「是→上」连接；可补辅撤销</text>
+<text x="1427.6666666666667" y="887" font-size="13" fill="#737d84" font-weight="normal">须开启大写连接，否则追加「是」</text>
+</g>
+<g aria-label="大写后置连字 · 开启「大写连接」时" data-uppercase-kind="connectors"><rect x="24" y="1079" width="1752" height="213" rx="10" fill="#eef3f6" stroke="#b7cbd6"/>
+<text x="40" y="1107" font-size="20" fill="#3f5965" font-weight="bold">大写后置连字 · 开启「大写连接」时</text>
+<rect x="32" y="1121" width="1736" height="30" rx="4" fill="#dce7ed"/>
+<text x="44" y="1142" font-size="14" fill="#4d6572" font-weight="bold">大写键</text>
+<text x="134" y="1143" font-size="20" fill="#755437" font-weight="bold">B</text>
+<text x="211.9047619047619" y="1143" font-size="20" fill="#755437" font-weight="bold">C</text>
+<text x="289.8095238095238" y="1143" font-size="20" fill="#755437" font-weight="bold">D</text>
+<text x="367.71428571428567" y="1143" font-size="20" fill="#755437" font-weight="bold">F</text>
+<text x="445.6190476190476" y="1143" font-size="20" fill="#755437" font-weight="bold">G</text>
+<text x="523.5238095238095" y="1143" font-size="20" fill="#755437" font-weight="bold">H</text>
+<text x="601.4285714285713" y="1143" font-size="20" fill="#755437" font-weight="bold">J</text>
+<text x="679.3333333333333" y="1143" font-size="20" fill="#755437" font-weight="bold">K</text>
+<text x="757.2380952380952" y="1143" font-size="20" fill="#755437" font-weight="bold">L</text>
+<text x="835.1428571428571" y="1143" font-size="20" fill="#755437" font-weight="bold">M</text>
+<text x="913.047619047619" y="1143" font-size="20" fill="#755437" font-weight="bold">N</text>
+<text x="990.9523809523808" y="1143" font-size="20" fill="#755437" font-weight="bold">P</text>
+<text x="1068.8571428571427" y="1143" font-size="20" fill="#755437" font-weight="bold">Q</text>
+<text x="1146.7619047619046" y="1143" font-size="20" fill="#755437" font-weight="bold">R</text>
+<text x="1224.6666666666665" y="1143" font-size="20" fill="#755437" font-weight="bold">S</text>
+<text x="1302.5714285714284" y="1143" font-size="20" fill="#755437" font-weight="bold">T</text>
+<text x="1380.4761904761904" y="1143" font-size="20" fill="#755437" font-weight="bold">V</text>
+<text x="1458.3809523809523" y="1143" font-size="20" fill="#755437" font-weight="bold">W</text>
+<text x="1536.2857142857142" y="1143" font-size="20" fill="#755437" font-weight="bold">X</text>
+<text x="1614.1904761904761" y="1143" font-size="20" fill="#755437" font-weight="bold">Y</text>
+<text x="1692.095238095238" y="1143" font-size="20" fill="#755437" font-weight="bold">Z</text>
+<text x="44" y="1174" font-size="14" fill="#4d6572" font-weight="bold">匹配字桶</text>
+<text x="134" y="1174" font-size="16" fill="#343d46" font-weight="normal">别</text>
+<text x="211.9047619047619" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="289.8095238095238" y="1174" font-size="16" fill="#343d46" font-weight="normal">多</text>
+<text x="367.71428571428567" y="1174" font-size="16" fill="#343d46" font-weight="normal">且前非</text>
+<text x="445.6190476190476" y="1174" font-size="16" fill="#343d46" font-weight="normal">该过</text>
+<text x="523.5238095238095" y="1174" font-size="16" fill="#343d46" font-weight="normal">后</text>
+<text x="601.4285714285713" y="1174" font-size="16" fill="#343d46" font-weight="normal">较而</text>
+<text x="679.3333333333333" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="757.2380952380952" y="1174" font-size="16" fill="#343d46" font-weight="normal">来</text>
+<text x="835.1428571428571" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="913.047619047619" y="1174" font-size="16" fill="#343d46" font-weight="normal">能</text>
+<text x="990.9523809523808" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="1068.8571428571427" y="1174" font-size="16" fill="#343d46" font-weight="normal">中</text>
+<text x="1146.7619047619046" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="1224.6666666666665" y="1174" font-size="16" fill="#343d46" font-weight="normal">—</text>
+<text x="1302.5714285714284" y="1174" font-size="16" fill="#343d46" font-weight="normal">他</text>
+<text x="1380.4761904761904" y="1174" font-size="16" fill="#343d46" font-weight="normal">时→是</text>
+<text x="1458.3809523809523" y="1174" font-size="16" fill="#343d46" font-weight="normal">愿有→</text>
+<text x="1458.3809523809523" y="1193" font-size="16" fill="#343d46" font-weight="normal">要</text>
+<text x="1536.2857142857142" y="1174" font-size="16" fill="#343d46" font-weight="normal">除</text>
+<text x="1614.1904761904761" y="1174" font-size="16" fill="#343d46" font-weight="normal">外未些</text>
+<text x="1614.1904761904761" y="1193" font-size="16" fill="#343d46" font-weight="normal">先→为</text>
+<text x="1692.095238095238" y="1174" font-size="16" fill="#343d46" font-weight="normal">最</text>
+<path d="M 32 1201 H 1768" stroke="#ccd9df"/>
+<text x="44" y="1224" font-size="14" fill="#4d6572" font-weight="bold">兜底追加</text>
+<text x="134" y="1224" font-size="16" fill="#343d46" font-weight="normal">不</text>
+<text x="211.9047619047619" y="1224" font-size="16" fill="#343d46" font-weight="normal">从</text>
+<text x="289.8095238095238" y="1224" font-size="16" fill="#343d46" font-weight="normal">地</text>
+<text x="367.71428571428567" y="1224" font-size="16" fill="#343d46" font-weight="normal">去</text>
+<text x="445.6190476190476" y="1224" font-size="16" fill="#343d46" font-weight="normal">过</text>
+<text x="523.5238095238095" y="1224" font-size="16" fill="#343d46" font-weight="normal">后</text>
+<text x="601.4285714285713" y="1224" font-size="16" fill="#343d46" font-weight="normal">就</text>
+<text x="679.3333333333333" y="1224" font-size="16" fill="#343d46" font-weight="normal">可</text>
+<text x="757.2380952380952" y="1224" font-size="16" fill="#343d46" font-weight="normal">来</text>
+<text x="835.1428571428571" y="1224" font-size="16" fill="#343d46" font-weight="normal">们</text>
+<text x="913.047619047619" y="1224" font-size="16" fill="#343d46" font-weight="normal">内</text>
+<text x="990.9523809523808" y="1224" font-size="16" fill="#343d46" font-weight="normal">凭</text>
+<text x="1068.8571428571427" y="1224" font-size="16" fill="#343d46" font-weight="normal">中</text>
+<text x="1146.7619047619046" y="1224" font-size="16" fill="#343d46" font-weight="normal">让</text>
+<text x="1224.6666666666665" y="1224" font-size="16" fill="#343d46" font-weight="normal">所</text>
+<text x="1302.5714285714284" y="1224" font-size="16" fill="#343d46" font-weight="normal">他</text>
+<text x="1380.4761904761904" y="1224" font-size="16" fill="#343d46" font-weight="normal">时</text>
+<text x="1458.3809523809523" y="1224" font-size="16" fill="#343d46" font-weight="normal">有</text>
+<text x="1536.2857142857142" y="1224" font-size="16" fill="#343d46" font-weight="normal">超</text>
+<text x="1614.1904761904761" y="1224" font-size="16" fill="#343d46" font-weight="normal">我</text>
+<text x="1692.095238095238" y="1224" font-size="16" fill="#343d46" font-weight="normal">再</text>
+<path d="M 32 1232 H 1768" stroke="#ccd9df"/>
+<path d="M 124 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 201.9047619047619 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 279.8095238095238 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 357.71428571428567 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 435.6190476190476 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 513.5238095238095 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 591.4285714285713 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 669.3333333333333 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 747.2380952380952 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 825.1428571428571 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 903.047619047619 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 980.9523809523808 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1058.8571428571427 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1136.7619047619046 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1214.6666666666665 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1292.5714285714284 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1370.4761904761904 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1448.3809523809523 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1526.2857142857142 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1604.1904761904761 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1682.095238095238 1121 V 1232" stroke="#ccd9df"/>
+<path d="M 1759.9999999999998 1121 V 1232" stroke="#ccd9df"/>
+<text x="40" y="1258" font-size="14" fill="#5a6e77" font-weight="normal">同格并列字为同桶竞争；→ 前桶无完整匹配才查下一桶；— 只做兜底追加。</text>
+<text x="40" y="1278" font-size="14" fill="#5a6e77" font-weight="normal">合法核心后按大写键先预览，可补辅；空格／回车／选词数字确认。裸四声母的大写长词续写仍保留。</text>
+</g>
+<g aria-label="大写结构略码 · 关闭「大写连接」时" data-uppercase-kind="abbreviations"><rect x="24" y="1306" width="1752" height="182" rx="10" fill="#eef3f6" stroke="#b7cbd6"/>
+<text x="40" y="1334" font-size="20" fill="#3f5965" font-weight="bold">大写结构略码 · 关闭「大写连接」时</text>
+<rect x="32" y="1348" width="1736" height="30" rx="4" fill="#dce7ed"/>
+<text x="44" y="1369" font-size="14" fill="#4d6572" font-weight="bold">大写键</text>
+<text x="134" y="1370" font-size="20" fill="#755437" font-weight="bold">A</text>
+<text x="220.10526315789474" y="1370" font-size="20" fill="#755437" font-weight="bold">D</text>
+<text x="306.2105263157895" y="1370" font-size="20" fill="#755437" font-weight="bold">L</text>
+<text x="392.3157894736842" y="1370" font-size="20" fill="#755437" font-weight="bold">B</text>
+<text x="478.42105263157896" y="1370" font-size="20" fill="#755437" font-weight="bold">F</text>
+<text x="564.5263157894738" y="1370" font-size="20" fill="#755437" font-weight="bold">R</text>
+<text x="650.6315789473684" y="1370" font-size="20" fill="#755437" font-weight="bold">U</text>
+<text x="736.7368421052631" y="1370" font-size="20" fill="#755437" font-weight="bold">K</text>
+<text x="822.8421052631579" y="1370" font-size="20" fill="#755437" font-weight="bold">J</text>
+<text x="908.9473684210527" y="1370" font-size="20" fill="#755437" font-weight="bold">P</text>
+<text x="995.0526315789474" y="1370" font-size="20" fill="#755437" font-weight="bold">N</text>
+<text x="1081.157894736842" y="1370" font-size="20" fill="#755437" font-weight="bold">G</text>
+<text x="1167.2631578947369" y="1370" font-size="20" fill="#755437" font-weight="bold">E</text>
+<text x="1253.3684210526317" y="1370" font-size="20" fill="#755437" font-weight="bold">T</text>
+<text x="1339.4736842105262" y="1370" font-size="20" fill="#755437" font-weight="bold">Y</text>
+<text x="1425.578947368421" y="1370" font-size="20" fill="#755437" font-weight="bold">I</text>
+<text x="1511.6842105263158" y="1370" font-size="20" fill="#755437" font-weight="bold">O</text>
+<text x="1597.7894736842106" y="1370" font-size="20" fill="#755437" font-weight="bold">W</text>
+<text x="1683.8947368421054" y="1370" font-size="20" fill="#755437" font-weight="bold">Q</text>
+<text x="44" y="1401" font-size="14" fill="#4d6572" font-weight="bold">生成结构</text>
+<text x="134" y="1401" font-size="16" fill="#343d46" font-weight="normal">词词</text>
+<text x="220.10526315789474" y="1401" font-size="16" fill="#343d46" font-weight="normal">词的词</text>
+<text x="306.2105263157895" y="1401" font-size="16" fill="#343d46" font-weight="normal">词了词</text>
+<text x="392.3157894736842" y="1401" font-size="16" fill="#343d46" font-weight="normal">词不词</text>
+<text x="478.42105263157896" y="1401" font-size="16" fill="#343d46" font-weight="normal">词一词</text>
+<text x="564.5263157894738" y="1401" font-size="16" fill="#343d46" font-weight="normal">词啊词</text>
+<text x="650.6315789473684" y="1401" font-size="16" fill="#343d46" font-weight="normal">词呀词</text>
+<text x="736.7368421052631" y="1401" font-size="16" fill="#343d46" font-weight="normal">词了一词</text>
+<text x="822.8421052631579" y="1401" font-size="16" fill="#343d46" font-weight="normal">首了词</text>
+<text x="908.9473684210527" y="1401" font-size="16" fill="#343d46" font-weight="normal">首不词</text>
+<text x="995.0526315789474" y="1401" font-size="16" fill="#343d46" font-weight="normal">首里词</text>
+<text x="1081.157894736842" y="1401" font-size="16" fill="#343d46" font-weight="normal">字个／首</text>
+<text x="1081.157894736842" y="1420" font-size="16" fill="#343d46" font-weight="normal">个余</text>
+<text x="1167.2631578947369" y="1401" font-size="16" fill="#343d46" font-weight="normal">首词</text>
+<text x="1253.3684210526317" y="1401" font-size="16" fill="#343d46" font-weight="normal">末词</text>
+<text x="1339.4736842105262" y="1401" font-size="16" fill="#343d46" font-weight="normal">词首</text>
+<text x="1425.578947368421" y="1401" font-size="16" fill="#343d46" font-weight="normal">词末</text>
+<text x="1511.6842105263158" y="1401" font-size="16" fill="#343d46" font-weight="normal">首词末</text>
+<text x="1597.7894736842106" y="1401" font-size="16" fill="#343d46" font-weight="normal">词着词着</text>
+<text x="1683.8947368421054" y="1401" font-size="16" fill="#343d46" font-weight="normal">词来词去</text>
+<path d="M 32 1428 H 1768" stroke="#ccd9df"/>
+<path d="M 124 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 210.10526315789474 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 296.2105263157895 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 382.3157894736842 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 468.42105263157896 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 554.5263157894738 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 640.6315789473684 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 726.7368421052631 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 812.8421052631579 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 898.9473684210527 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 985.0526315789474 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1071.157894736842 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1157.2631578947369 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1243.3684210526317 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1329.4736842105262 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1415.578947368421 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1501.6842105263158 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1587.7894736842106 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1673.8947368421054 1348 V 1428" stroke="#ccd9df"/>
+<path d="M 1760 1348 V 1428" stroke="#ccd9df"/>
+<text x="40" y="1454" font-size="14" fill="#5a6e77" font-weight="normal">词＝完整高亮候选；首／末／余＝首字／末字／除首字外的部分；G 对单字生成「字个」，O 仅用于二字词。</text>
+<text x="40" y="1474" font-size="14" fill="#5a6e77" font-weight="normal">候选须少于四字；顶功中四个连续小写码后的大写键继续编码。</text>
+</g>
+<text x="28" y="40" font-size="27" fill="#343d46" font-weight="bold">冰雪鹤道 · 快捷键</text>
+<text x="28" y="73" font-size="16" fill="#68766f" font-weight="normal">中文模式可随时查看 · 分组列出本方案默认功能 · 灰字为使用条件</text>
+<text x="28" y="1517" font-size="14" fill="#68766f" font-weight="normal">再次按唤起键隐藏 · 浮窗获得焦点后 Esc / 右键关闭 · 左键拖动 · 滚轮缩放</text>
+<text x="28" y="1539" font-size="14" fill="#68766f" font-weight="normal">macOS 的 Ctrl 指 Control（⌃）；本表为仓库默认值，用户自定义绑定以实际配置为准。</text></g></svg>

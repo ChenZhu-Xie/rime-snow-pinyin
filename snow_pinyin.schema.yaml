@@ -26,9 +26,13 @@ switches:
   - name: ascii_punct
     states: [ 。，, ．， ]
 
+shortcuts:
+  key: Control+f
+
 engine:
   processors:
     - ascii_composer
+    - lua_processor@*snow.keymap*shortcuts
     - recognizer
     - lua_processor@*snow.history
     - lua_processor@*snow.ascii_guard

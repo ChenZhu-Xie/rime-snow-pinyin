@@ -17,7 +17,43 @@ script: |
   function page(something)
     return rank(something) <= 6
   end
+  -- 记录本页实际候选，再用同一音节验证每个选词键，不把固定词频写死。
+  function remember_selection_page()
+    if cand[6] == nil then return false end
+    selection_page = {}
+    for i = 1, 6 do selection_page[i] = cand[i].text end
+    return true
+  end
 deploy:
+  candidate_selection:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "sgi{Release+s}{Release+g}{Release+i}"
+        assert: remember_selection_page() and cand[1].text == "冰"
+      - send: "sgi{Release+s}{Release+g}{Release+i}{space}{Release+space}"
+        assert: commit == selection_page[1]
+      - send: "sgi{Release+s}{Release+g}{Release+i}2"
+        assert: commit == selection_page[2] or error("selection 2 expected=" .. tostring(selection_page[2]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+      - send: "sgi{Release+s}{Release+g}{Release+i}3"
+        assert: commit == selection_page[3] or error("selection 3 expected=" .. tostring(selection_page[3]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+      - send: "sgi{Release+s}{Release+g}{Release+i}8"
+        assert: commit == selection_page[4] or error("selection 4 expected=" .. tostring(selection_page[4]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+      - send: "sgi{Release+s}{Release+g}{Release+i}9"
+        assert: commit == selection_page[5] or error("selection 5 expected=" .. tostring(selection_page[5]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+      - send: "sgi{Release+s}{Release+g}{Release+i}0"
+        assert: commit == selection_page[6] or error("selection 6 expected=" .. tostring(selection_page[6]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+      - send: "2"
+        assert: commit == "2" and cand[1] == nil
+      - send: "3"
+        assert: commit == "3" and cand[1] == nil
+      - send: "8"
+        assert: commit == "8" and cand[1] == nil
+      - send: "9"
+        assert: commit == "9" and cand[1] == nil
+      - send: "0"
+        assert: commit == "0" and cand[1] == nil
   adaptive_append_shi:
     tests:
       - send: "wj{Release+w}{Release+j}["

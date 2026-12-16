@@ -21,6 +21,7 @@ import sys
 import tempfile
 import time
 
+DOCUMENT_TITLE = "冰雪拼音键位图"
 
 def output(*args):
     return subprocess.check_output(args, text=True).strip()
@@ -90,7 +91,7 @@ class X11Desktop:
 
     def window(self, pid):
         # Search includes unmapped windows, so visibility is checked separately.
-        search = subprocess.run(["xdotool", "search", "--pid", str(pid), "--name", "冰雪拼音键位图"], capture_output=True, text=True)
+        search = subprocess.run(["xdotool", "search", "--pid", str(pid), "--name", DOCUMENT_TITLE], capture_output=True, text=True)
         for identifier in search.stdout.split():
             info = output("xwininfo", "-id", identifier)
             if "Map State: IsViewable" not in info:
@@ -119,6 +120,9 @@ def wait_for(check, process, description, timeout=15):
 
 
 def run(args):
+    global DOCUMENT_TITLE
+    DOCUMENT_TITLE = "冰雪拼音快捷键" if args.shortcuts else "冰雪拼音键位图"
+    resource_directory = "shortcuts" if args.shortcuts else "keymaps"
     root = Path(__file__).resolve().parents[3]
     helper = Path(args.helper).resolve()
     desktop = None if args.wayland else MacDesktop() if sys.platform == "darwin" else X11Desktop()
@@ -139,7 +143,7 @@ def run(args):
             serial += 1
             # Atomic replacement keeps partial writes out of this timing harness.
             pending = temporary / "pending"
-            pending.write_text(f"{action}\t{serial}\t{root}/lua/snow/keymaps/{image}.svg", encoding="utf-8")
+            pending.write_text(f"{action}\t{serial}\t{root}/lua/snow/{resource_directory}/{image}.svg", encoding="utf-8")
             pending.replace(command)
 
         send("toggle")
@@ -240,4 +244,5 @@ if __name__ == "__main__":
     parser.add_argument("--helper", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--wayland", action="store_true")
+    parser.add_argument("--shortcuts", action="store_true")
     run(parser.parse_args())

@@ -53,6 +53,7 @@ on:
       - 'scripts/generate-shengbi-candidate-audit.ts'
       - 'scripts/data/latency-cases.ts'
       - 'scripts/generate-keymaps.ts'
+      - 'scripts/generate-desktop-shortcuts.ts'
       - 'scripts/generate-skins.ts'
       - 'scripts/skin/**'
       - 'scripts/fixed-corpus/test/**'

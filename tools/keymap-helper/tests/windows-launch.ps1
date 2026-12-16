@@ -1,6 +1,7 @@
 param(
   [string]$BuildDirectory = (Join-Path $PSScriptRoot '../target/release'),
-  [string]$OutputDirectory = (Join-Path $PSScriptRoot '../../../output/keymap-desktop/windows')
+  [string]$OutputDirectory = (Join-Path $PSScriptRoot '../../../output/keymap-desktop/windows'),
+  [switch]$Shortcuts
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,8 +16,9 @@ $helper = Join-Path $binaryDirectory 'snow-keymap-windows.exe'
 $launcher = Join-Path $binaryDirectory 'snow_keymap_launcher.dll'
 Copy-Item -LiteralPath (Join-Path $BuildDirectory 'snow-keymap.exe') -Destination $helper
 Copy-Item -LiteralPath (Join-Path $BuildDirectory 'snow_keymap_launcher.dll') -Destination $launcher
-$commandFile = Join-Path $stage 'snow-pinyin-keymap-v2.command'
-$image = Join-Path $repository 'lua/snow/keymaps/snow_liandao.svg'
+$channel = if ($Shortcuts) { 'shortcuts-v1' } else { 'keymap-v2' }
+$commandFile = Join-Path $stage "snow-pinyin-$channel.command"
+$image = Join-Path $repository $(if ($Shortcuts) { 'lua/snow/shortcuts/snow_liandao.svg' } else { 'lua/snow/keymaps/snow_liandao.svg' })
 [System.IO.File]::WriteAllText($commandFile, "toggle`tsmoke:1`t$image", [System.Text.UTF8Encoding]::new($false))
 
 Add-Type -TypeDefinition @'
@@ -29,6 +31,8 @@ using System.Threading;
 
 public static class SnowNativeLaunchProbe {
     public static object Diagnostics;
+    public static string LaunchSymbol = "snow_keymap_launch";
+    public static string ExpectedTitle = "冰雪拼音键位图";
     [StructLayout(LayoutKind.Sequential)] public struct Rect {
         public int Left, Top, Right, Bottom;
     }
@@ -143,7 +147,7 @@ public static class SnowNativeLaunchProbe {
         if (module == IntPtr.Zero) throw new Exception("LoadLibraryW failed: " + Marshal.GetLastWin32Error());
         Process child = null;
         try {
-            var address = GetProcAddress(module, "snow_keymap_launch");
+            var address = GetProcAddress(module, LaunchSymbol);
             if (address == IntPtr.Zero) throw new Exception("Lua launch export missing");
             var launch = (Launch)Marshal.GetDelegateForFunctionPointer(address, typeof(Launch));
             IntPtr foreground = GetForegroundWindow();
@@ -168,7 +172,7 @@ public static class SnowNativeLaunchProbe {
                         if (pid == child.Id && IsWindowVisible(hwnd)) {
                             var title = new StringBuilder(256);
                             GetWindowTextW(hwnd, title, title.Capacity);
-                            if (title.ToString() == "冰雪拼音键位图") { window = hwnd; return false; }
+                            if (title.ToString() == ExpectedTitle) { window = hwnd; return false; }
                         }
                         return true;
                     }, IntPtr.Zero);
@@ -239,6 +243,11 @@ public static class SnowNativeLaunchProbe {
     }
 }
 '@
+
+if ($Shortcuts) {
+  [SnowNativeLaunchProbe]::LaunchSymbol = 'snow_shortcuts_launch'
+  [SnowNativeLaunchProbe]::ExpectedTitle = '冰雪拼音快捷键'
+}
 
 # The native child uses its host's TEMP without touching the real Rime command file.
 # Set both the process environment and managed environment for Windows PowerShell/.NET.

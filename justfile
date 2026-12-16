@@ -52,3 +52,7 @@ general-fixed *args:
     bun scripts/generate-shenyun-hints.ts {{args}}
     bun scripts/generate-shengbi-doc.ts {{args}}
     bun scripts/audit-fixed-vocabulary.ts {{args}}
+
+# 重建或检查十一套桌面快捷键表
+desktop-shortcuts *ARGS:
+    bun scripts/generate-desktop-shortcuts.ts {{ARGS}}

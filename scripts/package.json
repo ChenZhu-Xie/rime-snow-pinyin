@@ -6,6 +6,8 @@
 		"typecheck": "bunx tsc -p fixed-corpus/tsconfig.json",
 		"keymaps:generate": "tsx generate-keymaps.ts",
 		"keymaps:check": "tsx generate-keymaps.ts --check",
+		"shortcuts:generate": "bun generate-desktop-shortcuts.ts",
+		"shortcuts:check": "bun generate-desktop-shortcuts.ts --check",
 		"keymap-covers:generate": "tsx generate-keymap-covers.ts",
 		"keymap-covers:check": "tsx generate-keymap-covers.ts --check",
 		"keymap-core:sync": "tsx sync-keymap-link-colors.ts",

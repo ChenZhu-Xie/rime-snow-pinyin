@@ -8,6 +8,9 @@
 
 [使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://github.com/rimeinn/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
 
+> [!TIP]
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。
+
 ## 输入方案
 
 本仓库提供以下五个主方案，以及树状标注的六个番外方案，点击名称查看教程：

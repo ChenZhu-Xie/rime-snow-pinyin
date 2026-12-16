@@ -16,7 +16,7 @@ mod windows {
     };
     use windows_sys::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
 
-    fn launch() -> std::io::Result<()> {
+    fn launch(channel: &str) -> std::io::Result<()> {
         // Capture the user's window before process startup can change foreground focus.
         let focused_window = unsafe { GetForegroundWindow() } as usize;
         let mut module = std::ptr::null_mut();
@@ -50,7 +50,7 @@ mod windows {
             .or_else(|| std::env::var_os("TMP"))
             .map(PathBuf::from)
             .unwrap_or_else(|| user_dir.to_owned());
-        let command_file = temporary.join("snow-pinyin-keymap-v2.command");
+        let command_file = temporary.join(format!("snow-pinyin-{channel}.command"));
         let executable: Vec<_> = helper.as_os_str().encode_wide().chain(Some(0)).collect();
         // Both paths end with filenames, so quoted arguments cannot end in a backslash.
         let arguments = format!(
@@ -93,7 +93,13 @@ mod windows {
     // Lua owns the state. Do not dereference it or link against the host's Lua version.
     #[unsafe(no_mangle)]
     pub extern "C" fn snow_keymap_launch(_lua_state: *mut c_void) -> i32 {
-        let _ = launch();
+        let _ = launch("keymap-v2");
+        0
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn snow_shortcuts_launch(_lua_state: *mut c_void) -> i32 {
+        let _ = launch("shortcuts-v1");
         0
     }
 }
