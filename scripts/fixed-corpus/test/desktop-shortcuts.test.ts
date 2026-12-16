@@ -51,6 +51,13 @@ test("全部十一套方案启用 Ctrl+F，统计在首位，帮助早于并击�
 
 test("快捷键表按方案真实模块和绑定筛选，不向一拼、清韵展示不适用功能", () => {
 	const yipin = all("snow_yipin");
+	const processors = schemaSetting(
+		"snow_yipin.schema.yaml",
+		"engine/processors",
+	) as string[];
+	assert.ok(
+		processors.indexOf("selector") < processors.indexOf("chord_composer"),
+	);
 	assert.ok(yipin.some((row) => row.keys === "jio 并击"));
 	assert.ok(!yipin.some((row) => /打开输入历史|键位图|反查/.test(row.action)));
 	assert.ok(yipin.some((row) => row.keys === "2 / 3 / 8 / 9 / 0"));
