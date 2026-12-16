@@ -1,5 +1,9 @@
 # 冰雪兰道与冰雪兰拼的 10aaf1dda23f 布局
 
+![冰雪兰道](../lua/snow/keymaps/snow_landao.svg)
+
+![冰雪兰拼](../lua/snow/keymaps/snow_lanpin.svg)
+
 两套方案在四主码阶段支持 `<` 选择四字词首选、`>` 优先选五字及以上词并以二字词兜底；补韵大写不计主码，完整规则见[四主码词长直选](word-length-selection.md)。
 
 两个生产方案共用冻结的 `10aaf1dda23f`（「雪拼音·WSX4 M41 · 10aaf1dda23f · 4对v7稳健辅序」）无调 21×21 声韵布局，替换原 `UED-3158ce08b5bc`。声母、韵母和辅序均来自用户指定的 `shuangpin-layout-benchmark/a7_CKT_R11.html`（SHA-256 `438fcc8db3a24ef3000b3fd18f541436b081d254cfa14261e396345418ccaf46`）内嵌 payload；不是只替换方案名称或键位图。
@@ -72,3 +76,5 @@ bun run --cwd scripts test:corpus
 全部显式汉字单字及简词均无重复固定归属，26个字母和0～10数字入口完整；SS／SSB／SBB的归属表与固顶逐项对应。当前冰雪兰道、冰雪兰拼分别分配83、83个SS，不能把运行时声声空桶总数当作已分配SS。未分配入口受通用资格、频次和唯一归属约束，不代表自然查询无候选，完整SBB空槽名单保存在机器审计中。数量模板不自动授权，功能表达按[选词准则](fixed-vocabulary.md)审阅。
 
 按依赖范围完成双内核候选验证：[兰道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48251018501)、[莲道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48251032269)、[经典三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48251037994)、[经典键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48251047189)均通过；兰拼首次回归确认 `gc` 的字母泄漏，修复后[完整兰拼回归](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48253100085)在两个内核通过。性能检查最初因整句旧键码在输入校验阶段中断；保留并按原预算逐项复核兰道已完成的 14 个场景，再[补测剩余 7 个场景](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48253106950)，兰拼因字母入口修改重新[完整测量本方案场景](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48253113205)。所有场景均为 200 轮，按原延迟预算通过；这些是本轮受影响方案的验证，不冒称十一个方案的发布全量门禁。
+
+候选索引由 `bun scripts/prepare-runtime-assets.ts` 从生产词典重建，安装包、软链、测试暂存及性能采集共用该入口。

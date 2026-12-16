@@ -11,5 +11,14 @@
 		"types": ["node", "bun-types"],
 		"noEmit": true
 	},
-	"include": ["./**/*.ts"]
+	"include": [
+		"./**/*.ts",
+		"../package-release.ts",
+		"../package-release.test.ts",
+		"../publish-gitee-release.ts",
+		"../publish-gitee-release.test.ts",
+		"../package-chaoyue.ts",
+		"../prepare-runtime-assets.ts",
+		"../generate-letter-buckets.ts"
+	]
 }

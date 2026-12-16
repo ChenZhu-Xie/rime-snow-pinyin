@@ -71,7 +71,7 @@ SS、SSB、SSBB、SBS 与大小写连接的短词归属联合分配，所有已�
 
 ```powershell
 bun scripts/generate-huandao.ts
-bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --huandao
+bun scripts/generate-letter-buckets.ts --huandao
 bun scripts/generate-connectors.ts --schema=snow_huandao
 bun scripts/align-fixed-with-sipin.ts --schema=snow_huandao
 bun scripts/generate-shortcut-owners.ts --schema=snow_huandao
@@ -84,3 +84,5 @@ bun scripts/check-pinyin-dict.ts
 在方案列表启用冰雪鹮道后重新部署，应生成 `build/snow_huandao.schema.yaml` 和 `build/snow_huandao.prism.bin`。方案菜单输入 `dthd` 切换，空输入中文模式按 `e` 显示图；反查、`;`／`/` 追加「的／了」和移动端入口沿用现有约定。
 
 本次按要求只本地提交、不推送。已完成的检查与尚待 GitHub Actions 的双运行时候选、学习及延迟门禁分别记录于[迁移报告](huandao-rp34-er-migration.md)；旧布局的 5000／5500 字评测不能作为新布局成绩。
+
+候选索引由 `bun scripts/prepare-runtime-assets.ts` 从生产词典重建，安装包、软链、测试暂存及性能采集共用该入口。

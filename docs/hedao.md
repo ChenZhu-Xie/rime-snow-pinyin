@@ -1,5 +1,9 @@
 # 冰雪鹤道与冰雪鹤拼的 FINAL_M2_D2_CGX 布局
 
+![冰雪鹤道](../lua/snow/keymaps/snow_hedao.svg)
+
+![冰雪鹤拼](../lua/snow/keymaps/snow_hepin.svg)
+
 两套方案支持四声母长词补全、以大写声母显式续写第五字及以后，以及四主码阶段的 `<`／`>` 词长直选；操作和触发边界见[四主码词长直选](word-length-selection.md)。
 
 两套方案与冰雪鹮道共用 [SBS 声辅声混合入口](sbs.md)：二字词可在「声₁韵₁声₂」三码选词，三字词新增 `2123` 辅序、四字词新增 `214` 辅序，均可继续补至六码；标准入口的原辅序保持独立。
@@ -35,7 +39,7 @@
 ```powershell
 bun scripts/generate-layout-algebra.ts
 bun scripts/生成神韵映射.ts
-bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts
+bun scripts/generate-letter-buckets.ts
 bun scripts/generate-connectors.ts --schema=snow_hedao
 bun scripts/generate-connectors.ts --schema=snow_hepin
 bun scripts/align-fixed-with-sipin.ts
@@ -54,3 +58,5 @@ bun scripts/generate-skins.ts output/final-m2-d2-cgx/skins
 ```
 
 生成器核对冻结来源码表摘要和全部 Common399 编码，回归再从两份实际 schema 展开代数，核对 399 个音节的全部五调。真实候选只在推送后的 GitHub Actions 中验证，同时覆盖 librime 1.13.1 和 1.17；本机不运行 Mira。功能与性能验证通过后重新部署即可生效，软链安装无需另外复制文件。
+
+候选索引由 `bun scripts/prepare-runtime-assets.ts` 从生产词典重建，安装包、软链、测试暂存及性能采集共用该入口。

@@ -54,10 +54,12 @@ jobs:
           bun-version: 1.3.14
       - name: 安装脚本依赖
         run: bun install --cwd scripts --frozen-lockfile
+      - name: 生成运行时索引
+        run: bun scripts/prepare-runtime-assets.ts
       - name: 核对全部版本号
         run: bun scripts/version.ts --check
       - name: 检查发布脚本
-        run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts scripts/ci-scope.test.ts scripts/package-chaoyue.test.ts
+        run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts scripts/ci-scope.test.ts scripts/package-chaoyue.test.ts scripts/package-release.test.ts scripts/publish-gitee-release.test.ts
       - name: 检查方案菜单覆盖与快捷键
         run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts
       - name: 检查九个方案的全部拼音音节编码
@@ -76,7 +78,7 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes lua5.4
           lua5.4 spec/initial_pair_aux.test.lua
           lua5.4 spec/short_character.test.lua
-          lua5.4 scripts/experiments/test-single-auxiliary-priority.lua
+          lua5.4 spec/single-auxiliary-data.test.lua
           lua5.4 spec/single_auxiliary_priority.test.lua
           lua5.4 spec/shortcut_priority.test.lua
           lua5.4 spec/liandao-shortcuts.test.lua
@@ -135,6 +137,8 @@ jobs:
       - name: 安装校验依赖
         working-directory: scripts
         run: bun install --frozen-lockfile
+      - name: 生成校验所需的运行时索引
+        run: bun scripts/prepare-runtime-assets.ts
       - name: 批量核验映射和固顶词
         run: |
           bun scripts/generate-layout-algebra.ts --check
@@ -146,7 +150,7 @@ jobs:
           bun scripts/generate-huandao.ts --check
           bun test --cwd scripts fixed-corpus/test/huandao.test.ts
           bun test --cwd scripts fixed-corpus/test/character-reading-priorities.test.ts
-          bun scripts/research/calculate_shenyun_21x26_letter_buckets.ts --huandao --check
+          bun scripts/generate-letter-buckets.ts --huandao --check
           bun scripts/align-fixed-with-sipin.ts --check
           bun scripts/generate-shortcut-owners.ts --check
           bun scripts/generate-easy-shortcuts.ts --check
@@ -182,6 +186,13 @@ jobs:
         run: |
           bun run --cwd scripts typecheck
           bun test --cwd scripts fixed-corpus/test/keymaps.test.ts
+          bun test --cwd scripts fixed-corpus/test/chaoyue-skins.test.ts
+      - name: 保存七款鸿蒙主题、九宫格和亮暗预览
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaoyue-skins-${{ matrix.os }}
+          path: output/chaoyue-validation/
+          if-no-files-found: error
       - name: 安装 Rust
         uses: dtolnay/rust-toolchain@stable
       - name: 检查桌面 helper
@@ -256,6 +267,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: 生成被测方案的运行时索引
+        run: |
+          bun install --cwd scripts --frozen-lockfile
+          bun scripts/prepare-runtime-assets.ts --schema=${{ matrix.scheme.schema }}
       - name: 准备方案依赖
         if: inputs.schema == '' || inputs.schema == matrix.scheme.schema
         run: |

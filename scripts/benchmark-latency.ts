@@ -21,6 +21,7 @@ import { StringDecoder } from "node:string_decoder";
 import { LATENCY_CASES, SCHEMA_NAMES } from "./data/latency-cases";
 import { LATENCY_BUDGET, latencyBudgetFailures } from "./lib/latency-budget";
 import { ROOT } from "./lib/paths";
+import { prepareRuntimeAssets } from "./lib/runtime-assets";
 import {
 	copyRimeDependencies,
 	RADICAL_SUBMODULE,
@@ -362,7 +363,19 @@ async function main() {
 				});
 				if (unpacked.status !== 0) throw new Error(unpacked.stderr.toString());
 			}
-		} else copyRimeSource(ROOT, source);
+			if (existsSync(join(source, "scripts/prepare-runtime-assets.ts"))) {
+				const prepared = spawnSync(
+					process.execPath,
+					[join(source, "scripts/prepare-runtime-assets.ts"), "--if-missing"],
+					{ cwd: source, stdio: "inherit" },
+				);
+				if (prepared.status !== 0)
+					throw new Error("无法生成历史版本的候选索引");
+			}
+		} else {
+			for (const schema of schemas) prepareRuntimeAssets(ROOT, schema);
+			copyRimeSource(ROOT, source);
+		}
 		const sourceSha256 = sourceFingerprint(source);
 		const samples: Sample[] = [];
 		const controls: Record<string, number[]> = {};

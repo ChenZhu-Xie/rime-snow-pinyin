@@ -17,6 +17,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { Glob } from "bun";
 import { ROOT } from "./lib/paths";
+import { prepareRuntimeAssets } from "./lib/runtime-assets";
 import { RADICAL_SUBMODULE, RIME_DEPENDENCIES } from "./lib/rime-dependencies";
 
 function resolveUserDir(): string {
@@ -226,10 +227,12 @@ const args = process.argv.slice(2);
 const command = args.find((arg) => !arg.startsWith("-"));
 
 if (command === "link") {
+	prepareRuntimeAssets(ROOT);
 	link(args.includes("--force"));
 } else if (command === "unlink") {
 	unlink();
 } else if (command === "sync") {
+	prepareRuntimeAssets(ROOT);
 	sync();
 } else {
 	throw new Error(`Unknown command: ${command}`);

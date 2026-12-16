@@ -3,7 +3,8 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { generateHamsterSkin } from "./skin/hamster";
 import { withKeymaps } from "./skin/keymaps";
-import { jiandao, qpkr, qwerty, qwrt, shufu } from "./skin/layouts";
+import { skinCatalog } from "./skin/catalog";
+import { generateChaoyueSkin, writeChaoyueBundle } from "./skin/chaoyue";
 import { generateTrimeSkin } from "./skin/trime";
 import type { KeyboardCollection } from "./skin/types";
 
@@ -19,12 +20,12 @@ function main() {
 	});
 	if (values.help) {
 		console.log(
-			"用法：bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|all] [--trime-toolbar-width 按键总宽度dp]（默认 all，工具栏七键各 50 dp）",
+			"用法：bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|chaoyue|all] [--trime-toolbar-width 按键总宽度dp]（默认 all，工具栏七键各 50 dp）",
 		);
 		return;
 	}
 	const backend = values.backend;
-	if (!["hamster", "trime", "all"].includes(backend ?? "")) {
+	if (!["hamster", "trime", "chaoyue", "all"].includes(backend ?? "")) {
 		throw new Error(`未知的皮肤后端：${backend}`);
 	}
 	if (positionals.length > 1) throw new Error("只能指定一个输出目录");
@@ -65,81 +66,25 @@ function main() {
 			);
 		}
 	};
-	const snow_sipin = {
-		colorful: true,
-		label: true,
-		keyInfos: qpkr,
-	};
-	const snow_qingyun = {
-		colorful: true,
-		label: true,
-		keyInfos: qwrt,
-	};
-	const snow_sipin_nolabel = {
-		colorful: true,
-		label: false,
-		keyInfos: qpkr,
-	};
-	const snow_qingyun_nolabel = {
-		colorful: true,
-		label: false,
-		keyInfos: qwrt,
-	};
-	const general = {
-		colorful: false,
-		label: true,
-		keyInfos: qwerty,
-		symbol: true,
-	};
-	const snow_landao = {
-		colorful: true,
-		label: true,
-		keyInfos: jiandao,
-		specialCharacters: "avuio",
-	};
-	const snow_landao_nolabel = {
-		colorful: true,
-		label: false,
-		keyInfos: jiandao,
-		specialCharacters: "avuio",
-	};
-	const snow_shufu = {
-		colorful: false,
-		label: true,
-		keyInfos: shufu,
-	};
-
-	generateSkinFolder("俏皮可爱・七色", {
-		pinyin: snow_sipin,
-		alphabetic: general,
-	});
-	generateSkinFolder("俏皮可爱・七色・无刻", {
-		pinyin: snow_sipin_nolabel,
-		alphabetic: general,
-	});
-	generateSkinFolder("直列 35 键", {
-		pinyin: snow_qingyun,
-		alphabetic: general,
-	});
-	generateSkinFolder("直列 35 键・无刻", {
-		pinyin: snow_qingyun_nolabel,
-		alphabetic: general,
-	});
-	generateSkinFolder("键道 35 键", {
-		pinyin: snow_landao,
-		alphabetic: general,
-		numeric: snow_shufu,
-		symbolic: snow_shufu,
-	});
-	generateSkinFolder("键道 35 键・无刻", {
-		pinyin: snow_landao_nolabel,
-		alphabetic: general,
-		numeric: snow_shufu,
-		symbolic: snow_shufu,
-	});
-	generateSkinFolder("直列 45 键", {
-		pinyin: { ...general, symbol: false },
-	});
+	const chaoyueSkins: ReturnType<typeof generateChaoyueSkin>[] = [];
+	for (const skin of skinCatalog) {
+		generateSkinFolder(skin.name, skin.keyboards);
+		if (backend === "chaoyue" || backend === "all") {
+			chaoyueSkins.push(
+				generateChaoyueSkin(
+					backend === "all" ? join(prefix, "chaoyue") : prefix,
+					skin.id,
+					skin.name,
+					withKeymaps(skin.keyboards),
+				),
+			);
+		}
+	}
+	if (chaoyueSkins.length)
+		writeChaoyueBundle(
+			backend === "all" ? join(prefix, "chaoyue") : prefix,
+			chaoyueSkins,
+		);
 
 	console.log(`已生成 ${backend} 皮肤到 ${prefix}`);
 }

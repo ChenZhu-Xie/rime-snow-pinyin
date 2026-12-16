@@ -1,38 +1,18 @@
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { dump, load } from "js-yaml";
 import { schemes } from "./ci-scope";
 import { ROOT } from "./lib/paths";
-import { RADICAL_SUBMODULE, RIME_DEPENDENCIES } from "./lib/rime-dependencies";
+import { collectRimeFiles } from "./lib/release-package";
+import { prepareRuntimeAssets } from "./lib/runtime-assets";
 import { VERSION } from "./version";
 
 type PackageFiles = Record<string, Uint8Array>;
 
 export function collectChaoyueFiles(source: string): PackageFiles {
-	const files: PackageFiles = {};
-	// 只收受跟踪的方案资源，不带本机 custom、用户词典、缓存或桌面 helper。
-	const tracked = execFileSync("git", ["ls-files", "-z"], {
-		cwd: source,
-		encoding: "utf8",
-		windowsHide: true,
-	}).split("\0");
-	for (const name of tracked) {
-		if (
-			/^snow_[^/]+\.(?:yaml|txt)$/.test(name) ||
-			(name.startsWith("lua/") && !name.startsWith("lua/snow/bin/"))
-		) {
-			files[name] = readFileSync(join(source, name));
-		}
-	}
-	for (const name of RIME_DEPENDENCIES) {
-		const nested = join(source, RADICAL_SUBMODULE, name);
-		const path = existsSync(nested) ? nested : join(source, name);
-		if (!existsSync(path))
-			throw new Error(`缺少 ${name}，请初始化 ${RADICAL_SUBMODULE}`);
-		files[name] = readFileSync(path);
-	}
+	prepareRuntimeAssets(source);
+	const files: PackageFiles = collectRimeFiles(source);
 	const config = load(
 		readFileSync(join(source, "config/chaoyue/default.yaml"), "utf8"),
 	) as Record<string, any>;

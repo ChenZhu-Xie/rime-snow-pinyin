@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { checkPinyinDictionary } from "./check-pinyin-dict";
 import { makeMiraDefaultCustomization } from "./lib/mira-default-custom";
 import { ROOT } from "./lib/paths";
+import { prepareRuntimeAssets, runtimeAssetFiles } from "./lib/runtime-assets";
 import { copyRimeDependencies } from "./lib/rime-dependencies";
 
 const SCHEMAS = [
@@ -54,7 +55,10 @@ function prepareSource(dest: string, schema: string) {
 		["ls-files", "-z", "--cached", "--others", "--exclude-standard"],
 		{ cwd: ROOT, encoding: "utf8" },
 	);
-	for (const file of git.stdout.split("\0")) {
+	for (const file of new Set([
+		...git.stdout.split("\0"),
+		...runtimeAssetFiles(ROOT, schema),
+	])) {
 		const src = join(ROOT, file);
 		// 跳过子模块（目录）和已删除但仍在索引里的文件
 		if (!file || !existsSync(src) || !statSync(src).isFile()) continue;
@@ -91,6 +95,7 @@ const unknown = schemas.filter((schema) => !SCHEMAS.includes(schema));
 if (unknown.length > 0) throw new Error(`Unknown schema: ${unknown}`);
 
 checkPinyinDictionary();
+for (const schema of schemas) prepareRuntimeAssets(ROOT, schema);
 
 const base = mkdtempSync(join(tmpdir(), "snow-test-"));
 const cache = join(ROOT, "cache");

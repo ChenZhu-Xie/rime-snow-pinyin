@@ -22,7 +22,7 @@ const {
 	shapeKeysFromToneKeys,
 	strokeKeysFromToneKeys,
 	toneKeysFromShapeKeys,
-} = require("../../research/auxiliary_semantics.js") as {
+} = require("../../lib/auxiliary-semantics-core.js") as {
 	TONE_DIGITS_BY_SHAPE_MEANING: string;
 	auxiliarySemantics: (toneKeysByTone: string) => {
 		shapeKeysByMeaning: string;

@@ -77,6 +77,7 @@ jobs:
           if-no-files-found: error
   build:
     name: 发布
+    if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'
     needs: [functional, latency, keymap-helper, chaoyue]
     runs-on: ubuntu-26.04
     steps:
@@ -102,10 +103,14 @@ jobs:
         env:
           RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: bun scripts/version.ts --check "$RELEASE_VERSION"
-      - name: 打包用户安装包
+      - name: 安装打包依赖
+        run: bun install --cwd scripts --frozen-lockfile
+      - name: 生成候选索引并打包主包、番外包与完整版
         run: |
+          bun scripts/prepare-runtime-assets.ts
+          bun test scripts/package-release.test.ts
+          bun scripts/package-release.ts --require-helpers --output-dir=.
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
-          zip -r snow-pinyin.zip snow_* radical_pinyin.*.yaml lua
       - name: 安装皮肤生成依赖
         run: bun install --cwd scripts --frozen-lockfile
       - name: 下载通过双内核验证的鸿蒙超越安装包
@@ -115,13 +120,14 @@ jobs:
           path: output/chaoyue-release
       - name: 纳入正式鸿蒙超越附件
         run: cp output/chaoyue-release/snow-pinyin-chaoyue-prebuilt.zip snow-pinyin-chaoyue.zip
-      - name: 检查九个发布方案的全部拼音音节编码
+      - name: 检查十一个发布方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 生成并打包皮肤
         run: |
           bun scripts/generate-skins.ts skins
           (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip ./*.cskin)
           (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
+          cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
       - name: 预览安装包去掉腾讯词库和笔画
         run: |
           # rime-prelude 自带 default.yaml，仓库的 default.yaml 会被部署器当作过时副本移进 trash/
@@ -163,3 +169,9 @@ jobs:
         run: |
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
           gh release upload "$RELEASE_TAG" ./*.zip --repo "$GITHUB_REPOSITORY" --clobber
+      - name: 同步八个附件到 Gitee 并核对双端 SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+        run: bun scripts/publish-gitee-release.ts

@@ -294,7 +294,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 		includes(readme, "三套 21×26 方案的 0～10 数字固顶别名均已启用");
 		includes(readme, "| 四／4 | `sii` | `sia` | `cfi` |");
 		includes(readme, "| 四／4 | `sfi` | `sfa` |");
-		includes(readme, "| 零／0 | `lp` | `lp` |");
+		includes(readme, "| 零／0 | `lpv` | `lpv` |");
 		assert.ok(!readme.includes("| D | `dj`"));
 		assert.ok(!readme.includes("| 四／4 | `si` | `si` |"));
 

@@ -1,3 +1,11 @@
+# 从生产词典生成运行时索引；这些索引只随 send 安装包分发，main 保留原有快照。
+runtime:
+    bun scripts/prepare-runtime-assets.ts
+
+# 默认写入忽略的 output/release-packages；试包时可指定其他目录。
+package *args:
+    bun scripts/package-release.ts {{args}}
+
 # 当前十二方案：真实后继边界、段尾确认与独立回放；按输入摘要自动恢复。
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}

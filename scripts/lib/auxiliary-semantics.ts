@@ -8,7 +8,7 @@ export const STROKES = ["横", "竖", "撇", "点", "折"] as const;
 
 const require = createRequire(import.meta.url);
 const { auxiliarySemantics, strokeKeysFromToneKeys } =
-	require("../research/auxiliary_semantics.js") as {
+	require("./auxiliary-semantics-core.js") as {
 		auxiliarySemantics: (toneKeysByTone: string) => {
 			shapeKeysByMeaning: string;
 			toneKeysByTone: string;

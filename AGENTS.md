@@ -36,8 +36,16 @@
 - 机器可读映射必须分开命名：`shapeKeysByMeaning` 始终按“折、横、撇、竖、点”排列，`toneKeysByTone` 始终按“一、二、三、四、轻”排列；禁止使用无语义的 `slotKeys`，也不要用 `auxiliaryKeys` 表示有序映射。
 - 单字分配只用上游本字本读音的一字词权重，声笔系列频率仅作历史参考。一简不加功能倍率；五套21×21统一按一简→声辅→普通声韵二码分配，声辅同频按前置→自由位置→后置排序，有限位置偏好与读音边界见 `docs/fixed-vocabulary.md`。
 - 两个序列必须互相映射，并满足“按折横撇竖点观察声调”为 `42310`。标准 21×26 是 `AEUIO` ↔ `IEUAO`，标准 21×21 是 `AVUIO` ↔ `IVUAO`。
-- 上游 benchmark 的 `entry.tone` 是 `toneKeysByTone`。`snowshape` 的抽象符号必须通过 `scripts/research/auxiliary_semantics.js` 转成物理形辅键，不能把 `entry.tone` 的字面顺序当作折横撇竖点。
+- 上游 benchmark 的 `entry.tone` 是 `toneKeysByTone`。`snowshape` 的抽象符号必须通过 `scripts/lib/auxiliary-semantics-core.js` 转成物理形辅键，不能把 `entry.tone` 的字面顺序当作折横撇竖点。
 - 历史方案 ID、`auxiliaryClass` 及其中的 `AEUIO`／`AVUIO` 只表示键集类别，不是有序映射；不得据此批量改名。新增或迁移映射必须通过五辅语义往返和 `42310` 回归测试。
+
+## 分支与发布资源
+
+`main` 保留完整研究历史、完整版 README、语料与评测；`send` 只保留运行代码、必要资源、生成器、回归测试和当前文档，保持相对上游 `main` 只有一个提交。同步 `send` 到 `main` 时保留研究文件、实验命令及完整 README。`README_CN.md` 由生成器同步。
+
+主包五套、extra 六套，full 为十一套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
+
+运行时索引通过 `bun scripts/prepare-runtime-assets.ts` 重建；`send` 的 `lua/snow/brackets/*.txt` 和 `lua/snow/connectors/*.txt` 只随安装包分发，`main` 保留原有快照。鸿蒙七款主题通过 `bun scripts/generate-skins.ts output/skins/chaoyue --backend chaoyue` 生成，结构及静态交互由回归测试验证，真机导入与操作另验，见 [docs/chaoyue-skins.md](docs/chaoyue-skins.md)。
 
 ## Releases
 
@@ -122,7 +130,7 @@ bun run --cwd scripts check:format    # 检查格式
 
 ### 皮肤
 
-`bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|all] [--trime-toolbar-width 按键总宽度dp]` 生成七组皮肤，默认后端为 `all`，输出到调用目录的 `output/skins/hamster/` 和 `output/skins/trime/`。单后端输出直接放在指定目录；显式指定 `--backend hamster` 且省略输出目录时，会写入供 iOS 元书使用的 `~/Library/Mobile Documents/iCloud~com~ihsiao~apps~Hamster3/Documents/Skins/`。为 Android 生成皮肤或审阅产物时显式指定目录，例如 `bun scripts/generate-skins.ts /tmp/snow-skins`。
+`bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|chaoyue|all] [--trime-toolbar-width 按键总宽度dp]` 生成七组皮肤，默认后端为 `all`，输出到调用目录的 `output/skins/hamster/`、`output/skins/trime/` 和 `output/skins/chaoyue/`。单后端输出直接放在指定目录；显式指定 `--backend hamster` 且省略输出目录时，会写入供 iOS 元书使用的 `~/Library/Mobile Documents/iCloud~com~ihsiao~apps~Hamster3/Documents/Skins/`。为 Android 生成皮肤或审阅产物时显式指定目录，例如 `bun scripts/generate-skins.ts /tmp/snow-skins`。
 
 布局、配色和共用类型分别在 `skin/layouts.ts`、`skin/palette.ts`、`skin/types.ts`；元书输入法（iOS、Android）与同文（Android）后端分别在 `skin/hamster.ts`、`skin/trime.ts`。元书输入法输出两平台共用的皮肤目录、亮暗预览 `demo.png` 和 `.cskin`，系统图标通过 `{ ios, android }` 映射，打包依赖系统 `zip`；`.cskin` 内必须只有一个与皮肤同名的根目录。同文每组输出一份 `.trime.yaml`，复用内置 `trime.yaml` 样式和安卓键表，工具栏采用新版配置。
 

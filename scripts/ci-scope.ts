@@ -1,5 +1,5 @@
 import { appendFileSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 export const schemes = [
 	["snow_sipin", "冰雪四拼"],
@@ -53,7 +53,16 @@ if (import.meta.main) {
 					(s) => !TARGET_SCHEMA || s.schema === TARGET_SCHEMA,
 				),
 			};
-	} else if (BASE_SHA && !/^0+$/.test(BASE_SHA) && HEAD_SHA) {
+	} else if (
+		BASE_SHA &&
+		!/^0+$/.test(BASE_SHA) &&
+		HEAD_SHA &&
+		// 改写单提交分支后，旧提交可能已不在 checkout 的可达历史中；保守跑全量。
+		spawnSync("git", ["cat-file", "-e", `${BASE_SHA}^{commit}`], {
+			stdio: "ignore",
+			windowsHide: true,
+		}).status === 0
+	) {
 		// PR compares against the merge base; push compares the complete pushed range.
 		const range = `${BASE_SHA}${EVENT_NAME === "pull_request" ? "..." : ".."}${HEAD_SHA}`;
 		const files = execFileSync(

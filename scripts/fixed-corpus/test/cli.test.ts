@@ -26,10 +26,9 @@ function yamlPath(path: string): string {
 	return `'${path.replace(/\\/gu, "/").replace(/'/gu, "''")}'`;
 }
 
-const tsxCli = resolve(
-	import.meta.dirname,
-	"../../node_modules/tsx/dist/cli.mjs",
-);
+const cliPrefix = process.versions.bun
+	? []
+	: [resolve(import.meta.dirname, "../../node_modules/tsx/dist/cli.mjs")];
 const corpusCli = resolve(import.meta.dirname, "../cli.ts");
 
 test("CLI writes corpus artifacts and reports optional sources", (t) => {
@@ -71,7 +70,7 @@ sources:
 	const result = spawnSync(
 		process.execPath,
 		[
-			tsxCli,
+			...cliPrefix,
 			corpusCli,
 			"--manifest",
 			manifestPath,
@@ -127,7 +126,7 @@ sources:
 	const result = spawnSync(
 		process.execPath,
 		[
-			tsxCli,
+			...cliPrefix,
 			corpusCli,
 			"--manifest",
 			manifestPath,

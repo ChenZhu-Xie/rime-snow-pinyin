@@ -448,7 +448,7 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["ykv", ["一", "1"], "一", "yi1"],
+		["yk", ["一", "1"], "一", "yi1"],
 		["xj", ["二", "2"], "二", "er4"],
 		["sv", ["三", "3"], "三", "san1"],
 		["ski", ["四", "4"], "四", "si4"],
@@ -469,7 +469,7 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 		);
 	}
 	for (const [code, expected, word, pinyin] of [
-		["yki", ["一", "1"], "一", "yi1"],
+		["yk", ["一", "1"], "一", "yi1"],
 		["xj", ["二", "2"], "二", "er4"],
 		["sf", ["三", "3"], "三", "san1"],
 		["sk", ["四", "4"], "四", "si4"],
@@ -489,6 +489,6 @@ test("经典发布版迁入现行 fixed 功能并采用 CKT v5.1 辅序", () => 
 			`${word}: ${code}`,
 		);
 	}
-	assert.ok(candidatesAt(sanpin, "yki")?.includes("1"));
+	assert.ok(candidatesAt(sanpin, "yk")?.includes("1"));
 	assert.ok(!candidatesAt(sanpin, "y")?.includes("1"));
 });

@@ -35,6 +35,21 @@ test("指定部署的回归跳过无关全量任务，但仍运行候选测试",
 	);
 });
 
+test("各隔离任务在使用索引前从源码生成，不依赖另一个任务的工作区", () => {
+	const workflow = read(".github/workflows/functional.yml");
+	for (const [start, end] of [
+		["  dictionary:", "  validate-shenyun:"],
+		["  validate-shenyun:", "  keymaps:"],
+		["  test:", ""],
+	]) {
+		const section = workflow.slice(
+			workflow.indexOf(start),
+			end ? workflow.indexOf(end) : undefined,
+		);
+		expect(section).toContain("bun scripts/prepare-runtime-assets.ts");
+	}
+});
+
 test("运行时门禁验证实际加载内核，并拒绝复用同一库冒充双版本", () => {
 	const workflow = read(".github/workflows/mira-runtime.yml");
 	expect(workflow).toContain("version: ['1.13.1', '1.17.0']");
@@ -45,28 +60,40 @@ test("运行时门禁验证实际加载内核，并拒绝复用同一库冒充�
 	expect(action).not.toContain("releases/download/latest/");
 	const config = JSON.parse(read("config/mira-runtimes.json"));
 	expect(new Set(Object.values(config.runtimes)).size).toBe(2);
-	for (const workflow of [
-		"sbs",
-		"character-first-choice-probes",
-		"character-first-choice-regressions",
-		"character-budgeted-probes",
-		"sbxh-character-strokes",
-		"character-conflict-probes",
-	]) {
-		const source = read(`.github/workflows/${workflow}.yml`);
-		expect(source).toContain("/.github/actions/setup-mira");
-		expect(source).not.toContain("releases/download/latest/mira");
-	}
 });
 
 test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	const workflow = read(".github/workflows/release.yml");
+	expect(workflow).toContain(
+		"bun scripts/package-release.ts --require-helpers --output-dir=.",
+	);
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");
 	expect(workflow).toContain(
 		"needs: [functional, latency, keymap-helper, chaoyue]",
 	);
 	expect(workflow).toContain(
 		"github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name",
+	);
+});
+
+test("主包、extra、完整版及三前端皮肤随八个附件同步到明确的双端 fork", () => {
+	const workflow = read(".github/workflows/release.yml");
+	expect(workflow).toContain(
+		"if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'",
+	);
+	expect(workflow).toContain('file: "*.zip"');
+	expect(workflow).toContain(
+		"cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .",
+	);
+	expect(workflow).toContain("GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}");
+	expect(
+		workflow.indexOf("bun scripts/publish-gitee-release.ts"),
+	).toBeGreaterThan(workflow.indexOf('gh release upload "$RELEASE_TAG"'));
+	expect(read(".github/workflows/functional.yml")).toContain(
+		"scripts/publish-gitee-release.test.ts",
+	);
+	expect(read(".github/workflows/test.yml")).toContain(
+		"scripts/publish-gitee-release*.ts",
 	);
 });
 

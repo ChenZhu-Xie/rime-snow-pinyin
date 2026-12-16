@@ -17,7 +17,25 @@
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通话拼音为基础的中文输入方案。它们充分利用汉字的字音信息来实现自然优雅的编码；它们使用先进的离散优化技术和顶功技术来设计，使得编码十分高效；它们配备了智能算法，通过学习用户的语言习惯来个性化输入体验。
 
-[冰雪拼音](https://input.tansongchen.com)的发布列表包括[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪兰拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪兰道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韵](https://input.tansongchen.com/snow-qingyun/)、[冰雪鹤道](snow_hedao.schema.yaml)、[冰雪鹤拼](snow_hepin.schema.yaml)，以及[冰雪鹮道](docs/huandao.md)、[冰雪莲道](docs/liandao.md)和经典的[冰雪键道](snow_jiandao.schema.yaml)和[冰雪三拼](snow_sanpin.schema.yaml)。您可以阅读[冰雪奇缘](https://input.tansongchen.com/snow.html)来概览各个方案，了解它们的设计理念及优缺点。您还可以点击上述各个方案的链接以进一步了解并选择适合您的输入方案。
+### 输入方案
+
+本仓库提供以下五个主方案，以及缩进标注的六个番外方案，点击名称查看教程：
+
+↪️ 标记兰系，🪽 标记鹤系，🎵 表示声调合入双拼第二码。
+
+| 方案 | 特点 | schema_id |
+| --- | --- | --- |
+| [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | `snow_sipin` |
+| [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | `snow_sanpin` |
+| &emsp;↪️ [冰雪兰拼](docs/landao.md) | 重新设计双拼、没有飞键的三拼 | `snow_lanpin` |
+| &emsp;🪽 [冰雪鹤拼](docs/hedao.md) | 二码无调、三码带调音节无重的兰拼<br>（廿六双拼的顶功版） | [`snow_hepin`](snow_hepin.schema.yaml) |
+| [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | `snow_yipin` |
+| [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | `snow_jiandao` |
+| &emsp;↪️ [冰雪兰道](docs/landao.md) | 相同兰拼布局、没有飞键的键道 | `snow_landao` |
+| &emsp;&emsp;&emsp;🎵 [冰雪莲道](docs/liandao.md) | 共用兰道声母布局、韵组带调的兰道 | `snow_liandao` |
+| &emsp;🪽 [冰雪鹤道](docs/hedao.md) | 相同鹤拼布局、399 音节无重的兰道<br>（声笔小鹤的加强版） | [`snow_hedao`](snow_hedao.schema.yaml) |
+| &emsp;&emsp;&emsp;🎵 [冰雪鹮道](docs/huandao.md) | 带调双拼的鹤道，最低记忆量<br>（最小 21×26 键域的二拼） | `snow_huandao` |
+| [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | `snow_qingyun` |
 
 六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 10aaf1dda23f 21×21，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。
 
@@ -25,11 +43,25 @@
 
 经典发布版只保留迁移前声韵布局，不冻结旧功能：冰雪键道与冰雪兰道共用辅序 `12/231/24`，冰雪三拼与冰雪兰拼共用辅序 `12/213/23`；AA/AAB 动态空桶、三字及以上简拼大写补韵、630、字母、临时数字、生僻字补空及上游通用修复均按经典音码重新迁移，详见[上游迁移审计](reports/经典键道三拼上游迁移审计.md)。
 
-发布页面同时提供同文（Android）的 `.trime.yaml` 皮肤包和元书（iOS、Android）的 `.cskin` 皮肤包；皮肤需与输入方案分别安装，布局预览、选择与导入说明见[手机皮肤](https://input.tansongchen.com/#手机皮肤)。触屏布局暂不提供冰雪一拼专用的并击键盘。
+### 安装包与手机皮肤
+
+从[本仓库发布页面](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，一次安装全部十一套方案；元书用户直接导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署。仅需原有五套方案时可选 `snow-pinyin.zip`；已有同一轮发布主包的用户，可将 `snow-pinyin-extra.zip` 解压合并到同一个 Rime 用户目录，再启用所需番外方案。extra 不能单独安装，也不保证能叠加任意旧版上游包；元书分别导入两个 ZIP 不保证自动合并。
+
+三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格及九张键位图，从同一发布页面下载：
+
+| 前端 | 下载文件 | 使用方式 |
+| --- | --- | --- |
+| 同文（Android） | `snow-pinyin-skins-trime.zip` | 将所需 `.trime.yaml` 放入 Rime 用户文件夹，重新部署并选择主题 |
+| 元书（iOS、Android） | `snow-pinyin-skins-hamster.zip` | 两个平台使用同一皮肤包，导入所需 `.cskin` 并启用 |
+| 超越（HarmonyOS） | `snow-pinyin-skins-chaoyue.zip` | 解压合集，在超越的「主题」入口导入并选择其中一款独立主题 ZIP，见[皮肤说明](docs/chaoyue-skins.md) |
+
+超越的方案包与主题包分别导入；鸿蒙主题已经过七款完整生成与结构检查，实际导入、图片显示及交互尚待真机验收。
+
+皮肤与输入方案需分别安装，布局应与方案匹配；这些触屏布局未提供冰雪一拼专用的并击键盘。布局预览、选择与导入说明见[手机皮肤](https://input.tansongchen.com/#手机皮肤)。
 
 鸿蒙超越输入法的专用包与当前词库加载问题见[鸿蒙适配验证说明](docs/chaoyue.md)。生成器附带家族注册文件和十一套正式方案列表，但注册与部署成功不等于候选正确；目前须验证冰雪莲道 `lrxg` 首选「练习」及 `pwm` 含「崇文门」，尚未宣称真机适配完成。预编译词库对照包仅通过 Actions artifact 提供，不直接覆盖公开 Release。
 
-九个需要记忆布局的方案内置[键位图](docs/keymaps.md)：桌面端在空输入时以独立的 `e`／`v` 切换 SVG 浮窗；本项目的元书皮肤上滑工具栏“中文”、同文主题长按“中文”即可进入九方案 PNG 键位图页。桌面浮窗由无控制台的跨平台常驻 helper 显示，不再启动 PowerShell。
+九个需要记忆布局的方案内置[键位图](docs/keymaps.md)：桌面端在空输入时以独立的 `e`／`v` 切换 SVG 浮窗；本项目的元书皮肤上滑工具栏「中文」、同文主题长按「中文」、超越主题点击「键位图」即可进入九方案 PNG 键位图页。桌面浮窗由无控制台的跨平台常驻 helper 显示，不再启动 PowerShell。
 
 ### 反查入口
 
@@ -144,7 +176,7 @@
 | 数字 | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
 | 零／0 | `lee` | `lee` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 一／1 | `wi` | `wi` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -241,7 +273,7 @@
 | 数字 | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
-| 一／1 | `yfv` | `yfi` |
+| 一／1 | `yf` | `yf` |
 | 二／2 | `ry` | `ry` |
 | 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
@@ -356,8 +388,8 @@
 普通声辅辅、声声、声声辅简词保留标准二字词路径的首选资格；ABA 沿用词频、学习和动态后置，不额外安排人工首选归属。仅少量高频、易记且输出稳定的标点快捷入口可以跨路径让位，逐码清单见[易记入口](docs/easy-shortcuts.md)，规则边界见[短路径归属](docs/shortcut-ownership.md)。
 
 - 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、389 个二码单字、132／132 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
-- 冰雪鹤道另有 141 个三级单字固顶，冰雪鹮道另有 125 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼现含 451／447 个二码单字、83 个二简词、415／408 个声声辅简词，630 区均含 105 个声辅单字与 525／525 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
+- 冰雪鹤道另有 140 个三级单字固顶，冰雪鹮道另有 125 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼现含 453／448 个二码单字、83 个二简词、415／408 个声声辅简词，630 区均含 105 个声辅单字与 525／525 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
 
 ### 现行双拼与原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) benchmark
@@ -984,7 +1016,7 @@ All three 21×26 schemes enable fixed numeral aliases from 0 through 10. They re
 | Number | 冰雪鹤道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
 | 零／0 | `lee` | `lee` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 一／1 | `wi` | `wi` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -1081,7 +1113,7 @@ Numbers share the codes of their corresponding Han numerals. When Han candidates
 | Number | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
-| 一／1 | `yfv` | `yfi` |
+| 一／1 | `yf` | `yf` |
 | 二／2 | `ry` | `ry` |
 | 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
@@ -1194,8 +1226,8 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
 - Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 389 two-key characters, 132/132 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
-- 冰雪鹤道 additionally fixes 141 characters at three keys, and 冰雪鹮道 fixes 125. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
-- 冰雪兰道 and 冰雪兰拼 currently hold 451/447 two-key characters, 83 two-key word abbreviations, and 415/408 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 525/525 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
+- 冰雪鹤道 additionally fixes 140 characters at three keys, and 冰雪鹮道 fixes 125. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
+- 冰雪兰道 and 冰雪兰拼 currently hold 453/448 two-key characters, 83 two-key word abbreviations, and 415/408 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 525/525 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
 
 ### Current double-pinyin layouts versus KeyTao [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and Shoudao [B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段)
@@ -1716,7 +1748,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 數字 | 冰雪鶴道 | 冰雪鹤拼 | 冰雪鹮道 |
 | --- | :---: | :---: | :---: |
 | 零／0 | `lee` | `lee` | `li` |
-| 一／1 | `wie` | `wii` | `yv` |
+| 一／1 | `wi` | `wi` | `yv` |
 | 二／2 | `jce` | `jca` | `ra` |
 | 三／3 | `so` | `so` | `cm` |
 | 四／4 | `sii` | `sia` | `cfi` |
@@ -1813,7 +1845,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 數字 | 冰雪兰道 | 冰雪兰拼 |
 | --- | :---: | :---: |
 | 零／0 | `lpv` | `lpv` |
-| 一／1 | `yfv` | `yfi` |
+| 一／1 | `yf` | `yf` |
 | 二／2 | `ry` | `ry` |
 | 三／3 | `sn` | `sn` |
 | 四／4 | `sfi` | `sfa` |
@@ -1926,8 +1958,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 ### 固頂、空桶與逐級簡碼
 
 - 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、389 個二碼單字、132／132 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
-- 冰雪鶴道另有 141 個三級單字固頂，冰雪鹮道另有 125 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
-- 冰雪兰道、冰雪兰拼現含 451／447 個二碼單字、83 個二簡詞、415／408 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 525／525 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
+- 冰雪鶴道另有 140 個三級單字固頂，冰雪鹮道另有 125 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
+- 冰雪兰道、冰雪兰拼現含 453／448 個二碼單字、83 個二簡詞、415／408 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 525／525 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
 
 ### 現行雙拼與原鍵道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#探索阶段) benchmark
