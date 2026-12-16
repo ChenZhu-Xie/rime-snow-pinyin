@@ -7,7 +7,6 @@ import {
 	type ShortcutGroup,
 } from "./lib/desktop-shortcuts";
 import { ROOT } from "./lib/paths";
-import { uppercaseSections } from "./lib/desktop-uppercase";
 
 const escape = (text: string) =>
 	text
@@ -111,78 +110,7 @@ export function shortcutSvg(schema: string): string {
 		),
 	);
 	let bottom = Math.max(...bottoms);
-	for (const section of uppercaseSections(schema)) {
-		const start = parts.length;
-		const x = 24;
-		const y = bottom;
-		const innerWidth = width - 48;
-		const labelWidth = 100;
-		const cellWidth = section.keys.length
-			? (innerWidth - labelWidth - 16) / section.keys.length
-			: 0;
-		const fontSize = 16;
-		text(x + 16, y + 28, section.title, 20, "#3f5965", "bold");
-		let offset = 42;
-		if (section.keys.length) {
-			parts.push(
-				`<rect x="${x + 8}" y="${y + offset}" width="${innerWidth - 16}" height="30" rx="4" fill="#dce7ed"/>`,
-			);
-			text(x + 20, y + offset + 21, "大写键", 14, "#4d6572", "bold");
-			section.keys.forEach((key, i) =>
-				text(
-					x + labelWidth + i * cellWidth + 10,
-					y + offset + 22,
-					key,
-					20,
-					"#755437",
-					"bold",
-				),
-			);
-			offset += 30;
-			for (const row of section.rows) {
-				const wrapped = row.values.map((value) =>
-					lines(value, (cellWidth - 16) / fontSize),
-				);
-				const rowHeight =
-					Math.max(...wrapped.map((value) => value.length)) * 19 + 12;
-				text(x + 20, y + offset + 23, row.label, 14, "#4d6572", "bold");
-				wrapped.forEach((value, i) =>
-					value.forEach((line, lineIndex) =>
-						text(
-							x + labelWidth + i * cellWidth + 10,
-							y + offset + 23 + lineIndex * 19,
-							line,
-							fontSize,
-						),
-					),
-				);
-				offset += rowHeight;
-				parts.push(
-					`<path d="M ${x + 8} ${y + offset} H ${x + innerWidth - 8}" stroke="#ccd9df"/>`,
-				);
-			}
-			for (let i = 0; i <= section.keys.length; i++) {
-				const divider = x + labelWidth + i * cellWidth;
-				parts.push(
-					`<path d="M ${divider} ${y + 42} V ${y + offset}" stroke="#ccd9df"/>`,
-				);
-			}
-			offset += 8;
-		}
-		for (const note of section.notes) {
-			for (const line of lines(note, (innerWidth - 32) / 14)) {
-				text(x + 16, y + offset + 18, line, 14, "#5a6e77");
-				offset += 20;
-			}
-		}
-		const content = parts.splice(start);
-		parts.push(
-			`<g aria-label="${escape(section.title)}" data-uppercase-kind="${section.kind}"><rect x="${x}" y="${y}" width="${innerWidth}" height="${offset + 12}" rx="10" fill="#eef3f6" stroke="#b7cbd6"/>`,
-			...content,
-			"</g>",
-		);
-		bottom += offset + 26;
-	}
+
 	const height = bottom + 51;
 	const title = `${name} · 快捷键`;
 	text(28, 40, title, 27, "#343d46", "bold");

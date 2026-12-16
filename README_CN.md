@@ -9,7 +9,7 @@
 [使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://github.com/rimeinn/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
 
 > [!TIP]
-> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部两行说明下方。
 
 ## 输入方案
 
@@ -61,7 +61,7 @@ patch:
 
 ## 手机皮肤
 
-三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格及九张键位图，从同一发布页面下载：
+三个前端的皮肤包各含七组布局、亮暗配色、键位图九宫格、九张完整键位图及大写键详情页，从同一发布页面下载：
 
 | 前端 | 下载文件 | 使用方式 |
 | --- | --- | --- |

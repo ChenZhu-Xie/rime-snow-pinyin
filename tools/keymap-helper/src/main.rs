@@ -1303,15 +1303,21 @@ mod tests {
             }
             count += 1;
             let source = std::fs::read_to_string(&path).unwrap();
-            assert!(source.contains(&format!(
-                "<rect width=\"1040\" height=\"590\" rx=\"{KEYMAP_CORNER_RADIUS}\""
-            )));
             let svg = load_svg(&path, &options).unwrap();
+            assert!(source.contains(&format!(
+                "<rect width=\"1040\" height=\"{}\" rx=\"{KEYMAP_CORNER_RADIUS}\"",
+                svg.size().height()
+            )));
             for zoom in [MIN_ZOOM, 1.0, MAX_ZOOM] {
                 let image = render_svg(&svg, PhysicalSize::new(1200, 900), zoom).unwrap();
                 assert_eq!(
                     image.corner_diameter,
-                    (KEYMAP_CORNER_RADIUS * 2.0 * zoom.min(1200.0 / 1040.0)).round() as i32
+                    (KEYMAP_CORNER_RADIUS
+                        * 2.0
+                        * zoom
+                            .min(1200.0 / 1040.0)
+                            .min(900.0 / svg.size().height() as f64))
+                    .round() as i32
                 );
                 let region = create_window_region(&image).unwrap();
                 let right = image.width as i32 - 1;

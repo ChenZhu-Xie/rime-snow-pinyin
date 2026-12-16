@@ -1,5 +1,6 @@
 import { beforeAll, expect, test } from "bun:test";
-import { mkdirSync } from "node:fs";
+import { uppercaseDetailPages } from "../../lib/keymap-uppercase";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { strToU8, unzipSync } from "fflate";
 import { dump } from "js-yaml";
@@ -78,6 +79,22 @@ for (const variant of skinCatalog) {
 			expect(theme.preset_keys[page.keys[0].click].select).toBe("keymaps");
 			expect(theme.preset_keys[page.keys[0].swipe_up!].select).toBe("default");
 			expect(files[`${id}/res/${schema}.png`]).toBeDefined();
+			const images = [
+				schema,
+				...uppercaseDetailPages(schema).map((page) => page.image),
+			];
+			for (const [position, image] of images.entries()) {
+				const detail = theme.preset_keyboards[`keymap_${image}`].keys[0];
+				expect(theme.preset_keys[detail.click].select).toBe("keymaps");
+				expect(theme.preset_keys[detail.swipe_up!].select).toBe("default");
+				expect(Buffer.from(files[`${id}/res/${image}.png`])).toEqual(
+					readFileSync(rootPath(`lua/snow/keymaps/${image}.png`)),
+				);
+				if (images.length > 1)
+					expect(theme.preset_keys[detail.swipe_down!].select).toBe(
+						`keymap_${images[(position + 1) % images.length]}`,
+					);
+			}
 		}
 		for (const board of Object.values(theme.preset_keyboards)) {
 			const navigation = board.keys
