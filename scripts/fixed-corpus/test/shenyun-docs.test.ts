@@ -157,6 +157,26 @@ test("为四个方案名补链接且不嵌套已有链接", () => {
 	assert.ok(!linked.includes("[[首道 B04]"));
 });
 
+test("三种语言重生成指标链接时保留来源、代码与已有链接", () => {
+	const source =
+		"CKT v4 / Common399 / FA-1；`CKT v4`；[FA-1](https://example.com/audit)";
+	for (const language of ["zh", "en", "zht"] as const) {
+		for (const host of ["github", "gitee"] as const) {
+			const output = linkShenyunTerms(source, language, host);
+			const repo =
+				host === "github"
+					? "https://github.com/more-14-different/shuangpin-layout-benchmark"
+					: "https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark";
+			const readme = host === "github" ? "README.md" : "README_CN.md";
+			includes(output, `[CKT v4](${repo}/blob/main/docs/CKT_v4_SPEC.md)`);
+			includes(output, `[Common399](${repo}/blob/main/${readme}#common399)`);
+			includes(output, `[FA-1](${repo}/blob/main/${readme}#代表方案性能)`);
+			includes(output, "`CKT v4`；[FA-1](https://example.com/audit)");
+			assert.equal(linkShenyunTerms(output, language, host), output);
+		}
+	}
+});
+
 test("两份 README 记录现行四份布局、带调对比与全量报告", () => {
 	for (const filename of ["README.md", "README_CN.md"]) {
 		const readme = read(filename);

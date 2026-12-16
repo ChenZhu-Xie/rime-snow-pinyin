@@ -22,7 +22,11 @@
 
 当前十二套方案的 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
 
+<a id="current-layouts"></a>
+
 六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。
+
+布局搜索、冻结配置和候选前沿由 [shuangpin-layout-benchmark 的当前研究入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)汇总，四布局与六套生产方案的对应关系见[研究仓库的采用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本仓库记录生产实现、[当前模型比较](#current-benchmark)与[实际按键评测](#research-evidence)；复核时需区分研究搜索合同、生产辅序和评分版本。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通话拼音为基础的中文输入方案。它们充分利用汉字的字音信息来实现自然优雅的编码；它们使用先进的离散优化技术和顶功技术来设计，使得编码十分高效；它们配备了智能算法，通过学习用户的语言习惯来个性化输入体验。
 
@@ -438,6 +442,8 @@
 - 冰雪鹤道另有 140 个三级单字固顶，冰雪鹮道另有 125 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼现含 453／448 个二码单字、83 个二简词、415／408 个声声辅简词，630 区均含 105 个声辅单字与 525／525 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
+
+<a id="current-benchmark"></a>
 
 ### 现行双拼与原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) benchmark
 
@@ -1049,10 +1055,13 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 按 Unicode 码点输入 | 如 `o4e2d` 输入「中」；三套 21×26 不加载此翻译器 | 如双反引号＋`4e2d` | 不提供 Unicode 输入 |
 | 切换缓冲 | `Ctrl+B`，支持的方案也可选 `o` 菜单项 | `Ctrl+B` | `Ctrl+B` 或 `jio` 并击 |
 
+<a id="research-evidence"></a>
+
 ### 研究报告与审计资料
 
 以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
+- [布局研究与当前采用对照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：四份布局的冻结配置、搜索证据与本仓库实装入口；[同列研究复现说明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)说明历史 CKT v5.2／v5.1 搜索与后续 v7 发布的边界。
 - [当前四布局／六生产双拼方案比较](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
 - [当前十二方案 5500 字真实按键复测](reports/5500字_当前生产方案复测.md)：5500 汉字与 392 标点，包含按均键升序排列的完整统计表、真实边界与独立回放验证、查询器提速对照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[来源证据](reports/5500字_当前生产方案复测_来源与提速证据.json)、[确认续按采用证据](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [历史 5500 字热力图与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留旧布局和旧评测口径的图表；[历史键频 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
@@ -1079,6 +1088,8 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 Recipe: ℞ **snow-pinyin**
 
 This fork focuses on developing and evaluating the six additional schemes, maintains compatibility and upgrades for the five bundled main schemes, and feeds applicable fixes and improvements back to the main schemes. See the [scheme entries and relationship table](#输入方案).
+
+Layout searches, frozen configurations and candidate frontiers are indexed in [the benchmark repository's current research](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research). Its [adoption table](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts) maps four layouts to six production schemes; this repository documents their implementations, [current model comparison](#current-benchmark), and [input benchmarks](#research-evidence). Check the search contract, production auxiliary policy and scoring version separately.
 
 The [current 5,500-character benchmark](reports/5500字_当前生产方案复测.md) compares eight double-pinyin schemes, Snow Four-Code, Snow Qingyun, and two external baselines. See the [benchmark notes](docs/benchmark-5500-refresh.md) for shortcut handling, cache reuse, and validation of optimizations.
 
@@ -1404,7 +1415,7 @@ This table uses frozen data for the four current production layouts, with KeyTao
 
 Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
 
-| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
+| Metric | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | Lower within one ledger; no M-R2/M-T1 ranking |
 | All/written/traditional-initial/final disorder A/I/D/V [2](#en-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
@@ -1798,6 +1809,7 @@ Reproducible current production layout comparisons and external controls are in 
 
 These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
+- [Layout research and adoption](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts): frozen sources and implementation links for the four layouts; the [same-column reproduction guide](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md) distinguishes historical CKT v5.2/v5.1 searches from later v7 publications.
 - [Current four-layout / six-scheme comparison](reports/shenyun-comparison.md#current-layout-f8bc97276c76): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
 - [Current twelve-scheme 5,500-character remeasurement](reports/5500字_当前生产方案复测.md): 5,500 Chinese characters and 392 punctuation marks, the full table sorted by average keystrokes, physical boundaries, independent replays, and query optimization comparisons; [raw JSON](reports/5500字_当前生产方案复测.json), [source evidence](reports/5500字_当前生产方案复测_来源与提速证据.json), [confirmation reuse evidence](reports/5500字_当前生产方案复测_确认续按采用证据.json).
 - [Historical 5,500-character heatmaps and scenario replays](reports/十一场景_5500字_当前十二方案对比评测.md): figures from previous layouts and evaluation contracts; [historical key counts](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
@@ -1816,6 +1828,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 配方： ℞ **snow-pinyin**
 
 本倉庫專注於六套番外方案的設計、實作與評測，同時維護原有五套主方案的相容與升級，也會將適用的通用修復與功能改進回饋給主方案；各方案的教程入口與衍生關係見[輸入方案](#输入方案)。
+
+布局搜尋、凍結設定與候選前沿見[研究倉庫的目前入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)，四布局與六套生產方案的對應見[採用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本倉庫記錄生產實作、[目前模型比較](#current-benchmark)及[實際按鍵評測](#research-evidence)；複核時應分別確認搜尋合同、生產輔序與評分版本。
 
 目前十二套方案的 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
@@ -2141,7 +2155,7 @@ Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目
 
 獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
 
-| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
+| 指標 | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | FINAL_M2_D2_CGX 21×26 | 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | 首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | 15 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **41** ★ 🔹 | 44 | 51 | 同帳本越低越好；不跨 M-R2／M-T1 |
 | 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V [2](#zht-benchmark-metric-initialDisorderAIDV) | 5 / 2 / 2 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
@@ -2217,9 +2231,9 @@ Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可顯示／隱藏目
 | 四碼五截面平均跨詞長受影響率 [72](#zht-benchmark-metric-fourCodeCrossAffected) | **4.555%** 🔷 🥇 | 7.013% | **5.251%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 | 四碼五截面平均跨詞長首選損失率 [73](#zht-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.334%** 🔷 🥇 | 2.137% | **1.821%** ★★ 🔹 | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 
-★★／★：無調方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
+★★／★：無調方案中除首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
 
-CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
 
 #### 本表指標註釋（繁體中文）
 
@@ -2535,6 +2549,7 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
+- [布局研究與目前採用對照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：四份布局的凍結設定、搜尋證據與本倉庫實作入口；[同列研究複現說明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)區分歷史 CKT v5.2／v5.1 搜尋與後續 v7 發布。
 - [目前四布局／六生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-f8bc97276c76)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
 - [目前十二方案 5500 字真實按鍵復測](reports/5500字_当前生产方案复测.md)：5500 漢字與 392 標點，包含按均鍵升序排列的完整統計表、真實邊界與獨立回放驗證、查詢器提速對照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[來源證據](reports/5500字_当前生产方案复测_来源与提速证据.json)、[確認續按採用證據](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [歷史 5500 字熱力圖與場景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留舊布局和舊評測口徑的圖表；[歷史鍵頻 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。

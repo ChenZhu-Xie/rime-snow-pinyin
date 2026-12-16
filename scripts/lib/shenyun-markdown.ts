@@ -186,6 +186,18 @@ const links = {
 		"https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能",
 } as const;
 
+const metricTerms: Array<[string, keyof typeof links]> = [
+	["A7E-v6-CW150", "ensembleGithub"],
+	["A7E-v5", "ensembleGithub"],
+	["A7E-v4", "ensembleGithub"],
+	["A7E-v3", "ensembleGithub"],
+	["Common399", "common399Github"],
+	["LU-v1r", "ensembleGithub"],
+	["FA-1", "ensembleGithub"],
+	["CKT v4", "cktv4Github"],
+	["CKT v3", "cktv3Github"],
+];
+
 const terms: Record<ShenyunLanguage, Array<[string, keyof typeof links]>> = {
 	zh: [
 		["神韵(Overall-17) 21×26 双拼", "overallGithub"],
@@ -196,15 +208,7 @@ const terms: Record<ShenyunLanguage, Array<[string, keyof typeof links]>> = {
 		["星空键道 S005", "s005"],
 		["首道 B04", "b04Github"],
 		["飞花式四码顶", "feihua"],
-		["A7E-v6-CW150", "ensembleGithub"],
-		["A7E-v5", "ensembleGithub"],
-		["A7E-v4", "ensembleGithub"],
-		["A7E-v3", "ensembleGithub"],
-		["Common399", "common399Github"],
-		["LU-v1r", "ensembleGithub"],
-		["FA-1", "ensembleGithub"],
-		["CKT v4", "cktv4Github"],
-		["CKT v3", "cktv3Github"],
+		...metricTerms,
 		["S005", "s005"],
 		["B04", "b04Github"],
 	],
@@ -215,6 +219,7 @@ const terms: Record<ShenyunLanguage, Array<[string, keyof typeof links]>> = {
 		["Wufei KeyTao(U357)", "u357Github"],
 		["Shuangpin Layout Benchmark", "benchmarkGithub"],
 		["Feihua four-code-top", "feihua"],
+		...metricTerms,
 		["S005", "s005"],
 		["B04", "b04Github"],
 	],
@@ -225,6 +230,7 @@ const terms: Record<ShenyunLanguage, Array<[string, keyof typeof links]>> = {
 		["無飛鍵道(U357)", "u357Github"],
 		["雙拼布局 Benchmark", "benchmarkGithub"],
 		["飛花式四碼頂", "feihua"],
+		...metricTerms,
 		["S005", "s005"],
 		["B04", "b04Github"],
 	],
