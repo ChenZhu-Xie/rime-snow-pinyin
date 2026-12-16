@@ -65,7 +65,7 @@ README 的两张活动声韵图与九份浮窗 SVG/PNG 共用本仓库的原生�
 
 纯双拼图下方的紫色图按各方案自身最优路径统计全部实际按键，形辅和调辅成员分别绘图。十二个参评方案的完整图集见 [5500 字评测](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/reports/%E5%8D%81%E4%B8%80%E5%9C%BA%E6%99%AF_5500%E5%AD%97_%E5%BD%93%E5%89%8D%E5%8D%81%E4%BA%8C%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94%E8%AF%84%E6%B5%8B.md)，原始逐键频次保存在 [5500 字 JSON](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/reports/5500%E5%AD%97_%E5%BD%93%E5%89%8D%E5%8D%81%E4%BA%8C%E6%96%B9%E6%A1%88%E6%9C%80%E4%BC%98%E5%88%87%E5%88%86%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C.json) 的 `schemes.*.total.frequencies`。统计包含编码、辅码、定位、略码、词长直选、Space、Shift、标点与选重，百分比分母为各方案全部实际按键，色阶按每张图的最高键频归一化；Shift 不分左右，清风版 `CandidateN` 单列为逻辑选重，不假定物理键位。十一场景共 5500 汉字、392 标点，第十篇与独立赛文相同，按两个场景计入；冰雪一拼未参加这轮 benchmark。
 
-运行 `just benchmark-heatmaps` 可从已验证报告重新导出十二张 SVG，并同步两份 README 的三语展示与报告图集；`just benchmark-heatmaps --check` 校验生成一致性，不调用 Rime，也不重跑求解。`generate-5500-benchmark.ts` 汇总新评测时也会同步生成 SVG 与报告图集，之后重跑上述命令更新 README。
+运行 `just benchmark-heatmaps` 可从已验证报告重新导出十二张 SVG，并同步两份 README 的三语展示与报告图集；`just benchmark-heatmaps --check` 校验生成一致性，不调用 Rime，也不重跑求解。当前评测汇总由 `scripts/experiments/summarize-current-5500.ts` 生成；图集导出读取其适用的冻结报告，历史图与当前真实按键结果分别使用对应口径。
 
 ```powershell
 $benchmark = "D:\path\to\shuangpin-layout-benchmark"
