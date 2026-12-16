@@ -35,15 +35,15 @@ deploy:
       - send: "sgi{Release+s}{Release+g}{Release+i}{space}{Release+space}"
         assert: commit == selection_page[1]
       - send: "sgi{Release+s}{Release+g}{Release+i}2"
-        assert: commit == selection_page[2] or error("selection 2: expected=" .. tostring(selection_page[2]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+        assert: commit == selection_page[2] or error("selection 2 expected=" .. tostring(selection_page[2]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
       - send: "sgi{Release+s}{Release+g}{Release+i}3"
-        assert: commit == selection_page[3] or error("selection 3: expected=" .. tostring(selection_page[3]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+        assert: commit == selection_page[3] or error("selection 3 expected=" .. tostring(selection_page[3]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
       - send: "sgi{Release+s}{Release+g}{Release+i}8"
-        assert: commit == selection_page[4] or error("selection 4: expected=" .. tostring(selection_page[4]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+        assert: commit == selection_page[4] or error("selection 4 expected=" .. tostring(selection_page[4]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
       - send: "sgi{Release+s}{Release+g}{Release+i}9"
-        assert: commit == selection_page[5] or error("selection 5: expected=" .. tostring(selection_page[5]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+        assert: commit == selection_page[5] or error("selection 5 expected=" .. tostring(selection_page[5]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
       - send: "sgi{Release+s}{Release+g}{Release+i}0"
-        assert: commit == selection_page[6] or error("selection 6: expected=" .. tostring(selection_page[6]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
+        assert: commit == selection_page[6] or error("selection 6 expected=" .. tostring(selection_page[6]) .. ", commit=" .. tostring(commit) .. ", preedit=" .. tostring(preedit) .. ", first=" .. tostring(cand[1] and cand[1].text))
       - send: "2"
         assert: commit == "2" and cand[1] == nil
       - send: "3"
