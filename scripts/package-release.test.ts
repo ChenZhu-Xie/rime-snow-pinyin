@@ -14,6 +14,22 @@ import { runtimeAssetFiles } from "./lib/runtime-assets";
 const source = collectRimeFiles(ROOT);
 const { main, extra, full } = splitReleaseFiles(source);
 
+test("分组快捷键表按主包五套、extra 六套分发，完整版包含十一套", () => {
+	for (const [schemas, files] of [
+		[MAIN_SCHEMAS, main],
+		[EXTRA_SCHEMAS, extra],
+	] as const) {
+		for (const schema of schemas) {
+			const path = `lua/snow/shortcuts/${schema}.svg`;
+			expect(files[path]).toBeDefined();
+			expect(strFromU8(full[path])).toContain("快捷键");
+		}
+	}
+	expect(
+		Object.keys(full).filter((path) => path.startsWith("lua/snow/shortcuts/")),
+	).toHaveLength(11);
+});
+
 test("完整版可独立安装十一套方案，内容等于主包叠加 extra", () => {
 	validateInstallation(full, [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]);
 	expect(Object.keys(full).sort()).toEqual(

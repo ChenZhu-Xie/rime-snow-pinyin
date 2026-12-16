@@ -5,4 +5,5 @@
 *.json text eol=lf
 *.jsonc text eol=lf
 lua/snow/keymaps/*.svg text eol=lf
+lua/snow/shortcuts/*.svg text eol=lf
 docs/*.svg text eol=lf

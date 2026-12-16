@@ -375,6 +375,8 @@ function processor.func(key_event, env)
   -- 与计入统计的逻辑键分开记录：松开、修饰键和并击键也能表明这次选词很可能由键盘触发
   env.last_key = now()
   local context = env.engine.context
+  local shortcuts_key = snow.shortcuts_keys[env.schema_id]
+  if shortcuts_key and key_event:eq(shortcuts_key) then return snow.kNoop end
   -- 独立键位图键是界面操作，不属于下一次中文上屏的按键。
   local keymap_key = snow.keymap_keys[env.schema_id]
   if keymap_key and key_event.keycode == keymap_key and key_event.modifier == 0

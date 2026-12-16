@@ -386,6 +386,18 @@ fn heartbeat_path(command_file: &Path) -> PathBuf {
     PathBuf::from(value)
 }
 
+fn document_title(path: &Path) -> &'static str {
+    if path
+        .parent()
+        .and_then(Path::file_name)
+        .is_some_and(|name| name == "shortcuts")
+    {
+        "冰雪拼音快捷键"
+    } else {
+        "冰雪拼音键位图"
+    }
+}
+
 fn write_heartbeat(path: &Path) -> std::io::Result<()> {
     let timestamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -825,6 +837,9 @@ impl App {
         let Some(window) = self.window.clone() else {
             return;
         };
+        if document_title(&command.image_path) == "冰雪拼音快捷键" {
+            window.set_title("冰雪拼音快捷键");
+        }
         if command.action == CommandAction::Toggle
             && self.current_path.as_deref() == Some(command.image_path.as_path())
             && self.visible
@@ -1167,6 +1182,30 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shortcuts_use_an_independent_title_and_all_eleven_tables_parse() {
+        let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow/shortcuts");
+        let options = svg_options();
+        let mut count = 0;
+        for entry in std::fs::read_dir(directory).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|extension| extension != "svg") {
+                continue;
+            }
+            assert_eq!(document_title(&path), "冰雪拼音快捷键");
+            let tree = load_svg(&path, &options).unwrap();
+            let image = render_svg(&tree, PhysicalSize::new(1600, 1000), 1.0).unwrap();
+            assert!(image.width <= 1600 && image.height <= 1000);
+            assert!(!image.pixels.is_empty());
+            count += 1;
+        }
+        assert_eq!(count, 11);
+        assert_eq!(
+            document_title(Path::new("keymaps/snow_sipin.svg")),
+            "冰雪拼音键位图"
+        );
+    }
 
     #[test]
     fn startup_preserves_the_trigger_window_and_unicode_paths_in_either_order() {

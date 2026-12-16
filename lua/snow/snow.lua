@@ -45,9 +45,12 @@ snow.redispatching = false
 -- 键位图处理器按方案登记实际可用的独立触发键，供输入统计跳过这类界面操作。
 ---@type table<string, integer>
 snow.keymap_keys = {}
+---@type table<string, KeyEvent>
+snow.shortcuts_keys = {}
 
 -- 桌面键位图 helper 的最近启动时刻；心跳尚未建立时用于限制重复启动。
 snow.keymap_helper_launch_time = 0
+snow.shortcuts_helper_launch_time = 0
 
 -- 顶屏、略码上屏时为转给下一次上屏的有效按键数（触发顶屏的键加上推回输入框的编码，或略码键），供输入统计扣除
 ---@type integer|nil

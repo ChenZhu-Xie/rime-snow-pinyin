@@ -2,6 +2,10 @@
 runtime:
     bun scripts/prepare-runtime-assets.ts
 
+# 十一套桌面方案分组快捷键表；--check 校验生成一致性。
+desktop-shortcuts *args:
+    bun scripts/generate-desktop-shortcuts.ts {{args}}
+
 # 默认写入忽略的 output/release-packages；试包时可指定其他目录。
 package *args:
     bun scripts/package-release.ts {{args}}

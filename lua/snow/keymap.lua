@@ -13,6 +13,8 @@ local snow = require "snow.snow"
 ---@field available boolean
 ---@field serial integer
 ---@field launch_helper (fun())|nil
+---@field shortcuts boolean|nil
+---@field shortcut_key KeyEvent
 
 local processor = {}
 local HELPER_ALIVE_SECONDS = 15
@@ -72,7 +74,11 @@ local function launch(env)
     }, " ")
     os.execute(command)
   end
-  snow.keymap_helper_launch_time = os.time()
+  if env.shortcuts then
+    snow.shortcuts_helper_launch_time = os.time()
+  else
+    snow.keymap_helper_launch_time = os.time()
+  end
 end
 
 ---@param env KeymapEnv
@@ -92,6 +98,7 @@ end
 function processor.init(env)
   local key = env.engine.schema.config:get_string("keymap/key") or ""
   local image = env.engine.schema.config:get_string("keymap/image") or ""
+  if env.shortcuts then image = env.engine.schema.schema_id .. ".svg" end
   env.keycode = key:len() == 1 and key:byte() or 0
   env.serial = 0
   env.available = false
@@ -104,33 +111,38 @@ function processor.init(env)
   local user_dir = rime_api.get_user_data_dir()
   local helper_name
   env.platform, helper_name = desktop_helper(user_dir)
-  if env.platform == "" or env.keycode == 0 or image == "" then return end
+  if env.platform == "" or (not env.shortcuts and env.keycode == 0) or image == "" then return end
   env.helper_path = user_dir .. "/lua/snow/bin/" .. helper_name
-  env.image_path = user_dir .. "/lua/snow/keymaps/" .. image
+  env.image_path = user_dir .. "/lua/snow/" .. (env.shortcuts and "shortcuts/" or "keymaps/") .. image
   local temporary = os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP") or user_dir
   local user_suffix = ""
   if env.platform ~= "windows" then
     user_suffix = "-" .. (os.getenv("USER") or "user"):gsub("[^%w_.-]", "_")
   end
-  env.command_path = temporary .. "/snow-pinyin-keymap-v2" .. user_suffix .. ".command"
+  local channel = env.shortcuts and "shortcuts-v1" or "keymap-v2"
+  env.command_path = temporary .. "/snow-pinyin-" .. channel .. user_suffix .. ".command"
   env.alive_path = env.command_path .. ".alive"
   env.available = exists(env.helper_path) and exists(env.image_path)
   if env.platform == "windows" and env.available then
     -- DLL 导出不读写 Lua 状态，兼容前端所用的 Lua 版本；直接启动 GUI，避免创建 CMD 控制台。
-    local launcher, message = package.loadlib(user_dir .. "/lua/snow/bin/snow_keymap_launcher.dll", "snow_keymap_launch")
+    local symbol = env.shortcuts and "snow_shortcuts_launch" or "snow_keymap_launch"
+    local launcher, message = package.loadlib(user_dir .. "/lua/snow/bin/snow_keymap_launcher.dll", symbol)
     env.launch_helper = launcher
     env.available = launcher ~= nil
     if not launcher then log.warning("键位图启动 DLL 加载失败：" .. tostring(message)) end
   end
-  snow.keymap_keys[env.engine.schema.schema_id] = env.available and env.keycode or nil
+  if not env.shortcuts then
+    snow.keymap_keys[env.engine.schema.schema_id] = env.available and env.keycode or nil
+  end
   if env.available then
     local context = env.engine.context
     -- 新窗口会创建新会话，并从 schema_list 选择初始方案。它还没有请求键位图，
     -- 不能用初始方案覆盖其他会话刚打开的图片；同一会话切换方案则继续跟随。
-    if context:get_property("snow_keymap_session") ~= "" then
+    local session = env.shortcuts and "snow_shortcuts_session" or "snow_keymap_session"
+    if context:get_property(session) ~= "" then
       write_command(env, "follow")
     end
-    context:set_property("snow_keymap_session", env.engine.schema.schema_id)
+    context:set_property(session, env.engine.schema.schema_id)
   end
 end
 
@@ -146,6 +158,34 @@ function processor.func(key_event, env)
   if not write_command(env, "toggle") then return snow.kNoop end
   if not helper_alive(env)
       and os.time() - snow.keymap_helper_launch_time >= HELPER_RETRY_SECONDS then
+    launch(env)
+  end
+  return snow.kAccepted
+end
+
+-- 独立通道复用相同 GUI，键位图与快捷键表可同时显示且互不覆盖。
+-- 处理器置于并击之前，统计通过登记的按键跳过查看帮助的界面操作。
+processor.shortcuts = {}
+
+---@param env KeymapEnv
+function processor.shortcuts.init(env)
+  env.shortcuts = true
+  local key = env.engine.schema.config:get_string("shortcuts/key") or "Control+f"
+  snow.shortcuts_keys[env.engine.schema.schema_id] = nil
+  if key == "" then env.available = false; return end
+  env.shortcut_key = KeyEvent(key)
+  processor.init(env)
+  if env.available then snow.shortcuts_keys[env.engine.schema.schema_id] = env.shortcut_key end
+end
+
+---@param key_event KeyEvent
+---@param env KeymapEnv
+function processor.shortcuts.func(key_event, env)
+  if not env.available or key_event:release()
+      or env.engine.context:get_option("ascii_mode") then return snow.kNoop end
+  if not key_event:eq(env.shortcut_key) or not write_command(env, "toggle") then return snow.kNoop end
+  if not helper_alive(env)
+      and os.time() - snow.shortcuts_helper_launch_time >= HELPER_RETRY_SECONDS then
     launch(env)
   end
   return snow.kAccepted
