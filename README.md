@@ -37,7 +37,7 @@
 | 🤝 冰雪一拼 | 双手并击输入带调音节，采用顶功规则 | [教程](https://input.tansongchen.com/snow1/) |
 | 🎹 冰雪键道 | 基于星空键道，提供自动造词、动态码长与动态调频 | [教程](https://input.tansongchen.com/snow-jiandao/) |
 | 🎐 冰雪清韵 | 音码词语与形码单字相结合，采用前缀码 | [教程](https://input.tansongchen.com/snow-qingyun/) |
-| 🌸 冰雪飞花 | 以声母和字根编码，提供多种顶功模式 | [教程](https://input.tansongchen.com/snow-feihua/) |
+| 🪻 冰雪飞花 | 以声母和字根编码，提供多种顶功模式 | [教程](https://input.tansongchen.com/snow-feihua/) |
 
 上表为主方案教程入口；本仓库当前收录冰雪四拼、冰雪三拼、冰雪一拼、冰雪键道和冰雪清韵，尚未打包冰雪二拼与冰雪飞花。
 
