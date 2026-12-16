@@ -258,7 +258,7 @@ export function shortcutGroups(schema: string): ShortcutGroup[] {
 				...(schema === "snow_yipin"
 					? [
 							row("jio 并击", "切换结束／缓冲"),
-							row("jkl / uio / m,. 并击", "统计：今日／总计／历史"),
+							row("jkl / uio / m,. 并击", "统计：本机／各设备／设备合计"),
 							row("带 Space 并击", "追加音节或输入辅助码"),
 						]
 					: [
@@ -269,7 +269,7 @@ export function shortcutGroups(schema: string): ShortcutGroup[] {
 								["tj", "tjf", "tjh"]
 									.map((command) => commandPrefix + command)
 									.join(" / "),
-								"统计：今日／总计／历史",
+								"统计：本机／各设备／设备合计",
 							),
 							...(translators.includes("lua_translator@*snow.datetime")
 								? [

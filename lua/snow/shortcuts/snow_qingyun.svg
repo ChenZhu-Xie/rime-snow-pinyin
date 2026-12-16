@@ -29,7 +29,7 @@
 <rect x="32" y="527" width="557.3333333333334" height="56" rx="5" fill="#eeefeb"/>
 <text x="42" y="550" font-size="16" fill="#755437" font-weight="600">``tj / ``tjf / ``</text>
 <text x="42" y="572" font-size="16" fill="#755437" font-weight="600">tjh</text>
-<text x="249" y="550" font-size="16" fill="#343d46" font-weight="normal">统计：今日／总计／历史</text>
+<text x="249" y="550" font-size="16" fill="#343d46" font-weight="normal">统计：本机／各设备／设备合计</text>
 <rect x="32" y="583" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
 <text x="42" y="606" font-size="16" fill="#755437" font-weight="600">``rq / ``sj / ``rs</text>
 <text x="249" y="606" font-size="16" fill="#343d46" font-weight="normal">日期／时间／日期时间</text>

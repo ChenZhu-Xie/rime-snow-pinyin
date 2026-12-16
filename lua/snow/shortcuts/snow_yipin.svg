@@ -36,7 +36,7 @@
 <rect x="32" y="614" width="557.3333333333334" height="56" rx="5" fill="#f9f8f5"/>
 <text x="42" y="637" font-size="16" fill="#755437" font-weight="600">jkl / uio / m,. 并</text>
 <text x="42" y="659" font-size="16" fill="#755437" font-weight="600">击</text>
-<text x="249" y="637" font-size="16" fill="#343d46" font-weight="normal">统计：今日／总计／历史</text>
+<text x="249" y="637" font-size="16" fill="#343d46" font-weight="normal">统计：本机／各设备／设备合计</text>
 <rect x="32" y="670" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
 <text x="42" y="693" font-size="16" fill="#755437" font-weight="600">带 Space 并击</text>
 <text x="249" y="693" font-size="16" fill="#343d46" font-weight="normal">追加音节或输入辅助码</text>

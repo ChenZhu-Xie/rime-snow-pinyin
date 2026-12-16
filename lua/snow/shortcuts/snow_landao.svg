@@ -44,7 +44,7 @@
 <text x="249" y="731" font-size="13" fill="#737d84" font-weight="normal">功能菜单</text>
 <rect x="32" y="739" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
 <text x="42" y="762" font-size="16" fill="#755437" font-weight="600">otj / otjf / otjh</text>
-<text x="249" y="762" font-size="16" fill="#343d46" font-weight="normal">统计：今日／总计／历史</text>
+<text x="249" y="762" font-size="16" fill="#343d46" font-weight="normal">统计：本机／各设备／设备合计</text>
 <rect x="32" y="773" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
 <text x="42" y="796" font-size="16" fill="#755437" font-weight="600">orq / osj / ors</text>
 <text x="249" y="796" font-size="16" fill="#343d46" font-weight="normal">日期／时间／日期时间</text>

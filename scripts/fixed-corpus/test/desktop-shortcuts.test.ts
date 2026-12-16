@@ -55,6 +55,12 @@ test("快捷键表按方案真实模块和绑定筛选，不向一拼、清韵�
 	assert.ok(!yipin.some((row) => /打开输入历史|键位图|反查/.test(row.action)));
 	assert.ok(yipin.some((row) => row.keys === "2 / 3 / 8 / 9 / 0"));
 	assert.ok(!yipin.some((row) => row.keys === "1 / 2 / 3 / 4 / 5 / 6"));
+	for (const schema of shortcutSchemas) {
+		assert.ok(
+			all(schema).some((row) => row.action === "统计：本机／各设备／设备合计"),
+			schema,
+		);
+	}
 	const qingyun = all("snow_qingyun");
 	assert.ok(
 		qingyun.some((row) => row.keys === "`" && row.action === "打开输入历史"),
