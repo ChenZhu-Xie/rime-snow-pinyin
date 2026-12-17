@@ -152,8 +152,8 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
     end
     table.insert(codes, code)
   end
-  if #codes == 2 and current:len() == 1 then -- 630
-    return (codes[2] or "??"):sub(1, 2)
+  if #codes >= 2 and #codes <= 4 and current:len() == 1 then -- 630 / 声辅辅
+    return (codes[#codes] or "??"):sub(1, 2)
   elseif #codes == 1 then
     -- 如果只有一个字符，直接返回对应的编码
     local code = shape_completion.single(codes[1] or "")
@@ -466,6 +466,14 @@ local function shortcut_display(text, shape_input, state, candidate)
 end
 
 local function match_candidate(text, shape_input, env, state, candidate)
+  -- 预建声辅辅（SBB）二～四字词已按真实编码分桶，O(1) 放行，跳过逐项反查。
+  if candidate and candidate.type == "sbb_word" then
+    local tone_mode = state.id == "snow_lanpin" or state.id == "snow_sanpin"
+    local aux = tone_mode and state.current:sub(2, 3) or shape_input
+    local wlen = utf8.len(text) or 2
+    local label = tone_mode and (wlen == 2 and "调笔" or "调") or "形"
+    return true, " " .. auxiliary_hint.label(label, aux), "", true
+  end
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")

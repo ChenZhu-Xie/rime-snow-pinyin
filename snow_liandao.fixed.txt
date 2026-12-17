@@ -630,7 +630,7 @@ dao	都能
 dau	动力
 dav	登录
 di	但
-dia	当中
+dia	大幅
 dii	段落
 dio	地位
 diu	大小

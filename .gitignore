@@ -95,4 +95,5 @@ snow_connector_preferences.yaml
 
 # 候选索引由 bun scripts/prepare-runtime-assets.ts 生成，随安装包发布。
 /lua/snow/brackets/*.txt
+/lua/snow/sbb_candidates/*.txt
 /lua/snow/connectors/*.txt

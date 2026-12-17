@@ -183,11 +183,11 @@ deploy:
         assert: has("比较")
   short_aux_unpin:
     tests:
-      # 取消声辅辅的默认固顶后，原生单字填充会被词长过滤，不留下「∅」占位。
+      # 取消声辅辅默认固顶后，保留预建二～四字词自由候选供翻页挑选，不留「∅」占位。
       - send: "bva{Control+slash}"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "bva"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "bva{BackSpace}"
         assert: cand[1].text == "比"
   unique_shortcut_ownership:

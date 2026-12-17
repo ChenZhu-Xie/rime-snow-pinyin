@@ -14,6 +14,7 @@ import {
 } from "../../lib/fixed-vocabulary";
 import { selectThreeKeyFixed } from "../../lib/three-key-fixed";
 import { isSsbFallbackEligible } from "../../lib/ssb-fallback";
+import { analyzeSchemaSbb } from "../../audit-sbb-candidates";
 import { rootPath } from "../../lib/paths";
 
 test("同音桶短码优先广泛用字，具体名词仍可使用补辅码", () => {
@@ -230,4 +231,26 @@ test("软过滤字同桶降级且不腾空，二三简扩展白名单不改变�
 		),
 		new Map([["nga", "泥"]]),
 	);
+});
+
+test("大幅经白名单与前置程度分类进入道系 dia，且不误伤鹤拼 dfa，SBB 审计工具识别避重码与短路径", () => {
+	assert.equal(isGeneralFixedWord("大幅"), true);
+	for (const file of [
+		"snow_liandao.fixed.txt",
+		"snow_landao.fixed.txt",
+		"snow_jiandao.fixed.txt",
+	]) {
+		const fixed = readFileSync(rootPath(file), "utf8");
+		assert.match(fixed, /^dia\t大幅\r?$/mu, file);
+	}
+	const hepin = readFileSync(rootPath("snow_hepin.fixed.txt"), "utf8");
+	assert.match(hepin, /^dfa\t对方\r?$/mu);
+
+	const [diaAudit] = analyzeSchemaSbb("snow_liandao", { code: "dia" });
+	assert.equal(diaAudit.current?.word, "大幅");
+	assert.equal(diaAudit.current?.stdCode, "dwfj");
+	assert.equal(diaAudit.current?.stdRank, 2);
+	assert.equal(diaAudit.current?.suppressedBy?.word, "豆腐");
+	const duiTa = diaAudit.alternatives.find((item) => item.word === "对他");
+	assert.ok(duiTa?.cheapPath?.startsWith("da+t"));
 });

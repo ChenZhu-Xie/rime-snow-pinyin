@@ -80,6 +80,10 @@ connector-shortcuts *args:
     bun scripts/generate-easy-shortcuts.ts {{args}}
     bun scripts/generate-shenyun-hints.ts {{args}}
 
+# 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
+audit-sbb *args:
+    bun scripts/audit-sbb-candidates.ts {{args}}
+
 # 八套双拼固顶先筛通用字词，再按本地编码补位并同步派生产物。
 general-fixed *args:
     bun scripts/generate-neutral-readings.ts {{args}}

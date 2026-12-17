@@ -1,0 +1,256 @@
+-- 21×21 动态简码状态缓存
+-- 合并静态 fixed.txt 与 LevelDB user_dict 覆盖，按版本号 O(1) 复用，
+-- 让声辅单字（2 码）与声辅辅简词（3 码）在手动固顶／取消固顶／替换后即时联动让位与恢复。
+
+local snow = require "snow.snow"
+
+local M = {}
+
+local EXCLUSIVE_SLOT_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]?$"
+local SHORT_CODE_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe][aviuo]?[aviuo]?$"
+
+---@class ShortCodesState
+---@field version integer
+---@field has_user_dict boolean
+---@field short_codes table<string, string>
+---@field abb_codes table<string, boolean>
+---@field sbb_by_code table<string, string>
+---@field sbb_by_word table<string, string>
+---@field hint_by_code table<string, string>
+---@field reverse_630 table<string, string>
+---@field removed_default_sbb table<string, boolean>
+
+---@type table<string, integer>
+local versions = {}
+---@type table<string, ShortCodesState>
+local cache = {}
+
+---@param code string|nil
+---@return boolean
+function M.is_exclusive_slot(code)
+  return type(code) == "string" and code:match(EXCLUSIVE_SLOT_PATTERN) ~= nil
+end
+
+---@param user_dict_name string|nil
+function M.invalidate(user_dict_name)
+  local key = user_dict_name or ""
+  versions[key] = (versions[key] or 0) + 1
+end
+
+---@param entry string|string[]|nil
+---@return string[]
+local function split_words(entry)
+  local words = {}
+  if type(entry) == "string" then
+    for word in entry:gmatch("[^%s]+") do
+      words[#words + 1] = word
+    end
+  elseif type(entry) == "table" then
+    for _, word in ipairs(entry) do
+      words[#words + 1] = word
+    end
+  end
+  return words
+end
+
+---@param default_words string[]
+---@param overrides { word: string, index: integer, epoch: integer }[]|nil
+---@return string|nil
+local function resolve_first_word(default_words, overrides)
+  if not overrides or #overrides == 0 then
+    local first = default_words[1]
+    if first and first ~= snow.placeholder then return first end
+    return nil
+  end
+  local phrases = {}
+  for i, word in ipairs(default_words) do
+    phrases[i] = word
+  end
+  -- 同一槽若历史上有多个写入，按时间升序回放，保证最新操作生效。
+  table.sort(overrides, function(a, b)
+    if a.epoch ~= b.epoch then return a.epoch < b.epoch end
+    return a.word < b.word
+  end)
+  for _, item in ipairs(overrides) do
+    if item.index == 0 then
+      for i = 1, #phrases do
+        if phrases[i] == item.word then
+          phrases[i] = snow.placeholder
+          break
+        end
+      end
+    elseif item.index >= 1 then
+      phrases[item.index] = item.word
+    end
+  end
+  local first = phrases[1]
+  if first and first ~= snow.placeholder then
+    return first
+  end
+  return nil
+end
+
+---@param dict_path string
+---@return table<string, string|string[]>
+local function read_base_dict(dict_path)
+  if snow.acquire_tsv then
+    -- 仅用于一次性扫描，立即归还引用计数；固定词典本身通常已由 fix/user_dict 持有。
+    local raw = snow.acquire_tsv(dict_path)
+    local copy = {}
+    for code, entry in pairs(raw) do
+      if code:match(SHORT_CODE_PATTERN) then
+        copy[code] = entry
+      end
+    end
+    if snow.release_tsv then snow.release_tsv(dict_path) end
+    return copy
+  end
+  return snow.read_dictionary(dict_path)
+end
+
+---@param env table
+---@return string
+function M.user_dict_name(env)
+  if env.user_dict_name and env.user_dict_name ~= "" then
+    return env.user_dict_name
+  end
+  local schema = env.engine and env.engine.schema
+  local config = schema and schema.config
+  if config and config.get_string then
+    local configured = config:get_string("translator/user_dict_name")
+    if configured and configured ~= "" then return configured end
+  end
+  return schema and schema.schema_id or ""
+end
+
+---@param env table
+---@return ShortCodesState
+function M.resolve(env)
+  local dict_path = snow.get_dictionary_path(env)
+  local name = M.user_dict_name(env)
+  local ver = versions[name] or 0
+  local has_db = env.user_dict ~= nil
+  local cache_key = dict_path .. "|" .. name
+  local cached = cache[cache_key]
+  if cached and cached.version == ver and cached.has_user_dict == has_db then
+    return cached
+  end
+
+  local base = read_base_dict(dict_path)
+  ---@type table<string, { word: string, index: integer, epoch: integer }[]>
+  local overrides = {}
+  if env.user_dict and env.user_dict.query then
+    local da = env.user_dict:query("")
+    if da then
+      for k, v in da:iter() do
+        local code, word = k:match("^([^\t ]+) \t(.+)$")
+        if code and word and code:match(SHORT_CODE_PATTERN) then
+          local parsed = snow.parse and snow.parse(v)
+          if parsed then
+            local epoch, index = snow.decode(parsed)
+            if index ~= snow.DISABLE_INDEX then
+              local list = overrides[code]
+              if not list then
+                list = {}
+                overrides[code] = list
+              end
+              list[#list + 1] = { word = word, index = index, epoch = epoch }
+            end
+          end
+        end
+      end
+      ---@diagnostic disable-next-line: cast-local-type
+      da = nil
+    end
+  end
+
+  ---@type table<string, boolean>
+  local all_codes = {}
+  for code in pairs(base) do
+    if code:match(SHORT_CODE_PATTERN) then all_codes[code] = true end
+  end
+  for code in pairs(overrides) do
+    all_codes[code] = true
+  end
+
+  ---@type table<string, string>
+  local short_codes = {}
+  ---@type table<string, boolean>
+  local abb_codes = {}
+  ---@type table<string, string>
+  local sbb_by_code = {}
+  ---@type table<string, string>
+  local sbb_by_word = {}
+  ---@type table<string, string>
+  local hint_by_code = {}
+  ---@type table<string, string>
+  local reverse_630 = {}
+  ---@type table<string, string>
+  local default_sbb_words = {}
+
+  -- 第一轮写入未覆盖项，第二轮写入用户覆盖项，确保用户手动固顶优先拥有归属权。
+  for pass = 1, 2 do
+    for code in pairs(all_codes) do
+      local is_overridden = overrides[code] ~= nil
+      if (pass == 1 and not is_overridden) or (pass == 2 and is_overridden) then
+        local default_words = split_words(base[code])
+        local default_first = default_words[1]
+        if pass == 2 and #code == 3 and default_first and default_first ~= snow.placeholder then
+          local dlen = utf8.len(default_first)
+          if dlen and dlen >= 2 and dlen <= 4 then
+            default_sbb_words[default_first] = code
+          end
+        end
+        local word = resolve_first_word(default_words, overrides[code])
+        if word then
+          local wlen = utf8.len(word)
+          if #code >= 2 and #code <= 3 then
+            hint_by_code[code] = word
+            reverse_630[word] = code
+          end
+          if #code <= 2 and wlen == 1 then
+            short_codes[word] = code
+          elseif #code == 3 and wlen and wlen >= 1 and wlen <= 4 then
+            short_codes[word] = code
+            if wlen >= 2 then
+              abb_codes[code] = true
+              sbb_by_code[code] = word
+              sbb_by_word[word] = code
+            end
+          end
+        end
+      end
+    end
+  end
+
+  ---@type table<string, boolean>
+  local removed_default_sbb = {}
+  for word in pairs(default_sbb_words) do
+    if not sbb_by_word[word] then
+      removed_default_sbb[word] = true
+    end
+  end
+
+  ---@type ShortCodesState
+  local state = {
+    version = ver,
+    has_user_dict = has_db,
+    short_codes = short_codes,
+    abb_codes = abb_codes,
+    sbb_by_code = sbb_by_code,
+    sbb_by_word = sbb_by_word,
+    hint_by_code = hint_by_code,
+    reverse_630 = reverse_630,
+    removed_default_sbb = removed_default_sbb,
+  }
+  cache[cache_key] = state
+  return state
+end
+
+--- 供测试清空缓存。
+function M.reset_cache()
+  versions = {}
+  cache = {}
+end
+
+return M

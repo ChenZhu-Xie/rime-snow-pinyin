@@ -19,6 +19,8 @@ export function runtimeAssetFiles(source: string, schema?: string): string[] {
 	const files = bracketSchemas.map((id) => `lua/snow/brackets/${id}.txt`);
 	if (!schema || bracketSchemas.includes(schema))
 		files.push("lua/snow/brackets/words.txt");
+	for (const id of bracketSchemas)
+		files.push(`lua/snow/sbb_candidates/${id}.txt`);
 	for (const [id, config] of Object.entries(settings.schemas)) {
 		for (const key of Object.keys(config.keys))
 			files.push(`lua/snow/connectors/${id}_${key}.txt`);
@@ -41,6 +43,7 @@ export function prepareRuntimeAssets(
 ) {
 	for (const [generator, directory] of [
 		["generate-brackets.ts", "/brackets/"],
+		["generate-sbb-candidates.ts", "/sbb_candidates/"],
 		["generate-connectors.ts", "/connectors/"],
 	]) {
 		const files = runtimeAssetFiles(source, schema).filter((name) =>

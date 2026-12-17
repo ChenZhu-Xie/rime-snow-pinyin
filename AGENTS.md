@@ -35,6 +35,7 @@
 
 - 机器可读映射必须分开命名：`shapeKeysByMeaning` 始终按“折、横、撇、竖、点”排列，`toneKeysByTone` 始终按“一、二、三、四、轻”排列；禁止使用无语义的 `slotKeys`，也不要用 `auxiliaryKeys` 表示有序映射。
 - 单字分配只用上游本字本读音的一字词权重，声笔系列频率仅作历史参考。一简不加功能倍率；五套21×21统一按一简→声辅→普通声韵二码分配，声辅同频按前置→自由位置→后置排序，有限位置偏好与读音边界见 `docs/fixed-vocabulary.md`。
+- 单独或批量调整可顶三码／声辅辅（SBB）简词时，须通过增补 `scripts/data/general-fixed-vocabulary.txt` 与 `scripts/lib/functional-vocabulary.ts` 驱动重算，禁止手改 `snow_*.fixed.txt`；选词兼顾前置搭配、词频与标准四码避重码收益（优先缓解被高频词压在次选的词，优于标准四码本就首选且同桶无高价值二／四字词竞争的实词），排除廉价短路径组合及专名／领域词，并核对八套双拼联动影响；可用只读工具 `bun scripts/audit-sbb-candidates.ts`（`just audit-sbb`）定向或全槽排查更优候选，详见 `docs/fixed-vocabulary.md`「简词白名单增补与替换准则」。
 - 两个序列必须互相映射，并满足“按折横撇竖点观察声调”为 `42310`。标准 21×26 是 `AEUIO` ↔ `IEUAO`，标准 21×21 是 `AVUIO` ↔ `IVUAO`。
 - 上游 benchmark 的 `entry.tone` 是 `toneKeysByTone`。`snowshape` 的抽象符号必须通过 `scripts/lib/auxiliary-semantics-core.js` 转成物理形辅键，不能把 `entry.tone` 的字面顺序当作折横撇竖点。
 - 历史方案 ID、`auxiliaryClass` 及其中的 `AEUIO`／`AVUIO` 只表示键集类别，不是有序映射；不得据此批量改名。新增或迁移映射必须通过五辅语义往返和 `42310` 回归测试。

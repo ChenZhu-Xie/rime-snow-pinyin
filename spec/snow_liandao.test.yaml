@@ -201,12 +201,36 @@ deploy:
         assert: has("合法")
   short_aux_unpin:
     tests:
+      # 取消声辅辅默认固顶后，保留预建二～四字词自由候选供翻页挑选，不留「∅」占位。
       - send: "hav{Control+slash}"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "hav"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "hav{BackSpace}"
         assert: cand[1].text == "好"
+  sbb_dynamic_pin:
+    patch:
+      translator/postpone_sbb_in_standard: true
+    tests:
+      # 声辅辅自由候选＋独占替换＋标准四码让位与 630 注释恢复（幂等循环）。
+      - send: "dia"
+        assert: cand[1].text == "大幅" and #cand > 1 and has("待遇")
+      - send: "dyye"
+        assert: cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)
+      - send: "dwfj"
+        assert: has("大幅") and comment("大幅"):find("630: dIa", 1, true)
+      - send: "dia{Down}{Down}{Down}{Control+slash}"
+        assert: cand[1].text == "待遇" and cand[1].comment:find("📌", 1, true)
+      - send: "dyye"
+        assert: cand[1].text ~= "待遇" and has("待遇") and comment("待遇"):find("630: dIa", 1, true)
+      - send: "dwfj"
+        assert: has("大幅") and not comment("大幅"):find("630:", 1, true)
+      - send: "dia{Down}{Down}{Down}{Down}{Down}{Control+slash}"
+        assert: cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)
+      - send: "dyye"
+        assert: cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)
+      - send: "dwfj"
+        assert: has("大幅") and comment("大幅"):find("630: dIa", 1, true)
   shengbi_sentence:
     options:
       popping: false
