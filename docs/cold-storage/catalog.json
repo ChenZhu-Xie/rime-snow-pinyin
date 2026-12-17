@@ -772,31 +772,33 @@
           "original": "output/release-v0.3.14-27019df",
           "coldRelative": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df",
           "state": "source-removed-after-verified-snapshot",
-          "files": 17,
-          "bytes": 105567870,
-          "manifest": "0d132aa155b1bfcc.files.jsonl",
-          "manifestSha256": "581555cf03239143fb39e2d1b1ce118f2e66f0a3e6c6b2f2422fe4b7adad6893",
+          "files": 13,
+          "bytes": 5931031,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/0d132aa155b1bfcc.files.jsonl",
+          "manifestSha256": "d872cfa86622f35f258b1651108500d743f6d2c114c3bfa1a0e2572c082987e4",
           "provenance": {
             "sourceCommit": null,
             "basis": "Batch name plus retained release verification and API receipts; individual artifacts remain hash identified. Commit is a directory-name marker, not an independently established artifact build commit.",
             "sourceBranch": null,
             "relatedCommit": "27019df92c87dbdbed52da18f9ded7d8bf5ac031"
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/release-verify-v0.3.14-62e5375",
           "coldRelative": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375",
           "state": "source-removed-after-verified-snapshot",
-          "files": 7,
-          "bytes": 131229575,
-          "manifest": "6cc4ad0fd306cad9.files.jsonl",
-          "manifestSha256": "eb2e236073c14241da5a8b76fb3a05fd19fe939c7f4dc028ca8a694e0d5fb04b",
+          "files": 0,
+          "bytes": 0,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/6cc4ad0fd306cad9.files.jsonl",
+          "manifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "provenance": {
             "sourceCommit": null,
             "basis": "Batch name indicates historical release; individual artifact provenance is retained in files, not claimed as a clean checkout. Commit is a directory-name marker, not an independently established artifact build commit.",
             "sourceBranch": null,
             "relatedCommit": "62e53751bf23df7bcb2e43a1d7959ce011257dc8"
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/um40",
@@ -874,141 +876,19 @@
           },
           "files": 9,
           "bytes": 15409813
-        },
+        }
+      ],
+      "maintenance": [
         {
-          "original": "output/release-v0.3.14-27019df/verify-gitee/snow-pinyin-build.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-build.zip"
-          },
-          "files": 1,
-          "bytes": 33655599
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-github/snow-pinyin-build.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-build.zip"
-          },
-          "files": 1,
-          "bytes": 33655599
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-gitee/snow-pinyin-skins-hamster.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-hamster.zip"
-          },
-          "files": 1,
-          "bytes": 31589447
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-github/snow-pinyin-skins-hamster.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-hamster.zip"
-          },
-          "files": 1,
-          "bytes": 31589447
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/gh-cli-test/snow-pinyin-skins-trime.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1133626
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/network-test.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1133626
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-gitee/snow-pinyin-skins-trime.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1133626
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-github/snow-pinyin-skins-trime.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1133626
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-gitee/snow-pinyin.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin.zip"
-          },
-          "files": 1,
-          "bytes": 33258167
-        },
-        {
-          "original": "output/release-v0.3.14-27019df/verify-github/snow-pinyin.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-v0.3.14-27019df/artifacts/snow-pinyin.zip"
-          },
-          "files": 1,
-          "bytes": 33258167
-        },
-        {
-          "original": "output/release-verify-v0.3.14-62e5375/github-public/snow-pinyin-build.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375/gitee-public/snow-pinyin-build.zip"
-          },
-          "files": 1,
-          "bytes": 35659564
-        },
-        {
-          "original": "output/release-verify-v0.3.14-62e5375/github-public/snow-pinyin-skins-hamster.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375/gitee-public/snow-pinyin-skins-hamster.zip"
-          },
-          "files": 1,
-          "bytes": 37201369
-        },
-        {
-          "original": "output/release-verify-v0.3.14-62e5375/github-public/snow-pinyin-skins-trime.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375/gitee-public/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1330658
-        },
-        {
-          "original": "output/release-verify-v0.3.14-62e5375/github/snow-pinyin-skins-trime.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375/gitee-public/snow-pinyin-skins-trime.zip"
-          },
-          "files": 1,
-          "bytes": 1330658
-        },
-        {
-          "original": "output/release-verify-v0.3.14-62e5375/github-public/snow-pinyin.zip",
-          "retained": {
-            "location": "cold",
-            "path": "20261127T185026Z-d34a052-0ec657/output/release-verify-v0.3.14-62e5375/gitee-public/snow-pinyin.zip"
-          },
-          "files": 1,
-          "bytes": 32132428
+          "id": "release-zip-cleanup-20261217T195524Z",
+          "action": "delete-superseded-release-zips",
+          "completedUtc": "2026-12-17T19:58:38.208240+00:00",
+          "removedFiles": 11,
+          "removedBytes": 230866414,
+          "removedAliases": 15,
+          "receipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json",
+          "receiptSha256": "09423e98a601ac837c94927d73359f1a2a54a180bb2d7b499e24b0f0444a9644",
+          "historicalIndexPreserved": true
         }
       ]
     },
@@ -1166,29 +1046,31 @@
           "original": "output/release-v0.3.13",
           "coldRelative": "20261127T195621Z-e2a294d-ae5d34/output/release-v0.3.13",
           "state": "source-removed-after-verified-snapshot",
-          "files": 4,
-          "bytes": 50896176,
-          "manifest": "3a959125652eaaed.files.jsonl",
-          "manifestSha256": "26a30756389c0a93123efef82505afb59c1fc0c9f314ec5af60b8544f139f754",
+          "files": 0,
+          "bytes": 0,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/3a959125652eaaed.files.jsonl",
+          "manifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "provenance": {
             "sourceCommit": null,
             "sourceBranch": null,
             "basis": "Historical release/download inspection; no independently established artifact build commit. Filename or release version alone is not a source commit."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/release-inspect-834fac3cd64f4682b14ac1c2c708ba7c",
           "coldRelative": "20261127T195621Z-e2a294d-ae5d34/output/release-inspect-834fac3cd64f4682b14ac1c2c708ba7c",
           "state": "source-removed-after-verified-snapshot",
-          "files": 1,
-          "bytes": 26542383,
-          "manifest": "a6a1fe4f97710497.files.jsonl",
-          "manifestSha256": "49f7fa7219cd33bf2718efedb38ef8b7ad494ac10662f22eea6e0318e40f5004",
+          "files": 0,
+          "bytes": 0,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/a6a1fe4f97710497.files.jsonl",
+          "manifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "provenance": {
             "sourceCommit": null,
             "sourceBranch": null,
             "basis": "Historical release/download inspection; no independently established artifact build commit. Filename or release version alone is not a source commit."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/append-baseline-27019df.zip",
@@ -1218,6 +1100,19 @@
             "sourceBranch": null,
             "basis": "Historical output; authoritative creation commit and branch not recorded. Archive HEAD is not a source commit."
           }
+        }
+      ],
+      "maintenance": [
+        {
+          "id": "release-zip-cleanup-20261217T195524Z",
+          "action": "delete-superseded-release-zips",
+          "completedUtc": "2026-12-17T19:58:38.208240+00:00",
+          "removedFiles": 5,
+          "removedBytes": 77438559,
+          "removedAliases": 0,
+          "receipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json",
+          "receiptSha256": "1b76f5884e28a91fcce15178ac6a92f959b3240bc18512cc2c2390380003ecd3",
+          "historicalIndexPreserved": true
         }
       ]
     },
@@ -3801,30 +3696,32 @@
           "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/release-v0.3.14-current",
           "action": "move",
           "state": "source-removed-after-verified-snapshot",
-          "files": 15,
-          "bytes": 99695659,
-          "manifest": "f5eec5dece657fd7.files.jsonl",
-          "manifestSha256": "8086c6288b5d793be55b7537fffceba5078068984a31aba43822dd890cfe7c61",
+          "files": 11,
+          "bytes": 28745,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/f5eec5dece657fd7.files.jsonl",
+          "manifestSha256": "0fbb46216780e84ef7c2f92408edc58c0f9b6e8db2e873590520bb2b66b00485",
           "provenance": {
             "sourceCommit": null,
             "sourceBranch": null,
             "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/release-v0.3.14-main-20261201",
           "coldRelative": "20261209T095108Z-28476b6-5ccf88/archive/output/release-v0.3.14-main-20261201",
           "action": "move",
           "state": "source-removed-after-verified-snapshot",
-          "files": 16,
-          "bytes": 111996930,
-          "manifest": "298618130c08448a.files.jsonl",
-          "manifestSha256": "be0ce9eb23a4f4551b3e0835faa368ddd78ac7f6199aa9ca8415fc40fce576f9",
+          "files": 12,
+          "bytes": 27397,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/298618130c08448a.files.jsonl",
+          "manifestSha256": "8988bafbe004a212ec9fac1c6ae6872188285c756830a01d75551f92b764fdb7",
           "provenance": {
             "sourceCommit": null,
             "sourceBranch": null,
             "basis": "Historical experiment/analysis directory archived to cold storage; archive HEAD recorded separately."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/remove-schemes-script-build",
@@ -4815,6 +4712,19 @@
           "files": 1,
           "bytes": 73540
         }
+      ],
+      "maintenance": [
+        {
+          "id": "release-zip-cleanup-20261217T195524Z",
+          "action": "delete-superseded-release-zips",
+          "completedUtc": "2026-12-17T19:58:38.208240+00:00",
+          "removedFiles": 8,
+          "removedBytes": 211636447,
+          "removedAliases": 0,
+          "receipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json",
+          "receiptSha256": "833af2b501dc2f5af1fb8d5d4ae9b0c6ff603fc3410d59814afea702ff91302f",
+          "historicalIndexPreserved": true
+        }
       ]
     },
     {
@@ -4932,17 +4842,18 @@
           "original": "output/release-20261212/output/release-final",
           "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-20261212/output/release-final",
           "state": "source-removed-after-verified-snapshot",
-          "files": 39,
-          "bytes": 1134785128,
-          "manifest": "06.files.jsonl",
-          "manifestSha256": "15ef2a333b422716df7568a4b07d3b9081287307334f726476e7243b6fbd364c",
+          "files": 23,
+          "bytes": 573050668,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/06.files.jsonl",
+          "manifestSha256": "6e13ac3ec6ff904eaa544ae93c8b42904b7a29be79fc1c9d3cd412fd99d10be2",
           "sourceHead": null,
           "provenance": {
             "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-20261212\\output\\release-final",
             "sourceBranch": null,
             "dirty": false,
             "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
         },
         {
           "original": "output/easy-shortcut-latency-baseline",
@@ -4996,17 +4907,31 @@
           "original": "output/release-v0.3.14-f6a1958",
           "coldRelative": "20261213T070320Z-38a05c3-20de75/archive/output/release-v0.3.14-f6a1958",
           "state": "source-removed-after-verified-snapshot",
-          "files": 22,
-          "bytes": 293720961,
-          "manifest": "10.files.jsonl",
-          "manifestSha256": "51868f9d9c3baa9fcb0c6b07e85a897e8d7655af0f8994fcf99e1681d2d7627f",
+          "files": 10,
+          "bytes": 45999,
+          "manifest": "maintenance/release-zip-cleanup-20261217T195524Z/10.files.jsonl",
+          "manifestSha256": "fbe924dddd7d9c5ac5ceaa292307270fa8db299905aae6478dcca1b2d9ff6a68",
           "sourceHead": null,
           "provenance": {
             "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\release-v0.3.14-f6a1958",
             "sourceBranch": null,
             "dirty": false,
             "basis": "Full filesystem snapshot; source commit known only for worktree files. Generated output provenance retained in payload, otherwise unknown."
-          }
+          },
+          "maintenanceReceipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json"
+        }
+      ],
+      "maintenance": [
+        {
+          "id": "release-zip-cleanup-20261217T195524Z",
+          "action": "delete-superseded-release-zips",
+          "completedUtc": "2026-12-17T19:58:38.208240+00:00",
+          "removedFiles": 28,
+          "removedBytes": 855409422,
+          "removedAliases": 0,
+          "receipt": "maintenance/release-zip-cleanup-20261217T195524Z/receipt.json",
+          "receiptSha256": "259c728df7099fca91d3be930284c8d241204d01d3bfd77c6aa07ef23d7495c8",
+          "historicalIndexPreserved": true
         }
       ]
     }
