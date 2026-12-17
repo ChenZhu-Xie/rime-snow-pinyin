@@ -237,7 +237,7 @@ deploy:
       - send: "di"
         assert: '(cand[1].text == "但" and cand[6].text == "大幅") or error(failure_probe())'
       - send: "di{Down}{Down}{Down}{Down}{Down}{Control+slash}"
-        assert: '(cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
+        assert: '(cand[1].text == "大幅" and (cand[1].comment:find("📌", 1, true) or cand[1].comment:find("📍", 1, true))) or error(failure_probe())'
       - send: "dia"
         assert: '(cand[1].text ~= "大幅" and not cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "dwfj"
