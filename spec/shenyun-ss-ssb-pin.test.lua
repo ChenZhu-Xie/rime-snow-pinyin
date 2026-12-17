@@ -297,4 +297,29 @@ for _, case in ipairs({
   h.cleanup()
 end
 
+-- ============================================================
+-- 3. 21×26 SS ↔ SSB 双向自动释放＋自然补位验证（snow_hepin: df=地方, dfa=对方）
+-- ============================================================
+do
+  local h = make_harness("snow_hepin", false)
+
+  -- 3A. 2 码 SS（df）选中 3 码 SSB（dfa）的「对方」→ df 固顶「对方」，dfa 自动释放并让位「对方」，自然浮出「地方」
+  h.pin_at("df", "对方", "initial_pair", 3)
+  local df1 = h.run_fix_sp("df", "initial_pair", { "地方", "对方", "大发" })
+  assert(df1[1].text == "对方" and df1[1].comment:find("📌", 1, true), "df 应变为「对方 📌」")
+  local dfa1 = h.run_fix_sp("dfa", "initial_pair", { "对方", "地方", "大发" })
+  assert(dfa1[1].text == "地方" and not dfa1[1].comment:find("📌", 1, true),
+    "dfa 被自动释放后「对方」应让位并自然顶出「地方」（无 📌）")
+
+  -- 3B. 双向释放（3 码抢 2 码）：在 3 码 SSB（dfa）上选回「对方」→ dfa 恢复默认「对方 📌」，df 自动释放并自然顶出「地方」
+  h.pin_at("dfa", "对方", "initial_pair", 2)
+  local dfa2 = h.run_fix_sp("dfa", "initial_pair", { "对方", "地方", "大发" })
+  assert(dfa2[1].text == "对方" and dfa2[1].comment:find("📌", 1, true), "dfa 应恢复默认「对方 📌」")
+  local df2 = h.run_fix_sp("df", "initial_pair", { "对方", "地方", "大发" })
+  assert(df2[1].text == "地方" and not df2[1].comment:find("📌", 1, true),
+    "双向释放后 df 不再固顶「对方」，自然顶出「地方」（无 📌）")
+
+  h.cleanup()
+end
+
 print("shenyun-ss-ssb-pin.test.lua: 21x26 SS/SSB independent exclusive replacement & hot sync passed")

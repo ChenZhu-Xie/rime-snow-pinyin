@@ -147,11 +147,61 @@ function processor.check_move(input, index, new_index, env)
   end
 end
 
+--- 释放一个简码独占槽（取消其固顶，不硬写替补词，让自然候选自动顶出首位）。
+---@param code string
+---@param env UserDictEnv
+---@param epoch number
+function processor.release_exclusive_slot(code, env, epoch)
+  ---@type table<string, boolean>
+  local defaults = {}
+  local entries = env.dict and env.dict[code]
+  if type(entries) == "string" then
+    for entry in entries:gmatch("[^%s]+") do
+      defaults[entry] = true
+    end
+  elseif type(entries) == "table" then
+    for _, entry in ipairs(entries) do
+      defaults[entry] = true
+    end
+  end
+  ---@type { key: string, word: string }[]
+  local existing = {}
+  local da = env.user_dict:query(code .. snow.separator)
+  if da then
+    for k in da:iter() do
+      local existing_word = k:match("\t(.+)$")
+      if existing_word then
+        existing[#existing + 1] = { key = k, word = existing_word }
+      end
+    end
+    ---@diagnostic disable-next-line: cast-local-type
+    da = nil
+  end
+  local disable_value = snow.format(snow.encode(epoch, snow.DISABLE_INDEX))
+  local mask_value = snow.format(snow.encode(epoch, 0))
+  for default_word in pairs(defaults) do
+    env.user_dict:update(snow.key(code, default_word), mask_value)
+  end
+  for _, item in ipairs(existing) do
+    if not defaults[item.word] then
+      env.user_dict:update(item.key, disable_value)
+    end
+  end
+  snow.errorf("时间戳 %d：自动释放旧简码槽 %s", epoch, code)
+end
+
 ---@param input string
 ---@param word string
 ---@param env UserDictEnv
 ---@param epoch number
 function processor.replace_exclusive_slot(input, word, env, epoch)
+  -- 双向自动释放：若该词当前仍占据同家族另一个简码独占槽（21×21 SB↔SBB 或 21×26 SS↔SSB），
+  -- 自动释放旧槽为自然首选，保持全局唯一归属、不猜写替补固顶词。
+  local old_slots = short_codes.find_exclusive_owners(env, word, input)
+  for _, old_code in ipairs(old_slots) do
+    processor.release_exclusive_slot(old_code, env, epoch)
+  end
+
   ---@type table<string, boolean>
   local defaults = {}
   ---@type string|nil

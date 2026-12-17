@@ -62,6 +62,12 @@ function filter.needs_postponing(candidate, input, context, short_codes, postpon
   if text_len == 1 then
     return true
   end
+  -- 某词升格到更短的 2 码声辅槽（如 di→大幅）后，在 3 码声辅辅槽（dia）自动让位，
+  -- 让被释放的 3 码槽自然顶出下一位高频候补词。
+  local is_abb_input = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+  if code:len() == 2 and text_len and text_len >= 2 and text_len <= 4 and is_abb_input then
+    return true
+  end
   local pair = context:get_property("shape_status") == "initial_pair"
       or candidate.type == "initial_pair"
   if pair and input:len() >= 4 then
@@ -69,9 +75,9 @@ function filter.needs_postponing(candidate, input, context, short_codes, postpon
   end
   local sbb_standard = postpone_sbb_in_standard
       or (context.get_option and context:get_option("postpone_sbb_in_standard"))
-  if sbb_standard and code:len() == 3 and text_len and text_len >= 2 and text_len <= 4
+  if sbb_standard and code:len() >= 2 and code:len() <= 3 and text_len and text_len >= 2 and text_len <= 4
       and candidate.type ~= "sbb_word"
-      and input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") == nil then
+      and not is_abb_input then
     return true
   end
   return false

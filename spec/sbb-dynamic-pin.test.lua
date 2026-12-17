@@ -353,6 +353,8 @@ do
 
   local function run_hint(code, shape, words)
     h.context.input = code
+    h.segment.start = 0
+    h.segment._end = #code
     h.props.shape_input = shape or ""
     h.props.shape_status = ""
     local out = {}
@@ -447,6 +449,58 @@ do
   -- 默认关闭 postpone_sbb_in_standard 时，标准四码保持不让位契约
   sc_env.postpone_sbb_in_standard = false
   assert(check_std("dwfj", "", { "大幅", "大斧" })[1].text == "大幅", "默认配置下标准四码保持不让位")
+
+  -- ============================================================
+  -- 4. 21×21 声辅（2 码 di）↔ 声辅辅（3 码 dia）双向自动释放＋2 码升格二字词闭环
+  -- ============================================================
+  -- 4A. 在 2 码 di 选中第一页预览里的 3 码 SBB 词「大幅」→ di 固顶「大幅」，dia 自动释放并自然补位
+  h.context.input = "d"
+  h.props.shape_input = "i"
+  h.set_selected(Candidate("hint", 0, 1, "大幅", "dIa"), 6)
+  assert(user_dict.func(KeyEvent("Control+slash"), ud_env) == snow.kAccepted)
+
+  local di_promoted = run_fix_and_short(h, fix_env, sc_env, "d", "i", "", {
+    Candidate("phrase", 0, 1, "但", ""),
+    Candidate("phrase", 0, 1, "大幅", ""),
+  })
+  assert(di_promoted[1].text == "大幅" and di_promoted[1].comment:find("📌", 1, true), "di 应固顶升格词「大幅 📌」")
+  -- 被抢走的 dia 已自动释放（无 📌），且「大幅」在 dia 自动让位，自然浮出下一位高频二字词
+  local dia_released = run_fix_and_short(h, fix_env, sc_env, "d", "ia", "", {
+    Candidate("sbb_word", 0, 1, "大幅", ""),
+    Candidate("sbb_word", 0, 1, "当中", ""),
+    Candidate("sbb_word", 0, 1, "地图", ""),
+  })
+  assert(dia_released[1].text == "当中" and not dia_released[1].comment:find("📌", 1, true),
+    "dia 被释放后「大幅」应让位并自然顶出次高词「当中」（无 📌）")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dI", "升格到 2 码后 dwfj 630 注释应同步变为 dI")
+
+  -- 4B. 双向释放：在 3 码 dia 上选回「大幅」→ dia 恢复默认「大幅 📌」，2 码 di 自动释放
+  h.context.input = "d"
+  h.props.shape_input = "ia"
+  h.set_selected(Candidate("sbb_word", 0, 1, "大幅", ""), 2)
+  assert(user_dict.func(KeyEvent("Control+slash"), ud_env) == snow.kAccepted)
+
+  local dia_back = query_dia()
+  assert(dia_back[1].text == "大幅" and dia_back[1].comment:find("📌", 1, true), "dia 应恢复默认「大幅 📌」")
+  local di_released = run_fix_and_short(h, fix_env, sc_env, "d", "i", "", {
+    Candidate("phrase", 0, 1, "打", ""),
+    Candidate("phrase", 0, 1, "但", ""),
+  })
+  assert(di_released[1].text == "打" and not di_released[1].comment:find("📌", 1, true),
+    "反向放回 dia 后，di 应自动释放为自然单字（无 📌）")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dIa", "放回 dia 后 dwfj 630 注释应恢复 dIa")
+
+  -- 4C. 边界保护：在 di 固顶一简字「都」绝不得释放一简槽 d
+  h.context.input = "d"
+  h.props.shape_input = "i"
+  h.set_selected(Candidate("phrase", 0, 1, "都", ""), 3)
+  assert(user_dict.func(KeyEvent("Control+slash"), ud_env) == snow.kAccepted)
+  assert(short_codes.resolve(ud_env).short_codes["都"] ~= nil)
+  local d_one = run_fix_and_short(h, fix_env, sc_env, "d", "", "", {
+    Candidate("phrase", 0, 1, "都", ""),
+    Candidate("phrase", 0, 1, "大", ""),
+  })
+  assert(d_one[1].text == "都" and d_one[1].comment:find("📌", 1, true), "双向释放绝不得拆掉一简槽 d")
 
   rime_api.regex_match = saved_regex
   user_dict.fini(ud_env)

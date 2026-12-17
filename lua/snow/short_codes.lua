@@ -237,8 +237,13 @@ function M.resolve(env)
             hint_by_code[code] = word
             reverse_630[word] = code
           end
-          if #code <= 2 and wlen == 1 then
+          if #code == 1 and wlen == 1 then
             short_codes[word] = code
+          elseif #code == 2 and wlen and wlen >= 1 and wlen <= 4 then
+            short_codes[word] = code
+            if wlen >= 2 then
+              sbb_by_word[word] = code
+            end
           elseif #code == 3 and wlen and wlen >= 1 and wlen <= 4 then
             short_codes[word] = code
             if wlen >= 2 then
@@ -351,6 +356,56 @@ function M.resolve_21x26_overrides(env)
   }
   shenyun_cache[cache_key] = state
   return state
+end
+
+--- 查找同方案简码独占槽家族内当前仍持有 word 的其他槽位（用于双向自动释放）：
+--- - 21×21：仅限声辅（2 码）↔ 声辅辅（3 码），绝不动一简或普通音节槽；
+--- - 21×26：仅限声声（2 码空桶）↔ 声声辅（3 码空桶），绝不动一简或普通音节槽。
+---@param env table
+---@param word string
+---@param exclude_code string
+---@return string[]
+function M.find_exclusive_owners(env, word, exclude_code)
+  local owners = {}
+  if not word or word == "" or word == snow.placeholder then
+    return owners
+  end
+  if env.is_21x21 then
+    local state = M.resolve(env)
+    for code, active in pairs(state.hint_by_code) do
+      if code ~= exclude_code and active == word and M.is_exclusive_slot(code) then
+        owners[#owners + 1] = code
+      end
+    end
+  elseif env.is_21x26 then
+    local delta = M.resolve_21x26_overrides(env)
+    local seen = {}
+    -- 先检查用户覆盖过的 SS / SSB 槽
+    for code, info in pairs(delta.overrides) do
+      seen[code] = true
+      if code ~= exclude_code and info.active == word
+          and (#code == 2 or (#code == 3 and code:sub(3, 3):match("^[aeuio]$") ~= nil)) then
+        local is_ss_ssb = (info.default_first ~= nil and (utf8.len(info.default_first) or 0) >= 2)
+            or (utf8.len(word) or 0) >= 2
+        if is_ss_ssb then
+          owners[#owners + 1] = code
+        end
+      end
+    end
+    -- 再检查未被用户覆盖的默认 SS / SSB 槽（21×26 中二／三码多字默认项全部且仅属于 SS/SSB）
+    local dict = env.dict or {}
+    for code, entry in pairs(dict) do
+      if not seen[code] and code ~= exclude_code
+          and (#code == 2 or (#code == 3 and code:sub(3, 3):match("^[aeuio]$") ~= nil)) then
+        local first = split_words(entry)[1]
+        if first == word and (utf8.len(first) or 0) >= 2 then
+          owners[#owners + 1] = code
+        end
+      end
+    end
+  end
+  table.sort(owners)
+  return owners
 end
 
 --- 供测试清空缓存。
