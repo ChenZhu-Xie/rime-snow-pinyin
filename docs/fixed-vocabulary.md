@@ -23,6 +23,7 @@
 - **核对跨方案联动与回归**：白名单与功能分类由八套双拼共用，每次单独或批量增补后须检查全部受影响方案的变更与去重结果，确保不误伤其他方案的高频核心槽位，并同步更新单元测试与相关文档。
 - **使用只读审阅提醒工具辅助排查**：运行 `bun scripts/audit-sbb-candidates.ts --schema=snow_liandao`（或快捷命令 `just audit-sbb`）可自动扫描全部声辅辅槽位，基于标准四码二／四字同桶重码压制、后置范围词、高频未入白名单候选及廉价短路径排除条件，提醒用户或代理哪些槽位可能存在更优替代；传 `--code=dia` 可定向检查单个槽位，传 `--json` 可输出机器可读结果。该工具仅做只读提示，不自动修改白名单。
 - **运行期自由挑选、独占替换与动态让位恢复**：五套 21×21 方案通过预建的 525 桶二～四字词索引（`lua/snow/sbb_candidates/<schema>.txt`，按 2→3→4 字词分层与词频排序，不加白名单过滤，每槽截断 40 项，不含五字及以上词）在声辅辅槽提供自由候选；声辅单字（2 码）与声辅辅简词（3 码）在任意页按 `Control+/` 均可一键独占替换首位并自动取消同槽旧固顶（换回默认首位时清空用户覆盖，保持幂等）。[short_codes.lua](../lua/snow/short_codes.lua) 按版本号热刷新让位表：声辅单字在标准码及补辅路径立即联动让位与恢复；声辅辅简词在声声空桶即时联动归属，并可通过 `translator/postpone_sbb_in_standard: true` 开启标准编码及补辅路径的联动让位与恢复（默认 `false` 保留既有标准四码不让位契约）。
+- **便携增量固顶镜像与安全导入导出**：[fixed_portable.lua](../lua/snow/fixed_portable.lua) 在每次修改固顶时于用户目录实时维护净增量镜像 `<schema>.user_fixed.tsv`（仅记录相对官方默认表的有效差异，跨版本升级不锁死旧官方词表）。按 `Ctrl+Alt+.`（`translator/export_fixed_key`）可将镜像发送到桌面（或 `translator/fixed_export_dir`）；按 `Ctrl+Alt+,`（`translator/import_fixed_key`）严格校验桌面文件头（`# snow-user-fixed v1` 与 `# schema:`）及语法后导入，并**在覆盖导入（默认）和并集导入两种模式下均强制先将当前生效固顶增量备份**为 `<schema>.user_fixed.bak.<时间戳>.tsv` 与 `<schema>.user_fixed.prev.tsv`（备份失败立即中止）。导入模式可通过方案选项 `fixed_import_merge`（`覆盖导入`／`并集导入`，默认 `覆盖导入`）切换；原生学习词典仍由 Rime 自带用户资料同步管理。
 
 ## 单字评分与功能字审阅
 

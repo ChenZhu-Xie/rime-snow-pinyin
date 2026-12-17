@@ -4,6 +4,7 @@
 
 local snow = require "snow.snow"
 local short_codes = require "snow.short_codes"
+local fixed_portable = require "snow.fixed_portable"
 
 local processor = {}
 
@@ -24,6 +25,8 @@ local processor = {}
 ---@field up_key KeyEvent
 ---@field down_key KeyEvent
 ---@field reset_key KeyEvent
+---@field export_fixed_key KeyEvent
+---@field import_fixed_key KeyEvent
 
 ---@param env UserDictEnv
 function processor.init(env)
@@ -44,7 +47,17 @@ function processor.init(env)
   env.up_key = KeyEvent("Control+bracketleft")
   env.down_key = KeyEvent("Control+bracketright")
   env.reset_key = KeyEvent("Control+backslash")
-  for _, field in ipairs({ "fix_key", "add_key", "up_key", "down_key", "reset_key" }) do
+  env.export_fixed_key = KeyEvent("Control+Alt+period")
+  env.import_fixed_key = KeyEvent("Control+Alt+comma")
+  for _, field in ipairs({
+    "fix_key",
+    "add_key",
+    "up_key",
+    "down_key",
+    "reset_key",
+    "export_fixed_key",
+    "import_fixed_key",
+  }) do
     local repr = config:get_string("translator/" .. field)
     if repr then
       ---@diagnostic disable-next-line: no-unknown
@@ -243,6 +256,7 @@ function processor.func(key_event, env)
       local value = snow.format(snow.encode(epoch, env.add_index))
       env.user_dict:update(key, value)
       short_codes.invalidate(env.user_dict_name)
+      fixed_portable.sync_mirror(env)
       snow.errorf("时间戳 %d：添加新词「%s」到 %s 候选 %d", epoch, word, env.add_input, env.add_index)
       env.add_input = ""
       context:set_option("add", false)
@@ -252,6 +266,28 @@ function processor.func(key_event, env)
       return snow.kAccepted
     end
     return snow.kNoop -- 正在添加新词，忽略其他按键
+  end
+
+  if not key_event:release() and not context:get_option("ascii_mode") then
+    if key_event:eq(env.export_fixed_key) then
+      local _, msg = fixed_portable.export_to_desktop(env)
+      snow.errorf("%s", msg)
+      if context.set_property then
+        context:set_property("snow_fixed_portable_status", msg)
+      end
+      return snow.kAccepted
+    elseif key_event:eq(env.import_fixed_key) then
+      local merge_mode = context:get_option("fixed_import_merge") == true
+      local ok, msg = fixed_portable.import_from_desktop(env, merge_mode)
+      snow.errorf("%s", msg)
+      if context.set_property then
+        context:set_property("snow_fixed_portable_status", msg)
+      end
+      if ok and context.input and context.input ~= "" then
+        context:refresh_non_confirmed_composition()
+      end
+      return snow.kAccepted
+    end
   end
   -- 前摇过长
   local segment = context.composition:toSegmentation():back()
@@ -277,6 +313,7 @@ function processor.func(key_event, env)
     if exclusive and not processor.is_fixed(candidate) then
       processor.replace_exclusive_slot(input, word, env, epoch)
       short_codes.invalidate(env.user_dict_name)
+      fixed_portable.sync_mirror(env)
       processor.refresh_recover(context, 1)
       return snow.kAccepted
     end
@@ -311,6 +348,7 @@ function processor.func(key_event, env)
     end
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, exclusive and 1 or index)
     return snow.kAccepted
   elseif key_event:eq(env.add_key) then -- 添加新词
@@ -335,6 +373,7 @@ function processor.func(key_event, env)
     processor.check_move(input, index - 1, index, env)
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, index - 1)
     return snow.kAccepted
   elseif key_event:eq(env.down_key) then
@@ -346,6 +385,7 @@ function processor.func(key_event, env)
     processor.check_move(input, index + 1, index, env)
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, index + 1)
     return snow.kAccepted
   elseif key_event:eq(env.reset_key) then
@@ -360,6 +400,7 @@ function processor.func(key_event, env)
     da = nil
     collectgarbage()
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     snow.errorf("时间戳 %d：重置在 %s 的候选", epoch, input)
     processor.refresh_recover(context, index)
     return snow.kAccepted

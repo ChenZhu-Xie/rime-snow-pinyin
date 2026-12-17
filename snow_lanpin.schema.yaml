@@ -285,6 +285,9 @@ patch:
     - name: add
       states: [结束, 加词中]
       reset: 0
+    - name: fixed_import_merge
+      states: [覆盖导入, 并集导入]
+      reset: 0
   translator/prism: snow_lanpin
   translator/preedit_format: null
   translator/enable_schema_user_dict: true

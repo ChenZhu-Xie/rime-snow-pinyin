@@ -298,6 +298,9 @@ switches:
     reset: 0
   - name: connector_mode
     states: [大写略码, 大写连接]
+  - name: fixed_import_merge
+    states: [覆盖导入, 并集导入]
+    reset: 0
 
 menu:
   alternative_select_keys: "_23890"

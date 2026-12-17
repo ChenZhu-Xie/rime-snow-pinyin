@@ -390,6 +390,9 @@ patch:
     - name: add
       states: [结束, 加词中]
       reset: 0
+    - name: fixed_import_merge
+      states: [覆盖导入, 并集导入]
+      reset: 0
   key_binder/bindings/+:
     - { when: always, accept: "Control+q", toggle: unicode }
     - { when: composing, accept: bracketright, send: Page_Down }

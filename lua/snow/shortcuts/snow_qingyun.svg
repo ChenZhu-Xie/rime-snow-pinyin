@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1006" viewBox="0 0 1800 1006" role="img" aria-labelledby="title"><title id="title">冰雪清韵 · 快捷键</title><rect width="1800" height="1006" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif"><g aria-label="候选选择与翻页"><rect x="24" y="104" width="573.3333333333334" height="361" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1031" viewBox="0 0 1800 1031" role="img" aria-labelledby="title"><title id="title">冰雪清韵 · 快捷键</title><rect width="1800" height="1031" rx="14" fill="#f5f2ec"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif"><g aria-label="候选选择与翻页"><rect x="24" y="104" width="573.3333333333334" height="361" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
 <text x="40" y="132" font-size="19" fill="#46675e" font-weight="bold">候选选择与翻页</text>
 <rect x="32" y="150" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
 <text x="42" y="173" font-size="16" fill="#755437" font-weight="600">Space</text>
@@ -82,7 +82,7 @@
 <text x="631.3333333333334" y="486" font-size="16" fill="#755437" font-weight="600">Esc</text>
 <text x="838.3333333333334" y="486" font-size="16" fill="#343d46" font-weight="normal">清空输入；加词过程中取消加词</text>
 </g>
-<g aria-label="历史、用户词与固定词"><rect x="613.3333333333334" y="523" width="573.3333333333334" height="354" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
+<g aria-label="历史、用户词与固定词"><rect x="613.3333333333334" y="523" width="573.3333333333334" height="441" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
 <text x="629.3333333333334" y="551" font-size="19" fill="#46675e" font-weight="bold">历史、用户词与固定词</text>
 <rect x="621.3333333333334" y="569" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
 <text x="631.3333333333334" y="592" font-size="16" fill="#755437" font-weight="600">`</text>
@@ -108,6 +108,13 @@
 <rect x="621.3333333333334" y="833" width="557.3333333333334" height="34" rx="5" fill="#eeefeb"/>
 <text x="631.3333333333334" y="856" font-size="16" fill="#755437" font-weight="600">Ctrl+\</text>
 <text x="838.3333333333334" y="856" font-size="16" fill="#343d46" font-weight="normal">重置当前编码下的固定候选</text>
+<rect x="621.3333333333334" y="867" width="557.3333333333334" height="34" rx="5" fill="#f9f8f5"/>
+<text x="631.3333333333334" y="890" font-size="16" fill="#755437" font-weight="600">Ctrl+Alt+.</text>
+<text x="838.3333333333334" y="890" font-size="16" fill="#343d46" font-weight="normal">导出当前固顶增量镜像到桌面</text>
+<rect x="621.3333333333334" y="901" width="557.3333333333334" height="53" rx="5" fill="#eeefeb"/>
+<text x="631.3333333333334" y="924" font-size="16" fill="#755437" font-weight="600">Ctrl+Alt+,</text>
+<text x="838.3333333333334" y="924" font-size="16" fill="#343d46" font-weight="normal">从桌面导入固顶增量（先备份旧镜像）</text>
+<text x="838.3333333333334" y="946" font-size="13" fill="#737d84" font-weight="normal">方案开关可切覆盖／并集</text>
 </g>
 <g aria-label="模式、开关与帮助"><rect x="1202.6666666666667" y="104" width="573.3333333333334" height="487" rx="10" fill="#ffffff" stroke="#d8dfd8"/>
 <text x="1218.6666666666667" y="132" font-size="19" fill="#46675e" font-weight="bold">模式、开关与帮助</text>
@@ -176,5 +183,5 @@
 </g>
 <text x="28" y="40" font-size="27" fill="#343d46" font-weight="bold">冰雪清韵 · 快捷键</text>
 <text x="28" y="73" font-size="16" fill="#68766f" font-weight="normal">中文模式可随时查看 · 分组列出本方案默认功能 · 灰字为使用条件</text>
-<text x="28" y="970" font-size="14" fill="#68766f" font-weight="normal">再次按唤起键隐藏 · 浮窗获得焦点后 Esc / 右键关闭 · 左键拖动 · 滚轮缩放</text>
-<text x="28" y="992" font-size="14" fill="#68766f" font-weight="normal">macOS 的 Ctrl 指 Control（⌃）；本表为仓库默认值，用户自定义绑定以实际配置为准。</text></g></svg>
+<text x="28" y="995" font-size="14" fill="#68766f" font-weight="normal">再次按唤起键隐藏 · 浮窗获得焦点后 Esc / 右键关闭 · 左键拖动 · 滚轮缩放</text>
+<text x="28" y="1017" font-size="14" fill="#68766f" font-weight="normal">macOS 的 Ctrl 指 Control（⌃）；本表为仓库默认值，用户自定义绑定以实际配置为准。</text></g></svg>

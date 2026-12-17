@@ -44,6 +44,9 @@ switches:
     states: [ 半角, 全角 ]
   - name: ascii_punct
     states: [ 。，, ．， ]
+  - name: fixed_import_merge
+    states: [ 覆盖导入, 并集导入 ]
+    reset: 0
 
 engine:
   processors:

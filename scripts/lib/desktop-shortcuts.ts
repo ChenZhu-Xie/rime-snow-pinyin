@@ -248,6 +248,12 @@ export function shortcutGroups(schema: string): ShortcutGroup[] {
 							row("Ctrl+/", "固定／取消固定当前候选"),
 							row("Ctrl+[ / ]", "已固定候选上移／下移一位"),
 							row("Ctrl+\\", "重置当前编码下的固定候选"),
+							row("Ctrl+Alt+.", "导出当前固顶增量镜像到桌面"),
+							row(
+								"Ctrl+Alt+,",
+								"从桌面导入固顶增量（先备份旧镜像）",
+								"方案开关可切覆盖／并集",
+							),
 						]
 					: []),
 			],
