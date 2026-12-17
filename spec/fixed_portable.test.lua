@@ -339,9 +339,164 @@ local ok_all, err_all = pcall(function()
   local sp_ser, sp_cnt = fixed_portable.serialize(sp_env)
   assert(sp_cnt == 2 and sp_ser:find("b\t把", 1, true) and sp_ser:find("w\t为", 1, true), "四拼并集导入应同时保留 b=把 与合入 w=为")
 
+  -- 9. 验证严格解析边界（UTF-8 BOM + CRLF 兼容、空文件、缺 schema、重复编码、非法编码、超上限候选、缺文件）
+  local parsed_bom, err_bom = fixed_portable.parse("\239\187\191# snow-user-fixed v1\r\n# schema: snow_liandao\r\ndia\t待遇\r\n", "snow_liandao")
+  assert(parsed_bom and #parsed_bom == 1 and parsed_bom[1].code == "dia" and parsed_bom[1].words[1] == "待遇",
+    "应兼容 Windows 记事本保存的 UTF-8 BOM + CRLF：" .. tostring(err_bom))
+
+  local bad_cases = {
+    { "", "文件为空" },
+    { "# snow-user-fixed v1\ndia\t待遇\n", "缺少 # schema:" },
+    { "# snow-user-fixed v1\n# schema: snow_liandao\ndia\t地图\ndia\t待遇\n", "重复编码" },
+    { "# snow-user-fixed v1\n# schema: snow_liandao\n" .. string.rep("a", 33) .. "\t待遇\n", "编码非法" },
+    { "# snow-user-fixed v1\n# schema: snow_liandao\ndia\t" .. string.rep("词 ", snow.MAX_INDEX + 1) .. "\n", "候选数量非法" },
+  }
+  for _, bc in ipairs(bad_cases) do
+    local parsed_bad, err_bad = fixed_portable.parse(bc[1], "snow_liandao")
+    assert(parsed_bad == nil and err_bad and err_bad:find(bc[2], 1, true),
+      "应拒绝非法内容（期望命中「" .. bc[2] .. "」，实际 " .. tostring(err_bad) .. "）")
+  end
+
+  local missing_env = {
+    engine = {
+      context = context,
+      schema = { schema_id = "snow_missing_case", config = config },
+    },
+    dict = {},
+    user_dict = sp_db,
+    user_dict_name = "snow_missing_case_test",
+    portable_user_dir = user_dir,
+  }
+  local ok_miss, msg_miss = fixed_portable.import_file(missing_env, true)
+  assert(not ok_miss and msg_miss:find("未找到固顶文件", 1, true), "缺失交换文件时应明确提示并拒绝导入")
+
+  -- 10. 备份失败必须中止导入，绝不修改 LevelDB
+  local bad_bak_dir = tmp_root .. sep .. "no_such_dir" .. sep .. "nested"
+  local abort_db = {
+    store = { [snow.key("b", "把")] = snow.format(snow.encode(sp_epoch, 1)) },
+    loaded = function() return true end,
+    open = function() return true end,
+    close = function() end,
+    update = function(self, k, v) self.store[k] = v end,
+    query = sp_db.query,
+  }
+  write_all(custom_export_dir .. sep .. "snow_sipin.user_fixed.tsv", "# snow-user-fixed v1\n# schema: snow_sipin\nw\t为\n")
+  local abort_env = {
+    engine = {
+      context = context,
+      schema = { schema_id = "snow_sipin", config = config },
+    },
+    dict = { b = "不", w = "我" },
+    user_dict = abort_db,
+    user_dict_name = "snow_sipin_abort_test",
+    portable_user_dir = bad_bak_dir,
+    fixed_export_dir = custom_export_dir,
+  }
+  local ok_abort, msg_abort = fixed_portable.import_file(abort_env, false)
+  assert(not ok_abort and msg_abort:find("旧固顶增量备份失败，已中止导入", 1, true),
+    "备份失败时必须中止导入：" .. tostring(msg_abort))
+  local after_abort_ser, after_abort_cnt = fixed_portable.serialize(abort_env)
+  assert(after_abort_cnt == 1 and after_abort_ser:find("b\t把", 1, true) and not after_abort_ser:find("w\t为", 1, true),
+    "备份失败中止后 LevelDB 不得发生任何修改")
+
+  -- 11. 同秒连续两次导入应自动生成不覆写的备份后缀（.bak.<ts>-1.tsv）
+  local ok_b1, _, _, bak1 = fixed_portable.import_file(sp_env, true)
+  local ok_b2, _, _, bak2 = fixed_portable.import_file(sp_env, true)
+  assert(ok_b1 and ok_b2 and bak1 and bak2 and bak1 ~= bak2,
+    "连续两次导入必须生成各自独立的历史备份文件：" .. tostring(bak1) .. " vs " .. tostring(bak2))
+
+  -- 12. 21×26（冰雪鹤拼）便携导出／并集导入后，shortcut_priority 与单键 shenyun_hint 必须同步热刷新
+  local shortcut_priority = require "snow.shortcut_priority"
+  local shenyun_hint = require "snow.shenyun_hint"
+  local hp_db = {
+    store = {},
+    loaded = function() return true end,
+    open = function() return true end,
+    close = function() end,
+    update = function(self, k, v) self.store[k] = v end,
+    query = sp_db.query,
+  }
+  local prev_leveldb = LevelDb
+  LevelDb = function() return hp_db end
+  short_codes.reset_cache()
+  local hp_cfg_values = {
+    ["word_length/layout"] = "21x26",
+    ["translator/enable_schema_user_dict"] = true,
+    ["translator/user_dict_name"] = "snow_hepin_portable_test",
+    ["translator/shenyun_initial_keys"] = "bpmfdtnlgkhjqwvxrzcsy",
+    ["speller/initials"] = "bpmfdtnlgkhjqwvxrzcsy",
+    ["menu/page_size"] = 6,
+  }
+  local hp_config = {
+    get_string = function(_, key)
+      local v = hp_cfg_values[key]
+      return type(v) == "string" and v or nil
+    end,
+    get_bool = function(_, key) return hp_cfg_values[key] == true end,
+    get_int = function(_, key)
+      local v = hp_cfg_values[key]
+      return type(v) == "number" and v or nil
+    end,
+  }
+  local hp_engine = {
+    context = context,
+    schema = { schema_id = "snow_hepin", config = hp_config },
+  }
+  local hp_ud_env = { engine = hp_engine, portable_user_dir = user_dir }
+  local hp_sp_env = { engine = hp_engine }
+  local hp_sh_env = { engine = hp_engine }
+  user_dict.init(hp_ud_env)
+  shortcut_priority.init(hp_sp_env)
+  shenyun_hint.init(hp_sh_env)
+
+  -- 导入 SS（df -> 豆腐）与 SSB（dfa -> 地区）覆盖
+  write_all(user_dir .. sep .. "snow_hepin.user_fixed.tsv",
+    "# snow-user-fixed v1\n# schema: snow_hepin\ndf\t豆腐\ndfa\t地区\n")
+  opts.fixed_import_merge = true
+  context:set_option("fixed_import", true)
+  assert(opts.fixed_import == false)
+
+  -- 验证 shortcut_priority 动态归属已热刷新（df -> 豆腐，dfa -> 地区）
+  local hp_resolved = shortcut_priority.resolve(hp_sp_env)
+  assert(hp_resolved.words["豆腐"] == "df" and hp_resolved.words["地方"] == nil, "鹤拼导入后 shortcut_priority 应同步将「豆腐」归属到 df")
+  assert(hp_resolved.words["地区"] == "dfa" and hp_resolved.words["对方"] == nil, "鹤拼导入后 shortcut_priority 应同步将「地区」归属到 dfa")
+
+  -- 验证单键 d 的 shenyun_hint 预览同步热刷新为「豆腐」
+  context.input = "d"; segment.start = 0; segment._end = 1
+  local hp_hints = {}
+  local hp_emitted = false
+  yield = function(c) hp_hints[#hp_hints + 1] = c end
+  shenyun_hint.func({
+    iter = function()
+      return function()
+        if hp_emitted then return nil end
+        hp_emitted = true
+        return Candidate("phrase", 0, 1, "的", "")
+      end
+    end,
+  }, hp_sh_env)
+  local saw_doufu = false
+  for _, c in ipairs(hp_hints) do
+    if c.comment == "声声 Df" and c.text == "豆腐" then saw_doufu = true end
+  end
+  assert(saw_doufu, "鹤拼导入后单键声声提示 Df 应同步热刷新为「豆腐」")
+
+  -- 13. 验证 reset_key 同样自动同步实时镜像
+  context.input = "df"; segment.start = 0; segment._end = 2
+  selected = Candidate("initial_pair", 0, 2, "豆腐", "📌"); segment.selected_index = 0
+  assert(user_dict.func(KeyEvent("Control+backslash"), hp_ud_env) == snow.kAccepted)
+  local hp_after_reset = assert(read_all(user_dir .. sep .. "snow_hepin.user_fixed.tsv"))
+  assert(not hp_after_reset:find("df\t豆腐", 1, true) and hp_after_reset:find("dfa\t地区", 1, true),
+    "重置 df 后实时镜像应同步移除 df 覆盖并保留 dfa 覆盖")
+
+  user_dict.fini(hp_ud_env)
+  shortcut_priority.fini(hp_sp_env)
+  shenyun_hint.fini(hp_sh_env)
+  LevelDb = prev_leveldb
+
   hint.fini(hint_env)
 end)
 
 rmdir_rf(tmp_root)
 if not ok_all then error(err_all) end
-print("fixed_portable.test.lua: unified user_dir exchange, option triggers, strict validation, merge/replace & mandatory backup passed")
+print("fixed_portable.test.lua: unified user_dir exchange, option triggers, strict validation, BOM/CRLF, backup abort, 21x26 hot sync & mirror sync passed")

@@ -1270,3 +1270,69 @@ test("latency cases follow the active QZ layout and repository fixture", () => {
 		/join\(source, "spec", "fixtures", "default\.yaml"\)/u,
 	);
 });
+
+test("all eleven released schemas expose unified portable fixed options without stealing default hotkeys", () => {
+	const switchSources: Record<string, string> = {
+		snow_sipin: "snow_sipin.schema.yaml",
+		snow_yipin: "snow_yipin.schema.yaml",
+		snow_qingyun: "snow_qingyun.schema.yaml",
+		snow_jiandao: "snow_jiandao.schema.yaml",
+		snow_sanpin: "snow_sanpin.schema.yaml",
+		snow_landao: "snow_landao.schema.yaml",
+		snow_liandao: "snow_landao.schema.yaml",
+		snow_lanpin: "snow_lanpin.schema.yaml",
+		snow_hedao: "snow_shenyun_common.yaml",
+		snow_hepin: "snow_shenyun_common.yaml",
+		snow_huandao: "snow_shenyun_common.yaml",
+	};
+	for (const [schema, file] of Object.entries(switchSources)) {
+		const raw = load(read(file)) as {
+			switches?: Array<{ name?: string; reset?: number; states?: string[] }>;
+			patch?: {
+				"switches/+"?: Array<{
+					name?: string;
+					reset?: number;
+					states?: string[];
+				}>;
+			};
+		};
+		const list = raw.switches ?? raw.patch?.["switches/+"] ?? [];
+		assert.ok(list.length >= 3, `${schema} (${file}) 必须声明便携固顶方案选项`);
+		const tail = list.slice(-3);
+		assert.deepEqual(
+			tail.map((item) => item.name),
+			["fixed_import_merge", "fixed_export", "fixed_import"],
+			`${schema} 的便携固顶开关必须位于 switches 末尾以免偏移既有索引`,
+		);
+		assert.equal(tail[0].reset, 1, `${schema} 默认应为并集导入（reset: 1）`);
+		assert.deepEqual(tail[0].states, ["覆盖导入", "并集导入"]);
+		assert.equal(tail[1].reset, 0, `${schema} fixed_export 必须默认关闭`);
+		assert.equal(tail[2].reset, 0, `${schema} fixed_import 必须默认关闭`);
+	}
+
+	const userDict = read("lua/snow/user_dict.lua");
+	assert.match(userDict, /env\.export_fixed_key = nil/u);
+	assert.match(userDict, /env\.import_fixed_key = nil/u);
+	assert.match(userDict, /option_update_notifier:connect/u);
+
+	const portable = read("lua/snow/fixed_portable.lua");
+	assert.match(portable, /return M\.user_dir\(env\)/u);
+	assert.doesNotMatch(portable, /USERPROFILE/u);
+
+	for (const file of [
+		"snow_landao.schema.yaml",
+		"snow_lanpin.schema.yaml",
+		"snow_jiandao.schema.yaml",
+		"snow_sanpin.schema.yaml",
+	]) {
+		assert.match(
+			read(file),
+			/lua_translator@\*snow\.sbb_candidates/u,
+			`${file} 必须接入 SBB 自由候选翻译器`,
+		);
+	}
+	assert.match(
+		read("snow_liandao.schema.yaml"),
+		/__include: snow_landao\.schema\.yaml:\//u,
+	);
+});

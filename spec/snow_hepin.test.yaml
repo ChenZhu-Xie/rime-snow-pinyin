@@ -86,6 +86,13 @@ script: |
     return value == connection_navigation_state
   end
 
+  function remember_pin_alt(slot)
+    if #cand < 2 then return false end
+    if slot == "ss" then ss_alt = cand[2].text; return ss_alt ~= cand[1].text end
+    if slot == "ssb" then ssb_alt = cand[2].text; return ssb_alt ~= cand[1].text and ssb_alt ~= ss_alt end
+    return false
+  end
+
 deploy:
   connection_navigation:
     tests:
@@ -258,6 +265,27 @@ deploy:
         assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
       - send: "wgi"
         assert: (commit == nil and cand[1].text == "一共" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+  ss_ssb_dynamic_pin:
+    tests:
+      # 21×26 声声（SS）与声声辅（SSB）独立独占替换、单键声声提示热刷新与重置恢复。
+      - send: "df"
+        assert: (cand[1].text == "地方" and cand[1].comment:find("📌", 1, true) and remember_pin_alt("ss")) or error(failure_probe())
+      - send: "df{Down}{Control+slash}"
+        assert: (cand[1].text == ss_alt and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+      - send: "d"
+        assert: (has(ss_alt) and comment(ss_alt) == "声声 Df") or error(failure_probe())
+      - send: "dfa"
+        assert: (cand[1].text == "对方" and cand[1].comment:find("📌", 1, true) and remember_pin_alt("ssb")) or error(failure_probe())
+      - send: "dfa{Down}{Control+slash}"
+        assert: (cand[1].text == ssb_alt and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+      - send: "df"
+        assert: (cand[1].text == ss_alt and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+      - send: "df{Control+backslash}"
+        assert: (cand[1].text == "地方" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+      - send: "dfa{Control+backslash}"
+        assert: (cand[1].text == "对方" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+      - send: "d"
+        assert: (has("地方") and comment("地方") == "声声 Df") or error(failure_probe())
       - send: "wG"
         assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
       - send: "cvab"
