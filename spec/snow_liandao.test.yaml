@@ -214,42 +214,42 @@ deploy:
     tests:
       # 声辅辅自由候选＋独占替换＋标准四码让位与 630 注释恢复（幂等循环）。
       - send: "dia"
-        assert: cand[1].text == "大幅" and #cand > 1 and has("待遇")
+        assert: 'cand[1].text == "大幅" and #cand > 1 and has("待遇")'
       - send: "dyye"
-        assert: cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)
+        assert: 'cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)'
       - send: "dwfj"
-        assert: has("大幅") and comment("大幅"):find("630: dIa", 1, true)
+        assert: 'has("大幅") and comment("大幅"):find("630: dIa", 1, true)'
       - send: "dia{Down}{Down}{Down}{Control+slash}"
-        assert: cand[1].text == "待遇" and cand[1].comment:find("📌", 1, true)
+        assert: 'cand[1].text == "待遇" and cand[1].comment:find("📌", 1, true)'
       - send: "dyye"
-        assert: cand[1].text ~= "待遇" and has("待遇") and comment("待遇"):find("630: dIa", 1, true)
+        assert: 'cand[1].text ~= "待遇" and has("待遇") and comment("待遇"):find("630: dIa", 1, true)'
       - send: "dwfj"
-        assert: has("大幅") and not comment("大幅"):find("630:", 1, true)
+        assert: 'has("大幅") and not comment("大幅"):find("630:", 1, true)'
       - send: "dia{Down}{Down}{Down}{Down}{Down}{Control+slash}"
-        assert: cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)
+        assert: 'cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)'
       - send: "dyye"
-        assert: cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)
+        assert: 'cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)'
       - send: "dwfj"
-        assert: has("大幅") and comment("大幅"):find("630: dIa", 1, true)
+        assert: 'has("大幅") and comment("大幅"):find("630: dIa", 1, true)'
   sb_bidirectional_pin:
     tests:
       # 2 码声辅（di）升格 3 码 SBB 词「大幅」并自动释放 dia、热刷新 dwfj 注释为 630: dI，以及单字独占替换与一简保护。
       - send: "di"
-        assert: (cand[1].text == "但" and cand[6].text == "大幅") or error(failure_probe())
+        assert: '(cand[1].text == "但" and cand[6].text == "大幅") or error(failure_probe())'
       - send: "di{Down}{Down}{Down}{Down}{Down}{Control+slash}"
-        assert: (cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "dia"
-        assert: (cand[1].text ~= "大幅" and not cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(cand[1].text ~= "大幅" and not cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "dwfj"
-        assert: (has("大幅") and comment("大幅"):find("630: dI", 1, true) and not comment("大幅"):find("630: dIa", 1, true)) or error(failure_probe())
+        assert: '(has("大幅") and comment("大幅"):find("630: dI", 1, true) and not comment("大幅"):find("630: dIa", 1, true)) or error(failure_probe())'
       - send: "di{Control+backslash}"
-        assert: (cand[1].text == "但" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(cand[1].text == "但" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "dia{Control+backslash}"
-        assert: (cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "di{Down}{Down}{Down}{Down}{Down}{Down}{Control+slash}"
-        assert: (utf8.len(cand[1].text) == 1 and cand[1].text ~= "但" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(utf8.len(cand[1].text) == 1 and cand[1].text ~= "但" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
       - send: "d"
-        assert: (cand[1].text == "都" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())
+        assert: '(cand[1].text == "都" and cand[1].comment:find("📌", 1, true)) or error(failure_probe())'
   shengbi_sentence:
     options:
       popping: false
