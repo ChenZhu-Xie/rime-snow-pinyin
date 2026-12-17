@@ -259,7 +259,7 @@ patch:
       reset: 0
     - name: fixed_import_merge
       states: [覆盖导入, 并集导入]
-      reset: 0
+      reset: 1
   translator/prism: snow_sanpin
   translator/preedit_format: null
   translator/enable_schema_user_dict: true

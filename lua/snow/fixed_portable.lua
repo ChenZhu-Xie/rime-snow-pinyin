@@ -1,6 +1,6 @@
 -- 便携增量固顶镜像与安全导入导出
--- 维护用户目录实时增量镜像，支持一键发送到桌面与从桌面校验导入（默认覆盖、可选并集），
--- 且每次导入前强制将当前生效增量备份至独立历史文件，防止误覆盖丢数据。
+-- 覆盖全部启用固顶用户词典的方案，维护用户目录实时增量镜像，支持一键发送到桌面与
+-- 从桌面校验导入（默认并集、可选覆盖），且每次导入前强制将当前生效增量备份至独立历史文件。
 
 local snow = require "snow.snow"
 local short_codes = require "snow.short_codes"
@@ -471,9 +471,9 @@ local function apply_code_entry(code, words, env, epoch)
   end
 end
 
---- 从桌面校验并导入增量固顶（无论覆盖还是并集，导入前都强制先增量备份当前固顶）。
+--- 从桌面校验并导入增量固顶（无论并集还是覆盖，导入前都强制先增量备份当前固顶）。
 ---@param env table
----@param merge_mode boolean false=覆盖导入(replace,默认), true=并集导入(merge)
+---@param merge_mode boolean true=并集导入(merge,默认), false=覆盖导入(replace)
 ---@return boolean, string, integer, string|nil
 function M.import_from_desktop(env, merge_mode)
   if not env.user_dict then

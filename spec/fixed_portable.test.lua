@@ -244,6 +244,51 @@ local ok_all, err_all = pcall(function()
   assert(st3.sbb_by_code.hav == nil, "回滚后应恢复 hav 屏蔽状态")
   assert(st3.sbb_by_code.bva == "比较", "覆盖回滚后 bva 应回到官方默认「比较」")
 
+  -- 7. 验证非 21×21 方案（如冰雪四拼）同样共享便携增量镜像、导出与默认并集导入
+  local sp_db = {
+    store = {},
+    loaded = function() return true end,
+    open = function() return true end,
+    close = function() end,
+    update = function(self, k, v) self.store[k] = v end,
+    query = function(self, prefix)
+      local keys = {}
+      for k in pairs(self.store) do
+        if k:sub(1, #prefix) == prefix then keys[#keys + 1] = k end
+      end
+      table.sort(keys)
+      local i = 0
+      return {
+        iter = function()
+          return function()
+            i = i + 1
+            local k = keys[i]
+            if k then return k, self.store[k] end
+          end
+        end,
+      }
+    end,
+  }
+  local sp_env = {
+    engine = {
+      context = context,
+      schema = { schema_id = "snow_sipin", config = config },
+    },
+    dict = { b = "不", w = "我" },
+    user_dict = sp_db,
+    user_dict_name = "snow_sipin_portable_test",
+    portable_user_dir = user_dir,
+  }
+  local sp_epoch = snow.epoch()
+  sp_db:update(snow.key("b", "把"), snow.format(snow.encode(sp_epoch, 1)))
+  local ok_sp, _, count_sp = fixed_portable.export_to_desktop(sp_env)
+  assert(ok_sp and count_sp == 1, "四拼应正常导出 1 条增量")
+  write_all(desktop_dir .. sep .. "snow_sipin.user_fixed.tsv", "# snow-user-fixed v1\n# schema: snow_sipin\nw\t为\n")
+  local ok_imp = fixed_portable.import_from_desktop(sp_env, true)
+  assert(ok_imp, "四拼并集导入应成功")
+  local sp_ser, sp_cnt = fixed_portable.serialize(sp_env)
+  assert(sp_cnt == 2 and sp_ser:find("b\t把", 1, true) and sp_ser:find("w\t为", 1, true), "四拼并集导入应同时保留 b=把 与合入 w=为")
+
   user_dict.fini(ud_env)
   hint.fini(hint_env)
 end)

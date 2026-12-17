@@ -46,7 +46,7 @@ switches:
     states: [ 。，, ．， ]
   - name: fixed_import_merge
     states: [ 覆盖导入, 并集导入 ]
-    reset: 0
+    reset: 1
 
 engine:
   processors:
