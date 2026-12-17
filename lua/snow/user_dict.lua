@@ -14,6 +14,7 @@ local processor = {}
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string
 ---@field is_21x21 boolean
+---@field is_21x26 boolean
 ---@field add_word string
 ---@field add_input string
 ---@field add_index integer
@@ -33,7 +34,9 @@ function processor.init(env)
   local config = env.engine.schema.config
   env.dict_path = snow.get_dictionary_path(env)
   env.dict = snow.acquire_tsv and snow.acquire_tsv(env.dict_path) or snow.read_dictionary(env.dict_path)
-  env.is_21x21 = config:get_string("word_length/layout") == "21x21"
+  local layout = config:get_string("word_length/layout")
+  env.is_21x21 = layout == "21x21"
+  env.is_21x26 = layout == "21x26"
   if config:get_bool("translator/enable_schema_user_dict") then
     -- 记下方案名，fini 时 engine.schema 已是新方案，见 snow.get_db 的注释
     env.user_dict_name = config:get_string("translator/user_dict_name") or env.engine.schema.schema_id
@@ -309,7 +312,8 @@ function processor.func(key_event, env)
   local epoch = snow.epoch()
 
   if key_event:eq(env.fix_key) then -- 固定/取消固定
-    local exclusive = env.is_21x21 and short_codes.is_exclusive_slot(input)
+    local exclusive = (env.is_21x21 and short_codes.is_exclusive_slot(input))
+        or (env.is_21x26 and short_codes.is_21x26_ss_ssb_slot(env, input, candidate))
     if exclusive and not processor.is_fixed(candidate) then
       processor.replace_exclusive_slot(input, word, env, epoch)
       short_codes.invalidate(env.user_dict_name)

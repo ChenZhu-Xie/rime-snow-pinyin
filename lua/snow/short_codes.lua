@@ -32,6 +32,12 @@ function M.is_exclusive_slot(code)
 end
 
 ---@param user_dict_name string|nil
+---@return integer
+function M.version(user_dict_name)
+  return versions[user_dict_name or ""] or 0
+end
+
+---@param user_dict_name string|nil
 function M.invalidate(user_dict_name)
   local key = user_dict_name or ""
   versions[key] = (versions[key] or 0) + 1
@@ -51,6 +57,29 @@ local function split_words(entry)
     end
   end
   return words
+end
+
+--- 判断 21×26 编码是否属于声声（SS，2 码）或声声辅（SSB，3 码且末码为 aeuio）独占槽。
+--- 排除单字、字母、数字等非空桶二／三码槽，且 SS 与 SSB 各自独立。
+---@param env table
+---@param code string|nil
+---@param candidate Candidate|nil
+---@return boolean
+function M.is_21x26_ss_ssb_slot(env, code, candidate)
+  if type(code) ~= "string" then return false end
+  local is_ss = #code == 2 and code:match("^[a-z][a-z]$") ~= nil
+  local is_ssb = #code == 3 and code:match("^[a-z][a-z][aeuio]$") ~= nil
+  if not is_ss and not is_ssb then return false end
+  if candidate and candidate.type == "initial_pair" then
+    return true
+  end
+  local entry = env.dict and env.dict[code]
+  local first = split_words(entry)[1]
+  if first and first ~= snow.placeholder then
+    local len = utf8.len(first)
+    if len and len >= 2 then return true end
+  end
+  return false
 end
 
 ---@param default_words string[]
@@ -247,10 +276,88 @@ function M.resolve(env)
   return state
 end
 
+---@class ShenyunOverrideEntry
+---@field active string|nil
+---@field default_first string|nil
+
+---@class ShenyunOverridesState
+---@field version integer
+---@field has_user_dict boolean
+---@field overrides table<string, ShenyunOverrideEntry>
+
+---@type table<string, ShenyunOverridesState>
+local shenyun_cache = {}
+
+--- 解析 21×26 方案中用户对一简、声声（SS）及声声辅（SSB）的覆盖，按版本号 O(1) 复用。
+---@param env table
+---@return ShenyunOverridesState
+function M.resolve_21x26_overrides(env)
+  local dict_path = snow.get_dictionary_path(env)
+  local name = M.user_dict_name(env)
+  local ver = versions[name] or 0
+  local has_db = env.user_dict ~= nil
+  local cache_key = dict_path .. "|" .. name
+  local cached = shenyun_cache[cache_key]
+  if cached and cached.version == ver and cached.has_user_dict == has_db then
+    return cached
+  end
+
+  ---@type table<string, { word: string, index: integer, epoch: integer }[]>
+  local raw_overrides = {}
+  if env.user_dict and env.user_dict.query then
+    local da = env.user_dict:query("")
+    if da then
+      for k, v in da:iter() do
+        local code, word = k:match("^([^\t ]+) \t(.+)$")
+        if code and word and (code:match("^[a-z]$") or code:match("^[a-z][a-z][aeuio]?$")) then
+          local parsed = snow.parse and snow.parse(v)
+          if parsed then
+            local epoch, index = snow.decode(parsed)
+            if index ~= snow.DISABLE_INDEX then
+              local list = raw_overrides[code]
+              if not list then
+                list = {}
+                raw_overrides[code] = list
+              end
+              list[#list + 1] = { word = word, index = index, epoch = epoch }
+            end
+          end
+        end
+      end
+      ---@diagnostic disable-next-line: cast-local-type
+      da = nil
+    end
+  end
+
+  ---@type table<string, ShenyunOverrideEntry>
+  local resolved = {}
+  if next(raw_overrides) ~= nil then
+    local base = snow.acquire_tsv and snow.acquire_tsv(dict_path) or snow.read_dictionary(dict_path)
+    for code, list in pairs(raw_overrides) do
+      local default_words = split_words(base and base[code])
+      local default_first = default_words[1]
+      local active = resolve_first_word(default_words, list)
+      resolved[code] = { active = active, default_first = default_first }
+    end
+    if snow.acquire_tsv and snow.release_tsv then
+      snow.release_tsv(dict_path)
+    end
+  end
+
+  local state = {
+    version = ver,
+    has_user_dict = has_db,
+    overrides = resolved,
+  }
+  shenyun_cache[cache_key] = state
+  return state
+end
+
 --- 供测试清空缓存。
 function M.reset_cache()
   versions = {}
   cache = {}
+  shenyun_cache = {}
 end
 
 return M
