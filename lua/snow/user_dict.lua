@@ -21,13 +21,15 @@ local processor = {}
 ---@field connection Connection
 ---@field unhandled_connection Connection
 ---@field property_connection Connection
+---@field option_connection Connection|nil
+---@field running_portable_action boolean
 ---@field fix_key KeyEvent
 ---@field add_key KeyEvent
 ---@field up_key KeyEvent
 ---@field down_key KeyEvent
 ---@field reset_key KeyEvent
----@field export_fixed_key KeyEvent
----@field import_fixed_key KeyEvent
+---@field export_fixed_key KeyEvent|nil
+---@field import_fixed_key KeyEvent|nil
 
 ---@param env UserDictEnv
 function processor.init(env)
@@ -50,8 +52,10 @@ function processor.init(env)
   env.up_key = KeyEvent("Control+bracketleft")
   env.down_key = KeyEvent("Control+bracketright")
   env.reset_key = KeyEvent("Control+backslash")
-  env.export_fixed_key = KeyEvent("Control+Alt+period")
-  env.import_fixed_key = KeyEvent("Control+Alt+comma")
+  -- 导出／导入默认由方案选项（fixed_export / fixed_import）触发；仅当用户在 custom.yaml 显式配置时才绑定快捷键。
+  env.export_fixed_key = nil
+  env.import_fixed_key = nil
+  env.running_portable_action = false
   for _, field in ipairs({
     "fix_key",
     "add_key",
@@ -62,10 +66,34 @@ function processor.init(env)
     "import_fixed_key",
   }) do
     local repr = config:get_string("translator/" .. field)
-    if repr then
+    if repr and repr ~= "" then
       ---@diagnostic disable-next-line: no-unknown
       env[field] = KeyEvent(repr)
     end
+  end
+  if env.engine.context.option_update_notifier then
+    env.option_connection = env.engine.context.option_update_notifier:connect(function(ctx, name)
+      if env.running_portable_action or not env.user_dict then return end
+      if name == "fixed_export" and ctx:get_option("fixed_export") then
+        env.running_portable_action = true
+        local _, msg = fixed_portable.export_file(env)
+        snow.errorf("%s", msg)
+        if ctx.set_property then ctx:set_property("snow_fixed_portable_status", msg) end
+        ctx:set_option("fixed_export", false)
+        env.running_portable_action = false
+      elseif name == "fixed_import" and ctx:get_option("fixed_import") then
+        env.running_portable_action = true
+        local merge_mode = ctx:get_option("fixed_import_merge") == true
+        local ok, msg = fixed_portable.import_file(env, merge_mode)
+        snow.errorf("%s", msg)
+        if ctx.set_property then ctx:set_property("snow_fixed_portable_status", msg) end
+        ctx:set_option("fixed_import", false)
+        if ok and ctx.input and ctx.input ~= "" then
+          ctx:refresh_non_confirmed_composition()
+        end
+        env.running_portable_action = false
+      end
+    end)
   end
   env.connection = env.engine.context.commit_notifier:connect(function(ctx)
     if env.add_input:len() > 0 then
@@ -322,16 +350,16 @@ function processor.func(key_event, env)
   end
 
   if not key_event:release() and not context:get_option("ascii_mode") then
-    if key_event:eq(env.export_fixed_key) then
-      local _, msg = fixed_portable.export_to_desktop(env)
+    if env.export_fixed_key and key_event:eq(env.export_fixed_key) then
+      local _, msg = fixed_portable.export_file(env)
       snow.errorf("%s", msg)
       if context.set_property then
         context:set_property("snow_fixed_portable_status", msg)
       end
       return snow.kAccepted
-    elseif key_event:eq(env.import_fixed_key) then
+    elseif env.import_fixed_key and key_event:eq(env.import_fixed_key) then
       local merge_mode = context:get_option("fixed_import_merge") == true
-      local ok, msg = fixed_portable.import_from_desktop(env, merge_mode)
+      local ok, msg = fixed_portable.import_file(env, merge_mode)
       snow.errorf("%s", msg)
       if context.set_property then
         context:set_property("snow_fixed_portable_status", msg)
@@ -481,6 +509,9 @@ function processor.fini(env)
   end
   if env.property_connection then
     env.property_connection:disconnect()
+  end
+  if env.option_connection then
+    env.option_connection:disconnect()
   end
 end
 

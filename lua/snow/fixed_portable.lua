@@ -1,6 +1,7 @@
 -- 便携增量固顶镜像与安全导入导出
--- 覆盖全部启用固顶用户词典的方案，维护用户目录实时增量镜像，支持一键发送到桌面与
--- 从桌面校验导入（默认并集、可选覆盖），且每次导入前强制将当前生效增量备份至独立历史文件。
+-- 覆盖全部启用固顶用户词典的方案，默认统一以 Rime 用户目录的 <schema>.user_fixed.tsv
+-- 作为跨平台（桌面／手机）实时镜像与导出／导入交换文件，支持方案选项一键触发与
+-- translator/fixed_export_dir 自定义目录；每次导入前强制直接从当前 LevelDB 增量备份旧固顶。
 
 local snow = require "snow.snow"
 local short_codes = require "snow.short_codes"
@@ -124,24 +125,7 @@ function M.export_dir(env)
       return configured
     end
   end
-  local is_windows = package.config:sub(1, 1) == "\\"
-  if is_windows then
-    local profile = os.getenv("USERPROFILE")
-    if profile and profile ~= "" then
-      return join_path(profile, "Desktop")
-    end
-    local drive = os.getenv("HOMEDRIVE") or ""
-    local homepath = os.getenv("HOMEPATH") or ""
-    if drive ~= "" and homepath ~= "" then
-      return join_path(drive .. homepath, "Desktop")
-    end
-    return nil
-  end
-  local home = os.getenv("HOME")
-  if home and home ~= "" then
-    return join_path(home, "Desktop")
-  end
-  return nil
+  return M.user_dir(env)
 end
 
 ---@param env table
@@ -154,11 +138,13 @@ end
 
 ---@param env table
 ---@return string|nil
-function M.desktop_path(env)
+function M.exchange_path(env)
   local dir = M.export_dir(env)
   if not dir or dir == "" then return nil end
   return join_path(dir, M.filename(env))
 end
+
+M.desktop_path = M.exchange_path
 
 ---@param default_words string[]
 ---@param overrides { word: string, index: integer, epoch: integer }[]
@@ -381,24 +367,28 @@ function M.backup_current(env)
   return true, bak_path, nil
 end
 
---- 将实时增量镜像发送到桌面（<Desktop>/<schema>.user_fixed.tsv）。
+--- 导出当前实时增量镜像至交换路径（默认 <user_data_dir>/<schema>.user_fixed.tsv，
+--- 可由 translator/fixed_export_dir 重定向）。
 ---@param env table
 ---@return boolean, string, integer, string|nil
-function M.export_to_desktop(env)
-  local target = M.desktop_path(env)
+function M.export_file(env)
+  local target = M.exchange_path(env)
   if not target then
-    return false, "无法定位桌面目录", 0, nil
+    return false, "无法定位导出目录", 0, nil
   end
   local text, count = M.serialize(env)
-  -- 同步刷新用户目录实时镜像
   local mirror = M.mirror_path(env)
-  if mirror then write_text(mirror, text) end
+  if mirror and mirror ~= target then
+    write_text(mirror, text)
+  end
   local ok, err = write_text(target, text)
   if not ok then
-    return false, "导出到桌面失败：" .. tostring(err), count, nil
+    return false, "导出固顶失败：" .. tostring(err), count, nil
   end
   return true, string.format("已导出 %d 条固顶增量至 %s", count, target), count, target
 end
+
+M.export_to_desktop = M.export_file
 
 ---@param code string
 ---@param words string[]
@@ -471,28 +461,28 @@ local function apply_code_entry(code, words, env, epoch)
   end
 end
 
---- 从桌面校验并导入增量固顶（无论并集还是覆盖，导入前都强制先增量备份当前固顶）。
+--- 从交换路径校验并导入增量固顶（无论并集还是覆盖，导入前都强制先直接从当前 LevelDB 增量备份旧固顶）。
 ---@param env table
 ---@param merge_mode boolean true=并集导入(merge,默认), false=覆盖导入(replace)
 ---@return boolean, string, integer, string|nil
-function M.import_from_desktop(env, merge_mode)
+function M.import_file(env, merge_mode)
   if not env.user_dict then
     return false, "当前方案未启用固顶用户词典", 0, nil
   end
-  local source = M.desktop_path(env)
+  local source = M.exchange_path(env)
   if not source then
-    return false, "无法定位桌面目录", 0, nil
+    return false, "无法定位导入目录", 0, nil
   end
   local content = read_text(source)
   if not content then
-    return false, "桌面未找到固顶文件：" .. M.filename(env), 0, nil
+    return false, "未找到固顶文件：" .. M.filename(env), 0, nil
   end
   local entries, parse_err = M.parse(content, M.schema_id(env))
   if not entries then
-    return false, "桌面固顶文件校验失败：" .. tostring(parse_err), 0, nil
+    return false, "固顶文件校验失败：" .. tostring(parse_err), 0, nil
   end
 
-  -- 无论 replace 还是 merge，写入前必须先增量备份当前生效固顶；备份失败则中止导入。
+  -- 无论 merge 还是 replace，写入前必须先从当前 LevelDB 增量备份旧固顶；备份失败则中止导入。
   local bak_ok, bak_path, bak_err = M.backup_current(env)
   if not bak_ok then
     return false, "旧固顶增量备份失败，已中止导入：" .. tostring(bak_err), 0, nil
@@ -532,5 +522,7 @@ function M.import_from_desktop(env, merge_mode)
     #entries,
     bak_path
 end
+
+M.import_from_desktop = M.import_file
 
 return M

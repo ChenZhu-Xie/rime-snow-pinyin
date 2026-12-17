@@ -301,6 +301,12 @@ switches:
   - name: fixed_import_merge
     states: [覆盖导入, 并集导入]
     reset: 1
+  - name: fixed_export
+    states: [导出固顶, 已导出]
+    reset: 0
+  - name: fixed_import
+    states: [导入固顶, 已导入]
+    reset: 0
 
 menu:
   alternative_select_keys: "_23890"
