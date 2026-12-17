@@ -35,6 +35,8 @@ bun scripts/package-release.ts
 
 旧发布 ZIP、试包、编译包、皮肤包、构建中间包及下载校验副本不作长期归档，热盘和冷盘使用同一保留原则；历史阶段以 Git 源码、依赖版本、构建脚本及必要的未提交补丁恢复。清理前先识别并保护最近提交及 CI 对应的本地产物，优先按发布附件及其内部主题包的 SHA-256 确认归属，不只比较文件名或日期；源码快照、语料、用户备份和实验原始证据另行判断。已封存批次中的发布 ZIP 按明确清理范围移除，原始封存证据保留，新增有效清单与删除回执，见 [2026-12-18 清理记录](release-zip-cleanup-20261218.md)。
 
+当前发布物也按 SHA-256 去重，每种内容只留一份，优先保留主仓库中的规范副本；其他工作树、临时生成目录和校验下载目录中的相同 ZIP 可以移除。完整皮肤合集与供单款导入的主题 ZIP 用途不同，可以各留一份。
+
 ## 双端 CI 发布
 
 标签推送及手动指定 `release_tag` 的发布流程均将同一批八个 ZIP 上传到 GitHub `ChenZhu-Xie/rime-snow-pinyin` 与 Gitee `xie-chenzhu/rime-snow-pinyin`，其中包含新增的完整版。GitHub 仍使用工作流自带的 `GITHUB_TOKEN`；Gitee 使用本 fork 的 Actions secret `GITEE_TOKEN`，需具备目标仓库 Release 与附件的读写权限。未配置时发布明确失败，不静默跳过 Gitee。
