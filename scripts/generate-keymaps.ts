@@ -74,7 +74,7 @@ const keyHeight = 130;
 const keyStep = 100;
 const rowY = [78, 218, 358];
 
-// 与 benchmark 的带调主码键位图一致；五辅兼作韵键时保持色相并加深。
+// 带调主码按声调分区；兼韵五辅保持色相并提亮，避免与普通韵键混淆。
 const embeddedToneFills: Record<string, string> = {
 	4: "#d8e9f3",
 	23: "#dcefdc",
@@ -104,7 +104,7 @@ function embeddedToneFill(tones: string, sharedShape: boolean) {
 				.slice(1)
 				.match(/../gu)!
 				.map((channel) =>
-					Math.round(Number.parseInt(channel, 16) * 0.88)
+					Math.round(Number.parseInt(channel, 16) * 0.65 + 255 * 0.35)
 						.toString(16)
 						.padStart(2, "0"),
 				)
@@ -777,7 +777,7 @@ function render(diagram: Diagram) {
 		isToneKeyNote,
 	);
 	const semanticLegend = diagram.keyTones
-		? "声调底色：二三声绿 · 四声蓝 · 一轻声黄；兼作韵键的五辅同色加深，纯形辅淡紫。"
+		? "声调底色：二三声绿 · 四声蓝 · 一轻声黄；兼作韵键的五辅同色提亮，纯形辅淡紫。"
 		: diagram.filename === "snow_sipin"
 			? "四拼前景：韵腹蓝 · 韵尾紫 · 声调棕 · 笔画绿框；背景、纹理和边框表示声韵占用。"
 			: hasShapeAuxiliary

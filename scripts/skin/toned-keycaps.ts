@@ -137,7 +137,7 @@ export function tonedKeyAppearance(
 	const result = structuredClone(source);
 	if (dark) {
 		// 暗色沿用俏皮可爱的彩色键面，避免把浅色图混成灰色。
-		// 五辅独立提亮：鹮道兼韵辅键不能继承电脑亮色图的加深底色。
+		// 五辅使用明显的浅色键面，原生字母和字根改用深色，保持对比。
 		const toneColor = mix(
 			rainbow[
 				result.tones === "4"
@@ -158,18 +158,21 @@ export function tonedKeyAppearance(
 						: 0,
 		);
 		result.background = result.auxiliary.stroke
-			? mix(toneColor, "#ffffff", result.tones ? 0.04 : 0.08)
+			? mix(toneColor, "#ffffff", 0.45)
 			: toneColor;
 		result.border = result.auxiliary.stroke
 			? "#ecd18b"
 			: mix(toneColor, "#ffffff", 0.35);
-		result.ink = mix(result.ink, "#ffffff", 0.92);
-		for (const label of [
-			...result.initials,
-			...result.finals,
-			...Object.values(result.auxiliary),
-		])
-			label.color = mix(label.color, "#ffffff", 0.92);
+		result.ink = result.auxiliary.stroke
+			? "#26313b"
+			: mix(result.ink, "#ffffff", 0.83);
+		for (const label of result.initials)
+			label.color = mix(label.color, "#ffffff", 0.83);
+		// 韵组仅适量提亮，搭配深色衬底，不能再把所有韵色冲成近白色。
+		for (const label of result.finals)
+			label.color = mix(label.color, "#ffffff", 0.4);
+		for (const label of Object.values(result.auxiliary))
+			label.color = mix(label.color, "#000000", 0.5);
 	}
 	return result;
 }
@@ -184,7 +187,9 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (!key.keycap) throw new Error("缺少带调方案");
 	const model = tonedKeyAppearance(key.keycap, key.action, dark);
 	const background = pressed
-		? mix(model.background, "#000000", dark ? 0.12 : 0.08)
+		? dark && model.auxiliary.stroke
+			? mix(model.background, "#ffffff", 0.1)
+			: mix(model.background, "#000000", dark ? 0.12 : 0.08)
 		: model.background;
 	const text = (
 		label: InkLabel,
@@ -192,8 +197,11 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 		y: number,
 		size: number,
 		extra = "",
-	) =>
-		`<text x="${x}" y="${y}" fill="${label.color}" font-size="${size}" font-weight="600" ${extra}>${escape(label.text)}</text>`;
+	) => {
+		const plate = dark && /data-kind="(?:initial|zero-initial)"/u.test(extra);
+		const width = label.text.length * size * 0.65 + 5;
+		return `${plate ? `<rect x="${x - 2}" y="${y - size}" width="${width}" height="${size + 4}" rx="3" fill="#20252b" data-kind="initial-backdrop"/>` : ""}<text x="${x}" y="${y}" fill="${label.color}" font-size="${size}" font-weight="600" ${extra}>${escape(label.text)}</text>`;
+	};
 	const parts = [
 		`<rect x="1" y="1" width="138" height="138" rx="7" fill="${background}" stroke="${model.border}" stroke-width="1.4"/>`,
 	];
@@ -218,7 +226,11 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 			text(
 				{
 					text: model.tones === "01" ? "1/0" : [...model.tones].join("/"),
-					color: dark ? "#f0f4f8" : "#516068",
+					color: dark
+						? model.auxiliary.stroke
+							? "#26313b"
+							: "#f0f4f8"
+						: "#516068",
 				},
 				131,
 				38,
@@ -229,68 +241,59 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (model.auxiliary.stroke) {
 		const stroke = model.auxiliary.stroke;
 		parts.push(
-			`<rect x="85" y="5" width="48" height="21" rx="5" fill="${dark ? "#334b40" : "#e4f1e9"}" stroke="${dark ? "#91b3a2" : "#77a08c"}"/>`,
+			`<rect x="85" y="5" width="48" height="21" rx="5" fill="#e4f1e9" stroke="#77a08c"/>`,
 		);
 		parts.push(
 			text(stroke, 109, 20, 12, 'text-anchor="middle" data-kind="stroke"'),
 		);
-		if (model.finals.length && model.auxiliary["single-root"])
+		if (model.auxiliary["single-root"])
 			parts.push(
 				text(
 					model.auxiliary["single-root"],
-					10,
-					38,
-					14,
+					8,
+					26,
+					24,
 					'data-kind="single-root"',
 				),
 			);
-		if (model.auxiliary["double-root"] && model.finals.length)
-			parts.push(
-				text(
-					model.auxiliary["double-root"],
-					70,
-					51,
-					10,
-					'text-anchor="middle" data-kind="double-root"',
-				),
-			);
+		const smallRoots = model.auxiliary["double-root"];
+		if (smallRoots)
+			for (const [index, entry] of smallRoots.text.split(/\s*·\s*/u).entries())
+				parts.push(
+					text(
+						{ ...smallRoots, text: entry },
+						8,
+						39 + index * 11,
+						10,
+						'data-kind="double-root"',
+					),
+				);
 	}
-	// 中央 52～88 留给前端原生主字母；即使图片失效，字母和动作仍可用。
+	// 左侧字根不进入中央字母区；韵母放在下方，暗色用深底保留鲜明韵组色。
+	if (dark && model.finals.length)
+		parts.push(
+			`<rect x="5" y="${model.finals.length > 1 ? 90 : 94}" width="130" height="${model.finals.length > 1 ? 36 : 25}" rx="4" fill="#20252b" data-kind="final-backdrop"/>`,
+		);
 	model.finals.forEach((label, index) => {
-		const size = Math.min(19, 122 / Math.max(1, [...label.text].length * 0.61));
+		const size = Math.min(
+			model.finals.length > 1 ? 16 : 18,
+			122 / Math.max(1, [...label.text].length * 0.61),
+		);
 		parts.push(
 			text(
 				label,
 				70,
-				model.finals.length === 1 ? 108 : 101 + index * 18,
+				model.finals.length === 1 ? 112 : 105 + index * 16,
 				size,
 				'text-anchor="middle" data-kind="final"',
 			),
 		);
 	});
-	if (!model.finals.length) {
-		if (model.auxiliary["single-root"])
-			parts.push(
-				text(
-					model.auxiliary["single-root"],
-					70,
-					107,
-					24,
-					'text-anchor="middle" data-kind="single-root"',
-				),
-			);
-		if (model.auxiliary["double-root"])
-			parts.push(
-				text(
-					model.auxiliary["double-root"],
-					70,
-					121,
-					10,
-					'text-anchor="middle" data-kind="double-root"',
-				),
-			);
-	}
-	const hint = dark ? "#edf0f4" : "#68717b";
+	const hint = dark
+		? model.auxiliary.stroke
+			? "#394752"
+			: "#edf0f4"
+		: "#68717b";
 	if (key.down)
 		parts.push(
 			text({ text: `↓${key.downLabel ?? key.down}`, color: hint }, 8, 134, 9),
