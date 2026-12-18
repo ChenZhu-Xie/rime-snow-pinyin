@@ -21,7 +21,7 @@ test("特殊音节部署单独扩大候选采样，普通部署仍全部执行�
 		expect(pattern.test(deploy)).toBe(true);
 });
 
-test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试改动不会跳过审计", () => {
+test("21×26 短码及索引连接审计接入本地语料和双内核矩阵，测试改动不会跳过审计", () => {
 	const workflow = read(".github/workflows/functional.yml");
 	const section = workflow.slice(workflow.indexOf("      - name: 审计 21×26"));
 	expect(section).toContain(
