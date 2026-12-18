@@ -382,7 +382,7 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			if (Math.abs(consumed - 100) > 0.00001)
 				throw new Error(`${id} 第 ${rowNumber + 1} 行宽度不是 100%`);
 		}
-		// 带调主键盘沿用群友原包的功能入口及位置；查图等页面保留返回中文页。
+		// 功能栏统一置顶；带调主键盘保留原包的入口顺序，查图页保留返回中文页。
 		const tonedMain =
 			id === "pinyin" && config.keyInfos.flat().some((key) => key.keycap);
 		const navigation = [
@@ -393,8 +393,9 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			keyboards.keymaps ? "snow_keymaps" : "snow_number",
 			"snow_hide",
 		];
+		const navigationKeys: ChaoyueKey[] = [];
 		for (const [index, click] of navigation.entries())
-			keys.push({
+			navigationKeys.push({
 				name: `snow_navigation_${index}`,
 				click,
 				width:
@@ -417,7 +418,7 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			vertical_gap: imagePage ? 0 : 4,
 			vertical_gap_land: 3,
 			round_corner: 3,
-			keys,
+			keys: [...navigationKeys, ...keys],
 		};
 	}
 	const styles = {
@@ -718,7 +719,7 @@ export function writeChaoyueBundle(
 	}
 	if (!skins.length) throw new Error("超越皮肤合集不能为空");
 	archives["使用说明.txt"] = strToU8(
-		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n底部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、九张完整键位图和七张大写键详情图。九宫格下方「选单·固顶」打开方案选单，再选「方案选项」即可导入／导出并查看结果与路径；长按或上滑底部「设置」也可进入。冰雪莲道与冰雪鹮道各有一款七列韵调对齐布局。\n\n静态检查已覆盖九款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
+		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n顶部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、九张完整键位图和七张大写键详情图。九宫格下方「选单·固顶」打开方案选单，再选「方案选项」即可导入／导出并查看结果与路径；长按或上滑顶部「设置」也可进入。冰雪莲道与冰雪鹮道各有一款七列韵调对齐布局。\n\n静态检查已覆盖九款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
 	);
 	const archive = pack(archives, 0);
 	const path = join(prefix, "snow-pinyin-skins-chaoyue.zip");

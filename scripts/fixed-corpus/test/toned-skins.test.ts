@@ -42,7 +42,7 @@ for (const [schema, filename, maximum] of [
 			),
 		).toEqual([1, 5]);
 		for (const [keys, actions] of [
-			[chaoyue.preset_keyboards.default.keys, chaoyue.preset_keys],
+			[chaoyue.preset_keyboards.default.keys.slice(6), chaoyue.preset_keys],
 			[trime.preset_keyboards.pinyin.keys, trime.preset_keys],
 		] as const) {
 			expect(
@@ -73,7 +73,7 @@ for (const [schema, filename, maximum] of [
 			).toEqual(["中英", ";", ",", "BackSpace", ".", "/", "Return"]);
 		}
 		const navigation = chaoyue.preset_keyboards.default.keys
-			.slice(-6)
+			.slice(0, 6)
 			.map((key) => chaoyue.preset_keys[key.click]);
 		expect(navigation.map((action) => action.label)).toEqual([
 			"设置",

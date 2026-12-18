@@ -28,7 +28,7 @@ export function generateChaoyueColorProbe(prefix: string) {
 			},
 		},
 	);
-	const keys = skin.theme.preset_keyboards.default.keys.slice(0, 7);
+	const keys = skin.theme.preset_keyboards.default.keys.slice(6, 13);
 	skin.theme.preset_keyboards.default.height = 52;
 	skin.theme.preset_keyboards.default.height_land = 40;
 	const keyNames = keys.map((key) => key.name);
