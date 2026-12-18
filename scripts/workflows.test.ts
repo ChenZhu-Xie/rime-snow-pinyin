@@ -6,6 +6,33 @@ import { ROOT } from "./lib/paths";
 const read = (file: string) =>
 	readFileSync(join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
 
+test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试改动不会跳过审计", () => {
+	const workflow = read(".github/workflows/functional.yml");
+	const section = workflow.slice(workflow.indexOf("      - name: 审计 21×26"));
+	expect(section).toContain(
+		"./mira -C build output/shenyun-collision.test.yaml",
+	);
+	expect(section).not.toContain("!inputs.tests_only");
+	const trigger = read(".github/workflows/test.yml");
+	for (const path of [
+		"scripts/generate-shenyun-candidate-audit*.ts",
+		"scripts/generate-shortcut-owners.ts",
+		"scripts/connector-shortcuts.test.ts",
+		"scripts/shortcut-allocation.test.ts",
+	])
+		expect(trigger).toContain(path);
+	const command = JSON.parse(read("scripts/package.json")).scripts[
+		"test:corpus"
+	];
+	for (const path of [
+		"generate-shortcut-owners.ts --check",
+		"./connector-shortcuts.test.ts",
+		"./shortcut-allocation.test.ts",
+		"./generate-shenyun-candidate-audit.test.ts",
+	])
+		expect(command).toContain(path);
+});
+
 test("性能对照在同一控制台与宿主机串行执行，并分开保留基线与当前报告", () => {
 	const workflow = read(".github/workflows/latency.yml");
 	expect(workflow).toContain("compare_ref:");

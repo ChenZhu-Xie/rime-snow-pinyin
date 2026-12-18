@@ -23,6 +23,14 @@ export function scopeForFiles(
 	for (const path of files) {
 		if (/^(?:AGENTS\.md|GEMINI\.md|README[^/]*\.md|docs\/.*\.md)$/.test(path))
 			continue;
+		if (
+			/^scripts\/generate-shenyun-candidate-audit(?:\.test)?\.ts$/.test(path) &&
+			present(path)
+		) {
+			for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
+				selected.add(schema);
+			continue;
+		}
 		const match = /^spec\/(snow_[a-z]+)\.test\.yaml$/.exec(path);
 		if (
 			!match ||

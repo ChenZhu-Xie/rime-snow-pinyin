@@ -160,6 +160,7 @@ jobs:
           bun scripts/generate-shortcut-owners.ts --check
           bun scripts/generate-easy-shortcuts.ts --check
           bun test ./scripts/connector-shortcuts.test.ts ./scripts/shortcut-allocation.test.ts ./scripts/shortcut-preference.test.ts ./scripts/character-shortcut-preference.test.ts
+          bun test ./scripts/generate-shenyun-candidate-audit.test.ts
           bun scripts/generate-shengbi-doc.ts --check
           bun test --cwd scripts fixed-corpus/test/shengbi.test.ts
           bun scripts/generate-sbb-candidates.ts --check
@@ -323,3 +324,15 @@ jobs:
         run: |
           bun scripts/generate-shengbi-candidate-audit.ts ${{ matrix.scheme.schema }} output/shengbi-collision.test.yaml
           ./mira -C build output/shengbi-collision.test.yaml
+      - name: 审计 21×26 声声、声声辅及二三码大写连接的全部入口
+        if: always() && !cancelled() && (inputs.deploy == '' || inputs.deploy == 'shenyun_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_hedao","snow_hepin","snow_huandao"]'), matrix.scheme.schema)
+        run: |
+          bun scripts/generate-shenyun-candidate-audit.ts ${{ matrix.scheme.schema }} output/shenyun-collision.test.yaml
+          ./mira -C build output/shenyun-collision.test.yaml
+      - name: 保存 21×26 全入口审计探针
+        if: always() && !cancelled() && contains(fromJSON('["snow_hedao","snow_hepin","snow_huandao"]'), matrix.scheme.schema)
+        uses: actions/upload-artifact@v4
+        with:
+          name: shenyun-collision-${{ matrix.scheme.schema }}-${{ matrix.runtime.version }}
+          path: output/shenyun-collision.test.yaml
+          if-no-files-found: ignore

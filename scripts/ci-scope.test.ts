@@ -31,6 +31,38 @@ test("documentation alone requires no Rime jobs", () => {
 	expect(scopeForFiles(["docs/release.md", "GEMINI.md"]).schemes).toEqual([]);
 });
 
+test("21×26 审计探针改动选三套双内核，混合共享依赖仍保守全量", () => {
+	const generator = "scripts/generate-shenyun-candidate-audit.ts";
+	const scope = scopeForFiles([
+		generator,
+		"scripts/generate-shenyun-candidate-audit.test.ts",
+	]);
+	expect(scope.testsOnly).toBe(true);
+	expect(scope.schemes.map((s) => s.schema).sort()).toEqual([
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+	]);
+	expect(
+		scopeForFiles([generator, "spec/snow_landao.test.yaml"]).schemes,
+	).toHaveLength(4);
+	for (const dependency of [
+		"lua/snow/shortcut_priority.lua",
+		"scripts/lib/connector-shortcuts.ts",
+		"config/connector-trial.json",
+		"scripts/generate-shortcut-owners.ts",
+	]) {
+		expect(scopeForFiles([generator, dependency])).toEqual({
+			testsOnly: false,
+			schemes,
+		});
+	}
+	expect(scopeForFiles([generator], () => false)).toEqual({
+		testsOnly: false,
+		schemes,
+	});
+});
+
 test("force-push with an unavailable old commit retains all gates instead of failing", () => {
 	const result = spawnSync(
 		process.execPath,

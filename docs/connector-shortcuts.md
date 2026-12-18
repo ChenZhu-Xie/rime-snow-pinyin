@@ -56,3 +56,8 @@ bun test ./scripts/connector-shortcuts.test.ts ./scripts/fixed-corpus/test/sheny
 词库包含合并来源和人工调频，不能将「证券」与「因为」的字典权重比解释为真实使用频率比。领域词仍可能胜出；本轮不宣称所有简码首选都属于连接表达。21×21 的已有 SS／SSB 覆盖继续保留，大写连接沿用已有候选顺序和硬桶边界；标准码不受本次偏好评分影响。
 
 本轮六套现行布局重新分配后，上文历史补桶计数仅说明旧版算法演进；当前准确归属见 `lua/snow/shortcut_owners/`，由 `bun scripts/generate-shortcut-owners.ts --check` 核对。连接与短码只在默认归属层限制领域词，普通词典、自然连接候选和用户学习不裁剪。
+## 全入口回归
+
+本地 `bun run --cwd scripts test:corpus` 包含短码归属表的 `--check` 和连接词／唯一分配测试。GitHub Actions 对冰雪鹤道、冰雪鹤拼、冰雪鹮道分别使用 librime 1.13.1 和 1.17.0，枚举全部 SS、SSB 以及二、三码大写连接入口，包括非空音节桶和未分配的入口；逐项断言人工分配的短码词在所属入口为 `cand[1]`，在其他入口不占首选。探针由 `scripts/generate-shenyun-candidate-audit.ts` 生成，关闭原生和方案码学习，碰撞检查与归属检查各用独立部署。自然回退组合词不属于人工分配集，后续候选允许保留重叠。
+
+仅修改这份 21×26 探针及其测试时，CI 选择三套方案的双内核候选验证；共享运行时、词典、分配器或工作流变化仍走完整门禁。指定部署 `shenyun_shortcuts` 可单独运行该审计。
