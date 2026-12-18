@@ -54,23 +54,27 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: "re"
-        assert: cand[1].text == "嗯" and commit == nil
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "re"
-        assert: has("嗯")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rk"
-        assert: has("呒") and has("呣")
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hc"
-        assert: has("哼")
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hm"
-        assert: has("噷")
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rl"
-        assert: has("欸") and has("誒")
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rk"
-        assert: has("嗯")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rp"
-        assert: has("𠔅")
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rmo"
+        assert: (cand[1].text == "噢" and has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rmoi"
+        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "re "
-        assert: commit == "嗯"
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
   connection_navigation:
     tests:
@@ -341,11 +345,11 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # 「嗯」恢复 re 二码首选后，原 en5 的逐级形辅路径仍保留候选并让位。
+      # rmo 的固顶仍为「噢」；「嗯」在下一码首次成为首选，恢复二码入口不改变补辅筛选。
       - send: rmo
         assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
       - send: rmoi
-        assert: (has("嗯") and cand[1].text ~= "嗯" and has("奀")) or error(failure_probe())
+        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil

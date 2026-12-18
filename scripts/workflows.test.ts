@@ -6,6 +6,21 @@ import { ROOT } from "./lib/paths";
 const read = (file: string) =>
 	readFileSync(join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
 
+test("特殊音节部署单独扩大候选采样，普通部署仍全部执行且保持默认采样", () => {
+	const workflow = read(".github/workflows/functional.yml");
+	expect(workflow).toContain(
+		"MIRA_CANDIDATE_LIMIT=2048 ./mira -C build -R '^marginal_syllables$'",
+	);
+	const normalPattern = workflow.match(
+		/\.\/mira -C build -R '(\^\(\?!marginal_syllables\$\)[^']*)'/,
+	)?.[1];
+	expect(normalPattern).toBeDefined();
+	const pattern = new RegExp(normalPattern!);
+	expect(pattern.test("marginal_syllables")).toBe(false);
+	for (const deploy of ["popping", "encoding", "connection_navigation"])
+		expect(pattern.test(deploy)).toBe(true);
+});
+
 test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试改动不会跳过审计", () => {
 	const workflow = read(".github/workflows/functional.yml");
 	const section = workflow.slice(workflow.indexOf("      - name: 审计 21×26"));

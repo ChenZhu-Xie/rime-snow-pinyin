@@ -75,17 +75,23 @@ int main() {
             self.assertIn('"{\\"rime_version\\":"', patched)
             instrumented = (path / "src/rime.cpp").read_text()
             self.assertIn('std::getenv("MIRA_FIRST_CHOICE_ONLY")', instrumented)
-            self.assertIn('std::string(first_only) == "1" ? 1 : 100', instrumented)
+            self.assertIn('std::string(first_only) == "1" ? 1 : sample_limit', instrumented)
+            self.assertIn('std::getenv("MIRA_CANDIDATE_LIMIT")', instrumented)
             # Compile an iterator stub, never Mira or librime, on any local host.
             compiler = shutil.which("c++") or shutil.which("g++") or shutil.which("clang++")
             if compiler:
                 binary = path / ("collector.exe" if os.name == "nt" else "collector")
                 subprocess.run([compiler, "-std=c++17", str(path / "src/rime.cpp"), "-o", str(binary)], check=True, capture_output=True)
-                for option, expected in [(None, "100"), ("1", "1"), ("0", "100"), ("true", "100")]:
-                    environment = {k: v for k, v in os.environ.items() if k != "MIRA_FIRST_CHOICE_ONLY"}
+                for option, limit, expected in [(None, None, "100"), ("1", None, "1"), ("0", None, "100"),
+                                                ("true", None, "100"), (None, "2048", "2048"),
+                                                ("1", "2048", "1"), (None, "0", "100"),
+                                                (None, "10001", "100"), (None, "invalid", "100")]:
+                    environment = {k: v for k, v in os.environ.items() if k not in ("MIRA_FIRST_CHOICE_ONLY", "MIRA_CANDIDATE_LIMIT")}
                     if option is not None:
                         environment["MIRA_FIRST_CHOICE_ONLY"] = option
-                    with self.subTest(collector_option=option):
+                    if limit is not None:
+                        environment["MIRA_CANDIDATE_LIMIT"] = limit
+                    with self.subTest(collector_option=option, limit=limit):
                         actual = subprocess.run([str(binary)], env=environment, check=True, capture_output=True, text=True)
                         self.assertEqual(actual.stdout, expected)
             self.assertIn("'$ORIGIN/lib'", (path / "src/meson.build").read_text())

@@ -53,23 +53,23 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: "xr"
-        assert: cand[1].text == "嗯" and commit == nil
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xr"
-        assert: has("嗯")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xm"
-        assert: has("呒") and has("呣")
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hr"
-        assert: has("哼")
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hm"
-        assert: has("噷")
-      - send: "xe"
-        assert: has("欸") and has("誒")
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "xw"
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xn"
-        assert: has("嗯")
-      - send: "xe"
-        assert: has("𠔅")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "xw"
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xr "
-        assert: commit == "嗯"
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
   connection_navigation:
     tests:

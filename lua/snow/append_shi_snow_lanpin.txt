@@ -1545,7 +1545,7 @@ qtu	qtef	quan3	0
 qtv	qtef	quan2	1
 r	rbef	ruan2 ruan3 ruan4	0
 r	rcef	rua2 rua3	0
-r	rdef	e1 e2 e3 e4 e5 re2 re3 re4 ê1 ê2 ê3 ê4 ê5	0
+r	rdef	e1 e2 e3 e4 e5 re2 re3 re4	0
 r	reef	rong1 rong2 rong3 rong4	0
 r	rfef	ri4	0
 r	rgef	o1 o2 o3 o4 o5	0
@@ -1560,7 +1560,7 @@ r	rsef	a1 a2 a3 a4 a5	1
 r	rtef	eng1 eng3 ng2 ng3 ng4 ng5 reng1 reng2 reng3 reng4	1
 r	rwef	ou1 ou2 ou3 ou4 ou5 rou2 rou3 rou4	0
 r	rxef	run2 run3 run4	0
-r	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1
+r	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5 ê1 ê2 ê3 ê4 ê5	1
 r	rzef	ao1 ao2 ao3 ao4 ao5 rao2 rao3 rao4	0
 rb	rbef	ruan2 ruan3 ruan4	0
 rba	rbef	ruan4	0
@@ -1569,12 +1569,12 @@ rbv	rbef	ruan2	0
 rc	rcef	rua2 rua3	0
 rcu	rcef	rua3	0
 rcv	rcef	rua2	0
-rd	rdef	e1 e2 e3 e4 e5 re2 re3 re4 ê1 ê2 ê3 ê4 ê5	0
-rda	rdef	e4 re4 ê4	0
-rdi	rdef	e1 ê1	0
-rdo	rdef	e5 ê5	0
-rdu	rdef	e3 re3 ê3	0
-rdv	rdef	e2 re2 ê2	0
+rd	rdef	e1 e2 e3 e4 e5 re2 re3 re4	0
+rda	rdef	e4 re4	0
+rdi	rdef	e1	0
+rdo	rdef	e5	0
+rdu	rdef	e3 re3	0
+rdv	rdef	e2 re2	0
 re	reef	rong1 rong2 rong3 rong4	0
 rea	reef	rong4	0
 rei	reef	rong1	0
@@ -1644,12 +1644,12 @@ rx	rxef	run2 run3 run4	0
 rxa	rxef	run4	0
 rxu	rxef	run3	0
 rxv	rxef	run2	0
-ry	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1
-rya	ryef	ei4 er4	1
-ryi	ryef	ei1	0
-ryo	ryef	er5 r5	0
-ryu	ryef	ei3 er3	0
-ryv	ryef	ei2 er2	1
+ry	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5 ê1 ê2 ê3 ê4 ê5	1
+rya	ryef	ei4 er4 ê4	1
+ryi	ryef	ei1 ê1	0
+ryo	ryef	er5 r5 ê5	0
+ryu	ryef	ei3 er3 ê3	0
+ryv	ryef	ei2 er2 ê2	1
 rz	rzef	ao1 ao2 ao3 ao4 ao5 rao2 rao3 rao4	0
 rza	rzef	ao4 rao4	0
 rzi	rzef	ao1	0

@@ -96,7 +96,7 @@
     "vn": "T"
   },
   "scheme": "FINAL_M2_D2_CGX",
-  "mappingSha256": "2811a397f64221a482b105fa0520bf4d1f1f98219099f40d78c8f804f263590f",
+  "mappingSha256": "4dd18b142f62a96823e5109d96b82fc75a1e18f4c3a230834fc56d732f41434f",
   "payloadMappingSha256": "a64ce6a04c4ce58696c9da16d3e67e75e9ca37b86d0014820a195280221abc61",
   "commonSummary": {
     "encoded": 399,
@@ -108,8 +108,8 @@
   "extendedSummary": {
     "encoded": 421,
     "unique": 413,
-    "collisionBuckets": 8,
-    "affectedSyllables": 16,
+    "collisionBuckets": 7,
+    "affectedSyllables": 15,
     "vacantCodes": 133
   },
   "derivedSyllables": [
@@ -980,6 +980,6 @@
     "zui": "zp",
     "zun": "zt",
     "zuo": "zk",
-    "ê": "jh"
+    "ê": "jc"
   }
 }

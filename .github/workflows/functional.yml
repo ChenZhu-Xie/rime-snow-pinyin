@@ -23,6 +23,10 @@ on:
         default: ''
   workflow_dispatch:
     inputs:
+      schemes:
+        description: 指定方案矩阵（JSON 数组）；留空按 schema 或全部方案选择
+        required: false
+        type: string
       schema:
         description: 只测试指定 schema_id；留空则测试全部方案
         required: false
@@ -311,9 +315,16 @@ jobs:
           MIRA_DEPLOY: ${{ inputs.deploy }}
         run: |
           if [[ -n "$MIRA_DEPLOY" ]]; then
+            if [[ "$MIRA_DEPLOY" == marginal_syllables ]]; then
+              export MIRA_CANDIDATE_LIMIT=2048
+            fi
             ./mira -C build -R "^${MIRA_DEPLOY}$" spec/${{ matrix.scheme.schema }}.test.yaml
           else
-            ./mira -C build spec/${{ matrix.scheme.schema }}.test.yaml
+            # 仅特殊音节部署读取较深的低频候选；普通回归仍保持默认100项采样。
+            if grep -q '^  marginal_syllables:' spec/${{ matrix.scheme.schema }}.test.yaml; then
+              MIRA_CANDIDATE_LIMIT=2048 ./mira -C build -R '^marginal_syllables$' spec/${{ matrix.scheme.schema }}.test.yaml
+            fi
+            ./mira -C build -R '^(?!marginal_syllables$).*' spec/${{ matrix.scheme.schema }}.test.yaml
           fi
       - name: 安装声笔碰撞审计运行时
         if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)

@@ -14,12 +14,12 @@ const marginal = /^(hm|hng|m|n|ng|ê)[1-5]$/u;
 const dictionary = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 // 顺序：ng4、m2、hng5、hm5、ê2、n2。独立于生成器的映射期望。
 const expected: Record<string, string[]> = {
-	snow_jiandao: ["xr", "xm", "hr", "hm", "xe", "xn"],
-	snow_sanpin: ["xra", "xmv", "hro", "hmo", "xev", "xnv"],
-	snow_landao: ["rt", "rm", "ht", "hm", "rd", "rl"],
-	snow_lanpin: ["rta", "rmv", "hto", "hmo", "rdv", "rlv"],
-	snow_hedao: ["jj", "jm", "hj", "hm", "jh", "jd"],
-	snow_hepin: ["jj", "jm", "hj", "hm", "jh", "jd"],
+	snow_jiandao: ["xr", "xm", "hr", "hm", "xw", "xn"],
+	snow_sanpin: ["xra", "xmv", "hro", "hmo", "xwv", "xnv"],
+	snow_landao: ["rt", "rm", "ht", "hm", "ry", "rl"],
+	snow_lanpin: ["rta", "rmv", "hto", "hmo", "ryv", "rlv"],
+	snow_hedao: ["jj", "jm", "hj", "hm", "jc", "jd"],
+	snow_hepin: ["jj", "jm", "hj", "hm", "jc", "jd"],
 	snow_liandao: ["re", "rk", "hc", "hm", "rl", "rk"],
 	snow_huandao: ["rl", "ri", "hm", "hn", "ro", "ri"],
 };
@@ -48,6 +48,13 @@ test("八套双拼保留原独立鼻音和 ê 的入口，并按各自布局生�
 					algebra.apply(reading),
 				);
 			}
+		}
+		for (const tone of "12345") {
+			assert.equal(
+				algebra.apply(`ê${tone}`),
+				algebra.apply(`ei${tone}`),
+				`${schema} ê 与 ei 共用入口`,
+			);
 		}
 	}
 });

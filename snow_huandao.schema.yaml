@@ -32,7 +32,7 @@ keymap:
 
 shenyun_algebra:
   # T2126-QAZ7-M15-RP34-ER；由 scripts/generate-huandao.ts 生成。
-  - xlit/ê/e/
+  - xform/(^| )ê(?=\d)/$1ei/
   - xform/(^| )(h?)ng(?=\d)/$1$2eng/
   - xform/(^| )n(?=\d)/$1en/
   - xform/(^| )m(?=\d)/$1en/

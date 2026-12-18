@@ -101,12 +101,17 @@ def instrument_mira(mira, version, config):
     main.write_text('#include <dlfcn.h>\n#include <iomanip>\n' + source.replace(marker, probe + marker))
     # Opt-in collector limit only: key simulation, librime and engine filters stay intact.
     # Ordinary candidate tests continue to collect 100 candidates by default.
+    # Rare-character coverage can opt into a larger read-only candidate sample.
     collector = mira / "src/rime.cpp"
     source = collector.read_text()
     marker = "        for (int cnt = 0; cnt < 100 && api->candidate_list_next(&it); ++cnt) {"
     assert source.count(marker) == 1, "Pinned Mira candidate collector changed"
     limited = '''        const char* first_only = std::getenv("MIRA_FIRST_CHOICE_ONLY");
-        const int candidate_limit = first_only && std::string(first_only) == "1" ? 1 : 100;
+        const char* requested = std::getenv("MIRA_CANDIDATE_LIMIT");
+        const long requested_limit = requested ? std::strtol(requested, nullptr, 10) : 100;
+        const int sample_limit = requested_limit > 0 && requested_limit <= 10000
+            ? static_cast<int>(requested_limit) : 100;
+        const int candidate_limit = first_only && std::string(first_only) == "1" ? 1 : sample_limit;
         for (int cnt = 0; cnt < candidate_limit && api->candidate_list_next(&it); ++cnt) {'''
     collector.write_text('#include <cstdlib>\n' + source.replace(marker, limited))
     meson = mira / "src/meson.build"

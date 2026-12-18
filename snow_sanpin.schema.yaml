@@ -93,7 +93,7 @@ engine:
 
 sanpin_algebra:
   # 保留独立鼻音和 ê 的原读音，沿用上游的扩展韵码。
-  - xlit/ê/e/
+  - xform/(^| )ê(?=\d)/$1ei/
   - xform/(^| )r5(?= |$)/$1er5/
   - xform/([nl])van(?=\d)/$1uan/
   # 全拼还原

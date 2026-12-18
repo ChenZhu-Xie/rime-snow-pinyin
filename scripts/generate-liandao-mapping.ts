@@ -67,7 +67,7 @@ function encode(reading: string): string {
 		m: "en",
 		n: "en",
 		ng: "eng",
-		ê: "e",
+		ê: "ei",
 	};
 	reading = reading.replace(
 		/^(hm|hng|m|n|ng|ê)(?=[1-5]$)/u,
