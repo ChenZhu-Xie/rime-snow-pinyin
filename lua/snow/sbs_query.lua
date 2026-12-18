@@ -54,10 +54,8 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
   local previous_view = entry and prefix and matches and entry.views[prefix]
-  -- 原桶超过留存上限后，仍可重放完整保留的稀疏视图；未读完时只从同一原生游标继续。
-  -- 未缓存的新前缀必须重开，不能跨过没有留存的原始候选。
+  -- 原桶超过留存上限后，仍可重放完整保留的稀疏视图；新前缀则重新查询。
   local replay_view = previous_view and previous_view.reusable
-      and (previous_view.exhausted or previous_view.scanned == entry.scanned)
   if not entry or not entry.reusable and not replay_view then
     if profile_remaining > 0 then
       io.stderr:write(string.format("word_query profile reopen proxy=%s prefix=%s retained=%d reusable=%s\n",
@@ -96,14 +94,22 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   local function read_row(position)
     local row = current.rows[position]
     if not row then
-      if current.exhausted or not current.translation then return nil end
-      local candidate = current.iterator(current.translation)
-      if not candidate then
-        current.exhausted = true
-        return nil
+      -- 中间短前缀可先重放原始留存区。继续翻页进入缺口时，重开并走到实际游标，
+      -- 不能从另一个前缀已经走远的原生迭代器取下一项，造成候选跳失。
+      if position <= current.scanned then
+        local translation = native:query(proxy, segment)
+        if not translation then return nil end
+        current.translation, current.iterator = translation, translation:iter()
+        current.scanned, current.exhausted = 0, false
       end
+      if current.exhausted or not current.translation then return nil end
+      local candidate
+      repeat
+        candidate = current.iterator(current.translation)
+        if not candidate then current.exhausted = true; return nil end
+        current.scanned = current.scanned + 1
+      until current.scanned == position
       row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
-      current.scanned = position
       -- 极大词桶只停止原始留存，不截断候选；稀疏视图按命中数量另行有界保存。
       if position <= 8192 then current.rows[position] = row else
         current.reusable = false

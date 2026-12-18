@@ -147,6 +147,28 @@ assert(invalidated_next(invalidated_state).text == "x8198" and large_queries == 
   "学习失效仍须清掉稀疏视图，重新读取原生候选")
 
 local ordinary = cache_query.new(3)
+
+-- 用户重输时会先经过较短辅码视图；不能因此丢掉长辅码的稀疏命中。
+cache_query.clear(cache)
+local cycling_before = large_queries
+local function preview()
+  return cache_query.open(cache, large, "B?F", { start = 0 }, "preview", function() return true end)
+end
+local preview_state, preview_next = preview()
+for index = 1, 3 do assert(preview_next(preview_state).text == "x" .. index) end
+local cycle_state, cycle_next = sparse_tail()
+while cycle_next(cycle_state) do end
+local preview_again, preview_again_next = preview()
+for index = 1, 3 do assert(preview_again_next(preview_again).text == "x" .. index) end
+local cycle_again, cycle_again_next = sparse_tail()
+assert(cycle_again_next(cycle_again).text == "x8198")
+assert(large_queries == cycling_before + 1, "经过短辅码前缀后仍应复用长辅码视图")
+-- 用户继续翻页超过原始留存边界时，按需重开游标补回缺失原记录，不能跳词。
+local remaining = 3
+while preview_again_next(preview_again) do remaining = remaining + 1 end
+assert(remaining == 8200 and large_queries == cycling_before + 2,
+  "视图游标落后于未留存原记录时应重扫补齐，而非丢失后续候选")
+
 for _, proxy in ipairs({ "rg kn", "r g kn", "R G K N" }) do
   cache_query.open(ordinary, native, proxy, segment)
 end
