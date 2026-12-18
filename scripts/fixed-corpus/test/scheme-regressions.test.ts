@@ -1308,6 +1308,8 @@ test("all eleven released schemas expose unified portable fixed options without 
 		assert.deepEqual(tail[0].states, ["覆盖导入", "并集导入"]);
 		assert.equal(tail[1].reset, 0, `${schema} fixed_export 必须默认关闭`);
 		assert.equal(tail[2].reset, 0, `${schema} fixed_import 必须默认关闭`);
+		assert.deepEqual(tail[1].states, ["导出固顶", "导出固顶"]);
+		assert.deepEqual(tail[2].states, ["导入固顶", "导入固顶"]);
 	}
 
 	const userDict = read("lua/snow/user_dict.lua");

@@ -8,6 +8,37 @@ local fixed_portable = require "snow.fixed_portable"
 
 local processor = {}
 
+--- 方案选项与个人快捷键共用一次性操作；结果与开关状态分开记录。
+---@param env UserDictEnv
+---@param name string
+local function run_portable_action(env, name)
+  if env.running_portable_action then return end
+  env.running_portable_action = true
+  local context = env.engine.context
+  local ok, msg = false, "当前方案固顶用户词典不可用，请检查部署或数据库占用"
+  if env.user_dict then
+    local completed, result, detail = pcall(function()
+      if name == "fixed_export" then return fixed_portable.export_file(env) end
+      return fixed_portable.import_file(env, context:get_option("fixed_import_merge") == true)
+    end)
+    if completed then
+      ok, msg = result, detail
+    else
+      msg = "固顶操作失败：" .. tostring(result)
+    end
+  end
+  -- 成功、失败及异常都复位，下一次点击仍执行；true 不再表示「已经成功」。
+  context:set_option(name, false)
+  env.running_portable_action = false
+  context:set_property("snow_fixed_portable_action", name)
+  context:set_property("snow_fixed_portable_result", ok and "success" or "failure")
+  context:set_property("snow_fixed_portable_status", msg)
+  snow.errorf("%s", msg)
+  if ok and name == "fixed_import" and context.input ~= "" then
+    context:refresh_non_confirmed_composition()
+  end
+end
+
 ---@class UserDictEnv: Env
 ---@field dict table<string, string|string[]>
 ---@field dict_path string|nil
@@ -73,25 +104,8 @@ function processor.init(env)
   end
   if env.engine.context.option_update_notifier then
     env.option_connection = env.engine.context.option_update_notifier:connect(function(ctx, name)
-      if env.running_portable_action or not env.user_dict then return end
-      if name == "fixed_export" and ctx:get_option("fixed_export") then
-        env.running_portable_action = true
-        local _, msg = fixed_portable.export_file(env)
-        snow.errorf("%s", msg)
-        if ctx.set_property then ctx:set_property("snow_fixed_portable_status", msg) end
-        ctx:set_option("fixed_export", false)
-        env.running_portable_action = false
-      elseif name == "fixed_import" and ctx:get_option("fixed_import") then
-        env.running_portable_action = true
-        local merge_mode = ctx:get_option("fixed_import_merge") == true
-        local ok, msg = fixed_portable.import_file(env, merge_mode)
-        snow.errorf("%s", msg)
-        if ctx.set_property then ctx:set_property("snow_fixed_portable_status", msg) end
-        ctx:set_option("fixed_import", false)
-        if ok and ctx.input and ctx.input ~= "" then
-          ctx:refresh_non_confirmed_composition()
-        end
-        env.running_portable_action = false
+      if (name == "fixed_export" or name == "fixed_import") and ctx:get_option(name) then
+        run_portable_action(env, name)
       end
     end)
   end
@@ -351,22 +365,10 @@ function processor.func(key_event, env)
 
   if not key_event:release() and not context:get_option("ascii_mode") then
     if env.export_fixed_key and key_event:eq(env.export_fixed_key) then
-      local _, msg = fixed_portable.export_file(env)
-      snow.errorf("%s", msg)
-      if context.set_property then
-        context:set_property("snow_fixed_portable_status", msg)
-      end
+      run_portable_action(env, "fixed_export")
       return snow.kAccepted
     elseif env.import_fixed_key and key_event:eq(env.import_fixed_key) then
-      local merge_mode = context:get_option("fixed_import_merge") == true
-      local ok, msg = fixed_portable.import_file(env, merge_mode)
-      snow.errorf("%s", msg)
-      if context.set_property then
-        context:set_property("snow_fixed_portable_status", msg)
-      end
-      if ok and context.input and context.input ~= "" then
-        context:refresh_non_confirmed_composition()
-      end
+      run_portable_action(env, "fixed_import")
       return snow.kAccepted
     end
   end

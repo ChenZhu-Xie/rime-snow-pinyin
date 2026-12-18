@@ -30,6 +30,33 @@ deploy:
         assert: commit == "不是"
       - send: "bu["
         assert: commit == "不是"
+  portable_fixed_menu:
+    patch:
+      switches:
+        - name: fixed_import_merge
+          states: [覆盖导入, 并集导入]
+          reset: 1
+        - name: fixed_export
+          states: [导出固顶, 导出固顶]
+          reset: 0
+        - name: fixed_import
+          states: [导入固顶, 导入固顶]
+          reset: 0
+    tests:
+      - send: "{F4}{space}"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}{Down}{space}"
+        assert: cand[1].text == "固顶导出成功" and cand[1].comment:find(".user_fixed.tsv", 1, true) ~= nil and cand[2].text == "再次导出固顶" and cand[3].text == "返回方案选项" and commit == nil
+      - send: "{F4}{space}{Down}{space}{Down}{space}"
+        assert: cand[1].text == "固顶导出成功" and commit == nil
+      - send: "{F4}{space}{Down}{space}{Down}{Down}{space}"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}{Down}{Down}{space}"
+        assert: cand[1].text == "固顶导入成功" and cand[1].comment:find("并集导入", 1, true) ~= nil and cand[2].text == "再次导入固顶" and commit == nil
+      - send: "{F4}{space}{Down}{Down}{space}{Down}{space}"
+        assert: cand[1].text == "固顶导入成功" and commit == nil
+      - send: "{F4}{space}{Down}{space}{Escape}"
+        assert: cand[1] == nil and commit == nil
   schema_options_menu:
     # 每条 send 都创建新会话，菜单与临时模式的前置按键必须包含在同一条输入内。
     tests:

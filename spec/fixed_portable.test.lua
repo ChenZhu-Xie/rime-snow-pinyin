@@ -212,13 +212,34 @@ local ok_all, err_all = pcall(function()
   write_all(exchange_path, "placeholder")
   context:set_option("fixed_export", true)
   assert(opts.fixed_export == false, "fixed_export 执行后必须自动复位为 false")
+  assert(props.snow_fixed_portable_result == "success", "成功结果不能由开关状态代替")
   local exported = assert(read_all(exchange_path), "方案选项导出后应写入用户目录交换文件")
   assert(exported == mirror, "方案选项导出内容应与当前 LevelDB 净增量一致")
+  write_all(exchange_path, "stale")
+  context:set_option("fixed_export", true)
+  assert(opts.fixed_export == false and read_all(exchange_path) == exported, "再次导出必须重新写出文件并复位")
+
+  -- 失败及 Lua 异常也必须清除上次成功结果、释放执行锁，允许修复后重试。
+  local saved_db = ud_env.user_dict
+  ud_env.user_dict = nil
+  context:set_option("fixed_export", true)
+  assert(opts.fixed_export == false and props.snow_fixed_portable_result == "failure")
+  assert(props.snow_fixed_portable_status:find("不可用", 1, true))
+  ud_env.user_dict = saved_db
+  local saved_export = fixed_portable.export_file
+  fixed_portable.export_file = function() error("模拟导出异常") end
+  context:set_option("fixed_export", true)
+  assert(opts.fixed_export == false and not ud_env.running_portable_action)
+  assert(props.snow_fixed_portable_result == "failure" and props.snow_fixed_portable_status:find("模拟导出异常", 1, true))
+  fixed_portable.export_file = saved_export
+  context:set_option("fixed_export", true)
+  assert(props.snow_fixed_portable_result == "success" and opts.fixed_export == false, "异常后应可再次导出")
 
   -- 3. 严格校验拒绝非法交换文件（不改现有固顶，且选项仍自动复位）
   write_all(exchange_path, "# snow-user-fixed v1\n# schema: snow_landao\ndia\t待遇\n")
   context:set_option("fixed_import", true)
   assert(opts.fixed_import == false, "校验失败后 fixed_import 也应复位为 false")
+  assert(props.snow_fixed_portable_result == "failure" and props.snow_fixed_portable_action == "fixed_import")
   assert(props.snow_fixed_portable_status:find("方案不匹配", 1, true))
   assert(short_codes.resolve(ud_env).sbb_by_code.dia == "地图", "校验失败不得修改现有固顶")
 
