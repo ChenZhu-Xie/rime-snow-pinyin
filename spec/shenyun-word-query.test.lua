@@ -115,6 +115,18 @@ translator.func("bfgn", { start = 2, _end = 6 }, env)
 assert(#emitted == 4 and emitted[4].text == "甲乙丙丁长词", "裸四声母仍须查询原生长词补全并与二三字词合流")
 assert(queries["BFGN"] == 1, "裸四声母和补辅的代理不同，不得混用")
 
+-- AA 原生补全中的三字长词和不完整前缀最终不会输出，不能挤占二字辅码视图。
+cache_query.clear(env.word_cache)
+sources["f g"] = {}
+for index = 1, 8300 do sources["f g"][index] = { "甲乙丙" } end
+sources["f g"][8301] = { "甲", 1 }
+sources["f g"][8302] = { "甲乙" }
+local before_large_query = queries["f g"]
+check("fge", "甲乙")
+check("fge", "甲乙")
+assert(queries["f g"] == before_large_query + 1,
+  "AA 无效字数及不完整前缀必须在视图留存前排除，不能使稀疏视图退化为整桶重扫")
+
 -- 无辅码的内部菜单绕过提示计算，不能让它的前缀命中污染普通查询。
 cache_query.clear(env.word_cache)
 env.auxiliary_mode, env.auxiliary_cache = "tone", {}

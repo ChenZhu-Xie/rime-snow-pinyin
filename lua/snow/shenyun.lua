@@ -628,6 +628,9 @@ function translator.func(input, segment, env)
         env.engine.context:get_property("shape_input") or "", internal_query and "1" or "0" }, "\t")
       translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
         prefix, function(candidate, memo)
+          -- AA 不会输出三字长补全或不完整前缀；先排除，避免它们占满稀疏辅码视图。
+          if route.family == "AA" and (candidate._end - candidate._start < #route.proxy
+              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length) then return false end
           if candidate._end - candidate._start < #route.proxy
               or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
