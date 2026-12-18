@@ -39,6 +39,8 @@ test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试�
 	const trigger = read(".github/workflows/test.yml");
 	for (const path of [
 		"scripts/generate-shenyun-candidate-audit*.ts",
+		"scripts/run-shenyun-candidate-audit.ts",
+		"scripts/candidate-audit-batches.test.ts",
 		"scripts/generate-shortcut-owners.ts",
 		"scripts/connector-shortcuts.test.ts",
 		"scripts/shortcut-allocation.test.ts",
@@ -52,6 +54,7 @@ test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试�
 		"./connector-shortcuts.test.ts",
 		"./shortcut-allocation.test.ts",
 		"./generate-shenyun-candidate-audit.test.ts",
+		"./candidate-audit-batches.test.ts",
 	])
 		expect(command).toContain(path);
 });
