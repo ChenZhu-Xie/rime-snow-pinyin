@@ -2,6 +2,7 @@
 -- 以方案名和描述语的拼音声母筛选发布方案。
 
 local snow = require "snow.snow"
+local fixed_portable = require "snow.fixed_portable"
 
 ---@class SchemaMenuEntry
 ---@field schema_id string
@@ -375,7 +376,18 @@ function translator.func(input, segment, env)
       local states = config:get_list(path .. "/states")
       local name = config:get_string(path .. "/name")
       local options = config:get_list(path .. "/options")
-      if name and portable_actions[name] then
+      if name == "fixed_external" then
+        local external = context:get_option(name)
+        local external_label = fixed_portable.custom_dir(env) and "自定义目录" or "桌面"
+        local before = external and external_label or "用户目录"
+        local after = external and "用户目录" or external_label
+        local text = "固顶文件位置：" .. before .. " → " .. after
+        local dir = fixed_portable.export_dir(env) or "无法定位当前目录"
+        action_candidate(env, segment, text, "当前：" .. dir, function()
+          context:set_option("fixed_external", not external)
+          open_options(env)
+        end)
+      elseif name and portable_actions[name] then
         local text = portable_actions[name] .. "固顶"
         local comment = "写出个人固顶文件；可重复执行"
         if name == "fixed_import" then

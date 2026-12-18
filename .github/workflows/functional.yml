@@ -87,6 +87,7 @@ jobs:
           lua5.4 spec/sbb-dynamic-pin.test.lua
           lua5.4 spec/shenyun-ss-ssb-pin.test.lua
           lua5.4 spec/fixed_portable.test.lua
+          lua5.4 spec/fixed_directory.test.lua
           lua5.4 spec/huandao-navigation.test.lua
           lua5.4 spec/code_navigator.test.lua
           lua5.4 spec/jiandao-toned-shape.test.lua

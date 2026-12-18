@@ -65,6 +65,7 @@ end
 ---@param env UserDictEnv
 function processor.init(env)
   local config = env.engine.schema.config
+  fixed_portable.init_directory(env)
   env.dict_path = snow.get_dictionary_path(env)
   env.dict = snow.acquire_tsv and snow.acquire_tsv(env.dict_path) or snow.read_dictionary(env.dict_path)
   local layout = config:get_string("word_length/layout")

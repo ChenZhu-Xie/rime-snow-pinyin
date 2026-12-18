@@ -1297,11 +1297,11 @@ test("all eleven released schemas expose unified portable fixed options without 
 			};
 		};
 		const list = raw.switches ?? raw.patch?.["switches/+"] ?? [];
-		assert.ok(list.length >= 3, `${schema} (${file}) 必须声明便携固顶方案选项`);
-		const tail = list.slice(-3);
+		assert.ok(list.length >= 4, `${schema} (${file}) 必须声明便携固顶方案选项`);
+		const tail = list.slice(-4);
 		assert.deepEqual(
 			tail.map((item) => item.name),
-			["fixed_import_merge", "fixed_export", "fixed_import"],
+			["fixed_import_merge", "fixed_export", "fixed_import", "fixed_external"],
 			`${schema} 的便携固顶开关必须位于 switches 末尾以免偏移既有索引`,
 		);
 		assert.equal(tail[0].reset, 1, `${schema} 默认应为并集导入（reset: 1）`);
@@ -1310,6 +1310,12 @@ test("all eleven released schemas expose unified portable fixed options without 
 		assert.equal(tail[2].reset, 0, `${schema} fixed_import 必须默认关闭`);
 		assert.deepEqual(tail[1].states, ["导出固顶", "导出固顶"]);
 		assert.deepEqual(tail[2].states, ["导入固顶", "导入固顶"]);
+		assert.deepEqual(tail[3].states, ["用户目录", "桌面／自定"]);
+		assert.equal(
+			tail[3].reset,
+			undefined,
+			"目录默认值由运行平台决定，不由 YAML 强制复位",
+		);
 	}
 
 	const userDict = read("lua/snow/user_dict.lua");
@@ -1319,7 +1325,7 @@ test("all eleven released schemas expose unified portable fixed options without 
 
 	const portable = read("lua/snow/fixed_portable.lua");
 	assert.match(portable, /return M\.user_dir\(env\)/u);
-	assert.doesNotMatch(portable, /USERPROFILE/u);
+	assert.match(portable, /fixed_external/u);
 
 	for (const file of [
 		"snow_landao.schema.yaml",

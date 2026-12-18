@@ -1,7 +1,6 @@
 -- 便携增量固顶镜像与安全导入导出
--- 覆盖全部启用固顶用户词典的方案，默认统一以 Rime 用户目录的 <schema>.user_fixed.tsv
--- 作为跨平台（桌面／手机）实时镜像与导出／导入交换文件，支持方案选项一键触发与
--- translator/fixed_export_dir 自定义目录；每次导入前强制直接从当前 LevelDB 增量备份旧固顶。
+-- 用户目录始终保留实时镜像和导入前备份；交换目录可选用户目录或桌面／自定义目录。
+-- 手机默认用户目录，已识别的桌面前端默认桌面；translator/fixed_export_dir 替换第二档。
 
 local snow = require "snow.snow"
 local short_codes = require "snow.short_codes"
@@ -113,17 +112,87 @@ end
 
 ---@param env table
 ---@return string|nil
-function M.export_dir(env)
-  if env.fixed_export_dir and env.fixed_export_dir ~= "" then
-    return env.fixed_export_dir
-  end
+function M.custom_dir(env)
+  if env.fixed_export_dir and env.fixed_export_dir ~= "" then return env.fixed_export_dir end
   local schema = env.engine and env.engine.schema
   local config = schema and schema.config
-  if config and config.get_string then
-    local configured = config:get_string("translator/fixed_export_dir")
-    if configured and configured ~= "" then
-      return configured
+  local configured = config and config:get_string("translator/fixed_export_dir")
+  return configured and configured ~= "" and configured or nil
+end
+
+---@param env table
+---@return string
+function M.platform(env)
+  if env.portable_platform then return env.portable_platform end
+  local code = rime_api and rime_api.get_distribution_code_name and rime_api.get_distribution_code_name() or ""
+  local name = rime_api and rime_api.get_distribution_name and rime_api.get_distribution_name() or ""
+  local identity = (code .. " " .. name):lower()
+  local user_dir = (M.user_dir(env) or ""):lower()
+  -- fcitx5-android 也含 fcitx；iOS 元书与桌面鼠须管都运行在 Darwin，先识别移动端。
+  for _, marker in ipairs({ "android", "trime", "hamster", "元书", "仓", "chaoyue", "超越", "harmony", "ohos" }) do
+    if identity:find(marker, 1, true) then return "mobile" end
+  end
+  if os.getenv("ANDROID_ROOT") or user_dir:find("/var/mobile/", 1, true)
+      or user_dir:find("/containers/data/application/", 1, true) or user_dir:find("/data/user/", 1, true) then
+    return "mobile"
+  end
+  if identity:find("weasel", 1, true) or package.config:sub(1, 1) == "\\" then return "windows" end
+  if identity:find("squirrel", 1, true) then return "macos" end
+  if identity:find("fcitx", 1, true) or identity:find("ibus", 1, true) then return "linux" end
+  return "mobile"
+end
+
+---@param env table
+---@return string|nil
+function M.desktop_dir(env)
+  if env.portable_desktop_dir then return env.portable_desktop_dir end
+  if env.portable_desktop_checked then return env.portable_desktop_path end
+  env.portable_desktop_checked = true
+  local platform = M.platform(env)
+  local home = os.getenv(platform == "windows" and "USERPROFILE" or "HOME")
+  local desktop
+  if platform == "windows" then
+    -- 固定命令，无用户路径插值；系统 API 识别 OneDrive／其他重定向，输出 UTF-8。
+    local ok, pipe = pcall(io.popen, 'powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); [Environment]::GetFolderPath([Environment+SpecialFolder]::DesktopDirectory)"', "r")
+    if ok and pipe then
+      desktop = (pipe:read("*a") or ""):gsub("[\r\n]+$", "")
+      pipe:close()
     end
+  elseif platform == "linux" and home then
+    local config_home = os.getenv("XDG_CONFIG_HOME")
+    if not config_home or config_home == "" then config_home = home .. "/.config" end
+    local content = read_text(config_home .. "/user-dirs.dirs") or ""
+    for line in content:gmatch("[^\r\n]+") do
+      local value = line:match('^%s*XDG_DESKTOP_DIR%s*=%s*"(.-)"%s*$')
+      if value then
+        -- 只读取路径，绝不把 user-dirs.dirs 当作 shell 脚本执行。
+        desktop = value:gsub("^%${HOME}", function() return home end):gsub("^%$HOME", function() return home end)
+        desktop = desktop:gsub('\\([\\"$`])', "%1")
+        break
+      end
+    end
+  end
+  if (not desktop or desktop == "") and home and platform ~= "mobile" then desktop = home .. "/Desktop" end
+  env.portable_desktop_path = desktop
+  return desktop
+end
+
+--- 每个 context 首次使用按平台选默认值；不重置用户在当前会话中已作出的选择。
+---@param env table
+function M.init_directory(env)
+  local context = env.engine.context
+  if context:get_property("snow_fixed_directory_initialized") ~= "1" then
+    context:set_option("fixed_external", M.platform(env) ~= "mobile")
+    context:set_property("snow_fixed_directory_initialized", "1")
+  end
+end
+
+---@param env table
+---@return string|nil
+function M.export_dir(env)
+  local context = env.engine and env.engine.context
+  if context and context:get_option("fixed_external") then
+    return M.custom_dir(env) or M.desktop_dir(env)
   end
   return M.user_dir(env)
 end
@@ -367,8 +436,7 @@ function M.backup_current(env)
   return true, bak_path, nil
 end
 
---- 导出当前实时增量镜像至交换路径（默认 <user_data_dir>/<schema>.user_fixed.tsv，
---- 可由 translator/fixed_export_dir 重定向）。
+--- 导出当前实时增量镜像至所选交换目录；用户目录镜像始终独立更新。
 ---@param env table
 ---@return boolean, string, integer, string|nil
 function M.export_file(env)
@@ -475,7 +543,7 @@ function M.import_file(env, merge_mode)
   end
   local content = read_text(source)
   if not content then
-    return false, "未找到固顶文件：" .. M.filename(env), 0, nil
+    return false, "未找到固顶文件：" .. source, 0, nil
   end
   local entries, parse_err = M.parse(content, M.schema_id(env))
   if not entries then

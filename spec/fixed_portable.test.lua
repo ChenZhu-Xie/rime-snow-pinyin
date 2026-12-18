@@ -42,6 +42,7 @@ mkdir_p(custom_export_dir)
 
 local ok_all, err_all = pcall(function()
   rime_api = {
+    get_distribution_code_name = function() return "hamster" end,
     get_user_data_dir = function() return "." end,
     regex_match = function() return false end,
   }
@@ -304,6 +305,7 @@ local ok_all, err_all = pcall(function()
   cfg_values["translator/import_fixed_key"] = "Control+Alt+comma"
   local custom_env = { engine = engine, portable_user_dir = user_dir }
   user_dict.init(custom_env)
+  context:set_option("fixed_external", true)
   assert(user_dict.func(KeyEvent("Control+Alt+period"), custom_env) == snow.kAccepted)
   local custom_path = custom_export_dir .. sep .. "snow_liandao.user_fixed.tsv"
   local custom_exported = assert(read_all(custom_path), "显式配置 fixed_export_dir 时应导出到自定义目录")
@@ -312,7 +314,10 @@ local ok_all, err_all = pcall(function()
   opts.fixed_import_merge = true
   assert(user_dict.func(KeyEvent("Control+Alt+comma"), custom_env) == snow.kAccepted)
   assert(short_codes.resolve(custom_env).sbb_by_code.bva == "表达", "显式配置快捷键应支持并集导入")
+  assert(read_all(user_dir .. sep .. "snow_liandao.user_fixed.prev.tsv") == custom_exported,
+    "从自定义目录导入时，导入前备份仍必须更新在用户目录")
   user_dict.fini(custom_env)
+  context:set_option("fixed_external", false)
 
   -- 8. 验证非 21×21 方案（如冰雪四拼）同样共享默认用户目录交换路径与并集导入
   cfg_values["translator/fixed_export_dir"] = nil
@@ -413,7 +418,9 @@ local ok_all, err_all = pcall(function()
     portable_user_dir = bad_bak_dir,
     fixed_export_dir = custom_export_dir,
   }
+  context:set_option("fixed_external", true)
   local ok_abort, msg_abort = fixed_portable.import_file(abort_env, false)
+  context:set_option("fixed_external", false)
   assert(not ok_abort and msg_abort:find("旧固顶增量备份失败，已中止导入", 1, true),
     "备份失败时必须中止导入：" .. tostring(msg_abort))
   local after_abort_ser, after_abort_cnt = fixed_portable.serialize(abort_env)
