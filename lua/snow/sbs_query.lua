@@ -2,6 +2,7 @@
 -- 声辅声及普通词路在代理码不变时复用惰性候选流，缓存按翻译器分别持有。
 
 local query = {}
+local profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 24 or 0
 
 ---@class SbsQueryEntry
 ---@field translation Translation|nil
@@ -51,6 +52,11 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
   if not entry or not entry.reusable then
+    if profile_remaining > 0 then
+      io.stderr:write(string.format("word_query profile reopen proxy=%s prefix=%s retained=%d reusable=%s\n",
+        proxy, prefix or "", entry and #entry.rows or 0, tostring(entry and entry.reusable)))
+      profile_remaining = profile_remaining - 1
+    end
     local translation = native:query(proxy, segment)
     if not translation then return nil end
     entry = { translation = translation, iterator = translation:iter(), rows = {},
@@ -91,7 +97,13 @@ function query.open(cache, native, proxy, segment, prefix, matches)
       end
       row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
       -- 极大词桶继续完整迭代，只停止留存；下一次查询重新打开，不能截断候选。
-      if position <= 8192 then current.rows[position] = row else current.reusable = false end
+      if position <= 8192 then current.rows[position] = row else
+        current.reusable = false
+        if profile_remaining > 0 and position == 8193 then
+          io.stderr:write(string.format("word_query profile overflow proxy=%s prefix=%s\n", proxy, prefix or ""))
+          profile_remaining = profile_remaining - 1
+        end
+      end
     end
     return row
   end
