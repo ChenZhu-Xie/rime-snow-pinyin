@@ -1,29 +1,62 @@
-on:
-  push:
-    tags:
-      - "*"
+"on":
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 覆盖附件的既有 Release 标签（标签本身不会移动）
+        description: 更新既有标签的八个附件，不移动标签
         required: true
         type: string
-
+        default: v0.3.14
 name: 发布
-
 permissions:
   contents: write
-
+  actions: read
 jobs:
   functional:
-    name: 发布前功能门禁
-    uses: ./.github/workflows/functional.yml
-  latency:
-    name: 发布前性能门禁
-    uses: ./.github/workflows/latency.yml
+    name: 核对固定源码与已通过门禁，仅豁免已取消的 macos-15 节点
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+      - name: 核对 22 项双内核候选、性能与桌面验证
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |-
+          python3 - <<'PY'
+          import json, os, subprocess
+          repo = os.environ['GITHUB_REPOSITORY']
+          assert repo == 'ChenZhu-Xie/rime-snow-pinyin'
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/{path}']))
+          source = os.environ['SOURCE_SHA']
+          assert subprocess.check_output(['git','rev-parse','HEAD']).decode().strip() == source
+          run = api('actions/runs/50269304279')
+          assert run['head_sha'] == source and run['status'] == 'completed'
+          jobs = api('actions/runs/50269304279/jobs?per_page=100')['jobs']
+          waived = '功能门禁 / 键位图桌面 helper 与移动皮肤（macos-15）'
+          assert len(jobs) == 33, len(jobs)
+          required = [j for j in jobs if j['name'] != waived]
+          assert len(required) == 32
+          assert all(j['conclusion'] == 'success' for j in required), [(j['name'],j['conclusion']) for j in required]
+          names = {j['name'] for j in required}
+          for scheme in ['冰雪四拼','冰雪兰拼','冰雪一拼','冰雪兰道','冰雪清韵','冰雪鹤道','冰雪鹤拼','冰雪键道','冰雪三拼','冰雪莲道','冰雪鹮道']:
+              for version in ['1.13.1','1.17.0']:
+                  assert f'功能门禁 / {scheme} / librime {version}' in names
+          assert '性能门禁 / 按键反馈统一延迟预算' in names
+          assert '功能门禁 / 键位图桌面 helper 与移动皮肤（macos-15-intel）' in names
+          ignored = [j for j in jobs if j['name'] == waived]
+          assert len(ignored) == 1 and ignored[0]['conclusion'] in ('cancelled','success')
+          tag = api('git/ref/tags/v0.3.14')['object']
+          while tag['type'] == 'tag': tag = api('git/tags/' + tag['sha'])['object']
+          assert tag['sha'] == '5607667979906e299c6983bf60de6bf0cb61a79d'
+          print('Pinned source; 32 required jobs passed, including 22 dual-runtime candidates, latency and Intel macOS. Only the cancelled macos-15 node is waived by user authorization.')
+          PY
   chaoyue:
     name: 鸿蒙超越安装包与交叉内核门禁
     uses: ./.github/workflows/chaoyue.yml
+    needs:
+      - functional
   keymap-helper:
     name: 键位图 helper（${{ matrix.platform }}）
     strategy:
@@ -41,7 +74,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: 获取代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
       - name: 安装 Rust
         uses: dtolnay/rust-toolchain@stable
       - name: 编译
@@ -76,16 +111,22 @@ jobs:
           name: keymap-helper-${{ runner.os }}
           path: helper-dist/*
           if-no-files-found: error
+    needs:
+      - functional
   build:
     name: 发布
     if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'
-    needs: [functional, latency, keymap-helper, chaoyue]
-    runs-on: ubuntu-26.04
+    needs:
+      - functional
+      - keymap-helper
+      - chaoyue
+    runs-on: ubuntu-24.04
     steps:
       - name: 获取代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           submodules: true
+          ref: ${{ env.SOURCE_SHA }}
       - name: 下载键位图 helper
         uses: actions/download-artifact@v5
         with:
@@ -95,7 +136,9 @@ jobs:
       - name: 恢复 Unix helper 执行权限
         run: chmod +x lua/snow/bin/snow-keymap-macos lua/snow/bin/snow-keymap-linux
       - name: 安装 Rime 输入法用于编译
-        run: sudo apt install -y --no-install-recommends librime-bin rime-prelude
+        run: |-
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends librime-bin rime-prelude fonts-noto-cjk zip
       - name: 安装 Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -141,34 +184,44 @@ jobs:
       - name: 打包预览安装包
         run: |
           zip -r snow-pinyin-build.zip build lua *.txt
-      - name: 读取标签中的发布说明
-        if: github.event_name == 'push'
-        run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md
-      - name: 发布
-        if: github.event_name == 'push'
-        uses: comnoco/create-release-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 准备八个正式附件与来源说明
+        run: |-
+          cat > release-notes.md <<'NOTES'
+          本轮更新：十一套方案提供个人固顶导出、并集／覆盖导入，以及用户目录／外部目录两档选择。手机默认用户目录，电脑默认实际桌面；自定义路径替换外部档。方案选项直接显示实际目录，不再显示路径注释。Windows 目录查询改为原生 DLL，不启动 PowerShell、CMD 或其他子进程，修复首次翻页时同步查询可能阻塞输入法的问题。
+
+          安装全部十一套方案请下载 `snow-pinyin-full.zip`；原有五套方案使用 `snow-pinyin.zip`，六套番外可用同轮 `snow-pinyin-extra.zip` 叠加。元书、同文、超越皮肤分别下载对应 skin 包，鸿蒙超越方案使用专用 `snow-pinyin-chaoyue.zip`。Windows 更新请同时合并覆盖 `lua/snow/bin/snow_path_provider.dll` 并重新部署。
+
+          八个附件：`snow-pinyin.zip`、`snow-pinyin-extra.zip`、`snow-pinyin-full.zip`、`snow-pinyin-build.zip`、`snow-pinyin-chaoyue.zip`、`snow-pinyin-skins-hamster.zip`、`snow-pinyin-skins-trime.zip`、`snow-pinyin-skins-chaoyue.zip`。GitHub 与 Gitee 提供同一批文件并逐项下载核对 SHA-256。
+
+          验证：[源码门禁](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50269304279) 中 32 项检查通过，包括十一套方案 × librime 1.13.1／1.17.0、统一延迟预算、脚本与映射检查、Windows／Linux／Intel Mac 桌面与皮肤验证。仅 `macos-15` 节点被取消，本轮按用户要求不等待、不宣称该节点通过。三个平台的 helper 均由本次源码重新构建，macOS 通用二进制在 Intel Mac 节点构建并核验两种架构；鸿蒙安装包另通过双内核与交叉加载验证。
+
+          附件源码：`7e0f1b72094aad473874b38c418dd60b8412745a`（main）；标签仍指向 `5607667979906e299c6983bf60de6bf0cb61a79d`。自动生成的源码归档对应原标签，附件对应以上构建提交。
+
+          NOTES
+          sha256sum ./*.zip | tee release-sha256.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          expected = {'snow-pinyin.zip','snow-pinyin-extra.zip','snow-pinyin-full.zip','snow-pinyin-build.zip','snow-pinyin-chaoyue.zip','snow-pinyin-skins-hamster.zip','snow-pinyin-skins-trime.zip','snow-pinyin-skins-chaoyue.zip'}
+          assert {p.name for p in Path('.').glob('*.zip')} == expected
+          assert Path('lua/snow/bin/snow_path_provider.dll').stat().st_size > 0
+          PY
+      - name: 保存本轮八个发布附件与哈希清单
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ github.ref_name }}
-          release_name: 冰雪拼音 ${{ github.ref_name }}
-          body_path: release-notes.md
-      - name: 上传
-        if: github.event_name == 'push'
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: "*.zip"
-          file_glob: true
-          tag: ${{ github.ref }}
-          overwrite: true
+          name: release-v0.3.14-fixed-7e0f1b7
+          path: |-
+            *.zip
+            release-sha256.txt
+            release-notes.md
+          if-no-files-found: error
       - name: 覆盖指定 Release 的附件
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
+        run: |-
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "冰雪拼音 $RELEASE_TAG" --notes-file release-notes.md
           gh release upload "$RELEASE_TAG" ./*.zip --repo "$GITHUB_REPOSITORY" --clobber
       - name: 同步八个附件到 Gitee 并核对双端 SHA-256
         env:
@@ -176,3 +229,8 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: bun scripts/publish-gitee-release.ts
+concurrency:
+  group: release-v0.3.14
+  cancel-in-progress: false
+env:
+  SOURCE_SHA: 7e0f1b72094aad473874b38c418dd60b8412745a
