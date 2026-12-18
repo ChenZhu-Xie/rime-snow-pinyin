@@ -2,6 +2,14 @@
 runtime:
     bun scripts/prepare-runtime-assets.ts
 
+# 三前端共用目录；显式输出位置，避免写入本机 iCloud。
+skins output="output/skins-review":
+    bun scripts/generate-skins.ts {{output}} --backend all
+
+# 鸿蒙指定键名、RGB/ARGB 与图片背景的独立真机探针。
+chaoyue-color-probe output="output/chaoyue-color-probe":
+    bun scripts/generate-chaoyue-color-probe.ts {{output}}
+
 # 十一套桌面方案分组快捷键表；--check 校验生成一致性。
 desktop-shortcuts *args:
     bun scripts/generate-desktop-shortcuts.ts {{args}}
