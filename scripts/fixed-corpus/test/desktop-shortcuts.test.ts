@@ -175,7 +175,7 @@ test("三套大写连字横表保留各自的字桶、回退顺序与兜底字",
 		assert.ok(!section.keys.includes("["));
 		assert.deepEqual(
 			section.rows.map((row) => row.label),
-			["匹配字桶", "兜底追加"],
+			["匹配字桶", "默认追加"],
 		);
 		assert.deepEqual(
 			Object.fromEntries(
@@ -189,6 +189,16 @@ test("三套大写连字横表保留各自的字桶、回退顺序与兜底字",
 		);
 		const v = section.rows[0].values[section.keys.indexOf("V")];
 		assert.match(v, schema === "snow_huandao" ? /＋成出$/u : /＋生识$/u);
+		assert.equal(
+			section.rows[1].values[section.keys.indexOf("V")],
+			schema === "snow_huandao" ? "出" : "时",
+		);
+		const notes = section.notes.join("\n");
+		assert.match(notes, /＋后为后备匹配字/u);
+		assert.match(notes, /全部未命中才按「默认追加」补字/u);
+		assert.match(notes, /单声母＋Shift＋连接键：三键，441/u);
+		assert.match(notes, /两码核心＋Shift＋连接键已是四键/u);
+		assert.match(notes, /长入口不保证高频填满或互斥/u);
 	}
 });
 

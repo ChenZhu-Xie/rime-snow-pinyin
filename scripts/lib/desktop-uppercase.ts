@@ -97,12 +97,15 @@ export function uppercaseSections(schema: string): UppercaseSection[] {
 					values: keys.map((key) => matchingBuckets(configurationKeys[key])),
 				},
 				{
-					label: "兜底追加",
+					label: "默认追加",
 					values: keys.map((key) => configurationKeys[key].default),
 				},
 			],
 			notes: [
-				"同格并列字为同桶竞争；→ 前桶无完整匹配才查下一桶；＋为补缺字，短码联合分配优先。",
+				"同格并列字为同桶竞争；→ 表示依次回退；＋后为后备匹配字。",
+				"短入口的推荐首选优先；后备匹配仅收录合格二字词；全部未命中才按「默认追加」补字。",
+				"单声母＋Shift＋连接键：三键，441 个高频二字词首选。",
+				"两码核心＋Shift＋连接键已是四键，可直接用标准词码；长入口不保证高频填满或互斥。",
 				"合法核心后按大写键先预览，可补辅；空格／回车／选词数字确认。裸四声母的大写长词续写仍保留。",
 			],
 		});

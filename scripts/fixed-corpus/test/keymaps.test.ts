@@ -1077,6 +1077,20 @@ test("大写表完整位于键位图底部图例之后，手机详情保留全�
 				),
 				section.keys,
 			);
+			// 后备字变多时，默认追加仍须留在本格内，不能压到下一排。
+			for (const cell of detail.matchAll(
+				/<g data-uppercase-key="([A-Z])">([\s\S]*?)<\/g>/gu,
+			)) {
+				const rect = cell[2].match(
+					/<rect x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"/u,
+				)!;
+				const bottom = Number(rect[1]) + Number(rect[2]);
+				for (const text of cell[2].matchAll(/<text x="[\d.]+" y="([\d.]+)"/gu))
+					assert.ok(
+						Number(text[1]) <= bottom - 8,
+						`${image}/${cell[1]} 文字越过键格下边缘`,
+					);
+			}
 			const png = readFileSync(join(root, `lua/snow/keymaps/${image}.png`));
 			assert.equal(png.readUInt32BE(16), 1100);
 			assert.ok(png.readUInt32BE(20) >= 590);

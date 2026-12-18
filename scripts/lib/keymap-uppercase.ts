@@ -150,11 +150,34 @@ export function uppercaseDetailSvg(schema: string, kind: string): string {
 		);
 	text(24, 34, `${name} · ${section.title}`, 23);
 	const columns = 7,
-		cellWidth = 142,
-		rowHeight = section.kind === "connectors" ? 156 : 136;
+		cellWidth = 142;
+	// 同排取最高单元格，后备字换行后仍给默认追加留出完整空间。
+	const rowHeights = Array.from(
+		{ length: Math.ceil(section.keys.length / columns) },
+		(_, row) =>
+			Math.max(
+				136,
+				...section.keys
+					.slice(row * columns, (row + 1) * columns)
+					.map(
+						(_, i) =>
+							62 +
+							section.rows.reduce(
+								(height, entry) =>
+									height +
+									26 +
+									23 * lines(entry.values[row * columns + i], 5.2).length,
+								0,
+							),
+					),
+			),
+	);
 	for (const [index, key] of section.keys.entries()) {
+		const row = Math.floor(index / columns);
+		const rowHeight = rowHeights[row];
 		const x = 24 + (index % columns) * cellWidth,
-			y = 54 + Math.floor(index / columns) * rowHeight;
+			y =
+				54 + rowHeights.slice(0, row).reduce((sum, height) => sum + height, 0);
 		parts.push(
 			`<g data-uppercase-key="${key}"><rect x="${x}" y="${y}" width="${cellWidth - 6}" height="${rowHeight - 8}" rx="8" fill="#eef3f6" stroke="#b7cbd6"/>`,
 		);
@@ -171,7 +194,7 @@ export function uppercaseDetailSvg(schema: string, kind: string): string {
 		}
 		parts.push("</g>");
 	}
-	let y = 54 + Math.ceil(section.keys.length / columns) * rowHeight + 10;
+	let y = 64 + rowHeights.reduce((sum, height) => sum + height, 0);
 	for (const note of section.notes)
 		for (const line of lines(note, 66)) {
 			text(24, y + 18, line, 15, "#5a6e77");
