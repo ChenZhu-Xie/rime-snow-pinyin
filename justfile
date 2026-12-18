@@ -84,6 +84,10 @@ connector-shortcuts *args:
 audit-connectors *args:
     bun scripts/audit-connector-allocation.ts {{args}}
 
+# 离线实验：同键 fallback 字和 441 个单声母连接入口；只写研究输出，不运行 Rime。
+study-connector-fallbacks output="output/connector-fallback-study":
+    bun scripts/experiments/study-connector-fallbacks.ts "{{output}}"
+
 # 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}
