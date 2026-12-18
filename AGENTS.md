@@ -46,7 +46,7 @@
 
 主包五套、extra 六套，full 为十一套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
 
-运行时索引通过 `bun scripts/prepare-runtime-assets.ts` 重建；`send` 的 `lua/snow/brackets/*.txt` 和 `lua/snow/connectors/*.txt` 只随安装包分发，`main` 保留原有快照。鸿蒙七款主题通过 `bun scripts/generate-skins.ts output/skins/chaoyue --backend chaoyue` 生成，结构及静态交互由回归测试验证，真机导入与操作另验，见 [docs/chaoyue-skins.md](docs/chaoyue-skins.md)。
+运行时索引通过 `bun scripts/prepare-runtime-assets.ts` 重建；`send` 的 `lua/snow/brackets/*.txt` 和 `lua/snow/connectors/*.txt` 只随安装包分发，`main` 保留原有快照。鸿蒙九款主题通过 `bun scripts/generate-skins.ts output/skins/chaoyue --backend chaoyue` 生成，结构及静态交互由回归测试验证，真机导入与操作另验，见 [docs/chaoyue-skins.md](docs/chaoyue-skins.md)。
 
 ## Releases
 
@@ -131,13 +131,13 @@ bun run --cwd scripts check:format    # 检查格式
 
 ### 皮肤
 
-`bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|chaoyue|all] [--trime-toolbar-width 按键总宽度dp]` 生成七组皮肤，默认后端为 `all`，输出到调用目录的 `output/skins/hamster/`、`output/skins/trime/` 和 `output/skins/chaoyue/`。单后端输出直接放在指定目录；显式指定 `--backend hamster` 且省略输出目录时，会写入供 iOS 元书使用的 `~/Library/Mobile Documents/iCloud~com~ihsiao~apps~Hamster3/Documents/Skins/`。为 Android 生成皮肤或审阅产物时显式指定目录，例如 `bun scripts/generate-skins.ts /tmp/snow-skins`。
+`bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|chaoyue|all] [--trime-toolbar-width 按键总宽度dp]` 生成九组皮肤，默认后端为 `all`，输出到调用目录的 `output/skins/hamster/`、`output/skins/trime/` 和 `output/skins/chaoyue/`。单后端输出直接放在指定目录；显式指定 `--backend hamster` 且省略输出目录时，会写入供 iOS 元书使用的 `~/Library/Mobile Documents/iCloud~com~ihsiao~apps~Hamster3/Documents/Skins/`。为 Android 生成皮肤或审阅产物时显式指定目录，例如 `bun scripts/generate-skins.ts /tmp/snow-skins`。
 
 布局、配色和共用类型分别在 `skin/layouts.ts`、`skin/palette.ts`、`skin/types.ts`；元书输入法（iOS、Android）与同文（Android）后端分别在 `skin/hamster.ts`、`skin/trime.ts`。元书输入法输出两平台共用的皮肤目录、亮暗预览 `demo.png` 和 `.cskin`，系统图标通过 `{ ios, android }` 映射，打包依赖系统 `zip`；`.cskin` 内必须只有一个与皮肤同名的根目录。同文每组输出一份 `.trime.yaml`，复用内置 `trime.yaml` 样式和安卓键表，工具栏采用新版配置。
 
 九份键位图由 `skin/keymaps.ts` 注入每套移动皮肤：元书上滑工具栏“中文”、同文长按“中文”进入统一选择页，点击图片返回主键盘。元书将 PNG 和同名图片描述文件复制到明暗 `resources/`，同文将 PNG 复制到发布包的 `backgrounds/`；不要把移动端 `e`／`v` 单击改成切页动作。
 
-同文工具栏依次为菜单、常用语、剪贴板、编辑、中文、ABC、收起，默认七键各 50 dp、总宽 350 dp；菜单靠左，其余键靠右。窄屏或悬浮键盘用 `--trime-toolbar-width` 调整按键总宽度，例如 `315` 对应七键各 45 dp。CI 按输入法发布 `snow-pinyin-skins-hamster.zip`（七份 `.cskin`，本机 `--backend hamster` 仍同时生成供 iCloud 同步的展开目录）和 `snow-pinyin-skins-trime.zip`（主题文件），由 `.github/workflows/release.yml` 打包。
+同文工具栏依次为菜单、常用语、剪贴板、编辑、中文、ABC、收起，默认七键各 50 dp、总宽 350 dp；菜单靠左，其余键靠右。窄屏或悬浮键盘用 `--trime-toolbar-width` 调整按键总宽度，例如 `315` 对应七键各 45 dp。CI 按输入法发布 `snow-pinyin-skins-hamster.zip`（九份 `.cskin`，本机 `--backend hamster` 仍同时生成供 iCloud 同步的展开目录）和 `snow-pinyin-skins-trime.zip`（主题文件），由 `.github/workflows/release.yml` 打包。
 
 桌面键位图 helper 位于 `tools/keymap-helper/`，直接渲染 `lua/snow/keymaps/*.svg`，禁止恢复 PowerShell/WPF 脚本。发布工作流分别编译 Windows、macOS、Linux GUI 二进制并注入 `lua/snow/bin/`；Lua 仅在空输入、中文模式下写命令文件。修改后至少运行 helper 的 `cargo test`、键位图固定语料测试和皮肤实际生成。
 

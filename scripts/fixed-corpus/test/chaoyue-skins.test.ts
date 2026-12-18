@@ -11,6 +11,7 @@ import {
 	validateChaoyueTheme,
 	writeChaoyueBundle,
 } from "../../skin/chaoyue";
+import { generateChaoyueColorProbe } from "../../generate-chaoyue-color-probe";
 import { keymapSchemes, withKeymaps } from "../../skin/keymaps";
 
 const directory = rootPath("output/chaoyue-validation");
@@ -30,9 +31,9 @@ beforeAll(() => {
 	bundle = writeChaoyueBundle(directory, skins);
 }, 120_000);
 
-test("七款独立主题及合集均可回读，主题内不夹带方案或全局用户配置", () => {
+test("九款独立主题及合集均可回读，主题内不夹带方案或全局用户配置", () => {
 	const archives = unzipSync(bundle.archive);
-	expect(skins).toHaveLength(7);
+	expect(skins).toHaveLength(9);
 	expect(
 		Object.keys(archives)
 			.filter((name) => name.endsWith(".zip"))
@@ -167,6 +168,46 @@ test("亮暗配色独立，无刻只隐藏输入键，导航和图片保持可�
 		]);
 	}
 });
+
+test("指定键样式同时绑定布局和动作名，回退配色及固顶选单均有入口", () => {
+	for (const { theme } of skins) {
+		expect(theme.preset_color_schemes.default).toEqual(
+			theme.preset_color_schemes.light,
+		);
+		for (const key of theme.preset_keyboards.default.keys.slice(0, -6)) {
+			expect(theme.preset_keys[key.click].name).toBe(key.name);
+			expect(
+				theme.preset_color_schemes.light.specified_name[key.name],
+			).toBeDefined();
+		}
+		const controls = theme.preset_keyboards.keymaps.keys.slice(9, 12);
+		expect(controls.map((key) => theme.preset_keys[key.click].send)).toEqual([
+			"F4",
+			"Escape",
+			"Eisu_toggle",
+		]);
+		const settings = theme.preset_keyboards.default.keys.at(-6)!;
+		expect(theme.preset_keys[settings.long_click![0]].send).toBe("F4");
+	}
+});
+
+test("独立配色探针区分布局名、动作名、RGB、ARGB、PNG 与官方键名", () => {
+	const probe = generateChaoyueColorProbe(join(directory, "probe"));
+	const theme = validateChaoyueTheme(unzipSync(probe.archive), probe.id);
+	const keys = theme.preset_keyboards.default.keys;
+	const styles = theme.preset_color_schemes.light.specified_name;
+	expect(theme.preset_keys[keys[1].click].name).toBeUndefined();
+	expect(styles[keys[1].name].key_back_color).toBe(0xef9a9a);
+	expect(styles[keys[2].name]).toBeUndefined();
+	expect(styles[theme.preset_keys[keys[2].click].name!].key_back_color).toBe(
+		0xa5d6a7,
+	);
+	expect(styles[keys[3].name].key_back_color).toBe(0x90caf9);
+	expect(styles[keys[4].name].key_back_color).toBe(0xffffcc80);
+	expect(styles[keys[5].name].key_back_image).toBe("res/probe-yellow.png");
+	expect(theme.preset_keys[keys[6].click].send).toBe("g");
+	expect(styles.return.key_back_color).toBe(0xce93d8);
+}, 30_000);
 
 test("缺图、失效跳转、错误动作及越界按键行都拒绝进入安装包", () => {
 	const skin = skins[0];

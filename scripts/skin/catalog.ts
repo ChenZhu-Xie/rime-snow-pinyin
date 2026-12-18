@@ -1,5 +1,6 @@
 import { jiandao, qpkr, qwerty, qwrt, shufu } from "./layouts";
 import type { KeyboardCollection } from "./types";
+import { huandaoToned, liandaoToned } from "./toned-layouts";
 
 const general = {
 	colorful: false,
@@ -57,6 +58,36 @@ export const skinCatalog: {
 		name: "键道 35 键・无刻",
 		keyboards: {
 			pinyin: { ...landao, label: false },
+			alphabetic: general,
+			numeric: symbols,
+			symbolic: symbols,
+		},
+	},
+	{
+		id: "snow_liandao35",
+		name: "莲道七列・韵调对齐",
+		keyboards: {
+			pinyin: {
+				colorful: true,
+				label: true,
+				keyInfos: liandaoToned,
+				specialCharacters: "avuio",
+			},
+			alphabetic: general,
+			numeric: symbols,
+			symbolic: symbols,
+		},
+	},
+	{
+		id: "snow_huandao35",
+		name: "鹮道七列・韵调对齐",
+		keyboards: {
+			pinyin: {
+				colorful: true,
+				label: true,
+				keyInfos: huandaoToned,
+				specialCharacters: "aeuio",
+			},
 			alphabetic: general,
 			numeric: symbols,
 			symbolic: symbols,

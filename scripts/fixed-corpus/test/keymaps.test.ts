@@ -188,6 +188,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			["四拼", "莲道", "鹮道"],
 			["键道", "兰道", "鹤道"],
 			["三拼", "兰拼", "鹤拼"],
+			["选单·固顶", "关闭选单", "返回键盘"],
 		],
 	);
 	const mobileImageKey = keyboards.keymap_snow_sipin.keyInfos[0][0] as {
@@ -227,7 +228,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 		...keyboards.keymaps,
 		dark: false,
 	});
-	for (const key of keyboards.keymaps.keyInfos.flat()) {
+	for (const key of keyboards.keymaps.keyInfos.slice(0, 3).flat()) {
 		assert.equal(
 			(hamsterMenu[key.action] as { size: { width: string } }).size.width,
 			"1/3",
@@ -255,7 +256,11 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 		]),
 		keyboards.keymaps.keyInfos
 			.flat()
-			.map((key) => [key.label, 100 / 3, `${key.image}.png`]),
+			.map((key) => [
+				key.label,
+				100 / 3,
+				key.image ? `${key.image}.png` : "fn_back",
+			]),
 	);
 	assert.equal(
 		trime.tool_bar.buttons.find(
@@ -274,10 +279,23 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	assert.equal(trime.preset_keys[trimeImageKey.long_click].select, undefined);
 	const sipinSelector = trime.preset_keyboards.keymaps.keys[0].click;
 	assert.equal(trime.preset_keys[sipinSelector].label, "四拼");
-	const lastKey = trime.preset_keyboards.keymaps.keys.at(-1);
+	const lastKey = trime.preset_keyboards.keymaps.keys[8];
 	assert.ok(lastKey);
 	assert.equal(trime.preset_keys[lastKey.click].label, "鹤拼");
 	assert.equal(lastKey.swipe_up, undefined);
+	const controls = trime.preset_keyboards.keymaps.keys.slice(9);
+	assert.deepEqual(
+		controls.map((key) => trime.preset_keys[key.click].send),
+		["F4", "Escape", "Eisu_toggle"],
+	);
+	assert.equal(trime.preset_keys[controls[2].click].select, "pinyin");
+	for (const [key, event] of [
+		["*F4", "F4"],
+		["*Escape", "Escape"],
+	])
+		assert.deepEqual((hamsterMenu[key] as { action: unknown }).action, {
+			sendKeys: event,
+		});
 	assert.equal(lastKey.swipe_down, undefined);
 });
 
