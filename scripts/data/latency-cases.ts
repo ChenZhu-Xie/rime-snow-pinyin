@@ -610,7 +610,7 @@ LATENCY_CASES.snow_hedao.push(
 	{
 		id: "pending-ordered-V",
 		keys: "sV",
-		page: "岁时",
+		page: "随时",
 		source: "docs/connector-trial.md",
 	},
 );
