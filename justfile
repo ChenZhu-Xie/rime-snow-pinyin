@@ -96,6 +96,10 @@ study-connector-one-fallback output="output/connector-one-fallback-bracket-exclu
 study-connector-fill-441 output="output/connector-fill-441":
     bun scripts/experiments/study-connector-one-fallback.ts "{{output}}" --fill-441
 
+# 保持 441 满覆盖和逐键字数，优化可构成的整批二字词。
+study-connector-wordsets output="output/connector-wordset-optimized":
+    bun scripts/experiments/study-connector-one-fallback.ts "{{output}}" --fill-441 --optimize-wordsets
+
 # 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}

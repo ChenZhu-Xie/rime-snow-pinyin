@@ -14,6 +14,7 @@ import {
 } from "./connector-one-fallback-core";
 import type { FallbackPools, FallbackWord } from "./connector-fallback-core";
 import { fillConnectorRoles } from "./connector-fill-441";
+import { optimizeConnectorWordSets } from "./connector-wordset-optimization";
 
 const initials = "bpmfdtnlgkhjqwvxrzcsy";
 const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
@@ -55,7 +56,13 @@ function better(a: number[], b: number[]) {
 	return false;
 }
 
-export function runOneFallbackStudy(destination: string, fill441 = false) {
+export function runOneFallbackStudy(
+	destination: string,
+	fill441 = false,
+	optimizeWordSets = false,
+) {
+	if (optimizeWordSets && !fill441)
+		throw new Error("整批词优化必须从 --fill-441 满覆盖提案开始");
 	const out = resolve(destination);
 	if (existsSync(join(out, "study.json")))
 		throw new Error(`禁止覆盖旧研究结果：${out}`);
@@ -76,6 +83,7 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 		"scripts/experiments/connector-one-fallback-core.ts",
 		"scripts/experiments/study-connector-one-fallback.ts",
 		"scripts/experiments/connector-fill-441.ts",
+		"scripts/experiments/connector-wordset-optimization.ts",
 	])
 		read(file, sources);
 	const lexicon = new Map<string, Lexeme>();
@@ -211,6 +219,7 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 				existing.add(id);
 				fallback = combine(fallback, byChar.get(id) ?? new Map());
 			}
+		const fixedFallback = fallback;
 		const baseline = allocateGoodThenFallback(base, new Map(), reserved);
 		const existingOnly = allocateGoodThenFallback(base, fallback, reserved);
 		const additions: Array<{
@@ -312,7 +321,51 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 				});
 			}
 		}
-		const plan = expanded?.plan ?? beforeExpansion;
+		const coveragePlan = expanded?.plan ?? beforeExpansion;
+		const beforeWordSetAdditions = additions.map((row) => ({ ...row }));
+		const wordSetOptimization = optimizeWordSets
+			? optimizeConnectorWordSets(
+					base,
+					fixedFallback,
+					byChar,
+					new Set(additions.map((row) => `${row.key}:${row.char}`)),
+					schema === "snow_huandao" ? new Set() : new Set(["v:识"]),
+					reserved,
+					targets,
+					locked,
+					(step) =>
+						console.log(
+							`${schema}: ${step.removed} → ${step.added}; full wordset=${step.words}, weight sum=${step.weightSum}`,
+						),
+				)
+			: null;
+		if (wordSetOptimization) {
+			const previous = new Map(
+				additions.map((row) => [`${row.key}:${row.char}`, row]),
+			);
+			additions.splice(0);
+			for (const id of wordSetOptimization.selectedRoles) {
+				const [key, char] = id.split(":");
+				additions.push(
+					previous.get(id) ?? {
+						key,
+						char,
+						readings: [...roleReadings.get(id)!].sort(),
+						reason: "whole-two-character-wordset-frequency",
+						newPathsExcluded: [...byChar.get(id)!.keys()].filter(
+							(code) => !base.has(code),
+						).length,
+					},
+				);
+			}
+			for (const key of initials)
+				if (
+					additions.filter((row) => row.key === key).length !==
+					beforeWordSetAdditions.filter((row) => row.key === key).length
+				)
+					throw new Error(`${schema}/${key}：整批词优化改变了逐键字数预算`);
+		}
+		const plan = wordSetOptimization?.plan ?? coveragePlan;
 		const words = new Set([...plan.selected.values()].map((row) => row.word));
 		if (
 			[...words].some(
@@ -374,9 +427,11 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 		}));
 		const result = {
 			schema,
-			status: fill441
-				? "offline-fill-441-proposal-excluding-bracket"
-				: "offline-one-character-proposal-excluding-bracket",
+			status: optimizeWordSets
+				? "offline-full-wordset-frequency-proposal"
+				: fill441
+					? "offline-fill-441-proposal-excluding-bracket"
+					: "offline-one-character-proposal-excluding-bracket",
 			bracketFirsts: Object.fromEntries(bracketFirsts),
 			reservedWords: [...reserved].sort(),
 			additions,
@@ -384,6 +439,24 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 			existingRolesOnly: metrics(existingOnly),
 			proposed: metrics(plan),
 			all441Filled: [...targets].every((code) => plan.selected.has(code)),
+			wordSetOptimization: wordSetOptimization
+				? {
+						before: wordSetOptimization.before,
+						after: wordSetOptimization.after,
+						steps: wordSetOptimization.steps,
+						converged: wordSetOptimization.converged,
+						maxRounds: wordSetOptimization.maxRounds,
+						beforeAdditions: beforeWordSetAdditions,
+						beforeFirsts: [...coveragePlan.selected].map(([code, row]) => ({
+							code,
+							word: row.word,
+							weight: row.weight,
+						})),
+						vocabulary: wordSetOptimization.vocabulary,
+						perKey: wordSetOptimization.perKey,
+						roleDetails: wordSetOptimization.roleDetails,
+					}
+				: null,
 			lockedAssignments: fill441 ? Object.fromEntries(locked) : {},
 			oneCharacterBeforeExpansion: metrics(beforeExpansion),
 			expansionSteps: expanded?.steps ?? [],
@@ -397,6 +470,47 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 			rows,
 		};
 		results.push(result);
+		if (wordSetOptimization) {
+			writeFileSync(
+				join(out, `${schema}-per-key-wordsets.tsv`),
+				[
+					"大写键\t原新增字\t优化新增字\t整批词数前\t整批词数后\t权重和前\t权重和后\t新增高权重词示例\t失去的词示例",
+					...wordSetOptimization.perKey.map((row) =>
+						[
+							row.key,
+							row.beforeRoles.map((id) => id.split(":")[1]).join("、"),
+							row.afterRoles.map((id) => id.split(":")[1]).join("、"),
+							row.before.words,
+							row.after.words,
+							row.before.weightSum,
+							row.after.weightSum,
+							row.gainedExamples
+								.map((v) => `${v.word}:${v.weight}`)
+								.join(" / "),
+							row.lostExamples.map((v) => `${v.word}:${v.weight}`).join(" / "),
+						].join("\t"),
+					),
+				].join("\n") + "\n",
+			);
+			writeFileSync(
+				join(out, `${schema}-role-vocabulary.tsv`),
+				[
+					"大写键\t连字\t原提案选用\t新提案选用\t二字词\t参考权重",
+					...wordSetOptimization.roleDetails.flatMap((role) =>
+						role.vocabulary.map((entry) =>
+							[
+								role.id[0].toUpperCase(),
+								role.id.split(":")[1],
+								role.before ? "是" : "否",
+								role.after ? "是" : "否",
+								entry.word,
+								entry.weight,
+							].join("\t"),
+						),
+					),
+				].join("\n") + "\n",
+			);
+		}
 		writeFileSync(
 			join(out, `${schema}-one-fallback.json`),
 			JSON.stringify(result, null, 2) + "\n",
@@ -436,7 +550,11 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 	}
 	const report = {
 		kind: "research-only-not-production-config",
-		mode: fill441 ? "fill-441" : "one-character",
+		mode: optimizeWordSets
+			? "full-wordset-frequency"
+			: fill441
+				? "fill-441"
+				: "one-character",
 		quality: { minimumGoodWordWeight, excluded: [...excludedFallbackWords] },
 		limits: [
 			"不运行 Rime，不修改默认字、[ 或生产字桶",
@@ -447,6 +565,12 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 			"未解决入口保留自然输入并标记，不以生僻词虚报完成",
 			"SS／SSB 在提案采纳后以最终连接首选保留集重算",
 			"参考词典权重不是使用概率，覆盖不等于实际省键或误打改善",
+			...(optimizeWordSets
+				? [
+						"固定每键后备字数，一换一选择提高全部可能二字词的去重参考权重和，非单独441首选评分；原角色不动",
+						"全词集指标未应用原角色桶优先级或六候选截断，属于词库可构成潜力，不等于真实可达首选",
+					]
+				: []),
 		],
 		sources,
 		results,
@@ -456,7 +580,11 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 		JSON.stringify(report, null, 2) + "\n",
 	);
 	const markdown = [
-		fill441 ? "# 排除 [ 的 441 桶补齐实验" : "# 排除 [ 的每键一字补缺实验",
+		optimizeWordSets
+			? "# 保持 441 的整批二字词选优"
+			: fill441
+				? "# 排除 [ 的 441 桶补齐实验"
+				: "# 排除 [ 的每键一字补缺实验",
 		"",
 		"先匹配原有好词，再补缺；保留全部初始好词集合。只输出离线提案，不修改生产配置。",
 		"",
@@ -479,6 +607,24 @@ export function runOneFallbackStudy(destination: string, fill441 = false) {
 			: "",
 		"",
 	];
+	if (optimizeWordSets) {
+		markdown.push(
+			"",
+			"|方案|整批去重词数 前→后|参考权重和 前→后|≥十万词数 前→后|≥三十万词数 前→后|接受替换数|",
+			"|---|---:|---:|---:|---:|---:|",
+		);
+		for (const [i, row] of results.entries()) {
+			const change = row.wordSetOptimization!;
+			markdown.push(
+				`|${names[i]}|${change.before.words}→${change.after.words}|${change.before.weightSum}→${change.after.weightSum}|${change.before.atLeast100k}→${change.after.atLeast100k}|${change.before.atLeast300k}→${change.after.atLeast300k}|${change.steps.length}|`,
+			);
+		}
+		markdown.push(
+			"",
+			"词集包含同键字能构成的全部合格二字词，同词跨读音与编码取最高权重一次。未模拟原桶遮挡和六项菜单截断，因此不能把整批词权重改善称为实测可达首选或省键改善。",
+			"",
+		);
+	}
 	writeFileSync(join(out, "report.md"), markdown.join("\n"));
 	return report;
 }
@@ -487,4 +633,5 @@ if (import.meta.main)
 		process.argv[2] ??
 			rootPath("output/connector-one-fallback-bracket-excluded"),
 		process.argv.includes("--fill-441"),
+		process.argv.includes("--optimize-wordsets"),
 	);
