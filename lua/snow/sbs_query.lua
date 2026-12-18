@@ -12,6 +12,7 @@ local profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 24 or 0
 ---@field reusable boolean
 ---@field views table<string, SbsQueryView>
 ---@field view_keys string[]
+---@field scanned integer
 
 ---@class SbsQueryRow
 ---@field candidate Candidate
@@ -23,6 +24,7 @@ local profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 24 or 0
 ---@field rows SbsQueryRow[]
 ---@field scanned integer
 ---@field exhausted boolean
+---@field reusable boolean
 
 ---@class SbsQueryCache
 ---@field entries table<string, SbsQueryEntry>
@@ -51,7 +53,12 @@ end
 function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
-  if not entry or not entry.reusable then
+  local previous_view = entry and prefix and matches and entry.views[prefix]
+  -- 原桶超过留存上限后，仍可重放完整保留的稀疏视图；未读完时只从同一原生游标继续。
+  -- 未缓存的新前缀必须重开，不能跨过没有留存的原始候选。
+  local replay_view = previous_view and previous_view.reusable
+      and (previous_view.exhausted or previous_view.scanned == entry.scanned)
+  if not entry or not entry.reusable and not replay_view then
     if profile_remaining > 0 then
       io.stderr:write(string.format("word_query profile reopen proxy=%s prefix=%s retained=%d reusable=%s\n",
         proxy, prefix or "", entry and #entry.rows or 0, tostring(entry and entry.reusable)))
@@ -60,7 +67,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
     local translation = native:query(proxy, segment)
     if not translation then return nil end
     entry = { translation = translation, iterator = translation:iter(), rows = {},
-      exhausted = false, reusable = true, views = {}, view_keys = {} }
+      exhausted = false, reusable = true, views = {}, view_keys = {}, scanned = 0 }
     cache.entries[key] = entry
   end
   for index, value in ipairs(cache.keys) do
@@ -74,7 +81,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   if prefix and matches then
     view = current.views[prefix]
     if not view then
-      view = { rows = {}, scanned = 0, exhausted = false }
+      view = { rows = {}, scanned = 0, exhausted = false, reusable = true }
       current.views[prefix] = view
     end
     for position, value in ipairs(current.view_keys) do
@@ -96,7 +103,8 @@ function query.open(cache, native, proxy, segment, prefix, matches)
         return nil
       end
       row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
-      -- 极大词桶继续完整迭代，只停止留存；下一次查询重新打开，不能截断候选。
+      current.scanned = position
+      -- 极大词桶只停止原始留存，不截断候选；稀疏视图按命中数量另行有界保存。
       if position <= 8192 then current.rows[position] = row else
         current.reusable = false
         if profile_remaining > 0 and position == 8193 then
@@ -119,7 +127,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
         if not raw then view.exhausted = true; return nil end
         if matches(raw.candidate, raw.memo) then
           row = raw
-          if view.scanned <= 8192 then view.rows[#view.rows + 1] = row end
+          if #view.rows < 8192 then view.rows[#view.rows + 1] = row else view.reusable = false end
         end
       end
     else

@@ -55,7 +55,9 @@ local state4, iterator4 = cache_query.open(cache, native, "R?G", segment)
 assert(queries == 5 and iterator4(state4).quality == 21, "commit/deletion invalidation must refresh native user weights")
 
 -- Storage cap bounds retained candidates, never the candidate stream itself.
+local large_queries = 0
 local large = { query = function()
+  large_queries = large_queries + 1
   local translation = { count = 0 }
   translation.iter = function() return function(actual)
     assert(actual == translation)
@@ -112,6 +114,37 @@ while huge_next(huge_state) do total = total + 1 end
 assert(total == 8200 and #cache.entries["0\tB?F"].views.all.rows == 8192,
   "前缀索引超过留存上限仍完整输出，不能截断候选")
 print("sbs_query.test.lua: prefix hits, per-entry metadata, eviction, invalidation and non-truncating filtered streams passed")
+
+-- 极大原桶的稀疏辅码命中不应因原始候选留存上限而每次重新扫描。
+cache_query.clear(cache)
+local before_large = large_queries
+local function sparse_tail()
+  return cache_query.open(cache, large, "B?F", { start = 0 }, "tail", function(candidate)
+    return tonumber(candidate.text:sub(2)) >= 8198
+  end)
+end
+local tail_state, tail_next = sparse_tail()
+assert(tail_next(tail_state).text == "x8198")
+-- 只消费首项就重新打开；既要复用已命中项，也要继续原来的惰性迭代。
+local replay_state, replay_next = sparse_tail()
+assert(replay_next(replay_state).text == "x8198")
+assert(replay_next(replay_state).text == "x8199")
+assert(replay_next(replay_state).text == "x8200" and replay_next(replay_state) == nil)
+assert(large_queries == before_large + 1, "稀疏视图应复用原桶迭代，而非每次重开")
+local done_state, done_next = sparse_tail()
+assert(done_next(done_state).text == "x8198" and done_next(done_state).text == "x8199")
+assert(done_next(done_state).text == "x8200" and done_next(done_state) == nil)
+assert(large_queries == before_large + 1, "已完成稀疏视图可以直接重放")
+assert(#cache.entries["0\tB?F"].rows == 8192 and #cache.entries["0\tB?F"].views.tail.rows == 3)
+local other_state, other_next = cache_query.open(cache, large, "B?F", { start = 0 }, "other", function(candidate)
+  return candidate.text == "x1" or candidate.text == "x8200"
+end)
+assert(other_next(other_state).text == "x1" and other_next(other_state).text == "x8200" and other_next(other_state) == nil)
+assert(large_queries == before_large + 2, "越过原始留存上限后，未缓存的新前缀必须重新查询")
+cache_query.clear(cache)
+local invalidated_state, invalidated_next = sparse_tail()
+assert(invalidated_next(invalidated_state).text == "x8198" and large_queries == before_large + 3,
+  "学习失效仍须清掉稀疏视图，重新读取原生候选")
 
 local ordinary = cache_query.new(3)
 for _, proxy in ipairs({ "rg kn", "r g kn", "R G K N" }) do
