@@ -219,6 +219,8 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 		snow_home: { label: "中文", send: "Eisu_toggle", select: "default" },
 		snow_english: { label: "ABC", send: "Eisu_toggle", select: "english" },
 		snow_number: { label: "数符", send: "Eisu_toggle", select: "number" },
+		snow_toned_number: { label: "123", send: "Eisu_toggle", select: "number" },
+		snow_ascii_mode: functionAction("中/英", "rime.switches", "ascii_mode"),
 		snow_editor: { label: "编辑", send: "Eisu_toggle", select: "editor" },
 		snow_settings: {
 			label: "设置",
@@ -379,11 +381,14 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			if (Math.abs(consumed - 100) > 0.00001)
 				throw new Error(`${id} 第 ${rowNumber + 1} 行宽度不是 100%`);
 		}
+		// 带调主键盘沿用群友原包的功能入口及位置；查图等页面保留返回中文页。
+		const tonedMain =
+			id === "pinyin" && config.keyInfos.flat().some((key) => key.keycap);
 		const navigation = [
 			"snow_settings",
 			"snow_editor",
-			"snow_home",
-			"snow_english",
+			tonedMain ? "snow_ascii_mode" : "snow_home",
+			tonedMain ? "snow_toned_number" : "snow_english",
 			keyboards.keymaps ? "snow_keymaps" : "snow_number",
 			"snow_hide",
 		];

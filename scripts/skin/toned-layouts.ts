@@ -4,7 +4,7 @@ import type { KeyInfo } from "./types";
 // 借鉴 DSH「超越·速键七列 v1.3」的四行字母、双空格和七列功能行。
 // 只调整触屏位置，发送给 Rime 的物理字母及方案编码不变。
 export const tonedLetterRows = {
-	snow_liandao: ["qwertyp", "uaioj  ", "ksdfghl", "mxcvbnz"],
+	snow_liandao: ["qwertyp", "u ioj a", "ksdfghl", "mxcvbnz"],
 	snow_huandao: ["qwertyp", "u ikj o", "asdfghl", "zxcvbnm"],
 } as const;
 

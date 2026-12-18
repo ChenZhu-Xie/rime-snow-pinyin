@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { rootPath } from "../../lib/paths";
 import { skinCatalog } from "../../skin/catalog";
+import { withKeymaps } from "../../skin/keymaps";
 import { tonedLetterRows } from "../../skin/toned-layouts";
 import { makeHamsterSkin } from "../../skin/hamster";
 import { makeTrimeSkin } from "../../skin/trime";
@@ -23,6 +24,72 @@ for (const [schema, filename, maximum] of [
 	["snow_liandao", "snow-jiandao-toned-mapping.json", 6],
 	["snow_huandao", "snow-huandao-mapping.json", 7],
 ] as const) {
+	test(`${schema}：三前端保留群友双空格位置及七列功能行`, () => {
+		const config = withKeymaps(
+			skinCatalog.find((skin) => skin.id === `${schema}35`)!.keyboards,
+		);
+		const chaoyue = makeChaoyueTheme(config);
+		const trime = makeTrimeSkin("test", config);
+		const hamster = makeHamsterSkin({ ...config.pinyin, dark: false });
+		const row = (
+			hamster.keyboardLayout as { HStack: { subviews: { Cell: string }[] } }[]
+		)[1].HStack.subviews;
+		expect(
+			row.flatMap(({ Cell }, column) =>
+				(hamster[Cell] as { action: unknown }).action === "space"
+					? [column]
+					: [],
+			),
+		).toEqual([1, 5]);
+		for (const [keys, actions] of [
+			[chaoyue.preset_keyboards.default.keys, chaoyue.preset_keys],
+			[trime.preset_keyboards.pinyin.keys, trime.preset_keys],
+		] as const) {
+			expect(
+				keys
+					.slice(7, 14)
+					.flatMap((key, column) =>
+						actions[key.click].send === "space" ? [column] : [],
+					),
+			).toEqual([1, 5]);
+			expect(
+				keys.slice(28, 35).map((key) => {
+					const action = actions[key.click] as {
+						send?: string;
+						command?: string;
+						option?: string;
+					};
+					const aliases: Record<string, string> = {
+						SWITCH_CHARSET: "中英",
+						semicolon: ";",
+						comma: ",",
+						period: ".",
+						slash: "/",
+					};
+					return action.option === "ascii_mode" || action.send === "Eisu_toggle"
+						? "中英"
+						: (aliases[action.send ?? ""] ?? action.send);
+				}),
+			).toEqual(["中英", ";", ",", "BackSpace", ".", "/", "Return"]);
+		}
+		const navigation = chaoyue.preset_keyboards.default.keys
+			.slice(-6)
+			.map((key) => chaoyue.preset_keys[key.click]);
+		expect(navigation.map((action) => action.label)).toEqual([
+			"设置",
+			"编辑",
+			"中/英",
+			"123",
+			"键位图",
+			"收起",
+		]);
+		expect(navigation[2]).toMatchObject({
+			command: "rime.switches",
+			option: "ascii_mode",
+		});
+		expect(navigation[3].select).toBe("number");
+	});
+
 	test(`${schema}：七列覆盖全部字母、三调区对齐数达到现行码表上限`, () => {
 		const mapping = JSON.parse(
 			readFileSync(rootPath("config", filename), "utf8"),

@@ -16,6 +16,57 @@ import {
 	tonedKeycapImages,
 } from "../../skin/toned-keycaps";
 
+function luminance(color: string) {
+	const channels = color
+		.slice(1)
+		.match(/../g)!
+		.map((channel) => {
+			const value = Number.parseInt(channel, 16) / 255;
+			return value <= 0.04045
+				? value / 12.92
+				: ((value + 0.055) / 1.055) ** 2.4;
+		});
+	return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+}
+
+test("暗色五辅比同调普通键明亮，全部字母、声韵和字根保留可读对比", () => {
+	for (const schema of ["snow_liandao", "snow_huandao"] as const) {
+		const keys = [..."abcdefghijklmnopqrstuvwxyz"].map((key) =>
+			tonedKeyAppearance(schema, key, true),
+		);
+		const auxiliary = keys.filter((key) => key.auxiliary.stroke);
+		expect(auxiliary).toHaveLength(5);
+		for (const key of auxiliary) {
+			const ordinary = keys.filter(
+				(other) =>
+					!other.auxiliary.stroke && (!key.tones || other.tones === key.tones),
+			);
+			for (const other of ordinary)
+				expect(luminance(key.background)).toBeGreaterThan(
+					luminance(other.background),
+				);
+		}
+		for (const key of keys) {
+			const background = luminance(key.background);
+			expect(background).toBeGreaterThan(0.11);
+			for (const color of [
+				key.ink,
+				...[
+					...key.initials,
+					...key.finals,
+					...Object.values(key.auxiliary),
+				].map((label) => label.color),
+			]) {
+				const foreground = luminance(color);
+				expect(
+					(Math.max(foreground, background) + 0.05) /
+						(Math.min(foreground, background) + 0.05),
+				).toBeGreaterThanOrEqual(4.5);
+			}
+		}
+	}
+});
+
 test("三前端绑定各自方案的亮暗与按下键面，主字母仍为原生标签", () => {
 	for (const schema of ["snow_huandao", "snow_liandao"] as const) {
 		const configs = skinCatalog.find(

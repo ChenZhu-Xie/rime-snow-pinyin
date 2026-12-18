@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import UPNG from "upng-js";
 import { rootPath } from "../lib/paths";
+import { rainbow } from "./palette";
 import type { Config, KeyInfo } from "./types";
 
 export type TonedSchema = "snow_liandao" | "snow_huandao";
@@ -135,15 +136,40 @@ export function tonedKeyAppearance(
 	if (!source) throw new Error(`无效的带调键：${schema}/${key}`);
 	const result = structuredClone(source);
 	if (dark) {
-		result.background = mix(result.background, "#20252b", 0.72);
-		result.border = mix(result.border, "#e5e7ea", 0.25);
-		result.ink = mix(result.ink, "#ffffff", 0.6);
+		// 暗色沿用俏皮可爱的彩色键面，避免把浅色图混成灰色。
+		// 五辅独立提亮：鹮道兼韵辅键不能继承电脑亮色图的加深底色。
+		const toneColor = mix(
+			rainbow[
+				result.tones === "4"
+					? 5
+					: result.tones === "23"
+						? 3
+						: result.tones
+							? 2
+							: 6
+			].dark,
+			"#ffffff",
+			result.tones === "4"
+				? 0.06
+				: result.tones === "23"
+					? 0
+					: result.tones
+						? 0.02
+						: 0,
+		);
+		result.background = result.auxiliary.stroke
+			? mix(toneColor, "#ffffff", result.tones ? 0.04 : 0.08)
+			: toneColor;
+		result.border = result.auxiliary.stroke
+			? "#ecd18b"
+			: mix(toneColor, "#ffffff", 0.35);
+		result.ink = mix(result.ink, "#ffffff", 0.92);
 		for (const label of [
 			...result.initials,
 			...result.finals,
 			...Object.values(result.auxiliary),
 		])
-			label.color = mix(label.color, "#ffffff", 0.6);
+			label.color = mix(label.color, "#ffffff", 0.92);
 	}
 	return result;
 }
@@ -158,7 +184,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (!key.keycap) throw new Error("缺少带调方案");
 	const model = tonedKeyAppearance(key.keycap, key.action, dark);
 	const background = pressed
-		? mix(model.background, dark ? "#ffffff" : "#000000", dark ? 0.14 : 0.08)
+		? mix(model.background, "#000000", dark ? 0.12 : 0.08)
 		: model.background;
 	const text = (
 		label: InkLabel,
@@ -192,7 +218,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 			text(
 				{
 					text: model.tones === "01" ? "1/0" : [...model.tones].join("/"),
-					color: dark ? "#c8d4df" : "#516068",
+					color: dark ? "#f0f4f8" : "#516068",
 				},
 				131,
 				38,
@@ -264,7 +290,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 				),
 			);
 	}
-	const hint = dark ? "#b2bac3" : "#68717b";
+	const hint = dark ? "#edf0f4" : "#68717b";
 	if (key.down)
 		parts.push(
 			text({ text: `↓${key.downLabel ?? key.down}`, color: hint }, 8, 134, 9),

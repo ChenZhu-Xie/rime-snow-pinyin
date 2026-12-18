@@ -97,15 +97,18 @@ for (const variant of skinCatalog) {
 					);
 			}
 		}
-		for (const board of Object.values(theme.preset_keyboards)) {
+		for (const [boardId, board] of Object.entries(theme.preset_keyboards)) {
+			const tonedMain =
+				boardId === "default" &&
+				variant.keyboards.pinyin.keyInfos.flat().some((key) => key.keycap);
 			const navigation = board.keys
 				.slice(-6)
 				.map((key) => theme.preset_keys[key.click]);
 			expect(navigation.map((action) => action.label)).toEqual([
 				"设置",
 				"编辑",
-				"中文",
-				"ABC",
+				tonedMain ? "中/英" : "中文",
+				tonedMain ? "123" : "ABC",
 				"键位图",
 				"收起",
 			]);
