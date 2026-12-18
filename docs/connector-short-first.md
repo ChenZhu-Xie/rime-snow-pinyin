@@ -25,3 +25,25 @@
 运行 `bun scripts/optimize-short-connectors.ts --output-dir=output/connector-short-proposal` 生成离线提案；`--apply` 更新生产配置，`--check` 重新求解并核对配置。输出含每槽词语、权重、质量基准、后置字来源和变化清单。源数据更新导致冻结基准不可满足时停止，不自动降低质量门槛。
 
 配置应用后依次重建 `generate-connectors.ts`、`align-fixed-with-sipin.ts`、`generate-shortcut-owners.ts`、`generate-shenyun-hints.ts`、`audit-fixed-vocabulary.ts`、`generate-connector-doc.ts` 及三套 `generate-keymaps.ts --schema=…`，再生成三前端皮肤。`test:corpus` 包含优化器一致性和质量检查；真实候选仅由 GitHub Actions 的 librime 1.13.1／1.17.0 验证。覆盖包括全部 SS／SSB、441 个短连接首选、长入口自然首选，以及 `cJ／coJ` 同时保留「曾经」的回归。
+
+## 本轮验收
+
+三套生产数据在 `178ff598e4ee` 冻结，后续提交仅同步候选断言与性能场景预期。逐份下载并核验六份审计清单，全部批次退出成功，选中条数与预期条数一致，共 60,324 条真实候选检查。
+
+| 方案 | 每个内核的审计条数 | librime 1.13.1 | librime 1.17.0 | 产物来源 |
+| --- | ---: | --- | --- | --- |
+| 冰雪鹤道 | 9,786 | 通过 | 通过 | [审计运行](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50380507049) |
+| 冰雪鹤拼 | 10,152 | 通过 | 通过 | [审计运行及环境补跑](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50380514942) |
+| 冰雪鹮道 | 10,224 | 通过 | 通过 | [完整功能与审计运行](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50380522602) |
+
+前两组最初完整任务仍显示旧候选预期失败：重算后 `v` 的声声提示按新词频排序，冰雪鹤拼的「附后、力度、那不、又不」恢复自然优先级。精确更新断言后，分别只补跑受影响部署，未重复已通过的全量审计；[声声提示部署双内核补测](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50383058160)和[冰雪鹤拼候选优先级部署双内核补测](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50384212717)均通过。旧内核曾发生一次子模块 SSL 下载超时，仅补跑该失败任务，补跑产生的全量审计清单也已核验。
+
+本地通过优化器、分配器、短码与固定语料、工作流覆盖、TypeScript、生成物一致性检查及 Lua 纯模拟回归；桌面 helper 的 18 项 Rust 单测通过，三前端共 27 套皮肤生成成功，包内对应图片逐项核对一致。[Linux 皮肤与 helper CI](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50381282690)通过。
+
+[性能验收](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50386817114)在固定 librime 1.17.0、干净提交 `1b8138655284` 上串行执行三套全部 100 个场景，每场景 200 轮，共 89,600 次按键事件。逐项复核报告的场景及事件覆盖，三套重复反馈的 P50／P95／P99、各场景及按键位置 P99、首次最大反馈均满足原统一预算。首次与重复样本分别统计，不扣除 IPC，也未删除离群值。
+
+| 方案 | 场景数 | 重复 P50（ms） | 重复 P95（ms） | 重复 P99（ms） | 首次最大反馈（ms） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 冰雪鹤道 | 32 | 4.74 | 9.67 | 12.74 | 65.37 |
+| 冰雪鹤拼 | 32 | 4.70 | 10.81 | 14.35 | 65.36 |
+| 冰雪鹮道 | 36 | 4.34 | 11.10 | 14.94 | 41.88 |
