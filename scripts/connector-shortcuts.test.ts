@@ -67,13 +67,13 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 			),
 		).toBe(true);
 		if (schema !== "snow_huandao") {
-			expect(coverage.get("应该")).toBe("wG");
-			expect(coverage.get("比较")).toBe("bJ");
+			expect(coverage.get("有个")).toBe("wG");
+			expect(coverage.get("部件")).toBe("bJ");
 			if (schema === "snow_hedao") {
 				expect(coverage.get("并未")).toBe("bY");
 				expect(coverage.get("马上")).toBe("ma[");
 			} else {
-				expect(coverage.get("不想")).toBe("bY");
+				expect(coverage.get("把我")).toBe("bY");
 				expect(coverage.has("并未")).toBe(false);
 			}
 			expect(coverage.has("北外")).toBe(false);

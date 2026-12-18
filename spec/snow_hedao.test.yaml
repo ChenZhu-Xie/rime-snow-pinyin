@@ -280,9 +280,9 @@ deploy:
       - send: "cvo"
         assert: commit == nil and cand[1].text == "措施" and not cand[1].comment:find("📍", 1, true)
       - send: "wg"
-        assert: (commit == nil and cand[1].text == "一个" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "有关" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "wG"
-        assert: commit == nil and cand[1].text == "应该" and not cand[1].comment:find("📍", 1, true)
+        assert: commit == nil and cand[1].text == "有个" and not cand[1].comment:find("📍", 1, true)
       - send: "cvob"
         assert: commit == "措施"
       - send: "cv "
@@ -302,7 +302,7 @@ deploy:
       - send: "sV"
         assert: (commit == nil and cand[1].text == "随时" and cand[1].comment:find("__时", 1, true) == 1) or error(failure_probe())
       - send: "xY"
-        assert: commit == nil and cand[1].text == "除外" and cand[1].comment:find("__外", 1, true) == 1
+        assert: commit == nil and cand[1].text == "成为" and cand[1].comment:find("__为", 1, true) == 1
       - send: "xY{BackSpace}"
         assert: commit == nil and not cand[1].comment:find("_", 1, true)
       - send: "xY{Escape}"
@@ -310,11 +310,11 @@ deploy:
       - send: "xfY"
         assert: commit == nil and cand[1].comment:find("__外", 1, true) == 1
       - send: "xYb"
-        assert: commit == "除外"
+        assert: commit == "成为"
       - send: "xY "
-        assert: commit == "除外"
+        assert: commit == "成为"
       - send: "xY1"
-        assert: commit == nil and cand[1].text == "除外" and cand[1].comment:find("__外", 1, true) == 1
+        assert: commit == nil and cand[1].text == "成为" and cand[1].comment:find("__为", 1, true) == 1
       # SSSB 及逐步补辅：完整后置连接留在候选区。
       - send: "hxviW"
         assert: commit == nil and cand[1].text == "还是有" and cand[1].comment:find("__有", 1, true) == 1
@@ -367,26 +367,32 @@ deploy:
       - send: "hxviWeo{BackSpace}b"
         assert: commit == "还是有"
       - send: "wG"
-        assert: (commit == nil and cand[1].text == "应该" and cand[1].comment:find("__该", 1, true) == 1) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "有个" and cand[1].comment:find("__个", 1, true) == 1) or error(failure_probe())
       - send: "tG"
-        assert: (commit == nil and cand[1].text == "通过" and cand[1].comment:find("__过", 1, true) == 1) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "太高" and cand[1].comment:find("__高", 1, true) == 1) or error(failure_probe())
       - send: "jG"
-        assert: commit == nil and cand[1].text == "经过" and cand[1].comment:find("__过", 1, true) == 1
+        assert: commit == nil and cand[1].text == "几个" and cand[1].comment:find("__个", 1, true) == 1
       - send: "bR"
         assert: commit == nil and cand[1].text == "不让" and cand[1].comment:find("__让", 1, true) == 1
       # 同桶按词频竞争；首桶为空才进入后桶。
       - send: "baY"
-        assert: commit == nil and cand[1].text == "把为"
+        assert: commit == nil and cand[1].text == "把我"
       - send: "qxW"
         assert: commit == nil and cand[1].text == "摘要"
   connector_buckets:
     tests:
+      - send: "rV"
+        assert: commit == nil and cand[1].text == "认识" and cand[1].comment:find("__识", 1, true) == 1
+      - send: "fdB"
+        assert: commit == nil and cand[1].text == "分别"
+      - send: "fB"
+        assert: commit == nil and cand[1].text == "全部"
       - send: "besuauW{BackSpace}"
         assert: (commit == nil and tostring(#cand) == "0" and preedit == "besuau") or error(pair_probe())
       - send: "bY"
         assert: (commit == nil and cand[1].text == "并未" and cand[2].text == "必先") or error(pair_probe())
       - send: "bJ"
-        assert: (commit == nil and cand[1].text == "比较") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "部件") or error(pair_probe())
   sbs:
     tests:
       - send: rug

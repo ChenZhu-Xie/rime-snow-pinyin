@@ -1,8 +1,12 @@
 # 连字可构成的整批二字词选优
 
+本版已接入生产配置：`config/connector-trial.json` 的 `fallbackRoles` 保存审阅后的后备字及本读音，`config/connector-first-choices.json` 保存本轮联合分配首选和原有 `[` 首选。生成器逐项核对词典读音与编码，将指定二字词放入实际可见解析层，并继续限制每层六项；无法生成时直接报错。普通 SS／SSB、简码归属与空桶提示已按实际连接首选重新生成。真实 Rime 候选由 GitHub Actions 的两个 Mira 版本验证。
+
+后备角色仅补入符合五万门槛与通用资格的二字词；原角色的长词路由继续按原规则生成。固定分配保证三套各 441 个单声母连接入口首选互异且不占用 `[`，不承诺所有二码核心连接入口全局互异；新增长核心入口无法唯一分配时仍保留候选并由审计报告别名。
+
 本轮以 441 满覆盖提案为起点，固定各物理键的新增字数量和现有生产角色，仅同键一对一替换后备字。先排除 `[` 首选和明确弱词，沿用参考权重至少五万与通用词／基础补位资格；同词跨读音和编码路径只计最高权重一次，统计整批可能二字词的参考权重总量、十万／三十万以上词数。不是只按最终 441 个首选评分，也不是无限增加后备字。
 
-每个提案必须继续覆盖 441 个入口且首选不重复，保留初始好词集合和覆盖，鹤道／鹤拼锁定 `rV→认识` 及 V 后备字「识」。整批词库覆盖是静态容量代理，不能冒充当前可见首选、真实使用概率或连续输入省键。下游六项候选菜单、原角色桶遮挡及补辅交互仍须采用前用真实引擎独立验证。
+每个提案必须继续覆盖 441 个入口且首选不重复，保留初始好词集合和覆盖，鹤道／鹤拼锁定 `rV→认识` 及 V 后备字「识」。整批词库覆盖是静态容量代理，不能冒充当前可见首选、真实使用概率或连续输入省键。下表的词集指标仍是离线可构成潜力，不会因接入生产而变成真实引擎实测收益。
 
 执行：先测试整词去重计分、整批高频偏好、不可退化覆盖、保留 `[` 与锁定位；再实现有限的一对一替换邻域，输出每次被接受替换和前后频率指标。循环按确定性最优增益选可行替换，达到邻域无改善或轮数上限后停止，不声称全局最优。
 
@@ -34,6 +38,6 @@
 
 取舍示例：冰雪鹤道的 V 增补「生」后，可构成的词集增加「学生／产生／先生」，同时失去「用水／山水／香水」等由增补「水」带来的词；这里的「失去」只指提案可构成词集的差集，不代表这些词不能从其他输入路径输入。冰雪鹮道 D 的「动→度」虽提高参考权重总量，该键十万以上词数从 101 降至 96、三十万以上从 49 降至 45；当前目标是整批去重参考权重总量，未要求每个键的每项统计都上升。
 
-复现命令：`just study-connector-wordsets output/connector-wordset-optimized`。输出目录必须未生成过 `study.json`，以免覆盖既有研究证据。测试使用 `bun test ./scripts/experiments/connector-wordset-optimization.test.ts ./scripts/experiments/connector-fill-441.test.ts ./scripts/experiments/connector-one-fallback-core.test.ts ./scripts/experiments/connector-fallback-core.test.ts`。
+历史实验复现：在 `98a2dbb` 的独立 checkout 运行 `just study-connector-wordsets output/connector-wordset-optimized`。该提交保留采用前的生产字桶与索引；当前生产配置已经增补后备角色，不能把当前索引重新当作同一份原始基线。输出目录必须未生成过 `study.json`，以免覆盖既有研究证据。测试使用 `bun test ./scripts/experiments/connector-wordset-optimization.test.ts ./scripts/experiments/connector-fill-441.test.ts ./scripts/experiments/connector-one-fallback-core.test.ts ./scripts/experiments/connector-fallback-core.test.ts`。
 
-输出中的 `report.md` 汇总前后指标；各方案 `*-per-key-wordsets.tsv` 给出逐键字表、指标及增减词示例，`*-role-vocabulary.tsv` 列出优化前后每个新增字所能构成的完整合格词表，`study.json` 保存输入文件哈希、全部词集、替换轨迹、匹配首选和保留词。当前结果仅为研究提案，尚未改写生产连字配置或重算生产 SS／SSB。
+输出中的 `report.md` 汇总前后指标；各方案 `*-per-key-wordsets.tsv` 给出逐键字表、指标及增减词示例，`*-role-vocabulary.tsv` 列出优化前后每个新增字所能构成的完整合格词表，`study.json` 保存输入文件哈希、全部词集、替换轨迹、匹配首选和保留词。生产重建依次运行 `bun scripts/generate-connectors.ts`、`bun scripts/align-fixed-with-sipin.ts`、`bun scripts/generate-shortcut-owners.ts`、`bun scripts/generate-shenyun-hints.ts`；`bun scripts/audit-connector-allocation.ts` 检查已审阅分配、441 首选互异、`[` 避让和 SS／SSB 零交集。

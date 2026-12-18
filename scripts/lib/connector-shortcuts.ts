@@ -1,5 +1,6 @@
 import { allocateUnique } from "./shortcut-allocation";
 import { allocateConnectorFirsts } from "./connector-allocation";
+import { connectorFirstChoices } from "./connector-first-choices";
 import { nonPoppingShortcutScore, shortcutScore } from "./shortcut-preference";
 import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
 import {
@@ -167,6 +168,7 @@ export function allocateShortcuts(
 export function allocateShortcutRoutes(
 	pools: ReadonlyMap<string, Shortcut[]>,
 	covered: ReadonlySet<string>,
+	preferred: ReadonlyMap<string, string> = new Map(),
 ) {
 	const byRoute = (connector: boolean) =>
 		new Map(
@@ -186,6 +188,7 @@ export function allocateShortcutRoutes(
 		connections,
 		compare,
 		(a, b) => connections.get(a)![0].cost - connections.get(b)![0].cost,
+		preferred,
 	);
 	// 运行时允许无法拆开的连接别名，但普通简词必须避开每一个实际连接首选。
 	const connected = new Map<string, Shortcut>();
@@ -243,6 +246,7 @@ export function connectorShortcutPlan(
 	if (previous) return previous;
 	const id = schemaIds[schema];
 	if (!id) throw new Error(`Unsupported connector shortcut schema: ${schema}`);
+	const preferred = connectorFirstChoices(schema);
 	const algebra = new SpellingAlgebra(
 		rootPath(`${schema}.schema.yaml`),
 		"speller/algebra",
@@ -436,7 +440,8 @@ export function connectorShortcutPlan(
 			if (
 				tiers.get(core) !== tier ||
 				[...word].length < 2 ||
-				!eligibleIndexedConnector(word, Number(rawWeight))
+				(!eligibleIndexedConnector(word, Number(rawWeight)) &&
+					preferred.get(core + key.toUpperCase()) !== word)
 			)
 				continue;
 			const code = core + key.toUpperCase();
@@ -479,6 +484,7 @@ export function connectorShortcutPlan(
 	const routes = allocateShortcutRoutes(
 		new Map([...pools].map(([code, pool]) => [code, [...pool.values()]])),
 		directWords,
+		preferred,
 	);
 	const selectedBase = [
 		...direct.map((entry) => ({

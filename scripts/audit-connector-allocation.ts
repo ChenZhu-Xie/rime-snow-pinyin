@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { rootPath } from "./lib/paths";
+import { connectorFirstChoices } from "./lib/connector-first-choices";
 
 export function auditConnectorAllocation(schema: string) {
 	const firsts = new Map(
@@ -44,6 +45,24 @@ export function auditConnectorAllocation(schema: string) {
 		}
 	}
 	const words = new Set(firsts.values());
+	for (const [code, word] of connectorFirstChoices(schema))
+		if (firsts.get(code) !== word)
+			throw new Error(`${schema}/${code}：生产首选偏离已审阅分配「${word}」`);
+	const initials = "bpmfdtnlgkhjqwvxrzcsy";
+	const targetWords = new Set<string>();
+	const bracketWords = new Set(
+		[...firsts].filter(([code]) => code.endsWith("[")).map(([, word]) => word),
+	);
+	for (const first of initials)
+		for (const key of initials) {
+			const code = first + key.toUpperCase(),
+				word = firsts.get(code);
+			if (!word || targetWords.has(word) || bracketWords.has(word))
+				throw new Error(
+					`${schema}/${code}：441 入口为空、首选重复或占用 [ 首选：${word}`,
+				);
+			targetWords.add(word);
+		}
 	for (const line of readFileSync(
 		rootPath(`${schema}.fixed.txt`),
 		"utf8",
@@ -67,6 +86,7 @@ export function auditConnectorAllocation(schema: string) {
 		indexedNonempty: checked.size,
 		connectionFirsts: firsts.size,
 		maximumSelectedRank,
+		unique441: targetWords.size,
 		aliases: [...groups]
 			.filter(([, codes]) => codes.length > 1)
 			.map(([word, codes]) => ({ word, codes })),

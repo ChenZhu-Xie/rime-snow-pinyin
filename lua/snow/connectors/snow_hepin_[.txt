@@ -4122,8 +4122,8 @@ qyeeaieia	0	轴上	10535	post	e
 qyeeaieiae	0	轴上	10535	post	i
 qyeeaieiaei	0	轴上	10535	post	e
 qyeeaieiaeie	0	轴上	10535	post	-
-r	0	人是	369325	post	-
 r	0	若是	247455	post	-
+r	0	人是	369325	post	-
 r	0	仍是	225250	post	-
 r	0	如是	177620	post	u
 rd	0	人是	369325	post	e

@@ -14,6 +14,7 @@ type ConnectorKey = {
 	ordered?: boolean;
 	buckets?: string[][];
 	roles: { char: string; side: string }[];
+	fallbackRoles?: { char: string; side: string }[];
 };
 
 function matchingBuckets(key: ConnectorKey): string {
@@ -22,12 +23,18 @@ function matchingBuckets(key: ConnectorKey): string {
 		(key.ordered
 			? key.roles.map((role) => [role.char])
 			: [key.roles.map((role) => role.char)]);
-	return (
+	const ordinary =
 		buckets
 			.filter((bucket) => bucket.length)
 			.map((bucket) => bucket.join(""))
-			.join("→") || "—"
-	);
+			.join("→") || "—";
+	const fallback = key.fallbackRoles
+		?.filter(
+			(role) => !key.roles.some((original) => original.char === role.char),
+		)
+		.map((role) => role.char)
+		.join("");
+	return fallback ? `${ordinary}＋${fallback}` : ordinary;
 }
 
 function abbreviationForms(): Map<string, string> {
@@ -95,7 +102,7 @@ export function uppercaseSections(schema: string): UppercaseSection[] {
 				},
 			],
 			notes: [
-				"同格并列字为同桶竞争；→ 前桶无完整匹配才查下一桶；— 只做兜底追加。",
+				"同格并列字为同桶竞争；→ 前桶无完整匹配才查下一桶；＋为补缺字，短码联合分配优先。",
 				"合法核心后按大写键先预览，可补辅；空格／回车／选词数字确认。裸四声母的大写长词续写仍保留。",
 			],
 		});

@@ -47,6 +47,7 @@ on:
       - 'scripts/generate-connectors.ts'
       - 'scripts/generate-connectors.test.ts'
       - 'config/connector-trial.json'
+      - 'config/connector-first-choices.json'
       - 'config/shengbi-shortcuts.json'
       - 'scripts/data/shengbi-character-frequency.tsv'
       - 'scripts/generate-shengbi-doc.ts'

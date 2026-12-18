@@ -55,6 +55,7 @@ for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
 	test(`${schema} 全部原有连接入口非空、同层，SS／SSB 无交集`, () => {
 		const report = auditConnectorAllocation(schema);
 		expect(report.indexedNonempty).toBeGreaterThan(0);
+		expect(report.unique441).toBe(441);
 		expect(report.connectionFirsts).toBeGreaterThanOrEqual(
 			report.indexedNonempty,
 		);
@@ -87,4 +88,23 @@ test("穷举三入口三词的全部图，保证非空覆盖且唯一首选数�
 		for (const [code, entry] of out.firsts)
 			expect(options.get(code)!.some((v) => v.word === entry.word)).toBe(true);
 	}
+});
+
+test("已审阅短码首选不能被新增长核心挪走，其余入口仍保持非空", () => {
+	const options = new Map([
+		["fB", pool("分别", "区别")],
+		["fdB", pool("分别")],
+		["fpB", pool("区别")],
+	]);
+	const preferred = new Map([
+		["fB", "区别"],
+		["fdB", "分别"],
+	]);
+	const result = allocateConnectorFirsts(options, order, () => 0, preferred);
+	expect(result.firsts.get("fB")?.word).toBe("区别");
+	expect(result.firsts.get("fdB")?.word).toBe("分别");
+	expect(result.firsts.get("fpB")?.word).toBe("区别");
+	expect(() =>
+		allocateConnectorFirsts(options, order, () => 0, new Map([["fB", "缺词"]])),
+	).toThrow("不可达");
 });

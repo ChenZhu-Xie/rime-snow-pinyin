@@ -181,12 +181,14 @@ test("三套大写连字横表保留各自的字桶、回退顺序与兜底字",
 			Object.fromEntries(
 				section.keys.map((key, i) => [
 					key.toLowerCase(),
-					`${section.rows[0].values[i]}/${section.rows[1].values[i]}`,
+					`${section.rows[0].values[i].split("＋")[0]}/${section.rows[1].values[i]}`,
 				]),
 			),
 			expected,
 			schema,
 		);
+		const v = section.rows[0].values[section.keys.indexOf("V")];
+		assert.match(v, schema === "snow_huandao" ? /＋成出$/u : /＋生识$/u);
 	}
 });
 
