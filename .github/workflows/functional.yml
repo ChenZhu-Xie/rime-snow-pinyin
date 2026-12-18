@@ -15,6 +15,10 @@ on:
         description: 只运行移动皮肤、键位图与相关静态检查
         type: boolean
         default: false
+      skin_os:
+        description: 皮肤任务只验证指定 runner；空值运行完整跨平台矩阵
+        type: string
+        default: ''
       schema:
         description: 只测试指定 schema_id；留空则测试全部方案
         required: false
@@ -31,6 +35,10 @@ on:
         description: 只验证移动皮肤与键位图，不启动 Mira 或性能基准
         type: boolean
         default: false
+      skin_os:
+        description: 只补跑指定皮肤 runner（如 windows-latest）；留空运行全部
+        type: string
+        default: ''
       schemes:
         description: 指定方案矩阵（JSON 数组）；留空按 schema 或全部方案选择
         required: false
@@ -193,7 +201,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-15]
+        os: ${{ inputs.skin_os != '' && fromJSON(format('["{0}"]', inputs.skin_os)) || fromJSON('["ubuntu-24.04","windows-latest","macos-15-intel","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: 获取代码
@@ -209,6 +217,13 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends fonts-noto-cjk
+      - name: 安装 Windows 元书打包依赖
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install zip --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Command zip -ErrorAction Stop
       - name: 检查移动皮肤
         run: |
           bun run --cwd scripts typecheck
