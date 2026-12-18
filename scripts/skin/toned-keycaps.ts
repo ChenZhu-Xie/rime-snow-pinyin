@@ -2,8 +2,12 @@ import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import UPNG from "upng-js";
 import { rootPath } from "../lib/paths";
-import { huandaoAuxiliaryInk, huandaoToneFill } from "../lib/toned-colors";
-import { rainbow } from "./palette";
+import {
+	huandaoAuxiliaryInk,
+	huandaoToneFill,
+	liandaoToneFill,
+	tonedDetails,
+} from "../lib/toned-colors";
 import type { Config, KeyInfo } from "./types";
 
 export type TonedSchema = "snow_liandao" | "snow_huandao";
@@ -184,59 +188,30 @@ export function tonedKeyAppearance(
 	const source = readAppearances(schema).get(key.toUpperCase());
 	if (!source) throw new Error(`无效的带调键：${schema}/${key}`);
 	const result = structuredClone(source);
+	const details = tonedDetails[dark ? "dark" : "light"];
 	if (dark) {
-		// 暗色沿用俏皮可爱的彩色键面，避免把浅色图混成灰色。
-		// 五辅使用明显的浅色键面，原生字母和字根改用深色，保持对比。
-		const toneColor = mix(
-			rainbow[
-				result.tones === "4"
-					? 5
-					: result.tones === "23"
-						? 3
-						: result.tones
-							? 2
-							: 6
-			].dark,
-			"#ffffff",
-			result.tones === "4"
-				? 0.06
-				: result.tones === "23"
-					? 0
-					: result.tones
-						? 0.02
-						: 0,
-		);
-		result.background = result.auxiliary.stroke
-			? mix(toneColor, "#ffffff", 0.45)
-			: toneColor;
-		result.border = result.auxiliary.stroke
-			? "#ecd18b"
-			: mix(toneColor, "#ffffff", 0.35);
-		result.ink = result.auxiliary.stroke
-			? "#26313b"
-			: mix(result.ink, "#ffffff", 0.83);
+		result.ink = mix(result.ink, "#d9e1dc", 0.83);
 		for (const label of result.initials)
-			label.color = mix(label.color, "#ffffff", 0.83);
+			label.color = mix(label.color, "#d9e1dc", 0.83);
 		// 韵组仅适量提亮，搭配深色衬底，不能再把所有韵色冲成近白色。
 		for (const label of result.finals)
 			label.color = mix(label.color, "#ffffff", 0.4);
-		for (const label of Object.values(result.auxiliary))
-			label.color = mix(label.color, "#000000", 0.5);
 	}
-	if (schema === "snow_huandao") {
-		result.background = huandaoToneFill(
-			result.tones!,
-			dark,
-			!!result.auxiliary.stroke,
-		);
-		if (result.auxiliary.stroke) {
-			const inks = huandaoAuxiliaryInk[dark ? "dark" : "light"];
-			result.border = "#ecd18b";
-			result.ink = inks.ink;
-			result.auxiliary.stroke.color = "#426b59";
-			result.auxiliary["single-root"]!.color = inks.singleRoot;
-			result.auxiliary["double-root"]!.color = inks.doubleRoot;
-		}
+	result.background =
+		schema === "snow_huandao"
+			? huandaoToneFill(result.tones!, dark, !!result.auxiliary.stroke)
+			: liandaoToneFill(result.tones, dark);
+	result.border = result.auxiliary.stroke
+		? details.border
+		: dark
+			? "#78868a"
+			: source.border;
+	if (result.auxiliary.stroke) {
+		const inks = huandaoAuxiliaryInk[dark ? "dark" : "light"];
+		result.ink = inks.ink;
+		result.auxiliary.stroke.color = details.badgeInk;
+		result.auxiliary["single-root"]!.color = inks.singleRoot;
+		result.auxiliary["double-root"]!.color = inks.doubleRoot;
 	}
 	return result;
 }
@@ -251,6 +226,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (!key.keycap) throw new Error("缺少带调方案");
 	const model = tonedKeyAppearance(key.keycap, key.action, dark);
 	const jewel = key.keycap === "snow_huandao" && !!model.auxiliary.stroke;
+	const details = tonedDetails[dark ? "dark" : "light"];
 	const background = pressed
 		? dark && model.auxiliary.stroke
 			? mix(model.background, "#ffffff", 0.1)
@@ -265,7 +241,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	) => {
 		const plate = dark && /data-kind="(?:initial|zero-initial)"/u.test(extra);
 		const width = label.text.length * size * 0.65 + 5;
-		return `${plate ? `<rect x="${x - 2}" y="${y - size}" width="${width}" height="${size + 4}" rx="3" fill="#20252b" data-kind="initial-backdrop"/>` : ""}<text x="${x}" y="${y}" fill="${label.color}" font-size="${size}" font-weight="600" ${extra}>${escape(label.text)}</text>`;
+		return `${plate ? `<rect x="${x - 2}" y="${y - size}" width="${width}" height="${size + 4}" rx="3" fill="${details.plate}" data-kind="initial-backdrop"/>` : ""}<text x="${x}" y="${y}" fill="${label.color}" font-size="${size}" font-weight="600" ${extra}>${escape(label.text)}</text>`;
 	};
 	const parts = [
 		`<rect x="1" y="1" width="138" height="138" rx="7" fill="${background}" stroke="${model.border}" stroke-width="1.4"/>`,
@@ -291,13 +267,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 			text(
 				{
 					text: model.tones === "01" ? "1/0" : [...model.tones].join("/"),
-					color: jewel
-						? model.ink
-						: dark
-							? model.auxiliary.stroke
-								? "#26313b"
-								: "#f0f4f8"
-							: "#516068",
+					color: model.auxiliary.stroke ? model.ink : details.hint,
 				},
 				131,
 				38,
@@ -308,7 +278,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (model.auxiliary.stroke) {
 		const stroke = model.auxiliary.stroke;
 		parts.push(
-			`<rect x="85" y="5" width="48" height="21" rx="5" fill="#e4f1e9" stroke="#77a08c"/>`,
+			`<rect x="85" y="5" width="48" height="21" rx="5" fill="${details.badgeBack}" stroke="#77a08c"/>`,
 		);
 		parts.push(
 			text(stroke, 109, 20, 12, 'text-anchor="middle" data-kind="stroke"'),
@@ -343,20 +313,14 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 		if (dark || jewel) {
 			const bounds = finalTextBounds(label.text, size);
 			parts.push(
-				`<rect x="${70 + bounds.x - 5}" y="${baseline + bounds.y - 2}" width="${bounds.width + 10}" height="${bounds.height + 4}" rx="4" fill="${dark ? "#20252b" : "#faf6ee"}" data-kind="final-backdrop"/>`,
+				`<rect x="${70 + bounds.x - 5}" y="${baseline + bounds.y - 2}" width="${bounds.width + 10}" height="${bounds.height + 4}" rx="4" fill="${details.plate}" data-kind="final-backdrop"/>`,
 			);
 		}
 		parts.push(
 			text(label, 70, baseline, size, 'text-anchor="middle" data-kind="final"'),
 		);
 	});
-	const hint = jewel
-		? model.ink
-		: dark
-			? model.auxiliary.stroke
-				? "#394752"
-				: "#edf0f4"
-			: "#68717b";
+	const hint = model.auxiliary.stroke ? model.ink : details.hint;
 	if (key.down)
 		parts.push(
 			text({ text: `↓${key.downLabel ?? key.down}`, color: hint }, 8, 134, 9),

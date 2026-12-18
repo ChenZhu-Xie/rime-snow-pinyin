@@ -14,6 +14,7 @@ import { keymapLinkColorDistance } from "../../lib/keymap-link-colors";
 import { makeHamsterSkin } from "../../skin/hamster";
 import { withKeymaps } from "../../skin/keymaps";
 import { makeTrimeSkin } from "../../skin/trime";
+import { tonedKeyAppearance } from "../../skin/toned-keycaps";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -26,6 +27,35 @@ const keyGroup = (svg: string, key: string) =>
 	)?.[0] ?? "";
 
 const letterKeys = [..."QWERTYUIOPASDFGHJKLZXCVBNM"];
+
+test("莲道与鹮道暗色完整图与手机保持同一声调、五辅和韵组配色", () => {
+	for (const schema of ["snow_liandao", "snow_huandao"] as const) {
+		const svg = read(`lua/snow/keymaps/${schema}.dark.svg`);
+		for (const letter of letterKeys) {
+			const model = tonedKeyAppearance(schema, letter, true);
+			const group = keyGroup(svg, letter);
+			assert.ok(group.includes(`fill="${model.background}"`));
+			for (const final of model.finals)
+				assert.ok(group.includes(`fill="${final.color}"`));
+			for (const label of Object.values(model.auxiliary))
+				assert.ok(group.includes(`fill="${label.color}"`));
+		}
+		assert.ok(svg.includes('fill="#303c44"')); // 连字表也使用暗色纸面。
+		const keyboards = withKeymaps({
+			pinyin: { colorful: false, label: true, keyInfos: [[{ action: "a" }]] },
+		});
+		const trime = makeTrimeSkin("test", keyboards);
+		const key = trime.preset_keyboards[`keymap_${schema}`].keys[0];
+		assert.equal(
+			trime.preset_color_schemes.dark[key.key_back_color],
+			`${schema}_dark.png`,
+		);
+		assert.equal(
+			trime.preset_color_schemes.default[key.key_back_color],
+			`${schema}.png`,
+		);
+	}
+});
 
 function textTags(group: string) {
 	return group.match(/<text\b[^>]*>[^<]*<\/text>/gu) ?? [];
@@ -882,9 +912,9 @@ test("冰雪鹮道按实际带调音节显示声调区，并以宝石色突出�
 		tonesByKey.set(key, tones);
 	}
 	for (const [keys, tones, ordinary, auxiliary] of [
-		["QWERTYUIOP", "23", "#d8edc2", "#217642"],
-		["ASDFGHJKL", "4", "#cedcfa", "#2857b8"],
-		["ZXCVBNM", "01", "#f5e8bd", "#ac741d"],
+		["QWERTYUIOP", "23", "#dfe8d2", "#8db6a0"],
+		["ASDFGHJKL", "4", "#d9e0f0", "#98aed0"],
+		["ZXCVBNM", "01", "#eee3c7", "#c5ad78"],
 	]) {
 		for (const key of keys) {
 			const group = keyGroup(svg, key);
@@ -929,7 +959,7 @@ test("带调主码图保持跨排韵组颜色，纯形辅与无调主码图保�
 	}
 	const sword = read("lua/snow/keymaps/snow_liandao.svg");
 	for (const key of "AVUIO") {
-		assert.match(keyGroup(sword, key), /width="92"[^>]*fill="#e8d8f5"/u);
+		assert.match(keyGroup(sword, key), /width="92"[^>]*fill="#d8cce3"/u);
 		assert.doesNotMatch(keyGroup(sword, key), /data-tone-region=/u);
 	}
 	for (const [, , image] of schemes) {

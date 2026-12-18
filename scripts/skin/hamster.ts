@@ -8,6 +8,7 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs";
+import { hasTonedDiagram } from "../lib/toned-colors";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
@@ -1321,7 +1322,10 @@ export function generateHamsterSkin(
 							dark ? "dark" : "light",
 							`${image.slice(6)}.png`,
 						)
-					: join(keymapDirectory, `${image}.png`);
+					: join(
+							keymapDirectory,
+							`${image}${dark && hasTonedDiagram(image) ? ".dark" : ""}.png`,
+						);
 				const png = semanticImages[image] ?? readFileSync(source);
 				const width = png.readUInt32BE(16);
 				const height = png.readUInt32BE(20);

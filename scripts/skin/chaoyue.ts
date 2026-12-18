@@ -4,6 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { strToU8, unzipSync, zipSync, type Zippable } from "fflate";
 import { dump, load } from "js-yaml";
 import { rootPath } from "../lib/paths";
+import { hasTonedDiagram } from "../lib/toned-colors";
 import { VERSION } from "../version";
 import { qwerty, shufu } from "./layouts";
 import { keymapSchemes } from "./keymaps";
@@ -372,7 +373,7 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 					if (key.image) {
 						const file = key.image.startsWith("cover_")
 							? `${key.image}_${mode}.png`
-							: `${key.image}.png`;
+							: `${key.image}${dark && hasTonedDiagram(key.image) ? "_dark" : ""}.png`;
 						style.key_back_image = style.hilited_key_back_image = `res/${file}`;
 					}
 					scheme.specified_name[rendered.name] = style;
@@ -669,6 +670,11 @@ export function generateChaoyueSkin(
 			put(
 				`res/${image}.png`,
 				readFileSync(rootPath("lua/snow/keymaps", `${image}.png`)),
+			);
+		if (hasTonedDiagram(image))
+			put(
+				`res/${image}_dark.png`,
+				readFileSync(rootPath("lua/snow/keymaps", `${image}.dark.png`)),
 			);
 	}
 	put("theme.yaml", serializeChaoyueTheme(theme));

@@ -5,6 +5,7 @@ import UPNG from "upng-js";
 import { Resvg } from "@resvg/resvg-js";
 import { rootPath } from "../../lib/paths";
 import { keymapLinkColorDistance } from "../../lib/keymap-link-colors";
+import { tonedDetails } from "../../lib/toned-colors";
 import { unzipSync } from "fflate";
 import { skinCatalog } from "../../skin/catalog";
 import { makeChaoyueTheme } from "../../skin/chaoyue";
@@ -43,9 +44,7 @@ test("暗色五辅比同调普通键明亮，全部字母、声韵和字根保�
 		const auxiliary = keys.filter((key) => key.auxiliary.stroke);
 		expect(auxiliary).toHaveLength(5);
 		for (const key of auxiliary) {
-			expect(luminance(key.background)).toBeGreaterThan(
-				schema === "snow_huandao" ? 0.2 : 0.35,
-			);
+			expect(luminance(key.background)).toBeGreaterThan(0.08);
 			const ordinary = keys.filter(
 				(other) =>
 					!other.auxiliary.stroke && (!key.tones || other.tones === key.tones),
@@ -57,15 +56,18 @@ test("暗色五辅比同调普通键明亮，全部字母、声韵和字根保�
 		}
 		for (const key of keys) {
 			const background = luminance(key.background);
-			expect(background).toBeGreaterThan(
-				schema === "snow_huandao" ? 0.06 : 0.11,
-			);
+			expect(background).toBeGreaterThan(0.045);
 			expect(contrast(key.ink, key.background)).toBeGreaterThanOrEqual(4.5);
 			for (const label of [...key.initials, ...key.finals])
-				expect(contrast(label.color, "#20252b")).toBeGreaterThanOrEqual(4.5);
+				expect(
+					contrast(label.color, tonedDetails.dark.plate),
+				).toBeGreaterThanOrEqual(4.5);
 			for (const [kind, label] of Object.entries(key.auxiliary))
 				expect(
-					contrast(label.color, kind === "stroke" ? "#e4f1e9" : key.background),
+					contrast(
+						label.color,
+						kind === "stroke" ? tonedDetails.dark.badgeBack : key.background,
+					),
 				).toBeGreaterThanOrEqual(4.5);
 		}
 	}
@@ -128,24 +130,28 @@ test("鹮道明暗均以宝石色与金边识别五辅，蓝绿有足够的色�
 		const plainGreen = tonedKeyAppearance("snow_huandao", "q", dark);
 		expect(
 			keymapLinkColorDistance(blue.background, green.background),
-		).toBeGreaterThan(0.2);
+		).toBeGreaterThan(0.075);
 		expect(
 			keymapLinkColorDistance(plainBlue.background, plainGreen.background),
-		).toBeGreaterThan(dark ? 0.15 : 0.08);
+		).toBeGreaterThan(0.04);
 		for (const key of ["a", "e", "i", "o", "u"]) {
 			const model = tonedKeyAppearance("snow_huandao", key, dark);
 			const ordinary = model.tones === "4" ? plainBlue : plainGreen;
-			expect(saturation(model.background)).toBeGreaterThan(0.55);
+			expect(saturation(model.background)).toBeGreaterThan(0.15);
+			expect(saturation(model.background)).toBeLessThan(0.55);
 			expect(
 				keymapLinkColorDistance(model.background, ordinary.background),
-			).toBeGreaterThan(0.15);
-			expect(model.border).toBe("#ecd18b");
+			).toBeGreaterThan(0.045);
+			expect(model.border).toBe(tonedDetails[dark ? "dark" : "light"].border);
 			const bg = luminance(model.background);
 			for (const label of [
 				model.ink,
 				model.auxiliary["single-root"]!.color,
 				model.auxiliary["double-root"]!.color,
 			]) {
+				// 避免重新退回亮色近白字、暗色近黑字。
+				expect(luminance(label)).toBeGreaterThan(0.03);
+				expect(luminance(label)).toBeLessThan(0.82);
 				const fg = luminance(label);
 				expect(
 					(Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05),
@@ -388,9 +394,9 @@ test("图集切片保持键位对应、亮暗及按下反馈，PNG 中央保留�
 	const images = tonedKeycapImages(config, false);
 	expect(Object.keys(images)).toHaveLength(52);
 	for (const [letter, expected] of [
-		["q", [216, 237, 194, 255]],
-		["a", [40, 87, 184, 255]],
-		["z", [245, 232, 189, 255]],
+		["q", [223, 232, 210, 255]],
+		["a", [152, 174, 208, 255]],
+		["z", [238, 227, 199, 255]],
 	] as const) {
 		const key = config.keyInfos.flat().find((key) => key.action === letter)!;
 		const png = images[keycapImageName(key, false)];
@@ -411,7 +417,7 @@ test("图集切片保持键位对应、亮暗及按下反馈，PNG 中央保留�
 test("兼韵键逐项着色，形辅保留笔画与两级字根，不能把调区当作韵组", () => {
 	const key = { action: "i", keycap: "snow_huandao" as const };
 	expect(tonedKeyAppearance("snow_huandao", "I")).toMatchObject({
-		background: "#217642",
+		background: "#8db6a0",
 		tones: "23",
 		finals: [{ text: "en/ing/o/ü", color: "#a54f7a" }],
 		auxiliary: {
@@ -421,7 +427,7 @@ test("兼韵键逐项着色，形辅保留笔画与两级字根，不能把调�
 		},
 	});
 	expect(tonedKeyAppearance("snow_liandao", "V")).toMatchObject({
-		background: "#e8d8f5",
+		background: "#d8cce3",
 		finals: [],
 		auxiliary: {
 			stroke: { text: "横 一" },
@@ -458,9 +464,9 @@ test("带调皮肤以实际声调而非手机列号分配底色", () => {
 				.key_back_color;
 		});
 		expect(colors).toEqual([
-			schema === "snow_huandao" ? 0xffd8edc2 : 0xffdcefdc,
-			schema === "snow_huandao" ? 0xff2857b8 : 0xffd8e9f3,
-			0xfff5e8bd,
+			0xffdfe8d2,
+			schema === "snow_huandao" ? 0xff98aed0 : 0xffd9e0f0,
+			0xffeee3c7,
 		]);
 	}
 });

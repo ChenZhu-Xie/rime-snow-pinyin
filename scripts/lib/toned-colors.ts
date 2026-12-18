@@ -1,15 +1,14 @@
-// 鹮道的声调由色相表达，五辅由宝石色饱和度与金边表达。
-// 桌面键位图与三个移动后端共用；不把五辅简单混白成粉彩色。
+// 低饱和的油画底色与柔和有色文字；蓝绿保持独立色相，五辅另用金边。
 const huandaoToneColors = {
 	light: {
-		"23": { ordinary: "#d8edc2", auxiliary: "#217642" },
-		"4": { ordinary: "#cedcfa", auxiliary: "#2857b8" },
-		"01": { ordinary: "#f5e8bd", auxiliary: "#ac741d" },
+		"23": { ordinary: "#dfe8d2", auxiliary: "#8db6a0" },
+		"4": { ordinary: "#d9e0f0", auxiliary: "#98aed0" },
+		"01": { ordinary: "#eee3c7", auxiliary: "#c5ad78" },
 	},
 	dark: {
-		"23": { ordinary: "#3c6228", auxiliary: "#49b766" },
-		"4": { ordinary: "#2b4e80", auxiliary: "#588de8" },
-		"01": { ordinary: "#686826", auxiliary: "#d5a237" },
+		"23": { ordinary: "#334b35", auxiliary: "#365c50" },
+		"4": { ordinary: "#34415d", auxiliary: "#3d5478" },
+		"01": { ordinary: "#49432f", auxiliary: "#6a5735" },
 	},
 } as const;
 
@@ -29,6 +28,34 @@ export function huandaoToneFill(
 }
 
 export const huandaoAuxiliaryInk = {
-	light: { ink: "#fff8e7", singleRoot: "#ffe7c3", doubleRoot: "#f4e3ff" },
-	dark: { ink: "#071322", singleRoot: "#351608", doubleRoot: "#2b123c" },
+	light: { ink: "#304139", singleRoot: "#513725", doubleRoot: "#4e355d" },
+	dark: { ink: "#c1d6ce", singleRoot: "#e6c9a5", doubleRoot: "#dac8e3" },
 } as const;
+
+export function liandaoToneFill(tones: string | undefined, dark: boolean) {
+	return tones
+		? huandaoToneFill(tones, dark, false)
+		: dark
+			? "#5e506e"
+			: "#d8cce3";
+}
+
+export const tonedDetails = {
+	light: {
+		border: "#a88c62",
+		badgeBack: "#dde9e0",
+		badgeInk: "#426b59",
+		hint: "#5c6963",
+		plate: "#f3eee4",
+	},
+	dark: {
+		border: "#bca77d",
+		badgeBack: "#2b4039",
+		badgeInk: "#b6d0bd",
+		hint: "#b7c4c3",
+		plate: "#252d32",
+	},
+} as const;
+
+export const hasTonedDiagram = (image: string) =>
+	["snow_liandao", "snow_huandao"].includes(image);

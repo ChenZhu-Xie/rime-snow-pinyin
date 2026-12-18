@@ -96,6 +96,15 @@ for (const variant of skinCatalog) {
 						`keymap_${images[(position + 1) % images.length]}`,
 					);
 			}
+			if (["snow_liandao", "snow_huandao"].includes(schema)) {
+				expect(Buffer.from(files[`${id}/res/${schema}_dark.png`])).toEqual(
+					readFileSync(rootPath(`lua/snow/keymaps/${schema}.dark.png`)),
+				);
+				expect(
+					theme.preset_color_schemes.dark.specified_name[page.keys[0].name]
+						.key_back_image,
+				).toBe(`res/${schema}_dark.png`);
+			}
 		}
 		for (const [boardId, board] of Object.entries(theme.preset_keyboards)) {
 			const tonedMain =

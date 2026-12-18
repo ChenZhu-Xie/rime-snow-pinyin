@@ -1,4 +1,5 @@
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { hasTonedDiagram } from "../lib/toned-colors";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dump } from "js-yaml";
@@ -305,7 +306,9 @@ function makeKeyboard(
 			let background = isCharacter ? "key_back_color" : "fn_back";
 			let highlight = isCharacter ? "hilited_key_back_color" : "fn_hilited";
 			if (key.image) {
-				background = `${key.image}.png`;
+				background = hasTonedDiagram(key.image)
+					? `diagram_${key.image}`
+					: `${key.image}.png`;
 				highlight = background;
 			}
 			if (isAlphabet && config.colorful) {
@@ -444,6 +447,12 @@ export function makeTrimeSkin(
 					dark,
 				).ink;
 			}
+	for (const [mode, scheme] of Object.entries(colorSchemes))
+		for (const config of Object.values(allKeyboards))
+			for (const key of config.keyInfos.flat())
+				if (key.image && hasTonedDiagram(key.image))
+					scheme[`diagram_${key.image}`] =
+						`${key.image}${mode === "dark" ? "_dark" : ""}.png`;
 	const presetKeys: Record<string, TrimePresetKey> = {
 		menu_keyboard: {
 			label: "菜单",
@@ -578,6 +587,11 @@ export function generateTrimeSkin(
 				? join(coverDirectory, "dark", `${image.slice(6)}.png`)
 				: join(keymapDirectory, `${image}.png`);
 			copyFileSync(source, join(backgrounds, `${image}.png`));
+			if (hasTonedDiagram(image))
+				copyFileSync(
+					join(keymapDirectory, `${image}.dark.png`),
+					join(backgrounds, `${image}_dark.png`),
+				);
 		}
 	}
 	for (const config of Object.values(keyboards))
