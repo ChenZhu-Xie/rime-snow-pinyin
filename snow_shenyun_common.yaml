@@ -71,7 +71,10 @@ word_length:
 
 shenyun_algebra:
   # FINAL_M2_D2_CGX；由 scripts/generate-layout-algebra.ts 生成。
-  - erase/^(hng|m|n|ng|ê)\d$/
+  - xlit/ê/e/
+  - xform/(^| )(h?)ng(?=\d)/$1$2eng/
+  - xform/(^| )n(?=\d)/$1en/
+  - xform/(^| )(h?)m(?=\d)/$1$2em/
   - xform/(^| )r5(?= |$)/$1er5/
   - xform/([jqx])uan(?=\d)/$1van/
   - xform/([jqx])ue(?=\d)/$1ve/
@@ -121,6 +124,7 @@ shenyun_algebra:
   - xform/an(?=\d)/O/
   - xform/ao(?=\d)/L/
   - xform/ei(?=\d)/C/
+  - xform/em(?=\d)/M/
   - xform/en(?=\d)/D/
   - xform/er(?=\d)/C/
   - xform/ia(?=\d)/B/

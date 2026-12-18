@@ -391,7 +391,8 @@ ri	哦
 rj	按
 rk	若
 rka	弱
-rl	热
+rl	嗯
+rli	热
 rlo	呃
 rlu	饿
 rm	扔

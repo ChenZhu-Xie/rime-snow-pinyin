@@ -261,7 +261,7 @@ rm	昂
 rn	安
 rr	锐
 rs	啊
-rt	扔
+rt	嗯
 rw	肉
 rx	润
 ry	二 2

@@ -64,6 +64,8 @@ jobs:
         run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts
       - name: 检查九个方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
+      - name: 检查独立鼻音与 ê 的入口及普通音码稳定性
+        run: bun test ./scripts/fixed-corpus/test/marginal-syllables.test.ts
       - name: 检查常用词轻声兼读及原调保留
         run: |
           bun scripts/generate-neutral-readings.ts --check

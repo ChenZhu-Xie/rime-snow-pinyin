@@ -8220,6 +8220,10 @@ riieee
 riiiio
 riiiiu
 riiuei
+rioaao
+rioeeu
+rioeia
+rioiae
 rioiii
 riouei
 riuaa
@@ -8260,10 +8264,13 @@ rkiioa
 rkiuei
 rkiuia
 rkiuoa
+rkoaao
 rkoaau
+rkoaee
 rkoaeu
 rkoaii
 rkoaue
+rkoeia
 rkoiae
 rkoiee
 rkouei
@@ -8312,6 +8319,7 @@ rloaoo
 rloeeu
 rloeii
 rloeua
+rloiae
 rloioa
 rloioe
 rloiua
@@ -8345,6 +8353,7 @@ rmoaoe
 rmoeeo
 rmoeeu
 rmoeua
+rmoeuo
 rmoeuu
 rmoioe
 rmooau
@@ -8352,11 +8361,14 @@ rmuaeu
 rmuaoo
 rmueoo
 rmuooa
+rnauaa
 rniaoa
 rniiia
+rnoaao
 rnoaeu
 rnoaie
 rnoeoi
+rnoeuo
 rnoiae
 rnouei
 rnouia
@@ -8382,6 +8394,8 @@ roiuaa
 roiuau
 roiuei
 rooaiu
+rooeia
+rooiae
 rooiie
 rooiue
 roooeu

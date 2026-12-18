@@ -53,6 +53,30 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "xr"
+        assert: cand[1].text == "嗯" and commit == nil
+      - send: "xra"
+        assert: has("嗯")
+      - send: "xmv"
+        assert: has("呒") and has("呣")
+      - send: "hro"
+        assert: has("哼")
+      - send: "hmo"
+        assert: has("噷")
+      - send: "xev"
+        assert: has("欸") and has("誒")
+      - send: "xnv"
+        assert: has("嗯")
+      - send: "xea"
+        assert: has("𠔅")
+      - send: "xr "
+        assert: commit == "嗯"
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "

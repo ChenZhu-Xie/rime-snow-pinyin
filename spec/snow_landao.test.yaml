@@ -59,6 +59,30 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "rt"
+        assert: cand[1].text == "嗯" and commit == nil
+      - send: "rt"
+        assert: has("嗯")
+      - send: "rm"
+        assert: has("呒") and has("呣")
+      - send: "ht"
+        assert: has("哼")
+      - send: "hm"
+        assert: has("噷")
+      - send: "rd"
+        assert: has("欸") and has("誒")
+      - send: "rl"
+        assert: has("嗯")
+      - send: "rd"
+        assert: has("𠔅")
+      - send: "rt "
+        assert: commit == "嗯"
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "
@@ -371,9 +395,9 @@ deploy:
         assert: has("三等分") and preedit == "s d f 形 UuV" and not pair_comment("三等分"):find("形 ", 1, true)
       - send: sdfuuv{BackSpace}{BackSpace}
         assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
-      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      # 「嗯」恢复二码 rt 后，原 en 读音的完整形辅路径仍保留候选并让位。
       - send: rloi
-        assert: cand[1].text == "嗯"
+        assert: has("嗯") and cand[1].text ~= "嗯"
       # r5 不应占用单键 r，仍能查询其他 r 声母的字
       - send: r
         assert: page("人") and has("日")

@@ -13,16 +13,16 @@ test("声声提示不包含尾字键可构造的二字词", () => {
 				assert.doesNotMatch(entry.text, /[的了是]$/u);
 });
 
-test("21×26 单键提示覆盖全部 132 个声声空桶，每桶只保留首选代表词", () => {
-	assert.equal(data.vacant.length, 142);
-	assert.equal(data.vacantAA.length, 132);
+test("21×26 单键提示覆盖全部 131 个声声空桶，每桶只保留首选代表词", () => {
+	assert.equal(data.vacant.length, 141);
+	assert.equal(data.vacantAA.length, 131);
 	for (const entries of Object.values(data.hints)) {
-		assert.equal(entries.length, 132);
+		assert.equal(entries.length, 131);
 		assert.deepEqual(
 			entries.map(({ code }) => code).sort(),
 			[...data.vacantAA].sort(),
 		);
-		assert.equal(new Set(entries.map(({ code }) => code)).size, 132);
+		assert.equal(new Set(entries.map(({ code }) => code)).size, 131);
 		assert.ok(entries.every(({ text }) => [...text].length === 2));
 		assert.ok(
 			!entries.some(({ code }) => ["qm", "ve", "qe", "gi"].includes(code)),

@@ -61,6 +61,18 @@ const yw: Record<string, string> = {
 	wo: "uo",
 };
 function encode(reading: string): string {
+	const marginal: Record<string, string> = {
+		hm: "hen",
+		hng: "heng",
+		m: "en",
+		n: "en",
+		ng: "eng",
+		ê: "e",
+	};
+	reading = reading.replace(
+		/^(hm|hng|m|n|ng|ê)(?=[1-5]$)/u,
+		(syllable) => marginal[syllable],
+	);
 	const match = reading.match(/^([a-zü]+)([1-5])$/u);
 	if (!match) return "";
 	let [, syllable, tone] = match;

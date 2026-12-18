@@ -320,7 +320,7 @@ test("两份 README 完整记录现行双拼的英数入口与声韵规则", () 
 
 		includes(readme, "| `q` | `F` | `x` | `Y` | `zh` | `Q` |");
 		includes(readme, "| `A` | `R` | `E` | `R` | `O` | `R` |");
-		includes(readme, "142 个 `AU` 空码，其中 132 个为 `AA`、10 个为 `AB`");
+		includes(readme, "141 个 `AU` 空码，其中 131 个为 `AA`、10 个为 `AB`");
 		includes(readme, "83 个 `AA` 空码，包含保留码 `qz`、`zq`");
 		includes(readme, "两个方案均启用 105 个声辅单字");
 		includes(readme, "### 固顶、空桶与逐级简码");

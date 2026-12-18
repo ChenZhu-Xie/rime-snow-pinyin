@@ -140,6 +140,7 @@ jf	进
 jg	将
 jh	额
 ji	急
+jj	嗯
 jk	哦
 jl	熬
 jo	按
@@ -429,7 +430,6 @@ hq	或者
 hv	很少
 hw	欢迎
 hz	孩子
-jj	解决
 kb	空白
 kf	开放
 kq	控制
@@ -710,11 +710,6 @@ hze	合作
 hzi	花在
 hzo	孩子们
 hzu	好在
-jja	拒绝
-jje	即将
-jji	究竟
-jjo	积极地
-jju	偶尔
 kba	课本
 kbe	狂奔
 kbi	开办

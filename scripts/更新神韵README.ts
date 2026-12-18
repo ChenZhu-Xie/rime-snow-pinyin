@@ -15,8 +15,10 @@ import { rootPath } from "./lib/paths";
 import { localBenchmarkNotes } from "./lib/benchmark-metric-notes";
 import { linkReadmeFiles, linkShenyunTerms } from "./lib/shenyun-markdown";
 import { join } from "node:path";
+import { readShenyunHints } from "./lib/shenyun-hints";
 
 const root = rootPath();
+const d3RuntimeVacancy = readShenyunHints();
 type ReadmeBenchmarkLanguage = "zh" | "en" | "zht";
 // 局部文档更新不依赖固顶、键位图等其他生成任务的当前工作状态。
 if (process.argv.includes("--benchmark-only")) {
@@ -460,7 +462,7 @@ ${mappingTable(activeD3Layout.initialMap, ["声母／载体", "首键"])}
 
 ${mappingTable(activeD3Layout.finalMap, ["韵母", "次键"])}
 
-- Common399 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 142 个 \`AU\` 空码，其中 132 个为 \`AA\`、10 个为 \`AB\`。
+- Common399 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 ${d3RuntimeVacancy.vacant.length} 个 \`AU\` 空码，其中 ${d3RuntimeVacancy.vacantAA.length} 个为 \`AA\`、${d3RuntimeVacancy.vacant.length - d3RuntimeVacancy.vacantAA.length} 个为 \`AB\`。
 - 单字主码为 \`AU\`。继续输入声母可进入 \`AUA/AAA\` 等词语路由，辅码只在相应阶段追加；二／三／四字词的方案专属辅序以上文 \`12/12/24\` 与 \`21/12/21\` 为准。
 - 冰雪鹤道的形辅键为 \`A/E/U/I/O = 折/横/撇/竖/点\`；冰雪鹤拼的调辅键为 \`I/E/U/A/O = 一/二/三/四/轻\`。空码补字只查询系统词典，不受个人词频影响。
 
@@ -581,7 +583,7 @@ Finals use these second keys; \`v/van/ve/vn\` denote the ü series:
 
 ${mappingTable(activeD3Layout.finalMap, ["Final", "Second key"])}
 
-- All 399 Common399 syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, 142 \`AU\` codes are vacant at runtime, comprising 132 \`AA\` and 10 \`AB\` codes.
+- All 399 Common399 syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, ${d3RuntimeVacancy.vacant.length} \`AU\` codes are vacant at runtime, comprising ${d3RuntimeVacancy.vacantAA.length} \`AA\` and ${d3RuntimeVacancy.vacant.length - d3RuntimeVacancy.vacantAA.length} \`AB\` codes.
 - A single-character main code is \`AU\`. Further initials enter word routes such as \`AUA/AAA\`, and auxiliaries are appended only at the applicable stage; the scheme-specific two-/three-/four-character orders are \`12/12/24\` and \`21/12/21\` above.
 - 冰雪鹤道 maps shape auxiliaries as \`A/E/U/I/O = bend/horizontal/left-falling/vertical/dot\`; 冰雪鹤拼 maps tone auxiliaries as \`I/E/U/A/O = 1/2/3/4/neutral\`. Vacant-code fallback queries system dictionaries only and is unaffected by personal frequency.
 
@@ -694,7 +696,7 @@ ${mappingTable(activeD3Layout.initialMap, ["聲母／載體", "首鍵"])}
 
 ${mappingTable(activeD3Layout.finalMap, ["韻母", "次鍵"])}
 
-- Common399 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 142 個 \`AU\` 空碼，其中 132 個為 \`AA\`、10 個為 \`AB\`。
+- Common399 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 ${d3RuntimeVacancy.vacant.length} 個 \`AU\` 空碼，其中 ${d3RuntimeVacancy.vacantAA.length} 個為 \`AA\`、${d3RuntimeVacancy.vacant.length - d3RuntimeVacancy.vacantAA.length} 個為 \`AB\`。
 - 單字主碼為 \`AU\`。繼續輸入聲母可進入 \`AUA/AAA\` 等詞語路由，輔碼只在相應階段追加；二／三／四字詞的方案專屬輔序以上文 \`12/12/24\` 與 \`21/12/21\` 為準。
 - 冰雪鶴道的形輔鍵為 \`A/E/U/I/O = 折/橫/撇/豎/點\`；冰雪鹤拼的調輔鍵為 \`I/E/U/A/O = 一/二/三/四/輕\`。空碼補字只查詢系統詞典，不受個人詞頻影響。
 

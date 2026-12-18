@@ -690,7 +690,7 @@ test("reported phrase codes follow the active 10aaf1dda23f mapping", () => {
 	};
 	const expectedQzSpace = {
 		common: { encoded: 399, unique: 355, collisionBuckets: 43, vacant: 86 },
-		extended: { encoded: 416, unique: 364, collisionBuckets: 51, vacant: 77 },
+		extended: { encoded: 421, unique: 364, collisionBuckets: 52, vacant: 77 },
 	};
 	assert.deepEqual(
 		summarize(Object.values(fixture.payloadCodes)),

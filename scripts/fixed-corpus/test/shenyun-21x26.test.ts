@@ -541,8 +541,9 @@ test("21×26 运行时空桶由系统单字词频推导，而非固定 147 码�
 		"bpmfdtnlgkhjqwvxrzcsy",
 		"aeuio",
 	);
-	assert.equal(runtimeVacant.length, 142);
-	assert.equal(runtimeVacantAA.length, 132);
+	assert.equal(runtimeVacant.length, 141);
+	assert.equal(runtimeVacantAA.length, 131);
+	assert.ok(occupied.has("jj"), "ng4 恢复后，嗯占用原 jj 声声空桶");
 	assert.deepEqual(runtimeVacantAB, [
 		"gi",
 		"ki",
