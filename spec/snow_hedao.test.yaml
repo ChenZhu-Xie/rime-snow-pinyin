@@ -80,23 +80,27 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: "jj"
-        assert: cand[1].text == "嗯" and commit == nil
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jj"
-        assert: has("嗯")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jm"
-        assert: has("呒") and has("呣")
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hj"
-        assert: has("哼")
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hm"
-        assert: has("噷")
-      - send: "jh"
-        assert: has("欸") and has("誒")
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jc"
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jd"
-        assert: has("嗯")
-      - send: "jh"
-        assert: has("𠔅")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jc"
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jjaa"
+        assert: (commit == nil and not has("阶级")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jwji"
+        assert: (has("阶级")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jj "
-        assert: commit == "嗯"
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
   connection_navigation:
     tests:
@@ -217,8 +221,11 @@ deploy:
         assert: (commit == nil and cand[1].text == "改编" and has("光波")) or error(failure_probe())
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "汇编"
+      # jj 已由 ng4 占用；原声声空桶补辅不再返回二字词，标准词码保留。
       - send: "jjaa"
-        assert: (commit == nil and cand[1].text == "阶级") or error(failure_probe())
+        assert: commit == nil and not has("阶级")
+      - send: "jwji"
+        assert: has("阶级")
       # 简词占用三码；原四码补辅路径仍保留候选并让位。
       - send: "kba"
         assert: commit == nil and cand[1].text == "捆绑"

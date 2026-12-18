@@ -100,23 +100,27 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: "jj"
-        assert: cand[1].text == "嗯" and commit == nil
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jj"
-        assert: has("嗯")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jm"
-        assert: has("呒") and has("呣")
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hj"
-        assert: has("哼")
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hm"
-        assert: has("噷")
-      - send: "jh"
-        assert: has("欸") and has("誒")
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jc"
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jd"
-        assert: has("嗯")
-      - send: "jh"
-        assert: has("𠔅")
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jc"
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jjaa"
+        assert: (commit == nil and not has("降价")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "jgjb"
+        assert: (has("降价")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jj "
-        assert: commit == "嗯"
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
   connection_navigation:
     tests:
@@ -242,8 +246,11 @@ deploy:
         assert: commit == nil and cand[1].text == "贯标"
       - send: "hbaa"
         assert: commit == nil and cand[1].text == "绘本"
+      # jj 已由 ng4 占用；原声声空桶补辅不再返回二字词，标准词码保留。
       - send: "jjaa"
-        assert: commit == nil and cand[1].text == "降价"
+        assert: commit == nil and not has("降价")
+      - send: "jgjb"
+        assert: has("降价")
       # 捆绑已有三码入口；同桶四码调笔按 1122 正常检索其他词。
       - send: "kbu"
         assert: commit == nil and cand[1].text == "捆绑"

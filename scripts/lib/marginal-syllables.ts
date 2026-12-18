@@ -2,7 +2,7 @@
 // 无调布局为 em 保留扩展韵键 m；带调二码布局参考清韵将 em 并入 en。
 export function marginalSyllableRules(mergeEm = false): string[] {
 	return [
-		"xlit/ê/e/",
+		"xform/(^| )ê(?=\\d)/$1ei/",
 		"xform/(^| )(h?)ng(?=\\d)/$1$2eng/",
 		"xform/(^| )n(?=\\d)/$1en/",
 		...(mergeEm

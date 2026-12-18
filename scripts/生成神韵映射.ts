@@ -54,7 +54,7 @@ for (const domain of ["21x21", "21x26"]) {
 		n: "en",
 		m: "em",
 		hm: "hem",
-		ê: "e",
+		ê: "ei",
 	};
 	const initials = [
 		"zh",
