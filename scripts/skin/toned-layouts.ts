@@ -8,7 +8,10 @@ export const tonedLetterRows = {
 	snow_huandao: ["qwertyp", "u ikj o", "asdfghl", "zxcvbnm"],
 } as const;
 
-function tonedLayout(rows: readonly string[]): KeyInfo[][] {
+function tonedLayout(
+	rows: readonly string[],
+	schema: NonNullable<KeyInfo["keycap"]>,
+): KeyInfo[][] {
 	const downRows = ["1234567", "#\"%&*'@", "890-_=+", "()[$]{}"];
 	return [
 		...rows.map((row, r) =>
@@ -23,6 +26,7 @@ function tonedLayout(rows: readonly string[]): KeyInfo[][] {
 							}
 						: {
 								action: letter,
+								keycap: schema,
 								label: letter.toUpperCase(),
 								down: downRows[r][c],
 							},
@@ -34,5 +38,11 @@ function tonedLayout(rows: readonly string[]): KeyInfo[][] {
 	];
 }
 
-export const liandaoToned = tonedLayout(tonedLetterRows.snow_liandao);
-export const huandaoToned = tonedLayout(tonedLetterRows.snow_huandao);
+export const liandaoToned = tonedLayout(
+	tonedLetterRows.snow_liandao,
+	"snow_liandao",
+);
+export const huandaoToned = tonedLayout(
+	tonedLetterRows.snow_huandao,
+	"snow_huandao",
+);

@@ -169,6 +169,38 @@ test("亮暗配色独立，无刻只隐藏输入键，导航和图片保持可�
 	}
 });
 
+test("两款带调主题的全部亮暗与按下键面独立随包分发，缺图时拒绝打包", () => {
+	for (const schema of ["snow_huandao", "snow_liandao"]) {
+		const skin = skins.find((skin) => skin.id === `${schema}35`)!;
+		const keycaps = Object.keys(skin.files).filter((path) =>
+			path.includes("/res/keycap_"),
+		);
+		expect(keycaps).toHaveLength(104);
+		for (const mode of ["light", "dark"])
+			for (const key of skin.theme.preset_keyboards.default.keys) {
+				const send = skin.theme.preset_keys[key.click].send;
+				if (!send || !/^[a-z]$/.test(send)) continue;
+				const style =
+					skin.theme.preset_color_schemes[mode].specified_name[key.name];
+				expect(style.key_back_image).toBe(
+					`res/keycap_${schema}_${send}_${mode}.png`,
+				);
+				expect(style.hilited_key_back_image).toBe(
+					`res/keycap_${schema}_${send}_${mode}_pressed.png`,
+				);
+				expect(
+					skin.files[`${skin.id}/${style.key_back_image}`]?.length,
+				).toBeGreaterThan(100);
+				expect(
+					skin.files[`${skin.id}/${style.hilited_key_back_image}`]?.length,
+				).toBeGreaterThan(100);
+			}
+		const missing = { ...skin.files };
+		delete missing[keycaps[0]];
+		expect(() => validateChaoyueTheme(missing, skin.id)).toThrow("keycap_");
+	}
+});
+
 test("指定键样式同时绑定布局和动作名，回退配色及固顶选单均有入口", () => {
 	for (const { theme } of skins) {
 		expect(theme.preset_color_schemes.default).toEqual(

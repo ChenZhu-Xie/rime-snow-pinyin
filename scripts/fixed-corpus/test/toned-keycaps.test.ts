@@ -1,0 +1,268 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import UPNG from "upng-js";
+import { Resvg } from "@resvg/resvg-js";
+import { rootPath } from "../../lib/paths";
+import { unzipSync } from "fflate";
+import { skinCatalog } from "../../skin/catalog";
+import { makeChaoyueTheme } from "../../skin/chaoyue";
+import { generateHamsterSkin, makeHamsterSkin } from "../../skin/hamster";
+import { makeTrimeSkin } from "../../skin/trime";
+import {
+	keycapImageName,
+	renderTonedKeycap,
+	tonedKeyAppearance,
+	tonedKeycapImages,
+} from "../../skin/toned-keycaps";
+
+test("三前端绑定各自方案的亮暗与按下键面，主字母仍为原生标签", () => {
+	for (const schema of ["snow_huandao", "snow_liandao"] as const) {
+		const configs = skinCatalog.find(
+			(skin) => skin.id === `${schema}35`,
+		)!.keyboards;
+		const key = configs.pinyin.keyInfos
+			.flat()
+			.find((key) => key.action === "i")!;
+		const trime = makeTrimeSkin("test", configs);
+		const android = trime.preset_keyboards.pinyin.keys.find(
+			(key) => trime.preset_keys[key.click].send === "i",
+		)!;
+		expect(
+			(android as unknown as { key_text_size: number }).key_text_size,
+		).toBe(15);
+		expect(trime.preset_color_schemes.default[android.key_back_color]).toBe(
+			`${keycapImageName(key, false)}.png`,
+		);
+		expect(trime.preset_color_schemes.dark[android.key_back_color]).toBe(
+			`${keycapImageName(key, true)}.png`,
+		);
+		expect(
+			trime.preset_color_schemes.dark[android.hilited_key_back_color],
+		).toBe(`${keycapImageName(key, true, true)}.png`);
+		expect(android.key_text_color).not.toBe("#00000000");
+		const hamster = makeHamsterSkin({ ...configs.pinyin, dark: false });
+		const cell = hamster.i as {
+			foregroundStyle: string[];
+			uppercasedStateForegroundStyle: string[];
+		};
+		expect(cell.foregroundStyle).toContain("iKeycap");
+		expect(cell.foregroundStyle).toEqual(["iKeycap", "iLabel"]);
+		expect(cell.uppercasedStateForegroundStyle).toEqual(["iKeycap", "iShift"]);
+		expect(cell.uppercasedStateForegroundStyle).toContain("iKeycap");
+		expect(hamster.iLabel).toMatchObject({
+			buttonStyleType: "text",
+			text: "I",
+			fontSize: 15,
+		});
+		expect(hamster.iKeycap).toMatchObject({
+			normalImage: { file: keycapImageName(key, false) },
+			highlightImage: { file: keycapImageName(key, false, true) },
+		});
+		const chaoyue = makeChaoyueTheme(configs);
+		const hongmeng = chaoyue.preset_keyboards.default.keys.find(
+			(key) => chaoyue.preset_keys[key.click].send === "i",
+		)!;
+		expect(
+			chaoyue.preset_color_schemes.dark.specified_name[hongmeng.name],
+		).toMatchObject({
+			key_back_image: `res/${keycapImageName(key, true)}.png`,
+			hilited_key_back_image: `res/${keycapImageName(key, true, true)}.png`,
+		});
+		expect(
+			chaoyue.preset_color_schemes.dark.specified_name[hongmeng.name]
+				.key_text_color,
+		).not.toBe(0);
+	}
+});
+
+test("两套全部冻结韵组逐键保留，同韵跨调同色，声调不随手机位置改变", () => {
+	const rhymeColors = [
+		"#a84944",
+		"#78602a",
+		"#556d9b",
+		"#825699",
+		"#397f69",
+		"#ad632d",
+		"#438098",
+		"#a54f7a",
+		"#778132",
+		"#6853a0",
+	];
+	for (const [schema, file] of [
+		["snow_huandao", "snow-huandao-mapping.json"],
+		["snow_liandao", "snow-jiandao-toned-mapping.json"],
+	] as const) {
+		const mapping = JSON.parse(readFileSync(rootPath("config", file), "utf8"));
+		const expectedByKey = new Map<string, string[]>();
+		for (const [index, group] of mapping.rhymeGroups.entries()) {
+			const label =
+				schema === "snow_liandao"
+					? group.label.replaceAll("v", "ü")
+					: group.roots
+							.map(
+								(root: string) =>
+									({ ng: "ing", n: "in/ün", v: "ü" })[root] ?? root,
+							)
+							.join("/");
+			for (const key of Object.values(group.keys) as string[]) {
+				const expected = expectedByKey.get(key) ?? [];
+				expected.push(label);
+				expectedByKey.set(key, expected);
+				const model = tonedKeyAppearance(schema, key);
+				expect(model.finals.find((item) => item.text === label)?.color).toBe(
+					rhymeColors[index],
+				);
+				// 暗色仍保持同韵的跨键关系。
+				const dark = tonedKeyAppearance(schema, key, true);
+				const first = tonedKeyAppearance(
+					schema,
+					(Object.values(group.keys) as string[])[0],
+					true,
+				);
+				expect(dark.finals.find((item) => item.text === label)?.color).toBe(
+					first.finals.find((item) => item.text === label)?.color,
+				);
+			}
+		}
+		for (const key of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+			expect(
+				tonedKeyAppearance(schema, key).finals.map((item) => item.text),
+			).toEqual(expectedByKey.get(key) ?? []);
+		for (const [syllable, code] of Object.entries(
+			mapping.referenceTonedCodes,
+		) as [string, string][]) {
+			const tone = syllable.endsWith("5") ? "0" : syllable.slice(-1);
+			expect(tonedKeyAppearance(schema, code[1]).tones).toContain(tone);
+		}
+	}
+});
+
+test("声母位移的源键与目标注释继承桌面同色，辅键不冒充声调键", () => {
+	expect(tonedKeyAppearance("snow_liandao", "K").ink).toBe("#00acc1");
+	expect(tonedKeyAppearance("snow_liandao", "S").initials).toEqual([
+		{ text: "k", color: "#00acc1" },
+	]);
+	expect(tonedKeyAppearance("snow_liandao", "C").initials).toEqual([
+		{ text: "p", color: "#e64a19" },
+	]);
+	expect(tonedKeyAppearance("snow_huandao", "P").initials).toEqual([
+		{ text: "k", color: "#00acc1" },
+	]);
+	expect(tonedKeyAppearance("snow_liandao", "V").tones).toBeUndefined();
+	expect(() => tonedKeyAppearance("snow_liandao", "/")).toThrow("无效的带调键");
+	for (const [schema, source, target, initial] of [
+		["snow_liandao", "K", "S", "k"],
+		["snow_liandao", "P", "C", "p"],
+		["snow_huandao", "K", "P", "k"],
+		["snow_huandao", "S", "C", "s"],
+	] as const) {
+		const model = tonedKeyAppearance(schema, target, true);
+		expect(tonedKeyAppearance(schema, source, true).ink).toBe(
+			model.initials.find((label) => label.text === initial)!.color,
+		);
+	}
+});
+
+test("生成环境必须实际画出中文字根，不能把不同汉字固化成同一缺字框", () => {
+	const svg = renderTonedKeycap({ action: "i", keycap: "snow_huandao" });
+	const other = svg.replace(">人<", ">字<");
+	expect(other).not.toBe(svg);
+	const original = new Resvg(svg).render().pixels;
+	const changed = new Resvg(other).render().pixels;
+	expect(Buffer.from(original).equals(Buffer.from(changed))).toBe(false);
+}, 30_000);
+
+test("图集切片保持键位对应、亮暗及按下反馈，PNG 中央保留给原生字母", () => {
+	const config = skinCatalog.find((skin) => skin.id === "snow_huandao35")!
+		.keyboards.pinyin;
+	const images = tonedKeycapImages(config, false);
+	expect(Object.keys(images)).toHaveLength(52);
+	for (const [letter, expected] of [
+		["q", [220, 239, 220, 255]],
+		["a", [190, 205, 214, 255]],
+		["z", [245, 232, 189, 255]],
+	] as const) {
+		const key = config.keyInfos.flat().find((key) => key.action === letter)!;
+		const png = images[keycapImageName(key, false)];
+		const decoded = UPNG.decode(
+			png.buffer.slice(
+				png.byteOffset,
+				png.byteOffset + png.byteLength,
+			) as ArrayBuffer,
+		);
+		expect([decoded.width, decoded.height]).toEqual([280, 280]);
+		const rgba = new Uint8Array(UPNG.toRGBA8(decoded)[0]);
+		const center = (140 * 280 + 140) * 4;
+		expect([...rgba.subarray(center, center + 4)]).toEqual([...expected]);
+		expect(images[keycapImageName(key, false, true)].equals(png)).toBe(false);
+	}
+}, 30_000);
+
+test("兼韵键逐项着色，形辅保留笔画与两级字根，不能把调区当作韵组", () => {
+	const key = { action: "i", keycap: "snow_huandao" as const };
+	expect(tonedKeyAppearance("snow_huandao", "I")).toMatchObject({
+		background: "#c2d2c2",
+		tones: "23",
+		finals: [{ text: "en/ing/o/ü", color: "#a54f7a" }],
+		auxiliary: {
+			stroke: { text: "竖 丨" },
+			"single-root": { text: "人" },
+			"double-root": { text: "艹 ii · 手 iu · 金 io" },
+		},
+	});
+	expect(tonedKeyAppearance("snow_liandao", "V")).toMatchObject({
+		background: "#e8d8f5",
+		finals: [],
+		auxiliary: {
+			stroke: { text: "横 一" },
+			"single-root": { text: "木" },
+			"double-root": { text: "土/士 vo" },
+		},
+	});
+	const h = tonedKeyAppearance("snow_huandao", "H");
+	expect(h.finals.map((item) => item.text)).toEqual(["u", "ai/in/ün"]);
+	expect(new Set(h.finals.map((item) => item.color)).size).toBe(2);
+	const svg = renderTonedKeycap(key);
+	expect(svg).toContain('data-kind="double-root"');
+	expect(svg).toContain('fill="#a54f7a"');
+	expect(svg).toContain("艹 ii · 手 iu · 金 io");
+	expect(renderTonedKeycap(key, true)).not.toBe(svg);
+	expect(renderTonedKeycap(key, false, true)).not.toBe(svg);
+});
+
+test("带调皮肤以实际声调而非手机列号分配底色", () => {
+	for (const [schema, keys] of [
+		["snow_huandao", "qaz"],
+		["snow_liandao", "swx"],
+	] as const) {
+		const config = skinCatalog.find(
+			(skin) => skin.id === `${schema}35`,
+		)!.keyboards;
+		const theme = makeChaoyueTheme(config);
+		const colors = [...keys].map((letter) => {
+			const key = theme.preset_keyboards.default.keys.find(
+				(key) => theme.preset_keys[key.click].send === letter,
+			)!;
+			return theme.preset_color_schemes.light.specified_name[key.name]
+				.key_back_color;
+		});
+		expect(colors).toEqual([
+			0xffdcefdc,
+			schema === "snow_huandao" ? 0xffbecdd6 : 0xffd8e9f3,
+			0xfff5e8bd,
+		]);
+	}
+});
+
+test("元书安装包使用完整 Unicode 根目录，中文和间隔点不变成转义文件名", () => {
+	const directory = rootPath("output/hamster-package-validation");
+	const name = "带调皮肤・中文路径";
+	generateHamsterSkin(directory, name, {
+		pinyin: { colorful: false, label: true, keyInfos: [[{ action: "q" }]] },
+	});
+	const files = unzipSync(readFileSync(`${directory}/${name}.cskin`));
+	expect(files[`${name}/config.yaml`]).toBeDefined();
+	expect(Object.keys(files).every((file) => file.startsWith(`${name}/`))).toBe(
+		true,
+	);
+}, 30_000);

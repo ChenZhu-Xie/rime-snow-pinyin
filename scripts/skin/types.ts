@@ -18,6 +18,7 @@ export interface KeyInfo {
 	downLabel?: string;
 	hold?: string;
 	image?: string;
+	keycap?: "snow_liandao" | "snow_huandao";
 	width?: string;
 	stack?: KeyInfo[];
 }

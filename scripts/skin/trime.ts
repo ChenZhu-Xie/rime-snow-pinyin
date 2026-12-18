@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 import { dump } from "js-yaml";
 import { qwerty } from "./layouts";
 import { rainbow } from "./palette";
+import {
+	keycapImageName,
+	tonedKeyAppearance,
+	tonedKeycapImages,
+} from "./toned-keycaps";
 import type { Config, KeyboardCollection } from "./types";
 
 // 同文主题中本生成器使用的配置项；颜色可引用 preset_color_schemes 中的名称。
@@ -27,6 +32,7 @@ export interface TrimePresetKey {
 
 export interface TrimeKey {
 	click: string;
+	key_text_size?: number;
 	width: number;
 	swipe_up?: string;
 	swipe_down?: string;
@@ -345,6 +351,17 @@ function makeKeyboard(
 				rendered.hilited_key_symbol_color = "#00000000";
 				if (key.action === "shift") presetKeys[click].label = " ";
 			}
+			if (key.keycap) {
+				rendered.key_text_size = 15;
+				const id = `semantic_${key.keycap}_${key.action}`;
+				rendered.key_back_color = `${id}_back`;
+				rendered.hilited_key_back_color = `${id}_pressed`;
+				rendered.key_text_color = `${id}_ink`;
+				rendered.hilited_key_text_color = `${id}_ink`;
+				rendered.key_symbol_color = rendered.hilited_key_symbol_color =
+					"#00000000";
+				rendered.hint = rendered.label_symbol = "";
+			}
 			keys.push(rendered);
 		}
 	}
@@ -410,6 +427,23 @@ export function makeTrimeSkin(
 			],
 		},
 	};
+	const colorSchemes = {
+		default: makeColorScheme(false),
+		dark: makeColorScheme(true),
+	};
+	for (const [mode, scheme] of Object.entries(colorSchemes))
+		for (const config of Object.values(allKeyboards))
+			for (const key of config.keyInfos.flat().filter((key) => key.keycap)) {
+				const dark = mode === "dark";
+				const id = `semantic_${key.keycap}_${key.action}`;
+				scheme[`${id}_back`] = `${keycapImageName(key, dark)}.png`;
+				scheme[`${id}_pressed`] = `${keycapImageName(key, dark, true)}.png`;
+				scheme[`${id}_ink`] = tonedKeyAppearance(
+					key.keycap!,
+					key.action,
+					dark,
+				).ink;
+			}
 	const presetKeys: Record<string, TrimePresetKey> = {
 		menu_keyboard: {
 			label: "菜单",
@@ -516,10 +550,7 @@ export function makeTrimeSkin(
 		},
 		android_keys: { __include: "trime:/android_keys" },
 		fallback_colors: { candidate_text_color: "text_color" },
-		preset_color_schemes: {
-			default: makeColorScheme(false),
-			dark: makeColorScheme(true),
-		},
+		preset_color_schemes: colorSchemes,
 		preset_keys: presetKeys,
 		preset_keyboards: presetKeyboards,
 	};
@@ -549,6 +580,15 @@ export function generateTrimeSkin(
 			copyFileSync(source, join(backgrounds, `${image}.png`));
 		}
 	}
+	for (const config of Object.values(keyboards))
+		for (const dark of [false, true])
+			for (const [image, bytes] of Object.entries(
+				tonedKeycapImages(config, dark),
+			)) {
+				const backgrounds = join(prefix, "backgrounds");
+				mkdirSync(backgrounds, { recursive: true });
+				writeFileSync(join(backgrounds, `${image}.png`), bytes);
+			}
 	writeFileSync(
 		join(prefix, `${name}.trime.yaml`),
 		dump(makeTrimeSkin(name, keyboards, toolbarWidth), { noRefs: true }),

@@ -8,6 +8,11 @@ import { VERSION } from "../version";
 import { qwerty, shufu } from "./layouts";
 import { keymapSchemes } from "./keymaps";
 import { rainbow } from "./palette";
+import {
+	keycapImageName,
+	tonedKeyAppearance,
+	tonedKeycapImages,
+} from "./toned-keycaps";
 import type { Config, KeyboardCollection } from "./types";
 
 // 超越原生主题合同，独立于同文的 trime.yaml 与 Android 工具栏。
@@ -351,6 +356,17 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 							style.key_down_text_color =
 								transparent;
 					}
+					if (key.keycap) {
+						const semantic = tonedKeyAppearance(key.keycap, key.action, dark);
+						style.key_back_color = argb(semantic.background);
+						style.key_text_color = style.hilited_key_text_color = argb(
+							semantic.ink,
+						);
+						style.key_upper_text_color = style.key_down_text_color =
+							transparent;
+						style.key_back_image = `res/${keycapImageName(key, dark)}.png`;
+						style.hilited_key_back_image = `res/${keycapImageName(key, dark, true)}.png`;
+					}
 					if (key.image) {
 						const file = key.image.startsWith("cover_")
 							? `${key.image}_${mode}.png`
@@ -589,7 +605,7 @@ export function renderChaoyuePreview(
 				[key.swipe_up, 31, 23],
 				[key.swipe_down, h - 15, 20],
 			] as const)
-				if (target)
+				if (target && style.key_upper_text_color !== 0)
 					body += `<text x="${x + w - 12}" y="${y + offset}" fill="${cssColor(style.key_upper_text_color)}" font-size="${size}" text-anchor="end">${escapeXml(theme.preset_keys[target].label)}</text>`;
 		}
 		maxY = Math.max(maxY, y + h);
@@ -616,6 +632,12 @@ export function generateChaoyueSkin(
 		files[`${id}/${name}`] =
 			typeof content === "string" ? strToU8(content) : content;
 	};
+	for (const config of Object.values(keyboards))
+		for (const dark of [false, true])
+			for (const [name, bytes] of Object.entries(
+				tonedKeycapImages(config, dark),
+			))
+				put(`res/${name}.png`, bytes);
 	const images = new Set(
 		Object.values(keyboards).flatMap((config) =>
 			config.keyInfos.flatMap((row) =>

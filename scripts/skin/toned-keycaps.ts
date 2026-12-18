@@ -1,0 +1,329 @@
+import { readFileSync } from "node:fs";
+import { Resvg } from "@resvg/resvg-js";
+import UPNG from "upng-js";
+import { rootPath } from "../lib/paths";
+import type { Config, KeyInfo } from "./types";
+
+export type TonedSchema = "snow_liandao" | "snow_huandao";
+interface InkLabel {
+	text: string;
+	color: string;
+}
+export interface TonedKeyAppearance {
+	key: string;
+	background: string;
+	border: string;
+	ink: string;
+	tones?: string;
+	initials: InkLabel[];
+	finals: InkLabel[];
+	auxiliary: Partial<
+		Record<"stroke" | "single-root" | "double-root", InkLabel>
+	>;
+}
+const unescape = (text: string) =>
+	text
+		.replaceAll("&lt;", "<")
+		.replaceAll("&gt;", ">")
+		.replaceAll("&quot;", '"')
+		.replaceAll("&apos;", "'")
+		.replaceAll("&amp;", "&");
+const escape = (text: string) =>
+	text
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll('"', "&quot;");
+const attribute = (text: string, name: string) =>
+	text.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
+const appearances = new Map<TonedSchema, Map<string, TonedKeyAppearance>>();
+
+// 消费本仓库生成的 SVG 合同，不把手机键位、颜色或读音再抄成第二份配置。
+function readAppearances(schema: TonedSchema) {
+	const cached = appearances.get(schema);
+	if (cached) return cached;
+	const svg = readFileSync(
+		rootPath("lua/snow/keymaps", `${schema}.svg`),
+		"utf8",
+	);
+	const keys = new Map<string, TonedKeyAppearance>();
+	for (const group of svg.matchAll(
+		/<g data-key="([A-Z])"[^>]*>([\s\S]*?)(?=<g data-key=|<text x="24" y="535")/gu,
+	)) {
+		const [, key, body] = group;
+		const rect =
+			body.match(/<rect\b[^>]*fill="#[a-fA-F0-9]{6}"[^>]*>/u)?.[0] ?? "";
+		const result: TonedKeyAppearance = {
+			key,
+			background: attribute(rect, "fill") ?? "",
+			border: attribute(rect, "stroke") ?? "",
+			ink: "",
+			initials: [],
+			finals: [],
+			auxiliary: {},
+		};
+		for (const [, attrs, encoded] of body.matchAll(
+			/<text\b([^>]*)>([^<]*)<\/text>/gu,
+		)) {
+			const label = {
+				text: unescape(encoded),
+				color: attribute(attrs, "fill") ?? "",
+			};
+			if (attribute(attrs, "data-key-label") === "true")
+				result.ink = label.color;
+			else if (attribute(attrs, "data-final")) result.finals.push(label);
+			else if (attribute(attrs, "data-tones"))
+				result.tones = attribute(attrs, "data-tones");
+			else if (attribute(attrs, "data-aux-kind")) {
+				const kind = attribute(
+					attrs,
+					"data-aux-kind",
+				) as keyof typeof result.auxiliary;
+				if (["stroke", "single-root", "double-root"].includes(kind))
+					result.auxiliary[kind] = label;
+			} else if (
+				attribute(attrs, "text-decoration") === "underline" ||
+				attribute(attrs, "font-style") === "italic"
+			)
+				result.initials.push(label);
+		}
+		if (
+			![
+				result.background,
+				result.border,
+				result.ink,
+				...[
+					...result.initials,
+					...result.finals,
+					...Object.values(result.auxiliary),
+				].map((label) => label.color),
+			].every((color) => /^#[0-9a-f]{6}$/iu.test(color)) ||
+			(!result.tones && !result.auxiliary.stroke) ||
+			(!!result.auxiliary.stroke &&
+				(!result.auxiliary["single-root"] || !result.auxiliary["double-root"]))
+		)
+			throw new Error(`${schema}/${key} 桌面键位图缺少完整语义`);
+		keys.set(key, result);
+	}
+	if (keys.size !== 26)
+		throw new Error(`${schema} 桌面键位图应含 26 键，实际 ${keys.size}`);
+	appearances.set(schema, keys);
+	return keys;
+}
+
+function mix(color: string, target: string, ratio: number) {
+	const a = color.slice(1).match(/../g)!,
+		b = target.slice(1).match(/../g)!;
+	return `#${a
+		.map((channel, index) =>
+			Math.round(
+				Number.parseInt(channel, 16) * (1 - ratio) +
+					Number.parseInt(b[index], 16) * ratio,
+			)
+				.toString(16)
+				.padStart(2, "0"),
+		)
+		.join("")}`;
+}
+
+export function tonedKeyAppearance(
+	schema: TonedSchema,
+	key: string,
+	dark = false,
+): TonedKeyAppearance {
+	const source = readAppearances(schema).get(key.toUpperCase());
+	if (!source) throw new Error(`无效的带调键：${schema}/${key}`);
+	const result = structuredClone(source);
+	if (dark) {
+		result.background = mix(result.background, "#20252b", 0.72);
+		result.border = mix(result.border, "#e5e7ea", 0.25);
+		result.ink = mix(result.ink, "#ffffff", 0.6);
+		for (const label of [
+			...result.initials,
+			...result.finals,
+			...Object.values(result.auxiliary),
+		])
+			label.color = mix(label.color, "#ffffff", 0.6);
+	}
+	return result;
+}
+
+export function keycapImageName(key: KeyInfo, dark: boolean, pressed = false) {
+	if (!key.keycap || !/^[a-z]$/iu.test(key.action))
+		throw new Error("语义键面必须绑定方案及原始字母");
+	return `keycap_${key.keycap}_${key.action.toLowerCase()}_${dark ? "dark" : "light"}${pressed ? "_pressed" : ""}`;
+}
+
+export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
+	if (!key.keycap) throw new Error("缺少带调方案");
+	const model = tonedKeyAppearance(key.keycap, key.action, dark);
+	const background = pressed
+		? mix(model.background, dark ? "#ffffff" : "#000000", dark ? 0.14 : 0.08)
+		: model.background;
+	const text = (
+		label: InkLabel,
+		x: number,
+		y: number,
+		size: number,
+		extra = "",
+	) =>
+		`<text x="${x}" y="${y}" fill="${label.color}" font-size="${size}" font-weight="600" ${extra}>${escape(label.text)}</text>`;
+	const parts = [
+		`<rect x="1" y="1" width="138" height="138" rx="7" fill="${background}" stroke="${model.border}" stroke-width="1.4"/>`,
+	];
+	let initialX = 8;
+	for (const label of model.initials) {
+		const size = label.text.includes("Ø") ? 12 : 15;
+		parts.push(
+			text(
+				label,
+				initialX,
+				20,
+				size,
+				label.text.includes("Ø")
+					? 'font-style="italic" data-kind="zero-initial"'
+					: 'text-decoration="underline" data-kind="initial"',
+			),
+		);
+		initialX += label.text.length * size * 0.6 + 5;
+	}
+	if (model.tones)
+		parts.push(
+			text(
+				{
+					text: model.tones === "01" ? "1/0" : [...model.tones].join("/"),
+					color: dark ? "#c8d4df" : "#516068",
+				},
+				131,
+				38,
+				12,
+				'text-anchor="end" data-kind="tones"',
+			),
+		);
+	if (model.auxiliary.stroke) {
+		const stroke = model.auxiliary.stroke;
+		parts.push(
+			`<rect x="85" y="5" width="48" height="21" rx="5" fill="${dark ? "#334b40" : "#e4f1e9"}" stroke="${dark ? "#91b3a2" : "#77a08c"}"/>`,
+		);
+		parts.push(
+			text(stroke, 109, 20, 12, 'text-anchor="middle" data-kind="stroke"'),
+		);
+		if (model.finals.length && model.auxiliary["single-root"])
+			parts.push(
+				text(
+					model.auxiliary["single-root"],
+					10,
+					38,
+					14,
+					'data-kind="single-root"',
+				),
+			);
+		if (model.auxiliary["double-root"] && model.finals.length)
+			parts.push(
+				text(
+					model.auxiliary["double-root"],
+					70,
+					51,
+					10,
+					'text-anchor="middle" data-kind="double-root"',
+				),
+			);
+	}
+	// 中央 52～88 留给前端原生主字母；即使图片失效，字母和动作仍可用。
+	model.finals.forEach((label, index) => {
+		const size = Math.min(19, 122 / Math.max(1, [...label.text].length * 0.61));
+		parts.push(
+			text(
+				label,
+				70,
+				model.finals.length === 1 ? 108 : 101 + index * 18,
+				size,
+				'text-anchor="middle" data-kind="final"',
+			),
+		);
+	});
+	if (!model.finals.length) {
+		if (model.auxiliary["single-root"])
+			parts.push(
+				text(
+					model.auxiliary["single-root"],
+					70,
+					107,
+					24,
+					'text-anchor="middle" data-kind="single-root"',
+				),
+			);
+		if (model.auxiliary["double-root"])
+			parts.push(
+				text(
+					model.auxiliary["double-root"],
+					70,
+					121,
+					10,
+					'text-anchor="middle" data-kind="double-root"',
+				),
+			);
+	}
+	const hint = dark ? "#b2bac3" : "#68717b";
+	if (key.down)
+		parts.push(
+			text({ text: `↓${key.downLabel ?? key.down}`, color: hint }, 8, 134, 9),
+		);
+	parts.push(
+		text(
+			{
+				text: `↑${key.upLabel ?? key.up ?? key.action.toUpperCase()}`,
+				color: hint,
+			},
+			131,
+			134,
+			9,
+			'text-anchor="end"',
+		),
+	);
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" data-schema="${key.keycap}" data-key="${model.key}"><g font-family="Microsoft YaHei UI, Noto Sans CJK SC, sans-serif">${parts.join("")}</g></svg>`;
+}
+
+const imageCache = new Map<string, Record<string, Buffer>>();
+export function tonedKeycapImages(
+	config: Pick<Config, "keyInfos">,
+	dark: boolean,
+): Record<string, Buffer> {
+	const keys = config.keyInfos.flat().filter((key) => key.keycap);
+	if (!keys.length) return {};
+	const fingerprint = JSON.stringify([keys, dark]);
+	const cached = imageCache.get(fingerprint);
+	if (cached) return cached;
+	const images: Record<string, Buffer> = {};
+	for (const pressed of [false, true]) {
+		const columns = 7,
+			unit = 280;
+		const rows = Math.ceil(keys.length / columns);
+		const body = keys
+			.map(
+				(key, index) =>
+					`<g transform="translate(${(index % columns) * 140} ${Math.floor(index / columns) * 140})">${renderTonedKeycap(key, dark, pressed)}</g>`,
+			)
+			.join("");
+		const atlas = new Resvg(
+			`<svg xmlns="http://www.w3.org/2000/svg" width="${columns * 140}" height="${rows * 140}">${body}</svg>`,
+			{ fitTo: { mode: "zoom", value: 2 } },
+		).render();
+		const pixels = atlas.pixels;
+		keys.forEach((key, index) => {
+			const rgba = new Uint8Array(unit * unit * 4);
+			for (let y = 0; y < unit; y++) {
+				const start =
+					((Math.floor(index / columns) * unit + y) * atlas.width +
+						(index % columns) * unit) *
+					4;
+				rgba.set(pixels.subarray(start, start + unit * 4), y * unit * 4);
+			}
+			images[keycapImageName(key, dark, pressed)] = Buffer.from(
+				UPNG.encode([rgba.buffer], unit, unit, 0),
+			);
+		});
+	}
+	imageCache.set(fingerprint, images);
+	return images;
+}
