@@ -77,7 +77,24 @@ test("指定部署的回归跳过无关全量任务，但仍运行候选测试",
 	for (const job of ["dictionary", "validate-shenyun", "keymaps"])
 		expect(workflow).toContain(`${job}:\n    if: inputs.deploy == ''`);
 	expect(workflow).toContain(
-		"needs: [dictionary, validate-shenyun, runtimes]\n    if: ${{ !cancelled() && !failure() }}",
+		"needs: [dictionary, validate-shenyun, runtimes]\n    if: ${{ !cancelled() && !failure() && !inputs.skins_only }}",
+	);
+});
+
+test("皮肤专项只运行移动静态矩阵，跳过内核、词典、候选与桌面程序", () => {
+	const workflow = read(".github/workflows/functional.yml");
+	expect(workflow).toContain("skins_only:");
+	expect(workflow).toContain("runtimes:\n    if: ${{ !inputs.skins_only }}");
+	for (const job of ["dictionary", "validate-shenyun"])
+		expect(workflow).toContain(
+			`${job}:\n    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only && !inputs.skins_only`,
+		);
+	expect(workflow).toContain("fixed-corpus/test/toned-skins.test.ts");
+	expect(workflow).toContain(
+		"- name: 安装 Rust\n        if: ${{ !inputs.skins_only }}",
+	);
+	expect(workflow).toContain(
+		"- name: 检查桌面 helper\n        if: ${{ !inputs.skins_only }}",
 	);
 });
 

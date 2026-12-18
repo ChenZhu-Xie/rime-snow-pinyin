@@ -37,14 +37,21 @@ export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
 		keymaps: {
 			colorful: false,
 			label: true,
-			keyInfos: keymapRows.map((row) =>
-				row.map(([id, name]) => ({
-					action: `!keymap_${id}`,
-					label: name,
-					image: `cover_${id}`,
-					width: "1/3",
-				})),
-			),
+			keyInfos: [
+				...keymapRows.map((row) =>
+					row.map(([id, name]) => ({
+						action: `!keymap_${id}`,
+						label: name,
+						image: `cover_${id}`,
+						width: "1/3",
+					})),
+				),
+				[
+					{ action: "*F4", label: "选单·固顶", width: "1/3" },
+					{ action: "*Escape", label: "关闭选单", width: "1/3" },
+					{ action: "!pinyin", label: "返回键盘", width: "1/3" },
+				],
+			],
 		},
 		...Object.fromEntries(
 			pages.map(({ image: id, next }) => [

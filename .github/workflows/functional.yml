@@ -11,6 +11,14 @@ on:
         description: 仅验证候选，不运行无关生成、皮肤和碰撞审计
         type: boolean
         default: false
+      skins_only:
+        description: 只运行移动皮肤、键位图与相关静态检查
+        type: boolean
+        default: false
+      skin_os:
+        description: 皮肤任务只验证指定 runner；空值运行完整跨平台矩阵
+        type: string
+        default: ''
       schema:
         description: 只测试指定 schema_id；留空则测试全部方案
         required: false
@@ -23,6 +31,14 @@ on:
         default: ''
   workflow_dispatch:
     inputs:
+      skins_only:
+        description: 只验证移动皮肤与键位图，不启动 Mira 或性能基准
+        type: boolean
+        default: false
+      skin_os:
+        description: 只补跑指定皮肤 runner（如 windows-latest）；留空运行全部
+        type: string
+        default: ''
       schemes:
         description: 指定方案矩阵（JSON 数组）；留空按 schema 或全部方案选择
         required: false
@@ -41,10 +57,11 @@ permissions:
 
 jobs:
   runtimes:
+    if: ${{ !inputs.skins_only }}
     name: 固定双内核运行时
     uses: ./.github/workflows/mira-runtime.yml
   dictionary:
-    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only
+    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only && !inputs.skins_only
     name: 脚本、词典与版本检查
     runs-on: ubuntu-24.04
     steps:
@@ -133,7 +150,7 @@ jobs:
           bun test ./scripts/generate-connectors.test.ts
 
   validate-shenyun:
-    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only
+    if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only && !inputs.skins_only
     name: 核验神韵双拼映射
     runs-on: ubuntu-24.04
     steps:
@@ -186,7 +203,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-15]
+        os: ${{ inputs.skin_os != '' && fromJSON(format('["{0}"]', inputs.skin_os)) || fromJSON('["ubuntu-24.04","windows-latest","macos-15-intel","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: 获取代码
@@ -197,6 +214,11 @@ jobs:
           bun-version: 1.3.14
       - name: 安装脚本依赖
         run: bun install --cwd scripts --frozen-lockfile
+      - name: 安装移动键面所需中文字体
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends fonts-noto-cjk
       - name: 检查移动皮肤
         run: |
           bun run --cwd scripts typecheck
@@ -204,30 +226,34 @@ jobs:
           bun test --cwd scripts fixed-corpus/test/desktop-shortcuts.test.ts
           bun test --cwd scripts fixed-corpus/test/keymaps.test.ts
           bun test --cwd scripts fixed-corpus/test/chaoyue-skins.test.ts
-      - name: 保存七款鸿蒙主题、九宫格和亮暗预览
+          bun test --cwd scripts fixed-corpus/test/toned-skins.test.ts
+          bun test --cwd scripts fixed-corpus/test/toned-keycaps.test.ts
+      - name: 保存鸿蒙主题、九宫格、配色诊断包和亮暗预览
         uses: actions/upload-artifact@v4
         with:
           name: chaoyue-skins-${{ matrix.os }}
           path: output/chaoyue-validation/
           if-no-files-found: error
       - name: 安装 Rust
+        if: ${{ !inputs.skins_only }}
         uses: dtolnay/rust-toolchain@stable
       - name: 检查桌面 helper
+        if: ${{ !inputs.skins_only }}
         run: cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml
       - name: 编译桌面 helper
-        if: runner.os != 'macOS'
+        if: ${{ !inputs.skins_only && runner.os != 'macOS' }}
         run: cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
       - name: 编译并校验 macOS 双架构 helper
-        if: runner.os == 'macOS'
+        if: ${{ !inputs.skins_only && runner.os == 'macOS' }}
         run: bash tools/keymap-helper/build-macos.sh
       - name: 安装 Linux 桌面测试环境
         id: linux-desktop
-        if: runner.os == 'Linux'
+        if: ${{ !inputs.skins_only && runner.os == 'Linux' }}
         run: |
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes xvfb openbox xdotool x11-utils fonts-noto-cjk weston libxkbcommon-x11-0
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes xvfb openbox xdotool x11-utils weston libxkbcommon-x11-0
       - name: 检查 Linux X11 首次启动与显隐
-        if: runner.os == 'Linux'
+        if: ${{ !inputs.skins_only && runner.os == 'Linux' }}
         run: |
           xvfb-run -a -s '-screen 0 1600x1000x24' sh -c '
             openbox >/tmp/snow-openbox.log 2>&1 &
@@ -237,7 +263,7 @@ jobs:
             env -u WAYLAND_DISPLAY python3 tools/keymap-helper/tests/unix-launch.py --shortcuts --helper tools/keymap-helper/target/release/snow-keymap --output output/keymap-desktop/x11-shortcuts
           '
       - name: 检查原生 Wayland 隐藏与缓存重开
-        if: ${{ !cancelled() && runner.os == 'Linux' && steps.linux-desktop.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.skins_only && runner.os == 'Linux' && steps.linux-desktop.outcome == 'success' }}
         run: |
           export XDG_RUNTIME_DIR="$(mktemp -d)"
           weston --backend=headless-backend.so --socket=snow-keymap-test --idle-time=0 --log="$XDG_RUNTIME_DIR/weston.log" &
@@ -250,12 +276,12 @@ jobs:
           env -u DISPLAY WAYLAND_DISPLAY=snow-keymap-test python3 tools/keymap-helper/tests/unix-launch.py --wayland --helper tools/keymap-helper/target/release/snow-keymap --output output/keymap-desktop/wayland
           env -u DISPLAY WAYLAND_DISPLAY=snow-keymap-test python3 tools/keymap-helper/tests/unix-launch.py --wayland --shortcuts --helper tools/keymap-helper/target/release/snow-keymap --output output/keymap-desktop/wayland-shortcuts
       - name: 检查 macOS 首次启动、定位与焦点
-        if: runner.os == 'macOS'
+        if: ${{ !inputs.skins_only && runner.os == 'macOS' }}
         run: |
           python3 tools/keymap-helper/tests/unix-launch.py --helper tools/keymap-helper/target/universal/snow-keymap --output output/keymap-desktop/macos
           python3 tools/keymap-helper/tests/unix-launch.py --shortcuts --helper tools/keymap-helper/target/universal/snow-keymap --output output/keymap-desktop/macos-shortcuts
       - name: 检查 Windows 原生启动与首次定位
-        if: runner.os == 'Windows'
+        if: ${{ !inputs.skins_only && runner.os == 'Windows' }}
         shell: pwsh
         run: |
           foreach ($trial in 1..3) {
@@ -265,7 +291,7 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
       - name: 保存桌面启动测量
-        if: always()
+        if: ${{ always() && !inputs.skins_only }}
         uses: actions/upload-artifact@v4
         with:
           name: keymap-desktop-${{ matrix.os }}
@@ -275,7 +301,7 @@ jobs:
   test:
     name: ${{ matrix.scheme.name }} / librime ${{ matrix.runtime.version }}
     needs: [dictionary, validate-shenyun, runtimes]
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !inputs.skins_only }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
