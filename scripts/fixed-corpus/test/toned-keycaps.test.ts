@@ -1,12 +1,13 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import UPNG from "upng-js";
 import { Resvg } from "@resvg/resvg-js";
 import { rootPath } from "../../lib/paths";
 import { unzipSync } from "fflate";
 import { skinCatalog } from "../../skin/catalog";
 import { makeChaoyueTheme } from "../../skin/chaoyue";
-import { generateHamsterSkin, makeHamsterSkin } from "../../skin/hamster";
+import { makeHamsterSkin } from "../../skin/hamster";
 import { makeTrimeSkin } from "../../skin/trime";
 import {
 	keycapImageName,
@@ -254,12 +255,25 @@ test("带调皮肤以实际声调而非手机列号分配底色", () => {
 	}
 });
 
-test("元书安装包使用完整 Unicode 根目录，中文和间隔点不变成转义文件名", () => {
+test("元书无需系统 zip 即可打包完整 Unicode 根目录，中文和间隔点不变成转义文件名", () => {
 	const directory = rootPath("output/hamster-package-validation");
 	const name = "带调皮肤・中文路径";
-	generateHamsterSkin(directory, name, {
-		pinyin: { colorful: false, label: true, keyInfos: [[{ action: "q" }]] },
-	});
+	const result = spawnSync(
+		process.execPath,
+		[
+			"-e",
+			'import { generateHamsterSkin } from "./scripts/skin/hamster"; generateHamsterSkin(process.argv[1], process.argv[2], {pinyin:{colorful:false,label:true,keyInfos:[[{action:"q"}]]}});',
+			directory,
+			name,
+		],
+		{
+			cwd: rootPath(),
+			env: { ...process.env, PATH: "", Path: "" },
+			encoding: "utf8",
+			windowsHide: true,
+		},
+	);
+	expect(result.status).toBe(0);
 	const files = unzipSync(readFileSync(`${directory}/${name}.cskin`));
 	expect(files[`${name}/config.yaml`]).toBeDefined();
 	expect(Object.keys(files).every((file) => file.startsWith(`${name}/`))).toBe(

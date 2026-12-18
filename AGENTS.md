@@ -133,7 +133,7 @@ bun run --cwd scripts check:format    # 检查格式
 
 `bun scripts/generate-skins.ts [输出目录] [--backend hamster|trime|chaoyue|all] [--trime-toolbar-width 按键总宽度dp]` 生成九组皮肤，默认后端为 `all`，输出到调用目录的 `output/skins/hamster/`、`output/skins/trime/` 和 `output/skins/chaoyue/`。单后端输出直接放在指定目录；显式指定 `--backend hamster` 且省略输出目录时，会写入供 iOS 元书使用的 `~/Library/Mobile Documents/iCloud~com~ihsiao~apps~Hamster3/Documents/Skins/`。为 Android 生成皮肤或审阅产物时显式指定目录，例如 `bun scripts/generate-skins.ts /tmp/snow-skins`。
 
-布局、配色和共用类型分别在 `skin/layouts.ts`、`skin/palette.ts`、`skin/types.ts`；元书输入法（iOS、Android）与同文（Android）后端分别在 `skin/hamster.ts`、`skin/trime.ts`。元书输入法输出两平台共用的皮肤目录、亮暗预览 `demo.png` 和 `.cskin`，系统图标通过 `{ ios, android }` 映射，打包依赖系统 `zip`；`.cskin` 内必须只有一个与皮肤同名的根目录。同文每组输出一份 `.trime.yaml`，复用内置 `trime.yaml` 样式和安卓键表，工具栏采用新版配置。
+布局、配色和共用类型分别在 `skin/layouts.ts`、`skin/palette.ts`、`skin/types.ts`；元书输入法（iOS、Android）与同文（Android）后端分别在 `skin/hamster.ts`、`skin/trime.ts`。元书输入法输出两平台共用的皮肤目录、亮暗预览 `demo.png` 和 `.cskin`，系统图标通过 `{ ios, android }` 映射；元书与超越主题包由 `fflate` 写入 UTF-8 文件名，不依赖系统 `zip`。`.cskin` 内必须只有一个与皮肤同名的根目录。同文每组输出一份 `.trime.yaml`，复用内置 `trime.yaml` 样式和安卓键表，工具栏采用新版配置。
 
 九份键位图由 `skin/keymaps.ts` 注入每套移动皮肤：元书上滑工具栏“中文”、同文长按“中文”进入统一选择页，点击图片返回主键盘。元书将 PNG 和同名图片描述文件复制到明暗 `resources/`，同文将 PNG 复制到发布包的 `backgrounds/`；不要把移动端 `e`／`v` 单击改成切页动作。
 

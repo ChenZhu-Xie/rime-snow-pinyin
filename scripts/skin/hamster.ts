@@ -1,9 +1,9 @@
-import { execFileSync } from "node:child_process";
 import {
 	cpSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	readdirSync,
 	renameSync,
 	rmSync,
 	writeFileSync,
@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { dump } from "js-yaml";
+import { zipSync, type Zippable } from "fflate";
 import { encodeQuantizedPng } from "../lib/png";
 import { rainbow } from "./palette";
 import {
@@ -1343,20 +1344,27 @@ export function generateHamsterSkin(
 		makeHamsterSkinPreview(keyboards.pinyin),
 	);
 
-	// 从输出目录打包，将所有皮肤文件放在压缩包内的同名文件夹中。
-	// 每次新建压缩包，避免 zip 更新旧包时残留已经删除的条目。
+	// 与超越后端使用同一个 ZIP 库，统一 UTF-8 文件名，不依赖系统 zip 的代码页或版本。
+	// 每次新建压缩包，避免旧包残留已经删除的条目。
 	const temporary = mkdtempSync(join(prefix, ".skin-"));
 	try {
 		const archive = join(temporary, "skin.cskin");
-		// 显式声明 UTF-8，避免本地代码页或 macOS ZIP 缺少标志位导致根目录被错误解码。
-		execFileSync(
-			"zip",
-			["-qrX", "-UN=UTF8", archive, name, "-x", "*.DS_Store"],
-			{
-				cwd: staging,
-				stdio: "pipe",
-			},
-		);
+		const files: Zippable = {};
+		const collect = (directory: string, relative: string) => {
+			for (const entry of readdirSync(directory, { withFileTypes: true }).sort(
+				(a, b) => a.name.localeCompare(b.name, "en"),
+			)) {
+				if (entry.name.endsWith(".DS_Store")) continue;
+				const path = join(directory, entry.name);
+				const key = `${relative}/${entry.name}`;
+				if (entry.isDirectory()) collect(path, key);
+				else if (entry.isFile())
+					files[key] = [readFileSync(path), { mtime: new Date(2000, 0, 1) }];
+				else throw new Error(`皮肤暂存目录含有非常规文件：${path}`);
+			}
+		};
+		collect(folder, name);
+		writeFileSync(archive, zipSync(files, { level: 6 }));
 		renameSync(archive, join(prefix, `${name}.cskin`));
 		cpSync(folder, join(prefix, name), { recursive: true });
 	} finally {
