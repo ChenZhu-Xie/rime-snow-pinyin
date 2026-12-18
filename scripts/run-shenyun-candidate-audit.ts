@@ -9,6 +9,7 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	realpathSync,
 	statSync,
 	writeFileSync,
 } from "node:fs";
@@ -44,6 +45,18 @@ if (import.meta.main) {
 	const plan = candidateAuditBatches(spec, 512, shardIndex, shardCount);
 	const workers = 2;
 	const output = resolve(destination);
+	const runtime = JSON.parse(
+		readFileSync(
+			join(dirname(realpathSync(join(ROOT, "mira"))), "manifest.json"),
+			"utf8",
+		),
+	);
+	if (
+		!["1.13.1", "1.17.0"].includes(runtime.version) ||
+		!runtime.binarySha256 ||
+		!runtime.librarySha256
+	)
+		throw new Error("缺少已核验的双内核运行时证明");
 	if (existsSync(join(output, "manifest.json")))
 		throw new Error("禁止覆盖已有审计报告");
 	mkdirSync(output, { recursive: true });
@@ -85,6 +98,8 @@ if (import.meta.main) {
 		createHash("sha256").update(JSON.stringify(value)).digest("hex");
 	const manifest = {
 		schema: spec.schema,
+		commit: process.env.GITHUB_SHA,
+		runtime,
 		shardIndex,
 		shardCount,
 		expectedTotal: plan.total,
