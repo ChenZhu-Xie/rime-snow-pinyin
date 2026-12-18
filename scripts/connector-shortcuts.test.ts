@@ -211,7 +211,7 @@ test("all generated nonstandard owners are unique and have physical costs at mos
 		}
 	}
 });
-test("shorter routes win, connections take equal cost before ordinary abbreviations", () => {
+test("连接先保持非空，普通简词在剩余候选中按成本分工", () => {
 	const e = (
 		code: string,
 		word: string,
@@ -220,7 +220,7 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 	): Shortcut => ({ code, word, cost, route, weight: 500000 });
 	const result = allocateShortcuts(
 		new Map([
-			["xyi", [e("xyi", "因为", 3, "SSB")]],
+			["xyi", [e("xyi", "因为", 3, "SSB"), e("xyi", "所以", 3, "SSB")]],
 			[
 				"xxJ",
 				[e("xxJ", "因为", 4, "connector"), e("xxJ", "因此", 4, "connector")],
@@ -230,9 +230,9 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 		new Set(),
 	);
 	expect(Object.fromEntries(result.map((e) => [e.code, e.word]))).toEqual({
-		xyi: "因为",
-		xxJ: "因此",
-		xyii: "因而",
+		xyi: "所以",
+		xxJ: "因为",
+		xyii: "因此",
 	});
 });
 

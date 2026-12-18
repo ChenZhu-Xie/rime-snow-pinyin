@@ -625,7 +625,7 @@ wr	围绕
 ws	完善
 wt	问题
 wv	完成
-ww	问我
+ww	万物
 wx	无效
 xy	相应
 yy	一样
@@ -666,7 +666,7 @@ fvi	非常
 fvo	放出
 fvu	分成
 fwa	飞舞
-fwe	奉为
+fwe	梵文
 fwi	蜂窝
 fwo	访问
 fwu	服务
@@ -708,7 +708,7 @@ hvu	很长
 jya	建议
 jye	基于
 jyi	节约
-jyo	就要
+jyo	记忆
 jyu	教育
 qya	汽油
 qye	却又
@@ -742,7 +742,7 @@ wro	晚安
 wru	我爱
 wsa	卫生
 wse	无数
-wsi	网上
+wsi	握手
 wso	文书
 wsu	我说
 wta	沃土
@@ -756,8 +756,8 @@ wvi	挖出
 wvo	误差
 wvu	往常
 wwa	慰问
-wwe	万物
-wwi	为我们
+wwe	威望
+wwi	往往会
 wwo	文物
 wwu	我问
 wxa	维修
@@ -766,11 +766,11 @@ wxi	网线
 wxo	望向
 wxu	我想
 xya	洗衣
-xye	想要
+xye	下雨
 xyi	小于
 xyo	心意
 xyu	协议
-yya	已有
+yya	引用
 yye	原因
 yyi	由于
 yyo	意义

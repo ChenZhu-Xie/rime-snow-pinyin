@@ -164,6 +164,8 @@ jobs:
           bun scripts/generate-letter-buckets.ts --huandao --check
           bun scripts/align-fixed-with-sipin.ts --check
           bun scripts/generate-shortcut-owners.ts --check
+          bun scripts/audit-connector-allocation.ts --report=output/connector-allocation.json
+          bun test ./scripts/connector-allocation.test.ts
           bun scripts/generate-easy-shortcuts.ts --check
           bun test ./scripts/connector-shortcuts.test.ts ./scripts/shortcut-allocation.test.ts ./scripts/shortcut-preference.test.ts ./scripts/character-shortcut-preference.test.ts
           bun scripts/generate-shengbi-doc.ts --check

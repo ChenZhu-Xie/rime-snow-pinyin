@@ -666,13 +666,13 @@ bbu	表白
 bga	不敢
 bge	变更
 bgi	不光
-bgo	不该
+bgo	不高
 bgu	不管
 bha	不好
 bhe	版画
 bhi	不会
 bho	编号
-bhu	背后
+bhu	本行
 bma	爸妈
 bme	表面
 bmi	笔墨
@@ -695,7 +695,7 @@ bro	本日
 bru	必然
 bta	不通
 bte	白天
-bti	把他
+bti	不停
 bto	标题
 btu	奔腾
 bva	本书
@@ -721,10 +721,10 @@ ccu	措辞
 cfa	裁缝
 cfe	存取
 cfi	词曲
-cfo	从前
+cfo	瓷器
 cfu	此番
 cga	参观
-cge	错过
+cge	草根
 cgi	采光
 cgo	层高
 cgu	餐馆
@@ -766,7 +766,7 @@ dgu	冬瓜
 dva	读书
 dve	当事
 dvi	对手
-dvo	定时
+dvo	电商
 dvu	第十
 fha	恰好
 fhe	返还
@@ -855,7 +855,7 @@ kfo	咖啡
 kfu	空气
 kqa	开展
 kqe	客栈
-kqi	口中
+kqi	抗战
 kqo	看着
 kqu	可知
 kva	看书
@@ -1003,7 +1003,7 @@ qze	站在
 qzi	制作
 qzo	这座
 qzu	制造
-rba	仍不能
+rba	若不能
 rbe	若不
 rbi	日报
 rbo	如被
@@ -1016,7 +1016,7 @@ rcu	如此等等
 rfa	认清
 rfe	让其
 rfi	入侵
-rfo	日前
+rfo	热情
 rfu	人气
 rga	让给
 rge	若干
@@ -1056,7 +1056,7 @@ rzu	人造
 sba	四边
 sbe	散布
 sbi	散步
-sbo	送别
+sbo	色变
 sbu	随笔
 sca	色彩缤纷
 sce	素材
@@ -1075,7 +1075,7 @@ sgo	所规定
 sgu	丝瓜
 sqa	扫帚
 sqe	送至
-sqi	三中
+sqi	所著
 sqo	随之
 squ	四周
 ssa	搜索引擎
@@ -1119,7 +1119,7 @@ tfi	掏钱
 tfo	投放
 tfu	通风
 tga	团购
-tge	太过
+tge	条规
 tgi	糖果
 tgo	提高
 tgu	投稿
@@ -1136,11 +1136,11 @@ tvu	提升
 vba	失败
 vbe	上班
 vbi	上报
-vbo	识别
+vbo	是被
 vbu	设备
 vfa	收费
 vfe	是否
-vfi	尚且
+vfi	身份
 vfo	事情
 vfu	十分
 vma	市民
@@ -1202,7 +1202,7 @@ wsa	压缩
 wse	因素
 wsi	意思
 wso	运送
-wsu	有所
+wsu	预算
 wwa	用以
 wwe	由于
 wwi	原因
@@ -1262,9 +1262,9 @@ yha	幸好
 yhe	相互
 yhi	维护
 yho	信号
-yhu	往后
+yhu	我和
 yla	心灵
-yle	下来
+yle	物理
 yli	心里
 ylo	无论
 ylu	旋律

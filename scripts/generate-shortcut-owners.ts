@@ -33,6 +33,21 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
 			throw new Error(`${schema}: shortcut owners stale`);
 	} else writeFileSync(file, content);
+	const connectionDir = rootPath("lua/snow/connector_firsts");
+	mkdirSync(connectionDir, { recursive: true });
+	const firsts = [...plan.connectorFirsts.values()].sort((a, b) =>
+		a.code.localeCompare(b.code),
+	);
+	const firstsFile = `${connectionDir}/${schema}.txt`;
+	const firstsContent =
+		firsts.map((entry) => `${entry.code}\t${entry.word}`).join("\n") + "\n";
+	if (check) {
+		if (
+			readFileSync(firstsFile, "utf8").replaceAll("\r\n", "\n") !==
+			firstsContent
+		)
+			throw new Error(`${schema}: connector first choices stale`);
+	} else writeFileSync(firstsFile, firstsContent);
 	console.log(
 		schema,
 		JSON.stringify(
@@ -44,6 +59,10 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 		),
 		"unassigned",
 		plan.empty.length,
+		"connection firsts",
+		firsts.length,
+		"unavoidable aliases",
+		firsts.length - new Set(firsts.map((entry) => entry.word)).size,
 	);
 	Bun.gc(true);
 }

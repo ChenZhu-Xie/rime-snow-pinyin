@@ -22,6 +22,16 @@ assert(run("wrj","short_pair",{"因为","引进"})=="因为|引进", "ABA 不参
 assert(run("wrj","phrase",{"我认为","因为"})=="我认为|因为", "三字词不受影响")
 assert(run("wr","connector_match",{"因为","因此"},"j")=="因此|因为")
 assert(run("wr","phrase",{"因为","因此"},"j")=="因为|因此", "连接前的底层翻译不重排")
+data.connector_firsts = { fB = "请别", fdB = "分别", fpB = "区别", xB = "分别" }
+assert(run("f", "connector_match", {"分别", "区别", "请别"}, "b") == "请别|分别|区别", "连接整体分配优先，后续候选和权重保留")
+assert(run("fd", "connector_match", {"分别"}, "b") == "分别", "单候选入口保留非空")
+assert(run("fp", "connector_match", {"区别"}, "b") == "区别", "另一个单候选入口保留非空")
+assert(run("x", "connector_match", {"分别"}, "b") == "分别", "无法拆开的别名不能被清空")
+data.connector_firsts = nil
+data.connector_words = { ["因而"] = true }
+assert(run("wje", "initial_pair", {"因而", "引进"}) == "引进|因而", "普通短码避让所有连接首选，不受长短成本限制")
+assert(run("wrjw", "phrase", {"因而", "引进"}) == "因而|引进", "标准二字词不受连接保留集影响")
+data.connector_words = nil
 assert(run("wjoo","initial_pair",{"因为"})=="因为", "无替代项仍可输入")
 local words={}; for i=1,101 do words[i]="因为" end; words[102]="因而"
 assert(run("wjoo","initial_pair",words):sub(1,#"因为")=="因为", "扫描预算耗尽保留原序")

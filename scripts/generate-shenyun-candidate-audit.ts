@@ -57,6 +57,26 @@ export function candidateAudit(schema: string) {
 	);
 	if (Object.keys(owners).length !== entries.length)
 		throw new Error(`${schema}：短码归属重复`);
+	const connectorFirsts = new Map(
+		readFileSync(rootPath(`lua/snow/connector_firsts/${schema}.txt`), "utf8")
+			.trim()
+			.split(/\r?\n/)
+			.map((line) => {
+				const [code, word] = line.split("\t");
+				return [code, word] as const;
+			}),
+	);
+	const connections = [...connectorFirsts].filter(([code]) =>
+		codes.includes(code),
+	);
+	const cross = entries.filter(
+		([code, word]) =>
+			/^[a-z]+$/.test(code) && connections.some(([, value]) => value === word),
+	);
+	if (cross.length)
+		throw new Error(
+			`${schema}：连接首选与 SS／SSB 重复：${JSON.stringify(cross)}`,
+		);
 	const patch = {
 		"translator/enable_user_dict": false,
 		"translator/enable_schema_user_dict": false,
@@ -69,13 +89,20 @@ export function candidateAudit(schema: string) {
 				([word, code]) =>
 					`[${JSON.stringify(word)}] = ${JSON.stringify(code)},`,
 			)
-			.join("\n")}\n}`,
+			.join(
+				"\n",
+			)}\n}\nconnector_words = {\n${[...new Set(connectorFirsts.values())].map((word) => `[${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
 		deploy: {
 			shenyun_shortcut_collision: {
 				patch,
 				tests: codes.map((code) => ({
 					send: code,
-					assert: `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text] == ${JSON.stringify(code)}) or error(${JSON.stringify(`short-word collision at ${code}: `)} .. tostring(cand[1] and cand[1].text) .. " owner=" .. tostring(cand[1] and short_word_owners[cand[1].text]))`,
+					assert: connectorFirsts.has(code)
+						? `(commit == nil and cand[1] ~= nil and cand[1].text == ${JSON.stringify(connectorFirsts.get(code))}) or error(${JSON.stringify(`connection ${code} expected ${connectorFirsts.get(code)}, got `)} .. tostring(cand[1] and cand[1].text))`
+						: (/[A-Z]$/.test(code)
+								? `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text]:match("^[a-z]+$") == nil)`
+								: `(cand[1] == nil or (not connector_words[cand[1].text] and (short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text] == ${JSON.stringify(code)})))`) +
+							` or error(${JSON.stringify(`short-word collision at ${code}: `)} .. tostring(cand[1] and cand[1].text) .. " owner=" .. tostring(cand[1] and short_word_owners[cand[1].text]))`,
 				})),
 			},
 			shenyun_shortcut_ownership: {

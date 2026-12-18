@@ -396,7 +396,7 @@ local hints = {
       { code = "wr", text = "围绕", weight = 500279 },
       { code = "wg", text = "外观", weight = 471635 },
       { code = "wx", text = "无效", weight = 365585 },
-      { code = "ww", text = "问我", weight = 236745 },
+      { code = "ww", text = "万物", weight = 143945 },
     },
     x = {
       { code = "xy", text = "相应", weight = 500940 },

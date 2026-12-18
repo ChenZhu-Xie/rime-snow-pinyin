@@ -80,6 +80,10 @@ connector-shortcuts *args:
     bun scripts/generate-easy-shortcuts.ts {{args}}
     bun scripts/generate-shenyun-hints.ts {{args}}
 
+# 检查所有连接入口保留、首选同层及 SS／SSB 避重；可用 --report=output/connector-allocation.json。
+audit-connectors *args:
+    bun scripts/audit-connector-allocation.ts {{args}}
+
 # 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}
