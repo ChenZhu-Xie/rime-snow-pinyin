@@ -21,7 +21,7 @@ import {
 	auditBatchExitCode,
 	type CandidateAudit,
 } from "./lib/candidate-audit-batches";
-import { makeMiraDefaultCustomization } from "./lib/mira-default-custom";
+import { miraDefaultFiles } from "./lib/mira-default-custom";
 import { ROOT } from "./lib/paths";
 import { copyRimeDependencies } from "./lib/rime-dependencies";
 import { runtimeAssetFiles } from "./lib/runtime-assets";
@@ -83,10 +83,10 @@ if (import.meta.main) {
 	if (existsSync(join(ROOT, "opencc")))
 		cpSync(join(ROOT, "opencc"), join(source, "opencc"), { recursive: true });
 	copyRimeDependencies(ROOT, source);
-	writeFileSync(
-		join(source, "default.custom.yaml"),
-		makeMiraDefaultCustomization(spec.schema),
-	);
+	for (const [name, content] of Object.entries(
+		miraDefaultFiles(ROOT, spec.schema),
+	))
+		writeFileSync(join(source, name), content);
 	for (let worker = 0; worker < workers; worker++) {
 		const dir = join(scratch, `worker-${worker}`);
 		mkdirSync(join(dir, "tmp"), { recursive: true });

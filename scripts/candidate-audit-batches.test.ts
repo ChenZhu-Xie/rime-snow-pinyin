@@ -9,6 +9,19 @@ import {
 	candidateAudit,
 	auditSchemas,
 } from "./generate-shenyun-candidate-audit";
+import { miraDefaultFiles } from "./lib/mira-default-custom";
+import { ROOT } from "./lib/paths";
+import { load } from "js-yaml";
+
+test("隔离部署保留基础default.yaml，且只启用目标方案及测试热键", () => {
+	const files = miraDefaultFiles(ROOT, "snow_hedao");
+	const base = load(files["default.yaml"]) as any;
+	const custom = load(files["default.custom.yaml"]) as any;
+	expect(base.ascii_composer.switch_key.Shift_L).toBe("inline_ascii");
+	expect(base).toHaveProperty("recognizer.patterns");
+	expect(custom.patch.schema_list).toEqual([{ schema: "snow_hedao" }]);
+	expect(custom.patch["switcher/hotkeys"]).toContain("Control+Shift+grave");
+});
 
 test("退出码零仍须全部断言通过，Lua 异常、少跑或重复运行不能冒充成功", () => {
 	const output = "- case::a... PASS\n- case::b... PASS\r\n";
