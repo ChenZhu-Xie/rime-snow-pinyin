@@ -13,6 +13,7 @@ import {
 	minimumGoodWordWeight,
 } from "./connector-one-fallback-core";
 import type { FallbackPools, FallbackWord } from "./connector-fallback-core";
+import { fillConnectorRoles } from "./connector-fill-441";
 
 const initials = "bpmfdtnlgkhjqwvxrzcsy";
 const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
@@ -54,7 +55,7 @@ function better(a: number[], b: number[]) {
 	return false;
 }
 
-export function runOneFallbackStudy(destination: string) {
+export function runOneFallbackStudy(destination: string, fill441 = false) {
 	const out = resolve(destination);
 	if (existsSync(join(out, "study.json")))
 		throw new Error(`禁止覆盖旧研究结果：${out}`);
@@ -74,6 +75,7 @@ export function runOneFallbackStudy(destination: string) {
 		"scripts/data/general-fixed-vocabulary.txt",
 		"scripts/experiments/connector-one-fallback-core.ts",
 		"scripts/experiments/study-connector-one-fallback.ts",
+		"scripts/experiments/connector-fill-441.ts",
 	])
 		read(file, sources);
 	const lexicon = new Map<string, Lexeme>();
@@ -269,7 +271,48 @@ export function runOneFallbackStudy(destination: string) {
 				});
 			}
 		}
-		const plan = allocateGoodThenFallback(base, fallback, reserved);
+		const beforeExpansion = allocateGoodThenFallback(base, fallback, reserved);
+		const targets = new Set(
+			[...initials].flatMap((a) =>
+				[...initials].map((b) => a + b.toUpperCase()),
+			),
+		);
+		const locked =
+			schema === "snow_huandao"
+				? new Map<string, string>()
+				: new Map([["rV", "认识"]]);
+		const expanded = fill441
+			? fillConnectorRoles(
+					base,
+					fallback,
+					byChar,
+					new Set([
+						...existing,
+						...additions.map((row) => `${row.key}:${row.char}`),
+					]),
+					reserved,
+					targets,
+					(step) =>
+						console.log(`${schema}: +${step.role} → ${step.covered}/441`),
+					locked,
+				)
+			: null;
+		if (expanded) {
+			fallback = expanded.pools;
+			for (const id of expanded.addedRoles) {
+				const [key, char] = id.split(":");
+				additions.push({
+					key,
+					char,
+					readings: [...roleReadings.get(id)!].sort(),
+					reason: "fill-441-after-one-character",
+					newPathsExcluded: [...byChar.get(id)!.keys()].filter(
+						(code) => !base.has(code),
+					).length,
+				});
+			}
+		}
+		const plan = expanded?.plan ?? beforeExpansion;
 		const words = new Set([...plan.selected.values()].map((row) => row.word));
 		if (
 			[...words].some(
@@ -277,11 +320,22 @@ export function runOneFallbackStudy(destination: string) {
 			)
 		)
 			throw new Error(`${schema}：[ 或弱词泄漏`);
-		for (const [code, row] of plan.baseline)
+		for (const [code, row] of baseline.selected)
 			if (!plan.selected.has(code) || !words.has(row.word))
 				throw new Error(`${schema}：丢失初始好词 ${code}/${row.word}`);
-		if (new Set(additions.map((row) => row.key)).size !== additions.length)
+		if (
+			!fill441 &&
+			new Set(additions.map((row) => row.key)).size !== additions.length
+		)
 			throw new Error(`${schema}：每键新增超过一字`);
+		if (
+			new Set(additions.map((row) => `${row.key}:${row.char}`)).size !==
+			additions.length
+		)
+			throw new Error(`${schema}：新增字重复计数`);
+		for (const row of additions)
+			if (row.readings.some((reading) => encode(reading)[0] !== row.key))
+				throw new Error(`${schema}：后续新增字的本读音与物理键不符`);
 		if (schema !== "snow_huandao" && plan.selected.get("rV")?.word !== "认识")
 			throw new Error(`${schema}：rV 定向提案未实现「认识」`);
 		const rows = [...initials].flatMap((a) =>
@@ -320,13 +374,19 @@ export function runOneFallbackStudy(destination: string) {
 		}));
 		const result = {
 			schema,
-			status: "offline-one-character-proposal-excluding-bracket",
+			status: fill441
+				? "offline-fill-441-proposal-excluding-bracket"
+				: "offline-one-character-proposal-excluding-bracket",
 			bracketFirsts: Object.fromEntries(bracketFirsts),
 			reservedWords: [...reserved].sort(),
 			additions,
 			baseline: metrics(baseline),
 			existingRolesOnly: metrics(existingOnly),
 			proposed: metrics(plan),
+			all441Filled: [...targets].every((code) => plan.selected.has(code)),
+			lockedAssignments: fill441 ? Object.fromEntries(locked) : {},
+			oneCharacterBeforeExpansion: metrics(beforeExpansion),
+			expansionSteps: expanded?.steps ?? [],
 			movedGoodSlots: plan.moved,
 			unresolved: plan.unresolved.map((code) => ({
 				code,
@@ -344,7 +404,9 @@ export function runOneFallbackStudy(destination: string) {
 		writeFileSync(
 			join(out, `${schema}-441.tsv`),
 			[
-				"编码\t当前首选\t先分配原有好词\t已有字补缺\t一字版提案\t参考权重\t来源\t候选",
+				fill441
+					? "编码\t当前首选\t先分配原有好词\t已有字补缺\t441桶提案\t参考权重\t来源\t候选"
+					: "编码\t当前首选\t先分配原有好词\t已有字补缺\t一字版提案\t参考权重\t来源\t候选",
 				...rows.map((row) =>
 					[
 						row.code,
@@ -374,11 +436,14 @@ export function runOneFallbackStudy(destination: string) {
 	}
 	const report = {
 		kind: "research-only-not-production-config",
+		mode: fill441 ? "fill-441" : "one-character",
 		quality: { minimumGoodWordWeight, excluded: [...excludedFallbackWords] },
 		limits: [
 			"不运行 Rime，不修改默认字、[ 或生产字桶",
 			"先冻结 [ 首选，再匹配现有好词，fallback 只从缺口增广；保留原好词集合和已覆盖槽位",
-			"既有角色可用作后备；每键新增最多一字",
+			fill441
+				? "在一字版上继续补字，直到 441 或无可达增益；不放宽质量门槛"
+				: "既有角色可用作后备；每键新增最多一字",
 			"未解决入口保留自然输入并标记，不以生僻词虚报完成",
 			"SS／SSB 在提案采纳后以最终连接首选保留集重算",
 			"参考词典权重不是使用概率，覆盖不等于实际省键或误打改善",
@@ -391,11 +456,13 @@ export function runOneFallbackStudy(destination: string) {
 		JSON.stringify(report, null, 2) + "\n",
 	);
 	const markdown = [
-		"# 排除 [ 的每键一字补缺实验",
+		fill441 ? "# 排除 [ 的 441 桶补齐实验" : "# 排除 [ 的每键一字补缺实验",
 		"",
 		"先匹配原有好词，再补缺；保留全部初始好词集合。只输出离线提案，不修改生产配置。",
 		"",
-		"|方案|原有好词 441 覆盖|已有字补缺|每键一字版|新字数|挪动好词入口|",
+		fill441
+			? "|方案|原有好词 441 覆盖|已有字补缺|继续补字后|新字数|挪动好词入口|"
+			: "|方案|原有好词 441 覆盖|已有字补缺|每键一字版|新字数|挪动好词入口|",
 		"|---|---:|---:|---:|---:|---:|",
 		...results.map(
 			(row, i) =>
@@ -407,6 +474,9 @@ export function runOneFallbackStudy(destination: string) {
 		"冰雪鹤道／冰雪鹤拼的 V 后备字定向采用「识」，检验 rV 是否能得到「认识」。其他键以新增 441 覆盖、全部已有入口覆盖、参考权重依次比较；不声称全局最优。",
 		"",
 		"各 JSON 保存实际匹配首选、候选、改位和未解列表；不是逐桶最高权重候选冒充匹配结果。SS／SSB 待采纳字桶后再避让最终 connectionWordsToReserveBeforeSsSsb。",
+		fill441
+			? "441 个目标槽已覆盖不表示全部二码核心都唯一。新增字在同键内逐步补缺，优先按覆盖增益而非总新增字数全局最小选择；保留原一字版字表。"
+			: "",
 		"",
 	];
 	writeFileSync(join(out, "report.md"), markdown.join("\n"));
@@ -416,4 +486,5 @@ if (import.meta.main)
 	runOneFallbackStudy(
 		process.argv[2] ??
 			rootPath("output/connector-one-fallback-bracket-excluded"),
+		process.argv.includes("--fill-441"),
 	);

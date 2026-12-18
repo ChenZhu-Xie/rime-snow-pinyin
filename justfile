@@ -92,6 +92,10 @@ study-connector-fallbacks output="output/connector-fallback-study":
 study-connector-one-fallback output="output/connector-one-fallback-bracket-excluded":
     bun scripts/experiments/study-connector-one-fallback.ts "{{output}}"
 
+# 在一字版上继续增加同键字，目标三方案各 441；只写研究输出。
+study-connector-fill-441 output="output/connector-fill-441":
+    bun scripts/experiments/study-connector-one-fallback.ts "{{output}}" --fill-441
+
 # 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}
