@@ -1348,11 +1348,10 @@ export function generateHamsterSkin(
 	const temporary = mkdtempSync(join(prefix, ".skin-"));
 	try {
 		const archive = join(temporary, "skin.cskin");
-		// Windows 的本地编码会转义间隔点并把中文写进旧代码页；移动端需要 UTF-8 根目录。
-		const unicodeArgs = process.platform === "win32" ? ["-UN=UTF8"] : [];
+		// 显式声明 UTF-8，避免本地代码页或 macOS ZIP 缺少标志位导致根目录被错误解码。
 		execFileSync(
 			"zip",
-			["-qrX", ...unicodeArgs, archive, name, "-x", "*.DS_Store"],
+			["-qrX", "-UN=UTF8", archive, name, "-x", "*.DS_Store"],
 			{
 				cwd: staging,
 				stdio: "pipe",
