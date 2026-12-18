@@ -12,7 +12,11 @@ test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试�
 	expect(section).toContain(
 		"./mira -C build output/shenyun-collision.test.yaml",
 	);
+	expect(section).toContain(
+		"bun test ./scripts/generate-shenyun-candidate-audit.test.ts",
+	);
 	expect(section).not.toContain("!inputs.tests_only");
+	expect(workflow).toContain("inputs.deploy != 'shenyun_shortcuts'");
 	const trigger = read(".github/workflows/test.yml");
 	for (const path of [
 		"scripts/generate-shenyun-candidate-audit*.ts",
