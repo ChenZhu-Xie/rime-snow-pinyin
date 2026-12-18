@@ -88,6 +88,10 @@ audit-connectors *args:
 study-connector-fallbacks output="output/connector-fallback-study":
     bun scripts/experiments/study-connector-fallbacks.ts "{{output}}"
 
+# 修正版每键一字：排除 [ 首选，先分好词再补缺；保留旧实验目录，不覆盖结果。
+study-connector-one-fallback output="output/connector-one-fallback-bracket-excluded":
+    bun scripts/experiments/study-connector-one-fallback.ts "{{output}}"
+
 # 声辅辅（SBB）候选审阅与避重码提醒（只读）；支持 --schema=snow_liandao --code=dia --limit=25。
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}
