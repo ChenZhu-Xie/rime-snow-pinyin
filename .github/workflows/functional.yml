@@ -340,14 +340,19 @@ jobs:
           ./mira -C build output/shengbi-collision.test.yaml
       - name: 审计 21×26 声声、声声辅及二三码大写连接的全部入口
         if: always() && !cancelled() && (inputs.deploy == '' || inputs.deploy == 'shenyun_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_hedao","snow_hepin","snow_huandao"]'), matrix.scheme.schema)
+        env:
+          AUDIT_SHARD_INDEX: ${{ matrix.scheme.auditShardIndex }}
+          AUDIT_SHARD_COUNT: ${{ matrix.scheme.auditShardCount }}
         run: |
-          bun test ./scripts/generate-shenyun-candidate-audit.test.ts
+          bun test ./scripts/generate-shenyun-candidate-audit.test.ts ./scripts/candidate-audit-batches.test.ts
           bun scripts/generate-shenyun-candidate-audit.ts ${{ matrix.scheme.schema }} output/shenyun-collision.test.yaml
-          MIRA_FIRST_CHOICE_ONLY=1 ./mira -C build output/shenyun-collision.test.yaml
+          bun scripts/run-shenyun-candidate-audit.ts output/shenyun-collision.test.yaml output/shenyun-audit
       - name: 保存 21×26 全入口审计探针
         if: always() && !cancelled() && contains(fromJSON('["snow_hedao","snow_hepin","snow_huandao"]'), matrix.scheme.schema)
         uses: actions/upload-artifact@v4
         with:
-          name: shenyun-collision-${{ matrix.scheme.schema }}-${{ matrix.runtime.version }}
-          path: output/shenyun-collision.test.yaml
+          name: shenyun-collision-${{ matrix.scheme.schema }}-${{ matrix.runtime.version }}-${{ matrix.scheme.auditShardCount && format('shard-{0}', matrix.scheme.auditShardIndex) || 'all' }}
+          path: |
+            output/shenyun-collision.test.yaml
+            output/shenyun-audit/
           if-no-files-found: ignore

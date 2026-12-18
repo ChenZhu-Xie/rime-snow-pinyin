@@ -87,3 +87,12 @@ Mira 可执行文件的 SHA-256 分别为 `7348cb095345c988ff85fd40eb1e5537d7814
 这三例在固定上游也随真实内核版本变化，不能归因为本地布局迁移；并不据此推断其余失败都具有相同原因。首次验收只解决运行时身份重复，没有改生产候选行为，因此当时不能宣称十一方案双内核全绿。后续根据质量分与候选来源完成了运行时兼容和测试合同修正，历史失败记录不追溯改写；当前状态以[兼容修复验收](librime-legacy-compatibility.md)为准。
 
 重复全量运行 `48035642438` 在构建身份对照通过后取消，`48036767965` 因只增补诊断输入入口而取消；均不作为候选门禁通过证据。本机静态检查包括 4 项 Python 验证器单元测试、工作流回归及 actionlint；没有在本机运行 Mira。
+## 大集合审计的进程边界
+
+21×26 全入口审计曾在连续创建上万次输入会话后出现 `stack overflow`，随后处理器／过滤器初始化及候选断言连片失败。首个已保存故障为冰雪鹤道／librime 1.17.0 的 `cjM`，见 [失败任务](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50347967685/job/155318081655)。栈异常先于候选断言，不应把异常后产生的无候选当作独立选词错误。
+
+固定 `luaCommit=68f9c364a2d25a04c7d4794981d7c796b05ab627` 的 [`raw_init`](https://github.com/hchunhui/librime-lua/blob/68f9c364a2d25a04c7d4794981d7c796b05ab627/src/lua_gears.cc) 在取出组件函数后仅弹出函数，组件表仍留在 Lua 栈上；[`Lua::to_state`](https://github.com/hchunhui/librime-lua/blob/68f9c364a2d25a04c7d4794981d7c796b05ab627/src/lib/lua.cc) 直接调用回调，没有恢复原栈顶。每条 Mira `send` 新建会话，长审计在同一进程中不断重复初始化，放大了这一边界。本仓库保留原固定内核及插件，不修改运行时源码或候选规则来迁就审计。
+
+`scripts/run-shenyun-candidate-audit.ts` 将原完整探针按部署拆成每批最多 512 条断言，各批独立 Mira 进程；只有两个学习开关均关闭的审计部署允许拆分。两个 worker 使用各自的 `TMPDIR` 和编译缓存，精简源码不含 `.git`、运行时构建目录或本机私有库。全部输入、原断言、辅助 Lua 表及首选采样口径保留；退出码、PASS 数量和 Lua 异常同时检查，任何失败都会使门禁失败，其余批次仍继续收集结果。
+
+Actions 构件保存完整探针、逐批 JSON 与标准输出／错误日志，以及含全量断言数、批次编号、原偏移、SHA-256 和结果的 `manifest.json`。可通过 `schemes` 矩阵的 `auditShardIndex`／`auditShardCount` 将批次分摊给独立任务；正常流程省略时执行全部批次。分片编号从 0 开始，所有分片的并集必须覆盖原始集合；本地单元测试核对三套实际探针的完整性、隔离调度及失败传播。真实候选仍仅在 GitHub Actions 验证。

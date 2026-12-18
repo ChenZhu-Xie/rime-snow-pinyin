@@ -53,6 +53,8 @@ on:
       - 'scripts/generate-shengbi-doc.ts'
       - 'scripts/generate-shengbi-candidate-audit.ts'
       - 'scripts/generate-shenyun-candidate-audit*.ts'
+      - 'scripts/run-shenyun-candidate-audit.ts'
+      - 'scripts/candidate-audit-batches.test.ts'
       - 'scripts/generate-shortcut-owners.ts'
       - 'scripts/connector-shortcuts.test.ts'
       - 'scripts/connector-allocation.test.ts'
