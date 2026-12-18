@@ -62,3 +62,5 @@ bun test ./scripts/connector-shortcuts.test.ts ./scripts/fixed-corpus/test/sheny
 本地 `bun run --cwd scripts test:corpus` 包含短码归属表的 `--check` 和连接词／唯一分配测试。GitHub Actions 对冰雪鹤道、冰雪鹤拼、冰雪鹮道分别使用 librime 1.13.1 和 1.17.0，枚举全部 SS、SSB 以及二、三码大写连接入口，包括非空音节桶和未分配的入口；逐项断言人工分配的短码词在所属入口为 `cand[1]`，在其他入口不占首选。探针由 `scripts/generate-shenyun-candidate-audit.ts` 生成，关闭原生和方案码学习，碰撞检查与归属检查各用独立部署。自然回退组合词不属于人工分配集，后续候选允许保留重叠。
 
 仅修改这份 21×26 探针及其测试时，CI 选择三套方案的双内核候选验证；共享运行时、词典、分配器或工作流变化仍走完整门禁。指定部署 `shenyun_shortcuts` 可单独运行该审计。
+
+这份审计通过 `MIRA_FIRST_CHOICE_ONLY=1` 让测试器仅采集首选，减少不参与断言的候选遍历；不修改按键模拟、Rime 引擎或候选排序。普通候选测试仍默认采集前 100 项。采集器的可选改动由 `scripts/ci/mira-runtime.py` 注入固定版本 Mira，构建缓存随脚本哈希失效，双内核身份和二进制完整性照常核验。

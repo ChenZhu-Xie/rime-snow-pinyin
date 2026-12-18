@@ -2,6 +2,8 @@ import copy
 import importlib.util
 from pathlib import Path
 import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -40,14 +42,27 @@ class RuntimeIdentityTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Identical cores"):
             runtime.validate_pair(duplicate)
 
-    def test_instrumentation_keeps_candidate_query_unchanged(self):
+    def test_instrumentation_only_limits_collection_when_explicitly_requested(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
             (path / "src").mkdir()
             main = '#include "rime.h"\nint main(int argc, char *argv[]) {\n    argparse::ArgumentParser program(PROJECT_NAME, PROJECT_VERSION);\n}\n'
             (path / "src/main.cpp").write_text(main)
             (path / "src/meson.build").write_text("executable('mira', install: true, link_args: '-no-pie')")
-            (path / "src/rime.cpp").write_text("candidate iterator; unchanged")
+            collector = '''#include <string>
+#include <iostream>
+struct API { bool candidate_list_next(int*) { return true; } };
+int main() {
+    API storage;
+    API* api = &storage;
+    int it = 0, emitted = 0;
+        for (int cnt = 0; cnt < 100 && api->candidate_list_next(&it); ++cnt) {
+            ++emitted;
+        }
+    std::cout << emitted;
+}
+'''
+            (path / "src/rime.cpp").write_text(collector)
             runtime.instrument_mira(path, "1.13.1", self.lock)
             patched = (path / "src/main.cpp").read_text()
             self.assertIn('std::quoted(api->get_version())', patched)
@@ -58,7 +73,21 @@ class RuntimeIdentityTest(unittest.TestCase):
             self.assertIn('dlsym(RTLD_DEFAULT, "rime_get_api")', patched)
             self.assertIn('dladdr(entry, &loaded)', patched)
             self.assertIn('"{\\"rime_version\\":"', patched)
-            self.assertEqual((path / "src/rime.cpp").read_text(), "candidate iterator; unchanged")
+            instrumented = (path / "src/rime.cpp").read_text()
+            self.assertIn('std::getenv("MIRA_FIRST_CHOICE_ONLY")', instrumented)
+            self.assertIn('std::string(first_only) == "1" ? 1 : 100', instrumented)
+            # Compile an iterator stub, never Mira or librime, on any local host.
+            compiler = shutil.which("c++") or shutil.which("g++") or shutil.which("clang++")
+            if compiler:
+                binary = path / ("collector.exe" if os.name == "nt" else "collector")
+                subprocess.run([compiler, "-std=c++17", str(path / "src/rime.cpp"), "-o", str(binary)], check=True, capture_output=True)
+                for option, expected in [(None, "100"), ("1", "1"), ("0", "100"), ("true", "100")]:
+                    environment = {k: v for k, v in os.environ.items() if k != "MIRA_FIRST_CHOICE_ONLY"}
+                    if option is not None:
+                        environment["MIRA_FIRST_CHOICE_ONLY"] = option
+                    with self.subTest(collector_option=option):
+                        actual = subprocess.run([str(binary)], env=environment, check=True, capture_output=True, text=True)
+                        self.assertEqual(actual.stdout, expected)
             self.assertIn("'$ORIGIN/lib'", (path / "src/meson.build").read_text())
             with self.assertRaises(AssertionError):
                 runtime.instrument_mira(path, "1.13.1", self.lock)

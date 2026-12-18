@@ -10,7 +10,7 @@ test("21×26 全入口审计接入本地语料和双内核候选矩阵，测试�
 	const workflow = read(".github/workflows/functional.yml");
 	const section = workflow.slice(workflow.indexOf("      - name: 审计 21×26"));
 	expect(section).toContain(
-		"./mira -C build output/shenyun-collision.test.yaml",
+		"MIRA_FIRST_CHOICE_ONLY=1 ./mira -C build output/shenyun-collision.test.yaml",
 	);
 	expect(section).toContain(
 		"bun test ./scripts/generate-shenyun-candidate-audit.test.ts",

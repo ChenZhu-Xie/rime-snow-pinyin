@@ -328,7 +328,7 @@ jobs:
         run: |
           bun test ./scripts/generate-shenyun-candidate-audit.test.ts
           bun scripts/generate-shenyun-candidate-audit.ts ${{ matrix.scheme.schema }} output/shenyun-collision.test.yaml
-          ./mira -C build output/shenyun-collision.test.yaml
+          MIRA_FIRST_CHOICE_ONLY=1 ./mira -C build output/shenyun-collision.test.yaml
       - name: 保存 21×26 全入口审计探针
         if: always() && !cancelled() && contains(fromJSON('["snow_hedao","snow_hepin","snow_huandao"]'), matrix.scheme.schema)
         uses: actions/upload-artifact@v4
