@@ -1564,7 +1564,6 @@ brvkea	2	不如说是	20010	post	-
 bry	2	被认为是	100	post	-
 bryco	2	被认为是	100	post	o
 brycoo	2	被认为是	100	post	-
-bs	0	辨识	99999	post	o
 bs	0	便是	424845	post	i
 bs	1	比赛时	20560	post	-
 bs	1	八岁时	1365	post	-
@@ -2970,12 +2969,12 @@ czj	2	存在即是	100	post	i
 czji	2	存在即是	100	post	e
 czjie	2	存在即是	100	post	e
 czjiee	2	存在即是	100	post	-
-d	0	诞生	250080	post	-
 d	0	当时	500970	post	-
 d	0	顿时	262775	post	-
 d	0	定时	158010	post	e
 d	0	多时	43425	post	-
 d	0	短时	19475	post	-
+d	0	大时	18280	post	a
 da	0	大时	18280	post	e
 dab	1	答辩时	100	post	-
 dab	1	大便时	100	post	-
@@ -10473,7 +10472,6 @@ gzwfee	3	刚在一起时	100	post	-
 gzy	2	工作小时	100	post	-
 gzyze	2	工作小时	100	post	i
 gzyzei	2	工作小时	100	post	-
-h	0	花生	109365	post	-
 h	0	何时	188975	post	-
 h	0	耗时	38120	post	-
 h	0	合时	5000	post	-
@@ -12322,10 +12320,10 @@ hzyya	3	孩子学习时	100	post	a
 hzyyaa	3	孩子学习时	100	post	-
 hzyza	2	孩子小时	100	post	a
 hzyzaa	2	孩子小时	100	post	-
-j	0	计时	55800	post	i
 j	0	及时	501095	post	i
 j	0	届时	196685	post	-
 j	0	按时	186790	post	o
+j	0	计时	55800	post	i
 j	0	儿时	44385	post	-
 j	0	几时	34870	post	i
 ja	0	啊是	3333	post	o
@@ -12557,7 +12555,6 @@ jbzii	1	甲子时	100	post	a
 jbziia	1	甲子时	100	post	-
 jbzxa	1	加载时	100	post	u
 jbzxau	1	加载时	100	post	-
-jc	0	而生	90080	post	-
 jc	0	儿时	44385	post	u
 jc	0	二时	8055	post	e
 jc	1	而此时	41140	post	i
@@ -12970,7 +12967,6 @@ jez	1	静坐时	100	post	-
 jezk	1	静坐时	100	post	e
 jezke	1	静坐时	100	post	i
 jezkei	1	静坐时	100	post	-
-jf	0	今生	91680	post	-
 jf	0	今时	4100	post	i
 jf	1	案发时	2625	post	-
 jf	1	进球时	100	post	e
@@ -16880,10 +16876,10 @@ kzi	1	看作是	100	post	u
 kziu	1	看作是	100	post	i
 kziui	1	看作是	100	post	u
 kziuiu	1	看作是	100	post	-
-l	0	立时	67375	post	i
 l	0	临时	500283	post	-
 l	0	历时	122430	post	i
 l	0	来时	79775	post	-
+l	0	立时	67375	post	i
 l	0	零时	25070	post	e
 l	0	六时	7215	post	-
 lac	2	老子才是	100	post	u
@@ -19364,7 +19360,7 @@ mzwiu	2	名噪一时	2765	post	o
 mzwiuo	2	名噪一时	2765	post	-
 mzwu	2	名噪一时	2765	post	o
 mzwuo	2	名噪一时	2765	post	-
-n	0	男生	316715	post	o
+n	0	女生	441040	post	-
 n	0	那时	438890	post	a
 n	0	农时	4325	post	-
 n	0	年时	444	post	-
@@ -21722,7 +21718,6 @@ pzo	1	配资时	100	post	e
 pzoe	1	配资时	100	post	e
 pzoee	1	配资时	100	post	i
 pzoeei	1	配资时	100	post	-
-q	0	知识	309969	post	-
 q	0	这时	500500	post	-
 q	0	之时	308510	post	i
 q	0	战时	238659	post	o
@@ -23161,7 +23156,6 @@ qlyau	1	兆瓦时	100	post	e
 qlyaue	1	兆瓦时	100	post	-
 qlygo	1	照相时	100	post	e
 qlygoe	1	照相时	100	post	-
-qm	0	众生	234840	post	i
 qm	0	终是	15025	post	a
 qm	1	周末时	100	post	e
 qma	0	终是	15025	post	a
@@ -24238,7 +24232,6 @@ rci	1	如此时	100	post	e
 rcie	1	如此时	100	post	a
 rciea	1	如此时	100	post	u
 rcieau	1	如此时	100	post	-
-rd	0	人生	500521	post	-
 rd	0	人是	369325	post	i
 rd	1	入冬时	100	post	u
 rd	1	人多时	100	post	u
@@ -25464,8 +25457,8 @@ soy	1	三小时	20690	post	-
 soyz	1	三小时	20690	post	e
 soyze	1	三小时	20690	post	i
 soyzei	1	三小时	20690	post	-
-sp	0	岁时	118095	post	i
 sp	0	随时	500372	post	a
+sp	0	岁时	118095	post	i
 spa	0	随时	500372	post	i
 spai	0	随时	500372	post	e
 spaie	0	随时	500372	post	u
@@ -25799,7 +25792,6 @@ szju	2	所在皆是	100	post	e
 szjue	2	所在皆是	100	post	-
 szjwu	2	所在皆是	100	post	e
 szjwue	2	所在皆是	100	post	-
-t	0	天生	208920	post	-
 t	0	同时	503344	post	-
 t	0	天时	48085	post	-
 ta	0	他是	500307	post	i
@@ -28313,8 +28305,8 @@ vhz	2	生孩子时	100	post	i
 vhzi	2	生孩子时	100	post	u
 vhziu	2	生孩子时	100	post	a
 vhziua	2	生孩子时	100	post	-
-vi	0	适时	177885	post	u
 vi	0	实时	372365	post	o
+vi	0	适时	177885	post	u
 vi	0	时时	124830	post	o
 vi	0	十时	3885	post	u
 vib	1	时不时	55650	post	u
@@ -31038,7 +31030,6 @@ wgwhoo	2	应该也是	100	post	-
 wgy	2	一个小时	71380	post	-
 wgyze	2	一个小时	71380	post	i
 wgyzei	2	一个小时	71380	post	-
-wh	0	野生	109345	post	i
 wh	0	叶时	101	post	o
 wh	1	遇火时	100	post	-
 wh	1	约会时	100	post	-
@@ -34028,7 +34019,6 @@ xmyio	1	冲洗时	100	post	a
 xmyioa	1	冲洗时	100	post	-
 xmzyo	3	出门在外时	100	post	u
 xmzyou	3	出门在外时	100	post	-
-xn	0	常识	167720	post	-
 xn	0	长时	15485	post	u
 xn	1	承诺时	100	post	o
 xn	1	成年时	100	post	-
@@ -34384,7 +34374,6 @@ xtwte	1	春运时	100	post	e
 xtwtee	1	春运时	100	post	-
 xtwye	1	春游时	100	post	a
 xtwyea	1	春游时	100	post	-
-xu	0	出生	386065	post	a
 xu	0	初时	11	post	o
 xua	0	出生	386065	post	i
 xuai	0	出生	386065	post	i
@@ -35345,7 +35334,6 @@ ybzne	1	下葬时	100	post	i
 ybznei	1	下葬时	100	post	-
 ybzxe	1	下载时	100	post	u
 ybzxeu	1	下载时	100	post	-
-yc	0	卫生	500526	post	a
 yc	0	未时	2630	post	e
 yc	0	为时	1328	post	o
 yc	1	晚餐时	100	post	i
@@ -36159,7 +36147,6 @@ yfyso	2	闲非闲是	100	post	i
 yfysoi	2	闲非闲是	100	post	-
 yfyzo	2	学分小时	100	post	u
 yfyzou	2	学分小时	100	post	-
-yg	0	相识	110120	post	e
 yg	0	向时	2115	post	u
 yg	1	修改时	7810	post	a
 yg	1	选购时	100	post	a
@@ -37136,7 +37123,6 @@ ymtju	3	我每天就是	273	post	o
 ymtjuo	3	我每天就是	273	post	-
 ymvbi	3	我们是不是	100	post	e
 ymvbie	3	我们是不是	100	post	-
-yn	0	往生	52920	post	-
 yn	0	往时	1785	post	u
 yn	1	我那时	14320	post	a
 yn	1	温暖时	100	post	o
@@ -39023,7 +39009,6 @@ yzyvi	1	小学时	100	post	o
 yzyvio	1	小学时	100	post	-
 yzyxe	3	现在完成时	1810	post	e
 yzyxee	3	现在完成时	1810	post	-
-z	0	再生	172515	post	-
 z	0	暂时	500254	post	o
 z	0	走时	20430	post	-
 z	0	子时	18700	post	i
@@ -39529,7 +39514,6 @@ zhwyui	3	最后一小时	184	post	-
 zhx	2	坐火车时	100	post	-
 zhxhi	2	坐火车时	100	post	o
 zhxhio	2	坐火车时	100	post	-
-zi	0	滋生	52075	post	-
 zi	0	子时	18700	post	a
 zia	0	子时	18700	post	i
 ziai	0	子时	18700	post	e

@@ -552,14 +552,7 @@ y	0	物品	500394	post	u
 y	0	芯片	500272	post	-
 y	0	新品	208025	post	-
 y	0	相片	171990	post	-
-y	0	文凭	113115	post	-
 y	0	小品	98305	post	-
-yd	0	文凭	113115	post	e
-yde	0	文凭	113115	post	o
-ydeo	0	文凭	113115	post	e
-ydeoe	0	文凭	113115	post	u
-ydeoeu	0	文凭	113115	post	o
-ydeoeuo	0	文凭	113115	post	-
 yf	0	芯片	500272	post	i
 yf	0	新品	208025	post	i
 yfi	0	芯片	500272	post	e

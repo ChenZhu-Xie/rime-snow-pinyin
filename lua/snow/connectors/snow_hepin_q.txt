@@ -1,5 +1,5 @@
 # input	tier	text	weight	direction	next_keys
-b	0	伴着	50225	post	-
+b	0	抱着	273020	post	-
 b	0	把这	164745	post	a
 b	0	比这	44005	post	i
 b	0	被这	40280	post	-
@@ -328,7 +328,6 @@ bbuuu	1	版本中	67	post	e
 bbuuue	1	版本中	67	post	-
 bbyli	3	白波雪浪中	100	post	e
 bbylie	3	白波雪浪中	100	post	-
-bc	0	背着	102485	post	-
 bc	0	被这	40280	post	a
 bc	0	杯中	28640	post	i
 bc	1	卜辞中	100	post	u
@@ -1257,7 +1256,6 @@ bkyde	1	博文中	100	post	e
 bkydee	1	博文中	100	post	-
 bkzja	3	被困在家中	100	post	a
 bkzjaa	3	被困在家中	100	post	-
-bl	0	抱着	273020	post	a
 bl	0	包中	5000	post	i
 bl	0	胞中	1	post	i
 bl	1	部落中	100	post	-
@@ -2791,8 +2789,8 @@ clwreu	1	草原中	100	post	-
 clz	1	操作中	44605	post	-
 clzka	1	操作中	44605	post	i
 clzkai	1	操作中	44605	post	-
-cm	0	从这	181525	post	e
 cm	0	从中	325140	post	e
+cm	0	从这	181525	post	e
 cm	0	丛中	222	post	e
 cm	1	村民中	100	post	i
 cm	1	匆忙中	100	post	i
@@ -3225,7 +3223,6 @@ d	0	但这	470915	post	o
 d	0	对这	256530	post	-
 d	0	洞中	35820	post	-
 d	0	队中	25715	post	-
-da	0	打着	118195	post	u
 da	0	大中	5622	post	a
 da	0	答中	1215	post	e
 daa	0	大中	5622	post	e
@@ -4307,7 +4304,6 @@ diyaea	2	第一项中	75	post	-
 diyy	3	大街小巷中	100	post	a
 diyya	3	大街小巷中	100	post	a
 diyyaa	3	大街小巷中	100	post	-
-dj	0	等着	189325	post	-
 dj	0	等这	8340	post	u
 dj	0	灯中	15	post	i
 dj	1	大集中	3165	post	-
@@ -5615,7 +5611,6 @@ dwyua	2	堕云雾中	100	post	e
 dwyuae	2	堕云雾中	100	post	-
 dwzva	3	倒映在水中	100	post	a
 dwzvaa	3	倒映在水中	100	post	-
-dx	0	戴着	77605	post	-
 dx	0	袋中	13195	post	a
 dx	1	大潮中	15100	post	-
 dx	1	调查中	169	post	-
@@ -5929,12 +5924,12 @@ dzyva	3	但在现实中	100	post	a
 dzyvaa	3	但在现实中	100	post	-
 dzyya	3	党在我心中	184	post	u
 dzyyau	3	党在我心中	184	post	-
-f	0	起着	109645	post	-
 f	0	其中	502170	post	i
 f	0	群中	62185	post	-
 f	0	风中	56575	post	-
 f	0	附中	47230	post	u
 f	0	期中	42580	post	i
+f	0	区中	42290	post	-
 fa	0	罚中	3495	post	e
 fab	1	发白中	100	post	-
 fab	1	发布中	100	post	u
@@ -7806,7 +7801,6 @@ fmyfa	2	父母心中	100	post	u
 fmyfau	2	父母心中	100	post	-
 fmyfe	2	球迷心中	100	post	e
 fmyfee	2	球迷心中	100	post	-
-fn	0	放着	75525	post	-
 fn	0	房中	38645	post	e
 fn	0	放这	5170	post	a
 fn	1	青年中	100	post	i
@@ -9512,12 +9506,12 @@ fzyoa	2	放在碗中	100	post	a
 fzyoaa	2	放在碗中	100	post	-
 fzyva	3	放在现实中	100	post	a
 fzyvaa	3	放在现实中	100	post	-
-g	0	挂着	97030	post	-
 g	0	高中	500291	post	-
 g	0	宫中	48255	post	-
 g	0	锅中	35095	post	-
 g	0	关中	33200	post	-
 g	0	国中	26295	post	-
+g	0	跟这	22370	post	-
 gabg	3	工作报告中	100	post	i
 gabgi	3	工作报告中	100	post	a
 gabgia	3	工作报告中	100	post	-
@@ -9833,7 +9827,6 @@ gcieeo	1	歌词中	100	post	-
 gciu	1	钢材中	100	post	e
 gciue	1	钢材中	100	post	e
 gciuee	1	钢材中	100	post	-
-gd	0	跟着	340140	post	-
 gd	0	跟这	22370	post	i
 gd	1	过道中	100	post	a
 gd	1	规定中	100	post	-
@@ -10170,7 +10163,6 @@ ggwiiu	1	广一中	100	post	-
 ggx	1	广场中	100	post	-
 ggxnu	1	广场中	100	post	u
 ggxnuu	1	广场中	100	post	-
-gh	0	隔着	58305	post	-
 gh	0	搁这	9999	post	i
 gh	0	歌中	1197	post	i
 gh	0	个中	1141	post	a
@@ -10493,7 +10485,6 @@ gjyfi	1	更新中	100	post	i
 gjyfii	1	更新中	100	post	-
 gjyfu	2	感觉心中	100	post	e
 gjyfue	2	感觉心中	100	post	-
-gk	0	过着	87190	post	a
 gk	0	锅中	35095	post	i
 gk	0	国中	26295	post	e
 gk	1	高空中	123	post	-
@@ -14787,12 +14778,12 @@ hzynu	2	海贼王中	100	post	e
 hzynue	2	海贼王中	100	post	-
 hzyya	3	活在我心中	100	post	e
 hzyyae	3	活在我心中	100	post	-
-j	0	二中	73000	post	-
 j	0	集中	500579	post	i
 j	0	家中	331525	post	-
 j	0	而这	270265	post	-
 j	0	将这	148145	post	-
 j	0	暗中	73520	post	o
+j	0	二中	73000	post	-
 ja	0	啊这	3333	post	o
 jab	2	俱乐部中	100	post	a
 jaba	2	俱乐部中	100	post	u
@@ -18041,7 +18032,6 @@ jvynae	1	绝望中	6375	post	-
 jvyu	2	二十五中	100	post	a
 jvyua	2	二十五中	100	post	e
 jvyuae	2	二十五中	100	post	-
-jw	0	接着	500260	post	-
 jw	0	街中	8440	post	i
 jw	1	记忆中	42565	post	-
 jw	1	就用这	19525	post	-
@@ -19227,7 +19217,6 @@ kkieui	1	开口中	100	post	-
 kkl	2	看看郎中	100	post	-
 kklna	2	看看郎中	100	post	a
 kklnaa	2	看看郎中	100	post	-
-kl	0	靠着	67465	post	-
 kl	0	靠这	15435	post	a
 kl	1	考虑中	100	post	u
 kl	1	快乐中	100	post	-
@@ -21159,7 +21148,6 @@ lpy	1	旅行中	100	post	e
 lpye	1	旅行中	100	post	e
 lpyee	1	旅行中	100	post	u
 lpyeeu	1	旅行中	100	post	-
-lq	0	留着	62055	post	-
 lq	0	六中	18855	post	a
 lq	0	留中	990	post	e
 lq	1	龙珠中	100	post	-
@@ -23142,7 +23130,6 @@ mmyfi	2	妈妈心中	100	post	i
 mmyfii	2	妈妈心中	100	post	-
 mmywe	3	蒙蒙细雨中	100	post	e
 mmywee	3	蒙蒙细雨中	100	post	-
-mn	0	忙着	90210	post	-
 mn	0	忙中	1705	post	e
 mn	1	每年中	100	post	u
 mne	0	忙中	1705	post	o
@@ -23643,12 +23630,12 @@ mzvlae	3	没在石棱中	2	post	-
 mzvu	1	描述中	100	post	a
 mzvua	1	描述中	100	post	e
 mzvuae	1	描述中	100	post	-
-n	0	拿着	277145	post	-
 n	0	年中	346975	post	-
 n	0	你这	192350	post	i
 n	0	脑中	63650	post	-
 n	0	您这	23585	post	-
 n	0	囊中	18985	post	-
+n	0	内中	12485	post	-
 na	0	那这	1111	post	a
 naa	0	那这	1111	post	a
 naaa	0	那这	1111	post	e
@@ -25079,7 +25066,7 @@ nzyyau	3	你在我心中	100	post	-
 nzz	2	你咋在这	100	post	-
 nzzxu	2	你咋在这	100	post	u
 nzzxuu	2	你咋在这	100	post	-
-p	0	陪着	60870	post	-
+p	0	凭着	105545	post	-
 p	0	片中	85155	post	-
 p	0	盘中	80230	post	o
 p	0	瓶中	23315	post	e
@@ -25299,7 +25286,6 @@ pdvha	3	平淡生活中	100	post	e
 pdvhae	3	平淡生活中	100	post	-
 pdzka	3	飘荡在空中	100	post	i
 pdzkai	3	飘荡在空中	100	post	-
-pe	0	凭着	105545	post	-
 pe	0	瓶中	23315	post	e
 peb	1	评比中	16550	post	i
 pebi	1	评比中	16550	post	u
@@ -26115,12 +26101,12 @@ pzvye	2	盘在手中	100	post	a
 pzvyea	2	盘在手中	100	post	-
 pzvyu	2	捧在手中	100	post	a
 pzvyua	2	捧在手中	100	post	-
-q	0	执着	186365	post	-
 q	0	之中	500575	post	i
 q	0	正中	68105	post	-
 q	0	掌中	20835	post	-
 q	0	职中	11025	post	i
 q	0	折中	10085	post	-
+q	0	照这	9999	post	-
 qab	2	支付宝中	100	post	i
 qabi	2	支付宝中	100	post	u
 qabiu	2	支付宝中	100	post	u
@@ -27626,7 +27612,6 @@ qku	1	掌控中	100	post	i
 qkui	1	掌控中	100	post	a
 qkuia	1	掌控中	100	post	e
 qkuiae	1	掌控中	100	post	-
-ql	0	照着	51425	post	-
 ql	0	照这	9999	post	a
 ql	1	争论中	5410	post	i
 ql	1	赵郎中	100	post	-
@@ -31519,7 +31504,6 @@ tdyfi	2	他的心中	7190	post	o
 tdyfi	2	她的心中	719	post	o
 tdyfio	2	他的心中	7190	post	-
 tdyfio	2	她的心中	719	post	-
-te	0	听着	164435	post	-
 te	0	庭中	17400	post	e
 te	0	厅中	8355	post	i
 te	0	亭中	6215	post	e
@@ -31758,7 +31742,6 @@ thwji	3	桃花源记中	100	post	e
 thwjie	3	桃花源记中	100	post	-
 thwre	2	桃花源中	100	post	i
 thwrei	2	桃花源中	100	post	-
-ti	0	提着	62600	post	e
 ti	0	踢中	3595	post	i
 tie	0	提着	62600	post	e
 tiee	0	提着	62600	post	i
@@ -32284,7 +32267,6 @@ tmyfa	1	通信中	100	post	i
 tmyfai	1	通信中	100	post	-
 tmyve	1	同学中	100	post	e
 tmyvee	1	同学中	100	post	-
-tn	0	躺着	54505	post	u
 tn	0	汤中	9705	post	i
 tn	1	头脑中	26205	post	e
 tn	1	童年中	100	post	e
@@ -32747,8 +32729,8 @@ ttsxea	2	淘汰赛中	995	post	-
 ttsxeu	2	团体赛中	975	post	-
 ttyvi	3	天天向上中	100	post	i
 ttyvii	3	天天向上中	100	post	-
-tu	0	图中	81105	post	e
 tu	0	途中	204445	post	e
+tu	0	图中	81105	post	e
 tu	0	土中	15460	post	u
 tu	0	图这	111	post	e
 tub	1	徒步中	100	post	u
@@ -32968,7 +32950,6 @@ tvwiei	2	台山一中	25	post	-
 tvwo	2	同事眼中	100	post	e
 tvwoe	2	同事眼中	100	post	a
 tvwoea	2	同事眼中	100	post	-
-tw	0	贴着	51140	post	i
 tw	0	铁中	205	post	u
 tw	1	铁一中	100	post	-
 tw	1	田野中	100	post	e
@@ -33349,12 +33330,12 @@ tzyru	1	挑选中	100	post	i
 tzyrui	1	挑选中	100	post	-
 tzzhi	3	投资组合中	100	post	e
 tzzhie	3	投资组合中	100	post	-
-v	0	试着	108490	post	-
 v	0	手中	500301	post	-
 v	0	书中	196205	post	u
 v	0	水中	192630	post	-
 v	0	山中	71610	post	o
 v	0	适中	71180	post	i
+v	0	诗中	43960	post	i
 va	0	沙中	5110	post	i
 vabg	3	施政报告中	100	post	i
 vabg	3	审计报告中	100	post	u
@@ -35390,7 +35371,6 @@ vjyza	1	生效中	100	post	i
 vjyza	3	十二星座中	100	post	e
 vjyzae	3	十二星座中	100	post	-
 vjyzai	1	生效中	100	post	-
-vk	0	说着	327045	post	-
 vk	0	说中	19355	post	i
 vk	1	水库中	1234	post	u
 vk	1	时空中	150	post	e
@@ -37045,7 +37025,7 @@ vzlniu	2	说嘴郎中	2	post	-
 vzx	2	水在城中	100	post	-
 vzxju	2	水在城中	100	post	a
 vzxjua	2	水在城中	100	post	-
-w	0	沿着	198760	post	-
+w	0	有着	500486	post	-
 w	0	眼中	289425	post	o
 w	0	月中	64290	post	-
 w	0	雨中	41425	post	-
@@ -38312,7 +38292,6 @@ whz	1	叶子中	100	post	i
 whzi	1	叶子中	100	post	u
 whziu	1	叶子中	100	post	a
 whziua	1	叶子中	100	post	-
-wi	0	衣着	67745	post	-
 wi	0	意中	1850	post	a
 wi	0	一中	1516	post	i
 wia	0	意中	1850	post	o
@@ -40860,12 +40839,12 @@ wzuiua	1	影子中	100	post	-
 wzuo	1	演奏中	100	post	a
 wzuoa	1	演奏中	100	post	e
 wzuoae	1	演奏中	100	post	-
-x	0	穿着	350115	post	-
 x	0	初中	395270	post	u
 x	0	城中	74040	post	-
 x	0	车中	37345	post	-
 x	0	场中	36925	post	-
 x	0	池中	28605	post	i
+x	0	传中	25725	post	-
 xab	1	茶杯中	100	post	-
 xab	2	重庆八中	100	post	e
 xab	2	成分表中	100	post	e
@@ -41943,7 +41922,6 @@ xkieao	1	车库中	100	post	-
 xkio	1	窗口中	100	post	u
 xkiou	1	窗口中	100	post	i
 xkioui	1	窗口中	100	post	-
-xl	0	朝着	110130	post	-
 xl	0	朝中	20855	post	e
 xl	0	巢中	1515	post	e
 xl	1	车辆中	100	post	i
@@ -42924,9 +42902,9 @@ xzwea	2	创造营中	100	post	a
 xzweaa	2	创造营中	100	post	-
 xzwre	2	城在园中	100	post	a
 xzwrea	2	城在园中	100	post	-
-y	0	信中	56505	post	-
 y	0	心中	500463	post	-
 y	0	我这	193590	post	-
+y	0	信中	56505	post	-
 y	0	为这	52995	post	-
 y	0	五中	36910	post	u
 y	0	网中	36600	post	-
@@ -44385,7 +44363,6 @@ yfzke	3	悬浮在空中	100	post	e
 yfzkee	3	悬浮在空中	100	post	-
 yfzna	1	心脏中	100	post	i
 yfznai	1	心脏中	100	post	-
-yg	0	想着	216230	post	u
 yg	0	向这	18500	post	a
 yg	0	像中	15760	post	a
 yg	0	乡中	6650	post	i
@@ -45644,7 +45621,6 @@ ymwiae	2	厦门一中	100	post	-
 ymy	2	我们心中	14325	post	-
 ymyfu	2	我们心中	14325	post	o
 ymyfuo	2	我们心中	14325	post	-
-yn	0	望着	290555	post	a
 yn	0	网中	36600	post	u
 yn	1	温暖中	100	post	i
 yn	1	污泥中	100	post	i
@@ -46874,7 +46850,6 @@ yvyie	1	学习中	85430	post	e
 yvyiee	1	学习中	85430	post	-
 yvyza	1	学校中	100	post	e
 yvyzae	1	学校中	100	post	-
-yw	0	写着	114280	post	-
 yw	0	血中	19255	post	u
 yw	1	无意中	83625	post	e
 yw	1	网页中	31780	post	-
@@ -47684,12 +47659,12 @@ yzz	1	小组中	100	post	u
 yzzu	1	小组中	100	post	u
 yzzuu	1	小组中	100	post	u
 yzzuuu	1	小组中	100	post	-
-z	0	做着	63135	post	-
 z	0	在这	500274	post	-
 z	0	族中	15480	post	u
 z	0	嘴中	10000	post	-
 z	0	资中	6090	post	i
 z	0	咱这	5555	post	o
+z	0	左中	4375	post	-
 za	0	砸中	1111	post	e
 zabv	3	在这本书中	100	post	a
 zabva	3	在这本书中	100	post	i
@@ -48640,7 +48615,6 @@ zjz	2	在句子中	1040	post	i
 zjzi	2	在句子中	1040	post	a
 zjzia	2	在句子中	1040	post	a
 zjziaa	2	在句子中	1040	post	-
-zk	0	坐着	145710	post	-
 zk	0	左中	4375	post	u
 zk	0	做这	1111	post	a
 zk	1	在空中	83695	post	-
@@ -49556,7 +49530,6 @@ zxyua	1	在雾中	100	post	a
 zxyuaa	1	在雾中	100	post	-
 zxyvu	1	在雪中	100	post	a
 zxyvua	1	在雪中	100	post	-
-zy	0	走着	61605	post	-
 zy	0	走这	1111	post	u
 zy	1	在胃中	1935	post	a
 zy	1	走秀中	100	post	-

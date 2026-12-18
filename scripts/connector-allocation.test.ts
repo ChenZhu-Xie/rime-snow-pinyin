@@ -9,7 +9,7 @@ const order = (
 const pool = (...words: string[]) =>
 	words.map((word, rank) => ({ word, rank }));
 
-test("fdB／fpB 单候选优先，fB 选择同层的请别，跨码长挪词不留空", () => {
+test("短连接优先，fdB／fpB 不再迫使 fB 选择请别", () => {
 	const options = new Map([
 		["fB", pool("分别", "区别", "请别")],
 		["fdB", pool("分别")],
@@ -18,8 +18,8 @@ test("fdB／fpB 单候选优先，fB 选择同层的请别，跨码长挪词不�
 	const { firsts, aliases } = allocateConnectorFirsts(options, order);
 	expect(
 		Object.fromEntries([...firsts].map(([code, entry]) => [code, entry.word])),
-	).toEqual({ fB: "请别", fdB: "分别", fpB: "区别" });
-	expect(aliases).toEqual([]);
+	).toEqual({ fB: "分别", fdB: "分别", fpB: "区别" });
+	expect(aliases).toEqual([{ word: "分别", codes: ["fB", "fdB"] }]);
 });
 
 test("没有全局唯一解时明确报告别名，仍保留所有有候选的连接入口", () => {
@@ -38,7 +38,7 @@ test("没有全局唯一解时明确报告别名，仍保留所有有候选的�
 	expect(firsts.has("empty")).toBe(false);
 });
 
-test("加入 feB→请别后四入口仅三词，报告无法消除的重复而不清空入口", () => {
+test("增加长入口不会触发短入口补弱词，长入口自然重复且非空", () => {
 	const options = new Map([
 		["fB", pool("分别", "区别", "请别")],
 		["fdB", pool("分别")],
@@ -46,7 +46,7 @@ test("加入 feB→请别后四入口仅三词，报告无法消除的重复而�
 		["feB", pool("请别")],
 	]);
 	const out = allocateConnectorFirsts(options, order);
-	expect(out.uniqueCount).toBe(3);
+	expect(out.uniqueCount).toBe(1);
 	expect(out.firsts.size).toBe(4);
 	expect(out.aliases).toHaveLength(1);
 });
@@ -61,11 +61,11 @@ for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
 		);
 	});
 
-test("穷举三入口三词的全部图，保证非空覆盖且唯一首选数达到上限", () => {
+test("穷举三个短入口三词的全部图，保证非空覆盖且唯一首选数达到上限", () => {
 	for (let mask = 0; mask < 512; mask++) {
 		const options = new Map(
 			Array.from({ length: 3 }, (_, i) => [
-				String(i),
+				`${String.fromCharCode(97 + i)}A`,
 				pool("甲", "乙", "丙").filter((_, j) => mask & (1 << (i * 3 + j))),
 			]),
 		);
@@ -75,7 +75,7 @@ test("穷举三入口三词的全部图，保证非空覆盖且唯一首选数�
 				: Math.max(
 						brute(i + 1, used),
 						...options
-							.get(String(i))!
+							.get(`${String.fromCharCode(97 + i)}A`)!
 							.map((v) => brute(i + 1, new Set([...used, v.word]))),
 					);
 		const out = allocateConnectorFirsts(options, order);
@@ -96,10 +96,7 @@ test("已审阅短码首选不能被新增长核心挪走，其余入口仍保�
 		["fdB", pool("分别")],
 		["fpB", pool("区别")],
 	]);
-	const preferred = new Map([
-		["fB", "区别"],
-		["fdB", "分别"],
-	]);
+	const preferred = new Map([["fB", "区别"]]);
 	const result = allocateConnectorFirsts(options, order, () => 0, preferred);
 	expect(result.firsts.get("fB")?.word).toBe("区别");
 	expect(result.firsts.get("fdB")?.word).toBe("分别");
@@ -107,4 +104,22 @@ test("已审阅短码首选不能被新增长核心挪走，其余入口仍保�
 	expect(() =>
 		allocateConnectorFirsts(options, order, () => 0, new Map([["fB", "缺词"]])),
 	).toThrow("不可达");
+});
+
+test("cJ不再为coJ让位，长入口选择自然第一项", () => {
+	const options = new Map([
+		["cJ", pool("曾经", "三家")],
+		["coJ", pool("曾经")],
+	]);
+	const result = allocateConnectorFirsts(options, order);
+	expect(result.firsts.get("cJ")?.word).toBe("曾经");
+	expect(result.firsts.get("coJ")?.word).toBe("曾经");
+	expect(() =>
+		allocateConnectorFirsts(
+			options,
+			order,
+			() => 0,
+			new Map([["coJ", "曾经"]]),
+		),
+	).toThrow("长连接不能");
 });

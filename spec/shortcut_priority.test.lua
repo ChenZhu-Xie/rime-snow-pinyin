@@ -29,7 +29,7 @@ assert(run("fp", "connector_match", {"区别"}, "b") == "区别", "另一个单�
 assert(run("x", "connector_match", {"分别"}, "b") == "分别", "无法拆开的别名不能被清空")
 data.connector_firsts = nil
 data.connector_words = { ["因而"] = true }
-assert(run("wje", "initial_pair", {"因而", "引进"}) == "引进|因而", "普通短码避让所有连接首选，不受长短成本限制")
+assert(run("wje", "initial_pair", {"因而", "引进"}) == "引进|因而", "普通短码避让独占短连接首选")
 assert(run("wrjw", "phrase", {"因而", "引进"}) == "因而|引进", "标准二字词不受连接保留集影响")
 data.connector_words = nil
 assert(run("wjoo","initial_pair",{"因为"})=="因为", "无替代项仍可输入")
@@ -99,4 +99,17 @@ for _, id in ipairs({ "snow_jiandao", "snow_sanpin" }) do
   local classic = filter.load(id)
   assert(classic and classic.easy_words == nil)
 end
+io.open = original_open
+
+-- 长连接可以重复短入口，也不能通过 connector_words 抢占 SS／SSB。
+io.open = function(path)
+  local rows = path:find("connector_firsts",1,true)
+      and {"cJ\t曾经", "coJ\t曾经", "cdJ\t财经", "b[\t不是"} or {}
+  local i = 0
+  return {lines=function() return function() i=i+1; return rows[i] end end,close=function() end}
+end
+local short_scope = filter.load("fixture_short_connectors")
+assert(short_scope.connector_firsts.coJ == "曾经" and short_scope.connector_firsts.cdJ == "财经")
+assert(short_scope.connector_words["曾经"] and short_scope.connector_words["不是"])
+assert(not short_scope.connector_words["财经"], "只有长连接的首选不占词")
 io.open = original_open

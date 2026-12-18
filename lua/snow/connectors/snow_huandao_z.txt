@@ -1,7 +1,7 @@
 # input	tier	text	weight	direction	next_keys
-b	0	不在	452010	post	-
 b	0	不再	500465	post	-
 b	0	并在	500396	post	-
+b	0	不在	452010	post	-
 b	0	摆在	151280	post	-
 b	0	便在	68870	post	-
 b	0	别再	46800	post	o
@@ -510,7 +510,6 @@ bku	1	包装在	3080	post	a
 bkua	1	包装在	3080	post	o
 bkuao	1	包装在	3080	post	e
 bkuaoe	1	包装在	3080	post	-
-bl	0	被子	87420	post	o
 bl	0	背在	2222	post	i
 bl	1	暴露在	25910	post	-
 bl	1	本来在	8240	post	e
@@ -573,7 +572,6 @@ blrmio	1	被扔在	1111	post	-
 blt	1	被套在	290	post	-
 bltse	1	被套在	290	post	o
 bltseo	1	被套在	290	post	-
-bm	0	班子	199395	post	e
 bm	0	憋在	2955	post	o
 bm	0	编在	2540	post	a
 bm	1	被埋在	100	post	-
@@ -703,7 +701,6 @@ bqo	1	并且在	119745	post	u
 bqou	1	并且在	119745	post	i
 bqoui	1	并且在	119745	post	a
 bqouia	1	并且在	119745	post	-
-br	0	鼻子	178415	post	-
 br	0	比在	31475	post	e
 br	0	彼在	400	post	u
 br	1	被扔在	1111	post	o
@@ -825,7 +822,6 @@ bwxje	1	表现在	162240	post	e
 bwxjee	1	表现在	162240	post	-
 bwxji	2	把握现在	100	post	i
 bwxjii	2	把握现在	100	post	-
-bx	0	包子	288537	post	-
 bx	0	包在	16690	post	u
 bx	0	标在	10105	post	e
 bx	1	表现在	162240	post	-
@@ -911,8 +907,8 @@ bzu	1	白自在	100	post	i
 bzui	1	白自在	100	post	u
 bzuiu	1	白自在	100	post	i
 bzuiui	1	白自在	100	post	-
-c	0	所在	500471	post	i
 c	0	存在	501272	post	i
+c	0	所在	500471	post	i
 c	0	曾在	206975	post	o
 c	0	藏在	87415	post	e
 c	0	死在	74525	post	-
@@ -1118,7 +1114,6 @@ cmr	1	虽然在	108050	post	u
 cmru	1	虽然在	108050	post	u
 cmruu	1	虽然在	108050	post	o
 cmruuo	1	虽然在	108050	post	-
-cn	0	孙子	89015	post	-
 cn	0	缩在	12740	post	a
 cn	1	藏匿在	2520	post	i
 cn	1	萨内在	100	post	i
@@ -1949,7 +1944,6 @@ dtw	2	低头吻在	100	post	i
 dtwi	2	低头吻在	100	post	i
 dtwii	2	低头吻在	100	post	o
 dtwiio	2	低头吻在	100	post	-
-du	0	点子	52460	post	-
 du	0	点在	47895	post	i
 dubh	3	当然不会再	100	post	i
 dubhi	3	当然不会再	100	post	i
@@ -2111,12 +2105,12 @@ dzu	1	独自在	100	post	a
 dzua	1	独自在	100	post	u
 dzuau	1	独自在	100	post	i
 dzuaui	1	独自在	100	post	-
-f	0	房子	500327	post	e
 f	0	放在	500548	post	-
 f	0	凡在	73645	post	u
 f	0	伏在	34800	post	-
 f	0	分在	28890	post	-
 f	0	附在	24355	post	-
+f	0	发在	20745	post	-
 fam	2	饭了吗在	100	post	u
 famu	2	饭了吗在	100	post	i
 famui	2	饭了吗在	100	post	o
@@ -2183,7 +2177,6 @@ fgbhu	2	风光不再	3715	post	i
 fgbhu	2	风光不在	505	post	i
 fgbhui	2	风光不再	3715	post	-
 fgbhui	2	风光不在	505	post	-
-fh	0	父子	96355	post	u
 fh	0	附在	24355	post	a
 fh	0	缚在	2850	post	a
 fh	0	覆在	2760	post	e
@@ -2264,7 +2257,6 @@ flaaua	0	缝在	2555	post	-
 flm	2	饭了吗在	100	post	-
 flmzu	2	饭了吗在	100	post	a
 flmzua	2	饭了吗在	100	post	-
-fm	0	疯子	120195	post	o
 fm	0	飞在	12805	post	a
 fm	0	封在	4465	post	e
 fm	1	父母在	100	post	u
@@ -2288,7 +2280,6 @@ fmv	1	非常在	100	post	e
 fmve	1	非常在	100	post	i
 fmvei	1	非常在	100	post	i
 fmveii	1	非常在	100	post	-
-fn	0	分子	281730	post	-
 fn	0	分在	28890	post	u
 fn	0	敷在	15015	post	e
 fnb	1	分别在	86025	post	o
@@ -2640,7 +2631,6 @@ gjiuo	1	估计在	64	post	a
 gjiuoa	1	估计在	64	post	-
 gkqbe	3	孤嶂秦碑在	1	post	i
 gkqbei	3	孤嶂秦碑在	1	post	-
-gl	0	个子	59345	post	-
 gl	0	跪在	37140	post	o
 gl	0	更在	29875	post	e
 gl	0	贵在	24530	post	i
@@ -2711,7 +2701,6 @@ gno	0	跟在	68395	post	i
 gnoi	0	跟在	68395	post	a
 gnoia	0	跟在	68395	post	e
 gnoiae	0	跟在	68395	post	-
-go	0	格子	67655	post	-
 go	0	隔在	2370	post	a
 go	0	梗在	1315	post	e
 goa	0	隔在	2370	post	i
@@ -3371,12 +3360,12 @@ hzi	0	花在	55705	post	i
 hzii	0	花在	55705	post	i
 hziii	0	花在	55705	post	u
 hziiiu	0	花在	55705	post	-
-j	0	句子	202385	post	-
 j	0	就在	500415	post	-
 j	0	将在	500406	post	-
 j	0	仅在	125325	post	-
 j	0	即在	111735	post	-
 j	0	尽在	110330	post	-
+j	0	均在	98690	post	-
 ja	0	架在	15085	post	a
 jaa	0	架在	15085	post	u
 jaau	0	架在	15085	post	e
@@ -3783,7 +3772,6 @@ jjyfoa	1	建议在	72	post	-
 jjz	1	建造在	2345	post	-
 jjzsu	1	建造在	2345	post	a
 jjzsua	1	建造在	2345	post	-
-jk	0	镜子	124625	post	-
 jk	0	竟在	15795	post	o
 jk	0	聚在	12825	post	e
 jk	0	俱在	4565	post	i
@@ -4292,10 +4280,10 @@ jzyroo	2	就足以在	100	post	-
 jzz	1	夹杂在	4185	post	-
 jzzqu	1	夹杂在	4185	post	e
 jzzque	1	夹杂在	4185	post	-
-k	0	这在	180785	post	-
 k	0	正在	501081	post	-
 k	0	站在	500369	post	-
 k	0	住在	249730	post	-
+k	0	这在	180785	post	-
 k	0	只在	168195	post	-
 k	0	重在	79555	post	a
 ka	0	重在	79555	post	u
@@ -4449,7 +4437,6 @@ kez	2	找不自在	260	post	i
 kezi	2	找不自在	260	post	u
 keziu	2	找不自在	260	post	u
 keziuu	2	找不自在	260	post	-
-kf	0	智子	91999	post	u
 kf	0	志在	18535	post	e
 kf	0	掷在	1420	post	i
 kfe	0	志在	18535	post	o
@@ -4639,7 +4626,6 @@ kmy	2	专门用在	100	post	a
 kmya	2	专门用在	100	post	e
 kmyae	2	专门用在	100	post	o
 kmyaeo	2	专门用在	100	post	-
-kn	0	桌子	151790	post	i
 kn	0	真在	5555	post	u
 kn	1	只能在	125060	post	o
 kni	0	桌子	151790	post	e
@@ -4712,7 +4698,6 @@ kpoue	1	只可在	1350	post	o
 kpoueo	1	只可在	1350	post	-
 kpoui	1	只肯在	100	post	e
 kpouie	1	只肯在	100	post	-
-kq	0	种子	500257	post	-
 kq	0	种在	111	post	u
 kq	1	正巧在	100	post	e
 kq	1	之前在	63	post	o
@@ -5064,7 +5049,6 @@ lcu	1	留存在	267	post	a
 lcua	1	留存在	267	post	e
 lcuae	1	留存在	267	post	u
 lcuaeu	1	留存在	267	post	-
-ld	0	浪子	71535	post	a
 ld	0	晾在	111	post	o
 ld	1	领导在	124	post	i
 lda	0	浪子	71535	post	o
@@ -5101,7 +5085,6 @@ lekcoe	3	另一种存在	100	post	-
 lekd	3	路一直都在	100	post	o
 lekdo	3	路一直都在	100	post	u
 lekdou	3	路一直都在	100	post	-
-lf	0	粒子	94545	post	-
 lf	0	立在	40860	post	o
 lf	0	利在	1180	post	u
 lf	1	浪费在	68	post	a
@@ -5132,7 +5115,6 @@ lgeooi	0	露在	12755	post	-
 lgv	1	露出在	100	post	-
 lgvna	1	露出在	100	post	e
 lgvnae	1	露出在	100	post	-
-lh	0	路子	71595	post	-
 lh	0	路在	14810	post	o
 lh	0	录在	2975	post	a
 lh	0	赖在	1111	post	e
@@ -5306,7 +5288,6 @@ lveaio	1	李常在	1	post	-
 lveo	1	露出在	100	post	a
 lveoa	1	露出在	100	post	i
 lveoai	1	露出在	100	post	-
-lw	0	老子	226650	post	-
 lw	0	老在	9725	post	u
 lw	1	略微再	585	post	i
 lwi	1	略微再	585	post	a
@@ -5340,7 +5321,7 @@ lzi	0	拉在	8850	post	u
 lziu	0	拉在	8850	post	o
 lziuo	0	拉在	8850	post	e
 lziuoe	0	拉在	8850	post	-
-m	0	面子	135850	post	-
+m	0	帽子	138640	post	-
 m	0	埋在	50400	post	-
 m	0	没在	24110	post	o
 m	0	没再	20705	post	o
@@ -5563,7 +5544,6 @@ mraui	1	没人在	386	post	-
 mrm	1	弥漫在	100	post	-
 mrmja	1	弥漫在	100	post	a
 mrmjaa	1	弥漫在	100	post	-
-ms	0	帽子	138640	post	i
 ms	0	妙在	5735	post	a
 msa	0	妙在	5735	post	u
 msau	0	妙在	5735	post	i
@@ -5610,12 +5590,12 @@ mybfae	3	没有办法再	100	post	-
 myn	2	没有你在	100	post	-
 mynra	2	没有你在	100	post	e
 mynrae	2	没有你在	100	post	-
-n	0	你再	91245	post	-
+n	0	女子	500340	post	-
 n	0	能在	500254	post	o
 n	0	你在	488965	post	-
 n	0	内在	251095	post	-
+n	0	你再	91245	post	-
 n	0	能再	69595	post	o
-n	0	拟在	23055	post	-
 nab	2	你已不在	100	post	i
 nab	2	你已不再	100	post	i
 nab	2	你也不再	100	post	i
@@ -5713,7 +5693,6 @@ nhi	1	你还在	16315	post	u
 nhiu	1	你还在	16315	post	e
 nhiue	1	你还在	16315	post	u
 nhiueu	1	你还在	16315	post	-
-ni	0	女子	500340	post	a
 ni	0	宁在	1180	post	o
 nia	0	女子	500340	post	u
 niau	0	女子	500340	post	e
@@ -5964,7 +5943,6 @@ nthpa	2	那他还在	100	post	i
 nthpai	2	那他还在	100	post	-
 ntmhe	3	那他们还在	100	post	i
 ntmhei	3	那他们还在	100	post	-
-nu	0	男子	500253	post	i
 nu	0	难在	9999	post	a
 nu	0	黏在	6666	post	u
 nu	0	年在	2	post	u
@@ -6084,12 +6062,12 @@ nzi	1	你咋在	100	post	u
 nziu	1	你咋在	100	post	o
 nziuo	1	你咋在	100	post	u
 nziuou	1	你咋在	100	post	-
-p	0	牌子	158640	post	-
 p	0	可在	451280	post	o
 p	0	排在	112090	post	-
 p	0	趴在	77135	post	-
 p	0	靠在	74825	post	-
 p	0	看在	39745	post	-
+p	0	可再	29260	post	o
 pa	0	跨在	2200	post	o
 pac	2	客观存在	32085	post	o
 pac	2	可能存在	100	post	e
@@ -6222,7 +6200,6 @@ pgiuou	1	披盖在	100	post	-
 pgs	2	客观实在	2200	post	-
 pgsro	2	客观实在	2200	post	a
 pgsroa	2	客观实在	2200	post	-
-ph	0	裤子	124960	post	o
 ph	0	铺在	15875	post	i
 ph	1	徘徊在	100	post	-
 phi	0	铺在	15875	post	o
@@ -6247,7 +6224,6 @@ phueoo	0	筷子	76785	post	-
 phuu	1	徘徊在	100	post	u
 phuuu	1	徘徊在	100	post	u
 phuuuu	1	徘徊在	100	post	-
-pi	0	瓶子	73845	post	o
 pi	0	捆在	6090	post	i
 pi	0	肯在	2875	post	i
 pid	1	肯定在	63	post	-
@@ -6282,7 +6258,6 @@ pix	2	看看现在	5600	post	i
 pixi	2	看看现在	5600	post	u
 pixiu	2	看看现在	5600	post	e
 pixiue	2	看看现在	5600	post	-
-pj	0	骗子	146345	post	a
 pj	0	看在	39745	post	i
 pj	1	可就在	100	post	e
 pja	0	骗子	146345	post	a
@@ -6384,7 +6359,6 @@ pmpsui	1	偏靠在	100	post	-
 pmy	1	偏要在	100	post	-
 pmyse	1	偏要在	100	post	i
 pmysei	1	偏要在	100	post	-
-pn	0	喷子	99999	post	-
 pn	0	扑在	14755	post	i
 pn	0	喷在	8995	post	o
 pn	0	泼在	111	post	a
@@ -6717,7 +6691,7 @@ pzu	1	盘坐在	100	post	u
 pzuu	1	盘坐在	100	post	i
 pzuui	1	盘坐在	100	post	i
 pzuuii	1	盘坐在	100	post	-
-q	0	裙子	74900	post	-
+q	0	妻子	500317	post	-
 q	0	请在	391885	post	i
 q	0	潜在	334395	post	u
 q	0	却在	179210	post	-
@@ -6913,7 +6887,6 @@ qlklai	2	群里正在	1	post	-
 qls	1	确实在	100	post	-
 qlsro	1	确实在	100	post	e
 qlsroe	1	确实在	100	post	-
-qm	0	圈子	100980	post	i
 qm	0	牵在	1620	post	e
 qm	0	签在	1310	post	u
 qme	0	牵在	1620	post	u
@@ -7294,7 +7267,6 @@ rix	2	如果现在	20215	post	a
 rixa	2	如果现在	20215	post	a
 rixaa	2	如果现在	20215	post	e
 rixaae	2	如果现在	20215	post	-
-rj	0	案子	66690	post	o
 rj	0	按在	25640	post	i
 rj	1	而就在	12865	post	e
 rj	1	仍旧在	4080	post	-
@@ -7640,11 +7612,11 @@ rztqi	2	人在塔在	100	post	e
 rztqie	2	人在塔在	100	post	-
 rzxbe	3	人在心不在	100	post	e
 rzxbee	3	人在心不在	100	post	-
-s	0	睡在	54055	post	-
 s	0	实在	500359	post	-
 s	0	是在	400850	post	-
 s	0	设在	204450	post	-
 s	0	生在	148210	post	-
+s	0	睡在	54055	post	-
 s	0	谁在	48555	post	o
 sac	2	实际存在	5545	post	o
 saco	2	实际存在	5545	post	i
@@ -8038,7 +8010,6 @@ smu	0	生在	148210	post	e
 smue	0	生在	148210	post	e
 smuee	0	生在	148210	post	i
 smueei	0	生在	148210	post	-
-sn	0	身子	261310	post	-
 sn	0	身在	7777	post	u
 sn	0	说在	1111	post	o
 snb	2	盛年不再	1	post	-
@@ -8069,7 +8040,6 @@ snu	0	身在	7777	post	i
 snui	0	身在	7777	post	a
 snuia	0	身在	7777	post	e
 snuiae	0	身在	7777	post	-
-so	0	绳子	70385	post	a
 so	0	谁在	48555	post	o
 so	0	谁再	4675	post	o
 soa	0	绳子	70385	post	a
@@ -8279,12 +8249,12 @@ szoii	1	是坐在	3995	post	i
 szoii	1	是做在	1180	post	u
 szoiii	1	是坐在	3995	post	-
 szoiiu	1	是做在	1180	post	-
-t	0	她在	272055	post	-
+t	0	帖子	502879	post	o
 t	0	他在	500341	post	-
+t	0	她在	272055	post	-
 t	0	躺在	189560	post	e
 t	0	它在	188035	post	-
 t	0	停在	97670	post	i
-t	0	贴在	92300	post	-
 ta	0	踏在	886	post	o
 tab	2	他已不再	100	post	i
 tabi	2	他已不再	100	post	e
@@ -8794,12 +8764,12 @@ tzxjei	1	他现在	100	post	-
 tzy	1	他又在	229	post	-
 tzyga	1	他又在	229	post	i
 tzygai	1	他又在	229	post	-
-v	0	车子	201920	post	-
 v	0	处在	219340	post	-
 v	0	常在	64165	post	e
 v	0	插在	45990	post	-
 v	0	出在	35675	post	-
 v	0	穿在	15040	post	-
+v	0	冲在	9905	post	-
 vb	1	常伴在	100	post	i
 vbi	1	常伴在	100	post	o
 vbio	1	常伴在	100	post	i
@@ -9155,9 +9125,9 @@ vzo	0	冲在	9905	post	e
 vzoe	0	冲在	9905	post	i
 vzoei	0	冲在	9905	post	a
 vzoeia	0	冲在	9905	post	-
-w	0	我再	99405	post	i
 w	0	我在	500474	post	i
 w	0	外在	105155	post	-
+w	0	我再	99405	post	i
 w	0	未在	44355	post	-
 w	0	位在	35790	post	-
 w	0	围在	33035	post	o
@@ -9637,7 +9607,6 @@ wmyku	3	我们一直在	100	post	i
 wmykui	3	我们一直在	100	post	-
 wmyru	3	我们依然在	100	post	i
 wmyrui	3	我们依然在	100	post	-
-wn	0	屋子	86165	post	a
 wn	0	窝在	6666	post	o
 wna	0	屋子	86165	post	e
 wnae	0	屋子	86165	post	e
@@ -9922,11 +9891,11 @@ wzuee	1	我走在	6630	post	o
 wzueeo	1	我走在	6630	post	-
 wzuei	1	我坐在	32835	post	i
 wzueii	1	我坐在	32835	post	-
-x	0	想再	66865	post	e
 x	0	现在	503182	post	-
 x	0	想在	124910	post	e
 x	0	写在	93790	post	o
 x	0	先在	85355	post	-
+x	0	想再	66865	post	e
 x	0	须在	62060	post	-
 xac	1	下次再	16485	post	-
 xacf	1	下次再	16485	post	o
@@ -9961,7 +9930,6 @@ xboaeu	1	心不在	100	post	-
 xboaeu	1	心不再	100	post	-
 xbzja	3	想必自己在	100	post	o
 xbzjao	3	想必自己在	100	post	-
-xc	0	箱子	80680	post	u
 xc	0	镶在	4220	post	i
 xc	1	下次再	16485	post	e
 xc	1	性存在	100	post	o
@@ -10355,12 +10323,12 @@ xzuueo	1	行走在	16640	post	-
 xzx	2	现在现在	100	post	-
 xzxje	2	现在现在	100	post	e
 xzxjee	2	现在现在	100	post	-
-y	0	要在	500293	post	-
+y	0	样子	500347	post	-
 y	0	也在	500308	post	o
+y	0	要在	500293	post	-
 y	0	应在	388030	post	-
 y	0	咬在	300030	post	-
 y	0	已在	240830	post	-
-y	0	又在	194080	post	-
 ya	0	用在	141515	post	u
 yab	2	已经不再	32895	post	a
 yaba	2	已经不再	32895	post	a
@@ -10386,7 +10354,6 @@ yazio	2	悠游自在	825	post	u
 yazio	2	优游自在	100	post	u
 yaziou	2	悠游自在	825	post	-
 yaziou	2	优游自在	100	post	-
-yb	0	因子	126840	post	-
 yb	0	因在	25115	post	i
 yb	1	也不在	18825	post	a
 yb	1	原本在	7575	post	e
@@ -10696,7 +10663,6 @@ yhu	0	印在	33280	post	a
 yhua	0	印在	33280	post	a
 yhuaa	0	印在	33280	post	i
 yhuaai	0	印在	33280	post	-
-yi	0	影子	210150	post	-
 yi	0	赢在	111	post	o
 yib	2	颜值不再	100	post	o
 yib	2	优势不再	100	post	i
@@ -11115,7 +11081,6 @@ yoz	2	悠闲自在	3210	post	i
 yozi	2	悠闲自在	3210	post	i
 yozii	2	悠闲自在	3210	post	u
 yoziiu	2	悠闲自在	3210	post	-
-yp	0	银子	150425	post	i
 yp	0	隐在	1111	post	a
 yp	1	依靠在	3170	post	-
 yp	1	倚靠在	1860	post	-
@@ -11282,8 +11247,8 @@ yrxjea	1	以现在	7810	post	-
 yrz	2	悠然自在	100	post	-
 yrzfi	2	悠然自在	100	post	u
 yrzfiu	2	悠然自在	100	post	-
-ys	0	要再	69570	post	e
 ys	0	要在	500293	post	e
+ys	0	要再	69570	post	e
 ys	1	一是在	29100	post	-
 ys	1	有时在	15985	post	-
 ys	1	又是在	8855	post	a
@@ -11720,11 +11685,11 @@ yziui	0	押在	8955	post	a
 yziuia	0	押在	8955	post	-
 yziuu	0	拥在	7470	post	a
 yziuua	0	拥在	7470	post	-
-z	0	做在	156500	post	-
 z	0	坐在	500324	post	-
 z	0	早在	306700	post	-
 z	0	走在	211510	post	-
 z	0	总在	204960	post	-
+z	0	做在	156500	post	-
 z	0	则在	124410	post	o
 zab	2	早已不再	100	post	o
 zabo	2	早已不再	100	post	e

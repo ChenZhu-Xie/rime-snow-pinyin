@@ -62,7 +62,10 @@ function filter.load(schema)
       local code, word = line:match("^([^\t]+)\t([^\t]+)$")
       if code and word then
         data.connector_firsts[code] = word
-        data.connector_words[word] = true
+        -- 两码核心加大写已经四键，只保留自然首选记录，不占用短码词。
+        if code:match("^[a-z][A-Z]$") or code:match("^[a-z][a-z]?%[$") then
+          data.connector_words[word] = true
+        end
       end
     end
     connections:close()

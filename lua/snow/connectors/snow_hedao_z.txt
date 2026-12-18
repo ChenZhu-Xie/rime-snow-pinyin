@@ -459,7 +459,6 @@ nci	0	内在	251095	post	a
 ncia	0	内在	251095	post	u
 nciau	0	内在	251095	post	o
 nciauo	0	内在	251095	post	-
-ni	0	你在	488965	post	-
 ni	0	你最	1111	post	i
 nii	0	你最	1111	post	u
 niiu	0	你最	1111	post	a
@@ -511,6 +510,7 @@ pxi	0	排在	112090	post	u
 pxiu	0	排在	112090	post	i
 pxiui	0	排在	112090	post	e
 pxiuie	0	排在	112090	post	-
+q	0	正在	501081	post	-
 q	0	之最	55255	post	i
 q	0	这最	8050	post	-
 qcv	2	这才是最	100	post	i
@@ -537,13 +537,11 @@ qgqii	2	中国之最	100	post	i
 qgqiii	2	中国之最	100	post	-
 qgzfi	3	中国足球最	100	post	e
 qgzfie	3	中国足球最	100	post	-
-qh	0	这在	180785	post	-
 qh	0	这最	8050	post	o
 qho	0	这最	8050	post	e
 qhoe	0	这最	8050	post	o
 qhoeo	0	这最	8050	post	a
 qhoeoa	0	这最	8050	post	-
-qi	0	只在	168195	post	-
 qi	0	之最	55255	post	o
 qin	1	直男最	100	post	o
 qino	1	直男最	100	post	u
@@ -649,9 +647,9 @@ sog	1	三个最	100	post	-
 sogh	1	三个最	100	post	e
 soghe	1	三个最	100	post	i
 soghei	1	三个最	100	post	-
+t	0	他在	500341	post	-
 t	0	他最	64980	post	a
 t	0	她最	39630	post	a
-ta	0	他在	500341	post	-
 ta	0	他最	64980	post	i
 ta	0	她最	39630	post	a
 taa	0	她最	39630	post	u
@@ -718,7 +716,6 @@ vho	0	设在	204450	post	a
 vhoa	0	设在	204450	post	u
 vhoau	0	设在	204450	post	a
 vhoaua	0	设在	204450	post	-
-vi	0	是在	400850	post	-
 vi	0	是最	9999	post	o
 vig	1	十个最	100	post	-
 vigh	1	十个最	100	post	u
@@ -809,7 +806,6 @@ voq	2	数量之最	100	post	o
 voqo	2	数量之最	100	post	i
 voqoi	2	数量之最	100	post	o
 voqoio	2	数量之最	100	post	-
-vp	0	睡在	54055	post	i
 vp	0	谁最	3333	post	o
 vpi	0	睡在	54055	post	a
 vpia	0	睡在	54055	post	u
@@ -838,6 +834,7 @@ vvq	2	史上之最	100	post	i
 vvqi	2	史上之最	100	post	i
 vvqii	2	史上之最	100	post	i
 vvqiii	2	史上之最	100	post	-
+w	0	也在	500308	post	-
 w	0	也最	52100	post	-
 wa	0	压在	60995	post	e
 wae	0	压在	60995	post	u
@@ -857,7 +854,6 @@ weo	0	应在	388030	post	e
 weoe	0	应在	388030	post	o
 weoeo	0	应在	388030	post	o
 weoeoo	0	应在	388030	post	-
-wh	0	也在	500308	post	-
 wh	0	也最	52100	post	a
 wha	0	也最	52100	post	i
 whai	0	也最	52100	post	a
@@ -1031,7 +1027,6 @@ ziu	0	自在	109050	post	i
 ziui	0	自在	109050	post	a
 ziuia	0	自在	109050	post	e
 ziuiae	0	自在	109050	post	-
-zk	0	做在	156500	post	-
 zk	0	做最	3333	post	i
 zki	0	做最	3333	post	u
 zkii	0	坐在	500324	post	e

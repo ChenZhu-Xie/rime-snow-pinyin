@@ -50,7 +50,6 @@ binuuu	2	包括南非	100	post	-
 bjs	1	辨是非	100	post	-
 bjsfo	1	辨是非	100	post	o
 bjsfoo	1	辨是非	100	post	-
-bk	0	并发	116240	post	-
 bk	0	并非	500265	post	o
 bko	0	并非	500265	post	u
 bkou	0	并非	500265	post	e
@@ -76,7 +75,6 @@ bnsfi	2	搬弄是非	3490	post	e
 bnsfi	2	拨弄是非	100	post	e
 bnsfie	2	搬弄是非	3490	post	-
 bnsfie	2	拨弄是非	100	post	-
-bo	0	北方	328535	post	-
 bo	0	北非	20380	post	i
 boi	0	北非	20380	post	e
 boie	0	北非	20380	post	u
@@ -161,7 +159,7 @@ byuio	1	白亦非	100	post	e
 byuioe	1	白亦非	100	post	-
 byyso	3	彼亦一是非	5	post	o
 byysoo	3	彼亦一是非	5	post	-
-c	0	散发	110290	post	-
+c	0	四方	122365	post	-
 c	0	错非	9999	post	-
 c	0	虽非	8795	post	-
 c	0	似非	1575	post	-
@@ -182,7 +180,6 @@ ces	2	随声是非	100	post	a
 cesa	2	随声是非	100	post	o
 cesao	2	随声是非	100	post	o
 cesaoo	2	随声是非	100	post	-
-cf	0	四方	122365	post	-
 cf	0	似非	1575	post	i
 cf	1	孙非非	100	post	a
 cfa	1	孙非非	100	post	i
@@ -212,7 +209,6 @@ cki	0	错非	9999	post	o
 ckio	0	错非	9999	post	e
 ckioe	0	错非	9999	post	i
 ckioei	0	错非	9999	post	-
-cm	0	三方	92010	post	e
 cm	0	虽非	8795	post	o
 cme	0	三方	92010	post	e
 cmee	0	三方	92010	post	e
@@ -424,7 +420,6 @@ dxe	1	大小非	100	post	u
 dxeu	1	大小非	100	post	i
 dxeui	1	大小非	100	post	u
 dxeuiu	1	大小非	100	post	-
-dz	0	东方	500299	post	-
 dz	0	东非	8180	post	e
 dzb	1	东北非	100	post	o
 dzbo	1	东北非	100	post	i
@@ -769,7 +764,7 @@ jva	0	激发	317990	post	u
 jvau	0	激发	317990	post	i
 jvaui	0	激发	317990	post	a
 jvauia	0	激发	317990	post	-
-k	0	蒸发	75200	post	-
+k	0	中方	158955	post	-
 k	0	中非	32705	post	-
 kb	1	这并非	14575	post	o
 kb	1	中北非	100	post	i
@@ -925,7 +920,6 @@ kyi	1	卓彦非	100	post	e
 kyie	1	卓彦非	100	post	o
 kyieo	1	卓彦非	100	post	e
 kyieoe	1	卓彦非	100	post	-
-kz	0	中方	158955	post	-
 kz	0	中非	32705	post	i
 kzb	1	中北非	100	post	o
 kzbo	1	中北非	100	post	i
@@ -1179,6 +1173,7 @@ mwueea	0	毛发	62475	post	-
 myb	2	面誉背非	100	post	-
 myble	2	面誉背非	100	post	o
 mybleo	2	面誉背非	100	post	-
+n	0	南方	344505	post	-
 n	0	南非	105660	post	u
 nbs	2	能辨是非	100	post	-
 nbsfa	2	能辨是非	100	post	o
@@ -1213,7 +1208,6 @@ nqkueo	1	农转非	10676	post	-
 nsw	2	扭是为非	1	post	-
 nswli	2	扭是为非	1	post	o
 nswlio	2	扭是为非	1	post	-
-nu	0	南方	344505	post	-
 nu	0	南非	105660	post	u
 nui	0	男方	76020	post	a
 nuia	0	男方	76020	post	a
@@ -1300,7 +1294,7 @@ pviua	1	扣除非	100	post	i
 pviuai	1	扣除非	100	post	-
 pviue	0	批发	500286	post	a
 pviuea	0	批发	500286	post	-
-q	0	签发	150365	post	-
+q	0	启发	167425	post	-
 q	0	岂非	21885	post	-
 q	0	全非	2015	post	u
 q	0	确非	1180	post	-
@@ -1340,7 +1334,6 @@ qpa	0	群发	109000	post	e
 qpae	0	群发	109000	post	o
 qpaeo	0	群发	109000	post	u
 qpaeou	0	群发	109000	post	-
-qr	0	启发	167425	post	o
 qr	0	岂非	21885	post	i
 qri	0	岂非	21885	post	a
 qria	0	岂非	21885	post	a
@@ -1356,7 +1349,6 @@ qroaoo	0	启发	167425	post	-
 qsj	2	情善迹非	1	post	-
 qsjfo	2	情善迹非	1	post	o
 qsjfoo	2	情善迹非	1	post	-
-qu	0	前方	149365	post	o
 qu	0	全非	2015	post	i
 qui	0	全非	2015	post	e
 quie	0	全非	2015	post	e
@@ -1447,7 +1439,6 @@ rosfoi	1	惹是非	1055	post	-
 rosi	2	惹是生非	3410	post	i
 rosii	2	惹是生非	3410	post	u
 rosiiu	2	惹是生非	3410	post	-
-rq	0	而发	93950	post	-
 rq	0	而非	194550	post	e
 rqb	1	而并非	13560	post	-
 rqbko	1	而并非	13560	post	e
@@ -1514,7 +1505,7 @@ ryeuei	1	欧亚非	100	post	-
 rys	2	恩怨是非	100	post	-
 rysfi	2	恩怨是非	100	post	u
 rysfiu	2	恩怨是非	100	post	-
-s	0	沙发	235615	post	-
+s	0	双方	500634	post	-
 s	0	是非	192420	post	-
 s	0	双非	21212	post	-
 s	0	生非	5885	post	-
@@ -1523,7 +1514,6 @@ sba	0	收发	93860	post	i
 sbai	0	收发	93860	post	u
 sbaiu	0	收发	93860	post	e
 sbaiue	0	收发	93860	post	-
-sc	0	双方	500634	post	-
 sc	0	双非	21212	post	a
 sca	0	双非	21212	post	o
 scao	0	双非	21212	post	a
@@ -1787,6 +1777,7 @@ twsfoi	1	挑是非	55	post	-
 txj	2	啼笑皆非	13230	post	-
 txjmo	2	啼笑皆非	13230	post	u
 txjmou	2	啼笑皆非	13230	post	-
+v	0	出发	500276	post	-
 v	0	除非	249375	post	-
 ve	0	长发	104505	post	u
 vec	2	耻过遂非	100	post	e
@@ -1867,7 +1858,6 @@ vwa	1	陈文非	100	post	i
 vwai	1	陈文非	100	post	o
 vwaio	1	陈文非	100	post	e
 vwaioe	1	陈文非	100	post	-
-vy	0	处方	97790	post	u
 vy	0	除非	249375	post	a
 vya	0	除非	249375	post	i
 vyai	0	除非	249375	post	i
@@ -1987,7 +1977,7 @@ wyoeei	1	文雨非	100	post	-
 wys	1	无是非	810	post	-
 wysfo	1	无是非	810	post	e
 wysfoe	1	无是非	810	post	-
-x	0	下方	155145	post	a
+x	0	西方	500261	post	-
 x	0	西非	9880	post	-
 x	0	小非	5240	post	-
 x	0	心非	2450	post	-
@@ -2081,7 +2071,6 @@ xuf	2	想入非非	13050	post	e
 xufe	2	想入非非	13050	post	o
 xufeo	2	想入非非	13050	post	i
 xufeoi	2	想入非非	13050	post	-
-xv	0	西方	500261	post	-
 xv	0	西非	9880	post	e
 xve	0	西非	9880	post	i
 xvei	0	西非	9880	post	a
@@ -2143,7 +2132,6 @@ yfo	0	亦非	29430	post	e
 yfoe	0	亦非	29430	post	u
 yfoeu	0	亦非	29430	post	i
 yfoeui	0	亦非	29430	post	-
-yg	0	诱发	101355	post	o
 yg	0	又非	15325	post	a
 yga	0	又非	15325	post	o
 ygao	0	又非	15325	post	o
@@ -2221,7 +2209,6 @@ ypa	0	引发	413670	post	e
 ypae	0	引发	413670	post	i
 ypaei	0	引发	413670	post	i
 ypaeii	0	引发	413670	post	-
-yr	0	乙方	427010	post	-
 yr	0	已非	10320	post	a
 yr	1	亚欧非	100	post	e
 yra	0	已非	10320	post	e
@@ -2246,7 +2233,6 @@ yto	1	宇桐非	100	post	o
 ytoo	1	宇桐非	100	post	e
 ytooe	1	宇桐非	100	post	i
 ytooei	1	宇桐非	100	post	-
-yu	0	远方	99695	post	-
 yu	0	远非	14990	post	e
 yue	0	远非	14990	post	e
 yuee	0	远非	14990	post	o

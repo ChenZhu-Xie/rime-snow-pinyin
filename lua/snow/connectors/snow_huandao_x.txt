@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
-b	0	不想	488400	post	-
 b	0	必须	502404	post	-
 b	0	必先	28410	post	-
 b	0	不须	21065	post	-
 b	0	便须	9999	post	-
 b	0	并须	9930	post	-
+b	0	不先	9190	post	-
 bak	2	并驱争先	7	post	o
 bako	2	并驱争先	7	post	a
 bakoa	2	并驱争先	7	post	u
@@ -78,7 +78,6 @@ bgn	2	不管那些	100	post	a
 bgna	2	不管那些	100	post	e
 bgnae	2	不管那些	100	post	u
 bgnaeu	2	不管那些	100	post	-
-bh	0	不行	314220	post	-
 bh	0	不须	21065	post	e
 bh	0	不先	9190	post	e
 bh	1	白胡须	100	post	u
@@ -184,7 +183,6 @@ bjytei	1	便有些	3160	post	-
 bjz	2	拜祭祖先	100	post	-
 bjzyi	2	拜祭祖先	100	post	u
 bjzyiu	2	拜祭祖先	100	post	-
-bk	0	并行	68575	post	-
 bk	0	并须	9930	post	o
 bk	0	并先	3460	post	o
 bk	1	把这些	86390	post	i
@@ -466,7 +464,7 @@ bzi	1	拜祖先	100	post	u
 bziu	1	拜祖先	100	post	o
 bziuo	1	拜祖先	100	post	a
 bziuoa	1	拜祖先	100	post	-
-c	0	才行	86970	post	-
+c	0	思想	500781	post	-
 c	0	送些	4300	post	a
 c	0	从先	4035	post	-
 c	0	斯须	880	post	-
@@ -644,7 +642,6 @@ csklei	2	才使这些	220	post	-
 cucb	3	三管三必须	100	post	e
 cucbe	3	三管三必须	100	post	o
 cucbeo	3	三管三必须	100	post	-
-cv	0	思想	500781	post	i
 cv	0	斯须	880	post	e
 cve	0	斯须	880	post	i
 cvei	0	斯须	880	post	u
@@ -702,7 +699,7 @@ czsdii	1	撒上些	100	post	-
 czy	1	松一些	100	post	-
 czyve	1	松一些	100	post	e
 czyvee	1	松一些	100	post	-
-d	0	多想	52125	post	-
+d	0	都想	103180	post	-
 d	0	多些	36830	post	-
 d	0	当先	28325	post	-
 d	0	得先	20765	post	o
@@ -740,7 +737,6 @@ day	1	大一些	25670	post	-
 dayv	1	大一些	25670	post	e
 dayve	1	大一些	25670	post	e
 dayvee	1	大一些	25670	post	-
-db	0	都想	103180	post	-
 db	0	都先	1180	post	u
 db	1	都必须	173575	post	-
 db	1	多备些	100	post	-
@@ -1259,7 +1255,7 @@ dzybo	2	单字优先	100	post	o
 dzyboo	2	单字优先	100	post	-
 dzyvu	2	多做一些	340	post	i
 dzyvui	2	多做一些	340	post	-
-f	0	风行	52315	post	-
+f	0	发行	500406	post	-
 f	0	放些	10510	post	-
 f	0	发些	8300	post	-
 f	0	奉先	285	post	-
@@ -1303,7 +1299,6 @@ fczhu	2	犯错在先	100	post	i
 fczhui	2	犯错在先	100	post	-
 fczme	1	方增先	100	post	o
 fczmeo	1	方增先	100	post	-
-fd	0	放行	149895	post	-
 fd	0	放些	10510	post	o
 fdc	1	放松些	100	post	-
 fdcze	1	放松些	100	post	o
@@ -1393,7 +1388,6 @@ fkn	2	泛指那些	100	post	a
 fkna	2	泛指那些	100	post	a
 fknaa	2	泛指那些	100	post	i
 fknaai	2	泛指那些	100	post	-
-fl	0	奉行	63565	post	-
 fl	0	奉先	285	post	e
 fle	0	奉先	285	post	e
 flee	0	奉先	285	post	e
@@ -1538,7 +1532,6 @@ fyoee	1	放一些	31	post	-
 fyy	2	防疫优先	100	post	-
 fyyba	2	防疫优先	100	post	o
 fyybao	2	防疫优先	100	post	-
-fz	0	发行	500406	post	-
 fz	0	发些	8300	post	a
 fz	1	方增先	100	post	o
 fza	0	发些	8300	post	u
@@ -1552,7 +1545,7 @@ fzoeeo	1	方增先	100	post	-
 fzy	1	发一些	13	post	-
 fzyve	1	发一些	13	post	a
 fzyvea	1	发一些	13	post	-
-g	0	感想	55715	post	u
+g	0	构想	76750	post	-
 g	0	高些	13610	post	-
 g	0	干些	6085	post	-
 g	0	搞些	6040	post	-
@@ -2020,12 +2013,12 @@ gzybei	2	工作优先	100	post	-
 gzz	2	更自在些	100	post	-
 gzzhe	2	更自在些	100	post	u
 gzzheu	2	更自在些	100	post	-
+h	0	幻想	253370	post	-
 h	0	好些	61340	post	-
 h	0	还须	42245	post	-
 h	0	胡须	32690	post	-
 h	0	何须	14445	post	o
 h	0	会先	9999	post	-
-h	0	花些	8680	post	-
 hay	1	画一些	64	post	-
 hayv	1	画一些	64	post	e
 hayve	1	画一些	64	post	e
@@ -2245,7 +2238,6 @@ hnu	1	和那些	9999	post	e
 hnue	1	和那些	9999	post	a
 hnuea	1	和那些	9999	post	e
 hnueae	1	和那些	9999	post	-
-ho	0	回想	62060	post	-
 ho	0	何须	14445	post	i
 hob	2	还是必须	3110	post	e
 hobe	2	还是必须	3110	post	i
@@ -2278,7 +2270,6 @@ hoy	2	会员优先	955	post	i
 hoyi	2	会员优先	955	post	a
 hoyia	2	会员优先	955	post	i
 hoyiai	2	会员优先	955	post	-
-hp	0	还想	94130	post	-
 hp	0	还须	42245	post	e
 hp	1	好看些	100	post	a
 hpa	1	好看些	100	post	u
@@ -2368,7 +2359,6 @@ hveuou	1	还差些	100	post	-
 hvj	2	还常见些	100	post	-
 hvjje	2	还常见些	100	post	i
 hvjjei	2	还常见些	100	post	-
-hw	0	好想	57895	post	-
 hw	0	好些	61340	post	a
 hwa	0	好些	61340	post	u
 hwau	0	好些	61340	post	a
@@ -2486,7 +2476,7 @@ hziiiu	0	花些	8680	post	-
 hzl	2	还做了些	100	post	-
 hzlme	2	还做了些	100	post	i
 hzlmei	2	还做了些	100	post	-
-j	0	举行	500536	post	i
+j	0	进行	506223	post	-
 j	0	急须	164505	post	-
 j	0	均须	30035	post	-
 j	0	加些	11900	post	-
@@ -2634,7 +2624,6 @@ jfyveo	1	寄一些	78	post	-
 jfz	1	祭祖先	100	post	-
 jfzyo	1	祭祖先	100	post	u
 jfzyou	1	祭祖先	100	post	-
-jg	0	就想	115970	post	-
 jg	0	就先	1930	post	o
 jgb	1	就必须	216045	post	-
 jgbfo	1	就必须	216045	post	o
@@ -2661,7 +2650,6 @@ jgyte	1	就有些	16060	post	o
 jgyteo	1	就有些	16060	post	-
 jgyve	1	就一些	100	post	o
 jgyveo	1	就一些	100	post	-
-jh	0	进行	506223	post	-
 jh	0	近些	6735	post	u
 jh	0	进些	885	post	e
 jhe	0	进些	885	post	e
@@ -3009,7 +2997,7 @@ jzyva	2	建造一些	100	post	u
 jzyvau	2	建造一些	100	post	-
 jzyve	1	加一些	100	post	a
 jzyvea	1	加一些	100	post	-
-k	0	只想	307905	post	-
+k	0	执行	549104	post	-
 k	0	这些	502888	post	-
 k	0	只须	42655	post	-
 k	0	争先	30570	post	-
@@ -3242,7 +3230,6 @@ kmuaae	0	争先	30570	post	-
 kmy	1	专业些	100	post	-
 kmyli	1	专业些	100	post	e
 kmylie	1	专业些	100	post	-
-kn	0	真想	66950	post	-
 kn	0	朱先	25	post	u
 kn	1	整那些	100	post	e
 kn	1	指那些	100	post	i
@@ -3331,7 +3318,6 @@ kqueia	0	种些	1855	post	-
 kqy	2	整齐一些	980	post	-
 kqyve	2	整齐一些	980	post	o
 kqyveo	2	整齐一些	980	post	-
-kr	0	执行	549104	post	i
 kr	0	直须	1640	post	u
 kri	0	执行	549104	post	u
 kriu	0	执行	549104	post	u
@@ -3385,7 +3371,6 @@ kuz	2	直系祖先	100	post	u
 kuzu	2	直系祖先	100	post	a
 kuzua	2	直系祖先	100	post	o
 kuzuao	2	直系祖先	100	post	-
-kv	0	之行	86520	post	-
 kv	0	只须	42655	post	o
 kv	0	之先	19820	post	o
 kv	1	正常些	100	post	e
@@ -3499,12 +3484,12 @@ kzi	1	振作些	100	post	u
 kziu	1	振作些	100	post	i
 kziui	1	振作些	100	post	u
 kziuiu	1	振作些	100	post	-
+l	0	流行	500315	post	-
 l	0	领先	369610	post	i
 l	0	了些	9999	post	-
 l	0	龙须	5635	post	-
 l	0	留些	4205	post	-
 l	0	刘先	66	post	-
-l	0	莲须	19	post	u
 lcy	2	绿色优先	100	post	-
 lcyba	2	绿色优先	100	post	u
 lcybau	2	绿色优先	100	post	-
@@ -3583,7 +3568,6 @@ lhu	1	留胡须	100	post	a
 lhua	1	留胡须	100	post	u
 lhuau	1	留胡须	100	post	o
 lhuauo	1	留胡须	100	post	-
-li	0	旅行	332080	post	o
 li	0	领先	369610	post	i
 lia	0	履行	50038	post	e
 liae	0	履行	50038	post	u
@@ -3646,7 +3630,6 @@ ljo	1	冷静些	100	post	e
 ljoe	1	冷静些	100	post	e
 ljoee	1	冷静些	100	post	e
 ljoeee	1	冷静些	100	post	-
-lk	0	另行	120525	post	o
 lk	0	洛须	11	post	a
 lk	1	理智些	100	post	e
 lk	1	李正先	5	post	e
@@ -3759,7 +3742,6 @@ lso	1	刘绍先	4	post	e
 lsoe	1	刘绍先	4	post	a
 lsoea	1	刘绍先	4	post	a
 lsoeaa	1	刘绍先	4	post	-
-lt	0	流行	500315	post	a
 lt	0	留些	4205	post	u
 lt	0	刘先	66	post	o
 lta	0	流行	500315	post	o
@@ -3784,7 +3766,6 @@ ltx	1	留下些	100	post	a
 ltxa	1	留下些	100	post	e
 ltxae	1	留下些	100	post	u
 ltxaeu	1	留下些	100	post	-
-lu	0	联想	399825	post	e
 lu	0	莲须	19	post	i
 lue	0	联想	399825	post	i
 luei	0	联想	399825	post	o
@@ -3885,7 +3866,6 @@ lzu	1	老祖先	890	post	o
 lzuo	1	老祖先	890	post	o
 lzuoo	1	老祖先	890	post	a
 lzuooa	1	老祖先	890	post	-
-m	0	没想	72755	post	o
 m	0	某些	500410	post	-
 m	0	买些	19910	post	-
 m	0	慢些	5890	post	-
@@ -4139,12 +4119,12 @@ myyboe	2	美元优先	100	post	-
 mzm	1	妈妈先	100	post	-
 mzmza	1	妈妈先	100	post	a
 mzmzaa	1	妈妈先	100	post	-
-n	0	你想	343875	post	-
 n	0	那些	501131	post	a
 n	0	哪些	474565	post	-
 n	0	你先	75810	post	-
 n	0	能先	9999	post	o
 n	0	您先	9660	post	-
+n	0	弄些	9180	post	a
 na	0	那些	501131	post	a
 na	0	弄些	9180	post	e
 naa	0	那些	501131	post	e
@@ -4305,7 +4285,6 @@ noz	2	拈断髭须	1	post	i
 nozi	2	拈断髭须	1	post	u
 noziu	2	拈断髭须	1	post	e
 noziue	2	拈断髭须	1	post	-
-np	0	您想	173070	post	-
 np	0	您先	9660	post	i
 npb	1	您必须	100	post	-
 npbfo	1	您必须	100	post	i
@@ -4444,7 +4423,7 @@ nza	1	女祖先	3	post	u
 nzau	1	女祖先	3	post	o
 nzauo	1	女祖先	3	post	a
 nzauoa	1	女祖先	3	post	-
-p	0	平行	116015	post	i
+p	0	可行	130495	post	-
 p	0	可先	45645	post	o
 p	0	快些	21255	post	-
 p	0	看些	7695	post	-
@@ -4650,7 +4629,6 @@ pniuae	1	看那些	70	post	-
 pny	1	颇有些	13815	post	-
 pnyte	1	颇有些	13815	post	a
 pnytea	1	颇有些	13815	post	-
-po	0	可行	130495	post	-
 po	0	可先	45645	post	e
 poe	0	可先	45645	post	o
 poeo	0	可先	45645	post	i
@@ -4791,12 +4769,12 @@ pyp	2	评优评先	100	post	i
 pypi	2	评优评先	100	post	o
 pypio	2	评优评先	100	post	i
 pypioi	2	评优评先	100	post	-
-q	0	强行	139640	post	-
 q	0	请先	408355	post	i
 q	0	抢先	56060	post	e
 q	0	起先	21045	post	-
 q	0	且须	7595	post	o
 q	0	其先	7560	post	-
+q	0	前些	3270	post	u
 qak	2	弃子争先	100	post	o
 qako	2	弃子争先	100	post	i
 qakoi	2	弃子争先	100	post	u
@@ -4990,7 +4968,6 @@ qqshi	2	全球率先	100	post	e
 qqshi	2	全区率先	100	post	e
 qqshie	2	全球率先	100	post	-
 qqshie	2	全区率先	100	post	-
-qr	0	骑行	91665	post	a
 qr	0	起先	21045	post	e
 qr	0	其先	7560	post	e
 qr	1	亲热些	100	post	o
@@ -5037,7 +5014,6 @@ qtiaaa	0	虬须	1	post	-
 qty	1	求一些	100	post	-
 qtyve	1	求一些	100	post	e
 qtyvee	1	求一些	100	post	-
-qu	0	前行	88460	post	-
 qu	0	前些	3270	post	o
 quly	3	取用了一些	100	post	e
 qulye	3	取用了一些	100	post	e
@@ -5341,7 +5317,6 @@ sboioa	1	时必须	12062	post	-
 scb	2	生存必须	100	post	-
 scbfu	2	生存必须	100	post	e
 scbfue	2	生存必须	100	post	-
-sd	0	上行	79695	post	-
 sd	0	尚须	5635	post	i
 sdi	0	尚须	5635	post	o
 sdie	0	上行	79695	post	e
@@ -5774,7 +5749,7 @@ syzhiu	2	使用在先	100	post	-
 szy	2	少做一些	121500	post	-
 szyvi	2	少做一些	121500	post	i
 szyvii	2	少做一些	121500	post	-
-t	0	通行	162565	post	-
+t	0	推行	420015	post	-
 t	0	剃须	11345	post	-
 t	0	他先	2949	post	-
 t	0	头先	2295	post	-
@@ -5861,7 +5836,6 @@ tjyvaa	2	添加一些	100	post	-
 tly	2	提了一些	340	post	-
 tlyvi	2	提了一些	340	post	a
 tlyvia	2	提了一些	340	post	-
-tm	0	推行	420015	post	i
 tm	0	添些	1430	post	a
 tma	0	添些	1430	post	e
 tmae	0	添些	1430	post	e
@@ -5944,7 +5918,6 @@ tyiue	1	挑一些	12	post	-
 tyy	1	涂一些	100	post	-
 tyyve	1	涂一些	100	post	a
 tyyvea	1	涂一些	100	post	-
-tz	0	他想	152190	post	-
 tz	0	他先	2949	post	i
 tz	0	她先	1824	post	a
 tza	0	她先	1824	post	u
@@ -6583,8 +6556,8 @@ xay	2	写了一些	100	post	o
 xayo	2	写了一些	100	post	i
 xayoi	2	写了一些	100	post	e
 xayoie	2	写了一些	100	post	-
-xb	0	修行	137270	post	i
 xb	0	心想	186475	post	o
+xb	0	修行	137270	post	i
 xb	1	先不先	100	post	u
 xbi	0	修行	137270	post	i
 xbii	0	修行	137270	post	u
@@ -6774,7 +6747,6 @@ xlyto	2	心里有些	100	post	i
 xlytoi	2	心里有些	100	post	-
 xlyvo	2	写了一些	100	post	a
 xlyvoa	2	写了一些	100	post	-
-xm	0	先行	140685	post	u
 xm	0	些须	2	post	i
 xmb	1	先不先	100	post	-
 xmbhe	1	先不先	100	post	u
@@ -7026,11 +6998,11 @@ xzybu	2	选择优先	100	post	i
 xzybui	2	选择优先	100	post	-
 xzyno	3	星座有哪些	100	post	o
 xzynoo	3	星座有哪些	100	post	-
-y	0	预先	121265	post	-
 y	0	一些	503265	post	-
 y	0	有些	501112	post	-
 y	0	优先	500272	post	-
 y	0	原先	161255	post	u
+y	0	预先	121265	post	-
 y	0	要先	110830	post	-
 ya	0	用些	9999	post	u
 yacw	3	以隐私为先	100	post	a
@@ -7346,8 +7318,8 @@ yjlii	2	业绩领先	100	post	a
 yjlii	2	业界领先	100	post	i
 yjliia	2	业绩领先	100	post	-
 yjliii	2	业界领先	100	post	-
-yk	0	应先	51350	post	o
 yk	0	预先	121265	post	a
+yk	0	应先	51350	post	o
 yk	1	与这些	23560	post	e
 yk	1	有这些	14890	post	e
 yk	1	由这些	8725	post	i
@@ -7466,7 +7438,6 @@ ynliii	2	业内领先	100	post	-
 yny	2	要难一些	100	post	-
 ynyve	2	要难一些	100	post	a
 ynyvea	2	要难一些	100	post	-
-yo	0	也想	100940	post	-
 yo	0	也先	16575	post	a
 yo	0	也须	10930	post	a
 yoa	0	也先	16575	post	i
@@ -7809,7 +7780,7 @@ yzbro	2	意在笔先	685	post	e
 yzbroe	2	意在笔先	685	post	-
 yzlye	3	移走了一些	100	post	e
 yzlyee	3	移走了一些	100	post	-
-z	0	罪行	56745	post	-
+z	0	自行	500432	post	-
 z	0	最先	95330	post	-
 z	0	祖先	94890	post	-
 z	0	做些	63310	post	-
@@ -7906,7 +7877,6 @@ zgeii	1	再贵些	100	post	a
 zgeiia	1	再贵些	100	post	-
 zgeio	1	再高些	100	post	e
 zgeioe	1	再高些	100	post	-
-zh	0	在想	112025	post	-
 zh	0	在先	48690	post	e
 zhc	1	再撒些	100	post	-
 zhczi	1	再撒些	100	post	e

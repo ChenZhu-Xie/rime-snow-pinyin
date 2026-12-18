@@ -1,9 +1,9 @@
 # input	tier	text	weight	direction	next_keys
-b	0	不让	201780	post	u
 b	0	别人	500906	post	-
 b	0	本人	500653	post	-
 b	0	病人	500366	post	e
 b	0	被人	333010	post	-
+b	0	不让	201780	post	u
 b	0	别让	53845	post	-
 bc	0	被人	333010	post	a
 bca	0	被人	333010	post	o
@@ -69,12 +69,12 @@ ciuiei	0	此人	133905	post	e
 ciuieie	0	此人	133905	post	u
 ciuieieu	0	此人	133905	post	a
 ciuieieua	0	此人	133905	post	-
-d	0	都让	56615	post	-
 d	0	的人	502597	post	-
 d	0	敌人	500261	post	i
 d	0	多人	374130	post	-
 d	0	大人	340950	post	a
 d	0	等人	328900	post	-
+d	0	对人	170510	post	-
 da	0	大人	340950	post	a
 daa	0	大人	340950	post	e
 daae	0	大人	340950	post	u
@@ -448,9 +448,9 @@ hyauue	0	后人	111035	post	i
 hyauuei	0	后人	111035	post	a
 hyauueia	0	后人	111035	post	e
 hyauueiae	0	后人	111035	post	-
-j	0	就让	133260	post	-
 j	0	家人	348935	post	-
 j	0	爱人	169685	post	-
+j	0	就让	133260	post	-
 j	0	惊人	119955	post	e
 j	0	巨人	93755	post	-
 j	0	叫人	82010	post	-
@@ -700,11 +700,11 @@ myueiieee	0	某人	120960	post	i
 myueiieeei	0	某人	120960	post	u
 myueiieeeiu	0	某人	120960	post	o
 myueiieeeiuo	0	某人	120960	post	-
-n	0	你让	50660	post	i
 n	0	男人	500958	post	o
 n	0	女人	500957	post	-
 n	0	那人	186340	post	a
 n	0	能让	99999	post	-
+n	0	你让	50660	post	i
 na	0	那人	186340	post	a
 naa	0	那人	186340	post	a
 naaa	0	那人	186340	post	e
@@ -773,12 +773,12 @@ pxaooeuuu	0	派人	112150	post	a
 pxaooeuuua	0	派人	112150	post	u
 pxaooeuuuau	0	派人	112150	post	o
 pxaooeuuuauo	0	派人	112150	post	-
-q	0	这让	113475	post	-
 q	0	转让	500380	post	-
 q	0	主人	500256	post	u
 q	0	众人	424210	post	-
 q	0	之人	236395	post	i
 q	0	专人	156350	post	-
+q	0	真人	121700	post	-
 qd	0	真人	121700	post	i
 qdi	0	真人	121700	post	e
 qdie	0	真人	121700	post	i
@@ -918,12 +918,12 @@ tmeiae	0	同人	99999	post	i
 tmeiaei	0	同人	99999	post	a
 tmeiaeia	0	同人	99999	post	e
 tmeiaeiae	0	同人	99999	post	-
-v	0	是让	157740	post	i
 v	0	使人	340585	post	i
 v	0	诗人	287685	post	i
 v	0	商人	243965	post	-
 v	0	是人	195115	post	i
 v	0	杀人	194905	post	a
+v	0	是让	157740	post	i
 va	0	杀人	194905	post	i
 vai	0	杀人	194905	post	u
 vaiu	0	杀人	194905	post	o
@@ -1167,8 +1167,8 @@ wyueui	0	有人	500651	post	a
 wyueuia	0	有人	500651	post	e
 wyueuiae	0	有人	500651	post	e
 wyueuiaee	0	有人	500651	post	-
-x	0	出让	170850	post	u
 x	0	成人	392220	post	-
+x	0	出让	170850	post	u
 x	0	超人	90190	post	-
 x	0	常人	75020	post	-
 xj	0	成人	392220	post	e

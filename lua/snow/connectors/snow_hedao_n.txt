@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
-b	0	把你	275205	post	a
 b	0	不能	501818	post	u
 b	0	并能	181505	post	e
 b	0	本能	123955	post	-
 b	0	便能	67800	post	-
 b	0	必能	29330	post	i
+b	0	波能	1515	post	-
 ba	0	把你	275205	post	i
 bab	2	不能不能	100	post	e
 babe	2	不能不能	100	post	o
@@ -428,7 +428,6 @@ bhy	2	保护性能	100	post	e
 bhye	2	保护性能	100	post	i
 bhyei	2	保护性能	100	post	i
 bhyeii	2	保护性能	100	post	-
-bi	0	比你	86070	post	e
 bi	0	必能	29330	post	o
 bibk	3	并非不可能	100	post	o
 bibko	3	并非不可能	100	post	e
@@ -1667,12 +1666,12 @@ czyei	2	操作性能	2190	post	i
 czyei	2	操纵性能	100	post	a
 czyeia	2	操纵性能	100	post	-
 czyeii	2	操作性能	2190	post	-
-d	0	当你	458040	post	-
 d	0	都能	500335	post	-
 d	0	电能	56845	post	-
 d	0	但能	52305	post	o
 d	0	定能	43570	post	e
 d	0	动能	28800	post	-
+d	0	多能	12225	post	-
 da	0	达能	11570	post	e
 da	0	大能	1111	post	e
 dab	2	但也不能	100	post	i
@@ -4220,7 +4219,6 @@ fhyge	3	非核心功能	100	post	e
 fhygee	3	非核心功能	100	post	-
 fhyza	2	发挥效能	100	post	i
 fhyzai	2	发挥效能	100	post	-
-fi	0	期内	268635	post	e
 fi	0	岂能	42040	post	i
 fibk	3	非常不可能	100	post	i
 fibki	3	非常不可能	100	post	e
@@ -5737,12 +5735,12 @@ fzy	2	其在性能	100	post	e
 fzye	2	其在性能	100	post	e
 fzyee	2	其在性能	100	post	e
 fzyeee	2	其在性能	100	post	-
-g	0	国内	501215	post	-
 g	0	功能	502462	post	-
 g	0	更能	157550	post	-
 g	0	高能	26545	post	-
 g	0	故能	18875	post	u
 g	0	光能	15025	post	-
+g	0	官能	6290	post	-
 gabk	3	更加不可能	100	post	e
 gabke	3	更加不可能	100	post	e
 gabkee	3	更加不可能	100	post	-
@@ -7876,7 +7874,6 @@ hgwtu	2	韩国芸能	100	post	i
 hgwtui	2	韩国芸能	100	post	-
 hgwu	2	韩国芸能	100	post	i
 hgwui	2	韩国芸能	100	post	-
-hh	0	和你	288185	post	u
 hh	0	核能	23315	post	e
 hh	0	何能	134	post	i
 hh	1	活化能	625	post	-
@@ -8730,12 +8727,12 @@ hzdfaa	3	孩子的潜能	100	post	-
 hzk	2	孩子可能	100	post	-
 hzkha	2	孩子可能	100	post	a
 hzkhaa	2	孩子可能	100	post	-
-j	0	机能	102920	post	i
 j	0	技能	500547	post	i
 j	0	就能	500392	post	-
 j	0	节能	421950	post	-
 j	0	佳能	133305	post	-
 j	0	仅能	129610	post	-
+j	0	机能	102920	post	i
 jab	2	绝对不能	38400	post	a
 jaba	2	绝对不能	38400	post	o
 jabao	2	绝对不能	38400	post	e
@@ -9088,7 +9085,6 @@ jbyee	2	基本性能	100	post	e
 jbyeee	2	基本性能	100	post	-
 jbygu	2	积不相能	100	post	e
 jbygue	2	积不相能	100	post	-
-jc	0	而你	104035	post	-
 jc	0	而能	31040	post	e
 jcb	1	而不能	106445	post	u
 jcb	1	二不能	100	post	u
@@ -9216,7 +9212,6 @@ jdyee	2	机动性能	100	post	e
 jdyeee	2	机动性能	100	post	-
 jdyei	2	介电性能	100	post	i
 jdyeii	2	介电性能	100	post	-
-je	0	境内	500261	post	e
 je	0	竟能	16385	post	o
 jeb	1	竟不能	1860	post	u
 jeb	2	技术不能	100	post	i
@@ -10798,7 +10793,6 @@ jryea	2	绝热性能	100	post	i
 jryeai	2	绝热性能	100	post	-
 jryki	2	坚瑞沃能	100	post	e
 jrykie	2	坚瑞沃能	100	post	-
-js	0	见你	51895	post	-
 js	0	键能	1760	post	i
 js	1	尽所能	100	post	u
 jsf	2	加速赋能	100	post	u
@@ -11656,7 +11650,6 @@ jyyfe	2	珈伟新能	170	post	i
 jyyfei	2	珈伟新能	170	post	-
 jyyzi	2	警务效能	100	post	u
 jyyziu	2	警务效能	100	post	-
-jz	0	叫你	90800	post	o
 jz	0	较能	4335	post	e
 jzb	2	静坐不能	100	post	u
 jzbu	2	静坐不能	100	post	e
@@ -11703,7 +11696,6 @@ jzyeea	2	机组性能	100	post	-
 jzyeea	2	机子性能	100	post	-
 jzyfe	2	嘉泽新能	100	post	a
 jzyfea	2	嘉泽新能	100	post	-
-k	0	看你	190945	post	o
 k	0	可能	501558	post	-
 kab	2	看能不能	7795	post	i
 kab	2	可能不能	100	post	e
@@ -13573,7 +13565,6 @@ lzq	2	立足职能	100	post	i
 lzqi	2	立足职能	100	post	o
 lzqio	2	立足职能	100	post	o
 lzqioo	2	立足职能	100	post	-
-m	0	迷你	102590	post	i
 m	0	没能	118510	post	-
 m	0	莫能	10700	post	-
 mag	2	漫游功能	100	post	a
@@ -14028,7 +14019,6 @@ n	0	您能	84380	post	-
 n	0	哪能	30815	post	a
 n	0	内能	16735	post	-
 n	0	那能	9485	post	a
-na	0	那你	242400	post	-
 na	0	哪能	30815	post	o
 na	0	那能	9485	post	a
 naa	0	那能	9485	post	e
@@ -16104,8 +16094,8 @@ qhwno	1	这样能	18890	post	e
 qhwnoe	1	这样能	18890	post	-
 qhwu	2	智慧用能	100	post	e
 qhwue	2	智慧用能	100	post	-
-qi	0	智能	50027	post	u
 qi	0	只能	500749	post	o
+qi	0	智能	50027	post	u
 qi	0	职能	4742	post	e
 qi	0	之能	1781	post	o
 qib	2	这个不能	100	post	o
@@ -16874,7 +16864,6 @@ qty	2	整体性能	100	post	e
 qtye	2	整体性能	100	post	e
 qtyee	2	整体性能	100	post	i
 qtyeei	2	整体性能	100	post	-
-qu	0	祝你	72860	post	o
 qu	0	朱能	8	post	u
 qub	2	真的不能	100	post	u
 qub	2	执行不能	100	post	i
@@ -17404,7 +17393,7 @@ qzy	2	铸造性能	100	post	e
 qzye	2	铸造性能	100	post	i
 qzyei	2	铸造性能	100	post	u
 qzyeiu	2	铸造性能	100	post	-
-r	0	日内	423770	post	i
+r	0	让你	500427	post	-
 r	0	若能	64765	post	-
 r	0	热能	58375	post	-
 r	0	仍能	44830	post	-
@@ -18276,7 +18265,6 @@ rzq	2	人造智能	100	post	i
 rzqi	2	人造智能	100	post	i
 rzqii	2	人造智能	100	post	u
 rzqiiu	2	人造智能	100	post	-
-s	0	送你	63315	post	-
 s	0	所能	173320	post	-
 s	0	虽能	9580	post	-
 s	0	似能	1105	post	i
@@ -18939,12 +18927,12 @@ sza	1	孙子能	100	post	i
 szai	1	孙子能	100	post	a
 szaia	1	孙子能	100	post	i
 szaiai	1	孙子能	100	post	-
-t	0	他能	97395	post	a
+t	0	体内	402145	post	-
 t	0	它能	144810	post	a
+t	0	他能	97395	post	a
 t	0	体能	57005	post	i
 t	0	她能	44350	post	a
 t	0	太能	3340	post	-
-t	0	倘能	2580	post	-
 ta	0	它能	144810	post	o
 ta	0	他能	97395	post	i
 ta	0	她能	44350	post	a
@@ -21044,7 +21032,6 @@ vhwu	2	身怀异能	100	post	o
 vhwuo	2	身怀异能	100	post	-
 vhyjo	3	伤害型技能	1	post	i
 vhyjoi	3	伤害型技能	1	post	-
-vi	0	室内	414900	post	o
 vi	0	使能	14115	post	i
 vi	0	势能	9860	post	i
 vi	0	始能	4885	post	a
@@ -21329,7 +21316,6 @@ viz	1	是最能	7520	post	-
 vizp	1	是最能	7520	post	o
 vizpo	1	是最能	7520	post	o
 vizpoo	1	是最能	7520	post	-
-vj	0	省内	169345	post	i
 vj	0	声能	2090	post	e
 vj	1	谁就能	100	post	o
 vj	1	神技能	100	post	-
@@ -21529,7 +21515,6 @@ vjyeoo	2	设计性能	690	post	-
 vjyu	1	生物能	2795	post	u
 vjyuu	1	生物能	2795	post	u
 vjyuuu	1	生物能	2795	post	-
-vk	0	说你	164845	post	-
 vk	0	说能	1111	post	o
 vk	1	是可能	2010	post	e
 vk	1	使可能	635	post	e
@@ -22770,12 +22755,12 @@ vzwko	3	谁最有可能	100	post	e
 vzwkoe	3	谁最有可能	100	post	-
 vzybe	3	恕在下不能	100	post	e
 vzybee	3	恕在下不能	100	post	-
-w	0	业内	308645	post	-
 w	0	也能	496770	post	-
 w	0	又能	201125	post	-
 w	0	要能	42145	post	-
 w	0	应能	26975	post	e
 w	0	异能	25950	post	i
+w	0	亦能	22610	post	i
 wab	2	已经不能	28160	post	a
 wab	2	原始本能	100	post	e
 wab	2	阳强不能	3	post	a
@@ -23532,7 +23517,6 @@ whyeu	2	氧化性能	100	post	i
 whyeui	2	氧化性能	100	post	-
 whypa	1	也许能	15010	post	o
 whypao	1	也许能	15010	post	-
-wi	0	以内	455825	post	-
 wi	0	异能	25950	post	a
 wi	0	亦能	22610	post	o
 wi	0	已能	18700	post	a
@@ -23921,7 +23905,6 @@ wkjfu	3	以科技赋能	100	post	a
 wkjfua	3	以科技赋能	100	post	-
 wkwbo	3	一刻也不能	100	post	e
 wkwboe	3	一刻也不能	100	post	-
-wl	0	要你	81060	post	-
 wl	0	要能	42145	post	e
 wl	0	姚能	16	post	a
 wl	1	引力能	100	post	-
@@ -24000,7 +23983,6 @@ wlyeio	2	优良性能	100	post	-
 wlyu	2	庸碌无能	100	post	o
 wlyuo	2	庸碌无能	100	post	e
 wlyuoe	2	庸碌无能	100	post	-
-wm	0	用你	60990	post	-
 wm	0	用能	9999	post	u
 wmk	2	有没可能	100	post	-
 wmkhe	2	有没可能	100	post	a
@@ -24194,7 +24176,6 @@ woyioo	2	仪器性能	100	post	-
 woyo	2	庸懦无能	7	post	o
 woyoo	2	庸懦无能	7	post	e
 woyooe	2	庸懦无能	7	post	-
-wp	0	与你	207140	post	e
 wp	0	愈能	3060	post	i
 wp	0	豫能	7	post	a
 wpa	0	豫能	7	post	o
@@ -24304,7 +24285,6 @@ wqy	2	颜值性能	100	post	e
 wqye	2	颜值性能	100	post	o
 wqyeo	2	颜值性能	100	post	i
 wqyeoi	2	颜值性能	100	post	-
-wr	0	院内	81575	post	a
 wr	0	愿能	1780	post	e
 wr	1	姚汝能	100	post	-
 wra	0	院内	81575	post	i
@@ -24625,7 +24605,6 @@ wuyieo	2	优秀性能	100	post	-
 wuyo	2	应用性能	2458	post	a
 wuyoa	2	应用性能	2458	post	o
 wuyoao	2	应用性能	2458	post	-
-wv	0	月内	216130	post	u
 wv	0	越能	13895	post	e
 wv	1	有时能	4205	post	o
 wv	1	有谁能	100	post	o
@@ -25594,7 +25573,6 @@ xiyiuo	2	传热性能	100	post	-
 xiyo	2	充电性能	100	post	a
 xiyoa	2	充电性能	100	post	o
 xiyoao	2	充电性能	100	post	-
-xj	0	城内	78475	post	e
 xj	0	逞能	3635	post	o
 xj	1	超节能	100	post	i
 xj	1	吃技能	100	post	i
@@ -26408,12 +26386,12 @@ xzy	2	承载性能	100	post	e
 xzye	2	承载性能	100	post	a
 xzyea	2	承载性能	100	post	u
 xzyeau	2	承载性能	100	post	-
-y	0	为你	415690	post	-
 y	0	性能	500575	post	e
 y	0	未能	281315	post	-
 y	0	我能	193480	post	-
 y	0	效能	137715	post	-
 y	0	万能	97260	post	o
+y	0	无能	49450	post	u
 yab	2	学习不能	100	post	o
 yabk	3	我也不可能	100	post	u
 yabku	3	我也不可能	100	post	e
@@ -27180,7 +27158,6 @@ yfyeo	2	吸附性能	100	post	a
 yfyeoa	2	吸附性能	100	post	-
 yfyeoi	2	弯曲性能	100	post	-
 yfyeoo	1	新性能	100	post	-
-yg	0	向你	134055	post	u
 yg	0	相能	650	post	e
 yg	1	性功能	46530	post	-
 yg	1	新功能	44145	post	-
@@ -28272,7 +28249,6 @@ yty	2	系统性能	20190	post	e
 ytye	2	系统性能	20190	post	u
 ytyeu	2	系统性能	20190	post	a
 ytyeua	2	系统性能	20190	post	-
-yu	0	屋内	59890	post	a
 yu	0	无能	49450	post	e
 yu	0	悟能	999	post	o
 yua	0	屋内	59890	post	e
@@ -30200,8 +30176,8 @@ zwy	2	作业性能	100	post	e
 zwye	2	作业性能	100	post	i
 zwyei	2	作业性能	100	post	i
 zwyeii	2	作业性能	100	post	-
-zx	0	在内	387710	post	e
 zx	0	在你	391060	post	e
+zx	0	在内	387710	post	e
 zx	1	总产能	100	post	o
 zx	1	增产能	100	post	o
 zxb	1	再不能	7455	post	u

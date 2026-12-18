@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
-b	0	部件	243645	post	-
 b	0	比较	501534	post	-
 b	0	并经	124200	post	-
 b	0	不经	56205	post	-
 b	0	必经	22595	post	-
 b	0	闭经	17975	post	-
+b	0	饱经	4940	post	-
 bab	2	不能比较	660	post	e
 babe	2	不能比较	660	post	o
 babeo	2	不能比较	660	post	e
@@ -298,7 +298,6 @@ blyle	2	不来月经	100	post	e
 blylee	2	不来月经	100	post	-
 blylo	1	贝叶经	100	post	a
 blyloa	1	贝叶经	100	post	-
-bm	0	搬家	100680	post	-
 bm	0	搬经	11	post	i
 bmi	0	搬经	11	post	u
 bmiu	0	搬经	11	post	u
@@ -495,12 +494,12 @@ byuoae	1	爸已经	295	post	-
 bzj	2	不再计较	100	post	-
 bzjfe	2	不再计较	100	post	e
 bzjfee	2	不再计较	100	post	-
-c	0	三家	91970	post	-
 c	0	曾经	500476	post	o
 c	0	财经	181639	post	-
 c	0	诵经	18930	post	a
 c	0	虽经	15810	post	-
 c	0	所经	15310	post	i
+c	0	藏经	13845	post	e
 ca	0	诵经	18930	post	o
 cadc	3	曾经的曾经	100	post	o
 cadco	3	曾经的曾经	100	post	o
@@ -796,13 +795,12 @@ czi	1	四字经	100	post	a
 czia	1	四字经	100	post	o
 cziao	1	四字经	100	post	o
 cziaoo	1	四字经	100	post	-
-d	0	多家	385260	post	-
+d	0	大家	501724	post	-
 d	0	东经	31675	post	-
 d	0	读经	17650	post	-
 d	0	道经	6225	post	-
 d	0	但经	5555	post	-
 d	0	大经	4735	post	a
-da	0	大家	501724	post	-
 da	0	大经	4735	post	e
 dab	2	电流比较	100	post	i
 dab	2	诞幻不经	1	post	o
@@ -1100,7 +1098,6 @@ dreuoi	1	大日经	100	post	-
 dro	1	度人经	107	post	e
 droe	1	度人经	107	post	i
 droei	1	度人经	107	post	-
-ds	0	到家	59360	post	e
 ds	0	道经	6225	post	o
 ds	1	读圣经	100	post	-
 dsd	1	道德经	16110	post	o
@@ -1190,7 +1187,6 @@ dxu	1	多心经	100	post	a
 dxua	1	多心经	100	post	o
 dxuao	1	多心经	100	post	a
 dxuaoa	1	多心经	100	post	-
-dy	0	独家	217470	post	u
 dy	0	读经	17650	post	o
 dy	1	都已经	142625	post	-
 dy	1	大云经	100	post	e
@@ -2076,7 +2072,6 @@ hdnle	2	黄帝内经	9685	post	o
 hdnleo	2	黄帝内经	9685	post	-
 hdnlu	2	皇帝内经	100	post	o
 hdnluo	2	皇帝内经	100	post	-
-he	0	皇家	113070	post	u
 he	0	黄经	638	post	e
 heb	2	闳大不经	100	post	o
 heb	2	环境比较	100	post	e
@@ -2481,7 +2476,7 @@ hzi	0	花经	660	post	i
 hzii	0	花经	660	post	i
 hziii	0	花经	660	post	u
 hziiiu	0	花经	660	post	-
-j	0	居家	85595	post	-
+j	0	几家	127245	post	-
 j	0	计较	67530	post	-
 j	0	几经	38125	post	-
 j	0	绝经	9790	post	o
@@ -2870,7 +2865,6 @@ jqtaoe	2	减轻痛经	100	post	-
 jqy	1	甲乙经	100	post	-
 jqyra	1	甲乙经	100	post	i
 jqyrai	1	甲乙经	100	post	-
-jr	0	几家	127245	post	-
 jr	0	几经	38125	post	u
 jrc	1	及财经	100	post	-
 jrc	2	金融财经	100	post	-
@@ -3238,7 +3232,6 @@ kks	2	正中神经	47	post	i
 kksi	2	正中神经	47	post	e
 kksie	2	正中神经	47	post	i
 kksiei	2	正中神经	47	post	-
-kl	0	这就	472500	post	o
 kl	0	正经	36055	post	e
 kl	0	政经	8915	post	e
 klb	1	正八经	100	post	-
@@ -3855,7 +3848,6 @@ mgueuu	1	每股经	3	post	-
 mgy	2	目光已经	100	post	-
 mgyri	2	目光已经	100	post	i
 mgyrii	2	目光已经	100	post	-
-mh	0	卖家	196790	post	-
 mh	0	脉经	5	post	u
 mhc	2	马会财经	100	post	-
 mhcpa	2	马会财经	100	post	i
@@ -3865,7 +3857,6 @@ mhuo	0	脉经	5	post	a
 mhuoa	0	脉经	5	post	a
 mhuoaa	0	脉经	5	post	-
 mhuoao	0	卖家	196790	post	-
-mi	0	名家	122875	post	u
 mi	0	明经	5755	post	o
 mic	2	马会财经	100	post	a
 mic	2	美国财经	100	post	o
@@ -3940,7 +3931,6 @@ mmoeoi	1	摩门经	100	post	-
 mmy	2	明明已经	100	post	-
 mmyro	2	明明已经	100	post	o
 mmyroo	2	明明已经	100	post	-
-mo	0	每件	68505	post	u
 mo	0	没经	6105	post	a
 moa	0	没经	6105	post	u
 moau	0	没经	6105	post	a
@@ -4302,14 +4292,13 @@ npiuoa	0	您就	94450	post	-
 npy	1	您已经	74	post	-
 npyra	1	您已经	74	post	i
 npyrai	1	您已经	74	post	-
-nq	0	农家	88840	post	-
 nq	0	农经	11385	post	o
 nqo	0	农经	11385	post	a
 nqoa	0	农经	11385	post	u
 nqoau	0	农经	11385	post	a
 nqoaua	0	农经	11385	post	-
-nr	0	你家	77420	post	i
 nr	0	你就	500266	post	i
+nr	0	你家	77420	post	i
 nr	1	女儿经	605	post	a
 nr	1	女人经	100	post	a
 nra	1	女儿经	605	post	u
@@ -4524,8 +4513,8 @@ pjslai	1	看圣经	100	post	-
 pkb	2	品种比较	100	post	-
 pkbro	2	品种比较	100	post	u
 pkbrou	2	品种比较	100	post	-
-pl	0	课件	349205	post	o
 pl	0	配件	500261	post	e
+pl	0	课件	349205	post	o
 pl	0	客家	56485	post	o
 pl	1	可兰经	1195	post	-
 ple	0	配件	500261	post	i
@@ -4547,7 +4536,6 @@ plooua	0	客家	56485	post	-
 pnr	1	枯荣经	100	post	-
 pnrqi	1	枯荣经	100	post	e
 pnrqie	1	枯荣经	100	post	-
-po	0	可就	106015	post	-
 po	0	可经	10255	post	e
 pob	1	可比较	1050	post	-
 pobr	1	可比较	1050	post	e
@@ -4909,7 +4897,6 @@ qtsio	2	前庭神经	100	post	o
 qtsioo	2	前庭神经	100	post	-
 qtwso	3	前庭蜗神经	9999	post	o
 qtwsoo	3	前庭蜗神经	9999	post	-
-qu	0	全家	131455	post	-
 qu	0	钱经	60	post	i
 qub	2	前后比较	100	post	o
 qubo	2	前后比较	100	post	u
@@ -5141,7 +5128,6 @@ riyiua	2	若你已经	100	post	-
 riyr	1	人已经	63	post	a
 riyra	1	人已经	63	post	i
 riyrai	1	人已经	63	post	-
-rj	0	案件	100412	post	-
 rj	0	暗经	111	post	o
 rj	1	爱计较	100	post	u
 rjb	2	软件比较	100	post	-
@@ -5680,7 +5666,6 @@ sno	0	说经	3095	post	a
 snoa	0	说经	3095	post	o
 snoao	0	说经	3095	post	u
 snoaou	0	说经	3095	post	-
-so	0	谁就	50655	post	o
 so	0	水经	4940	post	a
 soa	0	水经	4940	post	a
 soaa	0	水经	4940	post	-
@@ -5915,7 +5900,7 @@ szs	1	杀神经	100	post	i
 szsi	1	杀神经	100	post	o
 szsio	1	杀神经	100	post	u
 szsiou	1	杀神经	100	post	-
-t	0	他就	500256	post	-
+t	0	条件	501364	post	-
 t	0	途经	61740	post	-
 t	0	痛经	39655	post	a
 t	0	停经	8885	post	i
@@ -6230,7 +6215,6 @@ tulouo	2	谈股论经	75	post	-
 tvy	2	推迟月经	100	post	-
 tvyli	2	推迟月经	100	post	a
 tvylia	2	推迟月经	100	post	-
-tw	0	条件	501364	post	u
 tw	0	调经	278	post	o
 two	0	调经	278	post	a
 twoa	0	调经	278	post	u
@@ -6305,7 +6289,6 @@ tyoau	1	调月经	100	post	-
 typ	2	太阴脾经	100	post	-
 typre	2	太阴脾经	100	post	a
 typrea	2	太阴脾经	100	post	-
-tz	0	她就	239320	post	-
 tz	0	通经	4760	post	a
 tza	0	通经	4760	post	o
 tzao	0	通经	4760	post	o
@@ -6565,7 +6548,7 @@ vzsla	2	出自圣经	100	post	u
 vzslau	2	出自圣经	100	post	-
 vzsva	2	出自诗经	100	post	u
 vzsvau	2	出自诗经	100	post	-
-w	0	我就	500469	post	-
+w	0	文件	501622	post	-
 w	0	未经	500336	post	-
 w	0	外经	14940	post	-
 w	0	五经	3715	post	-
@@ -6624,7 +6607,6 @@ wfbrea	2	无法比较	100	post	-
 wgc	2	五谷财经	100	post	-
 wgcpe	2	五谷财经	100	post	u
 wgcpeu	2	五谷财经	100	post	-
-wh	0	物件	65935	post	-
 wh	0	外经	14940	post	u
 whb	2	文化比较	100	post	-
 whbro	2	文化比较	100	post	i
@@ -6639,7 +6621,6 @@ whuaio	0	外经	14940	post	-
 whue	0	物件	65935	post	u
 whueu	0	物件	65935	post	a
 whueua	0	物件	65935	post	-
-wi	0	文件	501622	post	o
 wi	0	我经	1111	post	u
 wib	1	我比较	7	post	-
 wib	2	文件比较	1535	post	o
@@ -6692,7 +6673,6 @@ wiy	1	我已经	329630	post	-
 wiyr	1	我已经	329630	post	a
 wiyra	1	我已经	329630	post	u
 wiyrau	1	我已经	329630	post	-
-wj	0	万家	73015	post	-
 wj	0	万经	189	post	e
 wjb	2	文件比较	1535	post	-
 wjbro	2	文件比较	1535	post	i
@@ -7435,12 +7415,12 @@ xzwyae	3	现在我已经	100	post	-
 xzy	2	现在已经	125540	post	-
 xzyre	2	现在已经	125540	post	e
 xzyree	2	现在已经	125540	post	-
-y	0	一家	500574	post	-
 y	0	已经	502755	post	-
 y	0	一经	149765	post	-
 y	0	月经	123365	post	-
 y	0	也较	56015	post	o
 y	0	易经	50465	post	-
+y	0	应经	23485	post	-
 yab	2	业绩比较	100	post	i
 yabi	2	业绩比较	100	post	a
 yabia	2	业绩比较	100	post	e
@@ -7745,7 +7725,6 @@ yjyre	2	一节已经	18	post	i
 yjyrei	2	一节已经	18	post	-
 yjyvo	2	赢金一经	1	post	i
 yjyvoi	2	赢金一经	1	post	-
-yk	0	硬件	500263	post	e
 yk	0	应经	23485	post	o
 ykc	2	云掌财经	100	post	-
 ykcpe	2	云掌财经	100	post	i
@@ -8004,7 +7983,6 @@ ytiaai	0	邮件	500417	post	-
 yty	1	有月经	1300	post	-
 ytylu	1	有月经	1300	post	e
 ytylue	1	有月经	1300	post	-
-yu	0	原件	336510	post	-
 yu	0	远较	4465	post	e
 yuc	2	云南财经	108	post	e
 yuc	2	音乐财经	100	post	o
@@ -8146,7 +8124,7 @@ yysiio	2	营养神经	188	post	-
 yzj	2	引足救经	100	post	-
 yzjga	2	引足救经	100	post	o
 yzjgao	2	引足救经	100	post	-
-z	0	造就	119045	post	-
+z	0	作家	338505	post	-
 z	0	再经	21895	post	-
 z	0	自经	9999	post	-
 zab	2	做了比较	100	post	i
@@ -8237,7 +8215,6 @@ zeyoea	2	足三阳经	100	post	-
 zeyp	3	足太阴脾经	32	post	o
 zeypo	3	足太阴脾经	32	post	u
 zeypou	3	足太阴脾经	32	post	-
-zf	0	自家	98040	post	-
 zf	0	自经	9999	post	u
 zfu	0	自经	9999	post	i
 zfui	0	自经	9999	post	a
@@ -8255,7 +8232,6 @@ zgs	2	坐骨神经	2580	post	i
 zgsi	2	坐骨神经	2580	post	i
 zgsii	2	坐骨神经	2580	post	i
 zgsiii	2	坐骨神经	2580	post	-
-zh	0	在家	286055	post	-
 zh	0	再经	21895	post	e
 zhb	1	在比较	16195	post	-
 zhb	1	再比较	100	post	-

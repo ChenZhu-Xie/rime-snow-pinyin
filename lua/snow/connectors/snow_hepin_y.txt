@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
-b	0	把我	376965	post	a
 b	0	不想	488400	post	u
 b	0	并未	263970	post	e
 b	0	本想	43895	post	-
 b	0	别想	30690	post	-
 b	0	便想	16650	post	-
+b	0	北外	11500	post	-
 ba	0	把我	376965	post	u
 bab	2	不是不想	3630	post	a
 bab	2	边看边想	235	post	i
@@ -325,7 +325,6 @@ bbwiaa	2	并不意外	100	post	-
 bbz	2	奔波在外	100	post	-
 bbzxi	2	奔波在外	100	post	i
 bbzxii	2	奔波在外	100	post	-
-bc	0	被我	121055	post	-
 bc	0	北外	11500	post	u
 bc	0	备些	2222	post	a
 bc	1	不曾想	3755	post	-
@@ -747,7 +746,6 @@ bhslee	3	别胡思乱想	100	post	-
 bhy	2	被害妄想	302	post	-
 bhyna	2	被害妄想	302	post	a
 bhynaa	2	被害妄想	302	post	-
-bi	0	比我	192835	post	-
 bi	0	比外	2222	post	u
 bi	0	壁外	111	post	a
 bia	0	壁外	111	post	a
@@ -1228,7 +1226,6 @@ brdse	3	别人的思想	100	post	e
 brdsee	3	别人的思想	100	post	-
 brzme	3	别人怎么想	100	post	e
 brzmee	3	别人怎么想	100	post	-
-bs	0	变为	205045	post	-
 bs	0	便想	16650	post	a
 bs	0	编外	7240	post	i
 bs	1	把思想	24700	post	u
@@ -1921,12 +1918,12 @@ bzmlua	3	不怎么理想	100	post	-
 bzn	1	表内外	100	post	-
 bznca	1	表内外	100	post	u
 bzncau	1	表内外	100	post	-
-c	0	从我	157900	post	-
 c	0	此外	500594	post	i
 c	0	从未	200850	post	-
 c	0	猜想	56450	post	-
 c	0	从外	33750	post	-
 c	0	曾想	19075	post	-
+c	0	才想	16930	post	-
 cad	2	从内到外	100	post	e
 cade	2	从内到外	100	post	i
 cadei	2	从内到外	100	post	a
@@ -2651,7 +2648,6 @@ ddwnua	3	到底有哪些	100	post	-
 ddz	2	到底在想	1760	post	-
 ddzxa	2	到底在想	1760	post	u
 ddzxau	2	到底在想	1760	post	-
-de	0	定为	112855	post	a
 de	0	丁未	11470	post	i
 dea	0	定为	112855	post	o
 deao	0	定为	112855	post	o
@@ -2978,7 +2974,6 @@ diz	2	单身在外	100	post	i
 dizi	2	单身在外	100	post	u
 diziu	2	单身在外	100	post	a
 diziua	2	单身在外	100	post	-
-dj	0	等我	169890	post	-
 dj	0	等外	16190	post	u
 dj	1	到郊外	3550	post	a
 dj	1	多加些	100	post	i
@@ -3128,7 +3123,6 @@ dkygui	1	多想些	100	post	-
 dkz	1	多做些	100	post	-
 dkzka	1	多做些	100	post	i
 dkzkai	1	多做些	100	post	-
-dl	0	到我	209630	post	-
 dl	0	到外	35475	post	a
 dl	0	岛外	8055	post	u
 dl	0	道外	6050	post	a
@@ -3322,7 +3316,6 @@ dmw	1	懂一些	100	post	i
 dmwi	1	懂一些	100	post	i
 dmwii	1	懂一些	100	post	u
 dmwiiu	1	懂一些	100	post	-
-dn	0	当我	294055	post	i
 dn	0	党外	28825	post	u
 dn	1	对那些	71585	post	a
 dn	1	党内外	10260	post	-
@@ -3842,7 +3835,6 @@ dww	2	都有一些	100	post	i
 dwwi	2	都有一些	100	post	i
 dwwii	2	都有一些	100	post	u
 dwwiiu	2	都有一些	100	post	-
-dx	0	代为	88495	post	-
 dx	0	带些	12645	post	a
 dx	0	呆想	720	post	i
 dx	1	多穿些	100	post	-
@@ -4021,12 +4013,12 @@ dzze	2	独自在外	100	post	a
 dzzea	2	独自在外	100	post	-
 dzzxe	2	独自在外	100	post	a
 dzzxea	2	独自在外	100	post	-
+f	0	分为	500370	post	-
 f	0	去想	67335	post	-
 f	0	分外	41565	post	-
 f	0	区外	36900	post	-
 f	0	且未	20210	post	-
 f	0	却未	18315	post	-
-f	0	却想	17945	post	-
 fa	0	法外	8840	post	u
 fa	0	发些	8300	post	i
 fabl	3	分数不理想	100	post	i
@@ -4290,7 +4282,6 @@ fcwiii	1	非一些	60	post	-
 fcx	1	非常想	100	post	-
 fcxne	1	非常想	100	post	i
 fcxnei	1	非常想	100	post	-
-fd	0	分为	500370	post	i
 fd	0	分外	41565	post	a
 fd	1	全都想	100	post	e
 fd	1	全党外	100	post	e
@@ -5869,12 +5860,12 @@ fzv	2	放在室外	100	post	i
 fzvi	2	放在室外	100	post	a
 fzvia	2	放在室外	100	post	a
 fzviaa	2	放在室外	100	post	-
-g	0	改为	399395	post	-
 g	0	国外	500482	post	-
 g	0	格外	146970	post	-
 g	0	构想	76750	post	-
 g	0	感想	55715	post	o
 g	0	刚想	27430	post	-
+g	0	关外	23385	post	-
 gadm	3	更大的梦想	100	post	a
 gadma	3	更大的梦想	100	post	a
 gadmaa	3	更大的梦想	100	post	-
@@ -6069,7 +6060,6 @@ gbsiu	2	改变思想	100	post	a
 gbsiua	2	改变思想	100	post	-
 gbysu	3	官本位思想	100	post	i
 gbysui	3	官本位思想	100	post	-
-gc	0	给我	500468	post	-
 gc	0	给些	4285	post	u
 gcj	2	更刺激些	100	post	i
 gcji	2	更刺激些	100	post	a
@@ -6502,7 +6492,6 @@ giziua	2	孤身在外	100	post	-
 gizv	3	工夫在诗外	19	post	i
 gizvi	3	工夫在诗外	19	post	i
 gizvii	3	工夫在诗外	19	post	-
-gj	0	更为	500276	post	-
 gj	0	更想	13850	post	a
 gj	1	更久些	100	post	-
 gja	0	更想	13850	post	e
@@ -7319,12 +7308,12 @@ gzzxa	2	更自在些	100	post	a
 gzzxaa	2	更自在些	100	post	-
 gzzxi	2	工作在外	100	post	a
 gzzxia	2	工作在外	100	post	-
-h	0	还未	190305	post	-
+h	0	和我	453000	post	-
 h	0	海外	441885	post	-
 h	0	户外	281600	post	u
 h	0	幻想	253370	post	-
+h	0	还未	190305	post	-
 h	0	红外	123815	post	-
-h	0	很想	114375	post	-
 hab	2	还是不想	100	post	e
 habe	2	还是不想	100	post	i
 habei	2	还是不想	100	post	a
@@ -7733,7 +7722,6 @@ hguaae	1	好过些	100	post	-
 hgx	1	皇城外	100	post	-
 hgxje	1	皇城外	100	post	e
 hgxjee	1	皇城外	100	post	-
-hh	0	和我	453000	post	-
 hh	0	喝些	5890	post	i
 hh	0	河外	1025	post	e
 hh	1	会好些	2865	post	a
@@ -8246,7 +8234,6 @@ hrrwau	3	很让人意外	100	post	-
 hrw	2	忽然有些	100	post	-
 hrwyi	2	忽然有些	100	post	e
 hrwyie	2	忽然有些	100	post	-
-hs	0	化为	121640	post	-
 hs	0	花些	8680	post	i
 hs	0	化外	3300	post	a
 hs	1	好思想	100	post	u
@@ -8769,7 +8756,7 @@ hzmje	2	孩子梦想	100	post	u
 hzmjeu	2	孩子梦想	100	post	-
 hzvwu	3	孩子是意外	100	post	e
 hzvwue	3	孩子是意外	100	post	-
-j	0	较为	492585	post	-
+j	0	均为	500264	post	-
 j	0	境外	339355	post	e
 j	0	额外	181995	post	-
 j	0	就想	115970	post	-
@@ -8982,7 +8969,6 @@ jaz	2	家用紫外	100	post	i
 jazi	2	家用紫外	100	post	u
 jaziu	2	家用紫外	100	post	u
 jaziuu	2	家用紫外	100	post	-
-jb	0	加为	102445	post	-
 jb	0	假想	17705	post	u
 jb	0	加些	11900	post	i
 jb	0	价外	8020	post	a
@@ -9388,7 +9374,6 @@ jez	2	恶名在外	100	post	a
 jeza	2	恶名在外	100	post	u
 jezau	2	恶名在外	100	post	a
 jezaua	2	恶名在外	100	post	-
-jf	0	仅为	297840	post	-
 jf	0	近些	6735	post	a
 jf	0	仅想	1565	post	u
 jf	0	进些	885	post	a
@@ -9619,7 +9604,6 @@ jhw	2	就喝一些	630	post	i
 jhwi	2	就喝一些	630	post	a
 jhwia	2	就喝一些	630	post	i
 jhwiai	2	就喝一些	630	post	-
-ji	0	极为	378980	post	-
 ji	0	己未	10610	post	u
 ji	0	既想	5650	post	a
 ji	0	极想	2750	post	e
@@ -10184,7 +10168,6 @@ jrxuaa	2	假日除外	190	post	-
 jry	2	假如我想	100	post	-
 jryku	2	假如我想	100	post	e
 jrykue	2	假如我想	100	post	-
-js	0	见我	92315	post	-
 js	0	建外	11725	post	a
 js	0	见外	7345	post	a
 js	1	旧思想	2010	post	-
@@ -10234,7 +10217,6 @@ jss	1	见思想	100	post	i
 jssi	1	见思想	100	post	i
 jssii	1	见思想	100	post	a
 jssiia	1	见思想	100	post	-
-jt	0	均为	500264	post	-
 jt	0	均未	41755	post	i
 jt	0	均想	2705	post	i
 jt	1	镜头外	100	post	a
@@ -10561,7 +10543,6 @@ jwz	2	家用紫外	100	post	i
 jwzi	2	家用紫外	100	post	i
 jwzii	2	家用紫外	100	post	a
 jwziia	2	家用紫外	100	post	-
-jx	0	爱我	121385	post	-
 jx	0	爱想	965	post	a
 jx	1	经常想	100	post	i
 jx	1	机场外	100	post	i
@@ -10669,7 +10650,6 @@ jywwu	3	惊喜又意外	100	post	i
 jywwui	3	惊喜又意外	100	post	-
 jyyse	3	践行新思想	100	post	a
 jyysea	3	践行新思想	100	post	-
-jz	0	叫我	183805	post	a
 jz	0	郊外	25705	post	i
 jz	0	交些	1585	post	i
 jz	1	将在外	1460	post	-
@@ -10742,12 +10722,12 @@ jzw	2	建造一些	100	post	i
 jzwi	2	建造一些	100	post	a
 jzwia	2	建造一些	100	post	a
 jzwiaa	2	建造一些	100	post	-
+k	0	看我	192615	post	-
 k	0	课外	67980	post	-
 k	0	快些	21255	post	e
 k	0	开外	17140	post	-
 k	0	空想	16455	post	-
 k	0	狂想	8905	post	-
-k	0	口外	8150	post	-
 kab	2	肯定不想	100	post	u
 kabl	3	考试不理想	100	post	u
 kablu	3	考试不理想	100	post	u
@@ -10984,7 +10964,6 @@ kgeuaue	0	狂想	8905	post	e
 kgeuauee	0	狂想	8905	post	i
 kgeuaueei	0	狂想	8905	post	e
 kgeuaueeie	0	狂想	8905	post	-
-kh	0	可我	130685	post	-
 kh	0	课外	67980	post	a
 kh	0	渴想	495	post	u
 kh	0	可想	111	post	u
@@ -11213,7 +11192,6 @@ knziu	1	抗紫外	1520	post	a
 knziua	1	抗紫外	1520	post	-
 knzxu	2	可能在想	100	post	e
 knzxue	2	可能在想	100	post	-
-ko	0	看我	192615	post	-
 ko	0	看些	7695	post	a
 koa	0	看些	7695	post	u
 koau	0	看些	7695	post	e
@@ -11568,10 +11546,10 @@ kzs	2	孔子思想	2340	post	i
 kzsi	2	孔子思想	2340	post	u
 kzsiu	2	孔子思想	2340	post	u
 kzsiuu	2	孔子思想	2340	post	-
-l	0	例外	115330	post	i
 l	0	另外	501063	post	e
 l	0	理想	500312	post	i
 l	0	联想	399825	post	-
+l	0	例外	115330	post	i
 l	0	老外	82410	post	-
 l	0	里外	31845	post	i
 lac	2	黎曼猜想	105	post	e
@@ -12360,7 +12338,6 @@ lwuuae	1	领域外	100	post	-
 lwx	2	洛阳城外	100	post	-
 lwxja	2	洛阳城外	100	post	e
 lwxjae	2	洛阳城外	100	post	-
-lx	0	来为	54120	post	-
 lx	0	来想	17085	post	e
 lxe	0	来想	17085	post	e
 lxee	0	来想	17085	post	o
@@ -12473,12 +12450,12 @@ lzsiuu	2	老子思想	100	post	-
 lzt	2	来自天外	100	post	-
 lztse	2	来自天外	100	post	a
 lztsea	2	来自天外	100	post	-
-m	0	名为	327025	post	-
 m	0	某些	500410	post	-
 m	0	梦想	500278	post	-
 m	0	门外	161460	post	-
 m	0	没想	72755	post	-
 m	0	冥想	26605	post	e
+m	0	买些	19910	post	-
 mad	2	默默地想	100	post	a
 mada	2	默默地想	100	post	i
 madai	2	默默地想	100	post	o
@@ -13379,8 +13356,8 @@ mzw	2	麻醉意外	100	post	i
 mzwi	2	麻醉意外	100	post	e
 mzwie	2	麻醉意外	100	post	a
 mzwiea	2	麻醉意外	100	post	-
-n	0	哪些	474565	post	a
 n	0	那些	501131	post	a
+n	0	哪些	474565	post	a
 n	0	你想	343875	post	i
 n	0	内外	264300	post	-
 n	0	您想	173070	post	-
@@ -13817,7 +13794,6 @@ nizpau	1	你最想	100	post	-
 nizx	1	你在想	100	post	a
 nizxa	1	你在想	100	post	u
 nizxau	1	你在想	100	post	-
-nj	0	能为	162695	post	-
 nj	0	能想	20660	post	e
 nj	1	你就想	100	post	u
 njb	1	能不想	100	post	u
@@ -14654,12 +14630,12 @@ pyw	2	颇为意外	100	post	i
 pywi	2	颇为意外	100	post	i
 pywii	2	颇为意外	100	post	e
 pywiie	2	颇为意外	100	post	-
-q	0	只想	307905	post	i
+q	0	只为	996550	post	-
 q	0	这些	502888	post	-
 q	0	之外	500418	post	i
+q	0	只想	307905	post	i
 q	0	中外	210475	post	-
 q	0	着想	76615	post	-
-q	0	真想	66950	post	-
 qad	2	主动对外	100	post	u
 qadm	3	真正的梦想	100	post	i
 qadmi	3	真正的梦想	100	post	a
@@ -15624,7 +15600,6 @@ qkz	2	真空紫外	100	post	i
 qkzi	2	真空紫外	100	post	i
 qkzii	2	真空紫外	100	post	i
 qkziii	2	真空紫外	100	post	-
-ql	0	找我	118515	post	-
 ql	0	找些	15555	post	u
 ql	1	找理想	280	post	-
 qlg	2	滞留国外	100	post	-
@@ -15930,7 +15905,6 @@ qqwiu	2	种种意外	100	post	u
 qqwiuu	2	种种意外	100	post	-
 qqwu	2	种种意外	100	post	u
 qqwuu	2	种种意外	100	post	-
-qr	0	转为	148745	post	u
 qr	0	赚些	2290	post	a
 qra	0	赚些	2290	post	i
 qrai	0	赚些	2290	post	a
@@ -16875,7 +16849,6 @@ rmw	1	容易些	100	post	i
 rmwi	1	容易些	100	post	a
 rmwia	1	容易些	100	post	e
 rmwiae	1	容易些	100	post	-
-rn	0	让我	500579	post	a
 rn	0	攘外	905	post	u
 rn	1	热闹些	100	post	-
 rna	0	让我	500579	post	o
@@ -16995,7 +16968,6 @@ rthmeu	2	人体红外	100	post	-
 rtq	2	融通中外	100	post	-
 rtqme	2	融通中外	100	post	i
 rtqmei	2	融通中外	100	post	-
-ru	0	如我	52780	post	-
 ru	0	如未	29120	post	e
 ru	0	如想	16210	post	e
 rub	2	如果不想	100	post	e
@@ -17201,12 +17173,12 @@ rzgkea	2	人在国外	100	post	-
 rzh	2	人在海外	100	post	-
 rzhxe	2	人在海外	100	post	a
 rzhxea	2	人在海外	100	post	-
-s	0	所为	66105	post	-
 s	0	思想	500781	post	i
 s	0	所想	67460	post	-
 s	0	虽未	30375	post	-
 s	0	塞外	18785	post	-
 s	0	随想	10610	post	-
+s	0	送些	4300	post	-
 sac	2	三大猜想	100	post	i
 saci	2	三大猜想	100	post	e
 sacie	2	三大猜想	100	post	i
@@ -17417,7 +17389,6 @@ slaoo	1	送了些	100	post	a
 slaooa	1	送了些	100	post	-
 slaou	1	送老外	100	post	e
 slaoue	1	送老外	100	post	-
-sm	0	送我	60935	post	-
 sm	0	送些	4300	post	a
 sm	0	松些	605	post	i
 sma	0	送些	4300	post	o
@@ -17698,8 +17669,8 @@ t	0	体外	48540	post	i
 t	0	天外	25510	post	-
 t	0	太想	9515	post	-
 t	0	它想	6940	post	a
-ta	0	她想	91740	post	i
 ta	0	他想	152190	post	i
+ta	0	她想	91740	post	i
 ta	0	它想	6940	post	i
 ta	0	塔外	1860	post	u
 tab	1	他不想	14410	post	u
@@ -17878,7 +17849,6 @@ tdmji	2	他的梦想	222	post	o
 tdmji	2	她的梦想	100	post	o
 tdmjio	2	他的梦想	222	post	-
 tdmjio	2	她的梦想	100	post	-
-te	0	听我	62160	post	-
 te	0	厅外	5100	post	i
 te	0	庭外	3385	post	e
 te	0	挺想	3150	post	u
@@ -18046,7 +18016,6 @@ thx	2	土豪除外	100	post	u
 thxu	2	土豪除外	100	post	u
 thxuu	2	土豪除外	100	post	e
 thxuue	2	土豪除外	100	post	-
-ti	0	替我	52925	post	a
 ti	0	体外	48540	post	u
 ti	0	题外	2535	post	e
 tia	0	替我	52925	post	e
@@ -18612,12 +18581,12 @@ tzwiii	1	挑一些	12	post	-
 tzy	2	他再想想	100	post	-
 tzygi	2	他再想想	100	post	a
 tzygia	2	他再想想	100	post	-
-v	0	室外	133940	post	i
+v	0	是我	500483	post	-
 v	0	尚未	500327	post	-
 v	0	是想	216555	post	i
 v	0	设想	173315	post	-
+v	0	室外	133940	post	i
 v	0	涉外	120090	post	-
-v	0	省外	65795	post	-
 vac	2	十大猜想	100	post	e
 vace	2	十大猜想	100	post	e
 vacee	2	十大猜想	100	post	i
@@ -18917,7 +18886,6 @@ vclzee	2	谁曾料想	100	post	-
 vcx	1	谁承想	100	post	-
 vcxje	1	谁承想	100	post	e
 vcxjee	1	谁承想	100	post	-
-vd	0	身为	150920	post	-
 vd	0	身外	11170	post	i
 vd	1	谁都想	100	post	e
 vd	1	商店外	100	post	-
@@ -19577,7 +19545,6 @@ vjwwaa	3	设计有一些	65	post	-
 vjy	1	剩下些	100	post	-
 vjyba	1	剩下些	100	post	a
 vjybaa	1	剩下些	100	post	-
-vk	0	说我	262570	post	-
 vk	0	说些	28495	post	i
 vkd	2	时刻都想	100	post	-
 vkdsa	3	深刻的思想	100	post	i
@@ -19970,7 +19937,6 @@ vtqiiu	2	身体之外	100	post	-
 vtqu	2	神田朱未	100	post	e
 vtque	2	神田朱未	100	post	e
 vtquee	2	神田朱未	100	post	-
-vu	0	数为	80080	post	a
 vu	0	书外	4895	post	i
 vua	0	数为	80080	post	o
 vuao	0	数为	80080	post	u
@@ -20349,10 +20315,10 @@ vzwiu	2	少做一些	121500	post	a
 vzwiua	2	少做一些	121500	post	-
 vzwu	2	少做一些	121500	post	a
 vzwua	2	少做一些	121500	post	-
-w	0	意外	323325	post	i
 w	0	一些	503265	post	i
 w	0	有些	501112	post	-
 w	0	要想	329440	post	-
+w	0	意外	323325	post	i
 w	0	也想	100940	post	-
 w	0	野外	89675	post	-
 wad	2	由内到外	100	post	e
@@ -21578,7 +21544,6 @@ wlzxe	2	游离在外	100	post	e
 wlzxe	2	游历在外	100	post	a
 wlzxea	2	游历在外	100	post	-
 wlzxee	2	游离在外	100	post	-
-wm	0	用我	63240	post	-
 wm	0	用些	9999	post	a
 wm	0	永外	5230	post	u
 wm	1	与梦想	10745	post	-
@@ -21758,7 +21723,6 @@ wow	2	有了一些	100	post	u
 wowu	2	有了一些	100	post	a
 wowua	2	有了一些	100	post	i
 wowuai	2	有了一些	100	post	-
-wp	0	与我	190830	post	u
 wp	0	预想	31590	post	a
 wp	0	域外	17415	post	a
 wp	0	于外	17310	post	e
@@ -22233,7 +22197,6 @@ wuz	2	原本在想	100	post	e
 wuze	2	原本在想	100	post	e
 wuzee	2	原本在想	100	post	a
 wuzeea	2	原本在想	100	post	-
-wv	0	约为	224430	post	i
 wv	0	越想	12045	post	a
 wv	1	有时想	9880	post	u
 wv	1	语数外	100	post	u
@@ -24298,7 +24261,7 @@ xzw	2	出自意外	23	post	i
 xzwi	2	出自意外	23	post	i
 xzwii	2	出自意外	23	post	a
 xzwiia	2	出自意外	23	post	-
-y	0	往外	63610	post	-
+y	0	行为	501549	post	-
 y	0	我想	500589	post	-
 y	0	想想	260250	post	-
 y	0	心想	186475	post	-
@@ -24660,7 +24623,6 @@ ybuuae	1	我不想	103280	post	-
 ybz	2	小编在想	100	post	-
 ybzxu	2	小编在想	100	post	i
 ybzxui	2	小编在想	100	post	-
-yc	0	为我	239050	post	-
 yc	0	未想	4935	post	a
 yc	1	我从未	14900	post	u
 yc	1	我猜想	8065	post	u
@@ -24869,7 +24831,6 @@ ydwii	1	问一些	64	post	a
 ydwii	2	相当意外	100	post	i
 ydwiia	1	问一些	64	post	-
 ydwiii	2	相当意外	100	post	-
-ye	0	行为	501549	post	e
 ye	0	幸未	1050	post	a
 yea	0	幸未	1050	post	e
 yeae	0	幸未	1050	post	i
@@ -25253,8 +25214,8 @@ yfvwe	3	完全是意外	100	post	e
 yfvwee	3	完全是意外	100	post	-
 yfwsu	3	想企业所想	100	post	u
 yfwsuu	3	想企业所想	100	post	-
-yg	0	向外	142875	post	a
 yg	0	想想	260250	post	u
+yg	0	向外	142875	post	a
 yg	0	想些	18285	post	u
 yg	1	往国外	2375	post	-
 yg	1	习惯些	120	post	e
@@ -26188,8 +26149,8 @@ ymuuou	1	我们想	50470	post	-
 ymz	2	虚名在外	3	post	-
 ymzxi	2	虚名在外	3	post	e
 ymzxie	2	虚名在外	3	post	-
-yn	0	妄想	52670	post	a
 yn	0	往外	63610	post	u
+yn	0	妄想	52670	post	a
 yn	0	网外	6315	post	u
 yn	0	望外	980	post	a
 yn	1	校内外	12815	post	-
@@ -26425,7 +26386,6 @@ ypwla	1	需要想	100	post	i
 ypwla	1	需要些	62	post	i
 ypwlai	1	需要想	100	post	-
 ypwlai	1	需要些	62	post	-
-yq	0	修为	54685	post	-
 yq	0	休想	14700	post	i
 yq	1	我只想	37135	post	u
 yq	1	向这些	7810	post	a
@@ -26744,7 +26704,6 @@ ytyga	2	为他想想	100	post	i
 ytygai	2	为它想想	100	post	-
 ytygai	2	为她想想	100	post	-
 ytygai	2	为他想想	100	post	-
-yu	0	无为	59535	post	e
 yu	0	屋外	26095	post	i
 yu	0	物外	6870	post	a
 yua	0	物外	6870	post	u
@@ -27694,12 +27653,12 @@ yzyfi	1	小心些	100	post	u
 yzyfiu	1	小心些	100	post	-
 yzygu	2	我再想想	3333	post	a
 yzygua	2	我再想想	3333	post	-
-z	0	在想	112025	post	-
+z	0	作为	502525	post	-
 z	0	在外	176980	post	-
+z	0	在想	112025	post	-
 z	0	做些	63310	post	-
 z	0	暂未	50260	post	o
 z	0	最想	49815	post	-
-z	0	再想	41540	post	-
 zab	2	早就不想	100	post	u
 zabu	2	早就不想	100	post	o
 zabuo	2	早就不想	100	post	a
@@ -28047,7 +28006,6 @@ zhwii	2	综合意外	100	post	e
 zhwiie	2	综合意外	100	post	-
 zhwyu	1	则有些	2265	post	e
 zhwyue	1	则有些	2265	post	-
-zi	0	自我	500367	post	-
 zi	0	紫外	36070	post	u
 zi	0	自外	4470	post	a
 zia	0	自外	4470	post	u
@@ -28401,7 +28359,6 @@ zoy	2	咱们想想	68	post	e
 zoye	2	咱们想想	68	post	u
 zoyeu	2	咱们想想	68	post	u
 zoyeuu	2	咱们想想	68	post	-
-zp	0	最为	500265	post	-
 zp	0	最想	49815	post	a
 zp	0	最外	4100	post	a
 zpa	0	最想	49815	post	i

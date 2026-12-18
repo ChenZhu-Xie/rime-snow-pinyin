@@ -30,11 +30,6 @@
 							"char": "不",
 							"side": "post",
 							"readings": ["bu4"]
-						},
-						{
-							"char": "别",
-							"side": "post",
-							"readings": ["bie2"]
 						}
 					]
 				},
@@ -57,11 +52,6 @@
 							"char": "次",
 							"side": "post",
 							"readings": ["ci4"]
-						},
-						{
-							"char": "从",
-							"side": "post",
-							"readings": ["cong2"]
 						}
 					]
 				},
@@ -84,12 +74,7 @@
 						{
 							"char": "地",
 							"side": "post",
-							"readings": ["di4"]
-						},
-						{
-							"char": "多",
-							"side": "post",
-							"readings": ["duo1"]
+							"readings": ["de5", "di4"]
 						}
 					]
 				},
@@ -123,21 +108,6 @@
 							"char": "去",
 							"side": "post",
 							"readings": ["qu4"]
-						},
-						{
-							"char": "且",
-							"side": "post",
-							"readings": ["qie3"]
-						},
-						{
-							"char": "前",
-							"side": "post",
-							"readings": ["qian2"]
-						},
-						{
-							"char": "非",
-							"side": "post",
-							"readings": ["fei1"]
 						}
 					]
 				},
@@ -160,7 +130,7 @@
 						{
 							"char": "个",
 							"side": "post",
-							"readings": ["ge4"]
+							"readings": ["ge4", "ge5"]
 						},
 						{
 							"char": "给",
@@ -171,16 +141,6 @@
 							"char": "高",
 							"side": "post",
 							"readings": ["gao1"]
-						},
-						{
-							"char": "过",
-							"side": "post",
-							"readings": ["guo4"]
-						},
-						{
-							"char": "该",
-							"side": "post",
-							"readings": ["gai1"]
 						}
 					]
 				},
@@ -204,11 +164,6 @@
 							"char": "坏",
 							"side": "post",
 							"readings": ["huai4"]
-						},
-						{
-							"char": "后",
-							"side": "post",
-							"readings": ["hou4"]
 						}
 					]
 				},
@@ -242,16 +197,6 @@
 							"char": "就",
 							"side": "post",
 							"readings": ["jiu4"]
-						},
-						{
-							"char": "较",
-							"side": "post",
-							"readings": ["jiao4"]
-						},
-						{
-							"char": "而",
-							"side": "post",
-							"readings": ["er2"]
 						}
 					]
 				},
@@ -297,11 +242,6 @@
 							"char": "量",
 							"side": "post",
 							"readings": ["liang2", "liang4"]
-						},
-						{
-							"char": "来",
-							"side": "post",
-							"readings": ["lai2"]
 						}
 					]
 				},
@@ -347,11 +287,6 @@
 							"char": "内",
 							"side": "post",
 							"readings": ["nei4"]
-						},
-						{
-							"char": "能",
-							"side": "post",
-							"readings": ["neng2"]
 						}
 					]
 				},
@@ -374,11 +309,6 @@
 							"char": "配",
 							"side": "post",
 							"readings": ["pei4"]
-						},
-						{
-							"char": "凭",
-							"side": "post",
-							"readings": ["ping2"]
 						}
 					]
 				},
@@ -401,7 +331,7 @@
 						{
 							"char": "中",
 							"side": "post",
-							"readings": ["zhong1", "zhong4"]
+							"readings": ["zhong4"]
 						}
 					]
 				},
@@ -484,11 +414,6 @@
 							"char": "天",
 							"side": "post",
 							"readings": ["tian1"]
-						},
-						{
-							"char": "他",
-							"side": "post",
-							"readings": ["ta1"]
 						}
 					]
 				},
@@ -517,16 +442,6 @@
 							"char": "识",
 							"side": "post",
 							"readings": ["shi2"]
-						},
-						{
-							"char": "时",
-							"side": "post",
-							"readings": ["shi2"]
-						},
-						{
-							"char": "是",
-							"side": "post",
-							"readings": ["shi4"]
 						}
 					]
 				},
@@ -555,21 +470,6 @@
 							"char": "用",
 							"side": "post",
 							"readings": ["yong4"]
-						},
-						{
-							"char": "有",
-							"side": "post",
-							"readings": ["you3"]
-						},
-						{
-							"char": "愿",
-							"side": "post",
-							"readings": ["yuan4"]
-						},
-						{
-							"char": "要",
-							"side": "post",
-							"readings": ["yao4"]
 						}
 					]
 				},
@@ -593,16 +493,6 @@
 							"char": "成",
 							"side": "post",
 							"readings": ["cheng2"]
-						},
-						{
-							"char": "超",
-							"side": "post",
-							"readings": ["chao1"]
-						},
-						{
-							"char": "除",
-							"side": "post",
-							"readings": ["chu2"]
 						}
 					]
 				},
@@ -646,31 +536,6 @@
 							"char": "我",
 							"side": "post",
 							"readings": ["wo3"]
-						},
-						{
-							"char": "外",
-							"side": "post",
-							"readings": ["wai4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
-						{
-							"char": "些",
-							"side": "post",
-							"readings": ["xie1"]
-						},
-						{
-							"char": "先",
-							"side": "post",
-							"readings": ["xian1"]
-						},
-						{
-							"char": "为",
-							"side": "post",
-							"readings": ["wei2", "wei4"]
 						}
 					]
 				},
@@ -694,11 +559,6 @@
 							"char": "再",
 							"side": "post",
 							"readings": ["zai4"]
-						},
-						{
-							"char": "最",
-							"side": "post",
-							"readings": ["zui4"]
 						}
 					]
 				},
@@ -749,16 +609,6 @@
 							"char": "不",
 							"side": "post",
 							"readings": ["bu4"]
-						},
-						{
-							"char": "便",
-							"side": "post",
-							"readings": ["bian4"]
-						},
-						{
-							"char": "别",
-							"side": "post",
-							"readings": ["bie2"]
 						}
 					]
 				},
@@ -781,11 +631,6 @@
 							"char": "次",
 							"side": "post",
 							"readings": ["ci4"]
-						},
-						{
-							"char": "从",
-							"side": "post",
-							"readings": ["cong2"]
 						}
 					]
 				},
@@ -809,11 +654,6 @@
 							"char": "到",
 							"side": "post",
 							"readings": ["dao4"]
-						},
-						{
-							"char": "多",
-							"side": "post",
-							"readings": ["duo1"]
 						}
 					]
 				},
@@ -847,21 +687,6 @@
 							"char": "去",
 							"side": "post",
 							"readings": ["qu4"]
-						},
-						{
-							"char": "且",
-							"side": "post",
-							"readings": ["qie3"]
-						},
-						{
-							"char": "前",
-							"side": "post",
-							"readings": ["qian2"]
-						},
-						{
-							"char": "非",
-							"side": "post",
-							"readings": ["fei1"]
 						}
 					]
 				},
@@ -884,7 +709,7 @@
 						{
 							"char": "个",
 							"side": "post",
-							"readings": ["ge4"]
+							"readings": ["ge4", "ge5"]
 						},
 						{
 							"char": "给",
@@ -895,16 +720,6 @@
 							"char": "高",
 							"side": "post",
 							"readings": ["gao1"]
-						},
-						{
-							"char": "过",
-							"side": "post",
-							"readings": ["guo4"]
-						},
-						{
-							"char": "该",
-							"side": "post",
-							"readings": ["gai1"]
 						}
 					]
 				},
@@ -928,11 +743,6 @@
 							"char": "坏",
 							"side": "post",
 							"readings": ["huai4"]
-						},
-						{
-							"char": "后",
-							"side": "post",
-							"readings": ["hou4"]
 						}
 					]
 				},
@@ -966,16 +776,6 @@
 							"char": "就",
 							"side": "post",
 							"readings": ["jiu4"]
-						},
-						{
-							"char": "较",
-							"side": "post",
-							"readings": ["jiao4"]
-						},
-						{
-							"char": "而",
-							"side": "post",
-							"readings": ["er2"]
 						}
 					]
 				},
@@ -1021,11 +821,6 @@
 							"char": "量",
 							"side": "post",
 							"readings": ["liang2", "liang4"]
-						},
-						{
-							"char": "来",
-							"side": "post",
-							"readings": ["lai2"]
 						}
 					]
 				},
@@ -1054,21 +849,6 @@
 							"char": "面",
 							"side": "post",
 							"readings": ["mian4"]
-						},
-						{
-							"char": "吗",
-							"side": "post",
-							"readings": ["ma5"]
-						},
-						{
-							"char": "们",
-							"side": "post",
-							"readings": ["men5"]
-						},
-						{
-							"char": "没",
-							"side": "post",
-							"readings": ["mei2", "mo4"]
 						}
 					]
 				},
@@ -1092,11 +872,6 @@
 							"char": "内",
 							"side": "post",
 							"readings": ["nei4"]
-						},
-						{
-							"char": "能",
-							"side": "post",
-							"readings": ["neng2"]
 						}
 					]
 				},
@@ -1119,11 +894,6 @@
 							"char": "配",
 							"side": "post",
 							"readings": ["pei4"]
-						},
-						{
-							"char": "凭",
-							"side": "post",
-							"readings": ["ping2"]
 						}
 					]
 				},
@@ -1151,12 +921,7 @@
 						{
 							"char": "中",
 							"side": "post",
-							"readings": ["zhong1", "zhong4"]
-						},
-						{
-							"char": "这",
-							"side": "post",
-							"readings": ["zhe4"]
+							"readings": ["zhong4"]
 						}
 					]
 				},
@@ -1244,16 +1009,6 @@
 							"char": "天",
 							"side": "post",
 							"readings": ["tian1"]
-						},
-						{
-							"char": "他",
-							"side": "post",
-							"readings": ["ta1"]
-						},
-						{
-							"char": "挺",
-							"side": "post",
-							"readings": ["ting3"]
 						}
 					]
 				},
@@ -1282,16 +1037,6 @@
 							"char": "识",
 							"side": "post",
 							"readings": ["shi2"]
-						},
-						{
-							"char": "时",
-							"side": "post",
-							"readings": ["shi2"]
-						},
-						{
-							"char": "是",
-							"side": "post",
-							"readings": ["shi4"]
 						}
 					]
 				},
@@ -1315,16 +1060,6 @@
 							"char": "用",
 							"side": "post",
 							"readings": ["yong4"]
-						},
-						{
-							"char": "有",
-							"side": "post",
-							"readings": ["you3"]
-						},
-						{
-							"char": "要",
-							"side": "post",
-							"readings": ["yao4"]
 						}
 					]
 				},
@@ -1348,16 +1083,6 @@
 							"char": "成",
 							"side": "post",
 							"readings": ["cheng2"]
-						},
-						{
-							"char": "超",
-							"side": "post",
-							"readings": ["chao1"]
-						},
-						{
-							"char": "除",
-							"side": "post",
-							"readings": ["chu2"]
 						}
 					]
 				},
@@ -1396,26 +1121,6 @@
 							"char": "我",
 							"side": "post",
 							"readings": ["wo3"]
-						},
-						{
-							"char": "外",
-							"side": "post",
-							"readings": ["wai4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
-						{
-							"char": "些",
-							"side": "post",
-							"readings": ["xie1"]
-						},
-						{
-							"char": "想",
-							"side": "post",
-							"readings": ["xiang3"]
 						}
 					]
 				},
@@ -1439,11 +1144,6 @@
 							"char": "再",
 							"side": "post",
 							"readings": ["zai4"]
-						},
-						{
-							"char": "最",
-							"side": "post",
-							"readings": ["zui4"]
 						}
 					]
 				},
@@ -1503,24 +1203,9 @@
 					],
 					"fallbackRoles": [
 						{
-							"char": "被",
-							"side": "post",
-							"readings": ["bei4"]
-						},
-						{
 							"char": "部",
 							"side": "post",
 							"readings": ["bu4"]
-						},
-						{
-							"char": "不",
-							"side": "post",
-							"readings": ["bu4"]
-						},
-						{
-							"char": "别",
-							"side": "post",
-							"readings": ["bie2"]
 						}
 					]
 				},
@@ -1566,11 +1251,6 @@
 							"char": "到",
 							"side": "post",
 							"readings": ["dao4"]
-						},
-						{
-							"char": "多",
-							"side": "post",
-							"readings": ["duo1"]
 						}
 					]
 				},
@@ -1594,11 +1274,6 @@
 							"char": "方",
 							"side": "post",
 							"readings": ["fang1"]
-						},
-						{
-							"char": "非",
-							"side": "post",
-							"readings": ["fei1"]
 						}
 					]
 				},
@@ -1632,16 +1307,6 @@
 							"char": "高",
 							"side": "post",
 							"readings": ["gao1"]
-						},
-						{
-							"char": "过",
-							"side": "post",
-							"readings": ["guo4"]
-						},
-						{
-							"char": "个",
-							"side": "post",
-							"readings": ["ge4"]
 						}
 					]
 				},
@@ -1660,11 +1325,6 @@
 							"char": "会",
 							"side": "post",
 							"readings": ["hui4"]
-						},
-						{
-							"char": "后",
-							"side": "post",
-							"readings": ["hou4"]
 						}
 					]
 				},
@@ -1698,16 +1358,6 @@
 							"char": "就",
 							"side": "post",
 							"readings": ["jiu4"]
-						},
-						{
-							"char": "经",
-							"side": "post",
-							"readings": ["jing1"]
-						},
-						{
-							"char": "较",
-							"side": "post",
-							"readings": ["jiao4"]
 						}
 					]
 				},
@@ -1731,11 +1381,6 @@
 							"char": "中",
 							"side": "post",
 							"readings": ["zhong1", "zhong4"]
-						},
-						{
-							"char": "这",
-							"side": "post",
-							"readings": ["zhe4"]
 						}
 					]
 				},
@@ -1759,11 +1404,6 @@
 							"char": "量",
 							"side": "post",
 							"readings": ["liang2", "liang4"]
-						},
-						{
-							"char": "来",
-							"side": "post",
-							"readings": ["lai2"]
 						}
 					]
 				},
@@ -1787,16 +1427,6 @@
 							"char": "面",
 							"side": "post",
 							"readings": ["mian4"]
-						},
-						{
-							"char": "们",
-							"side": "post",
-							"readings": ["men5"]
-						},
-						{
-							"char": "没",
-							"side": "post",
-							"readings": ["mei2", "mo4"]
 						}
 					]
 				},
@@ -1820,11 +1450,6 @@
 							"char": "内",
 							"side": "post",
 							"readings": ["nei4"]
-						},
-						{
-							"char": "能",
-							"side": "post",
-							"readings": ["neng2"]
 						}
 					]
 				},
@@ -1870,16 +1495,6 @@
 							"char": "去",
 							"side": "post",
 							"readings": ["qu4"]
-						},
-						{
-							"char": "且",
-							"side": "post",
-							"readings": ["qie3"]
-						},
-						{
-							"char": "前",
-							"side": "post",
-							"readings": ["qian2"]
 						}
 					]
 				},
@@ -1903,11 +1518,6 @@
 							"char": "让",
 							"side": "post",
 							"readings": ["rang4"]
-						},
-						{
-							"char": "而",
-							"side": "post",
-							"readings": ["er2"]
 						}
 					]
 				},
@@ -1936,16 +1546,6 @@
 							"char": "说",
 							"side": "post",
 							"readings": ["shuo1"]
-						},
-						{
-							"char": "时",
-							"side": "post",
-							"readings": ["shi2"]
-						},
-						{
-							"char": "是",
-							"side": "post",
-							"readings": ["shi4"]
 						}
 					]
 				},
@@ -1974,11 +1574,6 @@
 							"char": "他",
 							"side": "post",
 							"readings": ["ta1"]
-						},
-						{
-							"char": "挺",
-							"side": "post",
-							"readings": ["ting3"]
 						}
 					]
 				},
@@ -2002,11 +1597,6 @@
 							"char": "出",
 							"side": "post",
 							"readings": ["chu1"]
-						},
-						{
-							"char": "除",
-							"side": "post",
-							"readings": ["chu2"]
 						}
 					]
 				},
@@ -2040,21 +1630,6 @@
 							"char": "外",
 							"side": "post",
 							"readings": ["wai4"]
-						},
-						{
-							"char": "为",
-							"side": "post",
-							"readings": ["wei2", "wei4"]
-						},
-						{
-							"char": "未",
-							"side": "post",
-							"readings": ["wei4"]
-						},
-						{
-							"char": "我",
-							"side": "post",
-							"readings": ["wo3"]
 						}
 					]
 				},
@@ -2088,21 +1663,6 @@
 							"char": "想",
 							"side": "post",
 							"readings": ["xiang3"]
-						},
-						{
-							"char": "些",
-							"side": "post",
-							"readings": ["xie1"]
-						},
-						{
-							"char": "先",
-							"side": "post",
-							"readings": ["xian1"]
-						},
-						{
-							"char": "须",
-							"side": "post",
-							"readings": ["xu1"]
 						}
 					]
 				},
@@ -2131,21 +1691,6 @@
 							"char": "用",
 							"side": "post",
 							"readings": ["yong4"]
-						},
-						{
-							"char": "由",
-							"side": "post",
-							"readings": ["you2"]
-						},
-						{
-							"char": "有",
-							"side": "post",
-							"readings": ["you3"]
-						},
-						{
-							"char": "要",
-							"side": "post",
-							"readings": ["yao4"]
 						}
 					]
 				},
@@ -2169,16 +1714,6 @@
 							"char": "子",
 							"side": "post",
 							"readings": ["zi3", "zi5"]
-						},
-						{
-							"char": "在",
-							"side": "post",
-							"readings": ["zai4"]
-						},
-						{
-							"char": "再",
-							"side": "post",
-							"readings": ["zai4"]
 						}
 					]
 				}

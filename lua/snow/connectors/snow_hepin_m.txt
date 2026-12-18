@@ -1170,6 +1170,7 @@ bzvii	1	镖师们	100	post	i
 bzviii	1	镖师们	100	post	-
 bzvya	3	不再是我们	100	post	a
 bzvyaa	3	不再是我们	100	post	-
+c	0	层面	368045	post	-
 c	0	从没	62400	post	-
 c	0	才没	10255	post	-
 c	0	错没	3333	post	-
@@ -1433,7 +1434,6 @@ d	0	都没	344395	post	-
 d	0	但没	144040	post	o
 d	0	到没	11730	post	-
 d	0	打没	1111	post	a
-da	0	大门	276005	post	a
 da	0	打没	1111	post	u
 daa	0	大门	276005	post	e
 daae	0	大门	276005	post	u
@@ -1952,7 +1952,6 @@ dgykau	2	带给我们	32405	post	-
 dgykau	2	递给我们	100	post	-
 dgyki	2	端给我们	100	post	u
 dgykiu	2	端给我们	100	post	-
-dh	0	的吗	99999	post	o
 dh	1	大伙们	157	post	a
 dh	1	大花们	100	post	a
 dh	1	大户们	100	post	a
@@ -1984,15 +1983,6 @@ dhiee	1	都还没	12675	post	e
 dhieee	1	都还没	12675	post	-
 dhjya	3	等会儿我们	100	post	u
 dhjyau	3	等会儿我们	100	post	-
-dho	0	的吗	99999	post	u
-dhou	0	的吗	99999	post	i
-dhoui	0	的吗	99999	post	a
-dhouia	0	的吗	99999	post	e
-dhouiae	0	的吗	99999	post	e
-dhouiaee	0	的吗	99999	post	u
-dhouiaeeu	0	的吗	99999	post	a
-dhouiaeeua	0	的吗	99999	post	o
-dhouiaeeuao	0	的吗	99999	post	-
 dhy	2	等会我们	100	post	-
 dhyku	2	等会我们	100	post	a
 dhykua	2	等会我们	100	post	-
@@ -3986,8 +3976,8 @@ fmpwee	3	球迷朋友们	100	post	-
 fmr	1	穷人们	1220	post	-
 fmrde	1	穷人们	1220	post	e
 fmrdee	1	穷人们	1220	post	-
-fn	0	房门	85715	post	e
 fn	0	方面	501743	post	i
+fn	0	房门	85715	post	e
 fn	1	请你们	28980	post	u
 fn	1	妇女们	10225	post	a
 fn	1	青年们	7705	post	-
@@ -4202,7 +4192,6 @@ fqyei	1	球星们	100	post	e
 fqyeie	1	球星们	100	post	-
 fqyke	2	防止我们	100	post	u
 fqykeu	2	防止我们	100	post	-
-fr	0	全面	500881	post	-
 fr	0	全没	6680	post	e
 fr	1	亲人们	4585	post	i
 fr	1	穷人们	1220	post	-
@@ -4782,7 +4771,6 @@ fzmfee	1	侨民们	70	post	-
 fzt	2	妻子团们	100	post	-
 fztri	2	妻子团们	100	post	o
 fztrio	2	妻子团们	100	post	-
-g	0	关门	59645	post	-
 g	0	哥们	90020	post	-
 gabb	3	各位宝宝们	100	post	a
 gabba	3	各位宝宝们	100	post	u
@@ -6912,7 +6900,6 @@ hkj	1	伙计们	3080	post	i
 hkji	1	伙计们	3080	post	a
 hkjia	1	伙计们	3080	post	u
 hkjiau	1	伙计们	3080	post	-
-hl	0	好吗	100000	post	-
 hl	0	好没	7155	post	u
 hl	1	狐狸们	100	post	e
 hl	1	后浪们	100	post	a
@@ -7474,8 +7461,8 @@ hxzceu	1	海贼们	100	post	-
 hxzi	1	孩子们	285260	post	u
 hxziu	1	孩子们	285260	post	e
 hxziue	1	孩子们	285260	post	-
-hy	0	后门	75480	post	a
 hy	0	后面	500368	post	a
+hy	0	后门	75480	post	a
 hy	1	护卫们	100	post	-
 hy	1	喊我们	100	post	u
 hy	1	和我们	100	post	e
@@ -7616,7 +7603,7 @@ hzu	1	海贼们	100	post	o
 hzuo	1	海贼们	100	post	e
 hzuoe	1	海贼们	100	post	i
 hzuoei	1	海贼们	100	post	-
-j	0	镜面	51960	post	e
+j	0	界面	500298	post	-
 j	0	俺们	47775	post	o
 j	0	姐们	7700	post	-
 jag	1	阿哥们	100	post	-
@@ -9294,7 +9281,6 @@ jvykaa	2	爱是我们	100	post	-
 jvykaa	2	就是我们	100	post	-
 jvyna	3	就剩下你们	100	post	a
 jvynaa	3	就剩下你们	100	post	-
-jw	0	界面	500298	post	a
 jw	0	姐们	7700	post	u
 jw	1	精英们	10845	post	i
 jw	1	鸡友们	100	post	i
@@ -9807,7 +9793,6 @@ kdwra	2	快递员们	100	post	a
 kdwraa	2	快递员们	100	post	-
 kdyga	3	快递小哥们	100	post	a
 kdygaa	3	快递小哥们	100	post	-
-ke	0	快门	95620	post	-
 ke	0	快没	2255	post	a
 kea	0	快没	2255	post	o
 keao	0	快没	2255	post	o
@@ -13014,7 +12999,6 @@ nhziu	2	女孩子们	9990	post	e
 nhziu	2	女汉子们	100	post	a
 nhziua	2	女汉子们	100	post	-
 nhziue	2	女孩子们	9990	post	-
-ni	0	你没	89005	post	-
 ni	0	你们	501135	post	u
 nib	2	女嘉宾们	100	post	u
 nibu	2	女嘉宾们	100	post	e
@@ -14402,7 +14386,7 @@ pziioa	1	喷子们	100	post	-
 pzw	1	票友们	100	post	-
 pzwyu	1	票友们	100	post	a
 pzwyua	1	票友们	100	post	-
-q	0	之门	83595	post	i
+q	0	专门	500506	post	-
 q	0	真没	21275	post	-
 q	0	涨没	2222	post	-
 q	0	准没	1285	post	-
@@ -15110,7 +15094,6 @@ qmx	1	中产们	100	post	o
 qmxo	1	中产们	100	post	u
 qmxou	1	中产们	100	post	i
 qmxoui	1	中产们	100	post	-
-qn	0	掌门	59065	post	-
 qn	0	涨没	2222	post	u
 qn	0	长没	1111	post	u
 qn	1	祝你们	12640	post	-
@@ -15675,7 +15658,6 @@ qzyka	2	住在我们	100	post	a
 qzykaa	2	住在我们	100	post	-
 qzyku	2	指责我们	100	post	e
 qzykue	2	指责我们	100	post	-
-r	0	入门	162120	post	u
 r	0	人们	501365	post	-
 ran	2	然后你们	100	post	e
 rane	2	然后你们	100	post	u
@@ -15939,7 +15921,7 @@ rywyu	1	肉友们	100	post	a
 rywyua	1	肉友们	100	post	-
 ryywi	3	热心网友们	100	post	a
 ryywia	3	热心网友们	100	post	-
-s	0	三面	52270	post	o
+s	0	四面	66195	post	-
 s	0	虽没	5940	post	-
 s	0	死没	4444	post	i
 sac	2	四叶草们	100	post	a
@@ -16022,7 +16004,6 @@ shwha	2	似乎也没	100	post	i
 shwhai	2	似乎也没	100	post	-
 shzji	3	似乎早就没	100	post	a
 shzjia	3	似乎早就没	100	post	-
-si	0	四面	66195	post	a
 si	0	死没	4444	post	u
 sia	0	四面	66195	post	i
 siai	0	四面	66195	post	a
@@ -16298,8 +16279,8 @@ szuaua	1	嫂子们	100	post	-
 t	0	他们	504296	post	a
 t	0	她们	50040	post	a
 t	0	它们	5006	post	a
-ta	0	她们	50040	post	i
 ta	0	他们	504296	post	i
+ta	0	她们	50040	post	i
 ta	0	它们	5006	post	i
 tady	3	同样的我们	100	post	e
 tadye	3	同样的我们	100	post	u
@@ -18282,7 +18263,6 @@ vmpwea	3	市民朋友们	100	post	-
 vmw	2	什么也没	16730	post	-
 vmwhe	2	什么也没	16730	post	o
 vmwheo	2	什么也没	16730	post	-
-vn	0	上门	280735	post	-
 vn	0	尚没	1875	post	a
 vn	1	说你们	11135	post	i
 vn	1	少女们	6935	post	-
@@ -19333,7 +19313,6 @@ wgytu	3	要感谢她们	100	post	a
 wgytu	3	要感谢他们	100	post	a
 wgytua	3	要感谢她们	100	post	-
 wgytua	3	要感谢他们	100	post	-
-wh	0	也没	500255	post	u
 wh	0	爷们	18560	post	e
 wh	1	银行们	100	post	-
 wh	1	硬汉们	100	post	-
@@ -19787,19 +19766,6 @@ wnueuu	1	与你们	100	post	-
 wnw	1	羊羊们	100	post	-
 wnwne	1	羊羊们	100	post	e
 wnwnee	1	羊羊们	100	post	-
-wo	0	淹没	59205	post	i
-woi	0	淹没	59205	post	o
-woio	0	淹没	59205	post	o
-woioo	0	淹没	59205	post	e
-woiooe	0	淹没	59205	post	e
-woiooee	0	淹没	59205	post	u
-woiooeeu	0	淹没	59205	post	o
-woiooeeuo	0	淹没	59205	post	i
-woiooeeuoi	0	淹没	59205	post	a
-woiooeeuoia	0	淹没	59205	post	e
-woiooeeuoiae	0	淹没	59205	post	e
-woiooeeuoiaee	0	淹没	59205	post	a
-woiooeeuoiaeea	0	淹没	59205	post	-
 woj	2	爷们儿们	100	post	e
 woje	2	爷们儿们	100	post	u
 wojeu	2	爷们儿们	100	post	o
@@ -20453,7 +20419,7 @@ wzjua	2	演奏家们	100	post	-
 wzw	2	越做越没	6	post	-
 wzwva	2	越做越没	6	post	a
 wzwvaa	2	越做越没	6	post	-
-x	0	出门	200495	post	u
+x	0	场面	226435	post	-
 x	0	查没	2222	post	a
 x	0	差没	1111	post	a
 xa	0	查没	2222	post	e
@@ -21549,7 +21515,6 @@ yazuu	2	小兔子们	100	post	u
 yazuu	2	小个子们	100	post	u
 yazuuu	2	小兔子们	100	post	-
 yazuuu	2	小个子们	100	post	-
-yb	0	下面	500846	post	-
 yb	0	下没	1111	post	a
 yb	1	先辈们	169	post	i
 yb	1	细胞们	100	post	-
@@ -22665,7 +22630,6 @@ yjuua	1	我就没	11185	post	o
 yjuuao	1	我就没	11185	post	-
 yjyqu	3	学姐学长们	100	post	e
 yjyque	3	学姐学长们	100	post	-
-yk	0	我没	205370	post	-
 yk	0	我们	509405	post	u
 yk	1	侠客们	100	post	e
 ykc	1	我从没	125	post	-

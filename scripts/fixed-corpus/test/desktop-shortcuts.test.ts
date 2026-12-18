@@ -198,7 +198,7 @@ test("三套大写连字横表保留各自的字桶、回退顺序与兜底字",
 		assert.match(notes, /全部未命中才按「默认追加」补字/u);
 		assert.match(notes, /单声母＋Shift＋连接键：三键，441/u);
 		assert.match(notes, /两码核心＋Shift＋连接键已是四键/u);
-		assert.match(notes, /长入口不保证高频填满或互斥/u);
+		assert.match(notes, /长入口不占词、不驱动补字/u);
 	}
 });
 

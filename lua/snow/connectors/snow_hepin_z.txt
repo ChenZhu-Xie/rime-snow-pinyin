@@ -699,7 +699,6 @@ ncai	0	内在	251095	post	a
 ncaia	0	内在	251095	post	u
 ncaiau	0	内在	251095	post	o
 ncaiauo	0	内在	251095	post	-
-ni	0	你在	488965	post	-
 ni	0	你最	1111	post	u
 niu	0	你最	1111	post	u
 niuu	0	你最	1111	post	i
@@ -786,6 +785,7 @@ pxeeieieeei	0	排在	112090	post	e
 pxeeieieeeie	0	排在	112090	post	e
 pxeeieieeeiee	0	排在	112090	post	e
 pxeeieieeeieee	0	排在	112090	post	-
+q	0	正在	501081	post	-
 q	0	之最	55255	post	i
 q	0	这最	8050	post	-
 qcv	2	这才是最	100	post	i
@@ -828,7 +828,6 @@ qgqii	2	中国之最	100	post	e
 qgqiie	2	中国之最	100	post	-
 qgzfe	3	中国足球最	100	post	i
 qgzfei	3	中国足球最	100	post	-
-qh	0	这在	180785	post	-
 qh	0	这最	8050	post	a
 qha	0	这最	8050	post	o
 qhao	0	这最	8050	post	e
@@ -838,7 +837,6 @@ qhaoeuo	0	这最	8050	post	o
 qhaoeuoo	0	这最	8050	post	a
 qhaoeuooa	0	这最	8050	post	o
 qhaoeuooao	0	这最	8050	post	-
-qi	0	只在	168195	post	-
 qi	0	之最	55255	post	i
 qii	0	之最	55255	post	o
 qiii	0	只在	168195	post	a
@@ -972,9 +970,9 @@ sog	1	三个最	100	post	-
 sogh	1	三个最	100	post	a
 sogha	1	三个最	100	post	i
 soghai	1	三个最	100	post	-
+t	0	他在	500341	post	-
 t	0	他最	64980	post	a
 t	0	她最	39630	post	a
-ta	0	他在	500341	post	-
 ta	0	他最	64980	post	i
 ta	0	她最	39630	post	i
 tai	0	他最	64980	post	u
@@ -1110,7 +1108,6 @@ vhaoau	0	设在	204450	post	a
 vhaoaua	0	设在	204450	post	a
 vhaoauaa	0	设在	204450	post	o
 vhaoauaao	0	设在	204450	post	-
-vi	0	是在	400850	post	-
 vi	0	是最	9999	post	a
 via	0	是最	9999	post	i
 viai	0	是最	9999	post	a
@@ -1191,7 +1188,6 @@ vmeuou	1	什么最	4444	post	-
 vmq	2	生命中最	100	post	-
 vmqmi	2	生命中最	100	post	a
 vmqmia	2	生命中最	100	post	-
-vp	0	睡在	54055	post	a
 vp	0	谁最	3333	post	e
 vpa	0	睡在	54055	post	i
 vpai	0	睡在	54055	post	a
@@ -1237,6 +1233,7 @@ vvu	1	史上最	100	post	i
 vvui	1	史上最	100	post	a
 vvuia	1	史上最	100	post	i
 vvuiai	1	史上最	100	post	-
+w	0	也在	500308	post	-
 w	0	也最	52100	post	-
 wa	0	压在	60995	post	i
 waf	2	娱乐圈最	100	post	e
@@ -1263,7 +1260,6 @@ weaoeuo	0	应在	388030	post	o
 weaoeuoo	0	应在	388030	post	u
 weaoeuoou	0	应在	388030	post	e
 weaoeuooue	0	应在	388030	post	-
-wh	0	也在	500308	post	-
 wh	0	也最	52100	post	u
 whu	0	也最	52100	post	a
 whua	0	也最	52100	post	i
@@ -1531,7 +1527,6 @@ ziauia	0	自在	109050	post	e
 ziauiae	0	自在	109050	post	e
 ziauiaee	0	自在	109050	post	e
 ziauiaeee	0	自在	109050	post	-
-zk	0	做在	156500	post	-
 zk	0	做最	3333	post	a
 zka	0	做最	3333	post	u
 zkau	0	做最	3333	post	i

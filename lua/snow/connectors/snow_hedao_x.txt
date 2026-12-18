@@ -5,7 +5,6 @@ b	0	被除	4055	post	-
 b	0	屏除	3311	post	e
 b	0	摒除	3310	post	e
 b	0	剥除	2610	post	-
-ba	0	八成	57355	post	u
 ba	0	拔除	13360	post	i
 baf	2	不能废除	315	post	e
 baf	2	包皮切除	100	post	u
@@ -110,7 +109,6 @@ bdv	2	不得删除	100	post	o
 bdvo	2	不得删除	100	post	e
 bdvoe	2	不得删除	100	post	u
 bdvoeu	2	不得删除	100	post	-
-be	0	并成	62455	post	-
 be	0	屏除	3311	post	a
 be	0	摒除	3310	post	i
 be	0	并除	835	post	o
@@ -228,7 +226,6 @@ bju	1	被解除	6350	post	a
 bjua	1	被解除	6350	post	o
 bjuao	1	被解除	6350	post	a
 bjuaoa	1	被解除	6350	post	-
-bk	0	播出	187760	post	i
 bk	0	剥除	2610	post	a
 bk	1	被开除	15095	post	e
 bk	1	不开除	160	post	e
@@ -321,8 +318,8 @@ bpiuoa	1	被排除	7680	post	-
 bpx	2	爆破拆除	100	post	-
 bpxxo	2	爆破拆除	100	post	e
 bpxxoe	2	爆破拆除	100	post	-
-bs	0	便成	68175	post	i
 bs	0	变成	500403	post	o
+bs	0	便成	68175	post	i
 bs	1	不扫除	100	post	-
 bsi	0	便成	68175	post	e
 bsi	1	不扫除	100	post	u
@@ -623,7 +620,6 @@ dla	0	导出	93225	post	e
 dlae	0	导出	93225	post	e
 dlaee	0	导出	93225	post	i
 dlaeei	0	导出	93225	post	-
-dn	0	当成	207900	post	-
 dn	0	荡除	620	post	i
 dnf	2	胆囊切除	100	post	-
 dnfwu	2	胆囊切除	100	post	e
@@ -886,7 +882,6 @@ fmxxie	2	全面拆除	100	post	-
 fmy	2	全面消除	100	post	-
 fmyzi	2	全面消除	100	post	e
 fmyzie	2	全面消除	100	post	-
-fn	0	放出	80750	post	o
 fn	0	防除	11	post	a
 fna	0	防除	11	post	i
 fnai	0	防除	11	post	o
@@ -1085,7 +1080,7 @@ fzo	0	敲除	610	post	e
 fzoe	0	敲除	610	post	i
 fzoei	0	敲除	610	post	e
 fzoeie	0	敲除	610	post	-
-g	0	给出	250925	post	-
+g	0	构成	500429	post	-
 g	0	根除	20030	post	-
 g	0	革除	8800	post	-
 g	0	刮除	3100	post	-
@@ -1150,18 +1145,13 @@ gkx	2	高空拆除	100	post	-
 gkxxo	2	高空拆除	100	post	o
 gkxxoo	2	高空拆除	100	post	-
 gl	0	高出	165330	post	o
-gl	0	高超	69705	post	o
 glj	2	隔离解除	100	post	-
 gljwa	2	隔离解除	100	post	o
 gljwao	2	隔离解除	100	post	-
 glo	0	高出	165330	post	e
-glo	0	高超	69705	post	e
 gloe	0	高出	165330	post	i
-gloe	0	高超	69705	post	i
 gloei	0	高出	165330	post	a
-gloei	0	高超	69705	post	a
 gloeia	0	高出	165330	post	-
-gloeia	0	高超	69705	post	-
 gof	1	肝切除	100	post	-
 gofw	1	肝切除	100	post	u
 gofwu	1	肝切除	100	post	e
@@ -1220,7 +1210,6 @@ gxa	0	改成	120150	post	e
 gxae	0	改成	120150	post	u
 gxaeu	0	改成	120150	post	e
 gxaeue	0	改成	120150	post	-
-gy	0	构成	500429	post	e
 gy	0	勾除	85	post	u
 gye	0	构成	500429	post	u
 gyeu	0	构成	500429	post	a
@@ -1313,7 +1302,6 @@ hri	0	换成	111890	post	u
 hriu	0	换成	111890	post	u
 hriuu	0	换成	111890	post	a
 hriuua	0	换成	111890	post	-
-hs	0	画出	72265	post	e
 hs	0	化除	1765	post	i
 hse	0	画出	72265	post	i
 hsei	0	画出	72265	post	a
@@ -1352,12 +1340,12 @@ hya	1	会消除	100	post	i
 hyai	1	会消除	100	post	i
 hyaii	1	会消除	100	post	e
 hyaiie	1	会消除	100	post	-
+j	0	建成	500267	post	-
 j	0	解除	319190	post	-
 j	0	戒除	23333	post	-
 j	0	剪除	7770	post	-
 j	0	截除	1015	post	-
 j	0	剿除	700	post	-
-j	0	皆除	645	post	-
 jan	2	积习难除	100	post	u
 janu	2	积习难除	100	post	o
 januo	2	积习难除	100	post	a
@@ -1686,7 +1674,6 @@ jro	0	蠲除	545	post	u
 jrou	0	蠲除	545	post	i
 jroui	0	蠲除	545	post	a
 jrouia	0	蠲除	545	post	-
-js	0	建成	500267	post	a
 js	0	剪除	7770	post	o
 jsa	0	建成	500267	post	e
 jsae	0	建成	500267	post	a
@@ -1754,7 +1741,6 @@ jvxxuo	2	及时拆除	100	post	-
 jvy	2	及时消除	100	post	-
 jvyzu	2	及时消除	100	post	o
 jvyzuo	2	及时消除	100	post	-
-jw	0	杰出	80770	post	-
 jw	0	解除	319190	post	u
 jw	0	戒除	23333	post	e
 jw	0	截除	1015	post	u
@@ -1820,7 +1806,6 @@ jza	0	剿除	700	post	a
 jzaa	0	剿除	700	post	i
 jzaai	0	剿除	700	post	i
 jzaaii	0	剿除	700	post	-
-k	0	看出	246785	post	o
 k	0	扣除	264600	post	-
 k	0	开除	73810	post	-
 kaf	2	可以清除	100	post	e
@@ -2456,7 +2441,6 @@ pke	0	破除	36090	post	u
 pkeu	0	破除	36090	post	a
 pkeua	0	破除	36090	post	u
 pkeuau	0	破除	36090	post	-
-pl	0	抛出	62445	post	-
 pl	0	刨除	1075	post	u
 pl	0	抛除	470	post	i
 pli	0	抛除	470	post	u
@@ -2493,7 +2477,6 @@ pwi	0	撇除	835	post	u
 pwiu	0	撇除	835	post	o
 pwiuo	0	撇除	835	post	u
 pwiuou	0	撇除	835	post	-
-px	0	派出	166420	post	a
 px	0	排除	315500	post	i
 pxa	0	派出	166420	post	u
 pxau	0	派出	166420	post	u
@@ -2668,7 +2651,6 @@ qnu	0	长出	69890	post	e
 qnue	0	长出	69890	post	a
 qnuea	0	长出	69890	post	o
 qnueao	0	长出	69890	post	-
-qo	0	展出	207010	post	a
 qo	0	斩除	600	post	e
 qoa	0	展出	207010	post	e
 qoae	0	展出	207010	post	e
@@ -2891,7 +2873,6 @@ texa	2	统一拆除	100	post	-
 tfj	2	提前解除	100	post	-
 tfjwi	2	提前解除	100	post	o
 tfjwio	2	提前解除	100	post	-
-ti	0	提成	116580	post	i
 ti	0	剔除	44845	post	o
 tii	0	提出	501375	post	u
 tii	0	提成	116580	post	u
@@ -2994,7 +2975,6 @@ tzo	0	跳出	75025	post	i
 tzoi	0	跳出	75025	post	u
 tzoiu	0	跳出	75025	post	o
 tzoiuo	0	跳出	75025	post	-
-v	0	输出	500346	post	u
 v	0	删除	500881	post	o
 v	0	筛除	845	post	-
 v	0	拭除	405	post	i
@@ -3312,15 +3292,10 @@ wdse	2	要大扫除	100	post	e
 wdsee	2	要大扫除	100	post	-
 wdsle	2	要大扫除	100	post	e
 wdslee	2	要大扫除	100	post	-
-we	0	英超	54480	post	i
 web	2	药到病除	3015	post	i
 webi	2	药到病除	3015	post	a
 webia	2	药到病除	3015	post	o
 webiao	2	药到病除	3015	post	-
-wei	0	英超	54480	post	i
-weii	0	英超	54480	post	i
-weiii	0	英超	54480	post	a
-weiiia	0	英超	54480	post	-
 wek	1	应扣除	65	post	-
 weky	1	应扣除	65	post	o
 wekyo	1	应扣除	65	post	i
@@ -3397,7 +3372,6 @@ whpxai	2	隐患排除	100	post	-
 why	2	隐患消除	100	post	-
 whyza	2	隐患消除	100	post	i
 whyzai	2	隐患消除	100	post	-
-wi	0	已成	103270	post	a
 wi	0	移除	46820	post	u
 wia	0	已成	103270	post	e
 wia	0	溢出	72260	post	o
@@ -3746,7 +3720,6 @@ xmo	0	冲出	63185	post	e
 xmoe	0	冲出	63185	post	i
 xmoei	0	冲出	63185	post	a
 xmoeia	0	冲出	63185	post	-
-xo	0	产出	91740	post	o
 xo	0	铲除	31405	post	i
 xof	2	彻底清除	16215	post	u
 xof	2	彻底废除	100	post	u
@@ -4026,7 +3999,6 @@ yfyze	2	无法消除	100	post	a
 yfyzea	2	无法消除	100	post	-
 yfyzo	2	完全消除	100	post	i
 yfyzoi	2	完全消除	100	post	-
-yg	0	想出	67970	post	-
 yg	0	相除	1840	post	e
 yg	0	想除	550	post	e
 yge	0	相除	1840	post	i
@@ -4256,7 +4228,6 @@ yvuaee	1	未删除	100	post	-
 yvuaei	1	想删除	100	post	-
 yvuao	1	误删除	5440	post	a
 yvuaoa	1	误删除	5440	post	-
-yw	0	写出	216125	post	o
 yw	0	卸除	9999	post	u
 ywb	2	需要拔除	100	post	a
 ywba	2	需要拔除	100	post	e

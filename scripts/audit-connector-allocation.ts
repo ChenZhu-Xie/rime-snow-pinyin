@@ -2,6 +2,7 @@ import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { rootPath } from "./lib/paths";
 import { connectorFirstChoices } from "./lib/connector-first-choices";
+import { exclusiveConnectorCode } from "./lib/connector-allocation";
 
 export function auditConnectorAllocation(schema: string) {
 	const firsts = new Map(
@@ -44,7 +45,11 @@ export function auditConnectorAllocation(schema: string) {
 			checked.add(code);
 		}
 	}
-	const words = new Set(firsts.values());
+	const words = new Set(
+		[...firsts]
+			.filter(([code]) => exclusiveConnectorCode(code))
+			.map(([, word]) => word),
+	);
 	for (const [code, word] of connectorFirstChoices(schema))
 		if (firsts.get(code) !== word)
 			throw new Error(`${schema}/${code}：生产首选偏离已审阅分配「${word}」`);

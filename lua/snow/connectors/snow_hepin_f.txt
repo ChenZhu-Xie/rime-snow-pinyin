@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
+b	0	版权	13204281	post	-
 b	0	并且	500997	post	e
 b	0	并非	500265	post	e
 b	0	比前	36885	post	i
 b	0	北非	20380	post	-
 b	0	班前	15530	post	o
-b	0	本非	5615	post	-
 bac	2	不复从前	100	post	a
 bac	2	不像从前	100	post	a
 bac	2	不似从前	100	post	a
@@ -316,8 +316,8 @@ bdyna	2	不断往前	100	post	a
 bdynaa	2	不断往前	100	post	-
 bdysa	1	奔现前	100	post	i
 bdysai	1	奔现前	100	post	-
-be	0	并非	500265	post	a
 be	0	并且	500997	post	a
+be	0	并非	500265	post	a
 bea	0	并且	500997	post	o
 bea	0	并非	500265	post	o
 beao	0	并且	500997	post	u
@@ -775,7 +775,6 @@ bnvii	2	搬弄是非	3490	post	a
 bnvii	2	拨弄是非	100	post	a
 bnviia	2	搬弄是非	3490	post	-
 bnviia	2	拨弄是非	100	post	-
-bo	0	版权	13204281	post	u
 bo	0	班前	15530	post	i
 bof	1	搬迁前	100	post	-
 bofs	1	搬迁前	100	post	i
@@ -941,7 +940,6 @@ btxlaa	2	不太超前	5	post	-
 bty	2	奔腾向前	100	post	-
 btygi	2	奔腾向前	100	post	e
 btygie	2	奔腾向前	100	post	-
-bu	0	不去	246890	post	-
 bu	0	不前	155	post	a
 bua	0	不前	155	post	e
 buae	0	不前	155	post	u
@@ -1294,12 +1292,12 @@ bzyma	3	摆在我面前	100	post	u
 bzymau	3	摆在我面前	100	post	-
 bzywa	3	不再像以前	100	post	a
 bzywaa	3	不再像以前	100	post	-
-c	0	辞去	53040	post	-
 c	0	此前	270145	post	i
 c	0	从前	184940	post	-
 c	0	餐前	12800	post	o
 c	0	错非	9999	post	-
 c	0	村前	1038	post	-
+c	0	仓前	11	post	-
 caq	2	测试之前	100	post	a
 caqa	2	测试之前	100	post	o
 caqao	2	测试之前	100	post	i
@@ -2520,7 +2518,7 @@ dzmsua	2	挡在面前	100	post	-
 dzv	2	挡在身前	100	post	-
 dzvdu	2	挡在身前	100	post	a
 dzvdua	2	挡在身前	100	post	-
-f	0	前去	88565	post	-
+f	0	侵权	225215	post	-
 f	0	岂非	21885	post	i
 f	0	饭前	21440	post	o
 f	0	房前	7745	post	-
@@ -3079,7 +3077,6 @@ fhtmi	2	签合同前	100	post	e
 fhtmie	2	签合同前	100	post	-
 fhyye	3	清寒小雪前	2	post	i
 fhyyei	3	清寒小雪前	2	post	-
-fi	0	期权	65610	post	-
 fi	0	岂非	21885	post	u
 fi	0	七前	7	post	i
 fib	1	起步前	100	post	u
@@ -4821,7 +4818,7 @@ gzyma	3	敢在我面前	100	post	u
 gzymaa	2	挂在胸前	100	post	-
 gzymaa	3	跪在我面前	100	post	-
 gzymau	3	敢在我面前	100	post	-
-h	0	会去	104120	post	-
+h	0	回去	356970	post	-
 h	0	婚前	57095	post	-
 h	0	或非	47385	post	-
 h	0	会前	36150	post	-
@@ -5296,7 +5293,6 @@ hoj	1	寒假前	100	post	-
 hojb	1	寒假前	100	post	a
 hojba	1	寒假前	100	post	e
 hojbae	1	寒假前	100	post	-
-hp	0	回去	356970	post	e
 hp	0	会前	36150	post	a
 hpa	0	会前	36150	post	u
 hpau	0	会前	36150	post	o
@@ -5631,8 +5627,8 @@ hzwu	2	很早以前	13975	post	u
 hzwuu	2	很早以前	13975	post	-
 hzxvu	3	孩子出生前	100	post	e
 hzxvue	3	孩子出生前	100	post	-
-j	0	而非	194550	post	-
 j	0	而且	502223	post	-
+j	0	而非	194550	post	-
 j	0	绝非	57250	post	-
 j	0	节前	34375	post	-
 j	0	较前	24230	post	-
@@ -6131,7 +6127,6 @@ jez	1	镜子前	100	post	i
 jezi	1	镜子前	100	post	u
 jeziu	1	镜子前	100	post	a
 jeziua	1	镜子前	100	post	-
-jf	0	进去	357080	post	-
 jf	0	近前	15035	post	a
 jf	0	进前	3955	post	a
 jf	1	解放前	19155	post	u
@@ -6720,7 +6715,6 @@ jpiaeuei	0	居前	12435	post	i
 jpiaeueii	0	居前	12435	post	a
 jpiaeueiia	0	居前	12435	post	e
 jpiaeueiiae	0	居前	12435	post	-
-jq	0	就去	129230	post	-
 jq	0	旧前	80	post	a
 jq	1	进站前	100	post	-
 jq	1	接种前	100	post	i
@@ -7459,12 +7453,12 @@ jzywaa	3	爱在西元前	100	post	-
 jzz	1	较早前	100	post	-
 jzzlu	1	较早前	100	post	a
 jzzlua	1	较早前	100	post	-
-k	0	快去	80975	post	e
 k	0	况且	120755	post	-
 k	0	空前	115280	post	-
 k	0	课前	42690	post	-
 k	0	靠前	40965	post	-
 k	0	恐非	2120	post	-
+k	0	考前	1077	post	-
 kad	2	快意当前	3	post	a
 kada	2	快意当前	3	post	o
 kadao	2	快意当前	3	post	i
@@ -9272,12 +9266,12 @@ lzwiu	2	老早以前	395	post	u
 lzwiuu	2	老早以前	395	post	-
 lzwu	2	老早以前	395	post	u
 lzwuu	2	老早以前	395	post	-
-m	0	免去	78665	post	-
 m	0	目前	502742	post	u
 m	0	面前	500455	post	-
 m	0	门前	167100	post	-
 m	0	莫非	65660	post	-
 m	0	墓前	14545	post	u
+m	0	孟非	9999	post	-
 ma	0	马前	5090	post	u
 mab	2	面誉背非	100	post	a
 mab	2	面是背非	100	post	a
@@ -9860,7 +9854,6 @@ mzaoeuiaeie	0	庙前	702	post	-
 mzm	1	庙门前	100	post	-
 mzmde	1	庙门前	100	post	a
 mzmdea	1	庙门前	100	post	-
-n	0	你去	161730	post	i
 n	0	年前	500257	post	-
 n	0	南非	105660	post	o
 nam	2	努力面前	100	post	u
@@ -10864,7 +10857,6 @@ qhv	1	这是非	3965	post	i
 qhvi	1	这是非	3965	post	a
 qhvia	1	这是非	3965	post	a
 qhviaa	1	这是非	3965	post	-
-qi	0	只去	58300	post	-
 qi	0	之前	500833	post	i
 qi	0	支前	3960	post	i
 qib	1	直播前	100	post	-
@@ -10950,7 +10942,6 @@ qizioa	2	瞻之在前	100	post	-
 qizk	1	制作前	100	post	a
 qizka	1	制作前	100	post	a
 qizkaa	1	制作前	100	post	-
-qj	0	政权	158210	post	-
 qj	0	正前	2	post	a
 qj	1	赵剑非	100	post	-
 qj	1	涨价前	100	post	u
@@ -11067,7 +11058,6 @@ qlmuaa	1	照目前	1965	post	-
 qlz	2	阵列在前	100	post	-
 qlzxa	2	阵列在前	100	post	a
 qlzxaa	2	阵列在前	100	post	-
-qm	0	中去	218055	post	-
 qm	0	中非	32705	post	i
 qm	1	照目前	1965	post	a
 qm	1	至目前	100	post	a
@@ -11540,7 +11530,6 @@ qzxga	2	站在窗前	100	post	a
 qzxgaa	2	站在窗前	100	post	-
 qzyma	3	站在我面前	100	post	a
 qzymaa	3	站在我面前	100	post	-
-r	0	人去	100425	post	-
 r	0	日前	500415	post	i
 r	0	若非	33855	post	-
 r	0	如前	20330	post	u
@@ -11625,7 +11614,6 @@ rceae	1	如从前	3160	post	u
 rceaeu	1	如从前	3160	post	-
 rceau	1	如此前	100	post	i
 rceaui	1	如此前	100	post	-
-rd	0	人权	113310	post	-
 rd	0	人前	18775	post	e
 rd	1	入冬前	100	post	a
 rda	1	入冬前	100	post	u
@@ -12054,7 +12042,7 @@ rzw	2	如在眼前	100	post	o
 rzwo	2	如在眼前	100	post	e
 rzwoe	2	如在眼前	100	post	a
 rzwoea	2	如在眼前	100	post	-
-s	0	送去	72325	post	-
+s	0	死去	91670	post	-
 s	0	赛前	33885	post	-
 s	0	死前	16000	post	i
 s	0	诉前	15191	post	u
@@ -12212,7 +12200,6 @@ shd	2	扫黄打非	10275	post	a
 shda	2	扫黄打非	10275	post	u
 shdau	2	扫黄打非	10275	post	e
 shdaue	2	扫黄打非	10275	post	-
-si	0	死去	91670	post	-
 si	0	死前	16000	post	u
 si	0	寺前	7670	post	a
 si	0	似非	1575	post	a
@@ -12648,7 +12635,6 @@ t	0	庭前	20820	post	e
 t	0	同前	14900	post	-
 t	0	堂前	9999	post	-
 t	0	头前	3585	post	-
-ta	0	他去	74840	post	i
 ta	0	榻前	1355	post	a
 ta	0	塔前	238	post	u
 taa	0	榻前	1355	post	e
@@ -13392,12 +13378,12 @@ tzv	1	挑是非	55	post	i
 tzvi	1	挑是非	55	post	a
 tzvia	1	挑是非	55	post	u
 tzviau	1	挑是非	55	post	-
-v	0	事前	66270	post	i
+v	0	授权	500492	post	-
 v	0	是非	192420	post	i
 v	0	上前	122490	post	-
 v	0	生前	87650	post	-
+v	0	事前	66270	post	i
 v	0	身前	52295	post	-
-v	0	睡前	49860	post	-
 vab	2	世界杯前	100	post	a
 vaba	2	世界杯前	100	post	i
 vabai	2	世界杯前	100	post	i
@@ -15037,7 +15023,6 @@ vxu	1	水车前	8	post	i
 vxui	1	水车前	8	post	i
 vxuii	1	水车前	8	post	e
 vxuiie	1	水车前	8	post	-
-vy	0	授权	500492	post	-
 vy	0	售前	47790	post	a
 vy	1	失效前	154	post	i
 vy	1	输血前	100	post	i
@@ -15156,12 +15141,12 @@ vziui	1	失踪前	100	post	i
 vziuii	1	失踪前	100	post	-
 vziuu	1	稍早前	100	post	i
 vziuui	1	稍早前	100	post	-
-w	0	要去	265435	post	-
 w	0	以前	500747	post	i
 w	0	眼前	486015	post	o
 w	0	与非	77415	post	-
 w	0	月前	68840	post	-
 w	0	亦非	29430	post	i
+w	0	也非	25205	post	-
 wa	0	亚非	14510	post	a
 wa	0	衙前	86	post	e
 waa	0	亚非	14510	post	e
@@ -16227,7 +16212,6 @@ wqygi	2	一直向前	2810	post	e
 wqygie	2	一直向前	2810	post	-
 wqyni	2	一直往前	100	post	e
 wqynie	2	一直往前	100	post	-
-wr	0	远去	60380	post	-
 wr	0	远非	14990	post	u
 wr	0	院前	2797	post	a
 wra	0	院前	2797	post	a
@@ -16533,7 +16517,6 @@ wxu	1	演出前	100	post	o
 wxuo	1	演出前	100	post	i
 wxuoi	1	演出前	100	post	a
 wxuoia	1	演出前	100	post	-
-wy	0	有权	500453	post	u
 wy	0	又非	15325	post	a
 wy	0	右前	5000	post	a
 wy	0	犹且	445	post	e
@@ -17256,7 +17239,6 @@ xnq	2	成年之前	100	post	i
 xnqi	2	成年之前	100	post	e
 xnqie	2	成年之前	100	post	e
 xnqiee	2	成年之前	100	post	-
-xo	0	产权	372025	post	-
 xo	0	产前	26445	post	u
 xop	1	产品前	100	post	-
 xopf	1	产品前	100	post	u
@@ -17683,7 +17665,7 @@ xzqiea	2	重做之前	100	post	-
 xzz	2	冲在最前	100	post	-
 xzzpi	2	冲在最前	100	post	a
 xzzpia	2	冲在最前	100	post	-
-y	0	无权	312390	post	-
+y	0	下去	500300	post	-
 y	0	向前	239540	post	-
 y	0	先前	134520	post	-
 y	0	胸前	105530	post	-
@@ -17924,7 +17906,6 @@ ybygu	2	稳步向前	165	post	a
 ybygua	2	稳步向前	165	post	-
 ybyvu	1	下雪前	100	post	a
 ybyvua	1	下雪前	100	post	-
-yc	0	维权	282691	post	e
 yc	0	为非	98395	post	a
 yc	0	位非	898	post	a
 yc	1	晚餐前	100	post	u
@@ -20167,7 +20148,6 @@ zwyca	2	自以为非	130	post	u
 zwycau	2	自以为非	130	post	-
 zwygu	2	总要向前	100	post	a
 zwygua	2	总要向前	100	post	-
-zx	0	再去	160865	post	-
 zx	0	在前	132835	post	a
 zx	1	最超前	100	post	-
 zxa	0	在前	132835	post	e

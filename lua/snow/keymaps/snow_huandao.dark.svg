@@ -27,8 +27,7 @@
 <text x="116" y="685" font-size="14" fill="#bdc8c7" font-weight="normal">不</text>
 <text x="116" y="704" font-size="14" fill="#bdc8c7" font-weight="normal">别</text>
 <text x="116" y="723" font-size="14" fill="#bdc8c7" font-weight="normal">＋</text>
-<text x="116" y="742" font-size="14" fill="#bdc8c7" font-weight="normal">被</text>
-<text x="116" y="761" font-size="14" fill="#bdc8c7" font-weight="normal">部</text>
+<text x="116" y="742" font-size="14" fill="#bdc8c7" font-weight="normal">部</text>
 <text x="158.57142857142856" y="685" font-size="14" fill="#bdc8c7" font-weight="normal">—</text>
 <text x="158.57142857142856" y="704" font-size="14" fill="#bdc8c7" font-weight="normal">＋</text>
 <text x="158.57142857142856" y="723" font-size="14" fill="#bdc8c7" font-weight="normal">次</text>
@@ -173,7 +172,7 @@
 <text x="40" y="864" font-size="14" fill="#bdc8c7" font-weight="normal">同格并列字为同桶竞争；→ 表示依次回退；＋后为后备匹配字。</text>
 <text x="40" y="884" font-size="14" fill="#bdc8c7" font-weight="normal">短入口的推荐首选优先；后备匹配仅收录合格二字词；全部未命中才按「默认追加」补字。</text>
 <text x="40" y="904" font-size="14" fill="#bdc8c7" font-weight="normal">单声母＋Shift＋连接键：三键，441 个高频二字词首选。</text>
-<text x="40" y="924" font-size="14" fill="#bdc8c7" font-weight="normal">两码核心＋Shift＋连接键已是四键，可直接用标准词码；长入口不保证高频填满或互斥。</text>
+<text x="40" y="924" font-size="14" fill="#bdc8c7" font-weight="normal">两码核心＋Shift＋连接键已是四键，沿用自然候选，可用标准词码；长入口不占词、不驱动补字。</text>
 <text x="40" y="944" font-size="14" fill="#bdc8c7" font-weight="normal">合法核心后按大写键先预览，可补辅；空格／回车／选词数字确认。裸四声母的大写长词续写仍保留。</text>
 </g>
 <g aria-label="大写结构略码 · 关闭「大写连接」时" data-uppercase-kind="abbreviations"><rect x="24" y="972" width="992" height="201" rx="10" fill="#303c44" stroke="#67767c"/>

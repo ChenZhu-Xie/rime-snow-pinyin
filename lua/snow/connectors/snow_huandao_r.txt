@@ -1,9 +1,9 @@
 # input	tier	text	weight	direction	next_keys
-b	0	不让	201780	post	-
 b	0	别人	500906	post	o
 b	0	本人	500653	post	i
 b	0	病人	500366	post	-
 b	0	被人	333010	post	-
+b	0	不让	201780	post	-
 b	0	别让	53845	post	o
 bdy	2	不得已而	100	post	-
 bdyre	2	不得已而	100	post	u
@@ -50,14 +50,12 @@ bxa	1	败兴而	15	post	o
 bxao	1	败兴而	15	post	o
 bxaoo	1	败兴而	15	post	o
 bxaooo	1	败兴而	15	post	-
-c	0	私人	275785	post	-
 c	0	从而	500798	post	-
 c	0	死而	10955	post	-
 cq	0	从而	500798	post	i
 cqi	0	从而	500798	post	i
 cqii	0	从而	500798	post	i
 cqiii	0	从而	500798	post	-
-cr	0	此人	133905	post	i
 cr	0	死而	10955	post	e
 cre	0	死而	10955	post	u
 creu	0	死而	10955	post	u
@@ -76,7 +74,6 @@ d	0	的人	502597	post	-
 d	0	多而	23605	post	-
 d	0	得而	15125	post	o
 d	0	大而	4241	post	a
-da	0	大人	340950	post	-
 da	0	大而	4241	post	e
 dae	0	大而	4241	post	u
 daee	0	动人	141865	post	a
@@ -110,13 +107,11 @@ dmu	0	的人	502597	post	i
 dmui	0	的人	502597	post	u
 dmuiu	0	的人	502597	post	a
 dmuiua	0	的人	502597	post	-
-dn	0	多人	374130	post	-
 dn	0	多而	23605	post	u
 dnu	0	多而	23605	post	a
 dnua	0	多而	23605	post	u
 dnuau	0	多而	23605	post	a
 dnuaua	0	多而	23605	post	-
-do	0	等人	328900	post	-
 do	0	得而	15125	post	u
 dou	0	得而	15125	post	u
 doue	0	等人	328900	post	e
@@ -156,7 +151,6 @@ fne	0	夫人	313690	post	e
 fnee	0	夫人	313690	post	u
 fneeu	0	夫人	313690	post	o
 fneeuo	0	夫人	313690	post	-
-fu	0	烦人	99140	post	o
 fu	0	反而	479010	post	u
 fuo	0	烦人	99140	post	u
 fuou	0	烦人	99140	post	e
@@ -300,7 +294,6 @@ jhe	0	进而	261150	post	e
 jhee	0	进而	261150	post	o
 jheeo	0	进而	261150	post	a
 jheeoa	0	进而	261150	post	-
-jk	0	巨人	93755	post	e
 jk	0	竟而	5000	post	o
 jke	0	巨人	93755	post	a
 jkea	0	巨人	93755	post	e
@@ -334,6 +327,7 @@ jzo	0	家人	348935	post	o
 jzoo	0	家人	348935	post	e
 jzooe	0	家人	348935	post	u
 jzooeu	0	家人	348935	post	-
+k	0	转让	500380	post	-
 k	0	转而	61670	post	u
 ka	0	众人	424210	post	i
 kai	0	众人	424210	post	i
@@ -381,7 +375,6 @@ ksx	1	赵学而	100	post	o
 ksxo	1	赵学而	100	post	o
 ksxoo	1	赵学而	100	post	e
 ksxooe	1	赵学而	100	post	-
-ku	0	转让	500380	post	-
 ku	0	转而	61670	post	e
 kue	0	转而	61670	post	a
 kuea	0	转而	61670	post	e
@@ -498,11 +491,11 @@ mte	0	某人	120960	post	i
 mtei	0	某人	120960	post	e
 mteie	0	某人	120960	post	e
 mteiee	0	某人	120960	post	-
-n	0	你让	50660	post	-
 n	0	男人	500958	post	u
 n	0	女人	500957	post	i
 n	0	那人	186340	post	a
 n	0	能让	99999	post	o
+n	0	你让	50660	post	-
 na	0	那人	186340	post	a
 naa	0	那人	186340	post	e
 naae	0	那人	186340	post	a
@@ -535,7 +528,6 @@ peo	0	旁人	51965	post	e
 peoe	0	旁人	51965	post	o
 peoeo	0	旁人	51965	post	e
 peoeoe	0	旁人	51965	post	-
-ph	0	派人	112150	post	a
 ph	0	快而	90	post	o
 pha	0	派人	112150	post	u
 phau	0	派人	112150	post	u
@@ -580,7 +572,6 @@ quo	0	前人	59740	post	u
 quou	0	前人	59740	post	u
 quouu	0	前人	59740	post	i
 quouui	0	前人	59740	post	-
-r	0	让人	500554	post	-
 r	0	然而	500724	post	u
 r	0	俄而	999	post	o
 rd	0	让人	500554	post	o
@@ -612,7 +603,7 @@ ruu	0	然而	500724	post	a
 ruua	0	然而	500724	post	o
 ruuao	0	然而	500724	post	o
 ruuaoo	0	然而	500724	post	-
-s	0	诗人	287685	post	-
+s	0	使人	340585	post	-
 s	0	时而	7777	post	-
 s	0	甚而	6940	post	-
 s	0	生而	222	post	-
@@ -658,7 +649,6 @@ ske	0	甚而	6940	post	i
 skei	0	甚而	6940	post	u
 skeiu	0	甚而	6940	post	o
 skeiuo	0	甚而	6940	post	-
-sl	0	圣人	100240	post	a
 sl	0	胜而	111	post	u
 sla	0	圣人	100240	post	o
 slao	0	圣人	100240	post	e
@@ -673,7 +663,6 @@ smu	0	生而	222	post	e
 smue	0	生而	222	post	e
 smuee	0	生而	222	post	i
 smueei	0	生而	222	post	-
-sr	0	使人	340585	post	i
 sr	0	时而	7777	post	o
 sr	0	始而	11	post	a
 sra	0	始而	11	post	u
@@ -730,8 +719,8 @@ tzi	0	他人	500421	post	a
 tzia	0	他人	500421	post	i
 tziai	0	他人	500421	post	a
 tziaia	0	他人	500421	post	-
-v	0	出让	170850	post	-
 v	0	成人	392220	post	o
+v	0	出让	170850	post	-
 v	0	超人	90190	post	-
 v	0	常人	75020	post	e
 ve	0	常人	75020	post	i
@@ -834,7 +823,6 @@ xuo	0	显而	1	post	i
 xuoi	0	显而	1	post	i
 xuoii	0	显而	1	post	i
 xuoiii	0	显而	1	post	-
-xw	0	小人	118415	post	-
 xw	0	小而	30460	post	i
 xwi	0	小而	30460	post	u
 xwiu	0	小而	30460	post	o
@@ -898,7 +886,6 @@ yoa	0	也让	137820	post	i
 yoai	0	也让	137820	post	a
 yoaia	0	也让	137820	post	a
 yoaiaa	0	也让	137820	post	-
-yr	0	蚁人	99999	post	i
 yr	0	已而	8605	post	a
 yra	0	已而	8605	post	e
 yrae	0	已而	8605	post	a

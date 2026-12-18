@@ -1,5 +1,5 @@
 # input	tier	text	weight	direction	next_keys
-b	0	版面	255710	post	u
+b	0	表面	500354	post	-
 b	0	并没	127260	post	-
 bab	1	爸爸们	100	post	a
 baba	1	爸爸们	100	post	u
@@ -1396,7 +1396,6 @@ cly	2	糙老爷们	100	post	o
 clyo	2	糙老爷们	100	post	o
 clyoo	2	糙老爷们	100	post	u
 clyoou	2	糙老爷们	100	post	-
-cm	0	三面	52270	post	e
 cm	0	虽没	5940	post	o
 cm	1	村民们	40055	post	-
 cme	0	三面	52270	post	e
@@ -1686,7 +1685,7 @@ czsti	1	撒手没	100	post	i
 czstii	1	撒手没	100	post	-
 czsyu	1	松鼠们	100	post	e
 czsyue	1	松鼠们	100	post	-
-d	0	店面	139020	post	-
+d	0	地面	479450	post	-
 d	0	都没	344395	post	-
 d	0	但没	144040	post	-
 d	0	到没	11730	post	-
@@ -3389,7 +3388,7 @@ dzwie	2	带走我们	100	post	e
 dzwiee	2	带走我们	100	post	-
 dzwiu	2	得罪我们	100	post	i
 dzwiui	2	得罪我们	100	post	-
-f	0	封面	144115	post	-
+f	0	方面	501743	post	-
 f	0	分没	5555	post	-
 f	0	凡没	2610	post	u
 fabb	3	粉丝宝宝们	100	post	o
@@ -5616,7 +5615,7 @@ gzzra	1	公子们	100	post	u
 gzzrau	1	公子们	100	post	-
 gzzvu	2	狗崽子们	100	post	i
 gzzvui	2	狗崽子们	100	post	-
-h	0	画面	500346	post	a
+h	0	后面	500368	post	-
 h	0	还没	500301	post	-
 h	0	好没	7155	post	-
 h	0	很没	3333	post	i
@@ -6740,7 +6739,7 @@ hzuioe	1	皇族们	100	post	-
 hzy	1	花友们	100	post	-
 hzyte	1	花友们	100	post	i
 hzytei	1	花友们	100	post	-
-j	0	局面	454590	post	i
+j	0	界面	500298	post	-
 j	0	姐们	7700	post	o
 jadr	3	家乡的人们	100	post	o
 jadro	3	家乡的人们	100	post	i
@@ -8382,7 +8381,7 @@ jzw	1	家委们	100	post	o
 jzwo	1	家委们	100	post	u
 jzwou	1	家委们	100	post	o
 jzwouo	1	家委们	100	post	-
-k	0	桌面	285605	post	-
+k	0	正面	290555	post	-
 k	0	真没	21275	post	-
 k	0	涨没	2222	post	e
 k	0	准没	1285	post	i
@@ -9561,9 +9560,9 @@ kzwii	2	指责我们	100	post	e
 kzwii	2	住在我们	100	post	e
 kzwiie	2	指责我们	100	post	-
 kzwiie	2	住在我们	100	post	-
-l	0	两面	58130	post	e
 l	0	里面	500615	post	-
 l	0	路面	165960	post	-
+l	0	两面	58130	post	e
 lag	2	老戏骨们	100	post	u
 lagu	2	老戏骨们	100	post	o
 laguo	2	老戏骨们	100	post	i
@@ -12593,7 +12592,6 @@ nqwiu	1	拿我们	339	post	i
 nqwiui	1	拿我们	339	post	-
 nqyyo	3	年轻演员们	100	post	e
 nqyyoe	3	年轻演员们	100	post	-
-nr	0	你没	89005	post	-
 nr	0	你们	501135	post	i
 nr	1	男人们	43865	post	-
 nr	1	女人们	35260	post	a
@@ -14840,7 +14838,6 @@ qtytee	1	球友们	100	post	-
 qtyu	1	球员们	100	post	o
 qtyuo	1	球员们	100	post	e
 qtyuoe	1	球员们	100	post	-
-qu	0	前面	500340	post	o
 qu	0	全没	6680	post	i
 qub	1	前辈们	9540	post	-
 qubl	1	前辈们	9540	post	i
@@ -15581,7 +15578,7 @@ rzuaai	1	儿子们	100	post	-
 rzy	1	阿姨们	100	post	-
 rzyra	1	阿姨们	100	post	a
 rzyraa	1	阿姨们	100	post	-
-s	0	双面	73335	post	-
+s	0	上面	500494	post	-
 s	0	谁们	3333	post	o
 sadr	3	身边的人们	100	post	u
 sadr	3	失败的人们	100	post	u
@@ -15701,7 +15698,6 @@ scyuoi	1	伤员们	100	post	-
 scz	1	双子们	100	post	-
 sczra	1	双子们	100	post	a
 sczraa	1	双子们	100	post	-
-sd	0	上面	500494	post	-
 sd	0	尚没	1875	post	i
 sd	1	师弟们	100	post	-
 sda	1	收到没	100	post	i
@@ -17984,8 +17980,8 @@ tyw	1	图我们	1111	post	i
 tywi	1	图我们	1111	post	u
 tywiu	1	图我们	1111	post	i
 tywiui	1	图我们	1111	post	-
-tz	0	她们	50040	post	a
 tz	0	他们	504296	post	i
+tz	0	她们	50040	post	a
 tz	0	它们	5006	post	o
 tz	1	铁子们	100	post	-
 tz	1	筒子们	100	post	u
@@ -19107,7 +19103,6 @@ whyuiu	1	外援们	100	post	-
 whz	2	问孩子们	100	post	-
 whzro	2	问孩子们	100	post	a
 whzroa	2	问孩子们	100	post	-
-wi	0	我没	205370	post	-
 wi	0	我们	509405	post	u
 wic	1	我从没	125	post	-
 wic	1	我才没	100	post	-
@@ -21838,7 +21833,7 @@ xzueoa	1	先祖们	100	post	-
 xzz	2	小崽子们	100	post	-
 xzzvi	2	小崽子们	100	post	i
 xzzvii	2	小崽子们	100	post	-
-y	0	一面	472825	post	-
+y	0	页面	500944	post	-
 y	0	爷们	18560	post	o
 ya	0	用没	3333	post	u
 yad	2	一丝都没	100	post	e
@@ -22491,20 +22486,15 @@ ylwiee	2	原来我们	100	post	-
 yly	2	越来越没	399	post	-
 ylyle	2	越来越没	399	post	e
 ylylee	2	越来越没	399	post	-
-ym	0	淹没	59205	post	a
 ym	1	影迷们	4475	post	o
 ym	1	移民们	100	post	u
 ym	1	玉米们	100	post	e
 ym	1	烟民们	100	post	o
-ym	1	渔民们	100	post	-
-ym	1	孕妈们	100	post	-
-yma	0	淹没	59205	post	e
+ym	1	渔民们	100	post	a
+ym	1	孕妈们	100	post	a
 yma	1	渔民们	100	post	u
 yma	1	孕妈们	100	post	u
 yma	1	姨妈们	100	post	u
-ymae	0	淹没	59205	post	u
-ymaeu	0	淹没	59205	post	o
-ymaeuo	0	淹没	59205	post	-
 ymau	1	渔民们	100	post	a
 ymau	1	孕妈们	100	post	a
 ymau	1	姨妈们	100	post	a
@@ -22586,7 +22576,6 @@ ynllei	1	英烈们	100	post	-
 ynx	1	英雄们	100	post	-
 ynxqe	1	英雄们	100	post	i
 ynxqei	1	英雄们	100	post	-
-yo	0	也没	500255	post	a
 yo	0	爷们	18560	post	u
 yoa	0	也没	500255	post	i
 yoai	0	也没	500255	post	a

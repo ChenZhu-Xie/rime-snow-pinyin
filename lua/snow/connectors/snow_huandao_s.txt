@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
+b	0	不说	224225	post	-
 b	0	不时	132260	post	-
 b	0	报时	16565	post	-
 b	0	彼时	12120	post	-
 b	0	半时	11470	post	-
 b	0	八时	4440	post	-
-b	0	背时	2200	post	-
 bad	2	悲剧的是	100	post	i
 badi	2	悲剧的是	100	post	e
 badie	2	悲剧的是	100	post	u
@@ -545,7 +545,6 @@ bgyoee	2	不过也是	154	post	-
 bgz	2	不工作时	100	post	-
 bgzke	2	不工作时	100	post	e
 bgzkee	2	不工作时	100	post	-
-bh	0	不说	224225	post	-
 bh	0	不时	132260	post	e
 bh	1	辩护时	1090	post	o
 bh	1	爆红时	100	post	o
@@ -1371,7 +1370,6 @@ bnw	2	不宁唯是	100	post	o
 bnwo	2	不宁唯是	100	post	e
 bnwoe	2	不宁唯是	100	post	o
 bnwoeo	2	不宁唯是	100	post	-
-bo	0	别说	83875	post	-
 bo	0	别是	17430	post	o
 bob	2	不是不是	9999	post	e
 bob	2	毕竟不是	100	post	e
@@ -2357,12 +2355,12 @@ bzyve	2	不在一时	100	post	e
 bzyvee	2	不在一时	100	post	-
 bzywo	3	别自以为是	100	post	u
 bzywou	3	别自以为是	100	post	-
-c	0	曾说	68815	post	-
 c	0	此时	500468	post	-
 c	0	随时	500372	post	o
 c	0	岁时	118095	post	-
 c	0	四时	31920	post	-
 c	0	死时	11945	post	-
+c	0	三时	8430	post	-
 cab	1	送别时	100	post	o
 cabo	1	送别时	100	post	o
 caboo	1	送别时	100	post	o
@@ -2999,7 +2997,6 @@ clrkau	1	脆弱时	100	post	-
 cls	1	测试时	100	post	-
 clsfo	1	测试时	100	post	a
 clsfoa	1	测试时	100	post	-
-cm	0	虽说	110245	post	-
 cm	0	三时	8430	post	e
 cm	1	扫描时	100	post	i
 cm	1	扫墓时	100	post	i
@@ -3648,9 +3645,9 @@ czjxai	1	撒娇时	100	post	-
 czx	1	仨小时	100	post	-
 czxwi	1	仨小时	100	post	i
 czxwii	1	仨小时	100	post	-
-d	0	定时	158010	post	-
 d	0	当时	500970	post	-
 d	0	顿时	262775	post	-
+d	0	定时	158010	post	-
 d	0	多时	43425	post	-
 d	0	短时	19475	post	u
 d	0	大时	18280	post	a
@@ -3840,7 +3837,6 @@ daz	2	带孩子时	100	post	e
 daze	2	带孩子时	100	post	i
 dazei	2	带孩子时	100	post	a
 dazeia	2	带孩子时	100	post	-
-db	0	都说	229285	post	-
 db	0	都是	502130	post	u
 db	1	道别时	100	post	o
 db	1	答辩时	100	post	-
@@ -4578,7 +4574,6 @@ diyue	2	独步一时	100	post	e
 diyuee	2	独步一时	100	post	-
 diyuu	2	的作用是	100	post	u
 diyuuu	2	的作用是	100	post	-
-dj	0	诞生	250080	post	o
 dj	0	但是	502944	post	i
 dj	1	倒计时	37685	post	-
 dj	1	东晋时	1260	post	e
@@ -5005,7 +5000,6 @@ dmveea	1	登场时	100	post	-
 dmw	1	单位时	122	post	-
 dmwli	1	单位时	122	post	o
 dmwlio	1	单位时	122	post	-
-dn	0	多说	64170	post	-
 dn	0	多时	43425	post	u
 dn	1	到那时	20365	post	e
 dn	1	但那时	7720	post	i
@@ -9374,7 +9368,6 @@ gzyqee	3	刚在一起时	100	post	-
 gzz	1	工作时	113760	post	-
 gzzki	1	工作时	113760	post	e
 gzzkie	1	工作时	113760	post	-
-h	0	话说	172520	post	a
 h	0	何时	188975	post	o
 h	0	耗时	38120	post	-
 h	0	合时	5000	post	o
@@ -10188,7 +10181,6 @@ hkzjee	1	或暂时	6540	post	-
 hkzo	2	后者则是	100	post	u
 hkzou	2	后者则是	100	post	u
 hkzouu	2	后者则是	100	post	-
-hl	0	会说	128080	post	-
 hl	0	会是	238820	post	i
 hl	1	回来时	17635	post	-
 hl	1	花落时	163	post	-
@@ -10563,7 +10555,6 @@ hoz	1	合作时	100	post	-
 hozk	1	合作时	100	post	i
 hozki	1	合作时	100	post	i
 hozkii	1	合作时	100	post	-
-hp	0	还说	121855	post	-
 hp	0	还是	502434	post	e
 hp	1	花开时	100	post	i
 hp	1	烘烤时	100	post	o
@@ -11230,12 +11221,12 @@ hzxxaa	3	孩子学习时	100	post	-
 hzy	2	孩子一时	100	post	-
 hzyva	2	孩子一时	100	post	a
 hzyvaa	2	孩子一时	100	post	-
-j	0	解说	111065	post	o
 j	0	及时	501095	post	-
 j	0	届时	196685	post	-
 j	0	计时	55800	post	-
 j	0	几时	34870	post	-
 j	0	旧时	26725	post	-
+j	0	即时	22222	post	-
 jab	2	绝对不是	43080	post	a
 jaba	2	绝对不是	43080	post	o
 jabao	2	绝对不是	43080	post	e
@@ -11312,7 +11303,6 @@ jax	2	就好像是	161	post	o
 jaxo	2	就好像是	161	post	u
 jaxou	2	就好像是	161	post	i
 jaxoui	2	就好像是	161	post	-
-jb	0	今生	91680	post	-
 jb	0	今时	4100	post	i
 jb	1	搅拌时	100	post	-
 jb	1	加班时	100	post	a
@@ -11879,7 +11869,6 @@ jfyfoo	1	记忆时	100	post	-
 jfz	1	祭祖时	100	post	-
 jfzyo	1	祭祖时	100	post	u
 jfzyou	1	祭祖时	100	post	-
-jg	0	就说	192065	post	-
 jg	0	旧时	26725	post	i
 jg	1	进宫时	100	post	e
 jg	1	竣工时	100	post	-
@@ -12365,7 +12354,6 @@ jjyfoa	1	建议时	100	post	-
 jjz	1	建造时	100	post	-
 jjzsu	1	建造时	100	post	a
 jjzsua	1	建造时	100	post	-
-jk	0	据说	343150	post	-
 jk	0	竟是	123370	post	o
 jk	0	净是	44910	post	o
 jk	0	具是	8999	post	i
@@ -13850,7 +13838,6 @@ jzyvue	2	急在一时	100	post	-
 jzz	1	加载时	100	post	-
 jzzhu	1	加载时	100	post	a
 jzzhua	1	加载时	100	post	-
-k	0	众生	234840	post	a
 k	0	这时	500500	post	-
 k	0	之时	308510	post	-
 k	0	战时	238659	post	-
@@ -16133,7 +16120,6 @@ kywooa	2	只以为是	100	post	-
 kyy	1	主要是	500434	post	-
 kyyse	1	主要是	500434	post	o
 kyyseo	1	主要是	500434	post	-
-kz	0	终生	103590	post	-
 kz	0	终是	15025	post	a
 kz	1	制作时	1180	post	u
 kz	1	转载时	100	post	e
@@ -16224,12 +16210,12 @@ kzwyui	1	中午时	100	post	-
 kzy	1	终有时	100	post	-
 kzyte	1	终有时	100	post	a
 kzytea	1	终有时	100	post	-
-l	0	来时	79775	post	-
+l	0	来说	501060	post	-
 l	0	临时	500283	post	-
 l	0	历时	122430	post	-
+l	0	来时	79775	post	-
 l	0	立时	67375	post	-
 l	0	零时	25070	post	i
-l	0	六时	7215	post	-
 lac	2	老子才是	100	post	u
 lacu	2	老子才是	100	post	i
 lacui	2	老子才是	100	post	e
@@ -17531,7 +17517,7 @@ lzsmu	1	拉升时	100	post	i
 lzsmui	1	拉升时	100	post	-
 lzsni	1	拉伸时	100	post	i
 lzsnii	1	拉伸时	100	post	-
-m	0	没说	57950	post	-
+m	0	陌生	163825	post	-
 m	0	忙时	5885	post	e
 m	0	某时	5780	post	-
 m	0	每时	3200	post	o
@@ -19475,7 +19461,6 @@ nnueau	1	牛奶是	100	post	-
 nny	2	那你要是	100	post	-
 nnysa	2	那你要是	100	post	i
 nnysai	2	那你要是	100	post	-
-no	0	能说	103515	post	-
 no	0	能是	5555	post	a
 noa	0	能是	5555	post	o
 noao	0	能是	5555	post	u
@@ -19689,7 +19674,6 @@ nqxmio	1	哪些是	100	post	-
 nqxu	1	农闲时	100	post	o
 nqxuo	1	农闲时	100	post	o
 nqxuoo	1	农闲时	100	post	-
-nr	0	你说	394450	post	-
 nr	0	你是	500439	post	i
 nr	1	内容时	76	post	-
 nra	1	女人是	42810	post	u
@@ -19863,7 +19847,6 @@ ntnpau	1	牛奶是	100	post	-
 nts	1	牛市时	100	post	-
 ntsfo	1	牛市时	100	post	u
 ntsfou	1	牛市时	100	post	-
-nu	0	男生	316715	post	i
 nu	0	年时	444	post	u
 nub	2	那我不是	101	post	a
 nub	2	哪都不是	100	post	o
@@ -21345,7 +21328,6 @@ pnshi	3	可那时候是	222	post	a
 pnshia	3	可那时候是	222	post	-
 pnybe	3	可你又不是	100	post	i
 pnybei	3	可你又不是	100	post	-
-po	0	可说	50980	post	-
 po	0	可是	501044	post	e
 pob	1	陪伴时	100	post	-
 pob	2	肯定不是	16035	post	i
@@ -23761,7 +23743,7 @@ qzyae	2	其作用是	100	post	i
 qzyaei	2	其作用是	100	post	-
 qzyvu	2	千载一时	290	post	u
 qzyvuu	2	千载一时	290	post	-
-r	0	人说	275570	post	-
+r	0	人生	500521	post	-
 r	0	按时	186790	post	-
 r	0	儿时	44385	post	-
 r	0	二时	8055	post	a
@@ -24135,7 +24117,6 @@ rhyteu	1	爱有时	100	post	-
 rhyu	1	入园时	100	post	i
 rhyui	1	入园时	100	post	u
 rhyuiu	1	入园时	100	post	-
-ri	0	人生	500521	post	-
 ri	0	人是	369325	post	i
 rib	1	任弼时	5795	post	-
 rib	2	如果不是	122430	post	a
@@ -24601,7 +24582,6 @@ rpuooe	1	入库时	100	post	-
 rpx	2	安培小时	150	post	-
 rpxwo	2	安培小时	150	post	e
 rpxwoe	2	安培小时	150	post	-
-rq	0	而生	90080	post	-
 rq	0	儿时	44385	post	u
 rq	1	安全时	100	post	o
 rq	1	入侵时	100	post	-
@@ -25067,12 +25047,12 @@ rzsjo	3	人在睡觉时	100	post	e
 rzsjoe	3	人在睡觉时	100	post	-
 rzsmi	3	人在睡眠时	100	post	e
 rzsmie	3	人在睡眠时	100	post	-
-s	0	是说	203890	post	-
 s	0	实时	372365	post	-
 s	0	适时	177885	post	-
 s	0	时时	124830	post	-
 s	0	申时	33333	post	-
 s	0	瞬时	28475	post	-
+s	0	省时	24015	post	o
 sa	0	霎时	10360	post	e
 sab	2	谁又不是	100	post	o
 sab	2	谁也不是	100	post	o
@@ -26545,7 +26525,6 @@ smyko	1	生育时	100	post	u
 smykou	1	生育时	100	post	-
 smyri	2	使民以时	320	post	a
 smyria	2	使民以时	320	post	-
-sn	0	书生	110585	post	a
 sn	0	申时	33333	post	i
 sn	0	说时	7080	post	o
 sn	1	少年时	13540	post	-
@@ -26644,7 +26623,6 @@ snyla	1	输液时	100	post	e
 snylae	1	输液时	100	post	-
 snylo	1	深夜时	100	post	a
 snyloa	1	深夜时	100	post	-
-so	0	谁说	65215	post	-
 so	0	省时	24015	post	i
 sob	1	谁不是	100	post	-
 sob	2	事情不是	451	post	e
@@ -27764,7 +27742,6 @@ szxooa	1	刷学时	134	post	-
 szy	1	刷牙时	100	post	-
 szyqe	1	刷牙时	100	post	a
 szyqea	1	刷牙时	100	post	-
-t	0	他说	500480	post	-
 t	0	同时	503344	post	-
 t	0	天时	48085	post	-
 tafs	3	添加辅食时	100	post	a
@@ -28421,7 +28398,6 @@ tlxbia	1	退休时	100	post	-
 tly	1	退役时	100	post	-
 tlyfu	1	退役时	100	post	a
 tlyfua	1	退役时	100	post	-
-tm	0	天生	208920	post	-
 tm	0	天时	48085	post	e
 tm	1	天美时	340	post	-
 tm	1	涂抹时	100	post	a
@@ -29265,7 +29241,6 @@ tyyoi	2	同样也是	100	post	e
 tyyoie	2	同样也是	100	post	-
 tyyve	1	图一时	100	post	i
 tyyvei	1	图一时	100	post	-
-tz	0	她说	418075	post	-
 tz	0	他是	500307	post	i
 tz	0	她是	350895	post	a
 tz	0	它是	100307	post	o
@@ -29594,7 +29569,6 @@ vdyuei	2	超低延时	100	post	-
 vdz	1	创作时	100	post	-
 vdzki	1	创作时	100	post	i
 vdzkii	1	创作时	100	post	-
-ve	0	常说	95795	post	-
 ve	0	长时	15485	post	u
 vebj	3	处理不及时	100	post	u
 vebju	3	处理不及时	100	post	u
@@ -30166,7 +30140,6 @@ vmyvo	1	穿衣时	100	post	o
 vmyvoo	1	穿衣时	100	post	-
 vmzwu	3	出门在外时	100	post	o
 vmzwuo	3	出门在外时	100	post	-
-vn	0	出生	386065	post	a
 vn	0	初时	11	post	o
 vn	1	承诺时	100	post	-
 vn	1	成年时	100	post	e
@@ -31433,7 +31406,6 @@ wdyou	2	我的也是	2850	post	u
 wdyouu	2	我的也是	2850	post	-
 wdyve	2	万代一时	100	post	i
 wdyvei	2	万代一时	100	post	-
-we	0	往生	52920	post	-
 we	0	往时	1785	post	u
 web	2	无一不是	13615	post	e
 web	2	我可不是	6220	post	u
@@ -31663,7 +31635,6 @@ whxdu	2	我好像是	100	post	a
 whxdua	2	我好像是	100	post	-
 whywo	3	我还以为是	100	post	e
 whywoe	3	我还以为是	100	post	-
-wi	0	我说	500362	post	-
 wi	0	我是	500692	post	u
 wib	1	吻别时	100	post	o
 wib	2	完全不是	8070	post	-
@@ -34146,7 +34117,6 @@ xluie	1	向来是	14610	post	o
 xluieo	1	向来是	14610	post	-
 xlwse	3	闲来无事时	100	post	e
 xlwsee	3	闲来无事时	100	post	-
-xm	0	先生	501152	post	-
 xm	0	先是	138540	post	u
 xm	1	谢幕时	100	post	o
 xm	1	项目时	75	post	e
@@ -35232,12 +35202,12 @@ xzwvee	3	现在完成时	1810	post	-
 xzy	2	写作业时	100	post	-
 xzylo	2	写作业时	100	post	i
 xzyloi	2	写作业时	100	post	-
-y	0	一生	467705	post	-
 y	0	有时	500420	post	-
 y	0	一时	343745	post	-
 y	0	用时	72790	post	a
 y	0	延时	70195	post	u
 y	0	幼时	12900	post	-
+y	0	应时	10330	post	-
 ya	0	用时	72790	post	u
 yab	2	已经不是	55660	post	a
 yaba	2	已经不是	55660	post	a
@@ -35894,7 +35864,6 @@ yfwlai	2	以非为是	100	post	-
 yfy	1	抑郁时	100	post	-
 yfyke	1	抑郁时	100	post	i
 yfykei	1	抑郁时	100	post	-
-yg	0	又说	124845	post	-
 yg	0	幼时	12900	post	a
 yg	1	已过时	100	post	-
 yga	0	幼时	12900	post	a
@@ -36706,7 +36675,6 @@ ynjreu	2	一年级时	100	post	-
 ynr	1	婴儿时	100	post	-
 ynrqu	1	婴儿时	100	post	a
 ynrqua	1	婴儿时	100	post	-
-yo	0	也说	117910	post	-
 yo	0	也是	502261	post	a
 yoa	0	也是	502261	post	i
 yoai	0	也是	502261	post	a
@@ -37224,7 +37192,6 @@ yryuau	2	幼儿园时	100	post	-
 yrz	1	移栽时	100	post	-
 yrzbu	1	移栽时	100	post	u
 yrzbuu	1	移栽时	100	post	-
-ys	0	要说	152040	post	-
 ys	0	要是	451000	post	e
 ys	1	一霎时	1325	post	-
 ys	1	验收时	100	post	a
@@ -38084,7 +38051,6 @@ yzyte	1	拥有时	100	post	i
 yzytei	1	拥有时	100	post	-
 yzyvu	2	用在一时	100	post	e
 yzyvue	2	用在一时	100	post	-
-z	0	再生	172515	post	-
 z	0	暂时	500254	post	-
 z	0	走时	20430	post	-
 z	0	子时	18700	post	-

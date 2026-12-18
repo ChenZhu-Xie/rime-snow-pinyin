@@ -125,12 +125,12 @@ hzi	0	花色	52770	post	i
 hzii	0	花色	52770	post	i
 hziii	0	花色	52770	post	u
 hziiiu	0	花色	52770	post	-
-j	0	就从	96770	post	-
 j	0	角色	500401	post	o
 j	0	几次	337320	post	-
 j	0	金色	175515	post	-
 j	0	景色	146635	post	i
 j	0	将从	127955	post	-
+j	0	就从	96770	post	-
 jb	0	金色	175515	post	i
 jbi	0	金色	175515	post	o
 jbio	0	金色	175515	post	o
@@ -213,9 +213,9 @@ mou	0	每次	500460	post	e
 moue	0	每次	500460	post	a
 mouea	0	每次	500460	post	a
 moueaa	0	每次	500460	post	-
-n	0	你从	64800	post	-
 n	0	能从	136505	post	o
 n	0	那次	95055	post	a
+n	0	你从	64800	post	-
 na	0	那次	95055	post	a
 naa	0	那次	95055	post	e
 naae	0	那次	95055	post	a
@@ -271,8 +271,8 @@ rua	0	染色	78515	post	u
 ruau	0	染色	78515	post	e
 ruaue	0	染色	78515	post	e
 ruauee	0	染色	78515	post	-
-s	0	是从	500322	post	-
 s	0	首次	500369	post	-
+s	0	是从	500322	post	-
 s	0	上次	295115	post	-
 s	0	神色	121910	post	i
 s	0	数次	67520	post	-

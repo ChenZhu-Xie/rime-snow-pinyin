@@ -1,5 +1,5 @@
 # input	tier	text	weight	direction	next_keys
-b	0	伴着	50225	post	-
+b	0	抱着	273020	post	-
 b	0	把这	164745	post	-
 b	0	比这	44005	post	-
 b	0	被这	40280	post	-
@@ -123,6 +123,7 @@ bzw	2	不在我这	266	post	i
 bzwi	2	不在我这	266	post	e
 bzwie	2	不在我这	266	post	e
 bzwiee	2	不在我这	266	post	-
+c	0	随着	501068	post	o
 c	0	从这	181525	post	-
 c	0	送这	1111	post	a
 ca	0	送这	1111	post	o
@@ -151,7 +152,6 @@ coa	0	随着	501068	post	i
 coai	0	随着	501068	post	e
 coaie	0	随着	501068	post	u
 coaieu	0	随着	501068	post	-
-cq	0	从中	325140	post	-
 cq	0	从这	181525	post	i
 cqi	0	从这	181525	post	i
 cqii	0	从这	181525	post	i
@@ -244,7 +244,6 @@ dni	0	盯着	201140	post	a
 dnia	0	盯着	201140	post	e
 dniae	0	盯着	201140	post	i
 dniaei	0	盯着	201140	post	-
-do	0	等着	189325	post	-
 do	0	等这	8340	post	u
 dou	0	等这	8340	post	e
 doue	0	等这	8340	post	e
@@ -287,9 +286,8 @@ dzw	2	都在我这	100	post	i
 dzwi	2	都在我这	100	post	u
 dzwiu	2	都在我这	100	post	e
 dzwiue	2	都在我这	100	post	-
-f	0	风中	56575	post	-
+f	0	放着	75525	post	-
 f	0	放这	5170	post	-
-fd	0	放着	75525	post	-
 fd	0	放这	5170	post	o
 fdn	1	放你这	100	post	-
 fdnri	1	放你这	100	post	o
@@ -358,7 +356,6 @@ gmi	0	搁这	9999	post	u
 gmiu	0	搁这	9999	post	o
 gmiuo	0	搁这	9999	post	i
 gmiuoi	0	搁这	9999	post	-
-gn	0	跟着	340140	post	-
 gn	0	跟这	22370	post	o
 gno	0	跟这	22370	post	i
 gnoi	0	跟这	22370	post	a
@@ -639,7 +636,6 @@ krx	1	执行这	176	post	i
 krxi	1	执行这	176	post	u
 krxiu	1	执行这	176	post	i
 krxiui	1	执行这	176	post	-
-ks	0	照着	51425	post	-
 ks	0	照这	9999	post	o
 ks	1	只是这	9999	post	-
 ks	1	正是这	1180	post	e
@@ -670,7 +666,7 @@ kzi	1	住在这	11231	post	o
 kzio	1	住在这	11231	post	e
 kzioe	1	住在这	11231	post	u
 kzioeu	1	住在这	11231	post	-
-l	0	留着	62055	post	-
+l	0	拉着	141125	post	-
 l	0	来这	28785	post	-
 l	0	了这	9999	post	-
 l	0	离这	3333	post	-
@@ -921,6 +917,7 @@ nziueu	1	你在这	100	post	-
 nzz	2	你咋在这	100	post	-
 nzzhi	2	你咋在这	100	post	o
 nzzhio	2	你咋在这	100	post	-
+p	0	看着	500560	post	-
 p	0	看这	63230	post	-
 p	0	靠这	15435	post	-
 pb	0	开着	97060	post	e
@@ -966,7 +963,6 @@ pii	0	凭着	105545	post	u
 piiu	0	凭着	105545	post	u
 piiuu	0	凭着	105545	post	a
 piiuua	0	凭着	105545	post	-
-pj	0	看着	500560	post	-
 pj	0	看这	63230	post	i
 pjd	1	看到这	100	post	-
 pjdse	1	看到这	100	post	i
@@ -996,7 +992,6 @@ ppv	1	品尝这	2121	post	e
 ppve	1	品尝这	2121	post	i
 ppvei	1	品尝这	2121	post	o
 ppveio	1	品尝这	2121	post	-
-ps	0	靠着	67465	post	-
 ps	0	靠这	15435	post	u
 psu	0	靠这	15435	post	e
 psue	0	靠这	15435	post	i
@@ -1077,7 +1072,6 @@ qwi	0	瞧这	5975	post	a
 qwia	0	瞧这	5975	post	i
 qwiai	0	瞧这	5975	post	o
 qwiaio	0	瞧这	5975	post	-
-r	0	人中	103950	post	i
 r	0	而这	270265	post	-
 r	0	让这	44865	post	-
 r	0	按这	5555	post	-
@@ -1094,7 +1088,6 @@ rdoaie	0	让这	44865	post	-
 ri	0	人中	103950	post	i
 rii	0	人中	103950	post	i
 riii	0	人中	103950	post	-
-rj	0	暗中	73520	post	o
 rj	0	按这	5555	post	i
 rj	1	如今这	100	post	a
 rja	1	如今这	100	post	u
@@ -1262,7 +1255,6 @@ tud	1	填到这	100	post	-
 tuds	1	填到这	100	post	e
 tudse	1	填到这	100	post	e
 tudsee	1	填到这	100	post	-
-ty	0	图中	81105	post	-
 ty	0	图这	111	post	i
 tyi	0	图这	111	post	a
 tyia	0	图这	111	post	u
@@ -1383,7 +1375,6 @@ wizheu	1	我在这	9999	post	-
 wjh	2	我就会这	100	post	-
 wjhlu	2	我就会这	100	post	o
 wjhluo	2	我就会这	100	post	-
-wk	0	握着	68985	post	i
 wk	0	问这	13050	post	o
 wki	0	握着	68985	post	u
 wkiu	0	握着	68985	post	a
@@ -1434,7 +1425,6 @@ xclpe	2	下次来这	100	post	o
 xclpeo	2	下次来这	100	post	-
 xclwu	3	下次来我这	100	post	o
 xclwuo	3	下次来我这	100	post	-
-xd	0	向着	98355	post	-
 xd	0	向这	18500	post	u
 xd	1	想到这	100	post	e
 xd	1	写到这	100	post	o
@@ -1573,7 +1563,6 @@ yzu	1	用在这	100	post	a
 yzua	1	用在这	100	post	e
 yzuae	1	用在这	100	post	u
 yzuaeu	1	用在这	100	post	-
-z	0	坐着	145710	post	-
 z	0	在这	500274	post	-
 z	0	咱这	5555	post	u
 z	0	走这	1111	post	-
@@ -1595,7 +1584,6 @@ zhw	1	在我这	100	post	i
 zhwi	1	在我这	100	post	u
 zhwiu	1	在我这	100	post	e
 zhwiue	1	在我这	100	post	-
-zk	0	做着	63135	post	-
 zk	0	做这	1111	post	i
 zkd	1	做到这	100	post	-
 zkdse	1	做到这	100	post	i
@@ -1631,7 +1619,6 @@ zsm	2	暂时没这	100	post	o
 zsmo	2	暂时没这	100	post	e
 zsmoe	2	暂时没这	100	post	o
 zsmoeo	2	暂时没这	100	post	-
-zt	0	走着	61605	post	-
 zt	0	走这	1111	post	e
 zte	0	走这	1111	post	o
 zteo	0	走这	1111	post	i

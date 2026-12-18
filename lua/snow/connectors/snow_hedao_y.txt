@@ -1,11 +1,10 @@
 # input	tier	text	weight	direction	next_keys
+b	0	把我	376965	post	-
 b	0	并未	263970	post	e
 b	0	必先	28410	post	i
 b	0	北外	11500	post	-
 b	0	不外	10490	post	u
 b	0	不先	9190	post	u
-b	0	编外	7240	post	-
-ba	0	把我	376965	post	-
 ba	0	把为	7805	post	i
 bah	2	布局海外	100	post	e
 bahe	2	布局海外	100	post	e
@@ -95,7 +94,6 @@ bbze	2	奔波在外	100	post	a
 bbzea	2	奔波在外	100	post	-
 bbzxe	2	奔波在外	100	post	a
 bbzxea	2	奔波在外	100	post	-
-bc	0	被我	121055	post	o
 bc	0	北外	11500	post	i
 bc	0	备些	2222	post	u
 bc	1	保存为	23465	post	e
@@ -234,7 +232,6 @@ bdze	2	不对在先	100	post	a
 bdzea	2	不对在先	100	post	-
 bdzxe	2	不对在先	100	post	a
 bdzxea	2	不对在先	100	post	-
-be	0	并为	164005	post	-
 be	0	并未	263970	post	o
 be	0	并先	3460	post	o
 bedw	3	不感到意外	100	post	e
@@ -499,7 +496,6 @@ bhwyii	2	保护优先	100	post	-
 bhx	2	不会成为	7920	post	-
 bhxje	2	不会成为	7920	post	i
 bhxjei	2	不会成为	7920	post	-
-bi	0	比我	192835	post	-
 bi	0	必先	28410	post	o
 bi	0	比外	2222	post	e
 bi	0	壁外	111	post	a
@@ -1063,7 +1059,6 @@ broaou	1	并认为	18275	post	-
 brx	2	被人称为	7315	post	-
 brxjo	2	被人称为	7315	post	i
 brxjoi	2	被人称为	7315	post	-
-bs	0	变为	205045	post	o
 bs	0	编外	7240	post	a
 bsa	0	编外	7240	post	a
 bsaa	0	编外	7240	post	o
@@ -1120,7 +1115,6 @@ bty	2	变态行为	720	post	e
 btye	2	变态行为	720	post	o
 btyeo	2	变态行为	720	post	e
 btyeoe	2	变态行为	720	post	-
-bu	0	不为	135060	post	-
 bu	0	不外	10490	post	e
 bu	0	不先	9190	post	e
 bud	1	不对外	100	post	-
@@ -1618,7 +1612,6 @@ bzvuee	1	表述为	66	post	-
 bzy	1	表现为	191490	post	-
 bzyse	1	表现为	191490	post	e
 bzysee	1	表现为	191490	post	-
-c	0	从我	157900	post	-
 c	0	此外	500594	post	i
 c	0	从未	200850	post	-
 c	0	从外	33750	post	-
@@ -2041,7 +2034,6 @@ d	0	但未	51310	post	o
 d	0	多些	36830	post	-
 d	0	到外	35475	post	-
 d	0	都未	32690	post	-
-da	0	打下	101270	post	i
 da	0	大外	2640	post	e
 da	0	大些	2251	post	e
 dad	1	大胆些	100	post	o
@@ -2234,7 +2226,6 @@ ddynue	2	胆大妄为	5090	post	-
 ddz	2	担当作为	100	post	-
 ddzki	2	担当作为	100	post	i
 ddzkii	2	担当作为	100	post	-
-de	0	定为	112855	post	o
 de	0	丁未	11470	post	e
 ded	1	订单为	2165	post	o
 dedo	1	订单为	2165	post	o
@@ -2503,7 +2494,6 @@ dhycuo	1	德为先	100	post	-
 dhye	1	的行为	100	post	u
 dhyeu	1	的行为	100	post	u
 dhyeuu	1	的行为	100	post	-
-di	0	地下	421645	post	-
 di	0	地外	5555	post	e
 di	0	堤外	131	post	e
 did	1	低调些	100	post	-
@@ -2561,7 +2551,6 @@ diz	2	担当作为	100	post	i
 dizi	2	担当作为	100	post	o
 dizio	2	担当作为	100	post	i
 dizioi	2	担当作为	100	post	-
-dj	0	等我	169890	post	-
 dj	0	等外	16190	post	u
 dj	1	邓稼先	5695	post	-
 dj	1	到郊外	3550	post	o
@@ -2627,7 +2616,6 @@ djy	2	登记行为	100	post	e
 djye	2	登记行为	100	post	a
 djyea	2	登记行为	100	post	o
 djyeao	2	登记行为	100	post	-
-dk	0	多为	180305	post	-
 dk	0	多些	36830	post	u
 dk	1	打快些	990	post	o
 dkb	1	多备些	100	post	-
@@ -2695,7 +2683,6 @@ dkygue	1	多想些	100	post	-
 dkz	1	多做些	100	post	-
 dkzku	1	多做些	100	post	i
 dkzkui	1	多做些	100	post	-
-dl	0	到我	209630	post	-
 dl	0	到外	35475	post	e
 dl	0	岛外	8055	post	u
 dl	0	道外	6050	post	o
@@ -2832,7 +2819,6 @@ dmw	1	懂一些	100	post	i
 dmwi	1	懂一些	100	post	o
 dmwio	1	懂一些	100	post	e
 dmwioe	1	懂一些	100	post	-
-dn	0	当我	294055	post	-
 dn	0	党外	28825	post	i
 dn	0	当先	28325	post	i
 dn	1	对那些	71585	post	a
@@ -3048,7 +3034,6 @@ droauo	1	都认为	74245	post	-
 drou	0	断为	1527	post	u
 drouu	0	断为	1527	post	u
 drouuu	0	断为	1527	post	-
-ds	0	殿下	64070	post	-
 ds	0	店外	8375	post	o
 ds	0	殿外	5245	post	a
 dsa	0	殿外	5245	post	e
@@ -3318,7 +3303,6 @@ dwze	2	大有作为	13150	post	e
 dwzee	2	大有作为	13150	post	-
 dwzke	2	大有作为	13150	post	e
 dwzkee	2	大有作为	13150	post	-
-dx	0	代为	88495	post	i
 dx	0	带些	12645	post	e
 dx	1	多穿些	100	post	o
 dx	1	多吃些	100	post	o
@@ -3357,7 +3341,6 @@ dxw	2	大出意外	100	post	i
 dxwi	2	大出意外	100	post	e
 dxwie	2	大出意外	100	post	a
 dxwiea	2	大出意外	100	post	-
-dy	0	都为	98425	post	-
 dy	0	都未	32690	post	u
 dy	0	都先	1180	post	u
 dy	1	德为先	100	post	o
@@ -3467,7 +3450,7 @@ dzwyoo	2	单字优先	100	post	-
 dzz	2	独自在外	100	post	-
 dzzxu	2	独自在外	100	post	u
 dzzxuu	2	独自在外	100	post	-
-f	0	取下	60465	post	-
+f	0	分为	500370	post	-
 f	0	请先	408355	post	e
 f	0	抢先	56060	post	-
 f	0	分外	41565	post	-
@@ -3668,7 +3651,6 @@ fczki	1	非作为	12	post	i
 fczkii	1	非作为	12	post	-
 fczxu	2	犯错在先	100	post	i
 fczxui	2	犯错在先	100	post	-
-fd	0	分为	500370	post	-
 fd	0	分外	41565	post	u
 fd	1	全党外	100	post	i
 fdb	1	分别为	295585	post	-
@@ -4063,7 +4045,6 @@ fhyei	2	侵害行为	3510	post	o
 fhyeio	2	侵害行为	3510	post	-
 fhyya	3	非婚性行为	435	post	u
 fhyyau	3	非婚性行为	435	post	-
-fi	0	旗下	169345	post	o
 fi	0	起先	21045	post	e
 fi	0	其外	13980	post	e
 fi	0	其先	7560	post	e
@@ -4455,7 +4436,6 @@ fmyeo	2	亲密行为	100	post	o
 fmyeoo	2	亲密行为	100	post	-
 fmyeu	2	负面行为	100	post	e
 fmyeue	2	负面行为	100	post	-
-fn	0	放下	218350	post	-
 fn	0	放些	10510	post	o
 fn	0	房外	6720	post	o
 fn	0	方外	3775	post	o
@@ -5442,12 +5422,12 @@ fzy	2	犯罪行为	41730	post	e
 fzye	2	犯罪行为	41730	post	u
 fzyeu	2	犯罪行为	41730	post	i
 fzyeui	2	犯罪行为	41730	post	-
-g	0	阁下	103185	post	-
 g	0	国外	500482	post	-
 g	0	格外	146970	post	-
 g	0	关外	23385	post	-
 g	0	高些	13610	post	-
 g	0	癸未	11150	post	-
+g	0	广外	7580	post	-
 gad	2	敢勇当先	100	post	a
 gada	2	敢勇当先	100	post	o
 gadao	2	敢勇当先	100	post	i
@@ -5514,7 +5494,6 @@ gby	2	改变行为	100	post	e
 gbye	2	改变行为	100	post	a
 gbyea	2	改变行为	100	post	o
 gbyeao	2	改变行为	100	post	-
-gc	0	给我	500468	post	-
 gc	0	给些	4285	post	a
 gca	0	给些	4285	post	a
 gcaa	0	给些	4285	post	i
@@ -6838,12 +6817,12 @@ gzzxe	2	更自在些	100	post	u
 gzzxe	2	工作在外	100	post	i
 gzzxei	2	工作在外	100	post	-
 gzzxeu	2	更自在些	100	post	-
-h	0	还未	190305	post	-
+h	0	和我	453000	post	-
 h	0	海外	441885	post	-
 h	0	户外	281600	post	u
+h	0	还未	190305	post	-
 h	0	红外	123815	post	-
 h	0	好些	61340	post	-
-h	0	或未	56050	post	-
 haj	2	何以家为	100	post	i
 haji	2	何以家为	100	post	o
 hajio	2	何以家为	100	post	o
@@ -7118,7 +7097,6 @@ hgoeie	1	会高些	100	post	-
 hgx	1	皇城外	100	post	-
 hgxju	1	皇城外	100	post	e
 hgxjue	1	皇城外	100	post	-
-hh	0	和我	453000	post	u
 hh	0	喝些	5890	post	o
 hh	0	河外	1025	post	a
 hh	1	会好些	2865	post	-
@@ -7555,7 +7533,6 @@ hoyiou	2	黑客行为	100	post	-
 hoyy	3	婚前性行为	7765	post	a
 hoyya	3	婚前性行为	7765	post	u
 hoyyau	3	婚前性行为	7765	post	-
-hp	0	会为	92620	post	-
 hp	0	会先	9999	post	i
 hpf	1	恢复为	100	post	u
 hpfu	1	恢复为	100	post	o
@@ -7639,7 +7616,6 @@ hrwu	2	忽然有些	100	post	u
 hrwuu	2	忽然有些	100	post	-
 hrwyu	2	忽然有些	100	post	u
 hrwyuu	2	忽然有些	100	post	-
-hs	0	化为	121640	post	-
 hs	0	花些	8680	post	i
 hs	0	化外	3300	post	i
 hs	1	核算外	87	post	u
@@ -8112,7 +8088,7 @@ hzmdi	2	候在门外	100	post	e
 hzmdie	2	候在门外	100	post	-
 hzvwa	3	孩子是意外	100	post	o
 hzvwao	3	孩子是意外	100	post	-
-j	0	较为	492585	post	-
+j	0	均为	500264	post	-
 j	0	境外	339355	post	e
 j	0	额外	181995	post	-
 j	0	而未	73365	post	-
@@ -8200,7 +8176,6 @@ jayaou	2	经济行为	11615	post	-
 jayu	2	解除行为	100	post	i
 jayui	2	解除行为	100	post	u
 jayuiu	2	解除行为	100	post	-
-jb	0	加为	102445	post	-
 jb	0	加些	11900	post	a
 jb	0	价外	8020	post	i
 jb	0	家外	6765	post	o
@@ -8495,7 +8470,6 @@ jeziio	2	岸本早未	2	post	-
 jezu	2	积极作为	67	post	u
 jezuu	2	积极作为	67	post	i
 jezuui	2	积极作为	67	post	-
-jf	0	仅为	297840	post	i
 jf	0	近些	6735	post	u
 jf	0	进些	885	post	e
 jf	0	尽先	600	post	a
@@ -8699,7 +8673,6 @@ jhw	2	就喝一些	630	post	i
 jhwi	2	就喝一些	630	post	o
 jhwio	2	就喝一些	630	post	o
 jhwioo	2	就喝一些	630	post	-
-ji	0	极为	378980	post	e
 ji	0	己未	10610	post	a
 jia	0	己未	10610	post	e
 jiae	0	己未	10610	post	a
@@ -9328,7 +9301,6 @@ jpy	2	交配行为	100	post	e
 jpye	2	交配行为	100	post	o
 jpyeo	2	交配行为	100	post	e
 jpyeoe	2	交配行为	100	post	-
-jq	0	就为	52100	post	-
 jq	0	久未	8995	post	u
 jq	0	就先	1930	post	o
 jq	1	而这些	117370	post	-
@@ -9467,7 +9439,6 @@ jrx	2	假日除外	190	post	u
 jrxu	2	假日除外	190	post	i
 jrxui	2	假日除外	190	post	o
 jrxuio	2	假日除外	190	post	-
-js	0	见我	92315	post	-
 js	0	建外	11725	post	a
 js	0	见外	7345	post	i
 js	1	近似为	645	post	-
@@ -9518,7 +9489,6 @@ jsz	2	祭祀祖先	100	post	u
 jszu	2	祭祀祖先	100	post	u
 jszuu	2	祭祀祖先	100	post	o
 jszuuo	2	祭祀祖先	100	post	-
-jt	0	均为	500264	post	-
 jt	0	均未	41755	post	e
 jt	1	镜头外	100	post	o
 jt	1	教堂外	100	post	i
@@ -9773,7 +9743,6 @@ jvyeoo	2	精神行为	100	post	-
 jvz	2	经商在外	100	post	-
 jvzxa	2	经商在外	100	post	o
 jvzxao	2	经商在外	100	post	-
-jw	0	接下	134290	post	-
 jw	0	界外	4880	post	i
 jw	1	就有些	16060	post	-
 jw	1	举一些	5555	post	-
@@ -9995,7 +9964,6 @@ jyyeo	2	交往行为	100	post	u
 jyyeou	2	交往行为	100	post	-
 jyyeu	2	教学行为	10135	post	o
 jyyeuo	2	教学行为	10135	post	-
-jz	0	叫我	183805	post	-
 jz	0	郊外	25705	post	o
 jz	0	交些	1585	post	o
 jz	1	将在外	1460	post	-
@@ -10059,12 +10027,12 @@ jzy	2	久坐行为	100	post	e
 jzye	2	久坐行为	100	post	u
 jzyeu	2	久坐行为	100	post	i
 jzyeui	2	久坐行为	100	post	-
+k	0	看我	192615	post	-
 k	0	课外	67980	post	-
 k	0	可先	45645	post	-
 k	0	快些	21255	post	e
 k	0	开外	17140	post	-
 k	0	口外	8150	post	-
-k	0	看些	7695	post	o
 kabx	3	可以被称为	100	post	e
 kabxe	3	可以被称为	100	post	u
 kabxeu	3	可以被称为	100	post	-
@@ -10202,7 +10170,6 @@ kgi	1	看国外	100	post	a
 kgia	1	看国外	100	post	i
 kgiai	1	看国外	100	post	u
 kgiaiu	1	看国外	100	post	-
-kh	0	可我	130685	post	-
 kh	0	课外	67980	post	o
 kh	0	可先	45645	post	e
 khe	0	可先	45645	post	o
@@ -10426,7 +10393,6 @@ knz	1	抗紫外	1520	post	i
 knzi	1	抗紫外	1520	post	i
 knzii	1	抗紫外	1520	post	i
 knziii	1	抗紫外	1520	post	-
-ko	0	看我	192615	post	-
 ko	0	看些	7695	post	i
 koe	0	堪为	4290	post	o
 koeo	0	堪为	4290	post	e
@@ -10726,8 +10692,8 @@ kzieiu	1	抗紫外	1520	post	-
 kziu	1	可作为	12	post	e
 kziue	1	可作为	12	post	o
 kziueo	1	可作为	12	post	-
-l	0	领先	369610	post	e
 l	0	另外	501063	post	e
+l	0	领先	369610	post	e
 l	0	例外	115330	post	i
 l	0	老外	82410	post	-
 l	0	里外	31845	post	i
@@ -10951,7 +10917,6 @@ lgw	2	略感意外	100	post	i
 lgwi	2	略感意外	100	post	i
 lgwii	2	略感意外	100	post	e
 lgwiie	2	略感意外	100	post	-
-lh	0	了下	52000	post	-
 lh	0	了些	9999	post	a
 lh	1	六环外	148	post	e
 lh	1	灵活些	100	post	-
@@ -11265,7 +11230,6 @@ lpo	0	旅外	1235	post	e
 lpoe	0	旅外	1235	post	u
 lpoeu	0	旅外	1235	post	e
 lpoeue	0	旅外	1235	post	-
-lq	0	留下	500382	post	-
 lq	0	留些	4205	post	u
 lq	0	刘先	66	post	o
 lq	1	理智些	100	post	-
@@ -11522,7 +11486,6 @@ lxwiu	2	老臣以为	100	post	e
 lxwiue	2	老臣以为	100	post	-
 lxwu	2	老臣以为	100	post	e
 lxwue	2	老臣以为	100	post	-
-ly	0	楼下	174595	post	-
 ly	0	楼外	7755	post	e
 ly	1	留下些	100	post	-
 ly	1	林维先	100	post	a
@@ -11618,12 +11581,12 @@ lzoauo	1	老祖先	890	post	-
 lzt	2	来自天外	100	post	-
 lztse	2	来自天外	100	post	u
 lztseu	2	来自天外	100	post	-
-m	0	买下	50565	post	-
 m	0	某些	500410	post	-
 m	0	门外	161460	post	-
 m	0	买些	19910	post	-
 m	0	慢些	5890	post	o
 m	0	媚外	1520	post	-
+m	0	米未	999	post	i
 mad	1	马当先	100	post	-
 madn	1	马当先	100	post	a
 madna	1	马当先	100	post	i
@@ -12266,8 +12229,8 @@ mzw	2	麻醉意外	100	post	i
 mzwi	2	麻醉意外	100	post	o
 mzwio	2	麻醉意外	100	post	e
 mzwioe	2	麻醉意外	100	post	-
-n	0	哪些	474565	post	a
 n	0	那些	501131	post	a
+n	0	哪些	474565	post	a
 n	0	内外	264300	post	-
 n	0	你先	75810	post	i
 n	0	能先	9999	post	-
@@ -12443,7 +12406,6 @@ nhu	1	暖和些	52	post	e
 nhue	1	暖和些	52	post	o
 nhueo	1	暖和些	52	post	i
 nhueoi	1	暖和些	52	post	-
-ni	0	你我	136400	post	-
 ni	0	你先	75810	post	i
 nif	1	拟分为	12	post	-
 nifd	1	拟分为	12	post	i
@@ -12522,7 +12484,6 @@ nizki	1	你作为	9999	post	i
 nizki	1	拟作为	1345	post	i
 nizkii	1	你作为	9999	post	-
 nizkii	1	拟作为	1345	post	-
-nj	0	能为	162695	post	-
 nj	0	能先	9999	post	a
 nj	1	凝结为	790	post	-
 nj	1	你既为	100	post	-
@@ -12590,7 +12551,6 @@ nnwia	2	那你以为	100	post	i
 nnwiai	2	那你以为	100	post	-
 nnyyi	3	男男性行为	100	post	u
 nnyyiu	3	男男性行为	100	post	-
-no	0	南下	59650	post	u
 no	0	难为	21520	post	a
 noa	0	难为	21520	post	o
 noao	0	难为	21520	post	i
@@ -12864,7 +12824,7 @@ nzo	1	女祖先	3	post	a
 nzoa	1	女祖先	3	post	a
 nzoaa	1	女祖先	3	post	u
 nzoaau	1	女祖先	3	post	-
-p	0	陪我	93325	post	-
+p	0	颇为	115140	post	-
 p	0	跑外	9999	post	-
 p	0	排外	6895	post	-
 p	0	棚外	1285	post	-
@@ -13910,7 +13870,6 @@ qkz	2	真空紫外	100	post	i
 qkzi	2	真空紫外	100	post	u
 qkziu	2	真空紫外	100	post	o
 qkziuo	2	真空紫外	100	post	-
-ql	0	找我	118515	post	-
 ql	0	找些	15555	post	i
 qlg	2	滞留国外	100	post	-
 qlgka	2	滞留国外	100	post	u
@@ -14247,7 +14206,6 @@ qqyei	2	战争行为	3100	post	u
 qqyeiu	2	战争行为	3100	post	-
 qqyeo	2	这种行为	100	post	u
 qqyeou	2	这种行为	100	post	-
-qr	0	转为	148745	post	e
 qr	0	赚些	2290	post	a
 qr	1	只认为	100	post	o
 qra	0	赚些	2290	post	o
@@ -14802,7 +14760,7 @@ qzwuu	2	制造意外	100	post	-
 qzy	2	住在校外	100	post	-
 qzyzi	2	住在校外	100	post	e
 qzyzie	2	住在校外	100	post	-
-r	0	如下	501180	post	-
+r	0	认为	501762	post	-
 r	0	仍未	106865	post	-
 r	0	如未	29120	post	u
 r	0	若未	13830	post	-
@@ -15082,7 +15040,6 @@ rmw	1	容易些	100	post	i
 rmwi	1	容易些	100	post	o
 rmwio	1	容易些	100	post	o
 rmwioo	1	容易些	100	post	-
-rn	0	让我	500579	post	o
 rn	0	攘外	905	post	i
 rn	1	热闹些	100	post	-
 rni	0	攘外	905	post	u
@@ -15190,7 +15147,6 @@ rtleea	2	融通领先	19	post	-
 rtq	2	融通中外	100	post	-
 rtqme	2	融通中外	100	post	a
 rtqmea	2	融通中外	100	post	-
-ru	0	如我	52780	post	-
 ru	0	如未	29120	post	a
 rua	0	如未	29120	post	u
 ruau	0	如未	29120	post	o
@@ -15443,7 +15399,6 @@ shy	2	撒谎行为	100	post	e
 shye	2	撒谎行为	100	post	i
 shyei	2	撒谎行为	100	post	o
 shyeio	2	撒谎行为	100	post	-
-si	0	私下	81905	post	u
 si	0	四外	2480	post	i
 sih	1	四环外	100	post	-
 sihr	1	四环外	100	post	i
@@ -15542,7 +15497,6 @@ sly	2	所列行为	100	post	e
 slye	2	所列行为	100	post	u
 slyeu	2	所列行为	100	post	e
 slyeue	2	所列行为	100	post	-
-sm	0	送我	60935	post	-
 sm	0	送些	4300	post	o
 sm	0	松些	605	post	e
 sme	0	松些	605	post	u
@@ -15802,13 +15756,12 @@ szmdie	2	锁在门外	100	post	-
 szs	2	所作所为	29235	post	-
 szsku	2	所作所为	29235	post	i
 szskui	2	所作所为	29235	post	-
-t	0	听我	62160	post	-
+t	0	天下	500410	post	-
 t	0	体外	48540	post	i
 t	0	天外	25510	post	-
 t	0	厅外	5100	post	e
 t	0	庭外	3385	post	e
 t	0	他先	2949	post	a
-ta	0	他为	120130	post	-
 ta	0	他先	2949	post	i
 ta	0	塔外	1860	post	e
 ta	0	她先	1824	post	a
@@ -15943,7 +15896,6 @@ tdyeio	2	推定行为	112	post	-
 tdyu	2	恬淡无为	100	post	o
 tdyuo	2	恬淡无为	100	post	a
 tdyuoa	2	恬淡无为	100	post	-
-te	0	停下	106155	post	i
 te	0	厅外	5100	post	e
 te	0	庭外	3385	post	o
 tebp	3	同志被评为	100	post	i
@@ -16034,7 +15986,6 @@ thx	2	土豪除外	100	post	u
 thxu	2	土豪除外	100	post	e
 thxue	2	土豪除外	100	post	o
 thxueo	2	土豪除外	100	post	-
-ti	0	替我	52925	post	e
 ti	0	体外	48540	post	i
 ti	0	题外	2535	post	o
 tibr	3	太上不辱先	3	post	e
@@ -16119,7 +16070,6 @@ tjy	2	投机行为	100	post	e
 tjye	2	投机行为	100	post	i
 tjyei	2	投机行为	100	post	e
 tjyeie	2	投机行为	100	post	-
-tk	0	脱下	50730	post	-
 tk	0	妥为	2770	post	u
 tku	0	妥为	2770	post	o
 tkuo	0	妥为	2770	post	a
@@ -16285,7 +16235,6 @@ troaa	1	她认为	35925	post	u
 troaau	1	她认为	35925	post	-
 troai	1	他认为	217185	post	a
 troaia	1	他认为	217185	post	-
-ts	0	天下	500410	post	-
 ts	0	天外	25510	post	e
 ts	0	添些	1430	post	a
 tsa	0	添些	1430	post	e
@@ -16408,7 +16357,6 @@ twyeiu	2	拖延行为	100	post	-
 twyi	2	太阳系外	890	post	e
 twyie	2	太阳系外	890	post	a
 twyiea	2	太阳系外	890	post	-
-tx	0	台下	65860	post	a
 tx	0	太为	1760	post	e
 tx	1	通称为	3450	post	u
 tx	1	统称为	100	post	u
@@ -16523,11 +16471,11 @@ tzy	2	投资行为	12490	post	e
 tzye	2	投资行为	12490	post	i
 tzyei	2	投资行为	12490	post	o
 tzyeio	2	投资行为	12490	post	-
-v	0	室外	133940	post	i
 v	0	首先	500928	post	-
 v	0	尚未	500327	post	-
 v	0	事先	287975	post	i
 v	0	率先	285050	post	e
+v	0	室外	133940	post	i
 v	0	涉外	120090	post	-
 vag	2	山海关外	100	post	i
 vagi	2	山海关外	100	post	u
@@ -16624,7 +16572,6 @@ vco	0	谁先	20600	post	a
 vcoa	0	谁先	20600	post	i
 vcoai	0	谁先	20600	post	o
 vcoaio	0	谁先	20600	post	-
-vd	0	身为	150920	post	-
 vd	0	身外	11170	post	u
 vd	1	商店外	100	post	o
 vda	0	深为	14435	post	o
@@ -17329,7 +17276,6 @@ vjyeo	2	社交行为	100	post	o
 vjyeoo	2	社交行为	100	post	-
 vjyyo	3	实践性行为	58	post	u
 vjyyou	3	实践性行为	58	post	-
-vk	0	说我	262570	post	-
 vk	0	说些	28495	post	o
 vko	0	说些	28495	post	a
 vkoa	0	说些	28495	post	o
@@ -17541,7 +17487,6 @@ vnwvio	3	室内与室外	100	post	-
 vnx	1	商场外	100	post	-
 vnxno	1	商场外	100	post	e
 vnxnoe	1	商场外	100	post	-
-vo	0	山下	93455	post	-
 vo	0	山外	9685	post	i
 vob	2	说明白些	100	post	o
 vobo	2	说明白些	100	post	i
@@ -17654,7 +17599,6 @@ voziae	2	申请在先	100	post	-
 vozk	1	善作为	158	post	o
 vozko	1	善作为	158	post	i
 vozkoi	1	善作为	158	post	-
-vp	0	水下	55100	post	a
 vp	0	谁先	20600	post	o
 vp	1	商铺外	100	post	i
 vpa	0	水下	55100	post	a
@@ -17759,7 +17703,6 @@ vtwu	2	生态优先	100	post	e
 vtwue	2	生态优先	100	post	-
 vtwyu	2	生态优先	100	post	e
 vtwyue	2	生态优先	100	post	-
-vu	0	数为	80080	post	o
 vu	0	书外	4895	post	a
 vua	0	书外	4895	post	a
 vuaa	0	书外	4895	post	i
@@ -18100,9 +18043,9 @@ vzw	2	少做一些	121500	post	i
 vzwi	2	少做一些	121500	post	i
 vzwii	2	少做一些	121500	post	i
 vzwiii	2	少做一些	121500	post	-
-w	0	优先	500272	post	-
 w	0	一些	503265	post	i
 w	0	有些	501112	post	-
+w	0	优先	500272	post	-
 w	0	意外	323325	post	i
 w	0	原先	161255	post	-
 w	0	预先	121265	post	-
@@ -19277,7 +19220,6 @@ wlzxae	2	游历在外	100	post	-
 wlzxao	2	游离在外	100	post	-
 wlzxe	2	有例在先	100	post	i
 wlzxei	2	有例在先	100	post	-
-wm	0	用我	63240	post	-
 wm	0	用些	9999	post	u
 wm	0	永外	5230	post	o
 wm	1	有某些	6905	post	e
@@ -19444,7 +19386,6 @@ wnz	1	杨子为	100	post	i
 wnzi	1	杨子为	100	post	e
 wnzie	1	杨子为	100	post	a
 wnziea	1	杨子为	100	post	-
-wo	0	眼下	95675	post	i
 wo	0	言外	2120	post	o
 wob	1	演变为	20095	post	-
 wobs	1	演变为	20095	post	a
@@ -21935,7 +21876,7 @@ xzw	2	出自意外	23	post	i
 xzwi	2	出自意外	23	post	a
 xzwia	2	出自意外	23	post	u
 xzwiau	2	出自意外	23	post	-
-y	0	向我	183585	post	-
+y	0	行为	501549	post	-
 y	0	向外	142875	post	-
 y	0	我先	87775	post	-
 y	0	校外	69885	post	-
@@ -22095,7 +22036,6 @@ ybyeuo	2	舞弊行为	100	post	-
 ybz	1	下载为	100	post	-
 ybzxe	1	下载为	100	post	u
 ybzxeu	1	下载为	100	post	-
-yc	0	为我	239050	post	-
 yc	0	为先	47290	post	o
 yc	1	我从未	14900	post	i
 yce	0	未为	5865	post	e
@@ -22202,7 +22142,6 @@ ydyeu	2	我的行为	100	post	u
 ydyeuu	2	我的行为	100	post	-
 ydyqe	2	武道修为	100	post	o
 ydyqeo	2	武道修为	100	post	-
-ye	0	行为	501549	post	u
 ye	0	幸未	1050	post	e
 yeb	2	无恶不为	100	post	e
 yebe	2	无恶不为	100	post	i
@@ -23410,7 +23349,6 @@ yry	2	萧然物外	100	post	u
 yryu	2	萧然物外	100	post	i
 yryui	2	萧然物外	100	post	u
 yryuiu	2	萧然物外	100	post	-
-ys	0	现为	93535	post	e
 ys	0	险些	34335	post	a
 ys	0	线外	10135	post	a
 ys	0	县外	7625	post	i
@@ -23522,7 +23460,6 @@ ytyeu	2	系统行为	710	post	a
 ytyeu	2	先天行为	55	post	e
 ytyeua	2	系统行为	710	post	-
 ytyeue	2	先天行为	55	post	-
-yu	0	无为	59535	post	e
 yu	0	屋外	26095	post	a
 yu	0	物外	6870	post	u
 yua	0	屋外	26095	post	e
@@ -23772,7 +23709,6 @@ yvz	2	为士卒先	5	post	u
 yvzu	2	为士卒先	5	post	o
 yvzuo	2	为士卒先	5	post	e
 yvzuoe	2	为士卒先	5	post	-
-yw	0	写下	100295	post	-
 yw	0	写些	12540	post	o
 yw	1	小一些	11485	post	e
 yw	1	写一些	10480	post	e
@@ -24493,7 +24429,6 @@ zhy	2	组合行为	44	post	e
 zhye	2	组合行为	44	post	a
 zhyea	2	组合行为	44	post	i
 zhyeai	2	组合行为	44	post	-
-zi	0	自我	500367	post	-
 zi	0	紫外	36070	post	i
 zi	0	自外	4470	post	u
 zif	1	自封为	100	post	-

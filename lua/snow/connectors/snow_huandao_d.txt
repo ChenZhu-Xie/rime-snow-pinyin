@@ -1,10 +1,10 @@
 # input	tier	text	weight	direction	next_keys
+b	0	不到	500390	post	-
 b	0	不多	316460	post	-
 b	0	甭多	9999	post	o
 b	0	变多	4720	post	-
 b	0	兵多	2020	post	-
 b	0	必多	1111	post	-
-b	0	比多	4	post	-
 bab	2	办法不多	100	post	a
 baba	2	办法不多	100	post	e
 babae	2	办法不多	100	post	e
@@ -350,7 +350,6 @@ bguoe	1	博格多	100	post	u
 bguoeu	1	博格多	100	post	-
 bguoi	1	八个多	480	post	i
 bguoii	1	八个多	480	post	-
-bh	0	不到	500390	post	-
 bh	0	不多	316460	post	e
 bh	1	被很多	10465	post	o
 bh	1	把很多	5135	post	i
@@ -2078,12 +2077,12 @@ czi	1	操作多	100	post	u
 cziu	1	操作多	100	post	i
 cziui	1	操作多	100	post	u
 cziuiu	1	操作多	100	post	-
-d	0	等多	173375	post	o
+d	0	达到	501336	post	-
 d	0	大多	353740	post	a
 d	0	得多	226370	post	o
+d	0	等多	173375	post	o
 d	0	多多	99999	post	-
 d	0	点多	67140	post	u
-d	0	顶多	29745	post	i
 da	0	大多	353740	post	e
 dab	1	大便多	100	post	-
 dab	2	读书不多	100	post	o
@@ -3037,7 +3036,7 @@ dzxvee	1	东西多	100	post	-
 dzz	2	点赞最多	100	post	-
 dzzli	2	点赞最多	100	post	u
 dzzliu	2	点赞最多	100	post	-
-f	0	风度	55995	post	-
+f	0	放到	265015	post	-
 f	0	繁多	47205	post	u
 f	0	放多	3195	post	-
 f	0	浮多	70	post	-
@@ -3153,7 +3152,6 @@ fcthoa	2	粉丝太多	100	post	-
 fcz	2	粉丝最多	100	post	-
 fczlo	2	粉丝最多	100	post	a
 fczloa	2	粉丝最多	100	post	-
-fd	0	放到	265015	post	-
 fd	0	放多	3195	post	o
 fd	1	放得多	1180	post	-
 fd	1	罚得多	100	post	i
@@ -3682,7 +3680,6 @@ fxu	1	风险多	100	post	a
 fxua	1	风险多	100	post	a
 fxuaa	1	风险多	100	post	i
 fxuaai	1	风险多	100	post	-
-fy	0	幅度	234065	post	i
 fy	0	浮多	70	post	a
 fy	1	费用多	100	post	-
 fy	1	房源多	100	post	o
@@ -3758,7 +3755,6 @@ fzoaai	1	房子多	100	post	-
 fzt	2	房子太多	100	post	-
 fztho	2	房子太多	100	post	a
 fzthoa	2	房子太多	100	post	-
-g	0	感到	500538	post	u
 g	0	更多	501382	post	-
 g	0	过多	258775	post	-
 g	0	够多	20780	post	-
@@ -4026,7 +4022,6 @@ ghploe	1	顾客多	100	post	-
 ghs	1	故事多	100	post	-
 ghsfe	1	故事多	100	post	u
 ghsfeu	1	故事多	100	post	-
-gi	0	国度	70070	post	-
 gi	0	果多	95	post	i
 gid	2	干货多多	100	post	e
 gide	2	干货多多	100	post	u
@@ -4769,12 +4764,12 @@ gzzki	1	工作多	100	post	e
 gzzkie	1	工作多	100	post	-
 gzzvo	1	工资多	100	post	e
 gzzvoe	1	工资多	100	post	-
-h	0	回到	500345	post	o
 h	0	很多	501651	post	i
 h	0	好多	270260	post	-
 h	0	还多	40635	post	-
 h	0	会多	20765	post	-
 h	0	话多	8075	post	a
+h	0	喝多	6655	post	-
 ha	0	话多	8075	post	o
 hab	1	话不多	100	post	-
 habh	1	话不多	100	post	e
@@ -6116,7 +6111,7 @@ hzydei	1	花样多	100	post	-
 hzz	2	获赞最多	100	post	-
 hzzli	2	获赞最多	100	post	u
 hzzliu	2	获赞最多	100	post	-
-j	0	精度	180475	post	-
+j	0	角度	500464	post	-
 j	0	较多	320300	post	-
 j	0	居多	69655	post	-
 j	0	就多	44800	post	-
@@ -6533,7 +6528,6 @@ jfxkaa	1	继续多	100	post	-
 jfz	2	积分最多	100	post	-
 jfzlu	2	积分最多	100	post	u
 jfzluu	2	积分最多	100	post	-
-jg	0	就到	77105	post	-
 jg	0	就多	44800	post	o
 jg	1	结果多	100	post	a
 jg	1	机构多	100	post	e
@@ -6720,7 +6714,6 @@ jiz	2	奖金最多	100	post	o
 jizo	2	奖金最多	100	post	o
 jizoo	2	奖金最多	100	post	o
 jizooo	2	奖金最多	100	post	-
-jj	0	见到	500270	post	-
 jj	0	见多	5220	post	i
 jj	0	渐多	3395	post	a
 jj	1	讲究多	100	post	o
@@ -7118,7 +7111,6 @@ jquaue	1	九千多	100	post	-
 jqz	2	进球最多	100	post	-
 jqzle	2	进球最多	100	post	e
 jqzlee	2	进球最多	100	post	-
-jr	0	极度	122010	post	-
 jr	0	几多	24210	post	u
 jr	0	极多	14655	post	e
 jr	1	金额多	100	post	i
@@ -7600,7 +7592,7 @@ jzrkao	1	家润多	5	post	-
 jzs	1	嘉实多	100	post	-
 jzsro	1	嘉实多	100	post	e
 jzsroe	1	嘉实多	100	post	-
-k	0	转到	369210	post	u
+k	0	制度	5358541	post	-
 k	0	众多	500365	post	a
 k	0	诸多	275670	post	-
 k	0	之多	113495	post	-
@@ -7872,7 +7864,6 @@ kez	2	助攻最多	100	post	i
 kezi	2	助攻最多	100	post	i
 kezii	2	助攻最多	100	post	o
 keziio	2	助攻最多	100	post	-
-kf	0	制度	5358541	post	u
 kf	0	至多	22925	post	e
 kf	0	治多	710	post	a
 kf	1	脂肪多	970	post	-
@@ -8691,7 +8682,7 @@ kzu	1	种子多	100	post	e
 kzue	1	种子多	100	post	a
 kzuea	1	种子多	100	post	i
 kzueai	1	种子多	100	post	-
-l	0	落到	60570	post	-
+l	0	来到	500414	post	-
 l	0	量多	22835	post	e
 l	0	利多	12425	post	-
 l	0	良多	11795	post	e
@@ -8782,7 +8773,6 @@ lce	1	两岁多	100	post	i
 lcei	1	两岁多	100	post	i
 lceii	1	两岁多	100	post	a
 lceiia	1	两岁多	100	post	-
-ld	0	亮度	174165	post	o
 ld	0	浪多	22	post	a
 ld	1	两点多	2105	post	e
 ld	1	露得多	100	post	e
@@ -8984,7 +8974,6 @@ lez	1	量增多	100	post	-
 lezm	1	量增多	100	post	e
 lezme	1	量增多	100	post	o
 lezmeo	1	量增多	100	post	-
-lf	0	力度	500286	post	a
 lf	0	利多	12425	post	u
 lfa	0	力度	500286	post	u
 lfau	0	力度	500286	post	u
@@ -9349,7 +9338,6 @@ loz	2	流量最多	100	post	a
 loza	2	流量最多	100	post	i
 lozai	2	流量最多	100	post	o
 lozaio	2	流量最多	100	post	-
-lp	0	来到	500414	post	-
 lp	0	来多	1111	post	e
 lp	1	隆科多	100	post	a
 lp	1	里卡多	100	post	i
@@ -9691,7 +9679,7 @@ lzo	1	量增多	100	post	i
 lzoi	1	量增多	100	post	e
 lzoie	1	量增多	100	post	o
 lzoieo	1	量增多	100	post	-
-m	0	买到	138385	post	-
+m	0	密度	227255	post	-
 m	0	买多	5555	post	-
 m	0	玛多	2235	post	-
 m	0	没多	1111	post	o
@@ -10085,7 +10073,6 @@ mnuaue	1	猫腻多	100	post	-
 mnz	2	美女最多	100	post	-
 mnzlo	2	美女最多	100	post	a
 mnzloa	2	美女最多	100	post	-
-mo	0	每到	74330	post	u
 mo	0	没多	1111	post	a
 mo	0	蒙多	111	post	i
 moa	0	没多	1111	post	u
@@ -10805,7 +10792,6 @@ nqrjae	3	年轻人居多	100	post	-
 nqt	1	拿太多	100	post	-
 nqthe	1	拿太多	100	post	i
 nqthei	1	拿太多	100	post	-
-nr	0	你到	61090	post	-
 nr	0	你多	22805	post	i
 nr	1	纳尔多	100	post	a
 nr	1	男人多	100	post	-
@@ -10895,7 +10881,6 @@ nti	1	拿太多	100	post	e
 ntie	1	拿太多	100	post	e
 ntiee	1	拿太多	100	post	u
 ntieeu	1	拿太多	100	post	-
-nu	0	难度	377450	post	a
 nu	0	南多	5140	post	u
 nua	0	难度	377450	post	o
 nuao	0	难度	377450	post	i
@@ -11016,7 +11001,7 @@ nzaoe	1	能再多	100	post	i
 nzaoei	1	能再多	100	post	-
 nzaoi	1	能做多	100	post	u
 nzaoiu	1	能做多	100	post	-
-p	0	跑到	216880	post	-
+p	0	看到	501409	post	-
 p	0	颇多	37550	post	-
 p	0	看多	21790	post	-
 p	0	可多	17120	post	o
@@ -11095,7 +11080,6 @@ pazeoi	2	可以做多	100	post	-
 pazg	3	可以做更多	100	post	e
 pazge	3	可以做更多	100	post	e
 pazgee	3	可以做更多	100	post	-
-pb	0	开到	60670	post	-
 pb	0	开多	111	post	e
 pb	1	科布多	805	post	u
 pbd	1	拼多多	100	post	-
@@ -11329,7 +11313,6 @@ pgiuei	1	看更多	100	post	-
 pgt	2	看过太多	100	post	-
 pgthi	2	看过太多	100	post	e
 pgthie	2	看过太多	100	post	-
-ph	0	快到	64875	post	-
 ph	0	快多	4520	post	o
 ph	1	开花多	100	post	e
 ph	1	客户多	100	post	-
@@ -11450,7 +11433,6 @@ piz	2	评价最多	100	post	o
 pizo	2	评价最多	100	post	i
 pizoi	2	评价最多	100	post	o
 pizoio	2	评价最多	100	post	-
-pj	0	看到	501409	post	-
 pj	0	看多	21790	post	i
 pj	1	配件多	100	post	e
 pj	1	空间多	100	post	o
@@ -11678,7 +11660,6 @@ plyuao	1	客源多	100	post	-
 plz	2	评论最多	100	post	-
 plzlo	2	评论最多	100	post	o
 plzloo	2	评论最多	100	post	-
-pm	0	宽度	286140	post	o
 pm	0	偏多	14335	post	i
 pm	0	亏多	5555	post	e
 pm	1	凯美多	195	post	-
@@ -11792,7 +11773,6 @@ pniaao	1	困难多	100	post	-
 pnj	2	困难较多	100	post	-
 pnjsi	2	困难较多	100	post	a
 pnjsia	2	困难较多	100	post	-
-po	0	可到	73765	post	-
 po	0	可多	17120	post	e
 pob	2	快差不多	100	post	o
 pobo	2	快差不多	100	post	u
@@ -12325,7 +12305,7 @@ pzuia	1	牌子多	100	post	i
 pzuia	1	片子多	11	post	i
 pzuiai	1	牌子多	100	post	-
 pzuiai	1	片子多	11	post	-
-q	0	强度	310145	post	e
+q	0	起到	398020	post	-
 q	0	千多	21535	post	-
 q	0	钱多	20340	post	u
 q	0	且多	12570	post	o
@@ -13240,7 +13220,6 @@ rhrqu	1	艾尔多	107	post	i
 rhrqui	1	艾尔多	107	post	-
 rhsfi	3	人红是非多	100	post	a
 rhsfia	3	人红是非多	100	post	-
-ri	0	人到	72405	post	-
 ri	0	人多	103520	post	i
 rib	1	人不多	6075	post	-
 ribh	1	人不多	6075	post	e
@@ -13993,7 +13972,7 @@ rzwoaa	2	阿泽维多	100	post	-
 rzy	1	阿逸多	100	post	-
 rzyfu	1	阿逸多	100	post	a
 rzyfua	1	阿逸多	100	post	-
-s	0	深度	319745	post	-
+s	0	收到	500488	post	-
 s	0	甚多	36715	post	-
 s	0	是多	9999	post	-
 s	0	十多	8737	post	-
@@ -14290,7 +14269,6 @@ sezioo	2	帅哥最多	100	post	-
 sezu	2	胜场最多	100	post	o
 sezuo	2	胜场最多	100	post	o
 sezuoo	2	胜场最多	100	post	-
-sf	0	适度	167880	post	u
 sf	0	是多	9999	post	o
 sf	0	事多	4444	post	e
 sf	1	水分多	1010	post	a
@@ -14873,8 +14851,8 @@ smyfou	1	生意多	100	post	-
 smz	2	数目增多	100	post	-
 smzmo	2	数目增多	100	post	i
 smzmoi	2	数目增多	100	post	-
-sn	0	说到	297505	post	o
 sn	0	深度	319745	post	a
+sn	0	说到	297505	post	o
 sn	1	屎尿多	100	post	-
 sn	1	少女多	100	post	i
 sn	1	十年多	100	post	u
@@ -15652,12 +15630,12 @@ sztho	2	实在太多	100	post	e
 szthoe	2	实在太多	100	post	-
 szydi	3	实在有点多	100	post	e
 szydie	3	实在有点多	100	post	-
+t	0	态度	500424	post	-
 t	0	太多	500308	post	-
 t	0	他多	16830	post	-
 t	0	挺多	14035	post	i
 t	0	特多	8075	post	-
 t	0	贪多	5375	post	-
-t	0	痰多	5355	post	u
 tad	2	提婆达多	100	post	i
 tadi	2	提婆达多	100	post	a
 tadia	2	提婆达多	100	post	e
@@ -15807,7 +15785,6 @@ tfppoi	2	讨伐凯多	100	post	-
 tgg	2	提供更多	100	post	-
 tggli	2	提供更多	100	post	i
 tgglii	2	提供更多	100	post	-
-th	0	态度	500424	post	-
 th	0	太多	500308	post	e
 th	1	桃花多	100	post	-
 th	1	土豪多	100	post	-
@@ -16025,7 +16002,6 @@ tqdnui	1	佟多多	100	post	-
 tqy	1	同样多	1855	post	-
 tqyde	1	同样多	1855	post	i
 tqydei	1	同样多	1855	post	-
-tr	0	提到	375935	post	-
 tr	0	提多	885	post	i
 tr	1	托尔多	1845	post	-
 tr	1	投入多	100	post	-
@@ -16107,7 +16083,6 @@ ttxlao	1	头屑多	100	post	-
 ttz	1	投资多	100	post	-
 ttzvo	1	投资多	100	post	i
 ttzvoi	1	投资多	100	post	-
-tu	0	谈到	204860	post	-
 tu	0	痰多	5355	post	o
 tud	1	檀多多	100	post	-
 tudn	1	檀多多	100	post	u
@@ -16219,7 +16194,6 @@ tyrjoi	1	图案多	100	post	-
 tyt	1	涂太多	100	post	-
 tythe	1	涂太多	100	post	a
 tythea	1	涂太多	100	post	-
-tz	0	他到	53865	post	-
 tz	0	他多	16830	post	i
 tz	1	投资多	100	post	-
 tzd	1	通道多	100	post	-
@@ -16456,7 +16430,6 @@ vdzlo	2	吃得最多	100	post	u
 vdzlou	2	吃得最多	100	post	-
 vdzlu	2	朝代最多	100	post	i
 vdzlui	2	朝代最多	100	post	-
-ve	0	长度	446800	post	-
 ve	0	长多	2590	post	u
 vec	1	场次多	100	post	-
 vecf	1	场次多	100	post	o
@@ -17123,7 +17096,6 @@ vuz	2	吃得最多	100	post	o
 vuzo	2	吃得最多	100	post	u
 vuzou	2	吃得最多	100	post	o
 vuzouo	2	吃得最多	100	post	-
-vv	0	吃到	65365	post	-
 vv	0	吃多	9999	post	o
 vv	1	陈传多	100	post	a
 vv	1	出差多	100	post	a
@@ -17310,7 +17282,7 @@ vzq	1	充钱多	100	post	u
 vzqu	1	充钱多	100	post	i
 vzqui	1	充钱多	100	post	o
 vzquio	1	充钱多	100	post	-
-w	0	闻到	63010	post	-
+w	0	温度	500372	post	-
 w	0	万多	178105	post	-
 w	0	为多	37035	post	-
 w	0	我多	29770	post	i
@@ -17481,7 +17453,6 @@ whxiau	2	温和许多	100	post	-
 whz	1	物资多	100	post	-
 whzvo	1	物资多	100	post	u
 whzvou	1	物资多	100	post	-
-wi	0	我到	101485	post	-
 wi	0	我多	29770	post	u
 wibd	3	晚上八点多	100	post	o
 wibdo	3	晚上八点多	100	post	i
@@ -17996,7 +17967,6 @@ wzueo	1	物资多	100	post	e
 wzueo	1	我最多	100	post	i
 wzueoe	1	物资多	100	post	-
 wzueoi	1	我最多	100	post	-
-x	0	写到	84340	post	-
 x	0	许多	501352	post	i
 x	0	想多	19305	post	e
 x	0	嫌多	3370	post	u
@@ -18232,7 +18202,6 @@ xdxiou	2	许多许多	100	post	-
 xdz	2	小动作多	100	post	-
 xdzki	2	小动作多	100	post	e
 xdzkie	2	小动作多	100	post	-
-xe	0	想到	500309	post	-
 xe	0	想多	19305	post	e
 xed	1	想得多	100	post	o
 xed	1	想多多	100	post	-
@@ -18762,7 +18731,6 @@ xnmmea	2	想那么多	100	post	-
 xnq	1	需求多	100	post	-
 xnqte	1	需求多	100	post	e
 xnqtee	1	需求多	100	post	-
-xo	0	学到	164260	post	-
 xo	0	学多	222	post	o
 xo	0	雪多	111	post	e
 xob	2	相差不多	5045	post	e
@@ -19397,7 +19365,6 @@ y	0	有多	160425	post	-
 y	0	要多	126270	post	-
 y	0	也多	66105	post	o
 y	0	又多	65415	post	-
-ya	0	用到	115125	post	-
 ya	0	用多	1111	post	u
 yad	1	用得多	100	post	o
 yado	1	用得多	100	post	u
@@ -20223,7 +20190,6 @@ yjylei	2	越接越多	40	post	-
 yjyleo	2	越讲越多	100	post	-
 yjyleo	2	越减越多	65	post	-
 yjyleu	2	越积越多	3760	post	-
-yk	0	硬度	93275	post	e
 yk	0	应多	25750	post	o
 yk	0	愈多	15195	post	i
 yk	1	有众多	12730	post	-
@@ -21080,7 +21046,6 @@ yuzaeo	2	盈利最多	100	post	-
 yuzo	2	应用最多	100	post	a
 yuzoa	2	应用最多	100	post	o
 yuzoao	2	应用最多	100	post	-
-yv	0	一度	173835	post	-
 yv	0	一多	9035	post	e
 yv	1	演出多	100	post	a
 yv	1	异常多	100	post	a
@@ -21688,7 +21653,6 @@ zjynuu	3	最近一年多	100	post	-
 zjz	1	赞最多	100	post	-
 zjzlo	1	赞最多	100	post	u
 zjzlou	1	赞最多	100	post	-
-zk	0	坐到	62460	post	-
 zk	0	做多	31250	post	i
 zk	1	在众多	59440	post	e
 zk	1	在诸多	10560	post	e

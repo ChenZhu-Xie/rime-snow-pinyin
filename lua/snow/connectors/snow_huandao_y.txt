@@ -1,8 +1,8 @@
 # input	tier	text	weight	direction	next_keys
-b	0	不由	175390	post	-
 b	0	不要	501028	post	-
 b	0	必要	368375	post	-
 b	0	并有	248045	post	-
+b	0	不由	175390	post	-
 b	0	并由	166810	post	-
 b	0	伴有	100525	post	-
 bab	2	不如不要	100	post	e
@@ -1303,9 +1303,9 @@ bzxnee	2	不再需要	100	post	-
 bzy	2	不再拥有	3655	post	-
 bzyze	2	不再拥有	3655	post	e
 bzyzee	2	不再拥有	3655	post	-
-c	0	所要	168565	post	i
 c	0	所有	502652	post	i
 c	0	才有	385045	post	-
+c	0	所要	168565	post	i
 c	0	虽有	99315	post	-
 c	0	曾有	91975	post	o
 c	0	素有	85605	post	-
@@ -2052,8 +2052,8 @@ czeeui	1	三自由	100	post	-
 czl	2	存在理由	100	post	-
 czlre	2	存在理由	100	post	e
 czlree	2	存在理由	100	post	-
-d	0	都要	500418	post	-
 d	0	都有	500765	post	-
+d	0	都要	500418	post	-
 d	0	带有	464770	post	-
 d	0	但有	178135	post	-
 d	0	但要	155720	post	-
@@ -3330,12 +3330,12 @@ dzyko	1	答应要	100	post	u
 dzykou	1	答应要	100	post	-
 dzyzu	2	独自拥有	100	post	u
 dzyzuu	2	独自拥有	100	post	-
-f	0	负有	120725	post	-
+f	0	费用	501057	post	-
 f	0	富有	342805	post	-
+f	0	负有	120725	post	-
 f	0	非要	104505	post	-
 f	0	附有	63090	post	-
 f	0	凡有	35950	post	u
-f	0	方有	23400	post	-
 fab	2	父母不要	1585	post	u
 fabu	2	父母不要	1585	post	a
 fabua	2	父母不要	1585	post	e
@@ -3865,10 +3865,10 @@ fzieui	1	非自由	100	post	-
 fzx	1	发现有	100	post	-
 fzxje	1	发现有	100	post	a
 fzxjea	1	发现有	100	post	-
-g	0	各有	209630	post	-
 g	0	共有	500672	post	a
 g	0	更有	403170	post	-
 g	0	国有	346585	post	i
+g	0	各有	209630	post	-
 g	0	更要	164015	post	-
 g	0	刚要	129280	post	-
 ga	0	共有	500672	post	e
@@ -4587,7 +4587,6 @@ goziou	2	个性自由	100	post	-
 gozo	2	高度自由	100	post	e
 gozoe	2	高度自由	100	post	u
 gozoeu	2	高度自由	100	post	-
-gp	0	改用	59125	post	-
 gp	0	改由	10610	post	a
 gp	0	改要	790	post	a
 gp	1	该片由	100	post	o
@@ -4792,7 +4791,6 @@ gyzfe	2	过于自由	100	post	e
 gyzfee	2	过于自由	100	post	-
 gyzfo	2	关于自由	100	post	e
 gyzfoe	2	关于自由	100	post	-
-gz	0	公用	135360	post	-
 gz	0	公有	28055	post	u
 gz	1	高自由	100	post	o
 gz	1	更自由	100	post	e
@@ -4827,8 +4825,8 @@ gzxnei	2	工作需要	66880	post	-
 gzz	2	工作自由	100	post	-
 gzzfe	2	工作自由	100	post	i
 gzzfei	2	工作自由	100	post	-
-h	0	还要	500565	post	-
 h	0	还有	501908	post	-
+h	0	还要	500565	post	-
 h	0	会有	500381	post	-
 h	0	含有	500291	post	u
 h	0	很有	409675	post	i
@@ -5804,7 +5802,6 @@ hvieua	1	何处有	4155	post	-
 hvl	2	回程路由	100	post	-
 hvlhi	2	回程路由	100	post	u
 hvlhiu	2	回程路由	100	post	-
-hw	0	好用	72805	post	-
 hw	0	好有	20525	post	a
 hw	1	还未有	85	post	e
 hwa	0	好有	20525	post	u
@@ -6037,9 +6034,9 @@ hzxnaa	2	孩子需要	100	post	-
 hzz	2	孩子自由	100	post	-
 hzzfa	2	孩子自由	100	post	a
 hzzfaa	2	孩子自由	100	post	-
-j	0	就有	500363	post	-
 j	0	具有	502699	post	-
 j	0	就要	500406	post	-
+j	0	就有	500363	post	-
 j	0	既有	270070	post	-
 j	0	均有	254260	post	-
 j	0	将有	246275	post	-
@@ -6534,7 +6531,6 @@ jgyse	1	就要有	16335	post	o
 jgyseo	1	就要有	16335	post	-
 jgyzi	1	就拥有	15450	post	o
 jgyzio	1	就拥有	15450	post	-
-jh	0	禁用	152210	post	e
 jh	0	近有	3610	post	u
 jh	0	尽有	3285	post	a
 jh	1	就会有	91240	post	o
@@ -6784,7 +6780,6 @@ jkuaou	1	急着要	4190	post	-
 jkz	1	敬自由	118	post	-
 jkzfu	1	敬自由	118	post	i
 jkzfui	1	敬自由	118	post	-
-jl	0	借用	98065	post	-
 jl	0	借由	6600	post	i
 jl	1	将来有	10235	post	o
 jl	1	极路由	104	post	e
@@ -7547,9 +7542,9 @@ jzooeu	0	家有	56625	post	-
 jzy	2	家族拥有	100	post	-
 jzyzo	2	家族拥有	100	post	o
 jzyzoo	2	家族拥有	100	post	-
-k	0	只要	500973	post	-
 k	0	主要	502167	post	-
 k	0	只有	501782	post	-
+k	0	只要	500973	post	-
 k	0	重要	500940	post	a
 k	0	中有	500297	post	-
 k	0	摘要	450760	post	-
@@ -8277,7 +8272,6 @@ klymai	3	这里又没有	100	post	-
 klyo	1	这也要	67	post	a
 klyoa	1	这也要	67	post	o
 klyoao	1	这也要	67	post	-
-km	0	专用	500410	post	-
 km	0	专有	38045	post	e
 km	0	沾有	6260	post	a
 km	1	中没有	90175	post	i
@@ -8601,7 +8595,6 @@ kuzmua	3	长脑子没有	100	post	-
 kuzu	2	真的自由	100	post	i
 kuzui	2	真的自由	100	post	u
 kuzuiu	2	真的自由	100	post	-
-kv	0	之用	76195	post	-
 kv	0	之有	25685	post	o
 kv	0	只由	5740	post	o
 kvd	1	知道要	184	post	-
@@ -9498,7 +9491,6 @@ mnkbu	2	每年摘要	100	post	u
 mnkbuu	2	每年摘要	100	post	-
 mnmku	3	没那么重要	100	post	a
 mnmkua	3	没那么重要	100	post	-
-mo	0	没用	74385	post	-
 mo	0	没有	504685	post	a
 mo	0	没要	4670	post	a
 mo	0	每有	3333	post	u
@@ -9598,7 +9590,6 @@ mozfua	1	没自由	100	post	-
 mozu	2	贸易自由	835	post	i
 mozui	2	贸易自由	835	post	u
 mozuiu	2	贸易自由	835	post	-
-mp	0	民用	137630	post	-
 mp	0	民有	8180	post	a
 mpa	0	民有	8180	post	e
 mpae	0	民有	8180	post	a
@@ -9804,8 +9795,8 @@ mzsfue	2	免责事由	100	post	-
 mzx	2	满足需要	10685	post	-
 mzxna	2	满足需要	10685	post	o
 mzxnao	2	满足需要	10685	post	-
-n	0	你有	314440	post	-
 n	0	你要	500286	post	-
+n	0	你有	314440	post	-
 n	0	能有	207740	post	o
 n	0	您有	190485	post	-
 n	0	内有	145215	post	-
@@ -10132,7 +10123,6 @@ nhsfi	2	你还是要	100	post	e
 nhsfie	2	你还是要	100	post	-
 nhyma	3	你还有没有	100	post	e
 nhymae	3	你还有没有	100	post	-
-ni	0	挪用	171500	post	i
 ni	0	宁有	3945	post	o
 ni	0	宁要	2260	post	o
 nib	2	那你不要	100	post	a
@@ -10841,12 +10831,12 @@ nzk	2	你最重要	100	post	a
 nzka	2	你最重要	100	post	i
 nzkai	2	你最重要	100	post	o
 nzkaio	2	你最重要	100	post	-
-p	0	可有	89785	post	o
+p	0	可用	404860	post	-
 p	0	配有	142875	post	-
 p	0	颇有	120865	post	-
 p	0	可由	102120	post	o
 p	0	快要	91410	post	-
-p	0	可要	51510	post	o
+p	0	可有	89785	post	o
 pa	0	怕有	8215	post	o
 pa	0	怕要	1775	post	o
 pab	2	可以不要	74	post	e
@@ -11574,8 +11564,8 @@ pzo	0	空有	12995	post	o
 pzoo	0	空有	12995	post	e
 pzooe	0	空有	12995	post	i
 pzooei	0	空有	12995	post	-
-q	0	确有	106295	post	-
 q	0	却有	146360	post	-
+q	0	确有	106295	post	-
 q	0	且有	67270	post	o
 q	0	却要	63425	post	-
 q	0	前有	43820	post	u
@@ -11819,7 +11809,6 @@ qhsfeo	2	权豪势要	100	post	-
 qhx	2	切合需要	100	post	-
 qhxne	2	切合需要	100	post	i
 qhxnei	2	切合需要	100	post	-
-qi	0	请用	102895	post	-
 qi	0	情有	12485	post	o
 qi	0	情由	6140	post	o
 qib	1	请不要	181055	post	-
@@ -12485,12 +12474,12 @@ qzi	1	全自由	100	post	e
 qzie	1	全自由	100	post	u
 qzieu	1	全自由	100	post	i
 qzieui	1	全自由	100	post	-
-r	0	若要	79530	post	-
 r	0	如有	500308	post	-
 r	0	仍有	223460	post	o
 r	0	而有	188395	post	-
 r	0	人有	167500	post	i
 r	0	若有	161995	post	-
+r	0	若要	79530	post	-
 ra	0	二要	57750	post	e
 rae	0	二要	57750	post	e
 raee	0	二要	57750	post	e
@@ -13356,12 +13345,12 @@ rzuoui	1	爱自由	100	post	-
 rzy	1	阿姨有	100	post	-
 rzyra	1	阿姨有	100	post	a
 rzyraa	1	阿姨有	100	post	-
-s	0	是要	476070	post	-
+s	0	使用	504528	post	-
 s	0	是由	500434	post	-
+s	0	是要	476070	post	-
 s	0	是有	441180	post	-
 s	0	上有	402120	post	-
 s	0	设有	361495	post	-
-s	0	时有	120120	post	-
 sab	2	是没必要	100	post	o
 sabo	2	是没必要	100	post	u
 sabou	2	是没必要	100	post	o
@@ -14682,12 +14671,12 @@ szoiui	1	是自由	100	post	-
 szoo	1	实在有	100	post	e
 szooe	1	实在有	100	post	u
 szooeu	1	实在有	100	post	-
-t	0	他要	157780	post	-
+t	0	通用	441835	post	-
 t	0	特有	234265	post	-
 t	0	他有	180100	post	-
+t	0	他要	157780	post	-
 t	0	它有	108885	post	-
 t	0	她有	101645	post	-
-t	0	她要	80560	post	-
 tam	2	停了没有	100	post	i
 tam	2	他又没有	100	post	i
 tami	2	停了没有	100	post	i
@@ -15799,8 +15788,8 @@ vzzfi	2	创作自由	825	post	i
 vzzfi	2	创造自由	100	post	u
 vzzfii	2	创作自由	825	post	-
 vzzfiu	2	创造自由	100	post	-
-w	0	我有	360075	post	i
 w	0	我要	500410	post	i
+w	0	我有	360075	post	i
 w	0	唯有	134705	post	o
 w	0	为由	122360	post	-
 w	0	未有	59400	post	-
@@ -17122,7 +17111,6 @@ wxwzuu	3	我向往自由	137	post	-
 wxz	2	无限自由	100	post	-
 wxzfe	2	无限自由	100	post	a
 wxzfea	2	无限自由	100	post	-
-wy	0	无用	66095	post	-
 wy	0	无有	45850	post	e
 wy	0	无由	6710	post	e
 wy	1	我也要	54060	post	u
@@ -17266,10 +17254,10 @@ wzwuuo	2	我早晚要	100	post	-
 wzx	2	物资需要	100	post	-
 wzxnu	2	物资需要	100	post	o
 wzxnuo	2	物资需要	100	post	-
-x	0	享有	500264	post	e
 x	0	需要	503359	post	-
 x	0	现有	500519	post	-
 x	0	想要	500291	post	e
+x	0	享有	500264	post	e
 x	0	须要	303359	post	-
 x	0	下有	50610	post	a
 xa	0	下有	50610	post	e
@@ -17909,7 +17897,6 @@ xlxnoe	2	心理需要	100	post	-
 xlz	2	心灵自由	100	post	-
 xlzfo	2	心灵自由	100	post	a
 xlzfoa	2	心灵自由	100	post	-
-xm	0	先用	88240	post	-
 xm	0	先要	49070	post	u
 xm	0	先有	35160	post	u
 xm	0	先由	31140	post	u
@@ -18112,7 +18099,6 @@ xtkno	2	新条真由	26	post	u
 xtknou	2	新条真由	26	post	-
 xtzku	3	心态最重要	100	post	e
 xtzkue	3	心态最重要	100	post	-
-xu	0	选用	404170	post	-
 xu	0	鲜有	21560	post	u
 xu	0	险要	12685	post	a
 xu	0	显要	4355	post	o
@@ -18434,9 +18420,9 @@ xzyzee	2	现在拥有	100	post	-
 xzz	2	选择自由	100	post	-
 xzzfu	2	选择自由	100	post	i
 xzzfui	2	选择自由	100	post	-
-y	0	也要	500375	post	o
 y	0	拥有	501373	post	-
 y	0	也有	500849	post	o
+y	0	也要	500375	post	o
 y	0	已有	500355	post	-
 y	0	要有	500312	post	-
 y	0	又有	500259	post	-
@@ -19949,7 +19935,6 @@ ysyzie	1	要拥有	10070	post	-
 ysz	1	要自由	100	post	-
 yszfu	1	要自由	100	post	e
 yszfue	1	要自由	100	post	-
-yt	0	有用	246180	post	-
 yt	0	有有	99999	post	e
 yt	0	犹有	9630	post	u
 yt	1	一天有	100	post	-
@@ -20506,12 +20491,12 @@ yzyle	2	越早越有	14	post	o
 yzyle	2	越做越有	5	post	i
 yzylei	2	越做越有	5	post	-
 yzyleo	2	越早越有	14	post	-
-z	0	自有	132265	post	-
+z	0	作用	501594	post	-
 z	0	自由	500559	post	-
 z	0	最有	215645	post	-
 z	0	总有	152030	post	-
+z	0	自有	132265	post	-
 z	0	再有	123420	post	-
-z	0	则有	101935	post	o
 za	0	纵有	14210	post	a
 zaa	0	纵有	14210	post	a
 zaaa	0	纵有	14210	post	i

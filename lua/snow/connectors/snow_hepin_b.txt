@@ -969,7 +969,7 @@ czjii	2	操作级别	100	post	a
 czjiia	2	操作级别	100	post	-
 czjsi	2	操作简便	100	post	a
 czjsia	2	操作简便	100	post	-
-d	0	但不	450335	post	o
+d	0	都不	500349	post	-
 d	0	大便	76920	post	a
 d	0	道别	23110	post	-
 d	0	得便	1875	post	-
@@ -1586,12 +1586,12 @@ dzvia	2	动作识别	320	post	a
 dzvia	2	电子识别	100	post	u
 dzviaa	2	动作识别	320	post	-
 dzviau	2	电子识别	100	post	-
-f	0	且不	84925	post	-
 f	0	分别	500859	post	-
 f	0	方便	500621	post	-
 f	0	区别	500278	post	-
 f	0	粪便	73780	post	-
 f	0	轻便	54475	post	e
+f	0	请别	21515	post	e
 fab	2	腹笥便便	100	post	a
 faba	2	腹笥便便	100	post	u
 fabau	2	腹笥便便	100	post	a
@@ -2386,12 +2386,12 @@ fzv	2	分子识别	36	post	i
 fzvi	2	分子识别	36	post	i
 fzvii	2	分子识别	36	post	u
 fzviiu	2	分子识别	36	post	-
-g	0	钢板	70645	post	-
 g	0	个别	318840	post	-
 g	0	告别	144110	post	-
 g	0	国别	47330	post	-
 g	0	更别	9999	post	-
 g	0	告便	335	post	-
+g	0	各别	1	post	-
 gadf	3	关键的区别	100	post	i
 gadfi	3	关键的区别	100	post	i
 gadfii	3	关键的区别	100	post	-
@@ -2728,7 +2728,6 @@ gitaaa	2	更加特别	100	post	-
 giyv	3	骨声纹识别	100	post	u
 giyvu	3	骨声纹识别	100	post	e
 giyvue	3	骨声纹识别	100	post	-
-gj	0	更不	160395	post	-
 gj	0	更别	9999	post	a
 gj	1	高级别	5640	post	i
 gj	1	更简便	5485	post	-
@@ -3609,8 +3608,8 @@ hzy	2	孩子性别	100	post	e
 hzye	2	孩子性别	100	post	e
 hzyee	2	孩子性别	100	post	u
 hzyeeu	2	孩子性别	100	post	-
-j	0	即便	180785	post	i
 j	0	级别	501342	post	i
+j	0	即便	180785	post	i
 j	0	鉴别	138175	post	-
 j	0	简便	119395	post	-
 j	0	就别	45390	post	-
@@ -3747,7 +3746,6 @@ jbju	2	警报级别	100	post	a
 jbjua	2	警报级别	100	post	-
 jbyxu	3	基本无差别	100	post	i
 jbyxui	3	基本无差别	100	post	-
-jc	0	而不	500350	post	-
 jc	0	而别	9865	post	e
 jce	0	而别	9865	post	e
 jcee	0	而别	9865	post	u
@@ -4202,7 +4200,6 @@ jpaeieeaea	0	拒不	78660	post	-
 jpf	1	巨方便	100	post	-
 jpfni	1	巨方便	100	post	a
 jpfnia	1	巨方便	100	post	-
-jq	0	就不	500315	post	-
 jq	0	就别	45390	post	a
 jq	0	久别	6710	post	u
 jqa	0	就别	45390	post	o
@@ -4875,12 +4872,12 @@ kya	1	跨性别	3333	post	i
 kyai	1	跨性别	3333	post	a
 kyaia	1	跨性别	3333	post	o
 kyaiao	1	跨性别	3333	post	-
-l	0	老板	500472	post	-
 l	0	类别	501018	post	-
 l	0	离别	59265	post	i
 l	0	临别	7860	post	-
 l	0	灵便	5055	post	e
 l	0	留别	2145	post	-
+l	0	两便	2130	post	-
 lab	1	拉便便	3333	post	-
 labs	1	拉便便	3333	post	a
 labsa	1	拉便便	3333	post	i
@@ -5531,11 +5528,11 @@ mzv	2	民族识别	100	post	i
 mzvi	2	民族识别	100	post	e
 mzvie	2	民族识别	100	post	e
 mzviee	2	民族识别	100	post	-
+n	0	你不	500264	post	-
 n	0	你别	90410	post	i
 n	0	那便	8890	post	a
 n	0	您别	7805	post	-
 n	0	你便	5555	post	i
-na	0	那不	53465	post	-
 na	0	那便	8890	post	a
 naa	0	那便	8890	post	a
 naaa	0	那便	8890	post	e
@@ -5664,7 +5661,6 @@ nez	2	年龄组别	100	post	e
 neze	2	年龄组别	100	post	i
 nezei	2	年龄组别	100	post	u
 nezeiu	2	年龄组别	100	post	-
-nf	0	您不	184635	post	-
 nf	0	您别	7805	post	e
 nf	1	能分别	2000	post	-
 nf	1	能方便	100	post	-
@@ -5717,7 +5713,6 @@ nhv	2	你还是别	100	post	i
 nhvi	2	你还是别	100	post	u
 nhviu	2	你还是别	100	post	e
 nhviue	2	你还是别	100	post	-
-ni	0	你不	500264	post	-
 ni	0	你别	90410	post	u
 ni	0	你便	5555	post	u
 nif	1	你方便	100	post	-
@@ -6493,7 +6488,6 @@ qfvia	2	正确识别	100	post	a
 qfviaa	2	正确识别	100	post	-
 qfviu	2	准确识别	100	post	a
 qfviua	2	准确识别	100	post	-
-qh	0	这不	184865	post	-
 qh	0	这便	13375	post	a
 qh	0	哲别	13	post	e
 qha	0	这便	13375	post	o
@@ -6679,7 +6673,6 @@ qlv	2	猪脸识别	100	post	i
 qlvi	2	猪脸识别	100	post	i
 qlvii	2	猪脸识别	100	post	u
 qlviiu	2	猪脸识别	100	post	-
-qm	0	中不	110825	post	i
 qm	0	种别	1075	post	u
 qmi	0	中不	110825	post	i
 qmii	0	中不	110825	post	a
@@ -7640,12 +7633,12 @@ syx	2	缩小差别	80	post	a
 syxa	2	缩小差别	80	post	i
 syxai	2	缩小差别	80	post	u
 syxaiu	2	缩小差别	80	post	-
-t	0	她不	196870	post	-
 t	0	特别	501036	post	-
 t	0	他便	65905	post	a
 t	0	她便	29695	post	a
 t	0	通便	20825	post	-
 t	0	听便	1270	post	e
+t	0	溏便	1200	post	-
 ta	0	他便	65905	post	i
 ta	0	她便	29695	post	i
 tadg	3	体面的告别	100	post	u
@@ -8357,7 +8350,6 @@ tzjiei	2	投资级别	100	post	-
 tzl	2	投资类别	100	post	-
 tzlce	2	投资类别	100	post	i
 tzlcei	2	投资类别	100	post	-
-v	0	说不	106220	post	-
 v	0	识别	384435	post	i
 v	0	顺便	164865	post	-
 v	0	省便	300	post	-
@@ -9248,12 +9240,12 @@ vzv	2	数字识别	1102	post	i
 vzvi	2	数字识别	1102	post	a
 vzvia	2	数字识别	1102	post	a
 vzviaa	2	数字识别	1102	post	-
+w	0	也不	500737	post	-
 w	0	以便	500290	post	i
 w	0	也别	42475	post	-
 w	0	有别	32210	post	-
 w	0	一别	10585	post	i
 w	0	永别	4375	post	-
-w	0	揖别	460	post	i
 waf	2	颜色区别	100	post	e
 waf	2	运用方便	100	post	a
 waf	2	移动方便	100	post	e
@@ -9592,7 +9584,6 @@ wgu	1	有个别	12230	post	e
 wgue	1	有个别	12230	post	a
 wguea	1	有个别	12230	post	u
 wgueau	1	有个别	12230	post	-
-wh	0	也不	500737	post	-
 wh	0	也别	42475	post	u
 whdfu	3	有很大区别	100	post	u
 whdfuu	3	有很大区别	100	post	-
@@ -9624,7 +9615,6 @@ why	1	耶洗别	100	post	i
 whyi	1	耶洗别	100	post	u
 whyiu	1	耶洗别	100	post	i
 whyiui	1	耶洗别	100	post	-
-wi	0	亦不	112465	post	a
 wi	0	以便	500290	post	u
 wi	0	一别	10585	post	i
 wi	0	揖别	460	post	i
@@ -9809,7 +9799,6 @@ wly	2	怨离惜别	100	post	i
 wlyi	2	怨离惜别	100	post	a
 wlyia	2	怨离惜别	100	post	e
 wlyiae	2	怨离惜别	100	post	-
-wm	0	永不	130255	post	-
 wm	0	永别	4375	post	u
 wml	2	移民类别	100	post	-
 wmlce	2	移民类别	100	post	e
@@ -10062,7 +10051,6 @@ wxu	1	有差别	13300	post	e
 wxue	1	有差别	13300	post	i
 wxuei	1	有差别	13300	post	o
 wxueio	1	有差别	13300	post	-
-wy	0	又不	274550	post	a
 wy	0	有别	32210	post	u
 wy	1	有小便	550	post	-
 wy	1	耶洗别	100	post	i
@@ -10636,12 +10624,12 @@ xyx	2	城乡差别	6115	post	a
 xyxa	2	城乡差别	6115	post	e
 xyxae	2	城乡差别	6115	post	i
 xyxaei	2	城乡差别	6115	post	-
-y	0	我不	500276	post	-
 y	0	性别	500564	post	e
 y	0	我便	83760	post	-
 y	0	小便	56340	post	-
 y	0	先别	13940	post	-
 y	0	吻别	6270	post	-
+y	0	惜别	4870	post	i
 yab	2	行动不便	10280	post	e
 yab	2	携带不便	100	post	e
 yab	2	学会辨别	100	post	e
@@ -11102,7 +11090,6 @@ yfv	2	无法识别	8030	post	i
 yfvi	2	无法识别	8030	post	e
 yfvie	2	无法识别	8030	post	u
 yfvieu	2	无法识别	8030	post	-
-yg	0	想不	61310	post	u
 yg	0	相别	3130	post	i
 ygd	1	想大便	100	post	a
 ygda	1	想大便	100	post	a
@@ -12252,7 +12239,6 @@ znj	2	灾难级别	100	post	i
 znji	2	灾难级别	100	post	i
 znjii	2	灾难级别	100	post	a
 znjiia	2	灾难级别	100	post	-
-zo	0	暂不	76735	post	-
 zo	0	暂别	4175	post	a
 zoa	0	暂别	4175	post	e
 zoae	0	暂别	4175	post	a
@@ -12430,7 +12416,6 @@ zwaeua	1	再也别	100	post	-
 zwl	2	资源类别	100	post	-
 zwlci	2	资源类别	100	post	e
 zwlcie	2	资源类别	100	post	-
-zx	0	再不	81240	post	-
 zx	0	再别	1475	post	a
 zxa	0	再别	1475	post	e
 zxae	0	再别	1475	post	i

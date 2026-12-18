@@ -506,7 +506,6 @@ bnuae	1	不鸟他	100	post	u
 bnuaeu	1	不鸟他	100	post	-
 bnwla	3	不能原谅他	100	post	o
 bnwlao	3	不能原谅他	100	post	-
-bo	0	半天	254400	post	o
 bo	0	班他	2467	post	e
 bob	2	不是把他	100	post	e
 bobe	2	不是把他	100	post	i
@@ -1005,13 +1004,12 @@ cvdhio	2	此时的他	100	post	-
 cxf	1	采访他	344	post	-
 cxfnu	1	采访他	344	post	o
 cxfnuo	1	采访他	344	post	-
-d	0	当天	390875	post	-
 d	0	对他	444325	post	-
 d	0	当他	256000	post	-
 d	0	到他	160390	post	-
 d	0	等他	92570	post	-
 d	0	打他	23565	post	a
-da	0	大体	87615	post	e
+d	0	的他	9999	post	-
 da	0	打他	23565	post	i
 dab	1	打败他	2785	post	-
 dabx	1	打败他	2785	post	i
@@ -1380,7 +1378,6 @@ dnv	1	当时他	100	post	i
 dnvi	1	当时他	100	post	i
 dnvii	1	当时他	100	post	o
 dnviio	1	当时他	100	post	-
-do	0	单体	61945	post	o
 do	0	但他	9999	post	i
 dob	2	大家帮他	100	post	e
 dobe	2	大家帮他	100	post	o
@@ -1602,12 +1599,12 @@ dzlhui	2	得罪了他	100	post	-
 dzq	1	吊着他	100	post	-
 dzqho	1	吊着他	100	post	o
 dzqhoo	1	吊着他	100	post	-
-f	0	全体	500278	post	-
 f	0	其他	502627	post	i
 f	0	请他	75035	post	e
 f	0	劝他	31830	post	-
 f	0	求他	22310	post	-
 f	0	放他	11900	post	-
+f	0	分他	9999	post	-
 fa	0	罚他	3245	post	i
 fag	1	发给他	100	post	-
 fagc	1	发给他	100	post	a
@@ -1646,7 +1643,6 @@ fbxuie	2	瞧不出他	105	post	-
 fby	2	放不下他	100	post	-
 fbybo	2	放不下他	100	post	e
 fbyboe	2	放不下他	100	post	-
-fc	0	飞天	62190	post	a
 fc	0	非他	4765	post	i
 fca	0	飞天	62190	post	u
 fcau	0	飞天	62190	post	o
@@ -1968,7 +1964,6 @@ fpwveo	1	取悦他	1440	post	-
 fpy	1	去问他	384	post	-
 fpyde	1	去问他	384	post	o
 fpydeo	1	去问他	384	post	-
-fq	0	秋天	173855	post	u
 fq	0	求他	22310	post	e
 fq	1	去找他	8550	post	i
 fq	1	骑着他	100	post	o
@@ -1993,7 +1988,6 @@ fqu	0	秋天	173855	post	e
 fque	0	秋天	173855	post	o
 fqueo	0	秋天	173855	post	u
 fqueou	0	秋天	173855	post	-
-fr	0	全天	116515	post	i
 fr	0	劝他	31830	post	a
 fr	1	非让他	100	post	o
 fr	1	确认他	100	post	o
@@ -2036,7 +2030,6 @@ froaie	1	全让他	100	post	-
 frr	1	全让他	100	post	-
 frrni	1	全让他	100	post	o
 frrnio	1	全让他	100	post	-
-fs	0	前天	64265	post	o
 fs	0	欠他	6305	post	u
 fs	1	气死他	100	post	e
 fse	1	气死他	100	post	u
@@ -2160,7 +2153,7 @@ fzi	0	瞧他	9025	post	a
 fzia	0	瞧他	9025	post	i
 fziai	0	瞧他	9025	post	o
 fziaio	0	瞧他	9025	post	-
-g	0	固体	107465	post	u
+g	0	共同	500824	post	-
 g	0	给他	500267	post	-
 g	0	跟他	155155	post	-
 g	0	管他	30110	post	-
@@ -2374,7 +2367,6 @@ glu	0	告他	6600	post	e
 glue	0	告他	6600	post	o
 glueo	0	告他	6600	post	o
 glueoo	0	告他	6600	post	-
-gm	0	共同	500824	post	e
 gm	0	供他	5555	post	i
 gme	0	共同	500824	post	i
 gmei	0	共同	500824	post	u
@@ -2602,12 +2594,12 @@ gzo	1	跟踪他	100	post	i
 gzoi	1	跟踪他	100	post	o
 gzoio	1	跟踪他	100	post	i
 gzoioi	1	跟踪他	100	post	-
+h	0	合同	500738	post	-
 h	0	和他	500254	post	-
 h	0	恨他	12320	post	-
 h	0	喊他	7990	post	o
 h	0	换他	6666	post	-
 h	0	还他	5555	post	-
-h	0	哄他	3333	post	-
 hb	1	会把他	100	post	i
 hbi	1	会把他	100	post	u
 hbiu	1	会把他	100	post	i
@@ -2686,7 +2678,6 @@ hga	1	还给他	6990	post	a
 hgaa	1	还给他	6990	post	e
 hgaae	1	还给他	6990	post	u
 hgaaeu	1	还给他	6990	post	-
-hh	0	合同	500738	post	i
 hh	0	和他	500254	post	u
 hh	1	哄哄他	100	post	o
 hh	1	呵护他	100	post	-
@@ -2908,7 +2899,6 @@ hwu	1	怀疑他	100	post	a
 hwua	1	怀疑他	100	post	o
 hwuao	1	怀疑他	100	post	o
 hwuaoo	1	怀疑他	100	post	-
-hx	0	海天	55980	post	a
 hx	0	害他	555	post	o
 hxa	0	海天	55980	post	u
 hxau	0	海天	55980	post	e
@@ -2965,7 +2955,7 @@ hyuuoo	0	后天	85460	post	-
 hzy	2	还在想他	100	post	-
 hzyge	2	还在想他	100	post	e
 hzygee	2	还在想他	100	post	-
-j	0	集体	500321	post	-
+j	0	今天	501272	post	-
 j	0	而他	182475	post	-
 j	0	吉他	139375	post	i
 j	0	见他	126770	post	-
@@ -3077,7 +3067,6 @@ jdv	2	绝对是他	100	post	i
 jdvi	2	绝对是他	100	post	a
 jdvia	2	绝对是他	100	post	a
 jdviaa	2	绝对是他	100	post	-
-je	0	晶体	77515	post	o
 je	0	经他	7975	post	a
 jea	0	经他	7975	post	a
 jeaa	0	经他	7975	post	a
@@ -3394,7 +3383,6 @@ joy	1	安慰他	16160	post	-
 joyc	1	安慰他	16160	post	o
 joyco	1	安慰他	16160	post	a
 joycoa	1	安慰他	16160	post	-
-jp	0	具体	501152	post	-
 jp	0	据他	29780	post	i
 jp	0	拘他	222	post	i
 jp	1	就凭他	100	post	-
@@ -4236,7 +4224,6 @@ lh	0	了他	9999	post	a
 lha	0	了他	9999	post	i
 lhai	0	了他	9999	post	i
 lhaii	0	了他	9999	post	-
-li	0	立体	236400	post	-
 li	0	离他	24420	post	o
 li	0	理他	21705	post	e
 li	0	利他	9550	post	u
@@ -4295,7 +4282,6 @@ loi	0	蓝天	129805	post	i
 loii	0	蓝天	129805	post	i
 loiii	0	蓝天	129805	post	i
 loiiii	0	蓝天	129805	post	-
-lq	0	流体	62900	post	a
 lq	0	留他	5555	post	u
 lq	1	搂着他	6250	post	o
 lq	1	来找他	5380	post	i
@@ -4339,7 +4325,6 @@ lquaia	0	留他	5555	post	-
 lqy	1	留下他	100	post	-
 lqybu	1	留下他	100	post	e
 lqybue	1	留下他	100	post	-
-ls	0	连同	104490	post	-
 ls	0	连他	23785	post	e
 lse	0	连他	23785	post	a
 lsea	0	连他	23785	post	o
@@ -4473,7 +4458,6 @@ mdu	1	免得他	100	post	u
 mduu	1	免得他	100	post	u
 mduuu	1	免得他	100	post	a
 mduuua	1	免得他	100	post	-
-me	0	明天	500300	post	o
 me	0	命他	5695	post	i
 med	2	美丽的他	100	post	o
 medo	2	美丽的他	100	post	i
@@ -4722,7 +4706,6 @@ n	0	那他	19850	post	a
 n	0	拿他	17115	post	a
 n	0	挠他	1180	post	-
 n	0	你他	222	post	i
-na	0	哪天	53805	post	o
 na	0	那他	19850	post	a
 na	0	拿他	17115	post	i
 naa	0	那他	19850	post	e
@@ -5329,7 +5312,7 @@ pyu	1	扑向他	100	post	i
 pyui	1	扑向他	100	post	i
 pyuii	1	扑向他	100	post	u
 pyuiiu	1	扑向他	100	post	-
-q	0	整天	157005	post	-
+q	0	整体	500652	post	-
 q	0	找他	59485	post	-
 q	0	祝他	9999	post	u
 q	0	助他	5555	post	u
@@ -5493,7 +5476,6 @@ qhv	1	这是他	50590	post	i
 qhvi	1	这是他	50590	post	o
 qhvio	1	这是他	50590	post	o
 qhvioo	1	这是他	50590	post	-
-qi	0	肢体	78570	post	-
 qi	0	知他	235	post	u
 qid	1	知道他	470	post	-
 qid	1	直到他	100	post	-
@@ -5746,7 +5728,6 @@ qto	0	准他	3545	post	e
 qtoe	0	准他	3545	post	i
 qtoei	0	准他	3545	post	o
 qtoeio	0	准他	3545	post	-
-qu	0	主体	500389	post	-
 qu	0	祝他	9999	post	o
 qu	0	助他	5555	post	i
 quf	1	祝福他	100	post	u
@@ -5870,7 +5851,7 @@ qzk	2	正在看他	100	post	o
 qzko	2	正在看他	100	post	e
 qzkoe	2	正在看他	100	post	e
 qzkoee	2	正在看他	100	post	-
-r	0	如同	357960	post	u
+r	0	人体	500306	post	-
 r	0	让他	500303	post	-
 r	0	任他	14780	post	-
 r	0	容他	4560	post	-
@@ -5891,7 +5872,6 @@ rbxuoe	2	认不出他	295	post	-
 rby	2	容不下他	100	post	-
 rbybo	2	容不下他	100	post	e
 rbyboe	2	容不下他	100	post	-
-rd	0	人体	500306	post	-
 rd	0	任他	14780	post	i
 rd	1	认得他	2550	post	u
 rd	1	认定他	100	post	-
@@ -6536,12 +6516,12 @@ tzqjoe	1	调整他	100	post	-
 tzqo	1	挑战他	100	post	i
 tzqoi	1	挑战他	100	post	i
 tzqoii	1	挑战他	100	post	-
-v	0	使他	187370	post	i
+v	0	身体	500772	post	-
 v	0	是他	435450	post	i
 v	0	说他	207340	post	-
+v	0	使他	187370	post	i
 v	0	上他	36670	post	-
 v	0	杀他	20265	post	a
-v	0	受他	13270	post	-
 va	0	杀他	20265	post	u
 vad	1	杀掉他	100	post	-
 vadz	1	杀掉他	100	post	u
@@ -6770,7 +6750,6 @@ vmo	1	奢摩他	2160	post	e
 vmoe	1	奢摩他	2160	post	e
 vmoee	1	奢摩他	2160	post	u
 vmoeeu	1	奢摩他	2160	post	-
-vn	0	上天	98195	post	-
 vn	0	上他	36670	post	i
 vnh	1	伤害他	100	post	-
 vnhxi	1	伤害他	100	post	o
@@ -6833,7 +6812,6 @@ vwoeu	1	顺应他	100	post	i
 vwoeu	1	适应他	100	post	e
 vwoeue	1	适应他	100	post	-
 vwoeui	1	顺应他	100	post	-
-vy	0	受体	62725	post	-
 vy	0	受他	13270	post	u
 vy	1	舍下他	100	post	e
 vy	1	熟悉他	100	post	-
@@ -8538,7 +8516,6 @@ yrueoa	0	选他	3333	post	-
 yrx	1	宣传他	100	post	-
 yrxro	1	宣传他	100	post	i
 yrxroi	1	宣传他	100	post	-
-ys	0	先天	102105	post	u
 ys	0	嫌他	4444	post	a
 ysa	0	嫌他	4444	post	u
 ysau	0	嫌他	4444	post	o
@@ -8573,7 +8550,6 @@ ytauou	1	为她他	100	post	-
 ytq	1	寻找他	100	post	-
 ytqla	1	寻找他	100	post	i
 ytqlai	1	寻找他	100	post	-
-yu	0	物体	275215	post	u
 yu	0	无他	9565	post	e
 yud	2	我知道他	100	post	u
 yudu	2	我知道他	100	post	e
@@ -8672,7 +8648,6 @@ yvy	1	学习他	100	post	i
 yvyi	1	学习他	100	post	o
 yvyio	1	学习他	100	post	a
 yvyioa	1	学习他	100	post	-
-yw	0	协同	150590	post	u
 yw	0	写他	5705	post	o
 yw	1	需要他	8920	post	e
 yw	1	我要他	341	post	e
@@ -8812,6 +8787,7 @@ yzmwa	1	消灭他	100	post	e
 yzmwae	1	消灭他	100	post	-
 yzyyi	3	选择相信他	100	post	i
 yzyyii	3	选择相信他	100	post	-
+z	0	昨天	500375	post	-
 z	0	在他	500285	post	-
 z	0	揍他	9999	post	-
 z	0	则他	3333	post	-
@@ -8921,7 +8897,6 @@ zjuooi	1	最爱他	575	post	-
 zjuu	1	走近他	100	post	e
 zjuue	1	走近他	100	post	o
 zjuueo	1	走近他	100	post	-
-zk	0	昨天	500375	post	o
 zk	0	做他	3333	post	i
 zkd	1	做掉他	100	post	-
 zkdzi	1	做掉他	100	post	i
@@ -9047,7 +9022,6 @@ zvooo	1	遵守他	100	post	u
 zvooou	1	遵守他	100	post	-
 zwmwa	3	再也没有他	100	post	e
 zwmwae	3	再也没有他	100	post	-
-zx	0	载体	237470	post	u
 zx	0	在他	500285	post	e
 zxb	1	再把他	100	post	a
 zxba	1	再把他	100	post	e

@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { schemaSetting } from "./lib/desktop-shortcuts";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { rootPath } from "./lib/paths";
+import { exclusiveConnectorCode } from "./lib/connector-allocation";
 
 export const auditSchemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
 
@@ -76,7 +77,11 @@ export function candidateAudit(schema: string) {
 	);
 	const cross = entries.filter(
 		([code, word]) =>
-			/^[a-z]+$/.test(code) && connections.some(([, value]) => value === word),
+			/^[a-z]+$/.test(code) &&
+			connections.some(
+				([connection, value]) =>
+					exclusiveConnectorCode(connection) && value === word,
+			),
 	);
 	if (cross.length)
 		throw new Error(
@@ -96,7 +101,7 @@ export function candidateAudit(schema: string) {
 			)
 			.join(
 				"\n",
-			)}\n}\nconnector_words = {\n${[...new Set(connectorFirsts.values())].map((word) => `[${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
+			)}\n}\nconnector_words = {\n${[...new Set([...connectorFirsts].filter(([code]) => exclusiveConnectorCode(code)).map(([, word]) => word))].map((word) => `[${JSON.stringify(word)}] = true,`).join("\n")}\n}`,
 		deploy: {
 			shenyun_shortcut_collision: {
 				patch,

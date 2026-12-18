@@ -71,9 +71,9 @@ hwa	0	好看	190700	post	u
 hwau	0	好看	190700	post	a
 hwaua	0	好看	190700	post	i
 hwauai	0	好看	190700	post	-
-j	0	就可	286835	post	-
 j	0	即可	500819	post	-
 j	0	均可	435340	post	-
+j	0	就可	286835	post	-
 j	0	既可	110755	post	-
 j	0	就看	104195	post	-
 j	0	皆可	50895	post	-
@@ -131,8 +131,8 @@ moa	0	没看	51655	post	u
 moau	0	没看	51655	post	a
 moaua	0	没看	51655	post	a
 moauaa	0	没看	51655	post	-
-n	0	你可	242995	post	-
 n	0	你看	323715	post	-
+n	0	你可	242995	post	-
 n	0	宁可	65225	post	-
 n	0	能看	63855	post	o
 n	0	难看	53455	post	u
@@ -185,8 +185,8 @@ qle	0	却可	51410	post	o
 qleo	0	却可	51410	post	a
 qleoa	0	却可	51410	post	i
 qleoai	0	却可	51410	post	-
-r	0	人可	58205	post	i
 r	0	认可	486805	post	-
+r	0	人可	58205	post	i
 ri	0	人可	58205	post	i
 rii	0	人可	58205	post	i
 riii	0	人可	58205	post	-
@@ -195,10 +195,10 @@ rko	0	认可	486805	post	a
 rkoa	0	认可	486805	post	i
 rkoai	0	认可	486805	post	i
 rkoaii	0	认可	486805	post	-
-s	0	是可	68515	post	-
 s	0	上看	266595	post	-
 s	0	收看	94330	post	-
 s	0	试看	83380	post	-
+s	0	是可	68515	post	-
 sb	0	收看	94330	post	a
 sba	0	收看	94330	post	i
 sbai	0	收看	94330	post	u
@@ -249,8 +249,8 @@ vqe	0	查看	501084	post	o
 vqeo	0	查看	501084	post	i
 vqeoi	0	查看	501084	post	e
 vqeoie	0	查看	501084	post	-
-w	0	我可	140850	post	i
 w	0	我看	288125	post	i
+w	0	我可	140850	post	i
 wi	0	我看	288125	post	u
 wi	0	我可	140850	post	u
 wiu	0	我看	288125	post	e
@@ -279,12 +279,12 @@ xmu	0	先看	72220	post	e
 xmue	0	先看	72220	post	u
 xmueu	0	先看	72220	post	a
 xmueua	0	先看	72220	post	-
-y	0	有可	67060	post	-
 y	0	也可	500378	post	o
 y	0	一看	409515	post	-
 y	0	要看	192165	post	-
 y	0	亦可	146495	post	-
 y	0	又可	107950	post	-
+y	0	眼看	96850	post	u
 yf	0	亦可	146495	post	o
 yfo	0	亦可	146495	post	e
 yfoe	0	亦可	146495	post	u

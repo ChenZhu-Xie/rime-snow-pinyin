@@ -53,7 +53,6 @@ bqi	0	把他	319110	post	u
 bqiu	0	把他	319110	post	a
 bqiua	0	把他	319110	post	i
 bqiuai	0	把他	319110	post	-
-br	0	比他	90625	post	e
 br	0	笔挺	8080	post	u
 bre	0	比他	90625	post	a
 brea	0	比他	90625	post	u
@@ -274,7 +273,6 @@ hou	0	和他	500254	post	e
 houe	0	和他	500254	post	o
 houeo	0	和他	500254	post	o
 houeoo	0	和他	500254	post	-
-hp	0	海天	55980	post	a
 hp	0	还挺	42380	post	e
 hpa	0	海天	55980	post	u
 hpau	0	海天	55980	post	e
@@ -318,7 +316,6 @@ jji	0	见他	126770	post	a
 jjia	0	见他	126770	post	u
 jjiau	0	见他	126770	post	a
 jjiaua	0	见他	126770	post	-
-jk	0	具体	501152	post	i
 jk	0	劲挺	765	post	a
 jka	0	劲挺	765	post	o
 jkao	0	劲挺	765	post	a
@@ -338,7 +335,6 @@ jno	0	晶体	77515	post	i
 jnoi	0	晶体	77515	post	o
 jnoio	0	晶体	77515	post	i
 jnoioi	0	晶体	77515	post	-
-jr	0	集体	500321	post	i
 jr	0	几挺	11	post	u
 jrb	2	坚而不挺	1080	post	-
 jrbhi	2	坚而不挺	1080	post	e
@@ -454,8 +450,8 @@ kzi	0	中天	58395	post	a
 kzia	0	中天	58395	post	e
 kziae	0	中天	58395	post	i
 kziaei	0	中天	58395	post	-
+l	0	聊天	397750	post	-
 l	0	力挺	99999	post	-
-lf	0	立体	236400	post	o
 lf	0	力挺	99999	post	a
 lfa	0	力挺	99999	post	u
 lfau	0	力挺	99999	post	u
@@ -810,7 +806,6 @@ tyiu	1	挺一挺	610	post	e
 tyiue	1	挺一挺	610	post	-
 v	0	春天	287610	post	-
 v	0	窗挺	10	post	-
-vc	0	窗体	64575	post	-
 vc	0	窗挺	10	post	o
 vco	0	窗挺	10	post	o
 vcoo	0	窗挺	10	post	u
@@ -978,7 +973,6 @@ ykt	1	硬挺挺	100	post	i
 ykti	1	硬挺挺	100	post	i
 yktii	1	硬挺挺	100	post	e
 yktiie	1	硬挺挺	100	post	-
-yl	0	液体	259705	post	a
 yl	0	叶挺	6710	post	o
 yla	0	液体	259705	post	o
 ylao	0	液体	259705	post	e
@@ -1039,7 +1033,6 @@ yujeoi	2	一直坚挺	100	post	-
 yuji	2	依然坚挺	100	post	a
 yujia	2	依然坚挺	100	post	i
 yujiai	2	依然坚挺	100	post	-
-yv	0	一体	366110	post	-
 yv	0	一挺	7815	post	e
 yve	0	一挺	7815	post	e
 yvee	0	一挺	7815	post	-
@@ -1048,9 +1041,9 @@ yzo	0	丫挺	1340	post	u
 yzou	0	丫挺	1340	post	i
 yzoui	0	丫挺	1340	post	i
 yzouii	0	丫挺	1340	post	-
-z	0	在他	500285	post	-
 z	0	昨天	500375	post	i
 z	0	字体	500339	post	-
+z	0	在他	500285	post	-
 z	0	总体	500274	post	-
 z	0	载体	237470	post	-
 z	0	在天	57205	post	-

@@ -176,7 +176,7 @@ deploy:
       - send: "yyoab"
         assert: (commit == "语言" and preedit == "b") or error(failure_probe())
       - send: "yW"
-        assert: (cand[1].text == "以为" and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "因为" and commit == nil) or error(failure_probe())
   connector_shortcut_dedup:
     tests:
       - send: "yy"
@@ -192,13 +192,19 @@ deploy:
       - send: "yyee"
         assert: (not has("一样")) or error(failure_probe())
       - send: "mG"
-        assert: (cand[1].text == "民工") or error(failure_probe())
+        assert: (cand[1].text == "每个") or error(failure_probe())
+  connector_short_core_priority:
+    tests:
+      - send: "cJ"
+        assert: (commit == nil and cand[1].text == "曾经") or error(failure_probe())
+      - send: "coJ"
+        assert: (commit == nil and cand[1].text == "曾经") or error(failure_probe())
   connector_trial:
     tests:
       - send: "bp["
         assert: (cand[1].text == "摆上" and comment("摆上"):find("__上",1,true) == 1) or error(failure_probe())
       - send: "bS"
-        assert: (cand[1].text == "不时" and comment("不时"):find("__时",1,true) == 1) or error(failure_probe())
+        assert: (cand[1].text == "不说" and comment("不说"):find("__说",1,true) == 1) or error(failure_probe())
       - send: "b["
         assert: (cand[1].text == "不是") or error(failure_probe())
       - send: "bh[e{BackSpace}"
@@ -208,7 +214,7 @@ deploy:
       - send: "rdW"
         assert: (cand[1].text == "让我") or error(failure_probe())
       - send: "bR"
-        assert: (cand[1].text == "不让") or error(failure_probe())
+        assert: (cand[1].text == "别人") or error(failure_probe())
       - send: "bkmoY"
         assert: (cand[1].text == "并没有" and comment("并没有"):find("__有",1,true) == 1) or error(failure_probe())
       - send: "bkmoaY"

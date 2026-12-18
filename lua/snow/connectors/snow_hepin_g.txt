@@ -381,7 +381,6 @@ bdweiu	1	本应该	12	post	-
 bdx	2	不得超过	204260	post	-
 bdxla	2	不得超过	204260	post	e
 bdxlae	2	不得超过	204260	post	-
-be	0	并给	50515	post	-
 be	0	并过	1315	post	a
 be	0	冰过	910	post	i
 bea	0	并过	1315	post	o
@@ -978,7 +977,6 @@ bnxla	2	不能超过	62180	post	e
 bnxlae	2	不能超过	62180	post	-
 bnzce	3	不能再错过	100	post	a
 bnzcea	3	不能再错过	100	post	-
-bo	0	半个	126535	post	-
 bo	0	办过	6940	post	a
 bo	0	搬过	3970	post	i
 boa	0	办过	6940	post	a
@@ -1147,8 +1145,8 @@ btnoa	2	不太难过	20	post	a
 btnoaa	2	不太难过	20	post	-
 btvyi	3	被天使吻过	100	post	a
 btvyia	3	被天使吻过	100	post	-
-bu	0	不该	152230	post	a
 bu	0	不过	501600	post	a
+bu	0	不该	152230	post	a
 bu	0	补过	3590	post	u
 bua	0	不过	501600	post	e
 bua	0	不该	152230	post	e
@@ -2961,12 +2959,12 @@ czeoa	1	曾做过	12355	post	u
 czeoau	1	曾做过	12355	post	-
 czeou	1	曾走过	100	post	e
 czeoue	1	曾走过	100	post	-
-d	0	读过	81970	post	u
+d	0	带给	185730	post	-
 d	0	度过	150445	post	u
 d	0	到过	85060	post	-
+d	0	读过	81970	post	u
 d	0	打过	66110	post	a
 d	0	渡过	54285	post	u
-d	0	得过	42210	post	-
 da	0	打过	66110	post	u
 da	0	大过	1134	post	a
 daa	0	大过	1134	post	e
@@ -3514,7 +3512,6 @@ dhieuu	1	搭伙过	100	post	-
 dhz	1	得罪过	5555	post	-
 dhzpa	1	得罪过	5555	post	e
 dhzpae	1	得罪过	5555	post	-
-di	0	递给	109725	post	-
 di	0	递过	14140	post	a
 di	0	抵过	1775	post	u
 dia	0	递过	14140	post	o
@@ -3946,7 +3943,6 @@ dnwia	2	大难已过	100	post	a
 dnwiaa	2	大难已过	100	post	-
 dnwya	2	对你有过	100	post	u
 dnwyau	2	对你有过	100	post	-
-do	0	单个	150880	post	-
 do	0	但该	38990	post	a
 do	0	单过	9999	post	i
 doa	0	但该	38990	post	u
@@ -4304,7 +4300,6 @@ dwu	1	打印过	66	post	e
 dwue	1	打印过	66	post	a
 dwuea	1	打印过	66	post	u
 dwueau	1	打印过	66	post	-
-dx	0	带给	185730	post	-
 dx	0	带过	15735	post	a
 dx	0	呆过	8630	post	i
 dx	0	戴过	2350	post	a
@@ -4379,7 +4374,6 @@ dxwoea	1	代言过	100	post	-
 dxy	2	都出现过	100	post	-
 dxysi	2	都出现过	100	post	i
 dxysii	2	都出现过	100	post	-
-dy	0	都给	81190	post	-
 dy	0	都该	11640	post	i
 dy	1	都玩过	100	post	-
 dy	1	都想过	100	post	-
@@ -6122,7 +6116,7 @@ fzj	2	犯罪经过	100	post	e
 fzje	2	犯罪经过	100	post	a
 fzjea	2	犯罪经过	100	post	a
 fzjeaa	2	犯罪经过	100	post	-
-g	0	过高	174850	post	-
+g	0	各个	500349	post	-
 g	0	刚过	29765	post	-
 g	0	高过	23875	post	-
 g	0	干过	19755	post	o
@@ -6401,7 +6395,6 @@ ggnoii	2	关关难过	100	post	-
 ggv	2	刚刚说过	100	post	-
 ggvki	2	刚刚说过	100	post	i
 ggvkii	2	刚刚说过	100	post	-
-gh	0	各个	500349	post	a
 gh	0	割过	1170	post	i
 gh	1	更换过	100	post	-
 gh	1	更好过	100	post	-
@@ -6483,7 +6476,6 @@ giy	2	光阴虚过	22	post	i
 giyi	2	光阴虚过	22	post	a
 giyia	2	光阴虚过	22	post	i
 giyiai	2	光阴虚过	22	post	-
-gj	0	更高	463930	post	-
 gj	0	更该	3080	post	a
 gj	1	攻击过	100	post	i
 gja	0	更该	3080	post	e
@@ -7119,7 +7111,7 @@ gzu	1	改造过	100	post	a
 gzua	1	改造过	100	post	a
 gzuaa	1	改造过	100	post	u
 gzuaau	1	改造过	100	post	-
-h	0	还给	84530	post	-
+h	0	很高	440720	post	-
 h	0	划过	42980	post	-
 h	0	好过	36930	post	-
 h	0	滑过	22925	post	-
@@ -7227,7 +7219,6 @@ hcauau	1	会错过	100	post	-
 hcy	2	还曾想过	100	post	-
 hcyge	2	还曾想过	100	post	e
 hcygee	2	还曾想过	100	post	-
-hd	0	很高	440720	post	u
 hd	0	恨过	3333	post	a
 hd	1	获得过	100	post	-
 hd	1	耗得过	100	post	-
@@ -7687,7 +7678,6 @@ houiaeeueiae	0	喊过	2530	post	a
 houiaeeueiaea	0	喊过	2530	post	u
 houiaeeueiaeau	0	喊过	2530	post	o
 houiaeeueiaeauo	0	喊过	2530	post	-
-hp	0	会给	193560	post	a
 hp	0	回过	13765	post	e
 hp	0	悔过	9940	post	u
 hp	0	挥过	1111	post	i
@@ -7776,7 +7766,6 @@ hpweae	1	回应过	100	post	-
 hpwi	1	回忆过	100	post	a
 hpwia	1	回忆过	100	post	e
 hpwiae	1	回忆过	100	post	-
-hr	0	换个	58360	post	-
 hr	0	换过	13455	post	a
 hra	0	换过	13455	post	e
 hrae	0	换过	13455	post	i
@@ -8062,12 +8051,12 @@ hzi	1	喝醉过	100	post	i
 hzii	1	喝醉过	100	post	a
 hziia	1	喝醉过	100	post	e
 hziiae	1	喝醉过	100	post	-
-j	0	几个	500762	post	-
 j	0	经过	501180	post	e
 j	0	见过	264655	post	-
 j	0	接过	128560	post	-
 j	0	将该	111695	post	-
 j	0	而过	87655	post	-
+j	0	就该	76440	post	-
 jab	2	爱过不过	198	post	a
 jaba	2	爱过不过	198	post	e
 jabae	2	爱过不过	198	post	a
@@ -8158,7 +8147,6 @@ jayaia	2	降跽谢过	1	post	-
 jaye	2	绝不为过	495	post	e
 jayee	2	绝不为过	495	post	a
 jayeea	2	绝不为过	495	post	-
-jb	0	嫁给	81480	post	a
 jb	0	加过	9300	post	i
 jb	1	熬不过	1965	post	e
 jb	1	将本该	1111	post	-
@@ -8644,7 +8632,6 @@ jheai	1	结婚过	100	post	a
 jheaia	1	结婚过	100	post	-
 jhmji	3	几乎没见过	100	post	i
 jhmjii	3	几乎没见过	100	post	-
-ji	0	极高	70775	post	e
 ji	0	记过	24090	post	a
 ji	0	寄过	2840	post	a
 ji	0	挤过	2805	post	u
@@ -9573,7 +9560,6 @@ jytlua	2	侥幸逃过	100	post	-
 jyw	1	偶遇过	100	post	-
 jywpa	1	偶遇过	100	post	u
 jywpau	1	偶遇过	100	post	-
-jz	0	较高	455115	post	-
 jz	0	教过	16705	post	a
 jz	0	交过	10955	post	i
 jz	0	叫过	7710	post	a
@@ -10248,7 +10234,7 @@ kyu	1	渴望过	100	post	o
 kyuo	1	渴望过	100	post	a
 kyuoa	1	渴望过	100	post	o
 kyuoao	1	渴望过	100	post	-
-l	0	来给	99999	post	-
+l	0	两个	501431	post	-
 l	0	路过	164860	post	u
 l	0	来过	66575	post	-
 l	0	掠过	57440	post	-
@@ -10364,7 +10350,6 @@ lfwiai	2	立秋已过	100	post	-
 lfx	2	冷风吹过	100	post	-
 lfxpu	2	冷风吹过	100	post	i
 lfxpui	2	冷风吹过	100	post	-
-lg	0	两个	501431	post	u
 lg	0	量过	8420	post	e
 lge	0	量过	8420	post	i
 lgei	0	量过	8420	post	a
@@ -10633,7 +10618,6 @@ lpy	1	旅行过	100	post	e
 lpye	1	旅行过	100	post	e
 lpyee	1	旅行过	100	post	u
 lpyeeu	1	旅行过	100	post	-
-lq	0	留给	131605	post	-
 lq	0	流过	39845	post	e
 lq	0	留过	4230	post	e
 lq	0	溜过	2085	post	i
@@ -10963,7 +10947,7 @@ lzeeiieeeuauai	0	聊过	6370	post	-
 lzj	1	了解过	100	post	-
 lzjwu	1	了解过	100	post	u
 lzjwuu	1	了解过	100	post	-
-m	0	某个	500274	post	-
+m	0	每个	500917	post	-
 m	0	买过	27380	post	-
 m	0	没过	22185	post	-
 m	0	每过	9315	post	-
@@ -11076,7 +11060,6 @@ mbu	1	美不过	100	post	o
 mbuo	1	美不过	100	post	a
 mbuoa	1	美不过	100	post	e
 mbuoae	1	美不过	100	post	-
-mc	0	每个	500917	post	-
 mc	0	没过	22185	post	e
 mc	0	每过	9315	post	u
 mc	1	莫错过	100	post	a
@@ -12451,7 +12434,6 @@ mwyge	2	没有想过	14555	post	u
 mwygeu	2	没有想过	14555	post	-
 mwzhu	3	没有再还过	68	post	e
 mwzhue	3	没有再还过	68	post	-
-mx	0	卖给	99245	post	-
 mx	0	买过	27380	post	u
 mx	0	卖过	9180	post	a
 mx	0	迈过	5720	post	a
@@ -12613,13 +12595,12 @@ mzv	1	描述过	100	post	u
 mzvu	1	描述过	100	post	a
 mzvua	1	描述过	100	post	e
 mzvuae	1	描述过	100	post	-
-n	0	哪个	433200	post	-
+n	0	那个	501011	post	-
 n	0	难过	112790	post	o
 n	0	你该	44375	post	i
 n	0	拿过	27750	post	a
 n	0	那该	24385	post	a
 n	0	能过	19455	post	-
-na	0	那个	501011	post	-
 na	0	拿过	27750	post	e
 na	0	那该	24385	post	a
 naa	0	那该	24385	post	a
@@ -12958,7 +12939,6 @@ nhuueo	1	你活该	100	post	-
 nhv	2	你和谁过	100	post	-
 nhvcu	2	你和谁过	100	post	e
 nhvcue	2	你和谁过	100	post	-
-ni	0	你给	66465	post	-
 ni	0	你该	44375	post	u
 ni	0	你过	9999	post	u
 nib	1	你不该	100	post	u
@@ -13138,7 +13118,6 @@ nizkau	1	你做过	100	post	-
 nizy	1	你走过	100	post	u
 nizyu	1	你走过	100	post	u
 nizyuu	1	你走过	100	post	-
-nj	0	能给	166430	post	-
 nj	0	能过	19455	post	e
 nj	1	哪见过	100	post	u
 nj	1	你讲过	100	post	u
@@ -14303,12 +14282,12 @@ pzlgaa	1	漂亮过	100	post	-
 pzt	1	票通过	116	post	-
 pztmi	1	票通过	116	post	a
 pztmia	1	票通过	116	post	-
+q	0	这个	503750	post	-
 q	0	转过	62385	post	-
 q	0	住过	22215	post	u
 q	0	找过	18450	post	-
 q	0	之过	11700	post	i
 q	0	这该	11210	post	-
-q	0	真该	9999	post	-
 qa	0	扎过	745	post	i
 qag	2	知过改过	100	post	i
 qagi	2	知过改过	100	post	e
@@ -14797,7 +14776,6 @@ qgyci	2	争功诿过	100	post	i
 qgycii	2	争功诿过	100	post	-
 qgyqi	1	装修过	100	post	i
 qgyqii	1	装修过	100	post	-
-qh	0	这个	503750	post	-
 qh	0	这该	11210	post	a
 qh	0	蜇过	1180	post	i
 qh	1	震撼过	100	post	-
@@ -15002,7 +14980,6 @@ qiz	1	只做过	12	post	-
 qizk	1	只做过	12	post	a
 qizka	1	只做过	12	post	i
 qizkai	1	只做过	12	post	-
-qj	0	整个	500980	post	-
 qj	0	整过	2930	post	u
 qj	0	正该	2070	post	a
 qj	0	争过	1065	post	i
@@ -15121,7 +15098,6 @@ qjxne	1	正常过	100	post	a
 qjxnea	1	正常过	100	post	-
 qjxri	2	中间穿过	100	post	i
 qjxrii	2	中间穿过	100	post	-
-ql	0	找个	159180	post	-
 ql	0	找过	18450	post	u
 ql	0	照过	3240	post	a
 ql	1	整理过	100	post	-
@@ -16409,12 +16385,12 @@ syieieuieaeeiao	0	搜过	795	post	-
 sys	1	搜索过	100	post	-
 sysku	1	搜索过	100	post	i
 syskui	1	搜索过	100	post	-
-t	0	太高	111965	post	-
 t	0	通过	504071	post	-
 t	0	透过	277740	post	-
 t	0	太过	129960	post	-
 t	0	听过	86330	post	e
 t	0	跳过	50370	post	-
+t	0	谈过	25465	post	o
 ta	0	他该	11750	post	i
 ta	0	他过	8170	post	i
 ta	0	她过	7170	post	i
@@ -16682,7 +16658,6 @@ thu	1	体会过	100	post	u
 thuu	1	体会过	100	post	a
 thuua	1	体会过	100	post	u
 thuuau	1	体会过	100	post	-
-ti	0	提高	502090	post	-
 ti	0	提过	23150	post	e
 ti	0	踢过	2745	post	i
 tib	1	踢不过	110	post	u
@@ -17727,7 +17702,6 @@ vcygee	2	谁曾想过	100	post	-
 vcyo	1	谁玩过	100	post	e
 vcyoe	1	谁玩过	100	post	e
 vcyoee	1	谁玩过	100	post	-
-vd	0	身高	353055	post	-
 vd	0	伸过	7205	post	i
 vd	0	审过	3333	post	u
 vd	0	渗过	2222	post	a
@@ -18612,7 +18586,6 @@ vtl	1	顺利过	100	post	i
 vtli	1	顺利过	100	post	a
 vtlia	1	顺利过	100	post	a
 vtliaa	1	顺利过	100	post	-
-vu	0	数个	50050	post	-
 vu	0	数过	3870	post	a
 vu	0	输过	3225	post	i
 vu	0	梳过	530	post	i
@@ -18989,7 +18962,7 @@ vzfba	3	实在气不过	100	post	e
 vzfbae	3	实在气不过	100	post	-
 vznba	3	实在拗不过	100	post	e
 vznbae	3	实在拗不过	100	post	-
-w	0	有个	500354	post	-
+w	0	一个	508964	post	-
 w	0	应该	501106	post	e
 w	0	有过	246745	post	-
 w	0	用过	103765	post	-
@@ -19803,7 +19776,6 @@ whyguu	1	也想过	347	post	-
 whz	1	也做过	96	post	-
 whzka	1	也做过	96	post	u
 whzkau	1	也做过	96	post	-
-wi	0	一个	508964	post	-
 wi	0	已过	38850	post	u
 wi	0	以该	29500	post	u
 wi	0	一过	26425	post	i
@@ -20087,7 +20059,6 @@ wkuaa	1	已看过	100	post	u
 wkuaau	1	已看过	100	post	-
 wkwtu	3	也可以通过	100	post	u
 wkwtuu	3	也可以通过	100	post	-
-wl	0	要给	127255	post	-
 wl	0	要过	35000	post	a
 wl	0	咬过	3420	post	u
 wl	1	游览过	100	post	e
@@ -20969,12 +20940,12 @@ wzuaau	1	也做过	96	post	-
 wzue	1	有做过	86	post	a
 wzuea	1	有做过	86	post	u
 wzueau	1	有做过	86	post	-
-x	0	炒个	159850	post	-
 x	0	超过	500954	post	-
 x	0	穿过	201830	post	-
 x	0	吃过	88030	post	i
 x	0	出过	37450	post	u
 x	0	吹过	27720	post	-
+x	0	冲过	17100	post	-
 xa	0	查过	11075	post	e
 xa	0	插过	7130	post	i
 xae	0	查过	11075	post	e
@@ -21426,7 +21397,6 @@ xlwvai	1	超越过	100	post	-
 xlz	1	炒作过	100	post	-
 xlzka	1	炒作过	100	post	u
 xlzkau	1	炒作过	100	post	-
-xm	0	崇高	51230	post	e
 xm	0	冲过	17100	post	i
 xm	0	充过	1965	post	i
 xm	1	触摸过	100	post	a
@@ -21790,12 +21760,12 @@ xzu	1	炒作过	100	post	o
 xzuo	1	炒作过	100	post	a
 xzuoa	1	炒作过	100	post	u
 xzuoau	1	炒作过	100	post	-
-y	0	我给	116020	post	-
 y	0	想过	120375	post	-
 y	0	为该	102190	post	-
 y	0	我该	69540	post	-
 y	0	学过	62040	post	-
 y	0	玩过	49480	post	o
+y	0	写过	48715	post	-
 ya	0	挖过	2850	post	i
 yab	2	我斗不过	100	post	u
 yabu	2	我斗不过	100	post	o
@@ -21957,7 +21927,6 @@ ybzxa	1	下载过	100	post	a
 ybzxa	1	下载该	100	post	a
 ybzxaa	1	下载过	100	post	-
 ybzxaa	1	下载该	100	post	-
-yc	0	为高	54575	post	-
 yc	0	为该	102190	post	a
 yc	0	未过	9110	post	a
 yc	0	喂过	1640	post	a
@@ -23283,7 +23252,6 @@ yrxrei	1	宣传过	100	post	-
 yrz	1	选择过	1350	post	-
 yrzhe	1	选择过	1350	post	u
 yrzheu	1	选择过	1350	post	-
-ys	0	献给	83470	post	a
 ys	0	先过	5280	post	i
 ys	1	潇洒过	100	post	-
 ysa	0	献给	83470	post	e
@@ -23614,7 +23582,6 @@ yvze	2	携手走过	100	post	u
 yvzeu	2	携手走过	100	post	-
 yvzye	2	携手走过	100	post	u
 yvzyeu	2	携手走过	100	post	-
-yw	0	写给	52560	post	-
 yw	0	写过	48715	post	u
 yw	0	谢过	17180	post	a
 yw	0	斜过	825	post	e
@@ -23964,7 +23931,7 @@ yzwneu	1	小杨过	100	post	-
 yzx	1	消沉过	100	post	-
 yzxde	1	消沉过	100	post	i
 yzxdei	1	消沉过	100	post	-
-z	0	做个	170330	post	-
+z	0	最高	500633	post	-
 z	0	走过	236440	post	-
 z	0	做过	211635	post	-
 z	0	再过	61775	post	-
@@ -24600,7 +24567,6 @@ zotuui	2	怎么通过	100	post	-
 zovw	3	怎么说也该	100	post	u
 zovwu	3	怎么说也该	100	post	u
 zovwuu	3	怎么说也该	100	post	-
-zp	0	最高	500633	post	-
 zp	0	罪过	35260	post	a
 zp	0	醉过	3495	post	a
 zp	0	最该	1111	post	a

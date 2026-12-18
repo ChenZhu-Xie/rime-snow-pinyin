@@ -1695,7 +1695,6 @@ brvhaa	3	步入社会后	100	post	-
 brvu	2	病人术后	100	post	a
 brvua	2	病人术后	100	post	e
 brvuae	2	病人术后	100	post	-
-bs	0	便会	169690	post	-
 bs	0	便后	7615	post	a
 bs	0	编后	5390	post	i
 bs	1	比赛后	9545	post	u
@@ -2803,7 +2802,6 @@ cnw	2	从那以后	26745	post	i
 cnwi	2	从那以后	26745	post	e
 cnwie	2	从那以后	26745	post	a
 cnwiea	2	从那以后	26745	post	-
-co	0	参会	130990	post	-
 co	0	餐后	37565	post	i
 cob	1	惨败后	100	post	-
 cobx	1	惨败后	100	post	a
@@ -3048,12 +3046,12 @@ czvde	2	藏在身后	100	post	a
 czvdea	2	藏在身后	100	post	-
 czyxa	3	操作完成后	100	post	i
 czyxai	3	操作完成后	100	post	-
+d	0	都会	500593	post	-
 d	0	到后	65430	post	-
 d	0	敌后	14795	post	i
 d	0	读后	11750	post	u
 d	0	断后	8565	post	-
 d	0	殿后	7870	post	-
-d	0	多后	5410	post	-
 da	0	大会	500350	post	a
 daa	0	大会	500350	post	e
 daae	0	大会	500350	post	u
@@ -4307,7 +4305,6 @@ dkwva	1	多月后	7610	post	i
 dkwvai	1	多月后	7610	post	-
 dkxmi	3	打开车门后	100	post	u
 dkxmiu	3	打开车门后	100	post	-
-dl	0	到会	86550	post	-
 dl	0	到后	65430	post	a
 dl	1	锻炼后	100	post	-
 dl	1	都落后	100	post	i
@@ -4991,7 +4988,6 @@ dty	2	到台湾后	100	post	o
 dtyo	2	到台湾后	100	post	a
 dtyoa	2	到台湾后	100	post	e
 dtyoae	2	到台湾后	100	post	-
-du	0	都会	500593	post	i
 du	0	读后	11750	post	e
 dub	2	电影背后	100	post	a
 dub	2	大小便后	100	post	a
@@ -5604,12 +5600,12 @@ dzxae	1	调查后	17525	post	a
 dzxaea	1	调查后	17525	post	-
 dzyya	3	短暂休息后	100	post	u
 dzyyau	3	短暂休息后	100	post	-
-f	0	全会	74260	post	-
 f	0	前后	438715	post	-
 f	0	其后	118480	post	i
 f	0	饭后	76515	post	o
 f	0	期后	39335	post	i
 f	0	附后	18040	post	u
+f	0	房后	7850	post	-
 fab	1	发布后	21285	post	u
 fab	1	发表后	100	post	-
 fab	1	发病后	100	post	e
@@ -7052,7 +7048,6 @@ fiz	1	妻子后	100	post	i
 fizi	1	妻子后	100	post	o
 fizio	1	妻子后	100	post	i
 fizioi	1	妻子后	100	post	-
-fj	0	峰会	72350	post	-
 fj	0	封后	2370	post	i
 fj	1	返家后	100	post	u
 fj	1	返京后	100	post	u
@@ -9855,8 +9850,8 @@ gjweea	2	国际影后	100	post	-
 gjy	1	更新后	100	post	-
 gjyfi	1	更新后	100	post	i
 gjyfii	1	更新后	100	post	-
-gk	0	果后	76813	post	u
 gk	0	过后	235915	post	a
+gk	0	果后	76813	post	u
 gk	1	高考后	100	post	i
 gk	1	高开后	100	post	i
 gk	1	观看后	100	post	i
@@ -10982,7 +10977,7 @@ gzyxa	3	改造完成后	100	post	u
 gzyxa	3	工作完成后	100	post	i
 gzyxai	3	工作完成后	100	post	-
 gzyxau	3	改造完成后	100	post	-
-h	0	后会	105335	post	-
+h	0	还会	470450	post	-
 h	0	皇后	133320	post	-
 h	0	会后	84620	post	-
 h	0	婚后	83210	post	-
@@ -13032,7 +13027,7 @@ hzxnue	3	孩子成年后	100	post	-
 hzz	2	好在最后	100	post	-
 hzzpu	2	好在最后	100	post	a
 hzzpua	2	好在最后	100	post	-
-j	0	教会	149455	post	-
+j	0	机会	500874	post	-
 j	0	今后	500362	post	-
 j	0	而后	171340	post	-
 j	0	酒后	40030	post	-
@@ -14732,7 +14727,6 @@ jhwie	2	结婚以后	6485	post	i
 jhwiei	2	结婚以后	6485	post	-
 jhwni	3	结婚一年后	100	post	e
 jhwnie	3	结婚一年后	100	post	-
-ji	0	机会	500874	post	i
 ji	0	季后	17	post	a
 jia	0	季后	17	post	u
 jiau	0	季后	17	post	e
@@ -15531,7 +15525,6 @@ jpjveu	1	咀嚼后	100	post	-
 jpq	2	经批准后	100	post	-
 jpqti	2	经批准后	100	post	i
 jpqtii	2	经批准后	100	post	-
-jq	0	就会	500846	post	a
 jq	0	酒后	40030	post	u
 jq	1	安装后	41250	post	i
 jq	1	二战后	10765	post	-
@@ -18306,7 +18299,6 @@ kyxue	1	扣除后	100	post	a
 kyxuea	1	扣除后	100	post	-
 kyyqe	3	看完文章后	100	post	a
 kyyqea	3	看完文章后	100	post	-
-l	0	理会	82135	post	i
 l	0	落后	293605	post	-
 l	0	楼后	9999	post	-
 l	0	吕后	7550	post	-
@@ -18585,7 +18577,6 @@ ldzpea	2	聊到最后	100	post	-
 ldzpea	2	留到最后	100	post	-
 ldzpi	2	拉到最后	100	post	a
 ldzpia	2	拉到最后	100	post	-
-le	0	领会	89910	post	-
 le	0	领后	111	post	u
 leb	2	两连败后	100	post	u
 leb	2	两年半后	100	post	u
@@ -21418,6 +21409,7 @@ mzu	1	满足后	100	post	o
 mzuo	1	满足后	100	post	e
 mzuoe	1	满足后	100	post	i
 mzuoei	1	满足后	100	post	-
+n	0	你会	449705	post	i
 n	0	年后	271060	post	-
 n	0	脑后	27350	post	-
 n	0	南后	1065	post	o
@@ -21958,7 +21950,6 @@ nrxgee	3	男人出轨后	100	post	-
 nrxgeu	3	女人出轨后	100	post	-
 nrzhe	3	女人在婚后	100	post	u
 nrzheu	3	女人在婚后	100	post	-
-ns	0	年会	126815	post	-
 ns	0	年后	271060	post	e
 ns	1	碾碎后	100	post	u
 nse	0	年后	271060	post	u
@@ -23072,12 +23063,12 @@ pzze	2	排在最后	100	post	a
 pzzea	2	排在最后	100	post	-
 pzzpe	2	排在最后	100	post	a
 pzzpea	2	排在最后	100	post	-
-q	0	滞后	126600	post	i
+q	0	只会	931805	post	-
 q	0	之后	501765	post	i
+q	0	滞后	126600	post	i
 q	0	战后	66340	post	o
 q	0	震后	8420	post	-
 q	0	折后	2222	post	-
-q	0	置后	2150	post	i
 qab	2	站在背后	100	post	a
 qab	2	真相背后	100	post	i
 qab	2	照片背后	100	post	a
@@ -23933,7 +23924,6 @@ qgyoe	1	装完后	100	post	i
 qgyoei	1	装完后	100	post	-
 qgyqi	1	装修后	12710	post	i
 qgyqii	1	装修后	12710	post	-
-qh	0	这会	66800	post	a
 qh	0	折后	2222	post	e
 qh	1	郑皇后	100	post	-
 qh	1	转换后	100	post	u
@@ -25539,7 +25529,6 @@ qzyva	3	站在我身后	100	post	a
 qzyvaa	3	站在我身后	100	post	-
 qzyxa	3	制作完成后	100	post	a
 qzyxaa	3	制作完成后	100	post	-
-r	0	入会	57390	post	u
 r	0	然后	501658	post	o
 r	0	日后	238410	post	i
 rab	2	荣誉背后	100	post	e
@@ -26450,12 +26439,12 @@ rzeuue	1	人走后	100	post	-
 rzn	2	扔在脑后	100	post	-
 rznli	2	扔在脑后	100	post	a
 rznlia	2	扔在脑后	100	post	-
-s	0	损坏	368405	post	-
 s	0	随后	500257	post	-
 s	0	死后	115545	post	i
 s	0	赛后	36945	post	-
 s	0	嗣后	5885	post	i
 s	0	寺后	69	post	i
+s	0	色后	1	post	-
 sah	2	三位皇后	100	post	i
 sahi	2	三位皇后	100	post	u
 sahiu	2	三位皇后	100	post	e
@@ -29050,12 +29039,12 @@ tzwtee	1	调匀后	100	post	-
 tzy	1	调味后	100	post	-
 tzyca	1	调味后	100	post	e
 tzycae	1	调味后	100	post	-
-v	0	盛会	101630	post	-
 v	0	身后	256555	post	-
 v	0	事后	199970	post	i
 v	0	术后	138510	post	u
 v	0	售后	131015	post	-
 v	0	稍后	67120	post	-
+v	0	税后	27310	post	-
 vab	2	谁在背后	100	post	e
 vab	2	数据背后	100	post	a
 vab	2	数字背后	100	post	a
@@ -30770,8 +30759,8 @@ viz	1	失踪后	100	post	-
 vizm	1	失踪后	100	post	i
 vizmi	1	失踪后	100	post	i
 vizmii	1	失踪后	100	post	-
-vj	0	省会	89100	post	u
 vj	0	盛会	101630	post	a
+vj	0	省会	89100	post	u
 vj	1	时间后	70680	post	e
 vj	1	射精后	5140	post	-
 vj	1	上岸后	4160	post	-
@@ -32829,12 +32818,12 @@ vzyqa	3	稍作休整后	100	post	i
 vzyqai	3	稍作休整后	100	post	-
 vzyya	3	稍作休息后	100	post	i
 vzyyai	3	稍作休息后	100	post	-
-w	0	一会	233220	post	-
 w	0	以后	501238	post	i
 w	0	月后	86365	post	-
 w	0	预后	33850	post	-
 w	0	雨后	33650	post	-
 w	0	用后	31815	post	-
+w	0	影后	12545	post	e
 wa	0	压后	2510	post	i
 wa	0	押后	2140	post	i
 wabh	3	一夜爆红后	100	post	i
@@ -34469,7 +34458,6 @@ wnw	2	一年以后	8955	post	i
 wnwi	2	一年以后	8955	post	i
 wnwii	2	一年以后	8955	post	e
 wnwiie	2	一年以后	8955	post	-
-wo	0	宴会	69835	post	-
 wo	0	延后	12060	post	e
 wo	0	艳后	111	post	a
 woa	0	艳后	111	post	e
@@ -34544,7 +34532,6 @@ woy	1	演完后	100	post	o
 woyo	1	演完后	100	post	e
 woyoe	1	演完后	100	post	u
 woyoeu	1	演完后	100	post	-
-wp	0	与会	96410	post	-
 wp	0	预后	33850	post	a
 wp	0	雨后	33650	post	u
 wp	1	影片后	100	post	-
@@ -35206,7 +35193,6 @@ wxwpi	2	一场雨后	100	post	u
 wxwpiu	2	一场雨后	100	post	-
 wxwu	2	有车以后	100	post	i
 wxwui	2	有车以后	100	post	-
-wy	0	又会	122710	post	-
 wy	0	右后	4960	post	a
 wy	1	又先后	8365	post	-
 wy	1	用完后	5880	post	-
@@ -37954,7 +37940,7 @@ xzuou	1	产子后	100	post	a
 xzuoua	1	产子后	100	post	-
 xzyxu	3	重组完成后	100	post	e
 xzyxue	3	重组完成后	100	post	-
-y	0	晚会	151895	post	-
+y	0	协会	500725	post	-
 y	0	先后	500379	post	-
 y	0	向后	98925	post	-
 y	0	完后	81020	post	o
@@ -41192,7 +41178,6 @@ yuysie	1	无先后	100	post	-
 yuyu	1	无误后	100	post	a
 yuyua	1	无误后	100	post	e
 yuyuae	1	无误后	100	post	-
-yv	0	学会	500439	post	e
 yv	0	雪后	763	post	u
 yv	1	协商后	10065	post	-
 yv	1	稀释后	6800	post	i
@@ -42059,12 +42044,12 @@ yzyxaa	3	下载完成后	100	post	-
 yzz	2	写在最后	100	post	-
 yzzpu	2	写在最后	100	post	a
 yzzpua	2	写在最后	100	post	-
-z	0	怎会	52840	post	-
 z	0	最后	502266	post	-
 z	0	在后	83210	post	-
 z	0	走后	41860	post	-
 z	0	灾后	10940	post	-
 z	0	总后	7895	post	-
+z	0	醉后	5610	post	-
 zadz	3	走不到最后	100	post	u
 zadz	3	最后的最后	100	post	a
 zadza	3	最后的最后	100	post	a
@@ -42686,7 +42671,6 @@ zlwiu	2	走了以后	100	post	o
 zlwiuo	2	走了以后	100	post	-
 zlwu	2	走了以后	100	post	o
 zlwuo	2	走了以后	100	post	-
-zm	0	总会	182250	post	-
 zm	0	总后	7895	post	u
 zm	1	在幕后	3970	post	a
 zm	1	字母后	480	post	a

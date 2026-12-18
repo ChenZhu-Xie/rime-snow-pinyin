@@ -92,6 +92,10 @@ connector-shortcuts *args:
 audit-connectors *args:
     bun scripts/audit-connector-allocation.ts {{args}}
 
+# 仅441个短连接：默认离线提案，--apply 写配置，--check 复算质量与减字结果。
+short-connector-plan *args:
+    bun scripts/optimize-short-connectors.ts {{args}}
+
 # 离线实验：同键 fallback 字和 441 个单声母连接入口；只写研究输出，不运行 Rime。
 study-connector-fallbacks output="output/connector-fallback-study":
     bun scripts/experiments/study-connector-fallbacks.ts "{{output}}"

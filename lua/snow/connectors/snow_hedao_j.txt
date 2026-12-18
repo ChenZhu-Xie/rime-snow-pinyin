@@ -1,5 +1,4 @@
 # input	tier	text	weight	direction	next_keys
-b	0	部件	243645	post	u
 b	0	比较	501534	post	i
 bab	2	不能比较	660	post	e
 babe	2	不能比较	660	post	o
@@ -284,11 +283,10 @@ cxj	2	从长计较	100	post	i
 cxji	2	从长计较	100	post	i
 cxjii	2	从长计较	100	post	u
 cxjiiu	2	从长计较	100	post	-
-d	0	独家	217470	post	u
+d	0	大家	501724	post	-
 d	0	多而	23605	post	-
 d	0	得而	15125	post	-
 d	0	大而	4241	post	a
-da	0	大家	501724	post	-
 da	0	大而	4241	post	e
 dab	2	电流比较	100	post	i
 dabi	2	电流比较	100	post	o
@@ -338,7 +336,6 @@ djo	1	多计较	100	post	a
 djoa	1	多计较	100	post	u
 djoau	1	多计较	100	post	a
 djoaua	1	多计较	100	post	-
-dk	0	多家	385260	post	-
 dk	0	多而	23605	post	u
 dkb	1	多比较	100	post	i
 dkbi	1	多比较	100	post	u
@@ -824,9 +821,9 @@ hybie	2	横向比较	100	post	u
 hybie	2	互相比较	100	post	e
 hybiee	2	互相比较	100	post	-
 hybieu	2	横向比较	100	post	-
-j	0	计较	67530	post	i
 j	0	进而	261150	post	-
 j	0	继而	72040	post	i
+j	0	计较	67530	post	i
 j	0	既而	10885	post	i
 j	0	竟而	5000	post	e
 j	0	俄而	999	post	-
@@ -1261,6 +1258,7 @@ pyb	2	牌型比较	100	post	i
 pybi	2	牌型比较	100	post	u
 pybiu	2	牌型比较	100	post	e
 pybiue	2	牌型比较	100	post	-
+q	0	专家	501097	post	-
 q	0	转而	61670	post	-
 qbb	2	指标比较	100	post	i
 qbb	2	主板比较	100	post	i
@@ -1371,7 +1369,6 @@ qol	2	铢施两较	1	post	i
 qoli	2	铢施两较	1	post	e
 qolie	2	铢施两较	1	post	e
 qoliee	2	铢施两较	1	post	-
-qr	0	专家	501097	post	-
 qr	0	转而	61670	post	e
 qre	0	转而	61670	post	a
 qrea	0	转而	61670	post	e
@@ -1653,7 +1650,6 @@ vhb	2	社会比较	100	post	i
 vhbi	2	社会比较	100	post	o
 vhbio	2	社会比较	100	post	i
 vhbioi	2	社会比较	100	post	-
-vi	0	是件	111111	post	-
 vi	0	时而	7777	post	o
 vi	0	始而	11	post	a
 via	0	始而	11	post	u
@@ -1882,7 +1878,6 @@ whi	1	因何而	100	post	e
 whie	1	因何而	100	post	i
 whiei	1	因何而	100	post	a
 whieia	1	因何而	100	post	-
-wi	0	一件	400298	post	-
 wi	0	已而	8605	post	a
 wi	0	一而	646	post	e
 wia	0	已而	8605	post	e
@@ -1949,7 +1944,6 @@ wpb	1	与比较	666	post	i
 wpbi	1	与比较	666	post	e
 wpbie	1	与比较	666	post	e
 wpbiee	1	与比较	666	post	-
-wr	0	原件	336510	post	-
 wr	0	远较	4465	post	e
 wre	0	远较	4465	post	e
 wree	0	远较	4465	post	o
@@ -2277,7 +2271,6 @@ yqbie	2	形状比较	100	post	o
 yqbieo	2	形状比较	100	post	-
 yqbio	2	性质比较	100	post	u
 yqbiou	2	性质比较	100	post	-
-ys	0	现就	69190	post	e
 ys	0	显而	1	post	o
 yse	0	现就	69190	post	e
 ysee	0	现就	69190	post	i

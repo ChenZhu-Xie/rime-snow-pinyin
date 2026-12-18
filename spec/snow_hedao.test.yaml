@@ -282,7 +282,7 @@ deploy:
       - send: "wg"
         assert: (commit == nil and cand[1].text == "有关" and not cand[1].comment:find("📍", 1, true)) or error(failure_probe())
       - send: "wG"
-        assert: commit == nil and cand[1].text == "有个" and not cand[1].comment:find("📍", 1, true)
+        assert: commit == nil and cand[1].text == "一个" and not cand[1].comment:find("📍", 1, true)
       - send: "cvob"
         assert: commit == "措施"
       - send: "cv "
@@ -367,16 +367,16 @@ deploy:
       - send: "hxviWeo{BackSpace}b"
         assert: commit == "还是有"
       - send: "wG"
-        assert: (commit == nil and cand[1].text == "有个" and cand[1].comment:find("__个", 1, true) == 1) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "一个" and cand[1].comment:find("__个", 1, true) == 1) or error(failure_probe())
       - send: "tG"
-        assert: (commit == nil and cand[1].text == "太高" and cand[1].comment:find("__高", 1, true) == 1) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "通过" and cand[1].comment:find("__过", 1, true) == 1) or error(failure_probe())
       - send: "jG"
-        assert: commit == nil and cand[1].text == "几个" and cand[1].comment:find("__个", 1, true) == 1
+        assert: commit == nil and cand[1].text == "经过" and cand[1].comment:find("__过", 1, true) == 1
       - send: "bR"
-        assert: commit == nil and cand[1].text == "不让" and cand[1].comment:find("__让", 1, true) == 1
+        assert: commit == nil and cand[1].text == "别人" and cand[1].comment:find("__人", 1, true) == 1
       # 同桶按词频竞争；首桶为空才进入后桶。
       - send: "baY"
-        assert: commit == nil and cand[1].text == "把我"
+        assert: commit == nil and cand[1].text == "把为"
       - send: "qxW"
         assert: commit == nil and cand[1].text == "摘要"
   connector_buckets:
@@ -390,9 +390,9 @@ deploy:
       - send: "besuauW{BackSpace}"
         assert: (commit == nil and tostring(#cand) == "0" and preedit == "besuau") or error(pair_probe())
       - send: "bY"
-        assert: (commit == nil and cand[1].text == "并未" and cand[2].text == "必先") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "把我" and cand[2].text == "并未") or error(pair_probe())
       - send: "bJ"
-        assert: (commit == nil and cand[1].text == "部件") or error(pair_probe())
+        assert: (commit == nil and cand[1].text == "比较") or error(pair_probe())
   sbs:
     tests:
       - send: rug

@@ -52,6 +52,9 @@ test("21×26 短码及索引连接审计接入本地语料和双内核矩阵，�
 	for (const path of [
 		"generate-shortcut-owners.ts --check",
 		"./connector-shortcuts.test.ts",
+		"./connector-short-optimization.test.ts",
+		"optimize-short-connectors.ts --check",
+		"generate-connector-doc.ts --check",
 		"./shortcut-allocation.test.ts",
 		"./generate-shenyun-candidate-audit.test.ts",
 		"./candidate-audit-batches.test.ts",

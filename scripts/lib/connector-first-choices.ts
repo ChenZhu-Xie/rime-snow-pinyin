@@ -28,7 +28,7 @@ export function qualifiedConnectorFallback(
 	);
 }
 
-/** 已审阅的联合分配；生成索引时验证词典来源，运行时不再搜索或重算。 */
+/** 仅441个短大写与原[首选；长大写入口不允许指定独占首选。 */
 export function connectorFirstChoices(schema: string): Map<string, string> {
 	const config = JSON.parse(
 		readFileSync(rootPath("config/connector-first-choices.json"), "utf8"),
@@ -42,7 +42,9 @@ export function connectorFirstChoices(schema: string): Map<string, string> {
 	);
 	for (const [code, word] of firsts) {
 		if (
-			!/^[bpmfdtnlgkhjqwvxrzcsy][a-z]?[BPMFDTNLGKHJQWVXRZCSY\[]$/.test(code) ||
+			!/^(?:[bpmfdtnlgkhjqwvxrzcsy][BPMFDTNLGKHJQWVXRZCSY]|[bpmfdtnlgkhjqwvxrzcsy][a-z]?\[)$/.test(
+				code,
+			) ||
 			!/^\p{Script=Han}{2}$/u.test(word)
 		)
 			throw new Error(`${schema}/${code}：无效连接分配「${word}」`);

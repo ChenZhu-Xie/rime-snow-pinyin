@@ -1,5 +1,8 @@
 import { allocateUnique } from "./shortcut-allocation";
-import { allocateConnectorFirsts } from "./connector-allocation";
+import {
+	allocateConnectorFirsts,
+	exclusiveConnectorCode,
+} from "./connector-allocation";
 import { connectorFirstChoices } from "./connector-first-choices";
 import { nonPoppingShortcutScore, shortcutScore } from "./shortcut-preference";
 import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
@@ -196,6 +199,7 @@ export function allocateShortcutRoutes(
 		(a, b) => a.cost - b.cost || a.code.localeCompare(b.code),
 	)) {
 		if (
+			exclusiveConnectorCode(entry.code) &&
 			!covered.has(entry.word) &&
 			!connected.has(entry.word) &&
 			eligibleIndexedConnector(entry.word, entry.weight)
@@ -204,7 +208,9 @@ export function allocateShortcutRoutes(
 	}
 	const reserved = new Set([
 		...covered,
-		...[...connectorFirsts.values()].map((entry) => entry.word),
+		...[...connectorFirsts.values()]
+			.filter((entry) => exclusiveConnectorCode(entry.code))
+			.map((entry) => entry.word),
 	]);
 	const ordinaryScore = (entry: Shortcut) =>
 		entry.route === "SS"
@@ -437,6 +443,7 @@ export function connectorShortcutPlan(
 					cost: core.length + (key === "[" ? 1 : 2),
 					rank: 0,
 				});
+			if (!exclusiveConnectorCode(naturalCode)) continue;
 			if (
 				tiers.get(core) !== tier ||
 				[...word].length < 2 ||
@@ -498,7 +505,9 @@ export function connectorShortcutPlan(
 	const usedCodes = new Set(selectedBase.map((entry) => entry.code));
 	const usedWords = new Set([
 		...selectedBase.map((entry) => entry.word),
-		...[...routes.connectorFirsts.values()].map((entry) => entry.word),
+		...[...routes.connectorFirsts.values()]
+			.filter((entry) => exclusiveConnectorCode(entry.code))
+			.map((entry) => entry.word),
 	]);
 	const compareSsb = (a: Shortcut, b: Shortcut) =>
 		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||

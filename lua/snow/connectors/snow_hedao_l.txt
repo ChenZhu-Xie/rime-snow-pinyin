@@ -1,5 +1,5 @@
 # input	tier	text	weight	direction	next_keys
-b	0	包里	50850	post	-
+b	0	变量	246550	post	-
 b	0	不来	102330	post	u
 b	0	宝来	56250	post	-
 b	0	搬来	15745	post	o
@@ -2340,7 +2340,6 @@ bryjo	3	不让我进来	100	post	e
 bryjoe	3	不让我进来	100	post	-
 bryke	2	不如我来	100	post	a
 brykea	2	不如我来	100	post	-
-bs	0	变量	246550	post	-
 bs	0	变来	1360	post	o
 bs	0	便来	1180	post	i
 bs	1	被送来	100	post	-
@@ -3436,7 +3435,7 @@ bzyee	2	不再醒来	100	post	e
 bzyeee	2	不再醒来	100	post	-
 bzyne	2	不再往来	100	post	e
 bzynee	2	不再往来	100	post	-
-c	0	村里	158820	post	-
+c	0	测量	500259	post	-
 c	0	从来	135260	post	-
 c	0	才来	33480	post	-
 c	0	此来	9999	post	i
@@ -4271,8 +4270,8 @@ crxuo	1	窜出来	2210	post	a
 crxuo	1	蹿出来	100	post	a
 crxuoa	1	窜出来	2210	post	-
 crxuoa	1	蹿出来	100	post	-
-ct	0	存量	65255	post	e
 ct	0	村里	158820	post	e
+ct	0	存量	65255	post	e
 ct	1	从头来	100	post	o
 cte	0	村里	158820	post	e
 cte	0	存量	65255	post	u
@@ -5918,7 +5917,6 @@ dhzea	2	带孩子来	100	post	-
 dhzi	2	带孩子来	100	post	e
 dhzie	2	带孩子来	100	post	a
 dhziea	2	带孩子来	100	post	-
-di	0	地里	55970	post	e
 di	0	递来	1111	post	o
 dib	2	都换不来	100	post	u
 dib	2	大众宝来	100	post	e
@@ -8180,12 +8178,12 @@ dzybo	1	吊下来	100	post	e
 dzyboe	1	吊下来	100	post	-
 dzyci	2	打造未来	100	post	u
 dzyciu	2	打造未来	100	post	-
-f	0	房里	70265	post	-
 f	0	起来	501111	post	i
 f	0	前来	381010	post	-
 f	0	请来	181785	post	e
 f	0	发来	63070	post	a
 f	0	飞来	48195	post	-
+f	0	取来	10655	post	-
 fa	0	发来	63070	post	a
 faa	0	发来	63070	post	u
 faau	0	发来	63070	post	a
@@ -8622,7 +8620,6 @@ fcxuaa	1	飞出来	2500	post	-
 fcy	1	飞下来	1675	post	-
 fcyba	1	飞下来	1675	post	e
 fcybae	1	飞下来	1675	post	-
-fd	0	分量	80725	post	-
 fd	0	分来	7585	post	u
 fd	1	起得来	100	post	-
 fd	1	房东来	100	post	e
@@ -11801,7 +11798,7 @@ fzybo	1	敲下来	325	post	e
 fzybo	2	请坐下来	100	post	i
 fzyboe	1	敲下来	325	post	-
 fzyboi	2	请坐下来	100	post	-
-g	0	过量	88050	post	-
+g	0	公里	500583	post	-
 g	0	过来	500362	post	-
 g	0	归来	111800	post	-
 g	0	赶来	90825	post	o
@@ -13199,7 +13196,6 @@ glycue	2	勾勒未来	100	post	-
 glz	2	该来则来	100	post	-
 glzho	2	该来则来	100	post	e
 glzhoe	2	该来则来	100	post	-
-gm	0	公里	500583	post	u
 gm	0	攻来	5735	post	e
 gmdyo	3	光明的未来	100	post	e
 gmdyoe	3	光明的未来	100	post	-
@@ -14344,12 +14340,12 @@ gzyce	2	工作未来	100	post	i
 gzycei	2	工作未来	100	post	-
 gzyci	2	国足未来	100	post	o
 gzycio	2	国足未来	100	post	-
-h	0	海量	62465	post	-
 h	0	后来	500758	post	-
 h	0	回来	500295	post	-
 h	0	换来	70235	post	-
 h	0	还来	38405	post	-
 h	0	何来	23345	post	-
+h	0	胡来	8905	post	u
 had	2	缓缓道来	100	post	a
 hada	2	缓缓道来	100	post	a
 hadaa	2	缓缓道来	100	post	o
@@ -14789,7 +14785,6 @@ hdzii	2	蝴蝶自来	159	post	i
 hdziii	2	蝴蝶自来	159	post	-
 hdzji	3	何当载酒来	1	post	a
 hdzjia	3	何当载酒来	1	post	-
-he	0	怀里	173205	post	-
 he	0	怀来	5845	post	o
 heb	2	还来不来	100	post	e
 heb	2	很划不来	100	post	u
@@ -15946,7 +15941,6 @@ hnx	2	还拿出来	100	post	u
 hnxu	2	还拿出来	100	post	e
 hnxue	2	还拿出来	100	post	i
 hnxuei	2	还拿出来	100	post	-
-ho	0	含量	500259	post	i
 ho	0	喊来	3100	post	o
 hob	2	后悔不来	100	post	u
 hob	2	呼之不来	1	post	o
@@ -16594,7 +16588,6 @@ htynea	2	互通往来	100	post	-
 htz	2	回头再来	100	post	-
 htzxi	2	回头再来	100	post	o
 htzxio	2	回头再来	100	post	-
-hu	0	湖里	56395	post	a
 hu	0	胡来	8905	post	u
 hu	0	忽来	1115	post	u
 hua	0	湖里	56395	post	u
@@ -16975,7 +16968,6 @@ hwzre	3	好运自然来	171	post	u
 hwzreu	3	好运自然来	171	post	-
 hwzxa	2	欢迎再来	100	post	u
 hwzxau	2	欢迎再来	100	post	-
-hx	0	海里	57655	post	a
 hx	0	还来	38405	post	e
 hx	1	画出来	6130	post	-
 hx	1	会出来	4390	post	-
@@ -17346,12 +17338,12 @@ hzycaa	2	孩子未来	100	post	-
 hzycae	2	活在未来	100	post	-
 hzyni	2	合作往来	100	post	i
 hzynii	2	合作往来	100	post	-
-j	0	近来	143630	post	-
+j	0	家里	500383	post	-
 j	0	将来	451070	post	-
 j	0	进来	344630	post	-
 j	0	而来	329240	post	-
+j	0	近来	143630	post	-
 j	0	就来	103795	post	-
-j	0	二来	44340	post	-
 ja	0	阿来	1	post	a
 jaa	0	阿来	1	post	i
 jaai	0	阿来	1	post	e
@@ -18923,7 +18915,6 @@ jhyca	2	江淮蔚来	100	post	a
 jhycaa	2	江淮蔚来	100	post	-
 jhyco	2	计划未来	1680	post	e
 jhycoe	2	计划未来	1680	post	-
-ji	0	剂量	124770	post	-
 ji	0	寄来	30980	post	o
 ji	0	即来	6370	post	a
 jia	0	即来	6370	post	e
@@ -21407,7 +21398,6 @@ jyyfe	2	静下心来	23415	post	e
 jyyfee	2	静下心来	23415	post	-
 jyyfo	2	安下心来	2895	post	e
 jyyfoe	2	安下心来	2895	post	-
-jz	0	较量	73445	post	e
 jz	0	叫来	26875	post	o
 jz	0	交来	3615	post	o
 jz	1	金子来	100	post	a
@@ -21557,12 +21547,12 @@ jzyko	1	叫我来	100	post	u
 jzykou	1	叫我来	100	post	-
 jzyma	3	阿姊闻妹来	100	post	a
 jzymaa	3	阿姊闻妹来	100	post	-
-k	0	卡里	108750	post	a
 k	0	看来	500438	post	o
 k	0	开来	129685	post	-
 k	0	快来	63085	post	e
 k	0	可来	9999	post	-
 k	0	客来	7150	post	-
+k	0	肯来	2065	post	-
 ka	0	卡里	108750	post	i
 kab	2	可以不来	100	post	e
 kabe	2	可以不来	100	post	o
@@ -23747,12 +23737,12 @@ kzm	2	库兹马来	100	post	a
 kzma	2	库兹马来	100	post	o
 kzmao	2	库兹马来	100	post	o
 kzmaoo	2	库兹马来	100	post	-
+l	0	力量	500670	post	-
 l	0	历来	103635	post	i
 l	0	来来	12040	post	-
 l	0	乱来	11870	post	-
 l	0	拉来	9710	post	a
 l	0	流来	3505	post	-
-l	0	领来	2640	post	e
 la	0	拉来	9710	post	i
 lab	2	累出病来	100	post	i
 lab	2	乐尽悲来	1	post	u
@@ -24629,7 +24619,6 @@ lhxuea	1	勒出来	100	post	-
 lhy	2	领航未来	100	post	-
 lhyci	2	领航未来	100	post	u
 lhyciu	2	领航未来	100	post	-
-li	0	力量	500670	post	a
 li	0	历来	103635	post	e
 lia	0	力量	500670	post	u
 liau	0	力量	500670	post	u
@@ -26038,6 +26027,7 @@ lzycee	1	聊未来	100	post	-
 lzyceu	2	来自未来	100	post	-
 lzyco	2	立足未来	100	post	o
 lzycoo	2	立足未来	100	post	-
+m	0	梦里	80460	post	-
 m	0	买来	70420	post	-
 m	0	没来	39800	post	-
 m	0	马来	29625	post	a
@@ -28824,7 +28814,6 @@ nizxie	1	你再来	100	post	-
 nizy	1	你走来	100	post	i
 nizyi	1	你走来	100	post	e
 nizyie	1	你走来	100	post	-
-nj	0	能量	476965	post	-
 nj	0	能来	21810	post	a
 nj	1	那就来	3585	post	o
 nj	1	拿进来	1180	post	e
@@ -29898,7 +29887,7 @@ nzyba	2	能坐下来	100	post	i
 nzybai	2	能坐下来	100	post	-
 nzybi	2	你坐下来	100	post	i
 nzybii	2	你坐下来	100	post	-
-p	0	排量	104515	post	-
+p	0	批量	152555	post	-
 p	0	跑来	43700	post	-
 p	0	派来	27510	post	-
 p	0	飘来	17005	post	-
@@ -30458,7 +30447,6 @@ phiau	1	胖回来	100	post	o
 phiau	1	爬回来	100	post	u
 phiauo	1	胖回来	100	post	-
 phiauu	1	爬回来	100	post	-
-pi	0	批量	152555	post	i
 pi	0	劈来	1935	post	a
 pia	0	劈来	1935	post	e
 piae	0	劈来	1935	post	a
@@ -31449,7 +31437,7 @@ pzxuea	1	飘出来	100	post	-
 pzy	1	飘下来	1380	post	-
 pzybe	1	飘下来	1380	post	e
 pzybee	1	飘下来	1380	post	-
-q	0	重量	500313	post	-
+q	0	质量	501365	post	-
 q	0	中来	112785	post	-
 q	0	找来	63895	post	-
 q	0	招来	46085	post	-
@@ -32420,7 +32408,6 @@ qgycii	2	中国未来	8495	post	-
 qgyo	2	转过弯来	100	post	e
 qgyoe	2	转过弯来	100	post	e
 qgyoee	2	转过弯来	100	post	-
-qh	0	这里	501307	post	-
 qh	0	这来	11570	post	o
 qh	1	找回来	10385	post	i
 qh	1	追回来	2110	post	i
@@ -32564,7 +32551,6 @@ qhycu	2	智慧未来	100	post	e
 qhycue	2	智慧未来	100	post	-
 qhyko	2	这回我来	100	post	i
 qhykoi	2	这回我来	100	post	-
-qi	0	质量	501365	post	u
 qi	0	只来	4280	post	o
 qi	0	掷来	760	post	i
 qibx	3	真看不出来	100	post	u
@@ -34745,6 +34731,7 @@ qzze	2	正在走来	100	post	e
 qzzee	2	正在走来	100	post	-
 qzzye	2	正在走来	100	post	e
 qzzyee	2	正在走来	100	post	-
+r	0	容量	460465	post	-
 r	0	如来	122415	post	u
 r	0	惹来	14755	post	-
 r	0	日来	13020	post	i
@@ -35055,7 +35042,6 @@ rgxmai	2	如果重来	100	post	-
 rgy	2	如果未来	100	post	-
 rgyca	2	如果未来	100	post	i
 rgycai	2	如果未来	100	post	-
-rh	0	热量	188170	post	-
 rh	0	惹来	14755	post	i
 rh	1	绕回来	100	post	-
 rh	1	润回来	100	post	-
@@ -39579,7 +39565,7 @@ tzyboe	1	跳下来	8445	post	-
 tzyboe	1	调下来	1180	post	-
 tzyci	2	投资未来	100	post	o
 tzycio	2	投资未来	100	post	-
-v	0	适量	202125	post	-
+v	0	数量	500996	post	-
 v	0	上来	362480	post	-
 v	0	谁来	78280	post	-
 v	0	是来	74705	post	i
@@ -41091,7 +41077,6 @@ vkxuoa	1	说出来	80930	post	-
 vky	1	说下来	340	post	-
 vkybo	1	说下来	340	post	e
 vkyboe	1	说下来	340	post	-
-vl	0	少量	233145	post	-
 vl	0	少来	8080	post	i
 vl	0	捎来	3860	post	i
 vl	1	上楼来	2075	post	e
@@ -41474,7 +41459,6 @@ voyue	2	适应未来	100	post	e
 voyue	2	生意往来	100	post	u
 voyuee	2	适应未来	100	post	-
 voyueu	2	生意往来	100	post	-
-vp	0	水量	83725	post	-
 vp	0	谁来	78280	post	o
 vp	0	水来	21020	post	a
 vpa	0	水来	21020	post	a
@@ -41644,7 +41628,6 @@ vtvxoa	3	舌头伸出来	100	post	-
 vty	1	顺下来	100	post	-
 vtybu	1	顺下来	100	post	e
 vtybue	1	顺下来	100	post	-
-vu	0	数量	500996	post	-
 vu	0	数来	8930	post	o
 vub	2	善者不来	650	post	o
 vubo	2	善者不来	650	post	o
@@ -42203,7 +42186,6 @@ vxxuuo	2	生产出来	100	post	-
 vxy	2	市场未来	100	post	-
 vxyco	2	市场未来	100	post	e
 vxycoe	2	市场未来	100	post	-
-vy	0	手里	371640	post	i
 vy	0	收来	3965	post	a
 vy	1	生下来	21205	post	e
 vy	1	摔下来	7500	post	e
@@ -42400,12 +42382,12 @@ vzhyoe	3	数字化未来	100	post	-
 vzy	2	数字未来	100	post	-
 vzyco	2	数字未来	100	post	o
 vzycoo	2	数字未来	100	post	-
-w	0	一来	76435	post	i
 w	0	以来	500724	post	i
 w	0	原来	500720	post	-
 w	0	用来	500250	post	-
 w	0	引来	93665	post	-
 w	0	迎来	81290	post	e
+w	0	一来	76435	post	i
 wab	2	月经不来	100	post	u
 wab	2	姨妈不来	100	post	a
 waba	2	姨妈不来	100	post	u
@@ -46235,12 +46217,12 @@ wzycoe	2	赢在未来	100	post	-
 wzye	2	一早醒来	100	post	e
 wzyee	2	一早醒来	100	post	o
 wzyeeo	2	一早醒来	100	post	-
-x	0	产量	475455	post	o
 x	0	出来	500900	post	u
 x	0	传来	271645	post	-
 x	0	常来	44365	post	-
 x	0	吹来	28695	post	-
 x	0	重来	24855	post	-
+x	0	春来	14675	post	-
 xab	2	迟迟不来	158	post	a
 xaba	2	迟迟不来	158	post	e
 xabae	2	迟迟不来	158	post	e
@@ -48715,12 +48697,12 @@ xzxuiu	2	创造出来	100	post	-
 xzy	2	创造未来	4550	post	-
 xzyci	2	创造未来	4550	post	u
 xzyciu	2	创造未来	4550	post	-
-y	0	心里	500459	post	-
 y	0	未来	500612	post	-
 y	0	下来	500517	post	-
 y	0	我来	225610	post	-
 y	0	醒来	173190	post	e
 y	0	外来	162820	post	-
+y	0	往来	151460	post	-
 ya	0	挖来	4120	post	i
 yab	2	吓出病来	100	post	o
 yab	2	兴尽悲来	100	post	o
@@ -51932,7 +51914,6 @@ ytybu	2	我停下来	1530	post	i
 ytybu	2	先停下来	100	post	i
 ytybui	2	我停下来	1530	post	-
 ytybui	2	先停下来	100	post	-
-yu	0	屋里	111605	post	a
 yu	0	乌来	595	post	u
 yua	0	屋里	111605	post	e
 yuae	0	屋里	111605	post	e
@@ -53197,7 +53178,7 @@ yzz	1	小子来	100	post	i
 yzzi	1	小子来	100	post	i
 yzzii	1	小子来	100	post	a
 yzziia	1	小子来	100	post	-
-z	0	嘴里	218380	post	-
+z	0	总量	399390	post	-
 z	0	再来	177550	post	-
 z	0	走来	86850	post	-
 z	0	自来	21340	post	i

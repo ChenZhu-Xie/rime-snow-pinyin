@@ -66,25 +66,19 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 				}),
 		);
 		const coverage = connectorCoverage(schema, ones);
-		expect(coverage.get("不让")).toBe("bR");
 		expect(
 			[...coverage.values()].every((code) =>
 				/^(?:[a-z][A-Z]|[a-z]{1,2}\[)$/u.test(code),
 			),
 		).toBe(true);
 		if (schema !== "snow_huandao") {
-			expect(coverage.get("有个")).toBe("wG");
-			expect(coverage.get("部件")).toBe("bJ");
+			expect(coverage.get("认识")).toBe("rV");
 			if (schema === "snow_hedao") {
-				expect(coverage.get("并未")).toBe("bY");
 				expect(coverage.get("马上")).toBe("ma[");
-			} else {
-				expect(coverage.get("把我")).toBe("bY");
-				expect(coverage.has("并未")).toBe(false);
 			}
 			expect(coverage.has("北外")).toBe(false);
 			expect(coverage.get("早上")).toBe("zl[");
-		}
+		} else expect(coverage.get("曾经")).toBe("cJ");
 		const owners = new Map(
 			readFileSync(rootPath(`lua/snow/shortcut_owners/${schema}.txt`), "utf8")
 				.trim()
@@ -217,7 +211,7 @@ test("all generated nonstandard owners are unique and have physical costs at mos
 		}
 	}
 });
-test("连接先保持非空，普通简词在剩余候选中按成本分工", () => {
+test("四键长连接不占词，普通简词按自己的成本分工", () => {
 	const e = (
 		code: string,
 		word: string,
@@ -236,8 +230,7 @@ test("连接先保持非空，普通简词在剩余候选中按成本分工", ()
 		new Set(),
 	);
 	expect(Object.fromEntries(result.map((e) => [e.code, e.word]))).toEqual({
-		xyi: "所以",
-		xxJ: "因为",
+		xyi: "因为",
 		xyii: "因此",
 	});
 });
@@ -265,7 +258,7 @@ test("多字词也按实际确认成本分配，连接短路径与三字简拼�
 	);
 	expect(
 		Object.fromEntries(selected.map((entry) => [entry.code, entry.word])),
-	).toEqual({ xY: "是不是", vbv: "说不出", brH: "不然的话" });
+	).toEqual({ xY: "是不是", vbv: "说不出" });
 });
 
 test("logical preference cannot override arbitrarily large frequency gaps", () => {
