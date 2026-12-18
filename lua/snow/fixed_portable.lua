@@ -146,17 +146,24 @@ end
 ---@return string|nil
 function M.desktop_dir(env)
   if env.portable_desktop_dir then return env.portable_desktop_dir end
+  local context = env.engine and env.engine.context
+  local cached = context and context:get_property("snow_fixed_desktop_dir")
+  if cached and cached ~= "" then return cached end
   if env.portable_desktop_checked then return env.portable_desktop_path end
   env.portable_desktop_checked = true
   local platform = M.platform(env)
   local home = os.getenv(platform == "windows" and "USERPROFILE" or "HOME")
   local desktop
   if platform == "windows" then
-    -- 固定命令，无用户路径插值；系统 API 识别 OneDrive／其他重定向，输出 UTF-8。
-    local ok, pipe = pcall(io.popen, 'powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); [Environment]::GetFolderPath([Environment+SpecialFolder]::DesktopDirectory)"', "r")
-    if ok and pipe then
-      desktop = (pipe:read("*a") or ""):gsub("[\r\n]+$", "")
-      pipe:close()
+    -- 原生 DLL 只查系统元数据并写本地小文件，不启动或等待命令行进程。
+    local user_dir = M.user_dir(env)
+    local temporary = os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP")
+    if user_dir and temporary then
+      local directory = user_dir .. "/lua/snow/bin/"
+      local loaded, lookup = pcall(package.loadlib, directory .. "snow_path_provider.dll", "snow_desktop_path")
+      if loaded and lookup and pcall(lookup) then
+        desktop = read_text(temporary .. "/snow-pinyin-desktop-path.txt")
+      end
     end
   elseif platform == "linux" and home then
     local config_home = os.getenv("XDG_CONFIG_HOME")
@@ -174,6 +181,7 @@ function M.desktop_dir(env)
   end
   if (not desktop or desktop == "") and home and platform ~= "mobile" then desktop = home .. "/Desktop" end
   env.portable_desktop_path = desktop
+  if desktop and context then context:set_property("snow_fixed_desktop_dir", desktop) end
   return desktop
 end
 
@@ -181,6 +189,7 @@ end
 ---@param env table
 function M.init_directory(env)
   local context = env.engine.context
+  if M.platform(env) ~= "mobile" and not M.custom_dir(env) then M.desktop_dir(env) end
   if context:get_property("snow_fixed_directory_initialized") ~= "1" then
     context:set_option("fixed_external", M.platform(env) ~= "mobile")
     context:set_property("snow_fixed_directory_initialized", "1")

@@ -1310,7 +1310,7 @@ test("all eleven released schemas expose unified portable fixed options without 
 		assert.equal(tail[2].reset, 0, `${schema} fixed_import 必须默认关闭`);
 		assert.deepEqual(tail[1].states, ["导出固顶", "导出固顶"]);
 		assert.deepEqual(tail[2].states, ["导入固顶", "导入固顶"]);
-		assert.deepEqual(tail[3].states, ["用户目录", "桌面／自定"]);
+		assert.deepEqual(tail[3].states, ["用户目录", "外部目录"]);
 		assert.equal(
 			tail[3].reset,
 			undefined,
@@ -1326,6 +1326,7 @@ test("all eleven released schemas expose unified portable fixed options without 
 	const portable = read("lua/snow/fixed_portable.lua");
 	assert.match(portable, /return M\.user_dir\(env\)/u);
 	assert.match(portable, /fixed_external/u);
+	assert.doesNotMatch(portable, /io\.popen|os\.execute|powershell/iu);
 
 	for (const file of [
 		"snow_landao.schema.yaml",

@@ -5,6 +5,7 @@ import { ROOT } from "./lib/paths";
 import {
 	collectRimeFiles,
 	EXTRA_SCHEMAS,
+	HELPER_FILES,
 	MAIN_SCHEMAS,
 	splitReleaseFiles,
 	validateInstallation,
@@ -13,6 +14,11 @@ import { runtimeAssetFiles } from "./lib/runtime-assets";
 
 const source = collectRimeFiles(ROOT);
 const { main, extra, full } = splitReleaseFiles(source);
+
+test("发布包含 Windows 原生目录查询 DLL，不携带本机桌面路径缓存", () => {
+	expect(HELPER_FILES).toContain("snow_path_provider.dll");
+	expect(HELPER_FILES).not.toContain("snow-pinyin-desktop-path.txt");
+});
 
 test("分组快捷键表按主包五套、extra 六套分发，完整版包含十一套", () => {
 	for (const [schemas, files] of [

@@ -378,24 +378,17 @@ function translator.func(input, segment, env)
       local options = config:get_list(path .. "/options")
       if name == "fixed_external" then
         local external = context:get_option(name)
-        local external_label = fixed_portable.custom_dir(env) and "自定义目录" or "桌面"
+        local external_label = fixed_portable.custom_dir(env) or fixed_portable.desktop_dir(env) or "外部目录不可用"
         local before = external and external_label or "用户目录"
         local after = external and "用户目录" or external_label
         local text = "固顶文件位置：" .. before .. " → " .. after
-        local dir = fixed_portable.export_dir(env) or "无法定位当前目录"
-        action_candidate(env, segment, text, "当前：" .. dir, function()
+        action_candidate(env, segment, text, "", function()
           context:set_option("fixed_external", not external)
           open_options(env)
         end)
       elseif name and portable_actions[name] then
         local text = portable_actions[name] .. "固顶"
-        local comment = "写出个人固顶文件；可重复执行"
-        if name == "fixed_import" then
-          comment = context:get_option("fixed_import_merge")
-              and "并集导入：保留其他编码，同码以文件为准；导入前备份"
-              or "覆盖导入：替换全部个人固顶；导入前备份"
-        end
-        action_candidate(env, segment, text, comment, function() run_fixed_action(env, name) end)
+        action_candidate(env, segment, text, "", function() run_fixed_action(env, name) end)
       elseif states and states.size >= 2 then
         local current = 0
         if name then
@@ -434,7 +427,7 @@ function translator.func(input, segment, env)
       context:set_property("snow_menu_options", "1")
       context:push_input(env.prefix .. env.sentinel)
     end
-    yield(Candidate(env.tag, segment.start, segment._end, "方案选项", "切换字词／单字、简繁等当前方案开关"))
+    yield(Candidate(env.tag, segment.start, segment._end, "方案选项", ""))
   end
   for _, entry in ipairs(menu.filter_entries(query)) do
     ---@type string

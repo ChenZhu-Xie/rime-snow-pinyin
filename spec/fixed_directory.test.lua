@@ -3,7 +3,7 @@ package.path = "./lua/?.lua;" .. package.path
 package.preload["snow.snow"] = function() return {} end
 package.preload["snow.short_codes"] = function() return {} end
 
-local variables = {}
+local variables = { TEMP = "/temp" }
 local files = {}
 local distribution = "hamster"
 local windows_desktop = "C:\\Users\\测试 用户\\OneDrive\\桌面"
@@ -15,10 +15,16 @@ io.open = function(path, mode)
   if not content then return nil end
   return { read = function() return content end, close = function() end }
 end
-io.popen = function(command, mode)
-  assert(mode == "r" and command:find("GetFolderPath", 1, true) and command:find("-WindowStyle Hidden", 1, true))
-  queries = queries + 1
-  return { read = function() return windows_desktop .. "\r\n" end, close = function() end }
+io.popen = function() error("目录查询不得启动或等待子进程") end
+os.execute = function() error("目录查询不得启动 shell") end
+local native_available = true
+package.loadlib = function(path, symbol)
+  assert(path == "/rime/lua/snow/bin/snow_path_provider.dll" and symbol == "snow_desktop_path")
+  if not native_available then return nil, "missing DLL" end
+  return function()
+    queries = queries + 1
+    files["/temp/snow-pinyin-desktop-path.txt"] = windows_desktop
+  end
 end
 rime_api = {
   get_user_data_dir = function() return "/rime" end,
@@ -65,6 +71,12 @@ portable.init_directory(windows)
 assert(windows.engine.context:get_option("fixed_external"), "电脑默认外部目录")
 assert(portable.export_dir(windows) == windows_desktop, "Windows 使用系统桌面，支持重定向和中文空格")
 assert(portable.desktop_dir(windows) == windows_desktop and queries == 1, "桌面查询应缓存")
+local view = make_env("windows")
+view.engine.context = windows.engine.context
+assert(portable.desktop_dir(view) == windows_desktop and queries == 1, "选项翻页只读取初始化时的路径缓存")
+native_available = false
+assert(portable.desktop_dir(make_env("windows")) == "C:/Users/测试 用户/Desktop", "缺少 DLL 时直接兜底，禁止改用 shell")
+native_available = true
 windows.engine.context:set_option("fixed_external", false)
 portable.init_directory(windows)
 assert(portable.export_dir(windows) == "/rime", "重新初始化不能覆盖用户选择")

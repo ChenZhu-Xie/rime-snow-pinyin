@@ -82,9 +82,12 @@ cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
 New-Item -ItemType Directory -Path lua/snow/bin -Force | Out-Null
 Copy-Item tools/keymap-helper/target/release/snow-keymap.exe lua/snow/bin/snow-keymap-windows.exe
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/
+Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/snow_path_provider.dll
 ```
 
 若 `snow-keymap-windows.exe` 已在运行，先结束该进程再执行 `Copy-Item`。重新部署不会替开发者执行构建、复制或进程重启。
+
+`snow_path_provider.dll` 与启动 DLL 来自同一次构建，以独立文件名供固顶目录查询使用；其 `snow_desktop_path` 导出只调用 Windows 已知文件夹 API 并写临时路径缓存，不启动 GUI、PowerShell、CMD 或其他子进程，也不依赖前端 Lua 的版本。发布打包会自动安装这份 DLL。
 
 macOS 和 Linux 构建产物分别命名为 `snow-keymap-macos` 与 `snow-keymap-linux`。修改 helper 后运行 `cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml`；修改皮肤入口或资源后运行 `bun test --cwd scripts fixed-corpus/test/keymaps.test.ts` 并实际生成两种皮肤。
 

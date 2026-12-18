@@ -25,6 +25,7 @@ export const EXTRA_SCHEMAS = [
 export const HELPER_FILES = [
 	"snow-keymap-windows.exe",
 	"snow_keymap_launcher.dll",
+	"snow_path_provider.dll",
 	"snow-keymap-macos",
 	"snow-keymap-linux",
 ];

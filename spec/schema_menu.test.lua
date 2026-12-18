@@ -1,4 +1,6 @@
 package.path = "./lua/?.lua;" .. package.path
+io.popen = function() error("方案选单不得启动或等待子进程") end
+os.execute = function() error("方案选单不得启动 shell") end
 
 package.preload["snow.snow"] = function()
   return { kNoop = 2, kAccepted = 1 }
@@ -284,6 +286,9 @@ switch_values.ascii_mode = false
 local function render_options()
   yielded = {}
   menu.translator.func("'", segment, translator_env)
+  if properties.snow_menu_options == "1" then
+    for _, candidate in ipairs(yielded) do assert(candidate.comment == "", "方案选项页暂不显示任何注释") end
+  end
 end
 local function choose(index)
   selected_candidate = yielded[index]
@@ -334,22 +339,22 @@ assert(yielded[1].text == "导入方式：并集导入 → 覆盖导入")
 choose(1)
 assert(not switch_values.fixed_import_merge, "导入方式必须保留真实的开关语义")
 menu_switch_name = "fixed_external"
-menu_switch_states = { "用户目录", "桌面／自定" }
+menu_switch_states = { "用户目录", "外部目录" }
 properties.snow_menu_options = "1"
 translator_env.portable_user_dir = "/用户目录"
 translator_env.portable_desktop_dir = "/桌面路径"
 render_options()
-assert(yielded[1].text == "固顶文件位置：用户目录 → 桌面" and yielded[1].comment == "当前：/用户目录")
+assert(yielded[1].text == "固顶文件位置：用户目录 → /桌面路径")
 choose(1)
 render_options()
 assert(switch_values.fixed_external and properties.snow_menu_options == "1", "切换目录后留在方案选项，不执行导入导出")
-assert(yielded[1].text == "固顶文件位置：桌面 → 用户目录" and yielded[1].comment == "当前：/桌面路径")
+assert(yielded[1].text == "固顶文件位置：/桌面路径 → 用户目录")
 translator_env.fixed_export_dir = "/自定义路径"
 render_options()
-assert(#yielded == 1 and yielded[1].text == "固顶文件位置：自定义目录 → 用户目录" and yielded[1].comment == "当前：/自定义路径")
+assert(#yielded == 1 and yielded[1].text == "固顶文件位置：/自定义路径 → 用户目录")
 choose(1)
 render_options()
-assert(yielded[1].text == "固顶文件位置：用户目录 → 自定义目录", "自定义目录替换桌面，仍只有两档")
+assert(yielded[1].text == "固顶文件位置：用户目录 → /自定义路径", "路径直接写入选项，仍只有两档")
 translator_env.portable_user_dir = nil
 translator_env.portable_desktop_dir = nil
 translator_env.fixed_export_dir = nil

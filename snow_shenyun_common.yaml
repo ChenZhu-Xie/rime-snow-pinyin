@@ -308,7 +308,7 @@ switches:
     states: [导入固顶, 导入固顶]
     reset: 0
   - name: fixed_external
-    states: [用户目录, 桌面／自定]
+    states: [用户目录, 外部目录]
 
 menu:
   alternative_select_keys: "_23890"

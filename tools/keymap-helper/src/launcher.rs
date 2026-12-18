@@ -3,10 +3,12 @@
 #[cfg(target_os = "windows")]
 mod windows {
     use std::ffi::{OsString, c_void};
+    use std::io::Write;
     use std::os::windows::ffi::{OsStrExt, OsStringExt};
     use std::path::PathBuf;
 
     use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::Com::CoTaskMemFree;
     use windows_sys::Win32::System::LibraryLoader::{
         GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
         GetModuleFileNameW, GetModuleHandleExW,
@@ -14,11 +16,12 @@ mod windows {
     use windows_sys::Win32::System::Threading::{
         CREATE_NO_WINDOW, CreateProcessW, PROCESS_INFORMATION, STARTUPINFOW,
     };
+    use windows_sys::Win32::UI::Shell::{
+        FOLDERID_Desktop, KF_FLAG_DONT_VERIFY, SHGetKnownFolderPath,
+    };
     use windows_sys::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
 
-    fn launch(channel: &str) -> std::io::Result<()> {
-        // Capture the user's window before process startup can change foreground focus.
-        let focused_window = unsafe { GetForegroundWindow() } as usize;
+    fn library_path() -> std::io::Result<PathBuf> {
         let mut module = std::ptr::null_mut();
         let mut buffer = vec![0u16; 32768];
         // The function's address identifies this DLL, rather than the host Weasel EXE.
@@ -38,7 +41,56 @@ mod windows {
         if length == 0 || length as usize >= buffer.len() {
             return Err(std::io::Error::last_os_error());
         }
-        let library = PathBuf::from(OsString::from_wide(&buffer[..length as usize]));
+        Ok(PathBuf::from(OsString::from_wide(
+            &buffer[..length as usize],
+        )))
+    }
+
+    fn desktop_path() -> std::io::Result<PathBuf> {
+        let mut pointer = std::ptr::null_mut();
+        // Read the current user's redirected folder without probing a possibly offline network path.
+        let result = unsafe {
+            SHGetKnownFolderPath(
+                &FOLDERID_Desktop,
+                KF_FLAG_DONT_VERIFY as u32,
+                std::ptr::null_mut(),
+                &mut pointer,
+            )
+        };
+        let path = if result >= 0 && !pointer.is_null() {
+            let mut length = 0;
+            while unsafe { *pointer.add(length) } != 0 {
+                length += 1;
+            }
+            Some(PathBuf::from(OsString::from_wide(unsafe {
+                std::slice::from_raw_parts(pointer, length)
+            })))
+        } else {
+            None
+        };
+        unsafe {
+            CoTaskMemFree(pointer.cast());
+        }
+        path.ok_or_else(|| {
+            std::io::Error::other(format!("desktop folder lookup failed: {result:#x}"))
+        })
+    }
+
+    fn write_desktop_path() -> std::io::Result<()> {
+        let directory = std::env::var_os("TEMP")
+            .or_else(|| std::env::var_os("TMPDIR"))
+            .or_else(|| std::env::var_os("TMP"))
+            .map(PathBuf::from)
+            .ok_or(std::io::ErrorKind::NotFound)?;
+        // Truncate first: a failed lookup must not leave a previous path looking current.
+        let mut file = std::fs::File::create(directory.join("snow-pinyin-desktop-path.txt"))?;
+        file.write_all(desktop_path()?.to_string_lossy().as_bytes())
+    }
+
+    fn launch(channel: &str) -> std::io::Result<()> {
+        // Capture the user's window before process startup can change foreground focus.
+        let focused_window = unsafe { GetForegroundWindow() } as usize;
+        let library = library_path()?;
         let directory = library.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
         let helper = directory.join("snow-keymap-windows.exe");
         let user_dir = directory
@@ -101,5 +153,23 @@ mod windows {
     pub extern "C" fn snow_shortcuts_launch(_lua_state: *mut c_void) -> i32 {
         let _ = launch("shortcuts-v1");
         0
+    }
+
+    // A distinct DLL filename can be updated without replacing the running keymap launcher.
+    // The zero-result Lua callback never accesses a Lua ABI or starts a child process.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn snow_desktop_path(_lua_state: *mut c_void) -> i32 {
+        let _ = write_desktop_path();
+        0
+    }
+
+    #[cfg(test)]
+    mod tests {
+        #[test]
+        fn redirected_desktop_is_absolute_and_stable() {
+            let first = super::desktop_path().expect("current user's desktop");
+            assert!(first.is_absolute());
+            assert_eq!(first, super::desktop_path().unwrap());
+        }
     }
 }
