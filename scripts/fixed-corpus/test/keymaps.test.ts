@@ -868,7 +868,7 @@ test("semantic key roles drive fills, borders, and auxiliary treatment", () => {
 	assert.match(shenyun, />Ø Y\/YU<\/text>/u);
 });
 
-test("冰雪鹮道按实际带调音节显示声调区，并提亮兼作韵键的五辅底色", () => {
+test("冰雪鹮道按实际带调音节显示声调区，并以宝石色突出兼韵五辅", () => {
 	const svg = read("lua/snow/keymaps/snow_huandao.svg");
 	const mapping = JSON.parse(read("config/snow-huandao-mapping.json")) as {
 		referenceTonedCodes: Record<string, string>;
@@ -882,9 +882,9 @@ test("冰雪鹮道按实际带调音节显示声调区，并提亮兼作韵键�
 		tonesByKey.set(key, tones);
 	}
 	for (const [keys, tones, ordinary, auxiliary] of [
-		["QWERTYUIOP", "23", "#dcefdc", "#e8f5e8"],
-		["ASDFGHJKL", "4", "#d8e9f3", "#e6f1f7"],
-		["ZXCVBNM", "01", "#f5e8bd", "#f9f0d4"],
+		["QWERTYUIOP", "23", "#d8edc2", "#217642"],
+		["ASDFGHJKL", "4", "#cedcfa", "#2857b8"],
+		["ZXCVBNM", "01", "#f5e8bd", "#ac741d"],
 	]) {
 		for (const key of keys) {
 			const group = keyGroup(svg, key);
@@ -906,7 +906,7 @@ test("冰雪鹮道按实际带调音节显示声调区，并提亮兼作韵键�
 	}
 	assert.match(keyGroup(svg, "B"), /data-tones="01">1\/0<\/text>/u);
 	assert.doesNotMatch(svg, /undefined|NaN/u);
-	assert.match(svg, /兼作韵键的五辅同色提亮/u);
+	assert.match(svg, /兼韵五辅采用宝石色与金边/u);
 });
 
 test("带调主码图保持跨排韵组颜色，纯形辅与无调主码图保留各自语义", () => {

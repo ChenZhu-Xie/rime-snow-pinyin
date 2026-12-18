@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import UPNG from "upng-js";
 import { rootPath } from "../lib/paths";
+import { huandaoAuxiliaryInk, huandaoToneFill } from "../lib/toned-colors";
 import { rainbow } from "./palette";
 import type { Config, KeyInfo } from "./types";
 
@@ -38,6 +39,7 @@ const escape = (text: string) =>
 const attribute = (text: string, name: string) =>
 	text.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
 const appearances = new Map<TonedSchema, Map<string, TonedKeyAppearance>>();
+const keycapFontFamily = "Microsoft YaHei UI, Noto Sans CJK SC, sans-serif";
 
 // 消费本仓库生成的 SVG 合同，不把手机键位、颜色或读音再抄成第二份配置。
 function readAppearances(schema: TonedSchema) {
@@ -127,6 +129,53 @@ function mix(color: string, target: string, ratio: number) {
 		.join("")}`;
 }
 
+const finalFontSize = (label: string, count: number) =>
+	Math.min(count > 1 ? 16 : 18, 122 / Math.max(1, [...label].length * 0.61));
+const finalBounds = new Map<
+	string,
+	{ x: number; y: number; width: number; height: number }
+>();
+
+function finalTextBounds(label: string, size: number) {
+	const fingerprint = JSON.stringify([label, size]);
+	if (!finalBounds.has(fingerprint)) {
+		// 一次加载字体并把全部韵母转成轮廓，随后测量轮廓不再扫描系统字体。
+		const requests = new Map<string, { text: string; size: number }>();
+		for (const schema of ["snow_liandao", "snow_huandao"] as const)
+			for (const model of readAppearances(schema).values())
+				for (const final of model.finals) {
+					const size = finalFontSize(final.text, model.finals.length);
+					requests.set(JSON.stringify([final.text, size]), {
+						text: final.text,
+						size,
+					});
+				}
+		const entries = [...requests.entries()];
+		const outlines = new Resvg(
+			`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">${entries.map(([, item], index) => `<text id="measure_${index}" x="200" y="100" text-anchor="middle" font-family="${keycapFontFamily}" font-size="${item.size}" font-weight="600">${escape(item.text)}</text>`).join("")}</svg>`,
+		).toString();
+		for (const [, id, paths] of outlines.matchAll(
+			/<g id="measure_(\d+)"[^>]*>([\s\S]*?)<\/g>/gu,
+		)) {
+			const bbox = new Resvg(
+				`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">${paths}</svg>`,
+				{ font: { loadSystemFonts: false } },
+			).getBBox();
+			if (!bbox)
+				throw new Error(`无法测量韵母：${entries[Number(id)][1].text}`);
+			finalBounds.set(entries[Number(id)][0], {
+				x: bbox.x - 200,
+				y: bbox.y - 100,
+				width: bbox.width,
+				height: bbox.height,
+			});
+		}
+	}
+	const bounds = finalBounds.get(fingerprint);
+	if (!bounds) throw new Error(`缺少韵母尺寸：${label}`);
+	return bounds;
+}
+
 export function tonedKeyAppearance(
 	schema: TonedSchema,
 	key: string,
@@ -174,6 +223,21 @@ export function tonedKeyAppearance(
 		for (const label of Object.values(result.auxiliary))
 			label.color = mix(label.color, "#000000", 0.5);
 	}
+	if (schema === "snow_huandao") {
+		result.background = huandaoToneFill(
+			result.tones!,
+			dark,
+			!!result.auxiliary.stroke,
+		);
+		if (result.auxiliary.stroke) {
+			const inks = huandaoAuxiliaryInk[dark ? "dark" : "light"];
+			result.border = "#ecd18b";
+			result.ink = inks.ink;
+			result.auxiliary.stroke.color = "#426b59";
+			result.auxiliary["single-root"]!.color = inks.singleRoot;
+			result.auxiliary["double-root"]!.color = inks.doubleRoot;
+		}
+	}
 	return result;
 }
 
@@ -186,6 +250,7 @@ export function keycapImageName(key: KeyInfo, dark: boolean, pressed = false) {
 export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (!key.keycap) throw new Error("缺少带调方案");
 	const model = tonedKeyAppearance(key.keycap, key.action, dark);
+	const jewel = key.keycap === "snow_huandao" && !!model.auxiliary.stroke;
 	const background = pressed
 		? dark && model.auxiliary.stroke
 			? mix(model.background, "#ffffff", 0.1)
@@ -226,11 +291,13 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 			text(
 				{
 					text: model.tones === "01" ? "1/0" : [...model.tones].join("/"),
-					color: dark
-						? model.auxiliary.stroke
-							? "#26313b"
-							: "#f0f4f8"
-						: "#516068",
+					color: jewel
+						? model.ink
+						: dark
+							? model.auxiliary.stroke
+								? "#26313b"
+								: "#f0f4f8"
+							: "#516068",
 				},
 				131,
 				38,
@@ -270,30 +337,26 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 				);
 	}
 	// 左侧字根不进入中央字母区；韵母放在下方，暗色用深底保留鲜明韵组色。
-	if (dark && model.finals.length)
-		parts.push(
-			`<rect x="5" y="${model.finals.length > 1 ? 90 : 94}" width="130" height="${model.finals.length > 1 ? 36 : 25}" rx="4" fill="#20252b" data-kind="final-backdrop"/>`,
-		);
 	model.finals.forEach((label, index) => {
-		const size = Math.min(
-			model.finals.length > 1 ? 16 : 18,
-			122 / Math.max(1, [...label.text].length * 0.61),
-		);
+		const size = finalFontSize(label.text, model.finals.length);
+		const baseline = model.finals.length === 1 ? 112 : 102 + index * 20;
+		if (dark || jewel) {
+			const bounds = finalTextBounds(label.text, size);
+			parts.push(
+				`<rect x="${70 + bounds.x - 5}" y="${baseline + bounds.y - 2}" width="${bounds.width + 10}" height="${bounds.height + 4}" rx="4" fill="${dark ? "#20252b" : "#faf6ee"}" data-kind="final-backdrop"/>`,
+			);
+		}
 		parts.push(
-			text(
-				label,
-				70,
-				model.finals.length === 1 ? 112 : 105 + index * 16,
-				size,
-				'text-anchor="middle" data-kind="final"',
-			),
+			text(label, 70, baseline, size, 'text-anchor="middle" data-kind="final"'),
 		);
 	});
-	const hint = dark
-		? model.auxiliary.stroke
-			? "#394752"
-			: "#edf0f4"
-		: "#68717b";
+	const hint = jewel
+		? model.ink
+		: dark
+			? model.auxiliary.stroke
+				? "#394752"
+				: "#edf0f4"
+			: "#68717b";
 	if (key.down)
 		parts.push(
 			text({ text: `↓${key.downLabel ?? key.down}`, color: hint }, 8, 134, 9),
@@ -310,7 +373,7 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 			'text-anchor="end"',
 		),
 	);
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" data-schema="${key.keycap}" data-key="${model.key}"><g font-family="Microsoft YaHei UI, Noto Sans CJK SC, sans-serif">${parts.join("")}</g></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" data-schema="${key.keycap}" data-key="${model.key}"><g font-family="${keycapFontFamily}">${parts.join("")}</g></svg>`;
 }
 
 const imageCache = new Map<string, Record<string, Buffer>>();
