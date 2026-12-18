@@ -22,10 +22,6 @@ import {
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const schemaPath = join(scriptDirectory, "..", "snow_lanpin.schema.yaml");
-const schemaSource = readFileSync(schemaPath, "utf8");
-if (!schemaSource.includes("erase/^(hng|m|n|ng|ê)\\d$/")) {
-	throw new Error("神韵双拼缺少 5 个未编码扩展音节的 erase 规则。");
-}
 const algebra = new SpellingAlgebra(schemaPath, "sanpin_algebra");
 const fixture = JSON.parse(
 	readFileSync(
@@ -49,10 +45,7 @@ if (
 }
 const fixtureFailures: string[] = [];
 for (const [syllable, code] of Object.entries(fixture.codes)) {
-	const actual =
-		code === null && ["hng", "m", "n", "ng", "ê"].includes(syllable)
-			? null
-			: algebra.apply(`${syllable}1`).slice(0, -1);
+	const actual = algebra.apply(`${syllable}1`).slice(0, -1);
 	if (actual !== code)
 		fixtureFailures.push(`${syllable}: ${actual ?? "∅"} != ${code ?? "∅"}`);
 }
@@ -86,9 +79,7 @@ for (const dictionary of [
 		pronunciationMap.set(word, values);
 	}
 }
-const unencodedSyllables = new Set(["hng", "m", "n", "ng", "ê"]);
 const getSoundCode = (syllable: string) => {
-	if (unencodedSyllables.has(syllable.replace(/[1-5]$/, ""))) return null;
 	return algebra.apply(syllable).slice(0, -1);
 };
 
@@ -463,9 +454,8 @@ if (benchmarkPath) {
 		throw new Error(`Benchmark payload 中未找到 ${fixture.scheme}。`);
 
 	const sourceFailures: string[] = [];
-	const unencoded = new Set(["hng", "m", "n", "ng", "ê"]);
 	for (const [index, syllable] of payload.pinyin.entries()) {
-		const actual = unencoded.has(syllable) ? "" : algebra.apply(`${syllable}1`);
+		const actual = algebra.apply(`${syllable}1`);
 		const targetCode = target.codeList[index];
 		const expected = targetCode ? `${targetCode.toLowerCase()}i` : "";
 		const fixtureCode = fixture.codes[syllable];

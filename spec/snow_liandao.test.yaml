@@ -48,6 +48,30 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "re"
+        assert: cand[1].text == "嗯" and commit == nil
+      - send: "re"
+        assert: has("嗯")
+      - send: "rk"
+        assert: has("呒") and has("呣")
+      - send: "hc"
+        assert: has("哼")
+      - send: "hm"
+        assert: has("噷")
+      - send: "rl"
+        assert: has("欸") and has("誒")
+      - send: "rk"
+        assert: has("嗯")
+      - send: "rp"
+        assert: has("𠔅")
+      - send: "re "
+        assert: commit == "嗯"
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "
@@ -317,11 +341,11 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # rmo 的当前固顶为「噢」；「嗯」在下一码首次成为首选，不能提前后置。
+      # 「嗯」恢复 re 二码首选后，原 en5 的逐级形辅路径仍保留候选并让位。
       - send: rmo
         assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
       - send: rmoi
-        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error(failure_probe())
+        assert: (has("嗯") and cand[1].text ~= "嗯" and has("奀")) or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil

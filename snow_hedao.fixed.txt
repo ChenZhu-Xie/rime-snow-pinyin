@@ -189,6 +189,7 @@ jh	额
 jho	呃
 jhu	饿
 ji	急
+jj	嗯
 jk	哦
 jko	噢
 jl	熬
@@ -562,7 +563,6 @@ hq	或者
 hv	很少
 hw	欢迎
 hz	孩子
-jj	解决
 kb	空白
 kf	开放
 kq	控制
@@ -843,11 +843,6 @@ hze	还在
 hzi	合作
 hzo	汉字
 hzu	混杂
-jja	拒绝
-jje	积极
-jji	间接
-jjo	即将
-jju	偶尔
 kba	捆绑
 kbe	课本
 kbi	可悲

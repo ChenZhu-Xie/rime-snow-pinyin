@@ -15,6 +15,8 @@
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
+八套双拼均保留独立鼻音与 `ê` 的原读音入口，「嗯」已有二码简码，完整编码见[特殊音节输入](docs/marginal-syllables.md)。
+
 当前十二套方案的 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
 
 <a id="current-layouts"></a>
@@ -198,7 +200,7 @@
 | `uo` | `K` | `v` | `P` | `van` | `R` |
 | `ve` | `V` | `vn` | `T` |  |  |
 
-- [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 142 个 `AU` 空码，其中 132 个为 `AA`、10 个为 `AB`。
+- [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 个音节全部拥有唯一双拼码；静态 21×26 键域有 147 个空码。按当前系统词典的实际占用口径运行时有 141 个 `AU` 空码，其中 131 个为 `AA`、10 个为 `AB`。
 - 单字主码为 `AU`。继续输入声母可进入 `AUA/AAA` 等词语路由，辅码只在相应阶段追加；二／三／四字词的方案专属辅序以上文 `12/12/24` 与 `21/12/21` 为准。
 - 冰雪鹤道的形辅键为 `A/E/U/I/O = 折/横/撇/竖/点`；冰雪鹤拼的调辅键为 `I/E/U/A/O = 一/二/三/四/轻`。空码补字只查询系统词典，不受个人词频影响。
 
@@ -438,8 +440,8 @@
 
 普通声辅辅、声声、声声辅简词保留标准二字词路径的首选资格；ABA 沿用词频、学习和动态后置，不额外安排人工首选归属。仅少量高频、易记且输出稳定的标点快捷入口可以跨路径让位，逐码清单见[易记入口](docs/easy-shortcuts.md)，规则边界见[短路径归属](docs/shortcut-ownership.md)。
 
-- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、389 个二码单字、132／132 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
-- 冰雪鹤道另有 140 个三级单字固顶，冰雪鹮道另有 125 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
+- 冰雪鹤道、冰雪鹤拼的现行 fixed 表各含 21 个一级简码、390 个二码单字、131／131 个二简词和 26 个字母入口；二简词只占不与单字音节冲突的码位，两个方案没有 630 区。
+- 冰雪鹤道另有 140 个三级单字固顶，冰雪鹮道另有 126 个，均为两码主码加第一形辅，与短码固定单字不重复；先筛选通用字与当前读音权重门槛，再按有限偏好排序，四拼短码只作同分参考，见[选字原则](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼现含 453／448 个二码单字、83 个二简词、415／408 个声声辅简词，630 区均含 105 个声辅单字与 525／525 个声辅辅简词；各路径简码字词完全去重、交集为空，空槽不强填。
 - 冰雪兰道、冰雪兰拼及对应经典方案的大写字母用于三字及以上简拼补韵：前三字可写成 `A[U]A[U]A[U]`，第四字起只取声母；已有四个小写声母后，大写字母恢复为下一字声母。
 
@@ -1169,7 +1171,7 @@ Finals use these second keys; `v/van/ve/vn` denote the ü series:
 | `uo` | `K` | `v` | `P` | `van` | `R` |
 | `ve` | `V` | `vn` | `T` |  |  |
 
-- All 399 [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, 142 `AU` codes are vacant at runtime, comprising 132 `AA` and 10 `AB` codes.
+- All 399 [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) syllables have unique double-pinyin codes. The static 21×26 domain has 147 vacant codes; under the current system-dictionary occupancy rule, 141 `AU` codes are vacant at runtime, comprising 131 `AA` and 10 `AB` codes.
 - A single-character main code is `AU`. Further initials enter word routes such as `AUA/AAA`, and auxiliaries are appended only at the applicable stage; the scheme-specific two-/three-/four-character orders are `12/12/24` and `21/12/21` above.
 - 冰雪鹤道 maps shape auxiliaries as `A/E/U/I/O = bend/horizontal/left-falling/vertical/dot`; 冰雪鹤拼 maps tone auxiliaries as `I/E/U/A/O = 1/2/3/4/neutral`. Vacant-code fallback queries system dictionaries only and is unaffected by personal frequency.
 
@@ -1407,8 +1409,8 @@ Initial/carrier mapping, examples, occupied letter buckets, shortcut collisions 
 
 ### Fixed candidates, vacant buckets, and staged abbreviations
 
-- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 389 two-key characters, 132/132 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
-- 冰雪鹤道 additionally fixes 140 characters at three keys, and 冰雪鹮道 fixes 125. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
+- Each current 冰雪鹤道/冰雪鹤拼 fixed table contains 21 one-key abbreviations, 390 two-key characters, 131/131 two-key word abbreviations, and 26 letter entries. Word abbreviations use only codes that do not collide with single-character syllables; neither scheme has a 630 section.
+- 冰雪鹤道 additionally fixes 140 characters at three keys, and 冰雪鹮道 fixes 126. Each uses the two-key main code plus the first shape auxiliary, without repeating shorter fixed characters. Selection applies the general-use character filter and a current-reading weight threshold, then limited preference scoring; 四拼 short codes only break ties; see the [selection policy](docs/fixed-candidates.md).
 - 冰雪兰道 and 冰雪兰拼 currently hold 453/448 two-key characters, 83 two-key word abbreviations, and 415/408 `SSB` word abbreviations; each 630 section comprises 105 single-character shortcuts and 525/525 `SBB` word shortcuts, with strictly disjoint shortcut sets across all routes.
 - In 冰雪兰道, 冰雪兰拼, and their classic counterparts, uppercase letters complete finals only in three-or-more-character jianpin: the first three characters may use `A[U]A[U]A[U]`, later characters use initials only, and uppercase reverts to a following initial after four lowercase initials.
 
@@ -1912,7 +1914,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | `uo` | `K` | `v` | `P` | `van` | `R` |
 | `ve` | `V` | `vn` | `T` |  |  |
 
-- [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 142 個 `AU` 空碼，其中 132 個為 `AA`、10 個為 `AB`。
+- [Common399](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#common399) 的 399 個音節全部擁有唯一雙拼碼；靜態 21×26 鍵域有 147 個空碼。按目前系統詞典的實際占用口徑執行時有 141 個 `AU` 空碼，其中 131 個為 `AA`、10 個為 `AB`。
 - 單字主碼為 `AU`。繼續輸入聲母可進入 `AUA/AAA` 等詞語路由，輔碼只在相應階段追加；二／三／四字詞的方案專屬輔序以上文 `12/12/24` 與 `21/12/21` 為準。
 - 冰雪鶴道的形輔鍵為 `A/E/U/I/O = 折/橫/撇/豎/點`；冰雪鹤拼的調輔鍵為 `I/E/U/A/O = 一/二/三/四/輕`。空碼補字只查詢系統詞典，不受個人詞頻影響。
 
@@ -2150,8 +2152,8 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 ### 固頂、空桶與逐級簡碼
 
-- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、389 個二碼單字、132／132 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
-- 冰雪鶴道另有 140 個三級單字固頂，冰雪鹮道另有 125 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
+- 冰雪鶴道、冰雪鹤拼的現行 fixed 表各含 21 個一級簡碼、390 個二碼單字、131／131 個二簡詞和 26 個字母入口；二簡詞只占不與單字音節衝突的碼位，兩個方案沒有 630 區。
+- 冰雪鶴道另有 140 個三級單字固頂，冰雪鹮道另有 126 個，均為兩碼主碼加第一形輔，與短碼固定單字不重複；先篩選通用字與目前讀音權重門檻，再按有限偏好排序，四拼短碼只作同分參考，見[選字原則](docs/fixed-candidates.md)。
 - 冰雪兰道、冰雪兰拼現含 453／448 個二碼單字、83 個二簡詞、415／408 個聲聲輔簡詞，630 區均含 105 個聲輔單字與 525／525 個聲輔輔簡詞；各路徑簡碼字詞完全去重、交集為空，空槽不強填。
 - 冰雪兰道、冰雪兰拼及對應經典方案的大寫字母用於三字及以上簡拼補韻：前三字可寫成 `A[U]A[U]A[U]`，第四字起只取聲母；已有四個小寫聲母後，大寫字母恢復為下一字聲母。
 

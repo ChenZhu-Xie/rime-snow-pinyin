@@ -72,6 +72,13 @@ test("新声母载体、ER 移组和费用网格选择的辅序同步，旧学�
 		word3: "12",
 		word4: "42",
 	});
-	for (const p of ["hm1", "hng2", "m2", "n2", "ng2", "ê2"])
-		assert.equal(algebra.apply(p), "", p);
+	for (const [p, code] of Object.entries({
+		hm1: "hn",
+		hng2: "ho",
+		m2: "ri",
+		n2: "ri",
+		ng2: "ro",
+		ê2: "ro",
+	}))
+		assert.equal(algebra.apply(p), code, p);
 });

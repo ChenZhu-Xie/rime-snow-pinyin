@@ -352,15 +352,6 @@ jfL	进来	4
 jfx	讲清楚	4
 jG	经过	3
 jH	而后	3
-jj	解决	3
-jja	拒绝	3
-jje	积极	3
-jjee	安静	4
-jji	间接	3
-jjo	即将	3
-jjoe	究竟	4
-jju	偶尔	3
-jjuu	接近	4
 jkN	尽可能	4
 jkw	就可以	4
 jL	将来	3

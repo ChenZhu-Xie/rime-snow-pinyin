@@ -58,9 +58,6 @@ local hints = {
       { code = "hv", text = "很少", weight = 500289 },
       { code = "hb", text = "合并", weight = 436750 },
     },
-    j = {
-      { code = "jj", text = "解决", weight = 501191 },
-    },
     k = {
       { code = "kw", text = "可以", weight = 505814 },
       { code = "kv", text = "开始", weight = 502439 },
@@ -233,9 +230,6 @@ local hints = {
       { code = "hf", text = "恢复", weight = 500443 },
       { code = "hv", text = "很少", weight = 500289 },
       { code = "hb", text = "合并", weight = 436750 },
-    },
-    j = {
-      { code = "jj", text = "解决", weight = 501191 },
     },
     k = {
       { code = "kw", text = "可以", weight = 505814 },

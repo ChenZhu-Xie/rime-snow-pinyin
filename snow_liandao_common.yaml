@@ -4,7 +4,11 @@
 # 声调合入第二码；后续仅使用冰雪兰道的形笔辅。
 jiandao_toned_algebra:
   # T2121-WSX4-G8-M15-NV-QR；由 scripts/generate-jiandao-toned.ts 生成。
-  - erase/^(hm|hng|m|n|ng|ê)\d$/
+  - xlit/ê/e/
+  - xform/(^| )(h?)ng(?=\d)/$1$2eng/
+  - xform/(^| )n(?=\d)/$1en/
+  - xform/(^| )m(?=\d)/$1en/
+  - xform/(^| )hm(?=\d)/$1hen/
   - xform/(^| )r5(?= |$)/$1er5/
   - xform/(^| )wang(?=\d)/$1Wuang/
   - xform/(^| )weng(?=\d)/$1Wueng/

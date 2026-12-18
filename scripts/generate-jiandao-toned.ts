@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { rootPath } from "./lib/paths";
+import { marginalSyllableRules } from "./lib/marginal-syllables";
 
 // 冻结研究布局；referenceTonedCodes 独立记录页面实际编码，测试逐条比对。
 const mapping = JSON.parse(
@@ -38,7 +39,7 @@ const yw: Record<string, string> = {
 };
 const rules = [
 	`  # ${mapping.id}；由 scripts/generate-jiandao-toned.ts 生成。`,
-	"  - erase/^(hm|hng|m|n|ng|ê)\\d$/",
+	...marginalSyllableRules(true).map((rule) => `  - ${rule}`),
 	"  - xform/(^| )r5(?= |$)/$1er5/",
 	...Object.entries(yw)
 		.sort(([a], [b]) => b.length - a.length || a.localeCompare(b))

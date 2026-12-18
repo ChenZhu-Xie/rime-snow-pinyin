@@ -225,7 +225,7 @@ h	hpef	huai2 huai4 huai5	0
 h	hqef	huang1 huang2 huang3 huang4 huang5	0
 h	href	hui1 hui2 hui3 hui4 hui5	1
 h	hsef	ha1 ha2 ha3 ha4	0
-h	htef	heng1 heng2 heng4	1
+h	htef	heng1 heng2 heng4 hng5	1
 h	hwef	hou1 hou2 hou3 hou4 hou5	0
 h	hxef	hun1 hun2 hun3 hun4	0
 h	hyef	hei1 hei3 hei4	0
@@ -244,7 +244,7 @@ hp	hpef	huai2 huai4 huai5	0
 hq	hqef	huang1 huang2 huang3 huang4 huang5	0
 hr	href	hui1 hui2 hui3 hui4 hui5	1
 hs	hsef	ha1 ha2 ha3 ha4	0
-ht	htef	heng1 heng2 heng4	1
+ht	htef	heng1 heng2 heng4 hng5	1
 hw	hwef	hou1 hou2 hou3 hou4 hou5	0
 hx	hxef	hun1 hun2 hun3 hun4	0
 hy	hyef	hei1 hei3 hei4	0
@@ -503,38 +503,38 @@ qr	qref	qu1 qu2 qu3 qu4 qu5	0
 qt	qtef	quan1 quan2 quan3 quan4	1
 r	rbef	ruan2 ruan3 ruan4	0
 r	rcef	rua2 rua3	0
-r	rdef	e1 e2 e3 e4 e5 re2 re3 re4	0
+r	rdef	e1 e2 e3 e4 e5 re2 re3 re4 ê1 ê2 ê3 ê4 ê5	0
 r	reef	rong1 rong2 rong3 rong4	0
 r	rfef	ri4	0
 r	rgef	o1 o2 o3 o4 o5	0
 r	rhef	ru1 ru2 ru3 ru4	1
 r	rjef	ruo2 ruo4	1
 r	rkef	ai1 ai2 ai3 ai4	1
-r	rlef	en1 en2 en3 en4 en5 ren2 ren3 ren4 ren5	1
-r	rmef	ang1 ang2 ang3 ang4 rang1 rang2 rang3 rang4	0
+r	rlef	en1 en2 en3 en4 en5 n2 n3 n4 n5 ren2 ren3 ren4 ren5	1
+r	rmef	ang1 ang2 ang3 ang4 m1 m2 m4 rang1 rang2 rang3 rang4	0
 r	rnef	an1 an2 an3 an4 ran1 ran2 ran3 ran4 ran5	1
 r	rref	rui2 rui3 rui4	0
 r	rsef	a1 a2 a3 a4 a5	1
-r	rtef	eng1 eng3 reng1 reng2 reng3 reng4	1
+r	rtef	eng1 eng3 ng2 ng3 ng4 ng5 reng1 reng2 reng3 reng4	1
 r	rwef	ou1 ou2 ou3 ou4 ou5 rou2 rou3 rou4	0
 r	rxef	run2 run3 run4	0
 r	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1
 r	rzef	ao1 ao2 ao3 ao4 ao5 rao2 rao3 rao4	0
 rb	rbef	ruan2 ruan3 ruan4	0
 rc	rcef	rua2 rua3	0
-rd	rdef	e1 e2 e3 e4 e5 re2 re3 re4	0
+rd	rdef	e1 e2 e3 e4 e5 re2 re3 re4 ê1 ê2 ê3 ê4 ê5	0
 re	reef	rong1 rong2 rong3 rong4	0
 rf	rfef	ri4	0
 rg	rgef	o1 o2 o3 o4 o5	0
 rh	rhef	ru1 ru2 ru3 ru4	1
 rj	rjef	ruo2 ruo4	1
 rk	rkef	ai1 ai2 ai3 ai4	1
-rl	rlef	en1 en2 en3 en4 en5 ren2 ren3 ren4 ren5	1
-rm	rmef	ang1 ang2 ang3 ang4 rang1 rang2 rang3 rang4	0
+rl	rlef	en1 en2 en3 en4 en5 n2 n3 n4 n5 ren2 ren3 ren4 ren5	1
+rm	rmef	ang1 ang2 ang3 ang4 m1 m2 m4 rang1 rang2 rang3 rang4	0
 rn	rnef	an1 an2 an3 an4 ran1 ran2 ran3 ran4 ran5	1
 rr	rref	rui2 rui3 rui4	0
 rs	rsef	a1 a2 a3 a4 a5	1
-rt	rtef	eng1 eng3 reng1 reng2 reng3 reng4	1
+rt	rtef	eng1 eng3 ng2 ng3 ng4 ng5 reng1 reng2 reng3 reng4	1
 rw	rwef	ou1 ou2 ou3 ou4 ou5 rou2 rou3 rou4	0
 rx	rxef	run2 run3 run4	0
 ry	ryef	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1

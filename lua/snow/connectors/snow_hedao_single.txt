@@ -3234,6 +3234,9 @@ jcueoa
 jdiaoa
 jdiiia
 jdiuia
+jdoaee
+jdoeia
+jdoeuo
 jdoiae
 jeaaao
 jeaaoe
@@ -3364,6 +3367,7 @@ jguaoe
 jhaeai
 jhaieo
 jhaiou
+jhaoua
 jhauai
 jhauao
 jhauei
@@ -3556,7 +3560,9 @@ jiuoia
 jiuouo
 jiuuaa
 jiuueu
-jj
+jjoeia
+jjoeuo
+jjoiae
 jkoaeu
 jkoaie
 jkoeoi
@@ -3600,12 +3606,16 @@ jluiao
 jluieu
 jmaaia
 jmaiao
+jmauaa
 jmeoeo
 jmeoia
 jmeoui
 jmiaoa
 jmiauo
+jmoaao
 jmoaia
+jmoeeu
+jmoeia
 jmoiou
 jmooae
 jmouia

@@ -94,6 +94,30 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "jj"
+        assert: cand[1].text == "嗯" and commit == nil
+      - send: "jj"
+        assert: has("嗯")
+      - send: "jm"
+        assert: has("呒") and has("呣")
+      - send: "hj"
+        assert: has("哼")
+      - send: "hm"
+        assert: has("噷")
+      - send: "jh"
+        assert: has("欸") and has("誒")
+      - send: "jd"
+        assert: has("嗯")
+      - send: "jh"
+        assert: has("𠔅")
+      - send: "jj "
+        assert: commit == "嗯"
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "

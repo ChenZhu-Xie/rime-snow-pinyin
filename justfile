@@ -100,6 +100,21 @@ general-fixed *args:
     bun scripts/audit-fixed-vocabulary.ts {{args}}
     bun scripts/更新神韵README.ts --shortcuts-only {{args}}
 
+# 独立鼻音与 ê 的音节入口、短码及布局相关产物；--check 只核对。
+marginal-syllables *args:
+    bun scripts/generate-layout-algebra.ts {{args}}
+    bun scripts/generate-jiandao-toned.ts {{args}}
+    bun scripts/generate-huandao.ts {{args}}
+    bun scripts/generate-liandao-mapping.ts {{args}}
+    bun scripts/生成神韵映射.ts {{args}}
+    bun scripts/generate-letter-buckets.ts {{args}}
+    bun scripts/generate-letter-buckets.ts --huandao {{args}}
+    just general-fixed {{args}}
+    bun scripts/generate-shenyun-letters.ts {{args}}
+    bun scripts/generate-radical-codes.ts {{args}}
+    bun scripts/generate-sbb-candidates.ts {{args}}
+    bun scripts/generate-keymaps.ts {{args}}
+
 # 冻结 CKT 6.1 v6 的扩样审计；依赖已有模板、评分输入与隔离源副本，不改评分器。
 ckt61-audit-catalog:
     bun scripts/experiments/audit-ckt61-expanded.ts --catalog
