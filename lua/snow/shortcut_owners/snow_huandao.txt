@@ -497,7 +497,7 @@ ruC	染色	4
 ruH	然后	4
 ruR	然而	4
 rv	日常	3
-rva	如出	3
+rva	如潮	3
 rve	而出	3
 rvi	热潮	3
 rvo	日程	3

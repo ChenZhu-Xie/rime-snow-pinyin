@@ -7,6 +7,12 @@ import {
 	eligibleIndexedConnector,
 	type Shortcut,
 } from "./lib/connector-shortcuts";
+import { isSsbFallbackEligible } from "./lib/ssb-fallback";
+
+test("如出不作为独立通用简词自动补位，完整成语仍可用", () => {
+	expect(isSsbFallbackEligible("如出")).toBe(false);
+	expect(isSsbFallbackEligible("如出一辙")).toBe(true);
+});
 
 test("连接索引的补位词也需通用且达到最低词频，合成记录不能绕过门槛", () => {
 	expect(eligibleIndexedConnector("尽量多", 100)).toBe(false);

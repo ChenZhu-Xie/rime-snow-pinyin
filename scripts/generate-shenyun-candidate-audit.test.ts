@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { rootPath } from "./lib/paths";
 import {
 	auditCodes,
 	auditSchemas,
@@ -16,13 +18,33 @@ test("枚举完整笛卡尔积，包含空桶、已占音节桶与二三键连�
 });
 
 for (const schema of auditSchemas)
-	test(`${schema} 的全入口审计与固顶首选断言独立覆盖`, () => {
+	test(`${schema} 的短码互斥与既定连接首选独立覆盖`, () => {
 		const spec = candidateAudit(schema);
 		const collision = spec.deploy.shenyun_shortcut_collision;
 		const ownership = spec.deploy.shenyun_shortcut_ownership;
 		const codes = new Set(collision.tests.map((item) => item.send));
 		expect(codes.size).toBe(collision.tests.length);
-		expect(codes.size).toBe(21 * 21 * 6 + 21 * 27 * 21);
+		const indexed = readFileSync(
+			rootPath(`lua/snow/connector_firsts/${schema}.txt`),
+			"utf8",
+		)
+			.trim()
+			.split(/\r?\n/u)
+			.map((line) => line.split("\t")[0]);
+		const longIndexed = indexed.filter((code) => /^[a-z]{2}[A-Z]$/u.test(code));
+		expect(codes.size).toBe(21 * 21 * 6 + 21 * 21 + longIndexed.length);
+		for (const code of ["bb", "bba", "bbe", "bB", "rV"])
+			expect(codes.has(code)).toBe(true);
+		for (const code of longIndexed)
+			expect(
+				collision.tests.find((item) => item.send === code)?.assert,
+			).toContain("cand[1].text ==");
+		for (const code of [
+			"baB",
+			...(schema === "snow_hepin" ? ["cxC"] : []),
+			...(schema === "snow_huandao" ? ["ryV"] : []),
+		])
+			expect(codes.has(code)).toBe(false);
 		expect(ownership.tests.length).toBeGreaterThan(
 			schema === "snow_huandao" ? 300 : 900,
 		);

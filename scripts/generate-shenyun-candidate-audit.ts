@@ -43,7 +43,7 @@ export function candidateAudit(schema: string) {
 	).schemas[schema];
 	const keys = Object.keys(settings.keys).filter((key) => /^[a-z]$/.test(key));
 	const auxiliary = loadAuxiliarySemantics("21x26").shapeKeysByMeaning;
-	const codes = auditCodes(initials, alphabet, keys, auxiliary);
+	const physicalCodes = auditCodes(initials, alphabet, keys, auxiliary);
 	const entries = readFileSync(
 		rootPath(`lua/snow/shortcut_owners/${schema}.txt`),
 		"utf8",
@@ -51,7 +51,7 @@ export function candidateAudit(schema: string) {
 		.trim()
 		.split(/\r?\n/)
 		.map((line) => line.split("\t"))
-		.filter(([code]) => codes.includes(code));
+		.filter(([code]) => physicalCodes.includes(code));
 	const owners = Object.fromEntries(
 		entries.map(([code, word]) => [word, code]),
 	);
@@ -65,6 +65,11 @@ export function candidateAudit(schema: string) {
 				const [code, word] = line.split("\t");
 				return [code, word] as const;
 			}),
+	);
+	// SU + Shift + 连接键已是四次按键；未索引的自然追加不强求与短码互斥。
+	// 已索引长入口仍严格验证既定首选，不把默认拼接误当作已选优的连接词。
+	const codes = physicalCodes.filter(
+		(code) => !/^[a-z]{2}[A-Z]$/u.test(code) || connectorFirsts.has(code),
 	);
 	const connections = [...connectorFirsts].filter(([code]) =>
 		codes.includes(code),
