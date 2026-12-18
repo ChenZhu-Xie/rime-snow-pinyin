@@ -241,7 +241,8 @@ deploy:
       - send: "dfaa"
         assert: commit == nil and cand[1].text == "对其"
       - send: "fhaa"
-        assert: (commit == nil and cand[1].text == "附会" and has("附后")) or error(failure_probe())
+        # 长大写入口不再占词，声声调笔恢复原词频首选，其他候选继续保留。
+        assert: (commit == nil and cand[1].text == "附后" and has("附会")) or error(failure_probe())
       - send: "gbaa"
         assert: commit == nil and cand[1].text == "贯标"
       - send: "hbaa"
@@ -257,11 +258,11 @@ deploy:
       - send: "kbae"
         assert: (commit == nil and cand[1].text == "抗病") or error(failure_probe())
       - send: "ldaa"
-        assert: (commit == nil and cand[1].text ~= "力度" and has("力度")) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "力度") or error(failure_probe())
       - send: "mbaa"
         assert: commit == nil and cand[1].text == "妙笔"
       - send: "nbaa"
-        assert: (commit == nil and cand[1].text == "那般" and has("那不")) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "那不" and has("那般")) or error(failure_probe())
       - send: "pbaa"
         assert: commit == nil and cand[1].text == "骗保"
       - send: "qbaa"
@@ -275,7 +276,7 @@ deploy:
       - send: "vbaa"
         assert: commit == nil and cand[1].text == "恕不"
       - send: "wbaa"
-        assert: (commit == nil and cand[1].text ~= "又不" and has("又不")) or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "又不") or error(failure_probe())
       - send: "xbae"
         assert: (commit == nil and cand[1].text == "翅膀") or error(failure_probe())
       - send: "yhaa"
