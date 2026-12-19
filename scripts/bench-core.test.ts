@@ -1,10 +1,14 @@
 import { expect, test } from "bun:test";
 import { benchCore } from "./lib/bench-core";
 import {
+	batchBenchmarkPaths,
 	shortestBenchmarkLine,
 	type BenchmarkAlternative,
 } from "./lib/benchmark-paths";
-import { preferredSingleRoutes } from "./lib/single-route-cost";
+import {
+	preferredSingleRoutes,
+	SingleRouteTracker,
+} from "./lib/single-route-cost";
 import { solve, analyze, type Route } from "./lib/text-bench";
 import { observedRoutes } from "./lib/text-bench-evidence";
 import { ALL_BENCHMARK_SCHEMES } from "./lib/benchmark-schemes";
@@ -13,7 +17,7 @@ function compare(fn: () => unknown) {
 	try {
 		process.env.SNOW_BENCH_CORE = "ts";
 		const expected = fn();
-		process.env.SNOW_BENCH_CORE = "rust";
+		process.env.SNOW_BENCH_CORE = previous ?? "auto";
 		expect(fn()).toEqual(expected);
 	} finally {
 		if (previous === undefined) delete process.env.SNOW_BENCH_CORE;
@@ -37,6 +41,32 @@ test("词模式清韵笕实际第二选，四拼龛保留实测部件次选和�
 	expect(sipin("龛")).toContainEqual({ code: "ka1reoe", rank: 5, mode: "i" });
 	expect(solve(["龛"], sipin)[0]).toMatchObject({ code: "kaoiu", rank: 1 });
 });
+test.skipIf(!benchCore())(
+	"批量路径按 Unicode 字符计位置，长词无截断，缺词不串段",
+	() => {
+		const text = "𠀀" + "乙".repeat(40);
+		const alt = (word: string): BenchmarkAlternative => ({
+			word,
+			displayCode: "ab",
+			rawCode: "ab",
+			keyCost: 2,
+			selectionCount: 0,
+			shift: 0,
+			instant: true,
+			popppable: false,
+			source: "普通码",
+		});
+		const pool = new Map([
+			[text, [alt(text)]],
+			["乙", [alt("乙")]],
+		]);
+		const paths = batchBenchmarkPaths(["𠀀", text, "乙", "𠀀"], pool);
+		expect(paths.has("𠀀")).toBe(false);
+		expect(paths.get(text)).toEqual(shortestBenchmarkLine(text, pool, true));
+		expect(paths.get(text)?.tokens[0].end).toBe(41);
+		expect(paths.get("乙")?.keys).toBe(2);
+	},
+);
 test("选重计翻页和选择键，使用实际槽位", () => {
 	const q = ALL_BENCHMARK_SCHEMES[0];
 	const t = analyze("甲", q, () => [{ rank: 13, mode: "i", code: "abc" }])
@@ -83,6 +113,20 @@ test.skipIf(!benchCore())(
 				pageKeys: n(3),
 				canPop: !!n(2),
 			}));
+			if (benchCore()) {
+				const lines = ["甲乙丙", "丙甲", "甲乙丙", "丁", "甲乙。", "乙"];
+				for (const priority of [true, false]) {
+					const batch = batchBenchmarkPaths(lines, pool, priority);
+					expect([...batch.keys()]).toEqual(["甲乙丙", "丙甲", "乙"]);
+					for (const [line, path] of batch)
+						expect(path).toEqual(shortestBenchmarkLine(line, pool, priority));
+				}
+			}
+			const tracker = new SingleRouteTracker();
+			for (let n = 0; n <= single.length; n++) {
+				const prefix = single.slice(0, n);
+				expect(tracker.append(prefix)).toEqual(preferredSingleRoutes(prefix));
+			}
 			compare(() => [
 				shortestBenchmarkLine("甲乙丙。甲乙", pool, true),
 				shortestBenchmarkLine("甲乙丙。甲乙", pool, false),

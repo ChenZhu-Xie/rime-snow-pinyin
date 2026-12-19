@@ -22,6 +22,10 @@ package *args:
 benchmark-core:
     bun scripts/lib/bench-core.ts --rust
 
+# 编译本机 Rust 动态库，供原生后端对照。
+benchmark-native:
+    bun scripts/lib/bench-core.ts --native
+
 # 跨平台离线赛文评测，默认启动本地网页。
 text-bench *args:
     bun scripts/text-bench.ts {{args}}

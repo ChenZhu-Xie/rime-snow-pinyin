@@ -1,7 +1,8 @@
 export interface RimeCandidateQueryDriver {
 	clearComposition(): void;
 	processKey(keycode: number, modifier: number): void;
-	readCandidates(): string[];
+	/** Always fetch the full context. Unobserved intermediate pages may skip string conversion. */
+	readCandidates(decode?: boolean): string[];
 	takeCommit(): string;
 }
 
@@ -9,22 +10,38 @@ export interface RimeCandidateQueryDriver {
 export class RimeCandidatePreview {
 	private code: string | undefined;
 	hits = 0;
+	extensionHits = 0;
+	private recorded = false;
 	invalidate(): void {
 		this.code = undefined;
+		this.recorded = false;
 	}
 	query(
 		code: string,
 		driver: RimeCandidateQueryDriver,
 		observePrefix?: Parameters<typeof queryRimeCandidates>[2],
 		reuse = true,
+		recordPrefixes = false,
 	): ReturnType<typeof queryRimeCandidates> {
 		const previous = this.code;
+		const extend =
+			recordPrefixes &&
+			this.recorded &&
+			previous !== undefined &&
+			code.length === previous.length + 1 &&
+			code.startsWith(previous) &&
+			/[a-zA-Z]$/.test(code);
 		this.invalidate();
 		let result: ReturnType<typeof queryRimeCandidates>;
-		if (reuse && previous !== undefined && code === previous + " ") {
+		if (
+			reuse &&
+			previous !== undefined &&
+			(code === previous + " " || extend)
+		) {
 			if (driver.takeCommit() !== "")
 				throw new Error(`确认前有未消费的上屏文本：${code}`);
-			driver.processKey(32, 0);
+			const key = code.at(-1)!;
+			driver.processKey(key.charCodeAt(0), Number(/[A-Z]/.test(key)));
 			const candidates = driver.readCandidates(),
 				commit = driver.takeCommit();
 			result = {
@@ -33,15 +50,18 @@ export class RimeCandidatePreview {
 				completed: true,
 			};
 			observePrefix?.(code, { ...result, candidates: [...result.candidates] });
-			this.hits++;
+			if (extend) this.extensionHits++;
+			else this.hits++;
 		} else result = queryRimeCandidates(code, driver, observePrefix);
 		if (
 			/^[a-zA-Z]+$/u.test(code) &&
 			result.completed &&
 			!result.commit &&
 			result.candidates.length
-		)
+		) {
 			this.code = code;
+			this.recorded = recordPrefixes && !!observePrefix;
+		}
 		return result;
 	}
 }
@@ -59,7 +79,9 @@ export function queryRimeCandidates(
 	if (driver.takeCommit() !== "")
 		throw new Error(`查询前有未消费的上屏文本：${code}`);
 	let result: string[] = [];
-	for (const [index, character] of [...code].entries()) {
+	const characters = [...code];
+	let prefix = "";
+	for (const [index, character] of characters.entries()) {
 		driver.processKey(
 			character === "<"
 				? 44
@@ -68,15 +90,22 @@ export function queryRimeCandidates(
 					: (character.codePointAt(0) ?? 0),
 			/[A-Z<>]/u.test(character) ? 1 : 0,
 		);
-		result = driver.readCandidates();
+		result = driver.readCandidates(
+			!!observePrefix || index === characters.length - 1,
+		);
 		const commit = driver.takeCommit();
-		observePrefix?.(code.slice(0, index + 1), {
-			candidates: commit ? [] : [...result],
-			commit,
-			completed: true,
-		});
+		if (observePrefix)
+			observePrefix((prefix += character), {
+				candidates: commit ? [] : [...result],
+				commit,
+				completed: true,
+			});
 		if (commit !== "")
-			return { candidates: [], commit, completed: index === code.length - 1 };
+			return {
+				candidates: [],
+				commit,
+				completed: index === characters.length - 1,
+			};
 	}
 	return { candidates: result, commit: "", completed: true };
 }

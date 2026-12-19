@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { rootPath } from "../lib/paths";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { physicalKeys } from "../lib/character-first-choice";
-import { preferredSingleRoutes } from "../lib/single-route-cost";
+import { singleCollector } from "../lib/single-route-cost";
 import { sbxhIsPoppable, sbxhSupplementalStrokes } from "../lib/sbxh-benchmark";
 import {
 	reusableSingleObservation,
@@ -156,7 +156,8 @@ function main(sourceDirectory: string) {
 			for (const route of input.targets[row.text].routes)
 				for (let n = 1; n <= route.length; n++) codes.add(route.slice(0, n));
 			const routes: any[] = [];
-			let choice = preferredSingleRoutes(routes);
+			const collect = singleCollector<any>();
+			let choice = collect(routes);
 			for (const code of [...codes].sort(
 				(a, b) => physicalKeys(a) - physicalKeys(b) || a.localeCompare(b),
 			)) {
@@ -212,8 +213,7 @@ function main(sourceDirectory: string) {
 							});
 						}
 					}
-				if (routes.length !== previousLength)
-					choice = preferredSingleRoutes(routes);
+				if (routes.length !== previousLength) choice = collect(routes);
 			}
 
 			const f = freq.get(row.text);

@@ -64,7 +64,8 @@ self.onmessage = ({
 				fresh: 0,
 			},
 		});
-		if (summary) result.sentences = [];
+		// The parent discards provisional paths and solves again after verification.
+		if (summary || Object.keys(requests).length) result.sentences = [];
 		else if (Object.keys(evidence).length) Object.assign(result, { evidence });
 		self.postMessage({ result, requests });
 	} catch (e) {

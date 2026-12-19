@@ -171,7 +171,7 @@ function evaluate(
 					live,
 					checked,
 					bits,
-					core: benchCore() ? "rust" : "ts",
+					core: benchCore()?.kind ?? "ts",
 				});
 			}),
 	);

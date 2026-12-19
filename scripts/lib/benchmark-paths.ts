@@ -172,9 +172,10 @@ export function optimizeBenchmarkLine<Source extends string>(
 			};
 			continue;
 		}
+		let word = "";
 		for (let end = start + 1; end <= characters.length; end += 1) {
-			const word = characters.slice(start, end).join("");
-			if (!/^\p{Script=Han}+$/u.test(word)) break;
+			if (!/\p{Script=Han}/u.test(characters[end - 1])) break;
+			word += characters[end - 1];
 			const values = alternatives.get(word);
 			const rest = best[end];
 			if (!values || !rest) continue;
@@ -339,6 +340,110 @@ function physicalRust<S extends string>(
 	return result;
 }
 
+// Batch only frozen, all-Han segments. Keep callbacks, punctuation and unusual
+// key sets on the general solver so per-boundary semantics stay intact.
+export function batchBenchmarkPaths<S extends string>(
+	lines: readonly string[],
+	alternatives: Map<string, BenchmarkAlternative<S>[]>,
+	preferSelection = true,
+) {
+	const result = new Map<string, BenchmarkPathResult<S>>();
+	const kernel = benchCore();
+	if (!kernel) return result;
+	const texts = [...new Set(lines.filter((t) => /^\p{Script=Han}+$/u.test(t)))];
+	if (!texts.length) return result;
+	const keys = new Map<string, number>();
+	for (const rows of alternatives.values())
+		for (const a of rows) {
+			if (a.canPopBefore) return result;
+			const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+			if (!first) return result;
+			if (!keys.has(first)) keys.set(first, keys.size + 1);
+			if (keys.size >= 64) return result;
+		}
+	const masks = new Map<string, [number, number]>();
+	function mask(before: string): [number, number] {
+		const hit = masks.get(before);
+		if (hit) return hit;
+		let lo = 0,
+			hi = 0;
+		for (const [key, bit] of keys)
+			if (before.includes(key)) {
+				if (bit < 32) lo |= 1 << bit;
+				else hi |= 1 << (bit - 32);
+			}
+		const pair: [number, number] = [lo, hi];
+		masks.set(before, pair);
+		return pair;
+	}
+	const input = [alternatives.size],
+		options: BenchmarkAlternative<S>[] = [],
+		lengths: number[] = [];
+	function pack(text: string) {
+		const start = input.length;
+		input.push(0);
+		for (const ch of text) input.push(ch.codePointAt(0)!);
+		return (input[start] = input.length - start - 1);
+	}
+	for (const [word, rows] of alternatives) {
+		const length = pack(word);
+		input.push(rows.length);
+		for (const a of rows) {
+			const [lo, hi] = mask(
+				a.popBefore ?? (a.popppable ? "abcdefghijklmnopqrstuvwxyz" : ""),
+			);
+			input.push(
+				keys.get(a.displayCode.replace(/^[⇧?]/u, "")[0])!,
+				Number(!a.instant),
+				lo,
+				hi,
+				0,
+				a.selectionCount,
+				a.keyCost,
+				a.rawCode.length,
+				Number(fixedSources.has(a.source)),
+				a.shift,
+			);
+			options.push(a);
+			lengths.push(length);
+		}
+	}
+	for (const text of texts) pack(text);
+	const output = kernel.run(input, 0, preferSelection ? 4 : 5);
+	let p = 0;
+	for (const text of texts) {
+		const count = output[p++];
+		if (!count) continue;
+		const path: BenchmarkPathResult<S> = {
+			tokens: [],
+			keys: 0,
+			spaces: 0,
+			shifts: 0,
+			fixedCount: 0,
+			selectionCount: 0,
+			codeLength: 0,
+		};
+		let start = 0;
+		for (let i = 0; i < count; i++) {
+			const packed = output[p++],
+				idx = packed >>> 1,
+				a = options[idx],
+				separator = !!(packed & 1),
+				end = start + lengths[idx];
+			path.tokens.push({ ...a, start, end, separator });
+			path.keys += a.keyCost + Number(separator);
+			path.spaces += Number(separator);
+			path.shifts += a.shift;
+			path.fixedCount += Number(fixedSources.has(a.source));
+			path.selectionCount += a.selectionCount;
+			path.codeLength += a.rawCode.length;
+			start = end;
+		}
+		result.set(text, path);
+	}
+	return result;
+}
+
 /** Each suffix retains a winner per first physical input, since a preceding preview can consume a separator. */
 export function shortestBenchmarkLine<S extends string>(
 	text: string,
@@ -380,9 +485,10 @@ export function shortestBenchmarkLine<S extends string>(
 	}
 	for (let i = chars.length - 1; i >= 0; i--) {
 		const han = /\p{Script=Han}/u.test(chars[i]);
+		let word = "";
 		for (let end = i + 1; end <= chars.length; end++) {
 			if (han && !/\p{Script=Han}/u.test(chars[end - 1])) break;
-			const word = chars.slice(i, end).join("");
+			word += chars[end - 1];
 			const opts: BenchmarkAlternative<S>[] = han
 				? (alternatives.get(word) ?? [])
 				: [

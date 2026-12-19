@@ -528,7 +528,7 @@ export class RimeCandidateOracle {
 						: character.codePointAt(0)!,
 				/[A-Z<>]/u.test(character) ? 1 : 0,
 			);
-			this.readCandidates();
+			this.readCandidates(false);
 			committed += this.takeCommit();
 		}
 		return committed;
@@ -590,16 +590,29 @@ export class RimeCandidateOracle {
 		}
 		this.cacheMisses += 1;
 		const records: PersistentCacheRecord[] = [];
-		const result = this.observeUncached(code, false, (prefix, observation) => {
-			const prefixKey = `${this.schema}\t${prefix}`;
-			const previous = this.cache.get(prefixKey);
-			if (previous && JSON.stringify(previous) !== JSON.stringify(observation))
-				throw new Error(`前缀观测冲突：${this.schema}/${prefix}`);
-			if (!previous) {
-				this.cache.set(prefixKey, observation);
-				records.push({ code: prefix, ...observation });
-			}
-		});
+		const result = this.observeSession(
+			code,
+			false,
+			(prefix, observation) => {
+				const prefixKey = `${this.schema}\t${prefix}`;
+				const previous = this.cache.get(prefixKey);
+				if (
+					previous &&
+					(previous.completed !== observation.completed ||
+						previous.commit !== observation.commit ||
+						previous.candidates.length !== observation.candidates.length ||
+						previous.candidates.some(
+							(candidate, i) => candidate !== observation.candidates[i],
+						))
+				)
+					throw new Error(`前缀观测冲突：${this.schema}/${prefix}`);
+				if (!previous) {
+					this.cache.set(prefixKey, observation);
+					records.push({ code: prefix, ...observation });
+				}
+			},
+			true,
+		);
 		if (result.commit !== "" && !result.completed) this.rejectedQueries++;
 		this.cache.set(key, result);
 		if (!records.some((record) => record.code === code))
@@ -621,6 +634,14 @@ export class RimeCandidateOracle {
 		freshSession = false,
 		observePrefix?: Parameters<typeof queryRimeCandidates>[2],
 	): Omit<PersistentCacheRecord, "code"> {
+		return this.observeSession(code, freshSession, observePrefix, false);
+	}
+	private observeSession(
+		code: string,
+		freshSession: boolean,
+		observePrefix: Parameters<typeof queryRimeCandidates>[2],
+		recordPrefixes: boolean,
+	) {
 		if (freshSession) {
 			this.preview.invalidate();
 			this.library.symbols.RimeDestroySession(this.session);
@@ -643,11 +664,12 @@ export class RimeCandidateOracle {
 				processKey: (keycode, modifier) => {
 					this.library.symbols.RimeProcessKey(this.session, keycode, modifier);
 				},
-				readCandidates: () => this.readCandidates(),
+				readCandidates: (decode) => this.readCandidates(decode),
 				takeCommit: () => this.takeCommit(),
 			},
 			observePrefix,
 			this.reusePreviewConfirmation,
+			recordPrefixes,
 		);
 	}
 
@@ -682,7 +704,7 @@ export class RimeCandidateOracle {
 		])) {
 			this.observePages(code, pageKeys);
 			this.library.symbols.RimeProcessKey(this.session, key.codePointAt(0)!, 0);
-			this.readCandidates();
+			this.readCandidates(false);
 			const text = this.takeCommit();
 			if (text) outputs.push({ key, text });
 		}
@@ -701,7 +723,7 @@ export class RimeCandidateOracle {
 		let commit = observation.commit;
 		if (observation.completed && !commit && observation.candidates.length) {
 			this.library.symbols.RimeProcessKey(this.session, 32, 0);
-			this.readCandidates();
+			this.readCandidates(false);
 			commit = this.takeCommit();
 		}
 		const context = new Uint8Array(88);
@@ -734,7 +756,7 @@ export class RimeCandidateOracle {
 			);
 		const key = slot === 0 ? " " : page.selectKeys[slot] || String(slot + 1);
 		this.library.symbols.RimeProcessKey(this.session, key.codePointAt(0)!, 0);
-		this.readCandidates();
+		this.readCandidates(false);
 		const commit = this.takeCommit();
 		if (commit !== text)
 			throw new Error(
@@ -825,19 +847,24 @@ export class RimeCandidateOracle {
 		return result;
 	}
 
-	private readCandidates(): string[] {
+	private readCandidates(decode = true): string[] {
 		const context = new Uint8Array(88);
 		new DataView(context.buffer).setInt32(0, 84, true);
 		const result: string[] = [];
 		if (this.library.symbols.RimeGetContext(this.session, context)) {
-			const contextPointer = ptr(context);
-			const count = read.i32(contextPointer, 48);
-			const list = read.ptr(contextPointer, 56);
-			for (let index = 0; index < count; index += 1) {
-				const text = read.ptr(list, index * 24);
-				result.push(String(new CString(text)));
+			// RimeGetContext must still materialize the page on every key.
+			try {
+				if (!decode) return result;
+				const contextPointer = ptr(context);
+				const count = read.i32(contextPointer, 48);
+				const list = read.ptr(contextPointer, 56);
+				for (let index = 0; index < count; index += 1) {
+					const text = read.ptr(list, index * 24);
+					result.push(String(new CString(text)));
+				}
+			} finally {
+				this.library.symbols.RimeFreeContext(context);
 			}
-			this.library.symbols.RimeFreeContext(context);
 		}
 		return result;
 	}
@@ -862,6 +889,7 @@ export class RimeCandidateOracle {
 		rejected: number;
 		boundaryStartHits: number;
 		previewConfirmationHits: number;
+		previewExtensionHits: number;
 	} {
 		return {
 			hits: this.cacheHits,
@@ -870,6 +898,7 @@ export class RimeCandidateOracle {
 			rejected: this.rejectedQueries,
 			boundaryStartHits: this.boundaryStartHits,
 			previewConfirmationHits: this.preview.hits,
+			previewExtensionHits: this.preview.extensionHits,
 		};
 	}
 

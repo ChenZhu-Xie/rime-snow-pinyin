@@ -15,6 +15,8 @@ import {
 import { exact500Articles } from "../exact_500_articles";
 import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
 import {
+	batchBenchmarkPaths,
+	type BenchmarkPathResult,
 	optimizeBenchmarkLine,
 	type BenchmarkAlternative,
 } from "../lib/benchmark-paths";
@@ -67,6 +69,31 @@ for (const group of groups)
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
 const legacyNoOpt = process.env.BENCHMARK_LEGACY_NO_OPT === "1";
 let alternatives: Map<string, BenchmarkAlternative[]>;
+const paths = new Map<string, BenchmarkPathResult>();
+function preparePaths() {
+	if (
+		process.env.BENCHMARK_SHORTEST === "1" ||
+		process.env.BENCHMARK_PHYSICAL === "1"
+	) {
+		for (const [text, path] of batchBenchmarkPaths(
+			groups.flatMap((g) => g.segments),
+			alternatives,
+			process.env.BENCHMARK_SHORTEST !== "1",
+		))
+			paths.set(text, path);
+	}
+}
+function solveLine(text: string) {
+	const hit = paths.get(text);
+	if (hit) return hit;
+	const path = optimizeBenchmarkLine(
+		text,
+		alternatives,
+		id === "sbxh" ? { "、": "/" } : undefined,
+	);
+	paths.set(text, path);
+	return path;
+}
 let evidence: unknown;
 const started = Date.now();
 if (scheme) {
@@ -248,6 +275,7 @@ if (scheme) {
 			alternatives.set(word, verified);
 		}
 		console.log(JSON.stringify({ id, checkedSelections, rejectedSelections }));
+		preparePaths();
 		if (
 			process.env.BENCHMARK_SHORTEST === "1" ||
 			process.env.BENCHMARK_PHYSICAL === "1"
@@ -257,7 +285,7 @@ if (scheme) {
 					progress("replay");
 					let path;
 					try {
-						path = optimizeBenchmarkLine(text, alternatives);
+						path = solveLine(text);
 					} catch (error) {
 						if (!String(error).includes("无法求得最优路径")) throw error;
 						continue;
@@ -315,6 +343,7 @@ if (scheme) {
 	);
 	const data = JSON.parse(readFileSync(result, "utf8"));
 	alternatives = new Map(data.alternatives);
+	preparePaths();
 	evidence = { cache: data.candidateCache };
 }
 const records: any[] = [];
@@ -324,11 +353,7 @@ for (const group of groups) {
 	const selected: any[] = [];
 	for (const [index, text] of group.segments.entries()) {
 		try {
-			const path = optimizeBenchmarkLine(
-				text,
-				alternatives,
-				id === "sbxh" ? { "、": "/" } : undefined,
-			);
+			const path = solveLine(text);
 			assert.equal(path.tokens.map((t) => t.word).join(""), text);
 			const counts = countBenchmarkKeys(
 				path.tokens.map((t) => t.displayCode + (t.separator ? "_" : "")),

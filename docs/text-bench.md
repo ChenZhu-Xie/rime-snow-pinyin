@@ -1,6 +1,6 @@
 # 冰雪赛文评测
 
-在仓库根目录用 [Bun](https://bun.com/docs/installation) 运行，支持 Windows、macOS 和 Linux。网页、CLI 和机器人共用 TypeScript 和 Rust/Wasm 求解器。需要仓库中的原始词典和映射，无需部署输入法。网页只请求本机服务。
+在仓库根目录用 [Bun](https://bun.com/docs/installation) 运行，支持 Windows、macOS 和 Linux。网页、CLI 和机器人共用 TypeScript、Rust/Wasm 和 Rust 原生求解器。需要仓库中的原始词典和映射，无需部署输入法。网页只请求本机服务。
 
 ```sh
 bun install --cwd scripts
@@ -81,15 +81,20 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes �
 
 ## Rust 求解核心
 
-赛文器、5500 字和 35752 字长文的实际后继切分、单字的编码与连续输入两轨选择共用 `scripts/lib/bench-core.rs`。Rust 编译到 WebAssembly，沿用现有 Bun 线程池。TypeScript 负责词典、候选采集、索引、后继可顶判断、调度和展示。正式评测仍依赖原有部署环境，保留候选实测和独立回放检查。
+赛文器沿用 Bun 线程池和 SQLite 索引。5500 字、35752 字正式长文在候选核验后，把纯汉字段和词表一次交给 Rust。Rust 建前缀树匹配各位置的候选，再按实际后继首键选择路径。重复段落共用切分结果，每个段落仍单独回放。含标点的段落、需要动态回调的候选或首键过多时沿用逐句求解。TypeScript 负责候选采集、librime 调用、调度和展示。
+
+librime 每键都取完整候选页。只用到上屏文本的回放省略候选字符串转换。同一个查询缓存内，若上次字母码预览仍有效、已有候选且没有上屏，补一个字母或确认空格可沿用当前会话。切换方案、选项或独立回放会使预览失效。核验后重新求解时，工作线程只返回所需的核验请求和统计，最终一轮再传完整分词。
+
+单字正式评测默认用 TypeScript 增量比较新增路径，分别保留编码、连打两轨的无选重最优和全局最优。首选优先、翻页和空格规则保持不变。强制指定 Rust 后端时仍可对照同一份 `scripts/lib/bench-core.rs` 中的两轨算法。
 
 ```sh
 rustup target add wasm32-unknown-unknown
 just benchmark-core
+just benchmark-native
 bun test ./scripts/bench-core.test.ts ./scripts/text-bench.test.ts ./scripts/fixed-corpus/test/benchmark-paths.test.ts ./scripts/fixed-corpus/test/single-route-cost.test.ts
 ```
 
-默认 `SNOW_BENCH_CORE=auto` 按 Rust 源码摘要缓存编译产物到 `output/bench-core/`，无编译环境时使用 TypeScript。设为 `rust` 要求成功编译或命中缓存，设为 `ts` 可作对照。正式长文每个位置支持 64 种不同的后继首键，超过时使用原 TypeScript 路径。短任务的跨语言调用有开销，不能从求解器耗时推算 Rime 采集耗时。
+默认 `SNOW_BENCH_CORE=auto` 依次尝试 Wasm、本机原生库和 TypeScript。`just benchmark-core` 和 `just benchmark-native` 分别预编译前两者，可按需选择。编译产物按源码摘要缓存在 `output/bench-core/`，原生库另区分平台与架构。设为 `wasm`（兼容 `rust`）或 `native` 时，指定后端无法加载会明确报错。设为 `ts` 可作对照。批量切分为段尾预留一个首键槽，最多支持 63 种首键。逐句 Rust 求解每位置支持 64 种首键，超过时使用 TypeScript 路径。短任务的跨语言调用有开销，不能从求解器耗时推算 Rime 采集耗时。
 
 ## 词模式实测候选
 

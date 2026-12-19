@@ -1,8 +1,9 @@
-//! Flat, little-endian u32 interchange. No references cross a Wasm call.
+//! Flat u32 interchange. No references cross a host call.
 //! One instance per JS worker. The host copies input before invoking a solver.
 use std::cell::RefCell;
 
 thread_local! {
+    static SCRATCH: RefCell<(Vec<Vec<State>>, Vec<u32>)> = const { RefCell::new((Vec::new(), Vec::new())) };
     static IO: RefCell<Vec<u32>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -27,69 +28,77 @@ struct State {
 // Edges are grouped by descending start. Ties retain insertion order, including
 // the order in which the first keys of successor paths were discovered.
 fn choose(buf: &mut [u32], len: usize, mode: u32) -> usize {
-    let mut suffix = vec![Vec::<State>::new(); len + 1];
-    suffix[len].push(State::default());
-    for (id, e) in buf.chunks_exact(STRIDE).enumerate() {
-        let [start, end, first, confirm, lo, hi, missing, picks, base, raw, fixed, shifts] =
-            <[u32; STRIDE]>::try_from(e).unwrap();
-        let (left, right) = suffix.split_at_mut(end as usize);
-        let here = &mut left[start as usize];
-        let mask = (hi as u64) << 32 | lo as u64;
-        for (next, rest) in right[0].iter().enumerate() {
-            let space = confirm != 0 && mask & (1_u64 << rest.first) == 0;
-            let keys = base as i64 + space as i64;
-            let mut extra = [
-                missing as i64,
-                picks as i64,
-                keys,
-                raw as i64,
-                1,
-                -(fixed as i64),
-                space as i64,
-                shifts as i64,
-            ];
-            if mode == 0 {
-                // For equal physical cost prefer direct tail keys, then fewer words.
-                extra[3..].copy_from_slice(&[-(fixed as i64), 1, 0, 0, 0]);
-            }
-            if mode == 2 {
-                extra.swap(1, 2);
-            }
-            let cost = std::array::from_fn(|i| rest.cost[i] + extra[i]);
-            let candidate = State {
-                first,
-                cost,
-                edge: id,
-                next,
-                space,
-            };
-            if let Some(old) = here.iter_mut().find(|s| s.first == first) {
-                if cost < old.cost {
-                    *old = candidate;
+    SCRATCH.with_borrow_mut(|(suffix, path)| {
+        if suffix.len() <= len {
+            suffix.resize_with(len + 1, Vec::new);
+        }
+        for row in &mut suffix[..=len] {
+            row.clear();
+        }
+        path.clear();
+        suffix[len].push(State::default());
+        for (id, e) in buf.chunks_exact(STRIDE).enumerate() {
+            let [start, end, first, confirm, lo, hi, missing, picks, base, raw, fixed, shifts] =
+                <[u32; STRIDE]>::try_from(e).unwrap();
+            let (left, right) = suffix.split_at_mut(end as usize);
+            let here = &mut left[start as usize];
+            let mask = (hi as u64) << 32 | lo as u64;
+            for (next, rest) in right[0].iter().enumerate() {
+                let space = confirm != 0 && mask & (1_u64 << rest.first) == 0;
+                let keys = base as i64 + space as i64;
+                let mut extra = [
+                    missing as i64,
+                    picks as i64,
+                    keys,
+                    raw as i64,
+                    1,
+                    -(fixed as i64),
+                    space as i64,
+                    shifts as i64,
+                ];
+                if mode == 0 {
+                    // For equal physical cost prefer direct tail keys, then fewer words.
+                    extra[3..].copy_from_slice(&[-(fixed as i64), 1, 0, 0, 0]);
                 }
-            } else {
-                here.push(candidate);
+                if mode == 2 {
+                    extra.swap(1, 2);
+                }
+                let cost = std::array::from_fn(|i| rest.cost[i] + extra[i]);
+                let candidate = State {
+                    first,
+                    cost,
+                    edge: id,
+                    next,
+                    space,
+                };
+                if let Some(old) = here.iter_mut().find(|s| s.first == first) {
+                    if cost < old.cost {
+                        *old = candidate;
+                    }
+                } else {
+                    here.push(candidate);
+                }
             }
         }
-    }
-    let Some(mut node) = suffix[0].iter().min_by_key(|s| s.cost).copied() else {
-        return 0;
-    };
-    // Backtracking runs in reverse edge order. Record choices before overwriting input.
-    let mut path = Vec::new();
-    let mut offset = 0;
-    while offset < len {
-        path.push((node.edge as u32) * 2 + node.space as u32);
-        offset = buf[node.edge * STRIDE + 1] as usize;
-        node = suffix[offset][node.next];
-    }
-    buf[..path.len()].copy_from_slice(&path);
-    path.len()
+        let Some(mut node) = suffix[0].iter().min_by_key(|s| s.cost).copied() else {
+            return 0;
+        };
+        // Backtracking runs in reverse edge order. Record choices before overwriting input.
+
+        let mut offset = 0;
+        while offset < len {
+            path.push((node.edge as u32) * 2 + node.space as u32);
+            offset = buf[node.edge * STRIDE + 1] as usize;
+            node = suffix[offset][node.next];
+        }
+        buf[..path.len()].copy_from_slice(path);
+        path.len()
+    })
 }
 
 #[no_mangle]
 pub extern "C" fn path(len: usize, mode: u32) -> usize {
-    IO.with_borrow_mut(|buf| choose(buf, len, mode))
+    IO.with_borrow_mut(|buf| dispatch(buf, len, mode))
 }
 
 // Return both unrestricted and selection-priority winners in one pass.
@@ -115,9 +124,85 @@ fn singles(buf: &mut [u32], force_space: bool) {
     }
 }
 
+// Packed dictionary followed by length-prefixed Han segments. The ten cost
+// fields are the same as choose() without start/end. Store row ranges into
+// the input instead of copying alternatives into each trie node.
+fn corpus(buf: &mut [u32], mode: u32) -> usize {
+    use std::collections::HashMap;
+    let mut links = HashMap::new();
+    let mut nodes = vec![(0, 0, 0u32)];
+    let mut p = 1;
+    let mut id = 0;
+    for _ in 0..buf[0] {
+        let end = p + 1 + buf[p] as usize;
+        let mut node = 0;
+        for &cp in &buf[p + 1..end] {
+            node = *links.entry((node, cp)).or_insert_with(|| {
+                nodes.push((0, 0, 0));
+                nodes.len() - 1
+            });
+        }
+        let n = buf[end] as usize;
+        nodes[node] = (end + 1, n, id);
+        id += n as u32;
+        p = end + 1 + n * (STRIDE - 2);
+    }
+    let mut out = Vec::new();
+    let mut edges = Vec::new();
+    let mut ids = Vec::new();
+    while p < buf.len() {
+        let len = buf[p] as usize;
+        p += 1;
+        let line = &buf[p..p + len];
+        p += len;
+        edges.clear();
+        ids.clear();
+        for i in (0..len).rev() {
+            let mut node = 0;
+            for (j, &cp) in line.iter().enumerate().skip(i) {
+                let Some(&child) = links.get(&(node, cp)) else {
+                    break;
+                };
+                node = child;
+                let (start, count, base) = nodes[node];
+                for k in 0..count {
+                    let offset = start + k * (STRIDE - 2);
+                    edges.extend([i as u32, j as u32 + 1]);
+                    edges.extend_from_slice(&buf[offset..offset + STRIDE - 2]);
+                    ids.push(base + k as u32);
+                }
+            }
+        }
+        let count = choose(&mut edges, len, mode);
+        out.push(count as u32);
+        for &packed in &edges[..count] {
+            out.push(ids[(packed >> 1) as usize] * 2 + (packed & 1));
+        }
+    }
+    buf[..out.len()].copy_from_slice(&out);
+    out.len()
+}
+fn dispatch(buf: &mut [u32], len: usize, mode: u32) -> usize {
+    match mode {
+        0..=2 => choose(buf, len, mode),
+        3 => {
+            singles(buf, len != 0);
+            4
+        }
+        4 | 5 => corpus(buf, mode - 3),
+        _ => 0,
+    }
+}
+
+// The host owns the aligned array for this synchronous call only.
+#[cfg(not(target_arch = "wasm32"))]
 #[no_mangle]
-pub extern "C" fn single(force_space: u32) {
-    IO.with_borrow_mut(|buf| singles(buf, force_space != 0))
+pub unsafe extern "C" fn bench_run(data: *mut u32, words: u32, len: u32, mode: u32) -> u32 {
+    if words == 0 {
+        return 0;
+    }
+    let buf = std::slice::from_raw_parts_mut(data, words as usize);
+    dispatch(buf, len as usize, mode) as u32
 }
 
 #[cfg(test)]

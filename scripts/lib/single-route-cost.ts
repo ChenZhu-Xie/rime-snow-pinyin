@@ -1,4 +1,4 @@
-import { benchCore, transfer } from "./bench-core";
+import { benchCore } from "./bench-core";
 /** 用户指定的静态两轨口径：选重翻页均计，可顶免空格，不可顶加一。 */
 export interface SingleRouteCost {
 	encodingKeys: number;
@@ -29,7 +29,8 @@ function rustWinners<T extends SingleRouteCost>(
 	routes: readonly T[],
 	policy: SingleCostPolicy,
 ) {
-	if (!routes.length) return;
+	if (!routes.length || (process.env.SNOW_BENCH_CORE ?? "auto") === "auto")
+		return;
 	const kernel = benchCore();
 	if (!kernel) return;
 	const input: number[] = [];
@@ -39,9 +40,11 @@ function rustWinners<T extends SingleRouteCost>(
 			return;
 		input.push(r.encodingKeys, r.pageKeys, r.selectionKeys, Number(r.canPop));
 	}
-	const read = transfer(kernel, input);
-	kernel.single(Number(!!policy.spaceEveryCharacter));
-	const [a, b, c, d] = read(4);
+	const [a, b, c, d] = kernel.run(
+		input,
+		Number(!!policy.spaceEveryCharacter),
+		3,
+	);
 	function pair(x: number, y: number) {
 		const encoding = routes[x - 1],
 			stream = routes[y - 1];
@@ -82,10 +85,52 @@ export function preferredSingleRoutes<T extends SingleRouteCost>(
 ) {
 	const winners = rustWinners(routes, policy);
 	if (winners) return winners;
-	const first = routes.filter((r) => r.selectionKeys === 0 && r.pageKeys === 0);
-	return {
-		preferred: bestSingleRoutes(first.length ? first : routes, policy),
-		global: bestSingleRoutes(routes, policy),
-		selectionFallback: first.length === 0 && routes.length > 0,
+	return new SingleRouteTracker<T>(policy).append(routes);
+}
+
+// The collector appends routes in stable discovery order. Never rescan old prefixes.
+export class SingleRouteTracker<T extends SingleRouteCost> {
+	private count = 0;
+	private global: ReturnType<typeof bestSingleRoutes<T>> = {
+		encoding: null,
+		stream: null,
 	};
+	private primary: ReturnType<typeof bestSingleRoutes<T>> = {
+		encoding: null,
+		stream: null,
+	};
+	constructor(private policy: SingleCostPolicy = {}) {}
+	append(routes: readonly T[]) {
+		for (; this.count < routes.length; this.count++) {
+			const route = routes[this.count];
+			const costs = singleRouteCosts(route, this.policy);
+			this.update(this.global, route, costs);
+			if (!route.selectionKeys && !route.pageKeys)
+				this.update(this.primary, route, costs);
+		}
+		const global = { ...this.global };
+		return {
+			global,
+			preferred: this.primary.encoding ? { ...this.primary } : global,
+			selectionFallback: !this.primary.encoding && this.count > 0,
+		};
+	}
+	private update(
+		pair: typeof this.global,
+		route: T,
+		costs: ReturnType<typeof singleRouteCosts>,
+	) {
+		if (!pair.encoding || costs.encoding < pair.encoding.keys)
+			pair.encoding = { route, keys: costs.encoding };
+		if (!pair.stream || costs.stream < pair.stream.keys)
+			pair.stream = { route, keys: costs.stream };
+	}
+}
+export function singleCollector<T extends SingleRouteCost>() {
+	const backend = process.env.SNOW_BENCH_CORE ?? "auto";
+	const tracker = new SingleRouteTracker<T>();
+	return (routes: readonly T[]) =>
+		backend === "auto" || backend === "ts"
+			? tracker.append(routes)
+			: preferredSingleRoutes(routes);
 }

@@ -5,6 +5,31 @@ import {
 	RimeCandidatePreview,
 } from "../../lib/rime-candidate-query";
 
+test("中间页始终读取，只有无需记录前缀时才省略字符串转换", () => {
+	const pages: boolean[] = [];
+	const driver = {
+		clearComposition() {},
+		processKey() {},
+		takeCommit() {
+			return "";
+		},
+		readCandidates(decode = true) {
+			pages.push(decode);
+			return decode ? ["甲"] : [];
+		},
+	};
+	assert.deepEqual(queryRimeCandidates("abc", driver).candidates, ["甲"]);
+	assert.deepEqual(pages, [false, false, true]);
+	pages.length = 0;
+	const prefixes: string[] = [];
+	queryRimeCandidates("a𠀀b", driver, (code, result) => {
+		prefixes.push(code);
+		assert.deepEqual(result.candidates, ["甲"]);
+	});
+	assert.deepEqual(prefixes, ["a", "a𠀀", "a𠀀b"]);
+	assert.deepEqual(pages, [true, true, true]);
+});
+
 function previewDriver() {
 	let typed = "",
 		pending = "";
@@ -56,6 +81,30 @@ test("真实字母预览续按 Space 与清空重输一致，保留提交及前�
 	}
 });
 
+test("只在同一前缀缓存中续按字母，独立复查必须重输", () => {
+	const { driver, events } = previewDriver(),
+		runner = new RimeCandidatePreview();
+	const observed: string[] = [];
+	for (const code of ["a", "aB", "aBc"]) {
+		const actual = runner.query(
+			code,
+			driver,
+			(key) => observed.push(key),
+			true,
+			true,
+		);
+		assert.deepEqual(actual, queryRimeCandidates(code, previewDriver().driver));
+	}
+	assert.deepEqual(events, ["clear", "a", "B", "c"]);
+	assert.deepEqual(observed, ["a", "aB", "aBc"]);
+	assert.equal(runner.extensionHits, 2);
+	events.length = 0;
+	runner.query("aBcd", driver);
+	assert.equal(events[0], "clear");
+	events.length = 0;
+	runner.query("aBcde", driver, () => {}, true, true);
+	assert.equal(events[0], "clear");
+});
 test("失效、非字母码、提前提交、不同前缀和对照模式均重输", () => {
 	for (const [code, next, invalidate, reuse] of [
 		["ab", "ab ", true, true],

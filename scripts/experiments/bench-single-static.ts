@@ -19,7 +19,7 @@ import {
 	isPoppableFixedCode,
 	isPoppableCode,
 } from "../lib/benchmark-schemes";
-import { preferredSingleRoutes } from "../lib/single-route-cost";
+import { singleCollector } from "../lib/single-route-cost";
 import {
 	reusableSingleObservation,
 	singleObservationBudget,
@@ -212,7 +212,8 @@ try {
 	queryStartedAt = performance.now();
 	for (const row of selected) {
 		const routes: any[] = [];
-		let choice = preferredSingleRoutes(routes);
+		const collect = singleCollector<any>();
+		let choice = collect(routes);
 		for (const code of codesByTarget.get(row.text)!) {
 			const encodingKeys = cost(code);
 			const bound = Math.max(
@@ -261,8 +262,7 @@ try {
 						});
 					}
 				}
-			if (routes.length !== previousLength)
-				choice = preferredSingleRoutes(routes);
+			if (routes.length !== previousLength) choice = collect(routes);
 		}
 		const best = choice.global;
 		const verified = new Set<string>();
