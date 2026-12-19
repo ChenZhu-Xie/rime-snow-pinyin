@@ -1,4 +1,4 @@
-import { queryResident } from "./text-bench-resident";
+import { queryResident, MissingDeployment } from "./text-bench-resident";
 import type { Evidence, Requests } from "./text-bench-audit";
 import type { Route } from "./text-bench-solver";
 
@@ -66,16 +66,33 @@ async function queryBatch(
 ) {
 	if (lanes <= 1) return run(() => queryResident(schema, requests), 0);
 	const take = wordQueue(requests, lanes);
-	const work = (lane: number, onReady?: () => void) =>
-		run(() => {
-			const batch = take(lane);
-			return batch
-				? queryResident(schema, batch, lane, onReady, () => take(lane))
-				: Promise.resolve({});
-		}, lane);
-	// Wait for the first deployment to publish its compiled snapshot before
-	// starting more engines. No scheduler slot is held by the waiting lanes.
 	const ready = Promise.withResolvers<boolean>();
+	const deferred: Requests = {};
+	const work = async (lane: number, onReady?: () => void) => {
+		let batch: Requests | undefined;
+		const attempt = () =>
+			run(() => {
+				batch ??= take(lane);
+				return batch
+					? queryResident(schema, batch, lane, onReady, () => take(lane))
+					: Promise.resolve({});
+			}, lane);
+		try {
+			return await attempt();
+		} catch (error) {
+			if (!lane || !(error instanceof MissingDeployment)) throw error;
+			// Release the scheduler slot before waiting for the primary deployment.
+			if (!(await ready.promise)) return {};
+			try {
+				return await attempt();
+			} catch (retry) {
+				if (!(retry instanceof MissingDeployment)) throw retry;
+				// A corrupt snapshot may remain unusable. The primary still owns a valid session.
+				Object.assign(deferred, batch);
+				return {};
+			}
+		}
+	};
 	const first = work(0, () => ready.resolve(true));
 	first.then(
 		() => ready.resolve(true),
@@ -83,9 +100,7 @@ async function queryBatch(
 	);
 	const jobs = [
 		first,
-		...Array.from({ length: lanes - 1 }, async (_, i) =>
-			(await ready.promise) ? work(i + 1) : {},
-		),
+		...Array.from({ length: lanes - 1 }, (_, i) => work(i + 1)),
 	];
 	// Settle all writers before releasing the per-schema lock, even on failure.
 	const results = await Promise.allSettled(jobs);
@@ -94,6 +109,8 @@ async function queryBatch(
 		if (part.status === "rejected") throw part.reason;
 		Object.assign(merged, part.value);
 	}
+	if (Object.keys(deferred).length)
+		Object.assign(merged, await run(() => queryResident(schema, deferred), 0));
 	return Object.fromEntries(
 		Object.keys(requests).map((word) => [word, merged[word]]),
 	);

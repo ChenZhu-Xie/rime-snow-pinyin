@@ -5,6 +5,8 @@ type Reader = Pick<
 	RimeCandidateOracle,
 	"observe" | "committedText" | "boundaryMatches"
 >;
+// Reserved child exit before opening librime. Other failures must propagate.
+export const snapshotMissExit = 78;
 export type Requests = Record<string, string[]>;
 export type Evidence = Record<string, Route[]>;
 

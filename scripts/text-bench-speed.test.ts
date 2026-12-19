@@ -1,6 +1,7 @@
 import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { MissingDeployment } from "./lib/text-bench-resident";
 import { residentAudit } from "./lib/text-bench-boundaries";
 import { packSentences, unpackSentences } from "./lib/text-bench-transfer";
 import { analyze as solveText, type Route } from "./lib/text-bench-solver";
@@ -100,6 +101,32 @@ test("空闲进程可接手其余词，每词只分派一次且保留全部编�
 	}
 	expect(found).toEqual(requests);
 	expect(take(3)).toBeUndefined();
+});
+test("缺少部署快照时释放辅助名额，等主进程就绪后才重试", async () => {
+	const requests = Object.fromEntries(
+		Array.from({ length: 50 }, (_, i) => ["部署" + i, ["abc"]]),
+	);
+	const order: string[] = [];
+	const result = await nativeEvidence(
+		"snow_huandao",
+		requests,
+		async (_, lane) => {
+			if (!lane) {
+				await Bun.sleep(10);
+				order.push("primary");
+				return Object.fromEntries(Object.keys(requests).map((w) => [w, []]));
+			}
+			if (!order.length) {
+				order.push("miss");
+				throw new MissingDeployment();
+			}
+			order.push("retry");
+			return {};
+		},
+		2,
+	);
+	expect(order).toEqual(["miss", "primary", "retry"]);
+	expect(result.fresh).toBe(50);
 });
 test("分区失败须等待其余写入结束，不缓存半批结果", async () => {
 	const schema = "snow_hedao";

@@ -312,6 +312,8 @@ interface PersistentCacheRecord {
 	completed: boolean;
 }
 
+export class DeploymentUnavailable extends Error {}
+
 /** 空白用户目录中的真实 librime 候选与直选查询；关闭全部词典学习。 */
 export class RimeCandidateOracle {
 	readonly runtimeDll: string;
@@ -356,6 +358,8 @@ export class RimeCandidateOracle {
 			compiledCacheRoot?: string;
 			/** 单方案生产评测共用已验证的编译产物；用户目录和会话仍独立。 */
 			reuseDeployment?: boolean;
+			/** 并行辅助进程只读已校验快照，缺失时交给主进程部署。 */
+			requireDeployment?: boolean;
 			/** Diagnostic only: remove these filters from copied schemas, never production sources. */
 			disabledFilters?: Array<"snow.length_balance" | "snow.fix">;
 		} = {},
@@ -421,6 +425,10 @@ export class RimeCandidateOracle {
 					)
 				: undefined;
 		const restored = snapshot?.restore(this.dataDirectory);
+		if (!restored && options.requireDeployment) {
+			rmSync(this.dataDirectory, { recursive: true, force: true });
+			throw new DeploymentUnavailable("没有可用的编译快照");
+		}
 		const compiled =
 			!snapshot && options.compiledCacheRoot
 				? join(options.compiledCacheRoot, fingerprint)

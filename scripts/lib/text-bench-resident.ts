@@ -2,10 +2,15 @@ import { freemem } from "node:os";
 import { rootPath } from "./paths";
 import { expandRequests } from "./text-bench-expand";
 import { dictionary } from "./text-bench-dictionary";
-import type { Requests, Evidence } from "./text-bench-audit";
+import {
+	snapshotMissExit,
+	type Requests,
+	type Evidence,
+} from "./text-bench-audit";
 
 // librime owns process-global state. Only the queue in text-bench-native
 // dispatches work here, with at most one in-flight batch per schema and lane.
+export class MissingDeployment extends Error {}
 const idle = new Map<string, ReturnType<typeof start>>();
 let keepAlive = 0;
 function engineKey(schema: string, lane: number) {
@@ -46,20 +51,24 @@ function start(schema: string, lane: number) {
 			stderr: "inherit",
 			ipc(data: { schema: string; ready?: boolean; evidence?: Evidence }) {
 				if (data.schema !== schema || !batch) return;
+
 				if (data.ready) {
 					ready = true;
 					batch.send();
 				} else if (data.evidence) batch.resolve(data.evidence);
 				else batch.reject(Error(schema + " 核验进程返回无效消息"));
 			},
-			onExit() {
+			onExit(_, code) {
 				connected = false;
 				if (idle.get(key) === engine) idle.delete(key);
 				clearTimeout(timer);
 				batch?.reject(
-					Error(
-						schema + " librime 核验进程断开，请检查 RIME_DLL、共享数据和子模块",
-					),
+					!ready && lane > 0 && code === snapshotMissExit
+						? new MissingDeployment("核验快照尚未就绪")
+						: Error(
+								schema +
+									" librime 核验进程断开，请检查 RIME_DLL、共享数据和子模块",
+							),
 				);
 			},
 		},
