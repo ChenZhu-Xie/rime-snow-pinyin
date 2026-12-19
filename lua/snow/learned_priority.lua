@@ -20,6 +20,7 @@ end
 ---@class LearnedPriorityEnv: Env
 ---@field profile_remaining integer|nil
 ---@field memory Memory
+---@field read_only_benchmark boolean
 ---@field cache table<string, UserPhraseWeight>
 ---@field connection Connection
 ---@field maximum_candidates integer
@@ -85,6 +86,10 @@ function filter.init(env)
   local config = env.engine.schema.config
   local name_space = config:get_string("learned_priority/memory_namespace") or "translator"
   env.memory = Memory(env.engine, env.engine.schema, name_space)
+  env.read_only_benchmark = name_space == "shenyun"
+      and config:get_bool("shenyun_sbs/benchmark_read_only") == true
+      and config:get_bool("shenyun/enable_user_dict") == false
+      and config:get_bool("shenyun/enable_schema_user_dict") == false
   env.cache = {}
   env.maximum_candidates = config:get_int("learned_priority/maximum_candidates") or 120
   env.minimum_input_length = config:get_int("learned_priority/minimum_input_length") or 4
@@ -116,6 +121,9 @@ end
 ---@param env LearnedPriorityEnv
 function filter.tags_match(segment, env)
   local context = env.engine.context
+  -- 空白禁学习评测没有用户词可提升，省去整批预读。独立复查仍走原路径。
+  if env.read_only_benchmark and not env.memory.user_dict
+      and context:get_option("_snow_bench_sbs") then return false end
   local input = snow.current(context)
   return not context:get_option("buffered")
       and segment:has_tag("abc") and input ~= nil and (input:len() >= env.minimum_input_length

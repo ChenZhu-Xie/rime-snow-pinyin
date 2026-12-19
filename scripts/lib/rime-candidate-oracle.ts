@@ -12,7 +12,7 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { freemem, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { copyRimeDependencies } from "./rime-dependencies";
 import { ROOT } from "./paths";
@@ -158,6 +158,21 @@ function prepareData(
 	}
 }
 
+const sbsSchemas = new Set(["snow_hedao", "snow_hepin", "snow_huandao"]);
+
+// Keep capacity out of the deployment fingerprint. The oracle communicates the
+// budget to the private session, never to a desktop user directory.
+export function sbsCacheSize(
+	freeBytes: number,
+	requested = process.env.SNOW_BENCH_SBS_CACHE ?? "auto",
+) {
+	if (requested === "auto")
+		return freeBytes >= 8 * 2 ** 30 ? 8 : freeBytes >= 3 * 2 ** 30 ? 4 : 2;
+	if (!["0", "2", "4", "8"].includes(requested))
+		throw Error("SNOW_BENCH_SBS_CACHE 仅支持 auto、0、2、4、8");
+	return Number(requested);
+}
+
 function writeReadOnlyPatch(
 	directory: string,
 	schema: string,
@@ -167,6 +182,9 @@ function writeReadOnlyPatch(
 	writeFileSync(
 		join(directory, `${schema}.custom.yaml`),
 		"patch:\n" +
+			(sbsSchemas.has(schema)
+				? "  shenyun_sbs/benchmark_read_only: true\n"
+				: "") +
 			[
 				"translator",
 				"qingyun",
@@ -174,9 +192,7 @@ function writeReadOnlyPatch(
 				"initial_pair",
 				"shenyun",
 				"pinyin",
-				...(["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)
-					? ["shenyun_sbs"]
-					: []),
+				...(sbsSchemas.has(schema) ? ["shenyun_sbs"] : []),
 			]
 				.flatMap((namespace) => [
 					`  ${namespace}/enable_user_dict: false`,
@@ -455,7 +471,26 @@ export class RimeCandidateOracle {
 		if (!this.library.symbols.RimeSelectSchema(this.session, cString(schema)))
 			throw new Error(`空白 Rime 部署无法选择方案：${schema}`);
 		this.schema = schema;
+		this.configureSbs();
 		this.loadPersistentCache(schema);
+	}
+
+	private configureSbs(disable = false) {
+		if (!sbsSchemas.has(this.schema)) return;
+		const size =
+			disable || process.env.BENCHMARK_LEGACY_NO_OPT === "1"
+				? 0
+				: sbsCacheSize(freemem());
+		for (const [name, value] of [
+			["_snow_bench_sbs", size > 0],
+			["_snow_bench_sbs_medium", size === 4],
+			["_snow_bench_sbs_large", size === 8],
+		] as const)
+			this.library.symbols.RimeSetOption(
+				this.session,
+				cString(name),
+				Number(value),
+			);
 	}
 
 	private cachePath(schema: string): string {
@@ -625,7 +660,14 @@ export class RimeCandidateOracle {
 	}
 
 	private queryFresh(code: string): Omit<PersistentCacheRecord, "code"> {
-		return this.observeUncached(code);
+		this.preview.invalidate();
+		this.configureSbs(true);
+		try {
+			return this.observeUncached(code);
+		} finally {
+			this.preview.invalidate();
+			this.configureSbs();
+		}
 	}
 
 	/** 对照实验可要求每条路径新建会话，并收集沿途前缀。 */
@@ -805,6 +847,7 @@ export class RimeCandidateOracle {
 			this.cache.clear();
 			this.loadedSchemas.clear();
 		}
+		this.configureSbs();
 		this.queryOptions = { ...options };
 		for (const [name, value] of Object.entries(options))
 			this.library.symbols.RimeSetOption(

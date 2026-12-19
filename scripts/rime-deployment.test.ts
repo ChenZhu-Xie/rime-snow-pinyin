@@ -10,6 +10,19 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { deployment } from "./lib/rime-deployment";
+import { sbsCacheSize } from "./lib/rime-candidate-oracle";
+
+test("只读声辅声缓存按可用内存分档，允许关闭或固定容量", () => {
+	const gib = 2 ** 30;
+	expect(
+		[0, 3 * gib - 1, 3 * gib, 8 * gib - 1, 8 * gib].map((bytes) =>
+			sbsCacheSize(bytes, "auto"),
+		),
+	).toEqual([2, 2, 4, 4, 8]);
+	for (const size of [0, 2, 4, 8])
+		expect(sbsCacheSize(0, String(size))).toBe(size);
+	expect(() => sbsCacheSize(0, "128")).toThrow("SNOW_BENCH_SBS_CACHE");
+});
 
 test("编译快照按方案和指纹隔离，校验独立副本，拒绝损坏及不完整的部署", () => {
 	const root = mkdtempSync(join(tmpdir(), "snow-deployment-test-"));

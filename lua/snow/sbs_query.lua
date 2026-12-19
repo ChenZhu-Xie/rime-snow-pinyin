@@ -72,7 +72,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
     if value == key then table.remove(cache.keys, index); break end
   end
   cache.keys[#cache.keys + 1] = key
-  -- SBS 保留两个骨架；普通词最多同时命中 AUAU、AAAU 和 AAAA 三条代理。
+  -- SBS 默认保留两个骨架，只读评测可调整；普通词最多同时命中 AUAU、AAAU 和 AAAA 三条代理。
   while #cache.keys > cache.maximum_entries do cache.entries[table.remove(cache.keys, 1)] = nil end
   local current = entry
   local view

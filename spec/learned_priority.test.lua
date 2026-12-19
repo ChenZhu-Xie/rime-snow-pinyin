@@ -99,4 +99,16 @@ learned_priority.func(translation, {
   engine = { context = {} }, memory = memory, cache = {}, maximum_candidates = 120,
 })
 assert(#emitted == 3 and emitted[1].text == "方案选单")
+local enabled = true
+local context = { get_option = function(_, key) return key == "_snow_bench_sbs" and enabled end }
+local env = { engine = { context = context }, memory = {}, minimum_input_length = 4 }
+local segment = { has_tag = function(_, tag) return tag == "abc" end }
+rime_api = { regex_match = function() return true end }
+assert(learned_priority.tags_match(segment, env))
+env.read_only_benchmark = true
+assert(not learned_priority.tags_match(segment, env))
+env.memory = memory
+assert(learned_priority.tags_match(segment, env))
+env.memory, enabled = {}, false
+assert(learned_priority.tags_match(segment, env))
 print("learned_priority.test.lua: ok")

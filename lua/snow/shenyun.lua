@@ -46,6 +46,7 @@ local translator = {}
 ---@field four_word_order string?
 ---@field shape_cache table<string, string>?
 ---@field sbs_cache SbsQueryCache|nil
+---@field sbs_option_connection Connection|nil
 ---@field word_cache SbsQueryCache|nil
 ---@field sbs_commit_connection Connection|nil
 ---@field sbs_delete_connection Connection|nil
@@ -571,8 +572,25 @@ function translator.init(env)
     if env.sbs_cache then sbs_query.clear(env.sbs_cache) end
     if env.word_cache then sbs_query.clear(env.word_cache) end
   end
-  env.sbs_commit_connection = env.engine.context.commit_notifier:connect(clear_query_caches)
-  env.sbs_delete_connection = env.engine.context.delete_notifier:connect(clear_query_caches)
+  local context = env.engine.context
+  local on_commit = clear_query_caches
+  -- 仅限评测器的隔离部署。正常输入、允许学习或没有选项失效通知时仍逐次清空。
+  if config.get_bool and config:get_bool("shenyun_sbs/benchmark_read_only")
+      and config:get_bool("shenyun_sbs/enable_user_dict") == false
+      and config:get_bool("shenyun_sbs/enable_schema_user_dict") == false
+      and context.option_update_notifier then
+    env.sbs_option_connection = context.option_update_notifier:connect(clear_query_caches)
+    on_commit = function()
+      if not context:get_option("_snow_bench_sbs") then return clear_query_caches() end
+      if env.word_cache then sbs_query.clear(env.word_cache) end
+      if env.sbs_cache then
+        env.sbs_cache.maximum_entries = context:get_option("_snow_bench_sbs_large") and 8
+            or context:get_option("_snow_bench_sbs_medium") and 4 or 2
+      end
+    end
+  end
+  env.sbs_commit_connection = context.commit_notifier:connect(on_commit)
+  env.sbs_delete_connection = context.delete_notifier:connect(clear_query_caches)
   env.vacancy_translator = Component.Translator(env.engine, "vacancy", "script_translator")
   env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
   env.vacancy_projection = Projection(config:get_list("vacancy/canonical_format") or {})
@@ -732,6 +750,7 @@ end
 function translator.fini(env)
   if env.sbs_commit_connection then env.sbs_commit_connection:disconnect() end
   if env.sbs_delete_connection then env.sbs_delete_connection:disconnect() end
+  if env.sbs_option_connection then env.sbs_option_connection:disconnect() end
   env.sbs_cache = nil
   env.word_cache = nil
   env.translator = nil

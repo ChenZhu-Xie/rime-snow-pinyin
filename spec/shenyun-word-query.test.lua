@@ -203,4 +203,36 @@ for _, callback in ipairs(callbacks) do
 end
 translator.fini(env)
 assert(disconnected == 2 and env.word_cache == nil and env.sbs_cache == nil)
+
+-- 只读评测显式开启后仅保留声辅声；学习、删词、选项更新和独立复查仍须失效。
+local settings, options = {}, {}
+env.engine.schema.config.get_bool = function(_, key) return settings[key] end
+env.engine.context.get_option = function(_, key) return options[key] end
+env.engine.context.option_update_notifier = notifier
+for _, mode in ipairs({ "normal", "learning", "readonly" }) do
+  callbacks, disconnected = {}, 0
+  settings["shenyun_sbs/benchmark_read_only"] = mode ~= "normal"
+  settings["shenyun_sbs/enable_user_dict"] = mode == "learning"
+  settings["shenyun_sbs/enable_schema_user_dict"] = false
+  translator.init(env)
+  local commit, delete = callbacks[#callbacks - 1], callbacks[#callbacks]
+  for _, size in ipairs({ 2, 4, 8, 0 }) do
+    options._snow_bench_sbs = size > 0
+    options._snow_bench_sbs_medium = size == 4
+    options._snow_bench_sbs_large = size == 8
+    env.word_cache.entries.test, env.sbs_cache.entries.test = {}, {}
+    commit()
+    assert(next(env.word_cache.entries) == nil)
+    if mode == "readonly" and size > 0 then
+      assert(env.sbs_cache.entries.test and env.sbs_cache.maximum_entries == size)
+      callbacks[1]()
+    end
+    assert(next(env.sbs_cache.entries) == nil)
+    env.sbs_cache.entries.test = {}
+    delete()
+    assert(next(env.sbs_cache.entries) == nil)
+  end
+  translator.fini(env)
+  assert(disconnected == #callbacks)
+end
 print("普通词查询：AA/AUAU/AAA/AAA+B/AAAU/AAAA 补辅复用、异读隔离、补全及学习失效通过")
