@@ -291,15 +291,11 @@ end
 ---@return string
 local function display_core(input, length, env)
   local start = length == 1 and 3 or 5
-  local offset = 0
-  local prefix = input
   if length == 2 and input:sub(3, 3):match("^[aeuio]$") then
     start = 3 -- 声声空桶。
   elseif length >= 3 and input:sub(2, 2):match("^[aeuio]$") then
-    -- 声辅声的首辅嵌在第二键，后补辅仍延续同一序列。
-    prefix = input:sub(1, 1) .. auxiliary_hint.format_codes(input:sub(2, 2)) .. input:sub(3)
+    -- 声辅声第二键属于主码，追加辅码从第一位重新计数。
     start = length == 3 and 4 or 5
-    offset = 1
   elseif length == 3 and input:sub(4, 4):match("^[aeuio]$") then
     -- AAA+B 与 AAAU 的第四键角色取决于实际音节是否占桶，与主翻译器共用判定。
     if not env.vacancy_translator then
@@ -315,7 +311,7 @@ local function display_core(input, length, env)
       start = 4
     end
   end
-  return prefix:sub(1, start - 1) .. auxiliary_hint.format_codes(input:sub(start), nil, offset)
+  return input:sub(1, start - 1) .. auxiliary_hint.format_codes(input:sub(start))
 end
 
 ---@param context Context

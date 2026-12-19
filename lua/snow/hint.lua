@@ -3,7 +3,6 @@
 
 local snow = require "snow.snow"
 local auxiliary_semantics = require "snow.auxiliary_semantics"
-local auxiliary_hint = require "snow.auxiliary_hint"
 local short_codes_store = require "snow.short_codes"
 
 local filter = {}
@@ -75,9 +74,8 @@ function filter.func(translation, env)
           local code = full_input .. letter
           local word = fixed[code]
           if word then
-            local shown = code:sub(1, 1) .. auxiliary_hint.format_codes(code:sub(2))
-            local hint_candidate = Candidate("hint", candidate._start, candidate._end, word, shown)
-            hint_candidate.preedit = full_input:sub(1, 1) .. auxiliary_hint.format_codes(full_input:sub(2))
+            local hint_candidate = Candidate("hint", candidate._start, candidate._end, word, code)
+            hint_candidate.preedit = full_input
             yield(hint_candidate)
           end
         end
@@ -91,7 +89,7 @@ function filter.func(translation, env)
     for candidate in translation:iter() do
       if reverse_630[candidate.text] then
         local code = reverse_630[candidate.text]
-        snow.comment(candidate, "630: " .. code:sub(1, 1) .. auxiliary_hint.format_codes(code:sub(2)))
+        snow.comment(candidate, "630: " .. code)
       end
       yield(candidate)
     end

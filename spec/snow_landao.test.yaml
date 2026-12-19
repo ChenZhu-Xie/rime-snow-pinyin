@@ -115,7 +115,7 @@ deploy:
   auxiliary_display:
     tests:
       - send: bav
-        assert: cand[1].text == "不敢" and preedit == "b 形 Av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
+        assert: cand[1].text == "不敢" and preedit == "b 形 av" and cand[1].comment:find("形 A₂v₂", 1, true) ~= nil
   bracket_pending_static:
     tests:
       - send: "bh[v{BackSpace}"
@@ -182,7 +182,7 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: bi
-        assert: cand[1].text == "把" and preedit == "b 形 I"
+        assert: cand[1].text == "把" and preedit == "b 形 i"
       - send: bib
         assert: commit == "把" and cand[1].text == "不"
       - send: "bi."

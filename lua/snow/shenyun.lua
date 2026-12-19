@@ -313,7 +313,7 @@ end
 local function format_preedit(route, mode, first_generation, pair_standard_order, three_word_order, four_word_order)
   if route.family == "SBS" then
     -- 第二键独立代表第二字；只有后续追加的辅码放到末尾，保持原始输入顺序。
-    local sounds = route.proxy:lower():gsub("%?", auxiliary_hint.format_codes(route.suffix:sub(1, 1)))
+    local sounds = route.proxy:lower():gsub("%?", route.suffix:sub(1, 1))
         :gsub(".", "%0 "):sub(1, -2)
     local suffix = route.suffix:sub(2)
     return sounds .. (suffix ~= "" and

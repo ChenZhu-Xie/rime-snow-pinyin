@@ -439,11 +439,11 @@ local short_character_strokes = require "snow.short_character_strokes"
 
 local function short_character_prompt(id, code)
   local key = code:sub(2)
-  if not short_character_strokes[id] then return " " .. auxiliary_hint.label("形", key) end
+  if not short_character_strokes[id] then return " 形 " .. key end
   if short_character_strokes[id] and not short_character_strokes[id][code] then
-    return " " .. auxiliary_hint.label("调", key)
+    return " 调 " .. key
   end
-  return " " .. auxiliary_hint.label("笔", key)
+  return " 笔 " .. key
 end
 
 local function shortcut_display(text, shape_input, state, candidate)
@@ -460,7 +460,7 @@ local function shortcut_display(text, shape_input, state, candidate)
         or candidate.comment:find("📍", 1, true)) then
     local label = tone_shortcut and (word_length == 2 and "调笔" or "调") or "形"
     local positions = word_length == 2 and { 2, 2 } or { 2, 3 }
-    return " " .. auxiliary_hint.label(label, shortcut_aux),
+    return " " .. label .. " " .. shortcut_aux,
         auxiliary_hint.label(label, shortcut_aux, positions)
   end
 end
@@ -472,7 +472,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     local aux = tone_mode and state.current:sub(2, 3) or shape_input
     local wlen = utf8.len(text) or 2
     local label = tone_mode and (wlen == 2 and "调笔" or "调") or "形"
-    return true, " " .. auxiliary_hint.label(label, aux), "", true
+    return true, " " .. label .. " " .. aux, "", true
   end
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
   local text_len = utf8.len(text)

@@ -266,7 +266,7 @@ deploy:
       - send: "sufeo"
         assert: (has("输入法") and comment("输入法"):find("形 A₃", 1, true) and commit == nil) or error(failure_probe())
       - send: "sufeoa"
-        assert: (cand[1].text == "输入法" and preedit == "s U f 形 EoA" and not comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s u f 形 EoA" and not comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekn"
         assert: (page("人工智能") and comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil) or error(failure_probe())
       - send: "rekni"
@@ -286,7 +286,7 @@ deploy:
       - send: "sufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: "suf"
-        assert: (cand[1].text == "输入法" and preedit == "s U f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "s u f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_single_syllable:
     tests:
       - send: "yo"

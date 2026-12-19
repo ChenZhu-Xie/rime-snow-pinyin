@@ -39,7 +39,7 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpi
     local accepted, prompt = filter.handle_candidate("把", key, env,
       { id = id, current = "b" }, { comment = "📌" })
     local tone = id == "snow_lanpin" or id == "snow_sanpin"
-    assert(accepted and prompt == (tone and " 调 " or ((id == "snow_lanpin" or id == "snow_sanpin") and " 笔 " or " 形 ")) .. key:upper(), id .. ": " .. key)
+    assert(accepted and prompt == (tone and " 调 " or ((id == "snow_lanpin" or id == "snow_sanpin") and " 笔 " or " 形 ")) .. key, id .. ": " .. key)
   end
 end
 state.id = "snow_landao"
@@ -67,7 +67,7 @@ for _, id in ipairs({ "snow_landao", "snow_jiandao", "snow_liandao", "snow_lanpi
   local accepted, prompt, hint, compact = filter.handle_candidate("甲乙", tone and "" or "uo", env, state,
       { type = "fixed", comment = "📍" })
   local label = tone and "调笔" or "形"
-  assert(accepted and compact and prompt == " " .. label .. " Uo" and hint == label .. " U₂o₂", id)
+  assert(accepted and compact and prompt == " " .. label .. " uo" and hint == label .. " U₂o₂", id)
 end
 for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   local accepted, prompt = filter.handle_candidate("把", "", env,
@@ -85,7 +85,7 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, key in ipairs({ "a", "v", "i", "u", "o" }) do
     local accepted, prompt = filter.handle_candidate("把", "", env,
       { id = id, current = "b" .. key }, { comment = "📌" })
-    assert(accepted and prompt == " 调 " .. key:upper(), id .. ": embedded " .. key)
+    assert(accepted and prompt == " 调 " .. key, id .. ": embedded " .. key)
   end
 end
 
@@ -94,6 +94,6 @@ for _, id in ipairs({ "snow_lanpin", "snow_sanpin" }) do
   for _, embedded in ipairs({ false, true }) do
     local accepted, prompt = filter.handle_candidate("曾", embedded and "" or "o", env,
       { id = id, current = embedded and "co" or "c" }, { comment = "📌" })
-    assert(accepted and prompt == " 笔 O", id .. ": 点起笔补位须显示笔画")
+    assert(accepted and prompt == " 笔 o", id .. ": 点起笔补位须显示笔画")
   end
 end
