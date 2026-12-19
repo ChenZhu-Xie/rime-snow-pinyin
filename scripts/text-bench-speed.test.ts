@@ -15,8 +15,52 @@ import { auditWords } from "./lib/text-bench-audit";
 import { buildLexicon, possibleWord } from "./lib/text-bench-lexicon";
 import { occupiedSingleCodes } from "./lib/benchmark-ranking";
 import { ALL_BENCHMARK_SCHEMES } from "./lib/benchmark-schemes";
-import { warmEngine, nativeEvidence } from "./lib/text-bench-native";
+import {
+	warmEngine,
+	nativeEvidence,
+	partitionWords,
+} from "./lib/text-bench-native";
 
+test("同词备选码不可拆分，分区与请求顺序无关", () => {
+	const entries = Array.from({ length: 128 }, (_, i) => [
+		"测" + i,
+		["aa", "bb"],
+	]);
+	const batches = partitionWords(Object.fromEntries(entries), 4);
+	expect(batches.every((batch) => Object.keys(batch).length > 0)).toBe(true);
+	expect(Object.assign({}, ...batches)).toEqual(Object.fromEntries(entries));
+	expect(batches.reduce((n, b) => n + Object.keys(b).length, 0)).toBe(
+		entries.length,
+	);
+	expect(partitionWords(Object.fromEntries(entries.reverse()), 4)).toEqual(
+		batches,
+	);
+});
+test("分区失败须等待其余写入结束，不缓存半批结果", async () => {
+	const schema = "snow_hedao";
+	const requests = Object.fromEntries(
+		Array.from({ length: 96 }, (_, i) => ["核验" + i, ["ab"]]),
+	);
+	const order: number[] = [];
+	const failed = nativeEvidence(
+		schema,
+		requests,
+		async (_, lane) => {
+			if (lane === 1) throw Error("分区失败");
+			if (lane === 2) await Bun.sleep(10);
+			order.push(lane);
+			return {};
+		},
+		3,
+	);
+	const retry = nativeEvidence(schema, requests, async () => {
+		order.push(-1);
+		return Object.fromEntries(Object.keys(requests).map((w) => [w, []]));
+	});
+	await expect(failed).rejects.toThrow("分区失败");
+	expect((await retry).fresh).toBe(96);
+	expect(order).toEqual([0, 2, -1]);
+});
 test("同读音批量占码与逐字查询的并集一致", () => {
 	const entries = ["甲", "假", "贾", "钾", "甲"].map((word) => ({
 		word,

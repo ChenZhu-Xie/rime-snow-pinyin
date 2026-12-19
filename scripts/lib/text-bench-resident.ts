@@ -4,11 +4,14 @@ import { dictionary } from "./text-bench-dictionary";
 import type { Requests, Evidence } from "./text-bench-audit";
 
 // librime owns process-global state. Only the queue in text-bench-native
-// dispatches work here, with at most one in-flight batch per schema.
+// dispatches work here, with at most one in-flight batch per schema and lane.
 const idle = new Map<string, ReturnType<typeof start>>();
 let keepAlive = 0;
-export function isResident(schema: string) {
-	return idle.has(schema);
+function engineKey(schema: string, lane: number) {
+	return schema + ":" + lane;
+}
+export function isResident(schema: string, lane = 0) {
+	return idle.has(engineKey(schema, lane));
 }
 export function enableResidentEngines(idleMs = 180000) {
 	keepAlive = idleMs;
@@ -16,7 +19,8 @@ export function enableResidentEngines(idleMs = 180000) {
 export async function closeIdleEngines() {
 	await Promise.all([...idle.values()].map((engine) => engine.close()));
 }
-function start(schema: string) {
+function start(schema: string, lane: number) {
+	const key = engineKey(schema, lane);
 	let ready = false;
 	let connected = true;
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -33,6 +37,7 @@ function start(schema: string) {
 			rootPath("scripts/experiments/text-bench-rime.ts"),
 			schema,
 			"--resident",
+			String(lane),
 		],
 		{
 			stdin: "ignore",
@@ -48,7 +53,7 @@ function start(schema: string) {
 			},
 			onExit() {
 				connected = false;
-				if (idle.get(schema) === engine) idle.delete(schema);
+				if (idle.get(key) === engine) idle.delete(key);
 				clearTimeout(timer);
 				batch?.reject(
 					Error(
@@ -61,21 +66,22 @@ function start(schema: string) {
 	const engine = {
 		close() {
 			clearTimeout(timer);
-			if (idle.get(schema) === engine) idle.delete(schema);
+			if (idle.get(key) === engine) idle.delete(key);
 			if (connected) {
 				connected = false;
 				child.disconnect();
 			}
 			return child.exited;
 		},
-		async query(requests: Requests, lines: string[]) {
+		async query(requests: Requests, lines: string[], onReady?: () => void) {
 			clearTimeout(timer);
-			idle.delete(schema);
+			idle.delete(key);
 			try {
 				const evidence = await new Promise<Evidence>((resolve, reject) => {
 					const send = () => {
 						try {
 							child.send({ requests, lines });
+							onReady?.();
 						} catch (error) {
 							reject(error);
 						}
@@ -89,7 +95,7 @@ function start(schema: string) {
 				)
 					throw Error("核验结果不完整");
 				if (keepAlive && connected && freemem() > 2 * 2 ** 30) {
-					idle.set(schema, engine);
+					idle.set(key, engine);
 					timer = setTimeout(() => engine.close(), keepAlive);
 					timer.unref();
 				} else await engine.close();
@@ -103,15 +109,21 @@ function start(schema: string) {
 	};
 	return engine;
 }
-export async function queryResident(schema: string, requests: Requests) {
+export async function queryResident(
+	schema: string,
+	requests: Requests,
+	lane = 0,
+	onReady?: () => void,
+) {
+	const key = engineKey(schema, lane);
 	const lines = Object.keys(requests).flatMap((word) =>
 		dictionary().lines(word),
 	);
-	const existing = idle.get(schema);
-	if (existing) return existing.query(requests, lines);
+	const existing = idle.get(key);
+	if (existing) return existing.query(requests, lines, onReady);
 	// Evict the least recently used engine first. A full purge forces
 	// every other schema in the next request to start over as well.
 	while (freemem() < 3 * 2 ** 30 && idle.size)
 		await idle.values().next().value!.close();
-	return start(schema).query(requests, lines);
+	return start(schema, lane).query(requests, lines, onReady);
 }

@@ -233,16 +233,20 @@ export async function benchmark(
 				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
 					pass.requests,
-					async (task) => {
+					async (task, lane) => {
 						// An idle engine can time out while waiting for a CPU slot.
-						if (isResident(s.schemaId)) {
+						if (isResident(s.schemaId, lane)) {
 							const reused = await scheduler.run("resident", async () =>
-								isResident(s.schemaId) ? task() : undefined,
+								isResident(s.schemaId, lane) ? task() : undefined,
 							);
 							if (reused) return reused;
 						}
 						return scheduler.run("native", task);
 					},
+					Math.min(
+						concurrency("BENCH_LANES", 4),
+						Math.floor(scheduler.nativeSlots() / selected.length),
+					),
 				);
 				checked.push(...words);
 				totalFresh += fresh;

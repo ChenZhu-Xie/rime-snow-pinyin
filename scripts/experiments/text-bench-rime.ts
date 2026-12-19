@@ -56,8 +56,16 @@ if (Bun.argv.includes("--plan")) {
 	console.log(JSON.stringify(requests));
 	process.exit(0);
 }
+const lane = resident
+	? Number(Bun.argv[Bun.argv.indexOf("--resident") + 1] ?? 0)
+	: 0;
+if (!Number.isSafeInteger(lane) || lane < 0) throw Error("无效核验分区");
 const oracle = new RimeCandidateOracle([schema], {
-	cacheRoot: rootPath("output/text-bench/native", schema),
+	cacheRoot: rootPath(
+		"output/text-bench/native",
+		schema,
+		lane ? "lane-" + lane : "",
+	),
 	reuseDeployment: true,
 });
 try {

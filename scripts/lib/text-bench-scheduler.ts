@@ -117,6 +117,25 @@ export class BenchScheduler {
 		if (performance.now() - initialAt >= 100) refresh();
 		this.timer.unref();
 	}
+	nativeSlots() {
+		// A short first solve can complete before the first 400 ms sample.
+		if (this.previous === initial) {
+			const current = sample();
+			this.ceiling = Math.min(
+				this.capacity,
+				this.busy + spareCores(initial, current, this.capacity),
+			);
+			this.previous = current;
+		}
+		return budget(
+			this.capacity,
+			this.ceiling - this.busy,
+			freemem() / 2 ** 30,
+			this.active,
+			this.limits,
+			this.active.resident,
+		).native;
+	}
 	private dispatch() {
 		if (!this.waiting) {
 			this.timer.unref();
