@@ -15,28 +15,40 @@ import { auditWords, type Requests } from "../lib/text-bench-audit";
 const schema = Bun.argv[2];
 const s = ALL_BENCHMARK_SCHEMES.find((x) => x.schemaId === schema);
 if (!s) throw Error("未知方案");
-const requests: Requests = await Bun.stdin.json();
+const id = s.id;
 const fixed = readFixed(s.fixedFile);
 const singles = readFileSync(rootPath(dictionaries[0]), "utf8")
 	.split(/\r?\n/)
 	.map(parseDictionaryLine)
 	.filter((x) => !!x);
-const occupied = occupiedSingleCodes(s.id, singles);
+const occupied = occupiedSingleCodes(id, singles);
 // The fast index discards longer paths and secondary candidates. Rebuild
 // only the requested words, including shorter prefixes lost to postponement.
-for (const [code, { word }] of fixed) requests[word]?.push(code);
-for (const file of dictionaries.slice(1)) {
-	for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/)) {
+function expand(requests: Requests, lines: string[]) {
+	for (const [code, { word }] of fixed) requests[word]?.push(code);
+	for (const line of lines) {
 		const codes = requests[line.slice(0, line.indexOf("\t"))];
 		if (!Array.isArray(codes)) continue;
 		const e = parseDictionaryLine(line);
 		if (e)
-			for (const { code } of wordCodes(s.id, e, occupied, fixed))
+			for (const { code } of wordCodes(id, e, occupied, fixed))
 				codes.push(code);
 	}
+	for (const [word, codes] of Object.entries(requests))
+		requests[word] = [...new Set(codes)];
 }
-for (const [word, codes] of Object.entries(requests))
-	requests[word] = [...new Set(codes)];
+const resident = Bun.argv.includes("--resident");
+const requests: Requests = resident ? {} : await Bun.stdin.json();
+if (!resident) {
+	const lines: string[] = [];
+	for (const file of dictionaries.slice(1)) {
+		for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/)) {
+			if (Object.hasOwn(requests, line.slice(0, line.indexOf("\t"))))
+				lines.push(line);
+		}
+	}
+	expand(requests, lines);
+}
 if (Bun.argv.includes("--plan")) {
 	console.log(JSON.stringify(requests));
 	process.exit(0);
@@ -48,10 +60,31 @@ const oracle = new RimeCandidateOracle([schema], {
 try {
 	oracle.selectSchema(schema);
 	oracle.setOptions(allocationOptions);
-	const result = auditWords(requests, oracle);
-	console.log(
-		JSON.stringify({ schema, ...result, stats: oracle.cacheStats() }),
-	);
+	if (resident) {
+		await new Promise<void>((resolve, reject) => {
+			process.once("disconnect", resolve);
+			process.on(
+				"message",
+				({ requests, lines }: { requests: Requests; lines: string[] }) => {
+					try {
+						expand(requests, lines);
+						process.send!({
+							schema,
+							evidence: auditWords(requests, oracle, true).evidence,
+						});
+					} catch (error) {
+						reject(error);
+					}
+				},
+			);
+			process.send!({ schema, ready: true });
+		});
+	} else {
+		const result = auditWords(requests, oracle);
+		console.log(
+			JSON.stringify({ schema, ...result, stats: oracle.cacheStats() }),
+		);
+	}
 } finally {
 	oracle.close();
 }

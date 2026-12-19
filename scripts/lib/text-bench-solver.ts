@@ -228,33 +228,46 @@ function withShortcuts(
 	const derived = new Map<string, Route[]>();
 	const structural = s.structural;
 	const bases = new Set<string>();
+	const possible = new Set<string>();
+	const targets = new Set<string>();
 	for (const match of text.matchAll(/\p{Script=Han}+/gu)) {
 		const chars = [...match[0]];
 		for (let i = 0; i < chars.length - 1; i++) {
 			bases.add(chars[i]);
+			if (chars[i + 1] === "是") targets.add(chars[i] + "是");
 			if (!structural) continue;
+			possible.add(chars[i]);
+			possible.add(chars[i + 1]);
+			// Every other generated form repeats a character within eight
+			// positions, or inserts 个. Only try bases in those windows.
+			let repeat = false,
+				word = chars[i];
+			for (let j = i + 1; j < Math.min(chars.length, i + 8); j++) {
+				if (chars[j] === chars[i]) repeat = true;
+				word += chars[j];
+				if (repeat || chars[i + 1] === "个" || chars[j] === chars[j - 1])
+					targets.add(word);
+			}
 			for (let n = 2; n <= 3 && i + n <= chars.length; n++) {
-				bases.add(chars.slice(i, i + n).join(""));
-				if (chars[i + 1] === "个")
-					bases.add(chars[i] + chars.slice(i + 2, i + n + 1).join(""));
+				const base = chars.slice(i, i + n).join("");
+				bases.add(base);
+				// Y/A/W/Q and insertions repeat the first character, I
+				// doubles the last. E/T and J/P/N prepend one or two keys.
+				if (
+					repeat ||
+					chars[i + n] === chars[i + n - 1] ||
+					chars[i - 1] === chars[i + n - 1] ||
+					chars[i - 1] === chars[i] ||
+					chars[i - 2] === chars[i]
+				)
+					possible.add(base);
+				if (chars[i + 1] === "个") {
+					const joined = chars[i] + chars.slice(i + 2, i + n + 1).join("");
+					bases.add(joined);
+					possible.add(joined);
+				}
 			}
 			bases.add(chars[i + 1]);
-		}
-	}
-	// Set membership avoids searching the full text for every generated form.
-	const targets = new Set<string>();
-	for (const match of text.matchAll(/\p{Script=Han}+/gu)) {
-		const chars = [...match[0]];
-		for (let i = 0; i < chars.length; i++) {
-			let word = chars[i];
-			for (
-				let j = i + 1;
-				j < Math.min(chars.length, i + (structural ? 8 : 2));
-				j++
-			) {
-				word += chars[j];
-				targets.add(word);
-			}
 		}
 	}
 	function append(routes: Route[], trigger: string): Route[] {
@@ -267,6 +280,7 @@ function withShortcuts(
 			}));
 	}
 	for (const base of bases) {
+		if (structural && !possible.has(base)) continue;
 		for (const { word, trigger } of structural
 			? generateAbbreviations(base)
 			: [{ word: base + "是", trigger: "[" }]) {

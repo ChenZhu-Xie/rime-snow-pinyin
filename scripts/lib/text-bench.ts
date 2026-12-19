@@ -1,4 +1,5 @@
 import { benchCore } from "./bench-core";
+import { dictionary } from "./text-bench-dictionary";
 import { cachedWords, nativeEvidence } from "./text-bench-native";
 import type { Evidence, Requests } from "./text-bench-audit";
 import { BenchScheduler } from "./text-bench-scheduler";
@@ -81,7 +82,11 @@ function concurrency(key: string, fallback: number) {
 }
 export const threads = concurrency("BENCH_THREADS", schemes.length);
 export const builders = concurrency("BENCH_BUILDERS", schemes.length);
-const scheduler = new BenchScheduler({ solve: threads, build: builders });
+const scheduler = new BenchScheduler({
+	solve: threads,
+	build: builders,
+	native: concurrency("BENCH_ENGINES", threads),
+});
 const builds = new Map<string, Promise<void>>();
 export async function prepare(
 	s: BenchmarkScheme,
@@ -125,6 +130,7 @@ function evaluate(
 	limit: number,
 	live?: Evidence,
 ) {
+	const bits = text.length >= 2048 ? dictionary().bits : undefined;
 	return scheduler.run(
 		"solve",
 		() =>
@@ -151,6 +157,7 @@ function evaluate(
 					summary,
 					limit,
 					live,
+					bits,
 					core: benchCore() ? "rust" : "ts",
 				});
 			}),
@@ -200,7 +207,7 @@ export async function benchmark(
 				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
 					initial.requests,
-					(task) => scheduler.run("build", task),
+					(task) => scheduler.run("native", task),
 				);
 				result = (
 					await evaluate(text, s, path, summary, report, 0, {

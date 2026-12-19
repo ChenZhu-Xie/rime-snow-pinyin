@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { enableResidentEngines } from "./lib/text-bench-resident";
 import { join } from "node:path";
 import {
 	benchmark,
@@ -71,6 +72,7 @@ if (command === "prepare") {
 		if (result.ours) console.log("\n实际连打\n" + result.ours);
 	}
 } else if (command === "serve") {
+	enableResidentEngines();
 	let active = 0;
 	console.log("评测线程上限", threads, "并行建库上限", builders);
 	const server = Bun.serve({
@@ -91,7 +93,10 @@ if (command === "prepare") {
 					);
 				if (url.pathname === "/api/schemes")
 					return Response.json(schemes, {
-						headers: { "X-Rime-Words": String(limit), "X-Rime-Plan":"adaptive" },
+						headers: {
+							"X-Rime-Words": String(limit),
+							"X-Rime-Plan": "adaptive",
+						},
 					});
 				if (url.pathname === "/example")
 					return new Response(

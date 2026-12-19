@@ -10,28 +10,50 @@ export type Evidence = Record<string, Route[]>;
 
 // Keep observations scoped to a word. An empty list deliberately vetoes a
 // predicted route when none of its alternatives actually produces the word.
-export function auditWords(requests: Requests, reader: Reader) {
+export function auditWords(
+	requests: Requests,
+	reader: Reader,
+	competitiveOnly = false,
+) {
 	const evidence: Evidence = {};
 	const menus: Record<string, string[]> = {};
 	// The oracle captures intermediate menus, so query long codes first.
-	const codes = new Set(Object.values(requests).flat());
-	for (const code of [...codes].sort((a, b) => b.length - a.length)) {
+	function menu(code: string) {
+		if (Object.hasOwn(menus, code)) return menus[code];
 		const value = reader.observe(code);
-		menus[code] = value.completed
+		return (menus[code] = value.completed
 			? value.commit
 				? [value.commit]
 				: value.candidates
-			: [];
+			: []);
+	}
+	if (!competitiveOnly) {
+		const codes = new Set(Object.values(requests).flat());
+		for (const code of [...codes].sort((a, b) => b.length - a.length))
+			menu(code);
 	}
 	for (const [word, alternatives] of Object.entries(requests)) {
-		const routes: Route[] = [];
-		for (const code of new Set(alternatives)) {
-			const rank = menus[code].indexOf(word) + 1;
+		const routes = new Map<string, Route>();
+		const bound = new Map<string, number>();
+		const costs = new Map(
+			[...new Set(alternatives)].map((code) => [
+				code,
+				code.length + (code.match(/[A-Z]/g)?.length ?? 0),
+			]),
+		);
+		const codes = [...costs.keys()];
+		if (competitiveOnly) codes.sort((a, b) => costs.get(a)! - costs.get(b)!);
+		for (const code of codes) {
+			// Same first key preserves the previous word's boundary. Even
+			// immediate commit can save at most one confirmation here.
+			const cost = costs.get(code)!;
+			if (competitiveOnly && cost > (bound.get(code[0]) ?? Infinity)) continue;
+			const rank = menu(code).indexOf(word) + 1;
 			if (!rank || rank > 6) continue;
 			const value = reader.observe(code);
-			if (value.commit === word) routes.push({ code, rank, mode: "i" });
+			if (value.commit === word) routes.set(code, { code, rank, mode: "i" });
 			else if (reader.committedText(code + " 23890"[rank - 1]) === word) {
-				routes.push({
+				routes.set(code, {
 					code,
 					rank,
 					mode:
@@ -42,8 +64,13 @@ export function auditWords(requests: Requests, reader: Reader) {
 								: "s",
 				});
 			}
+			if (rank === 1 && routes.has(code) && !bound.has(code[0]))
+				bound.set(code[0], cost + 1);
 		}
-		evidence[word] = routes;
+		// Retain original order for equal-cost tie breaking.
+		evidence[word] = [...costs.keys()].flatMap(
+			(code) => routes.get(code) ?? [],
+		);
 	}
 	return { evidence, menus };
 }
