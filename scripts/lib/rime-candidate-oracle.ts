@@ -429,6 +429,7 @@ export class RimeCandidateOracle {
 			rmSync(this.dataDirectory, { recursive: true, force: true });
 			throw new DeploymentUnavailable("没有可用的编译快照");
 		}
+		if (snapshot && !restored) snapshot.seedDictionaries(this.dataDirectory);
 		const compiled =
 			!snapshot && options.compiledCacheRoot
 				? join(options.compiledCacheRoot, fingerprint)

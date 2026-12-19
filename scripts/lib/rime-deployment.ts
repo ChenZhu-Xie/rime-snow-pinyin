@@ -53,6 +53,42 @@ export function deployment(root: string, schema: string, fingerprint: string) {
 				rmSync(stage, { recursive: true, force: true });
 			}
 		},
+		// A sibling's compiled spelling rules and schema are never portable.
+		// Only seed shared dictionaries; the target still runs maintenance.
+		seedDictionaries(dir: string) {
+			if (!existsSync(root) || !/^snow_[a-z]+$/.test(schema)) return false;
+			for (const sibling of readdirSync(root)) {
+				if (
+					sibling === schema ||
+					!/^snow_[a-z]+$/.test(sibling) ||
+					!existsSync(join(root, sibling, fingerprint, "digest"))
+				)
+					continue;
+				const stage = mkdtempSync(join(dir, "seed-"));
+				try {
+					if (!deployment(root, sibling, fingerprint).restore(stage)) continue;
+					const source = join(stage, "build");
+					const names = readdirSync(source).filter((name) =>
+						/^(?:snow_pinyin(?:\.(?:base|ext|tencent|user))?|snow_bihua|snow_landao_chaifen|radical_pinyin)\.(table|reverse)\.bin$/.test(
+							name,
+						),
+					);
+					if (!names.includes("snow_pinyin.table.bin")) continue;
+					const seed = join(stage, "dictionaries");
+					mkdirSync(seed);
+					for (const name of names)
+						renameSync(join(source, name), join(seed, name));
+					renameSync(seed, join(dir, "build"));
+					return true;
+				} catch {
+					// A missing or unusable seed must not prevent a clean deployment.
+					continue;
+				} finally {
+					rmSync(stage, { recursive: true, force: true });
+				}
+			}
+			return false;
+		},
 		save(dir: string) {
 			const parent = join(root, schema);
 			mkdirSync(parent, { recursive: true });
