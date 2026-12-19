@@ -1,7 +1,13 @@
 import { parseArgs } from "node:util";
 import { join } from "node:path";
-import { benchmark, schemes, resolveSchemes } from "./lib/text-bench";
-import { indexPath, compileIndex } from "./lib/text-bench-index";
+import {
+	benchmark,
+	schemes,
+	resolveSchemes,
+	prepare,
+	threads,
+	builders,
+} from "./lib/text-bench";
 
 const { values, positionals } = parseArgs({
 	args: Bun.argv.slice(2),
@@ -17,11 +23,11 @@ const { values, positionals } = parseArgs({
 const names = values.schemes!.split(/[,，、]/).map((x) => x.trim());
 const command = positionals[0] ?? "serve";
 if (command === "prepare") {
-	for (const s of resolveSchemes(names)) {
-		const path = indexPath(s);
-		if (!(await Bun.file(path).exists())) await compileIndex(s, path);
-		console.log(s.shortName, path);
-	}
+	await Promise.all(
+		resolveSchemes(names).map(async (s) =>
+			console.log(s.shortName, await prepare(s)),
+		),
+	);
 } else if (command === "run") {
 	const text = values.file
 		? await Bun.file(values.file).text()
@@ -51,25 +57,8 @@ if (command === "prepare") {
 			);
 	}
 } else if (command === "serve") {
-	const worker = new Worker(
-		join(import.meta.dir, "lib", "text-bench-worker.ts"),
-	);
-	const queue = new Map<number, (r: Response) => void>();
-	let serial = 0;
-	worker.onmessage = ({ data }) => {
-		queue.get(data.id)?.(
-			new Response(data.body, {
-				status: data.status,
-				headers: { "Content-Type": "application/json; charset=utf-8" },
-			}),
-		);
-		queue.delete(data.id);
-	};
-	worker.onerror = () => {
-		for (const done of queue.values())
-			done(Response.json({ error: "评测进程异常" }, { status: 500 }));
-		queue.clear();
-	};
+	let active = 0;
+	console.log("评测线程上限", threads, "并行建库上限", builders);
 	const server = Bun.serve({
 		hostname: "127.0.0.1",
 		port: Number(values.port),
@@ -98,17 +87,59 @@ if (command === "prepare") {
 				return Response.json({ error: "请提交 JSON" }, { status: 415 });
 			const input = await req.json().catch(() => null);
 			if (!input) return Response.json({ error: "无效 JSON" }, { status: 400 });
-			if (queue.size >= 8)
+			if (active >= 8)
 				return Response.json(
 					{ error: "队列已满，请稍后重试" },
 					{ status: 429 },
 				);
 			server.timeout(req, 0);
-			const id = ++serial;
-			return new Promise<Response>((done) => {
-				queue.set(id, done);
-				worker.postMessage({ id, input });
+			active++;
+			const error = (e: unknown) => ({
+				error: e instanceof Error ? e.message : "评测失败",
 			});
+			if (req.headers.get("accept") === "application/x-ndjson") {
+				let cancelled = false;
+				const stream = new ReadableStream({
+					start(controller) {
+						const send = (item: unknown) => {
+							if (!cancelled)
+								controller.enqueue(
+									new TextEncoder().encode(JSON.stringify(item) + "\n"),
+								);
+						};
+						benchmark(
+							input.text,
+							input.schemes,
+							input.summary === true,
+							(progress) => send({ progress }),
+						)
+							.then((result) => send({ result }))
+							.catch((e) => send(error(e)))
+							.finally(() => {
+								active--;
+								if (!cancelled) controller.close();
+							});
+					},
+					cancel() {
+						cancelled = true;
+					},
+				});
+				return new Response(stream, {
+					headers: {
+						"Content-Type": "application/x-ndjson; charset=utf-8",
+						"Cache-Control": "no-store",
+					},
+				});
+			}
+			try {
+				return Response.json(
+					await benchmark(input.text, input.schemes, input.summary === true),
+				);
+			} catch (e) {
+				return Response.json(error(e), { status: 400 });
+			} finally {
+				active--;
+			}
 		},
 	});
 	console.log("冰雪赛文评测 " + server.url);

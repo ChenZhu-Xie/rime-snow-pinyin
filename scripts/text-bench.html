@@ -236,7 +236,7 @@
       <div id="options"></div>
       <div class="row">
         <span id="status" role="status"
-          >首次使用需为所选方案建立索引，可能需要几分钟。</span
+          >按空闲 CPU 和内存自动并行。首次使用需建立索引。</span
         ><button id="go">开始评测</button>
       </div>
     </section>
@@ -324,7 +324,7 @@
       box.onchange = update;
     }
     update();
-    function render() {
+    function render(partial = false) {
       const body = document.querySelector("tbody");
       body.replaceChildren();
       $("warn").textContent = "";
@@ -348,7 +348,8 @@
             r.name + " 缺字 " + r.missing.join("") + "，仅列已知按键。 ";
       }
       $("output").hidden = false;
-      reset();
+      $("score").nextElementSibling.hidden = partial;
+      if (!partial) reset();
     }
     function reset() {
       cursor = 0;
@@ -425,23 +426,86 @@
         ),
         start = performance.now();
       $("output").hidden = true;
-      $("status").textContent = "正在评测，首次构建索引可能需要几分钟…";
+      const states = new Map();
+      function showProgress() {
+        const items = [...states.values()];
+        const building = items
+          .filter((x) => x.phase === "building")
+          .map((x) => x.name);
+        const waiting = items.filter((x) => x.phase === "waiting").length;
+        const done = items.filter((x) => x.phase === "done").length;
+        const running = items.filter((x) => x.phase === "running").length;
+        $("status").textContent = [
+          "已完成 " + done + " / " + schemes.length,
+          running ? "并行评测 " + running + " 套" : "",
+          building.length ? "正在建库 " + building.join("、") : "",
+          waiting ? "等待索引 " + waiting + " 套" : "",
+          ((performance.now() - start) / 1000).toFixed(1) + " 秒",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      }
+      showProgress();
+      const timer = setInterval(showProgress, 500);
       const controls = document.querySelectorAll("input,textarea,button");
       controls.forEach((x) => (x.disabled = true));
       try {
         const r = await fetch("/api/bench", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/x-ndjson",
+          },
           body: JSON.stringify({ text: input.value, schemes }),
         });
-        data = await r.json();
-        if (!r.ok) throw Error(data.error);
+        if (!r.headers.get("Content-Type")?.includes("application/x-ndjson")) {
+          data = await r.json();
+          if (!r.ok) throw Error(data.error);
+        } else {
+          data = null;
+          const reader = r.body
+            .pipeThrough(new TextDecoderStream())
+            .getReader();
+          const fragments = [];
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            // A long replay may span thousands of chunks. Scan each byte just once.
+            let begin = 0,
+              end;
+            while ((end = value.indexOf("\n", begin)) >= 0) {
+              fragments.push(value.slice(begin, end));
+              const msg = JSON.parse(fragments.join(""));
+              fragments.length = 0;
+              begin = end + 1;
+              if (msg.error) throw Error(msg.error);
+              if (msg.result) {
+                data = msg.result;
+                continue;
+              }
+              const item = msg.progress;
+              states.set(item.id, item);
+              showProgress();
+              if (item.score) {
+                data = {
+                  scores: schemes
+                    .map((id) => states.get(id)?.score)
+                    .filter(Boolean),
+                };
+                render(true);
+              }
+            }
+            if (begin < value.length) fragments.push(value.slice(begin));
+          }
+          if (!data?.results) throw Error("评测连接中断，请重试");
+        }
         render();
         $("status").textContent =
           "已完成 · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒";
       } catch (e) {
         $("status").textContent = e.message;
       } finally {
+        clearInterval(timer);
         controls.forEach((x) => (x.disabled = false));
       }
     };
