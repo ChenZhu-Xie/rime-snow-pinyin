@@ -27,6 +27,7 @@ import {
 	warmEngine,
 	nativeEvidence,
 	partitionWords,
+	laneCount,
 	wordQueue,
 } from "./lib/text-bench-native";
 
@@ -67,6 +68,19 @@ test("十方案共享展开等价于原始逐码遍历，重复读音保留首�
 		for (const word of words) expected[word] = [...new Set(expected[word])];
 		expect(expandRequests(s.schemaId, requests, lines)).toEqual(expected);
 		expect(requests["今天"]).toEqual(["abc", "abc"]);
+	}
+});
+test("分区数按方案成本、未核验词数和资源上限确定", () => {
+	for (const [schema, minimum] of [
+		["snow_qingyun", 64],
+		["snow_sipin", 40],
+		["snow_liandao", 24],
+		["snow_hepin", 24],
+	] as const) {
+		expect(laneCount(schema, 2 * minimum - 1, 4)).toBe(1);
+		expect(laneCount(schema, 2 * minimum, 4)).toBe(2);
+		expect(laneCount(schema, 512, 0)).toBe(1);
+		expect(laneCount(schema, 512, 3)).toBe(3);
 	}
 });
 test("同词备选码不可拆分，分区与请求顺序无关", () => {

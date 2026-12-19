@@ -115,6 +115,12 @@ async function queryBatch(
 		Object.keys(requests).map((word) => [word, merged[word]]),
 	);
 }
+export function laneCount(schema: string, words: number, limit: number) {
+	// Short Qingyun probes cost less than starting a second engine.
+	const perLane =
+		schema === "snow_qingyun" ? 64 : schema === "snow_sipin" ? 40 : 24;
+	return Math.max(1, Math.min(limit, Math.floor(words / perLane)));
+}
 export function nativeEvidence(
 	schema: string,
 	requests: Requests,
@@ -131,14 +137,7 @@ export function nativeEvidence(
 		for (const word of Object.keys(requests))
 			if (known.has(word)) result[word] = known.get(word)!;
 		if (Object.keys(missing).length) {
-			const lanes = ["snow_hedao", "snow_hepin", "snow_huandao"].includes(
-				schema,
-			)
-				? Math.max(
-						1,
-						Math.min(maxLanes, Math.floor(Object.keys(missing).length / 24)),
-					)
-				: 1;
+			const lanes = laneCount(schema, Object.keys(missing).length, maxLanes);
 			const fresh = await queryBatch(schema, missing, run, lanes);
 			Object.assign(result, fresh);
 			for (const [word, rows] of Object.entries(fresh)) known.set(word, rows);
