@@ -203,7 +203,8 @@ assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1,
 assert(candidates[1].comment:find("续 A", 1, true), "独立续码提示的首键突出显示")
 ctx.input = "b";ctx.caret_pos = 1;segment._end = 1;candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
+assert(candidates[1].text == "把我" and candidates[2].text == "并未" and candidates[3].text == "必先",
+  "reviewed short first is promoted, remaining mixed-bucket candidates preserve generated frequency order")
 ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxviW 续 E")
