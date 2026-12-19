@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { residentAudit } from "./lib/text-bench-boundaries";
@@ -13,7 +13,14 @@ import { generateAbbreviations } from "./固顶替代";
 import { analyze, resolveSchemes } from "./lib/text-bench";
 import { auditWords } from "./lib/text-bench-audit";
 import { buildLexicon, possibleWord } from "./lib/text-bench-lexicon";
-import { occupiedSingleCodes } from "./lib/benchmark-ranking";
+import { expandRequests } from "./lib/text-bench-expand";
+import {
+	readFixed,
+	dictionaries,
+	parseDictionaryLine,
+} from "./generate_full_benchmark_reports";
+import { rootPath } from "./lib/paths";
+import { occupiedSingleCodes, wordCodes } from "./lib/benchmark-ranking";
 import { ALL_BENCHMARK_SCHEMES } from "./lib/benchmark-schemes";
 import {
 	warmEngine,
@@ -22,6 +29,45 @@ import {
 	wordQueue,
 } from "./lib/text-bench-native";
 
+test("十方案共享展开等价于原始逐码遍历，重复读音保留首个顺序且不改输入", () => {
+	const singles = readFileSync(rootPath(dictionaries[0]), "utf8")
+		.split(/\r?\n/)
+		.map(parseDictionaryLine)
+		.filter((e) => !!e);
+	const lines = [
+		"今天\tjin1 tian1\t200",
+		"银行\tyin2 hang2\t100",
+		"银行\tyin2 xing2\t30",
+		"银行\tyin2 hang2\t100",
+		"佣金费率\tyong4 jin1 fei4 lv4\t30",
+	];
+	for (const s of ALL_BENCHMARK_SCHEMES) {
+		const fixed = readFixed(s.fixedFile);
+		const occupied = occupiedSingleCodes(s.id, singles);
+		const words = [
+			"今天",
+			"银行",
+			"佣金费率",
+			...[...fixed.values()]
+				.filter((x) => x.word.length >= 2)
+				.slice(0, 40)
+				.map((x) => x.word),
+		];
+		const requests = Object.fromEntries(
+			words.map((word) => [word, ["abc", "abc"]]),
+		);
+		const expected = structuredClone(requests);
+		for (const [code, { word }] of fixed) expected[word]?.push(code);
+		for (const line of lines) {
+			const e = parseDictionaryLine(line)!;
+			for (const { code } of wordCodes(s.id, e, occupied, fixed))
+				expected[e.word].push(code);
+		}
+		for (const word of words) expected[word] = [...new Set(expected[word])];
+		expect(expandRequests(s.schemaId, requests, lines)).toEqual(expected);
+		expect(requests["今天"]).toEqual(["abc", "abc"]);
+	}
+});
 test("同词备选码不可拆分，分区与请求顺序无关", () => {
 	const entries = Array.from({ length: 128 }, (_, i) => [
 		"测" + i,

@@ -1,5 +1,6 @@
 import { freemem } from "node:os";
 import { rootPath } from "./paths";
+import { expandRequests } from "./text-bench-expand";
 import { dictionary } from "./text-bench-dictionary";
 import type { Requests, Evidence } from "./text-bench-audit";
 
@@ -83,13 +84,18 @@ function start(schema: string, lane: number) {
 			try {
 				const merged: Evidence = {};
 				for (;;) {
-					const lines = Object.keys(requests).flatMap((word) =>
-						dictionary().lines(word),
-					);
+					const words = Object.keys(requests);
+					const expanded = words.length
+						? expandRequests(
+								schema,
+								requests,
+								words.flatMap((word) => dictionary().lines(word)),
+							)
+						: requests;
 					const evidence = await new Promise<Evidence>((resolve, reject) => {
 						const send = () => {
 							try {
-								child.send({ requests, lines });
+								child.send({ requests: expanded });
 								onReady?.();
 							} catch (error) {
 								reject(error);
@@ -99,11 +105,7 @@ function start(schema: string, lane: number) {
 						if (ready) send();
 					});
 					batch = undefined;
-					if (
-						!Object.keys(requests).every((word) =>
-							Array.isArray(evidence[word]),
-						)
-					)
+					if (!words.every((word) => Array.isArray(evidence[word])))
 						throw Error("核验结果不完整");
 					Object.assign(merged, evidence);
 					const more = next?.();
