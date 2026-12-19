@@ -68,7 +68,7 @@ interface SingleCharacterFirstChoiceAudit {
 	unresolvedExamples: string[];
 }
 
-function readFixed(file: string) {
+export function readFixed(file: string) {
 	const result = new Map<string, { word: string; source: SourceKind }>();
 	let section = "";
 	for (const line of readFileSync(join(root, file), "utf8").split(/\r?\n/)) {
@@ -94,7 +94,7 @@ function countUpper(str: string): number {
 	return [...str].filter((c) => /[A-Z]/u.test(c)).length;
 }
 
-function parseDictionaryLine(line: string) {
+export function parseDictionaryLine(line: string) {
 	if (!line.includes("\t") || line.startsWith("#")) return null;
 	const [word, reading, weightText] = line.split("\t");
 	if (!word || !reading || reading.startsWith("~")) return null;
@@ -126,7 +126,7 @@ function compareAlternative(a: Alternative, b: Alternative) {
 	);
 }
 
-const dictionaries = [
+export const dictionaries = [
 	"snow_pinyin.dict.yaml",
 	"snow_pinyin.base.dict.yaml",
 	"snow_pinyin.ext.dict.yaml",

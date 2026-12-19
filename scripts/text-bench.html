@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>冰雪 · 赛文评测</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #132d43;
+      font:
+        15px/1.6 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 32px 22px;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    small,
+    #status,
+    p {
+      color: #52697a;
+      font-size: 14px;
+    }
+    section {
+      margin-top: 20px;
+      background: white;
+      padding: 22px;
+      border: 1px solid #dfe6eb;
+      border-radius: 14px;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      margin: 12px 0 16px;
+      min-height: 158px;
+      resize: vertical;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd7de;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.8;
+      color: inherit;
+    }
+    button,
+    select,
+    label {
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 7px;
+      color: #24465b;
+      background: #fff;
+      border: 1px solid #ccd9e3;
+    }
+    button:hover,
+    label:hover {
+      background: #eff6fa;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    #go {
+      background: #075e65;
+      color: white;
+      padding: 9px 24px;
+      border: 0;
+      font-weight: 600;
+    }
+    #options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 18px;
+    }
+    label {
+      padding: 5px 10px;
+    }
+    label:has(:checked) {
+      background: #e5f5f2;
+      color: #00645d;
+      border-color: #75bbb1;
+    }
+    input {
+      accent-color: #06786d;
+      vertical-align: middle;
+      margin: 0 6px 2px 0;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin: 14px 0;
+    }
+    th,
+    td {
+      padding: 10px;
+      text-align: right;
+      border-bottom: 1px solid #e4eaef;
+    }
+    th {
+      font-size: 13px;
+      color: #536c7c;
+      background: #f5f8fa;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:nth-child(2),
+    td:nth-child(3) {
+      font-weight: bold;
+      color: #006d67;
+    }
+    article {
+      padding: 18px 0;
+      border-bottom: 1px solid #e0e8ec;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      gap: 4px 0;
+      width: max-content;
+      align-items: baseline;
+      font:
+        15px/1.75 Consolas,
+        monospace;
+    }
+    .grid span {
+      padding-right: 9px;
+      white-space: pre;
+    }
+    .grid b {
+      font: 14px system-ui;
+      color: #52697a;
+      padding-right: 18px;
+    }
+    .grid .char {
+      font: 600 17px/1.8 system-ui;
+    }
+    .grid .word {
+      color: #07736b;
+      font: 13px system-ui;
+      display: block;
+    }
+    .grid .pick,
+    #warn {
+      color: #ab4100;
+    }
+    #replay {
+      margin-top: 12px;
+    }
+    #more {
+      margin-top: 14px;
+    }
+    #status {
+      flex: 1;
+    }
+    #score p {
+      line-height: 1.9;
+    }
+    @media (max-width: 620px) {
+      main {
+        padding: 18px 10px;
+      }
+      section {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      nav {
+        gap: 6px;
+      }
+      button,
+      select {
+        padding: 6px 8px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>冰雪 · 赛文评测</h1>
+      <small>本机离线计算　/　优先无选重</small>
+    </header>
+    <section>
+      <div class="row">
+        <h2>赛文</h2>
+        <nav>
+          <small id="count"></small><button id="demo">填入示例</button
+          ><button id="clear">清空</button>
+        </nav>
+      </div>
+      <textarea
+        id="text"
+        maxlength="100000"
+        placeholder="粘贴中文赛文，保留原有标点和换行…"
+        aria-label="赛文"
+      ></textarea>
+      <h2>选择方案</h2>
+      <div id="options"></div>
+      <div class="row">
+        <span id="status" role="status"
+          >首次使用需为所选方案建立索引，可能需要几分钟。</span
+        ><button id="go">开始评测</button>
+      </div>
+    </section>
+    <div id="output" hidden>
+      <section id="score">
+        <h2>码长对比</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>本仓码长</th>
+                <th>小竹估算</th>
+                <th>本仓键 / 汉字</th>
+                <th>小竹键 / 全文</th>
+                <th>选重</th>
+                <th>空格减免</th>
+                <th>本仓 Shift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="warn"></p>
+        <p>
+          两列共用相同切分。本仓计汉字段尾确认，小竹计入标点、Shift
+          和换行，标点可顶屏时扣除确认键。<br />离线词频和固顶表推算候选，实际
+          Rime 排序、顶屏和 QQ 机器人成绩可能不同。
+        </p>
+      </section>
+      <section>
+        <div class="row">
+          <h2>逐句回放</h2>
+          <nav>
+            <select id="mode" aria-label="回放口径">
+              <option value="ours">本仓</option>
+              <option value="xiaozhu">小竹估算</option></select
+            ><button id="save">导出文本</button
+            ><button id="json">导出 JSON</button>
+          </nav>
+        </div>
+        <p>
+          绿色为切分词，编码与词首对齐。_ 表示确认空格，[2]
+          等表示选重键。标点在本仓回放中仅作定位。
+        </p>
+        <div id="replay"></div>
+        <button id="more">显示更多</button>
+      </section>
+    </div>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id),
+      input = $("text");
+    let data,
+      cursor = 0;
+    function node(parent, tag, text, cls = "") {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      el.className = cls;
+      parent.append(el);
+      return el;
+    }
+    function update() {
+      $("count").textContent =
+        (input.value.match(/\p{Script=Han}/gu) || []).length + " 汉字";
+      $("output").hidden = true;
+    }
+    input.oninput = update;
+    $("clear").onclick = () => {
+      input.value = "";
+      update();
+      input.focus();
+    };
+    $("demo").onclick = async () => {
+      input.value = (await (await fetch("/example")).text()).trim();
+      update();
+    };
+    for (const s of await (await fetch("/api/schemes")).json()) {
+      const label = node($("options"), "label", ""),
+        box = node(label, "input", "");
+      box.type = "checkbox";
+      box.value = s.id;
+      box.checked = ["snow_sipin", "snow_liandao"].includes(s.id);
+      label.append(s.name);
+      box.onchange = update;
+    }
+    update();
+    function render() {
+      const body = document.querySelector("tbody");
+      body.replaceChildren();
+      $("warn").textContent = "";
+      for (const r of data.scores) {
+        const tr = node(body, "tr", ""),
+          a = r.ours,
+          b = r.xiaozhu;
+        for (const x of [
+          r.name,
+          a.mean?.toFixed(4) ?? "—",
+          b.mean?.toFixed(4) ?? "—",
+          a.keys + " / " + a.characters,
+          b.keys + " / " + b.characters,
+          r.selections,
+          b.removed,
+          a.shifts,
+        ])
+          node(tr, "td", x);
+        if (r.missing.length)
+          $("warn").textContent +=
+            r.name + " 缺字 " + r.missing.join("") + "，仅列已知按键。 ";
+      }
+      $("output").hidden = false;
+      reset();
+    }
+    function reset() {
+      cursor = 0;
+      $("replay").replaceChildren();
+      more();
+    }
+    function more() {
+      const lines = data.results[0].sentences,
+        end = Math.min(cursor + 40, lines.length);
+      for (; cursor < end; cursor++) {
+        const text = lines[cursor].text;
+        if (text === "\n") continue;
+        const article = node($("replay"), "article", ""),
+          grid = node(article, "div", "", "grid");
+        function cell(row, col, span, tag, text, cls) {
+          const el = node(grid, tag, text, cls);
+          el.style.gridRow = row;
+          el.style.gridColumn = col + 2 + " / span " + span;
+          return el;
+        }
+        cell(1, -1, 1, "b", "原文");
+        Array.from(text).forEach((c, i) => cell(1, i, 1, "span", c, "char"));
+        data.results.forEach((r, j) => {
+          const row = j + 2;
+          cell(row, -1, 1, "b", r.name);
+          for (const t of r.sentences[cursor].tokens) {
+            const el = cell(
+              row,
+              t.start,
+              Array.from(t.word).length,
+              "span",
+              "",
+              t.rank > 1 ? "pick" : "",
+            );
+            node(el, "small", t.word, "word");
+            el.append(
+              t.code +
+                (($("mode").value === "ours" ? t.space : t.botSpace)
+                  ? "_"
+                  : ""),
+            );
+          }
+        });
+      }
+      $("more").hidden = cursor >= lines.length;
+    }
+    $("more").onclick = more;
+    $("mode").onchange = reset;
+    function download(text, ext) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([text], { type: "text/plain;charset=utf-8" }),
+      );
+      a.download = "冰雪赛文." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    $("save").onclick = () =>
+      download(
+        data.model +
+          "\n" +
+          document.querySelector("table").innerText +
+          "\n\n" +
+          $("mode").selectedOptions[0].text +
+          "\n" +
+          data[$("mode").value],
+        "txt",
+      );
+    $("json").onclick = () => download(JSON.stringify(data), "json");
+    $("go").onclick = async () => {
+      const schemes = Array.from(
+          document.querySelectorAll("input:checked"),
+          (x) => x.value,
+        ),
+        start = performance.now();
+      $("output").hidden = true;
+      $("status").textContent = "正在评测，首次构建索引可能需要几分钟…";
+      const controls = document.querySelectorAll("input,textarea,button");
+      controls.forEach((x) => (x.disabled = true));
+      try {
+        const r = await fetch("/api/bench", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: input.value, schemes }),
+        });
+        data = await r.json();
+        if (!r.ok) throw Error(data.error);
+        render();
+        $("status").textContent =
+          "已完成 · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒";
+      } catch (e) {
+        $("status").textContent = e.message;
+      } finally {
+        controls.forEach((x) => (x.disabled = false));
+      }
+    };
+  </script>
+</html>

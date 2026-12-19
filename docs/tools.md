@@ -7,6 +7,7 @@
 | 各级固顶选优与生成 | `scripts/align-fixed-with-sipin.ts`、`固顶编译器.ts`、`固顶选优策略.ts`、`lib/current-fixed-characters.ts`、`lib/three-key-fixed.ts` |
 | 声辅单字、声辅辅词及简词唯一分配 | `scripts/lib/shengbi.ts`、`shengbi-words.ts`、`shortcut-allocation.ts`、`shortcut-preference.ts` |
 | 固顶替代比较与语料证据生成 | `scripts/分析神韵固顶替代.ts`、`scripts/生成神韵固顶证据.ts` |
+| [任意赛文离线评测、网页和机器人接口](text-bench.md) | `bun scripts/text-bench.ts` |
 | 当前 5500 字真实按键评测与独立回放 | `scripts/run-5500-benchmark.ts`、`scripts/experiments/run-current-5500.ps1` |
 | 最优切分、选重优先、标点和后继边界 | `scripts/lib/benchmark-paths.ts`、`benchmark-selection.ts`、`benchmark-brackets.ts`、`benchmark-replay.ts` |
 | 赛文候选枚举与路径报告 | `scripts/generate_full_benchmark_reports.ts`、`scripts/experiments/benchmark-long-corpus.ts` |

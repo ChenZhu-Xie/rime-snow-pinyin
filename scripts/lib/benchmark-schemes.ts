@@ -319,7 +319,20 @@ export function suffixOutputCodes(
 			];
 }
 
+const soundCache = new Map<BenchmarkSchemeId, Map<string, string[]>>();
 function soundCodes(scheme: BenchmarkScheme, syllable: string): string[] {
+	let cache = soundCache.get(scheme.id);
+	if (!cache) soundCache.set(scheme.id, (cache = new Map()));
+	let codes = cache.get(syllable);
+	if (!codes)
+		cache.set(syllable, (codes = computeSoundCodes(scheme, syllable)));
+	return codes;
+}
+
+function computeSoundCodes(
+	scheme: BenchmarkScheme,
+	syllable: string,
+): string[] {
 	if (scheme.soundLayout === "liandao") {
 		const code = liandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
 		return /^[a-z]{2}$/u.test(code) ? [code] : [];

@@ -68,22 +68,24 @@ export function renderBenchmarkReplays(
 ): string {
 	const characters = [...text];
 	const positions = new Array<number>(characters.length + 1).fill(0);
-	for (let index = 0; index < characters.length; index += 1)
-		positions[index + 1] = positions[index] + width(characters[index]) + 1;
-	let changed = true;
-	while (changed) {
-		changed = false;
-		for (const { replay } of schemes) {
-			for (let index = 0; index + 1 < replay.length; index += 1) {
-				const [leftStart, leftCode] = replay[index];
-				const [rightStart] = replay[index + 1];
-				const required = positions[leftStart] + width(leftCode) + 1;
-				if (positions[rightStart] >= required) continue;
-				const delta = required - positions[rightStart];
-				for (let offset = rightStart; offset < positions.length; offset += 1)
-					positions[offset] += delta;
-				changed = true;
-			}
+	// All spacing constraints point right. Resolve each column once, even on unbroken text.
+	const cursors = schemes.map(() => 0);
+	for (let i = 0; i < characters.length; i++) {
+		positions[i + 1] = Math.max(
+			positions[i + 1],
+			positions[i] + width(characters[i]) + 1,
+		);
+		for (let j = 0; j < schemes.length; j++) {
+			const { replay } = schemes[j];
+			const k = cursors[j];
+			if (replay[k]?.[0] !== i) continue;
+			cursors[j]++;
+			const next = replay[k + 1]?.[0];
+			if (next !== undefined)
+				positions[next] = Math.max(
+					positions[next],
+					positions[i] + width(replay[k][1]) + 1,
+				);
 		}
 	}
 	const place = (items: ReadonlyArray<BenchmarkReplayToken>) => {

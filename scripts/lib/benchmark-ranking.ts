@@ -75,7 +75,7 @@ function singleMainCode(
 	)?.code;
 }
 
-function occupiedSingleCodes(
+export function occupiedSingleCodes(
 	scheme: BenchmarkSchemeId,
 	entries: BenchmarkDictionaryEntry[],
 ): Set<string> {
@@ -89,7 +89,7 @@ function occupiedSingleCodes(
 	return occupied;
 }
 
-function wordCodes(
+export function wordCodes(
 	scheme: BenchmarkSchemeId,
 	entry: BenchmarkDictionaryEntry,
 	occupied: ReadonlySet<string>,
@@ -162,7 +162,9 @@ function uniquePath(codes: string[]): string[] {
 	);
 }
 
-function addTopCandidate(
+const compareWords = new Intl.Collator("zh-CN").compare;
+
+export function addTopCandidate(
 	top: Map<string, Array<{ word: string; weight: number }>>,
 	code: string,
 	entry: BenchmarkDictionaryEntry,
@@ -178,14 +180,13 @@ function addTopCandidate(
 	}
 	candidates.sort(
 		(left, right) =>
-			right.weight - left.weight ||
-			left.word.localeCompare(right.word, "zh-CN"),
+			right.weight - left.weight || compareWords(left.word, right.word),
 	);
 	if (candidates.length > 10) candidates.length = 10;
 	top.set(code, candidates);
 }
 
-function postponedCandidates(
+export function postponedCandidates(
 	path: string[],
 	top: ReadonlyMap<string, Array<{ word: string; weight: number }>>,
 	fixed: ReadonlyMap<string, { word: string }>,

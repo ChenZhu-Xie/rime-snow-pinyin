@@ -18,6 +18,10 @@ desktop-shortcuts *args:
 package *args:
     bun scripts/package-release.ts {{args}}
 
+# 跨平台离线赛文评测，默认启动本地网页。
+text-bench *args:
+    bun scripts/text-bench.ts {{args}}
+
 # 当前十二方案：真实后继边界、段尾确认与独立回放；按输入摘要自动恢复。
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}
