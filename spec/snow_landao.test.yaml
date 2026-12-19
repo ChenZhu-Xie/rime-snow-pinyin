@@ -59,6 +59,20 @@ script: |
   end
 
 deploy:
+  postpone_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: dj
+        assert: cand[1].text == "躲"
+      # 「多」让位给声辅 du 后，应由新候选「朵」接替「躲」。
+      - send: dju
+        assert: (cand[1].text == "朵" and cand[2].text == "躲" and has("多")) or error(failure_probe())
+      - send: "dju{BackSpace}"
+        assert: cand[1].text == "躲"
+      - send: "dju{BackSpace}u"
+        assert: cand[1].text == "朵"
   marginal_syllables:
     patch:
       translator/enable_user_dict: false

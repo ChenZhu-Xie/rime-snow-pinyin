@@ -47,6 +47,20 @@ script: |
   end
 
 deploy:
+  postpone_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: fk
+        assert: cand[1].text == "之"
+      # 「只」让位给声辅 fo 后，旧首选「之」也不能重新升回首位。
+      - send: fko
+        assert: (cand[1].text == "痣" and cand[2].text == "之" and has("只")) or error(failure_probe())
+      - send: "fko{BackSpace}"
+        assert: cand[1].text == "之"
+      - send: "fko{BackSpace}o"
+        assert: cand[1].text == "痣"
   marginal_syllables:
     patch:
       translator/enable_user_dict: false

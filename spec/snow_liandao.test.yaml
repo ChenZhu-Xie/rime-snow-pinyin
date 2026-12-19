@@ -48,6 +48,20 @@ script: |
   end
 
 deploy:
+  postpone_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: dp
+        assert: cand[1].text == "队"
+      # 「对」让位给声辅 da 后，应由新候选「怼」接替「队」。
+      - send: dpa
+        assert: (cand[1].text == "怼" and cand[2].text == "队" and has("对")) or error(failure_probe())
+      - send: "dpa{BackSpace}"
+        assert: cand[1].text == "队"
+      - send: "dpa{BackSpace}a"
+        assert: cand[1].text == "怼"
   marginal_syllables:
     patch:
       translator/enable_user_dict: false

@@ -53,12 +53,8 @@ function filter.init(env)
     env.known_short_pairs = {}
     env.postpone_sbb_in_standard = config.get_bool
         and config:get_bool("translator/postpone_sbb_in_standard") or false
-    env.shortcut_owners = shortcut_priority.load(env.engine.schema.schema_id)
-    env.base_shortcut_owners = env.shortcut_owners
-    if config.get_bool and config:get_bool("translator/enable_schema_user_dict") and snow.get_db then
-      env.user_dict_name = config:get_string("translator/user_dict_name") or id
-      env.user_dict = snow.get_db(env.user_dict_name)
-    end
+    -- 与前后两次简码让位共用完整初始化，包含一简及其用户覆盖。
+    shortcut_priority.init(env)
     local initials = config:get_string("speller/initials") or ""
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]+$"
   end
@@ -126,6 +122,33 @@ end
 ---@param input string
 ---@param env PostponeEnv
 function filter.finalize(postponed_candidates, regular_candidates, final_table, input, env)
+  -- 历史首选的重排也不能把声笔字或声辅辅简词重新推回禁用路径的首位；
+  -- 先确定实际展示首选，再记录码长，避免下一次补辅沿用错误的首选历史。
+  if env.is_21x21 then
+    local state = short_codes_store.resolve(env)
+    env.short_state = state
+    env.hard_short_codes = state.short_codes
+  elseif env.is_21x26 and shortcut_priority.resolve then
+    env.shortcut_owners = shortcut_priority.resolve(env)
+  end
+  ---@param candidate Candidate
+  ---@return boolean
+  local function needs_postponing(candidate)
+    if env.hard_short_codes ~= nil and short_character.needs_postponing(
+        candidate, input, env.engine.context, env.hard_short_codes, env.postpone_sbb_in_standard) then
+      return true
+    end
+    if env.short_state and env.short_state.removed_default_sbb
+        and env.short_state.removed_default_sbb[candidate.text] then
+      return false
+    end
+    return shortcut_priority.needs_postponing(
+      candidate, input, env.engine.context, env.shortcut_owners, env.postpone_sbb_in_standard)
+  end
+  -- 先从新候选中选出无需简码让位的首选，避免合并后又把旧首选抬回首位。
+  if final_table[1].text == snow.placeholder then
+    shortcut_order.protect(regular_candidates, needs_postponing, nil)
+  end
   ---@type Candidate[]
   local merged_candidates = { regular_candidates[1] }
   table.sort(postponed_candidates, function(a, b)
@@ -144,27 +167,7 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
       merged_index = merged_index + 1
     end
   end
-  -- 历史首选的重排也不能把声笔字或声辅辅简词重新推回禁用路径的首位；
-  -- 先确定实际展示首选，再记录码长，避免下一次补辅沿用错误的首选历史。
-  if env.is_21x21 then
-    local state = short_codes_store.resolve(env)
-    env.short_state = state
-    env.hard_short_codes = state.short_codes
-  elseif env.is_21x26 and shortcut_priority.resolve then
-    env.shortcut_owners = shortcut_priority.resolve(env)
-  end
-  shortcut_order.protect(final_table, function(candidate)
-    if env.hard_short_codes ~= nil and short_character.needs_postponing(
-        candidate, input, env.engine.context, env.hard_short_codes, env.postpone_sbb_in_standard) then
-      return true
-    end
-    if env.short_state and env.short_state.removed_default_sbb
-        and env.short_state.removed_default_sbb[candidate.text] then
-      return false
-    end
-    return shortcut_priority.needs_postponing(
-      candidate, input, env.engine.context, env.shortcut_owners, env.postpone_sbb_in_standard)
-  end, snow.placeholder)
+  shortcut_order.protect(final_table, needs_postponing, snow.placeholder)
   local first = final_table[1]
   record(first, input, env)
   publish(env)

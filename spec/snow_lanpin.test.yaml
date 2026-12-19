@@ -66,6 +66,20 @@ script: |
   end
 
 deploy:
+  postpone_shortcut_priority:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: df
+        assert: cand[1].text == "第"
+      # 「地」让位给声辅 do 后，应由新候选「帝」接替「第」。
+      - send: dfa
+        assert: (cand[1].text == "帝" and cand[2].text == "第" and has("地")) or error(failure_probe())
+      - send: "dfa{BackSpace}"
+        assert: cand[1].text == "第"
+      - send: "dfa{BackSpace}a"
+        assert: cand[1].text == "帝"
   marginal_syllables:
     patch:
       translator/enable_user_dict: false
