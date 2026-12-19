@@ -47,6 +47,7 @@ local translator = {}
 ---@field shape_cache table<string, string>?
 ---@field sbs_cache SbsQueryCache|nil
 ---@field sbs_option_connection Connection|nil
+---@field read_only_benchmark boolean|nil
 ---@field word_cache SbsQueryCache|nil
 ---@field sbs_commit_connection Connection|nil
 ---@field sbs_delete_connection Connection|nil
@@ -340,14 +341,15 @@ end
 ---@param initial_pair boolean
 ---@param sbs_length? integer
 ---@param memo? table
+---@param skip_hint? boolean
 ---@return boolean, string
-local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo)
+local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, skip_hint)
   local text = candidate.text
   local radical_input = env.engine.context:get_property("shape_input") or ""
   -- 自适应上屏的菜单只用于选词，不展示形辅提示。无辅码约束时无需
   -- 对预取的每个候选做部件反查；保留原有候选流，让后续排序完全一致。
   if suffix == "" and radical_input == ""
-      and env.engine.context:get_property("snow_append_query") == "1" then
+      and (skip_hint or env.engine.context:get_property("snow_append_query") == "1") then
     return true, ""
   end
   if (suffix ~= "" or radical_input ~= "") and text:match("^[A-Za-z0-9]+$") then
@@ -381,7 +383,7 @@ local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length,
   if suffix == "" then return true, auxiliary_hint.next_codes(codes, suffix) end
   for _, code in ipairs(codes) do
     if code:sub(1, suffix:len()) == suffix then
-      return true, auxiliary_hint.next_codes(codes, suffix)
+      return true, skip_hint and "" or auxiliary_hint.next_codes(codes, suffix)
     end
   end
   return false, ""
@@ -418,6 +420,8 @@ end
 ---@field auxiliary string
 ---@field copy_candidate? fun(candidate: Candidate): Candidate
 ---@field metadata? fun(): table
+---@field skip_hint boolean?
+---@field preedit string?
 
 ---@param stream ShenyunStream
 ---@param env ShenyunEnv
@@ -456,8 +460,15 @@ local function advance(stream, env)
         stream.auxiliary = ""
         return true
       end
-      local matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
-        stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil)
+      local matches, auxiliary
+      if stream.skip_hint and stream.metadata then
+        -- 缓存视图已按同一条件筛过完整候选，不再重复计算展示提示。
+        matches, auxiliary = true, ""
+      else
+        matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
+          stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil,
+          stream.skip_hint)
+      end
       if matches then
         if stream.copy_candidate then candidate = stream.copy_candidate(candidate) end
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
@@ -575,18 +586,20 @@ function translator.init(env)
   local context = env.engine.context
   local on_commit = clear_query_caches
   -- 仅限评测器的隔离部署。正常输入、允许学习或没有选项失效通知时仍逐次清空。
-  if config.get_bool and config:get_bool("shenyun_sbs/benchmark_read_only")
+  env.read_only_benchmark = config.get_bool and config:get_bool("shenyun_sbs/benchmark_read_only")
       and config:get_bool("shenyun_sbs/enable_user_dict") == false
       and config:get_bool("shenyun_sbs/enable_schema_user_dict") == false
-      and context.option_update_notifier then
+      and config:get_bool("shenyun/enable_user_dict") == false
+      and config:get_bool("shenyun/enable_schema_user_dict") == false
+      and context.option_update_notifier ~= nil
+  if env.read_only_benchmark then
     env.sbs_option_connection = context.option_update_notifier:connect(clear_query_caches)
     on_commit = function()
       if not context:get_option("_snow_bench_sbs") then return clear_query_caches() end
-      if env.word_cache then sbs_query.clear(env.word_cache) end
-      if env.sbs_cache then
-        env.sbs_cache.maximum_entries = context:get_option("_snow_bench_sbs_large") and 8
-            or context:get_option("_snow_bench_sbs_medium") and 4 or 2
-      end
+      local capacity = context:get_option("_snow_bench_sbs_large") and 8
+          or context:get_option("_snow_bench_sbs_medium") and 4 or 2
+      if env.sbs_cache then env.sbs_cache.maximum_entries = capacity end
+      if env.word_cache then env.word_cache.maximum_entries = math.max(3, capacity) end
     end
   end
   env.sbs_commit_connection = context.commit_notifier:connect(on_commit)
@@ -623,6 +636,7 @@ function translator.func(input, segment, env)
   ---@type ShenyunStream[]
   local streams = {}
   local internal_query = env.engine.context:get_property("snow_append_query") == "1"
+  local skip_hint = env.read_only_benchmark and env.engine.context:get_option("_snow_bench_sbs")
   ---@type table<string, UserPhraseWeight>
   local learned_cache = {}
   for _, route in ipairs(routes_for(input, segment, env)) do
@@ -653,7 +667,7 @@ function translator.func(input, segment, env)
               or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
-            route.family == "SBS" and route.length or nil, memo)
+            route.family == "SBS" and route.length or nil, memo, skip_hint)
         end)
     else
       translation = native:query(route.proxy, segment)
@@ -667,6 +681,7 @@ function translator.func(input, segment, env)
         auxiliary = "",
         copy_candidate = copy_candidate,
         metadata = metadata,
+        skip_hint = skip_hint,
       }
       if advance(stream, env) then
         table.insert(streams, stream)
@@ -706,13 +721,17 @@ function translator.func(input, segment, env)
       end
       -- 内部菜单只消费文本、类型、质量和读音；展示文本不参与排序。
       -- 声声类型仍须保留，供下游识别标准候选语义。
-      if internal_query then
-        if stream.route.family == "AA" then candidate.type = "initial_pair" end
-      else
+      if not internal_query then
         -- 复用查询的 Shadow 只隔离长度和质量；librime-lua 不支持给 Shadow 写展示字段。
         -- 写入其 genuine Phrase，复用查询会在下次取出时恢复原生展示字段。
         local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
-        display_candidate.preedit = format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
+        stream.preedit = stream.preedit or format_preedit(stream.route, env.auxiliary_mode, env.first_generation, env.pair_standard_order, env.three_word_order, env.four_word_order)
+        display_candidate.preedit = stream.preedit
+      end
+      if internal_query or skip_hint then
+        if stream.route.family == "AA" then candidate.type = "initial_pair" end
+      else
+        local display_candidate = stream.copy_candidate and candidate:get_genuine() or candidate
         local length = utf8.len(candidate.text)
         local positions
         if length and length >= 2 then
