@@ -551,7 +551,7 @@ export class RimeCandidateOracle {
 				return JSON.stringify([
 					new DataView(context.buffer).getInt32(8, true),
 					preedit ? String(new CString(preedit)) : "",
-					this.readCandidates(),
+					this.contextCandidates(context),
 				]);
 			} finally {
 				this.library.symbols.RimeFreeContext(context);
@@ -847,26 +847,26 @@ export class RimeCandidateOracle {
 		return result;
 	}
 
+	// Decode the same page as the preedit before the caller frees its context.
+	private contextCandidates(context: Uint8Array): string[] {
+		const p = ptr(context),
+			count = read.i32(p, 48),
+			list = read.ptr(p, 56);
+		const result: string[] = [];
+		for (let i = 0; i < count; i++)
+			result.push(String(new CString(read.ptr(list, i * 24))));
+		return result;
+	}
 	private readCandidates(decode = true): string[] {
 		const context = new Uint8Array(88);
 		new DataView(context.buffer).setInt32(0, 84, true);
-		const result: string[] = [];
-		if (this.library.symbols.RimeGetContext(this.session, context)) {
-			// RimeGetContext must still materialize the page on every key.
-			try {
-				if (!decode) return result;
-				const contextPointer = ptr(context);
-				const count = read.i32(contextPointer, 48);
-				const list = read.ptr(contextPointer, 56);
-				for (let index = 0; index < count; index += 1) {
-					const text = read.ptr(list, index * 24);
-					result.push(String(new CString(text)));
-				}
-			} finally {
-				this.library.symbols.RimeFreeContext(context);
-			}
+		// RimeGetContext must still materialize the page on every key.
+		if (!this.library.symbols.RimeGetContext(this.session, context)) return [];
+		try {
+			return decode ? this.contextCandidates(context) : [];
+		} finally {
+			this.library.symbols.RimeFreeContext(context);
 		}
-		return result;
 	}
 
 	close(): void {
@@ -890,6 +890,7 @@ export class RimeCandidateOracle {
 		boundaryStartHits: number;
 		previewConfirmationHits: number;
 		previewExtensionHits: number;
+		previewSelectionHits: number;
 	} {
 		return {
 			hits: this.cacheHits,
@@ -899,6 +900,7 @@ export class RimeCandidateOracle {
 			boundaryStartHits: this.boundaryStartHits,
 			previewConfirmationHits: this.preview.hits,
 			previewExtensionHits: this.preview.extensionHits,
+			previewSelectionHits: this.preview.selectionHits,
 		};
 	}
 

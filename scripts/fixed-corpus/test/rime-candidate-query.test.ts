@@ -105,6 +105,62 @@ test("只在同一前缀缓存中续按字母，独立复查必须重输", () =>
 	runner.query("aBcde", driver, () => {}, true, true);
 	assert.equal(events[0], "clear");
 });
+test("同一缓存的选重键直接续按，保留真实提交和未提交两种结果", () => {
+	for (const key of "23890") {
+		const { driver, events } = previewDriver();
+		let pending = "";
+		const selectDriver = {
+			...driver,
+			processKey(code: number) {
+				driver.processKey(code);
+				if (code === key.charCodeAt(0) && key !== "0") pending = "选" + key;
+			},
+			takeCommit() {
+				const value = pending;
+				pending = "";
+				return value || driver.takeCommit();
+			},
+		};
+		const preview = new RimeCandidatePreview(),
+			prefixes: string[] = [];
+		const observe = (prefix: string) => prefixes.push(prefix);
+		preview.query("aB", selectDriver, observe, true, true);
+		events.length = 0;
+		const selected = preview.query(
+			"aB" + key,
+			selectDriver,
+			observe,
+			true,
+			true,
+		);
+		assert.deepEqual(events, [key]);
+		assert.deepEqual(prefixes, ["a", "aB", "aB" + key]);
+		assert.equal(preview.selectionHits, 1);
+		assert.equal(preview.hits, 0);
+		assert.deepEqual(selected, queryRimeCandidates("aB" + key, selectDriver));
+		assert.equal(selected.commit, key === "0" ? "" : "选" + key);
+	}
+});
+test("独立复查、缓存切换、非选重数字及预览失效都不能续按选重", () => {
+	for (const [code, prior, current, reuse, reset] of [
+		["ab2", true, false, true, false],
+		["ab2", false, true, true, false],
+		["ab2", true, true, false, false],
+		["ab2", true, true, true, true],
+		["ab1", true, true, true, false],
+		["ab22", true, true, true, false],
+		["ac2", true, true, true, false],
+	] as const) {
+		const { driver, events } = previewDriver(),
+			runner = new RimeCandidatePreview();
+		runner.query("ab", driver, () => {}, true, prior);
+		if (reset) runner.invalidate();
+		events.length = 0;
+		runner.query(code, driver, () => {}, reuse, current);
+		assert.equal(events[0], "clear");
+		assert.equal(runner.selectionHits, 0);
+	}
+});
 test("失效、非字母码、提前提交、不同前缀和对照模式均重输", () => {
 	for (const [code, next, invalidate, reuse] of [
 		["ab", "ab ", true, true],

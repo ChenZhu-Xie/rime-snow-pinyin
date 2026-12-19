@@ -11,6 +11,7 @@ export class RimeCandidatePreview {
 	private code: string | undefined;
 	hits = 0;
 	extensionHits = 0;
+	selectionHits = 0;
 	private recorded = false;
 	invalidate(): void {
 		this.code = undefined;
@@ -24,19 +25,20 @@ export class RimeCandidatePreview {
 		recordPrefixes = false,
 	): ReturnType<typeof queryRimeCandidates> {
 		const previous = this.code;
-		const extend =
+		const continuation =
 			recordPrefixes &&
 			this.recorded &&
 			previous !== undefined &&
 			code.length === previous.length + 1 &&
-			code.startsWith(previous) &&
-			/[a-zA-Z]$/.test(code);
+			code.startsWith(previous);
+		const extend = continuation && /[a-zA-Z]$/.test(code);
+		const select = continuation && /[23890]$/.test(code);
 		this.invalidate();
 		let result: ReturnType<typeof queryRimeCandidates>;
 		if (
 			reuse &&
 			previous !== undefined &&
-			(code === previous + " " || extend)
+			(code === previous + " " || extend || select)
 		) {
 			if (driver.takeCommit() !== "")
 				throw new Error(`确认前有未消费的上屏文本：${code}`);
@@ -51,6 +53,7 @@ export class RimeCandidatePreview {
 			};
 			observePrefix?.(code, { ...result, candidates: [...result.candidates] });
 			if (extend) this.extensionHits++;
+			else if (select) this.selectionHits++;
 			else this.hits++;
 		} else result = queryRimeCandidates(code, driver, observePrefix);
 		if (
