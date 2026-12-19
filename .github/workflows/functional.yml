@@ -15,6 +15,10 @@ on:
         description: 只运行移动皮肤、键位图与相关静态检查
         type: boolean
         default: false
+      skip_macos_validation:
+        description: 用户明确豁免时跳过 macOS 验证，仍保留 Windows 和 Linux
+        type: boolean
+        default: false
       skin_os:
         description: 皮肤任务只验证指定 runner；空值运行完整跨平台矩阵
         type: string
@@ -145,6 +149,7 @@ jobs:
           lua5.4 spec/desktop_shortcuts.test.lua
           bun scripts/generate-append-shi.ts --check
           bun scripts/generate-brackets.ts --check
+          bun test ./scripts/generate-brackets.test.ts ./scripts/fixed-corpus/test/benchmark-brackets.test.ts
           bun test ./scripts/generate-append-shi.test.ts
           bun scripts/generate-connectors.ts --check
           bun test ./scripts/generate-connectors.test.ts
@@ -203,7 +208,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ inputs.skin_os != '' && fromJSON(format('["{0}"]', inputs.skin_os)) || fromJSON('["ubuntu-24.04","windows-latest","macos-15-intel","macos-15"]') }}
+        os: ${{ inputs.skin_os != '' && fromJSON(format('["{0}"]', inputs.skin_os)) || inputs.skip_macos_validation && fromJSON('["ubuntu-24.04","windows-latest"]') || fromJSON('["ubuntu-24.04","windows-latest","macos-15-intel","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: 获取代码

@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { load } from "js-yaml";
 import { ROOT } from "./lib/paths";
 
 const read = (file: string) =>
@@ -144,9 +145,57 @@ test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	expect(workflow).toContain(
 		"needs: [functional, latency, keymap-helper, chaoyue]",
 	);
+	expect(workflow).toContain("needs: [functional, chaoyue, keymap-helper]");
 	expect(workflow).toContain(
 		"github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name",
 	);
+});
+
+test("手动发布默认完整验证，明确免验 macOS 时仍保留其他平台与三平台构建", () => {
+	const release = load(read(".github/workflows/release.yml")) as any;
+	const functional = load(read(".github/workflows/functional.yml")) as any;
+	expect(
+		release.on.workflow_dispatch.inputs.skip_macos_validation.default,
+	).toBe(false);
+	expect(functional.on.workflow_call.inputs.skip_macos_validation.default).toBe(
+		false,
+	);
+	expect(release.jobs.functional.with.skip_macos_validation).toBe(
+		"${{ github.event_name == 'workflow_dispatch' && inputs.skip_macos_validation }}",
+	);
+	const expression = functional.jobs.keymaps.strategy.matrix.os.replace(
+		/^\$\{\{\s*|\s*\}\}$/g,
+		"",
+	);
+	const select = new Function(
+		"inputs",
+		"fromJSON",
+		"format",
+		`return (${expression});`,
+	);
+	const matrix = (skip_macos_validation: boolean, skin_os = "") =>
+		select(
+			{ skip_macos_validation, skin_os },
+			JSON.parse,
+			(template: string, value: string) => template.replace("{0}", value),
+		);
+	expect(matrix(false)).toEqual([
+		"ubuntu-24.04",
+		"windows-latest",
+		"macos-15-intel",
+		"macos-15",
+	]);
+	expect(matrix(true)).toEqual(["ubuntu-24.04", "windows-latest"]);
+	expect(matrix(true, "windows-latest")).toEqual(["windows-latest"]);
+	expect(
+		release.jobs["keymap-helper"].strategy.matrix.include.map(
+			(entry: any) => entry.output,
+		),
+	).toEqual([
+		"snow-keymap-windows.exe",
+		"snow-keymap-macos",
+		"snow-keymap-linux",
+	]);
 });
 
 test("主包、extra、完整版及三前端皮肤随八个附件同步到明确的双端 fork", () => {
@@ -206,8 +255,13 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 	expect(workflow).toContain("scripts/benchmark-latency*.ts");
 	expect(workflow).toContain("scripts/version*.ts");
 	expect(workflow).toContain(".github/workflows/**");
+	expect(workflow).toContain("scripts/generate-brackets.ts");
+	expect(workflow).toContain("scripts/generate-brackets.test.ts");
 
 	const functional = read(".github/workflows/functional.yml");
+	expect(functional).toContain(
+		"bun test ./scripts/generate-brackets.test.ts ./scripts/fixed-corpus/test/benchmark-brackets.test.ts",
+	);
 	for (const schema of [
 		"snow_sipin",
 		"snow_lanpin",

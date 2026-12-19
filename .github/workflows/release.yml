@@ -8,6 +8,10 @@ on:
         description: 覆盖附件的既有 Release 标签（标签本身不会移动）
         required: true
         type: string
+      skip_macos_validation:
+        description: 仅在用户明确豁免时跳过 macOS 验证，仍构建三平台 helper
+        type: boolean
+        default: false
 
 name: 发布
 
@@ -18,8 +22,11 @@ jobs:
   functional:
     name: 发布前功能门禁
     uses: ./.github/workflows/functional.yml
+    with:
+      skip_macos_validation: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_macos_validation }}
   latency:
     name: 发布前性能门禁
+    needs: [functional, chaoyue, keymap-helper]
     uses: ./.github/workflows/latency.yml
   chaoyue:
     name: 鸿蒙超越安装包与交叉内核门禁
@@ -143,6 +150,19 @@ jobs:
       - name: 打包预览安装包
         run: |
           zip -r snow-pinyin-build.zip build lua *.txt
+      - name: 保存八个发布附件与构建来源
+        run: |
+          git rev-parse HEAD > release-source.txt
+          sha256sum ./*.zip > release-sha256.txt
+      - name: 保留本轮正式附件
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packages-${{ github.sha }}
+          path: |
+            *.zip
+            release-source.txt
+            release-sha256.txt
+          if-no-files-found: error
       - name: 读取标签中的发布说明
         if: github.event_name == 'push'
         run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md
@@ -169,8 +189,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          SKIP_MACOS_VALIDATION: ${{ inputs.skip_macos_validation }}
         run: |
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          tag = os.environ['RELEASE_TAG']
+          target = subprocess.check_output(['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/git/ref/tags/{tag}', '--jq', '.object.sha'], text=True).strip()
+          kind = subprocess.check_output(['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/git/ref/tags/{tag}', '--jq', '.object.type'], text=True).strip()
+          while kind == 'tag':
+              import json
+              obj = json.loads(subprocess.check_output(['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/git/tags/{target}']))['object']
+              target, kind = obj['sha'], obj['type']
+          validation = '按用户要求豁免 macOS 桌面与皮肤验证，不宣称该项通过；三平台 helper 仍由本次源码构建。' if os.environ['SKIP_MACOS_VALIDATION'] == 'true' else '包含 macOS、Windows、Linux 桌面与皮肤验证。'
+          notes = f'''本轮更新：三套 21×26 方案优先优化各 441 个短连接入口，长连接恢复自然候选；同步带调七列皮肤、亮暗键位图与大写连接详情。补齐单字 `[` 生成器的 CI 覆盖，以及工具与交付分支说明。个人固顶导入导出和原生目录查询继续随包提供。
+
+          安装全部十一套方案优先下载 `snow-pinyin-full.zip`；主包为 `snow-pinyin.zip`，六套番外可用同轮 `snow-pinyin-extra.zip` 叠加。元书、同文、超越皮肤分别使用对应 skins 包，鸿蒙超越方案使用专用 `snow-pinyin-chaoyue.zip`。
+
+          十一套方案 × librime 1.13.1／1.17.0 功能、映射与词典、Windows／Linux 桌面及皮肤、鸿蒙双内核与交叉加载、统一性能预算均已通过。{validation}验证与构建记录：https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}。
+
+          附件构建提交：`{os.environ['GITHUB_SHA']}`；标签 `{tag}` 保持指向 `{target}`。自动生成的源码归档对应标签提交，八个附件对应上述构建提交。GitHub 与 Gitee 同步发布同一批八个 ZIP，并逐项下载核对 SHA-256。
+          '''
+          pathlib.Path('release-notes.md').write_text(notes, encoding='utf-8')
+          PY
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
           gh release upload "$RELEASE_TAG" ./*.zip --repo "$GITHUB_REPOSITORY" --clobber
       - name: 同步八个附件到 Gitee 并核对双端 SHA-256
         env:

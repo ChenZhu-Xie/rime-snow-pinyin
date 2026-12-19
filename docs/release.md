@@ -43,6 +43,8 @@ bun scripts/package-release.ts
 
 Gitee 复用 GitHub Release 的标签、标题和正文；不存在则创建，已存在则更新并只替换同名附件，保留其他附件和 Release。标签须按原流程推送到两端，手动重建附件不移动标签。GitHub 上传成功后调用 `bun scripts/publish-gitee-release.ts`，从 GitHub Release 读取元数据，上传当前构建的同一批文件并下载核对 SHA-256。
 
+手动发布的 `skip_macos_validation` 默认关闭，仅在用户明确豁免时启用。启用后功能门禁只省略 macOS 桌面与皮肤验证，Windows、Linux、十一套方案双内核候选、性能、鸿蒙及交叉内核门禁继续执行，三个平台 helper 仍从本次源码编译。发布说明须记录豁免，不能宣称 macOS 验证通过。
+
 ## Git 与远端边界
 
 分支和标签通过 SSH 推送。每次 GitHub 或 Gitee Git 操作前运行：

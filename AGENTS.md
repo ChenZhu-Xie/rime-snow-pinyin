@@ -42,7 +42,7 @@
 
 ## 分支与发布资源
 
-`main` 保留完整研究历史、完整版 README、语料与评测；`send` 只保留运行代码、必要资源、生成器、回归测试和当前文档，保持相对上游 `main` 只有一个提交。同步 `send` 到 `main` 时保留研究文件、实验命令及完整 README。`README_CN.md` 由生成器同步。
+`main` 保留完整研究历史、完整版 README、语料与评测；`send_prepare` 从 `send` 建立，日常改动正常追加提交，不反复 amend 或强推。`send` 面向上游 PR，保持相对上游 `main` 只有一个提交，仅在明确整理或同步发送版本时压缩 `send_prepare` 的累计改动。两条交付分支只保留运行代码、必要资源、生成器、回归测试和当前文档，辅助工具保留源码与独立算法测试，见 [docs/tools.md](docs/tools.md)。同步交付分支到 `main` 时保留研究文件、实验命令及完整 README。`README_CN.md` 由生成器同步。
 
 主包五套、extra 六套，full 为十一套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
 
