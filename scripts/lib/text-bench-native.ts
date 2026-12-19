@@ -40,6 +40,20 @@ export function partitionWords(requests: Requests, lanes: number) {
 	}
 	return batches;
 }
+export function wordQueue(requests: Requests, lanes: number) {
+	const queues = partitionWords(requests, lanes).map((batch) =>
+		Object.entries(batch),
+	);
+	return (lane: number): Requests | undefined => {
+		let source = queues[lane];
+		if (!source.length)
+			source = queues.reduce((a, b) => (a.length >= b.length ? a : b));
+		if (!source.length) return undefined;
+		// Leave small chunks near the tail so an early finisher can help.
+		const size = Math.min(12, Math.max(2, Math.ceil(source.length / 3)));
+		return Object.fromEntries(source.splice(0, size));
+	};
+}
 type Dispatch = (
 	task: () => Promise<Evidence>,
 	lane: number,
@@ -51,24 +65,27 @@ async function queryBatch(
 	lanes: number,
 ) {
 	if (lanes <= 1) return run(() => queryResident(schema, requests), 0);
-	const batches = partitionWords(requests, lanes);
+	const take = wordQueue(requests, lanes);
+	const work = (lane: number, onReady?: () => void) =>
+		run(() => {
+			const batch = take(lane);
+			return batch
+				? queryResident(schema, batch, lane, onReady, () => take(lane))
+				: Promise.resolve({});
+		}, lane);
 	// Wait for the first deployment to publish its compiled snapshot before
 	// starting more engines. No scheduler slot is held by the waiting lanes.
 	const ready = Promise.withResolvers<boolean>();
-	const first = run(
-		() => queryResident(schema, batches[0], 0, () => ready.resolve(true)),
-		0,
-	);
+	const first = work(0, () => ready.resolve(true));
 	first.then(
 		() => ready.resolve(true),
 		() => ready.resolve(false),
 	);
 	const jobs = [
 		first,
-		...batches.slice(1).map(async (batch, i) => {
-			if (!Object.keys(batch).length || !(await ready.promise)) return {};
-			return run(() => queryResident(schema, batch, i + 1), i + 1);
-		}),
+		...Array.from({ length: lanes - 1 }, async (_, i) =>
+			(await ready.promise) ? work(i + 1) : {},
+		),
 	];
 	// Settle all writers before releasing the per-schema lock, even on failure.
 	const results = await Promise.allSettled(jobs);

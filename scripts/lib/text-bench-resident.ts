@@ -73,33 +73,50 @@ function start(schema: string, lane: number) {
 			}
 			return child.exited;
 		},
-		async query(requests: Requests, lines: string[], onReady?: () => void) {
+		async query(
+			requests: Requests,
+			onReady?: () => void,
+			next?: () => Requests | undefined,
+		) {
 			clearTimeout(timer);
 			idle.delete(key);
 			try {
-				const evidence = await new Promise<Evidence>((resolve, reject) => {
-					const send = () => {
-						try {
-							child.send({ requests, lines });
-							onReady?.();
-						} catch (error) {
-							reject(error);
-						}
-					};
-					batch = { send, resolve, reject };
-					if (ready) send();
-				});
-				batch = undefined;
-				if (
-					!Object.keys(requests).every((word) => Array.isArray(evidence[word]))
-				)
-					throw Error("核验结果不完整");
+				const merged: Evidence = {};
+				for (;;) {
+					const lines = Object.keys(requests).flatMap((word) =>
+						dictionary().lines(word),
+					);
+					const evidence = await new Promise<Evidence>((resolve, reject) => {
+						const send = () => {
+							try {
+								child.send({ requests, lines });
+								onReady?.();
+							} catch (error) {
+								reject(error);
+							}
+						};
+						batch = { send, resolve, reject };
+						if (ready) send();
+					});
+					batch = undefined;
+					if (
+						!Object.keys(requests).every((word) =>
+							Array.isArray(evidence[word]),
+						)
+					)
+						throw Error("核验结果不完整");
+					Object.assign(merged, evidence);
+					const more = next?.();
+					if (!more) break;
+					requests = more;
+					onReady = undefined;
+				}
 				if (keepAlive && connected && freemem() > 2 * 2 ** 30) {
 					idle.set(key, engine);
 					timer = setTimeout(() => engine.close(), keepAlive);
 					timer.unref();
 				} else await engine.close();
-				return evidence;
+				return merged;
 			} catch (error) {
 				batch = undefined;
 				await engine.close();
@@ -114,16 +131,14 @@ export async function queryResident(
 	requests: Requests,
 	lane = 0,
 	onReady?: () => void,
+	next?: () => Requests | undefined,
 ) {
 	const key = engineKey(schema, lane);
-	const lines = Object.keys(requests).flatMap((word) =>
-		dictionary().lines(word),
-	);
 	const existing = idle.get(key);
-	if (existing) return existing.query(requests, lines, onReady);
+	if (existing) return existing.query(requests, onReady, next);
 	// Evict the least recently used engine first. A full purge forces
 	// every other schema in the next request to start over as well.
 	while (freemem() < 3 * 2 ** 30 && idle.size)
 		await idle.values().next().value!.close();
-	return start(schema, lane).query(requests, lines, onReady);
+	return start(schema, lane).query(requests, onReady, next);
 }

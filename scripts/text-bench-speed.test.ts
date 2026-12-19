@@ -19,6 +19,7 @@ import {
 	warmEngine,
 	nativeEvidence,
 	partitionWords,
+	wordQueue,
 } from "./lib/text-bench-native";
 
 test("同词备选码不可拆分，分区与请求顺序无关", () => {
@@ -35,6 +36,24 @@ test("同词备选码不可拆分，分区与请求顺序无关", () => {
 	expect(partitionWords(Object.fromEntries(entries.reverse()), 4)).toEqual(
 		batches,
 	);
+});
+test("空闲进程可接手其余词，每词只分派一次且保留全部编码", () => {
+	const requests = Object.fromEntries(
+		Array.from({ length: 193 }, (_, i) => ["并行" + i, ["a", "ab"]]),
+	);
+	const take = wordQueue(requests, 4);
+	const found: typeof requests = {};
+	for (let n = 0; ; n++) {
+		const group = take(n % 3);
+		if (!group) break;
+		expect(Object.keys(group).length).toBeLessThanOrEqual(12);
+		for (const [word, codes] of Object.entries(group)) {
+			expect(found[word]).toBeUndefined();
+			found[word] = codes;
+		}
+	}
+	expect(found).toEqual(requests);
+	expect(take(3)).toBeUndefined();
 });
 test("分区失败须等待其余写入结束，不缓存半批结果", async () => {
 	const schema = "snow_hedao";
