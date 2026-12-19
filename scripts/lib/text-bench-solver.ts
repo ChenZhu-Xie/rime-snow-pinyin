@@ -1,3 +1,4 @@
+import { prefixBucket } from "./text-bench-lexicon";
 import { benchCore, rustPath } from "./bench-core";
 import { generateAbbreviations } from "../固顶替代";
 
@@ -76,6 +77,7 @@ function better(a: Path, b: Path) {
 	);
 }
 type Boundary = {
+	maxLength?: (prefix: string) => number;
 	canConfirm?: (code: string) => boolean;
 	tails?: ReadonlyMap<string, string>;
 };
@@ -93,7 +95,14 @@ function rustSolve(
 		steps: Step[] = [];
 	for (let i = chars.length - 1; i >= 0; i--) {
 		let word = "";
-		for (let j = i; j < Math.min(chars.length, i + 12); j++) {
+		const end =
+			i + 2 < chars.length && boundary.maxLength
+				? Math.min(
+						chars.length,
+						i + boundary.maxLength(chars[i] + chars[i + 1]),
+					)
+				: Math.min(chars.length, i + 12);
+		for (let j = i; j < end; j++) {
 			word += chars[j];
 			const routes = lookup(word);
 			if (!routes.length && j > i) continue;
@@ -159,7 +168,14 @@ export function solve(
 	for (let i = chars.length - 1; i >= 0; i--) {
 		const best = new Map<number, Path>();
 		let word = "";
-		for (let j = i; j < Math.min(chars.length, i + 12); j++) {
+		const end =
+			i + 2 < chars.length && boundary.maxLength
+				? Math.min(
+						chars.length,
+						i + boundary.maxLength(chars[i] + chars[i + 1]),
+					)
+				: Math.min(chars.length, i + 12);
+		for (let j = i; j < end; j++) {
 			word += chars[j];
 			const routes = lookup(word);
 			if (!routes.length && j > i) continue;
@@ -296,10 +312,13 @@ function withShortcuts(
 		const extra = derived.get(word);
 		return extra ? [...lookup(word), ...extra] : lookup(word);
 	}
-	return (word: string) => {
-		const trigger = tails.get(word.slice(-1));
-		if (!trigger || word.length === 1) return regular(word);
-		return [...regular(word), ...append(regular(word.slice(0, -1)), trigger)];
+	return {
+		derived,
+		routes: (word: string) => {
+			const trigger = tails.get(word.slice(-1));
+			if (!trigger || word.length === 1) return regular(word);
+			return [...regular(word), ...append(regular(word.slice(0, -1)), trigger)];
+		},
 	};
 }
 
@@ -307,6 +326,8 @@ export function analyze(
 	text: string,
 	s: SolverScheme,
 	lookup: (word: string) => Route[],
+	lengths?: Uint8Array,
+	live?: Record<string, Route[]>,
 ) {
 	let keys = 0,
 		spaces = 0,
@@ -318,7 +339,25 @@ export function analyze(
 		characters = 0,
 		hanCount = 0;
 	const missing = new Set<string>();
-	const routes = withShortcuts(text, s, lookup);
+	const { routes, derived } = withShortcuts(text, s, lookup);
+	const dynamic = new Map<number, number>();
+	if (lengths) {
+		for (const word of [...derived.keys(), ...Object.keys(live ?? {})]) {
+			if (word.length < 2) continue;
+			const bucket = prefixBucket(word);
+			dynamic.set(bucket, Math.max(dynamic.get(bucket) ?? 0, word.length));
+		}
+	}
+	// Allow an additional tail after a dictionary word or structural shortcut.
+	const maxLength = lengths
+		? (prefix: string) => {
+				const bucket = prefixBucket(prefix);
+				return Math.min(
+					12,
+					1 + Math.max(1, lengths[bucket], dynamic.get(bucket) ?? 0),
+				);
+			}
+		: undefined;
 	const tails = new Map(s.tails);
 	const lines =
 		text.match(
@@ -357,6 +396,7 @@ export function analyze(
 			const following = chars[offset + run.length];
 			const nextKey = punctuation[following] ?? following;
 			for (const t of solve(run, routes, {
+				maxLength,
 				tails,
 				canConfirm: (code) =>
 					!!following && confirms(code, nextKey, s.id === "qingyun"),

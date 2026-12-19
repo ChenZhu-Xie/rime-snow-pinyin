@@ -48,6 +48,8 @@ export function benchmarkReplay<Source extends string>(
 }
 
 function width(text: string): number {
+	// Codes, including page and selection markers, are usually ASCII.
+	if (!/[^\x00-\x7f]/u.test(text)) return text.length;
 	return [...text].reduce(
 		(sum, character) =>
 			sum +
@@ -66,42 +68,91 @@ export function renderBenchmarkReplays(
 		replay: BenchmarkLineReplay;
 	}>,
 ): string {
-	const characters = [...text];
-	const positions = new Array<number>(characters.length + 1).fill(0);
-	// All spacing constraints point right. Resolve each column once, even on unbroken text.
+	return renderTokenReplays(
+		text,
+		schemes.map(({ name, replay }) => ({
+			name,
+			tokens: replay.map(([start, code]) => ({
+				start,
+				code,
+				space: false,
+				segmentSpace: false,
+			})),
+		})),
+	).continuous;
+}
+
+type ReplayStep = {
+	start: number;
+	code: string;
+	space: boolean;
+	segmentSpace: boolean;
+};
+export function renderTokenReplays(
+	text: string,
+	schemes: ReadonlyArray<{ name: string; tokens: readonly ReplayStep[] }>,
+) {
+	const chars = [...text],
+		original = chars.map(width);
+	const columns = new Uint32Array(chars.length + 1);
+	const segmented = new Uint32Array(chars.length + 1);
 	const cursors = schemes.map(() => 0);
-	for (let i = 0; i < characters.length; i++) {
-		positions[i + 1] = Math.max(
-			positions[i + 1],
-			positions[i] + width(characters[i]) + 1,
+	const sizes = schemes.map((s) => s.tokens.map((t) => width(t.code)));
+	let differs = false;
+	// Same token boundaries for both layouts, but different confirmation spaces
+	// can push subsequent columns right by different amounts.
+	for (let i = 0; i < chars.length; i++) {
+		columns[i + 1] = Math.max(columns[i + 1], columns[i] + original[i] + 1);
+		segmented[i + 1] = Math.max(
+			segmented[i + 1],
+			segmented[i] + original[i] + 1,
 		);
 		for (let j = 0; j < schemes.length; j++) {
-			const { replay } = schemes[j];
-			const k = cursors[j];
-			if (replay[k]?.[0] !== i) continue;
+			const tokens = schemes[j].tokens,
+				k = cursors[j],
+				t = tokens[k];
+			if (!t || t.start !== i) continue;
 			cursors[j]++;
-			const next = replay[k + 1]?.[0];
-			if (next !== undefined)
-				positions[next] = Math.max(
-					positions[next],
-					positions[i] + width(replay[k][1]) + 1,
-				);
+			if (t.space !== t.segmentSpace) differs = true;
+			const next = tokens[k + 1]?.start;
+			if (next === undefined) continue;
+			const advance = sizes[j][k] + 1;
+			columns[next] = Math.max(
+				columns[next],
+				columns[i] + advance + Number(t.space),
+			);
+			segmented[next] = Math.max(
+				segmented[next],
+				segmented[i] + advance + Number(t.segmentSpace),
+			);
 		}
 	}
-	const place = (items: ReadonlyArray<BenchmarkReplayToken>) => {
-		let output = "";
-		let cursor = 0;
-		for (const [start, itemText] of items) {
-			output += " ".repeat(Math.max(0, positions[start] - cursor));
-			output += itemText;
-			cursor = positions[start] + width(itemText);
+	function render(positions: Uint32Array, segment: boolean) {
+		let out = "原文       ",
+			cursor = 0;
+		for (let i = 0; i < chars.length; i++) {
+			out += " ".repeat(positions[i] - cursor) + chars[i];
+			cursor = positions[i] + original[i];
 		}
-		return output;
+		for (let j = 0; j < schemes.length; j++) {
+			const { name, tokens } = schemes[j];
+			out += "\n" + name.padEnd(5, "　") + " ";
+			cursor = 0;
+			for (let k = 0; k < tokens.length; k++) {
+				const t = tokens[k],
+					space = segment ? t.segmentSpace : t.space;
+				out +=
+					" ".repeat(Math.max(0, positions[t.start] - cursor)) +
+					t.code +
+					(space ? "_" : "");
+				cursor = positions[t.start] + sizes[j][k] + Number(space);
+			}
+		}
+		return out;
+	}
+	const continuous = render(columns, false);
+	return {
+		continuous,
+		segmented: differs ? render(segmented, true) : continuous,
 	};
-	const lines = [
-		`原文       ${place(characters.map((character, start) => [start, character]))}`,
-	];
-	for (const { name, replay } of schemes)
-		lines.push(`${name.padEnd(5, "　")} ${place(replay)}`);
-	return lines.join("\n");
 }

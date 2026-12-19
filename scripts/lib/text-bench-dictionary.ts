@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dictionaries, readFixed } from "../generate_full_benchmark_reports";
 import { ALL_BENCHMARK_SCHEMES, directOutputCodes } from "./benchmark-schemes";
+import { observedWords } from "./text-bench-evidence";
 import { buildLexicon } from "./text-bench-lexicon";
 import { rootPath } from "./paths";
 
@@ -12,6 +13,7 @@ function* extra() {
 	))
 		yield line.split("\t", 1)[0];
 	for (const s of ALL_BENCHMARK_SCHEMES) {
+		yield* observedWords(s.schemaId);
 		for (const { word } of readFixed(s.fixedFile).values()) yield word;
 		for (const [word] of directOutputCodes(s.id)) yield word;
 	}

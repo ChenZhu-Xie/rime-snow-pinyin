@@ -1,3 +1,13 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { residentAudit } from "./lib/text-bench-boundaries";
+import { packSentences, unpackSentences } from "./lib/text-bench-transfer";
+import { analyze as solveText, type Route } from "./lib/text-bench-solver";
+import {
+	renderTokenReplays,
+	renderBenchmarkReplays,
+} from "./lib/benchmark-replay";
 import { expect, test } from "bun:test";
 import { generateAbbreviations } from "./固顶替代";
 import { analyze, resolveSchemes } from "./lib/text-bench";
@@ -117,4 +127,111 @@ test("已确认首选才能剪枝，保留不同首键、等成本和原始顺�
 	expect(auditWords(inputs, reader).evidence.甲乙.map((r) => r.code)).toContain(
 		"abcde",
 	);
+});
+test("长文词长预筛保留补充平面字、结构略码、独立证据、超长词与尾字键", () => {
+	const [scheme] = resolveSchemes(["鹤道"]);
+	const s = { ...scheme, structural: true, tails: [["的", ";"]] as const };
+	const words = [
+		"𠀀甲乙丙",
+		"甲𠀀乙丙",
+		"甲乙丙丁戊己庚辛壬癸子丑",
+		"重复",
+		"固定词",
+	];
+	const route: Route[] = [{ code: "aa", rank: 1, mode: "p" }];
+	const live = { 实测词汇: route };
+	const { lengths } = buildLexicon(
+		[
+			words
+				.slice(0, -1)
+				.map((w) => w + "\tread")
+				.join("\n"),
+		],
+		["固定词"],
+	);
+	const lookup = (w: string) =>
+		words.includes(w) || w === "实测词汇" ? route : [];
+	for (const word of [
+		...words,
+		"实测词汇",
+		...generateAbbreviations("重复").map((r) => r.word),
+	]) {
+		const text = word + "的。" + word + "甲乙丙丁。";
+		expect(solveText(text, s, lookup, lengths, live)).toEqual(
+			solveText(text, s, lookup),
+		);
+	}
+});
+test("跨线程传输和两种对齐结果保留所有候选字段、换行及标点", () => {
+	const text = "𠀀甲乙。丙丁123 ！\n甲乙、乙甲";
+	const rows = resolveSchemes(["四拼", "鹤道"]).map((scheme, i) => {
+		const r = analyze(text, scheme, (w) =>
+			[...w].length === 1 && w !== "丁"
+				? [{ code: i ? "abcd" : "a", mode: "s", rank: w === "丙" ? 13 : 1 }]
+				: [],
+		);
+		expect(unpackSentences(packSentences(r.sentences))).toEqual(r.sentences);
+		return { name: r.name, tokens: r.sentences[0].tokens };
+	});
+	const line = "𠀀甲乙。";
+	const both = renderTokenReplays(line, rows);
+	for (const key of ["continuous", "segmented"] as const) {
+		expect(both[key]).toBe(
+			renderBenchmarkReplays(
+				line,
+				rows.map(({ name, tokens }) => ({
+					name,
+					replay: tokens.map((t) => [
+						t.start,
+						t.code +
+							((key === "continuous" ? t.space : t.segmentSpace) ? "_" : ""),
+					]),
+				})),
+			),
+		);
+	}
+	expect(both.continuous).not.toBe(both.segmented);
+});
+test("顶屏缓存跨重启复用正负结果，隔离开关和方案，抽查冲突即失效", () => {
+	const dir = mkdtempSync(join(tmpdir(), "snow-boundaries-"));
+	const requests = { 甲乙: ["a"], 乙丙: ["b"], 丙丁: ["c"] };
+	const words = ["甲乙", "乙丙", "丙丁"];
+	let calls = 0,
+		changed = false;
+	const oracle = {
+		cacheDirectory: () => dir,
+		observe: (code: string) => ({
+			commit: "",
+			completed: true,
+			candidates: [words[code.charCodeAt(0) - 97]],
+		}),
+		committedText: (code: string) => words[code.charCodeAt(0) - 97],
+		boundaryMatches: (code: string) => {
+			calls++;
+			return code !== "b" && !changed;
+		},
+	};
+	function run(schema = "snow_hedao", popping = true) {
+		const audit = residentAudit(oracle, schema, { popping });
+		try {
+			return audit.query(requests);
+		} finally {
+			audit.close();
+		}
+	}
+	try {
+		const first = run();
+		expect(calls).toBe(3);
+		expect(run()).toEqual(first);
+		expect(calls).toBe(4);
+		run("snow_sipin");
+		run("snow_hedao", false);
+		expect(calls).toBe(10);
+		changed = true;
+		expect(() => run()).toThrow(/顶屏缓存/);
+		expect(run().甲乙[0].mode).toBe("s");
+		expect(calls).toBe(14);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });

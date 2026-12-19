@@ -10,6 +10,7 @@ import { occupiedSingleCodes, wordCodes } from "../lib/benchmark-ranking";
 import { rootPath } from "../lib/paths";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { allocationOptions } from "../lib/single-allocation-trial";
+import { residentAudit } from "../lib/text-bench-boundaries";
 import { auditWords, type Requests } from "../lib/text-bench-audit";
 
 const schema = Bun.argv[2];
@@ -63,25 +64,30 @@ try {
 	oracle.selectSchema(schema);
 	oracle.setOptions(allocationOptions);
 	if (resident) {
-		Bun.gc(true);
-		await new Promise<void>((resolve, reject) => {
-			process.once("disconnect", resolve);
-			process.on(
-				"message",
-				({ requests, lines }: { requests: Requests; lines: string[] }) => {
-					try {
-						expand(requests, lines);
-						process.send!({
-							schema,
-							evidence: auditWords(requests, oracle, true).evidence,
-						});
-					} catch (error) {
-						reject(error);
-					}
-				},
-			);
-			process.send!({ schema, ready: true });
-		});
+		const audit = residentAudit(oracle, schema, allocationOptions);
+		try {
+			Bun.gc(true);
+			await new Promise<void>((resolve, reject) => {
+				process.once("disconnect", resolve);
+				process.on(
+					"message",
+					({ requests, lines }: { requests: Requests; lines: string[] }) => {
+						try {
+							expand(requests, lines);
+							process.send!({
+								schema,
+								evidence: audit.query(requests),
+							});
+						} catch (error) {
+							reject(error);
+						}
+					},
+				);
+				process.send!({ schema, ready: true });
+			});
+		} finally {
+			audit.close();
+		}
 	} else {
 		const result = auditWords(requests, oracle);
 		console.log(

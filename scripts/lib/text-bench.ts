@@ -1,3 +1,4 @@
+import { unpackSentences } from "./text-bench-transfer";
 import { benchCore } from "./bench-core";
 import { dictionary } from "./text-bench-dictionary";
 import { isResident } from "./text-bench-resident";
@@ -21,7 +22,7 @@ import {
 	type BenchmarkScheme,
 } from "./benchmark-schemes";
 
-import { renderBenchmarkReplays } from "./benchmark-replay";
+import { renderTokenReplays } from "./benchmark-replay";
 import { compileIndex, indexPath } from "./text-bench-index";
 
 export const schemes = ALL_BENCHMARK_SCHEMES.map((s) => ({
@@ -142,7 +143,7 @@ function evaluate(
 	live?: Evidence,
 	checked?: string[],
 ) {
-	const bits = text.length >= 2048 ? dictionary().bits : undefined;
+	const lexicon = text.length >= 2048 ? dictionary() : undefined;
 	return scheduler.run(
 		"solve",
 		() =>
@@ -156,7 +157,11 @@ function evaluate(
 					worker.unref();
 					idle.push({ worker, path });
 					if (data.error) reject(Error(data.error));
-					else resolve(data);
+					else {
+						if (data.packed)
+							data.result.sentences = unpackSentences(data.packed);
+						resolve(data);
+					}
 				};
 				worker.onerror = (event) => {
 					worker.terminate();
@@ -170,7 +175,8 @@ function evaluate(
 					limit,
 					live,
 					checked,
-					bits,
+					bits: lexicon?.bits,
+					lengths: lexicon?.lengths,
 					core: benchCore()?.kind ?? "ts",
 				});
 			}),
@@ -266,24 +272,20 @@ export async function benchmark(
 		}),
 	);
 	const scores = results.map(({ sentences, evidence, ...score }) => score);
-	const aligned = (segmented: boolean) =>
-		results[0].sentences
-			.map(({ text }, i) =>
+	const lines = summary
+		? []
+		: results[0].sentences.map(({ text }, i) =>
 				text === "\n"
-					? ""
-					: renderBenchmarkReplays(
+					? { continuous: "", segmented: "" }
+					: renderTokenReplays(
 							text,
 							results.map((r) => ({
 								name: r.name,
-								replay: r.sentences[i].tokens.map((t) => [
-									t.start,
-									t.code + ((segmented ? t.segmentSpace : t.space) ? "_" : ""),
-								]),
+								tokens: r.sentences[i].tokens,
 							})),
 						),
-			)
-			.join("\n\n");
-	const continuous = summary ? "" : aligned(false);
+			);
+	const continuous = lines.map((line) => line.continuous).join("\n\n");
 	return {
 		model:
 			(limit ? "静态预测 + 按赛文核验" : "静态预测 + 实测缓存") +
@@ -295,7 +297,7 @@ export async function benchmark(
 					results,
 					ours: continuous,
 					xiaozhu: continuous,
-					segmented: aligned(true),
+					segmented: lines.map((line) => line.segmented).join("\n\n"),
 				}),
 	};
 }

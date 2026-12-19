@@ -11,14 +11,26 @@ export function possibleWord(bits: Uint8Array, word: string) {
 	return !!(bits[(h >>> 3) & (bits.length - 1)] & (1 << (h & 7)));
 }
 
+// Lengths in UTF-16 units are conservative bounds for code-point searches.
+// A collision can only increase the bound. A supplementary first character
+// occupies both units of the bucket key.
+export function prefixBucket(word: string, start = 0) {
+	return hash(word, start, start + 2) & ((1 << 22) - 1);
+}
+
 // Keep offsets instead of several million JS objects. Colliding entries are
 // checked against the complete spelling, retaining source and reading order.
 export function buildLexicon(files: string[], extra: Iterable<string>) {
 	const bits = new Uint8Array(new SharedArrayBuffer(1 << 23));
-	const mark = (h: number) => {
+	const lengths = new Uint8Array(new SharedArrayBuffer(1 << 22));
+	const mark = (h: number, text: string, start: number, length: number) => {
+		if (length >= 2) {
+			const bucket = prefixBucket(text, start);
+			lengths[bucket] = Math.max(lengths[bucket], Math.min(12, length));
+		}
 		bits[(h >>> 3) & (bits.length - 1)] |= 1 << (h & 7);
 	};
-	for (const word of extra) mark(hash(word));
+	for (const word of extra) mark(hash(word), word, 0, word.length);
 	const tables = files.map((text) => {
 		let rows = 1;
 		for (let p = text.indexOf("\n"); p >= 0; p = text.indexOf("\n", p + 1))
@@ -34,7 +46,7 @@ export function buildLexicon(files: string[], extra: Iterable<string>) {
 			if (tab > start && tab < end) {
 				const h = hash(text, start, tab),
 					bucket = h & (heads.length - 1);
-				mark(h);
+				mark(h, text, start, tab - start);
 				offsets[++i] = start;
 				next[i] = heads[bucket];
 				heads[bucket] = i;
@@ -45,6 +57,7 @@ export function buildLexicon(files: string[], extra: Iterable<string>) {
 	});
 	return {
 		bits,
+		lengths,
 		lines(word: string) {
 			const h = hash(word),
 				target = word + "\t",

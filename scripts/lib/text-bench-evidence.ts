@@ -31,6 +31,9 @@ for (const file of ["text-bench-observed.tsv", "text-bench-words.tsv"])
 		routes.push({ code, rank, mode });
 		words.set(word, routes);
 	}
+export function observedWords(schema: string) {
+	return bySchema.get(schema)?.keys() ?? [];
+}
 export function observedRoutes(schema: string, word: string) {
 	return bySchema.get(schema)?.get(word);
 }
