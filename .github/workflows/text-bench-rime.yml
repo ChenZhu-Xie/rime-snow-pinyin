@@ -7,6 +7,7 @@ on:
       - 'scripts/data/text-bench-probes.json'
       - 'scripts/experiments/text-bench-rime.ts'
       - 'scripts/lib/text-bench-audit.ts'
+      - 'scripts/ci/text-bench-rime.cpp'
 permissions:
   contents: read
 jobs:
@@ -34,7 +35,11 @@ jobs:
       - name: 串行核验词语和补辅
         run: |
           set -euo pipefail
-          export RIME_DLL="$RUNNER_TEMP/snow-mira-1.17.0/lib/librime.so.1"
+          lib="$RUNNER_TEMP/snow-mira-1.17.0/lib"
+          rev=$(jq -r '.runtimes["1.17.0"]' config/mira-runtimes.json)
+          curl -fL --retry 3 "https://raw.githubusercontent.com/rime/librime/$rev/src/rime_api.h" -o output/rime_api.h
+          export RIME_DLL="$PWD/output/bridge.so"
+          g++ -std=c++17 -shared -fPIC -Ioutput scripts/ci/text-bench-rime.cpp -L"$lib" -Wl,-rpath,"$lib" -lrime -o "$RIME_DLL"
           export RIME_SHARED_DATA="$PWD/output/shared"
           probes=scripts/data/text-bench-probes.json
           for id in $(jq -r 'keys[]' "$probes"); do
