@@ -50,6 +50,35 @@ test("建库与评测共享 CPU 余量，单独估算内存和用户上限", () 
 	expect(warm.native).toBe(0);
 	expect(warm.resident).toBe(2);
 });
+test("加载就绪只释放启动内存，重复通知和失败都不多释放并发名额", async () => {
+	const scheduler = new BenchScheduler({ solve: 1, build: 1, native: 1 });
+	const order: string[] = [];
+	let late = () => {};
+	const events = await Promise.allSettled([
+		scheduler.run("native", async (ready) => {
+			late = ready;
+			ready();
+			ready();
+			order.push("ready");
+			await Bun.sleep(20);
+			order.push("failed");
+			throw Error("test");
+		}),
+		scheduler.run("native", async (ready) => {
+			late();
+			ready();
+			order.push("next");
+		}),
+		scheduler.run("resident", async () => order.push("resident")),
+	]);
+	expect(events.map((e) => e.status)).toEqual([
+		"rejected",
+		"fulfilled",
+		"fulfilled",
+	]);
+	expect(order.indexOf("next")).toBeGreaterThan(order.indexOf("failed"));
+	expect(order.indexOf("failed") - order.indexOf("ready")).toBe(1);
+});
 test("同批就绪的评测优先，任务失败时正确释放并发名额", async () => {
 	const scheduler = new BenchScheduler({ solve: 1, build: 1, native: 1 });
 	const order: string[] = [];

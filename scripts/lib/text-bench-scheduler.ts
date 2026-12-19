@@ -163,16 +163,30 @@ export class BenchScheduler {
 		}
 		if (!this.waiting) this.timer.unref();
 	}
-	async run<T>(kind: Kind, job: () => Promise<T>): Promise<T> {
+	async run<T>(
+		kind: Kind,
+		job: (engineReady: () => void) => Promise<T>,
+	): Promise<T> {
 		await new Promise<void>((resolve) => {
 			this.queues[kind].push(resolve);
 			this.timer.ref();
 			setImmediate(() => this.dispatch());
 		});
+		let reservation: Kind | undefined = kind;
+		const engineReady = () => {
+			// The process now owns its dictionaries. freemem already accounts for
+			// their pages, so only reserve query growth without releasing its CPU.
+			if (reservation !== "native") return;
+			this.active.native--;
+			this.active.resident++;
+			reservation = "resident";
+			this.dispatch();
+		};
 		try {
-			return await job();
+			return await job(engineReady);
 		} finally {
-			this.active[kind]--;
+			this.active[reservation]--;
+			reservation = undefined;
 			this.dispatch();
 		}
 	}

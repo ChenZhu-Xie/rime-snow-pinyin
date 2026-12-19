@@ -55,7 +55,7 @@ export function wordQueue(requests: Requests, lanes: number) {
 	};
 }
 type Dispatch = (
-	task: () => Promise<Evidence>,
+	task: (engineReady?: () => void) => Promise<Evidence>,
 	lane: number,
 ) => Promise<Evidence>;
 async function queryBatch(
@@ -64,17 +64,30 @@ async function queryBatch(
 	run: Dispatch,
 	lanes: number,
 ) {
-	if (lanes <= 1) return run(() => queryResident(schema, requests), 0);
+	if (lanes <= 1)
+		return run(
+			(engineReady) => queryResident(schema, requests, 0, engineReady),
+			0,
+		);
 	const take = wordQueue(requests, lanes);
 	const ready = Promise.withResolvers<boolean>();
 	const deferred: Requests = {};
 	const work = async (lane: number, onReady?: () => void) => {
 		let batch: Requests | undefined;
 		const attempt = () =>
-			run(() => {
+			run((engineReady) => {
 				batch ??= take(lane);
 				return batch
-					? queryResident(schema, batch, lane, onReady, () => take(lane))
+					? queryResident(
+							schema,
+							batch,
+							lane,
+							() => {
+								engineReady?.();
+								onReady?.();
+							},
+							() => take(lane),
+						)
 					: Promise.resolve({});
 			}, lane);
 		try {
@@ -110,7 +123,13 @@ async function queryBatch(
 		Object.assign(merged, part.value);
 	}
 	if (Object.keys(deferred).length)
-		Object.assign(merged, await run(() => queryResident(schema, deferred), 0));
+		Object.assign(
+			merged,
+			await run(
+				(engineReady) => queryResident(schema, deferred, 0, engineReady),
+				0,
+			),
+		);
 	return Object.fromEntries(
 		Object.keys(requests).map((word) => [word, merged[word]]),
 	);
