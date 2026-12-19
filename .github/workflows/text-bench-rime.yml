@@ -1,0 +1,49 @@
+name: 赛文词语候选核验
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/text-bench-rime.yml'
+      - 'scripts/data/text-bench-probes.json'
+      - 'scripts/experiments/text-bench-rime.ts'
+      - 'scripts/lib/text-bench-audit.ts'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --cwd scripts --frozen-lockfile
+      - uses: ./.github/actions/setup-mira
+        with:
+          version: '1.17.0'
+      - name: 准备共享数据
+        run: |
+          sudo apt-get install -y opencc
+          mkdir -p output/probes output/shared/opencc
+          cp /usr/share/opencc/* output/shared/opencc/
+          curl -fL --retry 3 https://raw.githubusercontent.com/rime/rime-essay/231c194e114d0cdd33cb8efb436d31faac55b8bc/essay.txt -o output/shared/essay.txt
+          bun scripts/prepare-runtime-assets.ts --if-missing
+      - name: 串行核验词语和补辅
+        run: |
+          set -euo pipefail
+          export RIME_DLL="$RUNNER_TEMP/snow-mira-1.17.0/lib/librime.so.1"
+          export RIME_SHARED_DATA="$PWD/output/shared"
+          probes=scripts/data/text-bench-probes.json
+          for id in $(jq -r 'keys[]' "$probes"); do
+            jq -c --arg id "$id" '.[$id]' "$probes" | bun scripts/experiments/text-bench-rime.ts "$id" > "output/probes/$id.json"
+            jq -e '.evidence | any(.[]; length > 0)' "output/probes/$id.json"
+            jq -c '{schema,stats,menus:(.menus|with_entries(select(.key|test("^(wik|yvph|jtdm?|hymt|zbdv?)$"))))}' "output/probes/$id.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: text-bench-probes
+          path: output/probes
