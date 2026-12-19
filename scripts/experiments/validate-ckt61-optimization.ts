@@ -83,8 +83,8 @@ for (const id of ids) {
 			records[1].full[i].tracks,
 			`${id} tracks/layout${i}`,
 		);
-		const x = records[0].full[i].allOutcomes,
-			y = records[1].full[i].allOutcomes;
+		const x: unknown[] = records[0].full[i].allOutcomes,
+			y: unknown[] = records[1].full[i].allOutcomes;
 		assert.equal(x.length, y.length);
 		for (let ti = 0; ti < x.length; ti++)
 			assert.deepEqual(x[ti], y[ti], `${id}/layout${i}/task${ti}`);

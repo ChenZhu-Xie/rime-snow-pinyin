@@ -8,7 +8,8 @@ const [planArg, samplesArg, label, runtime = "1.17.0", ordinaryBaseline] =
 assert(label === "before" || label === "after");
 const plan = JSON.parse(readFileSync(resolve(planArg), "utf8"));
 assert.equal(plan.runtime, runtime, "连续路径必须使用生成分词时的同一内核");
-const contexts = new Map<string, Map<string, any>>();
+type Observation = { commit?: string; candidates: unknown[]; preedit?: string };
+const contexts = new Map<string, Map<string, Observation>>();
 const manifests = new Map<string, any>();
 const reusedOrdinary = new Map<string, number>();
 for (const samples of samplesArg.split("|").map((p) => resolve(p))) {
@@ -121,7 +122,7 @@ for (const [schema, value] of Object.entries(plan.schemas) as Array<
 			cost = 0;
 		for (const token of c[label].tokens) {
 			const raw = rows.get(token.raw),
-				confirmed = rows.get(token.raw + " ");
+				confirmed: Observation | undefined = rows.get(token.raw + " ");
 			assert(raw && confirmed, `缺确认事实：${schema}/${token.raw}`);
 			assert.equal(
 				confirmed.commit,

@@ -246,7 +246,7 @@ for (const [text, reading] of [
 ]) {
 	const nameId = names.indexOf(text),
 		ti = d.targets.indexOf(nameId);
-	const selectable = new Set(
+	const selectable = new Set<string>(
 		d.routeIds
 			.slice(d.taskOffsets[ti], d.taskOffsets[ti + 1])
 			.map((s: number) =>

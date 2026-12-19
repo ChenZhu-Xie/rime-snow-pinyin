@@ -27,9 +27,9 @@ const lookup =
 		"pi",
 		"pie",
 	]);
-const buckets = new Map([...wanted].map((c) => [c, []]));
-const owners = new Map(
-		d.abaOwners.map(([id, t]) => [
+const buckets = new Map<string, number[]>([...wanted].map((c) => [c, []]));
+const owners = new Map<number, string | null>(
+		d.abaOwners.map(([id, t]: [number, number[] | null]) => [
 			id,
 			t === null ? null : t.map((k) => lookup[k]).join(""),
 		]),
@@ -43,9 +43,9 @@ for (let s = 0; s < d.signatureOffsets.length - 1; s++) {
 		code += lookup[d.tokens[j]];
 	if (buckets.has(code))
 		for (let j = d.competitorOffsets[s]; j < d.competitorOffsets[s + 1]; j++)
-			buckets.get(code).push(d.competitorIds[j]);
+			buckets.get(code)!.push(d.competitorIds[j]);
 }
-const fixed = new Map(d.fixed),
+const fixed = new Map<string, number>(d.fixed),
 	menus = new Map(),
 	output = [];
 for (const code of wanted) {
@@ -67,7 +67,7 @@ for (const code of wanted) {
 		raw.length <= 1 && owner === undefined ? raw : postponed(raw, known, owner);
 	if (code === "vif") result = protectAba(result, code, owners, selected);
 	menus.set(code, result);
-	const show = (ids) =>
+	const show = (ids: number[]) =>
 		ids.slice(0, 12).map((id) => ({
 			text: names[id],
 			length: d.lengths[id],

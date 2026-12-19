@@ -565,7 +565,7 @@ function auxiliaryLabels(note: KeyNote) {
 	if (isShapeKeyNote(note)) {
 		return [note.stroke, note.singleRoot, note.doubleRoot];
 	}
-	if (isToneKeyNote(note)) {
+	if (!isSipinKeyNote(note)) {
 		return [`${note.tone} ${note.toneMark}`, note.stroke];
 	}
 	return [
@@ -792,7 +792,7 @@ function render(diagram: Diagram) {
 					displayInitialLabels(key, roles),
 				]),
 			);
-	const finals = diagram.finalLabels
+	const finals: Map<string, string[]> = diagram.finalLabels
 		? new Map(Object.entries(diagram.finalLabels))
 		: diagram.mapping
 			? invert(diagram.mapping.finalMap)

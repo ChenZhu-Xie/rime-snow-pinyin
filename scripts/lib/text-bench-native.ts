@@ -6,6 +6,12 @@ import type { Route } from "./text-bench-solver";
 // independent subprocesses under the same resource budget as index builds.
 const pending = new Map<string, Promise<unknown>>();
 const cache = new Map<string, Map<string, Route[]>>();
+export function cachedWords(schema: string, text: string): Evidence {
+	const result: Evidence = {};
+	for (const [word, rows] of cache.get(schema) ?? [])
+		if (text.includes(word)) result[word] = rows;
+	return result;
+}
 export async function nativeEvidence(
 	schema: string,
 	requests: Requests,
@@ -58,7 +64,7 @@ export async function nativeEvidence(
 			for (const [word, rows] of Object.entries(fresh)) known.set(word, rows);
 			while (known.size > 4096) known.delete(known.keys().next().value!);
 		}
-		return result;
+		return { evidence: result, fresh: Object.keys(missing).length };
 	})();
 	pending.set(schema, job);
 	try {

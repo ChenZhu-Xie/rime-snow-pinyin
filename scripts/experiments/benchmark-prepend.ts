@@ -69,7 +69,7 @@ const oldRows = readFileSync(
 )
 	.trim()
 	.split("\n")
-	.map(JSON.parse);
+	.map((line) => JSON.parse(line));
 const groups = new Map<string, string[]>();
 // 使用已完成基准的同一可编码片段；所有变体严格同分母。
 for (const row of oldRows) {

@@ -28,7 +28,10 @@ const shapes = new Map(
 	read(rootPath("snow_landao_chaifen.dict.yaml"))
 		.split(/\r?\n/)
 		.filter((line) => line.includes("\t"))
-		.map((line) => line.split("\t")),
+		.map((line) => {
+			const [word, shape] = line.split("\t");
+			return [word, shape] as const;
+		}),
 );
 const readings = new Map<string, string[]>();
 for (const line of read(rootPath("snow_pinyin.dict.yaml")).split(/\r?\n/)) {

@@ -321,7 +321,10 @@ if (compileOnly) {
 		taskHash: createHash("sha256").update(JSON.stringify(tasks)).digest("hex"),
 	};
 	augment(data, abaOwnerText);
-	writeFileSync(join(output, `${id}.bin`), serialize(data));
+	writeFileSync(
+		join(output, `${id}.bin`),
+		serialize(data, { binaryType: "nodebuffer" }),
+	);
 	writeFileSync(
 		join(output, "motor-calibration.json"),
 		JSON.stringify(model.calibration),
@@ -477,7 +480,13 @@ for (const t of tasks) {
 		a.tasks++;
 		a.mass += t.weight;
 		a.length += t.weight * t.length;
-		for (const key of ["motor", "cognitive", "keys", "selections", "aux"])
+		for (const key of [
+			"motor",
+			"cognitive",
+			"keys",
+			"selections",
+			"aux",
+		] as const)
 			a[key] += t.weight * p[key];
 		if (p.fixed) a.oneMass += t.weight;
 		if (name === "central") central = p;

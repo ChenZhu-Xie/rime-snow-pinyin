@@ -57,7 +57,9 @@ const predictions = result.audit.map((x: any) => ({
 	code: x.outcome[0],
 	rank: x.outcome[1],
 }));
-const oldByName = new Map(old.common.map((x: any) => [x.text, x]));
+const oldByName = new Map<string, Record<string, unknown>>(
+	old.common.map((x: any) => [x.text, x]),
+);
 const differing = new Set(old.differences.map((x: any) => x.text));
 const cases = predictions.map((main: any) => ({
 	...oldByName.get(main.text),

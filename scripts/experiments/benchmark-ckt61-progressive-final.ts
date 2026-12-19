@@ -43,7 +43,7 @@ for (const id of ["rc26-shape", "rc26-tone"]) {
 			["exact", {}],
 			["progressive", { algorithm: "progressive" }],
 			["unbalanced", { algorithm: "progressive", lengthBalance: false }],
-		]) {
+		] as const) {
 			await w.request({ id: "warm", layout: identity, options });
 			const samples = [];
 			for (let i = 0; i < 3; i++)
@@ -121,7 +121,7 @@ if (existsSync(sbs)) {
 				"unbalanced",
 				{ algorithm: "progressive", standardFixed: true, lengthBalance: false },
 			],
-		]) {
+		] as const) {
 			await w.request({ id: "warm", layout: identity, options });
 			const samples = [];
 			for (let i = 0; i < 3; i++)

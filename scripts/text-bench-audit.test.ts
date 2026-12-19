@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { auditWords, prioritizeWords } from "./lib/text-bench-audit";
+import { auditWords, planWords } from "./lib/text-bench-audit";
+import { cachedWords, nativeEvidence } from "./lib/text-bench-native";
 import { solve, type Route } from "./lib/text-bench-solver";
 import { observedRoutes } from "./lib/text-bench-evidence";
 
@@ -73,6 +74,42 @@ test("高风险词优先，重复词只占一个名额，保留静态备选", ()
 	const lookup = (word: string): Route[] => [
 		{ code: word === "今天的" ? "jtdm" : "hymt", rank: 1, mode: "p" },
 	];
-	expect(prioritizeWords(tokens, 1, lookup)).toEqual({ 今天的: ["jtdm"] });
-	expect(prioritizeWords(tokens, 0, lookup)).toEqual({});
+	expect(planWords(tokens, 1, lookup)).toEqual({
+		eligible: 2,
+		requests: { 今天的: ["jtdm"] },
+	});
+	expect(planWords(tokens, 0, lookup).requests).toEqual({});
+});
+test("核验量随不同词数与风险变化，受上限约束", () => {
+	const plan = (n: number, long: boolean) =>
+		planWords(
+			Array.from({ length: n }, (_, i) => ({
+				word: "中" + String.fromCodePoint(0x4e00 + i) + (long ? "国" : ""),
+				code: "abcd",
+				rank: 1,
+			})),
+			512,
+			() => [{ code: "abcd", mode: "p", rank: 1 }],
+		);
+	expect(Object.keys(plan(0, false).requests)).toHaveLength(0);
+	expect(Object.keys(plan(16, false).requests)).toHaveLength(4);
+	expect(Object.keys(plan(64, false).requests)).toHaveLength(8);
+	expect(Object.keys(plan(64, true).requests)).toHaveLength(64);
+	expect(Object.keys(plan(600, true).requests)).toHaveLength(512);
+});
+test("快速估算按方案和赛文复用已核验结果，包括空结果", async () => {
+	const rows: Route[] = [{ code: "hymt", rank: 1, mode: "p" }];
+	const requests = { 黑蒙: ["hymt"], 还有明天: ["hymt"] };
+	const first = await nativeEvidence("test", requests, async () => ({
+		黑蒙: rows,
+		还有明天: [],
+	}));
+	expect(first.fresh).toBe(2);
+	expect(cachedWords("test", "黑蒙")).toEqual({ 黑蒙: rows });
+	expect(cachedWords("other", "黑蒙")).toEqual({});
+	const repeat = await nativeEvidence("test", requests, async () => {
+		throw Error("重复启动");
+	});
+	expect(repeat.fresh).toBe(0);
+	expect(repeat.evidence).toEqual(first.evidence);
 });

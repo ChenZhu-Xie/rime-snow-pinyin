@@ -48,7 +48,7 @@ export function auditWords(requests: Requests, reader: Reader) {
 	return { evidence, menus };
 }
 
-export function prioritizeWords(
+export function planWords(
 	tokens: Iterable<{ word: string; code: string; rank: number }>,
 	limit: number,
 	lookup: (word: string) => Route[],
@@ -67,20 +67,34 @@ export function prioritizeWords(
 		const rows = lookup(word);
 		if (!rows.length) continue;
 		// A derived shortcut has no ordinary dictionary route to replace.
-		if (!rows.some((r) => code === r.code || code.startsWith(r.code + "[")))
+		if (
+			!rows.some(
+				(r) => code === r.code || (rank > 1 && code.startsWith(r.code + "[")),
+			)
+		)
 			continue;
 		const letters = /^[a-z]{3,4}$/.test(code);
 		const risk =
 			(rank > 1 ? 8 : 0) +
 			(letters ? 4 : 0) +
-			(word.length >= 3 ? 2 : 0) +
+			([...word].length >= 3 ? 2 : 0) +
 			(rows.length > 1 ? 1 : 0);
 		items.set(word, { risk, count: 1, codes: rows.map((r) => r.code) });
 	}
-	return Object.fromEntries(
-		[...items]
+	// Verify high-risk short abbreviations and selections first. Sample the
+	// remainder by risk and frequency, with diminishing growth for long texts.
+	const high = [...items.values()].filter(({ risk }) => risk >= 6).length;
+	const eligible = items.size;
+	const target = Math.min(
+		limit,
+		eligible,
+		high + Math.ceil(Math.sqrt(eligible - high)),
+	);
+	const requests = Object.fromEntries(
+		(target ? [...items] : [])
 			.sort((a, b) => b[1].risk - a[1].risk || b[1].count - a[1].count)
-			.slice(0, limit)
+			.slice(0, target)
 			.map(([word, { codes }]) => [word, codes]),
 	) as Requests;
+	return { eligible, requests };
 }

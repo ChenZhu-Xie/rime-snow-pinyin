@@ -259,6 +259,8 @@
                 <th>选重</th>
                 <th>空格减免</th>
                 <th>本仓 Shift</th>
+                <th>本轮核验 / 可核验词</th>
+                <th>新查 / 缓存 / 冻结词</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -325,12 +327,13 @@
     const limit = Number(catalog.headers.get("X-Rime-Words"));
     if (limit) {
       $("audit").hidden = false;
-      $("audit").options[0].textContent = "每套核验至多 " + limit + " 词";
+      $("audit").options[0].textContent = catalog.headers.get("X-Rime-Plan") === "adaptive"
+        ? "按赛文核验" : "旧版核验（上限 " + limit + " 词）";
       $("audit").onchange = () => {
         update();
         $("status").textContent = $("audit").value === "fast"
-          ? "使用离线索引和已核验的字词。"
-          : "使用空用户词典。多套方案首次部署和核验可能需要几分钟。";
+          ? "复用已核验的字词，不启动原生引擎。"
+          : "按不同词数和风险分配，每套上限 " + limit + " 词。首次部署可能需要几分钟。";
       };
     }
     for (const s of await catalog.json()) {
@@ -361,6 +364,8 @@
           r.selections,
           b.removed,
           a.shifts,
+          r.audit?.eligible ? r.audit.live + " / " + r.audit.eligible : "—",
+          r.audit?.fresh != null ? [r.audit.fresh, r.audit.cached, r.audit.frozen].join(" / ") : "—",
         ])
           node(tr, "td", x);
         if (r.missing.length)
@@ -549,7 +554,9 @@
         render();
         $("status").textContent =
           "已完成 · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒 · " +
-          "实测词语 " + data.scores.reduce((n,s)=>n+(s.audit?.words ?? 0),0) + " 项（含缓存）";
+          (data.scores[0]?.audit?.fresh == null ? "旧版服务" :
+            "各方案合计新查 " + data.scores.reduce((n,s)=>n+s.audit.fresh,0) + " 词，复用 " +
+            data.scores.reduce((n,s)=>n+s.audit.cached+s.audit.frozen,0) + " 词");
       } catch (e) {
         $("status").textContent = e.message;
       } finally {

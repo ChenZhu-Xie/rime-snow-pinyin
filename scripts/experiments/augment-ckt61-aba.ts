@@ -66,7 +66,7 @@ if (import.meta.main) {
 		.update(readFileSync(import.meta.path))
 		.digest("hex");
 	mkdirSync(dirname(target), { recursive: true });
-	writeFileSync(target, serialize(d));
+	writeFileSync(target, serialize(d, { binaryType: "nodebuffer" }));
 	copyFileSync(
 		join(dirname(source), "motor-calibration.json"),
 		join(dirname(target), "motor-calibration.json"),

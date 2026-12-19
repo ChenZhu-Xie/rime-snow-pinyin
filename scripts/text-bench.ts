@@ -23,9 +23,12 @@ const { values, positionals } = parseArgs({
 });
 if (values["rime-words"] !== undefined)
 	process.env.BENCH_RIME_WORDS = values["rime-words"];
-const limit = Number(process.env.BENCH_RIME_WORDS ?? 0);
+const limit =
+	process.env.BENCH_RIME_WORDS === "auto"
+		? 512
+		: Number(process.env.BENCH_RIME_WORDS ?? 0);
 if (!Number.isInteger(limit) || limit < 0 || limit > 512)
-	throw Error("--rime-words 须为 0～512 的整数");
+	throw Error("--rime-words 须为 auto 或 0～512 的整数");
 const names = values.schemes!.split(/[,，、]/).map((x) => x.trim());
 const command = positionals[0] ?? "serve";
 if (command === "prepare") {
@@ -38,7 +41,7 @@ if (command === "prepare") {
 	const text = values.file
 		? await Bun.file(values.file).text()
 		: await Bun.stdin.text();
-	const result = await benchmark(text, names, values.summary);
+	const result = await benchmark(text, names, values.summary, undefined, limit);
 	if (values.json) console.log(JSON.stringify(result));
 	else {
 		console.log(result.model);
@@ -57,6 +60,12 @@ if (command === "prepare") {
 				metric(r.xiaozhu),
 				"选重",
 				r.selections,
+				"新增核验",
+				r.audit.fresh,
+				"缓存",
+				r.audit.cached,
+				"冻结词",
+				r.audit.frozen,
 			);
 		}
 		if (result.ours) console.log("\n实际连打\n" + result.ours);
@@ -82,7 +91,7 @@ if (command === "prepare") {
 					);
 				if (url.pathname === "/api/schemes")
 					return Response.json(schemes, {
-						headers: { "X-Rime-Words": String(limit) },
+						headers: { "X-Rime-Words": String(limit), "X-Rime-Plan":"adaptive" },
 					});
 				if (url.pathname === "/example")
 					return new Response(

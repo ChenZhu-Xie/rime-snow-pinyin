@@ -1,5 +1,5 @@
 import { benchCore } from "./bench-core";
-import { nativeEvidence } from "./text-bench-native";
+import { cachedWords, nativeEvidence } from "./text-bench-native";
 import type { Evidence, Requests } from "./text-bench-audit";
 import { BenchScheduler } from "./text-bench-scheduler";
 import { join } from "node:path";
@@ -59,7 +59,14 @@ export function analyze(
 }
 type Result = ReturnType<typeof solveText> & {
 	evidence?: Record<string, Route[]>;
-	audit: { words: number; live: number };
+	audit: {
+		words: number;
+		live: number;
+		eligible: number;
+		cached: number;
+		frozen: number;
+		fresh: number;
+	};
 };
 export type Progress = {
 	id: string;
@@ -154,7 +161,9 @@ export async function benchmark(
 	names: string[],
 	summary = false,
 	progress?: (update: Progress) => void,
-	limit = Number(process.env.BENCH_RIME_WORDS ?? 0),
+	limit = process.env.BENCH_RIME_WORDS === "auto"
+		? 512
+		: Number(process.env.BENCH_RIME_WORDS ?? 0),
 ) {
 	if (!Number.isInteger(limit) || limit < 0 || limit > 512)
 		throw Error("实时核验词数须为 0～512 的整数");
@@ -173,16 +182,38 @@ export async function benchmark(
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
 			const path = await prepare(s, report);
-			const initial = await evaluate(text, s, path, summary, report, limit);
+			const cached = cachedWords(s.schemaId, text);
+			// Plan against a stable baseline so repeated requests don't expand
+			// the sample as the cache changes the optimal segmentation.
+			const initial = await evaluate(
+				text,
+				s,
+				path,
+				summary,
+				report,
+				limit,
+				limit ? undefined : cached,
+			);
 			let result = initial.result;
-			if (Object.keys(initial.requests).length) {
-				const live = await nativeEvidence(
+			const live = Object.keys(initial.requests).length;
+			if (limit && (live || Object.keys(cached).length)) {
+				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
 					initial.requests,
 					(task) => scheduler.run("build", task),
 				);
-				result = (await evaluate(text, s, path, summary, report, 0, live))
-					.result;
+				result = (
+					await evaluate(text, s, path, summary, report, 0, {
+						...cached,
+						...evidence,
+					})
+				).result;
+				Object.assign(result.audit, {
+					eligible: initial.result.audit.eligible,
+					live,
+					fresh,
+					cached: result.audit.cached - fresh,
+				});
 			}
 			const { sentences, evidence, ...score } = result;
 			report("done", score);
@@ -210,7 +241,7 @@ export async function benchmark(
 	const continuous = summary ? "" : aligned(false);
 	return {
 		model:
-			(limit ? "静态预测 + 限额 librime 核验" : "静态预测 + 冻结实测候选") +
+			(limit ? "静态预测 + 按赛文核验" : "静态预测 + 实测缓存") +
 			" · 优先无选重 · 小竹估算",
 		scores,
 		...(summary

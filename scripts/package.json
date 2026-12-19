@@ -3,7 +3,7 @@
 	"scripts": {
 		"format": "biome format --write .",
 		"check:format": "biome format .",
-		"typecheck": "bunx tsc -p fixed-corpus/tsconfig.json",
+		"typecheck": "bunx tsc -p fixed-corpus/tsconfig.json && bunx tsc --noEmit -p tsconfig.json",
 		"keymaps:generate": "tsx generate-keymaps.ts",
 		"keymaps:check": "tsx generate-keymaps.ts --check",
 		"shortcuts:generate": "bun generate-desktop-shortcuts.ts",

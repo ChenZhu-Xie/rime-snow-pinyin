@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import {
+	type BenchmarkSnapshot,
 	buildCurrentBenchmark,
 	latestCurrentBenchmark,
 	validateProductionContracts,
@@ -22,7 +23,7 @@ const mapping = JSON.parse(
 	readFileSync("config/snow-huandao-mapping.json", "utf8"),
 );
 assert.equal(selected.sourceSha256, mapping.sourceSha256);
-const result = {
+const result: BenchmarkSnapshot = {
 	...baseline,
 	...buildCurrentBenchmark(payload, selected.sourceSha256, baseline, [
 		"Huandao",
