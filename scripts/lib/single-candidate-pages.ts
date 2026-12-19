@@ -11,6 +11,7 @@ export function collectCandidatePages(
 	readPage: () => CandidatePage,
 	nextPage: () => void,
 	maxPageKeys: number,
+	onlyTarget?: string,
 ) {
 	if (!Number.isInteger(maxPageKeys) || maxPageKeys < 0)
 		throw new Error("无效翻页预算");
@@ -20,6 +21,8 @@ export function collectCandidatePages(
 		if (page.page !== pageKeys)
 			throw new Error(`翻页未到达预期页：${pageKeys} -> ${page.page}`);
 		pages.push(page);
+		// Later pages cannot improve the same target at the same code.
+		if (onlyTarget && page.candidates.includes(onlyTarget)) break;
 		if (page.last || page.candidates.length === 0) break;
 		if (pageKeys < maxPageKeys) nextPage();
 	}

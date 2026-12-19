@@ -70,15 +70,10 @@ let alternatives: Map<string, BenchmarkAlternative[]>;
 let evidence: unknown;
 const started = Date.now();
 if (scheme) {
-	const corpus = buildBenchmarkCorpus(groups.flatMap((g) => g.segments));
 	const oracle = new RimeCandidateOracle([scheme.schemaId], {
 		reusePreviewConfirmation: !legacyNoOpt,
 		cacheRoot: join(process.env.BENCHMARK_CACHE_BASE ?? output, "cache", id),
-		compiledCacheRoot: join(
-			process.env.BENCHMARK_CACHE_BASE ?? output,
-			"compiled",
-			id,
-		),
+		reuseDeployment: true,
 	});
 	try {
 		oracle.selectSchema(scheme.schemaId);
@@ -141,7 +136,7 @@ if (scheme) {
 						saved.singleCharacterFirstChoiceAudit,
 				}
 			: buildAlternatives(
-					corpus,
+					buildBenchmarkCorpus(groups.flatMap((g) => g.segments)),
 					scheme.id,
 					(code) => {
 						if (++calls % 2000 === 0) {

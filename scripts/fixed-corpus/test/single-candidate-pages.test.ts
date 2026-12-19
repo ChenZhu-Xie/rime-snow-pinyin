@@ -2,6 +2,28 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { collectCandidatePages } from "../../lib/single-candidate-pages";
 
+test("独占编码命中目标就停止，共享编码仍按原预算翻页", () => {
+	for (const target of ["乙", undefined]) {
+		let page = 0;
+		const pages = collectCandidatePages(
+			() => ({
+				page,
+				pageSize: 6,
+				last: page === 2,
+				candidates: ["甲乙丙"[page]],
+				selectKeys: "",
+			}),
+			() => {
+				page++;
+			},
+			2,
+			target,
+		);
+		assert.equal(pages.length, target ? 2 : 3);
+		assert.equal(pages.at(-1)?.last, !target);
+	}
+});
+
 test("保留正常页大小并按预算停止，不能假定首页就是全部候选", () => {
 	let page = 0;
 	const result = collectCandidatePages(

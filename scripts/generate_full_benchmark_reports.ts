@@ -8,7 +8,10 @@ import {
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { exact500Articles } from "./exact_500_articles";
-import { benchmarkTargetWords } from "./lib/benchmark-corpus";
+import {
+	benchmarkTargetWords,
+	corpusDictionaryLines,
+} from "./lib/benchmark-corpus";
 import {
 	type BenchmarkAlternative,
 	type BenchmarkPathResult,
@@ -167,8 +170,9 @@ export function buildBenchmarkCorpus(allLines: string[]): BenchmarkCorpus {
 	const targetEntries = new Map<string, DictEntry>();
 	const singleCharacterEntries: DictEntry[] = [];
 	for (const dictionary of dictionaries) {
-		for (const line of readFileSync(join(root, dictionary), "utf8").split(
-			/\r?\n/u,
+		for (const line of corpusDictionaryLines(
+			readFileSync(join(root, dictionary), "utf8"),
+			targetWords,
 		)) {
 			const entry = parseDictionaryLine(line);
 			if (!entry) continue;
@@ -209,6 +213,18 @@ export function buildAlternatives(
 	const schemeConfig = ALL_BENCHMARK_SCHEMES.find((item) => item.id === scheme);
 	if (!schemeConfig) throw new Error(`未知实测方案：${scheme}`);
 	const fixed = readFixed(schemeConfig.fixedFile);
+	if (
+		commitOracle &&
+		process.env.BENCHMARK_PHYSICAL === "1" &&
+		process.env.BENCHMARK_LEGACY_NO_OPT !== "1"
+	) {
+		const query = commitOracle,
+			commits = new Map<string, string>();
+		commitOracle = (input) => {
+			if (!commits.has(input)) commits.set(input, query(input));
+			return commits.get(input)!;
+		};
+	}
 	const alternatives = new Map<string, Alternative[]>();
 	const add = (alternative: Alternative) => {
 		if (!targetWords.has(alternative.word)) return;
@@ -334,14 +350,19 @@ export function buildAlternatives(
 			.map((value) => value.word)
 			.filter((word) => [...word].length === 1),
 	);
+	const byCharacter = new Map<string, typeof rankedCodes>();
+	for (const route of rankedCodes) {
+		if (!characterOccurrences.has(route.word)) continue;
+		const rows = byCharacter.get(route.word) ?? [];
+		rows.push(route);
+		byCharacter.set(route.word, rows);
+	}
 	for (const character of characterOccurrences.keys()) {
 		if (fixedCharacters.has(character)) {
 			fixedCodeFirst += 1;
 			continue;
 		}
-		const characterCodes = rankedCodes.filter(
-			(ranked) => ranked.word === character,
-		);
+		const characterCodes = byCharacter.get(character) ?? [];
 		const bestByAuxiliaryLength = new Map<
 			number,
 			{ code: string; rank: number; candidates: string }
@@ -437,12 +458,12 @@ export function buildAlternatives(
 	{
 		for (const [base, baseAlternatives] of directSnapshot) {
 			if ([...base].length > 3) continue;
-			for (const generated of generateAbbreviations(base)) {
-				if (
-					!supportsStructuralAbbreviations(scheme) &&
-					generated.trigger !== "["
-				)
-					continue;
+			const forms = supportsStructuralAbbreviations(scheme)
+				? generateAbbreviations(base)
+				: [...base].length === 1
+					? [{ word: base + "是", trigger: "[" }]
+					: [];
+			for (const generated of forms) {
 				if (!targetWords.has(generated.word)) continue;
 				for (const alternative of baseAlternatives) {
 					const shifted = /^[A-Z]$/u.test(generated.trigger);

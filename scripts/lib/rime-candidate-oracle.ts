@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { copyRimeDependencies } from "./rime-dependencies";
 import { ROOT } from "./paths";
+import { deployment } from "./rime-deployment";
 import {
 	queryRimeCandidates,
 	RimeCandidatePreview,
@@ -278,6 +279,7 @@ function dataFingerprint(dataDirectory: string, dll: string): string {
 	// 查询实现属于缓存合同；逐键读取、修饰键或隔离规则改变后不得沿用旧记录。
 	hash.update(readFileSync(import.meta.path));
 	hash.update(readFileSync(join(ROOT, "scripts/lib/rime-candidate-query.ts")));
+	hash.update(readFileSync(join(ROOT, "scripts/lib/rime-deployment.ts")));
 	for (const name of readdirSync(dataDirectory).sort()) {
 		// 方案清单只控制部署入口，不改变被选方案的候选；忽略后可复用单方案预热结果。
 		if (name === "default.custom.yaml") continue;
@@ -336,6 +338,8 @@ export class RimeCandidateOracle {
 			cacheRoot?: string;
 			/** 已部署只读快照的根目录；每进程复制到独立临时目录。 */
 			compiledCacheRoot?: string;
+			/** 单方案生产评测共用已验证的编译产物；用户目录和会话仍独立。 */
+			reuseDeployment?: boolean;
 			/** Diagnostic only: remove these filters from copied schemas, never production sources. */
 			disabledFilters?: Array<"snow.length_balance" | "snow.fix">;
 		} = {},
@@ -390,9 +394,21 @@ export class RimeCandidateOracle {
 			options.cacheRoot ?? join(ROOT, "output", "benchmark-rime-cache"),
 			fingerprint,
 		);
-		const compiled = options.compiledCacheRoot
-			? join(options.compiledCacheRoot, fingerprint)
-			: undefined;
+		const snapshot =
+			options.reuseDeployment &&
+			schemas.length === 1 &&
+			!options.externalSbxhDirectory
+				? deployment(
+						join(ROOT, "output", "rime-deployments"),
+						schemas[0],
+						fingerprint,
+					)
+				: undefined;
+		const restored = snapshot?.restore(this.dataDirectory);
+		const compiled =
+			!snapshot && options.compiledCacheRoot
+				? join(options.compiledCacheRoot, fingerprint)
+				: undefined;
 		if (compiled && existsSync(join(compiled, "build")))
 			cpSync(join(compiled, "build"), join(this.dataDirectory, "build"), {
 				recursive: true,
@@ -413,7 +429,7 @@ export class RimeCandidateOracle {
 		view.setInt32(64, 2, true);
 		this.library.symbols.RimeSetup(traits);
 		this.library.symbols.RimeInitialize(null);
-		if (this.library.symbols.RimeStartMaintenance(1))
+		if (!restored && this.library.symbols.RimeStartMaintenance(1))
 			this.library.symbols.RimeJoinMaintenanceThread();
 		if (compiled && !existsSync(join(compiled, "build"))) {
 			mkdirSync(compiled, { recursive: true });
@@ -423,6 +439,7 @@ export class RimeCandidateOracle {
 		}
 		this.session = this.library.symbols.RimeCreateSession();
 		if (!this.session) throw new Error("无法建立空白 Rime benchmark 会话");
+		if (snapshot && !restored) snapshot.save(this.dataDirectory);
 	}
 
 	selectSchema(schema: string): void {
@@ -635,7 +652,7 @@ export class RimeCandidateOracle {
 	}
 
 	/** Normal-size menus, with real PageDown events; never alters page_size. */
-	observePages(code: string, maxPageKeys: number) {
+	observePages(code: string, maxPageKeys: number, onlyTarget?: string) {
 		const observation = this.observeUncached(code);
 		this.preview.invalidate();
 		if (!observation.completed || observation.commit)
@@ -648,6 +665,7 @@ export class RimeCandidateOracle {
 					throw new Error("PageDown unexpectedly committed text");
 			},
 			maxPageKeys,
+			onlyTarget,
 		);
 		return { ...observation, pages };
 	}

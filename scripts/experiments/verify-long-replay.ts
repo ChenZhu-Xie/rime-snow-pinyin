@@ -31,7 +31,10 @@ const oracle =
 						externalSbxhDirectory: directory,
 					}),
 			)
-		: new RimeCandidateOracle([scheme!.schemaId], options);
+		: new RimeCandidateOracle([scheme!.schemaId], {
+				...options,
+				reuseDeployment: true,
+			});
 const failures: any[] = [];
 let tested = 0;
 try {

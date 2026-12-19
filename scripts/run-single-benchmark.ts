@@ -219,16 +219,7 @@ function worker(
 	else
 		wallMs = run(
 			"experiments/bench-single-static.ts",
-			[
-				schema,
-				"-",
-				directory,
-				"--input",
-				input,
-				"--compiled-cache-root",
-				join(base, "compiled", schema),
-				...args,
-			],
+			[schema, "-", directory, "--input", input, ...args],
 			join(directory, `${schema}.log`),
 		);
 	return {

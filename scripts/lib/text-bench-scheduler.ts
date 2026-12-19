@@ -20,22 +20,27 @@ export function spareCores(prev: Sample, now: Sample, capacity: number) {
 	return Math.min(capacity, Math.max(0, spare));
 }
 
-type Kind = "build" | "solve" | "native";
-type Limits = Record<Kind, number>;
+type Kind = "build" | "solve" | "native" | "resident";
+type Limits = Record<Exclude<Kind, "resident">, number>;
 export function budget(
 	cores: number,
 	spare: number,
 	freeGiB: number,
 	active: Limits,
 	limits: Limits,
+	resident = 0,
 ) {
-	const busy = active.build + active.solve + active.native;
+	const busy = active.build + active.solve + active.native + resident;
 	// Additional slots only. Never interrupt running tasks. Always allow one job to make progress.
 	const floor = busy === 0 ? 1 : 0;
 	const slots = Math.max(floor, Math.min(cores - busy, spare));
 	const headroom = Math.max(
 		0,
-		freeGiB - 1 - active.native * 2 - active.build * 7 - active.solve / 3,
+		freeGiB -
+			1 -
+			active.native * 2 -
+			active.build * 7 -
+			(active.solve + resident) / 3,
 	);
 	const solve = Math.max(
 		0,
@@ -58,11 +63,19 @@ export function budget(
 		0,
 		Math.min(
 			slots,
-			limits.native - active.native,
+			limits.native - active.native - resident,
 			Math.max(floor, Math.floor(headroom / 2)),
 		),
 	);
-	return { slots, solve, build, native };
+	const warm = Math.max(
+		0,
+		Math.min(
+			slots,
+			limits.native - active.native - resident,
+			Math.max(floor, Math.floor(headroom * 3)),
+		),
+	);
+	return { slots, solve, build, native, resident: warm };
 }
 
 // Take the first sample before loading the code tables, including for short CLI runs.
@@ -74,8 +87,20 @@ export class BenchScheduler {
 		build: [],
 		solve: [],
 		native: [],
+		resident: [],
 	};
-	private readonly active: Limits = { build: 0, solve: 0, native: 0 };
+	private readonly active = { build: 0, solve: 0, native: 0, resident: 0 };
+	private get busy() {
+		return (
+			this.active.solve +
+			this.active.build +
+			this.active.native +
+			this.active.resident
+		);
+	}
+	private get waiting() {
+		return Object.values(this.queues).some((q) => q.length);
+	}
 	private capacity = availableParallelism();
 	private ceiling = 0;
 	private timer: ReturnType<typeof setInterval>;
@@ -85,10 +110,7 @@ export class BenchScheduler {
 			this.capacity = availableParallelism();
 			const spare = spareCores(this.previous, current, this.capacity);
 			this.previous = current;
-			this.ceiling = Math.min(
-				this.capacity,
-				this.active.build + this.active.solve + this.active.native + spare,
-			);
+			this.ceiling = Math.min(this.capacity, this.busy + spare);
 			this.dispatch();
 		};
 		this.timer = setInterval(refresh, 400);
@@ -96,25 +118,22 @@ export class BenchScheduler {
 		this.timer.unref();
 	}
 	private dispatch() {
-		if (
-			!this.queues.solve.length &&
-			!this.queues.build.length &&
-			!this.queues.native.length
-		) {
+		if (!this.waiting) {
 			this.timer.unref();
 			return;
 		}
 		// Recalculate after each class so two classes cannot reserve the
 		// same free memory. An isolated engine is lighter than an index build.
-		for (const kind of ["solve", "native", "build"] as const) {
+		for (const kind of ["solve", "resident", "native", "build"] as const) {
 			if (!this.queues[kind].length) continue;
-			const busy = this.active.solve + this.active.build + this.active.native;
+			const busy = this.busy;
 			const room = budget(
 				this.capacity,
 				this.ceiling - busy,
 				freemem() / 2 ** 30,
 				this.active,
 				this.limits,
+				this.active.resident,
 			);
 			while (room.slots > 0 && room[kind] > 0 && this.queues[kind].length) {
 				room.slots--;
@@ -123,12 +142,7 @@ export class BenchScheduler {
 				this.queues[kind].shift()!();
 			}
 		}
-		if (
-			!this.queues.solve.length &&
-			!this.queues.build.length &&
-			!this.queues.native.length
-		)
-			this.timer.unref();
+		if (!this.waiting) this.timer.unref();
 	}
 	async run<T>(kind: Kind, job: () => Promise<T>): Promise<T> {
 		await new Promise<void>((resolve) => {

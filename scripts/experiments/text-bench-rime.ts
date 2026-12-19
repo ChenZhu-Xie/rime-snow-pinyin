@@ -17,11 +17,13 @@ const s = ALL_BENCHMARK_SCHEMES.find((x) => x.schemaId === schema);
 if (!s) throw Error("未知方案");
 const id = s.id;
 const fixed = readFixed(s.fixedFile);
-const singles = readFileSync(rootPath(dictionaries[0]), "utf8")
-	.split(/\r?\n/)
-	.map(parseDictionaryLine)
-	.filter((x) => !!x);
-const occupied = occupiedSingleCodes(id, singles);
+const occupied = occupiedSingleCodes(
+	id,
+	readFileSync(rootPath(dictionaries[0]), "utf8")
+		.split(/\r?\n/)
+		.map(parseDictionaryLine)
+		.filter((x) => !!x),
+);
 // The fast index discards longer paths and secondary candidates. Rebuild
 // only the requested words, including shorter prefixes lost to postponement.
 function expand(requests: Requests, lines: string[]) {
@@ -55,12 +57,13 @@ if (Bun.argv.includes("--plan")) {
 }
 const oracle = new RimeCandidateOracle([schema], {
 	cacheRoot: rootPath("output/text-bench/native", schema),
-	compiledCacheRoot: rootPath("output/text-bench/native-compiled", schema),
+	reuseDeployment: true,
 });
 try {
 	oracle.selectSchema(schema);
 	oracle.setOptions(allocationOptions);
 	if (resident) {
+		Bun.gc(true);
 		await new Promise<void>((resolve, reject) => {
 			process.once("disconnect", resolve);
 			process.on(

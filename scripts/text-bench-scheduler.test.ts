@@ -15,12 +15,14 @@ test("建库与评测共享 CPU 余量，单独估算内存和用户上限", () 
 		slots: 8,
 		build: 2,
 		native: 7,
+		resident: 8,
 		solve: 8,
 	});
 	expect(budget(8, 5, 8, { native: 0, build: 1, solve: 5 }, max)).toEqual({
 		slots: 2,
 		build: 0,
 		native: 0,
+		resident: 0,
 		solve: 0,
 	});
 	expect(budget(8, 0, 1, { native: 0, build: 0, solve: 1 }, max).slots).toBe(0);
@@ -36,7 +38,17 @@ test("建库与评测共享 CPU 余量，单独估算内存和用户上限", () 
 			{ native: 0, build: 1, solve: 2 },
 			{ native: 0, build: 1, solve: 3 },
 		),
-	).toEqual({ slots: 12, solve: 1, build: 0, native: 0 });
+	).toEqual({ slots: 12, solve: 1, build: 0, native: 0, resident: 0 });
+	const warm = budget(
+		16,
+		8,
+		3,
+		{ native: 0, build: 0, solve: 0 },
+		{ ...max, native: 4 },
+		2,
+	);
+	expect(warm.native).toBe(0);
+	expect(warm.resident).toBe(2);
 });
 test("同批就绪的评测优先，任务失败时正确释放并发名额", async () => {
 	const scheduler = new BenchScheduler({ solve: 1, build: 1, native: 1 });

@@ -57,12 +57,12 @@ const referenceCache = process.argv.includes("--reference-cache");
 const output = resolve(outputRoot, schema),
 	source = join(output, "source");
 mkdirSync(output, { recursive: true });
-prepareAllocationSource(source);
 const plan =
 	planArg && planArg !== "-"
 		? json(planPath!).result.find((r: any) => r.schema === schema)
 		: null;
 if (plan) {
+	prepareAllocationSource(source);
 	const original = new Map(
 		audit.filter((r: any) => r.choice).map((r: any) => [r.text, r.choice.code]),
 	);
@@ -153,7 +153,8 @@ assert.equal(
 	"当前生成器发现冻结输入漏码，先修输入再 bench",
 );
 const oracle = new RimeCandidateOracle([schema], {
-	sourceDirectory: source,
+	sourceDirectory: plan ? source : undefined,
+	reuseDeployment: !plan && !singleArgument("--compiled-cache-root"),
 	cacheRoot: join(output, "cache"),
 	compiledCacheRoot: resolve(
 		singleArgument("--compiled-cache-root") ??
@@ -161,12 +162,22 @@ const oracle = new RimeCandidateOracle([schema], {
 	),
 });
 const users = new Map<string, number>();
+const codesByTarget = new Map<string, string[]>();
+const costs = new Map<string, number>();
+function cost(code: string) {
+	if (!costs.has(code)) costs.set(code, physicalKeys(code));
+	return costs.get(code)!;
+}
 for (const row of selected) {
 	const prefixes = new Set<string>();
 	for (const route of input.targets[row.text].routes)
 		for (let n = 1; n <= route.length; n++) prefixes.add(route.slice(0, n));
 	for (const prefix of prefixes)
 		users.set(prefix, (users.get(prefix) ?? 0) + 1);
+	codesByTarget.set(
+		row.text,
+		[...prefixes].sort((a, b) => cost(a) - cost(b) || a.localeCompare(b)),
+	);
 }
 const observed = new Map<string, any>();
 let executions = 0;
@@ -177,11 +188,15 @@ function observe(code: string, budget: number, target: string) {
 	executions++;
 	const queryBudget = singleObservationBudget(
 		budget,
-		physicalKeys(code),
+		cost(code),
 		(users.get(code) ?? 0) > 1,
 		referenceCache,
 	);
-	const result = oracle.observePages(code, queryBudget);
+	const result = oracle.observePages(
+		code,
+		queryBudget,
+		!referenceCache && users.get(code) === 1 ? target : undefined,
+	);
 	observed.set(code, { budget: queryBudget, result });
 	return result;
 }
@@ -196,15 +211,10 @@ try {
 	});
 	queryStartedAt = performance.now();
 	for (const row of selected) {
-		const codes = new Set<string>();
-		for (const route of input.targets[row.text].routes)
-			for (let n = 1; n <= route.length; n++) codes.add(route.slice(0, n));
 		const routes: any[] = [];
 		let choice = preferredSingleRoutes(routes);
-		for (const code of [...codes].sort(
-			(a, b) => physicalKeys(a) - physicalKeys(b) || a.localeCompare(b),
-		)) {
-			const encodingKeys = physicalKeys(code);
+		for (const code of codesByTarget.get(row.text)!) {
+			const encodingKeys = cost(code);
 			const bound = Math.max(
 				choice.global.encoding?.keys ?? 12,
 				choice.global.stream?.keys ?? 13,

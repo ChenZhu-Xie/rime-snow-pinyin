@@ -7,6 +7,9 @@ import type { Requests, Evidence } from "./text-bench-audit";
 // dispatches work here, with at most one in-flight batch per schema.
 const idle = new Map<string, ReturnType<typeof start>>();
 let keepAlive = 0;
+export function isResident(schema: string) {
+	return idle.has(schema);
+}
 export function enableResidentEngines(idleMs = 180000) {
 	keepAlive = idleMs;
 }
@@ -106,6 +109,9 @@ export async function queryResident(schema: string, requests: Requests) {
 	);
 	const existing = idle.get(schema);
 	if (existing) return existing.query(requests, lines);
-	if (freemem() < 3 * 2 ** 30) await closeIdleEngines();
+	// Evict the least recently used engine first. A full purge forces
+	// every other schema in the next request to start over as well.
+	while (freemem() < 3 * 2 ** 30 && idle.size)
+		await idle.values().next().value!.close();
 	return start(schema).query(requests, lines);
 }

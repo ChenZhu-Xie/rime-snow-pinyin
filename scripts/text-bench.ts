@@ -6,6 +6,7 @@ import {
 	schemes,
 	resolveSchemes,
 	prepare,
+	prewarm,
 	threads,
 	builders,
 } from "./lib/text-bench";
@@ -20,6 +21,7 @@ const { values, positionals } = parseArgs({
 		summary: { type: "boolean" },
 		json: { type: "boolean" },
 		"rime-words": { type: "string" },
+		prewarm: { type: "string" },
 	},
 });
 if (values["rime-words"] !== undefined)
@@ -72,6 +74,16 @@ if (command === "prepare") {
 		if (result.ours) console.log("\n实际连打\n" + result.ours);
 	}
 } else if (command === "serve") {
+	if (values.prewarm !== undefined && !limit)
+		throw Error("预热需要 --rime-words auto 或正数");
+	const warm =
+		values.prewarm === undefined
+			? []
+			: resolveSchemes(
+					values.prewarm === "all"
+						? schemes.map((s) => s.id)
+						: values.prewarm.split(/[,，、]/),
+				);
 	enableResidentEngines();
 	let active = 0;
 	console.log("评测线程上限", threads, "并行建库上限", builders);
@@ -173,4 +185,9 @@ if (command === "prepare") {
 		},
 	});
 	console.log("冰雪赛文评测 " + server.url);
+	for (const s of warm)
+		void prewarm(s).then(
+			() => console.log(s.shortName + " 核验预热完成"),
+			(error) => console.warn(s.shortName + " 核验预热失败", error.message),
+		);
 } else throw Error("支持 serve、prepare、run");

@@ -12,14 +12,31 @@ export function cachedWords(schema: string, text: string): Evidence {
 		if (text.includes(word)) result[word] = rows;
 	return result;
 }
-export async function nativeEvidence(
+async function serialized<T>(schema: string, work: () => Promise<T>) {
+	const previous = pending.get(schema);
+	const job = (async () => {
+		await previous?.catch(() => {});
+		return work();
+	})();
+	pending.set(schema, job);
+	try {
+		return await job;
+	} finally {
+		if (pending.get(schema) === job) pending.delete(schema);
+	}
+}
+export function warmEngine(
+	schema: string,
+	run: (task: () => Promise<Evidence>) => Promise<Evidence>,
+) {
+	return serialized(schema, () => run(() => queryResident(schema, {})));
+}
+export function nativeEvidence(
 	schema: string,
 	requests: Requests,
 	run: (task: () => Promise<Evidence>) => Promise<Evidence>,
 ) {
-	const previous = pending.get(schema);
-	const job = (async () => {
-		await previous?.catch(() => {});
+	return serialized(schema, async () => {
 		let known = cache.get(schema);
 		if (!known) cache.set(schema, (known = new Map()));
 		const missing = Object.fromEntries(
@@ -35,11 +52,5 @@ export async function nativeEvidence(
 			while (known.size > 4096) known.delete(known.keys().next().value!);
 		}
 		return { evidence: result, fresh: Object.keys(missing).length };
-	})();
-	pending.set(schema, job);
-	try {
-		return await job;
-	} finally {
-		if (pending.get(schema) === job) pending.delete(schema);
-	}
+	});
 }

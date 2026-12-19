@@ -25,6 +25,7 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes sn
 
 ```sh
 bun scripts/text-bench.ts serve --rime-words auto
+bun scripts/text-bench.ts serve --rime-words auto --prewarm 四拼,莲道
 bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes 兰道,鹮道 --rime-words auto
 ```
 
@@ -46,11 +47,15 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes �
 
 每 400 毫秒采样各逻辑核的累计空闲时间和总时间，用差值估算空闲核数，向下取整并限制在进程可用核数以内。比如 32 个逻辑核平均空闲 25% 时，约有 8 个空闲核。已运行的任务会继续执行，系统繁忙且队列中没有运行中的任务时仍放行一个。容器或虚拟机报告的 CPU 计数可能与实际配额不同。
 
-评测使用可复用的 CPU 线程池，建库使用独立子进程。已就绪的方案优先评测，相同索引在同一服务内只构建一次。调度器留出约 1 GiB 系统内存，建库、原生核验和评测任务分别按每套约 7、2 和 1/3 GiB 预留。用环境变量 `BENCH_THREADS`、`BENCH_BUILDERS` 和 `BENCH_ENGINES` 分别调低评测、建库和原生核验的并发上限。原生核验默认沿用评测并发上限。
+评测使用可复用的 CPU 线程池，建库使用独立子进程。已就绪的方案优先评测，相同索引在同一服务内只构建一次。调度器留出约 1 GiB 系统内存，建库和启动原生进程分别按每套约 7 和 2 GiB 预留。已常驻的引擎只需为本次查询预留额外内存，与评测任务一样按每套约 1/3 GiB 估算。用环境变量 `BENCH_THREADS`、`BENCH_BUILDERS` 和 `BENCH_ENGINES` 分别调低评测、建库和原生核验的并发上限。原生核验默认沿用评测并发上限。
 
 服务首次处理长文（至少 2048 个 UTF-16 码元）或核验新词时，在内存中建立共享词典索引。长文查询先用 8 MiB 位图排除不可能命中的词，可能命中时仍查精确索引。各线程最多缓存 65536 项静态结果，切换方案索引时清空，实测记录始终优先。核验新词只发送对应词典行，无需重建原有 SQLite 库。
 
-`serve` 为各方案复用独立的 librime 进程，空闲 3 分钟后退出。核验结束时可用内存不足或等于 2 GiB 就释放当前进程，启动新进程前不足 3 GiB 时先释放空闲进程。`run` 在本批核验结束后立即释放进程。修改词典、方案或原生库后须重启服务。
+`serve` 为各方案复用独立的 librime 进程，空闲 3 分钟后退出。核验结束时可用内存不超过 2 GiB 就释放当前进程，启动新进程前不足 3 GiB 时从最久未用的空闲进程开始逐个释放。`run` 在本批核验结束后立即释放进程。修改词典、方案或原生库后须重启服务。
+
+机器人可用 `--prewarm 四拼,莲道` 指定常用方案，或用 `--prewarm all` 预热十套方案。开启原生核验后才可预热，默认按需加载。服务先监听，再按资源预算后台预热，空闲内存不足 3 GiB 时跳过。当同一方案收到请求时会等待正在进行的预热。预热不提交赛文、不写入实测词，也不代替 `prepare` 建立 SQLite 索引。
+
+赛文器、5500 字、35752 字和生产单字评测的冰雪方案共用 `output/rime-deployments/` 下的编译快照。首次仍需完整部署。按方案和输入指纹区分版本，启动时复制到私有目录，逐文件校验摘要，通过后跳过重复部署。快照缺失或校验不通过时重新部署。候选会话、用户目录和正式回放保持隔离。长文只展开语料中的词和全部占码单字，单字评测仅在编码只服务一个目标字时允许命中后提前停止翻页，获胜的选重路径仍须实按确认。
 
 网页按完成顺序更新分数，最终回放按选中顺序排列。普通 JSON 客户端无需改动。设置请求头 `Accept: application/x-ndjson` 可逐行读取 `progress` 事件和最终 `result`，失败时收到 `error`。进度中的 `phase` 依次可能为等待索引、建库、评测、完成（`waiting`、`building`、`running`、`done`）。
 

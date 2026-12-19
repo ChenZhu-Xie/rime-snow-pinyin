@@ -3,6 +3,38 @@ import { generateAbbreviations } from "./固顶替代";
 import { analyze, resolveSchemes } from "./lib/text-bench";
 import { auditWords } from "./lib/text-bench-audit";
 import { buildLexicon, possibleWord } from "./lib/text-bench-lexicon";
+import { occupiedSingleCodes } from "./lib/benchmark-ranking";
+import { ALL_BENCHMARK_SCHEMES } from "./lib/benchmark-schemes";
+import { warmEngine, nativeEvidence } from "./lib/text-bench-native";
+
+test("同读音批量占码与逐字查询的并集一致", () => {
+	const entries = ["甲", "假", "贾", "钾", "甲"].map((word) => ({
+		word,
+		syllables: ["jia3"],
+		weight: 1,
+	}));
+	for (const { id } of ALL_BENCHMARK_SCHEMES) {
+		const all = new Set(
+			entries.flatMap((entry) => [...occupiedSingleCodes(id, [entry])]),
+		);
+		expect([...occupiedSingleCodes(id, entries)]).toEqual([...all]);
+	}
+});
+test("同方案请求等待预热，预热失败后仍可正常核验", async () => {
+	const events: string[] = [];
+	const warm = warmEngine("warm-test", async () => {
+		await Bun.sleep(5);
+		events.push("warm");
+		throw Error("skip");
+	});
+	const request = nativeEvidence("warm-test", { 甲乙: ["ab"] }, async () => {
+		events.push("query");
+		return { 甲乙: [] };
+	});
+	const results = await Promise.allSettled([warm, request]);
+	expect(results.map((x) => x.status)).toEqual(["rejected", "fulfilled"]);
+	expect(events).toEqual(["warm", "query"]);
+});
 
 test("共享词表保留多读音、文件顺序、固顶入口和补充平面字符", () => {
 	const d = buildLexicon(

@@ -1,6 +1,8 @@
 import { benchCore } from "./bench-core";
 import { dictionary } from "./text-bench-dictionary";
-import { cachedWords, nativeEvidence } from "./text-bench-native";
+import { isResident } from "./text-bench-resident";
+import { cachedWords, nativeEvidence, warmEngine } from "./text-bench-native";
+import { freemem } from "node:os";
 import type { Evidence, Requests } from "./text-bench-audit";
 import { BenchScheduler } from "./text-bench-scheduler";
 import { join } from "node:path";
@@ -88,6 +90,15 @@ const scheduler = new BenchScheduler({
 	native: concurrency("BENCH_ENGINES", threads),
 });
 const builds = new Map<string, Promise<void>>();
+export async function prewarm(s: BenchmarkScheme) {
+	await warmEngine(s.schemaId, (task) =>
+		scheduler.run("native", async () => {
+			if (freemem() < 3 * 2 ** 30) throw Error("空闲内存不足 3 GiB，跳过预热");
+			dictionary();
+			return task();
+		}),
+	);
+}
 export async function prepare(
 	s: BenchmarkScheme,
 	report?: (phase: Progress["phase"]) => void,
@@ -207,7 +218,16 @@ export async function benchmark(
 				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
 					initial.requests,
-					(task) => scheduler.run("native", task),
+					async (task) => {
+						// An idle engine can time out while waiting for a CPU slot.
+						if (isResident(s.schemaId)) {
+							const reused = await scheduler.run("resident", async () =>
+								isResident(s.schemaId) ? task() : undefined,
+							);
+							if (reused) return reused;
+						}
+						return scheduler.run("native", task);
+					},
 				);
 				result = (
 					await evaluate(text, s, path, summary, report, 0, {

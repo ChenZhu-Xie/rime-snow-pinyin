@@ -80,8 +80,15 @@ export function occupiedSingleCodes(
 	entries: BenchmarkDictionaryEntry[],
 ): Set<string> {
 	const occupied = new Set<string>();
+	// Only the unassisted two-key spelling matters here. Qingyun also
+	// derives main codes from character-specific radical readings.
+	const seen = new Set<string>();
 	for (const entry of entries) {
 		if (wordLength(entry.word) !== 1 || entry.syllables.length !== 1) continue;
+		if (scheme !== "qingyun") {
+			if (seen.has(entry.syllables[0])) continue;
+			seen.add(entry.syllables[0]);
+		}
 		if (fallbackSyllables.has(plainSyllable(entry.syllables[0]))) continue;
 		const code = singleMainCode(scheme, entry.word, entry.syllables[0]);
 		if (code) occupied.add(code);
