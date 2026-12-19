@@ -395,8 +395,6 @@ deploy:
         assert: (commit == nil and cand[1].text == "比较") or error(pair_probe())
   sbs:
     tests:
-      - send: doj
-        assert: (cand[1].text == "对讲机" and preedit == "d o j" and commit == nil) or error(failure_probe())
       - send: rug
         assert: has("如果") and commit == nil
       - send: vuf
@@ -420,6 +418,13 @@ deploy:
         assert: commit == "人工智能"
   sbs_learning:
     tests:
+      # 空库的 doj 先显示二字词，按 2123 取「讲对讲机」的形辅 oaae，学习后再看三字主码。
+      - send: dojaae
+        assert: (cand[1].text == "对讲机" and preedit == "d o j 形 AaE" and commit == nil) or error(failure_probe())
+      - send: "dojaae "
+        assert: (commit == "对讲机") or error(failure_probe())
+      - send: doj
+        assert: (cand[1].text == "对讲机" and preedit == "d o j" and commit == nil) or error(failure_probe())
       - send: "vufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: vuf
