@@ -237,7 +237,10 @@
       <div class="row">
         <span id="status" role="status"
           >按空闲 CPU 和内存自动并行。首次使用需建立索引。</span
-        ><button id="go">开始评测</button>
+        ><nav><select hidden id="audit" aria-label="候选核验方式">
+          <option value="native">实时核验</option>
+          <option value="fast" selected>快速估算</option>
+        </select><button id="go">开始评测</button></nav>
       </div>
     </section>
     <div id="output" hidden>
@@ -264,8 +267,7 @@
         <p id="warn"></p>
         <p>
           连打汉字按实际汉字按键计算，标点能顶屏就免确认。本仓分段另计段尾确认，便于和历史成绩比较。小竹估算计入标点和
-          Shift，换行只计入分母。<br />离线词频和固顶表推算候选，实际 Rime
-          排序、顶屏和 QQ 机器人成绩可能不同。
+          Shift，换行只计入分母。<br />已核验的字词采用空词库实测路径，其余按词频和固顶表推算。个人学习、实际顶屏和 QQ 机器人成绩可能不同。
         </p>
       </section>
       <section>
@@ -284,7 +286,7 @@
           等表示选重键。分段核算中，标点仅作定位。
         </p>
         <details id="observed" hidden>
-          <summary>查看实测单字候选</summary>
+          <summary>查看参与切分的实测字词候选</summary>
           <div></div>
         </details>
         <div id="replay"></div>
@@ -319,7 +321,19 @@
       input.value = (await (await fetch("/example")).text()).trim();
       update();
     };
-    for (const s of await (await fetch("/api/schemes")).json()) {
+    const catalog = await fetch("/api/schemes");
+    const limit = Number(catalog.headers.get("X-Rime-Words"));
+    if (limit) {
+      $("audit").hidden = false;
+      $("audit").options[0].textContent = "每套核验至多 " + limit + " 词";
+      $("audit").onchange = () => {
+        update();
+        $("status").textContent = $("audit").value === "fast"
+          ? "使用离线索引和已核验的字词。"
+          : "使用空用户词典。多套方案首次部署和核验可能需要几分钟。";
+      };
+    }
+    for (const s of await catalog.json()) {
       const label = node($("options"), "label", ""),
         box = node(label, "input", "");
       box.type = "checkbox";
@@ -368,9 +382,9 @@
                 " · " +
                 word +
                 "　" +
-                entries
+                (entries.length ? entries
                   .map((r) => r.code + "（第 " + r.rank + " 候选）")
-                  .join("、"),
+                  .join("、") : "未找到可用路径，已重新切分"),
             );
           }
         details.hidden = !content.childElementCount;
@@ -480,7 +494,7 @@
       }
       showProgress();
       const timer = setInterval(showProgress, 500);
-      const controls = document.querySelectorAll("input,textarea,button");
+      const controls = document.querySelectorAll("input,textarea,button,#audit");
       controls.forEach((x) => (x.disabled = true));
       try {
         const r = await fetch("/api/bench", {
@@ -489,7 +503,7 @@
             "Content-Type": "application/json",
             Accept: "application/x-ndjson",
           },
-          body: JSON.stringify({ text: input.value, schemes }),
+          body: JSON.stringify({ text: input.value, schemes, fast: $("audit").value === "fast" }),
         });
         if (!r.headers.get("Content-Type")?.includes("application/x-ndjson")) {
           data = await r.json();
@@ -534,7 +548,8 @@
         }
         render();
         $("status").textContent =
-          "已完成 · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒";
+          "已完成 · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒 · " +
+          "实测词语 " + data.scores.reduce((n,s)=>n+(s.audit?.words ?? 0),0) + " 项（含缓存）";
       } catch (e) {
         $("status").textContent = e.message;
       } finally {

@@ -1,4 +1,6 @@
 import { benchCore } from "./bench-core";
+import { nativeEvidence } from "./text-bench-native";
+import type { Evidence, Requests } from "./text-bench-audit";
 import { BenchScheduler } from "./text-bench-scheduler";
 import { join } from "node:path";
 import {
@@ -57,6 +59,7 @@ export function analyze(
 }
 type Result = ReturnType<typeof solveText> & {
 	evidence?: Record<string, Route[]>;
+	audit: { words: number; live: number };
 };
 export type Progress = {
 	id: string;
@@ -112,11 +115,13 @@ function evaluate(
 	path: string,
 	summary: boolean,
 	report: (phase: Progress["phase"]) => void,
+	limit: number,
+	live?: Evidence,
 ) {
 	return scheduler.run(
 		"solve",
 		() =>
-			new Promise<Result>((resolve, reject) => {
+			new Promise<{ result: Result; requests: Requests }>((resolve, reject) => {
 				report("running");
 				const worker = acquire(path);
 				worker.ref();
@@ -126,7 +131,7 @@ function evaluate(
 					worker.unref();
 					idle.push({ worker, path });
 					if (data.error) reject(Error(data.error));
-					else resolve(data.result);
+					else resolve(data);
 				};
 				worker.onerror = (event) => {
 					worker.terminate();
@@ -137,6 +142,8 @@ function evaluate(
 					s: config(s),
 					path,
 					summary,
+					limit,
+					live,
 					core: benchCore() ? "rust" : "ts",
 				});
 			}),
@@ -147,7 +154,10 @@ export async function benchmark(
 	names: string[],
 	summary = false,
 	progress?: (update: Progress) => void,
+	limit = Number(process.env.BENCH_RIME_WORDS ?? 0),
 ) {
+	if (!Number.isInteger(limit) || limit < 0 || limit > 512)
+		throw Error("实时核验词数须为 0～512 的整数");
 	if (
 		typeof text !== "string" ||
 		!/\p{Script=Han}/u.test(text) ||
@@ -163,7 +173,17 @@ export async function benchmark(
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
 			const path = await prepare(s, report);
-			const result = await evaluate(text, s, path, summary, report);
+			const initial = await evaluate(text, s, path, summary, report, limit);
+			let result = initial.result;
+			if (Object.keys(initial.requests).length) {
+				const live = await nativeEvidence(
+					s.schemaId,
+					initial.requests,
+					(task) => scheduler.run("build", task),
+				);
+				result = (await evaluate(text, s, path, summary, report, 0, live))
+					.result;
+			}
 			const { sentences, evidence, ...score } = result;
 			report("done", score);
 			return result;
@@ -189,7 +209,9 @@ export async function benchmark(
 			.join("\n\n");
 	const continuous = summary ? "" : aligned(false);
 	return {
-		model: "离线静态候选 · 优先无选重 · 小竹估算",
+		model:
+			(limit ? "静态预测 + 限额 librime 核验" : "静态预测 + 冻结实测候选") +
+			" · 优先无选重 · 小竹估算",
 		scores,
 		...(summary
 			? {}

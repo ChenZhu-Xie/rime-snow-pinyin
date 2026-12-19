@@ -19,6 +19,23 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes sn
 
 省略 `--file` 时读取 UTF-8 标准输入，省略方案时选择冰雪四拼与冰雪莲道。保留文件尾换行。内置仓库评测模块的十套冰雪方案，暂未接入冰雪一拼和外部码表。
 
+## 限额核验词语
+
+默认使用快速模式，静态索引叠加已核验的单字和词语。需要在本机核验新赛文时，使用带 Lua 的小狼毫 x64 `rime.dll`，用环境变量 `RIME_DLL` 指定库路径，`RIME_SHARED_DATA` 指向有 `essay.txt` 和 `opencc/` 的目录。Windows 也能自动查找安装目录。Linux 的新版库可按 `.github/workflows/text-bench-rime.yml` 用对应版本的头文件编译兼容层，指定其路径。macOS 的实时核验尚未实测。静态模式不依赖原生库。
+
+```sh
+bun scripts/text-bench.ts serve --rime-words 32
+bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes 兰道,鹮道 --rime-words 32
+```
+
+`--rime-words` 或环境变量 `BENCH_RIME_WORDS` 设置每方案每次请求的词数上限，范围 0～512，默认 0。启用后网页默认快速估算，可在开始评测旁切换到限额核验。API 默认按服务端预算运行，机器人要跳过实时核验可传 `"fast": true`。客户端不能增大服务端预算。每套成绩的 `audit.words` 是切分时查到实测路径记录的不同词数，`audit.live` 是本次交由原生核验模块处理的不同词数，均含缓存。展开实测候选可查看参与比较的路径，包括最终未选中的词。
+
+1. 先做静态切分，对选中的普通多字词去重。选重加 8 分，三至四位小写字母码加 4 分，三字及以上加 2 分，有多条路径加 1 分。同分优先重复次数多的词。分数只用于分配查询次数，未校准为错误概率。历史单字实验见提交 `4427e82` 和冷存批次 `20261127T202610Z-947a840-a9104d/archive/output/oracle-comparison/对比结果.md`。
+2. 按方案在独立进程和临时目录中部署，空用户词典、禁学习、词语模式。取回静态索引剪掉的读音、补辅和固定码，长码优先查询并复用前缀。读取首页，逐键确认首选或实际选重键能提交目标，拒绝中途上屏。用后继键 `b` 探测能否顶屏。原生进程使用建库资源预算，每方案串行写入按部署和库指纹隔离的缓存。单个服务进程还保留每方案最近写入的至多 4096 个词，变更部署后须重启。
+3. 用本批观测替换对应词的静态路径，空结果也会撤销原预测。重新求解整篇文本并计算各口径。未选中的替代词、新切分产生的词、派生快捷键及实际上下文边界不保证已核验。原生库出错时返回错误。正式成绩仍须走完整按键回放。
+
+冻结词表由 `scripts/data/text-bench-probes.json` 枚举目标，原生采集器自动枚举编码。2026-12-20 使用小狼毫 0.17.4 空库与 [Linux librime 1.17.0 核验](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50517300495) 交叉检查五套方案的 122 个输入，首页候选和实测路径一致。下载该工作流的 `text-bench-probes` 构件并解压后，运行 `bun scripts/experiments/freeze-text-bench-words.ts <解压目录>` 生成 `scripts/data/text-bench-words.tsv`。词表是冻结快照，词典或候选规则变化后需重采。个人词库和自定义补丁不参与核验。
+
 首次使用会按宿主机的空闲 CPU 和内存并行建库，建议机器人上线前用 `prepare` 预热。索引放在 `output/text-bench/`，每套可能占数百 MB，生成时需额外临时空间和数 GB 内存。按源码、词典和配置的大小及修改时间区分缓存，更新输入后重启服务。建库在子进程中按首键分批处理，查询时只取当前赛文的候选，不保存用户赛文。
 
 ## 并行与进度

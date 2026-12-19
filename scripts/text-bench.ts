@@ -18,8 +18,14 @@ const { values, positionals } = parseArgs({
 		file: { type: "string" },
 		summary: { type: "boolean" },
 		json: { type: "boolean" },
+		"rime-words": { type: "string" },
 	},
 });
+if (values["rime-words"] !== undefined)
+	process.env.BENCH_RIME_WORDS = values["rime-words"];
+const limit = Number(process.env.BENCH_RIME_WORDS ?? 0);
+if (!Number.isInteger(limit) || limit < 0 || limit > 512)
+	throw Error("--rime-words 须为 0～512 的整数");
 const names = values.schemes!.split(/[,，、]/).map((x) => x.trim());
 const command = positionals[0] ?? "serve";
 if (command === "prepare") {
@@ -74,7 +80,10 @@ if (command === "prepare") {
 					return new Response(
 						Bun.file(join(import.meta.dir, "text-bench.html")),
 					);
-				if (url.pathname === "/api/schemes") return Response.json(schemes);
+				if (url.pathname === "/api/schemes")
+					return Response.json(schemes, {
+						headers: { "X-Rime-Words": String(limit) },
+					});
 				if (url.pathname === "/example")
 					return new Response(
 						Bun.file(join(import.meta.dir, "text-bench-example.txt")),
@@ -86,6 +95,7 @@ if (command === "prepare") {
 				return Response.json({ error: "请提交 JSON" }, { status: 415 });
 			const input = await req.json().catch(() => null);
 			if (!input) return Response.json({ error: "无效 JSON" }, { status: 400 });
+			const budget = input.fast === true ? 0 : limit;
 			if (active >= 8)
 				return Response.json(
 					{ error: "队列已满，请稍后重试" },
@@ -111,6 +121,7 @@ if (command === "prepare") {
 							input.schemes,
 							input.summary === true,
 							(progress) => send({ progress }),
+							budget,
 						)
 							.then((result) => send({ result }))
 							.catch((e) => send(error(e)))
@@ -132,7 +143,13 @@ if (command === "prepare") {
 			}
 			try {
 				return Response.json(
-					await benchmark(input.text, input.schemes, input.summary === true),
+					await benchmark(
+						input.text,
+						input.schemes,
+						input.summary === true,
+						undefined,
+						budget,
+					),
 				);
 			} catch (e) {
 				return Response.json(error(e), { status: 400 });
