@@ -107,7 +107,7 @@ if (command === "prepare") {
 					return Response.json(schemes, {
 						headers: {
 							"X-Rime-Words": String(limit),
-							"X-Rime-Plan": "adaptive",
+							"X-Rime-Plan": "coverage",
 						},
 					});
 				if (url.pathname === "/example")

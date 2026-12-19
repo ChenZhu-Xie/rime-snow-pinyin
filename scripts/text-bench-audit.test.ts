@@ -80,7 +80,7 @@ test("高风险词优先，重复词只占一个名额，保留静态备选", ()
 	});
 	expect(planWords(tokens, 0, lookup).requests).toEqual({});
 });
-test("核验量随不同词数与风险变化，受上限约束", () => {
+test("预算内全部核验，只有超过上限时才按风险取舍", () => {
 	const plan = (n: number, long: boolean) =>
 		planWords(
 			Array.from({ length: n }, (_, i) => ({
@@ -92,10 +92,60 @@ test("核验量随不同词数与风险变化，受上限约束", () => {
 			() => [{ code: "abcd", mode: "p", rank: 1 }],
 		);
 	expect(Object.keys(plan(0, false).requests)).toHaveLength(0);
-	expect(Object.keys(plan(16, false).requests)).toHaveLength(4);
-	expect(Object.keys(plan(64, false).requests)).toHaveLength(8);
+	expect(Object.keys(plan(16, false).requests)).toHaveLength(16);
+	expect(Object.keys(plan(64, false).requests)).toHaveLength(64);
 	expect(Object.keys(plan(64, true).requests)).toHaveLength(64);
 	expect(Object.keys(plan(600, true).requests)).toHaveLength(512);
+});
+test("简报中的短码和多余补辅都要核验，重切后按剩余预算补查", () => {
+	const tokens = [
+		{ word: "万元", rank: 1, code: "yow" },
+		{ word: "佣金费率", rank: 1, code: "fjflaao" },
+	];
+	const lookup = (word: string): Route[] => [
+		{
+			code: tokens.find((t) => t.word === word)?.code ?? "ab",
+			rank: 1,
+			mode: "p",
+		},
+	];
+	const plan = planWords(tokens, 3, lookup);
+	expect(plan.requests).toEqual({ 万元: ["yow"], 佣金费率: ["fjflaao"] });
+	const checked = new Set(Object.keys(plan.requests));
+	const next = [
+		tokens[0],
+		{ word: "佣金", rank: 1, code: "ab" },
+		{ word: "费率", rank: 1, code: "ab" },
+	];
+	expect(planWords(next, 1, lookup, checked)).toEqual({
+		eligible: 4,
+		requests: { 佣金: ["ab"] },
+	});
+	expect(planWords(next, 0, lookup, checked)).toEqual({
+		eligible: 4,
+		requests: {},
+	});
+});
+test("空库的万元和佣金费率按首选比较短码，标点直接顶屏", () => {
+	for (const [schema, word, code] of [
+		["snow_hedao", "万元", "yow"],
+		["snow_sipin", "佣金费率", "fjfla"],
+	]) {
+		const routes = observedRoutes(schema, word)!;
+		expect(
+			solve([...word], (w) => (w === word ? routes : []), {
+				canConfirm: () => true,
+			})[0].code,
+		).toBe(code);
+	}
+	expect(observedRoutes("snow_hedao", "万元")).toContainEqual({
+		code: "yowr",
+		rank: 1,
+		mode: "p",
+	});
+	expect(
+		observedRoutes("snow_hedao", "像这样")?.some((r) => r.code === "yow"),
+	).toBe(false);
 });
 test("快速估算按方案和赛文复用已核验结果，包括空结果", async () => {
 	const rows: Route[] = [{ code: "hymt", rank: 1, mode: "p" }];

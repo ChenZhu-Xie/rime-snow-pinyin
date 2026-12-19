@@ -79,13 +79,15 @@ export function planWords(
 	tokens: Iterable<{ word: string; code: string; rank: number }>,
 	limit: number,
 	lookup: (word: string) => Route[],
+	checked: ReadonlySet<string> = new Set(),
 ) {
 	const items = new Map<
 		string,
 		{ risk: number; count: number; codes: string[] }
 	>();
 	for (const { word, code, rank } of tokens) {
-		if (!rank || !/^\p{Script=Han}{2,12}$/u.test(word)) continue;
+		if (!rank || checked.has(word) || !/^\p{Script=Han}{2,12}$/u.test(word))
+			continue;
 		const prior = items.get(word);
 		if (prior) {
 			prior.count++;
@@ -108,15 +110,9 @@ export function planWords(
 			(rows.length > 1 ? 1 : 0);
 		items.set(word, { risk, count: 1, codes: rows.map((r) => r.code) });
 	}
-	// Verify high-risk short abbreviations and selections first. Sample the
-	// remainder by risk and frequency, with diminishing growth for long texts.
-	const high = [...items.values()].filter(({ risk }) => risk >= 6).length;
-	const eligible = items.size;
-	const target = Math.min(
-		limit,
-		eligible,
-		high + Math.ceil(Math.sqrt(eligible - high)),
-	);
+	// Risk only determines priority when the remaining budget is insufficient.
+	const eligible = checked.size + items.size;
+	const target = Math.min(limit, items.size);
 	const requests = Object.fromEntries(
 		(target ? [...items] : [])
 			.sort((a, b) => b[1].risk - a[1].risk || b[1].count - a[1].count)

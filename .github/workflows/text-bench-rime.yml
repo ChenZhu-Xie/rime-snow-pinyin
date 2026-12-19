@@ -45,7 +45,12 @@ jobs:
           for id in $(jq -r 'keys[]' "$probes"); do
             jq -c --arg id "$id" '.[$id]' "$probes" | bun scripts/experiments/text-bench-rime.ts "$id" > "output/probes/$id.json"
             jq -e '.evidence | any(.[]; length > 0)' "output/probes/$id.json"
-            jq -c '{schema,stats,menus:(.menus|with_entries(select(.key|test("^(wik|yvph|jtdm?|hymt|zbdv?)$"))))}' "output/probes/$id.json"
+            jq -c '{schema,stats,menus:(.menus|with_entries(select(.key|test("^(wik|yvph|jtdm?|hymt|zbdv?|yowr?|fjfla?)$"))))}' "output/probes/$id.json"
+            if [[ "$id" == snow_hedao ]]; then
+              jq -e '.menus.yow[0] == "万元" and .menus.yowr[0] == "万元" and any(.evidence["万元"][]; .code == "yow" and .rank == 1)' "output/probes/$id.json"
+            elif [[ "$id" == snow_sipin ]]; then
+              jq -e '.menus.fjfla[0] == "佣金费率" and any(.evidence["佣金费率"][]; .code == "fjfla" and .rank == 1)' "output/probes/$id.json"
+            fi
           done
       - uses: actions/upload-artifact@v4
         if: always()

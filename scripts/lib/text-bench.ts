@@ -140,6 +140,7 @@ function evaluate(
 	report: (phase: Progress["phase"]) => void,
 	limit: number,
 	live?: Evidence,
+	checked?: string[],
 ) {
 	const bits = text.length >= 2048 ? dictionary().bits : undefined;
 	return scheduler.run(
@@ -168,6 +169,7 @@ function evaluate(
 					summary,
 					limit,
 					live,
+					checked,
 					bits,
 					core: benchCore() ? "rust" : "ts",
 				});
@@ -201,9 +203,9 @@ export async function benchmark(
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
 			const path = await prepare(s, report);
 			const cached = cachedWords(s.schemaId, text);
-			// Plan against a stable baseline so repeated requests don't expand
-			// the sample as the cache changes the optimal segmentation.
-			const initial = await evaluate(
+			// Start from the same static baseline on every request. Re-plan
+			// after each correction, including when a rejected word splits.
+			let pass = await evaluate(
 				text,
 				s,
 				path,
@@ -212,12 +214,19 @@ export async function benchmark(
 				limit,
 				limit ? undefined : cached,
 			);
-			let result = initial.result;
-			const live = Object.keys(initial.requests).length;
-			if (limit && (live || Object.keys(cached).length)) {
+			const checked: string[] = [];
+			let totalFresh = 0;
+			if (
+				limit &&
+				!Object.keys(pass.requests).length &&
+				Object.keys(cached).length
+			)
+				pass = await evaluate(text, s, path, summary, report, limit, cached);
+			while (Object.keys(pass.requests).length) {
+				const words = Object.keys(pass.requests);
 				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
-					initial.requests,
+					pass.requests,
 					async (task) => {
 						// An idle engine can time out while waiting for a CPU slot.
 						if (isResident(s.schemaId)) {
@@ -229,17 +238,26 @@ export async function benchmark(
 						return scheduler.run("native", task);
 					},
 				);
-				result = (
-					await evaluate(text, s, path, summary, report, 0, {
-						...cached,
-						...evidence,
-					})
-				).result;
+				checked.push(...words);
+				totalFresh += fresh;
+				Object.assign(cached, evidence);
+				pass = await evaluate(
+					text,
+					s,
+					path,
+					summary,
+					report,
+					limit - checked.length,
+					cached,
+					checked,
+				);
+			}
+			const result = pass.result;
+			if (limit) {
 				Object.assign(result.audit, {
-					eligible: initial.result.audit.eligible,
-					live,
-					fresh,
-					cached: result.audit.cached - fresh,
+					live: checked.length,
+					fresh: totalFresh,
+					cached: result.audit.cached - totalFresh,
 				});
 			}
 			const { sentences, evidence, ...score } = result;

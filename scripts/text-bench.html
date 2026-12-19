@@ -327,13 +327,16 @@
     const limit = Number(catalog.headers.get("X-Rime-Words"));
     if (limit) {
       $("audit").hidden = false;
-      $("audit").options[0].textContent = catalog.headers.get("X-Rime-Plan") === "adaptive"
+      const coverage = catalog.headers.get("X-Rime-Plan") === "coverage";
+      $("audit").options[0].textContent = coverage
         ? "按赛文核验" : "旧版核验（上限 " + limit + " 词）";
       $("audit").onchange = () => {
         update();
         $("status").textContent = $("audit").value === "fast"
           ? "复用已核验的字词，不启动原生引擎。"
-          : "按不同词数和风险分配，每套上限 " + limit + " 词。首次部署可能需要几分钟。";
+          : coverage
+            ? "逐词核验普通多字词，比较首选短码，重切后补查。每套上限 " + limit + " 词。首次部署可能需要几分钟。"
+            : "旧版服务可能只抽查部分词，请查看核验数量。";
       };
     }
     for (const s of await catalog.json()) {
@@ -368,6 +371,8 @@
           r.audit?.fresh != null ? [r.audit.fresh, r.audit.cached, r.audit.frozen].join(" / ") : "—",
         ])
           node(tr, "td", x);
+        if (r.audit?.live < r.audit?.eligible)
+          $("warn").textContent += r.name + " 还有 " + (r.audit.eligible - r.audit.live) + " 个普通词未纳入本轮核验。 ";
         if (r.missing.length)
           $("warn").textContent +=
             r.name + " 缺字 " + r.missing.join("") + "，仅列已知按键。 ";

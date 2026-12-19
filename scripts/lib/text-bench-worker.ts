@@ -10,7 +10,7 @@ let current: string | undefined;
 const cache = new Map<string, Route[]>();
 const empty: Route[] = [];
 self.onmessage = ({
-	data: { text, s, path, summary, core, limit, live, bits },
+	data: { text, s, path, summary, core, limit, live, bits, checked },
 }) => {
 	try {
 		process.env.SNOW_BENCH_CORE = core;
@@ -43,13 +43,15 @@ self.onmessage = ({
 			return rows;
 		};
 		const result = db.transaction(() => analyze(text, s, lookup))();
-		const { requests, eligible } = limit
-			? planWords(
-					result.sentences.flatMap((x) => x.tokens),
-					limit,
-					lookup,
-				)
-			: { requests: {}, eligible: 0 };
+		const { requests, eligible } =
+			limit || checked?.length
+				? planWords(
+						result.sentences.flatMap((x) => x.tokens),
+						limit,
+						lookup,
+						new Set<string>(checked),
+					)
+				: { requests: {}, eligible: 0 };
 		const words = Object.keys(evidence).filter((word) => [...word].length > 1);
 		const cached = words.filter((word) => live?.[word]).length;
 		Object.assign(result, {
