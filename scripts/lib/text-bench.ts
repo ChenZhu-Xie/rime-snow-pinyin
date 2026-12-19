@@ -1,3 +1,4 @@
+import { benchCore } from "./bench-core";
 import { BenchScheduler } from "./text-bench-scheduler";
 import { join } from "node:path";
 import {
@@ -54,12 +55,14 @@ export function analyze(
 ) {
 	return solveText(text, config(s), lookup);
 }
-type Result = ReturnType<typeof solveText>;
+type Result = ReturnType<typeof solveText> & {
+	evidence?: Record<string, Route[]>;
+};
 export type Progress = {
 	id: string;
 	name: string;
 	phase: "waiting" | "building" | "running" | "done";
-	score?: Omit<Result, "sentences">;
+	score?: Omit<Result, "sentences" | "evidence">;
 };
 
 function concurrency(key: string, fallback: number) {
@@ -129,7 +132,13 @@ function evaluate(
 					worker.terminate();
 					reject(Error(event.message || "评测线程异常"));
 				};
-				worker.postMessage({ text, s: config(s), path, summary });
+				worker.postMessage({
+					text,
+					s: config(s),
+					path,
+					summary,
+					core: benchCore() ? "rust" : "ts",
+				});
 			}),
 	);
 }
@@ -147,19 +156,21 @@ export async function benchmark(
 		throw Error("请输入含汉字的赛文，最多 100000 个 UTF-16 单元");
 	text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
 
+	const selected = resolveSchemes(names);
+	benchCore(); // Compile once in the parent before launching the workers.
 	const results = await Promise.all(
-		resolveSchemes(names).map(async (s) => {
+		selected.map(async (s) => {
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
 			const path = await prepare(s, report);
 			const result = await evaluate(text, s, path, summary, report);
-			const { sentences, ...score } = result;
+			const { sentences, evidence, ...score } = result;
 			report("done", score);
 			return result;
 		}),
 	);
-	const scores = results.map(({ sentences, ...score }) => score);
-	const aligned = (bot: boolean) =>
+	const scores = results.map(({ sentences, evidence, ...score }) => score);
+	const aligned = (segmented: boolean) =>
 		results[0].sentences
 			.map(({ text }, i) =>
 				text === "\n"
@@ -170,17 +181,23 @@ export async function benchmark(
 								name: r.name,
 								replay: r.sentences[i].tokens.map((t) => [
 									t.start,
-									t.code + ((bot ? t.botSpace : t.space) ? "_" : ""),
+									t.code + ((segmented ? t.segmentSpace : t.space) ? "_" : ""),
 								]),
 							})),
 						),
 			)
 			.join("\n\n");
+	const continuous = summary ? "" : aligned(false);
 	return {
 		model: "离线静态候选 · 优先无选重 · 小竹估算",
 		scores,
 		...(summary
 			? {}
-			: { results, ours: aligned(false), xiaozhu: aligned(true) }),
+			: {
+					results,
+					ours: continuous,
+					xiaozhu: continuous,
+					segmented: aligned(true),
+				}),
 	};
 }

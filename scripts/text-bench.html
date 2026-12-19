@@ -248,7 +248,8 @@
             <thead>
               <tr>
                 <th>方案</th>
-                <th>本仓码长</th>
+                <th>连打汉字</th>
+                <th>本仓分段</th>
                 <th>小竹估算</th>
                 <th>本仓键 / 汉字</th>
                 <th>小竹键 / 全文</th>
@@ -262,9 +263,9 @@
         </div>
         <p id="warn"></p>
         <p>
-          两列共用相同切分。本仓计汉字段尾确认，小竹计入标点、Shift
-          和换行，标点可顶屏时扣除确认键。<br />离线词频和固顶表推算候选，实际
-          Rime 排序、顶屏和 QQ 机器人成绩可能不同。
+          连打汉字按实际汉字按键计算，标点能顶屏就免确认。本仓分段另计段尾确认，便于和历史成绩比较。小竹估算计入标点和
+          Shift，换行只计入分母。<br />离线词频和固顶表推算候选，实际 Rime
+          排序、顶屏和 QQ 机器人成绩可能不同。
         </p>
       </section>
       <section>
@@ -272,16 +273,20 @@
           <h2>逐句回放</h2>
           <nav>
             <select id="mode" aria-label="回放口径">
-              <option value="ours">本仓</option>
-              <option value="xiaozhu">小竹估算</option></select
+              <option value="xiaozhu">实际连打</option>
+              <option value="segmented">分段核算（含段尾确认）</option></select
             ><button id="save">导出文本</button
             ><button id="json">导出 JSON</button>
           </nav>
         </div>
         <p>
           绿色为切分词，编码与词首对齐。_ 表示确认空格，[2]
-          等表示选重键。标点在本仓回放中仅作定位。
+          等表示选重键。分段核算中，标点仅作定位。
         </p>
+        <details id="observed" hidden>
+          <summary>查看实测单字候选</summary>
+          <div></div>
+        </details>
         <div id="replay"></div>
         <button id="more">显示更多</button>
       </section>
@@ -334,6 +339,7 @@
           b = r.xiaozhu;
         for (const x of [
           r.name,
+          r.continuous.mean?.toFixed(4) ?? "—",
           a.mean?.toFixed(4) ?? "—",
           b.mean?.toFixed(4) ?? "—",
           a.keys + " / " + a.characters,
@@ -349,7 +355,27 @@
       }
       $("output").hidden = false;
       $("score").nextElementSibling.hidden = partial;
-      if (!partial) reset();
+      if (!partial) {
+        const details = $("observed"),
+          content = details.querySelector("div");
+        content.replaceChildren();
+        for (const result of data.results)
+          for (const [word, entries] of Object.entries(result.evidence ?? {})) {
+            node(
+              content,
+              "p",
+              result.name +
+                " · " +
+                word +
+                "　" +
+                entries
+                  .map((r) => r.code + "（第 " + r.rank + " 候选）")
+                  .join("、"),
+            );
+          }
+        details.hidden = !content.childElementCount;
+        reset();
+      }
     }
     function reset() {
       cursor = 0;
@@ -385,9 +411,16 @@
               t.rank > 1 ? "pick" : "",
             );
             node(el, "small", t.word, "word");
+            if (t.rank > 1)
+              el.title =
+                "第 " +
+                t.rank +
+                " 候选，翻页 " +
+                Math.floor((t.rank - 1) / 6) +
+                " 次";
             el.append(
               t.code +
-                (($("mode").value === "ours" ? t.space : t.botSpace)
+                (($("mode").value === "segmented" ? t.segmentSpace : t.space)
                   ? "_"
                   : ""),
             );

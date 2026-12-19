@@ -43,7 +43,9 @@ if (command === "prepare") {
 					: m.keys + "/" + m.characters + " = " + m.mean.toFixed(4);
 			console.log(
 				r.name,
-				"本仓",
+				"连打汉字",
+				metric(r.continuous),
+				"本仓分段",
 				metric(r.ours),
 				"小竹",
 				metric(r.xiaozhu),
@@ -51,10 +53,7 @@ if (command === "prepare") {
 				r.selections,
 			);
 		}
-		if (result.ours)
-			console.log(
-				"\n本仓回放\n" + result.ours + "\n\n小竹回放\n" + result.xiaozhu,
-			);
+		if (result.ours) console.log("\n实际连打\n" + result.ours);
 	}
 } else if (command === "serve") {
 	let active = 0;

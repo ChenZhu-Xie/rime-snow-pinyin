@@ -1,3 +1,4 @@
+import { benchCore, rustPath } from "./bench-core";
 import { generateAbbreviations } from "../固顶替代";
 
 import type { BenchmarkScheme } from "./benchmark-schemes";
@@ -44,6 +45,7 @@ type Step = {
 	code: string;
 	rank: number;
 	space: boolean;
+	released: boolean;
 	keys: number;
 	shifts: number;
 	start: number;
@@ -53,24 +55,43 @@ type Path = {
 	selections: number;
 	keys: number;
 	count: number;
+	shortcuts: number;
 	step?: Step;
 	next?: Path;
 };
-const empty: Path = { missing: 0, selections: 0, keys: 0, count: 0 };
+const empty: Path = {
+	missing: 0,
+	selections: 0,
+	keys: 0,
+	count: 0,
+	shortcuts: 0,
+};
 function better(a: Path, b: Path) {
 	return (
 		(a.missing - b.missing ||
 			a.selections - b.selections ||
 			a.keys - b.keys ||
+			b.shortcuts - a.shortcuts ||
 			a.count - b.count) < 0
 	);
 }
-// A preceding code may pop only before a letter. Keep both successor classes.
-export function solve(chars: string[], lookup: (word: string) => Route[]) {
-	const suffix: Path[][] = [];
-	suffix[chars.length] = [empty];
+type Boundary = {
+	canConfirm?: (code: string) => boolean;
+	tails?: ReadonlyMap<string, string>;
+};
+function firstClass(code: string, tails?: ReadonlyMap<string, string>) {
+	if (tails && (code === ";" || code === "/") && tails.size) return 2;
+	return Number(/^[a-z]/.test(code));
+}
+function rustSolve(
+	kernel: NonNullable<ReturnType<typeof benchCore>>,
+	chars: string[],
+	lookup: (word: string) => Route[],
+	boundary: Boundary,
+) {
+	const edges: number[] = [],
+		steps: Step[] = [];
 	for (let i = chars.length - 1; i >= 0; i--) {
-		const best = new Map<boolean, Path>();
 		let word = "";
 		for (let j = i; j < Math.min(chars.length, i + 12); j++) {
 			word += chars[j];
@@ -79,26 +100,105 @@ export function solve(chars: string[], lookup: (word: string) => Route[]) {
 			for (const r of routes.length
 				? routes
 				: [{ code: "□", mode: "i", rank: 0 }]) {
+				const released =
+					r.mode !== "i" &&
+					j + 1 === chars.length &&
+					!!boundary.canConfirm?.(r.code);
+				const shortcut = Number(boundary.tails?.get(word) === r.code);
 				const shifts = r.code.match(/[A-Z]/g)?.length ?? 0;
-				const letter = /^[a-z]/.test(r.code);
+				const keys = r.rank
+					? r.code.length +
+						shifts +
+						Number(r.rank > 1) +
+						Math.floor((r.rank - 1) / 6)
+					: 0;
+				edges.push(
+					i,
+					j + 1,
+					firstClass(r.code, boundary.tails),
+					Number(r.mode !== "i" && !released),
+					(r.mode === "p" ? 2 : 0) | 4,
+					0,
+					Number(!r.rank),
+					Number(r.rank > 1),
+					keys,
+					0,
+					shortcut,
+					0,
+				);
+				steps.push({
+					word,
+					code: r.code,
+					rank: r.rank,
+					space: false,
+					released,
+					shifts,
+					keys,
+					start: i,
+				});
+			}
+		}
+	}
+	return Array.from(rustPath(kernel, chars.length, edges, 0), (packed) => {
+		const step = steps[packed >>> 1];
+		step.space = !!(packed & 1);
+		step.keys += packed & 1;
+		return step;
+	});
+}
+// A tail key can commit even a short preview. Keep it separate from letters and other keys.
+export function solve(
+	chars: string[],
+	lookup: (word: string) => Route[],
+	boundary: Boundary = {},
+) {
+	const kernel = benchCore();
+	if (kernel) return rustSolve(kernel, chars, lookup, boundary);
+	const suffix: Path[][] = [];
+	suffix[chars.length] = [empty];
+	for (let i = chars.length - 1; i >= 0; i--) {
+		const best = new Map<number, Path>();
+		let word = "";
+		for (let j = i; j < Math.min(chars.length, i + 12); j++) {
+			word += chars[j];
+			const routes = lookup(word);
+			if (!routes.length && j > i) continue;
+			for (const r of routes.length
+				? routes
+				: [{ code: "□", mode: "i", rank: 0 }]) {
+				const released =
+					r.mode !== "i" &&
+					j + 1 === chars.length &&
+					!!boundary.canConfirm?.(r.code);
+				const shortcut = Number(boundary.tails?.get(word) === r.code);
+				const shifts = r.code.match(/[A-Z]/g)?.length ?? 0;
+				const letter = firstClass(r.code, boundary.tails);
 				for (const next of suffix[j + 1]) {
 					const space =
 						r.mode !== "i" &&
+						!released &&
+						firstClass(next.step?.code ?? "", boundary.tails) !== 2 &&
 						!(r.mode === "p" && /^[a-z]/.test(next.step?.code ?? ""));
 					const keys = r.rank
-						? r.code.length + shifts + Number(r.rank > 1) + Number(space)
+						? r.code.length +
+							shifts +
+							Number(r.rank > 1) +
+							Math.floor((r.rank - 1) / 6) +
+							Number(space)
 						: 0;
 					const path = {
 						missing: next.missing + Number(!r.rank),
 						selections: next.selections + Number(r.rank > 1),
 						keys: next.keys + keys,
 						count: next.count + 1,
+						shortcuts: next.shortcuts + shortcut,
 						next,
 						step: {
 							word,
 							code: r.code,
 							rank: r.rank,
 							space,
+							released,
 							shifts,
 							keys,
 							start: i,
@@ -205,6 +305,7 @@ export function analyze(
 		hanCount = 0;
 	const missing = new Set<string>();
 	const routes = withShortcuts(text, s, lookup);
+	const tails = new Map(s.tails);
 	const lines =
 		text.match(
 			/[^。！？!?\n]+(?:[。！？!?]+[”’」』】）]*)?|[。！？!?]+[”’」』】）]*|\n/gu,
@@ -229,6 +330,8 @@ export function analyze(
 						key === "\n" ? "↵" : key === " " ? "␣" : key === "\t" ? "⇥" : key,
 					keys: 0,
 					botKeys: cost,
+					segmentSpace: false,
+					segmentKeys: 0,
 					rank: 0,
 					space: false,
 					botSpace: false,
@@ -237,29 +340,27 @@ export function analyze(
 			}
 			const run = [...value];
 			hanCount += run.length;
-			for (const t of solve(run, routes)) {
-				const following = chars[offset + t.start + [...t.word].length];
-				const drop =
-					t.space &&
-					!!following &&
-					!han.test(following) &&
-					confirms(
-						t.code,
-						punctuation[following] ?? following,
-						s.id === "qingyun",
-					);
+			const following = chars[offset + run.length];
+			const nextKey = punctuation[following] ?? following;
+			for (const t of solve(run, routes, {
+				tails,
+				canConfirm: (code) =>
+					!!following && confirms(code, nextKey, s.id === "qingyun"),
+			})) {
 				if (!t.rank) missing.add(t.word);
 				keys += t.keys;
 				spaces += Number(t.space);
 				shifts += t.shifts;
 				selections += Number(t.rank > 1);
-				removed += Number(drop);
+				removed += Number(t.released);
 				tokens.push({
 					...t,
 					start: offset + t.start,
 					code: t.code + (t.rank > 1 ? snowSelectionReplay(t.rank) : ""),
-					botSpace: t.space && !drop,
-					botKeys: t.keys - Number(drop),
+					segmentSpace: t.space || t.released,
+					segmentKeys: t.keys + Number(t.released),
+					botSpace: t.space,
+					botKeys: t.keys,
 				});
 			}
 			offset += run.length;
@@ -278,14 +379,10 @@ export function analyze(
 		name: s.shortName,
 		missing: [...missing],
 		selections,
-		ours: metric(keys, hanCount, spaces, shifts),
+		ours: metric(keys + removed, hanCount, spaces + removed, shifts),
+		continuous: metric(keys, hanCount, spaces, shifts),
 		xiaozhu: {
-			...metric(
-				keys - removed + extra,
-				characters,
-				spaces - removed,
-				shifts + extraShifts,
-			),
+			...metric(keys + extra, characters, spaces, shifts + extraShifts),
 			removed,
 			extra,
 		},

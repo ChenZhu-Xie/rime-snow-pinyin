@@ -5,10 +5,7 @@ import { createHash } from "node:crypto";
 import { rootPath } from "../lib/paths";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 import { physicalKeys } from "../lib/character-first-choice";
-import {
-	bestSingleRoutes,
-	preferredSingleRoutes,
-} from "../lib/single-route-cost";
+import { preferredSingleRoutes } from "../lib/single-route-cost";
 import { sbxhIsPoppable, sbxhSupplementalStrokes } from "../lib/sbxh-benchmark";
 import {
 	reusableSingleObservation,
@@ -159,19 +156,16 @@ function main(sourceDirectory: string) {
 			for (const route of input.targets[row.text].routes)
 				for (let n = 1; n <= route.length; n++) codes.add(route.slice(0, n));
 			const routes: any[] = [];
-			let best: ReturnType<typeof bestSingleRoutes<any>> = {
-				encoding: null,
-				stream: null,
-			};
+			let choice = preferredSingleRoutes(routes);
 			for (const code of [...codes].sort(
 				(a, b) => physicalKeys(a) - physicalKeys(b) || a.localeCompare(b),
 			)) {
 				const encodingKeys = physicalKeys(code);
 				const bound = Math.max(
-					best.encoding?.keys ?? 12,
-					best.stream?.keys ?? 13,
+					choice.global.encoding?.keys ?? 12,
+					choice.global.stream?.keys ?? 13,
 				);
-				const preferred = preferredSingleRoutes(routes);
+				const preferred = choice;
 				const firstBound = preferred.selectionFallback
 					? Infinity
 					: Math.max(
@@ -185,6 +179,7 @@ function main(sourceDirectory: string) {
 					row.text,
 				);
 				if (!result.completed) continue;
+				const previousLength = routes.length;
 				if (result.commit === row.text)
 					routes.push({
 						code,
@@ -217,9 +212,10 @@ function main(sourceDirectory: string) {
 							});
 						}
 					}
-				best = bestSingleRoutes(routes);
+				if (routes.length !== previousLength)
+					choice = preferredSingleRoutes(routes);
 			}
-			const choice = preferredSingleRoutes(routes);
+
 			const f = freq.get(row.text);
 			assert.ok(f);
 			rows.push({

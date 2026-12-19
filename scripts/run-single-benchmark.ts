@@ -75,7 +75,7 @@ function snapshot() {
 				tree(path);
 			else if (
 				item.isFile() &&
-				/\.(ts|js|json|yaml|txt|tsv|dll|wdat|bin|lua)$/u.test(item.name)
+				/\.(ts|js|json|yaml|txt|tsv|dll|wdat|bin|lua|rs)$/u.test(item.name)
 			)
 				files[relative(ROOT, path).replaceAll("\\", "/")] = hash(path);
 		}

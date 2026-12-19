@@ -19,7 +19,7 @@ const tree = (dir: string) => {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const path = join(dir, entry.name);
 		if (entry.isDirectory() && entry.name !== ".git") tree(path);
-		else if (entry.isFile() && /\.(lua|txt|yaml|ts|json)$/.test(entry.name))
+		else if (entry.isFile() && /\.(lua|txt|yaml|ts|json|rs)$/.test(entry.name))
 			add(path);
 	}
 };

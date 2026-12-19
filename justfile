@@ -18,6 +18,10 @@ desktop-shortcuts *args:
 package *args:
     bun scripts/package-release.ts {{args}}
 
+# 编译并验证 Rust/Wasm 求解器，缺少工具链时明确报错。
+benchmark-core:
+    bun scripts/lib/bench-core.ts --rust
+
 # 跨平台离线赛文评测，默认启动本地网页。
 text-bench *args:
     bun scripts/text-bench.ts {{args}}

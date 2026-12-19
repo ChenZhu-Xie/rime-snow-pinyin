@@ -1,3 +1,4 @@
+import { benchCore, transfer } from "./bench-core";
 /** 用户指定的静态两轨口径：选重翻页均计，可顶免空格，不可顶加一。 */
 export interface SingleRouteCost {
 	encodingKeys: number;
@@ -24,11 +25,44 @@ export function singleRouteCosts(
 	const spaceKeys = policy.spaceEveryCharacter || !route.canPop ? 1 : 0;
 	return { encoding, stream: encoding + spaceKeys };
 }
+function rustWinners<T extends SingleRouteCost>(
+	routes: readonly T[],
+	policy: SingleCostPolicy,
+) {
+	if (!routes.length) return;
+	const kernel = benchCore();
+	if (!kernel) return;
+	const input: number[] = [];
+	for (const r of routes) {
+		singleRouteCosts(r, policy);
+		if (Math.max(r.encodingKeys, r.pageKeys, r.selectionKeys) > 0xffffffff)
+			return;
+		input.push(r.encodingKeys, r.pageKeys, r.selectionKeys, Number(r.canPop));
+	}
+	const read = transfer(kernel, input);
+	kernel.single(Number(!!policy.spaceEveryCharacter));
+	const [a, b, c, d] = read(4);
+	function pair(x: number, y: number) {
+		const encoding = routes[x - 1],
+			stream = routes[y - 1];
+		return {
+			encoding: {
+				route: encoding,
+				keys: singleRouteCosts(encoding, policy).encoding,
+			},
+			stream: { route: stream, keys: singleRouteCosts(stream, policy).stream },
+		};
+	}
+	const global = pair(a, b);
+	return { global, preferred: c ? pair(c, d) : global, selectionFallback: !c };
+}
 /** 两轨分别优化；两轨最优路线可能不同。 */
 export function bestSingleRoutes<T extends SingleRouteCost>(
 	routes: readonly T[],
 	policy: SingleCostPolicy = {},
 ) {
+	const winners = rustWinners(routes, policy);
+	if (winners) return winners.global;
 	let encoding: { route: T; keys: number } | null = null,
 		stream: { route: T; keys: number } | null = null;
 	for (const route of routes) {
@@ -46,6 +80,8 @@ export function preferredSingleRoutes<T extends SingleRouteCost>(
 	routes: readonly T[],
 	policy: SingleCostPolicy = {},
 ) {
+	const winners = rustWinners(routes, policy);
+	if (winners) return winners;
 	const first = routes.filter((r) => r.selectionKeys === 0 && r.pageKeys === 0);
 	return {
 		preferred: bestSingleRoutes(first.length ? first : routes, policy),

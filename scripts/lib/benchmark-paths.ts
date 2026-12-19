@@ -1,3 +1,4 @@
+import { benchCore, rustPath } from "./bench-core";
 import type { RankedBenchmarkCode } from "./benchmark-ranking";
 
 export interface BenchmarkAlternative<Source extends string = string> {
@@ -225,6 +226,119 @@ function isBetter<Source extends string>(
 	return candidate.shifts < current.shifts;
 }
 
+// Keep the actual next-key sets per position. The mask uses local ordinal bits,
+// so punctuation and non-ASCII keys remain distinct without an ASCII assumption.
+function physicalRust<S extends string>(
+	kernel: NonNullable<ReturnType<typeof benchCore>>,
+	chars: string[],
+	alternatives: Map<string, BenchmarkAlternative<S>[]>,
+	preferSelection: boolean,
+	punctuationCodes?: Readonly<Record<string, string>>,
+): BenchmarkPathResult<S> | undefined {
+	const keys = Array.from(
+		{ length: chars.length + 1 },
+		() => new Map<string, number>(),
+	);
+	keys[chars.length].set("", 0);
+	const edges: number[] = [],
+		options: BenchmarkAlternative<S>[] = [];
+	for (let i = chars.length - 1; i >= 0; i--) {
+		const han = /\p{Script=Han}/u.test(chars[i]);
+		let word = "";
+		for (let end = i + 1; end <= chars.length; end++) {
+			if (han && !/\p{Script=Han}/u.test(chars[end - 1])) break;
+			word += chars[end - 1];
+			const paths: BenchmarkAlternative<S>[] = han
+				? (alternatives.get(word) ?? [])
+				: [
+						{
+							word,
+							displayCode: punctuationCode(word, punctuationCodes),
+							rawCode: word,
+							keyCost: 1,
+							instant: true,
+							popppable: false,
+							source: "普通码" as S,
+							shift: 0,
+							selectionCount: 0,
+						},
+					];
+			for (const a of paths) {
+				if (!keys[end].size) continue;
+				const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+				if (!keys[i].has(first)) keys[i].set(first, keys[i].size);
+				if (keys[i].size > 64) return;
+				const punct = end < chars.length && !/\p{Script=Han}/u.test(chars[end]);
+				const confirm =
+					!a.instant &&
+					(!punct ||
+						a.popBefore !== undefined ||
+						a.canPopBefore !== undefined ||
+						a.punctuationNeedsSeparator === true);
+				let lo = 0,
+					hi = 0;
+				for (const [next, bit] of keys[end]) {
+					const auto = a.canPopBefore
+						? a.canPopBefore(next)
+						: a.popBefore !== undefined
+							? !!next && a.popBefore.includes(next)
+							: a.popppable && /^[a-z]$/u.test(next);
+					if (auto) {
+						if (bit < 32) lo |= 1 << bit;
+						else hi |= 1 << (bit - 32);
+					}
+				}
+				edges.push(
+					i,
+					end,
+					keys[i].get(first)!,
+					Number(confirm),
+					lo,
+					hi,
+					0,
+					a.selectionCount,
+					a.keyCost,
+					a.rawCode.length,
+					Number(fixedSources.has(a.source)),
+					a.shift,
+				);
+				options.push(a);
+			}
+			if (!han) break;
+		}
+	}
+	const path = rustPath(kernel, chars.length, edges, preferSelection ? 1 : 2);
+	if (!path.length && chars.length)
+		throw Error("无法求得最优路径: " + chars.join(""));
+	const result: BenchmarkPathResult<S> = {
+		tokens: [],
+		keys: 0,
+		spaces: 0,
+		shifts: 0,
+		fixedCount: 0,
+		selectionCount: 0,
+		codeLength: 0,
+	};
+	for (const packed of path) {
+		const idx = packed >>> 1,
+			a = options[idx],
+			separator = !!(packed & 1);
+		result.tokens.push({
+			...a,
+			start: edges[idx * 12],
+			end: edges[idx * 12 + 1],
+			separator,
+		});
+		result.keys += a.keyCost + Number(separator);
+		result.spaces += Number(separator);
+		result.shifts += a.shift;
+		result.fixedCount += Number(fixedSources.has(a.source));
+		result.selectionCount += a.selectionCount;
+		result.codeLength += a.rawCode.length;
+	}
+	return result;
+}
+
 /** Each suffix retains a winner per first physical input, since a preceding preview can consume a separator. */
 export function shortestBenchmarkLine<S extends string>(
 	text: string,
@@ -233,6 +347,17 @@ export function shortestBenchmarkLine<S extends string>(
 	punctuationCodes?: Readonly<Record<string, string>>,
 ): BenchmarkPathResult<S> {
 	const chars = [...text];
+	const kernel = benchCore();
+	if (kernel) {
+		const result = physicalRust(
+			kernel,
+			chars,
+			alternatives,
+			preferSelection,
+			punctuationCodes,
+		);
+		if (result) return result;
+	}
 	const suffix = Array.from(
 		{ length: chars.length + 1 },
 		() => new Map<string, BenchmarkPathResult<S>>(),

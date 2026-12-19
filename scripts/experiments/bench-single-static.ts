@@ -19,10 +19,7 @@ import {
 	isPoppableFixedCode,
 	isPoppableCode,
 } from "../lib/benchmark-schemes";
-import {
-	bestSingleRoutes,
-	preferredSingleRoutes,
-} from "../lib/single-route-cost";
+import { preferredSingleRoutes } from "../lib/single-route-cost";
 import {
 	reusableSingleObservation,
 	singleObservationBudget,
@@ -203,19 +200,16 @@ try {
 		for (const route of input.targets[row.text].routes)
 			for (let n = 1; n <= route.length; n++) codes.add(route.slice(0, n));
 		const routes: any[] = [];
-		let best: ReturnType<typeof bestSingleRoutes<any>> = {
-			encoding: null,
-			stream: null,
-		};
+		let choice = preferredSingleRoutes(routes);
 		for (const code of [...codes].sort(
 			(a, b) => physicalKeys(a) - physicalKeys(b) || a.localeCompare(b),
 		)) {
 			const encodingKeys = physicalKeys(code);
 			const bound = Math.max(
-				best.encoding?.keys ?? 12,
-				best.stream?.keys ?? 13,
+				choice.global.encoding?.keys ?? 12,
+				choice.global.stream?.keys ?? 13,
 			);
-			const preferred = preferredSingleRoutes(routes);
+			const preferred = choice;
 			const firstBound = preferred.selectionFallback
 				? Infinity
 				: Math.max(
@@ -225,6 +219,7 @@ try {
 			if (encodingKeys > Math.max(bound, firstBound)) break;
 			const result = observe(code, Math.max(0, bound - encodingKeys), row.text);
 			if (!result.completed) continue;
+			const previousLength = routes.length;
 			if (result.commit === row.text)
 				routes.push({
 					code,
@@ -256,9 +251,10 @@ try {
 						});
 					}
 				}
-			best = bestSingleRoutes(routes);
+			if (routes.length !== previousLength)
+				choice = preferredSingleRoutes(routes);
 		}
-		const choice = preferredSingleRoutes(routes);
+		const best = choice.global;
 		const verified = new Set<string>();
 		for (const winner of [
 			best.encoding,
