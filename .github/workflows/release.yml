@@ -91,10 +91,10 @@ jobs:
         uses: actions/download-artifact@v5
         with:
           pattern: keymap-helper-*
-          path: lua/snow/bin
+          path: output/desktop-bin
           merge-multiple: true
       - name: 恢复 Unix helper 执行权限
-        run: chmod +x lua/snow/bin/snow-keymap-macos lua/snow/bin/snow-keymap-linux
+        run: chmod +x output/desktop-bin/snow-keymap-macos output/desktop-bin/snow-keymap-linux
       - name: 安装 Rime 输入法用于编译
         run: sudo apt install -y --no-install-recommends librime-bin rime-prelude
       - name: 安装 Bun
@@ -111,8 +111,14 @@ jobs:
         run: |
           bun scripts/prepare-runtime-assets.ts
           bun test scripts/package-release.test.ts
-          bun scripts/package-release.ts --require-helpers --output-dir=.
+          bun scripts/package-release.ts --helper-dir=output/desktop-bin --output-dir=.
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
+      - name: 单独提供可选桌面工具
+        uses: actions/upload-artifact@v4
+        with:
+          name: snow-pinyin-desktop
+          path: optional/snow-pinyin-desktop.zip
+          if-no-files-found: error
       - name: 下载通过双内核验证的鸿蒙超越安装包
         uses: actions/download-artifact@v5
         with:
@@ -139,7 +145,7 @@ jobs:
         run: rime_deployer --build . /usr/share/rime-data/
       - name: 打包预览安装包
         run: |
-          zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt
+          zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"
       - name: 读取标签中的发布说明
         if: github.event_name == 'push'
         run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md

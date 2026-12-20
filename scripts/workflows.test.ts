@@ -80,12 +80,14 @@ test("运行时门禁验证实际加载内核，并拒绝复用同一库冒充�
 test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	const workflow = read(".github/workflows/release.yml");
 	expect(workflow).toContain(
-		"bun scripts/package-release.ts --require-helpers --output-dir=.",
+		"bun scripts/package-release.ts --helper-dir=output/desktop-bin --output-dir=.",
 	);
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");
 	expect(workflow).toContain(
 		"needs: [functional, latency, keymap-helper, chaoyue]",
 	);
+	expect(workflow).toContain("path: optional/snow-pinyin-desktop.zip");
+	expect(workflow).toContain('snow_*.fixed.txt -x "lua/snow/bin/*"');
 	expect(workflow).toContain(
 		"github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name",
 	);

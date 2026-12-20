@@ -10,7 +10,7 @@
 
 `lua/snow/keymap.lua` 的 `shortcuts` 处理器复用桌面 helper，通过独立命令、心跳和锁管理快捷键窗口。表格从仓库默认配置生成，不读取用户补丁；中文模式接管唤起键并排除其输入统计，西文模式和手机端放行。配置 `shortcuts/key: Control+r` 可修改唤起键，空字符串关闭，重新部署后生效。
 
-分组逻辑位于 `scripts/lib/desktop-shortcuts.ts`。安装包须包含 `lua/snow/shortcuts/*.svg`、新版 helper 及 Windows 启动 DLL。
+分组逻辑位于 `scripts/lib/desktop-shortcuts.ts`。方案包提供 `lua/snow/shortcuts/*.svg`，可选桌面包另含启用标记、平台程序及 Windows 启动 DLL。
 
 ```powershell
 just desktop-shortcuts --check

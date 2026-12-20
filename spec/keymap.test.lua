@@ -27,17 +27,17 @@ end
 io.open = function(path, mode)
   if mode == "wb" then
     return {
-      write = function(_, command) table.insert(commands, command) end,
-      close = function() end,
+      write = function(_, command) table.insert(commands, command); return true end,
+      close = function() return true end,
     }
   end
   if path:match("%.alive$") and not helper_running then return nil end
   return {
     read = function() return tostring(os.time()) end,
-    close = function() end,
+    close = function() return true end,
   }
 end
-os.execute = function() shell_launches = shell_launches + 1 end
+os.execute = function() shell_launches = shell_launches + 1; return true end
 
 local function context()
   local properties = {}
@@ -133,6 +133,35 @@ assert(linux.available and linux.launch_helper == nil)
 assert(keymap.func(key_event("v"), linux) == snow.kAccepted)
 assert(launches == 1 and shell_launches == 1)
 
+-- 旧组件、禁用外部调用和非法资源名均不能抢占上游按键。
+local mock_open = io.open
+local function fallback(id, key)
+  local env = environment(context(), id, key)
+  keymap.init(env)
+  assert(not env.available and snow.keymap_keys[id] == nil)
+  assert(keymap.func(key_event(key), env) == snow.kNoop)
+end
+os.execute = nil
+fallback("snow_lanpin", "v")
+rime_api.get_user_data_dir = function() return "C:/Rime Data" end
+rime_api.get_distribution_code_name = function() return "Weasel" end
+package.loadlib = nil
+fallback("snow_sipin", "e")
+package.loadlib = function() error("sandbox") end
+fallback("snow_jiandao", "e")
+local loads = 0
+package.loadlib = function() loads = loads + 1; return function() end end
+fallback("../snow_sipin", "e")
+io.open = function(path, mode)
+  if path:match("desktop%-v3%.enabled$") then return nil end
+  return mock_open(path, mode)
+end
+for _, id in ipairs({"snow_sipin", "snow_sanpin", "snow_jiandao", "snow_qingyun", "snow_yipin"}) do
+  fallback(id, "e")
+  fallback(id, "v")
+end
+assert(loads == 0)
+assert(commands[1]:match("\tsnow_hedao%.svg\n$") and not commands[1]:find("C:/", 1, true))
 io.open = original_open
 os.execute = original_execute
 package.loadlib = original_loadlib

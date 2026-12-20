@@ -1,8 +1,12 @@
 import { expect, test } from "bun:test";
 import { strFromU8, unzipSync, zipSync } from "fflate";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { ROOT } from "./lib/paths";
 import {
+	collectDesktopFiles,
+	HELPER_FILES,
 	collectRimeFiles,
 	EXTRA_SCHEMAS,
 	MAIN_SCHEMAS,
@@ -120,4 +124,24 @@ test("缺主包依赖或只安装 extra 会被拒绝", () => {
 	expect(() => validateInstallation(broken, MAIN_SCHEMAS)).toThrow(
 		"snow_lanpin_bihua.schema.yaml",
 	);
+});
+
+test("原生工具仅随独立桌面包提供，缺件时拒绝生成启用标记", () => {
+	for (const files of [main, extra, full])
+		expect(
+			Object.keys(files).some((name) => name.startsWith("lua/snow/bin/")),
+		).toBe(false);
+	const dir = mkdtempSync(join(tmpdir(), "snow-desktop-"));
+	try {
+		expect(() => collectDesktopFiles(dir)).toThrow();
+		for (const name of HELPER_FILES) writeFileSync(join(dir, name), name);
+		const files = collectDesktopFiles(dir);
+		expect(Object.keys(files).sort()).toEqual(
+			[...HELPER_FILES, "desktop-v3.enabled"]
+				.map((name) => "lua/snow/bin/" + name)
+				.sort(),
+		);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });

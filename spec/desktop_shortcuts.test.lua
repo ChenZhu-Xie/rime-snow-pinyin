@@ -28,16 +28,16 @@ io.open = function(path, mode)
   if path:match("%.alive$") and not running then return nil end
   if mode == "wb" then
     if fail_write then return nil end
-    return { write = function(_, content) table.insert(commands, { path = path, content = content }) end,
-      close = function() end }
+    return { write = function(_, content) table.insert(commands, { path = path, content = content }); return true end,
+      close = function() return true end }
   end
-  return { read = function() return tostring(os.time()) end, close = function() end }
+  return { read = function() return tostring(os.time()) end, close = function() return true end }
 end
 package.loadlib = function(_, symbol)
   table.insert(symbols, symbol)
   return function() launches = launches + 1 end
 end
-os.execute = function(command) table.insert(shells, command) end
+os.execute = function(command) table.insert(shells, command); return true end
 local function context()
   local properties = {}
   return { input = "abcd", caret_pos = 2, ascii = false,
@@ -60,7 +60,7 @@ assert(env.available and #commands == 0 and launches == 0)
 assert(symbols[1] == "snow_shortcuts_launch", "快捷键表须使用独立原生启动入口")
 assert(help.func(KeyEvent("Control+f"), env) == snow.kAccepted)
 assert(commands[1].path:match("snow%-pinyin%-shortcuts%-v1%.command$"))
-assert(commands[1].content:match("^toggle\tsnow_yipin:.*\tC:/Rime Data/lua/snow/shortcuts/snow_yipin.svg$"))
+assert(commands[1].content:match("^toggle\tsnow_yipin:.*\tsnow_yipin.svg\n$"))
 assert(ctx.input == "abcd" and ctx.caret_pos == 2, "查看帮助必须保留编码与光标")
 assert(snow.keymap_keys.snow_yipin == nil, "不能把一拼的普通字母登记为键位图键")
 

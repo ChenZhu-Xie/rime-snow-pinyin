@@ -45,12 +45,7 @@ mod windows {
             .ancestors()
             .nth(3)
             .ok_or(std::io::ErrorKind::InvalidInput)?;
-        let temporary = std::env::var_os("TEMP")
-            .or_else(|| std::env::var_os("TMPDIR"))
-            .or_else(|| std::env::var_os("TMP"))
-            .map(PathBuf::from)
-            .unwrap_or_else(|| user_dir.to_owned());
-        let command_file = temporary.join(format!("snow-pinyin-{channel}.command"));
+        let command_file = user_dir.join(format!("snow-pinyin-{channel}.command"));
         let executable: Vec<_> = helper.as_os_str().encode_wide().chain(Some(0)).collect();
         // Both paths end with filenames, so quoted arguments cannot end in a backslash.
         let arguments = format!(

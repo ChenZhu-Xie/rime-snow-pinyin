@@ -8,6 +8,7 @@ Times include a warm OS file cache and are not hardware key-to-screen latency.
 """
 
 import argparse
+import shutil
 import atexit
 import ctypes as c
 import json
@@ -130,8 +131,13 @@ def run(args):
     report = {"platform": sys.platform, "backend": "wayland" if args.wayland else "cocoa" if sys.platform == "darwin" else "x11"}
     with tempfile.TemporaryDirectory(prefix="snow-keymap-中文 空格-") as directory:
         temporary = Path(directory)
-        command = temporary / "keymap.command"
-        trace = temporary / "trace.tsv"
+        channel = "shortcuts-v1" if args.shortcuts else "keymap-v2"
+        command = temporary / f"snow-pinyin-{channel}.command"
+        trace = command.with_suffix(".trace")
+        snow = temporary / "lua/snow"
+        (snow / "bin").mkdir(parents=True)
+        shutil.copytree(root / "lua/snow" / resource_directory, snow / resource_directory)
+        helper = Path(shutil.copy2(helper, snow / "bin" / helper.name))
         stderr = temporary / "stderr.log"
         pid_file = temporary / "helper.pid"
         events = lambda: [line.split("\t", 1) for line in trace.read_text().splitlines()] if trace.exists() else []
@@ -143,11 +149,11 @@ def run(args):
             serial += 1
             # Atomic replacement keeps partial writes out of this timing harness.
             pending = temporary / "pending"
-            pending.write_text(f"{action}\t{serial}\t{root}/lua/snow/{resource_directory}/{image}.svg", encoding="utf-8")
+            pending.write_text(f"{action}\t{serial}\t{image}.svg\n", encoding="utf-8")
             pending.replace(command)
 
         send("toggle")
-        environment = dict(os.environ, SNOW_KEYMAP_TRACE=str(trace))
+        environment = dict(os.environ, SNOW_KEYMAP_TRACE="1")
         if args.wayland:
             environment["WAYLAND_DEBUG"] = "client"
         # Same POSIX shell/background operation as keymap.lua, with $! captured

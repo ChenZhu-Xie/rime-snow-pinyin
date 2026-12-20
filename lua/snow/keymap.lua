@@ -6,6 +6,7 @@ local snow = require "snow.snow"
 ---@class KeymapEnv: Env
 ---@field keycode integer
 ---@field image_path string
+---@field image_name string
 ---@field command_path string
 ---@field alive_path string
 ---@field helper_path string
@@ -23,6 +24,7 @@ local HELPER_RETRY_SECONDS = 5
 ---@param path string
 ---@return boolean
 local function exists(path)
+  if not io or type(io.open) ~= "function" then return false end
   local file = io.open(path, "rb")
   if not file then return false end
   file:close()
@@ -40,7 +42,7 @@ end
 local function helper_alive(env)
   local alive = io.open(env.alive_path, "rb")
   if not alive then return false end
-  local timestamp = tonumber(alive:read("*a"))
+  local timestamp = tonumber(alive:read(32))
   alive:close()
   if not timestamp then return false end
   local now = os.time()
@@ -65,20 +67,21 @@ end
 ---@param env KeymapEnv
 local function launch(env)
   if env.platform == "windows" then
-    if not env.launch_helper then return end
-    env.launch_helper()
+    if not env.launch_helper or not pcall(env.launch_helper) then return false end
   else
     local command = table.concat({
       shell_quote(env.helper_path), "--command-file", shell_quote(env.command_path),
       ">/dev/null", "2>&1", "&",
     }, " ")
-    os.execute(command)
+    local ok, result = pcall(os.execute, command)
+    if not ok or not result then return false end
   end
   if env.shortcuts then
     snow.shortcuts_helper_launch_time = os.time()
   else
     snow.keymap_helper_launch_time = os.time()
   end
+  return true
 end
 
 ---@param env KeymapEnv
@@ -88,10 +91,9 @@ local function write_command(env, action)
   env.serial = env.serial + 1
   local command = io.open(env.command_path, "wb")
   if not command then return false end
-  command:write(("%s\t%s:%.6f:%d\t%s"):format(
-    action, env.engine.schema.schema_id, os.clock(), env.serial, env.image_path))
-  command:close()
-  return true
+  local written = command:write(("%s\t%s:%.6f:%d\t%s\n"):format(
+    action, env.engine.schema.schema_id, os.clock(), env.serial, env.image_name))
+  return command:close() and written ~= nil
 end
 
 ---@param env KeymapEnv
@@ -108,25 +110,28 @@ function processor.init(env)
   env.alive_path = ""
   env.platform = ""
   env.launch_helper = nil
+  if not env.shortcuts then snow.keymap_keys[env.engine.schema.schema_id] = nil end
   local user_dir = rime_api.get_user_data_dir()
   local helper_name
   env.platform, helper_name = desktop_helper(user_dir)
   if env.platform == "" or (not env.shortcuts and env.keycode == 0) or image == "" then return end
   env.helper_path = user_dir .. "/lua/snow/bin/" .. helper_name
   env.image_path = user_dir .. "/lua/snow/" .. (env.shortcuts and "shortcuts/" or "keymaps/") .. image
-  local temporary = os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP") or user_dir
-  local user_suffix = ""
-  if env.platform ~= "windows" then
-    user_suffix = "-" .. (os.getenv("USER") or "user"):gsub("[^%w_.-]", "_")
-  end
+  if not image:match("^snow_[a-z_]+%.svg$") then return end
+  env.image_name = image
+  if not exists(user_dir .. "/lua/snow/bin/desktop-v3.enabled") then return end
+  if env.platform ~= "windows" and type(os.execute) ~= "function" then return end
   local channel = env.shortcuts and "shortcuts-v1" or "keymap-v2"
-  env.command_path = temporary .. "/snow-pinyin-" .. channel .. user_suffix .. ".command"
+  env.command_path = user_dir .. "/snow-pinyin-" .. channel .. ".command"
   env.alive_path = env.command_path .. ".alive"
   env.available = exists(env.helper_path) and exists(env.image_path)
   if env.platform == "windows" and env.available then
     -- DLL 导出不读写 Lua 状态，兼容前端所用的 Lua 版本；直接启动 GUI，避免创建 CMD 控制台。
     local symbol = env.shortcuts and "snow_shortcuts_launch" or "snow_keymap_launch"
-    local launcher, message = package.loadlib(user_dir .. "/lua/snow/bin/snow_keymap_launcher.dll", symbol)
+    env.available = false
+    if not package or type(package.loadlib) ~= "function" then return end
+    local ok, launcher, message = pcall(package.loadlib, user_dir .. "/lua/snow/bin/snow_keymap_launcher.dll", symbol)
+    if not ok then return end
     env.launch_helper = launcher
     env.available = launcher ~= nil
     if not launcher then log.warning("键位图启动 DLL 加载失败：" .. tostring(message)) end
@@ -158,7 +163,7 @@ function processor.func(key_event, env)
   if not write_command(env, "toggle") then return snow.kNoop end
   if not helper_alive(env)
       and os.time() - snow.keymap_helper_launch_time >= HELPER_RETRY_SECONDS then
-    launch(env)
+    if not launch(env) then return snow.kNoop end
   end
   return snow.kAccepted
 end
@@ -186,7 +191,7 @@ function processor.shortcuts.func(key_event, env)
   if not key_event:eq(env.shortcut_key) or not write_command(env, "toggle") then return snow.kNoop end
   if not helper_alive(env)
       and os.time() - snow.shortcuts_helper_launch_time >= HELPER_RETRY_SECONDS then
-    launch(env)
+    if not launch(env) then return snow.kNoop end
   end
   return snow.kAccepted
 end

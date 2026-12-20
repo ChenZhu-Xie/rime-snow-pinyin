@@ -18,11 +18,11 @@
 
 ## 安装
 
-桌面用户原则上不需要单独安装 helper。由当前发布工作流生成的 `snow-pinyin.zip` 会把 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 三个便携构建产物以及 Windows 启动 DLL 放在压缩包根目录下的 `lua/snow/bin/`；把压缩包内容合并覆盖到现有 Rime 用户目录后重新部署即可，不要额外套一层 `rime-snow-pinyin/` 目录，也不要删除整个用户目录，以免丢失私有配置和用户词典。Lua 读取 `rime_api.get_user_data_dir()` 后拼出 `<Rime 用户目录>/lua/snow/bin/snow-keymap-平台文件名` 的绝对路径，再按当前前端选择并启动对应文件；用户不需要安装 Rust 或配置 `PATH`。
+桌面浮窗按需安装。主包、番外、完整版和网页预览都不含原生程序。登录 GitHub，在对应版本的 [Release 工作流](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/workflows/release.yml) 成功记录中下载「snow-pinyin-desktop」构件，解开外层压缩包，再将其中的「snow-pinyin-desktop.zip」解压到 Rime 用户目录并重新部署。仅安装可信构建。构件过期时可按下文从相同版本源码构建。
 
 Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows.exe`，再合并覆盖新版压缩包并重新部署。键位图隐藏后 helper 仍会常驻，重新部署只重载 Rime 方案与 Lua，不会替换或重启正在运行的 EXE；若跳过停进程这一步，Windows 可能保留旧 helper，表现为新版交互没有生效。覆盖时同时更新 `lua/snow/bin/snow_keymap_launcher.dll`；若 DLL 正被旧 Lua 状态占用，退出小狼毫后再覆盖并启动。覆盖完成后首次打开键位图会自动启动新版 helper。
 
-截至 `v0.3.13`，已经公开的 `snow-pinyin.zip` 仍早于 helper 注入流程，尚不含 `lua/snow/bin/`；上述免安装方式从按当前工作流重新构建或替换该附件后才成立。GitHub 的“Code → Download ZIP”源码包与普通 Git 克隆同样不含发布时注入的二进制文件，开发者使用源码时需要自行构建。
+新版只在「lua/snow/bin/desktop-v3.enabled」标记和对应平台程序都存在时启用浮窗。旧版残留程序不会自动启用。移除标记并重新部署即可停用。未安装时，键位图与快捷键表处理器放行原按键。Unix 系统解压后须保留相应程序的执行权限。
 
 手机端不会调用 Rust helper。通过链接导入本仓库只安装 Rime 方案文件；键位图页来自独立的移动皮肤资源。元书需要另外安装 Release 中 `snow-pinyin-skins-hamster.zip` 内的 `.cskin`，同文需要安装 `snow-pinyin-skins-trime.zip` 中的主题。移动端皮肤直接使用随包 PNG，不执行 `lua/snow/bin/` 下的任何桌面程序。
 
@@ -30,9 +30,9 @@ Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows
 
 Rime 的候选接口只有文本与注释，没有跨前端的图片接口，因此 Lua 只判断触发条件并发送命令，显示工作由平台层完成。
 
-桌面端的 `tools/keymap-helper/` 是无控制台、单实例、常驻的 Rust GUI 程序。它轮询用户临时目录中的命令文件，直接把 `lua/snow/keymaps/*.svg` 栅格化到无边框、置顶且不抢焦点的窗口，并通过同目录心跳文件让重新部署后的 Lua 复用现有进程；Windows 窗口同时声明 `WS_EX_TOOLWINDOW`，避免任务栏、窗口边框工具和普通应用窗口管理误收录。方案初始化和切换只写跟随命令，helper 未运行时也不会自动启动或预加载 SVG；只有用户实际按键打开键位图时才按需启动。Windows 通过同包的 `snow_keymap_launcher.dll` 直接调用 `CreateProcessW`，不创建 CMD 控制台或同步等待 helper 初始化；DLL 导出不访问 Lua C API，因此不依赖前端的 Lua 版本。启动前保存接收快捷键的前台窗口句柄，helper 在首次显示前完成居中，避免启动过程中的焦点变化影响定位。Windows、macOS 与 X11 的窗口首次创建后持续复用，后续显隐与方案切换路径不启动 PowerShell、CMD 或新的 helper 进程。发布工作流分别生成 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 可执行文件，再将它们及 Windows 启动 DLL 放入安装包的 `lua/snow/bin/`。
+桌面端的 `tools/keymap-helper/` 是无控制台、单实例、常驻的 Rust GUI 程序。它轮询Rime 用户目录中的命令文件，直接把 `lua/snow/keymaps/*.svg` 栅格化到无边框、置顶且不抢焦点的窗口，并通过同目录心跳文件让重新部署后的 Lua 复用现有进程；Windows 窗口同时声明 `WS_EX_TOOLWINDOW`，避免任务栏、窗口边框工具和普通应用窗口管理误收录。方案初始化和切换只写跟随命令，helper 未运行时也不会自动启动或预加载 SVG；只有用户实际按键打开键位图时才按需启动。Windows 通过同包的 `snow_keymap_launcher.dll` 直接调用 `CreateProcessW`，不创建 CMD 控制台或同步等待 helper 初始化；DLL 导出不访问 Lua C API，因此不依赖前端的 Lua 版本。启动前保存接收快捷键的前台窗口句柄，helper 在首次显示前完成居中，避免启动过程中的焦点变化影响定位。Windows、macOS 与 X11 的窗口首次创建后持续复用，后续显隐与方案切换路径不启动 PowerShell、CMD 或新的 helper 进程。发布工作流分别生成 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 可执行文件，再将它们及 Windows 启动 DLL 放入可选桌面包的 `lua/snow/bin/`。
 
-新输入会话首次初始化时不发送跟随命令，避免 helper 或其他应用新建会话时，用默认方案覆盖另一会话刚请求的键位图。同一会话的方案切换仍立即跟随；显隐命令始终使用接收触发键的会话方案。键位图模块不会调用方案切换接口。
+新输入会话首次初始化时不发送跟随命令，避免 helper 或其他应用新建会话时，用默认方案覆盖另一会话刚请求的键位图。同一会话的方案切换仍立即跟随；显隐命令始终使用接收触发键的会话方案。键位图模块不会调用方案切换接口。 命令只传文件名，以换行符标记写完。桌面工具按通道从自身安装位置旁的 keymaps 或 shortcuts 读取普通 SVG 文件，限制命令为 8 KiB、图片为 4 MiB。命令、心跳与锁文件位于 Rime 用户目录，请保留该目录的个人写权限并排除这些临时文件的跨设备同步。
 
 Windows 的工具窗口样式通过原生 `WM_STYLECHANGING` 子类过程持续保护，同时清除 `WS_EX_APPWINDOW`。不能只在创建时设置一次：winit 在显隐、置顶等状态变化时会重写扩展样式，使工具窗口标记丢失，随后可能被平铺窗口管理器当作普通应用排版。重新显示时也会核对原生窗口与缓存图片的尺寸，修复隐藏期间被外部改成横条的窗口；此检查继续复用缓存，不重新解析或栅格化 SVG。
 
@@ -82,6 +82,7 @@ cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
 New-Item -ItemType Directory -Path lua/snow/bin -Force | Out-Null
 Copy-Item tools/keymap-helper/target/release/snow-keymap.exe lua/snow/bin/snow-keymap-windows.exe
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/
+Set-Content -LiteralPath lua/snow/bin/desktop-v3.enabled -Value v3
 ```
 
 若 `snow-keymap-windows.exe` 已在运行，先结束该进程再执行 `Copy-Item`。重新部署不会替开发者执行构建、复制或进程重启。
@@ -94,4 +95,4 @@ macOS 与 Linux 发布构建后运行 `python3 tools/keymap-helper/tests/unix-la
 
 macOS 显式使用 Accessory 激活策略并关闭启动时强制激活，避免 helper 按普通应用的默认策略抢走前台。X11 在首次映射前设置 EWMH `_NET_WM_USER_TIME=0`，请求窗口管理器保留前台焦点，同时允许用户主动点击浮窗获得焦点；Linux X11 运行环境需提供 `libxkbcommon-x11`（Debian／Ubuntu 包名为 `libxkbcommon-x11-0`）。原生 Wayland 不支持 winit 的 `set_visible` 与绝对定位：隐藏时释放窗口及显示 surface，后续按键重建窗口，保留字体、已解析 SVG 和栅格图缓存；隐藏期间的方案跟随不建窗口。位置和置顶行为由 Wayland 合成器决定，不能保证显示器或宿主窗口居中。X11、macOS 与 Windows 仍复用原生窗口。
 
-可设置 `SNOW_KEYMAP_TRACE` 为日志路径，记录事件循环创建、字体加载、SVG 解析、栅格化、窗口创建、显隐与缓冲区提交的相对时间；默认不创建或写入日志文件。
+诊断时设置环境变量「SNOW_KEYMAP_TRACE=1」，在命令文件旁新建同名 .trace 文件记录事件耗时。已有文件不会被覆盖或追加，默认不写日志。
