@@ -332,9 +332,9 @@ deploy:
       - send: "besuaW"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "besuauW"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAuW"
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "besUaUW"
       - send: "besuaWu"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuAW 续 U"
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "besUaW 续 U"
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "yitmQ"
         assert: commit == nil and cand[1].text == "系统中" and cand[1].comment:find("__中", 1, true) == 1
@@ -398,9 +398,9 @@ deploy:
       - send: vufeo
         assert: (has("输入法") and pair_comment("输入法"):find("形 A₃", 1, true) and commit == nil) or error(failure_probe())
       - send: vufeoa
-        assert: (cand[1].text == "输入法" and preedit == "v U f 形 EoA" and not pair_comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v u f 形 EoA" and not pair_comment("输入法"):find("形 ", 1, true) and commit == nil) or error(failure_probe())
       - send: reqn
-        assert: cand[1].text == "人工智能" and preedit == "r E q n" and pair_comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil
+        assert: cand[1].text == "人工智能" and preedit == "r e q n" and pair_comment("人工智能"):find("形 I₁a₄", 1, true) and commit == nil
       - send: reqni
         assert: (has("人工智能") and pair_comment("人工智能"):find("形 A₄", 1, true) and commit == nil) or error(failure_probe())
       # 四码已是首选，继续补辅沿用首选后置；仍须保留符合辅码的目标。
@@ -412,10 +412,17 @@ deploy:
         assert: commit == "人工智能"
   sbs_learning:
     tests:
+      # 空库的 doj 先显示二字词，按 2123 取辅 oaae 后选第二项「对讲机」，学习后再看三字主码。
+      - send: dojaae
+        assert: (cand[2].text == "对讲机" and preedit == "d o j 形 AaE" and commit == nil) or error(failure_probe())
+      - send: "dojaae{Down} "
+        assert: (commit == "对讲机") or error(failure_probe())
+      - send: doj
+        assert: (cand[1].text == "对讲机" and preedit == "d o j" and commit == nil) or error(failure_probe())
       - send: "vufeoa "
         assert: (commit == "输入法") or error(failure_probe())
       - send: vuf
-        assert: (cand[1].text == "输入法" and preedit == "v U f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v u f" and cand[1].comment:find("形 E₁o₂", 1, true) and commit == nil) or error(failure_probe())
   adaptive_append_shi:
     tests:
       - send: "b["
@@ -442,6 +449,20 @@ deploy:
       # 不足四主码时沿用原有书名号行为。
       - send: "d{less}"
         assert: (commit == "都《") or error(failure_probe())
+  short_word_abbreviations:
+    options:
+      connector_mode: false
+    tests:
+      - send: jpli
+        assert: cand[1].text == "距离" and commit == nil
+      - send: jplio
+        assert: cand[1].text == "举例" and commit == nil
+      - send: jplioG
+        assert: commit == "举个例"
+      - send: vufeoaA
+        assert: commit == "输入法输入法"
+      - send: kyfqG
+        assert: cand[1].text == "科学发展观" and commit == nil
   long_words:
     tests:
       # 四声母保留原生长词补全；大写第五声母明确继续长词，不得先顶屏。

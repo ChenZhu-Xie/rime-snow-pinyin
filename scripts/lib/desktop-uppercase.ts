@@ -111,7 +111,7 @@ export function uppercaseSections(schema: string): UppercaseSection[] {
 			rows: [{ label: "生成结构", values: [...forms.values()] }],
 			notes: [
 				"词＝完整高亮候选；首／末／余＝首字／末字／除首字外的部分；G 对单字生成「字个」，O 仅用于二字词。",
-				"候选须少于四字；顶功中四个连续小写码后的大写键继续编码。",
+				"候选不足四字时补辅后仍可用略码。四声母后的大写声母优先续写长词。",
 			],
 		});
 	}

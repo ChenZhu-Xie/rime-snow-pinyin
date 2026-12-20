@@ -389,7 +389,7 @@ deploy:
       # Alt+A 新入口与原大写 A 并存。
       - send: "wg{Alt+a}"
         assert: commit == "这个这个"
-      # 本地四码后的大写字母继续参与编码；略码以短码示例覆盖。
+      # 四声母后的大写声母继续参与编码，短词补辅后仍可使用略码。
       # 略码：ＡＡＢＢ 型用 `O`
       - send: "krO"
         assert: commit == "可可爱爱"
@@ -460,7 +460,7 @@ deploy:
         assert: cand[1].text == "攘"
       - send: "kfc{Control+backslash}{Control+period}krO{Control+period}kfc"
         assert: cand[1].text == "可可爱爱"
-      # 本地四码后的大写字母继续参与编码，以短码 wgE 覆盖“前段直接上屏”的捕获。
+      # 以短码 wgE 覆盖“前段直接上屏”的捕获。
       - send: "kfc{Control+backslash}{Control+period}wgE{Control+period}kfc"
         assert: cand[1].text == "这这个"
       - send: "kfc{Control+backslash}{Control+period}wgA{Control+period}kfc"

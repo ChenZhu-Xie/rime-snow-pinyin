@@ -172,7 +172,7 @@ deploy:
   tone_stroke_word_choice:
     tests:
       - send: juo
-        assert: cand[1].text == "精准" and preedit == "j 调笔 Uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
+        assert: cand[1].text == "精准" and preedit == "j 调笔 uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
   neutral_word_readings:
     tests:
       - send: doa
@@ -203,11 +203,11 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: mo
-        assert: cand[1].text == "吗" and preedit == "m 调 O"
+        assert: cand[1].text == "吗" and preedit == "m 调 o"
       - send: co
-        assert: cand[1].text == "曾" and preedit == "c 笔 O"
+        assert: cand[1].text == "曾" and preedit == "c 笔 o"
       - send: bu
-        assert: (cand[1].text == "把" and preedit == "b 调 U") or error(failure_probe())
+        assert: (cand[1].text == "把" and preedit == "b 调 u") or error(failure_probe())
       - send: bub
         assert: commit == "把" and cand[1].text == "不"
       - send: "bu."

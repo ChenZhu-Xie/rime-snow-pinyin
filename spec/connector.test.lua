@@ -211,8 +211,8 @@ assert(candidates[1].comment:find("续 O", 1, true))
 for _, case in ipairs({
   { "hxvieo", "hxvieo", "w", "hxviEoW" }, -- 标准二字词声韵码不计入辅序。
   { "hxvieo", "hxvie", "w", "hxviEW 续 O" },
-  { "besuau", "besuau", "w", "bEsuAuW" }, -- 三字声辅声的第二键是第一辅。
-  { "besuau", "besua", "w", "bEsuAW 续 U" },
+  { "besuau", "besuau", "w", "besUaUW" }, -- 三字声辅声从第四键起计算追加辅码。
+  { "besuau", "besua", "w", "besUaW 续 U" },
   { "vydlae", "vydlae", "h", "vydlAeH" },
 }) do
   ctx.input = case[1];ctx:set_property("snow_connector_base", case[2]);ctx:set_property("snow_connector", case[3]);candidates = {}

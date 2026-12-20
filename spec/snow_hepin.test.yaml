@@ -370,9 +370,9 @@ deploy:
       - send: "besueW"
         assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1
       - send: "besueuW"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuEuW"
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "besUeUW"
       - send: "besueWu"
-        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "bEsuEW 续 U"
+        assert: commit == nil and cand[1].text == "版权所有" and cand[1].comment:find("__有", 1, true) == 1 and preedit == "besUeW 续 U"
       # SBSS 及逐步补辅：完整后置连接留在候选区。
       - send: "yitmQ"
         assert: commit == nil and cand[1].text == "系统中" and cand[1].comment:find("__中", 1, true) == 1
@@ -440,7 +440,7 @@ deploy:
         assert: (has("输入法") and comment("输入法"):find("调笔 U₂u₃", 1, true) and commit == nil) or error(failure_probe())
       # 五码已是免选重首选；继续补辅时沿用首选后置，六码仍须保留目标。
       - send: vafiu
-        assert: (cand[1].text == "输入法" and preedit == "v A f 调笔 Iu" and comment("输入法"):find("调笔 U₃", 1, true) and commit == nil) or error(failure_probe())
+        assert: (cand[1].text == "输入法" and preedit == "v a f 调笔 Iu" and comment("输入法"):find("调笔 U₃", 1, true) and commit == nil) or error(failure_probe())
       - send: vafiuu
         assert: (cand[1].text == "生化法" and rank("输入法") == 2 and not comment("输入法"):find("调笔 ", 1, true) and commit == nil) or error(failure_probe())
       - send: riqn
@@ -460,7 +460,7 @@ deploy:
       - send: "vafiu "
         assert: commit == "输入法"
       - send: vaf
-        assert: cand[1].text == "输入法" and preedit == "v A f" and cand[1].comment:find("调笔 I₁u₂", 1, true) and commit == nil
+        assert: cand[1].text == "输入法" and preedit == "v a f" and cand[1].comment:find("调笔 I₁u₂", 1, true) and commit == nil
   adaptive_append_shi:
     tests:
       - send: "b["

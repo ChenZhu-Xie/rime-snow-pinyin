@@ -6,7 +6,9 @@ local dispatch = require "snow.dispatch"
 ---@class AbbreviationEnv: Env
 ---@field alt_repeat_key string|nil
 ---@field long_word_initials string|nil
+---@field sipin_initial_pattern string|nil
 ---@field long_word_pattern string|nil
+---@field sipin_initial_pattern string|nil
 
 local processor = {}
 
@@ -14,7 +16,9 @@ local processor = {}
 function processor.init(env)
   local config = env.engine.schema.config
   env.alt_repeat_key = config:get_string("abbreviation/alt_repeat_key")
-  if config:get_string("word_length/layout") == "21x26" then
+  if env.engine.schema.schema_id == "snow_sipin" then
+    env.sipin_initial_pattern = "[" .. config:get_string("speller/initials") .. "]"
+  elseif config:get_string("word_length/layout") == "21x26" then
     local initials = config:get_string("speller/initials") or ""
     env.long_word_initials = initials
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]*$"
@@ -75,9 +79,11 @@ function processor.func(key_event, env)
       and env.long_word_initials:find(incoming:lower(), 1, true) and input:match(env.long_word_pattern) then
     return snow.kNoop
   end
-  -- 弹出模式下，四码后的大写字母继续参与编码；短码仍使用略码功能。
-  if context:get_option("popping") and input:match("^[a-z][a-z][a-z][a-z]+$") then
-    return snow.kNoop
+  -- 四拼每个音节可带韵调，按声母数判断长词。短词追加的辅码不占声母位。
+  if env.sipin_initial_pattern and context:get_option("popping") and incoming:match("^[A-Z]$")
+      and incoming:lower():match(env.sipin_initial_pattern) then
+    local _, count = input:gsub(env.sipin_initial_pattern, "")
+    if count >= 4 then return snow.kNoop end
   end
   local text = selection.text
   -- 重复出来的部分，分别接在这个词的前面和后面

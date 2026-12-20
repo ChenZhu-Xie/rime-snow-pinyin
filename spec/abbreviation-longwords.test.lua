@@ -29,11 +29,13 @@ local function run(layout, input, incoming, options)
     confirm_current_selection = function() end,
     commit = function() committed = (committed or "") .. selected end,
   }
-  local env = { engine = { context = context, schema = { config = {
+  local env = { engine = { context = context, schema = { schema_id = options.schema_id, config = {
     get_string = function(_, path)
       if path == "abbreviation/alt_repeat_key" then return options.alt_repeat_key end
       if path == "word_length/layout" then return layout end
-      if path == "speller/initials" then return "bpmfdtnlgkhjqwvxrzcsy" end
+      if path == "speller/initials" then
+        return options.schema_id == "snow_sipin" and "bpmfdtnlgkhjqxzcsrwyv" or "bpmfdtnlgkhjqwvxrzcsy"
+      end
     end,
   } } } }
   if processor.init then processor.init(env) end
@@ -77,8 +79,21 @@ for _, options in ipairs({
   local result, text = run("21x21", "kf", "a", options)
   assert(result == 2 and text == nil, "unbound or modified Alt keys must pass through")
 end
-local result, text = run("21x21", "kyfs", "a", {
-  alt = true, modifier = 8, alt_repeat_key = "a", popping = true,
-})
-assert(result == 2 and text == nil, "Alt+A must retain the existing four-code abbreviation boundary")
+for _, case in ipairs({
+  { "jpli", "距离", "距个离" }, { "jplio", "举例", "举个例" },
+  { "vufeoa", "输入法", "输个入法" }, { "bhooa", "把", "把个" },
+}) do
+  local result, text = run("21x26", case[1], "G", { text = case[2], popping = true })
+  assert(result == 1 and text == case[3], case[1])
+end
+assert(run("21x26", "jplio", "G", { popping = true, connector_mode = true }) == 2)
+assert(run("21x26", "kyfq", "G", { popping = true }) == 2)
+assert(run("21x26", "kyfqG", "H", { popping = true }) == 2)
+assert(run("21x26", "reqni", "G", { popping = true, text = "人工智能" }) == 2)
+local sipin = { schema_id = "snow_sipin", popping = true }
+assert(run(nil, "kxfw", "G", sipin) == 2)
+assert(run(nil, "kaxifuwa", "G", sipin) == 2)
+assert(run(nil, "kaxiua", "G", sipin) == 1)
+sipin.alt, sipin.modifier, sipin.alt_repeat_key = true, 8, "a"
+assert(run(nil, "kaxiua", "a", sipin) == 1)
 print("abbreviation-longwords.test.lua: explicit continuation bypasses abbreviation independently of popping")

@@ -175,12 +175,12 @@ local function hints()
   end end }, henv)
 end
 hints()
-assert(#emitted == 2 and emitted[2].comment == "bUo" and emitted[2].preedit == "bU")
+assert(#emitted == 2 and emitted[2].comment == "buo" and emitted[2].preedit == "bu")
 properties.shape_input = ""
 input("bdfg")
 rime_api.regex_match = function(_, pattern) return pattern == "phrase" end
 hints()
-assert(#emitted == 1 and emitted[1].comment == "630: bUo")
+assert(#emitted == 1 and emitted[1].comment == "630: buo")
 rime_api.regex_match = regex_match
 rime_api = saved_rime_api
 print("hint auxiliary display: short-word previews and 630 hints preserve initial and auxiliary ordinals")

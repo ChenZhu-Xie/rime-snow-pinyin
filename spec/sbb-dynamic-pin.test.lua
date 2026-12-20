@@ -394,12 +394,12 @@ do
   assert(check_std("dwfj", "", { "大幅", "大斧" })[1].text == "大斧", "初始 dwfj 应让位「大幅」")
   assert(check_std("dwfj", "i", { "大幅", "大斧" })[1].text == "大斧", "初始 dwfji 补辅应让位「大幅」")
   assert(check_std("dttj", "", { "地图", "大图" })[1].text == "地图", "初始 dttj 应保留「地图」首位")
-  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dIa", "初始 dwfj 应标注「大幅」630 注释")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dia", "初始 dwfj 应标注「大幅」630 注释")
   assert(run_hint("dttj", "", { "地图" })[1].comment == "", "初始 dttj 不应标注「地图」630 注释")
   local di_hint0 = run_hint("d", "i", { "但" })
   local di_has_dafu0 = false
-  for _, c in ipairs(di_hint0) do if c.text == "大幅" and c.comment == "dIa" then di_has_dafu0 = true end end
-  assert(di_has_dafu0, "初始 di 预览应包含「大幅 dIa」")
+  for _, c in ipairs(di_hint0) do if c.text == "大幅" and c.comment == "dia" then di_has_dafu0 = true end end
+  assert(di_has_dafu0, "初始 di 预览应包含「大幅 dia」")
 
   -- 选中 dia 候选中的「地图」按 Control+/ 独占替换
   local ditu_idx, ditu_cand
@@ -418,15 +418,15 @@ do
   assert(check_std("dwfj", "i", { "大幅", "大斧" })[1].text == "大幅", "替换后 dwfji 补辅应立即恢复「大幅」首位")
   assert(check_std("dttj", "", { "地图", "大图" })[1].text == "大图", "替换后 dttj 应立即让位「地图」")
   assert(check_std("dttj", "i", { "地图", "大图" })[1].text == "大图", "替换后 dttji 补辅应立即让位「地图」")
-  assert(run_hint("dttj", "", { "地图" })[1].comment == "630: dIa", "替换后 dttj 应立即标注新 630 词「地图」")
+  assert(run_hint("dttj", "", { "地图" })[1].comment == "630: dia", "替换后 dttj 应立即标注新 630 词「地图」")
   assert(run_hint("dwfj", "", { "大幅" })[1].comment == "", "替换后 dwfj 应立即清除旧词「大幅」的 630 注释")
   local di_hint1 = run_hint("d", "i", { "但" })
   local di_has_ditu1 = false
   for _, c in ipairs(di_hint1) do
     assert(c.text ~= "大幅", "替换后 di 预览不应再显示旧词「大幅」")
-    if c.text == "地图" and c.comment == "dIa" then di_has_ditu1 = true end
+    if c.text == "地图" and c.comment == "dia" then di_has_ditu1 = true end
   end
-  assert(di_has_ditu1, "替换后 di 预览应同步更新为「地图 dIa」")
+  assert(di_has_ditu1, "替换后 di 预览应同步更新为「地图 dia」")
 
   -- 幂等换回「大幅」
   local dafu_idx, dafu_cand
@@ -443,7 +443,7 @@ do
   assert(dia2[1].text == "大幅" and dia2[1].comment:find("📌", 1, true), "换回后 dia 首位恢复「大幅 📌」")
   assert(check_std("dwfj", "", { "大幅", "大斧" })[1].text == "大斧", "换回后 dwfj 重新让位「大幅」")
   assert(check_std("dttj", "", { "地图", "大图" })[1].text == "地图", "换回后 dttj 恢复「地图」首位")
-  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dIa", "换回后 dwfj 应恢复「大幅」630 注释")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dia", "换回后 dwfj 应恢复「大幅」630 注释")
   assert(run_hint("dttj", "", { "地图" })[1].comment == "", "换回后 dttj 应清除「地图」630 注释")
 
   -- 默认关闭 postpone_sbb_in_standard 时，标准四码保持不让位契约
@@ -456,7 +456,7 @@ do
   -- 4A. 在 2 码 di 选中第一页预览里的 3 码 SBB 词「大幅」→ di 固顶「大幅」，dia 自动释放并自然补位
   h.context.input = "d"
   h.props.shape_input = "i"
-  h.set_selected(Candidate("hint", 0, 1, "大幅", "dIa"), 6)
+  h.set_selected(Candidate("hint", 0, 1, "大幅", "dia"), 6)
   assert(user_dict.func(KeyEvent("Control+slash"), ud_env) == snow.kAccepted)
 
   local di_promoted = run_fix_and_short(h, fix_env, sc_env, "d", "i", "", {
@@ -472,7 +472,7 @@ do
   })
   assert(dia_released[1].text == "当中" and not dia_released[1].comment:find("📌", 1, true),
     "dia 被释放后「大幅」应让位并自然顶出次高词「当中」（无 📌）")
-  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dI", "升格到 2 码后 dwfj 630 注释应同步变为 dI")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: di", "升格到 2 码后 dwfj 630 注释应同步变为 dI")
 
   -- 4B. 双向释放：在 3 码 dia 上选回「大幅」→ dia 恢复默认「大幅 📌」，2 码 di 自动释放
   h.context.input = "d"
@@ -488,7 +488,7 @@ do
   })
   assert(di_released[1].text == "打" and not di_released[1].comment:find("📌", 1, true),
     "反向放回 dia 后，di 应自动释放为自然单字（无 📌）")
-  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dIa", "放回 dia 后 dwfj 630 注释应恢复 dIa")
+  assert(run_hint("dwfj", "", { "大幅" })[1].comment == "630: dia", "放回 dia 后 dwfj 630 注释应恢复 dia")
 
   -- 4C. 边界保护：在 di 固顶一简字「都」绝不得释放一简槽 d
   h.context.input = "d"
