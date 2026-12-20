@@ -513,13 +513,13 @@ for (const [schema, keys, page] of [
 for (const [schema, keys, commit, source] of [
 	[
 		"snow_jiandao",
-		"wmxw_;bsee_bv_dzds_mdd_gr_nr_gwrn_leql_.",
+		"wmxwao_;bsee_bv_dzds_mdd_gr_nr_gwrn_leql_.",
 		"充满希望的跋涉比到达目的地更能给人乐趣。",
 		"snow-jiandao/index.md",
 	],
 	[
 		"snow_sanpin",
-		"wmxw_;bseeva_bk_dzds_mdd_gr_nv_gwrn_leql_.",
+		"wmxwui_;bseeva_bk_dzds_mdd_gr_nv_gwrn_leql_.",
 		"充满希望的跋涉比到达目的地更能给人乐趣。",
 		"snow3/index.md",
 	],

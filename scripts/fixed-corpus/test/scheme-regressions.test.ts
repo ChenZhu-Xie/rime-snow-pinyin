@@ -1,3 +1,4 @@
+import { LATENCY_CASES } from "../../data/latency-cases";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -1247,9 +1248,17 @@ test("split translators preserve native user phrase priority across routes", () 
 });
 
 test("latency cases follow the active QZ layout and repository fixture", () => {
-	const cases = read("scripts/data/latency-cases.ts");
-	for (const code of ["bpxkiu", "erfaiu", "pmxwui", "bpov", "sxfkG", "khrmGHG"])
-		assert.ok(cases.includes(`keys: "${code}"`), `缺少当前 QZ 用例 ${code}`);
+	const keys = (schema: string) => LATENCY_CASES[schema].map((row) => row.keys);
+	const lanpin = keys("snow_lanpin");
+	const landao = keys("snow_landao");
+	for (const code of ["bpxkiu", "erfaiu", "pmxwui", "khrmGHG"])
+		assert.ok(lanpin.includes(code), "冰雪兰拼缺少 " + code);
+	for (const code of ["bpov", "sxfkG", "khrmGHG"])
+		assert.ok(landao.includes(code), "冰雪兰道缺少 " + code);
+	assert.equal(
+		LATENCY_CASES.snow_jiandao.find((row) => row.id === "single-shape")?.keys,
+		"bgov",
+	);
 	const qingyun = read("snow_qingyun.schema.yaml");
 	assert.match(qingyun, /"punctuator\/full_shape\/`": null/u);
 	assert.match(qingyun, /"punctuator\/half_shape\/`": null/u);
@@ -1262,7 +1271,7 @@ test("latency cases follow the active QZ layout and repository fixture", () => {
 		"ehrmGHG",
 	])
 		assert.ok(
-			!cases.includes(`keys: "${obsolete}"`),
+			!lanpin.includes(obsolete) && !landao.includes(obsolete),
 			`仍有旧布局用例 ${obsolete}`,
 		);
 	assert.match(

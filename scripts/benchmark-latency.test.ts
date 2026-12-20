@@ -154,6 +154,10 @@ test("经典双拼保留原交互和上屏目标，补辅按现行键位输入",
 			options: ["buffered"],
 			commit: "冰雪输入法",
 		});
+		// 四声母的冷态首选是「我们希望」。键道补「满、望」的形，三拼补「满、希」的调。
+		expect(cases.get("sentence")?.keys).toStartWith(
+			shape ? "wmxwao " : "wmxwui ",
+		);
 		expect(cases.get("sentence")?.commit).toBe(
 			"充满希望的跋涉比到达目的地更能给人乐趣。",
 		);
