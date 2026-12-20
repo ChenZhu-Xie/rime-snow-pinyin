@@ -131,6 +131,81 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 			source: "snow4/basic.md",
 		},
 	],
+	// 经典三拼取调 12/213/23，键道长词用大写续写并补末两字的形辅。
+	snow_sanpin: [
+		{ id: "single", keys: "bgi", page: "冰", source: "snow3/spelling.md" },
+		{ id: "double", keys: "bgxhiu", page: "冰雪", source: "snow3/basic.md" },
+		{ id: "triple", keys: "erfaiu", page: "输入法", source: "snow3/basic.md" },
+		{ id: "four", keys: "wmxwui", page: "充满希望", source: "snow3/basic.md" },
+		{
+			id: "editing",
+			keys: "bgxhi{BackSpace}",
+			page: "冰雪",
+			source: "snow3/basic.md",
+		},
+		{
+			id: "popping",
+			keys: "bgxherf",
+			commit: "冰雪",
+			source: "snow3/basic.md",
+		},
+	],
+	snow_jiandao: [
+		{
+			id: "dense-prefix",
+			keys: "mdd",
+			page: "目的地",
+			source: "snow-jiandao/index.md",
+		},
+		{
+			id: "single-shape",
+			keys: "bgov",
+			page: "冰",
+			source: "spec/snow_jiandao.test.yaml",
+		},
+		{
+			id: "double",
+			keys: "bgxh",
+			page: "冰雪",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "triple",
+			keys: "erf",
+			page: "输入法",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "four",
+			keys: "wmxw",
+			page: "充满希望",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "long-shape",
+			keys: "kxfqGaa",
+			page: "科学发展观",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "mixed",
+			keys: "eJrJfS",
+			page: "输入法",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "editing",
+			keys: "bgxho{BackSpace}",
+			page: "冰雪",
+			source: "snow-jiandao/basic.md",
+		},
+		{
+			id: "popping",
+			keys: "kxfqGbgxh",
+			commit: "科学发展观",
+			source: "snow-jiandao/basic.md",
+		},
+	],
 	snow_lanpin: [
 		{ id: "radical", keys: "uwangyan", page: "琰", source: "README.md" },
 		{
@@ -264,6 +339,12 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 		},
 	],
 	snow_qingyun: [
+		{
+			id: "radical",
+			keys: "`wangyan",
+			page: "琰",
+			source: "spec/snow_qingyun.test.yaml",
+		},
 		// affix 前缀在 rime_api_console 的逐行请求间会被定型；反查功能由 Mira 覆盖，
 		// 此处不把控制台限制误记为方案延迟或功能失败。
 		{
@@ -361,6 +442,24 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 	],
 };
 
+for (const [schema, source] of [
+	["snow_sanpin", "snow3/basic.md"],
+	["snow_jiandao", "snow-jiandao/basic.md"],
+]) {
+	LATENCY_CASES[schema].push(
+		{ id: "radical", keys: "uwangyan", page: "琰", source: "README.md" },
+		{ id: "long", keys: "fhrmGHG", page: "中华人民共和国", source },
+		{ id: "paging", keys: "b{Page_Down}{Page_Up}", source },
+		{
+			id: "buffered",
+			keys: "bgxherf  ",
+			commit: "冰雪输入法",
+			options: ["buffered"],
+			source,
+		},
+	);
+}
+
 // 单键与翻页覆盖空桶提示的首次加载和后续输出；两个 21×26 方案使用同一预算。
 for (const schema of ["snow_hedao", "snow_hepin"]) {
 	LATENCY_CASES[schema] = [
@@ -412,6 +511,18 @@ for (const [schema, keys, page] of [
 // 同一句教程示例按各方案的实际打法输入；下划线在教程中表示空格，
 // 冰雪一拼的下划线则表示该击同时带空格。
 for (const [schema, keys, commit, source] of [
+	[
+		"snow_jiandao",
+		"wmxw_;bsee_bv_dzds_mdd_gr_nr_gwrn_leql_.",
+		"充满希望的跋涉比到达目的地更能给人乐趣。",
+		"snow-jiandao/index.md",
+	],
+	[
+		"snow_sanpin",
+		"wmxw_;bseeva_bk_dzds_mdd_gr_nv_gwrn_leql_.",
+		"充满希望的跋涉比到达目的地更能给人乐趣。",
+		"snow3/index.md",
+	],
 	[
 		"snow_sipin",
 		"ymxs;bveaaebiddaemdd_gneeger_lqaa.",
