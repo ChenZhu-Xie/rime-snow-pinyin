@@ -17,7 +17,9 @@ local function check(component, ...)
 end
 check(require("snow.connector").filter, "vacancy_memory")
 check(require("snow.learned_priority"), "memory")
-check(require("snow.qingyun"), "memory")
+local qingyun = { memory = { disconnect = function() error("清韵反查由环境释放") end } }
+require("snow.qingyun").fini(qingyun)
+assert(qingyun.memory == nil)
 check(require("snow.select_word_length"), "vacancy_memory")
 check(require("snow.shape_filter"), "memory")
 check(require("snow.shenyun"), "memory", "vacancy_memory")
