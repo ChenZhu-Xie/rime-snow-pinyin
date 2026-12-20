@@ -16,11 +16,12 @@ local row_limit = 8192
 
 ---@class SbsQueryRow
 ---@field candidate Candidate
----@field comment string
----@field preedit string
+---@field comment? string
+---@field preedit? string
 ---@field memo table
 
 ---@class SbsQueryView
+---@field hints table<integer, string>
 ---@field rows SbsQueryRow[]
 ---@field scanned integer
 ---@field exhausted boolean
@@ -48,8 +49,8 @@ end
 ---@param proxy string
 ---@param segment Segment
 ---@param prefix? string
----@param matches? fun(candidate: Candidate, memo: table): boolean
----@return Translation?, (fun(translation: Translation): Candidate?)?, (fun(candidate: Candidate): Candidate)?, (fun(): table)?
+---@param matches? fun(candidate: Candidate, memo: table): boolean, string?
+---@return Translation?, (fun(translation: Translation): Candidate?, string?)?, (fun(candidate: Candidate): Candidate)?, (fun(): table)?
 function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
@@ -74,7 +75,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   if prefix and matches then
     view = current.views[prefix]
     if not view then
-      view = { rows = {}, scanned = 0, exhausted = false, reusable = true }
+      view = { rows = {}, hints = {}, scanned = 0, exhausted = false, reusable = true }
       current.views[prefix] = view
     end
     for position, value in ipairs(current.view_keys) do
@@ -104,7 +105,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
         if not candidate then current.exhausted = true; return nil end
         current.scanned = current.scanned + 1
       until current.scanned == position
-      row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
+      row = { candidate = candidate, memo = {} }
       -- 极大词桶只停止原始留存，不截断候选；稀疏视图按命中数量另行有界保存。
       if position <= row_limit then
         current.rows[position] = row
@@ -116,18 +117,21 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   end
   local function next_candidate()
     index = index + 1
-    local row
+    local row, hint
     if view and matches then
-      row = view.rows[index]
+      row, hint = view.rows[index], view.hints[index]
       while not row do
         if view.exhausted then return nil end
         view.scanned = view.scanned + 1
         local raw = read_row(view.scanned)
         if not raw then view.exhausted = true; return nil end
-        if matches(raw.candidate, raw.memo) then
+        local accepted, auxiliary = matches(raw.candidate, raw.memo)
+        if accepted then
+          hint = auxiliary
           row = raw
           if #view.rows < row_limit then
-            view.rows[#view.rows + 1] = row
+            -- 同一原生候选在不同辅码前缀下的下一键提示不同。
+            view.rows[index], view.hints[index] = row, hint
           else
             view.reusable = false
           end
@@ -138,7 +142,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
       if not row then return nil end
     end
     pending = row
-    return row.candidate
+    return row.candidate, hint
   end
   local function metadata()
     return pending and pending.memo or {}
@@ -147,8 +151,13 @@ function query.open(cache, native, proxy, segment, prefix, matches)
     -- 只给真正通过辅码筛选的候选创建 Shadow，拒绝项直接跳过。
     -- comment/preedit 的 Lua setter 会落到 genuine，复用前恢复原生展示字段。
     if pending and pending.candidate == candidate then
-      candidate.comment = pending.comment
-      candidate.preedit = pending.preedit
+      -- 首次输出前才读取原生字段，跳过未入选的整桶候选。
+      if pending.preedit == nil then
+        pending.comment, pending.preedit = candidate.comment, candidate.preedit
+      else
+        candidate.comment = pending.comment
+        candidate.preedit = pending.preedit
+      end
     end
     return ShadowCandidate(candidate, candidate.type)
   end

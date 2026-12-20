@@ -339,14 +339,14 @@ end
 ---@param initial_pair boolean
 ---@param sbs_length? integer
 ---@param memo? table
+---@param radical_input string
+---@param internal_query boolean
 ---@return boolean, string
-local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo)
+local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, radical_input, internal_query)
   local text = candidate.text
-  local radical_input = env.engine.context:get_property("shape_input") or ""
   -- 自适应上屏的菜单只用于选词，不展示形辅提示。无辅码约束时无需
   -- 对预取的每个候选做部件反查；保留原有候选流，让后续排序完全一致。
-  if suffix == "" and radical_input == ""
-      and env.engine.context:get_property("snow_append_query") == "1" then
+  if suffix == "" and radical_input == "" and internal_query then
     return true, ""
   end
   if (suffix ~= "" or radical_input ~= "") and text:match("^[A-Za-z0-9]+$") then
@@ -412,7 +412,7 @@ end
 ---@class ShenyunStream
 ---@field route ShenyunRoute
 ---@field translation Translation
----@field iterator fun(translation: Translation): Candidate?
+---@field iterator fun(translation: Translation): Candidate?, string?
 ---@field candidate Candidate?
 ---@field auxiliary string
 ---@field copy_candidate? fun(candidate: Candidate): Candidate
@@ -423,7 +423,7 @@ end
 ---@return boolean
 local function advance(stream, env)
   while true do
-    local candidate = stream.iterator(stream.translation)
+    local candidate, hint = stream.iterator(stream.translation)
     if not candidate then
       stream.candidate = nil
       return false
@@ -437,6 +437,12 @@ local function advance(stream, env)
         stream.candidate = nil
         return false
       end
+    end
+    -- 前缀视图已校验完整候选；空字符串也是有效提示。
+    if hint ~= nil and stream.copy_candidate then
+      stream.candidate = snow.prepare(stream.copy_candidate(candidate), stream.route.proxy)
+      stream.auxiliary = hint
+      return true
     end
     -- 已消费完整 proxy 的候选经 prepare 后恰好消费 main_length。
     -- 先筛字数和辅码；只给真正进入合流的候选修正 _end / quality。
@@ -456,7 +462,8 @@ local function advance(stream, env)
         return true
       end
       local matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
-        stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil)
+        stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil,
+        env.engine.context:get_property("shape_input") or "", env.engine.context:get_property("snow_append_query") == "1")
       if matches then
         if stream.copy_candidate then candidate = stream.copy_candidate(candidate) end
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
@@ -612,7 +619,7 @@ function translator.func(input, segment, env)
     local native = route.family == "SBS" and env.sbs_translator or env.translator
     ---@type Translation|nil
     local translation
-    ---@type (fun(translation: Translation): Candidate?)|nil
+    ---@type (fun(translation: Translation): Candidate?, string?)|nil
     local iterator
     ---@type (fun(candidate: Candidate): Candidate)|nil
     local copy_candidate
@@ -624,18 +631,19 @@ function translator.func(input, segment, env)
     local cache = route.family == "SBS" and env.sbs_cache or word_route and env.word_cache
     if cache then
       -- 只缓存辅码筛选结果，保留原生顺序、读音及用户权重；上屏／删词时一并失效。
+      local radical_input = env.engine.context:get_property("shape_input") or ""
       local prefix = table.concat({ route.family, tostring(route.length), route.suffix,
-        env.engine.context:get_property("shape_input") or "", internal_query and "1" or "0" }, "\t")
+        radical_input, internal_query and "1" or "0" }, "\t")
       translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
         prefix, function(candidate, memo)
-          if candidate._end - candidate._start < #route.proxy
-              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then
-            -- AA 会跳过前缀和长补全继续查二字词，其他路由仍交给 advance 判断终止边界。
+          if candidate._end - candidate._start < #route.proxy then
+            -- AA 会跳过前缀继续查二字词，其他路由仍交给 advance 判断终止边界。
             return route.family ~= "AA"
           end
+          if candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return false end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
-            route.family == "SBS" and route.length or nil, memo)
+            route.family == "SBS" and route.length or nil, memo, radical_input, internal_query)
         end)
     else
       translation = native:query(route.proxy, segment)

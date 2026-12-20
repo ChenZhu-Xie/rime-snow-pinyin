@@ -180,3 +180,38 @@ cache_query.open(ordinary, native, "b d", segment)
 assert(#ordinary.keys == 3 and ordinary.entries["2\trg kn"] == nil, "三条代理仍按最近使用顺序有界淘汰")
 cache_query.clear(ordinary)
 assert(#ordinary.keys == 0 and ordinary.maximum_entries == 3, "学习失效后保持该缓存的容量约束")
+
+-- 被筛掉的原生候选无需读取展示字段；命中的提示按前缀隔离，包括空提示。
+local reads, checks = 0, 0
+local lazy = { query = function()
+  return { iter = function()
+    local position = 0
+    return function()
+      position = position + 1
+      if position > 2 then return nil end
+      return setmetatable({ type = "phrase", text = tostring(position) }, { __index = function(_, field)
+        if field == "comment" or field == "preedit" then
+          reads = reads + 1
+          return "original"
+        end
+      end })
+    end
+  end }
+end }
+local views = cache_query.new()
+local function check_hint(key, expected)
+  local state, next_row, copy = cache_query.open(views, lazy, "B?F", segment, key, function(row)
+    checks = checks + 1
+    return row.text == "2", expected
+  end)
+  local row, hint = next_row(state)
+  assert(row.text == "2" and hint == expected)
+  local original = copy(row):get_genuine()
+  assert(original.comment == "original" and original.preedit == "original")
+  original.comment, original.preedit = "changed", "changed"
+end
+check_hint("a", "i")
+assert(reads == 4)
+check_hint("ai", "")
+check_hint("a", "i")
+assert(checks == 4 and reads == 4)
