@@ -32,6 +32,30 @@ local env = { engine = { context = context, schema = { schema_id = "snow_landao"
   process_key = function(_, event) forwarded[#forwarded + 1] = event.keycode end } }
 bracket.processor.init(env)
 local q = env.bracket_query
+do
+  local old_api, old_open, old_log = rime_api, io.open, log
+  rime_api = { get_user_data_dir = function() return "fixture" end }
+  for _, missing in ipairs({ "snow_landao", "words" }) do
+    local warnings, opens = 0, 0
+    log = { warning = function(message)
+      assert(message:find(missing .. ".txt", 1, true))
+      warnings = warnings + 1
+    end }
+    io.open = function(path)
+      opens = opens + 1
+      if path:find(missing .. ".txt", 1, true) then return nil end
+      return { read = function() return "\nbhvu\tbu4\t不\n" end, close = function() end }
+    end
+    for _ = 1, 2 do
+      assert(bracket.processor.func(key("["), env) == snow.kNoop)
+      assert(context.input == "b" and context:get_property("snow_bracket") == "")
+      assert(#query.candidates(q, "b") == 0)
+    end
+    assert(warnings == 1 and opens == (missing == "words" and 2 or 1))
+    query.fini(q)
+  end
+  rime_api, io.open, log = old_api, old_open, old_log
+end
 q.bracket_routes = "\nbhvu\tbu4\t不\nbhuu\tbu4\t布\nbkii\tbi4\t必\n"
 q.bracket_words = { ["bu4 shi4"] = { ["不是"] = 100, ["布是"] = 1 }, ["bi4 shi4"] = { ["必是"] = 10 },
   ["bu4 shang4"] = { ["不上"] = 1e9 } }
