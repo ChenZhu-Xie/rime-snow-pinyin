@@ -1,9 +1,9 @@
 import { LATENCY_CASES, SCHEMA_NAMES } from "../data/latency-cases";
 
-// 九个方案共用毫秒预算；首次遍历单独限制最大值，不用单次遍历估计每个事件的分位数。
+// 十一套方案共用毫秒预算；首次遍历单独限制最大值，不用单次遍历估计每个事件的分位数。
 export const LATENCY_BUDGET = {
 	minimumRounds: 200,
-	p50: 15,
+	p50: 10,
 	p95: 25,
 	p99: 50,
 	firstMax: 100,
@@ -22,7 +22,14 @@ export interface LatencyReport {
 	summary: Record<string, Stats>;
 }
 
-export function latencyBudgetFailures(report: LatencyReport): string[] {
+interface BudgetPeak {
+	key: string;
+	value: number;
+	limit: number;
+}
+
+export function evaluateLatencyBudget(report: LatencyReport) {
+	const peaks = new Map<string, BudgetPeak>();
 	const failures: string[] = [];
 	const { metadata, summary } = report;
 	if (
@@ -39,7 +46,7 @@ export function latencyBudgetFailures(report: LatencyReport): string[] {
 		.digest("hex");
 	if (metadata.casesSha256 !== casesHash)
 		failures.push("报告用例与当前用例不一致");
-	function check(key: string, limits: Record<string, number>) {
+	function check(key: string, limits: Record<string, number>, group = "方案") {
 		const stats = summary[key];
 		if (!stats || !Number.isInteger(stats.n) || stats.n < 1) {
 			failures.push(`缺少有效统计：${key}`);
@@ -47,6 +54,15 @@ export function latencyBudgetFailures(report: LatencyReport): string[] {
 		}
 		for (const [metric, limit] of Object.entries(limits)) {
 			const value = stats[metric as keyof Stats];
+			const label =
+				group + (metric === "max" ? "最大值" : " " + metric.toUpperCase());
+			if (
+				typeof value === "number" &&
+				Number.isFinite(value) &&
+				value >= 0 &&
+				value > (peaks.get(label)?.value ?? -1)
+			)
+				peaks.set(label, { key, value, limit });
 			if (
 				typeof value !== "number" ||
 				!Number.isFinite(value) ||
@@ -62,11 +78,15 @@ export function latencyBudgetFailures(report: LatencyReport): string[] {
 			p95: LATENCY_BUDGET.p95,
 			p99: LATENCY_BUDGET.p99,
 		});
-		check(`${schema}/first/feedback`, { max: LATENCY_BUDGET.firstMax });
+		check(`${schema}/first/feedback`, { max: LATENCY_BUDGET.firstMax }, "首轮");
 		for (const scenario of LATENCY_CASES[schema]) {
-			check(`${schema}/repeat/${scenario.id}/feedback`, {
-				p99: LATENCY_BUDGET.p99,
-			});
+			check(
+				`${schema}/repeat/${scenario.id}/feedback`,
+				{
+					p99: LATENCY_BUDGET.p99,
+				},
+				"场景",
+			);
 			const prefix = `${schema}/repeat/${scenario.id}/event:`;
 			const events = Object.keys(summary).filter((key) =>
 				key.startsWith(prefix),
@@ -78,9 +98,13 @@ export function latencyBudgetFailures(report: LatencyReport): string[] {
 				if (summary[key].n !== metadata.rounds - 1)
 					failures.push(`重复事件样本不足：${key}`);
 				// 包括并击按下、松开在内，任何固定位置都不能藏着经常发生的长尾。
-				check(key, { p99: LATENCY_BUDGET.p99 });
+				check(key, { p99: LATENCY_BUDGET.p99 }, "按键位置");
 			}
 		}
 	}
-	return failures;
+	return { failures, peaks };
+}
+
+export function latencyBudgetFailures(report: LatencyReport): string[] {
+	return evaluateLatencyBudget(report).failures;
 }
