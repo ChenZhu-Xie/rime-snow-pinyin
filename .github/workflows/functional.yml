@@ -315,6 +315,28 @@ jobs:
           MIRA_DEPLOY: ${{ inputs.deploy }}
         run: |
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
+          if [[ "$MIRA_DEPLOY" == qingyun_trace ]]; then
+            sudo apt-get install -y gdb
+            export DEBUGINFOD_URLS=""
+            mkdir "$RUNNER_TEMP/upstream"
+            git fetch --depth=1 origin ec256a5d0bcef3862f7badfd53707b6db0935e4d
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/upstream"
+            cp -r default.yaml opencc radical_pinyin.*.yaml "$RUNNER_TEMP/upstream/"
+            binary=$(realpath ./mira)
+            trace() {
+              echo "TRACE $1 $2"
+              TMPDIR=$(mktemp -d) gdb -q -batch -return-child-result -ex 'set pagination off' -ex run -ex 'bt 45' --args "$binary" -C build -R "$2" "$3" || echo "TRACE exit $?"
+            }
+            printf '%s\n' 'schema: snow_qingyun' 'source_dir: ..' 'deploy:' '  probe:' '    tests:' '      - send: "{F4}"' '        assert: true' > spec/trace.yaml
+            cp spec/trace.yaml "$RUNNER_TEMP/upstream/spec/"
+            (cd "$RUNNER_TEMP/upstream"; trace upstream probe spec/trace.yaml)
+            trace fork probe spec/trace.yaml
+            trace fork adaptive_append_shi spec/snow_qingyun.test.yaml
+            trace fork schema_options_menu spec/snow_qingyun.test.yaml
+            trace combined '^(adaptive_append_shi|portable_fixed_menu|schema_options_menu|popping)$' spec/snow_qingyun.test.yaml
+            trace full '.*' spec/snow_qingyun.test.yaml
+            exit 0
+          fi
           if [[ -n "$MIRA_DEPLOY" ]]; then
             if [[ "$MIRA_DEPLOY" == marginal_syllables ]]; then
               export MIRA_CANDIDATE_LIMIT=2048
