@@ -316,26 +316,12 @@ jobs:
         run: |
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
           if [[ "$MIRA_DEPLOY" == qingyun_trace ]]; then
-            sudo apt-get install -y gdb valgrind
-            export DEBUGINFOD_URLS=""
-            ulimit -c unlimited
-            cat /proc/sys/kernel/core_pattern
-            binary=$(realpath ./mira)
+            sudo apt-get install -y valgrind
             for n in 1 2 3 4 5 6; do
               echo "TRACE attempt $n"
-              pattern='^(adaptive_append_shi|portable_fixed_menu|schema_options_menu|popping)$'
-              if [[ "$n" == 1 ]]; then pattern='^(?!marginal_syllables$).*'; fi
-              if ./mira -C build -R "$pattern" spec/snow_qingyun.test.yaml > "$RUNNER_TEMP/out" 2>&1; then
-                tail -3 "$RUNNER_TEMP/out"
-              else
-                tail -8 "$RUNNER_TEMP/out"
-                core=$(find . -maxdepth 1 -name 'core*' -type f | head -1)
-                if [[ -n "$core" ]]; then gdb -batch -ex 'bt 55' "$binary" "$core"; break; fi
-              fi
+              ./mira -C build -R '^(adaptive_append_shi|portable_fixed_menu|schema_options_menu)$' spec/snow_qingyun.test.yaml
             done
-            valgrind --leak-check=no --num-callers=30 --error-limit=yes --log-file="$RUNNER_TEMP/val" ./mira -C build -R '^adaptive_append_shi$' spec/snow_qingyun.test.yaml || true
-            head -120 "$RUNNER_TEMP/val"
-            tail -5 "$RUNNER_TEMP/val"
+            valgrind --error-exitcode=99 --leak-check=no --num-callers=30 ./mira -C build -R '^adaptive_append_shi$' spec/snow_qingyun.test.yaml
             exit 0
           fi
           if [[ -n "$MIRA_DEPLOY" ]]; then
