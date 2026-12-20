@@ -21,7 +21,7 @@
 | e/ie/ve/ei/uei/eng/ueng | o | l | m |
 | ai/uai/in/vn | p | h | b |
 
-二、三声共码，一声与轻声共码；共享韵组和声母仍可碰撞，追加形辅筛选。例如 `bing1/bing2/bing3/bing4/bing5` 为 `bn/bi/bi/bk/bn`，`er2/er3/er4` 为 `rq/rq/ra`。独立鼻音与 `ê` 不进入十韵组。
+二、三声共码，一声与轻声共码；共享韵组和声母仍可碰撞，追加形辅筛选。例如 `bing1/bing2/bing3/bing4/bing5` 为 `bn/bi/bi/bk/bn`，`er2/er3/er4` 为 `rq/rq/ra`。独立鼻音与 `ê` 映射到既有韵调组，保留原读音和权重；完整编码及二码「嗯」见[特殊音节输入](marginal-syllables.md)。
 
 ## 标准码、空桶与 ABA 混合入口
 

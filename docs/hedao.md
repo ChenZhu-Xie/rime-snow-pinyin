@@ -1,5 +1,7 @@
 # 冰雪鹤道与冰雪鹤拼
 
+独立鼻音与 `ê` 的输入方法、候选和编码影响见[边缘音节说明](marginal-syllables.md)。
+
 采用冻结的无调 21×26 `FINAL_M2_D2_CGX` 布局，安装方法见 [README](../README.md)。
 
 ![冰雪鹤道](../lua/snow/keymaps/snow_hedao.svg)

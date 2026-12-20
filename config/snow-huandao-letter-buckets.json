@@ -56,8 +56,8 @@
       "valuable10000": 4,
       "valuable1000": 47,
       "secondThirdWeight": 174400,
-      "displacedWeight": 240925,
-      "candidateCount": 396
+      "displacedWeight": 240927,
+      "candidateCount": 397
     },
     {
       "suffix": "a",
@@ -108,28 +108,28 @@
       "candidateCount": 278
     },
     {
-      "suffix": "l",
-      "valuable10000": 10,
-      "valuable1000": 65,
-      "secondThirdWeight": 384680,
-      "displacedWeight": 499468,
-      "candidateCount": 482
-    },
-    {
       "suffix": "o",
       "valuable10000": 10,
       "valuable1000": 68,
       "secondThirdWeight": 423059,
-      "displacedWeight": 533462,
-      "candidateCount": 524
+      "displacedWeight": 533464,
+      "candidateCount": 525
     },
     {
       "suffix": "i",
       "valuable10000": 10,
       "valuable1000": 72,
       "secondThirdWeight": 273620,
-      "displacedWeight": 409506,
-      "candidateCount": 597
+      "displacedWeight": 409575,
+      "candidateCount": 599
+    },
+    {
+      "suffix": "l",
+      "valuable10000": 11,
+      "valuable1000": 66,
+      "secondThirdWeight": 387471,
+      "displacedWeight": 518903,
+      "candidateCount": 483
     },
     {
       "suffix": "m",

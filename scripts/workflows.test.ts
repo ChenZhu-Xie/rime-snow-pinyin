@@ -6,6 +6,21 @@ import { ROOT } from "./lib/paths";
 const read = (file: string) =>
 	readFileSync(join(ROOT, file), "utf8").replace(/\r\n/g, "\n");
 
+test("特殊音节部署单独扩大候选采样，普通部署仍全部执行且保持默认采样", () => {
+	const workflow = read(".github/workflows/functional.yml");
+	expect(workflow).toContain(
+		"MIRA_CANDIDATE_LIMIT=2048 ./mira -C build -R '^marginal_syllables$'",
+	);
+	const normalPattern = workflow.match(
+		/\.\/mira -C build -R '(\^\(\?!marginal_syllables\$\)[^']*)'/,
+	)?.[1];
+	expect(normalPattern).toBeDefined();
+	const pattern = new RegExp(normalPattern!);
+	expect(pattern.test("marginal_syllables")).toBe(false);
+	for (const deploy of ["popping", "encoding", "connection_navigation"])
+		expect(pattern.test(deploy)).toBe(true);
+});
+
 test("性能对照在同一控制台与宿主机串行执行，并分开保留基线与当前报告", () => {
 	const workflow = read(".github/workflows/latency.yml");
 	expect(workflow).toContain("compare_ref:");

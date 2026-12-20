@@ -33,6 +33,8 @@
 > - 🪽 冰雪鹤道是[声笔小鹤](https://sbxlm.github.io/sbxh/)的加强版。
 > - 🎵 冰雪鹮道是 21×26 尺寸的[冰雪二拼](https://input.tansongchen.com/snow2/)。
 
+独立鼻音与 `ê` 的输入方法、候选和编码影响见[边缘音节说明](docs/marginal-syllables.md)。
+
 ## 下载安装
 
 1. 安装所在平台的 Rime 前端，例如 Windows 小狼毫、macOS 或 Linux 小企鹅、iOS 或 Android 元书、Android 同文、HarmonyOS 超越输入法；下载入口见[使用文档](https://input.tansongchen.com/#下载安装)。

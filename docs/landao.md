@@ -1,5 +1,7 @@
 # 冰雪兰道与冰雪兰拼
 
+独立鼻音与 `ê` 的输入方法、候选和编码影响见[边缘音节说明](marginal-syllables.md)。
+
 采用冻结的无调 21×21 `10aaf1dda23f` 布局。[生产配置](../config/shenyun-21x21-mapping.json)、[冻结码表](shenyun-10aaf1dda23f-source.json)与[完整映射](shenyun-10aaf1dda23f-mapping.json)共同约束生成器；安装方法见 [README](../README.md)。
 
 ![冰雪兰道](../lua/snow/keymaps/snow_landao.svg)

@@ -59,6 +59,32 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "rt"
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rt"
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rm"
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "ht"
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "hm"
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "ry"
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rl"
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "ry"
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rloi"
+        assert: (cand[1].text == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rt "
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "
@@ -145,7 +171,7 @@ deploy:
   standard_base_promotion:
     tests:
       - send: "rt"
-        assert: cand[1].text == "扔"
+        assert: cand[1].text == "嗯" and has("扔")
       - send: "wy"
         assert: cand[1].text == "喂"
       - send: "xl"
@@ -333,7 +359,7 @@ deploy:
         assert: has("三等分") and preedit == "s d f 形 UuV" and not pair_comment("三等分"):find("形 ", 1, true)
       - send: sdfuuv{BackSpace}{BackSpace}
         assert: has("三等分") and pair_comment("三等分"):find("形 U₃v₁", 1, true) ~= nil
-      # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
+      # 完整单字辅码优先，未知部件仅作兜底；恢复二码入口不改变原有补辅筛选。
       - send: rloi
         assert: cand[1].text == "嗯"
       # r5 不应占用单键 r，仍能查询其他 r 声母的字

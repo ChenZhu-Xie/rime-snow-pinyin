@@ -48,6 +48,34 @@ script: |
   end
 
 deploy:
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "re"
+        assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "re"
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rk"
+        assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "hc"
+        assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "hm"
+        assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rl"
+        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rk"
+        assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rp"
+        assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rmo"
+        assert: (cand[1].text == "噢" and has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "rmoi"
+        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: "re "
+        assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+
   connection_navigation:
     tests:
       - send: "b[{Left}{Right} "
@@ -274,7 +302,7 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # rmo 的当前固顶为「噢」；「嗯」在下一码首次成为首选，不能提前后置。
+      # rmo 的固顶仍为「噢」；「嗯」在下一码首次成为首选，恢复二码入口不改变补辅筛选。
       - send: rmo
         assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
       - send: rmoi

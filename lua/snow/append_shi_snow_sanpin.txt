@@ -673,7 +673,7 @@ h	hmek	hm5 huang1 huang2 huang3 huang4 huang5	0
 h	hnek	hen1 hen2 hen3 hen4	1
 h	hpek	hang1 hang2 hang3 hang4	0
 h	hqek	hua1 hua2 hua3 hua4 hua5	0
-h	hrek	heng1 heng2 heng4	1
+h	hrek	heng1 heng2 heng4 hng5	1
 h	hsek	ha1 ha2 ha3 ha4	0
 h	htek	huan1 huan2 huan3 huan4 huan5	0
 h	hwek	hei1 hei3 hei4 hun1 hun2 hun3 hun4	0
@@ -748,9 +748,10 @@ hqi	hqek	hua1	0
 hqo	hqek	hua5	0
 hqu	hqek	hua3	0
 hqv	hqek	hua2	0
-hr	hrek	heng1 heng2 heng4	1
+hr	hrek	heng1 heng2 heng4 hng5	1
 hra	hrek	heng4	0
 hri	hrek	heng1	0
+hro	hrek	hng5	0
 hrv	hrek	heng2	1
 hs	hsek	ha1 ha2 ha3 ha4	0
 hsa	hsek	ha4	0
@@ -2068,14 +2069,14 @@ x	xhek	ai1 ai2 ai3 ai4 xue1 xue2 xue3 xue4	1
 x	xjek	er2 er3 er4 er5 r5	1
 x	xkek	xi1 xi2 xi3 xi4 xi5	0
 x	xlek	o1 o2 o3 o4 o5 xu1 xu2 xu3 xu4 xu5	1
-x	xmek	xian1 xian2 xian3 xian4 xian5	1
-x	xnek	en1 en2 en3 en4 en5	0
+x	xmek	m1 m2 m4 xian1 xian2 xian3 xian4 xian5	1
+x	xnek	en1 en2 en3 en4 en5 n2 n3 n4 n5	0
 x	xpek	ang1 ang2 ang3 ang4	0
 x	xqek	xiu1 xiu2 xiu3 xiu4	0
-x	xrek	eng1 eng3	0
+x	xrek	eng1 eng3 ng2 ng3 ng4 ng5	0
 x	xsek	a1 a2 a3 a4 a5 xia1 xia2 xia3 xia4 xia5	1
 x	xtek	xuan1 xuan2 xuan3 xuan4	0
-x	xwek	ei1 ei2 ei3 ei4 xun1 xun2 xun4 xun5	0
+x	xwek	ei1 ei2 ei3 ei4 xun1 xun2 xun4 xun5 ê1 ê2 ê3 ê4 ê5	0
 x	xxek	xiang1 xiang2 xiang3 xiang4	1
 x	xyek	xiong1 xiong2 xiong3 xiong4 xiong5	0
 x	xzek	ao1 ao2 ao3 ao4 ao5	0
@@ -2135,18 +2136,18 @@ xli	xlek	o1 xu1	0
 xlo	xlek	o5 xu5	0
 xlu	xlek	o3 xu3	1
 xlv	xlek	o2 xu2	0
-xm	xmek	xian1 xian2 xian3 xian4 xian5	1
-xma	xmek	xian4	1
-xmi	xmek	xian1	1
+xm	xmek	m1 m2 m4 xian1 xian2 xian3 xian4 xian5	1
+xma	xmek	m4 xian4	1
+xmi	xmek	m1 xian1	1
 xmo	xmek	xian5	0
 xmu	xmek	xian3	0
-xmv	xmek	xian2	0
-xn	xnek	en1 en2 en3 en4 en5	0
-xna	xnek	en4	0
+xmv	xmek	m2 xian2	0
+xn	xnek	en1 en2 en3 en4 en5 n2 n3 n4 n5	0
+xna	xnek	en4 n4	0
 xni	xnek	en1	0
-xno	xnek	en5	0
-xnu	xnek	en3	0
-xnv	xnek	en2	0
+xno	xnek	en5 n5	0
+xnu	xnek	en3 n3	0
+xnv	xnek	en2 n2	0
 xp	xpek	ang1 ang2 ang3 ang4	0
 xpa	xpek	ang4	0
 xpi	xpek	ang1	0
@@ -2157,9 +2158,12 @@ xqa	xqek	xiu4	0
 xqi	xqek	xiu1	0
 xqu	xqek	xiu3	0
 xqv	xqek	xiu2	0
-xr	xrek	eng1 eng3	0
+xr	xrek	eng1 eng3 ng2 ng3 ng4 ng5	0
+xra	xrek	ng4	0
 xri	xrek	eng1	0
-xru	xrek	eng3	0
+xro	xrek	ng5	0
+xru	xrek	eng3 ng3	0
+xrv	xrek	ng2	0
 xs	xsek	a1 a2 a3 a4 a5 xia1 xia2 xia3 xia4 xia5	1
 xsa	xsek	a4 xia4	0
 xsi	xsek	a1 xia1	0
@@ -2171,12 +2175,12 @@ xta	xtek	xuan4	0
 xti	xtek	xuan1	0
 xtu	xtek	xuan3	0
 xtv	xtek	xuan2	0
-xw	xwek	ei1 ei2 ei3 ei4 xun1 xun2 xun4 xun5	0
-xwa	xwek	ei4 xun4	0
-xwi	xwek	ei1 xun1	0
-xwo	xwek	xun5	0
-xwu	xwek	ei3	0
-xwv	xwek	ei2 xun2	0
+xw	xwek	ei1 ei2 ei3 ei4 xun1 xun2 xun4 xun5 ê1 ê2 ê3 ê4 ê5	0
+xwa	xwek	ei4 xun4 ê4	0
+xwi	xwek	ei1 xun1 ê1	0
+xwo	xwek	xun5 ê5	0
+xwu	xwek	ei3 ê3	0
+xwv	xwek	ei2 xun2 ê2	0
 xx	xxek	xiang1 xiang2 xiang3 xiang4	1
 xxa	xxek	xiang4	1
 xxi	xxek	xiang1	0

@@ -326,6 +326,7 @@ xm	线
 xn	恩
 xp	昂
 xq	秀
+xr	嗯
 xs	啊
 xt	选
 xx	向
@@ -518,7 +519,6 @@ tx	同学
 wc	为此 W w
 wm	我们
 wq	文章
-xr	信任
 yc	一次 Y y
 yj	研究
 ym	一面

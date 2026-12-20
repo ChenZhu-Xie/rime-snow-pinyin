@@ -268,7 +268,7 @@ qx	秋
 qz	缺
 r	人
 rd	儿
-re	二 2
+re	嗯
 rf	软
 rh	矮
 rj	乳
@@ -457,6 +457,7 @@ psa	丑
 pzo	吹
 qko	情
 qsv	球
+rev	二 2
 rfi	俺
 rmo	噢
 rpo	呃

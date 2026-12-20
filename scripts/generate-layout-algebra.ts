@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { rootPath } from "./lib/paths";
+import { marginalSyllableRules } from "./lib/marginal-syllables";
 
 // 活动配置是生产声韵映射的唯一来源；最长韵母先替换，声母转大写以隔离韵母。
 for (const [domain, filename, section] of [
@@ -16,7 +17,7 @@ for (const [domain, filename, section] of [
 	};
 	const rules = [
 		`  # ${mapping.id}；由 scripts/generate-layout-algebra.ts 生成。`,
-		"  - erase/^(hng|m|n|ng|ê)\\d$/",
+		...marginalSyllableRules().map((rule) => `  - ${rule}`),
 		"  - xform/(^| )r5(?= |$)/$1er5/",
 		...[
 			["uan", "van"],
@@ -41,7 +42,7 @@ for (const [domain, filename, section] of [
 					right.length - left.length || left.localeCompare(right),
 			)
 			.map(([head, key]) => `  - xform/(^| )${head}/$1${key}/`),
-		...Object.entries(mapping.finalMap)
+		...Object.entries({ ...mapping.finalMap, em: "M" })
 			.sort(
 				([left], [right]) =>
 					right.length - left.length || left.localeCompare(right),

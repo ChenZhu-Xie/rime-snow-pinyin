@@ -48,7 +48,14 @@ for (const domain of ["21x21", "21x26"]) {
 		common399CodeList?: Array<string | null>;
 	};
 
-	const unencoded = new Set(["hng", "m", "n", "ng", "ê"]);
+	const marginalFinals: Record<string, string> = {
+		hng: "heng",
+		ng: "eng",
+		n: "en",
+		m: "em",
+		hm: "hem",
+		ê: "ei",
+	};
 	const initials = [
 		"zh",
 		"ch",
@@ -74,7 +81,7 @@ for (const domain of ["21x21", "21x26"]) {
 	];
 
 	function deriveCode(syllable: string) {
-		if (unencoded.has(syllable)) return null;
+		syllable = marginalFinals[syllable] ?? syllable;
 		let head: string;
 		let final: string;
 		if (/^[aeo]/u.test(syllable)) {
@@ -98,7 +105,7 @@ for (const domain of ["21x21", "21x26"]) {
 			}
 		}
 		const first = source.initialMap[head];
-		const second = source.finalMap[final];
+		const second = final === "em" ? "M" : source.finalMap[final];
 		return first && second ? `${first}${second}`.toLowerCase() : null;
 	}
 

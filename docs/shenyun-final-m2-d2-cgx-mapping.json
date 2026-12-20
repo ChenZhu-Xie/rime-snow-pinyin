@@ -96,7 +96,7 @@
     "vn": "T"
   },
   "scheme": "FINAL_M2_D2_CGX",
-  "mappingSha256": "5b485382aaab1b1be74ccb6b12009f7b8e023dd4760bf88960b78575fda8d556",
+  "mappingSha256": "4dd18b142f62a96823e5109d96b82fc75a1e18f4c3a230834fc56d732f41434f",
   "payloadMappingSha256": "a64ce6a04c4ce58696c9da16d3e67e75e9ca37b86d0014820a195280221abc61",
   "commonSummary": {
     "encoded": 399,
@@ -106,10 +106,10 @@
     "vacantCodes": 147
   },
   "extendedSummary": {
-    "encoded": 416,
+    "encoded": 421,
     "unique": 413,
-    "collisionBuckets": 3,
-    "affectedSyllables": 6,
+    "collisionBuckets": 7,
+    "affectedSyllables": 15,
     "vacantCodes": 133
   },
   "derivedSyllables": [
@@ -122,14 +122,19 @@
     "din",
     "ei",
     "fiao",
+    "hng",
     "kei",
     "lia",
     "lo",
+    "m",
+    "n",
+    "ng",
     "nou",
     "nun",
     "rua",
     "tei",
-    "zhei"
+    "zhei",
+    "ê"
   ],
   "payloadCodes": {
     "a": "ja",
@@ -680,7 +685,7 @@
     "hei": "hc",
     "hen": "hd",
     "heng": "hj",
-    "hng": null,
+    "hng": "hj",
     "hong": "hm",
     "hou": "hy",
     "hu": "hu",
@@ -750,7 +755,7 @@
     "luo": "lk",
     "lv": "lp",
     "lve": "lv",
-    "m": null,
+    "m": "jm",
     "ma": "ma",
     "mai": "mx",
     "man": "mo",
@@ -770,7 +775,7 @@
     "mo": "mk",
     "mou": "my",
     "mu": "mu",
-    "n": null,
+    "n": "jd",
     "na": "na",
     "nai": "nx",
     "nan": "no",
@@ -780,7 +785,7 @@
     "nei": "nc",
     "nen": "nd",
     "neng": "nj",
-    "ng": null,
+    "ng": "jj",
     "ni": "ni",
     "nian": "ns",
     "niang": "ng",
@@ -975,6 +980,6 @@
     "zui": "zp",
     "zun": "zt",
     "zuo": "zk",
-    "ê": null
+    "ê": "jc"
   }
 }

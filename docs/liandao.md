@@ -1,5 +1,7 @@
 # 冰雪莲道
 
+独立鼻音与 `ê` 的输入方法、候选和编码影响见[边缘音节说明](marginal-syllables.md)。
+
 冰雪莲道（`snow_liandao`）使用冻结的带调 21×21 `T2121-WSX4-G8-M15-NV-QR` 布局，声调合入第二码，后续只补形辅。安装方法见 [README](../README.md)，生成来源为[生产配置](../config/snow-jiandao-toned-mapping.json)和[冻结码表](liandao-wsx4-source.json)。
 
 ![冰雪莲道](../lua/snow/keymaps/snow_liandao.svg)

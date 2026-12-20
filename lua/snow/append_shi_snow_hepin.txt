@@ -209,7 +209,7 @@ h	hdvi	hen1 hen2 hen3 hen4	1
 h	hevi	huai2 huai4 huai5	0
 h	hgvi	huang1 huang2 huang3 huang4 huang5	0
 h	hhvi	he1 he2 he3 he4 he5	0
-h	hjvi	heng1 heng2 heng4	1
+h	hjvi	heng1 heng2 heng4 hng5	1
 h	hkvi	huo1 huo2 huo3 huo4 huo5	1
 h	hlvi	hao1 hao2 hao3 hao4 hao5	0
 h	hmvi	hm5 hong1 hong2 hong3 hong4	0
@@ -228,7 +228,7 @@ hd	hdvi	hen1 hen2 hen3 hen4	1
 he	hevi	huai2 huai4 huai5	0
 hg	hgvi	huang1 huang2 huang3 huang4 huang5	0
 hh	hhvi	he1 he2 he3 he4 he5	0
-hj	hjvi	heng1 heng2 heng4	1
+hj	hjvi	heng1 heng2 heng4 hng5	1
 hk	hkvi	huo1 huo2 huo3 huo4 huo5	1
 hl	hlvi	hao1 hao2 hao3 hao4 hao5	0
 hm	hmvi	hm5 hong1 hong2 hong3 hong4	0
@@ -243,17 +243,17 @@ hx	hxvi	hai1 hai2 hai3 hai4 hai5	1
 hy	hyvi	hou1 hou2 hou3 hou4 hou5	0
 j	javi	a1 a2 a3 a4 a5	1
 j	jbvi	jia1 jia2 jia3 jia4 jia5	0
-j	jcvi	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1
-j	jdvi	en1 en2 en3 en4 en5	0
+j	jcvi	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5 ê1 ê2 ê3 ê4 ê5	1
+j	jdvi	en1 en2 en3 en4 en5 n2 n3 n4 n5	0
 j	jevi	jing1 jing3 jing4 jing5	1
 j	jfvi	jin1 jin3 jin4	1
 j	jgvi	jiang1 jiang3 jiang4 jiang5	1
 j	jhvi	e1 e2 e3 e4 e5	0
 j	jivi	ji1 ji2 ji3 ji4 ji5	1
-j	jjvi	eng1 eng3	0
+j	jjvi	eng1 eng3 ng2 ng3 ng4 ng5	0
 j	jkvi	o1 o2 o3 o4 o5	0
 j	jlvi	ao1 ao2 ao3 ao4 ao5	0
-j	jmvi	jiong1 jiong3 jiong4	0
+j	jmvi	jiong1 jiong3 jiong4 m1 m2 m4	0
 j	jnvi	ang1 ang2 ang3 ang4	0
 j	jovi	an1 an2 an3 an4	1
 j	jpvi	ju1 ju2 ju3 ju4 ju5	1
@@ -268,17 +268,17 @@ j	jyvi	ou1 ou2 ou3 ou4 ou5	0
 j	jzvi	jiao1 jiao2 jiao3 jiao4	0
 ja	javi	a1 a2 a3 a4 a5	1
 jb	jbvi	jia1 jia2 jia3 jia4 jia5	0
-jc	jcvi	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5	1
-jd	jdvi	en1 en2 en3 en4 en5	0
+jc	jcvi	ei1 ei2 ei3 ei4 er2 er3 er4 er5 r5 ê1 ê2 ê3 ê4 ê5	1
+jd	jdvi	en1 en2 en3 en4 en5 n2 n3 n4 n5	0
 je	jevi	jing1 jing3 jing4 jing5	1
 jf	jfvi	jin1 jin3 jin4	1
 jg	jgvi	jiang1 jiang3 jiang4 jiang5	1
 jh	jhvi	e1 e2 e3 e4 e5	0
 ji	jivi	ji1 ji2 ji3 ji4 ji5	1
-jj	jjvi	eng1 eng3	0
+jj	jjvi	eng1 eng3 ng2 ng3 ng4 ng5	0
 jk	jkvi	o1 o2 o3 o4 o5	0
 jl	jlvi	ao1 ao2 ao3 ao4 ao5	0
-jm	jmvi	jiong1 jiong3 jiong4	0
+jm	jmvi	jiong1 jiong3 jiong4 m1 m2 m4	0
 jn	jnvi	ang1 ang2 ang3 ang4	0
 jo	jovi	an1 an2 an3 an4	1
 jp	jpvi	ju1 ju2 ju3 ju4 ju5	1

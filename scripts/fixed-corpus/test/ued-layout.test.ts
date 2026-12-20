@@ -46,7 +46,7 @@ test("10aaf1dda23f 冻结来源逐条约束 421 音节与五辅语义", () => {
 test("当前 21×21 布局的 Common399 和扩展域碰撞分别计量", () => {
 	const current = readJson("docs/shenyun-10aaf1dda23f-mapping.json");
 	for (const [mapping, common, extended] of [
-		[current, [399, 355, 43, 86], [416, 364, 51, 77]],
+		[current, [399, 355, 43, 86], [421, 364, 52, 77]],
 	] as const) {
 		for (const [codes, expected] of [
 			[mapping.payloadCodes, common],

@@ -371,16 +371,6 @@ jfx	讲清楚	4
 jG	经过	3
 jgW	将要	4
 jH	而后	3
-jj	解决	3
-jja	拒绝	3
-jjao	间接	4
-jje	即将	3
-jji	究竟	3
-jjie	接近	4
-jjio	安静	4
-jjiu	积极	4
-jjo	积极地	3
-jju	偶尔	3
 jkN	尽可能	4
 jkw	就可以	4
 jL	将来	3

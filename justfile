@@ -56,3 +56,17 @@ general-fixed *args:
 # 重建或检查十一套桌面快捷键表
 desktop-shortcuts *ARGS:
     bun scripts/generate-desktop-shortcuts.ts {{ARGS}}
+
+# 同步独立鼻音和 ê 的编码及派生资源
+marginal-syllables *args:
+    bun scripts/generate-layout-algebra.ts {{args}}
+    bun scripts/generate-jiandao-toned.ts {{args}}
+    bun scripts/generate-huandao.ts {{args}}
+    bun scripts/generate-liandao-mapping.ts {{args}}
+    bun scripts/生成神韵映射.ts {{args}}
+    bun scripts/generate-letter-buckets.ts {{args}}
+    bun scripts/generate-letter-buckets.ts --huandao {{args}}
+    just general-fixed {{args}}
+    bun scripts/generate-shenyun-letters.ts {{args}}
+    bun scripts/generate-radical-codes.ts {{args}}
+    bun scripts/generate-keymaps.ts {{args}}

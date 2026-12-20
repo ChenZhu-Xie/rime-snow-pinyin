@@ -100,9 +100,10 @@ export function checkPinyinReadings(readings: Iterable<string>) {
 			if (result.codes.length === 0) {
 				if (result.erased) {
 					excluded.push(reading);
-				} else {
-					invalid.push(`${name}：${reading} 没有生成任何完整音节编码`);
 				}
+				invalid.push(
+					`${name}：${reading} 没有生成任何完整音节编码${result.erased ? "（被 erase 排除）" : ""}`,
+				);
 			}
 			for (const code of result.codes) {
 				if (!pattern.test(code)) {
