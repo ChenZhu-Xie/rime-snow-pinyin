@@ -168,7 +168,9 @@ end
 ---@return table<string, boolean>
 local function enabled_schemas()
   -- 和原生选单读取同一份已编译 default，不能把旧 build 产物当作当前启用列表。
-  local config = Schema(".default").config
+  -- config 借用 Schema 的原生对象，遍历期间必须保留所有者。
+  local default_schema = Schema(".default")
+  local config = default_schema.config
   ---@type table<string, boolean>
   local enabled = {}
   for index = 0, config:get_list_size("schema_list") - 1 do
