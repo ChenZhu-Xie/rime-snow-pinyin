@@ -11,7 +11,7 @@ schema:
   author:
     - 吅吅大山
     - 谭淞宸 <i@tansongchen.com>
-    - 谢尘竹 <chzh_xie@foxmail.com>
+    - 谢尘竹 <crystal@xczphysics.com>
   description: |
     声调进入前两码、后续只补形笔辅的 21×21 双拼词顶功方案
     双拼编码：T2121-WSX4-G8-M15-NV-QR（WSX四列 n/v联动 QR型，1,407 带调音节占用 426 桶）
