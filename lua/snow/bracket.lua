@@ -2,6 +2,7 @@
 -- [ 静态预览「是→上」，补辅可撤销；确认或下一声母顶屏时提交，不调频。
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 local query = require "snow.bracket_query"
 local auxiliary_hint = require "snow.auxiliary_hint"
 
@@ -69,23 +70,14 @@ local function commit(env, next_key)
   local context = env.engine.context
   local selected = context:get_selected_candidate()
   if not selected or not selected:get_genuine().type:match("^bracket_") then return snow.kAccepted end
-  local text = selected.text
-  if next_key then snow.handover = 1 end
-  snow.commit_text(env.engine, text)
-  context:clear()
-  reset(context)
-  snow.handover = nil
-  if next_key then
-    snow.redispatching = true
-    env.engine:process_key(next_key)
-    snow.redispatching = false
-  end
+  dispatch.commit(env.engine, selected.text, reset, next_key)
   return snow.kAccepted
 end
 
 ---@param key_event KeyEvent
 ---@param env BracketEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   local context = env.engine.context
   -- 组合键交给后续 key_binder；导航与翻页不能撤销待确认的连接。
   -- 真正的编辑键由重派发后的 Home／Delete 等分支处理，模式切换由 notifier 清理。

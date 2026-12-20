@@ -3,6 +3,7 @@
 -- 根据当前编码和新输入的按键来决定是否将当前编码或其一部分的首选顶上屏
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 
 local processor = {}
 
@@ -71,9 +72,21 @@ function processor.init(env)
   env.auto_select_pattern = config:get_string("speller/auto_select_pattern") or ""
 end
 
+local function forward(env, context, key_event, buffered)
+  env.engine:process_key(key_event)
+  if not buffered then
+    local new_input = snow.current(context) or ""
+    if rime_api.regex_match(new_input, env.auto_select_pattern) then
+      context:confirm_current_selection()
+      context:commit()
+    end
+  end
+end
+
 ---@param key_event KeyEvent
 ---@param env PoppingEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   if snow.redispatching then
     return snow.kNoop
   end
@@ -152,12 +165,7 @@ function processor.func(key_event, env)
     -- 如果当前有候选，则执行顶屏；否则顶功失败，继续执行下一个规则
     if context:has_menu() then
       -- 非缓冲时 _auto_commit 已开，confirm 这一步就会上屏
-      snow.handover = 1 + (rule.prefix and input:len() - rule.prefix or 0)
-      context:confirm_current_selection()
-      if not buffered then
-        context:commit()
-      end
-      snow.handover = nil
+      dispatch.confirm(context, buffered, 1 + (rule.prefix and input:len() - rule.prefix or 0))
       success = true
     end
     if rule.prefix then
@@ -181,16 +189,7 @@ function processor.func(key_event, env)
   elseif with_punct and map[key_event.keycode] then
     key_event = KeyEvent(utf8.char(map[key_event.keycode]))
   end
-  snow.redispatching = true
-  env.engine:process_key(key_event)
-  if not buffered then
-    local new_input = snow.current(context) or ""
-    if rime_api.regex_match(new_input, env.auto_select_pattern) then
-      context:confirm_current_selection()
-      context:commit()
-    end
-  end
-  snow.redispatching = false
+  dispatch.forward(forward, env, context, key_event, buffered)
   return snow.kAccepted
 end
 
