@@ -195,15 +195,16 @@ connector.filter.func({ iter = function() return function()
 end end }, fenv)
 assert(#candidates == 1 and candidates[1].text == "八是")
 candidates = {}
-ctx.input = "x";ctx.caret_pos = 1;segment._end = 1;ctx:set_property("snow_connector", "y")
+ctx.input = "xu";ctx.caret_pos = 2;segment._end = 2;ctx:set_property("snow_connector", "y")
 local empty = { iter = function() return function() return nil end end }
 connector.filter.func(empty, fenv)
 assert(#candidates > 0 and candidates[1].type == "connector_match")
 assert(candidates[1].text == "除外" and candidates[1].comment:find("__外", 1, true) == 1)
-assert(candidates[1].comment:find("续 U", 1, true), "独立续码提示的首键突出显示")
-ctx.input = "b";candidates = {}
+assert(candidates[1].comment:find("续 A", 1, true), "独立续码提示的首键突出显示")
+ctx.input = "b";ctx.caret_pos = 1;segment._end = 1;candidates = {}
 connector.filter.func(empty, fenv)
-assert(candidates[1].text == "并未" and candidates[2].text == "必先", "mixed bucket preserves generated frequency order")
+assert(candidates[1].text == "把我" and candidates[2].text == "并未" and candidates[3].text == "必先",
+  "reviewed short first is promoted, remaining mixed-bucket candidates preserve generated frequency order")
 ctx.input = "hxvie";ctx:set_property("snow_connector_base", "hxvi");ctx:set_property("snow_connector", "w");candidates = {}
 connector.filter.func(empty, fenv)
 assert(candidates[1].text == "还是有" and candidates[1].preedit == "hxviW 续 E")
@@ -239,16 +240,16 @@ ctx.input = "buua";ctx:set_property("snow_connector_base", "b");ctx:set_property
 connector.filter.func(empty, fenv)
 assert(candidates[1].preedit == "b·[ 续 UuA", "续码提示按自身显示字母序号奇大偶小")
 assert(candidates[1].comment:find("续 U", 1, true))
-ctx.input = "x";ctx:set_property("snow_connector_base", "x")
+ctx.input = "xx";ctx.caret_pos = 2;segment._end = 2;ctx:set_property("snow_connector_base", "xx")
 local old_index = fenv.connector_index
 candidates = {};ctx:set_property("snow_connector", "r")
 local yielded = false
 connector.filter.func({ iter = function() return function()
-  if yielded then return nil end;yielded = true;return { text = "核心", _end = 1, comment = "形 E", preedit = "x 形 A" }
+  if yielded then return nil end;yielded = true;return { text = "核心", _end = 2, comment = "形 E", preedit = "x 形 A" }
 end end }, fenv)
 assert(candidates[1].text == "核心让" and candidates[1].type == "connector_fallback")
 assert(candidates[1].comment == "__让 形 E", "fallback preserves native auxiliary hints")
-assert(candidates[1].preedit == "xR (x 形 A)")
+assert(candidates[1].preedit == "xxR (x 形 A)")
 assert(fenv.connector_index ~= old_index and fenv.connector_key == "r", "one key index cached")
 connector.filter.fini(fenv)
 -- All three 21x26 schemas share roles, but load their own legal codes and index.

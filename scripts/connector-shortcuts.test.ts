@@ -1,11 +1,18 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { rootPath } from "./lib/paths";
 import {
 	allocateShortcuts,
 	connectorCoverage,
 	eligibleIndexedConnector,
 	type Shortcut,
 } from "./lib/connector-shortcuts";
+import { isSsbFallbackEligible } from "./lib/ssb-fallback";
+
+test("如出不作为独立通用简词自动补位，完整成语仍可用", () => {
+	expect(isSsbFallbackEligible("如出")).toBe(false);
+	expect(isSsbFallbackEligible("如出一辙")).toBe(true);
+});
 
 test("连接索引的补位词也需通用且达到最低词频，合成记录不能绕过门槛", () => {
 	expect(eligibleIndexedConnector("尽量多", 100)).toBe(false);
@@ -50,7 +57,7 @@ test("shortcuts exclude connector coverage and never duplicate another allocated
 test("real connector coverage counts only S+Shift+key first choices and independent fallback", () => {
 	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
 		const ones = new Map(
-			readFileSync(`${schema}.fixed.txt`, "utf8")
+			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
 				.split(/\r?\n/u)
 				.filter((line) => /^[a-z]\t/u.test(line))
 				.map((line) => {
@@ -59,27 +66,21 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 				}),
 		);
 		const coverage = connectorCoverage(schema, ones);
-		expect(coverage.get("不让")).toBe("bR");
 		expect(
 			[...coverage.values()].every((code) =>
 				/^(?:[a-z][A-Z]|[a-z]{1,2}\[)$/u.test(code),
 			),
 		).toBe(true);
 		if (schema !== "snow_huandao") {
-			expect(coverage.get("应该")).toBe("wG");
-			expect(coverage.get("比较")).toBe("bJ");
+			expect(coverage.get("认识")).toBe("rV");
 			if (schema === "snow_hedao") {
-				expect(coverage.get("并未")).toBe("bY");
 				expect(coverage.get("马上")).toBe("ma[");
-			} else {
-				expect(coverage.get("不想")).toBe("bY");
-				expect(coverage.has("并未")).toBe(false);
 			}
 			expect(coverage.has("北外")).toBe(false);
 			expect(coverage.get("早上")).toBe("zl[");
-		}
+		} else expect(coverage.get("曾经")).toBe("cJ");
 		const owners = new Map(
-			readFileSync(`lua/snow/shortcut_owners/${schema}.txt`, "utf8")
+			readFileSync(rootPath(`lua/snow/shortcut_owners/${schema}.txt`), "utf8")
 				.trim()
 				.split(/\r?\n/u)
 				.map((line) => {
@@ -89,9 +90,10 @@ test("real connector coverage counts only S+Shift+key first choices and independ
 		);
 		let section = "";
 		const seen = new Set<string>();
-		for (const line of readFileSync(`${schema}.fixed.txt`, "utf8").split(
-			/\r?\n/u,
-		)) {
+		for (const line of readFileSync(
+			rootPath(`${schema}.fixed.txt`),
+			"utf8",
+		).split(/\r?\n/u)) {
 			if (line.startsWith("#")) {
 				section = line.slice(1).trim();
 				continue;
@@ -119,15 +121,18 @@ test("append-enabled schemes do not reserve 的 or 了 as one-key first choices"
 		"snow_hepin",
 		"snow_huandao",
 	]) {
-		for (const line of readFileSync(`${schema}.fixed.txt`, "utf8").split(
-			/\r?\n/u,
-		)) {
+		for (const line of readFileSync(
+			rootPath(`${schema}.fixed.txt`),
+			"utf8",
+		).split(/\r?\n/u)) {
 			if (!/^[a-z]\t/u.test(line)) continue;
 			const word = line.split("\t")[1].split(" ")[0];
 			expect(["的", "了"].includes(word), schema + "/" + line).toBe(false);
 		}
 	}
-	expect(readFileSync("snow_landao.fixed.txt", "utf8")).toMatch(/^l\t来\r?$/mu);
+	expect(readFileSync(rootPath("snow_landao.fixed.txt"), "utf8")).toMatch(
+		/^l\t来\r?$/mu,
+	);
 });
 
 test("common vocabulary has bounded frequency preference", () => {
@@ -192,7 +197,7 @@ test("all generated nonstandard owners are unique and have physical costs at mos
 		const words = new Set<string>(),
 			codes = new Set<string>();
 		for (const line of readFileSync(
-			`lua/snow/shortcut_owners/${schema}.txt`,
+			rootPath(`lua/snow/shortcut_owners/${schema}.txt`),
 			"utf8",
 		)
 			.trim()
@@ -206,7 +211,7 @@ test("all generated nonstandard owners are unique and have physical costs at mos
 		}
 	}
 });
-test("shorter routes win, connections take equal cost before ordinary abbreviations", () => {
+test("四键长连接不占词，普通简词按自己的成本分工", () => {
 	const e = (
 		code: string,
 		word: string,
@@ -215,7 +220,7 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 	): Shortcut => ({ code, word, cost, route, weight: 500000 });
 	const result = allocateShortcuts(
 		new Map([
-			["xyi", [e("xyi", "因为", 3, "SSB")]],
+			["xyi", [e("xyi", "因为", 3, "SSB"), e("xyi", "所以", 3, "SSB")]],
 			[
 				"xxJ",
 				[e("xxJ", "因为", 4, "connector"), e("xxJ", "因此", 4, "connector")],
@@ -226,8 +231,7 @@ test("shorter routes win, connections take equal cost before ordinary abbreviati
 	);
 	expect(Object.fromEntries(result.map((e) => [e.code, e.word]))).toEqual({
 		xyi: "因为",
-		xxJ: "因此",
-		xyii: "因而",
+		xyii: "因此",
 	});
 });
 
@@ -254,7 +258,7 @@ test("多字词也按实际确认成本分配，连接短路径与三字简拼�
 	);
 	expect(
 		Object.fromEntries(selected.map((entry) => [entry.code, entry.word])),
-	).toEqual({ xY: "是不是", vbv: "说不出", brH: "不然的话" });
+	).toEqual({ xY: "是不是", vbv: "说不出" });
 });
 
 test("logical preference cannot override arbitrarily large frequency gaps", () => {

@@ -13,6 +13,8 @@ local filter = {}
 ---@field single_codes table<string, string>|nil
 ---@field easy_words table<string, string>|nil
 ---@field unpinned_codes table<string, boolean>|nil
+---@field connector_firsts table<string, string>|nil
+---@field connector_words table<string, boolean>|nil
 
 ---@class ShortcutPriorityEnv: Env
 ---@field shortcut_owners ShortcutOwners|nil
@@ -52,6 +54,22 @@ function filter.load(schema)
     end
   end
   file:close()
+  local connections = io.open(rime_api.get_user_data_dir() .. "/lua/snow/connector_firsts/" .. schema .. ".txt", "r")
+  if connections then
+    data.connector_firsts = {}
+    data.connector_words = {}
+    for line in connections:lines() do
+      local code, word = line:match("^([^\t]+)\t([^\t]+)$")
+      if code and word then
+        data.connector_firsts[code] = word
+        -- 两码核心加大写已经四键，只保留自然首选记录，不占用短码词。
+        if code:match("^[a-z][A-Z]$") or code:match("^[a-z][a-z]?%[$") then
+          data.connector_words[word] = true
+        end
+      end
+    end
+    connections:close()
+  end
   -- 经典键道／三拼保留既有×是和动态后置，不接入当前六套的跨标准码名单。
   local easy = easy_schemas[schema] and io.open(rime_api.get_user_data_dir() .. "/lua/snow/easy_shortcuts/" .. schema .. ".txt", "r")
   if easy then
@@ -93,6 +111,8 @@ function filter.resolve(env)
     single_codes = shallow_copy(base.single_codes),
     easy_words = base.easy_words,
     unpinned_codes = {},
+    connector_firsts = base.connector_firsts,
+    connector_words = base.connector_words,
   }
   -- 第一轮：移除被替换或取消的旧槽位归属，并更新 codes 与 single_codes。
   for code, info in pairs(delta.overrides) do
@@ -156,6 +176,14 @@ function filter.needs_postponing(candidate, input, context, data, postpone_sbb_i
   if not length or length < 2 then return false end
   local key = context:get_property("snow_connector") or ""
   if key ~= "" and candidate.type ~= "connector_match" and candidate.type ~= "connector_fallback" then return false end
+  if key ~= "" and candidate.type == "connector_match" and data.connector_firsts then
+    local selected = data.connector_firsts[input .. key:upper()]
+    if selected then return selected ~= candidate.text end
+  end
+  if key == "" and data.connector_words and data.connector_words[candidate.text]
+      and (candidate.type == "initial_pair" or candidate.type == "short_phrase") then
+    return true
+  end
   local code, cost = input, math.max(3, #input)
   local easy = data.easy_words and data.easy_words[candidate.text]
   if easy and easy:sub(-1) ~= "[" then
@@ -202,6 +230,8 @@ function filter.init(env)
       codes = env.shortcut_owners.codes,
       costs = env.shortcut_owners.costs,
       easy_words = env.shortcut_owners.easy_words,
+      connector_firsts = env.shortcut_owners.connector_firsts,
+      connector_words = env.shortcut_owners.connector_words,
     }
     ---@type table<string, string>
     local singles = {}

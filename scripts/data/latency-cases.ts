@@ -610,7 +610,7 @@ LATENCY_CASES.snow_hedao.push(
 	{
 		id: "pending-ordered-V",
 		keys: "sV",
-		page: "岁时",
+		page: "随时",
 		source: "docs/connector-trial.md",
 	},
 );
@@ -635,7 +635,7 @@ for (const [schema, second, word] of [
 		{
 			id: "pending-ordered-V",
 			keys: schema === "snow_huandao" ? "bS" : "bV",
-			page: "不时",
+			page: schema === "snow_huandao" ? "不说" : "不时",
 			source: "docs/connector-trial.md",
 		},
 	);
@@ -643,8 +643,8 @@ for (const [schema, second, word] of [
 
 // Suffix-only mixed buckets, hard fallback and auxiliary editing use the same runtime index.
 for (const [schema, core, key, aux, word, mixed, mixedWord] of [
-	["snow_hedao", "hxvi", "W", "eo", "还是有", "wG", "有过"],
-	["snow_hepin", "hxvi", "W", "ae", "还是有", "wG", "有过"],
+	["snow_hedao", "hxvi", "W", "eo", "还是有", "wG", "一个"],
+	["snow_hepin", "hxvi", "W", "ae", "还是有", "wG", "一个"],
 	["snow_huandao", "bkmo", "Y", "ao", "并没有", "mG", "每个"],
 ]) {
 	LATENCY_CASES[schema].push(
@@ -668,8 +668,14 @@ for (const [schema, core, key, aux, word, mixed, mixedWord] of [
 		},
 		{
 			id: "pending-default-only",
+			keys: "baR",
+			page: schema === "snow_huandao" ? "爸让" : "把让",
+			source: "docs/connector-trial.md",
+		},
+		{
+			id: "pending-short-first",
 			keys: "bR",
-			page: "不让",
+			page: "别人",
 			source: "docs/connector-trial.md",
 		},
 	);

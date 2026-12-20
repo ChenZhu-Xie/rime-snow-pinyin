@@ -131,7 +131,8 @@ jobs:
           bun scripts/generate-brackets.ts --check
           bun test ./scripts/generate-append-shi.test.ts
           bun scripts/generate-connectors.ts --check
-          bun test ./scripts/generate-connectors.test.ts
+          bun scripts/generate-connector-doc.ts --check
+          bun test ./scripts/generate-connectors.test.ts ./scripts/connector-allocation.test.ts
 
   validate-shenyun:
     if: inputs.deploy == '' && inputs.schema == '' && !inputs.tests_only

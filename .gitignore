@@ -29,3 +29,4 @@ sync/
 /lua/snow/brackets/*.txt
 /lua/snow/sbb_candidates/*.txt
 /lua/snow/connectors/*.txt
+/lua/snow/connector_firsts/*.txt

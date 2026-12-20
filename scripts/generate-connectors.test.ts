@@ -1,6 +1,10 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
+	promoteConnectorFirst,
+	qualifiedConnectorFallback,
+} from "./lib/connector-first-choices";
+import {
 	connectionCodes,
 	compactSingleCodes,
 	insertCandidate,
@@ -9,6 +13,34 @@ import {
 	rolePriority,
 	validateBuckets,
 } from "./generate-connectors";
+
+test("已审阅首选可以越过旧桶优先级和六项截断，后续解析层仍保留", () => {
+	const rows = Array.from({ length: 6 }, (_, i) => ({
+		word: `原词${i}`,
+		tier: 0,
+		priority: 0,
+		weight: 100000 - i,
+	}));
+	rows.push({ word: "长词", tier: 1, priority: 0, weight: 200000 });
+	const promoted = promoteConnectorFirst(
+		rows,
+		{ word: "认识", tier: 0, priority: 3, weight: 500696 },
+		6,
+	);
+	expect(promoted[0].word).toBe("认识");
+	expect(promoted.filter((row) => row.tier === 0)).toHaveLength(6);
+	expect(promoted.some((row) => row.word === "长词")).toBe(true);
+	expect(promoteConnectorFirst(promoted, promoted[0], 6)).toEqual(promoted);
+	expect(rows[0].word).toBe("原词0");
+});
+test("新增后备字仅收合格二字词，不扩展长词、弱词或低频词", () => {
+	expect(qualifiedConnectorFallback("认识", 500696, false)).toBe(true);
+	for (const word of ["请别", "泣别", "斯特", "米高", "起板", "认识到"])
+		expect(qualifiedConnectorFallback(word, 1e9, true)).toBe(false);
+	expect(qualifiedConnectorFallback("认识", 49999, true)).toBe(false);
+	expect(qualifiedConnectorFallback("认识", Number.NaN, true)).toBe(false);
+});
+
 test("ordered suffix buckets protect the first nonempty character within a parse tier", () => {
 	let entries = insertCandidate(
 		[],
@@ -168,7 +200,7 @@ test("generated index agrees with configured roles and single-only bracket", () 
 				}
 				expect(legalCore(q, schema === "snow_hepin")).toBe(true);
 				expect(
-					c.roles.some(
+					[...c.roles, ...(c.fallbackRoles ?? [])].some(
 						(r: any) =>
 							r.side === side &&
 							(side === "pre"

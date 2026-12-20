@@ -72,6 +72,12 @@ test("主包可独立安装五套方案，extra 只补充六套番外且不覆�
 		expect(main[`lua/snow/sbb_candidates/${schema}.txt`]).toBeUndefined();
 		expect(extra[`lua/snow/sbb_candidates/${schema}.txt`]).toBeDefined();
 	}
+	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+		const path = `lua/snow/connector_firsts/${schema}.txt`;
+		expect(main[path]).toBeUndefined();
+		expect(extra[path]).toBeDefined();
+		expect(full[path]).toBeDefined();
+	}
 	// 原有两套经典方案也使用这两份名称带番外前缀的笔画依赖。
 	expect(main["snow_landao_bihua.schema.yaml"]).toBeDefined();
 	expect(main["snow_lanpin_bihua.schema.yaml"]).toBeDefined();

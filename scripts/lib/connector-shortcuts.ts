@@ -1,4 +1,9 @@
 import { allocateUnique } from "./shortcut-allocation";
+import {
+	allocateConnectorFirsts,
+	exclusiveConnectorCode,
+} from "./connector-allocation";
+import { connectorFirstChoices } from "./connector-first-choices";
 import { nonPoppingShortcutScore, shortcutScore } from "./shortcut-preference";
 import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
 import {
@@ -94,6 +99,7 @@ export type Shortcut = {
 export type ShortcutPlan = {
 	covered: Map<string, string>;
 	selected: Shortcut[];
+	connectorFirsts: Map<string, Shortcut>;
 	empty: string[];
 	zeroGainSbs: number;
 };
@@ -159,6 +165,14 @@ export function allocateShortcuts(
 	pools: ReadonlyMap<string, Shortcut[]>,
 	covered: ReadonlySet<string>,
 ): Shortcut[] {
+	return allocateShortcutRoutes(pools, covered).selected;
+}
+
+export function allocateShortcutRoutes(
+	pools: ReadonlyMap<string, Shortcut[]>,
+	covered: ReadonlySet<string>,
+	preferred: ReadonlyMap<string, string> = new Map(),
+) {
 	const byRoute = (connector: boolean) =>
 		new Map(
 			[...pools].filter(
@@ -166,47 +180,43 @@ export function allocateShortcuts(
 			),
 		);
 	const ordinary = byRoute(false);
-	const cheapest = new Map<string, number>();
-	for (const values of ordinary.values())
-		for (const entry of values)
-			cheapest.set(
-				entry.word,
-				Math.min(entry.cost, cheapest.get(entry.word) ?? Infinity),
-			);
-	const connections = new Map(
-		[...byRoute(true)]
-			.map(
-				([code, values]) =>
-					[
-						code,
-						values.filter(
-							(entry) => entry.cost <= (cheapest.get(entry.word) ?? Infinity),
-						),
-					] as const,
-			)
-			.filter(([, values]) => values.length > 0),
-	);
+	const connections = byRoute(true);
 	const compare = (a: Shortcut, b: Shortcut) =>
 		(a.rank !== undefined && b.rank !== undefined
 			? a.rank - b.rank
 			: shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight)) ||
 		b.weight - a.weight ||
 		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
-	const connected = allocateUnique(
+	const { firsts: connectorFirsts } = allocateConnectorFirsts(
 		connections,
-		(code) => connections.get(code)![0].cost,
 		compare,
-		covered,
+		(a, b) => connections.get(a)![0].cost - connections.get(b)![0].cost,
+		preferred,
 	);
+	// 运行时允许无法拆开的连接别名，但普通简词必须避开每一个实际连接首选。
+	const connected = new Map<string, Shortcut>();
+	for (const entry of [...connectorFirsts.values()].sort(
+		(a, b) => a.cost - b.cost || a.code.localeCompare(b.code),
+	)) {
+		if (
+			exclusiveConnectorCode(entry.code) &&
+			!covered.has(entry.word) &&
+			!connected.has(entry.word) &&
+			eligibleIndexedConnector(entry.word, entry.weight)
+		)
+			connected.set(entry.word, entry);
+	}
 	const reserved = new Set([
 		...covered,
-		...[...connected.values()].map((entry) => entry.word),
+		...[...connectorFirsts.values()]
+			.filter((entry) => exclusiveConnectorCode(entry.code))
+			.map((entry) => entry.word),
 	]);
 	const ordinaryScore = (entry: Shortcut) =>
 		entry.route === "SS"
 			? nonPoppingShortcutScore(entry.word, entry.weight)
 			: shortcutScore(entry.word, entry.weight);
-	return [
+	const selected = [
 		...connected.values(),
 		...allocateUnique(
 			ordinary,
@@ -224,6 +234,7 @@ export function allocateShortcuts(
 				Number(pools.get(a)![0].route === "connector"),
 		).values(),
 	].sort((a, b) => a.code.localeCompare(b.code));
+	return { selected, connectorFirsts };
 }
 
 const cache = new Map<string, ShortcutPlan>();
@@ -241,6 +252,7 @@ export function connectorShortcutPlan(
 	if (previous) return previous;
 	const id = schemaIds[schema];
 	if (!id) throw new Error(`Unsupported connector shortcut schema: ${schema}`);
+	const preferred = connectorFirstChoices(schema);
 	const algebra = new SpellingAlgebra(
 		rootPath(`${schema}.schema.yaml`),
 		"speller/algebra",
@@ -413,16 +425,30 @@ export function connectorShortcutPlan(
 		{ default: string },
 	][]) {
 		const tiers = new Map<string, string>();
+		const natural = new Map<string, Shortcut>();
 		for (const line of dictionaryLines(
 			`lua/snow/connectors/${schema}_${key}.txt`,
 		)) {
 			const [core, tier, word, rawWeight] = line.split("\t");
 			if (!/^[a-z]{1,2}$/u.test(core)) continue;
 			if (!tiers.has(core)) tiers.set(core, tier);
+			if (tiers.get(core) !== tier || [...word].length < 2) continue;
+			const naturalCode = core + key.toUpperCase();
+			if (!natural.has(naturalCode))
+				natural.set(naturalCode, {
+					code: naturalCode,
+					word,
+					weight: Number(rawWeight),
+					route: "connector",
+					cost: core.length + (key === "[" ? 1 : 2),
+					rank: 0,
+				});
+			if (!exclusiveConnectorCode(naturalCode)) continue;
 			if (
 				tiers.get(core) !== tier ||
 				[...word].length < 2 ||
-				!eligibleIndexedConnector(word, Number(rawWeight))
+				(!eligibleIndexedConnector(word, Number(rawWeight)) &&
+					preferred.get(core + key.toUpperCase()) !== word)
 			)
 				continue;
 			const code = core + key.toUpperCase();
@@ -438,12 +464,14 @@ export function connectorShortcutPlan(
 				});
 			pools.set(code, pool);
 		}
+		for (const [code, entry] of natural) {
+			if (!pools.has(code)) pools.set(code, new Map([[entry.word, entry]]));
+		}
 		if (key !== "[")
 			for (const core of initials) {
 				if (tiers.has(core) || !ones.has(core)) continue;
 				const code = core + key.toUpperCase(),
 					word = ones.get(core)! + setting.default;
-				if (!isCurrentGeneralFixedWord(word)) continue;
 				pools.set(
 					code,
 					new Map([
@@ -460,20 +488,27 @@ export function connectorShortcutPlan(
 		isCurrentGeneralFixedWord(entry.word),
 	);
 	const directWords = new Set(direct.map((entry) => entry.word));
+	const routes = allocateShortcutRoutes(
+		new Map([...pools].map(([code, pool]) => [code, [...pool.values()]])),
+		directWords,
+		preferred,
+	);
 	const selectedBase = [
 		...direct.map((entry) => ({
 			...entry,
 			route: "direct" as const,
 			weight: 0,
 		})),
-		...allocateShortcuts(
-			new Map([...pools].map(([code, pool]) => [code, [...pool.values()]])),
-			directWords,
-		),
+		...routes.selected,
 	];
 	// 白名单分完后，剩余空 SSB 槽从 snow_pinyin.base 通用词（w≥10000）严格去重补满。
 	const usedCodes = new Set(selectedBase.map((entry) => entry.code));
-	const usedWords = new Set(selectedBase.map((entry) => entry.word));
+	const usedWords = new Set([
+		...selectedBase.map((entry) => entry.word),
+		...[...routes.connectorFirsts.values()]
+			.filter((entry) => exclusiveConnectorCode(entry.code))
+			.map((entry) => entry.word),
+	]);
 	const compareSsb = (a: Shortcut, b: Shortcut) =>
 		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
 		b.weight - a.weight ||
@@ -518,7 +553,10 @@ export function connectorShortcutPlan(
 	const result = {
 		covered,
 		selected,
-		empty: [...beneficial.keys()].filter((code) => !used.has(code)).sort(),
+		connectorFirsts: routes.connectorFirsts,
+		empty: [...beneficial.keys()]
+			.filter((code) => !used.has(code) && !routes.connectorFirsts.has(code))
+			.sort(),
 		zeroGainSbs: zeroGainSbs.size,
 	};
 	cache.set(cacheKey, result);

@@ -22,6 +22,7 @@ export function runtimeAssetFiles(source: string, schema?: string): string[] {
 	for (const id of bracketSchemas)
 		files.push(`lua/snow/sbb_candidates/${id}.txt`);
 	for (const [id, config] of Object.entries(settings.schemas)) {
+		files.push("lua/snow/connector_firsts/" + id + ".txt");
 		for (const key of Object.keys(config.keys))
 			files.push(`lua/snow/connectors/${id}_${key}.txt`);
 		if (config.keys["["]?.singleOnly)
@@ -46,8 +47,10 @@ export function prepareRuntimeAssets(
 		["generate-sbb-candidates.ts", "/sbb_candidates/"],
 		["generate-connectors.ts", "/connectors/"],
 	]) {
-		const files = runtimeAssetFiles(source, schema).filter((name) =>
-			name.includes(directory),
+		const files = runtimeAssetFiles(source, schema).filter(
+			(name) =>
+				name.includes(directory) ||
+				(directory === "/connectors/" && name.includes("/connector_firsts/")),
 		);
 		if (
 			!files.length ||
