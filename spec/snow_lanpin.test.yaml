@@ -413,6 +413,8 @@ deploy:
         assert: not has("天时地利")
       - send: kwerF
         assert: has("中文输入法")
+      - send: khrmG
+        assert: cand[1].text == "中华人民共和国" and has("中华人民共和国主席")
       - send: khrmGHG
         assert: has("中华人民共和国")
       # 五字及以上长词统一按末两字 PL（倒数第二字、末字）最多补两辅。
