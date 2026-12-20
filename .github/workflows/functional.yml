@@ -316,25 +316,26 @@ jobs:
         run: |
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
           if [[ "$MIRA_DEPLOY" == qingyun_trace ]]; then
-            sudo apt-get install -y gdb
+            sudo apt-get install -y gdb valgrind
             export DEBUGINFOD_URLS=""
-            mkdir "$RUNNER_TEMP/upstream"
-            git fetch --depth=1 origin ec256a5d0bcef3862f7badfd53707b6db0935e4d
-            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/upstream"
-            cp -r default.yaml opencc radical_pinyin.*.yaml "$RUNNER_TEMP/upstream/"
+            ulimit -c unlimited
+            cat /proc/sys/kernel/core_pattern
             binary=$(realpath ./mira)
-            trace() {
-              echo "TRACE $1 $2"
-              TMPDIR=$(mktemp -d) gdb -q -batch -return-child-result -ex 'set pagination off' -ex run -ex 'bt 45' --args "$binary" -C build -R "$2" "$3" || echo "TRACE exit $?"
-            }
-            printf '%s\n' 'schema: snow_qingyun' 'source_dir: ..' 'deploy:' '  probe:' '    tests:' '      - send: "{F4}"' '        assert: true' > spec/trace.yaml
-            cp spec/trace.yaml "$RUNNER_TEMP/upstream/spec/"
-            (cd "$RUNNER_TEMP/upstream"; trace upstream probe spec/trace.yaml)
-            trace fork probe spec/trace.yaml
-            trace fork adaptive_append_shi spec/snow_qingyun.test.yaml
-            trace fork schema_options_menu spec/snow_qingyun.test.yaml
-            trace combined '^(adaptive_append_shi|portable_fixed_menu|schema_options_menu|popping)$' spec/snow_qingyun.test.yaml
-            trace full '.*' spec/snow_qingyun.test.yaml
+            for n in 1 2 3 4 5 6; do
+              echo "TRACE attempt $n"
+              pattern='^(adaptive_append_shi|portable_fixed_menu|schema_options_menu|popping)$'
+              if [[ "$n" == 1 ]]; then pattern='^(?!marginal_syllables$).*'; fi
+              if ./mira -C build -R "$pattern" spec/snow_qingyun.test.yaml > "$RUNNER_TEMP/out" 2>&1; then
+                tail -3 "$RUNNER_TEMP/out"
+              else
+                tail -8 "$RUNNER_TEMP/out"
+                core=$(find . -maxdepth 1 -name 'core*' -type f | head -1)
+                if [[ -n "$core" ]]; then gdb -batch -ex 'bt 55' "$binary" "$core"; break; fi
+              fi
+            done
+            valgrind --leak-check=no --num-callers=30 --error-limit=yes --log-file="$RUNNER_TEMP/val" ./mira -C build -R '^adaptive_append_shi$' spec/snow_qingyun.test.yaml || true
+            head -120 "$RUNNER_TEMP/val"
+            tail -5 "$RUNNER_TEMP/val"
             exit 0
           fi
           if [[ -n "$MIRA_DEPLOY" ]]; then
