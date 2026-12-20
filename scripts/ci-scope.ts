@@ -73,6 +73,15 @@ if (import.meta.main) {
 			.split("\0")
 			.filter(Boolean);
 		scope = scopeForFiles(files, existsSync);
+		// 全量功能门禁已有此检查，纯文档或混合候选变更只补跑生成校验。
+		if (scope.testsOnly && files.includes("docs/shengbi.md"))
+			execFileSync(
+				process.execPath,
+				["scripts/generate-shengbi-doc.ts", "--check"],
+				{
+					stdio: "inherit",
+				},
+			);
 	}
 	const output = `schemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
 	if (process.env.GITHUB_OUTPUT)

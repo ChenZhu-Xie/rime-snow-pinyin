@@ -170,3 +170,53 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 	expect(functional).toContain("uses: ./.github/workflows/mira-runtime.yml");
 	expect(functional).not.toContain("releases/download/latest/");
 });
+
+test("功能检查脚本与布局配置变更均触发验证", () => {
+	const section = read(".github/workflows/test.yml")
+		.split("    paths:\n")[1]
+		.split("  pull_request:")[0];
+	const patterns = Array.from(
+		section.matchAll(/- '([^']+)'/g),
+		(m) => new Bun.Glob(m[1]),
+	);
+	const inputs = Array.from(
+		read(".github/workflows/functional.yml").matchAll(
+			/scripts\/[\p{L}\d_./-]+\.ts/gu,
+		),
+		(m) => m[0],
+	);
+	for (const path of [
+		...inputs,
+		...new Bun.Glob("config/*.{yaml,json}").scanSync(ROOT),
+		"scripts/link.ts",
+		"docs/shengbi.md",
+	])
+		expect(
+			patterns.some((pattern) => pattern.match(path)),
+			path,
+		).toBe(true);
+});
+
+test("软链、同步和 Plum 均包含公共配置且不安装用户补丁", () => {
+	const link = read("scripts/link.ts")
+		.split("const FILE_PATTERNS = [")[1]
+		.split("];")[0];
+	const recipe = read("recipe.yaml").split("install_files:")[1];
+	for (const patterns of [
+		Array.from(link.matchAll(/"([^"]+)"/g), (m) => m[1]),
+		Array.from(recipe.matchAll(/- (\S+)/g), (m) => m[1]),
+	]) {
+		const matches = (path: string) =>
+			patterns.some((pattern) => new Bun.Glob(pattern).match(path));
+		for (const file of [
+			"snow_liandao_common.yaml",
+			"snow_shenyun_common.yaml",
+			"snow_schema_menu_default_patch.yaml",
+			"snow_liandao.schema.yaml",
+			"snow_pinyin.dict.yaml",
+			"snow_liandao.fixed.txt",
+		])
+			expect(matches(file), file).toBe(true);
+		expect(matches("snow_liandao.custom.yaml")).toBe(false);
+	}
+});
