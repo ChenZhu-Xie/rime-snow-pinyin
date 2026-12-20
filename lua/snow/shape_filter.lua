@@ -655,6 +655,7 @@ end
 function filter.fini(env)
   env.shape_elements = nil
   env.pinyin = nil
+  if env.memory and env.memory.disconnect then env.memory:disconnect() end
   env.memory = nil
   env.shape_mapping = nil
   env.pair_aux_cache = nil

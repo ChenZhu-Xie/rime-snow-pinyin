@@ -154,6 +154,7 @@ function processor.fini(env)
   if env.select_connection then env.select_connection:disconnect() end
   if env.commit_connection then env.commit_connection:disconnect() end
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()

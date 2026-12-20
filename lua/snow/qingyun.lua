@@ -222,6 +222,7 @@ function filter.fini(env)
   env.fixed_path = nil
   env.reverse_lookup = nil
   env.lookup_pinyin = nil
+  if env.memory and env.memory.disconnect then env.memory:disconnect() end
   env.memory = nil
   env.chaifen = nil
   env.chaifen_cache = nil
