@@ -262,9 +262,8 @@ end
 
 ---@param env TableLikeEnv
 function jianpin.init(env)
+  env.translator = Component.Translator(env.engine, "jianpin", "script_translator")
   local config = env.engine.schema.config
-  local namespace = config:get_string("jianpin_words/prism") and "jianpin_words" or "jianpin"
-  env.translator = Component.Translator(env.engine, namespace, "script_translator")
   env.pattern = config:get_string("translator/jianpin_pattern") or "^.+$"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order") or "213"
   env.four_word_order = config:get_string("translator/four_word_auxiliary_order") or "23"

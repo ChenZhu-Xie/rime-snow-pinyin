@@ -180,11 +180,6 @@ jianpin:
     - snow_pinyin.tencent
     - snow_pinyin.user
 
-# 三字及以上简拼只消费词典候选。保留长词补全，二字空桶仍使用原 jianpin。
-jianpin_words:
-  __include: /jianpin
-  enable_sentence: false
-
 # 空桶只看系统词典，不受个人调频影响；词频 0/1 的大字集兜底读音由 Lua 忽略。
 vacancy:
   dictionary: snow_pinyin
