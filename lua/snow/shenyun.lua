@@ -162,6 +162,12 @@ end
 
 ---@type table<string, string>
 local tone_keys = shenyun_semantics.tone_keys_by_digit
+-- 仅原生检索按调分桶；展示、长度和质量修正仍沿用带 ? 的逻辑代理。
+local tone_proxies = {}
+for digit, key in pairs(tone_keys) do
+  local index = tonumber(digit)
+  tone_proxies[key] = ("!@%&="):sub(index, index)
+end
 ---@type table<string, string>
 local stroke_keys = shenyun_semantics.stroke_keys_by_digit
 
@@ -634,7 +640,12 @@ function translator.func(input, segment, env)
       local radical_input = env.engine.context:get_property("shape_input") or ""
       local prefix = table.concat({ route.family, tostring(route.length), route.suffix,
         radical_input, internal_query and "1" or "0" }, "\t")
-      translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
+      local query_proxy = route.proxy
+      if route.family == "SBS" and env.auxiliary_mode == "tone" then
+        local symbol = tone_proxies[route.suffix:sub(1, 1)]
+        if symbol then query_proxy = route.proxy:sub(1, 1) .. symbol .. route.proxy:sub(3) end
+      end
+      translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, query_proxy, segment,
         prefix, function(candidate, memo)
           if candidate._end - candidate._start < #route.proxy then
             -- AA 会跳过前缀继续查二字词，其他路由仍交给 advance 判断终止边界。

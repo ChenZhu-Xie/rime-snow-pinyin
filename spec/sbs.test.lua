@@ -132,7 +132,7 @@ assert(#emitted == 0, "second-key auxiliary is mandatory")
 
 -- Tone mode must use the word's real reading, then the same character's allowed first stroke.
 env.auxiliary_mode, env.auxiliary_cache = "tone", {}
-query("befuui", { ["B?F"] = { { "甲乙丙" } } })
+query("befuui", { ["B@F"] = { { "甲乙丙" } } })
 local decoded_once = decodes
 assert(#emitted == 1 and emitted[1].text == "甲乙丙")
 assert(emitted[1].preedit == "b E f 调笔 UuI")
@@ -145,10 +145,10 @@ for _, case in ipairs({
   assert(#emitted == 1 and emitted[1].preedit == case[2], case[1])
 end
 assert(decodes == decoded_once, "重复补辅和退格不能反复解码同一候选的实际读音")
-query("bef", { ["B?F"] = {
+query("bef", { ["B@F"] = {
   { "甲乙丙", 1, nil, { "jia3", "yi2", "bing1" } },
   { "甲乙丙", 1, nil, { "jia3", "yi1", "bing1" } },
-} })
+}, ["B!F"] = { { "甲乙丙", 1, nil, { "jia3", "yi1", "bing1" } } } })
 emitted = {}
 translator.func("bif", { start = 2, _end = 5 }, env)
 assert(#emitted == 1, "同文多音词必须按各自原生读音筛选，不能借用另一条记录的辅码")
@@ -157,18 +157,28 @@ emitted = {}
 translator.func("bef", { start = 2, _end = 5 }, env)
 assert(#emitted == 1 and decodes == before_replay)
 env.auxiliary_cache = {}
-query("befuai", { ["B?F"] = { { "甲乙丙" } } })
+query("befuai", { ["B@F"] = { { "甲乙丙" } } })
 assert(#emitted == 1, "the other permitted first stroke must also be available")
 env.auxiliary_cache = {}
-query("bifoui", { ["B?F"] = { { "甲乙丙" } } })
+query("bifoui", { ["B!F"] = { { "甲乙丙" } } })
 assert(#emitted == 0, "a different tone must not match the same polyphonic text through a different reading")
 
 -- The exact-length SBS route must use its own native translator; ordinary and long-word
 -- routes keep their original translator and completion settings.
+local common = assert(io.open("snow_shenyun_common.yaml", "r"))
+local algebra = common:read("*a")
+common:close()
+for index = 1, 5 do
+  local key = ("ieuao"):sub(index, index)
+  local symbol = ("!@%&="):sub(index, index)
+  assert(algebra:find("abbrev/^.+" .. index .. "$/" .. symbol .. "/", 1, true))
+  query("b" .. key .. "fg", {})
+  assert(queries[1] == "B" .. symbol .. "FG")
+end
 local exact_queries, ordinary_queries = 0, 0
 env.sbs_translator = { query = function(_, proxy)
   exact_queries = exact_queries + 1
-  assert(proxy == "B?F")
+  assert(proxy == "B@F")
   return nil
 end }
 query("bef", {})

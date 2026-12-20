@@ -31,6 +31,7 @@ keymap:
   image: snow_hedao.svg
 
 __patch:
+  - sbs_tone_patch
   - patch
   - snow_hedao.custom:/patch?
 

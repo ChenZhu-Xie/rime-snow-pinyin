@@ -147,6 +147,14 @@ shenyun_algebra:
   - xform/\d//
   - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
 
+sbs_tone_patch:
+  # 两套方案必须用相同的 snow_shenyun 棱镜。只补内部缩写，不改反查、空桶或标准拼写。
+  speller/algebra/@before 0: abbrev/^.+1$/!/
+  speller/algebra/@before 1: abbrev/^.+2$/@/
+  speller/algebra/@before 2: abbrev/^.+3$/%/
+  speller/algebra/@before 3: abbrev/^.+4$/&/
+  speller/algebra/@before 4: abbrev/^.+5$/=/
+
 shenyun:
   dictionary: snow_pinyin
   prism: snow_shenyun
