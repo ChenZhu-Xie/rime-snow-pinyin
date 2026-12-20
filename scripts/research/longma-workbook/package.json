@@ -1,0 +1,10 @@
+{
+	"name": "snow-longma-workbook",
+	"private": true,
+	"dependencies": {
+		"xlsx": "0.18.5"
+	},
+	"scripts": {
+		"test": "bun test ./workbook.test.ts"
+	}
+}

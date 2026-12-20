@@ -1,5 +1,7 @@
 import { strFromU8, unzipSync } from "fflate";
-import { read, utils } from "xlsx";
+import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { classifyRecord } from "./parsers";
 import type { CorpusRecord, ParseContext, ParseResult } from "./types";
 
@@ -49,6 +51,18 @@ export function parseLongmaWorkbook(
 	data: Uint8Array,
 	context: ParseContext,
 ): ParseResult {
+	const path = fileURLToPath(
+		new URL("../research/longma-workbook/node_modules/xlsx", import.meta.url),
+	);
+	if (!existsSync(path))
+		throw new Error("龙码工作簿适配器未安装，详见 docs/tools.md");
+	const { read, utils } = createRequire(import.meta.url)(path) as {
+		read: (
+			data: Uint8Array,
+			config: object,
+		) => { SheetNames: string[]; Sheets: Record<string, unknown> };
+		utils: { sheet_to_json: (sheet: unknown, config: object) => unknown[][] };
+	};
 	const workbook = read(data, { type: "array", cellDates: false });
 	const sheetName = workbook.SheetNames.includes("键盘布局")
 		? "键盘布局"
@@ -56,11 +70,19 @@ export function parseLongmaWorkbook(
 	if (!sheetName) throw new Error("龙码简码工作簿没有工作表");
 	const sheet = workbook.Sheets[sheetName];
 	if (!sheet) throw new Error(`龙码简码工作簿缺少工作表：${sheetName}`);
-	const rows = utils.sheet_to_json<unknown[]>(sheet, {
+	const rows = utils.sheet_to_json(sheet, {
 		header: 1,
 		raw: true,
 		defval: null,
 	});
+	return parseLongmaRows(rows, sheetName, context);
+}
+
+export function parseLongmaRows(
+	rows: unknown[][],
+	sheetName: string,
+	context: ParseContext,
+): ParseResult {
 	const records: CorpusRecord[] = [];
 	const sourcePath = `${context.sourcePath}#${sheetName}`;
 	const addCell = (
@@ -87,7 +109,11 @@ export function parseLongmaWorkbook(
 						evidenceRole: "shortcut",
 						declaredLevel,
 						sheet: sheetName,
-						cell: utils.encode_cell({ r: rowIndex, c: columnIndex }),
+						cell:
+							(columnIndex === 26
+								? "AA"
+								: String.fromCharCode(65 + columnIndex)) +
+							(rowIndex + 1),
 					},
 					sourcePath,
 				),

@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { strToU8, zipSync } from "fflate";
-import { utils, write } from "xlsx";
-import { parseLongmaArchive, parseLongmaWorkbook } from "../longma";
+import { parseLongmaArchive, parseLongmaRows } from "../longma";
 import type { ParseContext } from "../types";
 
 const context: ParseContext = {
@@ -25,11 +24,8 @@ test("Longma workbook extracts ranked one- and two-code candidates", () => {
 	rows[6][0] = "q";
 	rows[6][1] = "嗷嗷\n安安";
 	rows[6][2] = "奥\n安排";
-	const workbook = utils.book_new();
-	utils.book_append_sheet(workbook, utils.aoa_to_sheet(rows), "键盘布局");
-	const buffer = write(workbook, { type: "buffer", bookType: "xlsx" });
-
-	const result = parseLongmaWorkbook(buffer, context);
+	const result = parseLongmaRows(rows, "键盘布局", context);
+	assert.equal(result.records[0].metadata?.cell, "B3");
 	assert.deepEqual(
 		result.records.map(({ word, originalCode, rank, category, metadata }) => ({
 			word,
