@@ -353,6 +353,9 @@ deploy:
       - send: be
         assert: (cand[1].text == "表示") or error(failure_probe())
       # 字母全码沿用冰雪键道二键基码，并追加现行 21×21 轻声键 o。
+      # fc 是空桶，轻声字母码不能被声声补辅截走。
+      - send: fco
+        assert: cand[1].text == "F" and cand[2].text == "f" and commit == nil
       - send: bco
         assert: cand[1].text == "B" and cand[2].text == "b"
       - send: xgo

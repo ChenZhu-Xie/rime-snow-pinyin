@@ -59,25 +59,25 @@ export const SYLLABLE_PATTERNS = [
 		schema: "snow_hedao",
 		name: "冰雪鹤道",
 		key: "shenyun_algebra",
-		pattern: /^[a-z]{2}$/,
+		pattern: /^[bpmfdtnlgkhjqwvxrzcsy][a-z]$/,
 	},
 	{
 		schema: "snow_hepin",
 		name: "冰雪鹤拼",
 		key: "shenyun_algebra",
-		pattern: /^[a-z]{2}$/,
+		pattern: /^[bpmfdtnlgkhjqwvxrzcsy][a-z]$/,
 	},
 	{
 		schema: "snow_jiandao",
 		name: "冰雪键道",
 		key: "speller/algebra",
-		pattern: /^[a-z]{2}$/,
+		pattern: /^[bpmfdtnlgkhjqxzcsrywe]{2}$/,
 	},
 	{
 		schema: "snow_sanpin",
 		name: "冰雪三拼",
 		key: "sanpin_algebra",
-		pattern: /^[a-z]{2}[viuoa]$/,
+		pattern: /^[bpmfdtnlgkhjqxzcsrywe]{2}[viuoa]$/,
 	},
 ];
 

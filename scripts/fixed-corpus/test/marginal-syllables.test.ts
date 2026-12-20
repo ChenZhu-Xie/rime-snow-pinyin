@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { SpellingAlgebra } from "../../lib/algebra";
-import { readDictionary } from "../../lib/dictionary";
+import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
+import { readCharacterDictionary, readDictionary } from "../../lib/dictionary";
 import { rootPath } from "../../lib/paths";
 import {
 	checkPinyinReadings,
@@ -124,5 +125,58 @@ test("嗯按原 ng4 字音权重取得八套方案二简，完整带调入口和
 			er[1].split(" ").includes("2"),
 			`${schema} 数字2跟随二的当前入口`,
 		);
+	}
+});
+
+test("经典声韵与 21×26 声母排除五辅键，21×26 韵母仍允许五辅键", () => {
+	for (const { schema, pattern } of SYLLABLE_PATTERNS) {
+		if (schema === "snow_sanpin" || schema === "snow_jiandao") {
+			const end = schema === "snow_sanpin" ? "o" : "";
+			for (const key of "aviuo") {
+				assert.ok(!pattern.test(key + "b" + end));
+				assert.ok(!pattern.test("b" + key + end));
+			}
+		} else if (["snow_hedao", "snow_hepin", "snow_huandao"].includes(schema)) {
+			for (const key of "aeuio") {
+				assert.ok(!pattern.test(key + "b"));
+				assert.ok(pattern.test("b" + key));
+			}
+		}
+	}
+});
+
+test("两套调辅方案只保留实际空桶中的轻声字母全码", () => {
+	const fallback = loadVacancyFallbackSyllables();
+	const readings = [
+		...new Set([...readCharacterDictionary().values()].flat()),
+	].filter((r) => !fallback.has(r.replace(/[1-5]$/u, "")));
+	for (const [schema, count] of [
+		["snow_sanpin", 11],
+		["snow_lanpin", 7],
+	] as const) {
+		const path = rootPath(schema + ".schema.yaml");
+		const algebra = new SpellingAlgebra(path, "vacancy/canonical_format");
+		const occupied = new Set(readings.map((r) => algebra.apply(r).slice(0, 2)));
+		const fixed = readFileSync(rootPath(schema + ".fixed.txt"), "utf8");
+		const letters = [...fixed.matchAll(/^([a-z]{2}o)\t[A-Z] /gmu)].map(
+			(m) => m[1],
+		);
+		assert.equal(letters.length, 26);
+		const expected = letters.filter((code) => !occupied.has(code.slice(0, 2)));
+		assert.equal(expected.length, count);
+		const pattern = new RegExp(
+			readFileSync(path, "utf8").match(
+				/translator\/reserved_letter_pattern:\s*"([^"]+)"/u,
+			)![1],
+		);
+		for (const code of letters)
+			for (const key of "ivuao") {
+				const input = code.slice(0, 2) + key;
+				assert.equal(
+					pattern.test(input),
+					expected.includes(input),
+					schema + "/" + input,
+				);
+			}
 	}
 });

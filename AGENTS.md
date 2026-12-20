@@ -34,7 +34,7 @@ bun scripts/package-release.ts
 - 冰雪鹤道、冰雪鹤拼：冻结 `FINAL_M2_D2_CGX` 无调 21×26，形辅序 `12/12/24`、调辅序 `21/12/21`，见 [docs/hedao.md](docs/hedao.md)。
 - 冰雪莲道：冻结 `T2121-WSX4-G8-M15-NV-QR` 带调 21×21，形辅序 `21/231/14`，见 [docs/liandao.md](docs/liandao.md)。
 - 冰雪鹮道：冻结 `T2126-QAZ7-M15-RP34-ER` 带调 21×26，形辅序 `21/12/42`，见 [docs/huandao.md](docs/huandao.md)。
-- 经典冰雪键道、冰雪三拼保留经典实码、二简先行和 630 二字词合同。通用资格及功能偏好覆盖八套双拼，须按各自编码独立生成。
+- 经典冰雪键道、冰雪三拼保留经典实码、二简先行。固顶表的「# 630」是历史段名，包含 105 个声辅单字和 525 个声辅辅槽，二字词按资格分配，允许留空。通用资格及功能偏好覆盖八套双拼，须按各自编码独立生成。
 - `shapeKeysByMeaning` 按「折横撇竖点」，`toneKeysByTone` 按「一二三四轻」，禁止无语义的 `slotKeys`。21×26 为 `AEUIO ↔ IEUAO`，21×21 为 `AVUIO ↔ IVUAO`，必须通过 `42310` 与往返回归。抽象形辅用 `scripts/lib/auxiliary-semantics-core.js` 转换。
 - 五套 21×21 按一简→105 个声辅字→普通声韵二码分配，一简不加功能倍率，单字只用本字本读音权重，见 [docs/fixed-vocabulary.md](docs/fixed-vocabulary.md)。三键简词唯一归属，标准四码二字词及其补辅保留。单字 `[` 使用待确认「是→上」、补辅撤销及顶屏，不接原生学习；易记入口边界见 [docs/easy-shortcuts.md](docs/easy-shortcuts.md)。
 

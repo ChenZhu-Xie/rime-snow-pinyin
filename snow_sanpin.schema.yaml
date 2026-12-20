@@ -272,7 +272,7 @@ patch:
   translator/user_dict_name: snow_sanpin_classic_sb1
   translator/shape_elements: snow_bushou
   translator/shape_mapping: "radical_sanpin_classic.txt"
-  translator/reserved_letter_pattern: "^(?:fca|gca|kca|hca|zca|cca|sca|rca|yca|wca|eca)$"
+  translator/reserved_letter_pattern: "^(?:fco|gco|kco|hco|zco|cco|sco|rco|yco|wco|eco)$"
   translator/t1_pattern: "[bpmfdtnlgkhjqxzcsrywe][a-z]?[viuoa]?"
   translator/word_auxiliary_order: "12"
   translator/t2_pattern: "[bpmfdtnlgkhjqxzcsrywe]{4}[viuoa]{0,2}"
