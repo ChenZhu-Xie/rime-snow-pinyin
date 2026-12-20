@@ -1,5 +1,6 @@
 -- 冰雪清韵方案过滤器
 
+local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
 
 local filter = {}
@@ -41,8 +42,8 @@ function filter.init(env)
   env.lookup_pinyin = ReverseLookup("snow_pinyin")
   env.memory = Memory(env.engine, env.engine.schema, "pinyin")
   env.chaifen = ReverseLookup("snow_qingyun_chaifen")
-  env.chaifen_cache = {}
-  env.preedit_cache = {}
+  env.chaifen_cache = bounded_cache(4096)
+  env.preedit_cache = bounded_cache(4096)
   collectgarbage()
 end
 

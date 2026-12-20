@@ -215,7 +215,7 @@ function history.process(key, env)
       if seg then
         local cand = seg:get_candidate_at(target_slot)
         if cand then
-          env.engine:commit_text(cand.text)
+          snow.commit_text(env.engine, cand.text)
           context:clear()
           return snow.kAccepted
         end

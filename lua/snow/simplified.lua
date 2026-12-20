@@ -5,6 +5,7 @@
 -- t2s 判断候选是否已经是简体，并把繁体原字后置；不删除词条。切到繁体
 -- 模式后则保持原序，交回 simplifier 正常转换。
 
+local bounded_cache = require "snow.bounded_cache"
 local filter = {}
 
 ---@class SimplifiedEnv: Env
@@ -14,7 +15,7 @@ local filter = {}
 ---@param env SimplifiedEnv
 function filter.init(env)
   env.converter = Opencc("t2s.json")
-  env.cache = {}
+  env.cache = bounded_cache(4096)
 end
 
 ---@param translation Translation

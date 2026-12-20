@@ -7,6 +7,7 @@
 -- 活动方案二／三／四字最优辅序分别为形 12/12/24、调 21/12/21。
 -- 冰雪鹮道复用路由，通过配置使用带调布局与形辅 21/12/42。
 
+local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
 local shape_completion = require "snow.shape_completion"
 local bihua = require "snow.bihua"
@@ -603,8 +604,8 @@ function translator.init(env)
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
   env.four_word_order = config:get_string("translator/four_word_auxiliary_order")
   env.first_generation = env.engine.schema.schema_id:match("_first$") ~= nil
-  env.auxiliary_cache = {}
-  env.shape_cache = {}
+  env.auxiliary_cache = bounded_cache(4096)
+  env.shape_cache = bounded_cache(4096)
   env.vacancy_cache = {}
   if env.auxiliary_mode == "tone" then bihua.load_strokes(env) end
 end
@@ -764,6 +765,7 @@ function translator.fini(env)
   env.pinyin = nil
   env.shape_elements = nil
   env.auxiliary_cache = nil
+  env.shape_cache = nil
   env.vacancy_cache = nil
   bihua.release_strokes(env)
   collectgarbage()

@@ -128,7 +128,10 @@ for _, schema_id in ipairs({ "snow_sipin", "snow_qingyun", "snow_yipin" }) do
         },
         get_selected_candidate = function() return { text = "冰雪" } end,
       },
-      process_key = function(_, key) forwarded[#forwarded + 1] = key end,
+      process_key = function(_, key)
+        assert(require("snow.snow").redispatching, "转发的方向键不能重复统计")
+        forwarded[#forwarded + 1] = key
+      end,
     },
   }
   navigator.init(native_env)
@@ -141,6 +144,7 @@ for _, schema_id in ipairs({ "snow_sipin", "snow_qingyun", "snow_yipin" }) do
     }
     assert(navigator.func(key, native_env) == 1)
   end
+  assert(not require("snow.snow").redispatching)
   assert(forwarded[1] == "Shift+Left" and forwarded[2] == "Shift+Right")
   local digit = {
     modifier = 0,

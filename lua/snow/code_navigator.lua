@@ -7,6 +7,7 @@
 -- 四拼、清韵、一拼则复用 Rime 原生音节边界；各方案均由此处理器提供物理循环移动。
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 
 local navigator = {}
 
@@ -323,7 +324,7 @@ function navigator.func(key, env)
   -- 四拼、清韵、一拼的音节边界由 Rime 的 navigator 精确掌握；转发方向键即可。
   -- 三拼和键道则继续使用下面按候选字数还原的逻辑字位。
   if env.uses_native_boundaries then
-    env.engine:process_key(is_next and env.logical_right_key or env.logical_left_key)
+    dispatch.forward(env.engine.process_key, env.engine, is_next and env.logical_right_key or env.logical_left_key)
     return snow.kAccepted
   end
 
