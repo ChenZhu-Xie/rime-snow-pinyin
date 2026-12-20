@@ -315,15 +315,6 @@ jobs:
           MIRA_DEPLOY: ${{ inputs.deploy }}
         run: |
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
-          if [[ "$MIRA_DEPLOY" == qingyun_trace ]]; then
-            sudo apt-get install -y valgrind
-            for n in 1 2 3 4 5 6; do
-              echo "TRACE attempt $n"
-              ./mira -C build -R '^(adaptive_append_shi|portable_fixed_menu|schema_options_menu)$' spec/snow_qingyun.test.yaml
-            done
-            valgrind --error-exitcode=99 --leak-check=no --num-callers=30 ./mira -C build -R '^adaptive_append_shi$' spec/snow_qingyun.test.yaml
-            exit 0
-          fi
           if [[ -n "$MIRA_DEPLOY" ]]; then
             if [[ "$MIRA_DEPLOY" == marginal_syllables ]]; then
               export MIRA_CANDIDATE_LIMIT=2048
