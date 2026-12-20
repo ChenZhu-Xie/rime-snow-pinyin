@@ -2,6 +2,7 @@
 -- 声辅声及普通词路在代理码不变时复用惰性候选流，缓存按翻译器分别持有。
 
 local query = {}
+local row_limit = 8192
 
 ---@class SbsQueryEntry
 ---@field translation Translation|nil
@@ -11,6 +12,7 @@ local query = {}
 ---@field reusable boolean
 ---@field views table<string, SbsQueryView>
 ---@field view_keys string[]
+---@field scanned integer
 
 ---@class SbsQueryRow
 ---@field candidate Candidate
@@ -22,6 +24,7 @@ local query = {}
 ---@field rows SbsQueryRow[]
 ---@field scanned integer
 ---@field exhausted boolean
+---@field reusable boolean
 
 ---@class SbsQueryCache
 ---@field entries table<string, SbsQueryEntry>
@@ -50,11 +53,14 @@ end
 function query.open(cache, native, proxy, segment, prefix, matches)
   local key = tostring(segment.start) .. "\t" .. proxy
   local entry = cache.entries[key]
-  if not entry or not entry.reusable then
+  local previous_view = entry and prefix and matches and entry.views[prefix]
+  -- 原桶超过留存上限后，仍可重放完整保留的稀疏视图；新前缀则重新查询。
+  local replay_view = previous_view and previous_view.reusable
+  if not entry or not entry.reusable and not replay_view then
     local translation = native:query(proxy, segment)
     if not translation then return nil end
     entry = { translation = translation, iterator = translation:iter(), rows = {},
-      exhausted = false, reusable = true, views = {}, view_keys = {} }
+      exhausted = false, reusable = true, views = {}, view_keys = {}, scanned = 0 }
     cache.entries[key] = entry
   end
   for index, value in ipairs(cache.keys) do
@@ -68,7 +74,7 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   if prefix and matches then
     view = current.views[prefix]
     if not view then
-      view = { rows = {}, scanned = 0, exhausted = false }
+      view = { rows = {}, scanned = 0, exhausted = false, reusable = true }
       current.views[prefix] = view
     end
     for position, value in ipairs(current.view_keys) do
@@ -83,15 +89,28 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   local function read_row(position)
     local row = current.rows[position]
     if not row then
-      if current.exhausted or not current.translation then return nil end
-      local candidate = current.iterator(current.translation)
-      if not candidate then
-        current.exhausted = true
-        return nil
+      -- 中间短前缀可先重放原始留存区。继续翻页进入缺口时，重开并走到实际游标，
+      -- 不能从另一个前缀已经走远的原生迭代器取下一项，造成候选跳失。
+      if position <= current.scanned then
+        local translation = native:query(proxy, segment)
+        if not translation then return nil end
+        current.translation, current.iterator = translation, translation:iter()
+        current.scanned, current.exhausted = 0, false
       end
+      if current.exhausted or not current.translation then return nil end
+      local candidate
+      repeat
+        candidate = current.iterator(current.translation)
+        if not candidate then current.exhausted = true; return nil end
+        current.scanned = current.scanned + 1
+      until current.scanned == position
       row = { candidate = candidate, comment = candidate.comment, preedit = candidate.preedit, memo = {} }
-      -- 极大词桶继续完整迭代，只停止留存；下一次查询重新打开，不能截断候选。
-      if position <= 8192 then current.rows[position] = row else current.reusable = false end
+      -- 极大词桶只停止原始留存，不截断候选；稀疏视图按命中数量另行有界保存。
+      if position <= row_limit then
+        current.rows[position] = row
+      else
+        current.reusable = false
+      end
     end
     return row
   end
@@ -107,7 +126,11 @@ function query.open(cache, native, proxy, segment, prefix, matches)
         if not raw then view.exhausted = true; return nil end
         if matches(raw.candidate, raw.memo) then
           row = raw
-          if view.scanned <= 8192 then view.rows[#view.rows + 1] = row end
+          if #view.rows < row_limit then
+            view.rows[#view.rows + 1] = row
+          else
+            view.reusable = false
+          end
         end
       end
     else

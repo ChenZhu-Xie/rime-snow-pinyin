@@ -629,7 +629,10 @@ function translator.func(input, segment, env)
       translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
         prefix, function(candidate, memo)
           if candidate._end - candidate._start < #route.proxy
-              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
+              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then
+            -- AA 会跳过前缀和长补全继续查二字词，其他路由仍交给 advance 判断终止边界。
+            return route.family ~= "AA"
+          end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
             route.family == "SBS" and route.length or nil, memo)

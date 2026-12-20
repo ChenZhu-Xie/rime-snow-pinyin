@@ -55,7 +55,9 @@ local state4, iterator4 = cache_query.open(cache, native, "R?G", segment)
 assert(queries == 5 and iterator4(state4).quality == 21, "commit/deletion invalidation must refresh native user weights")
 
 -- Storage cap bounds retained candidates, never the candidate stream itself.
+local large_queries = 0
 local large = { query = function()
+  large_queries = large_queries + 1
   local translation = { count = 0 }
   translation.iter = function() return function(actual)
     assert(actual == translation)
@@ -113,7 +115,63 @@ assert(total == 8200 and #cache.entries["0\tB?F"].views.all.rows == 8192,
   "前缀索引超过留存上限仍完整输出，不能截断候选")
 print("sbs_query.test.lua: prefix hits, per-entry metadata, eviction, invalidation and non-truncating filtered streams passed")
 
+-- 极大原桶的稀疏辅码命中不应因原始候选留存上限而每次重新扫描。
+cache_query.clear(cache)
+local before_large = large_queries
+local function sparse_tail()
+  return cache_query.open(cache, large, "B?F", { start = 0 }, "tail", function(candidate)
+    return tonumber(candidate.text:sub(2)) >= 8198
+  end)
+end
+local tail_state, tail_next = sparse_tail()
+assert(tail_next(tail_state).text == "x8198")
+-- 只消费首项就重新打开；既要复用已命中项，也要继续原来的惰性迭代。
+local replay_state, replay_next = sparse_tail()
+assert(replay_next(replay_state).text == "x8198")
+assert(replay_next(replay_state).text == "x8199")
+assert(replay_next(replay_state).text == "x8200" and replay_next(replay_state) == nil)
+assert(large_queries == before_large + 1, "稀疏视图应复用原桶迭代，而非每次重开")
+local done_state, done_next = sparse_tail()
+assert(done_next(done_state).text == "x8198" and done_next(done_state).text == "x8199")
+assert(done_next(done_state).text == "x8200" and done_next(done_state) == nil)
+assert(large_queries == before_large + 1, "已完成稀疏视图可以直接重放")
+assert(#cache.entries["0\tB?F"].rows == 8192 and #cache.entries["0\tB?F"].views.tail.rows == 3)
+local other_state, other_next = cache_query.open(cache, large, "B?F", { start = 0 }, "other", function(candidate)
+  return candidate.text == "x1" or candidate.text == "x8200"
+end)
+assert(other_next(other_state).text == "x1" and other_next(other_state).text == "x8200" and other_next(other_state) == nil)
+assert(large_queries == before_large + 2, "越过原始留存上限后，未缓存的新前缀必须重新查询")
+cache_query.clear(cache)
+local invalidated_state, invalidated_next = sparse_tail()
+assert(invalidated_next(invalidated_state).text == "x8198" and large_queries == before_large + 3,
+  "学习失效仍须清掉稀疏视图，重新读取原生候选")
+
 local ordinary = cache_query.new(3)
+
+-- 用户重输时会先经过较短辅码视图；不能因此丢掉长辅码的稀疏命中。
+cache_query.clear(cache)
+local cycling_before = large_queries
+local function preview()
+  return cache_query.open(cache, large, "B?F", { start = 0 }, "preview", function() return true end)
+end
+local preview_state, preview_next = preview()
+for index = 1, 3 do assert(preview_next(preview_state).text == "x" .. index) end
+local cycle_state, cycle_next = sparse_tail()
+while cycle_next(cycle_state) do end
+local preview_again, preview_again_next = preview()
+for index = 1, 3 do assert(preview_again_next(preview_again).text == "x" .. index) end
+local cycle_again, cycle_again_next = sparse_tail()
+assert(cycle_again_next(cycle_again).text == "x8198")
+assert(large_queries == cycling_before + 1, "经过短辅码前缀后仍应复用长辅码视图")
+-- 用户继续翻页超过原始留存边界时，按需重开游标补回缺失原记录，不能跳词。
+local remaining = 3
+for candidate in preview_again_next, preview_again do
+  remaining = remaining + 1
+  assert(candidate.text == "x" .. remaining, "跨留存边界翻页必须保持原序且不重复")
+end
+assert(remaining == 8200 and large_queries == cycling_before + 2,
+  "视图游标落后于未留存原记录时应重扫补齐，而非丢失后续候选")
+
 for _, proxy in ipairs({ "rg kn", "r g kn", "R G K N" }) do
   cache_query.open(ordinary, native, proxy, segment)
 end
