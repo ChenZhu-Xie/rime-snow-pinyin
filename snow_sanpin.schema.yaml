@@ -257,6 +257,15 @@ patch:
     - name: add
       states: [结束, 加词中]
       reset: 0
+    - name: fixed_import_merge
+      states: [覆盖导入, 并集导入]
+      reset: 1
+    - name: fixed_export
+      states: [导出固顶, 导出固顶]
+      reset: 0
+    - name: fixed_import
+      states: [导入固顶, 导入固顶]
+      reset: 0
   translator/prism: snow_sanpin
   translator/preedit_format: null
   translator/enable_schema_user_dict: true

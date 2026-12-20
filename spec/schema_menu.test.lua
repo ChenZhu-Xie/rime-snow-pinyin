@@ -153,6 +153,7 @@ local selected_schema = nil
 local confirmed = 0
 local properties = {}
 local switch_values = {}
+local portable_handler = nil
 local context = {
   input = "",
   select_notifier = notifier(),
@@ -165,7 +166,10 @@ local context = {
   pop_input = function(self, length) self.input = self.input:sub(1, -length - 1) return true end,
   confirm_current_selection = function() confirmed = confirmed + 1 return true end,
   get_selected_candidate = function() return selected_candidate end,
-  set_option = function(_, key, value) switch_values[key] = value end,
+  set_option = function(_, key, value)
+    switch_values[key] = value
+    if portable_handler then portable_handler(key, value) end
+  end,
   get_option = function(_, key) return switch_values[key] == true end,
   set_property = function(_, key, value) properties[key] = value end,
   get_property = function(_, key) return properties[key] or "" end,
@@ -276,6 +280,61 @@ context.select_notifier.callbacks[1](context)
 context.select_notifier.callbacks[2](context)
 assert(context:get_option("ascii_mode"), "通过方案选项切到西文必须生效")
 switch_values.ascii_mode = false
+-- 导出／导入是可重复的操作按钮；成功、失败与再次执行都不得上屏提示文字。
+local function render_options()
+  yielded = {}
+  menu.translator.func("'", segment, translator_env)
+end
+local function choose(index)
+  selected_candidate = yielded[index]
+  context.select_notifier.callbacks[1](context)
+  assert(switch_values._auto_commit == false, "操作及结果候选必须禁止自动上屏")
+  context.select_notifier.callbacks[2](context)
+end
+for _, action in ipairs({ "fixed_export", "fixed_import" }) do
+  local verb = action == "fixed_export" and "导出" or "导入"
+  menu_switch_name = action
+  menu_switch_states = { verb .. "固顶", verb .. "固顶" }
+  properties.snow_menu_options = "1"
+  local attempts = 0
+  portable_handler = function(key, value)
+    if key ~= action or not value then return end
+    attempts = attempts + 1
+    switch_values[key] = false
+    properties.snow_fixed_portable_result = attempts == 1 and "success" or "failure"
+    properties.snow_fixed_portable_status = attempts == 1 and "文件位置：测试.tsv" or "无法写入文件"
+  end
+  render_options()
+  assert(#yielded == 1 and yielded[1].text == verb .. "固顶", "操作入口不能显示状态转换或假成功")
+  choose(1)
+  render_options()
+  assert(context.input == "~~'" and properties.snow_menu_options == "fixed_result")
+  assert(yielded[1].text == "固顶" .. verb .. "成功" and yielded[1].comment == "文件位置：测试.tsv")
+  assert(yielded[1].preedit == "" and yielded[2].text == "再次" .. verb .. "固顶")
+  choose(2)
+  render_options()
+  assert(attempts == 2 and yielded[1].text == "固顶" .. verb .. "失败" and yielded[1].comment == "无法写入文件")
+  choose(3)
+  render_options()
+  assert(properties.snow_menu_options == "1" and yielded[1].text == verb .. "固顶", "返回后仍是可执行入口")
+  portable_handler = nil
+  choose(1)
+  render_options()
+  assert(yielded[1].text == "固顶" .. verb .. "失败" and yielded[1].comment:find("不可用", 1, true),
+    "没有操作处理器时不能沿用旧成功结果")
+  choose(3)
+end
+portable_handler = nil
+menu_switch_name = "fixed_import_merge"
+menu_switch_states = { "覆盖导入", "并集导入" }
+switch_values.fixed_import_merge = true
+properties.snow_menu_options = "1"
+render_options()
+assert(yielded[1].text == "导入方式：并集导入 → 覆盖导入")
+choose(1)
+assert(not switch_values.fixed_import_merge, "导入方式必须保留真实的开关语义")
+menu.processor.func(KeyEvent("Escape"), processor_env)
+
 menu_switch_name = "character"
 menu_switch_states = { "字词", "单字" }
 

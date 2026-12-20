@@ -475,23 +475,24 @@ local function match_candidate(text, shape_input, env, state, candidate)
     return true, " " .. auxiliary_hint.label(label, aux), "", true
   end
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
+  local text_len = utf8.len(text)
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")
-      and utf8.len(text) == 1 and candidate
+      and text_len and text_len >= 1 and text_len <= 4 and candidate
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
     return true, short_character_prompt(state.id, state.current), nil, true
   end
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$")
-      and utf8.len(text) == 1 and candidate and candidate.type == "fixed" then
+      and text_len == 1 and candidate and candidate.type == "fixed" then
     return true, " " .. auxiliary_hint.label("调", state.current:sub(2, 2))
         .. " " .. auxiliary_hint.label("笔", state.current:sub(3), nil, 1), nil, true
   end
-  -- 固顶生成时已按本方案的读音或首笔验证声辅字。
+  -- 固顶生成时已按本方案的读音或首笔验证声辅字；也允许用户将二～四字词升格固顶到 2 码声辅槽。
   if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]$")
-      and shape_input:match("^[aviuo]$") and utf8.len(text) == 1
+      and shape_input:match("^[aviuo]$") and text_len and text_len >= 1 and text_len <= 4
       and candidate and (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then
     return true, short_character_prompt(state.id, state.current .. shape_input), nil, true

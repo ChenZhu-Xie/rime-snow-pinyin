@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { analyzeSchemaSbb } from "../../audit-sbb-candidates";
 import {
 	SBB_BUCKET_LIMIT,
 	generateSbbBucketText,
@@ -41,6 +42,45 @@ test("五套 21×21 声辅辅自由候选索引覆盖 525 槽、按 2→3→4 �
 				);
 				previousLength = length;
 			}
+		}
+	}
+});
+
+test("只读声辅辅审阅工具单槽诊断能识别标准四码压制与廉价短路径", () => {
+	const results = analyzeSchemaSbb("snow_liandao", {
+		code: "dia",
+		minWeight: 50_000,
+	});
+	assert.equal(results.length, 1);
+	const dia = results[0];
+	assert.equal(dia.schema, "snow_liandao");
+	assert.equal(dia.code, "dia");
+	assert.equal(dia.current?.word, "大幅");
+	assert.equal(dia.current?.inWhitelist, true);
+	assert.equal(dia.current?.suppressedBy?.word, "豆腐");
+	assert.ok((dia.current?.stdRank ?? 0) >= 2);
+	const duita = dia.alternatives.find((alt) => alt.word === "对他");
+	assert.ok(duita?.cheapPath, "单槽诊断应标出「对他」的廉价短路径");
+	assert.ok(
+		duita.reasons.some((reason) => reason.startsWith("已有短路径:")),
+		"单槽诊断理由应提示「对他」已有短路径",
+	);
+});
+
+test("只读声辅辅审阅工具全槽推荐排除廉价短路径与非通用词", () => {
+	const fullScan = analyzeSchemaSbb("snow_liandao", { minWeight: 50_000 });
+	for (const slot of fullScan) {
+		for (const alt of slot.alternatives) {
+			assert.equal(
+				alt.cheapPath,
+				undefined,
+				`全槽推荐 ${slot.code} 不得推荐廉价短路径词「${alt.word}」`,
+			);
+			assert.equal(
+				alt.ssbClean,
+				true,
+				`全槽推荐 ${slot.code} 不得推荐未通过专名/模板过滤的词「${alt.word}」`,
+			);
 		}
 	}
 });

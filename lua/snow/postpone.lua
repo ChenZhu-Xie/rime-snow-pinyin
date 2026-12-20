@@ -19,6 +19,9 @@ local filter = {}
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string|nil
 ---@field is_21x21 boolean|nil
+---@field is_21x26 boolean|nil
+---@field base_shortcut_owners ShortcutOwners|nil
+---@field resolved_version integer|nil
 ---@field postpone_sbb_in_standard boolean|nil
 ---@field keep_standard_pairs boolean|nil
 ---@field known_short_pairs table<string, boolean>|nil
@@ -45,9 +48,17 @@ function filter.init(env)
     end
   end
   if config:get_string("word_length/layout") == "21x26" then
+    env.is_21x26 = true
     env.keep_standard_pairs = true
     env.known_short_pairs = {}
+    env.postpone_sbb_in_standard = config.get_bool
+        and config:get_bool("translator/postpone_sbb_in_standard") or false
     env.shortcut_owners = shortcut_priority.load(env.engine.schema.schema_id)
+    env.base_shortcut_owners = env.shortcut_owners
+    if config.get_bool and config:get_bool("translator/enable_schema_user_dict") and snow.get_db then
+      env.user_dict_name = config:get_string("translator/user_dict_name") or id
+      env.user_dict = snow.get_db(env.user_dict_name)
+    end
     local initials = config:get_string("speller/initials") or ""
     env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]+$"
   end
@@ -139,6 +150,8 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
     local state = short_codes_store.resolve(env)
     env.short_state = state
     env.hard_short_codes = state.short_codes
+  elseif env.is_21x26 and shortcut_priority.resolve then
+    env.shortcut_owners = shortcut_priority.resolve(env)
   end
   shortcut_order.protect(final_table, function(candidate)
     if env.hard_short_codes ~= nil and short_character.needs_postponing(
@@ -149,7 +162,8 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
         and env.short_state.removed_default_sbb[candidate.text] then
       return false
     end
-    return shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners)
+    return shortcut_priority.needs_postponing(
+      candidate, input, env.engine.context, env.shortcut_owners, env.postpone_sbb_in_standard)
   end, snow.placeholder)
   local first = final_table[1]
   record(first, input, env)

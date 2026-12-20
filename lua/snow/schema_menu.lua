@@ -35,6 +35,9 @@ local processor = {}
 local translator = {}
 local menu = { processor = processor, translator = translator }
 
+---@type table<string, string>
+local portable_actions = { fixed_export = "导出", fixed_import = "导入" }
+
 ---@type SchemaMenuEntry[]
 menu.entries = {
   {
@@ -306,6 +309,39 @@ function translator.init(env)
   end)
 end
 
+---@param env SchemaMenuTranslatorEnv
+local function open_options(env)
+  local context = env.engine.context
+  context:set_property("snow_menu_options", "1")
+  context:push_input(env.prefix .. env.sentinel)
+end
+
+---@param env SchemaMenuTranslatorEnv
+---@param name string
+local function run_fixed_action(env, name)
+  local context = env.engine.context
+  -- 清掉上次结果，避免处理器不可用时误报为上一次的成功。
+  context:set_property("snow_fixed_portable_action", name)
+  context:set_property("snow_fixed_portable_result", "failure")
+  context:set_property("snow_fixed_portable_status", "固顶操作不可用，请重新部署当前方案")
+  context:set_option(name, true)
+  context:set_option(name, false)
+  context:set_property("snow_menu_options", "fixed_result")
+  context:push_input(env.prefix .. env.sentinel)
+end
+
+---@param env SchemaMenuTranslatorEnv
+---@param segment Segment
+---@param text string
+---@param comment string
+---@param action fun()
+local function action_candidate(env, segment, text, comment, action)
+  env.actions[text] = action
+  local candidate = Candidate(env.tag, segment.start, segment._end, text, comment)
+  candidate.preedit = ""
+  yield(candidate)
+end
+
 ---@param input string
 ---@param segment Segment
 ---@param env SchemaMenuTranslatorEnv
@@ -316,6 +352,22 @@ function translator.func(input, segment, env)
   if query:sub(1, #env.sentinel) == env.sentinel then query = query:sub(#env.sentinel + 1) end
   env.actions = {}
   local context = env.engine.context
+  if context:get_property("snow_menu_options") == "fixed_result" then
+    local name = context:get_property("snow_fixed_portable_action")
+    local verb = portable_actions[name]
+    if verb then
+      local success = context:get_property("snow_fixed_portable_result") == "success"
+      local title = "固顶" .. verb .. (success and "成功" or "失败")
+      action_candidate(env, segment, title, context:get_property("snow_fixed_portable_status"), function()
+        open_options(env)
+      end)
+      action_candidate(env, segment, "再次" .. verb .. "固顶", "重新执行；Esc 关闭", function()
+        run_fixed_action(env, name)
+      end)
+      action_candidate(env, segment, "返回方案选项", "", function() open_options(env) end)
+    end
+    return
+  end
   if context:get_property("snow_menu_options") == "1" then
     local config = env.engine.schema.config
     for index = 0, config:get_list_size("switches") - 1 do
@@ -323,7 +375,16 @@ function translator.func(input, segment, env)
       local states = config:get_list(path .. "/states")
       local name = config:get_string(path .. "/name")
       local options = config:get_list(path .. "/options")
-      if states and states.size >= 2 then
+      if name and portable_actions[name] then
+        local text = portable_actions[name] .. "固顶"
+        local comment = "写出个人固顶文件；可重复执行"
+        if name == "fixed_import" then
+          comment = context:get_option("fixed_import_merge")
+              and "并集导入：保留其他编码，同码以文件为准；导入前备份"
+              or "覆盖导入：替换全部个人固顶；导入前备份"
+        end
+        action_candidate(env, segment, text, comment, function() run_fixed_action(env, name) end)
+      elseif states and states.size >= 2 then
         local current = 0
         if name then
           current = context:get_option(name) and 1 or 0
@@ -338,6 +399,7 @@ function translator.func(input, segment, env)
         local after = states:get_value_at(next_index)
         if before and after and (name or options) then
           local text = before.value .. " → " .. after.value
+          if name == "fixed_import_merge" then text = "导入方式：" .. text end
           env.actions[text] = function()
             if name then
               context:set_option(name, next_index == 1)

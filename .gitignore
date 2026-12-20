@@ -19,6 +19,7 @@ __pycache__/
 /lua/snow/bin/
 sync/
 *.userdb.*
+*.user_fixed*.tsv
 *.custom.yaml
 *.custom.*
 /snow-pinyin*.zip

@@ -4,8 +4,40 @@
 
 local snow = require "snow.snow"
 local short_codes = require "snow.short_codes"
+local fixed_portable = require "snow.fixed_portable"
 
 local processor = {}
+
+--- 方案选项与个人快捷键共用一次性操作；结果与开关状态分开记录。
+---@param env UserDictEnv
+---@param name string
+local function run_portable_action(env, name)
+  if env.running_portable_action then return end
+  env.running_portable_action = true
+  local context = env.engine.context
+  local ok, msg = false, "当前方案固顶用户词典不可用，请检查部署或数据库占用"
+  if env.user_dict then
+    local completed, result, detail = pcall(function()
+      if name == "fixed_export" then return fixed_portable.export_file(env) end
+      return fixed_portable.import_file(env, context:get_option("fixed_import_merge") == true)
+    end)
+    if completed then
+      ok, msg = result, detail
+    else
+      msg = "固顶操作失败：" .. tostring(result)
+    end
+  end
+  -- 成功、失败及异常都复位，下一次点击仍执行；true 不再表示「已经成功」。
+  context:set_option(name, false)
+  env.running_portable_action = false
+  context:set_property("snow_fixed_portable_action", name)
+  context:set_property("snow_fixed_portable_result", ok and "success" or "failure")
+  context:set_property("snow_fixed_portable_status", msg)
+  snow.errorf("%s", msg)
+  if ok and name == "fixed_import" and context.input ~= "" then
+    context:refresh_non_confirmed_composition()
+  end
+end
 
 ---@class UserDictEnv: Env
 ---@field dict table<string, string|string[]>
@@ -13,24 +45,31 @@ local processor = {}
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string
 ---@field is_21x21 boolean
+---@field is_21x26 boolean
 ---@field add_word string
 ---@field add_input string
 ---@field add_index integer
 ---@field connection Connection
 ---@field unhandled_connection Connection
 ---@field property_connection Connection
+---@field option_connection Connection|nil
+---@field running_portable_action boolean
 ---@field fix_key KeyEvent
 ---@field add_key KeyEvent
 ---@field up_key KeyEvent
 ---@field down_key KeyEvent
 ---@field reset_key KeyEvent
+---@field export_fixed_key KeyEvent|nil
+---@field import_fixed_key KeyEvent|nil
 
 ---@param env UserDictEnv
 function processor.init(env)
   local config = env.engine.schema.config
   env.dict_path = snow.get_dictionary_path(env)
   env.dict = snow.acquire_tsv and snow.acquire_tsv(env.dict_path) or snow.read_dictionary(env.dict_path)
-  env.is_21x21 = config:get_string("word_length/layout") == "21x21"
+  local layout = config:get_string("word_length/layout")
+  env.is_21x21 = layout == "21x21"
+  env.is_21x26 = layout == "21x26"
   if config:get_bool("translator/enable_schema_user_dict") then
     -- 记下方案名，fini 时 engine.schema 已是新方案，见 snow.get_db 的注释
     env.user_dict_name = config:get_string("translator/user_dict_name") or env.engine.schema.schema_id
@@ -44,12 +83,31 @@ function processor.init(env)
   env.up_key = KeyEvent("Control+bracketleft")
   env.down_key = KeyEvent("Control+bracketright")
   env.reset_key = KeyEvent("Control+backslash")
-  for _, field in ipairs({ "fix_key", "add_key", "up_key", "down_key", "reset_key" }) do
+  -- 导出／导入默认由方案选项（fixed_export / fixed_import）触发；仅当用户在 custom.yaml 显式配置时才绑定快捷键。
+  env.export_fixed_key = nil
+  env.import_fixed_key = nil
+  env.running_portable_action = false
+  for _, field in ipairs({
+    "fix_key",
+    "add_key",
+    "up_key",
+    "down_key",
+    "reset_key",
+    "export_fixed_key",
+    "import_fixed_key",
+  }) do
     local repr = config:get_string("translator/" .. field)
-    if repr then
+    if repr and repr ~= "" then
       ---@diagnostic disable-next-line: no-unknown
       env[field] = KeyEvent(repr)
     end
+  end
+  if env.engine.context.option_update_notifier then
+    env.option_connection = env.engine.context.option_update_notifier:connect(function(ctx, name)
+      if (name == "fixed_export" or name == "fixed_import") and ctx:get_option(name) then
+        run_portable_action(env, name)
+      end
+    end)
   end
   env.connection = env.engine.context.commit_notifier:connect(function(ctx)
     if env.add_input:len() > 0 then
@@ -131,11 +189,61 @@ function processor.check_move(input, index, new_index, env)
   end
 end
 
+--- 释放一个简码独占槽（取消其固顶，不硬写替补词，让自然候选自动顶出首位）。
+---@param code string
+---@param env UserDictEnv
+---@param epoch number
+function processor.release_exclusive_slot(code, env, epoch)
+  ---@type table<string, boolean>
+  local defaults = {}
+  local entries = env.dict and env.dict[code]
+  if type(entries) == "string" then
+    for entry in entries:gmatch("[^%s]+") do
+      defaults[entry] = true
+    end
+  elseif type(entries) == "table" then
+    for _, entry in ipairs(entries) do
+      defaults[entry] = true
+    end
+  end
+  ---@type { key: string, word: string }[]
+  local existing = {}
+  local da = env.user_dict:query(code .. snow.separator)
+  if da then
+    for k in da:iter() do
+      local existing_word = k:match("\t(.+)$")
+      if existing_word then
+        existing[#existing + 1] = { key = k, word = existing_word }
+      end
+    end
+    ---@diagnostic disable-next-line: cast-local-type
+    da = nil
+  end
+  local disable_value = snow.format(snow.encode(epoch, snow.DISABLE_INDEX))
+  local mask_value = snow.format(snow.encode(epoch, 0))
+  for default_word in pairs(defaults) do
+    env.user_dict:update(snow.key(code, default_word), mask_value)
+  end
+  for _, item in ipairs(existing) do
+    if not defaults[item.word] then
+      env.user_dict:update(item.key, disable_value)
+    end
+  end
+  snow.errorf("时间戳 %d：自动释放旧简码槽 %s", epoch, code)
+end
+
 ---@param input string
 ---@param word string
 ---@param env UserDictEnv
 ---@param epoch number
 function processor.replace_exclusive_slot(input, word, env, epoch)
+  -- 双向自动释放：若该词当前仍占据同家族另一个简码独占槽（21×21 SB↔SBB 或 21×26 SS↔SSB），
+  -- 自动释放旧槽为自然首选，保持全局唯一归属、不猜写替补固顶词。
+  local old_slots = short_codes.find_exclusive_owners(env, word, input)
+  for _, old_code in ipairs(old_slots) do
+    processor.release_exclusive_slot(old_code, env, epoch)
+  end
+
   ---@type table<string, boolean>
   local defaults = {}
   ---@type string|nil
@@ -243,6 +351,7 @@ function processor.func(key_event, env)
       local value = snow.format(snow.encode(epoch, env.add_index))
       env.user_dict:update(key, value)
       short_codes.invalidate(env.user_dict_name)
+      fixed_portable.sync_mirror(env)
       snow.errorf("时间戳 %d：添加新词「%s」到 %s 候选 %d", epoch, word, env.add_input, env.add_index)
       env.add_input = ""
       context:set_option("add", false)
@@ -252,6 +361,16 @@ function processor.func(key_event, env)
       return snow.kAccepted
     end
     return snow.kNoop -- 正在添加新词，忽略其他按键
+  end
+
+  if not key_event:release() and not context:get_option("ascii_mode") then
+    if env.export_fixed_key and key_event:eq(env.export_fixed_key) then
+      run_portable_action(env, "fixed_export")
+      return snow.kAccepted
+    elseif env.import_fixed_key and key_event:eq(env.import_fixed_key) then
+      run_portable_action(env, "fixed_import")
+      return snow.kAccepted
+    end
   end
   -- 前摇过长
   local segment = context.composition:toSegmentation():back()
@@ -273,10 +392,12 @@ function processor.func(key_event, env)
   local epoch = snow.epoch()
 
   if key_event:eq(env.fix_key) then -- 固定/取消固定
-    local exclusive = env.is_21x21 and short_codes.is_exclusive_slot(input)
+    local exclusive = (env.is_21x21 and short_codes.is_exclusive_slot(input))
+        or (env.is_21x26 and short_codes.is_21x26_ss_ssb_slot(env, input, candidate))
     if exclusive and not processor.is_fixed(candidate) then
       processor.replace_exclusive_slot(input, word, env, epoch)
       short_codes.invalidate(env.user_dict_name)
+      fixed_portable.sync_mirror(env)
       processor.refresh_recover(context, 1)
       return snow.kAccepted
     end
@@ -311,6 +432,7 @@ function processor.func(key_event, env)
     end
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, exclusive and 1 or index)
     return snow.kAccepted
   elseif key_event:eq(env.add_key) then -- 添加新词
@@ -335,6 +457,7 @@ function processor.func(key_event, env)
     processor.check_move(input, index - 1, index, env)
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, index - 1)
     return snow.kAccepted
   elseif key_event:eq(env.down_key) then
@@ -346,6 +469,7 @@ function processor.func(key_event, env)
     processor.check_move(input, index + 1, index, env)
     env.user_dict:update(key, value)
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     processor.refresh_recover(context, index + 1)
     return snow.kAccepted
   elseif key_event:eq(env.reset_key) then
@@ -360,6 +484,7 @@ function processor.func(key_event, env)
     da = nil
     collectgarbage()
     short_codes.invalidate(env.user_dict_name)
+    fixed_portable.sync_mirror(env)
     snow.errorf("时间戳 %d：重置在 %s 的候选", epoch, input)
     processor.refresh_recover(context, index)
     return snow.kAccepted
@@ -386,6 +511,9 @@ function processor.fini(env)
   end
   if env.property_connection then
     env.property_connection:disconnect()
+  end
+  if env.option_connection then
+    env.option_connection:disconnect()
   end
 end
 
