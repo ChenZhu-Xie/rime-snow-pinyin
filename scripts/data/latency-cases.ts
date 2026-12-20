@@ -519,7 +519,7 @@ for (const [schema, keys, commit, source] of [
 	],
 	[
 		"snow_sanpin",
-		"wmxwui_;bseeva_bk_dzds_mdd_gr_nv_gwrn_leql_.",
+		"wYmxwui_;bseeva_bk_dzds_mdd_gr_nv_gwrn_leql_.",
 		"充满希望的跋涉比到达目的地更能给人乐趣。",
 		"snow3/index.md",
 	],
