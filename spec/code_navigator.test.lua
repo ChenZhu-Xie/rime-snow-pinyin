@@ -95,6 +95,21 @@ assert(navigator.index_for_digit("6", 3) == nil)
 assert(navigator.index_for_digit("7", 4) == nil)
 
 KeyEvent = function(repr) return repr end
+for _, id in ipairs({"snow_sipin", "snow_sanpin", "snow_jiandao", "snow_qingyun", "snow_yipin"}) do
+  local compatibility = { engine = {
+    schema = { schema_id = id, config = { get_bool = function(_, key)
+      return key == "key_binder/upstream_navigation"
+    end } },
+    context = { is_composing = function() return true end },
+  } }
+  navigator.init(compatibility)
+  for _, repr in ipairs({"Control+y", "Control+u"}) do
+    local key = { modifier = 4, release = function() return false end,
+      eq = function(_, other) return other == repr end }
+    assert(navigator.func(key, compatibility) == 2, id .. ": " .. repr)
+  end
+end
+
 local env = {
   engine = {
     schema = {

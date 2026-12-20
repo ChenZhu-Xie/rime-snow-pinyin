@@ -26,6 +26,14 @@ script: |
     return true
   end
 deploy:
+  upstream_keys:
+    patch:
+      __include: snow_upstream_keys:/snow_yipin
+    tests:
+      - send: "{Control+j}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
+        assert: commit == nil and cand[1].text == "雪"
+      - send: "jio{Release+j}{Release+i}{Release+o}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
+        assert: commit == nil and cand[1].text == "雪"
   bracket_paging:
     patch:
       key_binder/bracket_paging: true

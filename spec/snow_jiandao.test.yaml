@@ -47,6 +47,12 @@ script: |
   end
 
 deploy:
+  upstream_keys:
+    patch:
+      __include: snow_upstream_keys:/snow_jiandao
+    tests:
+      - send: "{Control+j}jpi mz  jpmz"
+        assert: cand[1].text == "常毛"
   postpone_shortcut_priority:
     patch:
       translator/enable_user_dict: false

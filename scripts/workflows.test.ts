@@ -214,6 +214,7 @@ test("软链、同步和 Plum 均包含公共配置且不安装用户补丁", ()
 			"snow_liandao_common.yaml",
 			"snow_shenyun_common.yaml",
 			"snow_schema_menu_default_patch.yaml",
+			"snow_upstream_keys.yaml",
 			"snow_liandao.schema.yaml",
 			"snow_pinyin.dict.yaml",
 			"snow_liandao.fixed.txt",

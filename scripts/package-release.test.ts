@@ -18,6 +18,12 @@ import { runtimeAssetFiles } from "./lib/runtime-assets";
 const source = collectRimeFiles(ROOT);
 const { main, extra, full } = splitReleaseFiles(source);
 
+test("主包可选上游快捷键，兼容补丁不自动覆盖用户配置", () => {
+	expect(main["snow_upstream_keys.yaml"]).toBeDefined();
+	for (const id of MAIN_SCHEMAS)
+		expect(main[id + ".custom.yaml"]).toBeUndefined();
+});
+
 test("分组快捷键表按主包五套、extra 六套分发，完整版包含十一套", () => {
 	for (const [schemas, files] of [
 		[MAIN_SCHEMAS, main],

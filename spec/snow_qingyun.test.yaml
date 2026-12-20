@@ -24,6 +24,12 @@ script: |
     return cand[index] ~= nil and cand[index].comment:find(text) ~= nil
   end
 deploy:
+  upstream_keys:
+    patch:
+      __include: snow_upstream_keys:/snow_qingyun
+    tests:
+      - send: "{Control+j}bxe? srfa2 bxsrF"
+        assert: cand[1].text == "冰雪输入法"
   adaptive_append_shi:
     tests:
       - send: "b["

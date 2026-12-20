@@ -21,6 +21,12 @@ script: |
     return cand[index] ~= nil and cand[index].comment:find("📌") ~= nil
   end
 deploy:
+  upstream_keys:
+    patch:
+      __include: snow_upstream_keys:/snow_sipin
+    tests:
+      - send: "{Control+j}kr qz  krqz"
+        assert: cand[1].text == "可爱裙子"
   adaptive_append_pin_other:
     patch:
       "punctuator/half_shape/:": { commit: "不适" }

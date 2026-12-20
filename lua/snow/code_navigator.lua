@@ -177,6 +177,7 @@ function navigator.index_for_digit(digit, word_length)
 end
 
 ---@class CodeNavigatorEnv: Env
+---@field upstream_navigation boolean|nil
 ---@field left_key KeyEvent
 ---@field next_key KeyEvent
 ---@field previous_key KeyEvent
@@ -253,6 +254,8 @@ end
 
 ---@param env CodeNavigatorEnv
 function navigator.init(env)
+  local config = env.engine.schema.config
+  env.upstream_navigation = config and config.get_bool and config:get_bool("key_binder/upstream_navigation")
   env.left_key = KeyEvent("Control+y")
   env.previous_key = KeyEvent("Control+u")
   env.next_key = KeyEvent("Control+i")
@@ -277,6 +280,10 @@ function navigator.func(key, env)
   local is_next = key:eq(env.next_key)
   local is_previous = key:eq(env.previous_key)
   local is_right = key:eq(env.right_key)
+  if env.upstream_navigation and (is_left or is_previous) then
+    clear_snapshot(env)
+    return snow.kNoop
+  end
   local digit = nil
   if key.modifier == 0 and key.keycode >= 0x30 and key.keycode <= 0x39 then
     digit = string.char(key.keycode)
