@@ -1,12 +1,12 @@
 # 超越输入法专用；仅打入专用包，不放到桌面 Rime 用户目录。
 # 高于官方共享配置 2025-02-24 及已验证的手工修复包 2026-12-11-2。
-config_version: "2026-12-11-3"
+config_version: "2026-12-21-1"
 # schema_list 和 switcher/hotkeys 由打包脚本从正式方案列表及共用热键 patch 注入。
 menu:
   page_size: 6
 switcher:
   caption: 「方案选单」
-  save_options: [ascii_punct, full_shape, simplification]
+  save_options: [ascii_punct, full_shape, traditionalization]
   fold_options: true
   abbreviate_options: true
   option_list_separator: " / "

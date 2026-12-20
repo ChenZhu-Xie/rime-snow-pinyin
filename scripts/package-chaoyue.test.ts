@@ -16,7 +16,12 @@ test("超越包根目录有注册文件、十一套生产方案及完整依赖�
 	const info = load(strFromU8(files["info.yaml"])) as any;
 	expect(info.version).toBe(VERSION);
 	expect(info.use_theme.default).toBe("themes/default");
-	expect(config.config_version).toBe("2026-12-11-3");
+	expect(config.config_version).toBe("2026-12-21-1");
+	expect(config.switcher.save_options).toEqual([
+		"ascii_punct",
+		"full_shape",
+		"traditionalization",
+	]);
 	expect(config.switcher.hotkeys).toEqual([
 		"Control+Shift+grave",
 		"Control+Shift+asciitilde",
