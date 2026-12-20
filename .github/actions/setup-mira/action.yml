@@ -17,6 +17,8 @@ runs:
         VERSION: ${{ inputs.version }}
       run: |
         set -euo pipefail
+        distro=$(source /etc/os-release && echo "$ID-$VERSION_ID")
+        echo "abi=$distro-$(getconf GNU_LIBC_VERSION | tr ' ' '-')" >> "$GITHUB_OUTPUT"
         [[ "$VERSION" == 1.13.1 || "$VERSION" == 1.17.0 ]]
         echo "directory=$RUNNER_TEMP/snow-mira-$VERSION" >> "$GITHUB_OUTPUT"
     - name: Install runtime/build dependencies
@@ -28,7 +30,7 @@ runs:
       id: cache
       with:
         path: ${{ steps.paths.outputs.directory }}
-        key: verified-mira-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles('**/config/mira-runtimes.json', '**/scripts/ci/mira-runtime.py') }}
+        key: verified-mira-v2-${{ steps.paths.outputs.abi }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles('**/config/mira-runtimes.json', '**/scripts/ci/mira-runtime.py') }}
     - name: Build exact runtime when absent
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
@@ -44,6 +46,5 @@ runs:
       run: |
         set -euo pipefail
         python3 '${{ github.action_path }}/../../../scripts/ci/mira-runtime.py' verify --version "$VERSION" "$DIRECTORY"
-        ln -sfn "$DIRECTORY/mira" "$GITHUB_WORKSPACE/mira"
         echo "$DIRECTORY" >> "$GITHUB_PATH"
         cat "$DIRECTORY/manifest.json" >> "$GITHUB_STEP_SUMMARY"

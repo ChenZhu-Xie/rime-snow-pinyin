@@ -12,7 +12,7 @@ on:
 name: 发布
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   functional:
@@ -76,6 +76,8 @@ jobs:
           path: helper-dist/*
           if-no-files-found: error
   build:
+    permissions:
+      contents: write
     name: 发布
     if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'
     needs: [functional, latency, keymap-helper, chaoyue]
@@ -111,8 +113,6 @@ jobs:
           bun test scripts/package-release.test.ts
           bun scripts/package-release.ts --require-helpers --output-dir=.
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
-      - name: 安装皮肤生成依赖
-        run: bun install --cwd scripts --frozen-lockfile
       - name: 下载通过双内核验证的鸿蒙超越安装包
         uses: actions/download-artifact@v5
         with:
@@ -125,7 +125,7 @@ jobs:
       - name: 生成并打包皮肤
         run: |
           bun scripts/generate-skins.ts skins
-          (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip ./*.cskin)
+          (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip .)
           (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
           cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
       - name: 预览安装包去掉腾讯词库和笔画
@@ -134,12 +134,12 @@ jobs:
           echo -e "patch:\n  schema_list:\n    - { schema: snow_sipin }\n    - { schema: snow_lanpin }\n    - { schema: snow_yipin }\n    - { schema: snow_landao }\n    - { schema: snow_qingyun }\n    - { schema: snow_hedao }\n    - { schema: snow_hepin }\n    - { schema: snow_jiandao }\n    - { schema: snow_sanpin }\n    - { schema: snow_liandao }\n    - { schema: snow_huandao }" > default.custom.yaml
           sed -i -E '/^ *- snow_pinyin\.tencent$/d' snow_*.schema.yaml
           # 部件反查共用 stroke 段，保留入口和分段器，只移除笔画词库与翻译器。
-          sed -i -E '/^ *- (snow_bihua|snow_landao_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d' snow_*.schema.yaml
+          sed -i -E '/^ *- (snow_bihua|snow_landao_bihua|snow_lanpin_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d' snow_*.schema.yaml
       - name: 编译
         run: rime_deployer --build . /usr/share/rime-data/
       - name: 打包预览安装包
         run: |
-          zip -r snow-pinyin-build.zip build lua *.txt
+          zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt
       - name: 读取标签中的发布说明
         if: github.event_name == 'push'
         run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md

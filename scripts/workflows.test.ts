@@ -9,10 +9,10 @@ const read = (file: string) =>
 test("特殊音节部署单独扩大候选采样，普通部署仍全部执行且保持默认采样", () => {
 	const workflow = read(".github/workflows/functional.yml");
 	expect(workflow).toContain(
-		"MIRA_CANDIDATE_LIMIT=2048 ./mira -C build -R '^marginal_syllables$'",
+		"MIRA_CANDIDATE_LIMIT=2048 mira -C build -R '^marginal_syllables$'",
 	);
 	const normalPattern = workflow.match(
-		/\.\/mira -C build -R '(\^\(\?!marginal_syllables\$\)[^']*)'/,
+		/mira -C build -R '(\^\(\?!marginal_syllables\$\)[^']*)'/,
 	)?.[1];
 	expect(normalPattern).toBeDefined();
 	const pattern = new RegExp(normalPattern!);
@@ -219,4 +219,38 @@ test("软链、同步和 Plum 均包含公共配置且不安装用户补丁", ()
 			expect(matches(file), file).toBe(true);
 		expect(matches("snow_liandao.custom.yaml")).toBe(false);
 	}
+});
+
+test("经典方案与番外方案的测试入口分别指向同名用例", () => {
+	const commands = JSON.parse(read("scripts/package.json")).scripts;
+	for (const id of ["sanpin", "jiandao", "lanpin", "landao"])
+		expect(commands["test-" + id]).toBe(
+			"mira ../spec/snow_" + id + ".test.yaml",
+		);
+	expect(read("snow_landao_jianpin.schema.yaml")).toContain(
+		"snow_landao_jianpin.custom:/patch?",
+	);
+});
+
+test("发布仅给发布任务写权限，保留元书目录并排除非运行时词表", () => {
+	const workflow = read(".github/workflows/release.yml");
+	expect(workflow).toContain("\npermissions:\n  contents: read");
+	expect(workflow).toContain(
+		"  build:\n    permissions:\n      contents: write",
+	);
+	expect(workflow.match(/bun install --cwd scripts/g)).toHaveLength(1);
+	expect(workflow).toContain("snow-pinyin-skins-hamster.zip .)");
+	expect(workflow).toContain("snow_landao_bihua|snow_lanpin_bihua");
+	expect(workflow).toContain("build lua snow_*.fixed.txt");
+});
+
+test("Mira 缓存包含发行版与运行库，工作区不放二进制链接", () => {
+	const action = read(".github/actions/setup-mira/action.yml");
+	expect(action).toContain("getconf GNU_LIBC_VERSION");
+	expect(action).toContain("steps.paths.outputs.abi");
+	expect(action).not.toContain("$GITHUB_WORKSPACE/mira");
+	expect(read(".github/workflows/functional.yml")).not.toContain("./mira -C");
+	expect(read(".github/workflows/test.yml")).toContain(
+		"bun scripts/generate-connector-doc.ts --check",
+	);
 });

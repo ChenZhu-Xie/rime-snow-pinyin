@@ -40,6 +40,7 @@ export function scopeForFiles(
 }
 
 if (import.meta.main) {
+	let checkConnectorDoc = false;
 	let scope = { testsOnly: false, schemes };
 	const { EVENT_NAME, BASE_SHA, HEAD_SHA, TARGET_SCHEMA, TARGET_DEPLOY } =
 		process.env;
@@ -74,6 +75,8 @@ if (import.meta.main) {
 			.filter(Boolean);
 		scope = scopeForFiles(files, existsSync);
 		// 全量功能门禁已有此检查，纯文档或混合候选变更只补跑生成校验。
+		checkConnectorDoc =
+			scope.testsOnly && files.includes("docs/connector-trial.md");
 		if (scope.testsOnly && files.includes("docs/shengbi.md"))
 			execFileSync(
 				process.execPath,
@@ -83,7 +86,7 @@ if (import.meta.main) {
 				},
 			);
 	}
-	const output = `schemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
+	const output = `connector-doc=${checkConnectorDoc}\nschemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
 	if (process.env.GITHUB_OUTPUT)
 		appendFileSync(process.env.GITHUB_OUTPUT, output);
 	console.log(output);

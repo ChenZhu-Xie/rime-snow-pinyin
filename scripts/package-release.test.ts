@@ -39,6 +39,8 @@ test("完整版可独立安装十一套方案，内容等于主包叠加 extra",
 		expect(full[name]).toBe(data);
 	expect(full["snow_pinyin.tencent.dict.yaml"]).toBeDefined();
 	expect(full["lua/snow/snow.lua"]).toBeDefined();
+	expect(full["snow_lanpin.fixed.630.txt"]).toBeUndefined();
+	expect(extra["snow_lanpin.fixed.txt"]).toBeDefined();
 	expect(full["radical_pinyin.schema.yaml"]).toBeDefined();
 });
 

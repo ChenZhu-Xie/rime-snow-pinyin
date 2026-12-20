@@ -70,7 +70,7 @@ function run(
 	const dir = prepare(name, files, omitPackSources);
 	const temp = join(dir, "tmp");
 	mkdirSync(temp, { recursive: true });
-	const result = spawnSync(join(ROOT, "mira"), [join(dir, "smoke.test.yaml")], {
+	const result = spawnSync("mira", [join(dir, "smoke.test.yaml")], {
 		cwd: dir,
 		env: { ...process.env, TMPDIR: temp },
 		encoding: "utf8",

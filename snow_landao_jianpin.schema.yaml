@@ -60,7 +60,7 @@ speller:
 
 __patch:
   - patch
-  - snow_sipin.custom:/patch?
+  - snow_landao_jianpin.custom:/patch?
 
 patch:
   translator/prism: snow_landao_jianpin

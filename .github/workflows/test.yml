@@ -128,6 +128,11 @@ jobs:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_DEPLOY: ${{ inputs.deploy }}
         run: bun scripts/ci-scope.ts
+      - name: 单独核对大写连接文档
+        if: steps.scope.outputs.connector-doc == 'true'
+        run: |
+          bun install --cwd scripts --frozen-lockfile
+          bun scripts/generate-connector-doc.ts --check
   functional:
     name: 功能门禁
     needs: scope

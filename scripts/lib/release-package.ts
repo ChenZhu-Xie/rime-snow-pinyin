@@ -42,7 +42,7 @@ export function collectRimeFiles(
 	for (const name of new Set([...tracked, ...runtimeAssetFiles(source)])) {
 		if (
 			!(
-				/^snow_[^/]+\.(?:yaml|txt)$/.test(name) ||
+				/^snow_[^/]+\.(?:yaml|fixed\.txt)$/.test(name) ||
 				(name.startsWith("lua/") && !name.startsWith("lua/snow/bin/"))
 			)
 		)
