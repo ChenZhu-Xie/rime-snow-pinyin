@@ -3,6 +3,7 @@
 
 local snow = require "snow.snow"
 local short_character = require "snow.short_character"
+local short_codes_store = require "snow.short_codes"
 local shortcut_priority = require "snow.shortcut_priority"
 local shortcut_order = require "snow.shortcut_order"
 
@@ -14,6 +15,11 @@ local filter = {}
 ---@field long_word_pattern string|nil
 ---@field shortcut_owners ShortcutOwners|nil
 ---@field hard_short_codes table<string, string>|nil
+---@field short_state ShortCodesState|nil
+---@field user_dict LevelDb|nil
+---@field user_dict_name string|nil
+---@field is_21x21 boolean|nil
+---@field postpone_sbb_in_standard boolean|nil
 ---@field keep_standard_pairs boolean|nil
 ---@field known_short_pairs table<string, boolean>|nil
 ---@field publish_known boolean|nil
@@ -26,7 +32,14 @@ function filter.init(env)
   local id = env.engine.schema.schema_id
   env.publish_known = id ~= "snow_qingyun" and id ~= "snow_yipin"
   if config:get_string("word_length/layout") == "21x21" then
-    env.hard_short_codes = short_character.load_codes(env)
+    env.is_21x21 = true
+    env.postpone_sbb_in_standard = config.get_bool
+        and config:get_bool("translator/postpone_sbb_in_standard") or false
+    if config.get_bool and config:get_bool("translator/enable_schema_user_dict") and snow.get_db then
+      env.user_dict_name = config:get_string("translator/user_dict_name") or id
+      env.user_dict = snow.get_db(env.user_dict_name)
+    end
+    env.hard_short_codes, _, env.short_state = short_character.load_codes(env)
     if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
       env.shortcut_owners = shortcut_priority.load(id)
     end
@@ -122,10 +135,21 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
   end
   -- 历史首选的重排也不能把声笔字或声辅辅简词重新推回禁用路径的首位；
   -- 先确定实际展示首选，再记录码长，避免下一次补辅沿用错误的首选历史。
+  if env.is_21x21 then
+    local state = short_codes_store.resolve(env)
+    env.short_state = state
+    env.hard_short_codes = state.short_codes
+  end
   shortcut_order.protect(final_table, function(candidate)
-    return env.hard_short_codes ~= nil and short_character.needs_postponing(
-      candidate, input, env.engine.context, env.hard_short_codes)
-      or shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners)
+    if env.hard_short_codes ~= nil and short_character.needs_postponing(
+        candidate, input, env.engine.context, env.hard_short_codes, env.postpone_sbb_in_standard) then
+      return true
+    end
+    if env.short_state and env.short_state.removed_default_sbb
+        and env.short_state.removed_default_sbb[candidate.text] then
+      return false
+    end
+    return shortcut_priority.needs_postponing(candidate, input, env.engine.context, env.shortcut_owners)
   end, snow.placeholder)
   local first = final_table[1]
   record(first, input, env)
@@ -259,6 +283,14 @@ function filter.func(translation, env)
   end
   if not finalized then
     filter.finalize(postponed_candidates, regular_candidates, final_table, full_input, env)
+  end
+end
+
+---@param env PostponeEnv
+function filter.fini(env)
+  if env.user_dict then
+    env.user_dict = nil
+    if snow.release_db then snow.release_db(env.user_dict_name) end
   end
 end
 

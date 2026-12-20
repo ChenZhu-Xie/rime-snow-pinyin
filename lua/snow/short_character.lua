@@ -4,39 +4,40 @@
 local snow = require "snow.snow"
 local order = require "snow.shortcut_order"
 local shortcut_priority = require "snow.shortcut_priority"
+local short_codes_store = require "snow.short_codes"
 
 ---@class ShortCharacterEnv: Env
 ---@field short_codes table<string, string>
 ---@field abb_codes table<string, boolean>
+---@field short_state ShortCodesState|nil
+---@field user_dict LevelDb|nil
+---@field user_dict_name string|nil
+---@field postpone_sbb_in_standard boolean
 ---@field profile boolean
 ---@field shortcut_owners ShortcutOwners|nil
 
 local filter = {}
 
 ---@param env Env
----@return table<string, string>, table<string, boolean>
+---@return table<string, string>, table<string, boolean>, ShortCodesState
 function filter.load_codes(env)
-  ---@type table<string, string>
-  local short_codes = {}
-  ---@type table<string, boolean>
-  local abb_codes = {}
-  local dictionary = snow.read_dictionary(snow.get_dictionary_path(env))
-  for code, words in pairs(dictionary) do
-    if code:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]*$") and code:len() <= 3 and words[1]
-        and ((code:len() <= 2 and utf8.len(words[1]) == 1)
-          or (code:len() == 3 and (utf8.len(words[1]) == 1 or utf8.len(words[1]) >= 2 and utf8.len(words[1]) <= 4))) then
-      short_codes[words[1]] = code
-      if code:len() == 3 and utf8.len(words[1]) >= 2 and utf8.len(words[1]) <= 4 then abb_codes[code] = true end
-    end
-  end
-  return short_codes, abb_codes
+  local state = short_codes_store.resolve(env)
+  return state.short_codes, state.abb_codes, state
 end
 
 ---@param env ShortCharacterEnv
 function filter.init(env)
-  env.short_codes, env.abb_codes = filter.load_codes(env)
+  local schema = env.engine and env.engine.schema
+  local config = schema and schema.config
+  if config and config.get_bool and config:get_bool("translator/enable_schema_user_dict") and snow.get_db then
+    env.user_dict_name = config:get_string("translator/user_dict_name") or schema.schema_id
+    env.user_dict = snow.get_db(env.user_dict_name)
+  end
+  env.postpone_sbb_in_standard = config and config.get_bool
+      and config:get_bool("translator/postpone_sbb_in_standard") or false
+  env.short_codes, env.abb_codes, env.short_state = filter.load_codes(env)
   env.profile = os.getenv("SNOW_SHORT_PROFILE") == "1"
-  local id = env.engine.schema and env.engine.schema.schema_id
+  local id = schema and schema.schema_id
   if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
     env.shortcut_owners = shortcut_priority.load(id)
   end
@@ -46,17 +47,34 @@ end
 ---@param input string
 ---@param context Context
 ---@param short_codes table<string, string>
+---@param postpone_sbb_in_standard? boolean
 ---@return boolean
-function filter.needs_postponing(candidate, input, context, short_codes)
+function filter.needs_postponing(candidate, input, context, short_codes, postpone_sbb_in_standard)
   local text = candidate.text
   if (text == "的" or text == "了") and #input <= 2 then
     return true
   end
   local code = short_codes[text]
+  if code == nil or code == input then
+    return false
+  end
+  local text_len = utf8.len(text)
+  if text_len == 1 then
+    return true
+  end
   local pair = context:get_property("shape_status") == "initial_pair"
       or candidate.type == "initial_pair"
-  return code ~= nil and code ~= input and (utf8.len(text) == 1
-      or pair and input:len() >= 4)
+  if pair and input:len() >= 4 then
+    return true
+  end
+  local sbb_standard = postpone_sbb_in_standard
+      or (context.get_option and context:get_option("postpone_sbb_in_standard"))
+  if sbb_standard and code:len() == 3 and text_len and text_len >= 2 and text_len <= 4
+      and candidate.type ~= "sbb_word"
+      and input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") == nil then
+    return true
+  end
+  return false
 end
 
 ---@param segment Segment
@@ -65,23 +83,49 @@ function filter.tags_match(segment, env)
   return segment:has_tag("abc")
 end
 
+---@param candidate Candidate
+---@param input string
+---@param context Context
+---@param env ShortCharacterEnv
+---@return boolean
+local function shortcut_owner_postponed(candidate, input, context, env)
+  if not env.shortcut_owners then return false end
+  local state = env.short_state
+  if state and state.removed_default_sbb and state.removed_default_sbb[candidate.text] then
+    return false
+  end
+  return shortcut_priority.needs_postponing(candidate, input, context, env.shortcut_owners)
+end
+
 ---@param translation Translation
 ---@param env ShortCharacterEnv
 function filter.func(translation, env)
+  local state = short_codes_store.resolve(env)
+  env.short_state = state
+  env.short_codes = state.short_codes
+  env.abb_codes = state.abb_codes
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
   local started = env.profile and os.clock() or 0
   local examined, accepted = 0, 0
   order.stream(translation, function(candidate)
-    return filter.needs_postponing(candidate, input, context, env.short_codes)
-        or shortcut_priority.needs_postponing(candidate, input, context, env.shortcut_owners)
+    return filter.needs_postponing(candidate, input, context, env.short_codes, env.postpone_sbb_in_standard)
+        or shortcut_owner_postponed(candidate, input, context, env)
   end, function(candidate)
     if env.profile then examined = examined + 1 end
     local pinned = (candidate.comment or ""):find("📌", 1, true)
         or (candidate.comment or ""):find("📍", 1, true)
-    -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留。
-    local owner = env.shortcut_owners and env.shortcut_owners.words[candidate.text]
+    -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留；
+    -- SBB 声辅辅槽自由候选不受跨槽回收，方便用户翻页挑选并固顶。
+    local owner = nil
+    if not is_abb and env.shortcut_owners then
+      if state and state.sbb_by_word and state.sbb_by_word[candidate.text] then
+        owner = state.sbb_by_word[candidate.text]
+      elseif not (state and state.removed_default_sbb and state.removed_default_sbb[candidate.text]) then
+        owner = env.shortcut_owners.words[candidate.text]
+      end
+    end
     if owner and owner ~= input and input:len() <= 3 and not pinned
         and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair"
           or utf8.len(candidate.text) > 2) then
@@ -93,14 +137,25 @@ function filter.func(translation, env)
         and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
       return false
     end
-    -- 声辅辅的词长限制独立于让位；手动固顶仍可覆盖空槽与词长。
-    local allow = not is_abb or pinned ~= nil or env.abb_codes[input] == true and utf8.len(candidate.text) >= 2 and utf8.len(candidate.text) <= 4
+    -- 声辅辅的词长限制独立于让位；预建 SBB 候选与手动固顶放行，单字仍过滤。
+    local wlen = utf8.len(candidate.text)
+    local allow = not is_abb or pinned ~= nil
+        or candidate.type == "sbb_word"
+        or env.abb_codes[input] == true and wlen ~= nil and wlen >= 2 and wlen <= 4
     if env.profile and allow then accepted = accepted + 1 end
     return allow
   end)
   if env.profile then
     io.stderr:write(string.format("short_character profile input=%s examined=%d accepted=%d cpu_ms=%.3f\n",
       input, examined, accepted, (os.clock() - started) * 1000))
+  end
+end
+
+---@param env ShortCharacterEnv
+function filter.fini(env)
+  if env.user_dict then
+    env.user_dict = nil
+    if snow.release_db then snow.release_db(env.user_dict_name) end
   end
 end
 

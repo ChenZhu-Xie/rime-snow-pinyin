@@ -3,6 +3,7 @@
 -- 在编写过程中主要参考了露台和魔然的相关实现
 
 local snow = require "snow.snow"
+local short_codes = require "snow.short_codes"
 
 local processor = {}
 
@@ -11,6 +12,7 @@ local processor = {}
 ---@field dict_path string|nil
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string
+---@field is_21x21 boolean
 ---@field add_word string
 ---@field add_input string
 ---@field add_index integer
@@ -28,6 +30,7 @@ function processor.init(env)
   local config = env.engine.schema.config
   env.dict_path = snow.get_dictionary_path(env)
   env.dict = snow.acquire_tsv and snow.acquire_tsv(env.dict_path) or snow.read_dictionary(env.dict_path)
+  env.is_21x21 = config:get_string("word_length/layout") == "21x21"
   if config:get_bool("translator/enable_schema_user_dict") then
     -- 记下方案名，fini 时 engine.schema 已是新方案，见 snow.get_db 的注释
     env.user_dict_name = config:get_string("translator/user_dict_name") or env.engine.schema.schema_id
@@ -128,12 +131,72 @@ function processor.check_move(input, index, new_index, env)
   end
 end
 
+---@param input string
+---@param word string
+---@param env UserDictEnv
+---@param epoch number
+function processor.replace_exclusive_slot(input, word, env, epoch)
+  ---@type table<string, boolean>
+  local defaults = {}
+  ---@type string|nil
+  local default_first = nil
+  local entries = env.dict and env.dict[input]
+  if type(entries) == "string" then
+    for entry in entries:gmatch("[^%s]+") do
+      if not default_first then default_first = entry end
+      defaults[entry] = true
+    end
+  elseif type(entries) == "table" then
+    for _, entry in ipairs(entries) do
+      if not default_first then default_first = entry end
+      defaults[entry] = true
+    end
+  end
+  ---@type { key: string, word: string }[]
+  local existing = {}
+  local da = env.user_dict:query(input .. snow.separator)
+  if da then
+    for k in da:iter() do
+      local existing_word = k:match("\t(.+)$")
+      if existing_word then
+        existing[#existing + 1] = { key = k, word = existing_word }
+      end
+    end
+    ---@diagnostic disable-next-line: cast-local-type
+    da = nil
+  end
+  local disable_value = snow.format(snow.encode(epoch, snow.DISABLE_INDEX))
+  if word == default_first then
+    -- 固顶回默认首位时清空该槽用户覆盖，保持完全幂等。
+    for _, item in ipairs(existing) do
+      env.user_dict:update(item.key, disable_value)
+    end
+    snow.errorf("时间戳 %d：「%s」恢复 %s 默认首位", epoch, word, input)
+    return
+  end
+  local mask_value = snow.format(snow.encode(epoch, 0))
+  for default_word in pairs(defaults) do
+    if default_word ~= word then
+      env.user_dict:update(snow.key(input, default_word), mask_value)
+    end
+  end
+  for _, item in ipairs(existing) do
+    if item.word ~= word and not defaults[item.word] then
+      env.user_dict:update(item.key, disable_value)
+    end
+  end
+  env.user_dict:update(snow.key(input, word), snow.format(snow.encode(epoch, 1)))
+  snow.errorf("时间戳 %d：「%s」独占替换 %s 首位", epoch, word, input)
+end
+
 ---@param context Context
 ---@param index integer
 function processor.refresh_recover(context, index)
   context:refresh_non_confirmed_composition()
   local segment = context.composition:toSegmentation():back()
-  segment.selected_index = index - 1
+  if segment then
+    segment.selected_index = index - 1
+  end
 end
 
 ---@param env UserDictEnv
@@ -179,6 +242,7 @@ function processor.func(key_event, env)
       local epoch = snow.epoch()
       local value = snow.format(snow.encode(epoch, env.add_index))
       env.user_dict:update(key, value)
+      short_codes.invalidate(env.user_dict_name)
       snow.errorf("时间戳 %d：添加新词「%s」到 %s 候选 %d", epoch, word, env.add_input, env.add_index)
       env.add_input = ""
       context:set_option("add", false)
@@ -209,6 +273,13 @@ function processor.func(key_event, env)
   local epoch = snow.epoch()
 
   if key_event:eq(env.fix_key) then -- 固定/取消固定
+    local exclusive = env.is_21x21 and short_codes.is_exclusive_slot(input)
+    if exclusive and not processor.is_fixed(candidate) then
+      processor.replace_exclusive_slot(input, word, env, epoch)
+      short_codes.invalidate(env.user_dict_name)
+      processor.refresh_recover(context, 1)
+      return snow.kAccepted
+    end
     if index > snow.MAX_INDEX then
       snow.errorf("无法固定：%s 候选 %d 超过上限 %d", input, index, snow.MAX_INDEX)
       return snow.kAccepted
@@ -239,7 +310,8 @@ function processor.func(key_event, env)
       snow.errorf("时间戳 %d：「%s」固定 %s 候选 %d", epoch, word, input, index)
     end
     env.user_dict:update(key, value)
-    processor.refresh_recover(context, index)
+    short_codes.invalidate(env.user_dict_name)
+    processor.refresh_recover(context, exclusive and 1 or index)
     return snow.kAccepted
   elseif key_event:eq(env.add_key) then -- 添加新词
     local add_index = processor.get_first_available_index(env)
@@ -262,6 +334,7 @@ function processor.func(key_event, env)
     snow.errorf("时间戳 %d：「%s」在 %s 候选 %d → %d", epoch, word, input, index, index - 1)
     processor.check_move(input, index - 1, index, env)
     env.user_dict:update(key, value)
+    short_codes.invalidate(env.user_dict_name)
     processor.refresh_recover(context, index - 1)
     return snow.kAccepted
   elseif key_event:eq(env.down_key) then
@@ -272,6 +345,7 @@ function processor.func(key_event, env)
     snow.errorf("时间戳 %d：「%s」在 %s 候选 %d → %d", epoch, word, input, index, index + 1)
     processor.check_move(input, index + 1, index, env)
     env.user_dict:update(key, value)
+    short_codes.invalidate(env.user_dict_name)
     processor.refresh_recover(context, index + 1)
     return snow.kAccepted
   elseif key_event:eq(env.reset_key) then
@@ -285,6 +359,7 @@ function processor.func(key_event, env)
     ---@diagnostic disable-next-line: cast-local-type
     da = nil
     collectgarbage()
+    short_codes.invalidate(env.user_dict_name)
     snow.errorf("时间戳 %d：重置在 %s 的候选", epoch, input)
     processor.refresh_recover(context, index)
     return snow.kAccepted

@@ -18,6 +18,7 @@ on:
       - 'scripts/check-pinyin-dict.ts'
       - 'scripts/connector-shortcuts.test.ts'
       - 'scripts/generate-brackets.ts'
+      - 'scripts/generate-sbb-candidates.ts'
       - 'scripts/generate-layout-algebra.ts'
       - 'scripts/generate-liandao-mapping.ts'
       - 'scripts/generate-liandao-shortcut-owners.ts'

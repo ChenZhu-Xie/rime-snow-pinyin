@@ -59,6 +59,7 @@ engine:
   translators:
     - punct_translator
     - lua_translator@*snow.schema_menu*translator
+    - lua_translator@*snow.sbb_candidates
     - lua_translator@*snow.table_like*t12
     - lua_translator@*snow.table_like*jianpin
     - table_translator@stroke

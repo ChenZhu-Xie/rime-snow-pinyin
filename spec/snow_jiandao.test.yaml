@@ -177,9 +177,9 @@ deploy:
   short_aux_unpin:
     tests:
       - send: "bvv{Control+slash}"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "bvv"
-        assert: tostring(#cand) == "0"
+        assert: "#cand > 0 and cand[1].text ~= '∅' and not cand[1].comment:find('📌', 1, true)"
       - send: "bvv{BackSpace}"
         assert: cand[1].text == "比"
   shengbi_sentence:

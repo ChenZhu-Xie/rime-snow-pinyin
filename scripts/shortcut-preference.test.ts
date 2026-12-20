@@ -29,8 +29,14 @@ test("功能表达的资格与偏好来自同一份审阅数据，正交两维�
 	])
 		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 1.6 * 1.35, 8);
 	// 书面强前置：位置 1.6 × 非日常 1.0 = 1.6
-	for (const word of ["基于", "可供", "如不", "故而", "譬如"])
+	for (const word of ["基于", "可供", "如不", "故而", "譬如", "大幅"])
 		expect(shortcutScore(word, 100000)).toBeCloseTo(base100k * 1.6, 8);
+	expect(shortcutScore("大幅", 348545)).toBeGreaterThan(
+		shortcutScore("当中", 500316),
+	);
+	expect(shortcutScore("对方", 500677)).toBeGreaterThan(
+		shortcutScore("大幅", 348545),
+	);
 	expect(shortcutScore("似乎", 9999)).toBeCloseTo(
 		Math.sqrt(effectiveWordWeight(9999)),
 		8,

@@ -92,12 +92,14 @@ end
 ---@param segment Segment
 ---@param env TableLikeEnv
 function main.func(input, segment, env)
-  -- 道系的两个辅键在属性里，原生只会收到一个声母。只保留 fix 原有的
-  -- 前 100 项匹配及占位填充范围，其后的单字必被声辅辅词长过滤丢弃。
-  local bounded = env.shape_short_aux_bounded and env.engine.context:get_option("popping")
+  -- 道系声辅辅（声母＋两辅）由预建 sbb_candidates 直接提供二～四字词，
+  -- 跳过原生单声母桶查询，避免无谓扫描必被过滤的单字。
+  if env.shape_short_aux_bounded and env.engine.context:get_option("popping")
       and input:match("^[bpmfdtnlgkhjqxzcsrywe]$")
-      and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") ~= nil
-  translate(input, segment, env, false, nil, nil, nil, bounded and 100 or nil)
+      and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") ~= nil then
+    return
+  end
+  translate(input, segment, env, false)
 end
 
 ---@param env TableLikeEnv

@@ -69,4 +69,9 @@ marginal-syllables *args:
     just general-fixed {{args}}
     bun scripts/generate-shenyun-letters.ts {{args}}
     bun scripts/generate-radical-codes.ts {{args}}
+    bun scripts/generate-sbb-candidates.ts {{args}}
     bun scripts/generate-keymaps.ts {{args}}
+
+# 只读审阅声辅辅候选及避重码收益
+audit-sbb *args:
+    bun scripts/audit-sbb-candidates.ts {{args}}

@@ -182,6 +182,7 @@ dbf	对不起	4
 df	地方	3
 dF	当前	3
 dfa	对方	3
+dfae	大幅	4
 dfao	道歉	4
 dfau	第七	4
 dfe	的确	3

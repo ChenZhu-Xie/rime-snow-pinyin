@@ -26,4 +26,5 @@ sync/
 
 # Rebuilt by scripts/prepare-runtime-assets.ts and distributed in install packages.
 /lua/snow/brackets/*.txt
+/lua/snow/sbb_candidates/*.txt
 /lua/snow/connectors/*.txt

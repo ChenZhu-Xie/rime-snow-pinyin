@@ -62,6 +62,7 @@ engine:
   translators:
     - punct_translator
     - lua_translator@*snow.schema_menu*translator
+    - lua_translator@*snow.sbb_candidates
     - lua_translator@*snow.table_like*main
     # 简拼留在 abc 段内查询，避免第三个声母触发 recognizer/affix 重分段。
     - lua_translator@*snow.table_like*jianpin
