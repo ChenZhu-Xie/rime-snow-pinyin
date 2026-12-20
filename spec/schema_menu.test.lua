@@ -20,8 +20,12 @@ end
 local unavailable_schemas = {}
 local schema_list = {}
 local modes = {}
+-- Config 只借用原生 Schema 的数据。弱引用模拟绑定层不会替调用方保活 Schema。
+local default_owner = setmetatable({}, { __mode = "v" })
 local default_config = {
   get_list_size = function(_, path)
+    collectgarbage("collect")
+    assert(default_owner[1], "读取方案列表时默认 Schema 已被回收")
     assert(path == "schema_list")
     return #schema_list
   end,
@@ -41,7 +45,11 @@ local default_config = {
   get_bool = function(_, path) return modes[path] end,
 }
 function Schema(schema_id)
-  if schema_id == ".default" then return { config = default_config } end
+  if schema_id == ".default" then
+    local schema = { config = default_config }
+    default_owner[1] = schema
+    return schema
+  end
   return {
     schema_id = schema_id,
     config = { get_string = function(_, path)
@@ -224,6 +232,8 @@ assert(menu.processor.func(KeyEvent("Escape"), processor_env) == 1 and context.i
 
 local translator_env = { engine = engine }
 menu.translator.init(translator_env)
+collectgarbage("collect")
+assert(not default_owner[1], "读取结束后不应常驻默认 Schema")
 
 -- 西文模式下 F4 与 Ctrl+` 必须放行给前台应用，不得打开选单或篡改 ascii_mode。
 for _, open_key in ipairs({ "F4", "Control+grave" }) do
