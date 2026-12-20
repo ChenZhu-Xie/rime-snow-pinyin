@@ -30,10 +30,11 @@ local function candidate(text, length, learned, fixed)
 end
 
 local segment = { start = 0, _end = 0, has_tag = function() return true end }
+local shape_input = ""
 local context = {
   input = "",
   caret_pos = 0,
-  get_property = function() return "" end,
+  get_property = function(_, name) return name == "shape_input" and shape_input or "" end,
   get_option = function() return true end,
   composition = { toSegmentation = function()
     return { back = function() return segment end }
@@ -55,8 +56,9 @@ local function translation(candidates)
   end }
 end
 
-local function apply_postpone(input, candidates)
+local function apply_postpone(input, candidates, shape)
   context.input = input
+  shape_input = shape or ""
   context.caret_pos = #input
   segment._end = #input
   local output = {}
@@ -65,8 +67,8 @@ local function apply_postpone(input, candidates)
   return output
 end
 
-local function apply_pipeline(input, candidates)
-  return apply_postpone(input, learned_priority.prioritize(candidates, {}, {}, #input))
+local function apply_pipeline(input, candidates, shape)
+  return apply_postpone(input, learned_priority.prioritize(candidates, {}, {}, #input), shape)
 end
 
 -- 试查继承后置顺序，但不得修改真实记录；包括清理较长记录和记录新首选。
@@ -133,5 +135,47 @@ apply_postpone("wrj", { short, candidate("引进", 3) })
 env.shortcut_owners = { words = {}, codes = {}, costs = {}, easy_words = { ["因为"] = "w[" } }
 result = apply_postpone("wrjw", { candidate("因为", 4), candidate("引进", 4) })
 assert(result[1].text == "因为", "[ 默认候选不再覆盖标准码与 ABA 历史隔离规则")
+
+-- 键道 fk→fko：「只」须给 fo 让位，但不能因此把旧首选「之」重新抬回首位。
+env.known_candidates, env.known_short_pairs = {}, nil
+env.keep_standard_pairs, env.shortcut_owners = false, nil
+env.hard_short_codes = { ["只"] = "fo" }
+apply_pipeline("fk", { candidate("之", 2, false, true), candidate("只", 2) })
+result = apply_pipeline("fk", {
+  candidate("之", 2), candidate("只", 2), candidate("痣", 2), candidate("吱", 2),
+}, "o")
+assert(result[1].text == "痣" and result[2].text == "之" and result[3].text == "只",
+  "有合格的新候选时，简码让位不能恢复已后置的旧首选")
+assert(env.known_candidates["痣"] == 3 and env.known_candidates["之"] == 2,
+  "必须记录最终展示的新首选，保留旧首选的原始码长")
+
+env.known_candidates = { ["之"] = 2 }
+result = apply_pipeline("fk", { candidate("之", 2), candidate("只", 2) }, "o")
+assert(result[1].text == "之", "没有合格的新候选时，仍应回退到无需简码让位的旧首选")
+
+env.known_candidates = { ["这"] = 1 }
+result = apply_pipeline("fk", {
+  candidate("之", 2, false, true), candidate("只", 2), candidate("纸", 2),
+})
+assert(result[1].text == "之" and result[2].text == "只" and result[3].text == "纸",
+  "首位已固顶时，不应额外调整其后的自由候选顺序")
+
+-- 声声补辅和易记词让位也使用相同合同，不限于单字声辅。
+env.hard_short_codes = nil
+env.shortcut_owners = { words = { ["地方"] = "df" }, codes = {}, costs = { ["地方"] = 3 } }
+env.known_candidates = { ["电费"] = 3 }
+local words = { candidate("电费", 4), candidate("地方", 4), candidate("答复", 4) }
+for _, word in ipairs(words) do word.type = "initial_pair" end
+result = apply_postpone("dfii", words)
+assert(result[1].text == "答复" and result[2].text == "电费" and result[3].text == "地方",
+  "声声补辅的新首选不能被简词让位后的历史首选挡住")
+
+env.shortcut_owners = { words = {}, codes = {}, costs = {}, easy_words = { ["人人"] = "r]" } }
+env.known_candidates = { ["仁人"] = 4 }
+result = apply_postpone("rdrdu", {
+  candidate("仁人", 5), candidate("人人", 5), candidate("任人", 5),
+})
+assert(result[1].text == "任人" and result[2].text == "仁人" and result[3].text == "人人",
+  "易记词跨标准码让位时也必须优先选择合格的新候选")
 
 print("postpone-learning.test.lua: ok")

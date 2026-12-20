@@ -322,4 +322,30 @@ do
   h.cleanup()
 end
 
+-- 用合成候选隔离排序契约：一简字让位与历史后置必须共同选择新首选，
+-- 下游再次运行 shortcut_priority 后也不能把旧首选抬回来。
+for _, schema in ipairs({ "snow_hedao", "snow_hepin", "snow_huandao" }) do
+  local h = make_harness(schema, false)
+  local code = "wov"
+  h.pp_env.engine.context.input = code
+  h.pp_env.known_candidates = { ["甲"] = 2 }
+  local output = {}
+  yield = function(c) output[#output + 1] = c end
+  postpone.finalize(
+    { Candidate("phrase", 0, 3, "甲", "") },
+    { Candidate("phrase", 0, 3, "我", ""), Candidate("phrase", 0, 3, "乙", "") },
+    { Candidate("", 0, 3, "∅", ""), Candidate("", 0, 3, "∅", ""), Candidate("", 0, 3, "∅", "") },
+    code, h.pp_env
+  )
+  local final, index = {}, 0
+  yield = function(c) final[#final + 1] = c end
+  shortcut_priority.func({ iter = function() return function()
+    index = index + 1
+    return output[index]
+  end end }, h.sp_env)
+  assert(final[1].text == "乙" and h.pp_env.known_candidates["乙"] == 3,
+    schema .. ": 后置器必须使用与下游一致的一简归属，并记录实际展示的新首选")
+  h.cleanup()
+end
+
 print("shenyun-ss-ssb-pin.test.lua: 21x26 SS/SSB independent exclusive replacement & hot sync passed")
