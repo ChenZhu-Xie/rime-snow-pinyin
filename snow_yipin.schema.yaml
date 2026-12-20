@@ -399,6 +399,8 @@ patch:
     - name: fixed_import
       states: [导入固顶, 导入固顶]
       reset: 0
+  # 打开后由下方原生绑定翻页，默认保留方括号定字。
+  key_binder/bracket_paging: false
   key_binder/bindings/+:
     - { when: always, accept: "Control+q", toggle: unicode }
     - { when: composing, accept: bracketright, send: Page_Down }

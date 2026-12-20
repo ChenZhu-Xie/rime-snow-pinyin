@@ -61,7 +61,9 @@ patch:
 冰雪四拼、冰雪三拼和冰雪键道可用 `u` 引导部件全拼反查，例如输入 `uwangyan` 查「琰」（王＋炎），候选旁显示 `yan3`；冰雪清韵用反引号引导，例如 `` `wangyan ``。此入口同时保留原有笔画反查，冰雪清韵还可查拼音。部件词库来自 [rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin)，发布包已包含所需文件。
 
 > [!TIP]
-> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须安装桌面 helper，详见[快捷键表](docs/desktop-shortcuts.md)。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部两行说明下方。
+> **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。** 中文模式下，输入过程中也能查看，再按一次隐藏；macOS 使用 Control（⌃）。全部十一套方案支持，须另装[可选桌面工具](docs/keymaps.md)，详见[快捷键表](docs/desktop-shortcuts.md)。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部两行说明下方。
+
+冰雪一拼默认用方括号定字。如需沿用上游的方括号翻页，在 `snow_yipin.custom.yaml` 的 `patch` 下设置 `key_binder/bracket_paging: true`，重新部署后用「[」向前翻页、「]」向后翻页。
 
 ## 手机皮肤
 
