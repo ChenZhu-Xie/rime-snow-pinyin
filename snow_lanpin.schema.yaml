@@ -9,7 +9,7 @@ schema:
   version: "0.3.14"
   author:
     - 谭淞宸 <i@tansongchen.com>
-    - 谢尘竹 <chzh_xie@foxmail.com>
+    - 谢尘竹 <crystal@xczphysics.com>
   description: |
     带调拼音词顶功输入方案
     双拼编码：10aaf1dda23f 21×21（M=41、D=2、V=5，QZ/ZQ 空桶）
