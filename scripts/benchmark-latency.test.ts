@@ -11,6 +11,60 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT } from "./lib/paths";
+import { LATENCY_CASES, SCHEMA_NAMES } from "./data/latency-cases";
+import {
+	evaluateLatencyBudget,
+	type LatencyReport,
+} from "./lib/latency-budget";
+import { formatLatencySummary } from "./summarize-latency";
+
+test("十一套方案统一执行上游严格预算，逐项报告最小余量", () => {
+	const summary: LatencyReport["summary"] = {};
+	const base = { n: 199, p50: 5, p95: 12, p99: 20, max: 45 };
+	for (const schema of Object.keys(SCHEMA_NAMES)) {
+		summary[schema + "/repeat/feedback"] = { ...base };
+		summary[schema + "/first/feedback"] = { ...base };
+		for (const scenario of LATENCY_CASES[schema]) {
+			const key = schema + "/repeat/" + scenario.id + "/";
+			summary[key + "feedback"] = { ...base };
+			const keys = scenario.keys.match(/\{[^{}]+\}|[^{}]/g) ?? [];
+			keys.forEach((k, i) => {
+				summary[key + "event:" + i + ":" + k] = { ...base };
+			});
+		}
+	}
+	const report = {
+		summary,
+		metadata: {
+			rounds: 200,
+			ref: "working-tree",
+			platform: "linux",
+			arch: "x64",
+			commit: "test",
+			casesSha256: new Bun.CryptoHasher("sha256")
+				.update(JSON.stringify(LATENCY_CASES))
+				.digest("hex"),
+		},
+	};
+	const feedback = summary["snow_qingyun/repeat/feedback"];
+	const event = summary["snow_huandao/repeat/dedup-shortcut-four/event:3:a"];
+	feedback.p50 = 9.5;
+	event.p99 = 40;
+	expect(evaluateLatencyBudget(report).failures).toEqual([]);
+	const rendered = formatLatencySummary(report);
+	expect(rendered).toContain("冰雪清韵 | 9.50 | 10 | 0.50 | 余量偏小");
+	expect(rendered).toContain("event:3:a | 40.00 | 50 | 10.00 | 正常");
+	Object.assign(feedback, { p50: 10, p95: 25, p99: 50 });
+	summary["snow_hepin/first/feedback"].max = 100;
+	summary["snow_huandao/repeat/dedup-shortcut-four/feedback"].p99 = 50;
+	event.p99 = 50.63;
+	const { failures, peaks } = evaluateLatencyBudget(report);
+	expect(failures).toHaveLength(6);
+	expect(peaks.size).toBe(6);
+	expect(formatLatencySummary(report)).toContain(
+		"event:3:a | 50.63 | 50 | -0.63 | 超限或触线",
+	);
+});
 
 test.skipIf(process.platform === "win32")(
 	"初始化失败时等待控制台结束，保留错误及退出前的日志",
