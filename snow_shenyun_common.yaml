@@ -51,7 +51,9 @@ engine:
     - lua_translator@*snow.history
   filters:
     - lua_filter@*snow.placeholder
+    - lua_filter@*snow.bihua
     - reverse_lookup_filter@lookup_pinyin
+    - reverse_lookup_filter@lookup_shenyun
     - lua_filter@*snow.length_balance
     # 暂停简体原字优先排序；保留源码，取消注释即可恢复。
     # - lua_filter@*snow.simplified
