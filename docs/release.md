@@ -2,6 +2,12 @@
 
 发布由 [release.yml](../.github/workflows/release.yml) 执行，必须通过十一套方案的双内核功能门禁、性能门禁和桌面键位图 helper 构建。
 
+## 发布范围
+
+GitHub 发布任务写入当前仓库。上游 `rimeinn/rime-snow-pinyin` 推送标签时走 GitHub 发布流程，无需配置 Gitee。只有 `ChenZhu-Xie/rime-snow-pinyin` 可手动指定既有标签覆盖附件和执行 Gitee 镜像任务。其他仓库不执行发布任务。日常推送 `send_prepare` 不会发布。
+
+超越方案和主题的 `info.yaml` 取 Actions 的 `GITHUB_REPOSITORY` 生成项目链接。本地未指定时沿用 fork 地址。本地试包使用单独的输出目录。
+
 ## 通用包
 
 - `snow-pinyin.zip`：原有五套方案、公共词典、反查依赖、共享 Lua 运行库，可独立安装。
@@ -22,19 +28,21 @@
 bun install --cwd scripts --frozen-lockfile
 bun scripts/prepare-runtime-assets.ts
 bun test ./scripts/package-release.test.ts ./scripts/package-chaoyue.test.ts ./scripts/publish-gitee-release.test.ts ./scripts/workflows.test.ts
-bun scripts/package-release.ts
+bun scripts/package-release.ts --output-dir=output/release-check
 ```
 
-本地产物位于忽略的 `output/release-packages/`。正式发布使用 `--helper-dir=output/desktop-bin --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper 和 Windows launcher DLL；它们仅打入独立的 optional/snow-pinyin-desktop.zip，随 Actions 构件提供，不进入双端八个发布附件。安装见[桌面键位图](keymaps.md)。本地试包不替代正式附件。
+上述试包位于忽略的 `output/release-check/`。正式发布使用 `--helper-dir=output/desktop-bin --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper 和 Windows launcher DLL；它们仅打入独立的 optional/snow-pinyin-desktop.zip，随 Actions 构件提供，不进入双端八个发布附件。安装见[桌面键位图](keymaps.md)。本地试包不替代正式附件。
 
 `lua/snow/brackets/*.txt`、`lua/snow/connectors/*.txt` 是从已跟踪词典和生成器重建的运行时索引，只随安装包分发，不进入 Git。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失时生成相应索引。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
+
+## 本 fork 的版本与发布约定
 
 版本号只由 `bun scripts/version.ts <版本>` 更新。发布前获取上游标签，沿用上游最新标签，不独立递增。发布仅推送本 fork 的 GitHub 与 Gitee；每次推送前运行 `git swap auto`，使用显式 SSH URL，推送后确认两端提交一致。正式发布应逐项下载两端八个附件并核对哈希。
 
 每次发布或补传完整版后，在本机固定保留 `output/release-packages/snow-pinyin-full.zip`，作为最新正式完整版的唯一副本。CI 发布也要将正式附件下载回本机；确认新包与 GitHub、Gitee 两端的 SHA-256 一致后，用新包替换旧包，清理本次临时 full 副本，不保留带日期或版本后缀的历史完整版。新包下载或核验失败时保留旧包，排除故障后再替换。
 
-## 双端 CI 发布
+## 本 fork 的双端 CI 发布
 
 标签推送及手动指定 `release_tag` 的发布流程均将同一批八个 ZIP 上传到 GitHub `ChenZhu-Xie/rime-snow-pinyin` 与 Gitee `xie-chenzhu/rime-snow-pinyin`，其中包含新增的完整版。GitHub 仍使用工作流自带的 `GITHUB_TOKEN`；Gitee 使用本 fork 的 Actions secret `GITEE_TOKEN`，需具备目标仓库 Release 与附件的读写权限。未配置时发布明确失败，不静默跳过 Gitee。
 
-Gitee 复用 GitHub Release 的标签、标题和正文；不存在则创建，已存在则更新并只替换同名附件，保留其他附件和 Release。标签须按原流程推送到两端，手动重建附件不移动标签。GitHub 上传成功后调用 `bun scripts/publish-gitee-release.ts`，从 GitHub Release 读取元数据，上传当前构建的同一批文件并下载核对 SHA-256。
+Gitee 复用 GitHub Release 的标签、标题和正文；不存在则创建，已存在则更新并只替换同名附件，保留其他附件和 Release。标签须按原流程推送到两端，手动重建附件不移动标签。GitHub 上传成功后，构建任务将同批八个 ZIP 暂存为 `gitee-release-assets`，保留三天。独立的 `mirror` 任务只拥有 GitHub 内容读取权限，只有同步步骤接收 `GITEE_TOKEN`。脚本先对照 GitHub Release 核验全部八份附件的 SHA-256，全部匹配后再更新 Gitee，逐个回下载验证。上传过程中失败时，Gitee 可能只有部分附件更新。暂存构件仍有效时可单独补跑失败任务，无需重发 GitHub Release。

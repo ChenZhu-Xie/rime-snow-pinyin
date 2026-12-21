@@ -5,6 +5,7 @@ import { load } from "js-yaml";
 import { schemes } from "./ci-scope";
 import { collectChaoyueFiles, validateChaoyueFiles } from "./package-chaoyue";
 import { ROOT } from "./lib/paths";
+import { releaseSourceUrl } from "./lib/release-source";
 import { VERSION } from "./version";
 
 const files = collectChaoyueFiles(ROOT);
@@ -15,6 +16,7 @@ test("超越包根目录有注册文件、十一套生产方案及完整依赖�
 	const config = load(strFromU8(files["default.yaml"])) as any;
 	const info = load(strFromU8(files["info.yaml"])) as any;
 	expect(info.version).toBe(VERSION);
+	expect(info.url).toBe(releaseSourceUrl());
 	expect(info.use_theme.default).toBe("themes/default");
 	expect(config.config_version).toBe("2026-12-21-1");
 	expect(config.switcher.save_options).toEqual([

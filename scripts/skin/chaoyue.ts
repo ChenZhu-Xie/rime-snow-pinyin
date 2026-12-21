@@ -4,6 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { strToU8, unzipSync, zipSync, type Zippable } from "fflate";
 import { dump, load } from "js-yaml";
 import { rootPath } from "../lib/paths";
+import { releaseSourceUrl } from "../lib/release-source";
 import { VERSION } from "../version";
 import { qwerty, shufu } from "./layouts";
 import { keymapSchemes } from "./keymaps";
@@ -638,7 +639,7 @@ export function generateChaoyueSkin(
 				version: VERSION,
 				description: "冰雪拼音鸿蒙超越主题，含九宫格及九张键位图",
 				preview: "res/demo-light.png",
-				url: "https://github.com/ChenZhu-Xie/rime-snow-pinyin",
+				url: releaseSourceUrl(),
 			},
 			{ lineWidth: -1 },
 		),

@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { load } from "js-yaml";
+import { releaseSourceUrl } from "./lib/release-source";
 import { ROOT } from "./lib/paths";
 
 const read = (file: string) =>
@@ -93,25 +95,69 @@ test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	);
 });
 
-test("主包、extra、完整版及三前端皮肤随八个附件同步到明确的双端 fork", () => {
+test("上游仅允许标签发布，手动覆盖和 Gitee 同步限指定 fork", () => {
 	const workflow = read(".github/workflows/release.yml");
-	expect(workflow).toContain(
-		"if: github.repository == 'ChenZhu-Xie/rime-snow-pinyin'",
+	const { jobs, on } = load(workflow) as {
+		on: { push: { tags: string[] }; workflow_dispatch: unknown };
+		jobs: Record<
+			string,
+			{
+				if: string;
+				needs: string;
+				steps: {
+					uses?: string;
+					if?: string;
+					with?: Record<string, string>;
+					env?: Record<string, string>;
+					run?: string;
+				}[];
+			}
+		>;
+	};
+	expect(on.push.tags).toEqual(["*"]);
+	expect(on.workflow_dispatch).toBeDefined();
+	const fork = "github.repository == 'ChenZhu-Xie/rime-snow-pinyin'";
+	expect(jobs.build.if).toBe(
+		fork +
+			" || (github.repository == 'rimeinn/rime-snow-pinyin' && github.event_name == 'push' && github.ref_type == 'tag')",
 	);
+	expect(jobs.mirror.needs).toBe("build");
+	expect(jobs.mirror.if).toBe(fork);
+	expect(jobs.mirror).not.toHaveProperty("permissions");
+	expect(JSON.stringify(jobs.build)).not.toContain("GITEE_TOKEN");
+	expect(workflow.match(/secrets\.GITEE_TOKEN/g)).toHaveLength(1);
+	const staged = jobs.build.steps.find(
+		(step) => step.with?.name === "gitee-release-assets",
+	);
+	expect(staged?.if).toBe(fork);
+	expect(staged?.uses).toStartWith("actions/upload-artifact@");
+	expect(staged?.with?.path).toBe("snow-pinyin*.zip");
+	const download = jobs.mirror.steps.find(
+		(step) => step.with?.name === "gitee-release-assets",
+	);
+	expect(download?.uses).toStartWith("actions/download-artifact@");
+	const publish = jobs.mirror.steps.at(-1);
+	expect(publish?.run).toBe("bun scripts/publish-gitee-release.ts");
+	expect(publish?.env?.GITEE_TOKEN).toBe("${{ secrets.GITEE_TOKEN }}");
+	expect(publish?.env?.RELEASE_DIRECTORY).toBe("output/gitee-release");
+	expect(download?.with?.path).toBe(publish?.env?.RELEASE_DIRECTORY);
 	expect(workflow).toContain('file: "*.zip"');
 	expect(workflow).toContain(
 		"cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .",
 	);
-	expect(workflow).toContain("GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}");
-	expect(
-		workflow.indexOf("bun scripts/publish-gitee-release.ts"),
-	).toBeGreaterThan(workflow.indexOf('gh release upload "$RELEASE_TAG"'));
 	expect(read(".github/workflows/functional.yml")).toContain(
 		"scripts/publish-gitee-release.test.ts",
 	);
 	expect(read(".github/workflows/test.yml")).toContain(
 		"scripts/publish-gitee-release*.ts",
 	);
+});
+
+test("超越安装包和主题链接随构建仓库切换", () => {
+	for (const owner of ["rimeinn", "ChenZhu-Xie"])
+		expect(releaseSourceUrl(owner + "/rime-snow-pinyin")).toBe(
+			"https://github.com/" + owner + "/rime-snow-pinyin",
+		);
 });
 
 test("发布使用经双内核与缺分包验证的同一个超越预编译包", () => {
@@ -142,7 +188,7 @@ test("发布使用经双内核与缺分包验证的同一个超越预编译包",
 	expect(read(".github/workflows/test.yml")).toContain("config/chaoyue/**");
 });
 
-test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
+test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () => {
 	const workflow = read(".github/workflows/test.yml");
 	expect(workflow).toContain("pull_request:");
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");

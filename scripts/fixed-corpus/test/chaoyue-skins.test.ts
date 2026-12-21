@@ -2,8 +2,9 @@ import { beforeAll, expect, test } from "bun:test";
 import { uppercaseDetailPages } from "../../lib/keymap-uppercase";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { strToU8, unzipSync } from "fflate";
-import { dump } from "js-yaml";
+import { strFromU8, strToU8, unzipSync } from "fflate";
+import { releaseSourceUrl } from "../../lib/release-source";
+import { dump, load } from "js-yaml";
 import { rootPath } from "../../lib/paths";
 import { skinCatalog } from "../../skin/catalog";
 import {
@@ -40,6 +41,10 @@ test("七款独立主题及合集均可回读，主题内不夹带方案或全�
 	).toEqual(skinCatalog.map((skin) => `${skin.id}.zip`).sort());
 	for (const skin of skins) {
 		const files = unzipSync(archives[`${skin.id}.zip`]);
+		const info = load(strFromU8(files[`${skin.id}/info.yaml`])) as {
+			url: string;
+		};
+		expect(info.url).toBe(releaseSourceUrl());
 		const theme = validateChaoyueTheme(files, skin.id);
 		expect(theme).toEqual(skin.theme);
 		expect(

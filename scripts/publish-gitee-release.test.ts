@@ -95,6 +95,7 @@ function fixture(
 	};
 	return {
 		args: {
+			repository: "ChenZhu-Xie/rime-snow-pinyin",
 			tag: github.tag_name,
 			token: "test-token",
 			githubToken: "github-token",
@@ -157,6 +158,22 @@ test("GitHub 或 Gitee 下载内容与本地不同均失败", async () => {
 		const { args } = fixture(options);
 		await expect(publishGiteeRelease(args)).rejects.toThrow("SHA-256 不匹配");
 	}
+});
+
+test("上游、其他仓库和来源不明的请求均不访问镜像", async () => {
+	const { args, calls } = fixture();
+	for (const repository of ["rimeinn/rime-snow-pinyin", "other/repo", ""])
+		await expect(publishGiteeRelease({ ...args, repository })).rejects.toThrow(
+			"指定 GitHub fork",
+		);
+	expect(calls).toHaveLength(0);
+});
+
+test("GitHub 最后一份附件不一致时也不修改 Gitee", async () => {
+	const { args, calls } = fixture({ existing: true });
+	writeFileSync(join(args.directory, RELEASE_ASSET_NAMES.at(-1)!), "其他批次");
+	await expect(publishGiteeRelease(args)).rejects.toThrow("SHA-256 不匹配");
+	expect(calls.every((call) => call.method === "GET")).toBe(true);
 });
 
 test("缺少 token 或 full 附件时在远端变更前失败", async () => {
