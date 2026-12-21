@@ -5730,6 +5730,7 @@
         "yvo": "以为",
         "yvu": "一条",
         "yvv": "由于",
+        "zaa": "在建",
         "zai": "总量",
         "zao": "再次",
         "zau": "最后",
@@ -6140,9 +6141,7 @@
         "高考": "gku",
         "龟壳": "gkv"
       },
-      "vacantWordCodes": [
-        "zaa"
-      ]
+      "vacantWordCodes": []
     }
   }
 }
