@@ -12,17 +12,17 @@
 
 | 方案 | 特点 | schema_id |
 | --- | --- | --- |
-| 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | [`snow_sipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_sipin.schema.yaml) |
-| 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | [`snow_sanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_sanpin.schema.yaml) |
-| &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | [`snow_lanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_lanpin.schema.yaml) |
-| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | [`snow_hepin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_hepin.schema.yaml) |
-| 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | [`snow_yipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_yipin.schema.yaml) |
-| 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | [`snow_jiandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_jiandao.schema.yaml) |
-| &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | [`snow_landao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_landao.schema.yaml) |
-| &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | [`snow_liandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_liandao.schema.yaml) |
-| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_hedao.schema.yaml) |
-| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_huandao.schema.yaml) |
-| 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send_prepare/snow_qingyun.schema.yaml) |
+| 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | [`snow_sipin`](./snow_sipin.schema.yaml) |
+| 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | [`snow_sanpin`](./snow_sanpin.schema.yaml) |
+| &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | [`snow_lanpin`](./snow_lanpin.schema.yaml) |
+| &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | [`snow_hepin`](./snow_hepin.schema.yaml) |
+| 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | [`snow_yipin`](./snow_yipin.schema.yaml) |
+| 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | [`snow_jiandao`](./snow_jiandao.schema.yaml) |
+| &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | [`snow_landao`](./snow_landao.schema.yaml) |
+| &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | [`snow_liandao`](./snow_liandao.schema.yaml) |
+| &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](./snow_hedao.schema.yaml) |
+| &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | [`snow_huandao`](./snow_huandao.schema.yaml) |
+| 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](./snow_qingyun.schema.yaml) |
 
 > [!NOTE]
 > 🌺 标记兰系，🪽 标记鹤系，🎵 表示声调合入双拼第二码。
@@ -35,7 +35,7 @@
 
 ## 下载安装
 
-发布包已包含连接索引。直接从源码或通过 Plum 安装时，请在源码根目录运行 `bun scripts/prepare-runtime-assets.ts`，将生成的 `lua/snow/brackets/`、`lua/snow/sbb_candidates/` 和 `lua/snow/connectors/` 放入用户目录下的同名路径，再重新部署。缺少单字连接索引时，相关方案会跳过 `[` 连接，保留原有输入。使用 `bun scripts/link.ts link` 或 `sync` 时会自动生成索引。
+发布包已包含连接索引。直接从源码或通过 Plum 安装时，请先在源码根目录运行 `bun install --cwd scripts --frozen-lockfile`，再运行 `bun scripts/prepare-runtime-assets.ts`。将生成的 `lua/snow/brackets/`、`lua/snow/sbb_candidates/`、`lua/snow/connectors/` 和 `lua/snow/connector_firsts/` 放入用户目录下的同名路径，再重新部署。缺少单字连接索引时，相关方案会跳过 `[` 连接，保留原有输入。使用 `bun scripts/link.ts link` 或 `sync` 时会自动生成索引。
 
 1. 安装所在平台的 Rime 前端，例如 Windows 小狼毫、macOS 或 Linux 小企鹅、iOS 或 Android 元书、Android 同文、HarmonyOS 超越输入法；下载入口见[使用文档](https://input.tansongchen.com/#下载安装)。
 2. 从[发布页面](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。
@@ -63,7 +63,7 @@ patch:
 
 冰雪一拼默认用方括号定字。如需沿用上游的方括号翻页，在 `snow_yipin.custom.yaml` 的 `patch` 下设置 `key_binder/bracket_paging: true`，重新部署后用「[」向前翻页、「]」向后翻页。
 
-习惯原有五套方案编辑键的用户可按[上游快捷键与旧固顶迁移](docs/upstream-compatibility.md)按方案启用兼容配置，保留本仓库的布局和简码。
+习惯原有五套方案编辑键的用户可参照[上游快捷键与旧固顶迁移](docs/upstream-compatibility.md)，为所选方案启用兼容配置。此设置保留当前布局、标点和简码，并关闭桌面浮窗按键。冰雪三拼、冰雪键道的旧手动固顶需另行核对编码后导入。
 
 ## 手机皮肤
 

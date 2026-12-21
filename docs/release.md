@@ -33,7 +33,7 @@ bun scripts/package-release.ts --output-dir=output/release-check
 
 上述试包位于忽略的 `output/release-check/`。正式发布使用 `--helper-dir=output/desktop-bin --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper 和 Windows launcher DLL；它们仅打入独立的 optional/snow-pinyin-desktop.zip，随 Actions 构件提供，不进入双端八个发布附件。安装见[桌面键位图](keymaps.md)。本地试包不替代正式附件。
 
-`lua/snow/brackets/*.txt`、`lua/snow/connectors/*.txt` 是从已跟踪词典和生成器重建的运行时索引，只随安装包分发，不进入 Git。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失时生成相应索引。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
+`lua/snow/brackets/*.txt`、`lua/snow/sbb_candidates/*.txt`、`lua/snow/connectors/*.txt`、`lua/snow/connector_firsts/*.txt` 是从已跟踪词典和生成器重建的运行时索引，只随安装包分发，不进入 Git。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失时生成相应索引。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
 
 ## 本 fork 的版本与发布约定
 
