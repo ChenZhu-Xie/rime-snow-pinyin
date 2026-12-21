@@ -235,7 +235,7 @@ export function shortcutGroups(schema: string): ShortcutGroup[] {
 		{
 			title: "历史、用户词与固定词",
 			rows: [
-				...(has("history")
+				...(has("history*processor")
 					? [
 							row(String(setting("history/input")), "打开输入历史", "空输入"),
 							row("Ctrl+2 / 3 / 8 / 9 / 0", "选择历史第 2～6 项", "历史面板"),

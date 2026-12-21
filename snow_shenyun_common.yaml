@@ -19,7 +19,7 @@ engine:
     - lua_processor@*snow.code_navigator
     - lua_processor@*snow.user_dict
     - lua_processor@*snow.shape_processor
-    - lua_processor@*snow.history
+    - lua_processor@*snow.history*processor
     - lua_processor@*snow.ascii_guard
     - key_binder
     - speller
@@ -48,7 +48,7 @@ engine:
     - lua_translator@*snow.statistics*translator
     - lua_translator@*snow.number
     - lua_translator@*snow.calculator
-    - lua_translator@*snow.history
+    - lua_translator@*snow.history*translator
   filters:
     - lua_filter@*snow.placeholder
     - lua_filter@*snow.bihua

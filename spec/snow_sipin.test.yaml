@@ -21,6 +21,10 @@ script: |
     return cand[index] ~= nil and cand[index].comment:find("📌") ~= nil
   end
 deploy:
+  history_menu:
+    tests:
+      - send: "nh i"
+        assert: commit == "你好" and cand[1].text == "你好"
   upstream_keys:
     patch:
       __include: snow_upstream_keys:/snow_sipin

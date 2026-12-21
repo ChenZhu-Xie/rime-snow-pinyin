@@ -33,7 +33,7 @@ engine:
   translators:
     - punct_translator
     - lua_translator@*snow.yingpin
-    - lua_translator@*snow.history
+    - lua_translator@*snow.history*translator
   filters:
     - uniquifier
     - simplifier

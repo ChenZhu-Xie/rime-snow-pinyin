@@ -435,10 +435,45 @@ test("the shared key binder uses the current navigation shortcuts", () => {
 	}
 });
 
-test("history selection only accepts Ctrl-number shortcuts", () => {
-	const processor = read("lua/snow/history.lua");
-	assert.match(processor, /if key:ctrl\(\) then/u);
-	assert.doesNotMatch(processor, /key:ctrl\(\) or key:alt\(\)/u);
+test("历史翻译器独立监听上屏，历史选词在导航、固顶之后和按键绑定之前", () => {
+	for (const file of [
+		"snow_sipin.schema.yaml",
+		"snow_qingyun.schema.yaml",
+		"snow_sanpin.schema.yaml",
+		"snow_jiandao.schema.yaml",
+		"snow_landao.schema.yaml",
+		"snow_lanpin.schema.yaml",
+		"snow_shenyun_common.yaml",
+		"snow_pinyin.schema.yaml",
+		"snow_jiandao_jianpin.schema.yaml",
+		"snow_landao_jianpin.schema.yaml",
+		"snow_yingpin.schema.yaml",
+	]) {
+		const { engine } = load(read(file)) as {
+			engine: { processors: string[]; translators: string[] };
+		};
+		const history = (component: string) => component.includes("snow.history");
+		assert.deepEqual(
+			engine.translators.filter(history),
+			["lua_translator@*snow.history*translator"],
+			file,
+		);
+		const onlyTranslator =
+			file.includes("_jianpin.") || file === "snow_yingpin.schema.yaml";
+		const processor = "lua_processor@*snow.history*processor";
+		assert.deepEqual(
+			engine.processors.filter(history),
+			onlyTranslator ? [] : [processor],
+			file,
+		);
+		if (onlyTranslator) continue;
+		const position = engine.processors.indexOf(processor);
+		assert.ok(position < engine.processors.indexOf("key_binder"), file);
+		for (const name of ["code_navigator", "user_dict", "popping"]) {
+			const index = engine.processors.indexOf("lua_processor@*snow." + name);
+			assert.ok(index < position, file);
+		}
+	}
 });
 
 test("serial schemes expose o while all schemes inherit Ctrl+B", () => {
@@ -590,10 +625,6 @@ test("Three-Code and KeyTao share the Four-Code 23890 selection layout", () => {
 	for (const schema of ["snow_lanpin.schema.yaml", "snow_landao.schema.yaml"]) {
 		assert.match(read(schema), /menu\/alternative_select_keys: "_23890"/u);
 	}
-	const history = read("lua/snow/history.lua");
-	assert.doesNotMatch(history, /char == "[456]"/u);
-	for (const key of ["2", "3", "8", "9", "0"])
-		assert.match(history, new RegExp(`char == "${key}"`, "u"));
 });
 
 test("Three-Code derives stroke assist codes from AVUIO shape meanings", () => {
@@ -1038,7 +1069,7 @@ test("OC21 KeyTao and Three-Code keep their processors in a compatible order", (
 			"popping",
 			"code_navigator",
 			"user_dict",
-			"history",
+			"history*processor",
 		]) {
 			assert.ok(position(name) >= 0, `${file}: ${name}`);
 		}
