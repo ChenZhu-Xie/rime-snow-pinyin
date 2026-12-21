@@ -191,6 +191,9 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 		...inputs,
 		...new Bun.Glob("config/*.{yaml,json}").scanSync(ROOT),
 		"scripts/link.ts",
+		"scripts/migrate-user-fixed.ts",
+		"scripts/data/radicals.tsv",
+		"scripts/data/jiandao-shape-elements.tsv",
 		"docs/shengbi.md",
 	])
 		expect(

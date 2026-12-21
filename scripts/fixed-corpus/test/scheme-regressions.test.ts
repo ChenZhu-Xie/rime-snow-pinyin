@@ -1,3 +1,4 @@
+import { EXTRA_SCHEMAS, MAIN_SCHEMAS } from "../../lib/release-package";
 import { LATENCY_CASES } from "../../data/latency-cases";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,6 +12,38 @@ import { SYLLABLE_PATTERNS } from "../../lib/pinyin-validation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
+
+test("公共用户词典按发布方案全名保留唯一的带调词条", () => {
+	const readings = new Map([
+		["冰雪四拼", "si4 pin1"],
+		["冰雪三拼", "san1 pin1"],
+		["冰雪一拼", "yi1 pin1"],
+		["冰雪键道", "jian4 dao4"],
+		["冰雪清韵", "qing1 yun4"],
+		["冰雪兰拼", "lan2 pin1"],
+		["冰雪兰道", "lan2 dao4"],
+		["冰雪鹤拼", "he4 pin1"],
+		["冰雪鹤道", "he4 dao4"],
+		["冰雪莲道", "lian2 dao4"],
+		["冰雪鹮道", "huan2 dao4"],
+	]);
+	const entries = read("snow_pinyin.user.dict.yaml").split(/\r?\n/u);
+	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
+		const { schema } = load(read(id + ".schema.yaml")) as {
+			schema: { name: string };
+		};
+		const name = schema.name;
+		const reading = readings.get(name);
+		assert.ok(reading, id);
+		assert.deepEqual(
+			entries.filter((line) => line.startsWith(name + "\t")),
+			[name + "\tbing1 xue3 " + reading + "\t100"],
+			id,
+		);
+		readings.delete(name);
+	}
+	assert.equal(readings.size, 0);
+});
 
 test("部件辅助码显式依赖其反查字典，单方案部署也能生成", () => {
 	for (const file of [

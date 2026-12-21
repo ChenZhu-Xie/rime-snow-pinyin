@@ -66,7 +66,11 @@ jobs:
         run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts scripts/ci-scope.test.ts scripts/package-chaoyue.test.ts scripts/package-release.test.ts scripts/publish-gitee-release.test.ts
       - name: 检查方案菜单覆盖与快捷键
         run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts scripts/fixed-corpus/test/upstream-keys.test.ts scripts/fixed-corpus/test/migrate-user-fixed.test.ts scripts/fixed-corpus/test/longma.test.ts
-      - name: 检查九个方案的全部拼音音节编码
+      - name: 核对部首码表与五辅语义
+        run: |
+          bun scripts/generate-radical-codes.ts --check
+          bun test scripts/fixed-corpus/test/auxiliary-semantics.test.ts
+      - name: 检查十一套方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 检查独立鼻音与 ê 的入口及普通音码稳定性
         run: bun test ./scripts/fixed-corpus/test/marginal-syllables.test.ts
