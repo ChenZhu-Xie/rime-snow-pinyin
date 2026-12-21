@@ -67,7 +67,7 @@ test("七款独立主题及合集均可回读，主题内不夹带方案或全�
 for (const variant of skinCatalog) {
 	test(`${variant.name}：九宫格、九张图、返回与输入导航完整`, () => {
 		const { theme, id, files } = skins.find((skin) => skin.id === variant.id)!;
-		const grid = theme.preset_keyboards.keymaps.keys.slice(0, 9);
+		const grid = theme.preset_keyboards.keymaps.keys.slice(6, 15);
 		expect(grid.map((key) => theme.preset_keys[key.click].label)).toEqual(
 			keymapSchemes.map(([, name]) => name),
 		);
@@ -81,15 +81,15 @@ for (const variant of skinCatalog) {
 						.key_back_image,
 				).toBe(`res/cover_${schema}_${mode}.png`);
 			const page = theme.preset_keyboards[`keymap_${schema}`];
-			expect(theme.preset_keys[page.keys[0].click].select).toBe("keymaps");
-			expect(theme.preset_keys[page.keys[0].swipe_up!].select).toBe("default");
+			expect(theme.preset_keys[page.keys[6].click].select).toBe("keymaps");
+			expect(theme.preset_keys[page.keys[6].swipe_up!].select).toBe("default");
 			expect(files[`${id}/res/${schema}.png`]).toBeDefined();
 			const images = [
 				schema,
 				...uppercaseDetailPages(schema).map((page) => page.image),
 			];
 			for (const [position, image] of images.entries()) {
-				const detail = theme.preset_keyboards[`keymap_${image}`].keys[0];
+				const detail = theme.preset_keyboards[`keymap_${image}`].keys[6];
 				expect(theme.preset_keys[detail.click].select).toBe("keymaps");
 				expect(theme.preset_keys[detail.swipe_up!].select).toBe("default");
 				expect(Buffer.from(files[`${id}/res/${image}.png`])).toEqual(
@@ -103,7 +103,7 @@ for (const variant of skinCatalog) {
 		}
 		for (const board of Object.values(theme.preset_keyboards)) {
 			const navigation = board.keys
-				.slice(-6)
+				.slice(0, 6)
 				.map((key) => theme.preset_keys[key.click]);
 			expect(navigation.map((action) => action.label)).toEqual([
 				"设置",
@@ -158,7 +158,7 @@ test("亮暗配色独立，无刻只隐藏输入键，导航和图片保持可�
 			dark = theme.preset_color_schemes.dark;
 		expect(light.keyboard_back_color).not.toBe(dark.keyboard_back_color);
 		const isBlank = id.endsWith("_blank");
-		for (const key of theme.preset_keyboards.default.keys.slice(0, -6)) {
+		for (const key of theme.preset_keyboards.default.keys.slice(6)) {
 			expect(light.specified_name[key.name].key_text_color === 0).toBe(isBlank);
 			expect(dark.specified_name[key.name].key_text_color === 0).toBe(isBlank);
 		}
@@ -188,11 +188,11 @@ test("缺图、失效跳转、错误动作及越界按键行都拒绝进入安�
 			theme.preset_keys.snow_home.send = "SWITCH_CHARSET";
 		},
 		(theme: typeof skin.theme) => {
-			theme.preset_keyboards.default.keys[0].width = 101;
+			theme.preset_keyboards.default.keys[6].width = 101;
 		},
 		(theme: typeof skin.theme) => {
 			theme.preset_color_schemes.light.specified_name[
-				theme.preset_keyboards.default.keys[0].name
+				theme.preset_keyboards.default.keys[6].name
 			].key_back_image = "res/../../private.png";
 		},
 	]) {
