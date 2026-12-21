@@ -49,6 +49,13 @@ test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空�
 		);
 	}
 });
+test("冰雪三拼保留二简「仔细」，声辅辅「在建」避开同音同调的「再见」", () => {
+	const fixed = read("snow_sanpin.fixed.txt");
+	assert.match(fixed, /^zx\t仔细$/mu);
+	assert.equal(audit.schemas.snow_sanpin.words.zaa, "在建");
+	assert.match(fixed, /^zaa\t在建$/mu);
+});
+
 const strokes = new Map<string, Set<string>>();
 for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
 	const [word, code] = line.split("\t");
