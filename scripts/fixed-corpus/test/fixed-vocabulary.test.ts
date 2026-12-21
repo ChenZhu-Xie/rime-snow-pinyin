@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
 	filterGeneralFixedContent,
 	fixedWordEligibility,
 	generalCharacterPriority,
+	generalFixedFiles,
 	isCoreFixedCharacter,
 	isExcludedShortcutCharacter,
 	isGeneralFixedFile,
@@ -157,7 +158,10 @@ test("数字入口在删除首字及重复生成后仍固定第二、三候选",
 });
 
 test("八套双拼固顶及备用简词候选都采用审阅后的通用字词", () => {
-	for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile)) {
+	const files = generalFixedFiles();
+	assert.equal(files.length, 9);
+	assert.ok(files.includes("scripts/data/snow_lanpin.fixed.630.txt"));
+	for (const file of files) {
 		let section = "";
 		for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/u)) {
 			if (line.startsWith("#")) {

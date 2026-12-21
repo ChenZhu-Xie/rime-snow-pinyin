@@ -1,0 +1,80 @@
+{
+	"version": "CKT-6.1-base99-reading-groups-2",
+	"status": "design-not-a-computed-score",
+	"profiles": {
+		"21x21-untoned": {
+			"calibrationMembers": [
+				"oc21-shape",
+				"oc21-tone",
+				"classic-shape",
+				"classic-tone"
+			],
+			"q": [
+				0.27781626440540363, 0.36549291233497183, 0.17756317071267147,
+				0.12846420395134403, 0.05066344859560902
+			]
+		},
+		"21x21-toned": {
+			"calibrationMembers": ["liandao"],
+			"q": [
+				0.2795010775158362, 0.3591719454058643, 0.17834519689153008,
+				0.13113041206817735, 0.05185136811859205
+			]
+		},
+		"21x26-untoned": {
+			"calibrationMembers": ["rc26-shape", "rc26-tone"],
+			"q": [
+				0.24313867940517567, 0.4113088372778272, 0.1774926497485989,
+				0.11664280707900465, 0.051417026489393586
+			]
+		},
+		"21x26-toned": {
+			"calibrationMembers": ["huandao"],
+			"q": [
+				0.24019933554817277, 0.39993355481727577, 0.18059800664451828,
+				0.12624584717607973, 0.053023255813953486
+			]
+		}
+	},
+	"excludedScoringTargets": {
+		"twoCharacterSuffix": "是",
+		"exactTexts": ["江泽民同志", "三国群英传"],
+		"retainInCompetition": true
+	},
+	"references": ["snow_jiandao", "snow_sanpin"],
+	"motorModel": "CKT5.2 four-prefix-tail-success-v1 through six keys; overlapping tail blocks of up to three new intervals beyond six",
+	"normalization": "R = (sum_l q_l * (track_cost_l / mean_classic_track_cost_l)^4)^(1/4); score = 10 * R / mean_classic_R",
+	"selectionPriority": [
+		"selectionCount",
+		"physicalKeys",
+		"motorMs",
+		"stableId"
+	],
+	"frequencyPolicy": {
+		"character": "sum raw tygf-pinyin.tsv reading weights per text",
+		"words": "max positive eligible base weight per text, distributed across distinct reading groups in proportion to group max weights; only documented neutral variants share best path",
+		"trainingCompetition": "base only; 5.2 common-pinyin and shape eligibility; top cumulative 99% text mass for length 3 and 4; all eligible length 2 and 5+; excluded scoring targets remain competitors",
+		"wordLengthClasses": [1, 2, 3, 4, "5+"],
+		"renormalizeWithinClassAfterExclusions": true
+	},
+	"cognitivePriorMs": {
+		"perAuxiliary": 300,
+		"selectionDecision": 600,
+		"perRejectedCandidate": 50,
+		"pageCognitive": 300
+	},
+	"motorEngineeringMs": {
+		"firstKey": [80, 120, 180],
+		"space": [60, 100, 160],
+		"shift": [30, 70, 120],
+		"selectionOrPageKey": [100, 150, 220]
+	},
+	"residentSearchMotorMs": {
+		"firstKey": 120,
+		"space": 0,
+		"shiftRun": 0,
+		"shiftRunSensitivity": [0, 30, 70, 120],
+		"selectionOrPageKey": 150,
+		"shiftPolicy": "one surcharge and one modifier press per consecutive uppercase run; engineering assumption, not measured upstream timing"
+	}
+}

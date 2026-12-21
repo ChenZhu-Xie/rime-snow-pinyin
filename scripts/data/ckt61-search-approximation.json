@@ -1,0 +1,31 @@
+{
+	"version": "ckt61-progressive-annealing-v7",
+	"singlePolicy": "scripts/data/ckt61-single-policy.json",
+	"singleReadingPolicy": "scripts/data/ckt61-single-main-readings.json",
+	"input": "prepare-ckt61-v7.ts <scheme> (upgrade frozen v6 inputs; includes SBS competition)",
+	"reference": "Recompute classic-shape and classic-tone with these same options and competition before power-four normalization.",
+	"options": {
+		"algorithm": "progressive",
+		"abaSelectable": true,
+		"lengthBalance": true,
+		"standardFixed": false,
+		"singlePostpone": true,
+		"singlePredictor": "lexical-prefix",
+		"singleMaxCodeLength": 6,
+		"wordRouteQuality": true,
+		"wordCandidateHistory": true,
+		"wordShortest": true,
+		"wordVacancyPaths": true,
+		"excludeAlphanumeric": true,
+		"abaOwnership": false,
+		"shiftRunMs": 0,
+		"firstKeyMs": 0,
+		"selectionActionMs": 0,
+		"firstAuxMs": 300,
+		"secondAuxMs": 300,
+		"thirdAuxMs": 300,
+		"selectionDecisionMs": 600,
+		"candidateScanMs": 50,
+		"pageActionMs": 300
+	}
+}

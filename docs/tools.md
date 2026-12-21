@@ -1,6 +1,10 @@
 # 辅助工具源码
 
-工具与共享模块保留 `main` 的原路径，源码位于 `scripts/`，桌面键位图工具位于 `tools/keymap-helper/`。采集清单与经典拼写规则属于工具的源码配置，随源码提供。此分支不携带评测结果、候选缓存、生成报告、编译产物或实验语料。
+交付所需的工具与共享模块保留 `main` 的原路径，源码位于 `scripts/`，桌面键位图工具位于 `tools/keymap-helper/`。采集清单与经典拼写规则属于工具的源码配置，随源码提供。此分支不携带评测结果、候选缓存、生成报告、编译产物或实验语料。
+
+当前生成器、评测入口、可复用模块和独立算法测试保留在交付分支。旧轮次的布局搜索、固定数据集探针、一次性迁移和历史报告脚本在 [fork 的研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 中按原路径查阅。复现实验时使用对应的完整研究工作树，避免将不同轮次的输入、算法和报告混用。
+
+冰雪兰拼备用码表 `scripts/data/snow_lanpin.fixed.630.txt` 由 `bun scripts/生成三拼简词.ts` 生成，追加 `--check` 可核对内容。`bun scripts/audit-fixed-vocabulary.ts --check` 同时检查八份运行时固顶表及这份备用表。备用表不参与部署或打包。
 
 | 用途 | 源码入口 |
 | --- | --- |
@@ -25,6 +29,12 @@
 涉及真实 Rime 的采集、回放和候选验证只在 GitHub Actions 的隔离环境运行，本机仅执行静态、生成和纯算法检查。长文评测与性能测试保持串行，不与其他基准并行。默认输出写入被忽略的 `output/`；历史工具若显式写入 `reports/`，使用独立工作树并审阅输出，不将结果加入此分支。
 
 完整研究 README、比较表和纯双拼热力图生成器同样保留源码。它们需要对应的冻结输入和完整版 README，应在具备这些输入的独立研究工作树中运行，不对本分支的精简 README 直接执行。单字评测的字频表、多域赛文正文及其冻结清单仍由调用方提供；源码收录不代表同时携带了这些评测输入。
+
+## 独立算法回归
+
+在仓库根目录运行 `node --test scripts/research/*.test.js`。CKT 6.1 的成本模型、搜索选项和单字排除规则由 `scripts/data/ckt61-contract.json`、`ckt61-search-approximation.json` 和 `ckt61-single-policy.json` 提供。两项与外部参考模型比对的测试需要设置 `CKT_BENCHMARK_ROOT`，目录中应有 `tools/` 下的参考实现、角色表及 `research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json`。未设置时这两项会跳过。
+
+历史单字评测所需的 `ckt61-single-main-readings.json` 及首选探针使用的 `character-first-choice-probes.json`、`character-first-choice-conflicts.json` 属于外部实验输入。在完整研究工作树的 `scripts/data/` 中准备，交付分支不附带这些数据。
 
 ## 可选的龙码工作簿适配器
 

@@ -239,6 +239,7 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 		"scripts/link.ts",
 		"scripts/migrate-user-fixed.ts",
 		"scripts/data/radicals.tsv",
+		"scripts/data/snow_lanpin.fixed.630.txt",
 		"scripts/data/jiandao-shape-elements.tsv",
 		"docs/shengbi.md",
 	])

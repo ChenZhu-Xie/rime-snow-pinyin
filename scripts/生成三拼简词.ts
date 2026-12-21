@@ -2,7 +2,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { firstStrokeKey, toneMultiwordCode } from "./lib/shengbi";
-import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
+import {
+	isCurrentGeneralFixedWord,
+	LANPIN_BACKUP,
+} from "./lib/fixed-vocabulary";
 import {
 	mergeDictionaries,
 	plainSyllable,
@@ -15,7 +18,7 @@ import {
 } from "./lib/auxiliary-semantics";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outputPath = join(root, "snow_lanpin.fixed.630.txt");
+const outputPath = join(root, LANPIN_BACKUP);
 const maximumWordsPerCode = 10;
 const auxiliarySemantics = loadAuxiliarySemantics("21x21");
 const toneKeys = keysByDigits(auxiliarySemantics.toneKeysByTone);
