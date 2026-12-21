@@ -3,6 +3,10 @@ import test from "node:test";
 import { bracketProbeCodes } from "../../lib/benchmark-brackets";
 import { buildAlternatives } from "../../generate_full_benchmark_reports";
 import { optimizeBenchmarkLine } from "../../lib/benchmark-paths";
+import { benchCore } from "../../lib/bench-core";
+
+// 首次加载可能同步编译 Rust 内核，避免把冷编译计入方括号路径断言的时限。
+benchCore();
 
 test("五套21×21连接枚举独立于普通字首选，并覆盖标记前后补辅", () => {
 	for (const id of [
