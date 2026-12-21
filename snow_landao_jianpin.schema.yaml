@@ -34,7 +34,7 @@ engine:
   translators:
     - punct_translator
     - script_translator
-    - lua_translator@*snow.history
+    - lua_translator@*snow.history*translator
   filters:
     - uniquifier
     - simplifier
@@ -60,7 +60,7 @@ speller:
 
 __patch:
   - patch
-  - snow_sipin.custom:/patch?
+  - snow_landao_jianpin.custom:/patch?
 
 patch:
   translator/prism: snow_landao_jianpin

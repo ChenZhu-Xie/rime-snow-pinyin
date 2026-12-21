@@ -5,6 +5,7 @@
 -- t2s 判断候选是否已经是简体，并把繁体原字后置；不删除词条。切到繁体
 -- 模式后则保持原序，交回 simplifier 正常转换。
 
+local bounded_cache = require "snow.bounded_cache"
 local filter = {}
 
 ---@class SimplifiedEnv: Env
@@ -14,23 +15,25 @@ local filter = {}
 ---@param env SimplifiedEnv
 function filter.init(env)
   env.converter = Opencc("t2s.json")
-  env.cache = {}
+  env.cache = bounded_cache(4096)
 end
 
 ---@param translation Translation
 ---@param env SimplifiedEnv
 function filter.func(translation, env)
-  local traditional = env.engine.context:get_option("traditionalization")
+  -- 繁体模式由后续 simplifier 转换；缺少 t2s 资源时也保持原序。
+  if env.engine.context:get_option("traditionalization") or not env.converter then
+    for candidate in translation:iter() do yield(candidate) end
+    return
+  end
   local postponed = {}
   for candidate in translation:iter() do
     local simplified = env.cache[candidate.text]
-    if simplified == nil and env.converter then
+    if simplified == nil then
       simplified = env.converter:convert_text(candidate.text) == candidate.text
       env.cache[candidate.text] = simplified
     end
-    -- 精简测试环境（例如 Mira）可能不附带 OpenCC 的 t2s.json。
-    -- 此时保持原序，避免过滤器因初始化失败而吞掉全部候选。
-    if traditional or not env.converter or simplified then
+    if simplified then
       yield(candidate)
     else
       table.insert(postponed, candidate)

@@ -33,7 +33,9 @@ local function run(layout, input, incoming, options)
     get_string = function(_, path)
       if path == "abbreviation/alt_repeat_key" then return options.alt_repeat_key end
       if path == "word_length/layout" then return layout end
-      if path == "speller/initials" then return "bpmfdtnlgkhjqwvxrzcsy" end
+      if path == "speller/initials" then
+        return options.schema_id == "snow_sipin" and "bpmfdtnlgkhjqxzcsrwyv" or "bpmfdtnlgkhjqwvxrzcsy"
+      end
     end,
   } } } }
   if processor.init then processor.init(env) end

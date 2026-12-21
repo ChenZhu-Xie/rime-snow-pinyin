@@ -7,6 +7,7 @@
 -- 四拼、清韵、一拼则复用 Rime 原生音节边界；各方案均由此处理器提供物理循环移动。
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 
 local navigator = {}
 
@@ -176,6 +177,7 @@ function navigator.index_for_digit(digit, word_length)
 end
 
 ---@class CodeNavigatorEnv: Env
+---@field upstream_navigation boolean|nil
 ---@field left_key KeyEvent
 ---@field next_key KeyEvent
 ---@field previous_key KeyEvent
@@ -252,6 +254,8 @@ end
 
 ---@param env CodeNavigatorEnv
 function navigator.init(env)
+  local config = env.engine.schema.config
+  env.upstream_navigation = config and config.get_bool and config:get_bool("key_binder/upstream_navigation")
   env.left_key = KeyEvent("Control+y")
   env.previous_key = KeyEvent("Control+u")
   env.next_key = KeyEvent("Control+i")
@@ -276,6 +280,10 @@ function navigator.func(key, env)
   local is_next = key:eq(env.next_key)
   local is_previous = key:eq(env.previous_key)
   local is_right = key:eq(env.right_key)
+  if env.upstream_navigation and (is_left or is_previous) then
+    clear_snapshot(env)
+    return snow.kNoop
+  end
   local digit = nil
   if key.modifier == 0 and key.keycode >= 0x30 and key.keycode <= 0x39 then
     digit = string.char(key.keycode)
@@ -323,7 +331,7 @@ function navigator.func(key, env)
   -- 四拼、清韵、一拼的音节边界由 Rime 的 navigator 精确掌握；转发方向键即可。
   -- 三拼和键道则继续使用下面按候选字数还原的逻辑字位。
   if env.uses_native_boundaries then
-    env.engine:process_key(is_next and env.logical_right_key or env.logical_left_key)
+    dispatch.forward(env.engine.process_key, env.engine, is_next and env.logical_right_key or env.logical_left_key)
     return snow.kAccepted
   end
 

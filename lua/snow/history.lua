@@ -4,7 +4,7 @@
 
 local snow = require "snow.snow"
 
-local history = {}
+local processor, translator = {}, {}
 
 -- 模块级共享历史记录，跨方案切换时保持连续性
 local shared_history = {}
@@ -100,14 +100,20 @@ end
 ---@field tag string
 
 ---@param env HistoryEnv
-function history.init(env)
+function processor.init(env)
+  env.input_key = env.engine.schema.config:get_string("history/input") or "i"
+end
+
+-- 只有翻译器持有连接。仅挂载翻译器的简拼方案也能独立记录历史。
+---@param env HistoryEnv
+function translator.init(env)
+  processor.init(env)
   local config = env.engine.schema.config
-  env.input_key = config:get_string("history/input") or "i"
   env.tag = config:get_string("history/tag") or "history"
   -- 可查询并展示的条数，默认 20 条，可由 history/size 调整
   env.size = config:get_int("history/size") or 20
   -- 内存最大保留记录数，默认 100 条
-  env.max_records = config:get_int("history/max_records") or 100
+  env.max_records = math.max(0, config:get_int("history/max_records") or 100)
   env.initial_quality = config:get_double("history/initial_quality") or 1000
 
   -- 监听上屏提交事件
@@ -134,8 +140,8 @@ function history.init(env)
       -- 插入最新记录到队列最前端
       table.insert(shared_history, 1, commit_text)
 
-      -- 超出最大缓存上限时淘汰最旧的一条
-      if #shared_history > env.max_records then
+      -- 切到容量更小的方案后也要收回超额记录
+      while #shared_history > env.max_records do
         table.remove(shared_history)
       end
     end)
@@ -146,7 +152,7 @@ end
 ---@param input string
 ---@param segment Segment
 ---@param env HistoryEnv
-function history.translate(input, segment, env)
+function translator.func(input, segment, env)
   -- 匹配 tag 或对应的引导键
   if not segment:has_tag(env.tag) and input ~= env.input_key then
     return
@@ -165,60 +171,41 @@ function history.translate(input, segment, env)
   end
 end
 
---- 作为处理器：在 i 面板激活时拦截 Ctrl+数字快捷键进行选词
+-- 候选下标从 0 开始，首选仍由空格选定。
+local slots = { ["2"] = 1, ["3"] = 2, ["8"] = 3, ["9"] = 4, ["0"] = 5 }
+
+--- 作为处理器：在历史面板激活时拦截 Ctrl+数字快捷键进行选词
 ---@param key KeyEvent
 ---@param env HistoryEnv
-function history.process(key, env)
+function processor.func(key, env)
+  if key:release() or not key:ctrl() then return snow.kNoop end
   local context = env.engine.context
   -- 当且仅当有候选菜单且输入缓冲区为历史引导键时生效
-  if not (context:has_menu() and context.input == env.input_key) then
+  if context.input ~= env.input_key or not context:has_menu() then
     return snow.kNoop
   end
 
-  -- 忽略释放按键事件
-  if key:release() then
-    return snow.kNoop
+  -- 只匹配数字与小键盘数字，不能把 Ctrl+F2 等功能键当成 Ctrl+2。
+  local char
+  if key.keycode >= 0x30 and key.keycode <= 0x39 then
+    char = string.char(key.keycode)
+  else
+    char = key:repr():match("^Control%+KP_([0-9])$")
   end
 
-  -- 处理 Ctrl+数字快捷选词；与三拼、键道、四拼统一为 23890。Alt 不绑定任何功能。
-  if key:ctrl() then
-    local char = ""
-    if key.keycode >= 0x30 and key.keycode <= 0x39 then
-      char = string.char(key.keycode)
+  local target_slot = slots[char]
+  if target_slot then
+    if context:select(target_slot) then
+      return snow.kAccepted
     end
-    local repr = key:repr()
-
-    local target_slot = nil
-    -- 第 2 候选：2
-    if char == "2" or repr:find("2$") then
-      target_slot = 1
-    -- 第 3 候选：3
-    elseif char == "3" or repr:find("3$") then
-      target_slot = 2
-    -- 第 4 候选：8
-    elseif char == "8" or repr:find("8$") then
-      target_slot = 3
-    -- 第 5 候选：9
-    elseif char == "9" or repr:find("9$") then
-      target_slot = 4
-    -- 第 6 候选：0
-    elseif char == "0" or repr:find("0$") then
-      target_slot = 5
-    end
-
-    if target_slot then
-      if context:select(target_slot) then
+    -- 备选回退：通过 Candidate 直接上屏并清空上下文
+    local seg = context.composition:back()
+    if seg then
+      local cand = seg:get_candidate_at(target_slot)
+      if cand then
+        snow.commit_text(env.engine, cand.text)
+        context:clear()
         return snow.kAccepted
-      end
-      -- 备选回退：通过 Candidate 直接上屏并清空上下文
-      local seg = context.composition:back()
-      if seg then
-        local cand = seg:get_candidate_at(target_slot)
-        if cand then
-          env.engine:commit_text(cand.text)
-          context:clear()
-          return snow.kAccepted
-        end
       end
     end
   end
@@ -226,24 +213,12 @@ function history.process(key, env)
   return snow.kNoop
 end
 
---- 统一入口：根据入参类型自动分发至 translate 或 process
----@param arg1 string | KeyEvent
----@param arg2 Segment | HistoryEnv
----@param arg3? HistoryEnv
-function history.func(arg1, arg2, arg3)
-  if type(arg1) == "string" then
-    return history.translate(arg1, arg2, arg3)
-  else
-    return history.process(arg1, arg2)
-  end
-end
-
 ---@param env HistoryEnv
-function history.fini(env)
+function translator.fini(env)
   if env.connection then
     env.connection:disconnect()
     env.connection = nil
   end
 end
 
-return history
+return { processor = processor, translator = translator }

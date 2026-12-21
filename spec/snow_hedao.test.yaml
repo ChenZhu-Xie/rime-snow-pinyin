@@ -372,6 +372,8 @@ deploy:
         assert: (commit == nil and cand[1].text == "通过" and cand[1].comment:find("__过", 1, true) == 1) or error(failure_probe())
       - send: "jG"
         assert: commit == nil and cand[1].text == "经过" and cand[1].comment:find("__过", 1, true) == 1
+      - send: "baR"
+        assert: commit == nil and cand[1].text == "把让" and cand[1].comment:find("__让", 1, true) == 1
       - send: "bR"
         assert: commit == nil and cand[1].text == "别人" and cand[1].comment:find("__人", 1, true) == 1
       # 同桶按词频竞争；首桶为空才进入后桶。
@@ -517,8 +519,23 @@ deploy:
     tests:
       - send: l
         assert: cand[1].text == "來"
+  reverse_lookup_t:
+    patch:
+      translator/shape_sources: [T]
+    tests:
+      - send: uuoeao
+        assert: has("令")
+      - send: uuooao
+        assert: not has("令")
   reverse_lookup:
     tests:
+      # 令的 G 笔顺为 34454，T 笔顺为 34154。第二个 u 是首笔丿。
+      - send: uuooao
+        assert: has("令")
+      - send: uuoeao
+        assert: not has("令")
+      - send: ama
+        assert: page("妈") and cand[rank("妈")].comment:find("ma", 1, true) ~= nil
       # 部件全拼与笔画反查共用 u 入口，候选同时显示拼音。
       - send: "uwangyan"
         assert: page("琰") and cand[rank("琰")].comment:find("yan3", 1, true) ~= nil and commit == nil

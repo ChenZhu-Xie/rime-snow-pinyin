@@ -30,6 +30,7 @@ keymap:
   image: snow_hepin.svg
 
 __patch:
+  - sbs_tone_patch
   - patch
   - snow_hepin.custom:/patch?
 

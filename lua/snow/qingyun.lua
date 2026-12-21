@@ -1,5 +1,6 @@
 -- 冰雪清韵方案过滤器
 
+local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
 
 local filter = {}
@@ -41,8 +42,8 @@ function filter.init(env)
   env.lookup_pinyin = ReverseLookup("snow_pinyin")
   env.memory = Memory(env.engine, env.engine.schema, "pinyin")
   env.chaifen = ReverseLookup("snow_qingyun_chaifen")
-  env.chaifen_cache = {}
-  env.preedit_cache = {}
+  env.chaifen_cache = bounded_cache(4096)
+  env.preedit_cache = bounded_cache(4096)
   collectgarbage()
 end
 
@@ -222,6 +223,7 @@ function filter.fini(env)
   env.fixed_path = nil
   env.reverse_lookup = nil
   env.lookup_pinyin = nil
+  -- 清韵的拼音反查 Memory 随环境释放，避免在部署结束时主动断开。
   env.memory = nil
   env.chaifen = nil
   env.chaifen_cache = nil

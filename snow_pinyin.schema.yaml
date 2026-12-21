@@ -34,7 +34,7 @@ engine:
     - ascii_composer
     - lua_processor@*snow.keymap*shortcuts
     - recognizer
-    - lua_processor@*snow.history
+    - lua_processor@*snow.history*processor
     - lua_processor@*snow.ascii_guard
     - key_binder
     - speller
@@ -54,7 +54,7 @@ engine:
     - table_translator@stroke
     - table_translator@radical
     - script_translator
-    - lua_translator@*snow.history
+    - lua_translator@*snow.history*translator
   filters:
     - lua_filter@*snow.bihua
     - reverse_lookup_filter@lookup_pinyin

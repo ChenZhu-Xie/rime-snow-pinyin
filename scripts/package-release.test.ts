@@ -119,3 +119,9 @@ test("缺主包依赖或只安装 extra 会被拒绝", () => {
 		"snow_lanpin_bihua.schema.yaml",
 	);
 });
+
+test("主包提供可选上游快捷键，不覆盖用户补丁", () => {
+	expect(main["snow_upstream_keys.yaml"]).toBeDefined();
+	for (const id of MAIN_SCHEMAS)
+		expect(main[id + ".custom.yaml"]).toBeUndefined();
+});

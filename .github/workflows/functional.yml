@@ -86,7 +86,9 @@ jobs:
       - name: 检查发布脚本
         run: bun test scripts/schema-id-migration.test.ts scripts/benchmark-latency.test.ts scripts/version.test.ts scripts/workflows.test.ts scripts/ci-scope.test.ts scripts/package-chaoyue.test.ts scripts/package-release.test.ts scripts/publish-gitee-release.test.ts
       - name: 检查方案菜单覆盖与快捷键
-        run: bun test scripts/fixed-corpus/test/scheme-regressions.test.ts
+        run: |
+          bun test ./scripts/fixed-corpus/test/scheme-regressions.test.ts ./scripts/fixed-corpus/test/migrate-user-fixed.test.ts ./scripts/fixed-corpus/test/upstream-keys.test.ts ./scripts/fixed-corpus/test/auxiliary-semantics.test.ts
+          bun scripts/generate-radical-codes.ts --check
       - name: 检查九个方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 检查独立鼻音与 ê 的入口及普通音码稳定性
@@ -101,8 +103,8 @@ jobs:
           bun test ./scripts/fixed-corpus/test/fixed-vocabulary.test.ts
       - name: 检查声声二字词辅序与提示
         run: |
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes lua5.4
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes lua5.4
           lua5.4 spec/initial_pair_aux.test.lua
           lua5.4 spec/short_character.test.lua
           lua5.4 spec/single-auxiliary-data.test.lua
@@ -117,6 +119,10 @@ jobs:
           lua5.4 spec/fixed_directory.test.lua
           lua5.4 spec/huandao-navigation.test.lua
           lua5.4 spec/code_navigator.test.lua
+          lua5.4 spec/dispatch.test.lua
+          lua5.4 spec/bounded-cache.test.lua
+          lua5.4 spec/history-commit.test.lua
+          lua5.4 spec/memory-lifecycle.test.lua
           lua5.4 spec/jiandao-toned-shape.test.lua
           lua5.4 spec/ued-shape.test.lua
           lua5.4 spec/shape_completion.test.lua
@@ -222,8 +228,8 @@ jobs:
       - name: 安装移动键面所需中文字体
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends fonts-noto-cjk
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends fonts-noto-cjk
       - name: 检查移动皮肤
         run: |
           bun run --cwd scripts typecheck
@@ -255,8 +261,8 @@ jobs:
         id: linux-desktop
         if: ${{ !inputs.skins_only && runner.os == 'Linux' }}
         run: |
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes xvfb openbox xdotool x11-utils weston libxkbcommon-x11-0
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes xvfb openbox xdotool x11-utils weston libxkbcommon-x11-0
       - name: 检查 Linux X11 首次启动与显隐
         if: ${{ !inputs.skins_only && runner.os == 'Linux' }}
         run: |
@@ -333,8 +339,8 @@ jobs:
         run: |
           cp spec/fixtures/default.yaml default.yaml
           cp deps/rime-radical-pinyin/radical_pinyin.{schema,dict}.yaml .
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes opencc
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes opencc
           mkdir -p opencc
           cp /usr/share/opencc/* opencc/
       - name: 安装并核验 Mira 的实际内核

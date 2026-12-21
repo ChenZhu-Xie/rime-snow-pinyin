@@ -7,6 +7,8 @@
 <a id="简体中文"></a>
 ## 简体中文
 
+五套原有方案可选用[上游快捷键兼容补丁与旧固顶迁移工具](docs/upstream-compatibility.md)。冰雪一拼可设置 `key_binder/bracket_paging: true` 恢复方括号翻页。冰雪三拼的 `zaa` 固顶「在建」，`zao` 固顶「资料」。
+
 配方： ℞ **snow-pinyin**
 
 本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于六套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。

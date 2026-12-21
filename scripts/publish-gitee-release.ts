@@ -11,7 +11,8 @@ export const RELEASE_ASSET_NAMES = [
 	"snow-pinyin-skins-trime.zip",
 	"snow-pinyin-skins-chaoyue.zip",
 ];
-const GITHUB = "https://api.github.com/repos/ChenZhu-Xie/rime-snow-pinyin";
+const MIRROR_SOURCE = "ChenZhu-Xie/rime-snow-pinyin";
+const GITHUB = `https://api.github.com/repos/${MIRROR_SOURCE}`;
 const GITEE = "https://gitee.com/api/v5/repos/xie-chenzhu/rime-snow-pinyin";
 
 type Asset = { id: number; name: string; browser_download_url: string };
@@ -27,6 +28,7 @@ type Options = {
 	tag: string;
 	token: string;
 	githubToken: string;
+	repository: string;
 	directory?: string;
 	fetcher?: (url: string, init?: RequestInit) => Promise<Response>;
 };
@@ -35,9 +37,12 @@ export async function publishGiteeRelease({
 	tag,
 	token,
 	githubToken,
+	repository,
 	directory = ".",
 	fetcher = fetch,
 }: Options) {
+	if (repository !== MIRROR_SOURCE)
+		throw new Error("仅允许从指定 GitHub fork 同步到 Gitee");
 	if (!token) throw new Error("缺少 Actions secret GITEE_TOKEN");
 	if (!tag || !githubToken) throw new Error("缺少 RELEASE_TAG 或 GH_TOKEN");
 	const files = RELEASE_ASSET_NAMES.map((name) =>
@@ -73,6 +78,20 @@ export async function publishGiteeRelease({
 	for (const name of RELEASE_ASSET_NAMES)
 		if (!github.assets.some((asset) => asset.name === name))
 			throw new Error(`GitHub Release 缺少附件：${name}`);
+
+	const sha256 = (bytes: Uint8Array) =>
+		createHash("sha256").update(bytes).digest("hex");
+	const hashes: string[] = [];
+	for (const [index, name] of RELEASE_ASSET_NAMES.entries()) {
+		const expected = sha256(new Uint8Array(await files[index].arrayBuffer()));
+		const githubAsset = github.assets.find((asset) => asset.name === name)!;
+		const githubBytes = new Uint8Array(
+			await (await request(githubAsset.browser_download_url)).arrayBuffer(),
+		);
+		if (sha256(githubBytes) !== expected)
+			throw new Error(`GitHub 附件 SHA-256 不匹配：${name}`);
+		hashes.push(expected);
+	}
 
 	// 只允许在已推送的标签上发布，避免 API 从默认分支意外创建标签。
 	let foundTag = false;
@@ -122,16 +141,8 @@ export async function publishGiteeRelease({
 		oldAssets.push(...batch);
 		if (batch.length < 100) break;
 	}
-	const sha256 = (bytes: Uint8Array) =>
-		createHash("sha256").update(bytes).digest("hex");
 	for (const [index, name] of RELEASE_ASSET_NAMES.entries()) {
-		const expected = sha256(new Uint8Array(await files[index].arrayBuffer()));
-		const githubAsset = github.assets.find((asset) => asset.name === name)!;
-		const githubBytes = new Uint8Array(
-			await (await request(githubAsset.browser_download_url)).arrayBuffer(),
-		);
-		if (sha256(githubBytes) !== expected)
-			throw new Error(`GitHub 附件 SHA-256 不匹配：${name}`);
+		const expected = hashes[index];
 		for (const asset of oldAssets.filter((asset) => asset.name === name))
 			await gitee(`${attachments}/${asset.id}`, { method: "DELETE" });
 		const form = new FormData();
@@ -155,6 +166,8 @@ export async function publishGiteeRelease({
 
 if (import.meta.main)
 	await publishGiteeRelease({
+		repository: process.env.GITHUB_REPOSITORY || "",
+		directory: process.env.RELEASE_DIRECTORY,
 		tag: process.env.RELEASE_TAG || "",
 		token: process.env.GITEE_TOKEN || "",
 		githubToken: process.env.GH_TOKEN || "",

@@ -6,6 +6,7 @@ import { schemes } from "./ci-scope";
 import { ROOT } from "./lib/paths";
 import { collectRimeFiles } from "./lib/release-package";
 import { prepareRuntimeAssets } from "./lib/runtime-assets";
+import { releaseSourceUrl } from "./lib/release-source";
 import { VERSION } from "./version";
 
 type PackageFiles = Record<string, Uint8Array>;
@@ -28,10 +29,10 @@ export function collectChaoyueFiles(source: string): PackageFiles {
 		dump(
 			{
 				name: "冰雪拼音",
-				author: "谭淞宸；ChenZhu-Xie（fork 维护）",
+				author: "谭淞宸；ChenZhu-Xie",
 				version: VERSION,
 				description: "冰雪拼音十一套正式方案，超越输入法鸿蒙版专用包",
-				url: "https://github.com/ChenZhu-Xie/rime-snow-pinyin",
+				url: releaseSourceUrl(),
 				use_theme: { default: "themes/default" },
 			},
 			{ lineWidth: -1 },

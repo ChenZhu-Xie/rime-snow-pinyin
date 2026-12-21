@@ -2,6 +2,7 @@
 -- 普通核心编码与大写连接绑定分离；仅在明确确认或下一词顶屏时提交。
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 local defaults = require "snow.connector_config"
 local auxiliary_hint = require "snow.auxiliary_hint"
 local vacancy = require "snow.vacancy"
@@ -119,23 +120,14 @@ local function commit(env, key_event)
   local context = env.engine.context
   local selected = context:get_selected_candidate()
   if not selected or not selected:get_genuine().type:match("^connector_") then return snow.kAccepted end
-  local text = selected.text
-  if key_event then snow.handover = 1 end
-  snow.commit_text(env.engine, text)
-  context:clear()
-  reset(context)
-  snow.handover = nil
-  if key_event then
-    snow.redispatching = true
-    env.engine:process_key(key_event)
-    snow.redispatching = false
-  end
+  dispatch.commit(env.engine, selected.text, reset, key_event)
   return snow.kAccepted
 end
 
 ---@param key_event KeyEvent
 ---@param env ConnectorProcessorEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   local context = env.engine.context
   -- 组合键交给后续 key_binder；导航与翻页不能撤销待确认的连接。
   -- 真正的编辑键由重派发后的 Home／Delete 等分支处理，模式切换由 notifier 清理。
@@ -385,6 +377,7 @@ end
 function filter.fini(env)
   env.connector_index = ""
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()

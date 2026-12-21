@@ -103,8 +103,8 @@ jobs:
         run: chmod +x lua/snow/bin/snow-keymap-macos lua/snow/bin/snow-keymap-linux
       - name: 安装 Rime 编译依赖与皮肤中文字体
         run: |
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends librime-bin rime-prelude fonts-noto-cjk
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends librime-bin rime-prelude rime-essay fonts-noto-cjk
       - name: 安装 Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -138,18 +138,22 @@ jobs:
           (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip ./*.cskin)
           (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
           cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
-      - name: 预览安装包去掉腾讯词库和笔画
+      - name: 网页预览保留笔画反查，去掉腾讯扩展词库
         run: |
           # rime-prelude 自带 default.yaml，仓库的 default.yaml 会被部署器当作过时副本移进 trash/
           echo -e "patch:\n  schema_list:\n    - { schema: snow_sipin }\n    - { schema: snow_lanpin }\n    - { schema: snow_yipin }\n    - { schema: snow_landao }\n    - { schema: snow_qingyun }\n    - { schema: snow_hedao }\n    - { schema: snow_hepin }\n    - { schema: snow_jiandao }\n    - { schema: snow_sanpin }\n    - { schema: snow_liandao }\n    - { schema: snow_huandao }" > default.custom.yaml
           sed -i -E '/^ *- snow_pinyin\.tencent$/d' snow_*.schema.yaml
-          # 部件反查共用 stroke 段，保留入口和分段器，只移除笔画词库与翻译器。
-          sed -i -E '/^ *- (snow_bihua|snow_landao_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d' snow_*.schema.yaml
       - name: 编译
         run: rime_deployer --build . /usr/share/rime-data/
       - name: 打包预览安装包
         run: |
-          zip -r snow-pinyin-build.zip build lua *.txt
+          for schema in sipin lanpin yipin landao qingyun hedao hepin jiandao sanpin liandao huandao; do
+            test -s "build/snow_${schema}.schema.yaml"
+            test -s "snow_${schema}.fixed.txt"
+          done
+          test -s build/snow_pinyin.table.bin
+          test -s build/snow_bihua.table.bin
+          zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"
       - name: 保存八个发布附件与构建来源
         run: |
           git rev-parse HEAD > release-source.txt
@@ -202,7 +206,7 @@ jobs:
               obj = json.loads(subprocess.check_output(['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/git/tags/{target}']))['object']
               target, kind = obj['sha'], obj['type']
           validation = '按用户要求豁免 macOS 桌面与皮肤验证，不宣称该项通过；三平台 helper 仍由本次源码构建。' if os.environ['SKIP_MACOS_VALIDATION'] == 'true' else '包含 macOS、Windows、Linux 桌面与皮肤验证。'
-          notes = f'''本轮更新：三套 21×26 方案优先优化各 441 个短连接入口，长连接恢复自然候选；同步带调七列皮肤、亮暗键位图与大写连接详情。补齐单字 `[` 生成器的 CI 覆盖，以及工具与交付分支说明。个人固顶导入导出和原生目录查询继续随包提供。
+          notes = f'''本轮更新：冰雪三拼新增 `zaa`「在建」，`zao` 取「资料」。修复历史回退上屏统计、内存释放、冰雪鹤拼按调查询及三套 21×26 反查。新增五套快捷键兼容补丁和固顶迁移工具，保留外部固顶目录、九款移动皮肤与超越顶部导航。网页预览包保留笔画反查，不含桌面程序及腾讯扩展词库。
 
           安装全部十一套方案优先下载 `snow-pinyin-full.zip`；主包为 `snow-pinyin.zip`，六套番外可用同轮 `snow-pinyin-extra.zip` 叠加。元书、同文、超越皮肤分别使用对应 skins 包，鸿蒙超越方案使用专用 `snow-pinyin-chaoyue.zip`。
 

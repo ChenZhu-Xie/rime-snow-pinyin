@@ -123,3 +123,46 @@ for await (const line of createInterface({ input: process.stdin })) {
 	},
 	30_000,
 );
+
+test("经典双拼保留原交互和上屏目标，补辅按现行键位输入", () => {
+	for (const schema of ["snow_jiandao", "snow_sanpin"]) {
+		const rows = LATENCY_CASES[schema];
+		const cases = new Map(rows.map((row) => [row.id, row]));
+		expect(cases.size).toBe(rows.length);
+		const shape = schema === "snow_jiandao";
+		for (const [id, page] of Object.entries({
+			radical: "琰",
+			double: "冰雪",
+			triple: "输入法",
+			four: "充满希望",
+			long: "中华人民共和国",
+			editing: "冰雪",
+			...(shape
+				? {
+						"single-shape": "冰",
+						"dense-prefix": "目的地",
+						"long-shape": "科学发展观",
+						mixed: "输入法",
+					}
+				: { single: "冰" }),
+		}))
+			expect(cases.get(id)?.page).toBe(page);
+		expect(cases.get("paging")?.keys).toContain("{Page_Down}{Page_Up}");
+		expect(cases.get("editing")?.keys).toEndWith("{BackSpace}");
+		expect(cases.get("popping")?.commit).toBe(shape ? "科学发展观" : "冰雪");
+		expect(cases.get("buffered")).toMatchObject({
+			options: ["buffered"],
+			commit: "冰雪输入法",
+		});
+		// 四声母的冷态首选是「我们希望」。键道补「满、望」的形，三拼先补「充」的韵，再补「满、希」的调以避开「王莽新朝」。
+		expect(cases.get("sentence")?.keys).toStartWith(
+			shape ? "wmxwao " : "wYmxwui ",
+		);
+		expect(cases.get("sentence")?.commit).toBe(
+			"充满希望的跋涉比到达目的地更能给人乐趣。",
+		);
+	}
+	expect(LATENCY_CASES.snow_qingyun).toContainEqual(
+		expect.objectContaining({ id: "radical", keys: "`wangyan", page: "琰" }),
+	);
+});

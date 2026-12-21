@@ -119,7 +119,7 @@ assert(queries["BFGN"] == 1, "裸四声母和补辅的代理不同，不得混�
 cache_query.clear(env.word_cache)
 sources["f g"] = {}
 for index = 1, 8300 do sources["f g"][index] = { "甲乙丙" } end
-sources["f g"][8301] = { "甲乙", 1 }
+sources["f g"][8301] = { "甲", 1 }
 sources["f g"][8302] = { "甲乙" }
 local before_large_query = queries["f g"]
 check("fge", "甲乙")

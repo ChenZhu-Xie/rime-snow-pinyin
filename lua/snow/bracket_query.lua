@@ -13,18 +13,27 @@ local query = {}
 ---@field bracket_result table[]|nil
 
 local function read(name)
-  local file = assert(io.open(rime_api.get_user_data_dir() .. "/lua/snow/brackets/" .. name .. ".txt", "r"))
-  local result = file:read("*a") or ""
-  file:close()
-  return result
+  local path = rime_api.get_user_data_dir() .. "/lua/snow/brackets/" .. name .. ".txt"
+  local file = io.open(path, "r")
+  if file then
+    local result = file:read("*a")
+    file:close()
+    if result and result ~= "" then return result end
+  end
+  if log and log.warning then log.warning("snow: 请重建连接索引 " .. path) end
+  return nil
 end
 
 ---@param env BracketQueryEnv
 function query.load(env)
   if env.bracket_routes then return end
-  env.bracket_routes = read(env.engine.schema.schema_id)
+  local routes = read(env.engine.schema.schema_id)
+  local words = routes and read("words")
+  -- 缺件时本次部署不接管 [，也不在每次按键时重试。
+  env.bracket_routes = words and routes or ""
   env.bracket_words = {}
-  for first, word, last, weight in read("words"):gmatch("\n([^#\t\n]+)\t([^\t\n]+)\t([^\t\n]+)\t([^\n]+)") do
+  if not words then return end
+  for first, word, last, weight in words:gmatch("\n([^#\t\n]+)\t([^\t\n]+)\t([^\t\n]+)\t([^\n]+)") do
     local code = first .. " " .. last
     env.bracket_words[code] = env.bracket_words[code] or {}
     env.bracket_words[code][word] = tonumber(weight) or 0
@@ -86,6 +95,7 @@ end
 
 ---@param env BracketQueryEnv
 function query.fini(env)
+  env.bracket_route_input, env.bracket_result_input = nil, nil
   env.bracket_routes, env.bracket_words, env.bracket_readings, env.bracket_result = nil, nil, nil, nil
 end
 

@@ -229,6 +229,7 @@ function t12.fini(env)
   env.translator = nil
   env.pair_translator = nil
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()
@@ -344,6 +345,7 @@ end
 function initial_pair.fini(env)
   env.translator = nil
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()

@@ -282,3 +282,28 @@ test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
 	expect(functional).toContain("uses: ./.github/workflows/mira-runtime.yml");
 	expect(functional).not.toContain("releases/download/latest/");
 });
+
+test("发布门禁只依赖 Ubuntu 官方软件源，网页包保留笔画并排除桌面程序", () => {
+	for (const file of [
+		".github/actions/setup-mira/action.yml",
+		".github/workflows/functional.yml",
+		".github/workflows/latency.yml",
+		".github/workflows/release.yml",
+	]) {
+		const commands = read(file)
+			.split("\n")
+			.filter((line) => line.includes("sudo apt-get"));
+		expect(commands.length).toBeGreaterThan(0);
+		for (const command of commands) {
+			expect(command).toContain(
+				"Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources",
+			);
+			expect(command).toContain("Dir::Etc::sourceparts=-");
+		}
+	}
+	const release = read(".github/workflows/release.yml");
+	expect(release).toContain("test -s build/snow_bihua.table.bin");
+	expect(release).toContain(
+		'zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"',
+	);
+});

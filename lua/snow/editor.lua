@@ -1,6 +1,7 @@
 -- 回头补码处理器
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 
 local processor = {}
 
@@ -21,6 +22,7 @@ end
 ---@param key_event KeyEvent
 ---@param env EditorEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   local context = env.engine.context
   -- 只对无修饰按键生效
   if key_event:ctrl() or key_event:alt() or key_event:super() or key_event:release() then

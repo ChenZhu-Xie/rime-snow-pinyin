@@ -7,12 +7,14 @@ local append_shi = require "snow.append_shi"
 local processor = {}
 
 ---@class SelectCharacterEnv: AppendShiEnv
+---@field bracket_paging boolean
 ---@field first_key KeyEvent
 ---@field last_key KeyEvent
 
 ---@param env SelectCharacterEnv
 function processor.init(env)
   local config = env.engine.schema.config
+  env.bracket_paging = env.engine.schema.schema_id == "snow_yipin" and config:get_bool("key_binder/bracket_paging")
   env.first_key = KeyEvent(config:get_string("key_binder/select_first_character") or "bracketleft")
   env.last_key = KeyEvent(config:get_string("key_binder/select_last_character") or "bracketright")
 end
@@ -20,6 +22,7 @@ end
 ---@param key_event KeyEvent
 ---@param env SelectCharacterEnv
 function processor.func(key_event, env)
+  if env.bracket_paging then return snow.kNoop end
   local engine = env.engine
   local context = env.engine.context
 

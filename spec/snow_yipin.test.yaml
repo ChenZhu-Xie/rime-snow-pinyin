@@ -20,11 +20,30 @@ script: |
   -- 记录本页实际候选，再用同一音节验证每个选词键，不把固定词频写死。
   function remember_selection_page()
     if cand[6] == nil then return false end
+    next_page_first = cand[7] and cand[7].text
     selection_page = {}
     for i = 1, 6 do selection_page[i] = cand[i].text end
     return true
   end
 deploy:
+  upstream_keys:
+    patch:
+      __include: snow_upstream_keys:/snow_yipin
+    tests:
+      - send: "{Control+j}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
+        assert: commit == nil and cand[1].text == "雪"
+      - send: "jio{Release+j}{Release+i}{Release+o}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
+        assert: commit == nil and cand[1].text == "雪"
+  bracket_paging:
+    patch:
+      key_binder/bracket_paging: true
+    tests:
+      - send: "sgi{Release+s}{Release+g}{Release+i}"
+        assert: remember_selection_page() and cand[7] ~= nil
+      - send: "sgi{Release+s}{Release+g}{Release+i}]{space}{Release+space}"
+        assert: commit == next_page_first
+      - send: "sgi{Release+s}{Release+g}{Release+i}][{space}{Release+space}"
+        assert: commit == selection_page[1]
   candidate_selection:
     patch:
       translator/enable_user_dict: false

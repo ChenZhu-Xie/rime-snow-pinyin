@@ -163,6 +163,7 @@ end
 ---@param env SelectWordLengthEnv
 function processor.fini(env)
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()

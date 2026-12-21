@@ -19,7 +19,7 @@ engine:
     - lua_processor@*snow.code_navigator
     - lua_processor@*snow.user_dict
     - lua_processor@*snow.shape_processor
-    - lua_processor@*snow.history
+    - lua_processor@*snow.history*processor
     - lua_processor@*snow.ascii_guard
     - key_binder
     - speller
@@ -48,10 +48,12 @@ engine:
     - lua_translator@*snow.statistics*translator
     - lua_translator@*snow.number
     - lua_translator@*snow.calculator
-    - lua_translator@*snow.history
+    - lua_translator@*snow.history*translator
   filters:
     - lua_filter@*snow.placeholder
+    - lua_filter@*snow.bihua
     - reverse_lookup_filter@lookup_pinyin
+    - reverse_lookup_filter@lookup_shenyun
     - lua_filter@*snow.length_balance
     # 暂停简体原字优先排序；保留源码，取消注释即可恢复。
     # - lua_filter@*snow.simplified
@@ -146,6 +148,14 @@ shenyun_algebra:
   - xform/v(?=\d)/P/
   - xform/\d//
   - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
+
+sbs_tone_patch:
+  # 两套方案必须用相同的 snow_shenyun 棱镜。只补内部缩写，不改反查、空桶或标准拼写。
+  speller/algebra/@before 0: abbrev/^.+1$/!/
+  speller/algebra/@before 1: abbrev/^.+2$/@/
+  speller/algebra/@before 2: abbrev/^.+3$/%/
+  speller/algebra/@before 3: abbrev/^.+4$/&/
+  speller/algebra/@before 4: abbrev/^.+5$/=/
 
 shenyun:
   dictionary: snow_pinyin

@@ -67,7 +67,8 @@ function main() {
 	);
 }
 
-function writeGenerated(path: string, content: string, checkOnly: boolean) {
+function writeGenerated(path: string, rows: string, checkOnly: boolean) {
+	const content = rows + "\n";
 	if (checkOnly) {
 		const actual = readFileSync(path, "utf8").replace(/\r\n/gu, "\n");
 		if (actual !== content)

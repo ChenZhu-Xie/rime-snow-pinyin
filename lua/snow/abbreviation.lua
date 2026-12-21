@@ -1,12 +1,14 @@
 -- 略码处理器
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 
 ---@class AbbreviationEnv: Env
 ---@field alt_repeat_key string|nil
 ---@field long_word_initials string|nil
 ---@field sipin_initial_pattern string|nil
 ---@field long_word_pattern string|nil
+---@field sipin_initial_pattern string|nil
 
 local processor = {}
 
@@ -42,6 +44,7 @@ local partial_lookup = {
 ---@param key_event KeyEvent
 ---@param env AbbreviationEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   local context = env.engine.context
   if env.long_word_initials and context:get_option("connector_mode") and not key_event:alt() then
     return snow.kNoop
@@ -121,10 +124,7 @@ function processor.func(key_event, env)
   end
   -- 输入统计把重复出来的部分合起来记作一次上屏，略码键是它的编码，像顶功那样转给它
   snow.commit_text(env.engine, before, "")
-  snow.handover = 1
-  context:confirm_current_selection()
-  context:commit()
-  snow.handover = nil
+  dispatch.confirm(context, false, 1)
   snow.commit_text(env.engine, after, before .. after)
   return snow.kAccepted
 end

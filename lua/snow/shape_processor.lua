@@ -2,6 +2,7 @@
 -- 本处理器接受辅助码按键，把它们放到上下文中
 
 local snow = require "snow.snow"
+local dispatch = require "snow.dispatch"
 local vacancy = require "snow.vacancy"
 
 ---@param env Env
@@ -82,6 +83,7 @@ end
 ---@param key_event KeyEvent
 ---@param env ShapeProcessorEnv
 function processor.func(key_event, env)
+  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   if not env.config then return snow.kNoop end
   local input = snow.current(env.engine.context) or ""
   if input:len() == 0 then
@@ -152,6 +154,7 @@ function processor.fini(env)
   if env.select_connection then env.select_connection:disconnect() end
   if env.commit_connection then env.commit_connection:disconnect() end
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
   collectgarbage()

@@ -7,6 +7,7 @@
 -- 活动方案二／三／四字最优辅序分别为形 12/12/24、调 21/12/21。
 -- 冰雪鹮道复用路由，通过配置使用带调布局与形辅 21/12/42。
 
+local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
 local shape_completion = require "snow.shape_completion"
 local bihua = require "snow.bihua"
@@ -164,6 +165,12 @@ end
 
 ---@type table<string, string>
 local tone_keys = shenyun_semantics.tone_keys_by_digit
+-- 仅原生检索按调分桶；展示、长度和质量修正仍沿用带 ? 的逻辑代理。
+local tone_proxies = {}
+for digit, key in pairs(tone_keys) do
+  local index = tonumber(digit)
+  tone_proxies[key] = ("!@%&="):sub(index, index)
+end
 ---@type table<string, string>
 local stroke_keys = shenyun_semantics.stroke_keys_by_digit
 
@@ -341,15 +348,15 @@ end
 ---@param initial_pair boolean
 ---@param sbs_length? integer
 ---@param memo? table
+---@param radical_input string
+---@param internal_query boolean
 ---@param skip_hint? boolean
 ---@return boolean, string
-local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, skip_hint)
+local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, radical_input, internal_query, skip_hint)
   local text = candidate.text
-  local radical_input = env.engine.context:get_property("shape_input") or ""
   -- 自适应上屏的菜单只用于选词，不展示形辅提示。无辅码约束时无需
   -- 对预取的每个候选做部件反查；保留原有候选流，让后续排序完全一致。
-  if suffix == "" and radical_input == ""
-      and (skip_hint or env.engine.context:get_property("snow_append_query") == "1") then
+  if suffix == "" and radical_input == "" and (internal_query or skip_hint) then
     return true, ""
   end
   if (suffix ~= "" or radical_input ~= "") and text:match("^[A-Za-z0-9]+$") then
@@ -380,7 +387,7 @@ local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length,
     end
   end
   local codes = auxiliary_codes(candidate, env, initial_pair, sbs_length, memo)
-  if suffix == "" then return true, auxiliary_hint.next_codes(codes, suffix) end
+  if suffix == "" then return true, skip_hint and "" or auxiliary_hint.next_codes(codes, suffix) end
   for _, code in ipairs(codes) do
     if code:sub(1, suffix:len()) == suffix then
       return true, skip_hint and "" or auxiliary_hint.next_codes(codes, suffix)
@@ -415,20 +422,18 @@ end
 ---@class ShenyunStream
 ---@field route ShenyunRoute
 ---@field translation Translation
----@field iterator fun(translation: Translation): Candidate?
+---@field iterator fun(translation: Translation): Candidate?, string?
 ---@field candidate Candidate?
 ---@field auxiliary string
 ---@field copy_candidate? fun(candidate: Candidate): Candidate
 ---@field metadata? fun(): table
----@field skip_hint boolean?
----@field preedit string?
 
 ---@param stream ShenyunStream
 ---@param env ShenyunEnv
 ---@return boolean
 local function advance(stream, env)
   while true do
-    local candidate = stream.iterator(stream.translation)
+    local candidate, hint = stream.iterator(stream.translation)
     if not candidate then
       stream.candidate = nil
       return false
@@ -442,6 +447,12 @@ local function advance(stream, env)
         stream.candidate = nil
         return false
       end
+    end
+    -- 前缀视图已校验完整候选；空字符串也是有效提示。
+    if hint ~= nil and stream.copy_candidate then
+      stream.candidate = snow.prepare(stream.copy_candidate(candidate), stream.route.proxy)
+      stream.auxiliary = hint
+      return true
     end
     -- 已消费完整 proxy 的候选经 prepare 后恰好消费 main_length。
     -- 先筛字数和辅码；只给真正进入合流的候选修正 _end / quality。
@@ -460,15 +471,9 @@ local function advance(stream, env)
         stream.auxiliary = ""
         return true
       end
-      local matches, auxiliary
-      if stream.skip_hint and stream.metadata then
-        -- 缓存视图已按同一条件筛过完整候选，不再重复计算展示提示。
-        matches, auxiliary = true, ""
-      else
-        matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
-          stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil,
-          stream.skip_hint)
-      end
+      local matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
+        stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil,
+        env.engine.context:get_property("shape_input") or "", env.engine.context:get_property("snow_append_query") == "1", stream.skip_hint)
       if matches then
         if stream.copy_candidate then candidate = stream.copy_candidate(candidate) end
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
@@ -621,8 +626,8 @@ function translator.init(env)
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
   env.four_word_order = config:get_string("translator/four_word_auxiliary_order")
   env.first_generation = env.engine.schema.schema_id:match("_first$") ~= nil
-  env.auxiliary_cache = {}
-  env.shape_cache = {}
+  env.auxiliary_cache = bounded_cache(4096)
+  env.shape_cache = bounded_cache(4096)
   env.vacancy_cache = {}
   if env.auxiliary_mode == "tone" then bihua.load_strokes(env) end
 end
@@ -644,7 +649,7 @@ function translator.func(input, segment, env)
     local native = route.family == "SBS" and env.sbs_translator or env.translator
     ---@type Translation|nil
     local translation
-    ---@type (fun(translation: Translation): Candidate?)|nil
+    ---@type (fun(translation: Translation): Candidate?, string?)|nil
     local iterator
     ---@type (fun(candidate: Candidate): Candidate)|nil
     local copy_candidate
@@ -656,18 +661,24 @@ function translator.func(input, segment, env)
     local cache = route.family == "SBS" and env.sbs_cache or word_route and env.word_cache
     if cache then
       -- 只缓存辅码筛选结果，保留原生顺序、读音及用户权重；上屏／删词时一并失效。
+      local radical_input = env.engine.context:get_property("shape_input") or ""
       local prefix = table.concat({ route.family, tostring(route.length), route.suffix,
-        env.engine.context:get_property("shape_input") or "", internal_query and "1" or "0" }, "\t")
-      translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, route.proxy, segment,
+        radical_input, internal_query and "1" or "0", skip_hint and "1" or "0" }, "\t")
+      local query_proxy = route.proxy
+      if route.family == "SBS" and env.auxiliary_mode == "tone" then
+        local symbol = tone_proxies[route.suffix:sub(1, 1)]
+        if symbol then query_proxy = route.proxy:sub(1, 1) .. symbol .. route.proxy:sub(3) end
+      end
+      translation, iterator, copy_candidate, metadata = sbs_query.open(cache, native, query_proxy, segment,
         prefix, function(candidate, memo)
-          -- AA 不会输出三字长补全或不完整前缀；先排除，避免它们占满稀疏辅码视图。
-          if route.family == "AA" and (candidate._end - candidate._start < #route.proxy
-              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length) then return false end
-          if candidate._end - candidate._start < #route.proxy
-              or candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return true end
+          if candidate._end - candidate._start < #route.proxy then
+            -- AA 会跳过前缀继续查二字词，其他路由仍交给 advance 判断终止边界。
+            return route.family ~= "AA"
+          end
+          if candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return false end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
-            route.family == "SBS" and route.length or nil, memo, skip_hint)
+            route.family == "SBS" and route.length or nil, memo, radical_input, internal_query, skip_hint)
         end)
     else
       translation = native:query(route.proxy, segment)
@@ -775,12 +786,15 @@ function translator.fini(env)
   env.translator = nil
   env.sbs_translator = nil
   env.vacancy_translator = nil
+  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
   env.vacancy_memory = nil
   env.vacancy_projection = nil
+  if env.memory and env.memory.disconnect then env.memory:disconnect() end
   env.memory = nil
   env.pinyin = nil
   env.shape_elements = nil
   env.auxiliary_cache = nil
+  env.shape_cache = nil
   env.vacancy_cache = nil
   bihua.release_strokes(env)
   collectgarbage()
