@@ -1,20 +1,26 @@
-import { execFileSync } from "node:child_process";
 import {
-	copyFileSync,
 	cpSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	readdirSync,
 	renameSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
+import { hasTonedDiagram } from "../lib/toned-colors";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { dump } from "js-yaml";
+import { zipSync, type Zippable } from "fflate";
 import { encodeQuantizedPng } from "../lib/png";
 import { rainbow } from "./palette";
+import {
+	keycapImageName,
+	tonedKeyAppearance,
+	tonedKeycapImages,
+} from "./toned-keycaps";
 import type { Config, KeyboardCollection, KeyInfo } from "./types";
 
 const keymapDirectory = join(
@@ -636,6 +642,26 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 			}
 		}
 		let swipeUpAction: Action | undefined;
+		if (key.keycap) {
+			const semantic = tonedKeyAppearance(key.keycap, key.action, config.dark);
+			const labelStyle = styles[`${name}Label`] as TextStyle;
+			labelStyle.normalColor = labelStyle.highlightColor =
+				semantic.ink.slice(1);
+			labelStyle.center = { y: 0.49 };
+			labelStyle.fontSize = 15;
+			const imageName = `${name}Keycap`;
+			const normal = keycapImageName(key, config.dark);
+			const pressed = keycapImageName(key, config.dark, true);
+			foregroundStyle.unshift(imageName);
+			styles[imageName] = {
+				buttonStyleType: "fileImage",
+				insets: { left: 2, right: 2, top: 2, bottom: 2 },
+				contentMode: "scaleToFill",
+				normalImage: { file: normal, image: normal },
+				highlightImage: { file: pressed, image: pressed },
+			};
+			// 中央字母放在不含字母的键面图片之上，保留原生上档状态。
+		}
 		let swipeDownAction: Action | undefined;
 		const repeatAction = key.hold
 			? parseAction(key.hold, config.symbol)
@@ -643,7 +669,7 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		if (key.up || isAlphabet) {
 			const up = key.up ?? key.action.toUpperCase();
 			const swipeUpName = `${name}SwipeUp`;
-			foregroundStyle.push(swipeUpName);
+			if (!key.keycap) foregroundStyle.push(swipeUpName);
 			styles[swipeUpName] = {
 				...structuredClone(upSwipe),
 				text: key.upLabel ?? up,
@@ -652,7 +678,7 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		}
 		if (key.down) {
 			const swipeDownName = `${name}SwipeDown`;
-			foregroundStyle.push(swipeDownName);
+			if (!key.keycap) foregroundStyle.push(swipeDownName);
 			styles[swipeDownName] = {
 				...structuredClone(downSwipe),
 				text: key.downLabel ?? key.down,
@@ -674,6 +700,17 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		} else {
 			backgroundStyle = "fnBackground";
 		}
+		if (key.keycap) {
+			backgroundStyle = `${name}SemanticBackground`;
+			styles[backgroundStyle] = {
+				...mainBackground,
+				normalColor: tonedKeyAppearance(
+					key.keycap,
+					key.action,
+					config.dark,
+				).background.slice(1),
+			};
+		}
 		const c: Cell = {
 			size: { width: key.width ?? `1/${rowLength}` },
 			backgroundStyle,
@@ -686,11 +723,13 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		if (isAlphabet) {
 			const shiftName = `${name}Shift`;
 			styles[shiftName] = {
-				...structuredClone(mainLabel),
+				...structuredClone(
+					key.keycap ? (styles[`${name}Label`] as TextStyle) : mainLabel,
+				),
 				text: key.action.toUpperCase(),
 			};
 			const foreground = [...c.foregroundStyle];
-			foreground[0] = shiftName;
+			foreground[key.keycap ? 1 : 0] = shiftName;
 			c.uppercasedStateForegroundStyle = foreground;
 			c.capsLockedStateForegroundStyle = structuredClone(foreground);
 			c.uppercasedStateAction = parseAction(
@@ -1137,6 +1176,7 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 	const height = 256;
 	const panels = [false, true].map((dark, index) => {
 		const skin = makeHamsterSkin({ ...config, dark });
+		const keycaps = tonedKeycapImages(config, dark);
 		const parts = [
 			`<g transform="translate(${index * width},0)">`,
 			`<rect width="${width}" height="${header + height}" fill="${dark ? "#2c2c2c" : "#d1d1d1"}"/>`,
@@ -1151,6 +1191,19 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 					.split("/")
 					.map(Number);
 				const keyWidth = (width * numerator) / denominator;
+				if (key.keycap) {
+					const png = keycaps[keycapImageName(key, dark)];
+					const semantic = tonedKeyAppearance(key.keycap, key.action, dark);
+					const label = skin[`${key.name ?? key.action}Label`] as TextStyle;
+					parts.push(
+						`<image x="${x + 2}" y="${y + 2}" width="${keyWidth - 4}" height="${rowHeight - 4}" preserveAspectRatio="none" href="data:image/png;base64,${png.toString("base64")}"/>`,
+					);
+					parts.push(
+						`<text x="${x + keyWidth / 2}" y="${y + rowHeight * (label.center?.y ?? 0.49)}" dy="0.35em" text-anchor="middle" font-size="${label.fontSize}" fill="${semantic.ink}">${key.action.toUpperCase()}</text>`,
+					);
+					x += keyWidth;
+					continue;
+				}
 				if (key.stack && key.stack.length > 0) {
 					const subHeight = (rowHeight - 4) / key.stack.length;
 					for (const [subIndex, subKey] of key.stack.entries()) {
@@ -1252,6 +1305,13 @@ export function generateHamsterSkin(
 				),
 			),
 		);
+		const semanticImages = Object.assign(
+			{},
+			...Object.values(keyboards).map((config) =>
+				tonedKeycapImages(config, dark),
+			),
+		) as Record<string, Buffer>;
+		for (const name of Object.keys(semanticImages)) images.add(name);
 		if (images.size > 0) {
 			const resources = join(modeFolder, "resources");
 			mkdirSync(resources, { recursive: true });
@@ -1262,11 +1322,14 @@ export function generateHamsterSkin(
 							dark ? "dark" : "light",
 							`${image.slice(6)}.png`,
 						)
-					: join(keymapDirectory, `${image}.png`);
-				const png = readFileSync(source);
+					: join(
+							keymapDirectory,
+							`${image}${dark && hasTonedDiagram(image) ? ".dark" : ""}.png`,
+						);
+				const png = semanticImages[image] ?? readFileSync(source);
 				const width = png.readUInt32BE(16);
 				const height = png.readUInt32BE(20);
-				copyFileSync(source, join(resources, `${image}.png`));
+				writeFileSync(join(resources, `${image}.png`), png);
 				writeFileSync(
 					join(resources, `${image}.yaml`),
 					dump({
@@ -1285,15 +1348,27 @@ export function generateHamsterSkin(
 		makeHamsterSkinPreview(keyboards.pinyin),
 	);
 
-	// 从输出目录打包，将所有皮肤文件放在压缩包内的同名文件夹中。
-	// 每次新建压缩包，避免 zip 更新旧包时残留已经删除的条目。
+	// 与超越后端使用同一个 ZIP 库，统一 UTF-8 文件名，不依赖系统 zip 的代码页或版本。
+	// 每次新建压缩包，避免旧包残留已经删除的条目。
 	const temporary = mkdtempSync(join(prefix, ".skin-"));
 	try {
 		const archive = join(temporary, "skin.cskin");
-		execFileSync("zip", ["-qrX", archive, name, "-x", "*.DS_Store"], {
-			cwd: staging,
-			stdio: "pipe",
-		});
+		const files: Zippable = {};
+		const collect = (directory: string, relative: string) => {
+			for (const entry of readdirSync(directory, { withFileTypes: true }).sort(
+				(a, b) => a.name.localeCompare(b.name, "en"),
+			)) {
+				if (entry.name.endsWith(".DS_Store")) continue;
+				const path = join(directory, entry.name);
+				const key = `${relative}/${entry.name}`;
+				if (entry.isDirectory()) collect(path, key);
+				else if (entry.isFile())
+					files[key] = [readFileSync(path), { mtime: new Date(2000, 0, 1) }];
+				else throw new Error(`皮肤暂存目录含有非常规文件：${path}`);
+			}
+		};
+		collect(folder, name);
+		writeFileSync(archive, zipSync(files, { level: 6 }));
 		renameSync(archive, join(prefix, `${name}.cskin`));
 		cpSync(folder, join(prefix, name), { recursive: true });
 	} finally {

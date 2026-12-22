@@ -8,6 +8,12 @@ import {
 } from "./lib/keymap-link-colors";
 import { encodeQuantizedPng } from "./lib/png";
 import {
+	huandaoAuxiliaryInk,
+	huandaoToneFill,
+	liandaoToneFill,
+	tonedDetails,
+} from "./lib/toned-colors";
+import {
 	keymapUppercase,
 	uppercaseDetailPages,
 	uppercaseDetailSvg,
@@ -74,7 +80,7 @@ const keyHeight = 130;
 const keyStep = 100;
 const rowY = [78, 218, 358];
 
-// 与 benchmark 的带调主码键位图一致；五辅兼作韵键时保持色相并加深。
+// 莲道沿用声调底色；鹮道普通键与宝石色五辅使用共用配色。
 const embeddedToneFills: Record<string, string> = {
 	4: "#d8e9f3",
 	23: "#dcefdc",
@@ -93,23 +99,12 @@ const embeddedRhymeColors = [
 	"#6853a0",
 ];
 
-function embeddedToneFill(tones: string, sharedShape: boolean) {
+function embeddedToneFill(tones: string) {
 	const region = Object.keys(embeddedToneFills).find((group) =>
 		[...tones].every((tone) => group.includes(tone)),
 	);
 	if (!region) throw new Error(`未知的带调键位色区：${tones}`);
-	const fill = embeddedToneFills[region];
-	return sharedShape
-		? `#${fill
-				.slice(1)
-				.match(/../gu)!
-				.map((channel) =>
-					Math.round(Number.parseInt(channel, 16) * 0.88)
-						.toString(16)
-						.padStart(2, "0"),
-				)
-				.join("")}`
-		: fill;
+	return liandaoToneFill(tones, false);
 }
 
 const semanticPatterns = `<defs><pattern id="nf4-both" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fbfaf7"/></pattern><pattern id="nf4-ionly" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3eef4"/><path d="M2 0V9M7 0V9" stroke="#7399ad" stroke-opacity=".18"/></pattern><pattern id="nf4-ronly" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f6ebd6"/><circle cx="3" cy="3" r="1.15" fill="#b39253" fill-opacity=".3"/></pattern><pattern id="nf4-none" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#eeece8"/><path d="M0 10L10 0" stroke="#aaa6a4" stroke-opacity=".14"/></pattern><pattern id="nf4-multi" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f8efe2"/><path d="M-2 2L2-2M0 9L9 0M7 11L11 7" stroke="#9a784e" stroke-width="1.6" stroke-opacity=".27"/></pattern><pattern id="nf4-anchor" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3L3-3M0 12L12 0M9 15L15 9" stroke="#a05b37" stroke-width="2.5" stroke-opacity=".48"/></pattern></defs>`;
@@ -570,7 +565,7 @@ function auxiliaryLabels(note: KeyNote) {
 	if (isShapeKeyNote(note)) {
 		return [note.stroke, note.singleRoot, note.doubleRoot];
 	}
-	if (isToneKeyNote(note)) {
+	if (!isSipinKeyNote(note)) {
 		return [`${note.tone} ${note.toneMark}`, note.stroke];
 	}
 	return [
@@ -635,6 +630,7 @@ function renderShapeAuxiliary(
 	x: number,
 	y: number,
 	auxiliaryOnly: boolean,
+	jewel = false,
 ) {
 	const center = x + keyWidth / 2;
 	const rows: Array<{
@@ -655,14 +651,14 @@ function renderShapeAuxiliary(
 			kind: "single-root",
 			value: note.singleRoot,
 			size: 17,
-			fill: "#a05b37",
+			fill: jewel ? huandaoAuxiliaryInk.light.singleRoot : "#a05b37",
 			weight: 800,
 		},
 		{
 			kind: "double-root",
 			value: note.doubleRoot,
 			size: 15,
-			fill: "#66506a",
+			fill: jewel ? huandaoAuxiliaryInk.light.doubleRoot : "#66506a",
 			weight: 800,
 		},
 	];
@@ -777,7 +773,7 @@ function render(diagram: Diagram) {
 		isToneKeyNote,
 	);
 	const semanticLegend = diagram.keyTones
-		? "声调底色：二三声绿 · 四声蓝 · 一轻声黄；兼作韵键的五辅同色加深，纯形辅淡紫。"
+		? "声调底色：二三声绿 · 四声蓝 · 一轻声黄；兼韵五辅采用宝石色与金边，纯形辅淡紫。"
 		: diagram.filename === "snow_sipin"
 			? "四拼前景：韵腹蓝 · 韵尾紫 · 声调棕 · 笔画绿框；背景、纹理和边框表示声韵占用。"
 			: hasShapeAuxiliary
@@ -796,7 +792,7 @@ function render(diagram: Diagram) {
 					displayInitialLabels(key, roles),
 				]),
 			);
-	const finals = diagram.finalLabels
+	const finals: Map<string, string[]> = diagram.finalLabels
 		? new Map(Object.entries(diagram.finalLabels))
 		: diagram.mapping
 			? invert(diagram.mapping.finalMap)
@@ -811,6 +807,7 @@ function render(diagram: Diagram) {
 			const initial = initials.get(key) ?? [];
 			const final = finals.get(key) ?? [];
 			const auxiliary = diagram.auxiliary?.[key];
+			const jewel = diagram.filename === "snow_huandao" && !!auxiliary;
 			const tones = diagram.keyTones?.[key];
 			const hasInitial = initialRoles.length > 0;
 			const hasRhyme =
@@ -841,27 +838,39 @@ function render(diagram: Diagram) {
 			const multi = final.length > 1;
 			const shapeOnly =
 				diagram.keyTones && auxiliary && !hasInitial && !hasRhyme;
-			const stroke = shapeOnly
-				? "#a080b7"
-				: multi
-					? "#9a784e"
-					: {
-							both: "#b8b7af",
-							ionly: "#7399ad",
-							ronly: "#b39253",
-							none: auxiliary ? "#77a08c" : "#aaa6a4",
-						}[occupancy];
-			const dash = {
-				both: "",
-				ionly: "8 4",
-				ronly: "2 4",
-				none: "7 5",
-			}[occupancy];
-			const strokeWidth = multi ? 3.2 : occupancy === "both" ? 2.2 : 1.8;
-			const fill = tones
-				? embeddedToneFill(tones, !!auxiliary)
+			const stroke = jewel
+				? "#bc9852"
 				: shapeOnly
-					? "#e8d8f5"
+					? "#a080b7"
+					: multi
+						? "#9a784e"
+						: {
+								both: "#b8b7af",
+								ionly: "#7399ad",
+								ronly: "#b39253",
+								none: auxiliary ? "#77a08c" : "#aaa6a4",
+							}[occupancy];
+			const dash = jewel
+				? ""
+				: {
+						both: "",
+						ionly: "8 4",
+						ronly: "2 4",
+						none: "7 5",
+					}[occupancy];
+			const strokeWidth = jewel
+				? 2.8
+				: multi
+					? 3.2
+					: occupancy === "both"
+						? 2.2
+						: 1.8;
+			const fill = tones
+				? diagram.filename === "snow_huandao"
+					? huandaoToneFill(tones, false, !!auxiliary)
+					: embeddedToneFill(tones)
+				: shapeOnly
+					? liandaoToneFill(undefined, false)
 					: occupancy === "both"
 						? "#fbfaf7"
 						: occupancy === "none" && auxiliary
@@ -871,7 +880,7 @@ function render(diagram: Diagram) {
 			const titleInitials = initialRoles.join(" / ") || "—";
 			const titleFinals = final.join(" / ") || "—";
 			const items = [
-				`<g data-key="${key}" data-role="${role}"${multi ? ' data-multi="true"' : ""}${tones ? ` data-tone-region="${tones}"` : ""}>`,
+				`<g data-key="${key}" data-role="${role}"${jewel ? ' data-aux-style="jewel"' : ""}${multi ? ' data-multi="true"' : ""}${tones ? ` data-tone-region="${tones}"` : ""}>`,
 				`<title>${key}｜声码 ${escapeXml(titleInitials)}｜韵码 ${escapeXml(titleFinals)}${tones ? `｜声调 ${tones === "01" ? "1/0" : [...tones].join("/")}` : ""}${auxiliary ? `｜辅键 ${escapeXml(auxiliaryLabels(auxiliary).join(" / "))}` : ""}</title>`,
 				`<clipPath id="${clip}"><rect x="${x + 3}" y="${y + 3}" width="${keyWidth - 6}" height="${keyHeight - 6}" rx="7"/></clipPath>`,
 				`<rect x="${x}" y="${y}" width="${keyWidth}" height="${keyHeight}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`,
@@ -924,7 +933,9 @@ function render(diagram: Diagram) {
 			if (auxiliary) {
 				const auxiliaryOnly = !hasInitial && !hasRhyme;
 				if (isShapeKeyNote(auxiliary)) {
-					items.push(...renderShapeAuxiliary(auxiliary, x, y, auxiliaryOnly));
+					items.push(
+						...renderShapeAuxiliary(auxiliary, x, y, auxiliaryOnly, jewel),
+					);
 				} else if (isToneKeyNote(auxiliary)) {
 					items.push(...renderToneAuxiliary(auxiliary, x, y, auxiliaryOnly));
 				} else if (isSipinKeyNote(auxiliary)) {
@@ -933,7 +944,7 @@ function render(diagram: Diagram) {
 			}
 			if (tones) {
 				items.push(
-					`<text x="${x + 84}" y="${y + (auxiliary ? 37 : 20)}" text-anchor="end" font-family="Microsoft YaHei UI, Noto Sans CJK SC, sans-serif" font-size="11" fill="#516068" data-tones="${tones}">${tones === "01" ? "1/0" : [...tones].join("/")}</text>`,
+					`<text x="${x + 84}" y="${y + (auxiliary ? 37 : 20)}" text-anchor="end" font-family="Microsoft YaHei UI, Noto Sans CJK SC, sans-serif" font-size="11" fill="${jewel ? huandaoAuxiliaryInk.light.ink : "#516068"}" data-tones="${tones}">${tones === "01" ? "1/0" : [...tones].join("/")}</text>`,
 				);
 			}
 
@@ -988,6 +999,12 @@ function render(diagram: Diagram) {
 						? Math.max(20, calculatedSize)
 						: calculatedSize;
 					const weight = size < 24 ? 800 : 600;
+					if (jewel) {
+						const pillWidth = Math.min(84, label.length * size * 0.62 + 10);
+						items.push(
+							`<rect x="${x + (keyWidth - pillWidth) / 2}" y="${y + first + index * step - size}" width="${pillWidth}" height="${size + 6}" rx="4" fill="${tonedDetails.light.plate}"/>`,
+						);
+					}
 					items.push(
 						text(x + keyWidth / 2, y + first + index * step, label, {
 							size,
@@ -1038,7 +1055,9 @@ function styleInitialLinks(svg: string, mapping?: Mapping) {
 				? colors.initialLinkInk[source]
 				: movedZeroCarrier
 					? colors.zeroLinkStyle[movedZeroCarrier].ink
-					: colors.defaultKeycapInk;
+					: group.includes('data-aux-style="jewel"')
+						? huandaoAuxiliaryInk.light.ink
+						: colors.defaultKeycapInk;
 			let styled = group.replace(
 				/<text\b[^>]*data-key-label="true"[^>]*>/u,
 				(keycap) =>
@@ -1097,6 +1116,81 @@ function styleInitialLinks(svg: string, mapping?: Mapping) {
 	);
 }
 
+function darkTonedDiagram(svg: string, diagram: Diagram) {
+	const mix = (color: string, target: string, ratio: number) =>
+		`#${color
+			.slice(1)
+			.match(/../g)!
+			.map((channel, index) =>
+				Math.round(
+					Number.parseInt(channel, 16) * (1 - ratio) +
+						Number.parseInt(target.slice(1 + index * 2, 3 + index * 2), 16) *
+							ratio,
+				)
+					.toString(16)
+					.padStart(2, "0"),
+			)
+			.join("")}`;
+	const groups = svg.replace(
+		/<g data-key="([A-Z])"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
+		(group, key: string) => {
+			const aux = !!diagram.auxiliary?.[key];
+			const fill =
+				diagram.filename === "snow_huandao"
+					? huandaoToneFill(diagram.keyTones![key], true, aux)
+					: liandaoToneFill(diagram.keyTones?.[key], true);
+			let result = group.replace(
+				/(<rect\b[^>]*width="92"[^>]*fill=")[^"]+"/u,
+				`$1${fill}"`,
+			);
+			result = result.replace(
+				/<text\b([^>]*)>([^<]*)<\/text>/gu,
+				(tag, attrs: string) => {
+					const color = attrs.match(/fill="(#[0-9a-f]{6})"/iu)?.[1];
+					if (!color) return tag;
+					const ink = attrs.includes("data-final=")
+						? mix(color, "#ffffff", 0.4)
+						: attrs.includes('data-aux-kind="stroke"')
+							? tonedDetails.dark.badgeInk
+							: attrs.includes('data-aux-kind="single-root"')
+								? huandaoAuxiliaryInk.dark.singleRoot
+								: attrs.includes('data-aux-kind="double-root"')
+									? huandaoAuxiliaryInk.dark.doubleRoot
+									: attrs.includes("data-tones=")
+										? tonedDetails.dark.hint
+										: attrs.includes("data-key-label=") && aux
+											? huandaoAuxiliaryInk.dark.ink
+											: mix(color, "#d9e1dc", 0.83);
+					return tag
+						.replace(`fill="${color}"`, `fill="${ink}"`)
+						.replace(`stroke="${color}"`, `stroke="${ink}"`);
+				},
+			);
+			return result
+				.replace(/<rect\b[^>]*stroke-dasharray="4 2"[^>]*>/gu, (tag: string) =>
+					tag.replace(/fill="#[0-9a-f]{6}"/u, 'fill="#35433f"'),
+				)
+				.replaceAll('fill="#e4f1e9"', `fill="${tonedDetails.dark.badgeBack}"`)
+				.replaceAll('fill="#f3eee4"', `fill="${tonedDetails.dark.plate}"`);
+		},
+	);
+	// 表格和图例保持同一暗色纸面，正文用柔和的灰玉白。
+	return groups
+		.replaceAll('fill="#eef3f6"', 'fill="#303c44"')
+		.replaceAll('fill="#dce7ed"', 'fill="#3a4852"')
+		.replaceAll('stroke="#b7cbd6"', 'stroke="#67767c"')
+		.replaceAll('stroke="#ccd9df"', 'stroke="#4e5e66"')
+		.replace(/fill="(?:#3f5965|#4d6572|#343d46|#5a6e77)"/gu, 'fill="#bdc8c7"')
+		.replaceAll('fill="#755437"', 'fill="#d5bd9b"')
+		.replaceAll('fill="#f5f2ec"', 'fill="#252c30"')
+		.replaceAll('fill="#edf4f7"', 'fill="#303c44"')
+		.replaceAll('fill="#eef3f5"', 'fill="#303c44"')
+		.replace(
+			/fill="(?:#445650|#767a73|#5f5862|#74717a|#435e6a|#506b75|#526976|#765535|#7a5635|#495d68)"/gu,
+			'fill="#bdc8c7"',
+		);
+}
+
 function update(path: string, content: Uint8Array | string) {
 	const expected =
 		typeof content === "string" ? Buffer.from(content) : Buffer.from(content);
@@ -1132,6 +1226,16 @@ for (const diagram of diagrams.filter(
 		new Resvg(svg, { fitTo: { mode: "width", value: 1100 } }).render(),
 	);
 	update(join(outputDirectory, `${diagram.filename}.png`), png);
+	if (["snow_huandao", "snow_liandao"].includes(diagram.filename)) {
+		const dark = darkTonedDiagram(svg, diagram);
+		update(join(outputDirectory, `${diagram.filename}.dark.svg`), dark);
+		update(
+			join(outputDirectory, `${diagram.filename}.dark.png`),
+			encodeQuantizedPng(
+				new Resvg(dark, { fitTo: { mode: "width", value: 1100 } }).render(),
+			),
+		);
+	}
 	for (const page of uppercaseDetailPages(diagram.filename)) {
 		const detail = uppercaseDetailSvg(diagram.filename, page.section.kind);
 		const detailPng = encodeQuantizedPng(

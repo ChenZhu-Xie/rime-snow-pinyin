@@ -203,14 +203,21 @@ jobs:
           bun-version: 1.3.14
       - name: 安装脚本依赖
         run: bun install --cwd scripts --frozen-lockfile
+      - name: 安装移动键面所需中文字体
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends fonts-noto-cjk
       - name: 检查移动皮肤
         run: |
           bun run --cwd scripts typecheck
           bun scripts/generate-desktop-shortcuts.ts --check
           bun test --cwd scripts fixed-corpus/test/desktop-shortcuts.test.ts
           bun test --cwd scripts fixed-corpus/test/keymaps.test.ts
+          bun test --cwd scripts fixed-corpus/test/toned-skins.test.ts
+          bun test --cwd scripts fixed-corpus/test/toned-keycaps.test.ts
           bun test --cwd scripts fixed-corpus/test/chaoyue-skins.test.ts
-      - name: 保存七款鸿蒙主题、九宫格和亮暗预览
+      - name: 保存九款鸿蒙主题、九宫格和亮暗预览
         uses: actions/upload-artifact@v4
         with:
           name: chaoyue-skins-${{ matrix.os }}

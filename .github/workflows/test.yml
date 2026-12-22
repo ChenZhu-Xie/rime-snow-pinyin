@@ -86,6 +86,7 @@ on:
       - 'scripts/generate-keymaps.ts'
       - 'scripts/generate-desktop-shortcuts.ts'
       - 'scripts/generate-skins.ts'
+      - 'scripts/generate-chaoyue-color-probe.ts'
       - 'scripts/skin/**'
       - 'scripts/fixed-corpus/test/**'
       - 'scripts/package.json'

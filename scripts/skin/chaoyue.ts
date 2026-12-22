@@ -1,20 +1,27 @@
+import { releaseSourceUrl } from "../lib/release-source";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { strToU8, unzipSync, zipSync, type Zippable } from "fflate";
 import { dump, load } from "js-yaml";
 import { rootPath } from "../lib/paths";
-import { releaseSourceUrl } from "../lib/release-source";
+import { hasTonedDiagram } from "../lib/toned-colors";
 import { VERSION } from "../version";
 import { qwerty, shufu } from "./layouts";
 import { keymapSchemes } from "./keymaps";
 import { rainbow } from "./palette";
+import {
+	keycapImageName,
+	tonedKeyAppearance,
+	tonedKeycapImages,
+} from "./toned-keycaps";
 import type { Config, KeyboardCollection } from "./types";
 
 // 超越原生主题合同，独立于同文的 trime.yaml 与 Android 工具栏。
 // https://github.com/Beyond-Input-Method/space/tree/04d95778f57efa0124742412c4022f8014ff2652/themes
 export interface ChaoyueAction {
 	label: string;
+	name?: string;
 	send?: string;
 	commit?: string;
 	command?: string;
@@ -207,11 +214,15 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			],
 		},
 	};
-	const colors = { light: colorScheme(false), dark: colorScheme(true) };
+	// 某些前端配置会回退到 default；回退也必须使用本主题的配色。
+	const light = colorScheme(false);
+	const colors = { default: light, light, dark: colorScheme(true) };
 	const presetKeys: Record<string, ChaoyueAction> = {
 		snow_home: { label: "中文", send: "Eisu_toggle", select: "default" },
 		snow_english: { label: "ABC", send: "Eisu_toggle", select: "english" },
 		snow_number: { label: "数符", send: "Eisu_toggle", select: "number" },
+		snow_toned_number: { label: "123", send: "Eisu_toggle", select: "number" },
+		snow_ascii_mode: functionAction("中/英", "rime.switches", "ascii_mode"),
 		snow_editor: { label: "编辑", send: "Eisu_toggle", select: "editor" },
 		snow_settings: {
 			label: "设置",
@@ -223,6 +234,7 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			send: "Eisu_toggle",
 			select: "_dismiss_keyboard",
 		},
+		snow_options: { label: "选单·固顶", send: "F4" },
 	};
 	if (keyboards.keymaps)
 		presetKeys.snow_keymaps = {
@@ -298,6 +310,9 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 				};
 				const hold = key.hold ? addAction(key.hold, config) : rendered.swipe_up;
 				if (hold) rendered.long_click = [hold];
+				// 官方既有键盘项 name，也有动作自身的 name（如 confirm）。
+				// 两处使用同一标识，避免前端读取动作名时丢失指定键配色。
+				presetKeys[rendered.click].name = rendered.name;
 				keys.push(rendered);
 				for (const [mode, scheme] of Object.entries(colors)) {
 					const dark = mode === "dark";
@@ -345,10 +360,21 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 							style.key_down_text_color =
 								transparent;
 					}
+					if (key.keycap) {
+						const semantic = tonedKeyAppearance(key.keycap, key.action, dark);
+						style.key_back_color = argb(semantic.background);
+						style.key_text_color = style.hilited_key_text_color = argb(
+							semantic.ink,
+						);
+						style.key_upper_text_color = style.key_down_text_color =
+							transparent;
+						style.key_back_image = `res/${keycapImageName(key, dark)}.png`;
+						style.hilited_key_back_image = `res/${keycapImageName(key, dark, true)}.png`;
+					}
 					if (key.image) {
 						const file = key.image.startsWith("cover_")
 							? `${key.image}_${mode}.png`
-							: `${key.image}.png`;
+							: `${key.image}${dark && hasTonedDiagram(key.image) ? "_dark" : ""}.png`;
 						style.key_back_image = style.hilited_key_back_image = `res/${file}`;
 					}
 					scheme.specified_name[rendered.name] = style;
@@ -357,11 +383,14 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 			if (Math.abs(consumed - 100) > 0.00001)
 				throw new Error(`${id} 第 ${rowNumber + 1} 行宽度不是 100%`);
 		}
+		// 功能栏统一置顶；带调主键盘保留原包的入口顺序，查图页保留返回中文页。
+		const tonedMain =
+			id === "pinyin" && config.keyInfos.flat().some((key) => key.keycap);
 		const navigation = [
 			"snow_settings",
 			"snow_editor",
-			"snow_home",
-			"snow_english",
+			tonedMain ? "snow_ascii_mode" : "snow_home",
+			tonedMain ? "snow_toned_number" : "snow_english",
 			keyboards.keymaps ? "snow_keymaps" : "snow_number",
 			"snow_hide",
 		];
@@ -374,6 +403,9 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 					index === navigation.length - 1
 						? 100 - (100 / navigation.length) * index
 						: 100 / navigation.length,
+				...(click === "snow_settings"
+					? { long_click: ["snow_options"], swipe_up: "snow_options" }
+					: {}),
 				height: 36,
 				height_land: 28,
 				preview: false,
@@ -381,8 +413,8 @@ export function makeChaoyueTheme(input: KeyboardCollection): ChaoyueTheme {
 		boards[boardId(id)] = {
 			name: boardId(id),
 			ascii_mode: id === "alphabetic" ? 1 : 0,
-			height: imagePage ? 200 : grid ? 72 : 256 / config.keyInfos.length,
-			height_land: imagePage ? 160 : grid ? 58 : 200 / config.keyInfos.length,
+			height: imagePage ? 200 : grid ? 64 : 256 / config.keyInfos.length,
+			height_land: imagePage ? 160 : grid ? 50 : 200 / config.keyInfos.length,
 			horizontal_gap: imagePage ? 0 : 4,
 			vertical_gap: imagePage ? 0 : 4,
 			vertical_gap_land: 3,
@@ -516,12 +548,14 @@ const escapeXml = (value: string) =>
 const cssColor = (value: number) =>
 	`#${(value >>> 0).toString(16).padStart(8, "0").slice(2)}`;
 
-function themeYaml(theme: ChaoyueTheme): string {
-	// 保留官方主题的 0x 色值形式，避免被前端当作十进制颜色文本。
+export function serializeChaoyueTheme(theme: ChaoyueTheme): string {
+	// 保留 ARGB；显式 RGB 使用六位，对照前端解析差异。
 	return dump(theme, { noRefs: true, lineWidth: -1 }).replace(
 		/^(\s*\w+_color: )(\d+)$/gm,
-		(_line, prefix: string, value: string) =>
-			`${prefix}0x${Number(value).toString(16).padStart(8, "0")}`,
+		(_line, prefix: string, value: string) => {
+			const color = Number(value);
+			return `${prefix}0x${color.toString(16).padStart(color > 0 && color <= 0xffffff ? 6 : 8, "0")}`;
+		},
 	);
 }
 
@@ -563,19 +597,23 @@ export function renderChaoyuePreview(
 	for (const key of board.keys) {
 		const w = (width * key.width) / 100,
 			h = (key.height ?? board.height) * scale;
-		const style = colors.specified_name[key.name] ?? colors;
+		const style =
+			colors.specified_name[key.name] ??
+			colors.specified_name[theme.preset_keys[key.click].name ?? ""] ??
+			colors;
 		body += `<rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="9" fill="${cssColor(style.key_back_color)}"/>`;
 		if (style.key_back_image) {
 			const data = files[`${id}/${style.key_back_image}`];
 			body += `<image x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${Buffer.from(data).toString("base64")}"/>`;
-		} else if (style.key_text_color !== 0) {
+		}
+		if (style.key_text_color !== 0) {
 			const action = theme.preset_keys[key.click];
 			body += `<text x="${x + w / 2}" y="${y + h / 2 + 12}" fill="${cssColor(style.key_text_color)}" font-size="${key.height ? 30 : 40}" text-anchor="middle">${escapeXml(key.label ?? action.label)}</text>`;
 			for (const [target, offset, size] of [
 				[key.swipe_up, 31, 23],
 				[key.swipe_down, h - 15, 20],
 			] as const)
-				if (target)
+				if (target && style.key_upper_text_color !== 0)
 					body += `<text x="${x + w - 12}" y="${y + offset}" fill="${cssColor(style.key_upper_text_color)}" font-size="${size}" text-anchor="end">${escapeXml(theme.preset_keys[target].label)}</text>`;
 		}
 		maxY = Math.max(maxY, y + h);
@@ -602,6 +640,12 @@ export function generateChaoyueSkin(
 		files[`${id}/${name}`] =
 			typeof content === "string" ? strToU8(content) : content;
 	};
+	for (const config of Object.values(keyboards))
+		for (const dark of [false, true])
+			for (const [name, bytes] of Object.entries(
+				tonedKeycapImages(config, dark),
+			))
+				put(`res/${name}.png`, bytes);
 	const images = new Set(
 		Object.values(keyboards).flatMap((config) =>
 			config.keyInfos.flatMap((row) =>
@@ -629,14 +673,19 @@ export function generateChaoyueSkin(
 				`res/${image}.png`,
 				readFileSync(rootPath("lua/snow/keymaps", `${image}.png`)),
 			);
+		if (hasTonedDiagram(image))
+			put(
+				`res/${image}_dark.png`,
+				readFileSync(rootPath("lua/snow/keymaps", `${image}.dark.png`)),
+			);
 	}
-	put("theme.yaml", themeYaml(theme));
+	put("theme.yaml", serializeChaoyueTheme(theme));
 	put(
 		"info.yaml",
 		dump(
 			{
 				name,
-				author: "谭淞宸；ChenZhu-Xie",
+				author: `谭淞宸；ChenZhu-Xie${/^snow_(liandao|huandao)35$/.test(id) ? "；七列排布参考 DSH" : ""}`,
 				version: VERSION,
 				description: "冰雪拼音鸿蒙超越主题，含九宫格及九张键位图",
 				preview: "res/demo-light.png",
@@ -671,7 +720,7 @@ export function writeChaoyueBundle(
 	}
 	if (!skins.length) throw new Error("超越皮肤合集不能为空");
 	archives["使用说明.txt"] = strToU8(
-		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n顶部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、九张完整键位图和七张大写键详情图。\n\n静态检查已覆盖七款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
+		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n顶部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、九张完整键位图和七张大写键详情图。九宫格下方「选单·固顶」打开方案选单，再选「方案选项」即可导入／导出并查看结果与路径；长按或上滑顶部「设置」也可进入。冰雪莲道与冰雪鹮道各有一款七列韵调对齐布局。\n\n静态检查已覆盖九款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
 	);
 	const archive = pack(archives, 0);
 	const path = join(prefix, "snow-pinyin-skins-chaoyue.zip");
@@ -698,7 +747,7 @@ export function writeChaoyueBundle(
 		.join("");
 	writeFileSync(
 		join(prefix, "preview.html"),
-		`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冰雪拼音 · 鸿蒙超越皮肤预览</title><style>body{font:16px system-ui;margin:24px auto;max-width:1150px;padding:0 16px;background:#f4f5f7;color:#263345}h1{font-size:26px}section{background:white;border-radius:16px;padding:16px;margin:20px 0}.pair{display:flex;gap:12px;flex-wrap:wrap}.pair img{width:calc(50% - 6px);height:auto;object-fit:contain;align-self:start}img{max-width:100%}a{color:#225aa0}@media(max-width:650px){.pair img{width:100%}}</style><h1>冰雪拼音 · 鸿蒙超越皮肤</h1><p>七款布局，亮暗配色，每款均含九宫格和九张键位图。此页为生成配置的设计预览，实际显示与交互仍需超越真机验收。</p><p><a href="snow-pinyin-skins-chaoyue.zip">下载全部主题</a></p><section><h2>九宫格与单图页</h2><div class="pair"><img src="keymaps-preview.png" alt="键位图九宫格"><img src="keymap-preview.png" alt="冰雪四拼键位图"></div></section>${cards}</html>`,
+		`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冰雪拼音 · 鸿蒙超越皮肤预览</title><style>body{font:16px system-ui;margin:24px auto;max-width:1150px;padding:0 16px;background:#f4f5f7;color:#263345}h1{font-size:26px}section{background:white;border-radius:16px;padding:16px;margin:20px 0}.pair{display:flex;gap:12px;flex-wrap:wrap}.pair img{width:calc(50% - 6px);height:auto;object-fit:contain;align-self:start}img{max-width:100%}a{color:#225aa0}@media(max-width:650px){.pair img{width:100%}}</style><h1>冰雪拼音 · 鸿蒙超越皮肤</h1><p>九款布局，亮暗配色，每款均含九宫格和九张键位图。此页为生成配置的设计预览，实际显示与交互仍需超越真机验收。</p><p><a href="snow-pinyin-skins-chaoyue.zip">下载全部主题</a></p><section><h2>九宫格与单图页</h2><div class="pair"><img src="keymaps-preview.png" alt="键位图九宫格"><img src="keymap-preview.png" alt="冰雪四拼键位图"></div></section>${cards}</html>`,
 		"utf8",
 	);
 	return { path, archive };

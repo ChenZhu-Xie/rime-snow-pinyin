@@ -75,3 +75,7 @@ marginal-syllables *args:
 # 只读审阅声辅辅候选及避重码收益
 audit-sbb *args:
     bun scripts/audit-sbb-candidates.ts {{args}}
+
+# 独立配色诊断主题，不加入发布包。
+chaoyue-color-probe output="output/chaoyue-color-probe":
+    bun scripts/generate-chaoyue-color-probe.ts {{output}}

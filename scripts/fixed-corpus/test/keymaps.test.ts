@@ -14,6 +14,7 @@ import { keymapLinkColorDistance } from "../../lib/keymap-link-colors";
 import { makeHamsterSkin } from "../../skin/hamster";
 import { withKeymaps } from "../../skin/keymaps";
 import { makeTrimeSkin } from "../../skin/trime";
+import { tonedKeyAppearance } from "../../skin/toned-keycaps";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -26,6 +27,35 @@ const keyGroup = (svg: string, key: string) =>
 	)?.[0] ?? "";
 
 const letterKeys = [..."QWERTYUIOPASDFGHJKLZXCVBNM"];
+
+test("莲道与鹮道暗色完整图与手机保持同一声调、五辅和韵组配色", () => {
+	for (const schema of ["snow_liandao", "snow_huandao"] as const) {
+		const svg = read(`lua/snow/keymaps/${schema}.dark.svg`);
+		for (const letter of letterKeys) {
+			const model = tonedKeyAppearance(schema, letter, true);
+			const group = keyGroup(svg, letter);
+			assert.ok(group.includes(`fill="${model.background}"`));
+			for (const final of model.finals)
+				assert.ok(group.includes(`fill="${final.color}"`));
+			for (const label of Object.values(model.auxiliary))
+				assert.ok(group.includes(`fill="${label.color}"`));
+		}
+		assert.ok(svg.includes('fill="#303c44"')); // 连字表也使用暗色纸面。
+		const keyboards = withKeymaps({
+			pinyin: { colorful: false, label: true, keyInfos: [[{ action: "a" }]] },
+		});
+		const trime = makeTrimeSkin("test", keyboards);
+		const key = trime.preset_keyboards[`keymap_${schema}`].keys[0];
+		assert.equal(
+			trime.preset_color_schemes.dark[key.key_back_color],
+			`${schema}_dark.png`,
+		);
+		assert.equal(
+			trime.preset_color_schemes.default[key.key_back_color],
+			`${schema}.png`,
+		);
+	}
+});
 
 function textTags(group: string) {
 	return group.match(/<text\b[^>]*>[^<]*<\/text>/gu) ?? [];
@@ -188,6 +218,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			["四拼", "莲道", "鹮道"],
 			["键道", "兰道", "鹤道"],
 			["三拼", "兰拼", "鹤拼"],
+			["选单·固顶", "关闭选单", "返回键盘"],
 		],
 	);
 	const mobileImageKey = keyboards.keymap_snow_sipin.keyInfos[0][0] as {
@@ -227,7 +258,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 		...keyboards.keymaps,
 		dark: false,
 	});
-	for (const key of keyboards.keymaps.keyInfos.flat()) {
+	for (const key of keyboards.keymaps.keyInfos.slice(0, 3).flat()) {
 		assert.equal(
 			(hamsterMenu[key.action] as { size: { width: string } }).size.width,
 			"1/3",
@@ -255,7 +286,11 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 		]),
 		keyboards.keymaps.keyInfos
 			.flat()
-			.map((key) => [key.label, 100 / 3, `${key.image}.png`]),
+			.map((key) => [
+				key.label,
+				100 / 3,
+				key.image ? `${key.image}.png` : "fn_back",
+			]),
 	);
 	assert.equal(
 		trime.tool_bar.buttons.find(
@@ -274,10 +309,23 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	assert.equal(trime.preset_keys[trimeImageKey.long_click].select, undefined);
 	const sipinSelector = trime.preset_keyboards.keymaps.keys[0].click;
 	assert.equal(trime.preset_keys[sipinSelector].label, "四拼");
-	const lastKey = trime.preset_keyboards.keymaps.keys.at(-1);
+	const lastKey = trime.preset_keyboards.keymaps.keys[8];
 	assert.ok(lastKey);
 	assert.equal(trime.preset_keys[lastKey.click].label, "鹤拼");
 	assert.equal(lastKey.swipe_up, undefined);
+	const controls = trime.preset_keyboards.keymaps.keys.slice(9);
+	assert.deepEqual(
+		controls.map((key) => trime.preset_keys[key.click].send),
+		["F4", "Escape", "Eisu_toggle"],
+	);
+	assert.equal(trime.preset_keys[controls[2].click].select, "pinyin");
+	for (const [key, event] of [
+		["*F4", "F4"],
+		["*Escape", "Escape"],
+	])
+		assert.deepEqual((hamsterMenu[key] as { action: unknown }).action, {
+			sendKeys: event,
+		});
 	assert.equal(lastKey.swipe_down, undefined);
 });
 
@@ -300,6 +348,52 @@ test("active diagrams identify 10aaf1dda23f and FINAL_M2_D2_CGX", () => {
 	for (const image of ["snow_hedao.svg", "snow_hepin.svg"]) {
 		assert.match(read(`lua/snow/keymaps/${image}`), /FINAL_M2_D2_CGX/u);
 	}
+	for (const [image, label] of [
+		["lua/snow/keymaps/snow_landao.svg", "10aaf1dda23f"],
+		["lua/snow/keymaps/snow_hedao.svg", "FINAL_M2_D2_CGX"],
+	] as const) {
+		const svg = read(image);
+		assert.match(svg, new RegExp(label.replace("/", "\\/"), "u"));
+		assert.equal([...svg.matchAll(/data-key="[A-Z]"/gu)].length, 26, image);
+	}
+});
+
+test("popup diagrams preserve source-to-target link colors from benchmark", () => {
+	for (const [image, source, target, initial, color] of [
+		["lua/snow/keymaps/snow_hedao.svg", "Q", "F", "q", "#e83e8c"],
+		["lua/snow/keymaps/snow_hedao.svg", "X", "Y", "x", "#005bd8"],
+		["lua/snow/keymaps/snow_landao.svg", "P", "C", "p", "#e64a19"],
+		["lua/snow/keymaps/snow_landao.svg", "K", "S", "k", "#00acc1"],
+	] as const) {
+		const svg = read(image);
+		assert.match(
+			keyGroup(svg, source),
+			new RegExp(
+				`<text\\b[^>]*fill="${color}"[^>]*font-weight="500"[^>]*>${source}<\\/text>`,
+				"u",
+			),
+		);
+		assert.match(
+			keyGroup(svg, target),
+			new RegExp(
+				`<text\\b[^>]*font-weight="700"[^>]*text-decoration="underline"[^>]*fill="${color}"[^>]*>${initial}<\\/text>`,
+				"u",
+			),
+		);
+	}
+	const d3 = read("lua/snow/keymaps/snow_hedao.svg");
+	assert.match(
+		keyGroup(d3, "Y"),
+		/fill="#deedf1" stroke="#6e9eaa"[^>]*stroke-dasharray="4 2"/u,
+	);
+	assert.match(
+		keyGroup(d3, "W"),
+		/fill="#f2e5da" stroke="#b88a68"[^>]*stroke-dasharray="4 2"/u,
+	);
+	assert.match(
+		keyGroup(d3, "J"),
+		/fill="#f1e4e1" stroke="#ad8178"[^>]*stroke-dasharray="4 2"/u,
+	);
 });
 
 test("popup diagrams link every moved source with one distinct color", () => {
@@ -802,7 +896,7 @@ test("semantic key roles drive fills, borders, and auxiliary treatment", () => {
 	assert.match(shenyun, />Ø Y\/YU<\/text>/u);
 });
 
-test("冰雪鹮道按实际带调音节显示声调区，并加深兼作韵键的五辅底色", () => {
+test("冰雪鹮道按实际带调音节显示声调区，并以宝石色突出兼韵五辅", () => {
 	const svg = read("lua/snow/keymaps/snow_huandao.svg");
 	const mapping = JSON.parse(read("config/snow-huandao-mapping.json")) as {
 		referenceTonedCodes: Record<string, string>;
@@ -815,14 +909,16 @@ test("冰雪鹮道按实际带调音节显示声调区，并加深兼作韵键�
 		tones.add(syllable.endsWith("5") ? "0" : syllable.slice(-1));
 		tonesByKey.set(key, tones);
 	}
-	for (const [keys, tones, light, dark] of [
-		["QWERTYUIOP", "23", "#dcefdc", "#c2d2c2"],
-		["ASDFGHJKL", "4", "#d8e9f3", "#becdd6"],
-		["ZXCVBNM", "01", "#f5e8bd", "#d8cca6"],
+	for (const [keys, tones, ordinary, auxiliary] of [
+		["QWERTYUIOP", "23", "#dfe8d2", "#8db6a0"],
+		["ASDFGHJKL", "4", "#d9e0f0", "#98aed0"],
+		["ZXCVBNM", "01", "#eee3c7", "#c5ad78"],
 	]) {
 		for (const key of keys) {
 			const group = keyGroup(svg, key);
-			const fill = mapping.shapeKeysByMeaning.includes(key) ? dark : light;
+			const fill = mapping.shapeKeysByMeaning.includes(key)
+				? auxiliary
+				: ordinary;
 			const base = group.match(/<rect\b[^>]*width="92"[^>]*>/u)?.[0];
 			assert.ok(base?.includes(`fill="${fill}"`), `鹮道 ${key} 的声调底色`);
 			const actual = [...(tonesByKey.get(key) ?? [])].sort().join("");
@@ -838,7 +934,7 @@ test("冰雪鹮道按实际带调音节显示声调区，并加深兼作韵键�
 	}
 	assert.match(keyGroup(svg, "B"), /data-tones="01">1\/0<\/text>/u);
 	assert.doesNotMatch(svg, /undefined|NaN/u);
-	assert.match(svg, /兼作韵键的五辅同色加深/u);
+	assert.match(svg, /兼韵五辅采用宝石色与金边/u);
 });
 
 test("带调主码图保持跨排韵组颜色，纯形辅与无调主码图保留各自语义", () => {
@@ -861,7 +957,7 @@ test("带调主码图保持跨排韵组颜色，纯形辅与无调主码图保�
 	}
 	const sword = read("lua/snow/keymaps/snow_liandao.svg");
 	for (const key of "AVUIO") {
-		assert.match(keyGroup(sword, key), /width="92"[^>]*fill="#e8d8f5"/u);
+		assert.match(keyGroup(sword, key), /width="92"[^>]*fill="#d8cce3"/u);
 		assert.doesNotMatch(keyGroup(sword, key), /data-tone-region=/u);
 	}
 	for (const [, , image] of schemes) {
