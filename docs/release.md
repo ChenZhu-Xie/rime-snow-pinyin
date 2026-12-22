@@ -20,7 +20,7 @@ GitHub 发布任务写入当前仓库。上游 `rimeinn/rime-snow-pinyin` 推送
 
 `snow-pinyin-skins-hamster.zip`、`snow-pinyin-skins-trime.zip`、`snow-pinyin-skins-chaoyue.zip` 分别提供元书、同文、超越皮肤，各含七组布局、亮暗配色、九宫格与九份键位图。元书包同时包含 .cskin、展开目录和亮暗预览图。超越合集内为七份可独立导入的主题 ZIP，详见[鸿蒙皮肤](chaoyue-skins.md)。皮肤不携带方案或公共词典，不分主包与番外包。
 
-`snow-pinyin-build.zip` 是合并全部方案的预览编译包。鸿蒙超越通过应用注册文件安装专用包，不能使用普通 ZIP 的叠加安装方式，因此 `snow-pinyin-chaoyue.zip` 保持十一套方案的完整包，并继续通过双内核及缺分包源码兜底验证。
+`snow-pinyin-build.zip` 是合并全部方案的预览编译包，保留笔画和部件反查，移除腾讯扩展词库，不含桌面程序。打包前逐一检查十一套方案的编译配置和固顶表，并确认拼音、笔画两份索引均非空。鸿蒙超越通过应用注册文件安装专用包，不能使用普通 ZIP 的叠加安装方式，因此 `snow-pinyin-chaoyue.zip` 保持十一套方案的完整包，并继续通过双内核及缺分包源码兜底验证。
 
 ## 本地检查
 

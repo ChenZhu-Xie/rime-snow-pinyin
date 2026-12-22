@@ -98,7 +98,9 @@ jobs:
       - name: 恢复 Unix helper 执行权限
         run: chmod +x output/desktop-bin/snow-keymap-macos output/desktop-bin/snow-keymap-linux
       - name: 安装 Rime 输入法用于编译
-        run: sudo apt install -y --no-install-recommends librime-bin rime-prelude
+        run: |
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install --yes --no-install-recommends librime-bin rime-prelude rime-essay fonts-noto-cjk
       - name: 安装 Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -136,17 +138,21 @@ jobs:
           (cd skins/hamster && zip -r ../../snow-pinyin-skins-hamster.zip .)
           (cd skins/trime && zip -r ../../snow-pinyin-skins-trime.zip .)
           cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .
-      - name: 预览安装包去掉腾讯词库和笔画
+      - name: 网页预览保留笔画反查，去掉腾讯扩展词库
         run: |
           # rime-prelude 自带 default.yaml，仓库的 default.yaml 会被部署器当作过时副本移进 trash/
           echo -e "patch:\n  schema_list:\n    - { schema: snow_sipin }\n    - { schema: snow_lanpin }\n    - { schema: snow_yipin }\n    - { schema: snow_landao }\n    - { schema: snow_qingyun }\n    - { schema: snow_hedao }\n    - { schema: snow_hepin }\n    - { schema: snow_jiandao }\n    - { schema: snow_sanpin }\n    - { schema: snow_liandao }\n    - { schema: snow_huandao }" > default.custom.yaml
           sed -i -E '/^ *- snow_pinyin\.tencent$/d' snow_*.schema.yaml
-          # 部件反查共用 stroke 段，保留入口和分段器，只移除笔画词库与翻译器。
-          sed -i -E '/^ *- (snow_bihua|snow_landao_bihua|snow_lanpin_bihua|table_translator@stroke|lua_filter@\*snow\.bihua(\*filter)?)$/d' snow_*.schema.yaml
       - name: 编译
         run: rime_deployer --build . /usr/share/rime-data/
       - name: 打包预览安装包
         run: |
+          for schema in sipin lanpin yipin landao qingyun hedao hepin jiandao sanpin liandao huandao; do
+            test -s "build/snow_${schema}.schema.yaml"
+            test -s "snow_${schema}.fixed.txt"
+          done
+          test -s build/snow_pinyin.table.bin
+          test -s build/snow_bihua.table.bin
           zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"
       - name: 读取标签中的发布说明
         if: github.event_name == 'push'

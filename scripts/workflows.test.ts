@@ -293,7 +293,6 @@ test("发布仅给发布任务写权限，保留元书目录并排除非运行�
 	);
 	expect(workflow.match(/bun install --cwd scripts/g)).toHaveLength(1);
 	expect(workflow).toContain("snow-pinyin-skins-hamster.zip .)");
-	expect(workflow).toContain("snow_landao_bihua|snow_lanpin_bihua");
 	expect(workflow).toContain("build lua snow_*.fixed.txt");
 });
 
@@ -305,5 +304,43 @@ test("Mira 缓存包含发行版与运行库，工作区不放二进制链接", 
 	expect(read(".github/workflows/functional.yml")).not.toContain("./mira -C");
 	expect(read(".github/workflows/test.yml")).toContain(
 		"bun scripts/generate-connector-doc.ts --check",
+	);
+});
+
+test("CI 和发布仅使用 Ubuntu 官方软件源", () => {
+	for (const file of [
+		".github/actions/setup-mira/action.yml",
+		".github/workflows/functional.yml",
+		".github/workflows/latency.yml",
+		".github/workflows/release.yml",
+	]) {
+		const commands = read(file)
+			.split("\n")
+			.filter((line) => /sudo apt(?:-get)?\s/.test(line));
+		expect(commands.length).toBeGreaterThan(0);
+		for (const command of commands) {
+			expect(command).toContain(
+				"Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources",
+			);
+			expect(command).toContain("Dir::Etc::sourceparts=-");
+		}
+	}
+});
+
+test("网页预览仅移除腾讯扩展词库，检查十一套配置、固顶表与反查索引", () => {
+	const release = read(".github/workflows/release.yml");
+	expect(release).toContain("rime-prelude rime-essay");
+	const edits = release.split("\n").filter((line) => line.includes("sed -i"));
+	expect(edits).toHaveLength(1);
+	expect(edits[0]).toContain("snow_pinyin\\.tencent");
+	expect(release).toContain(
+		"for schema in sipin lanpin yipin landao qingyun hedao hepin jiandao sanpin liandao huandao; do",
+	);
+	expect(release).toContain('test -s "build/snow_${schema}.schema.yaml"');
+	expect(release).toContain('test -s "snow_${schema}.fixed.txt"');
+	expect(release).toContain("test -s build/snow_pinyin.table.bin");
+	expect(release).toContain("test -s build/snow_bihua.table.bin");
+	expect(release).toContain(
+		'zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"',
 	);
 });
