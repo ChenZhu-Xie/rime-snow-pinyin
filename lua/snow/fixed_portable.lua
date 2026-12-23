@@ -114,7 +114,7 @@ end
 
 ---@param env table
 ---@return string|nil
-function M.export_dir(env)
+function M.custom_dir(env)
   if env.fixed_export_dir and env.fixed_export_dir ~= "" then
     return env.fixed_export_dir
   end
@@ -125,6 +125,35 @@ function M.export_dir(env)
     if configured and configured ~= "" then
       return configured
     end
+  end
+  return nil
+end
+
+-- 只接受当前系统的绝对路径，不展开变量，也不在配置错误时悄悄改用实时镜像。
+local function valid_directory(dir)
+  if dir:find("%c") then return false end
+  if package.config:sub(1, 1) == "\\" then
+    dir = dir:gsub("\\", "/")
+    if not dir:match("^%a:/") or dir:sub(3):find('[:*?"<>|]') then return false end
+    for part in dir:gmatch("[^/]+") do
+      if part:match("[. ]$") then return false end
+    end
+  elseif dir:sub(1, 1) ~= "/" or dir:sub(1, 2) == "//" or dir:find("\\", 1, true) then
+    return false
+  end
+  return not (dir .. "/"):find("/%.%./")
+end
+
+M.user_dir_option = "_snow_fixed_use_user_dir"
+
+---@param env table
+---@return string|nil, string|nil
+function M.export_dir(env)
+  local dir = M.custom_dir(env)
+  local context = env.engine and env.engine.context
+  if dir and not (context and context:get_option(M.user_dir_option)) then
+    if not valid_directory(dir) then return nil, "固顶外部目录无效，请检查 translator/fixed_export_dir" end
+    return dir
   end
   return M.user_dir(env)
 end
@@ -138,10 +167,10 @@ function M.mirror_path(env)
 end
 
 ---@param env table
----@return string|nil
+---@return string|nil, string|nil
 function M.exchange_path(env)
-  local dir = M.export_dir(env)
-  if not dir or dir == "" then return nil end
+  local dir, err = M.export_dir(env)
+  if not dir or dir == "" then return nil, err end
   return join_path(dir, M.filename(env))
 end
 
@@ -373,9 +402,9 @@ end
 ---@param env table
 ---@return boolean, string, integer, string|nil
 function M.export_file(env)
-  local target = M.exchange_path(env)
+  local target, dir_err = M.exchange_path(env)
   if not target then
-    return false, "无法定位导出目录", 0, nil
+    return false, dir_err or "无法定位导出目录", 0, nil
   end
   local text, count = M.serialize(env)
   local mirror = M.mirror_path(env)
@@ -470,13 +499,13 @@ function M.import_file(env, merge_mode)
   if not env.user_dict then
     return false, "当前方案未启用固顶用户词典", 0, nil
   end
-  local source = M.exchange_path(env)
+  local source, dir_err = M.exchange_path(env)
   if not source then
-    return false, "无法定位导入目录", 0, nil
+    return false, dir_err or "无法定位导入目录", 0, nil
   end
   local content = read_text(source)
   if not content then
-    return false, "未找到固顶文件：" .. M.filename(env), 0, nil
+    return false, "未找到固顶文件：" .. source, 0, nil
   end
   local entries, parse_err = M.parse(content, M.schema_id(env))
   if not entries then

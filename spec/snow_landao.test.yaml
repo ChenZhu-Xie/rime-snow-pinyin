@@ -341,6 +341,27 @@ deploy:
         assert: cand[1].text == "固顶导入成功" and commit == nil
       - send: "{F4}{space}{Down}{space}{Escape}"
         assert: cand[1] == nil and commit == nil
+  portable_fixed_directory:
+    patch:
+      translator/fixed_export_dir: /snow-fixed-test
+      switches:
+        - name: fixed_import_merge
+          states: [覆盖导入, 并集导入]
+          reset: 1
+        - name: fixed_export
+          states: [导出固顶, 导出固顶]
+          reset: 0
+        - name: fixed_import
+          states: [导入固顶, 导入固顶]
+          reset: 0
+    tests:
+      # 故意不创建外部目录。切回用户目录后才读写，所有按键须在同一会话中完成。
+      - send: "{F4}{space}"
+        assert: cand[4].text == "固顶文件位置：/snow-fixed-test → 用户目录" and commit == nil
+      - send: "{F4}{space}{Down}{Down}{Down}{space}"
+        assert: cand[4].text == "固顶文件位置：用户目录 → /snow-fixed-test" and commit == nil
+      - send: "{F4}{space}{Down}{Down}{Down}{space}{Down}{space}{Down}{Down}{space}{Down}{Down}{space}"
+        assert: cand[1].text == "固顶导入成功" and commit == nil
   schema_menu:
     tests:
       - send: "{F4}"

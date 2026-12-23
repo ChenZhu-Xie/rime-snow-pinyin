@@ -57,4 +57,4 @@ bun scripts/migrate-user-fixed.ts review snow_sanpin "D:\backup\snow_sanpin.user
 bun scripts/migrate-user-fixed.ts convert snow_sanpin "D:\backup\review.tsv" "D:\backup\snow_sanpin.user_fixed.tsv"
 ```
 
-4. 先备份目标环境。在个人方案补丁的 `patch` 下设置 `translator/fixed_export_dir: "D:/backup"` 并部署，避免交换文件与实时镜像同名互相覆盖。选择「并集导入」，再触发「导入固顶」。导入前会备份当前增量，备份失败即中止。并集保留未列出的编码，**列出的每个码会按文件内容重设整槽**，要保留的原有候选也须列入。导入后逐码确认，再移除临时目录设置并部署。需要回滚时使用导入前备份恢复旧状态。
+4. 先备份目标环境。在个人方案补丁的 `patch` 下设置 `translator/fixed_export_dir: "D:/backup"` 并部署，避免交换文件与实时镜像同名互相覆盖。在「固顶文件位置」确认箭头左侧为指定目录，选择「并集导入」，再触发「导入固顶」。导入前会备份当前增量，备份失败即中止。并集保留未列出的编码，**列出的每个码会按文件内容重设整槽**，要保留的原有候选也须列入。导入后逐码确认，再移除临时目录设置并部署。需要回滚时使用导入前备份恢复旧状态。

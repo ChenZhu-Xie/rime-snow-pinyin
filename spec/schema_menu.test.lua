@@ -335,6 +335,25 @@ for _, action in ipairs({ "fixed_export", "fixed_import" }) do
   choose(3)
 end
 portable_handler = nil
+menu_switch_name = "fixed_import"
+properties.snow_menu_options = "1"
+render_options()
+assert(#yielded == 1, "未配置目录时不显示切换入口")
+translator_env.fixed_export_dir = "/备份 目录"
+portable_handler = function(key) assert(key ~= "fixed_import" and key ~= "fixed_export") end
+render_options()
+assert(yielded[2].text == "固顶文件位置：/备份 目录 → 用户目录")
+choose(2)
+render_options()
+assert(properties.snow_menu_options == "1" and switch_values._snow_fixed_use_user_dir)
+assert(yielded[2].text == "固顶文件位置：用户目录 → /备份 目录")
+choose(2)
+assert(not switch_values._snow_fixed_use_user_dir)
+translator_env.fixed_export_dir = "/bad\npath"
+render_options()
+assert(yielded[2].text == "固顶文件位置：无效外部目录 → 用户目录")
+translator_env.fixed_export_dir = nil
+portable_handler = nil
 menu_switch_name = "fixed_import_merge"
 menu_switch_states = { "覆盖导入", "并集导入" }
 switch_values.fixed_import_merge = true

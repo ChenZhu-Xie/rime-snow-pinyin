@@ -2,6 +2,7 @@
 -- 以方案名和描述语的拼音声母筛选发布方案。
 
 local snow = require "snow.snow"
+local fixed_portable = require "snow.fixed_portable"
 
 ---@class SchemaMenuEntry
 ---@field schema_id string
@@ -386,6 +387,18 @@ function translator.func(input, segment, env)
               or "覆盖导入：替换全部个人固顶；导入前备份"
         end
         action_candidate(env, segment, text, comment, function() run_fixed_action(env, name) end)
+        -- 自定义目录是显式配置的默认交换位置。未配置时保留原来的菜单及选项序号。
+        local dir = name == "fixed_import" and fixed_portable.custom_dir(env)
+        if dir then
+          if dir:find("%c") then dir = "无效外部目录" end
+          local option = fixed_portable.user_dir_option
+          local use_user = context:get_option(option)
+          local label = use_user and "用户目录 → " .. dir or dir .. " → 用户目录"
+          action_candidate(env, segment, "固顶文件位置：" .. label, "只切换目录，不读写文件", function()
+            context:set_option(option, not use_user)
+            open_options(env)
+          end)
+        end
       elseif states and states.size >= 2 then
         local current = 0
         if name then

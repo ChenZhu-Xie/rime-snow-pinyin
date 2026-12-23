@@ -298,6 +298,27 @@ local ok_all, err_all = pcall(function()
   opts.fixed_import_merge = true
   assert(user_dict.func(KeyEvent("Control+Alt+comma"), custom_env) == snow.kAccepted)
   assert(short_codes.resolve(custom_env).sbb_by_code.bva == "表达", "显式配置快捷键应支持并集导入")
+  local external_data = read_all(custom_path)
+  context:set_option(fixed_portable.user_dir_option, true)
+  assert(fixed_portable.exchange_path(custom_env) == exchange_path)
+  assert(user_dict.func(KeyEvent("Control+Alt+period"), custom_env) == snow.kAccepted)
+  assert(read_all(custom_path) == external_data and read_all(exchange_path):find("bva\t表达", 1, true))
+  write_all(exchange_path, "# snow-user-fixed v1\n# schema: snow_liandao\nbva\t比较\n")
+  assert(user_dict.func(KeyEvent("Control+Alt+comma"), custom_env) == snow.kAccepted)
+  assert(short_codes.resolve(custom_env).sbb_by_code.bva == "比较" and read_all(custom_path) == external_data)
+  context:set_option(fixed_portable.user_dir_option, false)
+  assert(fixed_portable.exchange_path(custom_env) == custom_path)
+  assert(fixed_portable.mirror_path(custom_env) == exchange_path)
+  local mirror_before = read_all(exchange_path)
+  for _, invalid in ipairs({ "../escape", "C:relative", "\\\\server\\share", "//host/share",
+      custom_export_dir .. "/../user", custom_export_dir .. "\n", custom_export_dir .. "\0suffix" }) do
+    cfg_values["translator/fixed_export_dir"] = invalid
+    local ok, err = fixed_portable.export_file(custom_env)
+    assert(not ok and err:find("目录无效", 1, true))
+    ok, err = fixed_portable.import_file(custom_env, false)
+    assert(not ok and err:find("目录无效", 1, true))
+    assert(read_all(exchange_path) == mirror_before and read_all(custom_path) == external_data)
+  end
   user_dict.fini(custom_env)
 
   -- 8. 验证非 21×21 方案（如冰雪四拼）同样共享默认用户目录交换路径与并集导入
