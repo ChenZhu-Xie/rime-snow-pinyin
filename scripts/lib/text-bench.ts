@@ -10,6 +10,9 @@ import { join } from "node:path";
 import {
 	analyze as solveText,
 	type SolverScheme,
+	type Strategy,
+	strategies,
+	isStrategy,
 	type Route,
 } from "./text-bench-solver";
 export { solve, confirms, type Route } from "./text-bench-solver";
@@ -47,9 +50,10 @@ export function resolveSchemes(names: string[]) {
 	];
 }
 
-function config(s: BenchmarkScheme): SolverScheme {
+function config(s: BenchmarkScheme, strategy: Strategy): SolverScheme {
 	return {
 		...s,
+		strategy,
 		structural: supportsStructuralAbbreviations(s.id),
 		tails: suffixOutputCodes(s.id),
 	};
@@ -58,8 +62,9 @@ export function analyze(
 	text: string,
 	s: BenchmarkScheme,
 	lookup: (word: string) => Route[],
+	strategy: Strategy = "default",
 ) {
-	return solveText(text, config(s), lookup);
+	return solveText(text, config(s, strategy), lookup);
 }
 type Result = ReturnType<typeof solveText> & {
 	evidence?: Record<string, Route[]>;
@@ -140,6 +145,7 @@ function evaluate(
 	summary: boolean,
 	report: (phase: Progress["phase"]) => void,
 	limit: number,
+	strategy: Strategy,
 	live?: Evidence,
 	checked?: string[],
 ) {
@@ -169,7 +175,7 @@ function evaluate(
 				};
 				worker.postMessage({
 					text,
-					s: config(s),
+					s: config(s, strategy),
 					path,
 					summary,
 					limit,
@@ -190,7 +196,9 @@ export async function benchmark(
 	limit = process.env.BENCH_RIME_WORDS === "auto"
 		? 512
 		: Number(process.env.BENCH_RIME_WORDS ?? 0),
+	strategy: Strategy = "default",
 ) {
+	if (!isStrategy(strategy)) throw Error("未知切分策略");
 	if (!Number.isInteger(limit) || limit < 0 || limit > 512)
 		throw Error("实时核验词数须为 0～512 的整数");
 	if (
@@ -208,7 +216,9 @@ export async function benchmark(
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
 			const path = await prepare(s, report);
-			const cached = cachedWords(s.schemaId, text);
+			// Fast estimates use all observations. During an audit nativeEvidence
+			// reuses the same cache, but only for words in this request's plan.
+			const cached: Evidence = limit ? {} : cachedWords(s.schemaId, text);
 			// Start from the same static baseline on every request. Re-plan
 			// after each correction, including when a rejected word splits.
 			let pass = await evaluate(
@@ -218,16 +228,11 @@ export async function benchmark(
 				summary,
 				report,
 				limit,
+				strategy,
 				limit ? undefined : cached,
 			);
 			const checked: string[] = [];
 			let totalFresh = 0;
-			if (
-				limit &&
-				!Object.keys(pass.requests).length &&
-				Object.keys(cached).length
-			)
-				pass = await evaluate(text, s, path, summary, report, limit, cached);
 			while (Object.keys(pass.requests).length) {
 				const words = Object.keys(pass.requests);
 				const { evidence, fresh } = await nativeEvidence(
@@ -250,6 +255,10 @@ export async function benchmark(
 				);
 				checked.push(...words);
 				totalFresh += fresh;
+				// Unchecked words may remain at the budget cap. Never replace
+				// their known corrections (including vetoes) with static guesses.
+				if (checked.length === limit)
+					Object.assign(cached, cachedWords(s.schemaId, text));
 				Object.assign(cached, evidence);
 				pass = await evaluate(
 					text,
@@ -258,6 +267,7 @@ export async function benchmark(
 					summary,
 					report,
 					limit - checked.length,
+					strategy,
 					cached,
 					checked,
 				);
@@ -293,7 +303,9 @@ export async function benchmark(
 	return {
 		model:
 			(limit ? "静态预测 + 按赛文核验" : "静态预测 + 实测缓存") +
-			" · 优先无选重 · 小竹估算",
+			" · " +
+			strategies[strategy],
+		strategy,
 		scores,
 		...(summary
 			? {}

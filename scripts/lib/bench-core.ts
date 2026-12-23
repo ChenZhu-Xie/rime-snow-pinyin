@@ -128,7 +128,7 @@ export function rustPath(
 	kernel: Kernel,
 	length: number,
 	edges: number[],
-	mode: 0 | 1 | 2,
+	mode: 0 | 1 | 2 | 6 | 7 | 8,
 ) {
 	return kernel.run(edges, length, mode);
 }

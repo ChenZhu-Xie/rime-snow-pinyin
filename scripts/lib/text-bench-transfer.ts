@@ -2,7 +2,7 @@ import type { analyze } from "./text-bench-solver";
 type Sentences = ReturnType<typeof analyze>["sentences"];
 // Avoid structured-cloning a dozen properties for each occurrence. Keep strings
 // intact (including supplementary characters) and transfer the numeric columns.
-const stride = 7;
+const stride = 8;
 export function packSentences(sentences: Sentences) {
 	const count = sentences.reduce((n, line) => n + line.tokens.length, 0);
 	const data = new Uint32Array(count * stride + sentences.length);
@@ -16,6 +16,7 @@ export function packSentences(sentences: Sentences) {
 			data[p++] = t.start;
 			data[p++] = t.keys;
 			data[p++] = t.botKeys;
+			data[p++] = t.konstantinKeys;
 			data[p++] = t.segmentKeys;
 			data[p++] = t.rank;
 			data[p++] = "shifts" in t ? t.shifts : 0;
@@ -45,6 +46,7 @@ export function unpackSentences({
 				start = data[p++],
 				keys = data[p++],
 				botKeys = data[p++],
+				konstantinKeys = data[p++],
 				segmentKeys = data[p++],
 				rank = data[p++],
 				shifts = data[p++],
@@ -67,6 +69,7 @@ export function unpackSentences({
 							segmentKeys,
 							botSpace,
 							botKeys,
+							konstantinKeys,
 						}
 					: {
 							word,
@@ -74,6 +77,7 @@ export function unpackSentences({
 							code,
 							keys,
 							botKeys,
+							konstantinKeys,
 							segmentSpace,
 							segmentKeys,
 							rank,

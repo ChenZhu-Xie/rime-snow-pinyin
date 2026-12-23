@@ -130,7 +130,10 @@ test.skipIf(!benchCore())(
 			compare(() => [
 				shortestBenchmarkLine("甲乙丙。甲乙", pool, true),
 				shortestBenchmarkLine("甲乙丙。甲乙", pool, false),
-				solve([..."甲乙丙丁"], (w) => offline.get(w) ?? []),
+				...(["default", "shortest", "fewest", "longest"] as const).map(
+					(strategy) =>
+						solve([..."甲乙丙丁"], (w) => offline.get(w) ?? [], { strategy }),
+				),
 				preferredSingleRoutes(single),
 				preferredSingleRoutes(single, { spaceEveryCharacter: true }),
 			]);

@@ -56,14 +56,29 @@ fn choose(buf: &mut [u32], len: usize, mode: u32) -> usize {
                     space as i64,
                     shifts as i64,
                 ];
-                if mode == 0 {
+                if matches!(mode, 0 | 6..=8) {
                     // For equal physical cost prefer direct tail keys, then fewer words.
                     extra[3..].copy_from_slice(&[-(fixed as i64), 1, 0, 0, 0]);
                 }
-                if mode == 2 {
+                if matches!(mode, 2 | 6..=8) {
                     extra.swap(1, 2);
                 }
-                let cost = std::array::from_fn(|i| rest.cost[i] + extra[i]);
+                if mode == 7 {
+                    // After keys, minimize tokens before selections and shortcuts.
+                    extra[2..5].rotate_right(1);
+                }
+                let cost: [i64; 8] = std::array::from_fn(|i| rest.cost[i] + extra[i]);
+                if mode == 8 {
+                    // Retain every first-key class for the longest viable match.
+                    if let Some(old) = here.first() {
+                        let old_end = buf[old.edge * STRIDE + 1];
+                        match (cost[0], old_end).cmp(&(old.cost[0], end)) {
+                            std::cmp::Ordering::Less => here.clear(),
+                            std::cmp::Ordering::Greater => continue,
+                            std::cmp::Ordering::Equal => {}
+                        }
+                    }
+                }
                 let candidate = State {
                     first,
                     cost,
@@ -184,7 +199,7 @@ fn corpus(buf: &mut [u32], mode: u32) -> usize {
 }
 fn dispatch(buf: &mut [u32], len: usize, mode: u32) -> usize {
     match mode {
-        0..=2 => choose(buf, len, mode),
+        0..=2 | 6..=8 => choose(buf, len, mode),
         3 => {
             singles(buf, len != 0);
             4

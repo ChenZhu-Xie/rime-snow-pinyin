@@ -4,7 +4,19 @@ import { generateAbbreviations } from "../固顶替代";
 
 import type { BenchmarkScheme } from "./benchmark-schemes";
 import { snowSelectionReplay } from "./benchmark-selection";
+export const strategies = {
+	default: "优先无选重",
+	shortest: "极限短码",
+	fewest: "短码偏长词",
+	longest: "最大匹配（实验）",
+} as const;
+export type Strategy = keyof typeof strategies;
+const modes = { default: 0, shortest: 6, fewest: 7, longest: 8 } as const;
+export function isStrategy(value: unknown): value is Strategy {
+	return typeof value === "string" && Object.hasOwn(strategies, value);
+}
 export type SolverScheme = BenchmarkScheme & {
+	strategy?: Strategy;
 	structural: boolean;
 	tails: ReadonlyArray<readonly [string, string]>;
 };
@@ -67,16 +79,19 @@ const empty: Path = {
 	count: 0,
 	shortcuts: 0,
 };
-function better(a: Path, b: Path) {
+function better(a: Path, b: Path, strategy: Strategy = "default") {
+	if (a.missing !== b.missing) return a.missing < b.missing;
+	if (strategy !== "default" && a.keys !== b.keys) return a.keys < b.keys;
+	if (strategy === "fewest" && a.count !== b.count) return a.count < b.count;
 	return (
-		(a.missing - b.missing ||
-			a.selections - b.selections ||
+		(a.selections - b.selections ||
 			a.keys - b.keys ||
 			b.shortcuts - a.shortcuts ||
 			a.count - b.count) < 0
 	);
 }
 type Boundary = {
+	strategy?: Strategy;
 	maxLength?: (prefix: string) => number;
 	canConfirm?: (code: string) => boolean;
 	tails?: ReadonlyMap<string, string>;
@@ -148,12 +163,20 @@ function rustSolve(
 			}
 		}
 	}
-	return Array.from(rustPath(kernel, chars.length, edges, 0), (packed) => {
-		const step = steps[packed >>> 1];
-		step.space = !!(packed & 1);
-		step.keys += packed & 1;
-		return step;
-	});
+	return Array.from(
+		rustPath(
+			kernel,
+			chars.length,
+			edges,
+			modes[boundary.strategy ?? "default"],
+		),
+		(packed) => {
+			const step = steps[packed >>> 1];
+			step.space = !!(packed & 1);
+			step.keys += packed & 1;
+			return step;
+		},
+	);
 }
 // A tail key can commit even a short preview. Keep it separate from letters and other keys.
 export function solve(
@@ -167,6 +190,8 @@ export function solve(
 	suffix[chars.length] = [empty];
 	for (let i = chars.length - 1; i >= 0; i--) {
 		const best = new Map<number, Path>();
+		let minMissing = Infinity,
+			longestEnd = -1;
 		let word = "";
 		const end =
 			i + 2 < chars.length && boundary.maxLength
@@ -220,14 +245,27 @@ export function solve(
 							start: i,
 						},
 					};
+					if (boundary.strategy === "longest") {
+						if (
+							path.missing > minMissing ||
+							(path.missing === minMissing && j < longestEnd)
+						)
+							continue;
+						if (path.missing < minMissing || j > longestEnd) {
+							best.clear();
+							minMissing = path.missing;
+							longestEnd = j;
+						}
+					}
 					const prev = best.get(letter);
-					if (!prev || better(path, prev)) best.set(letter, path);
+					if (!prev || better(path, prev, boundary.strategy))
+						best.set(letter, path);
 				}
 			}
 		}
 		suffix[i] = [...best.values()];
 	}
-	let p = suffix[0].reduce((a, b) => (better(b, a) ? b : a));
+	let p = suffix[0].reduce((a, b) => (better(b, a, boundary.strategy) ? b : a));
 	const steps: Step[] = [];
 	while (p.step) {
 		steps.push(p.step);
@@ -336,6 +374,7 @@ export function analyze(
 		removed = 0,
 		extra = 0,
 		extraShifts = 0,
+		literalSpaces = 0,
 		characters = 0,
 		hanCount = 0;
 	const missing = new Set<string>();
@@ -372,8 +411,9 @@ export function analyze(
 			const value = m[0];
 			if (!han.test(value)) {
 				const key = punctuation[value] ?? value;
-				const shift = Number(shifted.test(key));
-				const cost = Number(value !== "\n") + shift;
+				const shift = Number(shifted.test(key) && !/[A-Z]/.test(key));
+				const cost = 1 + shift;
+				literalSpaces += Number(value === " ");
 				extra += cost;
 				extraShifts += shift;
 				tokens.push({
@@ -383,6 +423,7 @@ export function analyze(
 						key === "\n" ? "↵" : key === " " ? "␣" : key === "\t" ? "⇥" : key,
 					keys: 0,
 					botKeys: cost,
+					konstantinKeys: Number(value !== " "),
 					segmentSpace: false,
 					segmentKeys: 0,
 					rank: 0,
@@ -396,6 +437,7 @@ export function analyze(
 			const following = chars[offset + run.length];
 			const nextKey = punctuation[following] ?? following;
 			for (const t of solve(run, routes, {
+				strategy: s.strategy,
 				maxLength,
 				tails,
 				canConfirm: (code) =>
@@ -414,7 +456,8 @@ export function analyze(
 					segmentSpace: t.space || t.released,
 					segmentKeys: t.keys + Number(t.released),
 					botSpace: t.space,
-					botKeys: t.keys,
+					botKeys: t.keys - t.shifts,
+					konstantinKeys: t.keys - t.shifts,
 				});
 			}
 			offset += run.length;
@@ -436,9 +479,23 @@ export function analyze(
 		ours: metric(keys + removed, hanCount, spaces + removed, shifts),
 		continuous: metric(keys, hanCount, spaces, shifts),
 		xiaozhu: {
-			...metric(keys + extra, characters, spaces, shifts + extraShifts),
+			...metric(
+				keys - shifts + extra,
+				characters,
+				spaces,
+				extraShifts + (text.match(/——/g)?.length ?? 0),
+			),
 			removed,
 			extra,
+		},
+		konstantin: {
+			...metric(
+				keys - shifts + characters - hanCount - literalSpaces,
+				characters - literalSpaces,
+				spaces,
+				0,
+			),
+			extra: characters - hanCount - literalSpaces,
 		},
 		sentences,
 	};

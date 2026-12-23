@@ -1,3 +1,4 @@
+import { isStrategy } from "./lib/text-bench-solver";
 import { parseArgs } from "node:util";
 import { enableResidentEngines } from "./lib/text-bench-resident";
 import { join } from "node:path";
@@ -18,6 +19,7 @@ const { values, positionals } = parseArgs({
 		port: { type: "string", default: "3939" },
 		schemes: { type: "string", default: "冰雪四拼,冰雪莲道" },
 		file: { type: "string" },
+		strategy: { type: "string", default: "default" },
 		summary: { type: "boolean" },
 		json: { type: "boolean" },
 		"rime-words": { type: "string" },
@@ -32,6 +34,7 @@ const limit =
 		: Number(process.env.BENCH_RIME_WORDS ?? 0);
 if (!Number.isInteger(limit) || limit < 0 || limit > 512)
 	throw Error("--rime-words 须为 auto 或 0～512 的整数");
+if (!isStrategy(values.strategy)) throw Error("未知切分策略");
 const names = values.schemes!.split(/[,，、]/).map((x) => x.trim());
 const command = positionals[0] ?? "serve";
 if (command === "prepare") {
@@ -44,7 +47,14 @@ if (command === "prepare") {
 	const text = values.file
 		? await Bun.file(values.file).text()
 		: await Bun.stdin.text();
-	const result = await benchmark(text, names, values.summary, undefined, limit);
+	const result = await benchmark(
+		text,
+		names,
+		values.summary,
+		undefined,
+		limit,
+		values.strategy,
+	);
 	if (values.json) console.log(JSON.stringify(result));
 	else {
 		console.log(result.model);
@@ -52,7 +62,7 @@ if (command === "prepare") {
 			const metric = (m: typeof r.ours) =>
 				m.mean === null
 					? "缺字 " + r.missing.join("")
-					: m.keys + "/" + m.characters + " = " + m.mean.toFixed(4);
+					: m.keys + "/" + m.characters + " = " + m.mean.toFixed(6);
 			console.log(
 				r.name,
 				"连打汉字",
@@ -61,6 +71,8 @@ if (command === "prepare") {
 				metric(r.ours),
 				"小竹",
 				metric(r.xiaozhu),
+				"康斯坦丁",
+				metric(r.konstantin),
 				"选重",
 				r.selections,
 				"新增核验",
@@ -121,6 +133,10 @@ if (command === "prepare") {
 				return Response.json({ error: "请提交 JSON" }, { status: 415 });
 			const input = await req.json().catch(() => null);
 			if (!input) return Response.json({ error: "无效 JSON" }, { status: 400 });
+			const strategy =
+				input.strategy === undefined ? values.strategy : input.strategy;
+			if (!isStrategy(strategy))
+				return Response.json({ error: "未知切分策略" }, { status: 400 });
 			const budget = input.fast === true ? 0 : limit;
 			if (active >= 8)
 				return Response.json(
@@ -148,6 +164,7 @@ if (command === "prepare") {
 							input.summary === true,
 							(progress) => send({ progress }),
 							budget,
+							strategy,
 						)
 							.then((result) => send({ result }))
 							.catch((e) => send(error(e)))
@@ -175,6 +192,7 @@ if (command === "prepare") {
 						input.summary === true,
 						undefined,
 						budget,
+						strategy,
 					),
 				);
 			} catch (e) {
