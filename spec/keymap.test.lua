@@ -37,7 +37,11 @@ io.open = function(path, mode)
     close = function() return true end,
   }
 end
-os.execute = function() shell_launches = shell_launches + 1; return true end
+os.execute = function(command)
+  assert(command:find("</dev/null >/dev/null 2>&1 &", 1, true), "后台助手必须隔离三个标准流")
+  shell_launches = shell_launches + 1
+  return true
+end
 
 local function context()
   local properties = {}

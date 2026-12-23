@@ -8,6 +8,8 @@ Times include a warm OS file cache and are not hardware key-to-screen latency.
 """
 
 import argparse
+import fcntl
+import select
 import shutil
 import atexit
 import ctypes as c
@@ -120,6 +122,31 @@ def wait_for(check, process, description, timeout=15):
     raise AssertionError(f"timeout waiting for {description}")
 
 
+def launch_with_probe(launch, environment):
+    # A high descriptor survives /bin/sh and catches implementations that close
+    # only a few low descriptors. The parent keeps only the read end.
+    reader, writer = os.pipe()
+    try:
+        probe = fcntl.fcntl(writer, fcntl.F_DUPFD, 128)
+        try:
+            subprocess.run(["/bin/sh", "-c", launch], env=environment, check=True,
+                           timeout=10, pass_fds=(probe,))
+        finally:
+            os.close(probe)
+    except BaseException:
+        os.close(reader)
+        raise
+    finally:
+        os.close(writer)
+    return reader
+
+
+def assert_probe_closed(reader):
+    ready, _, _ = select.select([reader], [], [], 1)
+    if not ready or os.read(reader, 1) != b"":
+        raise AssertionError("running helper retained a host descriptor")
+
+
 def run(args):
     global DOCUMENT_TITLE
     DOCUMENT_TITLE = "冰雪拼音快捷键" if args.shortcuts else "冰雪拼音键位图"
@@ -158,9 +185,9 @@ def run(args):
             environment["WAYLAND_DEBUG"] = "client"
         # Same POSIX shell/background operation as keymap.lua, with $! captured
         # solely to clean up the exact child created by this test.
-        launch = f"{shlex.quote(str(helper))} --command-file {shlex.quote(str(command))} >/dev/null 2>{shlex.quote(str(stderr))} & echo $! >{shlex.quote(str(pid_file))}"
+        launch = f"{shlex.quote(str(helper))} --command-file {shlex.quote(str(command))} </dev/null >/dev/null 2>{shlex.quote(str(stderr))} & echo $! >{shlex.quote(str(pid_file))}"
         started = time.monotonic()
-        subprocess.run(["/bin/sh", "-c", launch], env=environment, check=True, timeout=10)
+        reader = launch_with_probe(launch, environment)
         report["shell_return_ms"] = round((time.monotonic() - started) * 1000, 2)
         pid = int(pid_file.read_text())
 
@@ -178,6 +205,8 @@ def run(args):
         try:
             wait_for(lambda: count("presented"), process, "first buffer presentation")
             report["first_present_observed_ms"] = round((time.monotonic() - started) * 1000, 2)
+            assert_probe_closed(reader)
+            report["host_descriptor_closed"] = True
             if desktop:
                 bounds = wait_for(lambda: desktop.window(pid), process, "visible native window")
                 report["first_visible_observed_ms"] = round((time.monotonic() - started) * 1000, 2)
@@ -230,6 +259,7 @@ def run(args):
             report["process_to_first_present_ms"] = first["presented"]
             report["passed"] = True
         finally:
+            os.close(reader)
             try:
                 os.kill(pid, 15)
                 time.sleep(0.1)

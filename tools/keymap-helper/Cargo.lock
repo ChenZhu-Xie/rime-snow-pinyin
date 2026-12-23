@@ -1588,6 +1588,7 @@ name = "snow-keymap"
 version = "0.1.0"
 dependencies = [
  "fs2",
+ "libc",
  "resvg",
  "softbuffer",
  "windows-sys 0.61.2",

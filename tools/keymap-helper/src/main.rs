@@ -1,5 +1,8 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+#[cfg(unix)]
+mod inherited;
+
 use std::collections::HashMap;
 use std::fs::{File, OpenOptions};
 use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
@@ -1244,6 +1247,13 @@ fn run() -> Result<(), String> {
 }
 
 fn main() {
+    // SAFETY: first operation in the standalone executable, before starting
+    // threads or opening the instance lock, trace, display or command files.
+    #[cfg(unix)]
+    if let Err(error) = unsafe { inherited::close_host_descriptors() } {
+        eprintln!("无法隔离宿主文件描述符：{error}");
+        std::process::exit(1);
+    }
     if let Err(error) = run() {
         eprintln!("{error}");
     }

@@ -71,7 +71,7 @@ local function launch(env)
   else
     local command = table.concat({
       shell_quote(env.helper_path), "--command-file", shell_quote(env.command_path),
-      ">/dev/null", "2>&1", "&",
+      "</dev/null", ">/dev/null", "2>&1", "&",
     }, " ")
     local ok, result = pcall(os.execute, command)
     if not ok or not result then return false end
