@@ -359,6 +359,7 @@ choose(1)
 render_options()
 assert(switch_values.fixed_external and properties.snow_menu_options == "1", "切换目录后留在方案选项，不执行导入导出")
 assert(yielded[1].text == "固顶文件位置：/桌面路径 → 用户目录")
+translator_env.portable_platform = "linux"
 translator_env.fixed_export_dir = "/自定义路径"
 render_options()
 assert(#yielded == 1 and yielded[1].text == "固顶文件位置：/自定义路径 → 用户目录")
@@ -367,6 +368,10 @@ render_options()
 assert(yielded[1].text == "固顶文件位置：用户目录 → /自定义路径", "路径直接写入选项，仍只有两档")
 translator_env.portable_user_dir = nil
 translator_env.portable_desktop_dir = nil
+translator_env.fixed_export_dir = "../无效路径"
+render_options()
+assert(yielded[1].text:find("目录无效", 1, true))
+translator_env.portable_platform = nil
 translator_env.fixed_export_dir = nil
 menu.processor.func(KeyEvent("Escape"), processor_env)
 

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { rootPath } from "./paths";
 import { functionalFixedWords } from "./functional-vocabulary";
 import { isSsbFallbackEligible } from "./ssb-fallback";
@@ -7,6 +7,18 @@ export function isGeneralFixedFile(name: string): boolean {
 	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao)\.fixed(?:\.\d+)?\.txt$/u.test(
 		name,
 	);
+}
+
+// 冰雪兰拼的备用候选只用于生成校验与审计，不属于运行时固顶表。
+export const LANPIN_BACKUP = "scripts/data/snow_lanpin.fixed.630.txt";
+
+export function generalFixedFiles(): string[] {
+	return [
+		...readdirSync(rootPath()).filter(
+			(name) => name.endsWith(".fixed.txt") && isGeneralFixedFile(name),
+		),
+		LANPIN_BACKUP,
+	].sort();
 }
 
 // 用户审阅的跨场景单字优先级；仅在本方案同一合法声韵桶内比较，

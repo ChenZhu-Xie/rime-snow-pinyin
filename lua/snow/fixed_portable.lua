@@ -45,10 +45,11 @@ local function write_text(path, content)
     return false, err or ("无法写入 " .. path)
   end
   local ok, write_err = file:write(content)
-  file:close()
+  local closed, close_err = file:close()
   if not ok then
     return false, write_err or ("写入失败 " .. path)
   end
+  if not closed then return false, close_err or ("关闭文件失败 " .. path) end
   return true, nil
 end
 
@@ -196,12 +197,38 @@ function M.init_directory(env)
   end
 end
 
+local function valid_directory(dir, windows)
+  if dir:find("%c") then return false end
+  if windows then
+    dir = dir:gsub("\\", "/")
+    if not dir:match("^%a:/") or dir:sub(3):find('[:*?"<>|]') then return false end
+    for part in dir:gmatch("[^/]+") do
+      if part:match("[. ]$") then return false end
+    end
+  elseif dir:sub(1, 1) ~= "/" or dir:sub(1, 2) == "//" or dir:find("\\", 1, true) then
+    return false
+  end
+  return not (dir .. "/"):find("/%.%./")
+end
+
 ---@param env table
----@return string|nil
+---@return string|nil, string|nil
+function M.external_dir(env)
+  local dir = M.custom_dir(env)
+  if not dir then return M.desktop_dir(env) end
+  local windows = env.portable_platform == "windows" or (not env.portable_platform and package.config:sub(1, 1) == "\\")
+  if not valid_directory(dir, windows) then
+    return nil, "固顶外部目录无效，请检查 translator/fixed_export_dir"
+  end
+  return dir
+end
+
+---@param env table
+---@return string|nil, string|nil
 function M.export_dir(env)
   local context = env.engine and env.engine.context
   if context and context:get_option("fixed_external") then
-    return M.custom_dir(env) or M.desktop_dir(env)
+    return M.external_dir(env)
   end
   return M.user_dir(env)
 end
@@ -215,10 +242,10 @@ function M.mirror_path(env)
 end
 
 ---@param env table
----@return string|nil
+---@return string|nil, string|nil
 function M.exchange_path(env)
-  local dir = M.export_dir(env)
-  if not dir or dir == "" then return nil end
+  local dir, err = M.export_dir(env)
+  if not dir or dir == "" then return nil, err end
   return join_path(dir, M.filename(env))
 end
 
@@ -449,9 +476,9 @@ end
 ---@param env table
 ---@return boolean, string, integer, string|nil
 function M.export_file(env)
-  local target = M.exchange_path(env)
+  local target, dir_err = M.exchange_path(env)
   if not target then
-    return false, "无法定位导出目录", 0, nil
+    return false, dir_err or "无法定位导出目录", 0, nil
   end
   local text, count = M.serialize(env)
   local mirror = M.mirror_path(env)
@@ -546,9 +573,9 @@ function M.import_file(env, merge_mode)
   if not env.user_dict then
     return false, "当前方案未启用固顶用户词典", 0, nil
   end
-  local source = M.exchange_path(env)
+  local source, dir_err = M.exchange_path(env)
   if not source then
-    return false, "无法定位导入目录", 0, nil
+    return false, dir_err or "无法定位导入目录", 0, nil
   end
   local content = read_text(source)
   if not content then

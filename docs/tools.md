@@ -2,6 +2,8 @@
 
 工具源码位于 `scripts/`，桌面键位图工具位于 `tools/keymap-helper/`。`main` 保留完整研究历史、语料和评测；`send_prepare` 与 `send` 保留工具源码、共享模块、源码配置与独立算法测试，不携带评测结果、候选缓存、生成报告、编译产物或实验语料。
 
+冰雪兰拼备用简词表位于 [scripts/data/snow_lanpin.fixed.630.txt](../scripts/data/snow_lanpin.fixed.630.txt)。运行 `bun scripts/生成三拼简词.ts --check` 校验生成结果，运行 `bun scripts/audit-fixed-vocabulary.ts --check` 连同八套双拼固顶表一起审计。安装包只收录根目录的 `snow_*.fixed.txt` 作为运行时固顶表。
+
 | 用途 | 源码入口 |
 | --- | --- |
 | 各级固顶选优与生成 | `scripts/align-fixed-with-sipin.ts`、`固顶编译器.ts`、`固顶选优策略.ts`、`lib/current-fixed-characters.ts`、`lib/three-key-fixed.ts` |

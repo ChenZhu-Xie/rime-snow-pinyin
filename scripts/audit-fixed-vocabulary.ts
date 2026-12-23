@@ -1,6 +1,6 @@
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import {
-	isGeneralFixedFile,
+	generalFixedFiles,
 	fixedWordEligibility,
 } from "./lib/fixed-vocabulary";
 import { rootPath } from "./lib/paths";
@@ -17,7 +17,7 @@ const lines = [
 	"| 固顶表 | 单字候选 | 多字候选 | 其中逻辑表达 | 未获准字词 |",
 	"| --- | ---: | ---: | ---: | ---: |",
 ];
-for (const file of readdirSync(rootPath()).filter(isGeneralFixedFile).sort()) {
+for (const file of generalFixedFiles()) {
 	const checkEligible = fixedWordEligibility(file);
 	let section = "";
 	const entries: Array<{ word: string; ssb: boolean }> = [];

@@ -2,26 +2,10 @@
 package.path = "./lua/?.lua;" .. package.path
 
 local sep = package.config:sub(1, 1)
-local tmp_root = (os.getenv("TEMP") or os.getenv("TMP") or "/tmp")
-  .. sep .. "snow_fixed_portable_test_" .. tostring(os.time()) .. "_" .. tostring(math.random(100000, 999999))
+local fixture = os.getenv("SNOW_FIXED_TEST_DIR")
+local tmp_root = fixture or ("/tmp/snow_fixed_portable_test_" .. tostring(os.time()) .. "_" .. tostring(math.random(100000, 999999)))
 local user_dir = tmp_root .. sep .. "user"
 local custom_export_dir = tmp_root .. sep .. "custom_export"
-
-local function mkdir_p(dir)
-  if sep == "\\" then
-    os.execute(string.format('powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path \'%s\' | Out-Null"', dir))
-  else
-    os.execute(string.format('mkdir -p "%s"', dir))
-  end
-end
-
-local function rmdir_rf(dir)
-  if sep == "\\" then
-    os.execute(string.format('powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue -Path \'%s\'"', dir))
-  else
-    os.execute(string.format('rm -rf "%s"', dir))
-  end
-end
 
 local function read_all(path)
   local f = io.open(path, "rb")
@@ -37,8 +21,10 @@ local function write_all(path, content)
   f:close()
 end
 
-mkdir_p(user_dir)
-mkdir_p(custom_export_dir)
+if not fixture then
+  assert(sep == "/", "Set SNOW_FIXED_TEST_DIR to a fresh directory containing user and custom_export")
+  assert(os.execute("mkdir " .. tmp_root .. " && mkdir " .. user_dir .. " " .. custom_export_dir))
+end
 
 local ok_all, err_all = pcall(function()
   rime_api = {
@@ -316,6 +302,13 @@ local ok_all, err_all = pcall(function()
   assert(short_codes.resolve(custom_env).sbb_by_code.bva == "表达", "显式配置快捷键应支持并集导入")
   assert(read_all(user_dir .. sep .. "snow_liandao.user_fixed.prev.tsv") == custom_exported,
     "从自定义目录导入时，导入前备份仍必须更新在用户目录")
+  local mirror_before, external_before = read_all(exchange_path), read_all(custom_path)
+  cfg_values["translator/fixed_export_dir"] = "../invalid"
+  local exported, export_err = fixed_portable.export_file(custom_env)
+  assert(not exported and export_err:find("目录无效", 1, true))
+  local imported, import_err = fixed_portable.import_file(custom_env, false)
+  assert(not imported and import_err:find("目录无效", 1, true))
+  assert(read_all(exchange_path) == mirror_before and read_all(custom_path) == external_before)
   user_dict.fini(custom_env)
   context:set_option("fixed_external", false)
 
@@ -420,6 +413,18 @@ local ok_all, err_all = pcall(function()
   }
   context:set_option("fixed_external", true)
   local ok_abort, msg_abort = fixed_portable.import_file(abort_env, false)
+  local original_open = io.open
+  io.open = function(path, mode)
+    if mode == "wb" and path:find(".user_fixed.bak.", 1, true) then
+      return { write = function() return true end, close = function() return nil, "disk full" end }
+    end
+    return original_open(path, mode)
+  end
+  for _, merge in ipairs({ true, false }) do
+    local imported, message = fixed_portable.import_file(abort_env, merge)
+    assert(not imported and message:find("disk full", 1, true), "关闭备份文件失败也必须中止导入")
+  end
+  io.open = original_open
   context:set_option("fixed_external", false)
   assert(not ok_abort and msg_abort:find("旧固顶增量备份失败，已中止导入", 1, true),
     "备份失败时必须中止导入：" .. tostring(msg_abort))
@@ -525,6 +530,9 @@ local ok_all, err_all = pcall(function()
   hint.fini(hint_env)
 end)
 
-rmdir_rf(tmp_root)
+if not fixture then
+  assert(tmp_root:match("^/tmp/snow_fixed_portable_test_%d+_%d+$"))
+  os.execute("rm -rf " .. tmp_root)
+end
 if not ok_all then error(err_all) end
 print("fixed_portable.test.lua: unified user_dir exchange, option triggers, strict validation, BOM/CRLF, backup abort, 21x26 hot sync & mirror sync passed")

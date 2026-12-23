@@ -98,15 +98,27 @@ files["/home/测试 用户/.config/user-dirs.dirs"] = 'XDG_DESKTOP_DIR="$HOME/�
 assert(portable.desktop_dir(make_env("linux")) == "/home/测试 用户/桌面")
 
 for _, platform in ipairs({ "mobile", "windows", "macos", "linux" }) do
-  local env = make_env(platform, "/用户自定义 目录")
+  local custom = platform == "windows" and "D:/用户自定义 目录" or "/用户自定义 目录"
+  local env = make_env(platform, custom)
   portable.init_directory(env)
   local context = env.engine.context
   context:set_option("fixed_external", true)
-  assert(portable.export_dir(env) == "/用户自定义 目录", "自定义路径只替代外部档，不产生第三档")
-  assert(portable.exchange_path(env):find("/用户自定义 目录", 1, true) == 1)
+  assert(portable.export_dir(env) == custom, "自定义路径只替代外部档，不产生第三档")
+  assert(portable.exchange_path(env):find(custom, 1, true) == 1)
   assert(portable.mirror_path(env):find("/rime", 1, true) == 1, "实时镜像不随交换位置改变")
   context:set_option("fixed_external", false)
   assert(portable.export_dir(env) == "/rime", "配置自定义目录后仍能选回用户目录")
+end
+for _, platform in ipairs({ "windows", "linux" }) do
+  local root = platform == "windows" and "C:/" or "/"
+  for _, path in ipairs({ "relative", root .. "../escape", root .. "a\nb", "//server/share", "\\\\?\\C:\\dir" }) do
+    local env = make_env(platform, path)
+    portable.init_directory(env)
+    local file, err = portable.exchange_path(env)
+    assert(not file and err:find("目录无效", 1, true))
+    env.engine.context:set_option("fixed_external", false)
+    assert(portable.export_dir(env) == "/rime")
+  end
 end
 assert(portable.desktop_dir(make_env("mobile")) == nil, "移动端不能杜撰桌面路径")
 print("fixed_directory.test.lua: mobile/desktop defaults, OS desktop paths and two-way selection passed")

@@ -380,7 +380,8 @@ function translator.func(input, segment, env)
       local options = config:get_list(path .. "/options")
       if name == "fixed_external" then
         local external = context:get_option(name)
-        local external_label = fixed_portable.custom_dir(env) or fixed_portable.desktop_dir(env) or "外部目录不可用"
+        local dir, dir_err = fixed_portable.external_dir(env)
+        local external_label = dir or dir_err or "外部目录不可用"
         local before = external and external_label or "用户目录"
         local after = external and "用户目录" or external_label
         local text = "固顶文件位置：" .. before .. " → " .. after
