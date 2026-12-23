@@ -13,7 +13,19 @@ let query: (word: string) => Route[];
 const cache = new Map<string, Route[]>();
 const empty: Route[] = [];
 self.onmessage = ({
-	data: { text, s, path, summary, core, limit, live, bits, lengths, checked },
+	data: {
+		text,
+		s,
+		path,
+		summary,
+		core,
+		limit,
+		live,
+		bits,
+		lengths,
+		checked,
+		stale,
+	},
 }) => {
 	try {
 		process.env.SNOW_BENCH_CORE = core;
@@ -28,7 +40,9 @@ self.onmessage = ({
 		}
 		const evidence: Evidence = {};
 		const lookup = (word: string) => {
-			const observed = live?.[word] ?? observedRoutes(s.schemaId, word);
+			const observed = stale
+				? undefined
+				: (live?.[word] ?? observedRoutes(s.schemaId, word));
 			if (observed) {
 				evidence[word] = observed;
 				return observed;

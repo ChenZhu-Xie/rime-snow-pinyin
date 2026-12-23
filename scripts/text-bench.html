@@ -242,9 +242,10 @@
           <option value="shortest">极限短码</option>
           <option value="fewest">短码偏长词</option>
           <option value="longest">最大匹配（实验）</option>
-        </select><select hidden id="audit" aria-label="候选核验方式">
-          <option value="native">实时核验</option>
+        </select><select id="audit" aria-label="候选核验方式">
+          <option hidden value="native">实时核验</option>
           <option value="fast" selected>快速估算</option>
+          <option value="stale">快速估算（允许旧索引）</option>
         </select><button id="go">开始评测</button></nav>
       </div>
     </section>
@@ -331,20 +332,22 @@
     };
     const catalog = await fetch("/api/schemes");
     const limit = Number(catalog.headers.get("X-Rime-Words"));
+    const coverage = catalog.headers.get("X-Rime-Plan") === "coverage";
     if (limit) {
-      $("audit").hidden = false;
-      const coverage = catalog.headers.get("X-Rime-Plan") === "coverage";
+      $("audit").options[0].hidden = false;
       $("audit").options[0].textContent = coverage
         ? "按赛文核验" : "旧版核验（上限 " + limit + " 词）";
-      $("audit").onchange = () => {
-        update();
-        $("status").textContent = $("audit").value === "fast"
+    }
+    $("audit").onchange = () => {
+      update();
+      $("status").textContent = $("audit").value === "stale"
+        ? "仅在最新索引未就绪时使用旧版，结果会标记受影响的方案。"
+        : $("audit").value === "fast"
           ? "复用已核验的字词，不启动原生引擎。"
           : coverage
             ? "逐词核验普通多字词，比较首选短码，重切后补查。每套上限 " + limit + " 词。首次部署可能需要几分钟。"
             : "旧版服务可能只抽查部分词，请查看核验数量。";
-      };
-    }
+    };
     for (const s of await catalog.json()) {
       const label = node($("options"), "label", ""),
         box = node(label, "input", "");
@@ -380,6 +383,7 @@
           r.audit?.fresh != null ? [r.audit.fresh, r.audit.cached, r.audit.frozen].join(" / ") : "—",
         ])
           node(tr, "td", x);
+        if (r.staleIndex) $("warn").textContent += r.name + " 使用旧索引，结果可能过时。切回快速估算可等待最新版。 ";
         if (r.audit?.live < r.audit?.eligible)
           $("warn").textContent += r.name + " 还有 " + (r.audit.eligible - r.audit.live) + " 个普通词未纳入本轮核验。 ";
         if (r.missing.length)
@@ -527,7 +531,7 @@
             "Content-Type": "application/json",
             Accept: "application/x-ndjson",
           },
-          body: JSON.stringify({ text: input.value, schemes, strategy: $("strategy").value, fast: $("audit").value === "fast" }),
+          body: JSON.stringify({ text: input.value, schemes, strategy: $("strategy").value, fast: $("audit").value !== "native", allowStale: $("audit").value === "stale" }),
         });
         if (!r.headers.get("Content-Type")?.includes("application/x-ndjson")) {
           data = await r.json();

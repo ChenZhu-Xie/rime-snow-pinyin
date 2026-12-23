@@ -1,3 +1,5 @@
+import { previousIndex } from "./text-bench-refresh";
+
 import { unpackSentences } from "./text-bench-transfer";
 import { benchCore } from "./bench-core";
 import { dictionary } from "./text-bench-dictionary";
@@ -6,7 +8,7 @@ import { cachedWords, nativeEvidence, warmEngine } from "./text-bench-native";
 import { freemem } from "node:os";
 import type { Evidence, Requests } from "./text-bench-audit";
 import { BenchScheduler } from "./text-bench-scheduler";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import {
 	analyze as solveText,
 	type SolverScheme,
@@ -67,6 +69,7 @@ export function analyze(
 	return solveText(text, config(s, strategy), lookup);
 }
 type Result = ReturnType<typeof solveText> & {
+	staleIndex?: string;
 	evidence?: Record<string, Route[]>;
 	audit: {
 		words: number;
@@ -101,24 +104,8 @@ const builds = new Map<
 	string,
 	{ job: Promise<void>; listeners: Set<BuildListener>; detail?: string }
 >();
-export function prebuildIndexes(
-	list: readonly BenchmarkScheme[],
-	busy: () => boolean,
-) {
-	const remaining = [...list];
-	async function step() {
-		if (!remaining.length) return;
-		if (!busy() && scheduler.canPrebuild()) {
-			const scheme = remaining.shift()!;
-			try {
-				await prepare(scheme);
-			} catch (e) {
-				console.warn(scheme.shortName + " 后台建库失败", e);
-			}
-		}
-		if (remaining.length) setTimeout(step, 2000).unref();
-	}
-	setTimeout(step, 5000).unref();
+export function canPrebuild() {
+	return scheduler.canPrebuild();
 }
 export async function prewarm(s: BenchmarkScheme) {
 	await warmEngine(s.schemaId, (task) =>
@@ -183,8 +170,9 @@ function evaluate(
 	strategy: Strategy,
 	live?: Evidence,
 	checked?: string[],
+	stale = false,
 ) {
-	const lexicon = text.length >= 2048 ? dictionary() : undefined;
+	const lexicon = !stale && text.length >= 2048 ? dictionary() : undefined;
 	return scheduler.run(
 		"solve",
 		() =>
@@ -216,6 +204,7 @@ function evaluate(
 					limit,
 					live,
 					checked,
+					stale,
 					bits: lexicon?.bits,
 					lengths: lexicon?.lengths,
 					core: benchCore()?.kind ?? "ts",
@@ -232,6 +221,7 @@ export async function benchmark(
 		? 512
 		: Number(process.env.BENCH_RIME_WORDS ?? 0),
 	strategy: Strategy = "default",
+	allowStale = false,
 ) {
 	if (!isStrategy(strategy)) throw Error("未知切分策略");
 	if (!Number.isInteger(limit) || limit < 0 || limit > 512)
@@ -250,12 +240,20 @@ export async function benchmark(
 		selected.map(async (s) => {
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
-			const path = await prepare(s, (phase, detail) =>
-				progress?.({ id: s.schemaId, name: s.shortName, phase, detail }),
-			);
+			const target = indexPath(s);
+			const stale =
+				allowStale && !limit && !routesReady(target)
+					? previousIndex(target, s.schemaId)
+					: undefined;
+			const path =
+				stale ??
+				(await prepare(s, (phase, detail) =>
+					progress?.({ id: s.schemaId, name: s.shortName, phase, detail }),
+				));
 			// Fast estimates use all observations. During an audit nativeEvidence
 			// reuses the same cache, but only for words in this request's plan.
-			const cached: Evidence = limit ? {} : cachedWords(s.schemaId, text);
+			const cached: Evidence =
+				limit || stale ? {} : cachedWords(s.schemaId, text);
 			// Start from the same static baseline on every request. Re-plan
 			// after each correction, including when a rejected word splits.
 			let pass = await evaluate(
@@ -267,6 +265,8 @@ export async function benchmark(
 				limit,
 				strategy,
 				limit ? undefined : cached,
+				undefined,
+				!!stale,
 			);
 			const checked: string[] = [];
 			let totalFresh = 0;
@@ -316,6 +316,9 @@ export async function benchmark(
 				);
 			}
 			const result = pass.result;
+			if (stale) result.staleIndex = basename(stale);
+			else if (indexPath(s) !== target)
+				throw Error(s.shortName + " 评测期间输入已变化，请重新评测");
 			if (limit) {
 				Object.assign(result.audit, {
 					live: checked.length,
@@ -345,7 +348,11 @@ export async function benchmark(
 	const continuous = lines.map((line) => line.continuous).join("\n\n");
 	return {
 		model:
-			(limit ? "静态预测 + 按赛文核验" : "静态预测 + 实测缓存") +
+			(limit
+				? "静态预测 + 按赛文核验"
+				: scores.some((s) => s.staleIndex)
+					? "静态预测 · 含旧索引"
+					: "静态预测 + 实测缓存") +
 			" · " +
 			strategies[strategy],
 		strategy,

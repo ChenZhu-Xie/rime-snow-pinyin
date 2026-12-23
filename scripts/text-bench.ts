@@ -1,14 +1,12 @@
 import { isStrategy } from "./lib/text-bench-solver";
 import { parseArgs } from "node:util";
-import { enableResidentEngines } from "./lib/text-bench-resident";
+import { startBenchService } from "./lib/text-bench-service";
 import { join } from "node:path";
 import {
 	benchmark,
 	schemes,
 	resolveSchemes,
 	prepare,
-	prewarm,
-	prebuildIndexes,
 	threads,
 	builders,
 } from "./lib/text-bench";
@@ -106,8 +104,8 @@ if (command === "prepare") {
 						? ["四拼", "莲道", ...schemes.map((s) => s.id)]
 						: values.prebuild!.split(/[,，、]/),
 				);
-	enableResidentEngines();
 	let active = 0;
+	const benchmark = startBenchService(prebuild, warm, () => active > 0);
 	console.log("评测线程上限", threads, "并行建库上限", builders);
 	const server = Bun.serve({
 		hostname: "127.0.0.1",
@@ -175,6 +173,7 @@ if (command === "prepare") {
 							(progress) => send({ progress }),
 							budget,
 							strategy,
+							input.fast === true && input.allowStale === true,
 						)
 							.then((result) => send({ result }))
 							.catch((e) => send(error(e)))
@@ -203,6 +202,7 @@ if (command === "prepare") {
 						undefined,
 						budget,
 						strategy,
+						input.fast === true && input.allowStale === true,
 					),
 				);
 			} catch (e) {
@@ -213,10 +213,4 @@ if (command === "prepare") {
 		},
 	});
 	console.log("冰雪赛文评测 " + server.url);
-	prebuildIndexes(prebuild, () => active > 0);
-	for (const s of warm)
-		void prewarm(s).then(
-			() => console.log(s.shortName + " 核验预热完成"),
-			(error) => console.warn(s.shortName + " 核验预热失败", error.message),
-		);
 } else throw Error("支持 serve、prepare、run");
