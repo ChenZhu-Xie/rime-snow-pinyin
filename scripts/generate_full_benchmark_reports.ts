@@ -23,6 +23,7 @@ import {
 import { rankBenchmarkCodes } from "./lib/benchmark-ranking";
 import {
 	benchmarkReplay,
+	renderBenchmarkReplays,
 	writeBenchmarkReplayCache,
 } from "./lib/benchmark-replay";
 import {
@@ -684,89 +685,6 @@ function optimizeLine(text: string, alternatives: Map<string, Alternative[]>) {
 	return optimizeBenchmarkLine(text, alternatives);
 }
 
-function width(text: string) {
-	let result = 0;
-	for (const character of text) {
-		if (/\p{Script=Han}|[，。；：！？、“”‘’（）《》【】]/u.test(character))
-			result += 2;
-		else result += 1;
-	}
-	return result;
-}
-
-function replayTokens(path: PathResult) {
-	const result: Array<{
-		start: number;
-		end: number;
-		word: string;
-		code: string;
-	}> = [];
-	for (const token of path.tokens) {
-		let code = token.displayCode;
-		if (token.separator) code += "_";
-		result.push({
-			start: token.start,
-			end: token.end,
-			word: token.word,
-			code,
-		});
-	}
-	return result;
-}
-
-function renderAligned(
-	text: string,
-	schemes: Map<
-		string,
-		Array<{ start: number; end: number; word: string; code: string }>
-	>,
-	order: string[],
-) {
-	const characters = [...text];
-	const positions = new Array<number>(characters.length + 1).fill(0);
-	for (let index = 0; index < characters.length; index += 1)
-		positions[index + 1] = positions[index] + width(characters[index]) + 1;
-	let changed = true;
-	while (changed) {
-		changed = false;
-		for (const scheme of order) {
-			const tokens = schemes.get(scheme) ?? [];
-			for (let index = 0; index + 1 < tokens.length; index += 1) {
-				const left = tokens[index];
-				const right = tokens[index + 1];
-				const required = positions[left.start] + width(left.code) + 1;
-				if (positions[right.start] < required) {
-					const delta = required - positions[right.start];
-					for (let offset = right.start; offset < positions.length; offset += 1)
-						positions[offset] += delta;
-					changed = true;
-				}
-			}
-		}
-	}
-	const place = (items: Array<{ start: number; text: string }>) => {
-		let output = "";
-		let cursor = 0;
-		for (const item of items) {
-			output += " ".repeat(Math.max(0, positions[item.start] - cursor));
-			output += item.text;
-			cursor = positions[item.start] + width(item.text);
-		}
-		return output;
-	};
-	const lines = [
-		`原文       ${place(characters.map((text, start) => ({ start, text })))}`,
-	];
-	for (const scheme of order) {
-		const label = scheme.padEnd(5, "　");
-		const tokens = schemes.get(scheme) ?? [];
-		lines.push(
-			`${label} ${place(tokens.map((token) => ({ start: token.start, text: token.code })))}`,
-		);
-	}
-	return lines.join("\n");
-}
-
 interface ArticleStat {
 	id: number;
 	title: string;
@@ -933,13 +851,11 @@ function statSummary(stat: ArticleStat): string {
 	return `按键 ${stat.keys}；均码 ${stat.avgLength.toFixed(4)}；Space ${stat.spaces}；1字 ${stat.tokenRatios.c1.toFixed(1)}%（覆盖 ${stat.charRatios.c1.toFixed(1)}%）；2字 ${stat.tokenRatios.c2.toFixed(1)}%（覆盖 ${stat.charRatios.c2.toFixed(1)}%）；3字 ${stat.tokenRatios.c3.toFixed(1)}%（覆盖 ${stat.charRatios.c3.toFixed(1)}%）；4字 ${stat.tokenRatios.c4.toFixed(1)}%（覆盖 ${stat.charRatios.c4.toFixed(1)}%）；5字+ ${stat.tokenRatios.c5plus.toFixed(1)}%（覆盖 ${stat.charRatios.c5plus.toFixed(1)}%）`;
 }
 
-function replayMap(result: ArticleResult, lineIndex: number) {
-	return new Map(
-		ALL_BENCHMARK_SCHEMES.map((scheme) => [
-			scheme.name,
-			replayTokens(result.paths[scheme.id][lineIndex]),
-		]),
-	);
+function replayRows(result: ArticleResult, lineIndex: number) {
+	return ALL_BENCHMARK_SCHEMES.map((scheme) => ({
+		name: scheme.name,
+		replay: benchmarkReplay(result.paths[scheme.id][lineIndex]),
+	}));
 }
 
 function aggregateStats(results: ArticleResult[], scheme: SchemeId) {
@@ -1031,7 +947,6 @@ async function run() {
 	const reuseIndex = process.argv.indexOf("--reuse-unchanged-cache");
 	const reuseDirectory =
 		reuseIndex < 0 ? undefined : process.argv[reuseIndex + 1];
-	const order = ALL_BENCHMARK_SCHEMES.map((scheme) => scheme.name);
 	console.log(`总行数: ${allLines.length}，文章数: ${exact500Articles.length}`);
 	const benchmarkCorpus = buildBenchmarkCorpus(allLines);
 
@@ -1172,7 +1087,10 @@ async function run() {
 		lines.push("", "## 逐句最优切分 / 键码对齐回放", "", "```text");
 		article.lines.forEach((text, lineIndex) => {
 			lines.push(`[${String(lineIndex + 1).padStart(2, "0")}]`);
-			lines.push(renderAligned(text, replayMap(result, lineIndex), order), "");
+			lines.push(
+				renderBenchmarkReplays(text, replayRows(result, lineIndex)),
+				"",
+			);
 		});
 		lines.push("```");
 		const filename = `篇${String(article.id).padStart(2, "0")}_${article.genre}_500字_当前十方案逐键对齐.md`;
@@ -1206,7 +1124,7 @@ async function run() {
 				`[${String(article.id).padStart(2, "0")}-${String(lineIndex + 1).padStart(2, "0")}]`,
 			);
 			comparison.push(
-				renderAligned(text, replayMap(result, lineIndex), order),
+				renderBenchmarkReplays(text, replayRows(result, lineIndex)),
 				"",
 			);
 		});

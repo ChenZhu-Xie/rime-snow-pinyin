@@ -10,7 +10,6 @@ import { benchmarkTargetWords } from "./lib/benchmark-corpus";
 import {
 	type BenchmarkAlternative,
 	type BenchmarkPathResult,
-	type BenchmarkToken,
 	optimizeBenchmarkLine,
 } from "./lib/benchmark-paths";
 import {
@@ -33,7 +32,6 @@ import { ROOT } from "./lib/paths";
 
 type SourceKind = "一简" | "二简" | "三简" | "全码" | "超四码" | "次选";
 type Alternative = BenchmarkAlternative<SourceKind>;
-type Token = BenchmarkToken<SourceKind>;
 type PathResult = BenchmarkPathResult<SourceKind>;
 
 interface ArticleStat {
@@ -282,52 +280,6 @@ if (process.env.BENCHMARK_ALTERNATIVES) {
 		};
 	}
 
-	function width(text: string): number {
-		return [...text].reduce(
-			(sum, character) =>
-				sum +
-				Number(
-					/\p{Script=Han}|[，。；：！？、“”‘’（）《》【】]/u.test(character),
-				) +
-				1,
-			0,
-		);
-	}
-
-	function renderAligned(text: string, tokens: Token[]): string {
-		const characters = [...text];
-		const positions = new Array<number>(characters.length + 1).fill(0);
-		for (let index = 0; index < characters.length; index += 1)
-			positions[index + 1] = positions[index] + width(characters[index]) + 1;
-		const displayed = tokens.map((token) => ({
-			start: token.start,
-			text: token.displayCode + (token.separator ? "_" : ""),
-		}));
-		for (let index = 0; index + 1 < displayed.length; index += 1) {
-			const left = displayed[index];
-			const right = displayed[index + 1];
-			const required = positions[left.start] + width(left.text) + 1;
-			if (positions[right.start] >= required) continue;
-			const delta = required - positions[right.start];
-			for (let offset = right.start; offset < positions.length; offset += 1)
-				positions[offset] += delta;
-		}
-		const place = (items: Array<{ start: number; text: string }>) => {
-			let output = "";
-			let cursor = 0;
-			for (const item of items) {
-				output += " ".repeat(Math.max(0, positions[item.start] - cursor));
-				output += item.text;
-				cursor = positions[item.start] + width(item.text);
-			}
-			return output;
-		};
-		return [
-			`原文       ${place(characters.map((text, start) => ({ start, text })))}`,
-			`小鹤音形　 ${place(displayed)}`,
-		].join("\n");
-	}
-
 	const articleResults = exact500Articles.map((article) => {
 		const paths = article.lines.map((line) =>
 			optimizeBenchmarkLine(line, alternatives),
@@ -363,7 +315,11 @@ if (process.env.BENCHMARK_ALTERNATIVES) {
 		];
 		article.lines.forEach((text, index) => {
 			lines.push(`[${String(index + 1).padStart(2, "0")}]`);
-			lines.push(renderAligned(text, paths[index].tokens));
+			lines.push(
+				renderBenchmarkReplays(text, [
+					{ name: "小鹤音形", replay: benchmarkReplay(paths[index]) },
+				]),
+			);
 			lines.push("");
 		});
 		lines.push("```");

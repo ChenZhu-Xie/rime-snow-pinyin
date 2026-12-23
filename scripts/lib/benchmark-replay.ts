@@ -97,7 +97,22 @@ export function renderTokenReplays(
 	const columns = new Uint32Array(chars.length + 1);
 	const segmented = new Uint32Array(chars.length + 1);
 	const cursors = schemes.map(() => 0);
-	const sizes = schemes.map((s) => s.tokens.map((t) => width(t.code)));
+	const labelWidth = Math.max(10, ...schemes.map(({ name }) => width(name)));
+	const sizes = schemes.map(({ name, tokens }) => {
+		let previous = -1;
+		return tokens.map(({ start, code }) => {
+			if (
+				!Number.isInteger(start) ||
+				start <= previous ||
+				start >= chars.length
+			)
+				throw new RangeError(
+					`${name}回放起点无效：${start}，须在原文范围内严格递增`,
+				);
+			previous = start;
+			return width(code);
+		});
+	});
 	let differs = false;
 	// Same token boundaries for both layouts, but different confirmation spaces
 	// can push subsequent columns right by different amounts.
@@ -128,7 +143,7 @@ export function renderTokenReplays(
 		}
 	}
 	function render(positions: Uint32Array, segment: boolean) {
-		let out = "原文       ",
+		let out = "原文" + " ".repeat(labelWidth - width("原文") + 1),
 			cursor = 0;
 		for (let i = 0; i < chars.length; i++) {
 			out += " ".repeat(positions[i] - cursor) + chars[i];
@@ -136,7 +151,12 @@ export function renderTokenReplays(
 		}
 		for (let j = 0; j < schemes.length; j++) {
 			const { name, tokens } = schemes[j];
-			out += "\n" + name.padEnd(5, "　") + " ";
+			const padding = labelWidth - width(name);
+			out +=
+				"\n" +
+				name +
+				"　".repeat(Math.floor(padding / 2)) +
+				" ".repeat(1 + (padding % 2));
 			cursor = 0;
 			for (let k = 0; k < tokens.length; k++) {
 				const t = tokens[k],
