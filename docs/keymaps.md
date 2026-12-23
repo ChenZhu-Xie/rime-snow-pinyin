@@ -32,7 +32,11 @@ Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows
 
 Rime 的候选接口只有文本与注释，没有跨前端的图片接口，因此 Lua 只判断触发条件并发送命令，显示工作由平台层完成。
 
-桌面端的 `tools/keymap-helper/` 是无控制台、单实例、常驻的 Rust GUI 程序。它轮询用户临时目录中的命令文件，直接把 `lua/snow/keymaps/*.svg` 栅格化到无边框、置顶且不抢焦点的窗口，并通过同目录心跳文件让重新部署后的 Lua 复用现有进程；Windows 窗口同时声明 `WS_EX_TOOLWINDOW`，避免任务栏、窗口边框工具和普通应用窗口管理误收录。方案初始化和切换只写跟随命令，helper 未运行时也不会自动启动或预加载 SVG；只有用户实际按键打开键位图时才按需启动。Windows 通过同包的 `snow_keymap_launcher.dll` 直接调用 `CreateProcessW`，不创建 CMD 控制台或同步等待 helper 初始化；DLL 导出不访问 Lua C API，因此不依赖前端的 Lua 版本。启动前保存接收快捷键的前台窗口句柄，helper 在首次显示前完成居中，避免启动过程中的焦点变化影响定位。Windows、macOS 与 X11 的窗口首次创建后持续复用，后续显隐与方案切换路径不启动 PowerShell、CMD 或新的 helper 进程。发布工作流分别生成 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 可执行文件，再将它们及 Windows 启动 DLL 放入安装包的 `lua/snow/bin/`。
+键位图与快捷键助手共用第三版通信协议。桌面安装包在 `lua/snow/bin/` 写入 `desktop-v3.enabled` 标记。旧安装缺少标记时，Lua 会保留原按键行为。更新时先退出旧助手，整套更新 Lua、可执行文件和启动 DLL，再重新部署。不要给旧程序单独补标记。
+
+命令只传图片文件名，助手从安装位置对应的 `keymaps/` 或 `shortcuts/` 目录读取。命令须为带换行的完整记录，最大 8 KiB，单个 SVG 最大 4 MiB。助手拒绝直接指向符号链接的资源文件，禁用 SVG 外部图片加载。请确保用户目录和安装文件可信。Linux 与 macOS 后台启动时重定向三个标准流，独立进程在打开日志、锁文件和显示连接前释放从宿主继承的非标准描述符。该步骤不会在输入法进程中执行。
+
+桌面端的 `tools/keymap-helper/` 是无控制台、单实例、常驻的 Rust GUI 程序。它轮询 Rime 用户目录中的命令文件，直接把 `lua/snow/keymaps/*.svg` 栅格化到无边框、置顶且不抢焦点的窗口，并通过同目录心跳文件让重新部署后的 Lua 复用现有进程；Windows 窗口同时声明 `WS_EX_TOOLWINDOW`，避免任务栏、窗口边框工具和普通应用窗口管理误收录。方案初始化和切换只写跟随命令，helper 未运行时也不会自动启动或预加载 SVG；只有用户实际按键打开键位图时才按需启动。Windows 通过同包的 `snow_keymap_launcher.dll` 直接调用 `CreateProcessW`，不创建 CMD 控制台或同步等待 helper 初始化；DLL 导出不访问 Lua C API，因此不依赖前端的 Lua 版本。启动前保存接收快捷键的前台窗口句柄，helper 在首次显示前完成居中，避免启动过程中的焦点变化影响定位。Windows、macOS 与 X11 的窗口首次创建后持续复用，后续显隐与方案切换路径不启动 PowerShell、CMD 或新的 helper 进程。发布工作流分别生成 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 可执行文件，再将它们及 Windows 启动 DLL 放入安装包的 `lua/snow/bin/`。
 
 新输入会话首次初始化时不发送跟随命令，避免 helper 或其他应用新建会话时，用默认方案覆盖另一会话刚请求的键位图。同一会话的方案切换仍立即跟随；显隐命令始终使用接收触发键的会话方案。键位图模块不会调用方案切换接口。
 
@@ -77,26 +81,29 @@ bun scripts/导出神韵热力图.ts "$benchmark\a7_CKT_R11.html"
 bun test --cwd scripts fixed-corpus/test/keymap-link-colors.test.ts fixed-corpus/test/keymaps.test.ts
 ```
 
-本机开发时运行：
+本机开发时，确认旧助手和启动 DLL 已释放，再在 PowerShell 中执行以下命令。
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
+if ($LASTEXITCODE) { throw '构建失败' }
 New-Item -ItemType Directory -Path lua/snow/bin -Force | Out-Null
 Copy-Item tools/keymap-helper/target/release/snow-keymap.exe lua/snow/bin/snow-keymap-windows.exe
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/snow_path_provider.dll
+Set-Content -LiteralPath lua/snow/bin/desktop-v3.enabled -Value v3 -Encoding ascii
 ```
 
 若 `snow-keymap-windows.exe` 已在运行，先结束该进程再执行 `Copy-Item`。重新部署不会替开发者执行构建、复制或进程重启。
 
 `snow_path_provider.dll` 与启动 DLL 来自同一次构建，以独立文件名供固顶目录查询使用；其 `snow_desktop_path` 导出只调用 Windows 已知文件夹 API 并写临时路径缓存，不启动 GUI、PowerShell、CMD 或其他子进程，也不依赖前端 Lua 的版本。发布打包会自动安装这份 DLL。
 
-macOS 和 Linux 构建产物分别命名为 `snow-keymap-macos` 与 `snow-keymap-linux`。修改 helper 后运行 `cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml`；修改皮肤入口或资源后运行 `bun test --cwd scripts fixed-corpus/test/keymaps.test.ts` 并实际生成两种皮肤。
+macOS 和 Linux 构建产物分别命名为 `snow-keymap-macos` 与 `snow-keymap-linux`。自行构建时将对应程序放入 `lua/snow/bin/`，保留执行权限，确认安装成功后再在同目录创建内容为 `v3` 的 `desktop-v3.enabled`。修改 helper 后运行 `cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml`；修改皮肤入口或资源后运行 `bun test --cwd scripts fixed-corpus/test/keymaps.test.ts` 并实际生成三端皮肤。
 
 Windows 发布构建后运行 `./tools/keymap-helper/tests/windows-launch.ps1`，使用独立的中文及空格临时路径检查 DLL 直接启动、首帧绘制、首次居中及前台焦点不变；脚本只关闭自己启动的测试进程并清理本次临时目录，不访问真实输入法的命令文件。该检查同时接入 Windows Actions。
 
-macOS 与 Linux 发布构建后运行 `python3 tools/keymap-helper/tests/unix-launch.py --helper tools/keymap-helper/target/release/snow-keymap --output output/keymap-desktop`，检查后台 shell 返回、首次提交图像、原生窗口可见性、显示器居中、前台焦点、连续三次缓存显隐及方案跟随。macOS 用 `bash tools/keymap-helper/build-macos.sh` 生成并以临时签名校验双架构产物，测试时把 `--helper` 指向 `tools/keymap-helper/target/universal/snow-keymap`。Actions 在 Intel Mac、Apple 芯片 Mac 与 Xvfb／Openbox 的 X11 桌面运行此检查；另在无 X11 的 headless Weston 中加 `--wayland`，检查真实 Wayland 协议中的 surface 销毁与重开，后者不验证桌面位置或键盘焦点。测量从测试命令写入及 shell 启动开始，窗口可见性由轮询观察，提交图像表示 `softbuffer` 成功提交缓冲区；这些时间不等于实际输入法的硬件按键到屏幕亮起延迟，也不代表清空系统文件缓存后的冷启动。每次结果与日志随 Actions 构件保存。
+macOS 与 Linux 发布构建后运行 `python3 tools/keymap-helper/tests/unix-launch.py --helper tools/keymap-helper/target/release/snow-keymap --output output/keymap-desktop`，检查后台 shell 返回、首帧后继承的管道写端已释放、首次提交图像、原生窗口可见性、显示器居中、前台焦点、连续三次缓存显隐及方案跟随。macOS 用 `bash tools/keymap-helper/build-macos.sh` 生成并以临时签名校验双架构产物，测试时把 `--helper` 指向 `tools/keymap-helper/target/universal/snow-keymap`。Actions 在 Intel Mac、Apple 芯片 Mac 与 Xvfb／Openbox 的 X11 桌面运行此检查；另在无 X11 的 headless Weston 中加 `--wayland`，检查真实 Wayland 协议中的 surface 销毁与重开，后者不验证桌面位置或键盘焦点。测量从测试命令写入及 shell 启动开始，窗口可见性由轮询观察，提交图像表示 `softbuffer` 成功提交缓冲区；这些时间不等于实际输入法的硬件按键到屏幕亮起延迟，也不代表清空系统文件缓存后的冷启动。每次结果与日志随 Actions 构件保存。
 
 macOS 显式使用 Accessory 激活策略并关闭启动时强制激活，避免 helper 按普通应用的默认策略抢走前台。X11 在首次映射前设置 EWMH `_NET_WM_USER_TIME=0`，请求窗口管理器保留前台焦点，同时允许用户主动点击浮窗获得焦点；Linux X11 运行环境需提供 `libxkbcommon-x11`（Debian／Ubuntu 包名为 `libxkbcommon-x11-0`）。原生 Wayland 不支持 winit 的 `set_visible` 与绝对定位：隐藏时释放窗口及显示 surface，后续按键重建窗口，保留字体、已解析 SVG 和栅格图缓存；隐藏期间的方案跟随不建窗口。位置和置顶行为由 Wayland 合成器决定，不能保证显示器或宿主窗口居中。X11、macOS 与 Windows 仍复用原生窗口。
 
-可设置 `SNOW_KEYMAP_TRACE` 为日志路径，记录事件循环创建、字体加载、SVG 解析、栅格化、窗口创建、显隐与缓冲区提交的相对时间；默认不创建或写入日志文件。
+可设置 `SNOW_KEYMAP_TRACE=1`，助手只在 Rime 用户目录新建对应通道的 `.trace` 文件，已有同名文件时跳过记录。日志记录事件循环创建、字体加载、SVG 解析、栅格化、窗口创建、显隐与缓冲区提交的相对时间；默认不创建或写入日志文件。

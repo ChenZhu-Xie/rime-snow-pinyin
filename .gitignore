@@ -19,6 +19,13 @@ sancang.dict.yaml
 /build/
 /tools/keymap-helper/target/
 /lua/snow/bin/
+# Desktop helper IPC and opt-in traces in the Rime user directory
+/snow-pinyin-keymap-v2.command*
+/snow-pinyin-keymap-v2.lock
+/snow-pinyin-keymap-v2.trace
+/snow-pinyin-shortcuts-v1.command*
+/snow-pinyin-shortcuts-v1.lock
+/snow-pinyin-shortcuts-v1.trace
 
 # IDEA
 .idea/

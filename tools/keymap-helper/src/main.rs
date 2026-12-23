@@ -1,5 +1,8 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+#[cfg(unix)]
+mod inherited;
+
 use std::collections::HashMap;
 use std::fs::{File, OpenOptions};
 use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
@@ -49,7 +52,9 @@ fn trace(event: &str) {
     static TRACE: OnceLock<(Instant, Option<Mutex<File>>)> = OnceLock::new();
     let (started, output) = TRACE.get_or_init(|| {
         let output = std::env::var_os("SNOW_KEYMAP_TRACE")
-            .and_then(|path| OpenOptions::new().create(true).append(true).open(path).ok())
+            .filter(|value| value == "1")
+            .and_then(|_| startup_from_args(std::env::args_os().skip(1)).ok())
+            .and_then(|args| File::create_new(args.command_file.with_extension("trace")).ok())
             .map(Mutex::new);
         (Instant::now(), output)
     });
@@ -101,7 +106,7 @@ unsafe extern "system" fn tool_window_subclass(
             // over our pixels even though no space was reserved for it.
             return DefSubclassProc(hwnd, message, wparam, -1);
         }
-        if message == WM_STYLECHANGING {
+        if message == WM_STYLECHANGING && lparam != 0 {
             let styles = &mut *(lparam as *mut STYLESTRUCT);
             match wparam as i32 {
                 GWL_EXSTYLE => {
@@ -362,8 +367,65 @@ impl Drop for InstanceLock {
     }
 }
 
+const MAX_COMMAND: u64 = 8192;
+const MAX_SVG: u64 = 4 * 1024 * 1024;
+
+fn read_regular(path: &Path, limit: u64) -> std::io::Result<Vec<u8>> {
+    let meta = path.symlink_metadata()?;
+    if !meta.is_file() || meta.len() > limit {
+        return Err(ErrorKind::InvalidData.into());
+    }
+    let mut data = Vec::new();
+    File::open(path)?.take(limit + 1).read_to_end(&mut data)?;
+    if data.len() as u64 > limit {
+        return Err(ErrorKind::InvalidData.into());
+    }
+    Ok(data)
+}
+
+// Resolve the image from the installed binary's sibling directories, never from a
+// directory supplied by the command writer. Only a complete record may toggle.
+fn installed_command(value: &str, root: &Path, folder: &str) -> Option<Command> {
+    let record = value.strip_suffix('\n')?;
+    if record.contains(['\r', '\n']) || record.split('\t').count() != 3 {
+        return None;
+    }
+    let mut command = parse_command(record)?;
+    let name = command.image_path.file_name()?.to_str()?;
+    let id = name.strip_prefix("snow_")?.strip_suffix(".svg")?;
+    if id.is_empty() || !id.bytes().all(|b| b.is_ascii_lowercase() || b == b'_') {
+        return None;
+    }
+    let directory = root.join(folder);
+    let image = directory.join(name);
+    if !directory.symlink_metadata().ok()?.is_dir()
+        || !image.symlink_metadata().ok()?.is_file()
+        || command.image_path.as_os_str() != name
+    {
+        return None;
+    }
+    command.image_path = image;
+    Some(command)
+}
+
+#[test]
+fn installed_images_are_bounded_and_channel_specific() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow");
+    let svg = root.join("keymaps/snow_sipin.svg");
+    let command = "toggle\ttest:1\tsnow_sipin.svg\n";
+    assert!(installed_command(command, &root, "keymaps").is_some());
+    assert!(installed_command(command.trim_end(), &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\tsnow_yipin.svg\n", &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\t../snow_sipin.svg\n", &root, "keymaps").is_none());
+    assert!(installed_command("\tx\tsnow_sipin.svg\n", &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\tsnow_sipin.svg\n\n", &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\tsnow_yipin.svg\n", &root, "shortcuts").is_some());
+    assert!(read_regular(&svg, 1).is_err());
+    assert!(read_regular(&root, MAX_SVG).is_err());
+}
+
 fn parse_command(value: &str) -> Option<Command> {
-    let fields: Vec<_> = value.trim().split('\t').collect();
+    let fields: Vec<_> = value.split('\t').collect();
     let (action, token, image_path) = match fields.as_slice() {
         [token, image_path] => (CommandAction::Toggle, *token, *image_path),
         ["toggle", token, image_path] => (CommandAction::Toggle, *token, *image_path),
@@ -526,6 +588,8 @@ impl Drop for CommandWatcher {
 
 fn start_command_watcher(
     command_file: PathBuf,
+    root: PathBuf,
+    folder: &'static str,
     proxy: EventLoopProxy<UserEvent>,
 ) -> CommandWatcher {
     let heartbeat_file = heartbeat_path(&command_file);
@@ -541,14 +605,12 @@ fn start_command_watcher(
                 let _ = write_heartbeat(&thread_heartbeat_file);
                 last_heartbeat = Instant::now();
             }
-            let mut value = String::new();
-            if File::open(&command_file)
-                .and_then(|mut file| file.read_to_string(&mut value))
-                .is_ok()
+            if let Ok(bytes) = read_regular(&command_file, MAX_COMMAND)
+                && let Ok(value) = String::from_utf8(bytes)
                 && value != last_value
             {
                 last_value.clone_from(&value);
-                if let Some(command) = parse_command(&value)
+                if let Some(command) = installed_command(&value, &root, folder)
                     && proxy.send_event(UserEvent::Command(command)).is_err()
                 {
                     break;
@@ -581,6 +643,8 @@ struct TouchPress {
 
 fn svg_options() -> usvg::Options<'static> {
     let mut options = usvg::Options::default();
+    // The packaged diagrams are self-contained. Never resolve external SVG images.
+    options.image_href_resolver.resolve_string = Box::new(|_, _| None);
     options.fontdb_mut().load_system_fonts();
     options
 }
@@ -590,7 +654,11 @@ fn themed_svg_path(path: &Path, dark: bool) -> PathBuf {
         "{}.dark.svg",
         path.file_stem().unwrap_or_default().to_string_lossy()
     ));
-    if dark && dark_path.is_file() {
+    if dark
+        && dark_path
+            .symlink_metadata()
+            .is_ok_and(|m| m.is_file() && m.len() <= MAX_SVG)
+    {
         dark_path
     } else {
         path.to_path_buf()
@@ -598,7 +666,7 @@ fn themed_svg_path(path: &Path, dark: bool) -> PathBuf {
 }
 
 fn load_svg(path: &Path, options: &usvg::Options<'_>) -> Result<usvg::Tree, String> {
-    let data = std::fs::read(path)
+    let data = read_regular(path, MAX_SVG)
         .map_err(|error| format!("无法读取键位图 {}：{error}", path.display()))?;
     usvg::Tree::from_data(&data, options)
         .map_err(|error| format!("无法解析键位图 {}：{error}", path.display()))
@@ -1160,9 +1228,20 @@ fn startup_from_args(
 }
 
 fn run() -> Result<(), String> {
-    trace("process.enter");
     let startup = startup_from_args(std::env::args_os().skip(1))?;
     let command_file = startup.command_file;
+    let folder = match command_file.file_name().and_then(|s| s.to_str()) {
+        Some("snow-pinyin-keymap-v2.command") => "keymaps",
+        Some("snow-pinyin-shortcuts-v1.command") => "shortcuts",
+        _ => return Err("未知桌面帮助通道".into()),
+    };
+    let executable = std::env::current_exe().map_err(|e| e.to_string())?;
+    let root = executable
+        .ancestors()
+        .nth(2)
+        .ok_or("找不到桌面帮助资源目录")?
+        .to_owned();
+    trace("process.enter");
     let Some(_instance_lock) = InstanceLock::acquire(&command_file)? else {
         return Ok(());
     };
@@ -1181,7 +1260,8 @@ fn run() -> Result<(), String> {
         .map_err(|error| format!("无法创建窗口事件循环：{error}"))?;
     trace("event_loop.end");
     let initial_focused_area = startup.focused_window.and_then(window_area);
-    let _command_watcher = start_command_watcher(command_file, event_loop.create_proxy());
+    let _command_watcher =
+        start_command_watcher(command_file, root, folder, event_loop.create_proxy());
     let mut app = App::new();
     app.initial_focused_area = initial_focused_area;
     event_loop
@@ -1190,6 +1270,13 @@ fn run() -> Result<(), String> {
 }
 
 fn main() {
+    // SAFETY: first operation in the standalone executable, before starting
+    // threads or opening the instance lock, trace, display or command files.
+    #[cfg(unix)]
+    if let Err(error) = unsafe { inherited::close_host_descriptors() } {
+        eprintln!("无法隔离宿主文件描述符：{error}");
+        std::process::exit(1);
+    }
     if let Err(error) = run() {
         eprintln!("{error}");
     }

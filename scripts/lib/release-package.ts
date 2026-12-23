@@ -63,10 +63,18 @@ export function collectRimeFiles(
 		);
 	}
 	if (helpers)
-		for (const name of HELPER_FILES)
-			files[`lua/snow/bin/${name}`] = readFileSync(
-				join(source, "lua/snow/bin", name),
-			);
+		Object.assign(files, collectDesktopFiles(join(source, "lua/snow/bin")));
+	return files;
+}
+
+export function collectDesktopFiles(directory: string): PackageFiles {
+	const files: PackageFiles = {};
+	for (const name of HELPER_FILES) {
+		const data = readFileSync(join(directory, name));
+		if (!data.length) throw new Error("桌面程序文件为空：" + name);
+		files["lua/snow/bin/" + name] = data;
+	}
+	files["lua/snow/bin/desktop-v3.enabled"] = new TextEncoder().encode("v3\n");
 	return files;
 }
 

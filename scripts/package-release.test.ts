@@ -1,8 +1,11 @@
 import { expect, test } from "bun:test";
 import { strFromU8, unzipSync, zipSync } from "fflate";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { ROOT } from "./lib/paths";
 import {
+	collectDesktopFiles,
 	collectRimeFiles,
 	EXTRA_SCHEMAS,
 	HELPER_FILES,
@@ -18,6 +21,30 @@ const { main, extra, full } = splitReleaseFiles(source);
 test("发布包含 Windows 原生目录查询 DLL，不携带本机桌面路径缓存", () => {
 	expect(HELPER_FILES).toContain("snow_path_provider.dll");
 	expect(HELPER_FILES).not.toContain("snow-pinyin-desktop-path.txt");
+});
+
+test("只有完整桌面组件随主包和完整版启用新版通信协议", () => {
+	const marker = "lua/snow/bin/desktop-v3.enabled";
+	expect(source[marker]).toBeUndefined();
+	const directory = mkdtempSync(join(tmpdir(), "snow-desktop-"));
+	try {
+		for (const file of HELPER_FILES) writeFileSync(join(directory, file), file);
+		const desktop = collectDesktopFiles(directory);
+		const packages = splitReleaseFiles({ ...source, ...desktop });
+		for (const file of [
+			...HELPER_FILES.map((name) => "lua/snow/bin/" + name),
+			marker,
+		]) {
+			expect(packages.main[file]).toBeDefined();
+			expect(packages.full[file]).toBe(packages.main[file]);
+			expect(packages.extra[file]).toBeUndefined();
+		}
+		expect(strFromU8(desktop[marker])).toBe("v3\n");
+		writeFileSync(join(directory, "snow_keymap_launcher.dll"), "");
+		expect(() => collectDesktopFiles(directory)).toThrow("桌面程序文件为空");
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
 });
 
 test("分组快捷键表按主包五套、extra 六套分发，完整版包含十一套", () => {

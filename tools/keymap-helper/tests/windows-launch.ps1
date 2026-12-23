@@ -18,8 +18,10 @@ Copy-Item -LiteralPath (Join-Path $BuildDirectory 'snow-keymap.exe') -Destinatio
 Copy-Item -LiteralPath (Join-Path $BuildDirectory 'snow_keymap_launcher.dll') -Destination $launcher
 $channel = if ($Shortcuts) { 'shortcuts-v1' } else { 'keymap-v2' }
 $commandFile = Join-Path $stage "snow-pinyin-$channel.command"
-$image = Join-Path $repository $(if ($Shortcuts) { 'lua/snow/shortcuts/snow_liandao.svg' } else { 'lua/snow/keymaps/snow_liandao.svg' })
-[System.IO.File]::WriteAllText($commandFile, "toggle`tsmoke:1`t$image", [System.Text.UTF8Encoding]::new($false))
+$folder = if ($Shortcuts) { 'shortcuts' } else { 'keymaps' }
+New-Item -ItemType Directory -Path (Join-Path $stage "lua/snow/$folder") | Out-Null
+Copy-Item -LiteralPath (Join-Path $repository "lua/snow/$folder/snow_liandao.svg") -Destination (Join-Path $stage "lua/snow/$folder")
+[System.IO.File]::WriteAllText($commandFile, "toggle`tsmoke:1`tsnow_liandao.svg`n", [System.Text.UTF8Encoding]::new($false))
 
 Add-Type -TypeDefinition @'
 using System;
@@ -249,17 +251,21 @@ if ($Shortcuts) {
   [SnowNativeLaunchProbe]::ExpectedTitle = '冰雪拼音快捷键'
 }
 
-# The native child uses its host's TEMP without touching the real Rime command file.
-# Set both the process environment and managed environment for Windows PowerShell/.NET.
+# The staged DLL locates the command file relative to its own installation.
+# A separate TEMP catches accidental fallback to the old command directory.
+$isolatedTemp = Join-Path $stage 'temp'
+New-Item -ItemType Directory -Path $isolatedTemp | Out-Null
 $originalTemp = [System.Environment]::GetEnvironmentVariable('TEMP', 'Process')
 $originalTrace = [System.Environment]::GetEnvironmentVariable('SNOW_KEYMAP_TRACE', 'Process')
 try {
-  [System.Environment]::SetEnvironmentVariable('TEMP', $stage, 'Process')
-  [System.Environment]::SetEnvironmentVariable('SNOW_KEYMAP_TRACE', (Join-Path $output 'helper.trace'), 'Process')
+  [System.Environment]::SetEnvironmentVariable('TEMP', $isolatedTemp, 'Process')
+  [System.Environment]::SetEnvironmentVariable('SNOW_KEYMAP_TRACE', '1', 'Process')
   [SnowNativeLaunchProbe]::Run($launcher, $helper, $output) | ConvertTo-Json | Tee-Object -FilePath (Join-Path $output 'measurement.json')
 } finally {
   [System.Environment]::SetEnvironmentVariable('TEMP', $originalTemp, 'Process')
   [System.Environment]::SetEnvironmentVariable('SNOW_KEYMAP_TRACE', $originalTrace, 'Process')
+  $trace = [System.IO.Path]::ChangeExtension($commandFile, "trace")
+  if (Test-Path -LiteralPath $trace) { Copy-Item -LiteralPath $trace -Destination (Join-Path $output 'helper.trace') }
   if ([SnowNativeLaunchProbe]::Diagnostics) {
     [SnowNativeLaunchProbe]::Diagnostics | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'diagnostics.json') -Encoding utf8
   }

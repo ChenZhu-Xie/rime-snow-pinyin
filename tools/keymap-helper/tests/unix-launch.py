@@ -8,6 +8,9 @@ Times include a warm OS file cache and are not hardware key-to-screen latency.
 """
 
 import argparse
+import fcntl
+import select
+import shutil
 import atexit
 import ctypes as c
 import json
@@ -119,6 +122,31 @@ def wait_for(check, process, description, timeout=15):
     raise AssertionError(f"timeout waiting for {description}")
 
 
+def launch_with_probe(launch, environment):
+    # A high descriptor survives /bin/sh and catches implementations that close
+    # only a few low descriptors. The parent keeps only the read end.
+    reader, writer = os.pipe()
+    try:
+        probe = fcntl.fcntl(writer, fcntl.F_DUPFD, 128)
+        try:
+            subprocess.run(["/bin/sh", "-c", launch], env=environment, check=True,
+                           timeout=10, pass_fds=(probe,))
+        finally:
+            os.close(probe)
+    except BaseException:
+        os.close(reader)
+        raise
+    finally:
+        os.close(writer)
+    return reader
+
+
+def assert_probe_closed(reader):
+    ready, _, _ = select.select([reader], [], [], 1)
+    if not ready or os.read(reader, 1) != b"":
+        raise AssertionError("running helper retained a host descriptor")
+
+
 def run(args):
     global DOCUMENT_TITLE
     DOCUMENT_TITLE = "冰雪拼音快捷键" if args.shortcuts else "冰雪拼音键位图"
@@ -130,8 +158,13 @@ def run(args):
     report = {"platform": sys.platform, "backend": "wayland" if args.wayland else "cocoa" if sys.platform == "darwin" else "x11"}
     with tempfile.TemporaryDirectory(prefix="snow-keymap-中文 空格-") as directory:
         temporary = Path(directory)
-        command = temporary / "keymap.command"
-        trace = temporary / "trace.tsv"
+        channel = "shortcuts-v1" if args.shortcuts else "keymap-v2"
+        command = temporary / f"snow-pinyin-{channel}.command"
+        trace = command.with_suffix(".trace")
+        snow = temporary / "lua/snow"
+        (snow / "bin").mkdir(parents=True)
+        shutil.copytree(root / "lua/snow" / resource_directory, snow / resource_directory)
+        helper = Path(shutil.copy2(helper, snow / "bin" / helper.name))
         stderr = temporary / "stderr.log"
         pid_file = temporary / "helper.pid"
         events = lambda: [line.split("\t", 1) for line in trace.read_text().splitlines()] if trace.exists() else []
@@ -143,18 +176,18 @@ def run(args):
             serial += 1
             # Atomic replacement keeps partial writes out of this timing harness.
             pending = temporary / "pending"
-            pending.write_text(f"{action}\t{serial}\t{root}/lua/snow/{resource_directory}/{image}.svg", encoding="utf-8")
+            pending.write_text(f"{action}\t{serial}\t{image}.svg\n", encoding="utf-8")
             pending.replace(command)
 
         send("toggle")
-        environment = dict(os.environ, SNOW_KEYMAP_TRACE=str(trace))
+        environment = dict(os.environ, SNOW_KEYMAP_TRACE="1")
         if args.wayland:
             environment["WAYLAND_DEBUG"] = "client"
         # Same POSIX shell/background operation as keymap.lua, with $! captured
         # solely to clean up the exact child created by this test.
-        launch = f"{shlex.quote(str(helper))} --command-file {shlex.quote(str(command))} >/dev/null 2>{shlex.quote(str(stderr))} & echo $! >{shlex.quote(str(pid_file))}"
+        launch = f"{shlex.quote(str(helper))} --command-file {shlex.quote(str(command))} </dev/null >/dev/null 2>{shlex.quote(str(stderr))} & echo $! >{shlex.quote(str(pid_file))}"
         started = time.monotonic()
-        subprocess.run(["/bin/sh", "-c", launch], env=environment, check=True, timeout=10)
+        reader = launch_with_probe(launch, environment)
         report["shell_return_ms"] = round((time.monotonic() - started) * 1000, 2)
         pid = int(pid_file.read_text())
 
@@ -172,6 +205,8 @@ def run(args):
         try:
             wait_for(lambda: count("presented"), process, "first buffer presentation")
             report["first_present_observed_ms"] = round((time.monotonic() - started) * 1000, 2)
+            assert_probe_closed(reader)
+            report["host_descriptor_closed"] = True
             if desktop:
                 bounds = wait_for(lambda: desktop.window(pid), process, "visible native window")
                 report["first_visible_observed_ms"] = round((time.monotonic() - started) * 1000, 2)
@@ -224,6 +259,7 @@ def run(args):
             report["process_to_first_present_ms"] = first["presented"]
             report["passed"] = True
         finally:
+            os.close(reader)
             try:
                 os.kill(pid, 15)
                 time.sleep(0.1)
