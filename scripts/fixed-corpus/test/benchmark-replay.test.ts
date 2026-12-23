@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { BenchmarkPathResult } from "../../lib/benchmark-paths";
 import {
+	type BenchmarkLineReplay,
 	assertBenchmarkReplaySchemes,
 	benchmarkReplay,
 	renderBenchmarkReplays,
@@ -66,4 +67,51 @@ test("多方案回放共享同一组列位置", () => {
 	assert.equal(offset(lines[0], "甲", "乙"), offset(lines[2], "a", "g"));
 	assert.equal(offset(lines[0], "甲", "丙"), offset(lines[1], "a", "c"));
 	assert.equal(offset(lines[0], "甲", "丙"), offset(lines[2], "a", "h"));
+});
+
+test("不同切分的列宽与方案顺序无关，长词可利用中间列的留白", () => {
+	const joined: { name: string; replay: BenchmarkLineReplay } = {
+		name: "连写",
+		replay: [
+			[0, "abcdefg_"],
+			[2, "c"],
+		],
+	};
+	const split: typeof joined = {
+		name: "逐字",
+		replay: [
+			[0, "abcde"],
+			[1, "b"],
+			[2, "c"],
+		],
+	};
+	for (const schemes of [
+		[joined, split],
+		[split, joined],
+	]) {
+		const lines = renderBenchmarkReplays("𠮷乙，", schemes).split("\n");
+		assert.ok(lines[0].endsWith("𠮷    乙 ，"));
+		assert.ok(
+			lines.find((line) => line.startsWith("连写"))?.endsWith("abcdefg_ c"),
+		);
+		assert.ok(
+			lines.find((line) => line.startsWith("逐字"))?.endsWith("abcde b  c"),
+		);
+	}
+});
+
+test("空回放可渲染，越界、重复和倒序起点直接报错", () => {
+	assert.equal(renderBenchmarkReplays("", []).trim(), "原文");
+	for (const starts of [[-1], [0.5], [2], [1, 0], [0, 0]]) {
+		assert.throws(
+			() =>
+				renderBenchmarkReplays("甲乙", [
+					{
+						name: "测试",
+						replay: starts.map((start) => [start, "a"]),
+					},
+				]),
+			/测试.*起点/u,
+		);
+	}
 });

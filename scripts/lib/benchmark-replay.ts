@@ -68,22 +68,39 @@ export function renderBenchmarkReplays(
 ): string {
 	const characters = [...text];
 	const positions = new Array<number>(characters.length + 1).fill(0);
-	for (let index = 0; index < characters.length; index += 1)
-		positions[index + 1] = positions[index] + width(characters[index]) + 1;
-	let changed = true;
-	while (changed) {
-		changed = false;
-		for (const { replay } of schemes) {
-			for (let index = 0; index + 1 < replay.length; index += 1) {
-				const [leftStart, leftCode] = replay[index];
-				const [rightStart] = replay[index + 1];
-				const required = positions[leftStart] + width(leftCode) + 1;
-				if (positions[rightStart] >= required) continue;
-				const delta = required - positions[rightStart];
-				for (let offset = rightStart; offset < positions.length; offset += 1)
-					positions[offset] += delta;
-				changed = true;
-			}
+	// 按原文码点从左到右确定列位置。每个键码只约束同一方案的下一列，
+	// 各方案取最大下界，避免反复平移整行或因方案排列不同而重复留白。
+	const cursors = schemes.map(() => 0);
+	for (const { name, replay } of schemes) {
+		let previous = -1;
+		for (const [start] of replay) {
+			if (
+				!Number.isInteger(start) ||
+				start <= previous ||
+				start >= characters.length
+			)
+				throw new RangeError(
+					`${name}回放起点无效：${start}，须在原文范围内严格递增`,
+				);
+			previous = start;
+		}
+	}
+	for (let i = 0; i < characters.length; i++) {
+		positions[i + 1] = Math.max(
+			positions[i + 1],
+			positions[i] + width(characters[i]) + 1,
+		);
+		for (let j = 0; j < schemes.length; j++) {
+			const { replay } = schemes[j];
+			const token = replay[cursors[j]];
+			if (!token || token[0] !== i) continue;
+			cursors[j]++;
+			const next = replay[cursors[j]];
+			if (next)
+				positions[next[0]] = Math.max(
+					positions[next[0]],
+					positions[i] + width(token[1]) + 1,
+				);
 		}
 	}
 	const place = (items: ReadonlyArray<BenchmarkReplayToken>) => {
