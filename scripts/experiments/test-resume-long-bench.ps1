@@ -1,4 +1,23 @@
 $ErrorActionPreference='Stop'
+foreach ($scriptName in @('resume-long-bench.ps1', 'continue-ckt-bench.ps1')) {
+    $entry = Get-Command (Join-Path $PSScriptRoot $scriptName) -ErrorAction Stop
+    # Bind only the script parameters. Never launch the collector in this test.
+    $scriptAst = $entry.ScriptBlock.Ast
+    $bind = [scriptblock]::Create($scriptAst.Extent.Text.Substring(0, $scriptAst.ParamBlock.Extent.EndOffset))
+    & $bind -OutputBase 'test'
+    try {
+        & $bind -OutputBase 'test' -Publish
+        throw "$scriptName accepted the retired -Publish flag"
+    } catch [System.Management.Automation.ParameterBindingException] {
+        if ($_.FullyQualifiedErrorId -notlike 'NamedParameterNotFound*') { throw }
+    }
+}
+foreach ($name in @('run-priority-5500.ps1', 'resume-long-bench.ps1', 'continue-ckt-bench.ps1')) {
+    $entry = Get-Command (Join-Path $PSScriptRoot $name) -ErrorAction Stop
+    if ($entry.ScriptBlock.Ast.Extent.Text -match '(?i)-Publish\b|run-5500-benchmark\.ts') {
+        throw "$name still invokes publication or the independent 5500 report"
+    }
+}
 $source=Join-Path $PSScriptRoot 'resume-long-bench.ps1'
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($source,[ref]$tokens,[ref]$errors)

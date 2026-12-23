@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$OutputBase,[switch]$Publish,[switch]$ValidateOnly)
+param([Parameter(Mandatory)][string]$OutputBase,[switch]$ValidateOnly)
 $ErrorActionPreference='Stop'
 $base=[IO.Path]::GetFullPath($OutputBase)
 $ids=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy')
@@ -57,8 +57,8 @@ try {
    Archive-MemoryFailure
   }
  }
- Save-State 'validation-and-publication' @{}
- & scripts/experiments/continue-ckt-bench.ps1 -OutputBase $base -Publish:$Publish
+ Save-State 'validation-and-analysis' @{}
+ & scripts/experiments/continue-ckt-bench.ps1 -OutputBase $base
  if($LASTEXITCODE -ne 0){throw 'Continuation failed'}
  Save-State 'complete' @{}
 } catch {

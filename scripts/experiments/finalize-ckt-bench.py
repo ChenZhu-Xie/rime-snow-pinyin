@@ -1,93 +1,90 @@
-"""显式 --publish 才提交推送；两阶段分别核验、提交、验证双端远程。"""
+"""核验长文与混合文本回放，仅在指定评测目录内生成图表和证据。"""
 import argparse
 import hashlib
 import json
 import re
-import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-parser = argparse.ArgumentParser()
-parser.add_argument("directory", type=Path)
-parser.add_argument("--publish", action="store_true")
-args = parser.parse_args()
-base = args.directory.resolve()
-root = Path(__file__).resolve().parents[2]
-remotes = ["git@git-swap-github-chenzhu-xie:ChenZhu-Xie/rime-snow-pinyin.git", "git@git-swap-gitee-more-14-different:xie-chenzhu/rime-snow-pinyin.git"]
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMES = {
+    "sipin", "oc21-shape", "oc21-tone", "qingyun", "rc26-shape", "rc26-tone",
+    "liandao", "huandao", "classic-shape", "classic-tone", "sbxh", "flypy",
+}
 
-def run(*argv):
-    subprocess.run(argv, cwd=root, check=True)
-
-def git(*argv):
-    return subprocess.check_output(["git", *argv], cwd=root).decode("utf-8").strip()
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
-def state(stage, **extra):
-    (base / "publication.json").write_text(json.dumps({"stage": stage, **extra}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-def publish(message, allowed):
-    assert git("branch", "--show-current") == "main", "分支已变化，停止自动发布"
-    assert not git("diff", "--cached", "--name-only"), "已有暂存改动，停止自动发布"
-    changed = git("-c", "core.quotepath=false", "diff", "--name-only").splitlines()
-    untracked = git("-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard").splitlines()
-    files = sorted(set(changed + untracked))
-    assert all(allowed(p) for p in files), f"存在本阶段以外改动，停止自动发布：{[p for p in files if not allowed(p)]}"
-    run("git", "diff", "--check")
-    if not args.publish:
-        state("review-only", files=files)
-        return False
-    run("git", "swap", "auto")
-    if files:
-        run("git", "add", "--", *files)
-        run("git", "commit", "-m", message)
-    run("git", "swap", "auto")
-    run("git", "push", "origin", "main")
-    head = git("rev-parse", "HEAD")
-    for remote in remotes:
-        assert git("ls-remote", remote, "refs/heads/main").split()[0] == head, f"远程提交不一致：{remote}"
-    state("pushed", commit=head, message=message)
-    return True
-
-try:
-    state("validating")
-    run("bun", "scripts/experiments/benchmark-long-inputs.ts", str(base))
-    run("bun", "scripts/experiments/summarize-long-corpus.ts", str(base))
+def verify(base, replay_dir):
     summary = load(base / "summary.json")
-    assert len(summary["results"]) == 12
-    assert "真实边界" in summary["definition"]
-    for r in summary["results"]:
-        if r["id"] == "flypy":
+    results = summary["results"]
+    if len(results) != len(SCHEMES) or {r["id"] for r in results} != SCHEMES:
+        raise ValueError("十二套评测方案必须各出现一次")
+    definition = summary["definition"]
+    if not isinstance(definition, str) or "真实边界" not in definition:
+        raise ValueError("缺少真实边界验证")
+    samples = {r["sampleSha256"] for r in results}
+    if len(samples) != 1 or not all(isinstance(s, str) and re.fullmatch(r"[0-9a-f]{64}", s) for s in samples):
+        raise ValueError("各方案的语料摘要不一致或格式错误")
+    sources = {}
+    for result in results:
+        scheme = result["id"]
+        if result.get("definition") != definition:
+            raise ValueError(f"{scheme} 与汇总的评测口径不一致")
+        if scheme == "flypy":  # 官方静态码表没有 Rime 回放。
             continue
-        replay = load(base / f'{r["id"]}-replay-validation.json')
-        count = len((base / f'{r["id"]}-paths.jsonl').read_text(encoding="utf-8").splitlines())
-        assert replay["tested"] == count and not replay["failures"]
-        assert replay["sourceSampleSha256"] == r["sampleSha256"]
-        mixed = load(base / f'{r["id"]}-mixed-replay-validation.json')
-        source = root / "output/benchmark-replays" / ("sbxh.json" if r["id"] == "sbxh" else "internal.json")
-        assert mixed["tested"] > 0 and not mixed["failures"]
-        assert mixed["sourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
-    run("python", "scripts/experiments/analyze-ckt-long.py", str(base))
-    run("python", "scripts/experiments/plot-ckt-long.py", str(base))
-    chart_paths = []
-    for name in ["long-key-cost", "long-word-length-ratios"]:
-        for extension in ["png", "svg"]:
-            target = f"docs/benchmark-{name}.{extension}"
-            shutil.copyfile(base / "charts" / f"{name}.{extension}", root / target)
-            chart_paths.append(target)
-    (root / "docs/long-corpus-current.md").write_text((base / "summary.md").read_text(encoding="utf-8") + "\n\n本批十一套 Rime 方案全部通过独立汉字段及正式混合文本回放；小鹤为官方码表模型。明细保存在 `" + base.as_posix() + "`，不把纯汉字段与含标点总计混合比较。\n\n![共同片段均键](benchmark-long-key-cost.png)\n\n![词次数与覆盖字数比例](benchmark-long-word-length-ratios.png)\n", encoding="utf-8")
-    allowed_bench = lambda p: p == "docs/long-corpus-current.md" or p in chart_paths or bool(re.fullmatch(r"docs/benchmark-[a-z0-9-]+-5500-keyboard-heat\.svg", p)) or (p.startswith("reports/") and any(s in p for s in ["5000", "5500", "500字", "十篇五百字", "十一场景"]))
-    if publish("bench: 核验十二方案5500与36235字真实路径并更新报告", allowed_bench):
-        state("analyzing-ckt")
-        run("python", "scripts/experiments/check-ckt-weight-generality.py", str(base))
-        run("python", "scripts/experiments/audit-ckt-corpus-overlap.py", str(base))
-        run("python", "scripts/experiments/report-ckt-evidence.py", str(base))
-        evidence = (base / "ckt-v6-evidence.md").read_text(encoding="utf-8")
-        evidence += "\n计算公式、参考口径及未校准的时间模型边界见 [CKT v6 方法](ckt-v6-design.md)。本次完成按键证据分析；整数比的统计检验不等同于人类输入速度校准，也不证明未知布局的泛化。\n"
-        (root / "docs/ckt-v6-evidence.md").write_text(evidence, encoding="utf-8")
-        publish("research: 发布CKT v6词长权重跨语料验证与适用边界", lambda p: p == "docs/ckt-v6-evidence.md")
-        state("complete", commit=git("rev-parse", "HEAD"))
-except Exception as error:
-    state("failed", error=str(error))
-    raise
+        replay = load(base / f"{scheme}-replay-validation.json")
+        with (base / f"{scheme}-paths.jsonl").open(encoding="utf-8") as paths:
+            count = sum(1 for line in paths if line.strip())
+        if (replay["id"] != scheme or not count or type(replay["tested"]) is not int
+                or replay["tested"] != count
+                or replay["failures"] != [] or replay["sourceSampleSha256"] != result["sampleSha256"]):
+            raise ValueError(f"{scheme} 长文回放与样本不符")
+        mixed = load(base / f"{scheme}-mixed-replay-validation.json")
+        source = replay_dir / ("sbxh.json" if scheme == "sbxh" else "internal.json")
+        if source not in sources:
+            raw = source.read_bytes()
+            sources[source] = hashlib.sha256(raw).hexdigest(), json.loads(raw)["schemes"]
+        digest, schemes = sources[source]
+        articles = schemes.get(scheme)
+        if not isinstance(articles, list) or not all(isinstance(article, list) for article in articles):
+            raise ValueError(f"{scheme} 缺少有效的混合文本来源")
+        lines = sum(map(len, articles))
+        if (mixed["id"] != scheme or not lines or type(mixed["tested"]) is not int
+                or mixed["tested"] != lines or mixed["failures"] != []
+                or mixed["sourceSha256"] != digest):
+            raise ValueError(f"{scheme} 混合文本回放与来源不符")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("directory", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-only", action="store_true", help="只核对已有汇总和回放文件")
+    mode.add_argument("--evidence", action="store_true", help="另生成跨语料检验与证据报告")
+    args = parser.parse_args()
+    base = args.directory.resolve()
+
+    def run(script):
+        executable = "bun" if script.endswith(".ts") else sys.executable
+        subprocess.run([executable, f"scripts/experiments/{script}", str(base)], cwd=ROOT, check=True)
+
+    if not args.verify_only:
+        run("benchmark-long-inputs.ts")
+        run("summarize-long-corpus.ts")
+    verify(base, ROOT / "output/benchmark-replays")
+    if args.verify_only:
+        return
+    run("analyze-ckt-long.py")
+    run("plot-ckt-long.py")
+    if args.evidence:
+        run("check-ckt-weight-generality.py")
+        run("audit-ckt-corpus-overlap.py")
+        run("report-ckt-evidence.py")
+
+
+if __name__ == "__main__":
+    main()

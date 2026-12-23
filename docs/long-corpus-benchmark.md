@@ -17,9 +17,23 @@ bun scripts/experiments/summarize-long-corpus.ts
 
 全部路径 TSV／JSONL、候选缓存、编译缓存、日志、资源记录和汇总写入已被 Git 忽略的 `output/corpus-benchmark-current/`，不提交大语料或详细切分。每个方案独立保存结果，可以按方案续跑。汇总必须集齐十二方案且语料摘要一致，验证字符覆盖与按键加总，再分别提供各方案覆盖和十二方案共同片段的成绩；排除片段完整保留。纯汉字连续片段以非汉字分界，最长 80 字；标点成本未纳入，因此 5500 字对照不等同于正式混合文本报告的总键数。
 
-自动资源恢复入口为 `pwsh -NoProfile -File scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v5 -Publish`。它独占批次锁，验证输入后跳过已有完整摘要和路径的方案；对旧规则留下的系统可用内存不足记录（低于 8 GiB 且工作进程未超过 4 GiB），将失败记录和日志归档到批次的 `resource-interruptions/` 后串行续跑。新运行不等待系统空闲内存；工作进程合计工作集超过 4 GiB 或其他失败必须排查，不自动重试。进度见 `supervisor.json`；全部收集完成后进入独立回放、正式混合文本报告和 CKT 分析，`-Publish` 启用已有的分阶段核验、提交及双远端推送。可先用 `-ValidateOnly` 检查待跑名单；恢复逻辑回归用 `scripts/experiments/test-resume-long-bench.ps1`，不会操作真实批次数据。
+自动资源恢复入口为 `pwsh -NoProfile -File scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v5`。它独占批次锁，验证输入后跳过已有完整摘要和路径的方案；对旧规则留下的系统可用内存不足记录（低于 8 GiB 且工作进程未超过 4 GiB），将失败记录和日志归档到批次的 `resource-interruptions/` 后串行续跑。新运行不等待系统空闲内存；工作进程合计工作集超过 4 GiB 或其他失败必须排查，不自动重试。进度见 `supervisor.json`；全部收集完成后依次执行长文回放、混合文本回放和结果核对，通过后生成 CKT 词长分析。可先用 `-ValidateOnly` 检查待跑名单；恢复逻辑回归用 `scripts/experiments/test-resume-long-bench.ps1`，不会操作真实批次数据。
 
 `mueaa/` 曾在冻结版本的「追加是」实验中出现首候选为「母」、实际提交「母a是」的反例。实验已剔除此路径并重算替代路径；这不是修改生产输入行为。普通评测的结构略码与尾字键均通过 `committedText(input) === word` 检查后才进入切分池；追加字反事实实验也必须保留最终实际提交验证，不能只凭前缀首候选放行。
+
+## 长文回放与只读复核
+
+续跑前请备好同批混合文本回放缓存 `output/benchmark-replays/internal.json` 和 `output/benchmark-replays/sbxh.json`。独立的 `bun scripts/run-5500-benchmark.ts` 会更新 `reports/` 中的复测报告，不生成这两份缓存，长文续跑不再调用它。旧参数 `-Publish` 和 `--publish` 会在启动前报错。评测工具不再提交或推送 Git 改动，安装包发布仍按[发布说明](release.md)执行。
+
+在仓库根目录运行以下命令可只读核对已有批次。它不会启动采集、重放按键或重写文件。
+
+```powershell
+python scripts/experiments/finalize-ckt-bench.py "output/ckt-v6-long-physical-v5" --verify-only
+```
+
+汇总须采用真实边界，十二套方案各出现一次且语料摘要一致。小鹤音形使用静态码表，其余十一套的两份回放记录都须匹配方案、来源摘要和实际条数，且没有失败项。汉字段按各自路径文件的非空行计数，混合文本按来源缓存中各篇的行数合计。只读核对使用已有回放记录，不能证明修改后的路径仍能正确上屏。
+
+省略 `--verify-only` 会先检查输入指纹并重建汇总，再核对回放、分析词长和绘图。使用 `--evidence` 可额外生成跨语料检验和证据报告。评测目录中的 `summary.md`、`charts/` 和可选的 `ckt-v6-evidence.md` 供人工审阅，不自动复制到 `docs/`。
 
 ## 2026-11-26 初次结果（四拼已由下节更正）
 
@@ -82,4 +96,4 @@ CKT v6 分析需要逐语料、逐方案保留1／2／3／4／5+字输出段的�
 
 `pwsh -NoProfile -File scripts/experiments/run-priority-5500.ps1` 先串行运行尚未完成的八套方案，再补齐四套已有长文结果的方案。输出独立写入 `output/ckt-v6-priority-5500/`，只取 `original5500` 的纯汉字段；含标点的正式混合文本报告仍另行核验，不混报成绩。包装器只在内存中裁剪语料组，记录包装器摘要到 `corpus-scope.json`，不改长文工作脚本或其输入指纹。原有观测缓存和编译缓存从 `output/ckt-v6-long-physical-v5/` 复用，阶段检查点写入独立目录。禁止两个批次同时运行并写同一缓存。
 
-每套仍执行真实路径验证和整段回放，十二套收集完成后再独立回放十一套 Rime 方案，小鹤保留静态模型；同语料摘要核验后写入 `5500-results.json`，然后自动恢复长文主管脚本并保留原有发布流程。优先任务状态见 `priority.json`，收集状态见 `resources.json`。内存规则仍为工作进程合计超过 4 GiB 才因内存中断。
+每套仍执行真实路径验证和整段回放，十二套收集完成后再独立回放十一套 Rime 方案，小鹤保留静态模型；同语料摘要核验后写入 `5500-results.json`，然后自动恢复长文评测，完成后留待人工复核。优先任务状态见 `priority.json`，收集状态见 `resources.json`。内存规则仍为工作进程合计超过 4 GiB 才因内存中断。

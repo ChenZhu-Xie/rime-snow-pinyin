@@ -20,7 +20,7 @@ try{
  if(@($results.sampleSha256|Select-Object -Unique).Count -ne 1){throw 'Mixed 5500 sample fingerprints'}
  $results|ConvertTo-Json -Depth 40|Set-Content -LiteralPath (Join-Path $base '5500-results.json')
  State '5500-complete-resuming-long'
- & scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v5 -Publish
+ & scripts/experiments/resume-long-bench.ps1 -OutputBase output/ckt-v6-long-physical-v5
  if($LASTEXITCODE -ne 0){throw 'Long continuation failed'}
  State 'complete'
 }catch{State ('failed: '+$_.Exception.Message);throw}

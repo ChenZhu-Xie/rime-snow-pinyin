@@ -1,4 +1,5 @@
-param([int]$CollectorPid, [string]$OutputBase='output/ckt-v6-long-production', [switch]$Publish)
+[CmdletBinding()]
+param([int]$CollectorPid, [string]$OutputBase='output/ckt-v6-long-production')
 $ErrorActionPreference='Stop'
 $base=[IO.Path]::GetFullPath($OutputBase)
 $statePath=Join-Path $base 'continuation.json'
@@ -22,16 +23,13 @@ try {
  foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "replay-$id" 'bun' @('scripts/experiments/verify-long-replay.ts',$id,$base)
  }
- Run-Checked 'mixed-5500' 'bun' @('scripts/run-5500-benchmark.ts')
+ # 混合回放读取已有缓存，独立的 5500 字复测会改写 reports/，不在这里运行。
  foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "mixed-replay-$id" 'bun' @('scripts/experiments/verify-5500-replay.ts',$id,$base)
  }
+ Run-Checked 'validate-replays' 'python' @('scripts/experiments/finalize-ckt-bench.py',$base,'--verify-only')
  Run-Checked 'ckt-word-length-evidence' 'python' @('scripts/experiments/analyze-ckt-long.py',$base)
- Save-State 'ready-for-bench-review-and-commit' 'passed'
- if($Publish) {
-  Run-Checked 'publish-bench-then-ckt' 'python' @('scripts/experiments/finalize-ckt-bench.py',$base,'--publish')
-  Save-State 'complete' 'passed'
- }
+ Save-State 'ready-for-review' 'passed'
 } catch {
  Save-State $_.Exception.Message 'failed'
  throw

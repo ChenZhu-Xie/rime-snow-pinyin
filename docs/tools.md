@@ -38,6 +38,8 @@ CKT 研究脚本优先使用各自已有的位置参数或 `--benchmark`，省�
 
 在仓库根目录运行 `node --test scripts/research/*.test.js`。两项参考模型比对需要设置 `CKT_BENCHMARK_ROOT`，并在该仓库内备有角色表、模型代码和 `research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json`。未设置时跳过这两项。
 
+长文评测的续跑、缓存要求和只读核对命令见[长文回放与只读复核](long-corpus-benchmark.md#长文回放与只读复核)。
+
 ## 可选的龙码工作簿适配器
 
 通用脚本、方案生成、发布和归档文本解析不依赖 `xlsx`。只有 `longma-workbook` 适配器需要单独安装的旧版工作簿读取器。该依赖保留在研究目录的独立锁文件中，隔离安装没有修复旧版本自身的安全问题。只在隔离的研究环境中处理可信来源的工作簿，不要用它打开外部未知文件。
