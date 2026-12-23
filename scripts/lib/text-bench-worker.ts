@@ -24,7 +24,7 @@ self.onmessage = ({
 			current = path;
 		}
 		const query = db.query<Route, [string]>(
-			"SELECT code,rank,mode FROM routes WHERE word=?",
+			"SELECT code,rank,mode FROM routes WHERE word=? ORDER BY rowid",
 		);
 		const evidence: Evidence = {};
 		const lookup = (word: string) => {

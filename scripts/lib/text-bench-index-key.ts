@@ -32,6 +32,7 @@ export function indexInputs(s: BenchmarkScheme) {
 		"scripts/lib/benchmark-ranking.ts",
 		"scripts/lib/benchmark-schemes.ts",
 		"scripts/lib/text-bench-index.ts",
+		"scripts/lib/text-bench-routes.ts",
 		"scripts/lib/text-bench-blocks.ts",
 		"scripts/lib/text-bench-index-key.ts",
 		"scripts/generate_full_benchmark_reports.ts",
