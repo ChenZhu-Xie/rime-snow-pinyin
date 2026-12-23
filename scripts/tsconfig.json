@@ -14,5 +14,5 @@
 		"types": ["bun-types"]
 	},
 	"include": ["./**/*"],
-	"exclude": ["node_modules", "**/node_modules/*"]
+	"exclude": ["node_modules", "**/node_modules/*", "research/longma-workbook"]
 }

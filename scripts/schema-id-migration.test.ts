@@ -53,3 +53,15 @@ test("custom patches migrate simultaneously, with backup and idempotence", () =>
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+test("方案测试入口与现行 ID 一致，保留经典方案别名", () => {
+	const { scripts } = JSON.parse(
+		readFileSync(join(import.meta.dirname, "package.json"), "utf8"),
+	);
+	for (const id of ["jiandao", "sanpin", "landao", "lanpin"]) {
+		expect(scripts[`test-${id}`]).toBe(`mira ../spec/snow_${id}.test.yaml`);
+	}
+	for (const id of ["jiandao", "sanpin"]) {
+		expect(scripts[`test-${id}-classic`]).toBe(scripts[`test-${id}`]);
+	}
+});
