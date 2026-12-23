@@ -34,6 +34,18 @@
 
 完整版 README、历史比较表和评测图集的生成脚本依赖研究工作树中的报告和冻结输入。请在上文的后续研究快照中运行这些脚本。冷存工具、旧版逐键采集与连接评审模块也保留在该快照中。交付分支保留独立的纯双拼热力图导出工具，见[键位图说明](keymaps.md#实现)。单字评测的字频表、多域赛文正文及冻结清单仍由调用方提供。
 
+## 长文回放与报告
+
+长文评测工具只负责采集、分析和核对。交付分支移除了自动提交和推送功能，旧命令中的 `-Publish` 和 `--publish` 会在启动前报错。正式安装包发布仍按[发布说明](release.md)执行。
+
+在 Actions 中使用 `resume-long-bench.ps1` 续跑时，`continue-ckt-bench.ps1` 会在回放后核对十二套评测结果，再生成词长分析。小鹤使用静态码表，其余十一套必须有汉字段和混合文本的回放记录。核对时需要同批的 `output/benchmark-replays/internal.json` 和 `sbxh.json`。在仓库根目录可单独核对已有结果，以下命令只读取文件。
+
+```powershell
+python scripts/experiments/finalize-ckt-bench.py "output/ckt-v6-long-production" --verify-only
+```
+
+省略 `--verify-only` 会先检查输入指纹、重建汇总，再核对回放、分析词长并绘图。需要跨语料证据时使用 `--evidence`。报告和图表保存在指定评测目录的 `summary.md`、`charts/` 和可选的 `ckt-v6-evidence.md`，不会复制到仓库的 `docs/`。
+
 ## 独立算法回归
 
 在仓库根目录运行 `node --test scripts/research/*.test.js`。CKT 6.1 的成本模型、搜索选项和单字排除规则由 `scripts/data/ckt61-contract.json`、`ckt61-search-approximation.json` 和 `ckt61-single-policy.json` 提供。两项与外部参考模型比对的测试需要设置 `CKT_BENCHMARK_ROOT`，目录中应有 `tools/` 下的参考实现、角色表及 `research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json`。未设置时这两项会跳过。

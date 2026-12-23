@@ -1,58 +1,96 @@
-"""隔离测试发布控制流；不调用真实 Git、不写报告。"""
-import ast
-from pathlib import Path
-from types import SimpleNamespace
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import sys
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 source = Path(__file__).with_name("finalize-ckt-bench.py")
-tree = ast.parse(source.read_text(encoding="utf-8"))
-publish_node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "publish")
+spec = importlib.util.spec_from_file_location("finalize_ckt_bench", source)
+bench = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bench)
 
-class PublishTests(unittest.TestCase):
-    def prepare(self, changes="docs/long-corpus-current.md", staged="", branch="main", remote_head="abc", enabled=True):
-        self.commands = []
-        def git(*args):
-            if args == ("branch", "--show-current"): return branch
-            if args == ("diff", "--cached", "--name-only"): return staged
-            if "--others" in args: return ""
-            if "--name-only" in args: return changes
-            if args == ("rev-parse", "HEAD"): return "abc"
-            if args[0] == "ls-remote": return remote_head + "\trefs/heads/main"
-            raise AssertionError(args)
-        env = {"git": git, "run": lambda *a: self.commands.append(a), "state": lambda *a, **kw: None, "args": SimpleNamespace(publish=enabled), "remotes": ["github", "gitee"]}
-        exec(compile(ast.Module(body=[publish_node], type_ignores=[]), str(source), "exec"), env)
-        return lambda: env["publish"]("test", lambda p: p == "docs/long-corpus-current.md")
 
-    def test_unrelated_edits_block_before_mutation(self):
-        action = self.prepare(changes="snow_landao.schema.yaml")
-        with self.assertRaises(AssertionError): action()
-        self.assertEqual(self.commands, [])
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.base = self.root / "评测 结果"
+        self.base.mkdir()
+        self.sources = self.root / "output/benchmark-replays"
+        self.sources.mkdir(parents=True)
+        for name in ["sbxh.json", "internal.json"]:
+            (self.sources / name).write_bytes(name.encode())
+        self.rows = []
+        for scheme in sorted(bench.SCHEMES):
+            self.rows.append({"id": scheme, "sampleSha256": "a" * 64})
+            if scheme == "flypy":
+                continue
+            (self.base / f"{scheme}-paths.jsonl").write_text("{}")
+            audit = {"id": scheme, "tested": 1, "failures": []}
+            self.write(f"{scheme}-replay-validation.json", dict(audit, sourceSampleSha256="a" * 64))
+            name = "sbxh.json" if scheme == "sbxh" else "internal.json"
+            digest = hashlib.sha256(name.encode()).hexdigest()
+            self.write(f"{scheme}-mixed-replay-validation.json", dict(audit, sourceSha256=digest))
+        self.write("summary.json", {"definition": "真实边界", "results": self.rows})
 
-    def test_staged_edits_block(self):
-        action = self.prepare(staged="other.txt")
-        with self.assertRaises(AssertionError): action()
-        self.assertEqual(self.commands, [])
+    def write(self, name, data):
+        (self.base / name).write_text(json.dumps(data), encoding="utf-8")
 
-    def test_branch_change_blocks(self):
-        action = self.prepare(branch="other")
-        with self.assertRaises(AssertionError): action()
-        self.assertEqual(self.commands, [])
+    def invoke(self, *args):
+        with patch.object(bench, "ROOT", self.root), patch.object(sys, "argv", [str(source), str(self.base), *args]):
+            bench.main()
 
-    def test_review_only_never_commits(self):
-        self.assertFalse(self.prepare(enabled=False)())
-        self.assertEqual(self.commands, [("git", "diff", "--check")])
+    def test_verify_only_is_read_only(self):
+        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        with patch.object(bench.subprocess, "run") as run:
+            self.invoke("--verify-only")
+            run.assert_not_called()
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
 
-    def test_publish_exact_paths_and_remote_verification(self):
-        self.assertTrue(self.prepare()())
-        self.assertEqual(self.commands, [("git", "diff", "--check"), ("git", "swap", "auto"), ("git", "add", "--", "docs/long-corpus-current.md"), ("git", "commit", "-m", "test"), ("git", "swap", "auto"), ("git", "push", "origin", "main")])
+    def test_reject_publish_before_running_any_command(self):
+        with patch.object(bench.subprocess, "run") as run, contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                self.invoke("--publish")
+            self.assertEqual(error.exception.code, 2)
+            run.assert_not_called()
 
-    def test_remote_mismatch_fails(self):
-        action = self.prepare(remote_head="different")
-        with self.assertRaises(AssertionError): action()
+    def test_evidence_stays_in_output_directory(self):
+        with patch.object(bench.subprocess, "run") as run:
+            self.invoke("--evidence")
+        self.assertEqual([call.args[0] for call in run.call_args_list], [
+            ["bun" if name.endswith(".ts") else sys.executable, "scripts/experiments/" + name, str(self.base.resolve())]
+            for name in ["benchmark-long-inputs.ts", "summarize-long-corpus.ts", "analyze-ckt-long.py",
+                         "plot-ckt-long.py", "check-ckt-weight-generality.py", "audit-ckt-corpus-overlap.py",
+                         "report-ckt-evidence.py"]
+        ])
+        self.assertFalse((self.root / "docs").exists())
 
-    def test_no_changes_still_verifies_push(self):
-        self.assertTrue(self.prepare(changes="")())
-        self.assertFalse(any(c[:2] == ("git", "commit") for c in self.commands))
+    def test_duplicate_scheme(self):
+        self.rows[-1] = self.rows[0]
+        self.write("summary.json", {"definition": "真实边界", "results": self.rows})
+        with self.assertRaises(ValueError):
+            self.invoke("--verify-only")
+
+    def test_replay_integrity(self):
+        for suffix, changes in [
+            ("replay", {"tested": 2}), ("replay", {"sourceSampleSha256": "old"}),
+            ("mixed-replay", {"id": "sbxh"}), ("mixed-replay", {"failures": ["x"]}),
+            ("mixed-replay", {"sourceSha256": "old"}), ("mixed-replay", {"tested": 0}),
+        ]:
+            with self.subTest(suffix=suffix, changes=changes):
+                name = f"sipin-{suffix}-validation.json"
+                original = bench.load(self.base / name)
+                self.write(name, {**original, **changes})
+                with self.assertRaises(ValueError):
+                    self.invoke("--verify-only")
+                self.write(name, original)
+
 
 if __name__ == "__main__":
     unittest.main()
