@@ -2,7 +2,11 @@
 
 交付所需的工具与共享模块保留 `main` 的原路径，源码位于 `scripts/`，桌面键位图工具位于 `tools/keymap-helper/`。采集清单与经典拼写规则属于工具的源码配置，随源码提供。此分支不携带评测结果、候选缓存、生成报告、编译产物或实验语料。
 
-当前生成器、评测入口、可复用模块和独立算法测试保留在交付分支。旧轮次的布局搜索、固定数据集探针、一次性迁移和历史报告脚本在 [fork 的研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 中按原路径查阅。复现实验时使用对应的完整研究工作树，避免将不同轮次的输入、算法和报告混用。
+交付分支保留当前生成器、评测入口、可复用模块和独立算法测试。复现旧实验时请使用对应的完整研究工作树，避免混用不同轮次的输入和算法。
+
+- [早期研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 保留早期布局搜索、固定数据集探针和历史报告脚本。
+- [后续研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/28bbd30cfce67f14027329d278610002eeaee734/scripts) 保留 CKT 旧轮次搜索与汇总、冰雪鹮道 R11 导入与发布、大写连接分阶段评审、单字路径修复、前置与追加实验以及经典固顶对照脚本。按原路径在 `experiments/` 和 `research/` 中查阅。
+- 交付分支的长文评测仍使用 `scripts/experiments/prepare-append-corpora.ts` 生成的 `output/append-generalization/corpora.json`。大写连接的现行分配检查使用 `scripts/audit-connector-allocation.ts`，算法及回归仍随仓库提供。
 
 冰雪兰拼备用码表 `scripts/data/snow_lanpin.fixed.630.txt` 由 `bun scripts/生成三拼简词.ts` 生成，追加 `--check` 可核对内容。`bun scripts/audit-fixed-vocabulary.ts --check` 同时检查八份运行时固顶表及这份备用表。备用表不参与部署或打包。
 
