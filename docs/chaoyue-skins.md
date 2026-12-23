@@ -2,6 +2,8 @@
 
 `snow-pinyin-skins-chaoyue.zip` 是九款鸿蒙原生主题的合集。解压后，每份 `snow_*.zip` 都是一款独立主题，在超越输入法的「主题」导入入口安装后选择使用。方案使用独立的 `snow-pinyin-chaoyue.zip`，两者分别导入。
 
+九款主题和独立方案包的 `info.yaml` 共用同一来源链接。GitHub Actions 构建时链接指向 `GITHUB_REPOSITORY` 指定的仓库，本地未设置该变量时指向 [ChenZhu-Xie/rime-snow-pinyin](https://github.com/ChenZhu-Xie/rime-snow-pinyin)。
+
 ## 布局与查图
 
 九款布局为俏皮可爱・七色、俏皮可爱・七色・无刻、直列 35 键、直列 35 键・无刻、键道 35 键、键道 35 键・无刻、莲道七列・韵调对齐、鹮道七列・韵调对齐、直列 45 键，与元书、同文共用 `scripts/skin/catalog.ts`、`layouts.ts`、`toned-layouts.ts` 和 `palette.ts`。亮暗配色由系统主题选择，无刻仅隐藏输入按键文字，保留顶部导航。

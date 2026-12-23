@@ -1,3 +1,4 @@
+import { releaseSourceUrl } from "../lib/release-source";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
@@ -688,7 +689,7 @@ export function generateChaoyueSkin(
 				version: VERSION,
 				description: "冰雪拼音鸿蒙超越主题，含九宫格及九张键位图",
 				preview: "res/demo-light.png",
-				url: "https://github.com/ChenZhu-Xie/rime-snow-pinyin",
+				url: releaseSourceUrl(),
 			},
 			{ lineWidth: -1 },
 		),
