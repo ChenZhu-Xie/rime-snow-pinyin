@@ -2,6 +2,10 @@
 
 当前实际双内核的十一方案候选已全部通过，并完成 10 项简词穷举与 185 场景延迟预算核验；兼容修复、定向补测和运行环境边界见[验收记录](librime-legacy-compatibility.md)。下文保留最初构建及失败基线的证据。
 
+## 日常验证范围
+
+仅修改 [声辅字词表](shengbi.md) 或 [大写连接字表](connector-trial.md) 时，CI 只核对改动文档的生成结果，不启动 Mira 或性能测试。若同时修改候选测试，还会用两个内核验证涉及的方案。共享代码或生成输入触发完整门禁时，两项文档校验随功能任务执行一次。可在仓库根目录分别运行 `bun scripts/generate-shengbi-doc.ts --check` 和 `bun scripts/generate-connector-doc.ts --check` 复查。
+
 ## 问题与替代方式
 
 2026-12-08 复核发现上游 `latest` 中 `mira-rime1.13.1`、`mira-rime1.17` 的摘要同为 `f34343088419f4888f238ce705f1abbb4f9c807f6811a2e3bda51c66689413b5`。文件名不能作为实际内核版本证据。本仓库只修改自己的构建与测试，不覆盖上游资产。

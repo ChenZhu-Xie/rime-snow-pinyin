@@ -47,7 +47,24 @@ export function scopeForFiles(
 	};
 }
 
+// 完整功能门禁已核对两份文档。仅在跳过全量任务时按改动补检。
+export function scopeOutputs(
+	scope: { testsOnly: boolean; schemes: typeof schemes },
+	files: string[],
+) {
+	return [
+		`schemes=${JSON.stringify(scope.schemes)}`,
+		`tests-only=${scope.testsOnly}`,
+		`functional=${scope.schemes.length > 0}`,
+		`latency=${!scope.testsOnly}`,
+		`shengbi-doc=${scope.testsOnly && files.includes("docs/shengbi.md")}`,
+		`connector-doc=${scope.testsOnly && files.includes("docs/connector-trial.md")}`,
+		"",
+	].join("\n");
+}
+
 if (import.meta.main) {
+	let files: string[] = [];
 	let scope = { testsOnly: false, schemes };
 	const { EVENT_NAME, BASE_SHA, HEAD_SHA, TARGET_SCHEMA, TARGET_DEPLOY } =
 		process.env;
@@ -73,7 +90,7 @@ if (import.meta.main) {
 	) {
 		// PR compares against the merge base; push compares the complete pushed range.
 		const range = `${BASE_SHA}${EVENT_NAME === "pull_request" ? "..." : ".."}${HEAD_SHA}`;
-		const files = execFileSync(
+		files = execFileSync(
 			"git",
 			["diff", "--name-only", "--no-renames", "-z", range],
 			{ encoding: "utf8" },
@@ -82,7 +99,7 @@ if (import.meta.main) {
 			.filter(Boolean);
 		scope = scopeForFiles(files, existsSync);
 	}
-	const output = `schemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
+	const output = scopeOutputs(scope, files);
 	if (process.env.GITHUB_OUTPUT)
 		appendFileSync(process.env.GITHUB_OUTPUT, output);
 	console.log(output);

@@ -247,7 +247,59 @@ test("发布使用经双内核与缺分包验证的同一个超越预编译包",
 	expect(read(".github/workflows/test.yml")).toContain("config/chaoyue/**");
 });
 
-test("分支与 PR 复用十方案功能门禁并监听门禁实现", () => {
+test("推送触发范围覆盖功能门禁直接调用的脚本、映射与生成输入", () => {
+	const workflow = load(read(".github/workflows/test.yml")) as {
+		on: { push: { paths: string[] } };
+	};
+	const patterns = workflow.on.push.paths.map((path) => new Bun.Glob(path));
+	const functional = read(".github/workflows/functional.yml");
+	const inputs = new Set([
+		...Array.from(
+			functional.matchAll(/scripts\/[\p{L}\d_./-]+\.ts/gu),
+			(m) => m[0],
+		),
+		...Array.from(
+			functional.matchAll(/--cwd scripts (fixed-corpus\/test\/[\w.-]+\.ts)/g),
+			(m) => "scripts/" + m[1],
+		),
+		"config/fixed-corpus-sources.yaml",
+		"config/original-jiandao-algebra.yaml",
+		"config/shenyun-21x21-mapping.json",
+		"config/shenyun-21x26-mapping.json",
+		"config/shenyun-21x28-mapping.json",
+		"scripts/link.ts",
+		"scripts/migrate-user-fixed.ts",
+		"scripts/generate-chaoyue-color-probe.ts",
+		"scripts/data/radicals.tsv",
+		"scripts/data/snow_lanpin.fixed.630.txt",
+		"scripts/data/jiandao-shape-elements.tsv",
+		"scripts/data/marginal-syllable-baseline.json",
+		"docs/shengbi.md",
+		"docs/connector-trial.md",
+	]);
+	for (const path of inputs)
+		expect(
+			patterns.some((pattern) => pattern.match(path)),
+			path,
+		).toBe(true);
+});
+
+test("两份生成文档在完整功能门禁和按需补检中均只读核对", () => {
+	const workflow = load(read(".github/workflows/test.yml")) as {
+		jobs: { scope: { steps: { if?: string; run?: string }[] } };
+	};
+	const functional = read(".github/workflows/functional.yml");
+	for (const key of ["shengbi", "connector"]) {
+		const command = `bun scripts/generate-${key}-doc.ts --check`;
+		const step = workflow.jobs.scope.steps.find(
+			(s) => s.if === `steps.scope.outputs.${key}-doc == 'true'`,
+		);
+		expect(step?.run).toContain(command);
+		expect(functional).toContain(command);
+	}
+});
+
+test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () => {
 	const workflow = read(".github/workflows/test.yml");
 	expect(workflow).toContain("pull_request:");
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");

@@ -89,7 +89,7 @@ jobs:
         run: |
           bun test ./scripts/fixed-corpus/test/scheme-regressions.test.ts ./scripts/fixed-corpus/test/migrate-user-fixed.test.ts ./scripts/fixed-corpus/test/upstream-keys.test.ts ./scripts/fixed-corpus/test/auxiliary-semantics.test.ts
           bun scripts/generate-radical-codes.ts --check
-      - name: 检查九个方案的全部拼音音节编码
+      - name: 检查十一套方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
       - name: 检查独立鼻音与 ê 的入口及普通音码稳定性
         run: bun test ./scripts/fixed-corpus/test/marginal-syllables.test.ts
@@ -158,6 +158,7 @@ jobs:
           bun test ./scripts/generate-brackets.test.ts ./scripts/fixed-corpus/test/benchmark-brackets.test.ts
           bun test ./scripts/generate-append-shi.test.ts
           bun scripts/generate-connectors.ts --check
+          bun scripts/generate-connector-doc.ts --check
           bun test ./scripts/generate-connectors.test.ts
 
   validate-shenyun:

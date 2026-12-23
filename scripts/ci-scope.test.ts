@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { scopeForFiles, schemes } from "./ci-scope";
+import { scopeForFiles, scopeOutputs, schemes } from "./ci-scope";
 import { spawnSync } from "node:child_process";
 import { ROOT, rootPath } from "./lib/paths";
 
@@ -29,6 +29,33 @@ test("shared code, fixtures, deleted or unknown specs retain full gates", () => 
 });
 test("documentation alone requires no Rime jobs", () => {
 	expect(scopeForFiles(["docs/release.md", "GEMINI.md"]).schemes).toEqual([]);
+});
+
+test("生成文档仅按需补检，不扩大候选或性能验证范围", () => {
+	const outputs = (...files: string[]) =>
+		scopeOutputs(scopeForFiles(files), files).trim().split("\n");
+	const shengbi = "docs/shengbi.md";
+	const connector = "docs/connector-trial.md";
+	for (const docs of [[], [shengbi], [connector], [shengbi, connector]]) {
+		const lines = outputs("docs/release.md", ...docs);
+		expect(lines).toContain("functional=false");
+		expect(lines).toContain("latency=false");
+		expect(lines).toContain(`shengbi-doc=${docs.includes(shengbi)}`);
+		expect(lines).toContain(`connector-doc=${docs.includes(connector)}`);
+	}
+	const mixed = outputs(shengbi, connector, "spec/snow_hepin.test.yaml");
+	expect(mixed).toContain("functional=true");
+	expect(mixed).toContain("latency=false");
+	expect(mixed).toContain("connector-doc=true");
+	expect(mixed).toContain("shengbi-doc=true");
+	expect(mixed).toContain(
+		`schemes=${JSON.stringify(schemes.filter((s) => s.schema === "snow_hepin"))}`,
+	);
+	const full = outputs(shengbi, connector, "config/connector-trial.json");
+	expect(full).toContain("functional=true");
+	expect(full).toContain("latency=true");
+	expect(full).toContain("connector-doc=false");
+	expect(full).toContain("shengbi-doc=false");
 });
 
 test("21×26 审计探针改动选三套双内核，混合共享依赖仍保守全量", () => {

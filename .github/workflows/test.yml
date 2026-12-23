@@ -11,6 +11,11 @@ on:
       - 'recipe.yaml'
       - '.gitmodules'
       - 'deps/**'
+      - 'config/fixed-corpus-sources.yaml'
+      - 'config/original-jiandao-algebra.yaml'
+      - 'config/shenyun-21x21-mapping.json'
+      - 'config/shenyun-21x26-mapping.json'
+      - 'config/shenyun-21x28-mapping.json'
       - 'config/shenyun-21x26-letter-buckets.json'
       - 'config/shenyun-21x26-number-codes.json'
       - 'config/snow-huandao-*.json'
@@ -19,14 +24,28 @@ on:
       - 'scripts/generate-huandao.ts'
       - 'docs/*-source.json'
       - 'docs/*-mapping.json'
+      - 'docs/shengbi.md'
+      - 'docs/connector-trial.md'
+      - 'scripts/生成神韵映射.ts'
       - 'scripts/生成神韵固顶词.ts'
       - 'scripts/生成三拼简词.ts'
       - 'scripts/验证神韵双拼.ts'
       - 'scripts/固顶*.ts'
       - 'scripts/align-fixed-with-sipin.ts'
+      - 'scripts/check-pinyin-dict.ts'
+      - 'scripts/generate-sbb-candidates.ts'
+      - 'scripts/generate-layout-algebra.ts'
+      - 'scripts/generate-liandao-mapping.ts'
+      - 'scripts/generate-liandao-shortcut-owners.ts'
+      - 'scripts/generate-neutral-readings.ts'
+      - 'scripts/link.ts'
+      - 'scripts/schema-id-migration.test.ts'
       - 'scripts/migrate-user-fixed.ts'
       - 'scripts/generate-radical-codes.ts'
       - 'scripts/data/radicals.tsv'
+      - 'scripts/data/jiandao-shape-elements.tsv'
+      - 'scripts/data/marginal-syllable-baseline.json'
+      - 'scripts/data/snow_lanpin.fixed.630.txt'
       - 'scripts/data/tygf-pinyin.tsv'
       - 'scripts/data/general-fixed-vocabulary.txt'
       - 'scripts/audit-fixed-vocabulary.ts'
@@ -68,10 +87,13 @@ on:
       - 'scripts/connector-shortcuts.test.ts'
       - 'scripts/connector-allocation.test.ts'
       - 'scripts/audit-connector-allocation.ts'
+      - 'scripts/character-shortcut-preference.test.ts'
+      - 'scripts/shortcut-preference.test.ts'
       - 'scripts/shortcut-allocation.test.ts'
       - 'scripts/data/latency-cases.ts'
       - 'scripts/generate-keymaps.ts'
       - 'scripts/generate-desktop-shortcuts.ts'
+      - 'scripts/generate-chaoyue-color-probe.ts'
       - 'scripts/generate-skins.ts'
       - 'scripts/skin/**'
       - 'scripts/fixed-corpus/test/**'
@@ -120,6 +142,14 @@ jobs:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_DEPLOY: ${{ inputs.deploy }}
         run: bun scripts/ci-scope.ts
+      - name: 核对声辅字词文档
+        if: steps.scope.outputs.shengbi-doc == 'true'
+        run: bun scripts/generate-shengbi-doc.ts --check
+      - name: 核对大写连接文档
+        if: steps.scope.outputs.connector-doc == 'true'
+        run: |
+          bun install --cwd scripts --frozen-lockfile
+          bun scripts/generate-connector-doc.ts --check
   functional:
     name: 功能门禁
     needs: scope
