@@ -18,9 +18,7 @@ const base = ["rc26-shape", "rc26-tone", "huandao"].includes(id)
 const d = deserialize(readFileSync(`${base}/${id}.compact.bin`));
 for (const p of Object.keys(d.motorHashes))
 	if (p.endsWith("error-profile-all-roles.json")) {
-		const restored = ckt61ErrorProfile(
-			"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
-		);
+		const restored = ckt61ErrorProfile(process.env.CKT_BENCHMARK_ROOT ?? "");
 		const expected = d.motorHashes[p];
 		delete d.motorHashes[p];
 		d.motorHashes[restored] = expected;

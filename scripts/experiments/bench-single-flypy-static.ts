@@ -22,21 +22,18 @@ function argument(name: string): string | undefined {
 
 const knownSourceDirectories = [
 	"C:\\Program Files\\WindInput\\data_custom",
-	"F:\\Input_method\\清风小鹤便携版v1.26.7a\\WindInput\\data_custom",
 	join(process.env.LOCALAPPDATA ?? "", "WindInput", "data_custom"),
 ];
 const explicitCacheId = argument("--cache-id");
 const sourceDirectory = resolve(
 	argument("--source-dir") ??
+		process.env.FLYPY_SOURCE_DIR ??
 		knownSourceDirectories.find((value) =>
 			existsSync(join(value, "schemas", "flypy.schema.toml")),
 		) ??
 		"",
 );
-const wdatDump = resolve(
-	argument("--wdat-dump") ??
-		"D:\\C2D\\Temp\\WindInput-v0.130.1\\wind_input\\target\\release\\examples\\wdat_dump.exe",
-);
+
 const configText = readFileSync(join(sourceDirectory, "config.toml"), "utf8");
 assert.match(
 	configText,
@@ -98,8 +95,9 @@ if (existsSync(cachePath)) {
 	entryCount = cache.entryCount;
 	console.log(`复用小鹤音形缓存：${cachePath}`);
 } else {
-	if (!existsSync(wdatDump))
-		throw new Error(`找不到官方 wdat_dump：${wdatDump}`);
+	const wdatDump = require("../lib/benchmark-input-paths.js").wdatDumpPath(
+		argument("--wdat-dump"),
+	);
 	const dumped = Bun.spawnSync({
 		cmd: [wdatDump, mainWdat],
 		stdout: "pipe",

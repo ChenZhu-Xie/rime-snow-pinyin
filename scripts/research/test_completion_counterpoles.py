@@ -7,8 +7,7 @@ import unittest
 import completion_counterpoles as counterpoles
 from completion_counterpoles import (choose_attribute_parents, choose_cross_parents,
                                      fixed_composite, select_attribute_poles,
-                                     select_counterpoles, state_distance)
-from integrate_shenyun_completion_v2_frontier import select_rows
+                                     select_counterpoles, select_rows, state_distance)
 
 
 class CounterpoleTests(unittest.TestCase):
@@ -27,6 +26,11 @@ class CounterpoleTests(unittest.TestCase):
         ]}
         selected = select_rows(doc, {'S005', 'existing'}, baseline, baseline, (600, 300, 300))
         self.assertEqual([row['id'] for row in selected], ['old-column-winner'])
+
+        doc['objective'] = 'v2'
+        selected = select_rows(doc, {'S005', 'existing'}, baseline, baseline, (600, 300, 300))
+        self.assertEqual([row['id'] for row in selected], ['v2-winner'])
+        self.assertEqual(select_rows(doc, {'v2-winner'}, baseline, baseline, (600, 300, 300)), [])
 
     def test_fixed_score_uses_word_weight_and_selection_time(self):
         base = {mode: {kind: {'completionUpperMs': 100, 'p2': 0}

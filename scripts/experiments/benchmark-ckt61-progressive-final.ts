@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root =
-		process.argv[2] ||
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		process.argv[2],
+	),
 	out = "output/ckt61-progressive";
 mkdirSync(out, { recursive: true });
 const alpha = "abcdefghijklmnopqrstuvwxyz",

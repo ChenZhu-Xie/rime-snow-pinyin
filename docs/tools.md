@@ -6,6 +6,7 @@
 
 - [早期研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 保留早期布局搜索、固定数据集探针和历史报告脚本。
 - [后续研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/28bbd30cfce67f14027329d278610002eeaee734/scripts) 保留 CKT 旧轮次搜索与汇总、冰雪鹮道 R11 导入与发布、大写连接分阶段评审、单字路径修复、前置与追加实验以及经典固顶对照脚本。按原路径在 `experiments/` 和 `research/` 中查阅。
+- [R11 研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/3dcd4e84ff851c9f8e01a6db2a251b2594a0c88d/scripts/research) 保留旧版 21×21 图集导入、21×26 候选池搜索、CKT v2／v3 专用评分与依赖冻结网页的集成测试。当前分支的 `completion_counterpoles.py` 保留两种目标下的代表方案选优，运行 `python -B -m unittest discover -s scripts/research -p "test_*.py"` 可离线检查，需安装 NumPy。
 - 交付分支的长文评测仍使用 `scripts/experiments/prepare-append-corpora.ts` 生成的 `output/append-generalization/corpora.json`。大写连接的现行分配检查使用 `scripts/audit-connector-allocation.ts`，算法及回归仍随仓库提供。
 
 冰雪兰拼备用码表 `scripts/data/snow_lanpin.fixed.630.txt` 由 `bun scripts/生成三拼简词.ts` 生成，追加 `--check` 可核对内容。`bun scripts/audit-fixed-vocabulary.ts --check` 同时检查八份运行时固顶表及这份备用表。备用表不参与部署或打包。
@@ -27,6 +28,10 @@
 | 桌面键位图与快捷键浮窗 | `tools/keymap-helper/` |
 
 在仓库根目录运行 `bun install --cwd scripts --frozen-lockfile` 安装脚本依赖。`bun scripts/run-5500-benchmark.ts --help` 可查看当前评测入口。固定语料采集接受 `--manifest`、`--cache` 等显式输入参数；算法回归位于 `scripts/fixed-corpus/test/`。
+
+外部评测路径优先使用各入口已有的命令行参数。依赖外部 CKT 代码的工具可用 `CKT_BENCHMARK_ROOT` 指向可信的评测仓库。复算历史布局时，`CKT_FROZEN_RIME_DIR` 可指定含 `snow_pinyin.base.dict.yaml` 和 `rime-stroke/stroke.dict.yaml` 的冻结目录，省略时沿用归档内的原有相对目录。旧批次摘要核对默认以当前仓库为根，原工作树不同可给 `audit-current-5500-baselines.ts` 传第三个位置参数。
+
+小鹤音形评测可用 `FLYPY_SOURCE_DIR` 指定 WindInput 的 `data_custom` 目录。需要解码时用 `--wdat-dump` 或 `FLYPY_WDAT_DUMP` 指定可信的官方工具文件，命中已有排名缓存时无需解码。多域采集优先使用 `RIME_DLL`，也可从评测目录或小狼毫安装记录定位。
 
 工具源码中硬编码的历史目录、外部方案安装路径、`scripts/data/` 探针和 `reports/` 冻结结果属于调用方提供的输入；先核对各入口读取的文件与环境变量，再执行对应实验。历史报告生成器不能在缺少其冻结输入时复算原报告，源代码的保留不表示携带了全部实验数据。生产评测统一使用当前真实按键入口，共享候选枚举和外部方案模块由当前工作器调用，具体合同见各入口实现。
 

@@ -2,9 +2,9 @@
 const fs = require("node:fs"),
 	path = require("node:path"),
 	crypto = require("node:crypto");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const file = path.join(root, "a7_CKT_R11.html");
 const data = require(
 	path.join(root, "tools/score_completion_ckt_v4"),

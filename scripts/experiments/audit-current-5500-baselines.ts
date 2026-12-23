@@ -7,7 +7,7 @@ import { ROOT } from "../lib/paths";
 const [
 	previousArg,
 	outputArg = "output/current-5500/baseline-audit.json",
-	previousRootArg = "D:/C2D/Documents/rime-snow-pinyin",
+	previousRootArg = ROOT,
 ] = process.argv.slice(2);
 if (!previousArg)
 	throw new Error("请指定包含 production-inputs.json 的旧批次目录");

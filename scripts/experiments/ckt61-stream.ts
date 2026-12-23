@@ -466,7 +466,7 @@ export function prepare(file: string, benchmark: string) {
 if (import.meta.main) {
 	const [
 		file,
-		benchmark = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+		benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(),
 	] = process.argv.slice(2);
 	const start = performance.now(),
 		worker = prepare(file, benchmark);

@@ -23,8 +23,6 @@ const {
 	physicalShape,
 } = require("./auxiliary_semantics.js");
 
-const DEFAULT_BENCHMARK =
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const PAGE_SIZE = 6;
 const BASELINE = Object.freeze({
 	firstAuxMs: 300,
@@ -354,7 +352,9 @@ function evaluateCase(context, specification) {
 function main() {
 	const args = parseArgs(process.argv.slice(2));
 	const repo = path.resolve(__dirname, "../..");
-	const benchmark = path.resolve(args.benchmark || DEFAULT_BENCHMARK);
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		args.benchmark,
+	);
 	const model = require(path.join(benchmark, "tools", "ckt_v4_model.js"));
 	const scorer = require(
 		path.join(benchmark, "tools", "score_completion_ckt_v4.js"),

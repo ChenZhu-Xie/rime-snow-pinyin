@@ -13,9 +13,9 @@ const { powerScores } = require("../research/ckt61-power.js");
 const contract = require("../data/ckt61-contract.json");
 const config = require("../data/ckt61-search-approximation.json");
 const v7 = config.version === "ckt61-progressive-annealing-v7";
-const benchmark =
-	process.argv.slice(2).find((arg) => !arg.startsWith("--")) ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv.slice(2).find((arg) => !arg.startsWith("--")),
+);
 const out = v7
 	? "output/ckt61-progressive/scores-v7"
 	: config.version === "ckt61-progressive-annealing-v6"
@@ -48,7 +48,11 @@ for (const id of SCHEMES) {
 				id,
 				"--sbs-competition",
 			],
-			{ stdio: "inherit", windowsHide: true },
+			{
+				stdio: "inherit",
+				windowsHide: true,
+				env: { ...process.env, CKT_BENCHMARK_ROOT: resolve(benchmark) },
+			},
 		);
 	const input = `output/ckt61-progressive/${v7 ? "inputs-v7" : "inputs"}/${id}.sbs.json`;
 	let data = JSON.parse(readFileSync(input, "utf8"));

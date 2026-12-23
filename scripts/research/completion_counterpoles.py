@@ -168,3 +168,88 @@ def choose_anchored_parents(kind: str, endpoint: dict, endpoints: list[dict],
             parents.append(rng.choice(bridge_pool))
         return parents
     raise ValueError(f'Unknown anchored proposal kind: {kind}')
+
+
+def adjusted(row, kind, penalties):
+    base = 4 if kind == "word" else 2
+    first = 1 - row["stageWeight"][0]
+    selection, first_aux, second_aux = penalties
+    return (
+        row["completionUpperMs"]
+        + selection * row["p2"]
+        + first_aux * first
+        + second_aux * (row["meanKeys"] - base - first)
+    )
+
+
+def composite(modes, reference, penalties):
+    weighted = []
+    for mode in ("keytao", "sanpin"):
+        for kind in ("character", "word"):
+            weight = 2 if kind == "word" else 1
+            weighted.append(
+                weight
+                * (
+                    adjusted(modes[mode][kind], kind, penalties)
+                    / adjusted(reference[mode][kind], kind, penalties)
+                )
+                ** 4
+            )
+    return 10 * (sum(weighted) / 6) ** 0.25
+
+
+def select_rows(document, existing, baseline, fixed_baseline, penalties):
+    pool = document["results"]
+    objective = document.get("objective", "v2")
+    score_key = "fixed12" if objective == "fixed" else "ckt12"
+    source = fixed_baseline if objective == "fixed" else baseline
+
+    def scorer(modes):
+        reference = source["S005"]["modes"]
+        if objective == "fixed":
+            return fixed_composite(modes, reference, penalties[0])
+        return composite(modes, reference, penalties)
+
+    chosen = []
+    for cap_m, cap_d in (
+        (48, 7),
+        (45, 3),
+        (44, 3),
+        (43, 2),
+        (42, 2),
+        (42, 1),
+        (41, 1),
+        (42, 0),
+        (41, 0),
+        (40, 0),
+        (39, 0),
+        (38, 0),
+    ):
+        candidates = [
+            r
+            for r in pool
+            if r["M"] <= cap_m
+            and r["D"] <= cap_d
+            and r["id"] not in existing
+            and not r.get("atlasId")
+            and r["id"] not in {c["id"] for c in chosen}
+        ]
+        old_scores = (
+            scorer(row["modes"])
+            for row in source.values()
+            if row.get("tone") == "IVUAO"
+            and row.get("capacity") == [21, 21]
+            and row.get("memory") is not None
+            and row["memory"] <= cap_m
+            and row.get("displaced") is not None
+            and row["displaced"] <= cap_d
+        )
+        chosen_scores = (
+            row[score_key] for row in chosen if row["M"] <= cap_m and row["D"] <= cap_d
+        )
+        previous = min((*old_scores, *chosen_scores), default=float("inf"))
+        if candidates:
+            best = min(candidates, key=lambda r: r[score_key])
+            if best[score_key] + 1e-9 < previous:
+                chosen.append(best)
+    return chosen

@@ -33,7 +33,9 @@ const sbxh = resolve(
 	singleArgument("--sbxh-dir") ?? join(process.env.APPDATA ?? "", "Rime"),
 );
 const flypy = resolve(
-	singleArgument("--flypy-dir") ?? "C:/Program Files/WindInput/data_custom",
+	singleArgument("--flypy-dir") ??
+		process.env.FLYPY_SOURCE_DIR ??
+		"C:/Program Files/WindInput/data_custom",
 );
 mkdirSync(base, { recursive: true });
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));

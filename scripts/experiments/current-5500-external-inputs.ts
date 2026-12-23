@@ -14,7 +14,8 @@ import { rootPath } from "../lib/paths";
 export function checkExternalInputs(output: string) {
 	const sources = {
 		sbxh: join(process.env.APPDATA ?? "", "Rime"),
-		flypy: "C:/Program Files/WindInput/data_custom",
+		flypy:
+			process.env.FLYPY_SOURCE_DIR ?? "C:/Program Files/WindInput/data_custom",
 	};
 	const files: Record<string, string> = {};
 	const add = (path: string) => {

@@ -132,7 +132,9 @@ const sbxhDirectory = resolve(
 	arg("--sbxh-dir") ?? join(process.env.APPDATA ?? "", "Rime"),
 );
 const flypyDirectory = resolve(
-	arg("--flypy-dir") ?? "C:/Program Files/WindInput/data_custom",
+	arg("--flypy-dir") ??
+		process.env.FLYPY_SOURCE_DIR ??
+		"C:/Program Files/WindInput/data_custom",
 );
 const sbxhDump = resolve(
 	arg("--sbxh-dump") ??
@@ -580,9 +582,8 @@ Bun.gc(true);
 checkMemory("声笔小鹤");
 function externalFlypy() {
 	console.log("离线枚举小鹤音形（清风版）…");
-	const dumpExecutable = resolve(
-		arg("--wdat-dump") ??
-			"D:/C2D/Temp/WindInput-v0.130.1/wind_input/target/release/examples/wdat_dump.exe",
+	const dumpExecutable = require("./lib/benchmark-input-paths.js").wdatDumpPath(
+		arg("--wdat-dump"),
 	);
 	const mainWdat = join(flypyDirectory, "schemas/flypy/00_xh.wdat");
 	sources[mainWdat] = hash(readFileSync(mainWdat));

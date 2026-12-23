@@ -14,10 +14,7 @@ $base = [IO.Path]::GetFullPath($OutputBase)
 
 function Resolve-RimeDll {
 	if ($env:RIME_DLL) { return $env:RIME_DLL }
-	$candidates = @(
-		(Join-Path $root 'output/bench-transfer/engine/rime.dll'),
-		'F:\Tool\Inputer\weasel-0.17.4\rime.dll'
-	)
+	$candidates = @((Join-Path $root 'output/bench-transfer/engine/rime.dll'))
 	foreach ($regPath in @(
 		'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
 		'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',

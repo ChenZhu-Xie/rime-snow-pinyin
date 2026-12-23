@@ -4,9 +4,9 @@ import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root =
-		process.argv[2] ||
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		process.argv[2],
+	),
 	out =
 		process.argv[3] ||
 		(require("../data/ckt61-search-approximation.json").version ===

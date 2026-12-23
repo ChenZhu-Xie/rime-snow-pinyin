@@ -26,7 +26,7 @@ const contract = JSON.parse(
 const [
 	id,
 	outputArg = "output/ckt61-static-v1",
-	benchmark = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+	benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(),
 ] = process.argv.slice(2);
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
 if (!scheme || ["sipin", "qingyun"].includes(id))

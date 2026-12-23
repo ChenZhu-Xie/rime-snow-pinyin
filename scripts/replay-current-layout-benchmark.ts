@@ -20,10 +20,12 @@ const counts = tool("compare_u7e_competing_performance.js");
 const hash = (path: string) =>
 	createHash("sha256").update(readFileSync(path)).digest("hex");
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
-const frozen = join(
-	benchmark,
-	"research/.cache/untoned-2126-anneal-100k-20261115/frozen-inputs/external/D/C2D/Documents/rime-snow-pinyin",
-);
+const frozen = process.env.CKT_FROZEN_RIME_DIR
+	? resolve(process.env.CKT_FROZEN_RIME_DIR)
+	: join(
+			benchmark,
+			"research/.cache/untoned-2126-anneal-100k-20261115/frozen-inputs/external/D/C2D/Documents/rime-snow-pinyin",
+		);
 const wordsPath = join(frozen, "snow_pinyin.base.dict.yaml");
 const strokePath = join(frozen, "rime-stroke/stroke.dict.yaml");
 const profilePath = join(
