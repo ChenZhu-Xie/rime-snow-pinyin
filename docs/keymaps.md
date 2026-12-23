@@ -61,11 +61,7 @@ Windows 首次启动检查临时使用与 helper 一致的每显示器 DPI 感�
 
 更新共享核心时，在 benchmark 仓库先完成测试与提交，再运行 `bun scripts/sync-keymap-link-colors.ts --source <shuangpin-layout-benchmark 路径>`；脚本复制上游文件并更新来源提交和 SHA-256。普通生成和 CI 只运行 `bun scripts/sync-keymap-link-colors.ts --check`，只校验仓库内快照，不依赖相邻工作树；本机需要核对两仓库时可额外传入 `--source`。
 
-README 的两张活动声韵图与九份浮窗 SVG/PNG 共用本仓库的原生生成器；纯双拼热力图直接读取 benchmark 的压缩 payload 中已冻结的日常文稿键频，不依赖浏览器。
-
-纯双拼图下方的紫色图按各方案自身最优路径统计全部实际按键，形辅和调辅成员分别绘图。十二个参评方案的完整图集见 [5500 字评测](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/reports/%E5%8D%81%E4%B8%80%E5%9C%BA%E6%99%AF_5500%E5%AD%97_%E5%BD%93%E5%89%8D%E5%8D%81%E4%BA%8C%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94%E8%AF%84%E6%B5%8B.md)，原始逐键频次保存在 [5500 字 JSON](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/reports/5500%E5%AD%97_%E5%BD%93%E5%89%8D%E5%8D%81%E4%BA%8C%E6%96%B9%E6%A1%88%E6%9C%80%E4%BC%98%E5%88%87%E5%88%86%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C.json) 的 `schemes.*.total.frequencies`。统计包含编码、辅码、定位、略码、词长直选、Space、Shift、标点与选重，百分比分母为各方案全部实际按键，色阶按每张图的最高键频归一化；Shift 不分左右，清风版 `CandidateN` 单列为逻辑选重，不假定物理键位。十一场景共 5500 汉字、392 标点，第十篇与独立赛文相同，按两个场景计入；冰雪一拼未参加这轮 benchmark。
-
-运行 `just benchmark-heatmaps` 可从已验证报告重新导出十二张 SVG，并同步两份 README 的三语展示与报告图集；`just benchmark-heatmaps --check` 校验生成一致性，不调用 Rime，也不重跑求解。当前评测汇总由 `scripts/experiments/summarize-current-5500.ts` 生成；图集导出读取其适用的冻结报告，历史图与当前真实按键结果分别使用对应口径。
+九套布局的键位图由 `scripts/generate-keymaps.ts` 生成。独立的纯双拼热力图工具从 benchmark HTML 的压缩数据中读取日常文稿键频，无需浏览器。复现十二方案的全按键热力图时，请在[完整研究工作树](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/28bbd30cfce67f14027329d278610002eeaee734/justfile)中运行 `just benchmark-heatmaps`，该命令依赖冻结报告并更新完整版 README。
 
 ```powershell
 $benchmark = "D:\path\to\shuangpin-layout-benchmark"

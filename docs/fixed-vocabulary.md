@@ -66,7 +66,7 @@
 
 道系按声辅桶竞争，拼系只在声辅槽之间最大化加权频率乘积，并在乘积相同的方案之间比较位置总分；普通声韵二码随后从未分配字中补位。轻声槽仍与点起笔联合择优，但不再额外叠加轻声乘2。所有层级保持唯一归属、合法读音及原辅键语义，当前分配没有联合优化全部路径的实际期望按键成本。
 
-项目既有[单字评测记录](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/single-allocation-validation.md)将原始冻结权重记为独立单字频次；[声笔飞单参考表](../scripts/data/shengbi-character-frequency.tsv)保留作历史对照，不参与生产单字分配。二者是不同数据，不能混用统计口径。独立出现已经由频率表达时，再为一简的「功能字」统一乘2会引入额外偏好，不再是频率本身。
+项目既有[单字评测记录](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/single-allocation-validation.md)将原始冻结权重记为独立单字频次；[声笔飞单参考表](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/28bbd30cfce67f14027329d278610002eeaee734/scripts/data/shengbi-character-frequency.tsv)保留作历史对照，不参与生产单字分配。二者是不同数据，不能混用统计口径。独立出现已经由频率表达时，再为一简的「功能字」统一乘2会引入额外偏好，不再是频率本身。
 
 「和」在原始词典中为2250796，「会」为494735；旧评分采用参考表中的2211123和2210001，且只有「会」得到基础功能倍率。2026-12-12恢复上游字音权重并取消一简加成后，八套双拼均自然分配为 `h→和`；同时补齐「和」的功能字偏好，供一简以外的简字路径使用。原声辅及声韵槽按各自编码重新分配，不逐套手工固顶。
 

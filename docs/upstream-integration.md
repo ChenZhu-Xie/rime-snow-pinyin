@@ -17,7 +17,7 @@
 
 向上游提交 PR 时，在 PR 说明中提醒维护者：合入后，仓库内文件链接须指向上游仓库及其合并目标分支。例如 `https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/send/snow_hepin.schema.yaml` 应改为 `https://github.com/rimeinn/rime-snow-pinyin/blob/main/snow_hepin.schema.yaml`。本 fork 的日常分支仍使用各自可访问的 fork 链接；网站教程入口单独维护。
 
-替换时同时检查 README、当前文档及链接生成器，尤其是 `scripts/lib/shenyun-markdown.ts` 与 `scripts/generate-gitee-readme.ts`；先修改正文来源与生成规则，再重生成 `README_CN.md`。发布包和资源下载链接须确认上游已经提供对应内容后再切换；外部研究来源、作者项目及历史验证证据保留真实来源地址，不做全局域名替换。
+替换时同时检查 README、当前文档及链接生成器，尤其是 `scripts/generate-gitee-readme.ts`；先修改正文来源与生成规则，再重生成 `README_CN.md`。发布包和资源下载链接须确认上游已经提供对应内容后再切换；外部研究来源、作者项目及历史验证证据保留真实来源地址，不做全局域名替换。
 
 经典冰雪键道、冰雪三拼的 `schema.author` 列表和顺序与上游主线保持一致，不主动加入本 fork 作者；后续是否补充由上游决定。上游冰雪键道列「吅吅大山 → 谭淞宸」，使用键道形辅；冰雪三拼虽注明「基于键道双拼改编」，但使用声调、笔画辅码，仅列谭淞宸。未找到上游明文规定的统一署名标准，因此这里只记录可核对的差异，不将推断写成上游作者的明确规则。上游既有署名也不因本 fork 的改动量而重排或扩展；冻结快照保留原始署名。
 

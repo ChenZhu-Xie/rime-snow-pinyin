@@ -79,7 +79,6 @@ on:
       - 'scripts/audit-connector-allocation.ts'
       - 'docs/connector-trial.md'
       - 'config/shengbi-shortcuts.json'
-      - 'scripts/data/shengbi-character-frequency.tsv'
       - 'scripts/generate-shengbi-doc.ts'
       - 'scripts/generate-shengbi-candidate-audit.ts'
       - 'scripts/data/latency-cases.ts'

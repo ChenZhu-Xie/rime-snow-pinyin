@@ -22,7 +22,7 @@
 | 单字首选与选重评测 | `scripts/run-single-benchmark.ts`、`scripts/generate-character-first-choice.ts` |
 | 固定语料采集与编码测量 | `scripts/fixed-corpus/cli.ts`、`scripts/fixed-corpus/measure-cli.ts` |
 | 词码导出 | `scripts/export-word-codes.ts` |
-| 键频图与报告生成 | `scripts/generate-5500-keyboard-heatmaps.ts`、`scripts/experiments/summarize-current-5500.ts` |
+| 当前 5500 字评测汇总 | `scripts/experiments/summarize-current-5500.ts` |
 | 布局、连接与成本模型实验 | `scripts/experiments/`、`scripts/research/` |
 | 桌面键位图与快捷键浮窗 | `tools/keymap-helper/` |
 
@@ -32,7 +32,7 @@
 
 涉及真实 Rime 的采集、回放和候选验证只在 GitHub Actions 的隔离环境运行，本机仅执行静态、生成和纯算法检查。长文评测与性能测试保持串行，不与其他基准并行。默认输出写入被忽略的 `output/`；历史工具若显式写入 `reports/`，使用独立工作树并审阅输出，不将结果加入此分支。
 
-完整研究 README、比较表和纯双拼热力图生成器同样保留源码。它们需要对应的冻结输入和完整版 README，应在具备这些输入的独立研究工作树中运行，不对本分支的精简 README 直接执行。单字评测的字频表、多域赛文正文及其冻结清单仍由调用方提供；源码收录不代表同时携带了这些评测输入。
+完整版 README、历史比较表和评测图集的生成脚本依赖研究工作树中的报告和冻结输入。请在上文的后续研究快照中运行这些脚本。冷存工具、旧版逐键采集与连接评审模块也保留在该快照中。交付分支保留独立的纯双拼热力图导出工具，见[键位图说明](keymaps.md#实现)。单字评测的字频表、多域赛文正文及冻结清单仍由调用方提供。
 
 ## 独立算法回归
 

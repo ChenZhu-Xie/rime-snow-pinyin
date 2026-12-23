@@ -1,8 +1,6 @@
 # librime 1.13.1／1.17.0 候选兼容性
 
-## 另一个 agent 的工作与实际验收
-
-另一个 agent 的补充提交是 `27d592396c2692e4819a93d3f43aec3574ef8bea`，增加 Lua 解释器真实 `_VERSION` 检查和仅允许 Linux Actions 执行的限制。它当时尚未 push，引用的 [48035642438](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48035642438) 是 `cc68cb0` 的进行中运行；其中双内核构建和独立性比较通过，重复全量任务随后取消。该提交已随 `625ad2c` 推送，并由后续真实双内核构建及诊断验证，不能把它当作另一次独立的候选全绿记录。
+## 兼容性基线
 
 首次真正独立的 [十一方案矩阵](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48034847669)在旧内核的六个方案中出现 14 条候选失败。身份锁与哈希见 [Mira 双内核](mira-runtimes.md)。
 
@@ -41,26 +39,8 @@
 
 无形码记录的兜底字也有原生排序差异：新版／旧版分别为「垶」第 1／19、「丌」第 1／85、「傭」第 1／18。测试检查兜底目标仍保留，并保留「刑／欺」明确的匹配位次、英数候选排除和完整补辅路径断言，不要求低频兜底字占同一首位。
 
-## 最终验收
+## 验证范围
 
-公共代理码代码影响多个方案，因此按真实双内核运行全部十一方案；其余纯诊断提交触发的重复全量任务已取消，清韵先用定向补测闭合。
+[首次全量回归](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48047048371)中，旧内核十一套方案的候选测试通过，新内核的冰雪兰道与冰雪兰拼仍有两处测试预期需要校正。校正后的[双版本定向补测](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48048153153)覆盖两套方案的四个任务。完整的初验、补测及历史性能样本见[研究记录](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/28bbd30cfce67f14027329d278610002eeaee734/docs/librime-legacy-compatibility.md)。
 
-- [全量运行 48047048371](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48047048371)，提交 `73cdfc5047bb405d57babd52266967fb5ba10323`：旧内核十一方案常规候选全部通过。新版兰道／兰拼的中间补辅用例失败，随后只校正两份 spec；其余九方案的两版候选全部通过。
-- [兰道／兰拼最终定向补测 48048153153](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48048153153)，提交 `a4190de90c4ed17544f6fb9e2fc4861174c3ac3d`：四项方案／内核候选任务全部通过，运行整体为成功。此提交未改变生产代码，复用全量运行中其余九方案及公共检查的通过项。
-- 因而最终有效覆盖为十一方案 × 两个真实内核，22/22 组常规候选通过；14 条初验失败已闭合，不能把此前的失败运行整体改称成功。最终补测逐任务记录为 `output/legacy-runtime-targeted-final.json`。
-
-全量运行的 10 项双版本简词入口／归属穷举全部通过；脚本／词典、映射生成及三个已获得 runner 的平台检查也通过。全量运行最终为 29 项成功、2 项中间 spec 失败、2 项环境取消，整体为失败，不能与随后成功的定向补测混为同一条全绿运行。逐任务原始状态为 `output/legacy-runtime-full-final.json`。
-
-本轮 macOS ARM 键位图任务未获得 runner，GitHub 注释为「The job was not acquired by Runner of type hosted even after multiple attempts」及 ARM 容量不足；该项未执行代码，状态为取消。键位图 helper、皮肤代码及其生成输入未改变，既有四平台证据来自 [48034847669](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48034847669)，本轮不能将取消项算作通过。
-
-本机验证包括固定 Bun 1.3.14 的 45 项定向回归、纯 Lua 的版本分界／代理码位置与计分／反查标签隔离／部首兜底及固顶用户词边界测试，及工作流静态检查。
-
-## 性能任务超时及完整样本预算核验
-
-全量性能 job 超过 30 分钟总运行上限而取消，没有生成最终 `report.json`；保存的 `latency-48047048371-1` 构件含前十方案完整的 175 个场景，均已测满 200 轮。最后三拼的 10 个场景尚未写入任何样本，没有半轮样本被择优丢弃。三拼由 [48052737101](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/48052737101)单独运行全部 10 个场景，200 轮，运行成功。两次运行间生产 Lua、方案、词典和性能用例未改变，仅候选 spec 有改动。
-
-两份原始 `samples.jsonl` 分别位于 `output/legacy-runtime-latency-partial/`、`output/legacy-runtime-latency-sanpin/`，SHA-256 为 `7b3ded93b2e8c0d178f656364a5c277e5117409bebeabf7de1e27136dcbda705`、`3e37fd44ade83d7e6033e2274136cf76272bd4602cee14a64f9c1fc73459dfc7`。只读恢复脚本 `output/recover-legacy-latency.ts` 流式读取样本，严格核对每场景 200 轮的所有键位、重复／缺失事件、首轮候选和上屏；每个场景只接受一份完整数据，不允许从两份完整测量中择优。分组口径和 nearest-rank 分位数沿用原基准。
-
-合并后为十一方案全部 185 个场景，缺失场景为空；恢复报告 `output/legacy-runtime-latency-recovered.json` 已通过原有 `scripts/check-latency.ts`，`budget.failures` 为空。P50 < 15 ms、P95 < 25 ms、P99 < 50 ms、逐场景及逐键位置 P99 < 50 ms、首轮最大值 < 100 ms 的原门限均未调整。原任务取消前没有落盘的控制请求参考统计、控制台二进制指纹和临时源码指纹不予编造，恢复报告明确标注这些缺失元数据；预算结论来自 Actions 的真实原始测量，不把它改称原全量 job 成功。
-
-后续完整性能 job 的总运行上限改为 45 分钟，为十一方案串行部署及采样预留宿主机余量；不改每轮或逐键性能预算，不重复本轮已完成场景。性能控制台仍固定 librime 1.17.0，不将它表述为旧内核的逐键性能采样。
+候选回归覆盖两个内核。按键延迟仅使用 librime 1.17.0，每场景至少 200 轮。当前[统一预算](../scripts/lib/latency-budget.ts)要求 P50 < 10 ms、P95 < 25 ms、P99 < 50 ms，逐场景及逐键位置 P99 < 50 ms，首轮最大值 < 100 ms。旧报告按当时的预算验收，不能用于证明当前门禁通过。
