@@ -1,5 +1,5 @@
 // Collect actual page/slot evidence for offline holes. Use one isolated deployment per invocation.
-import { Database } from "bun:sqlite";
+import { readRoutes } from "../lib/text-bench-routes";
 import { readFileSync, writeFileSync } from "node:fs";
 import { rootPath } from "../lib/paths";
 import {
@@ -55,7 +55,7 @@ if (Bun.argv[2] === "--merge") {
 }
 const s = ALL_BENCHMARK_SCHEMES.find((x) => x.schemaId === Bun.argv[2]);
 if (!s) throw Error("请指定 schema_id");
-const db = new Database(indexPath(s), { readonly: true });
+const db = readRoutes(indexPath(s));
 const query = db.query<{ code: string }, [string]>(
 	"select code from routes where word=?",
 );

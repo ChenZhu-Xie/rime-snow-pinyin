@@ -1,11 +1,22 @@
 import { test, expect } from "bun:test";
 import { Database } from "bun:sqlite";
-import { mkdtempSync, rmSync, writeFileSync, utimesSync } from "node:fs";
+import {
+	mkdtempSync,
+	renameSync,
+	rmSync,
+	writeFileSync,
+	utimesSync,
+} from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { ALL_BENCHMARK_SCHEMES as schemes } from "./lib/benchmark-schemes";
 import { indexKey } from "./lib/text-bench-index-key";
-import { openRoutes } from "./lib/text-bench-routes";
+import {
+	openRoutes,
+	readRoutes,
+	routesReady,
+	routeLookup,
+} from "./lib/text-bench-routes";
 import { shardKey } from "./lib/text-bench-index";
 
 test("索引只跟随本方案的编码输入和共用词典", () => {
@@ -128,10 +139,9 @@ test("沿用按词索引，仅写入变动行，跨组保序，源库保持可�
 		} finally {
 			second.close();
 		}
-		const db = new Database(file("2"), { readonly: true });
+		const db = readRoutes(file("2"));
 		try {
-			const query =
-				"SELECT code FROM routes INDEXED BY by_word WHERE word='甲' ORDER BY rowid";
+			const query = "SELECT code FROM routes WHERE word='甲' ORDER BY rowid";
 			expect(prior.query(query).values().flat()).toEqual([
 				"f",
 				"a",
@@ -207,9 +217,8 @@ test("同一词减少候选不移动后续词，行号跨越 32 位边界仍有�
 		expect(build("a", false)).toBe(25);
 		keys[20] = "changed";
 		expect(build("b", true)).toBe(1);
-		const db = new Database(
+		const db = readRoutes(
 			join(dir, "snow_slots-" + "b".repeat(32) + ".sqlite"),
-			{ readonly: true },
 		);
 		try {
 			expect(
@@ -224,6 +233,52 @@ test("同一词减少候选不移动后续词，行号跨越 32 位边界仍有�
 		} finally {
 			db.close();
 		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
+test("差异库跨版本保持单层，替换、删除和还原不泄漏旧候选，缺基库重新建库", () => {
+	const dir = mkdtempSync(join(tmpdir(), "bench-overlay-"));
+	const file = (n: number) =>
+		join(dir, "snow_test-" + String(n).repeat(32) + ".sqlite");
+	try {
+		for (const n of [1, 2, 3]) {
+			const w = openRoutes(file(n), dir, "snow_test", ["fixed", "a", "b", "c"]);
+			try {
+				expect(w.incremental).toBe(n !== 1);
+				w.write(0, (put) => {
+					put(n === 2 ? "新" : "旧", "f", 1, "p");
+					if (n !== 2) put("删", "ff", 1, "s");
+				});
+				for (let i = 1; i <= 3; i++)
+					w.write(i, (put) => put("不变", String(i), 1, "p"));
+				w.finish();
+			} finally {
+				w.close();
+			}
+			utimesSync(file(n), 1000 + n, 1000 + n);
+			expect(routesReady(file(n))).toBeTrue();
+			const db = readRoutes(file(n));
+			try {
+				const lookup = routeLookup<{ code: string }>(db);
+				expect(lookup("新").length).toBe(n === 2 ? 1 : 0);
+				expect(lookup("旧").length).toBe(n === 2 ? 0 : 1);
+				expect(lookup("删").length).toBe(n === 2 ? 0 : 1);
+				expect(lookup("不变").map((x) => x.code)).toEqual(["1", "2", "3"]);
+				if (n === 3)
+					expect(db.query("SELECT count(*) FROM main.routes").values()).toEqual(
+						[[0]],
+					);
+			} finally {
+				db.close(true);
+			}
+		}
+		renameSync(file(2), file(4));
+		expect(routesReady(file(3))).toBeTrue();
+		renameSync(file(1), file(5));
+		expect(routesReady(file(3))).toBeFalse();
+		expect(() => readRoutes(file(3))).toThrow("缺少索引基库");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}

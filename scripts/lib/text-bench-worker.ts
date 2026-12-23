@@ -1,6 +1,7 @@
+import { readRoutes, routeLookup } from "./text-bench-routes";
 import { packSentences } from "./text-bench-transfer";
 import { observedRoutes } from "./text-bench-evidence";
-import { Database } from "bun:sqlite";
+import type { Database } from "bun:sqlite";
 import { analyze, type Route } from "./text-bench-solver";
 import { planWords, type Evidence } from "./text-bench-audit";
 import { possibleWord } from "./text-bench-lexicon";
@@ -8,6 +9,7 @@ import { possibleWord } from "./text-bench-lexicon";
 // Keep one connection per worker. The OS shares mapped pages across threads.
 let db: Database | undefined;
 let current: string | undefined;
+let query: (word: string) => Route[];
 const cache = new Map<string, Route[]>();
 const empty: Route[] = [];
 self.onmessage = ({
@@ -19,13 +21,11 @@ self.onmessage = ({
 			db?.close();
 			cache.clear();
 			db = undefined;
-			db = new Database(path, { readonly: true });
+			db = readRoutes(path);
 			db.exec("PRAGMA mmap_size=268435456");
+			query = routeLookup<Route>(db);
 			current = path;
 		}
-		const query = db.query<Route, [string]>(
-			"SELECT code,rank,mode FROM routes WHERE word=? ORDER BY rowid",
-		);
 		const evidence: Evidence = {};
 		const lookup = (word: string) => {
 			const observed = live?.[word] ?? observedRoutes(s.schemaId, word);
@@ -36,7 +36,7 @@ self.onmessage = ({
 			const prior = cache.get(word);
 			if (prior) return prior;
 			if (bits && !possibleWord(bits, word)) return empty;
-			const rows = query.all(word);
+			const rows = query(word);
 			if (rows.length || word.length <= 2) {
 				if (cache.size >= 65536) cache.clear();
 				cache.set(word, rows);

@@ -17,7 +17,7 @@ import {
 } from "./text-bench-solver";
 export { solve, confirms, type Route } from "./text-bench-solver";
 
-import { existsSync } from "node:fs";
+import { routesReady } from "./text-bench-routes";
 import {
 	ALL_BENCHMARK_SCHEMES,
 	suffixOutputCodes,
@@ -131,7 +131,7 @@ export async function prewarm(s: BenchmarkScheme) {
 }
 export async function prepare(s: BenchmarkScheme, report?: BuildListener) {
 	const path = indexPath(s);
-	if (existsSync(path)) return path;
+	if (routesReady(path)) return path;
 	let pending = builds.get(path);
 	if (!pending) {
 		const listeners = new Set<BuildListener>();
@@ -142,7 +142,7 @@ export async function prepare(s: BenchmarkScheme, report?: BuildListener) {
 		};
 		const job = scheduler
 			.run("build", async () => {
-				if (existsSync(path)) return;
+				if (routesReady(path)) return;
 				update("准备词典");
 				console.error("建立离线索引 · " + s.shortName);
 				await compileIndex(s, path, update);
