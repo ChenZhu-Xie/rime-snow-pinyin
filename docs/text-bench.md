@@ -11,7 +11,7 @@ bun scripts/text-bench.ts
 
 ## Windows 快捷启动
 
-已安装 Bun 和脚本依赖后，在仓库根目录用 PowerShell 7 执行 `.\Start-Bench.ps1 editor`，或在任意目录用脚本的完整路径。省略 `editor` 也会在后台启动服务并打开默认浏览器。默认地址为 <http://127.0.0.1:3939/>，重复执行会复用已就绪的服务。网页可以切换「快速估算」和「按赛文核验」，后者需要下文的 librime 环境。
+已安装 PowerShell 7、Bun 和脚本依赖后，在仓库根目录执行 `.\Start-Bench.ps1 editor`，或在任意目录用脚本的完整路径。Windows PowerShell 5.1 会自动调用已安装的 PowerShell 7，并保留服务名、端口和 `-NoOpen` 参数。省略 `editor` 也会在后台启动服务并打开默认浏览器。默认地址为 <http://127.0.0.1:3939/>，重复执行会复用已就绪的服务。网页可以切换「快速估算」和「按赛文核验」，后者需要下文的 librime 环境。
 
 ```powershell
 .\Start-Bench.ps1 editor

@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)]
@@ -10,6 +10,19 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+    # Windows PowerShell parses the whole file before forwarding, so keep its UTF-8 BOM.
+    $pwsh = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $exe = if ($pwsh) { $pwsh.Source } else { Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe' }
+    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+        throw '赛文器需要 PowerShell 7。请安装 PowerShell 7 并将 pwsh.exe 加入 PATH。'
+    }
+    $forward = @('-NoProfile', '-File', $PSCommandPath, $Service, '-Port', $Port)
+    if ($NoOpen) { $forward += '-NoOpen' }
+    & $exe @forward
+    if ($LASTEXITCODE -ne 0) { throw "赛文器启动脚本执行失败（退出码 $LASTEXITCODE）。" }
+    return
+}
 $url = "http://127.0.0.1:$Port/"
 $entry = Join-Path $PSScriptRoot 'scripts\text-bench.ts'
 $logDir = Join-Path $PSScriptRoot 'output\text-bench'
