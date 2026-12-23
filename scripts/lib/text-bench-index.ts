@@ -1,3 +1,4 @@
+import { cachedBlocks, encodingVersion } from "./text-bench-blocks";
 import { indexKey } from "./text-bench-index-key";
 import { Database } from "bun:sqlite";
 import {
@@ -20,7 +21,6 @@ import {
 	occupiedSingleCodes,
 	addTopCandidate,
 	postponedCandidates,
-	type BenchmarkDictionaryEntry,
 } from "./benchmark-ranking";
 import {
 	type BenchmarkScheme,
@@ -31,8 +31,8 @@ import {
 } from "./benchmark-schemes";
 import { rootPath } from "./paths";
 
-function* entries(file: string) {
-	for (const line of readFileSync(rootPath(file), "utf8").split(/\r?\n/)) {
+function* entries(bytes: Buffer) {
+	for (const line of bytes.toString().split(/\r?\n/)) {
 		const entry = parseDictionaryLine(line);
 		if (entry && /^\p{Script=Han}{1,12}$/u.test(entry.word)) yield entry;
 	}
@@ -143,8 +143,7 @@ async function build(s: BenchmarkScheme, dir: string) {
 		readwrite: true,
 	});
 	const fixed = readFixed(s.fixedFile);
-	const singles = [...entries(dictionaries[0])];
-	const occupied = occupiedSingleCodes(s.id, singles);
+
 	try {
 		db.exec(
 			"PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; CREATE TABLE routes(word TEXT, code TEXT, rank INTEGER, mode TEXT)",
@@ -169,34 +168,51 @@ async function build(s: BenchmarkScheme, dir: string) {
 			string,
 			ReturnType<ReturnType<typeof Bun.file>["writer"]>
 		>();
-		function emit(entry: BenchmarkDictionaryEntry) {
-			const groups = new Map<string, string>();
-			for (const g of wordCodes(s.id, entry, occupied, fixed)) {
-				const k = g.code[0];
-				if (!k) continue;
-				groups.set(
-					k,
-					(groups.get(k) ?? "") +
-						"\t" +
-						(isPoppableCode(s.id, g) ? "p" : "s") +
-						g.code,
-				);
-			}
-			for (const [k, codes] of groups) {
+		const stats = cachedBlocks(
+			join(directory, s.schemaId + ".codes.sqlite"),
+			encodingVersion(s, fixed),
+			dictionaries,
+			() =>
+				occupiedSingleCodes(s.id, [
+					...entries(readFileSync(rootPath(dictionaries[0]))),
+				]),
+			(bytes, occupied) => {
+				const result = new Map<string, string[]>();
+				for (const entry of entries(bytes)) {
+					const groups = new Map<string, string>();
+					for (const g of wordCodes(s.id, entry, occupied, fixed)) {
+						const k = g.code[0];
+						if (!k) continue;
+						groups.set(
+							k,
+							(groups.get(k) ?? "") +
+								"\t" +
+								(isPoppableCode(s.id, g) ? "p" : "s") +
+								g.code,
+						);
+					}
+					for (const [k, codes] of groups) {
+						let lines = result.get(k);
+						if (!lines) result.set(k, (lines = []));
+						lines.push(entry.word + "\t" + entry.weight + codes + "\n");
+					}
+				}
+				return result;
+			},
+			(k, data) => {
 				let writer = shards.get(k);
 				if (!writer) {
 					writer = Bun.file(join(dir, String(k.charCodeAt(0)))).writer();
 					shards.set(k, writer);
 				}
-				writer.write(entry.word + "\t" + entry.weight + codes + "\n");
-			}
-		}
-		process.send?.("生成词典编码");
-		for (const e of singles) emit(e);
-		for (const f of dictionaries.slice(1)) {
-			process.send?.("生成编码 · " + f.split(".")[1]);
-			for (const e of entries(f)) emit(e);
-		}
+				writer.write(data);
+			},
+			(file, hits, total) =>
+				process.send?.(file + " · 已复用编码块 " + hits + "/" + total),
+		);
+		console.error(
+			s.shortName + " 已复用编码块 " + stats.hits + "/" + stats.total,
+		);
 		for (const w of shards.values()) await w.end();
 		db.transaction(() => {
 			for (const [word, code] of directOutputCodes(s.id))

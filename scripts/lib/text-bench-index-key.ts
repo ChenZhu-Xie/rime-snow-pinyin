@@ -3,7 +3,7 @@ import type { BenchmarkScheme } from "./benchmark-schemes";
 import { rootPath } from "./paths";
 
 const memo = new Map<string, { stamp: string; digest: string }>();
-function digest(file: string, schema: string) {
+export function digest(file: string, schema: string) {
 	const path = rootPath(file);
 	const st = statSync(path, { bigint: true });
 	const stamp = [st.size, st.mtimeNs, st.ctimeNs, st.ino].join("/");
@@ -32,6 +32,8 @@ export function indexInputs(s: BenchmarkScheme) {
 		"scripts/lib/benchmark-ranking.ts",
 		"scripts/lib/benchmark-schemes.ts",
 		"scripts/lib/text-bench-index.ts",
+		"scripts/lib/text-bench-blocks.ts",
+		"scripts/lib/text-bench-index-key.ts",
 		"scripts/generate_full_benchmark_reports.ts",
 	]);
 	switch (s.soundLayout) {
