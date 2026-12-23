@@ -26,28 +26,30 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 	const content =
 		plan.selected.map((e) => `${e.code}\t${e.word}\t${e.cost}`).join("\n") +
 		"\n";
-	const dir = rootPath("lua/snow/shortcut_owners");
-	mkdirSync(dir, { recursive: true });
-	const file = `${dir}/${schema}.txt`;
-	if (check) {
-		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
-			throw new Error(`${schema}: shortcut owners stale`);
-	} else writeFileSync(file, content);
 	const connectionDir = rootPath("lua/snow/connector_firsts");
-	mkdirSync(connectionDir, { recursive: true });
+
 	const firsts = [...plan.connectorFirsts.values()].sort((a, b) =>
 		a.code.localeCompare(b.code),
 	);
 	const firstsFile = `${connectionDir}/${schema}.txt`;
 	const firstsContent =
 		firsts.map((entry) => `${entry.code}\t${entry.word}`).join("\n") + "\n";
+	if (
+		readFileSync(firstsFile, "utf8").replaceAll("\r\n", "\n") !== firstsContent
+	)
+		throw new Error(
+			`${schema}: connector first choices stale, run bun scripts/generate-connectors.ts --schema=${schema}`,
+		);
+
+	const dir = rootPath("lua/snow/shortcut_owners");
+	const file = `${dir}/${schema}.txt`;
 	if (check) {
-		if (
-			readFileSync(firstsFile, "utf8").replaceAll("\r\n", "\n") !==
-			firstsContent
-		)
-			throw new Error(`${schema}: connector first choices stale`);
-	} else writeFileSync(firstsFile, firstsContent);
+		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
+			throw new Error(`${schema}: shortcut owners stale`);
+	} else {
+		mkdirSync(dir, { recursive: true });
+		writeFileSync(file, content);
+	}
 	console.log(
 		schema,
 		JSON.stringify(

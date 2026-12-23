@@ -56,9 +56,8 @@ for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
 		const report = auditConnectorAllocation(schema);
 		expect(report.indexedNonempty).toBeGreaterThan(0);
 		expect(report.unique441).toBe(441);
-		expect(report.connectionFirsts).toBeGreaterThanOrEqual(
-			report.indexedNonempty,
-		);
+		expect(report.connectionFirsts).toBe(report.indexedNonempty);
+		expect(report.maximumSelectedRank).toBe(1);
 	});
 
 test("穷举三个短入口三词的全部图，保证非空覆盖且唯一首选数达到上限", () => {

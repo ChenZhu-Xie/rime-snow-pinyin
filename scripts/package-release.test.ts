@@ -1,6 +1,12 @@
 import { expect, test } from "bun:test";
 import { strFromU8, unzipSync, zipSync } from "fflate";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT } from "./lib/paths";
@@ -13,7 +19,7 @@ import {
 	splitReleaseFiles,
 	validateInstallation,
 } from "./lib/release-package";
-import { runtimeAssetFiles } from "./lib/runtime-assets";
+import { prepareRuntimeAssets, runtimeAssetFiles } from "./lib/runtime-assets";
 
 const source = collectRimeFiles(ROOT);
 const { main, extra, full } = splitReleaseFiles(source);
@@ -111,6 +117,63 @@ test("主包可独立安装五套方案，extra 只补充六套番外且不覆�
 	// 原有两套经典方案也使用这两份名称带番外前缀的笔画依赖。
 	expect(main["snow_landao_bihua.schema.yaml"]).toBeDefined();
 	expect(main["snow_lanpin_bihua.schema.yaml"]).toBeDefined();
+});
+
+test("三套 21×26 的连接首选索引按方案准备，随 extra 和 full 分发", () => {
+	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+		const path = `lua/snow/connector_firsts/${schema}.txt`;
+		expect(
+			runtimeAssetFiles(ROOT, schema).filter((file) =>
+				file.includes("/connector_firsts/"),
+			),
+		).toEqual([path]);
+		expect(main[path]).toBeUndefined();
+		expect(extra[path]).toBeDefined();
+		expect(full[path]).toBeDefined();
+	}
+	expect(
+		runtimeAssetFiles(ROOT, "snow_lanpin").some((file) =>
+			file.includes("/connector_firsts/"),
+		),
+	).toBe(false);
+});
+
+test("仅缺首选索引时按方案补建，索引齐全时跳过生成", () => {
+	const root = mkdtempSync(join(tmpdir(), "snow-connectors-"));
+	try {
+		for (const dir of [
+			"config",
+			"scripts",
+			"lua/snow/connectors",
+			"lua/snow/connector_firsts",
+		])
+			mkdirSync(join(root, dir), { recursive: true });
+		writeFileSync(
+			join(root, "config/connector-trial.json"),
+			JSON.stringify({ schemas: { snow_hedao: { keys: { b: {} } } } }),
+		);
+		writeFileSync(
+			join(root, "lua/snow/connectors/snow_hedao_b.txt"),
+			"fixture",
+		);
+		const generator = join(root, "scripts/generate-connectors.ts");
+		writeFileSync(
+			generator,
+			`import { writeFileSync } from "node:fs";
+			writeFileSync("lua/snow/connector_firsts/snow_hedao.txt", process.argv[2]);`,
+		);
+		prepareRuntimeAssets(root, "snow_hedao");
+		expect(
+			readFileSync(
+				join(root, "lua/snow/connector_firsts/snow_hedao.txt"),
+				"utf8",
+			),
+		).toBe("--schema=snow_hedao");
+		writeFileSync(generator, 'throw new Error("重复生成")');
+		prepareRuntimeAssets(root, "snow_hedao");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });
 
 test("ZIP 根目录可直接叠加解压，全部索引保留原始内容", () => {
