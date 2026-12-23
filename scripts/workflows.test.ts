@@ -207,10 +207,57 @@ test("主包、extra、完整版及三前端皮肤随八个附件同步到明确
 	expect(workflow).toContain(
 		"cp skins/chaoyue/snow-pinyin-skins-chaoyue.zip .",
 	);
-	expect(workflow).toContain("GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}");
+	const { permissions, jobs } = load(workflow) as any;
+	const fork = "github.repository == 'ChenZhu-Xie/rime-snow-pinyin'";
+	expect(permissions).toEqual({ contents: "read" });
+	expect(jobs.build.permissions).toEqual({ contents: "write" });
+	for (const [name, job] of Object.entries(jobs))
+		if (name !== "build") expect(job).not.toHaveProperty("permissions");
+	expect(jobs.build.if).toBe(fork);
+	expect(jobs.mirror.if).toBe(fork);
+	expect(jobs.mirror.needs).toBe("build");
+	const artifact = "release-packages-${{ github.sha }}";
+	const build = jobs.build.steps;
+	const upload = build.findIndex((step: any) => step.with?.name === artifact);
+	expect(upload).toBeGreaterThan(0);
+	expect(build[upload].uses).toMatch(/^actions\/upload-artifact@/);
+	expect(build[upload].with.overwrite).toBe(true);
+	expect(build[upload].with.path.trim().split("\n")).toEqual([
+		"*.zip",
+		"release-source.txt",
+		"release-sha256.txt",
+	]);
+	expect(build[upload - 1].run).toContain(
+		"bun scripts/publish-gitee-release.ts --check-assets",
+	);
+	expect(build[upload - 1].run).toContain(
+		"sha256sum ./*.zip > release-sha256.txt",
+	);
 	expect(
-		workflow.indexOf("bun scripts/publish-gitee-release.ts"),
-	).toBeGreaterThan(workflow.indexOf('gh release upload "$RELEASE_TAG"'));
+		build.findIndex((step: any) =>
+			step.run?.includes('gh release upload "$RELEASE_TAG"'),
+		),
+	).toBeGreaterThan(upload);
+	const mirror = jobs.mirror.steps;
+	const directory = "output/gitee-release";
+	expect(mirror[0].with["persist-credentials"]).toBe(false);
+	const download = mirror.findIndex(
+		(step: any) => step.with?.name === artifact,
+	);
+	expect(download).toBeGreaterThan(0);
+	expect(mirror[download].uses).toMatch(/^actions\/download-artifact@/);
+	expect(mirror[download].with.path).toBe(directory);
+	const verify = mirror[download + 1];
+	expect(verify["working-directory"]).toBe(directory);
+	expect(verify.run).toContain(
+		'test "$(cat release-source.txt)" = "$GITHUB_SHA"',
+	);
+	expect(verify.run).toContain("sha256sum --strict --check release-sha256.txt");
+	const sync = mirror[download + 2];
+	expect(sync.run).toBe("bun scripts/publish-gitee-release.ts");
+	expect(sync.env.RELEASE_DIRECTORY).toBe(directory);
+	expect(sync.env.GITEE_TOKEN).toBe("${{ secrets.GITEE_TOKEN }}");
+	expect(workflow.match(/secrets\.GITEE_TOKEN/g)).toHaveLength(1);
 	expect(read(".github/workflows/functional.yml")).toContain(
 		"scripts/publish-gitee-release.test.ts",
 	);

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 export const RELEASE_ASSET_NAMES = [
@@ -32,6 +33,19 @@ type Options = {
 	directory?: string;
 	fetcher?: (url: string, init?: RequestInit) => Promise<Response>;
 };
+
+// GitHub 的两种发布入口都上传根目录 *.zip，须在创建或覆盖 Release 前检查完整集合。
+export function checkReleaseAssets(directory: string) {
+	const names = readdirSync(directory).filter((name) => name.endsWith(".zip"));
+	for (const name of names)
+		if (!RELEASE_ASSET_NAMES.includes(name))
+			throw new Error(`意外的发布附件：${name}`);
+	for (const name of RELEASE_ASSET_NAMES) {
+		const file = statSync(resolve(directory, name), { throwIfNoEntry: false });
+		if (!file?.isFile() || !file.size)
+			throw new Error(`发布附件缺失或为空：${name}`);
+	}
+}
 
 export async function publishGiteeRelease({
 	tag,
@@ -164,11 +178,18 @@ export async function publishGiteeRelease({
 	}
 }
 
-if (import.meta.main)
-	await publishGiteeRelease({
-		repository: process.env.GITHUB_REPOSITORY || "",
-		directory: process.env.RELEASE_DIRECTORY,
-		tag: process.env.RELEASE_TAG || "",
-		token: process.env.GITEE_TOKEN || "",
-		githubToken: process.env.GH_TOKEN || "",
-	});
+if (import.meta.main) {
+	const args = process.argv.slice(2);
+	if (args.length === 1 && args[0] === "--check-assets") {
+		checkReleaseAssets(".");
+	} else if (args.length) {
+		throw new Error("仅支持 --check-assets 或无参数同步");
+	} else
+		await publishGiteeRelease({
+			repository: process.env.GITHUB_REPOSITORY || "",
+			directory: process.env.RELEASE_DIRECTORY,
+			tag: process.env.RELEASE_TAG || "",
+			token: process.env.GITEE_TOKEN || "",
+			githubToken: process.env.GH_TOKEN || "",
+		});
+}

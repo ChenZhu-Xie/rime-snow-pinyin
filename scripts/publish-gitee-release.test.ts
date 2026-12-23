@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+	checkReleaseAssets,
 	publishGiteeRelease,
 	RELEASE_ASSET_NAMES,
 } from "./publish-gitee-release";
@@ -107,6 +108,23 @@ function fixture(
 		uploaded,
 	};
 }
+
+test("GitHub 发布前只接受完整的八个非空 ZIP，允许同目录保留构建记录", () => {
+	const {
+		args: { directory },
+	} = fixture();
+	writeFileSync(join(directory, "release-source.txt"), "test");
+	checkReleaseAssets(directory);
+	const extra = join(directory, "other.zip");
+	writeFileSync(extra, "unrelated");
+	expect(() => checkReleaseAssets(directory)).toThrow("other.zip");
+	rmSync(extra);
+	const full = join(directory, "snow-pinyin-full.zip");
+	writeFileSync(full, "");
+	expect(() => checkReleaseAssets(directory)).toThrow("snow-pinyin-full.zip");
+	rmSync(full);
+	expect(() => checkReleaseAssets(directory)).toThrow("snow-pinyin-full.zip");
+});
 
 test("新发布复用 GitHub 元数据，八个同批附件全部上传并下载核验", async () => {
 	const { args, calls, github, uploaded } = fixture();

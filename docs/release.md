@@ -41,6 +41,10 @@ bun scripts/package-release.ts
 
 标签推送及手动指定 `release_tag` 的发布流程均将同一批八个 ZIP 上传到 GitHub `ChenZhu-Xie/rime-snow-pinyin` 与 Gitee `xie-chenzhu/rime-snow-pinyin`，其中包含新增的完整版。GitHub 仍使用工作流自带的 `GITHUB_TOKEN`；Gitee 使用本 fork 的 Actions secret `GITEE_TOKEN`，需具备目标仓库 Release 与附件的读写权限。未配置时发布明确失败，不静默跳过 Gitee。
 
+发布工作流默认只有仓库内容读取权限，仅 `build` 任务可写 GitHub Release。上传前核对八个 ZIP 的文件名和大小，保留 `release-packages-<构建提交 SHA>` 构件，内含同批 ZIP、`release-source.txt` 和 `release-sha256.txt`。独立的 `mirror` 任务从同一次运行下载该构件，核对构建提交和 SHA-256 后，仅在同步步骤使用 `GITEE_TOKEN`。
+
+若 GitHub 已发布而 Gitee 同步失败，先排除故障，再在原运行中只重跑失败的 `mirror` 任务。该任务会先下载 GitHub 全部八个附件与构件逐项比对，全部一致后才修改 Gitee。若构件已过期或该标签的附件已被后续发布替换，停止重试旧批次，先核实最新发布记录和两端附件。
+
 Gitee 复用 GitHub Release 的标签、标题和正文；不存在则创建，已存在则更新并只替换同名附件，保留其他附件和 Release。标签须按原流程推送到两端，手动重建附件不移动标签。GitHub 上传成功后调用 `bun scripts/publish-gitee-release.ts`，从 GitHub Release 读取元数据，上传当前构建的同一批文件并下载核对 SHA-256。
 
 手动发布的 `skip_macos_validation` 默认关闭，仅在用户明确豁免时启用。启用后功能门禁只省略 macOS 桌面与皮肤验证，Windows、Linux、十一套方案双内核候选、性能、鸿蒙及交叉内核门禁继续执行，三个平台 helper 仍从本次源码编译。发布说明须记录豁免，不能宣称 macOS 验证通过。
