@@ -81,6 +81,7 @@ export type Progress = {
 	id: string;
 	name: string;
 	phase: "waiting" | "building" | "running" | "done";
+	detail?: string;
 	score?: Omit<Result, "sentences" | "evidence">;
 };
 
@@ -95,7 +96,30 @@ const scheduler = new BenchScheduler({
 	build: builders,
 	native: concurrency("BENCH_ENGINES", threads),
 });
-const builds = new Map<string, Promise<void>>();
+type BuildListener = (phase: Progress["phase"], detail?: string) => void;
+const builds = new Map<
+	string,
+	{ job: Promise<void>; listeners: Set<BuildListener>; detail?: string }
+>();
+export function prebuildIndexes(
+	list: readonly BenchmarkScheme[],
+	busy: () => boolean,
+) {
+	const remaining = [...list];
+	async function step() {
+		if (!remaining.length) return;
+		if (!busy() && scheduler.canPrebuild()) {
+			const scheme = remaining.shift()!;
+			try {
+				await prepare(scheme);
+			} catch (e) {
+				console.warn(scheme.shortName + " 后台建库失败", e);
+			}
+		}
+		if (remaining.length) setTimeout(step, 2000).unref();
+	}
+	setTimeout(step, 5000).unref();
+}
 export async function prewarm(s: BenchmarkScheme) {
 	await warmEngine(s.schemaId, (task) =>
 		scheduler.run("native", async () => {
@@ -105,26 +129,37 @@ export async function prewarm(s: BenchmarkScheme) {
 		}),
 	);
 }
-export async function prepare(
-	s: BenchmarkScheme,
-	report?: (phase: Progress["phase"]) => void,
-) {
+export async function prepare(s: BenchmarkScheme, report?: BuildListener) {
 	const path = indexPath(s);
 	if (existsSync(path)) return path;
-	report?.("waiting");
 	let pending = builds.get(path);
 	if (!pending) {
-		pending = scheduler
+		const listeners = new Set<BuildListener>();
+		const update = (detail: string) => {
+			const state = builds.get(path);
+			if (state) state.detail = detail;
+			for (const notify of listeners) notify("building", detail);
+		};
+		const job = scheduler
 			.run("build", async () => {
 				if (existsSync(path)) return;
-				report?.("building");
-				console.error("首次建立离线索引 · " + s.shortName);
-				await compileIndex(s, path);
+				update("准备词典");
+				console.error("建立离线索引 · " + s.shortName);
+				await compileIndex(s, path, update);
 			})
 			.finally(() => builds.delete(path));
+		pending = { job, listeners };
 		builds.set(path, pending);
 	}
-	await pending;
+	if (report) {
+		pending.listeners.add(report);
+		report(pending.detail ? "building" : "waiting", pending.detail);
+	}
+	try {
+		await pending.job;
+	} finally {
+		if (report) pending.listeners.delete(report);
+	}
 	return path;
 }
 
@@ -215,7 +250,9 @@ export async function benchmark(
 		selected.map(async (s) => {
 			const report = (phase: Progress["phase"], score?: Progress["score"]) =>
 				progress?.({ id: s.schemaId, name: s.shortName, phase, score });
-			const path = await prepare(s, report);
+			const path = await prepare(s, (phase, detail) =>
+				progress?.({ id: s.schemaId, name: s.shortName, phase, detail }),
+			);
 			// Fast estimates use all observations. During an audit nativeEvidence
 			// reuses the same cache, but only for words in this request's plan.
 			const cached: Evidence = limit ? {} : cachedWords(s.schemaId, text);

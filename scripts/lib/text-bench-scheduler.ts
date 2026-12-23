@@ -117,6 +117,14 @@ export class BenchScheduler {
 		if (performance.now() - initialAt >= 100) refresh();
 		this.timer.unref();
 	}
+	canPrebuild() {
+		return (
+			!this.busy &&
+			!this.waiting &&
+			this.ceiling >= 2 &&
+			freemem() >= 8 * 2 ** 30
+		);
+	}
 	nativeSlots() {
 		// A short first solve can complete before the first 400 ms sample.
 		if (this.previous === initial) {
@@ -154,6 +162,15 @@ export class BenchScheduler {
 				this.limits,
 				this.active.resident,
 			);
+			// A running compiler's allocated pages already reduce freemem. Keep
+			// one small foreground solve moving even near the build reservation.
+			if (
+				kind === "solve" &&
+				this.active.build &&
+				!this.active.solve &&
+				freemem() >= 3 * 2 ** 30
+			)
+				room.solve = Math.max(room.solve, 1);
 			while (room.slots > 0 && room[kind] > 0 && this.queues[kind].length) {
 				room.slots--;
 				room[kind]--;

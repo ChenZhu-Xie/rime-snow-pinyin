@@ -1,3 +1,4 @@
+import { indexKey } from "./text-bench-index-key";
 import { Database } from "bun:sqlite";
 import {
 	mkdirSync,
@@ -6,6 +7,7 @@ import {
 	renameSync,
 	rmSync,
 	statSync,
+	readdirSync,
 } from "node:fs";
 import { join } from "node:path";
 import {
@@ -35,47 +37,76 @@ function* entries(file: string) {
 		if (entry && /^\p{Script=Han}{1,12}$/u.test(entry.word)) yield entry;
 	}
 }
+
 const directory = rootPath("output", "text-bench");
 export function indexPath(s: BenchmarkScheme) {
-	const files = [
-		...dictionaries,
-		"snow_shenyun_common.yaml",
-		"snow_liandao_common.yaml",
-		"snow_huandao.schema.yaml",
-		"snow_sipin.schema.yaml",
-		"snow_qingyun.schema.yaml",
-		"snow_lanpin.schema.yaml",
-		"snow_landao_chaifen.dict.yaml",
-		"snow_bushou.dict.yaml",
-		"snow_bihua.dict.yaml",
-		"snow_qingyun.dict.yaml",
-		"config/shengbi-shortcuts.json",
-		"config/shenyun-21x21-mapping.json",
-		"config/shenyun-21x26-mapping.json",
-		"docs/shenyun-10aaf1dda23f-mapping.json",
-		"lua/snow/radical_jiandao.txt",
-		"lua/snow/radical_sipin.txt",
-		"scripts/data/legacy-schemes/3658e22/schemas/snow_sanpin.schema.yaml",
-		"scripts/lib/algebra.ts",
-		"scripts/固顶编译器.ts",
-		s.fixedFile,
-		s.schemaId + ".schema.yaml",
-		"scripts/lib/benchmark-ranking.ts",
-		"scripts/lib/benchmark-schemes.ts",
-		"scripts/lib/text-bench-index.ts",
-		"scripts/generate_full_benchmark_reports.ts",
-	];
-	const stamp = files.map((f) => {
-		const st = statSync(rootPath(f));
-		return [st.size, st.mtimeMs];
-	});
 	return join(
 		directory,
-		s.schemaId + "-" + Bun.hash(JSON.stringify(stamp)).toString(16) + ".sqlite",
+		s.schemaId + "-" + indexKey(s, dictionaries) + ".sqlite",
 	);
 }
+// A shard's input includes all its competitors, in their original order.
+export function shardKey(
+	key: string,
+	raw: Buffer,
+	fixed: ReadonlyMap<string, { word: string }>,
+	ranking: string,
+) {
+	const owners = [...fixed]
+		.filter(([code]) => code.startsWith(key))
+		.map(([code, { word }]) => [code, word]);
+	return new Bun.CryptoHasher("sha256")
+		.update(JSON.stringify([key, ranking, owners]))
+		.update(raw)
+		.digest("hex");
+}
+export function attachPrevious(db: Database, dir: string, schema: string) {
+	const files = readdirSync(dir)
+		.filter(
+			(n) =>
+				n.startsWith(schema + "-") &&
+				/^[a-f0-9]{32}\.sqlite$/.test(n.slice(schema.length + 1)),
+		)
+		.map((name) => join(dir, name))
+		.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+	for (const file of files) {
+		try {
+			const old = new Database(file, { readonly: true });
+			try {
+				if (!old.query("SELECT digest,lo,hi FROM shards LIMIT 1").get())
+					continue;
+			} finally {
+				old.close();
+			}
+			db.run("ATTACH DATABASE ? AS prior", [file]);
+			return true;
+		} catch {
+			continue;
+		}
+	}
+	return false;
+}
+export function copyShard(db: Database, digest: string) {
+	const range = db
+		.query<{ lo: number; hi: number }, [string]>(
+			"SELECT lo,hi FROM prior.shards WHERE digest=?",
+		)
+		.get(digest);
+	if (!range) return false;
+	const { lo, hi } = range;
+	const copied = db.run(
+		"INSERT INTO main.routes SELECT word,code,rank,mode FROM prior.routes WHERE rowid BETWEEN ? AND ? ORDER BY rowid",
+		[lo, hi],
+	);
+	if (copied.changes !== hi - lo + 1) throw Error("旧索引分组不完整");
+	return true;
+}
 // Partition by first key. Every prefix that can postpone a candidate is in the same partition.
-export async function compileIndex(s: BenchmarkScheme, path = indexPath(s)) {
+export async function compileIndex(
+	s: BenchmarkScheme,
+	path = indexPath(s),
+	progress?: (detail: string) => void,
+) {
 	mkdirSync(directory, { recursive: true });
 	const dir = mkdtempSync(join(directory, "build-"));
 	const file = join(dir, "words.sqlite");
@@ -83,10 +114,18 @@ export async function compileIndex(s: BenchmarkScheme, path = indexPath(s)) {
 	try {
 		const proc = Bun.spawn(
 			[process.execPath, import.meta.path, s.schemaId, dir],
-			{ stdout: "inherit", stderr: "inherit" },
+			{
+				stdout: "inherit",
+				stderr: "inherit",
+				ipc(message: unknown) {
+					if (typeof message === "string") progress?.(message);
+				},
+			},
 		);
 		if ((await proc.exited) !== 0)
 			throw Error(s.shortName + " 离线索引构建失败");
+		if (indexPath(s) !== path)
+			throw Error(s.shortName + " 建库期间输入变化，请重启服务后重试");
 		renameSync(file, path);
 	} finally {
 		rmSync(dir, {
@@ -110,6 +149,21 @@ async function build(s: BenchmarkScheme, dir: string) {
 		db.exec(
 			"PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=FILE; CREATE TABLE routes(word TEXT, code TEXT, rank INTEGER, mode TEXT)",
 		);
+		db.exec(
+			"CREATE TABLE shards(digest TEXT PRIMARY KEY,lo INTEGER,hi INTEGER)",
+		);
+		const reuse = attachPrevious(db, directory, s.schemaId);
+		const ranking = new Bun.CryptoHasher("sha256")
+			.update(readFileSync(import.meta.path))
+			.update(readFileSync(rootPath("scripts/lib/benchmark-ranking.ts")))
+			.digest("hex");
+		const last = () =>
+			db
+				.query<{ n: number }, []>(
+					"SELECT coalesce(max(rowid),0) AS n FROM main.routes",
+				)
+				.get()!.n;
+		const record = db.prepare("INSERT INTO shards VALUES(?,?,?)");
 		const insert = db.prepare("INSERT INTO routes VALUES (?, ?, ?, ?)");
 		const shards = new Map<
 			string,
@@ -137,8 +191,12 @@ async function build(s: BenchmarkScheme, dir: string) {
 				writer.write(entry.word + "\t" + entry.weight + codes + "\n");
 			}
 		}
+		process.send?.("生成词典编码");
 		for (const e of singles) emit(e);
-		for (const f of dictionaries.slice(1)) for (const e of entries(f)) emit(e);
+		for (const f of dictionaries.slice(1)) {
+			process.send?.("生成编码 · " + f.split(".")[1]);
+			for (const e of entries(f)) emit(e);
+		}
 		for (const w of shards.values()) await w.end();
 		db.transaction(() => {
 			for (const [word, code] of directOutputCodes(s.id))
@@ -155,10 +213,27 @@ async function build(s: BenchmarkScheme, dir: string) {
 							: "s",
 				);
 		})();
+		let completed = 0,
+			reused = 0;
 		for (const key of shards.keys()) {
-			const lines = readFileSync(join(dir, String(key.charCodeAt(0))), "utf8")
-				.trimEnd()
-				.split("\n");
+			process.send?.(
+				"首键分组 " +
+					++completed +
+					"/" +
+					shards.size +
+					" · 已复用 " +
+					reused +
+					" 组",
+			);
+			const raw = readFileSync(join(dir, String(key.charCodeAt(0))));
+			const digest = shardKey(key, raw, fixed, ranking);
+			const lo = last() + 1;
+			if (reuse && copyShard(db, digest)) {
+				record.run(digest, lo, last());
+				reused++;
+				continue;
+			}
+			const lines = raw.toString().trimEnd().split("\n");
 			const top = new Map<string, { word: string; weight: number }[]>();
 			for (const line of lines) {
 				const [word, weight, ...codes] = line.split("\t");
@@ -200,7 +275,13 @@ async function build(s: BenchmarkScheme, dir: string) {
 							insert.run(word, a.code, a.rank, a.mode);
 				}
 			})();
+			record.run(digest, lo, last());
 		}
+		record.finalize();
+		process.send?.("建立查询索引 · 复用 " + reused + "/" + shards.size + " 组");
+		console.error(
+			s.shortName + " 已复用 " + reused + "/" + shards.size + " 个首键分组",
+		);
 		db.exec("CREATE INDEX by_word ON routes(word)");
 		insert.finalize();
 	} finally {

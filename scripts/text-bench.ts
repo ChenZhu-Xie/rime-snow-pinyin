@@ -8,6 +8,7 @@ import {
 	resolveSchemes,
 	prepare,
 	prewarm,
+	prebuildIndexes,
 	threads,
 	builders,
 } from "./lib/text-bench";
@@ -24,6 +25,7 @@ const { values, positionals } = parseArgs({
 		json: { type: "boolean" },
 		"rime-words": { type: "string" },
 		prewarm: { type: "string" },
+		prebuild: { type: "string", default: "all" },
 	},
 });
 if (values["rime-words"] !== undefined)
@@ -95,6 +97,14 @@ if (command === "prepare") {
 					values.prewarm === "all"
 						? schemes.map((s) => s.id)
 						: values.prewarm.split(/[,，、]/),
+				);
+	const prebuild =
+		values.prebuild === "off"
+			? []
+			: resolveSchemes(
+					values.prebuild === "all"
+						? ["四拼", "莲道", ...schemes.map((s) => s.id)]
+						: values.prebuild!.split(/[,，、]/),
 				);
 	enableResidentEngines();
 	let active = 0;
@@ -203,6 +213,7 @@ if (command === "prepare") {
 		},
 	});
 	console.log("冰雪赛文评测 " + server.url);
+	prebuildIndexes(prebuild, () => active > 0);
 	for (const s of warm)
 		void prewarm(s).then(
 			() => console.log(s.shortName + " 核验预热完成"),

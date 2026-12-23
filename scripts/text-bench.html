@@ -498,14 +498,14 @@
         const items = [...states.values()];
         const building = items
           .filter((x) => x.phase === "building")
-          .map((x) => x.name);
+          .map((x) => x.name + (x.detail ? "（" + x.detail + "）" : ""));
         const waiting = items.filter((x) => x.phase === "waiting").length;
         const done = items.filter((x) => x.phase === "done").length;
         const running = items.filter((x) => x.phase === "running").length;
         $("status").textContent = [
           "已完成 " + done + " / " + schemes.length,
           running ? "并行评测 " + running + " 套" : "",
-          building.length ? "正在建库 " + building.join("、") : "",
+          building.length ? "正在建库 " + building.join("、") + "，首次可能需要几分钟，建好后可复用" : "",
           waiting ? "等待索引 " + waiting + " 套" : "",
           ((performance.now() - start) / 1000).toFixed(1) + " 秒",
         ]

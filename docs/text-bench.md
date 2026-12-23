@@ -65,7 +65,9 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes �
 
 冻结词表由 `scripts/data/text-bench-probes.json` 枚举目标，原生采集器自动枚举编码。2026-12-20 使用小狼毫 0.17.4 空库与 [Linux librime 1.17.0 核验](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/50517300495) 交叉检查五套方案的 122 个输入，首页候选和实测路径一致。本轮另用本机空白词库核验冰雪鹤道「万元」「像这样」和冰雪四拼「佣金费率」，扩展后的清单共六套方案。下载最新工作流的 `text-bench-probes` 构件并解压后，运行 `bun scripts/experiments/freeze-text-bench-words.ts <解压目录>` 生成 `scripts/data/text-bench-words.tsv`。词表是冻结快照，词典或候选规则变化后需重采。个人词库和自定义补丁不参与核验。
 
-首次使用会按宿主机的空闲 CPU 和内存并行建库，建议机器人上线前用 `prepare` 预热。索引放在 `output/text-bench/`，每套可能占数百 MB，生成时需额外临时空间和数 GB 内存。按源码、词典和配置的大小及修改时间区分缓存，更新输入后重启服务。建库在子进程中按首键分批处理，查询时只取当前赛文的候选，不保存用户赛文。
+服务监听 5 秒后默认后台逐套预建 SQLite 索引，先冰雪四拼、冰雪莲道，再检查其余方案。每次启动下一套前检查前台请求、调度器和宿主机资源，空闲时至少有 2 个可用核和 8 GiB 空闲内存才启动，每隔 2 秒再检查。已有索引直接跳过。前台请求同一方案时共用在建任务，已启动的建库不会被中断。可用 `serve --prebuild 四拼,莲道` 只预建常用方案，或用 `serve --prebuild off` 关闭。机器人上线前如需保证全部就绪，请先运行 `prepare`。原生引擎预热另由 `--prewarm` 控制。
+
+索引放在 `output/text-bench/`，每套可能占数百 MB，生成时需额外临时空间和数 GB 内存。更新输入后重启服务。缓存按各方案实际依赖的文件内容区分，只改时间戳不会重建。共享词典变动会影响所有使用它的方案。建库仍会扫描词典、生成编码和写出新库，按首键比较候选、顺序及固顶归属，复用未变分组的排名。旧库缺少分组信息时首次更新需完整计算。查询只取当前赛文的候选，不保存用户赛文。
 
 ## 并行与进度
 
@@ -85,7 +87,7 @@ bun scripts/text-bench.ts run --file scripts/text-bench-example.txt --schemes �
 
 赛文器、5500 字、35752 字和生产单字评测的冰雪方案共用 `output/rime-deployments/` 下的编译快照。首次仍需完整部署。按方案和输入指纹区分版本，启动时复制到私有目录，逐文件校验摘要，通过后跳过重复部署。快照缺失或校验不通过时重新部署。候选会话、用户目录和正式回放保持隔离。长文只展开语料中的词和全部占码单字，单字评测仅在编码只服务一个目标字时允许命中后提前停止翻页，获胜的选重路径仍须实按确认。
 
-网页按完成顺序更新分数，最终回放按选中顺序排列。普通 JSON 客户端无需改动。设置请求头 `Accept: application/x-ndjson` 可逐行读取 `progress` 事件和最终 `result`，失败时收到 `error`。进度中的 `phase` 依次可能为等待索引、建库、评测、完成（`waiting`、`building`、`running`、`done`）。
+网页按完成顺序更新分数，最终回放按选中顺序排列。普通 JSON 客户端无需改动。设置请求头 `Accept: application/x-ndjson` 可逐行读取 `progress` 事件和最终 `result`，失败时收到 `error`。进度中的 `phase` 依次可能为等待索引、建库、评测、完成（`waiting`、`building`、`running`、`done`）。建库期间可选的 `detail` 显示当前阶段、首键分组进度及复用数。
 
 ## 机器人接入
 
