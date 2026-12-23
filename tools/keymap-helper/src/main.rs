@@ -1409,7 +1409,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(count, 9);
+        assert_eq!(count, 11); // 九套布局，加上莲道、鹮道的暗色版本。
     }
 
     #[test]
