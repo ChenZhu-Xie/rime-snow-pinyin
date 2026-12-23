@@ -65,9 +65,19 @@ bun scripts/experiments/benchmark-multidomain.ts --check output/ckt-v6-multidoma
 
 相对最初设计的明确限制：健康与科技中包含学术摘要，法律是考试案例，餐饮与旅行偏服务对话，叙事来自考试正文。未使用专门的翻译平行语料，但百科等文本的原生语言未逐条确认，因此不能宣称已经严格证明翻译比例低于 10%。领域标签存在交叉；抽样不是现实输入占比估计，后续需要按领域和文体做敏感性分析。
 
+## 多域评测入口
+
+在评测机的仓库根目录运行 `pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1`。当前默认最多并行三个工作进程，结果写入 `output/ckt-v6-multidomain-v2/`。除下列十套冰雪方案，还包括声笔小鹤和使用静态码表的小鹤音形。十一套 Rime 方案需独立回放。
+
+引擎依次查找 `RIME_DLL`、仓库下的 `output/bench-transfer/engine/rime.dll` 和小狼毫安装记录。共享数据优先使用 `RIME_SHARED_DATA`，省略时使用 DLL 同目录下的 `data/`。请确认该目录含 `essay.txt`，并确保数据与引擎版本匹配。显式路径无效时会在采集前停止，避免误用另一套安装。相对路径以启动目录为准。
+
 ## 十方案运行与结果使用
 
-在另一台 PC 的仓库根目录运行 `pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1`。默认串行，使用转移好的独立 librime DLL；不依赖前台安装的 Snow，不调用 Mira，不操作键位图。确认 `output/bench-transfer/engine/rime.dll` 和 `data/essay.txt` 存在。可用 `RIME_DLL`、`RIME_SHARED_DATA` 显式指定同版本引擎。不要运行旧十二方案总调度器。
+复现原十方案串行批次时显式指定范围、并发数和输出目录。已有结果的输入指纹发生变化时请另选目录。
+
+```powershell
+pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1 -Parallelism 1 -OutputBase output/ckt-v6-multidomain-v1 -Schemes "sipin,oc21-shape,oc21-tone,qingyun,rc26-shape,rc26-tone,liandao,huandao,classic-shape,classic-tone"
+```
 
 输出 `output/ckt-v6-multidomain-v1/`，只运行冰雪四拼、冰雪兰道、冰雪兰拼、冰雪清韵、冰雪鹤道、冰雪鹤拼、冰雪莲道、冰雪鹮道、冰雪键道、冰雪三拼。计算口径保持先最少选重再最少按键，计实际边界、末段确认、选重与翻页；使用同一枚举算法，不宣称穷尽所有可能路径。长文保持词模式；此前单字清韵的单字模式要求不套用到长文。
 

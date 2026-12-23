@@ -34,6 +34,8 @@ Mira 的方案与候选回归只在 GitHub Actions 的隔离环境运行。本�
 
 CKT 研究脚本优先使用各自已有的位置参数或 `--benchmark`，省略时可用 `CKT_BENCHMARK_ROOT` 指向可信的评测仓库。这些脚本会加载该仓库的 `tools/` 代码。复算当前布局时，`replay-current-layout-benchmark.ts` 仍以传入的 HTML 所在目录为评测仓库，`CKT_FROZEN_RIME_DIR` 可另行指定含 `snow_pinyin.base.dict.yaml` 和 `rime-stroke/stroke.dict.yaml` 的冻结目录。旧批次摘要核对默认使用当前仓库，可给 `audit-current-5500-baselines.ts` 传第三个位置参数指定原工作树。
 
+冰雪鹮道的 `scripts/experiments/extract-huandao-r11.py` 优先从第一个位置参数指定的评测仓库读取 `a7_CKT_R11.html`，省略参数时使用 `CKT_BENCHMARK_ROOT`。单独提取时在当前工作目录的 `output/` 写入解压数据与所选记录。多域采集的引擎路径及十方案复现参数见[多域评测说明](multidomain-corpus.md#多域评测入口)。
+
 小鹤音形评测优先使用入口支持的 `--source-dir` 或 `--flypy-dir`，其次读取 `FLYPY_SOURCE_DIR`，再查找 Program Files 和 LocalAppData 下的 `WindInput/data_custom`。首次解码需用 `FLYPY_WDAT_DUMP` 指定可信的官方工具文件，支持 `--wdat-dump` 的入口以命令行参数为准。单字和长文评测命中已有排名缓存时无需解码。
 
 在仓库根目录运行 `node --test scripts/research/*.test.js`。两项参考模型比对需要设置 `CKT_BENCHMARK_ROOT`，并在该仓库内备有角色表、模型代码和 `research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json`。未设置时跳过这两项。

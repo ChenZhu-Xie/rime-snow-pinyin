@@ -1,7 +1,15 @@
 """Bounded-memory gzip extraction and selective JSON decoding; no candidate expansion."""
 from pathlib import Path
-import base64,gzip,io,json,mmap,re,hashlib,sys
-src=Path(sys.argv[1] if len(sys.argv)>1 else r'D:\C2D\Desktop\Code\Lua\inputMethod\shuangpin-layout-benchmark')/'a7_CKT_R11.html'
+import argparse,base64,gzip,io,json,mmap,os,re,hashlib
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("benchmark", nargs="?", default=os.environ.get("CKT_BENCHMARK_ROOT"))
+benchmark = parser.parse_args().benchmark
+if not benchmark or not benchmark.strip():
+    parser.error("请传入评测仓库目录或设置 CKT_BENCHMARK_ROOT")
+src = Path(benchmark).resolve() / "a7_CKT_R11.html"
+if not src.is_file():
+    parser.error(f"找不到 R11 图集文件 {src}")
 dest=Path('output/r11-payload.json')
 dest.parent.mkdir(parents=True,exist_ok=True)
 raw=src.read_bytes(); a=raw.index(b'<script id="payload"'); a=raw.index(b'>',a)+1; b=raw.index(b'</script>',a)
