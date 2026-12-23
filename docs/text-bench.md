@@ -9,6 +9,19 @@ bun scripts/text-bench.ts
 
 打开 <http://127.0.0.1:3939/>，填入示例或粘贴赛文，勾选方案后评测。可用 `serve --port 3940` 更换端口，或用 `just text-bench` 启动。页面按句分组，共享原文的列位置，默认显示实际连打，可切换为含段尾确认的分段核算。可导出等宽文本和完整 JSON。文本中的 `_` 表示确认空格，大写计 Shift，`[2]`、`[3]`、`[8]`、`[9]`、`[0]` 表示第二至第六候选的选择键。标点在本仓回放中用于定位。
 
+## Windows 快捷启动
+
+已安装 Bun 和脚本依赖后，在仓库根目录用 PowerShell 7 执行 `.\Start-Bench.ps1 editor`，或在任意目录用脚本的完整路径。省略 `editor` 也会在后台启动服务并打开默认浏览器。默认地址为 <http://127.0.0.1:3939/>，重复执行会复用已就绪的服务。网页可以切换「快速估算」和「按赛文核验」，后者需要下文的 librime 环境。
+
+```powershell
+.\Start-Bench.ps1 editor
+.\Start-Bench.ps1 status
+.\Start-Bench.ps1 logs
+.\Start-Bench.ps1 stop
+```
+
+加 `-NoOpen` 只启动服务。端口冲突时可用 `-Port 3940`，查看状态、日志或停止时也带上相同端口。`stop` 只停止由本仓库启动脚本拉起的服务。
+
 ## 本地命令
 
 ```sh
