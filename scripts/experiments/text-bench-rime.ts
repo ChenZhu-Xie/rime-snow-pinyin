@@ -18,7 +18,7 @@ const resident = Bun.argv.includes("--resident");
 if (!/^snow_[a-z]+$/.test(schema)) throw Error("未知方案");
 let requests: Requests = resident ? {} : await Bun.stdin.json();
 if (!resident) {
-	const { dictionaries } = await import("../generate_full_benchmark_reports");
+	const { dictionaries } = await import("../lib/benchmark-dictionary");
 	const { expandRequests } = await import("../lib/text-bench-expand");
 	const lines: string[] = [];
 	for (const file of dictionaries.slice(1)) {

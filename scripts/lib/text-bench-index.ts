@@ -13,7 +13,7 @@ import {
 	dictionaries,
 	parseDictionaryLine,
 	readFixed,
-} from "../generate_full_benchmark_reports";
+} from "./benchmark-dictionary";
 import {
 	wordCodes,
 	occupiedSingleCodes,

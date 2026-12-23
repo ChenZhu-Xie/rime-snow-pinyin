@@ -35,7 +35,7 @@ export function indexInputs(s: BenchmarkScheme) {
 		"scripts/lib/text-bench-routes.ts",
 		"scripts/lib/text-bench-blocks.ts",
 		"scripts/lib/text-bench-index-key.ts",
-		"scripts/generate_full_benchmark_reports.ts",
+		"scripts/lib/benchmark-dictionary.ts",
 	]);
 	switch (s.soundLayout) {
 		case "oc21":

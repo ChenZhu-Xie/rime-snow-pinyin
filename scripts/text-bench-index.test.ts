@@ -30,6 +30,9 @@ test("索引只跟随本方案的编码输入和共用词典", () => {
 			.map((s) => s.schemaId)
 			.sort();
 	expect(affected("dict")).toHaveLength(10);
+	expect(affected("scripts/generate_full_benchmark_reports.ts")).toEqual([]);
+	expect(affected("scripts/lib/benchmark-replay.ts")).toEqual([]);
+	expect(affected("scripts/lib/benchmark-dictionary.ts")).toHaveLength(10);
 	expect(affected("snow_hepin.fixed.txt")).toEqual(["snow_hepin"]);
 	expect(affected("snow_shenyun_common.yaml")).toEqual([
 		"snow_hedao",

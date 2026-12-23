@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { dictionaries, readFixed } from "../generate_full_benchmark_reports";
+import { dictionaries, readFixed } from "./benchmark-dictionary";
 import { ALL_BENCHMARK_SCHEMES, directOutputCodes } from "./benchmark-schemes";
 import { observedWords } from "./text-bench-evidence";
 import { buildLexicon } from "./text-bench-lexicon";

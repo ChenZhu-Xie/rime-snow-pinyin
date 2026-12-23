@@ -501,10 +501,14 @@
           .map((x) => x.name + (x.detail ? "（" + x.detail + "）" : ""));
         const waiting = items.filter((x) => x.phase === "waiting").length;
         const done = items.filter((x) => x.phase === "done").length;
-        const running = items.filter((x) => x.phase === "running").length;
+        const running = items.filter((x) => x.phase === "running" && !x.detail).length;
+        const checking = items
+          .filter((x) => x.phase === "running" && x.detail)
+          .map((x) => x.name + "（" + x.detail + "）");
         $("status").textContent = [
           "已完成 " + done + " / " + schemes.length,
           running ? "并行评测 " + running + " 套" : "",
+          checking.join("、"),
           building.length ? "正在建库 " + building.join("、") + "，首次可能需要几分钟，建好后可复用" : "",
           waiting ? "等待索引 " + waiting + " 套" : "",
           ((performance.now() - start) / 1000).toFixed(1) + " 秒",

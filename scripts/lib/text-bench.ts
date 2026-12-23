@@ -272,6 +272,12 @@ export async function benchmark(
 			let totalFresh = 0;
 			while (Object.keys(pass.requests).length) {
 				const words = Object.keys(pass.requests);
+				progress?.({
+					id: s.schemaId,
+					name: s.shortName,
+					phase: "running",
+					detail: `按赛文核验 · 本批 ${words.length} 词，已查 ${checked.length} 词`,
+				});
 				const { evidence, fresh } = await nativeEvidence(
 					s.schemaId,
 					pass.requests,

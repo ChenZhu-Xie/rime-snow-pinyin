@@ -3,7 +3,7 @@ import {
 	dictionaries,
 	parseDictionaryLine,
 	readFixed,
-} from "../generate_full_benchmark_reports";
+} from "./benchmark-dictionary";
 import { ALL_BENCHMARK_SCHEMES } from "./benchmark-schemes";
 import { occupiedSingleCodes, wordCodes } from "./benchmark-ranking";
 import { rootPath } from "./paths";
