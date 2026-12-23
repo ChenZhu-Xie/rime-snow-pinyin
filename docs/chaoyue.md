@@ -14,9 +14,9 @@ bun scripts/package-chaoyue.ts
 
 默认写入 `output/snow-pinyin-chaoyue.zip`，可传入其他输出路径。脚本只打包受 Git 跟踪的资源和部件反查依赖，排除本机用户词典、缓存、自定义补丁和桌面键位图 helper。打包前、压缩后分别检查注册文件、正式方案名单、方案依赖、词典分包和外部 YAML 引用；缺文件时中止。
 
-把 ZIP 传到鸿蒙设备，在超越输入法的方案导入入口选择整个 ZIP，选择「冰雪拼音」家族并重新部署，再选择需要的方案。不要给 ZIP 再套一层目录，也不要按主题包导入。内置 `themes/default` 由超越提供；七款冰雪主题另行下载 `snow-pinyin-skins-chaoyue.zip`，通过「主题」入口导入，见[皮肤说明](chaoyue-skins.md)。冰雪一拼仍需要并击键盘支持，普通触屏键盘不能因此获得并击能力。
+把 ZIP 传到鸿蒙设备，在超越输入法的方案导入入口选择整个 ZIP，选择「冰雪拼音」家族并重新部署，再选择需要的方案。不要给 ZIP 再套一层目录，也不要按主题包导入。内置 `themes/default` 由超越提供；九款冰雪主题另行下载 `snow-pinyin-skins-chaoyue.zip`，通过「主题」入口导入，见[皮肤说明](chaoyue-skins.md)。冰雪一拼仍需要并击键盘支持，普通触屏键盘不能因此获得并击能力。
 
-`info.yaml` 版本读取唯一版本来源 `lua/snow/snow.lua`。`default.yaml` 模板位于 `config/chaoyue/default.yaml`，当前 `config_version` 为 `2026-12-11-3`，高于本次记录中的旧手工包 `2026-12-11-2` 及官方共享文件 `2025-02-24`。以后更改全局配置时同步提高该配置版本；它不替代方案发布版本。正式方案名单复用 `scripts/ci-scope.ts`，原生选单热键复用 `snow_schema_menu_default_patch.yaml`。
+`info.yaml` 版本读取唯一版本来源 `lua/snow/snow.lua`。`default.yaml` 模板位于 `config/chaoyue/default.yaml`，当前 `config_version` 为 `2026-12-21-1`，高于本次记录中的旧手工包 `2026-12-11-2` 及官方共享文件 `2025-02-24`。以后更改全局配置时同步提高该配置版本；它不替代方案发布版本。简繁状态由选单保存，使用与主题按键和方案一致的 `traditionalization`。正式方案名单复用 `scripts/ci-scope.ts`，原生选单热键复用 `snow_schema_menu_default_patch.yaml`。
 
 这些注册文件只进入专用包，不应复制到桌面通用包或仓库根目录覆盖用户的全局配置。上述命令生成结构检查用的源码包，不含预编译表。正式 Release 使用云端验证工作流产生的预编译包，不能用源码包替代。
 

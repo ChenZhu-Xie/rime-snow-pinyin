@@ -12,7 +12,7 @@
 
 ## 冰雪兰道与冰雪兰拼
 
-- 经典冰雪键道、冰雪三拼保留经典编码、二简先行与630二字词合同；通用资格与功能偏好修复覆盖八套双拼，并按经典实码重生成、独立验证。五套 21×21 的单字 `[` 统一使用待确认「是→上」、补辅撤销与顶屏，不接入原生学习，不接入六套现行布局的易记跨标准码让位名单，见 [docs/easy-shortcuts.md](docs/easy-shortcuts.md)。
+- 经典冰雪键道、冰雪三拼保留经典编码与二简先行规则。`# 630` 段包含 105 个声辅单字位和 525 个声辅辅词位，经典两套的声辅辅只选二字词，无合格候选时留空。通用资格与功能偏好修复覆盖八套双拼，并按经典实码重生成、独立验证。五套 21×21 的单字 `[` 统一使用待确认「是→上」、补辅撤销与顶屏，不接入原生学习，不接入六套现行布局的易记跨标准码让位名单，见 [docs/easy-shortcuts.md](docs/easy-shortcuts.md)。
 
 - 两个生产方案共用冻结的 `10aaf1dda23f` 无调 21×21 布局，形辅序 `12/231/23`、调辅序 `12/213/21`，SS／SSB／SBB 联合唯一去重。来源、空桶与验证见 [docs/landao.md](docs/landao.md)；更改映射时同步固顶、简码归属、自适应「×是」、部件提示、字位导航、键位图和候选测试。
 
@@ -31,7 +31,7 @@
 
 ## 五辅键语义
 
-- 五套 21×21 方案的「声辅」统一为 105 个声辅单字。道系列取首位形辅，拼系列优先取一至四声，轻声键在轻声字和点起笔字间联合择优，无合格调读的槽按同键首笔补齐；冰雪兰道、冰雪兰拼、冰雪莲道先分「声辅辅」再分 SS／SSB；二字词优先，冰雪兰拼空槽允许通用三四字词按声₁调₂调₃补位，排除的／了结尾，所有三键简词唯一归属。经典两套保留各自的二简先行与630二字词合同，通用资格和功能偏好修复按经典实码重生成。一简字及声笔字在其他单字路径让位；简词仅在声声空桶四码及更长补辅路径让位，标准四码二字词及其补辅保留。少量经过审阅、稳定且高频的标点快捷入口可以让标准路径让位，名单由 `scripts/generate-easy-shortcuts.ts` 生成，见 [docs/easy-shortcuts.md](docs/easy-shortcuts.md)。生成、选词、空槽与字表见 [docs/shengbi.md](docs/shengbi.md)。
+- 五套 21×21 方案的「声辅」统一为 105 个声辅单字。道系列取首位形辅，拼系列优先取一至四声，轻声键在轻声字和点起笔字间联合择优，无合格调读的槽按同键首笔补齐；冰雪兰道、冰雪兰拼、冰雪莲道先分「声辅辅」再分 SS／SSB；二字词优先，冰雪兰拼空槽允许通用三四字词按声₁调₂调₃补位，排除的／了结尾，所有三键简词唯一归属。经典两套先分二简词，再分声辅辅二字词，通用资格和功能偏好修复按经典实码重生成。一简字及声笔字在其他单字路径让位；简词仅在声声空桶四码及更长补辅路径让位，标准四码二字词及其补辅保留。少量经过审阅、稳定且高频的标点快捷入口可以让标准路径让位，名单由 `scripts/generate-easy-shortcuts.ts` 生成，见 [docs/easy-shortcuts.md](docs/easy-shortcuts.md)。生成、选词、空槽与字表见 [docs/shengbi.md](docs/shengbi.md)。
 
 - 机器可读映射必须分开命名：`shapeKeysByMeaning` 始终按“折、横、撇、竖、点”排列，`toneKeysByTone` 始终按“一、二、三、四、轻”排列；禁止使用无语义的 `slotKeys`，也不要用 `auxiliaryKeys` 表示有序映射。
 - 单字分配只用上游本字本读音的一字词权重，声笔系列频率仅作历史参考。一简不加功能倍率；五套21×21统一按一简→声辅→普通声韵二码分配，声辅同频按前置→自由位置→后置排序，有限位置偏好与读音边界见 `docs/fixed-vocabulary.md`。
@@ -125,7 +125,7 @@ bun run --cwd scripts check:format    # 检查格式
 | `export-character-codes.ts [输出文件]` | 冰雪四拼单字评测码表，需联网下载大字集拼音 | `output/character-codes.tsv` |
 | `export-word-codes.ts [输出目录]` | 离线模拟冰雪四拼动态码长，导出评测与大竹查询码表 | `output/word-codes/` 下的 `simulated.txt`、`dazhu.txt` |
 | `generate-yipin-tests.ts [输出文件]` | 从 `data/yipin-syllables.tsv` 每组固定取首条生成音节测试 | `output/yipin-tests.yaml.snippet`；审阅后合入 spec，不覆盖功能测试 |
-| `align-fixed-with-sipin.ts [--check]` | 八套双拼单字统一按通用资格与上游本读音权重独立生成，一简不加功能倍率，其余简字保留有限功能偏好；声笔频率仅作参考，经典两套保留二简词与 630 词语合同 | 更新八份 `snow_*.fixed.txt`；`--check` 只校验，不写文件 |
+| `align-fixed-with-sipin.ts [--check]` | 八套双拼单字统一按通用资格与上游本读音权重独立生成，一简不加功能倍率，其余简字保留有限功能偏好；声笔频率仅作参考，经典两套二简词先行，声辅辅最多分配 525 个二字词 | 更新八份 `snow_*.fixed.txt`；`--check` 只校验，不写文件 |
 | `generate-shenyun-hints.ts [--check]` | 按当前词典、声韵映射与固顶首选生成冰雪鹤道、冰雪鹤拼、冰雪鹮道的单键声声空桶提示；词典或固顶表更新后重跑 | `lua/snow/shenyun_hints.lua`；`--check` 只校验，不写文件 |
 
 词典和辅助码生成默认更新仓库产物，审阅时可指定临时输出路径，如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；指定 `--output-dir` 后诊断文件也放在该目录的 `diff/`。注音逻辑集中在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 配置词语读音修正，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 的完整词库。

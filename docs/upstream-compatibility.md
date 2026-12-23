@@ -1,8 +1,31 @@
-# 上游快捷键与旧固顶迁移
+# 原有五套方案升级与旧固顶迁移
+
+## 升级前先核对
+
+下表的比较基线为上游 `ec256a5` 为基线。升级前先在旧版执行用户资料同步，再备份整个 Rime 用户目录，保留原方案包、个人补丁和词库。用同一来源、同一次发布的方案与公共文件一起部署。若旧补丁指定了笔画棱镜、拆分词典或整张按键表，请先在副本中核对下表。
+
+| 方案 | 对既有用法的影响 | 升级时检查 |
+| --- | --- | --- |
+| 冰雪键道 | 二简和三码固顶重新分配。例如 `ba` 的固顶首项由「不能」变为「办」。 | 检查形辅、笔画反查和个人固顶。 |
+| 冰雪三拼 | 一、二、三、四、轻声的调键从 `v i u o a` 变为 `i v u a o`。字母保留码也有变化。 | 按新调键核对旧码。当前 `zaa` 固顶「在建」，`zao` 固顶「资料」。 |
+| 冰雪一拼 | 方括号默认用于以词定字。新增方案专属固顶。 | 习惯方括号翻页时可用下文补丁。仅恢复翻页可在个人补丁的 `patch` 下设置 `key_binder/bracket_paging: true`。 |
+| 冰雪四拼、冰雪清韵 | 部分「×是」词退出固顶表，专属固顶库名保持不变。 | 参照[自适应追加「是」](adaptive-append-shi.md)核对常用组合。 |
+
+固顶表的首项只描述内置表。删除某个固顶码后，词典或其他输入路径仍可能提供该词。冰雪键道、冰雪三拼、冰雪一拼的 `menu/alternative_select_keys` 均由 `null` 改为 `_23890`。冰雪键道、冰雪三拼的半角标点配置将 `;`、`/` 分别映射到「的」「了」，`|`、`\` 分别映射到「；」「、」。
+
+### 旧补丁引用的依赖
+
+| 补丁所用方案 | 引用位置 | 旧值 | 新值 |
+| --- | --- | --- | --- |
+| 冰雪键道 | `stroke/prism` | `snow_jiandao_bihua` | `snow_landao_bihua` |
+| 冰雪三拼 | `stroke/prism` | `snow_jiandao_bihua` | `snow_lanpin_bihua` |
+| 冰雪键道 | `translator/shape_elements` | `snow_jiandao_chaifen` | `snow_landao_chaifen` |
+
+只在个人补丁实际覆盖这些字段时修改。若原有 `snow_jiandao_bihua.custom.yaml` 同时供两套方案使用，分别核对后将需要的设置合入 `snow_landao_bihua.custom.yaml` 和 `snow_lanpin_bihua.custom.yaml`。这些依赖还供其他方案使用，重新部署后也要核对受影响方案的笔画反查。主方案仍叫 `snow_jiandao` 和 `snow_sanpin`，请保持各自的主补丁文件名。
 
 ## 按方案恢复编辑键
 
-以下补丁以 rimeinn/rime-snow-pinyin 的 ec256a5 为准。它只改所选方案的按键，保留当前布局、标点、候选和学习库。默认不加载。修改前先备份自己的补丁和用户目录。
+以下可选补丁恢复所列快捷键，当前编码、标点、选重键、固顶和词库保持不变。默认不加载。
 
 以冰雪键道为例，在 Rime 用户目录的 `snow_jiandao.custom.yaml` 中写入以下内容，再重新部署。已有 `patch` 时只合并其中的引用，避免重复定义。已有自定义 `key_binder/bindings` 时先核对，它会与本补丁的整张绑定表冲突。
 
@@ -34,4 +57,4 @@ bun scripts/migrate-user-fixed.ts review snow_sanpin "D:\backup\snow_sanpin.user
 bun scripts/migrate-user-fixed.ts convert snow_sanpin "D:\backup\review.tsv" "D:\backup\snow_sanpin.user_fixed.tsv"
 ```
 
-4. 先备份目标环境。在个人方案补丁的 `patch` 下设置 `translator/fixed_export_dir: "D:/backup"` 并部署，避免交换文件与实时镜像同名互相覆盖。选择「并集导入」，再触发「导入固顶」。导入前会备份当前增量，备份失败即中止。并集保留未列出的编码，**列出的每个码会按文件内容重设整槽**，要保留的原有候选也须列入。导入后逐码确认，再移除临时目录设置并部署。需要回滚时使用导入前备份恢复旧状态。
+4. 先备份目标环境。在个人方案补丁的 `patch` 下设置 `translator/fixed_export_dir: "D:/backup"` 并部署，避免交换文件与实时镜像同名互相覆盖。按 `F4` 进入「方案选项」，查看「固顶文件位置」。箭头左侧是当前目录，若指定目录在右侧，先切换到该目录。选择「并集导入」，再触发「导入固顶」。导入前会备份当前增量，备份失败即中止。并集保留未列出的编码，**列出的每个码会按文件内容重设整槽**，要保留的原有候选也须列入。导入后逐码确认，再移除临时目录设置并部署。需要回滚时使用导入前备份恢复旧状态。
