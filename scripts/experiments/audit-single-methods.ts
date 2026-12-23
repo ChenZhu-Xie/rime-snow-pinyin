@@ -6,9 +6,9 @@ import { join, resolve } from "node:path";
 import { deserialize } from "bun:jsc";
 import { createHash } from "node:crypto";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const out = "output/ckt61-single-methods";
 mkdirSync(out, { recursive: true });
 const families = [

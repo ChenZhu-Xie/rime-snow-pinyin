@@ -4,9 +4,9 @@ import { deserialize, serialize } from "bun:jsc";
 import { prepare } from "./ckt61-stream";
 import { selectableAba, progressive } from "./ckt-common-audit";
 const id = process.argv[2] || "rc26-shape",
-	benchmark =
-		process.argv[3] ||
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+	benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		process.argv[3],
+	);
 const out = `output/ckt-equivalence/${id}`;
 mkdirSync(out, { recursive: true });
 const file = ["rc26-shape", "rc26-tone", "huandao"].includes(id)

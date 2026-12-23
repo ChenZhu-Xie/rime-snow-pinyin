@@ -8,8 +8,7 @@ import { readShapeCodes } from "../固顶编译器";
 import { loadAuxiliarySemantics } from "../lib/auxiliary-semantics";
 import { ckt61StandardCodes } from "../lib/benchmark-schemes";
 import { samecolContract } from "./ckt61-samecol-contract";
-const benchmark =
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 const c21 = process.argv.includes("--2121");
 const id = c21 ? "liandao" : "huandao";
 const capacity = c21 ? "21x21" : "21x26";

@@ -6,9 +6,9 @@ const {
 	prependAba,
 	priority,
 } = require("../research/ckt52-aba");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const scorer = require(path.join(root, "tools/score_completion_ckt_v4")),
 	v52 = require(path.join(root, "tools/score_ckt_v52"));
 const model = withAbaPriority(path.join(root, "tools/ckt_v4_model.js"));

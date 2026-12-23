@@ -3,9 +3,9 @@
 // examples: other rows' motor ties cannot change whether/when they leave.
 const fs = require("node:fs"),
 	path = require("node:path");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const scorer = require(path.join(root, "tools/score_completion_ckt_v4")),
 	model = require(path.join(root, "tools/ckt_v4_model")),
 	v52 = require(path.join(root, "tools/score_ckt_v52"));

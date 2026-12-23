@@ -1,6 +1,12 @@
 "use strict";
 const { chromium } = require("../node_modules/playwright-core");
 (async () => {
+	const url = require("node:url").pathToFileURL(
+		require("node:path").join(
+			require("../lib/benchmark-input-paths.js").benchmarkRoot(),
+			"a7_CKT_R11.html",
+		),
+	);
 	const browser = await chromium.launch({
 		headless: true,
 		executablePath:
@@ -9,10 +15,10 @@ const { chromium } = require("../node_modules/playwright-core");
 	});
 	try {
 		const page = await browser.newPage();
-		await page.goto(
-			"file:///D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/a7_CKT_R11.html",
-			{ waitUntil: "domcontentloaded", timeout: 120000 },
-		);
+		await page.goto(url.href, {
+			waitUntil: "domcontentloaded",
+			timeout: 120000,
+		});
 		page.on("pageerror", (e) => console.error("PAGE ERROR", e.message));
 		await page.waitForFunction(
 			() =>

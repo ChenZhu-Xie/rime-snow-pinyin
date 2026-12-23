@@ -4,9 +4,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { abaCode } = require("../research/ckt61-aba.js");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const normal = "output/ckt61-aba/templates/rc26-shape.compact.bin",
 	out = "output/ckt52-aba";
 mkdirSync(out, { recursive: true });

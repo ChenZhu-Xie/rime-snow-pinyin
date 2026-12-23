@@ -211,8 +211,7 @@ if (process.argv.includes("--prepare")) {
 	const inputHash = hash(file);
 	d = null;
 	Bun.gc(true);
-	const bench =
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+	const bench = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 	const w = launch(join(out, "scorer.exe"), [
 		file,
 		join(bench, "tools/ckt_v4_upstream_role_tables.json"),

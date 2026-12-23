@@ -266,10 +266,13 @@ for (const file of [
 		if (/^[a-z]{1,4}$/u.test(code))
 			add(sbxh, text, code, "声笔发布码表（选重可达性未实测）");
 const flypy = meta.schemes.findIndex((s: { id: string }) => s.id === "flypy");
-const flypyRoot = "C:/Program Files/WindInput/data_custom/schemas/flypy";
+const flypyRoot = join(
+	require("./lib/benchmark-input-paths.js").flypySourceDirectory(),
+	"schemas/flypy",
+);
 const binary = join(flypyRoot, "00_xh.wdat");
 const dump = spawnSync(
-	"D:/C2D/Temp/WindInput-v0.130.1/wind_input/target/release/examples/wdat_dump.exe",
+	require("./lib/benchmark-input-paths.js").wdatDumpPath(),
 	[binary],
 	{ encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
 );

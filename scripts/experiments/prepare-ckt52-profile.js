@@ -2,9 +2,9 @@
 const fs = require("node:fs"),
 	path = require("node:path"),
 	crypto = require("node:crypto");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const output = path.resolve("output/ckt61-current/profile-rust");
 fs.mkdirSync(path.join(output, "src"), { recursive: true });
 const source = path.join(

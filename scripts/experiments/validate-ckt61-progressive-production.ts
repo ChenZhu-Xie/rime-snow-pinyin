@@ -3,9 +3,9 @@ import { resolve, join } from "node:path";
 import { selectableAba, progressive } from "./ckt-common-audit";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const { loadMotor } = require("../research/ckt_v6_motor_adapter.js");
-const root =
-		process.argv[2] ||
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		process.argv[2],
+	),
 	file = "output/ckt61-progressive/inputs/rc26-shape.sbs.json";
 const options = {
 	algorithm: "progressive",

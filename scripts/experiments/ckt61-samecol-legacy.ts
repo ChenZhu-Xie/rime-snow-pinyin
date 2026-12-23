@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-const root = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 const out = "output/ckt61-samecol-v7";
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const exp = require(join(root, "tools/explore_toned_2126.js"));

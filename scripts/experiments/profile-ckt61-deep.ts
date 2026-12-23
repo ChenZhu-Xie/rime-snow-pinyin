@@ -6,9 +6,9 @@ import { resolve, join } from "node:path";
 import { deserialize } from "bun:jsc";
 import { createHash } from "node:crypto";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root =
-	process.argv.slice(2).find((a) => !a.startsWith("--")) ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv.slice(2).find((a) => !a.startsWith("--")),
+);
 const out = "output/ckt61-progressive/deep-profile",
 	native = `${out}/native`;
 mkdirSync(`${native}/src`, { recursive: true });

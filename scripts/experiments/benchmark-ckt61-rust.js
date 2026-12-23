@@ -5,9 +5,9 @@ const fs = require("node:fs"),
 	assert = require("node:assert/strict");
 const { launch } = require("./benchmark-ckt61-resident");
 const { SCHEMES } = require("../research/ckt_v6_production");
-const benchmark =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const out = "output/ckt61-rust",
 	templates = "output/ckt61-base99/templates";
 fs.mkdirSync(out, { recursive: true });

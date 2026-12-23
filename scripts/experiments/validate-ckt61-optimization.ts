@@ -4,9 +4,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const root =
-	process.argv.slice(2).find((a) => !a.startsWith("--")) ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv.slice(2).find((a) => !a.startsWith("--")),
+);
 const out = "output/ckt61-progressive/optimization-v3";
 mkdirSync(out, { recursive: true });
 const a = "abcdefghijklmnopqrstuvwxyz";

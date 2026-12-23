@@ -5,9 +5,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { rootPath } from "../lib/paths";
-const benchmark =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const id = "T2126-QAZ7-M15-RP34-ER";
 const sourceFile = join(benchmark, "a7_CKT_R11.html");
 const bytes = readFileSync(sourceFile);

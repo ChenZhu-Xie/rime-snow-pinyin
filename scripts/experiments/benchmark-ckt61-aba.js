@@ -4,9 +4,9 @@ const fs = require("node:fs"),
 	cp = require("node:child_process"),
 	assert = require("node:assert/strict");
 const { launch } = require("./benchmark-ckt61-resident");
-const root =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const out = "output/ckt61-aba",
 	alpha = "abcdefghijklmnopqrstuvwxyz",
 	layout = { initial: alpha, final: alpha };

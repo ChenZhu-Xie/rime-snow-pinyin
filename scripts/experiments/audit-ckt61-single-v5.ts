@@ -19,7 +19,7 @@ const id = process.argv[2] || "rc26-shape",
 		process.env.CKT61_SINGLE_OUTPUT || "output/ckt61-prediction-audit/v5",
 	),
 	input = `output/ckt61-progressive/inputs/${id}.sbs.json`,
-	root = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+	root = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 mkdirSync(out, { recursive: true });
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const preparing = process.argv.includes("--prepare"),

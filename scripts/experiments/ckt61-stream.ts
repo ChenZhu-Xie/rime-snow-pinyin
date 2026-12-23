@@ -464,10 +464,10 @@ export function prepare(file: string, benchmark: string) {
 	};
 }
 if (import.meta.main) {
-	const [
-		file,
-		benchmark = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
-	] = process.argv.slice(2);
+	const [file, benchmarkArg] = process.argv.slice(2);
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		benchmarkArg,
+	);
 	const start = performance.now(),
 		worker = prepare(file, benchmark);
 	Bun.gc(true);

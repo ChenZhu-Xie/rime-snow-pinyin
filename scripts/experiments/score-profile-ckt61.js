@@ -9,9 +9,9 @@ const contract = require("../data/ckt61-contract.json");
 const root = path.resolve(__dirname, "../.."),
 	out = path.join(root, "output/ckt61-current");
 fs.mkdirSync(out, { recursive: true });
-const benchmark =
-	process.argv[2] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[2],
+);
 const identity = {
 	initial: "abcdefghijklmnopqrstuvwxyz",
 	final: "abcdefghijklmnopqrstuvwxyz",

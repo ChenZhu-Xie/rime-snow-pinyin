@@ -30,6 +30,14 @@ Mira 的方案与候选回归只在 GitHub Actions 的隔离环境运行。本�
 
 完整研究 README、比较表和纯双拼热力图生成器同样保留源码。它们需要对应的冻结输入和完整版 README，应在具备这些输入的独立研究工作树中运行，不对交付分支的精简 README 直接执行。单字评测的字频表、多域赛文正文及其冻结清单仍由调用方提供；源码收录不代表同时携带了这些评测输入。
 
+## 外部评测输入
+
+CKT 研究脚本优先使用各自已有的位置参数或 `--benchmark`，省略时可用 `CKT_BENCHMARK_ROOT` 指向可信的评测仓库。这些脚本会加载该仓库的 `tools/` 代码。复算当前布局时，`replay-current-layout-benchmark.ts` 仍以传入的 HTML 所在目录为评测仓库，`CKT_FROZEN_RIME_DIR` 可另行指定含 `snow_pinyin.base.dict.yaml` 和 `rime-stroke/stroke.dict.yaml` 的冻结目录。旧批次摘要核对默认使用当前仓库，可给 `audit-current-5500-baselines.ts` 传第三个位置参数指定原工作树。
+
+小鹤音形评测优先使用入口支持的 `--source-dir` 或 `--flypy-dir`，其次读取 `FLYPY_SOURCE_DIR`，再查找 Program Files 和 LocalAppData 下的 `WindInput/data_custom`。首次解码需用 `FLYPY_WDAT_DUMP` 指定可信的官方工具文件，支持 `--wdat-dump` 的入口以命令行参数为准。单字和长文评测命中已有排名缓存时无需解码。
+
+在仓库根目录运行 `node --test scripts/research/*.test.js`。两项参考模型比对需要设置 `CKT_BENCHMARK_ROOT`，并在该仓库内备有角色表、模型代码和 `research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json`。未设置时跳过这两项。
+
 ## 可选的龙码工作簿适配器
 
 通用脚本、方案生成、发布和归档文本解析不依赖 `xlsx`。只有 `longma-workbook` 适配器需要单独安装的旧版工作簿读取器。该依赖保留在研究目录的独立锁文件中，隔离安装没有修复旧版本自身的安全问题。只在隔离的研究环境中处理可信来源的工作簿，不要用它打开外部未知文件。

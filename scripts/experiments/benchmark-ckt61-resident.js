@@ -7,10 +7,7 @@ const fs = require("node:fs"),
 const { ALPHABET } = require("../research/ckt61-template.js");
 const { pathCost, searchParameters } = require("../research/ckt61-core.js");
 const contract = require("../data/ckt61-contract.json");
-const root = path.resolve(__dirname, "../.."),
-	benchmark =
-		process.argv[2] ||
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const root = path.resolve(__dirname, "../..");
 const out = path.resolve(
 	process.env.CKT61_BENCH_OUTPUT || path.join(root, "output/ckt61-speed"),
 );
@@ -79,6 +76,9 @@ function stats(values) {
 	};
 }
 async function main() {
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		process.argv[2],
+	);
 	const referenceCosts = {};
 	for (const id of ["classic-shape", "classic-tone"]) {
 		if (base99) {

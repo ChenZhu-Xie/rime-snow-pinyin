@@ -5,8 +5,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { ckt61ErrorProfile } from "./ckt61-error-profile";
 const { launch } = require("./benchmark-ckt61-resident.js");
-const benchmark =
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 const exe = resolve("output/ckt61-speed/rust-target/release/ckt61-stream.exe");
 const alpha = "abcdefghijklmnopqrstuvwxyz",
 	layout = { initial: alpha, final: alpha };

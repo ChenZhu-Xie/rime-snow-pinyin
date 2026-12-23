@@ -25,7 +25,8 @@ function parseArgs(argv) {
 	}
 	if (!args.html) {
 		args.html = path.resolve(
-			"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/a7_CKT_R11.html",
+			require("../lib/benchmark-input-paths.js").benchmarkRoot(),
+			"a7_CKT_R11.html",
 		);
 	}
 	args.tau = args.tau ? Number(args.tau) : 600;
@@ -485,12 +486,12 @@ async function run() {
 	const page = loadPage(args.html);
 	const data = page.data;
 
-	const strokeFile =
-		"D:/C2D/Documents/rime-snow-pinyin/rime-stroke/stroke.dict.yaml";
+	const frozenRoot =
+		process.env.CKT_FROZEN_RIME_DIR || path.resolve(__dirname, "../..");
+	const strokeFile = path.join(frozenRoot, "rime-stroke/stroke.dict.yaml");
 	const stroke = strokeOptions(strokeFile);
 
-	const dictFile =
-		"D:/C2D/Documents/rime-snow-pinyin/snow_pinyin.base.dict.yaml";
+	const dictFile = path.join(frozenRoot, "snow_pinyin.base.dict.yaml");
 	const pinyinMap = new Map(data.pinyin.map((p, i) => [p, i]));
 	const multiwords = extractMultiwords(
 		dictFile,

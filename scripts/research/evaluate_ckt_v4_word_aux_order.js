@@ -17,8 +17,6 @@ const {
 	physicalShape,
 } = require("./auxiliary_semantics.js");
 
-const DEFAULT_BENCHMARK =
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const DEFAULT_CASES = [
 	{
 		id: "gen0107-p5-f1h-11_13-d2-f25_26-d3-f4_22-d4-f11_13",
@@ -529,7 +527,9 @@ function evaluateCase(context, specification) {
 function main() {
 	const args = parseArgs(process.argv.slice(2));
 	const repo = path.resolve(__dirname, "../..");
-	const benchmark = path.resolve(args.benchmark || DEFAULT_BENCHMARK);
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		args.benchmark,
+	);
 	const html = path.resolve(
 		args.html || path.join(benchmark, "a7_CKT_R11.html"),
 	);

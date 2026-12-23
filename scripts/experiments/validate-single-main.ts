@@ -5,7 +5,7 @@ import { resolve, join } from "node:path";
 import { RimeCandidateOracle } from "../lib/rime-candidate-oracle";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const id = process.argv[2] || "rc26-shape",
-	root = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
+	root = require("../lib/benchmark-input-paths.js").benchmarkRoot(),
 	out = resolve("output/ckt61-single-main");
 mkdirSync(out, { recursive: true });
 const old = JSON.parse(

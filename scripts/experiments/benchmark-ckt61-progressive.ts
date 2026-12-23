@@ -3,9 +3,9 @@ import { resolve, join } from "node:path";
 import { deserialize, serialize } from "bun:jsc";
 const { launch } = require("./benchmark-ckt61-resident.js");
 const scheme = process.argv[2] || "rc26-shape";
-const benchmark =
-	process.argv[3] ||
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	process.argv[3],
+);
 const out = "output/ckt61-progressive";
 mkdirSync(out, { recursive: true });
 const file = existsSync(`output/ckt61-aba/${scheme}.json`)

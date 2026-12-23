@@ -20,7 +20,7 @@ const baselinePolicy = c21
 	? { word2: "21", word3: "231", word4: "14" }
 	: { word2: "21", word3: "12", word4: "23" };
 const args = [
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
+	require("../lib/benchmark-input-paths.js").roleTablePath(),
 	"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
 	"scripts/data/ckt61-search-approximation.json",
 ];

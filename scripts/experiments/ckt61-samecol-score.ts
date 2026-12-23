@@ -41,7 +41,7 @@ const originalId = c21 ? "liandao" : "huandao";
 if (c21 || corrected) {
 	const control = launch(exe, [
 		`output/ckt61-progressive/inputs-v7/${originalId}.sbs.json`,
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
+		require("../lib/benchmark-input-paths.js").roleTablePath(),
 		"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
 		"scripts/data/ckt61-search-approximation.json",
 	]);
@@ -67,7 +67,7 @@ if (c21 || corrected) {
 }
 const worker = launch(exe, [
 	`${out}/atomic-input.json`,
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark/tools/ckt_v4_upstream_role_tables.json",
+	require("../lib/benchmark-input-paths.js").roleTablePath(),
 	"output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json",
 	"scripts/data/ckt61-search-approximation.json",
 ]);

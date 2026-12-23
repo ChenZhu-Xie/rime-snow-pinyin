@@ -23,11 +23,11 @@ const {
 const contract = JSON.parse(
 	readFileSync(rootPath("scripts/data/ckt61-contract.json"), "utf8"),
 );
-const [
-	id,
-	outputArg = "output/ckt61-static-v1",
-	benchmark = "D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark",
-] = process.argv.slice(2);
+const [id, outputArg = "output/ckt61-static-v1", benchmarkArg] =
+	process.argv.slice(2);
+const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+	benchmarkArg,
+);
 const scheme = ALL_BENCHMARK_SCHEMES.find((s) => s.id === id);
 if (!scheme || ["sipin", "qingyun"].includes(id))
 	throw Error("eight-scheme id required");

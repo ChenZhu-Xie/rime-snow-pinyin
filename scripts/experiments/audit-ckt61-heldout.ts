@@ -106,8 +106,7 @@ if (process.argv.includes("--prepare")) {
 			});
 		}
 	}
-	const bench =
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+	const bench = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 	const worker = launch(
 		resolve("output/ckt61-speed/rust-target/release/ckt61-stream.exe"),
 		[

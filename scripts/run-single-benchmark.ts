@@ -32,9 +32,10 @@ const schemas = [
 const sbxh = resolve(
 	singleArgument("--sbxh-dir") ?? join(process.env.APPDATA ?? "", "Rime"),
 );
-const flypy = resolve(
-	singleArgument("--flypy-dir") ?? "C:/Program Files/WindInput/data_custom",
+const flypy = require("./lib/benchmark-input-paths.js").flypySourceDirectory(
+	singleArgument("--flypy-dir"),
 );
+const wdatDump = singleArgument("--wdat-dump");
 mkdirSync(base, { recursive: true });
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const save = (path: string, value: unknown) =>
@@ -213,7 +214,14 @@ function worker(
 	else if (schema === "flypy")
 		wallMs = run(
 			"experiments/bench-single-flypy-static.ts",
-			["--source-dir", flypy, "--output-dir", join(directory, schema), ...args],
+			[
+				"--source-dir",
+				flypy,
+				"--output-dir",
+				join(directory, schema),
+				...(wdatDump ? ["--wdat-dump", resolve(wdatDump)] : []),
+				...args,
+			],
 			join(directory, `${schema}.log`),
 		);
 	else

@@ -254,8 +254,7 @@ if (process.argv.includes("--prepare")) {
 	);
 	d = null;
 	Bun.gc(true);
-	const benchmark =
-		"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot();
 	const worker = launch(exe, [
 		`output/ckt61-progressive/inputs/${id}.sbs.json`,
 		join(benchmark, "tools/ckt_v4_upstream_role_tables.json"),

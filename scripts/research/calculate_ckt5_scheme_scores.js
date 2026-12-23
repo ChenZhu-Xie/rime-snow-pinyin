@@ -13,8 +13,6 @@ const {
 } = require("./evaluate_ckt_v4_word_aux_order.js");
 const { auxiliarySemantics } = require("./auxiliary_semantics.js");
 
-const DEFAULT_BENCHMARK =
-	"D:/C2D/Desktop/Code/Lua/inputMethod/shuangpin-layout-benchmark";
 const PAGE_SIZE = 6;
 const TRACK_WEIGHTS = Object.freeze({
 	character: 1,
@@ -206,7 +204,9 @@ function evaluateCase(context, specification) {
 function main() {
 	const args = parseArgs(process.argv.slice(2));
 	const repo = path.resolve(__dirname, "../..");
-	const benchmark = path.resolve(args.benchmark || DEFAULT_BENCHMARK);
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		args.benchmark,
+	);
 	const html = path.resolve(
 		args.html || path.join(benchmark, "a7_CKT_R11.html"),
 	);
