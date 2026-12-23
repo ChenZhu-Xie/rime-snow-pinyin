@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { beforeAll, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import UPNG from "upng-js";
@@ -17,6 +17,12 @@ import {
 	tonedKeyAppearance,
 	tonedKeycapImages,
 } from "../../skin/toned-keycaps";
+
+// 首次渲染带韵母的键面会扫描系统字体，并缓存两套方案全部韵母的轮廓尺寸。
+// 在准备阶段完成，避免第一个调用渲染器的断言承担字体初始化耗时。
+beforeAll(() => {
+	renderTonedKeycap({ keycap: "snow_liandao", action: "q" }, true);
+}, 120_000);
 
 function luminance(color: string) {
 	const channels = color
