@@ -62,7 +62,7 @@ function processCompleteDict(cdict: Map<string, string[]>) {
 	for (const line of readFileSync(
 		dataPath("complete-pinyin-overrides.tsv"),
 		"utf-8",
-	).split("\n")) {
+	).split(/\r?\n/u)) {
 		const [key, value] = line.split("\t");
 		diff.set(key, value);
 	}

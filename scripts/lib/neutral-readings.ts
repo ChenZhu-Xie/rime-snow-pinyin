@@ -4,22 +4,25 @@ import { dataPath } from "./paths";
 const marker =
 	"# 常用词轻声兼读（由 scripts/data/neutral-word-readings.tsv 生成）";
 
-export function neutralWordReadings(): Array<[string, string]> {
+export function neutralWordReadings(): Array<[string, string, string]> {
 	const seen = new Set<string>();
 	return readFileSync(dataPath("neutral-word-readings.tsv"), "utf8")
 		.split(/\r?\n/u)
 		.filter((line) => line && !line.startsWith("#"))
 		.map((line) => {
-			const [word, reading, source] = line.split("\t");
+			const [word, reading, source, original] = line.split("\t");
 			if (
 				!/^\p{Script=Han}{2}$/u.test(word) ||
 				!/^[a-zv]+[1-4] [a-zv]+5$/u.test(reading) ||
 				!source ||
+				!original ||
+				!/[1-4]$/u.test(original) ||
+				original.slice(0, -1) !== reading.slice(0, -1) ||
 				seen.has(word)
 			)
 				throw new Error(`非法或重复的轻声兼读：${line}`);
 			seen.add(word);
-			return [word, reading];
+			return [word, reading, original];
 		});
 }
 
@@ -41,13 +44,19 @@ export function withNeutralReadings(
 		const [word, reading, weight] = line.split("\t");
 		if (!wanted.has(word)) continue;
 		keys.add(`${word}\t${reading}`);
-		weights.set(word, Math.max(weights.get(word) ?? 0, Number(weight) || 0));
+		weights.set(`${word}\t${reading}`, Number(weight));
 		const readings = sounds.get(word) ?? new Set<string>();
 		readings.add(reading.replace(/\d/gu, ""));
 		sounds.set(word, readings);
 	}
 	const extra: string[] = [];
-	for (const [word, reading] of variants) {
+	for (const [word, reading, original] of variants) {
+		const baseWeight = weights.get(`${word}\t${original}`);
+		if (
+			kind === "words" &&
+			(baseWeight === undefined || !Number.isFinite(baseWeight))
+		)
+			throw new Error(`轻声兼读没有对应本调词条：${word} ${original}`);
 		const rows: Array<[string, string]> =
 			kind === "words"
 				? [[word, reading]]
@@ -57,7 +66,7 @@ export function withNeutralReadings(
 			if (keys.has(key)) continue;
 			if (!sounds.get(text)?.has(code.replace(/\d/gu, "")))
 				throw new Error(`轻声兼读没有对应本调词条：${key}`);
-			const weight = kind === "characters" ? 1 : weights.get(text)!;
+			const weight = kind === "characters" ? 1 : baseWeight!;
 			extra.push(`${key}\t${weight}`);
 			keys.add(key);
 		}

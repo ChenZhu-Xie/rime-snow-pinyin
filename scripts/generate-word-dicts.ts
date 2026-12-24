@@ -7,7 +7,10 @@ import { readDictionary } from "./lib/dictionary";
 import { ROOT, rootPath } from "./lib/paths";
 import { getPinyin, initializePinyin } from "./lib/word-pinyin";
 import { VERSION } from "./version";
-import { withNeutralReadings } from "./lib/neutral-readings";
+import {
+	neutralWordReadings,
+	withNeutralReadings,
+} from "./lib/neutral-readings";
 
 function getIceFrequency() {
 	const frequency = new Map<string, [string, number][]>();
@@ -81,6 +84,33 @@ function readIceDictionary(
 	return data;
 }
 
+export function addExtraWords(
+	determined: string[][],
+	dict: Map<string, string[]>,
+	known_words: Set<string>,
+) {
+	// 保留已发布的口语词及同音区内的原位置。雾凇收录同一读音后以雾凇为准。
+	for (const [word, reading, weight, after] of readDictionary(
+		rootPath("scripts/data/extra-words.tsv"),
+	)) {
+		if (known_words.has(word + reading)) continue;
+		const codes = reading.split(" ");
+		if (
+			codes.length !== [...word].length ||
+			[...word].some((ch, i) => !dict.get(ch)?.includes(codes[i])) ||
+			!/^\d+$/u.test(weight)
+		)
+			throw new Error(`扩展词读音或权重无效：${word}`);
+		const index = determined.findIndex(([text]) => text === after);
+		determined.splice(index < 0 ? determined.length : index + 1, 0, [
+			word,
+			reading,
+			weight,
+		]);
+		known_words.add(word + reading);
+	}
+}
+
 function generate(
 	name: string,
 	dict: Map<string, string[]>,
@@ -89,7 +119,14 @@ function generate(
 	diagnostics: string,
 ) {
 	const input = readIceDictionary(name, iceFrequency);
-	const known_words = new Set();
+	// 自动注音可能只返回轻声。仅对已审阅的同音词恢复本调，兼读由 withNeutralReadings 追加。
+	const originals = new Map(
+		(name === "base" ? neutralWordReadings() : []).map(
+			([word, neutral, original]) => [word, { neutral, original }],
+		),
+	);
+
+	const known_words = new Set<string>();
 	const undetermined: string[][] = [];
 	const determined: string[][] = [];
 
@@ -98,7 +135,10 @@ function generate(
 		if (![...normal_word].every((c) => dict.has(c))) continue;
 		const simp_list = simp_pinyin.split(" ");
 		const ref_list = getPinyin(normal_word);
-		const [valid, updated] = resolve(normal_word, simp_list, ref_list, dict);
+		const [valid, resolved] = resolve(normal_word, simp_list, ref_list, dict);
+		const pair = originals.get(word);
+		const updated =
+			pair && resolved === pair.neutral ? pair.original : resolved;
 		if (valid) {
 			const hash = word + updated;
 			if (known_words.has(hash)) continue;
@@ -109,6 +149,9 @@ function generate(
 		}
 	}
 
+	if (name === "ext") {
+		addExtraWords(determined, dict, known_words);
+	}
 	const body = [""].concat(determined.map((row) => row.join("\t"))).join("\n");
 	const header = {
 		name: `snow_pinyin.${name}`,

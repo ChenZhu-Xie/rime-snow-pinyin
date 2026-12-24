@@ -101,7 +101,9 @@ end
 
 ---@param env HistoryEnv
 function processor.init(env)
-  env.input_key = env.engine.schema.config:get_string("history/input") or "i"
+  local config = env.engine.schema.config
+  env.input_key = config:get_string("history/input") or "i"
+  env.size = math.max(0, config:get_int("history/size") or 20)
 end
 
 -- 只有翻译器持有连接。仅挂载翻译器的简拼方案也能独立记录历史。
@@ -110,8 +112,6 @@ function translator.init(env)
   processor.init(env)
   local config = env.engine.schema.config
   env.tag = config:get_string("history/tag") or "history"
-  -- 可查询并展示的条数，默认 20 条，可由 history/size 调整
-  env.size = config:get_int("history/size") or 20
   -- 内存最大保留记录数，默认 100 条
   env.max_records = math.max(0, config:get_int("history/max_records") or 100)
   env.initial_quality = config:get_double("history/initial_quality") or 1000
@@ -154,7 +154,7 @@ end
 ---@param env HistoryEnv
 function translator.func(input, segment, env)
   -- 匹配 tag 或对应的引导键
-  if not segment:has_tag(env.tag) and input ~= env.input_key then
+  if env.size == 0 or (not segment:has_tag(env.tag) and input ~= env.input_key) then
     return
   end
 
@@ -194,7 +194,7 @@ function processor.func(key, env)
   end
 
   local target_slot = slots[char]
-  if target_slot then
+  if target_slot and (not env.size or target_slot < env.size) then
     if context:select(target_slot) then
       return snow.kAccepted
     end

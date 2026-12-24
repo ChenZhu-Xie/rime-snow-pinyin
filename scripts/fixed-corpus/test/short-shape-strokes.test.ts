@@ -1,7 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { rootPath } from "../../lib/paths";
 import { generateBihua } from "../../generate-stroke-dict";
 import { productionCharacterCodes } from "../../lib/benchmark-schemes";
+
+test("正式笔画词典与地区合并结果一致，通用笔顺和其他地区的不同笔顺保持独立", () => {
+	const { dictionary } = generateBihua(
+		"尖\t2 3 4 1 3 4\tH,J,K,V\n尘\t2 3 4 1 2 1\tJ\n尜\t2 3 4 1 3 4 2 3 4\tH,J",
+	);
+	const actual = new Set(
+		readFileSync(rootPath("snow_bihua.dict.yaml"), "utf8").split(/\r?\n/u),
+	);
+	for (const row of dictionary
+		.split("\n")
+		.filter((line) => /^[尖尘尜]\t/u.test(line)))
+		assert.ok(actual.has(row), row);
+	const fixture = generateBihua("尖\t2 3 4 1 3 4\t\n尖\t1 2 3\tT").dictionary;
+	assert.match(fixture, /^尖\t234134$/mu);
+	assert.match(fixture, /^尖\t123T$/mu);
+});
 
 test("笔顺来源修正合并G而不丢弃原地区", () => {
 	const { dictionary } = generateBihua(
