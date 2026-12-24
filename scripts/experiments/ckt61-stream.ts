@@ -464,10 +464,10 @@ export function prepare(file: string, benchmark: string) {
 	};
 }
 if (import.meta.main) {
-	const [
-		file,
-		benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(),
-	] = process.argv.slice(2);
+	const [file, benchmarkArg] = process.argv.slice(2);
+	const benchmark = require("../lib/benchmark-input-paths.js").benchmarkRoot(
+		benchmarkArg,
+	);
 	const start = performance.now(),
 		worker = prepare(file, benchmark);
 	Bun.gc(true);

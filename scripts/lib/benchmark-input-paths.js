@@ -1,7 +1,7 @@
 "use strict";
 
 const { statSync } = require("node:fs");
-const { resolve } = require("node:path");
+const { join, resolve } = require("node:path");
 
 // Shared by the Node.js research tools and Bun entry points. Resolve lazily
 // so importing a standalone scoring function needs no external checkout.
@@ -20,4 +20,23 @@ function wdatDumpPath(file = process.env.FLYPY_WDAT_DUMP) {
 	return executable;
 }
 
-module.exports = { benchmarkRoot, wdatDumpPath };
+function flypySourceDirectory(directory = process.env.FLYPY_SOURCE_DIR) {
+	if (directory?.trim()) return resolve(directory);
+	const installed = join(
+		process.env.ProgramFiles || "C:/Program Files",
+		"WindInput",
+		"data_custom",
+	);
+	const local = process.env.LOCALAPPDATA;
+	const candidates = [installed];
+	if (local) candidates.push(join(local, "WindInput", "data_custom"));
+	return resolve(
+		candidates.find((dir) =>
+			statSync(join(dir, "schemas", "flypy.schema.toml"), {
+				throwIfNoEntry: false,
+			})?.isFile(),
+		) ?? installed,
+	);
+}
+
+module.exports = { benchmarkRoot, flypySourceDirectory, wdatDumpPath };

@@ -23,7 +23,7 @@ try {
  foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "replay-$id" 'bun' @('scripts/experiments/verify-long-replay.ts',$id,$base)
  }
- Run-Checked 'mixed-5500' 'bun' @('scripts/run-5500-benchmark.ts')
+ # 混合回放读取已有缓存，独立的 5500 字复测会改写 reports/，不在这里运行。
  foreach($id in @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh')) {
   Run-Checked "mixed-replay-$id" 'bun' @('scripts/experiments/verify-5500-replay.ts',$id,$base)
  }

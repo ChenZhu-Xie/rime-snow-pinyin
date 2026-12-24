@@ -77,6 +77,7 @@ const scope: Record<string, unknown> = {
 	corpusSha256: lock.corpusSha256,
 	sampleSha256,
 	wrapperSha256: hash(readFileSync(import.meta.path)),
+	pathsSha256: hash(readFileSync(rootPath("scripts/lib/benchmark-paths.ts"))),
 	physical: "1",
 	shortest: "0",
 	...(requestedDomains

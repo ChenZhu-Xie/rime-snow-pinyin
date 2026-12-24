@@ -25,18 +25,20 @@ class ReviewTests(unittest.TestCase):
         self.sources = self.root / "output/benchmark-replays"
         self.sources.mkdir(parents=True)
         for name in ["sbxh.json", "internal.json"]:
-            (self.sources / name).write_bytes(name.encode())
+            schemes = {s: [[[[0, "a"]], [[0, "b"]]]] for s in bench.SCHEMES
+                       if s != "flypy" and (s == "sbxh") == (name == "sbxh.json")}
+            (self.sources / name).write_text(json.dumps({"schemes": schemes}), encoding="utf-8")
         self.rows = []
         for scheme in sorted(bench.SCHEMES):
-            self.rows.append({"id": scheme, "sampleSha256": "a" * 64})
+            self.rows.append({"id": scheme, "definition": "真实边界", "sampleSha256": "a" * 64})
             if scheme == "flypy":
                 continue
             (self.base / f"{scheme}-paths.jsonl").write_text("{}")
             audit = {"id": scheme, "tested": 1, "failures": []}
             self.write(f"{scheme}-replay-validation.json", dict(audit, sourceSampleSha256="a" * 64))
             name = "sbxh.json" if scheme == "sbxh" else "internal.json"
-            digest = hashlib.sha256(name.encode()).hexdigest()
-            self.write(f"{scheme}-mixed-replay-validation.json", dict(audit, sourceSha256=digest))
+            digest = hashlib.sha256((self.sources / name).read_bytes()).hexdigest()
+            self.write(f"{scheme}-mixed-replay-validation.json", dict(audit, tested=2, sourceSha256=digest))
         self.write("summary.json", {"definition": "真实边界", "results": self.rows})
 
     def write(self, name, data):
@@ -77,8 +79,26 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.invoke("--verify-only")
 
+    def test_inconsistent_definition(self):
+        self.rows[0]["definition"] = "旧口径"
+        self.write("summary.json", {"definition": "真实边界", "results": self.rows})
+        with self.assertRaisesRegex(ValueError, "评测口径"):
+            self.invoke("--verify-only")
+
+    def test_invalid_fingerprints(self):
+        for digest in ["", "bad", "b" * 64]:
+            with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, "语料摘要"):
+                for row in self.rows:
+                    row["sampleSha256"] = digest
+                if digest == "b" * 64:
+                    self.rows[0]["sampleSha256"] = "a" * 64
+                self.write("summary.json", {"definition": "真实边界", "results": self.rows})
+                self.invoke("--verify-only")
+
     def test_replay_integrity(self):
         for suffix, changes in [
+            ("replay", {"tested": True}), ("mixed-replay", {"tested": 1}),
+            ("mixed-replay", {"tested": 2.0}), ("replay", {"tested": 1.0}),
             ("replay", {"tested": 2}), ("replay", {"sourceSampleSha256": "old"}),
             ("mixed-replay", {"id": "sbxh"}), ("mixed-replay", {"failures": ["x"]}),
             ("mixed-replay", {"sourceSha256": "old"}), ("mixed-replay", {"tested": 0}),

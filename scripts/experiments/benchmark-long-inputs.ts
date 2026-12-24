@@ -32,6 +32,8 @@ tree(rootPath("scripts/lib"));
 tree(rootPath("config"));
 for (const name of [
 	"generate_full_benchmark_reports.ts",
+	"benchmark-flypy-5000.ts",
+	"lib/benchmark-input-paths.js",
 	"exact_500_articles.ts",
 	"experiments/benchmark-long-corpus.ts",
 ])

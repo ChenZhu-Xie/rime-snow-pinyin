@@ -32,7 +32,7 @@
 
 外部评测路径优先使用各入口已有的命令行参数。依赖外部 CKT 代码的工具可用 `CKT_BENCHMARK_ROOT` 指向可信的评测仓库。复算历史布局时，`CKT_FROZEN_RIME_DIR` 可指定含 `snow_pinyin.base.dict.yaml` 和 `rime-stroke/stroke.dict.yaml` 的冻结目录，省略时沿用归档内的原有相对目录。旧批次摘要核对默认以当前仓库为根，原工作树不同可给 `audit-current-5500-baselines.ts` 传第三个位置参数。
 
-小鹤音形评测可用 `FLYPY_SOURCE_DIR` 指定 WindInput 的 `data_custom` 目录。需要解码时用 `--wdat-dump` 或 `FLYPY_WDAT_DUMP` 指定可信的官方工具文件，命中已有排名缓存时无需解码。多域采集优先使用 `RIME_DLL`，也可从评测目录或小狼毫安装记录定位。
+小鹤音形的单字评测、5500 字评测与输入摘要共用 WindInput 的 `data_custom` 定位规则。支持 `--source-dir` 的入口优先使用该参数，随后读取 `FLYPY_SOURCE_DIR`，再依次检查 `ProgramFiles` 和 `LOCALAPPDATA` 下的安装目录。批量采集请统一设置 `FLYPY_SOURCE_DIR`。需要解码时用 `--wdat-dump` 或 `FLYPY_WDAT_DUMP` 指定可信的官方工具文件，命中已有排名缓存时无需解码。多域采集优先使用 `RIME_DLL`，也可从评测目录或小狼毫安装记录定位。`RIME_SHARED_DATA` 默认取 DLL 旁的 `data` 目录，采集前会检查 DLL 与共享数据目录下的 `essay.txt` 均为文件。多域批次同时核对路径算法源码摘要，输入或摘要清单变化时应另选输出目录。
 
 工具源码中硬编码的历史目录、外部方案安装路径、`scripts/data/` 探针和 `reports/` 冻结结果属于调用方提供的输入；先核对各入口读取的文件与环境变量，再执行对应实验。历史报告生成器不能在缺少其冻结输入时复算原报告，源代码的保留不表示携带了全部实验数据。生产评测统一使用当前真实按键入口，共享候选枚举和外部方案模块由当前工作器调用，具体合同见各入口实现。
 
@@ -46,7 +46,7 @@
 
 长文评测工具只负责采集、分析和核对。交付分支移除了自动提交和推送功能，旧命令中的 `-Publish` 和 `--publish` 会在启动前报错。正式安装包发布仍按[发布说明](release.md)执行。
 
-在 Actions 中使用 `resume-long-bench.ps1` 续跑时，`continue-ckt-bench.ps1` 会在回放后核对十二套评测结果，再生成词长分析。小鹤使用静态码表，其余十一套必须有汉字段和混合文本的回放记录。核对时需要同批的 `output/benchmark-replays/internal.json` 和 `sbxh.json`。在仓库根目录可单独核对已有结果，以下命令只读取文件。
+使用 `resume-long-bench.ps1` 续跑长文时，`continue-ckt-bench.ps1` 会在回放后核对十二套评测结果，再生成词长分析。小鹤使用静态码表，其余十一套必须有汉字段和混合文本的回放记录。核对时需要同批的 `output/benchmark-replays/internal.json` 和 `sbxh.json`。续跑不会启动独立的 5500 字复测或改写其报告。核对时要求各方案评测口径及语料摘要一致，回放条数须为整数，且与长文路径数、混合文本来源行数分别相等。在仓库根目录可单独核对已有结果，以下命令只读取文件。
 
 ```powershell
 python scripts/experiments/finalize-ckt-bench.py "output/ckt-v6-long-production" --verify-only

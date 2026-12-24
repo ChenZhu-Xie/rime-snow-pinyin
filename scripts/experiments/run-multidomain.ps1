@@ -13,8 +13,13 @@ $root = (Get-Location).Path
 $base = [IO.Path]::GetFullPath($OutputBase)
 
 function Resolve-RimeDll {
-	if ($env:RIME_DLL) { return $env:RIME_DLL }
-	$candidates = @((Join-Path $root 'output/bench-transfer/engine/rime.dll'))
+	if ($env:RIME_DLL) {
+		if (!(Test-Path -LiteralPath $env:RIME_DLL -PathType Leaf)) { throw "Missing RIME_DLL: $env:RIME_DLL" }
+		return (Get-Item -LiteralPath $env:RIME_DLL).FullName
+	}
+	$bundled = Join-Path $root 'output/bench-transfer/engine/rime.dll'
+	if (Test-Path -LiteralPath $bundled -PathType Leaf) { return $bundled }
+	$candidates = @()
 	foreach ($regPath in @(
 		'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
 		'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
@@ -27,9 +32,18 @@ function Resolve-RimeDll {
 		}
 	}
 	foreach ($candidate in $candidates) {
-		if ($candidate -and (Test-Path -LiteralPath $candidate)) { return $candidate }
+		if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { return $candidate }
 	}
 	throw 'Missing RIME_DLL; set RIME_DLL or install Weasel with rime.dll'
+}
+
+function Resolve-RimeSharedData([string]$dll) {
+	$shared = $env:RIME_SHARED_DATA
+	if (!$shared) { $shared = Join-Path (Split-Path -LiteralPath $dll) 'data' }
+	if (!(Test-Path -LiteralPath (Join-Path $shared 'essay.txt') -PathType Leaf)) {
+		throw "Missing RIME_SHARED_DATA/essay.txt under $shared"
+	}
+	return (Get-Item -LiteralPath $shared).FullName
 }
 
 $env:BENCHMARK_PHYSICAL = '1'
@@ -39,13 +53,7 @@ if ($Domains) { $env:BENCHMARK_DOMAINS = $Domains } else { Remove-Item Env:BENCH
 if ($LegacyNoOpt) { $env:BENCHMARK_LEGACY_NO_OPT = '1' } else { Remove-Item Env:BENCHMARK_LEGACY_NO_OPT -ErrorAction SilentlyContinue }
 
 $env:RIME_DLL = Resolve-RimeDll
-if (!$env:RIME_SHARED_DATA) {
-	$env:RIME_SHARED_DATA = Join-Path (Split-Path $env:RIME_DLL -Parent) 'data'
-}
-if (!(Test-Path -LiteralPath $env:RIME_DLL)) { throw "Missing RIME_DLL: $($env:RIME_DLL)" }
-if (!(Test-Path -LiteralPath (Join-Path $env:RIME_SHARED_DATA 'essay.txt'))) {
-	throw "Missing RIME_SHARED_DATA/essay.txt under $($env:RIME_SHARED_DATA)"
-}
+$env:RIME_SHARED_DATA = Resolve-RimeSharedData $env:RIME_DLL
 
 function Resolve-BunExe {
 	$direct = Get-Command bun.exe -ErrorAction SilentlyContinue

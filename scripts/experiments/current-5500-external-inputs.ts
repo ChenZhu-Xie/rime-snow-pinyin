@@ -14,8 +14,7 @@ import { rootPath } from "../lib/paths";
 export function checkExternalInputs(output: string) {
 	const sources = {
 		sbxh: join(process.env.APPDATA ?? "", "Rime"),
-		flypy:
-			process.env.FLYPY_SOURCE_DIR ?? "C:/Program Files/WindInput/data_custom",
+		flypy: require("../lib/benchmark-input-paths.js").flypySourceDirectory(),
 	};
 	const files: Record<string, string> = {};
 	const add = (path: string) => {
@@ -79,6 +78,7 @@ export function checkExternalInputs(output: string) {
 		"scripts/experiments/summarize-current-5500.ts",
 		"scripts/experiments/verify-long-replay.ts",
 		"scripts/lib/sbxh-benchmark-source.ts",
+		"scripts/lib/benchmark-input-paths.js",
 		"docs/shenyun-10aaf1dda23f-mapping.json",
 		"scripts/data/legacy-schemes/3658e22/schemas/snow_sanpin.schema.yaml",
 	])

@@ -20,20 +20,11 @@ function argument(name: string): string | undefined {
 	return index >= 0 ? process.argv[index + 1] : undefined;
 }
 
-const knownSourceDirectories = [
-	"C:\\Program Files\\WindInput\\data_custom",
-	join(process.env.LOCALAPPDATA ?? "", "WindInput", "data_custom"),
-];
 const explicitCacheId = argument("--cache-id");
-const sourceDirectory = resolve(
-	argument("--source-dir") ??
-		process.env.FLYPY_SOURCE_DIR ??
-		knownSourceDirectories.find((value) =>
-			existsSync(join(value, "schemas", "flypy.schema.toml")),
-		) ??
-		"",
-);
-
+const sourceDirectory =
+	require("../lib/benchmark-input-paths.js").flypySourceDirectory(
+		argument("--source-dir"),
+	);
 const configText = readFileSync(join(sourceDirectory, "config.toml"), "utf8");
 assert.match(
 	configText,

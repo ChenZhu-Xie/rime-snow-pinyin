@@ -1,6 +1,9 @@
 $ErrorActionPreference='Stop'
 foreach ($scriptName in @('resume-long-bench.ps1', 'continue-ckt-bench.ps1')) {
     $entry = Get-Command (Join-Path $PSScriptRoot $scriptName) -ErrorAction Stop
+    if ($entry.ScriptBlock.Ast.Extent.Text -match '(?i)-Publish\b|run-5500-benchmark\.ts') {
+        throw "$scriptName still invokes publication or the independent 5500 report"
+    }
     # Bind only the script parameters. Never launch the collector in this test.
     $scriptAst = $entry.ScriptBlock.Ast
     $bind = [scriptblock]::Create($scriptAst.Extent.Text.Substring(0, $scriptAst.ParamBlock.Extent.EndOffset))
@@ -28,6 +31,41 @@ function Expect-Rejected([scriptblock]$action){
  $rejected=$false
  try{& $action}catch{$rejected=$true}
  if(!$rejected){throw 'Expected rejection'}
+}
+# 只加载定位函数，使用空文件验证路径，不加载 DLL 或启动采集。
+& {
+ $entry = Get-Command (Join-Path $PSScriptRoot 'run-multidomain.ps1') -ErrorAction Stop
+ foreach ($fn in $entry.ScriptBlock.Ast.FindAll({
+  param($node)
+  $node -is [Management.Automation.Language.FunctionDefinitionAst] -and
+   $node.Name -in @('Resolve-RimeDll', 'Resolve-RimeSharedData')
+ }, $false)) {
+  . ([scriptblock]::Create($fn.Extent.Text))
+ }
+ $oldDll = $env:RIME_DLL
+ $oldData = $env:RIME_SHARED_DATA
+ try {
+  $engine = Join-Path $base '引擎 [test]'
+  $data = Join-Path $engine 'data'
+  [IO.Directory]::CreateDirectory($data) | Out-Null
+  $env:RIME_DLL = $engine
+  Expect-Rejected {Resolve-RimeDll}
+  $env:RIME_DLL = Join-Path $engine 'rime.dll'
+  Expect-Rejected {Resolve-RimeDll}
+  [IO.File]::WriteAllText($env:RIME_DLL, '')
+  $dll = Resolve-RimeDll
+  if ($dll -ne $env:RIME_DLL) {throw 'Unexpected RIME_DLL resolution'}
+  $env:RIME_SHARED_DATA = $null
+  Expect-Rejected {Resolve-RimeSharedData $dll}
+  [IO.File]::WriteAllText((Join-Path $data 'essay.txt'), '')
+  if ((Resolve-RimeSharedData $dll) -ne $data) {throw 'Unexpected shared data fallback'}
+  $env:RIME_SHARED_DATA = Join-Path $base '共享 数据'
+  [IO.Directory]::CreateDirectory((Join-Path $env:RIME_SHARED_DATA 'essay.txt')) | Out-Null
+  Expect-Rejected {Resolve-RimeSharedData $dll}
+ } finally {
+  $env:RIME_DLL = $oldDll
+  $env:RIME_SHARED_DATA = $oldData
+ }
 }
 function Write-Failure([string]$message){
  @{error=$message;active=@('rc26-shape')}|ConvertTo-Json|Set-Content -LiteralPath $failurePath
