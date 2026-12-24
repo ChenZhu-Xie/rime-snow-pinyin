@@ -120,6 +120,10 @@ const keymapDirectory = join(
 	dirname(fileURLToPath(import.meta.url)),
 	"../../lua/snow/keymaps",
 );
+function hasThemeVariants(image: string) {
+	return image.startsWith("cover_") || hasTonedDiagram(image);
+}
+
 const coverDirectory = join(
 	dirname(fileURLToPath(import.meta.url)),
 	"../data/keymap-covers",
@@ -306,7 +310,7 @@ function makeKeyboard(
 			let background = isCharacter ? "key_back_color" : "fn_back";
 			let highlight = isCharacter ? "hilited_key_back_color" : "fn_hilited";
 			if (key.image) {
-				background = hasTonedDiagram(key.image)
+				background = hasThemeVariants(key.image)
 					? `diagram_${key.image}`
 					: `${key.image}.png`;
 				highlight = background;
@@ -450,7 +454,7 @@ export function makeTrimeSkin(
 	for (const [mode, scheme] of Object.entries(colorSchemes))
 		for (const config of Object.values(allKeyboards))
 			for (const key of config.keyInfos.flat())
-				if (key.image && hasTonedDiagram(key.image))
+				if (key.image && hasThemeVariants(key.image))
 					scheme[`diagram_${key.image}`] =
 						`${key.image}${mode === "dark" ? "_dark" : ""}.png`;
 	const presetKeys: Record<string, TrimePresetKey> = {
@@ -583,9 +587,15 @@ export function generateTrimeSkin(
 		const backgrounds = join(prefix, "backgrounds");
 		mkdirSync(backgrounds, { recursive: true });
 		for (const image of images) {
-			const source = image.startsWith("cover_")
-				? join(coverDirectory, "dark", `${image.slice(6)}.png`)
-				: join(keymapDirectory, `${image}.png`);
+			if (image.startsWith("cover_")) {
+				for (const mode of ["light", "dark"])
+					copyFileSync(
+						join(coverDirectory, mode, `${image.slice(6)}.png`),
+						join(backgrounds, `${image}${mode === "dark" ? "_dark" : ""}.png`),
+					);
+				continue;
+			}
+			const source = join(keymapDirectory, `${image}.png`);
 			copyFileSync(source, join(backgrounds, `${image}.png`));
 			if (hasTonedDiagram(image))
 				copyFileSync(
