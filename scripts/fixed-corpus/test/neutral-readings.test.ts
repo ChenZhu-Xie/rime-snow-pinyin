@@ -5,7 +5,9 @@ import {
 	neutralWordReadings,
 	withNeutralReadings,
 } from "../../lib/neutral-readings";
-import { addExtraWords } from "../../generate-word-dicts";
+import { readCharacterDictionary } from "../../lib/dictionary";
+import { getPinyin } from "../../lib/word-pinyin";
+import { addExtraWords, compareWordRows } from "../../generate-word-dicts";
 import { rootPath } from "../../lib/paths";
 import { checkPinyinReadings } from "../../lib/pinyin-validation";
 
@@ -77,6 +79,59 @@ test("轻声词只继承对应本调的词频，其他读音不能冒充本调",
 				"words",
 			),
 		/没有对应本调词条/u,
+	);
+});
+
+test("轻声补字保留在单字词典，不改变其他词的自动注音", {
+	timeout: 30000,
+}, () => {
+	assert.ok(readCharacterDictionary().get("元")?.includes("yuan5"));
+	assert.deepEqual(getPinyin("状元府"), ["zhuang4", "yuan2", "fu3"]);
+	assert.deepEqual(getPinyin("红牌楼"), ["hong2", "pai2", "lou2"]);
+});
+
+test("重建比较保留多音和重复行，区分词频、声调、音节与增删", () => {
+	const shared = "行\thang2\t3";
+	const previous = [
+		shared,
+		shared,
+		"行\txing2\t1",
+		"好\thao3\t2",
+		"长\tzhang3\t1",
+		"重\tzhong4\t2",
+	];
+	const generated = [
+		"重\tchong2\t1",
+		"长\tchang2\t1",
+		"好\thao4\t2",
+		"行\txing2\t2",
+		shared,
+		"新\txin1\t1",
+	];
+	assert.deepEqual(
+		compareWordRows(previous.join("\r\n"), generated.join("\n")),
+		{
+			weight: 1,
+			tone: 1,
+			syllable: 1,
+			mixed: 1,
+			removed: 1,
+			added: 1,
+		},
+	);
+	assert.deepEqual(
+		compareWordRows(
+			previous.join("\n"),
+			["# 注释", ...previous.reverse()].join("\r\n"),
+		),
+		{
+			weight: 0,
+			tone: 0,
+			syllable: 0,
+			mixed: 0,
+			removed: 0,
+			added: 0,
+		},
 	);
 });
 

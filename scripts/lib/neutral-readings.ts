@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dataPath } from "./paths";
 
-const marker =
+export const neutralReadingsMarker =
 	"# 常用词轻声兼读（由 scripts/data/neutral-word-readings.tsv 生成）";
 
 export function neutralWordReadings(): Array<[string, string, string]> {
@@ -31,7 +31,7 @@ export function withNeutralReadings(
 	source: string,
 	kind: "characters" | "words",
 ): string {
-	const base = source.split(marker)[0].trimEnd();
+	const base = source.split(neutralReadingsMarker)[0].trimEnd();
 	const variants = neutralWordReadings();
 	const wanted = new Set(
 		variants.flatMap(([word]) => (kind === "words" ? [word] : [...word])),
@@ -71,5 +71,5 @@ export function withNeutralReadings(
 			keys.add(key);
 		}
 	}
-	return `${base}\n\n${marker}\n${extra.join("\n")}\n`;
+	return `${base}\n\n${neutralReadingsMarker}\n${extra.join("\n")}\n`;
 }

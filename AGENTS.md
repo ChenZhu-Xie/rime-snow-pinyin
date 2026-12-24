@@ -58,7 +58,7 @@ bun scripts/prepare-runtime-assets.ts # 从词典重建运行时索引
 | --- | --- | --- |
 | `generate-pinyin-dict.ts [输出文件]` | `data/tygf-pinyin.tsv` 与 `lib/character-pinyin.ts` 中固定版本的在线大字集拼音 | `snow_pinyin.dict.yaml` |
 | `check-pinyin-dict.ts` | 离线检查单字词典全部读音在十一套发布方案中的完整音节编码，异常时退出失败 | 不写文件 |
-| `generate-word-dicts.ts [base ext tencent] [--output-dir 目录]` | 雾凇子模块 `deps/rime-ice/cn_dicts/` 与当前单字词典；省略词库名时生成三份 | `snow_pinyin.*.dict.yaml`；未确定读音写入 `diff/` |
+| `generate-word-dicts.ts [base ext tencent] [--output-dir 目录 或 --check]` | 雾凇子模块 `deps/rime-ice/cn_dicts/` 与当前单字词典；省略词库名时生成三份 | `snow_pinyin.*.dict.yaml`；未确定读音写入 `diff/` |
 | `generate-english-dict.ts [输入文件] [输出文件]` | 默认读取 `deps/rime-easy-en/easy_en.dict.yaml` | `snow_yingpin.dict.yaml` |
 | `generate-stroke-dict.ts <输入文件> [输出文件]` | 外部三列笔画 TSV，格式见「笔画与地区字形」 | `snow_bihua.dict.yaml` |
 | `generate-radical-codes.ts [输出目录] [--check]` | `data/radicals.tsv`、各方案拼写规则及 `data/jiandao-shape-elements.tsv` | `lua/snow/` 的 `radical_sipin.txt`、`radical_sanpin.txt`、`radical_sanpin_classic.txt`、`radical_jiandao.txt` |
@@ -70,7 +70,7 @@ bun scripts/prepare-runtime-assets.ts # 从词典重建运行时索引
 | `align-fixed-with-sipin.ts [--check]` | 八套双拼按各自编码重算固顶、简码归属与占桶数据 | `snow_*.fixed.txt`、`lua/snow/sound_buckets.lua` 等生成文件 |
 | `generate-shenyun-hints.ts [--check]` | 21×26 三套方案的单键声声空桶提示 | `lua/snow/shenyun_hints.lua` |
 
-词典和辅助码生成默认更新仓库产物，审阅时指定临时路径，例如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；诊断文件随输出写入 `diff/`。注音逻辑在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 修正词语读音，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 完整词库。
+先用 `bun scripts/generate-word-dicts.ts --check` 只读比较三份词库，已知重建差异见 [固顶与词典说明](docs/fixed-candidates.md)。词典和辅助码生成默认更新仓库产物，审阅时指定临时路径，例如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；诊断文件随输出写入 `diff/`。注音逻辑在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 修正词语读音，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 完整词库。
 
 ### 皮肤
 
