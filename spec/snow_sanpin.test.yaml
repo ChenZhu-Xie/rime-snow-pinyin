@@ -156,6 +156,21 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      # 两个合法拼写均可筛部首；极低频单字与简词共存，1 不跟随首选词导航。
+      - send: wm
+        assert: has("窗") and cand[1].text ~= "我们"
+      - send: wm1x
+        assert: has("窗") and not has("床")
+      - send: ln
+        assert: cand[1].text == "理念" and has("啉")
+      - send: ln1k
+        assert: has("啉") and not has("理念")
+      - send: "dx1{BackSpace}"
+        assert: preedit == "x"
+      - send: wx1x
+        assert: has("窗") and not has("床")
+      - send: "zaa1{BackSpace}"
+        assert: cand[1].text == "再" and preedit == "z 调 a"
       # 经典三拼按自己的部首音码筛选，不能借用新兰拼的口=s、竹=k。
       - send: ms1k
         assert: has("吗")

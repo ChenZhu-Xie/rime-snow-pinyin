@@ -2,6 +2,21 @@
 -- 系统词典里有完整单字候选即占桶；仅忽略整组单字词频都不超过 1 的大字集兜底音节。
 
 local vacancy = {}
+local buckets = require "snow.sound_buckets"
+
+-- Projection 只能返回一条拼写。经典两套把其余合法分支预记为非空。
+function vacancy.new_cache(id)
+  local cache = {}
+  if id == "snow_jiandao" or id == "snow_sanpin" then
+    for code in pairs(buckets.classic_derived) do cache[code] = false end
+  end
+  return cache
+end
+
+-- 极低频音节可借给声声词，但仍有单字可查部首。
+function vacancy.has_marginal_characters(id, code)
+  return buckets[id] ~= nil and buckets[id][code] == true
+end
 
 -- 按拼音而非方案码记录，映射变化后仍由运行时查询决定落在哪个桶。
 ---@type table<string, boolean>
@@ -41,7 +56,7 @@ local function occupies_bucket(entry, memory, projection, input)
   local spelling = memory:decode(entry.code)[1]
   -- 字母等伪音节以 ~ 开头，不属于汉字音节，也不能占用 AA/AU 空桶。
   return spelling ~= nil and spelling:sub(1, 1) ~= "~"
-      -- 兼容 derive 分支只负责接受旧拼写；只有当前规范码才能占桶。
+      -- 经典双拼的其余派生分支已在 new_cache 中补齐。
       and projection:apply(spelling):sub(1, input:len()) == input
       and fallback_syllables[spelling:gsub("[0-9]$", "")] ~= true
 end

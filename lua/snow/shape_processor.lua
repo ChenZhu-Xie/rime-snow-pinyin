@@ -18,6 +18,7 @@ end
 ---@field block boolean
 ---@field status string?
 ---@field vacant boolean
+---@field occupied_base boolean
 
 ---@class ShapeProcessorEnv: Env
 ---@field config ShapeConfig[]
@@ -43,7 +44,7 @@ function processor.init(env)
   env.select_connection = context.select_notifier:connect(clear)
   env.commit_connection = context.commit_notifier:connect(clear)
   env.config = {}
-  env.vacancy_cache = {}
+  env.vacancy_cache = vacancy.new_cache(env.engine.schema.schema_id)
   for i = 1, shape_config.size do
     local item = shape_config:get_at(i - 1)
     if not item then goto continue end
@@ -56,6 +57,7 @@ function processor.init(env)
     local reject_combined_config = value:get_value("reject_combined_config")
     local status = value:get_value("status")
     local vacant = value:get_value("vacant")
+    local occupied_base = value:get_value("occupied_base")
     ---@type ShapeConfig
     local parsed = {
       match = match and match:get_string()
@@ -68,8 +70,9 @@ function processor.init(env)
       block = value:get_value("block") and value:get_value("block"):get_bool() or false,
       status = status and status:get_string(),
       vacant = vacant and vacant:get_bool() or false,
+      occupied_base = occupied_base and occupied_base:get_bool() or false,
     }
-    if parsed.vacant and not env.vacancy_memory then
+    if (parsed.vacant or parsed.occupied_base) and not env.vacancy_memory then
       env.vacancy_translator = Component.Translator(env.engine, "vacancy", "script_translator")
       env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
       env.vacancy_projection = Projection(
@@ -119,7 +122,15 @@ function processor.func(key_event, env)
       if not rime_api.regex_match(key_char, rule.accept) then
         goto continue
       end
-      if rule.vacant then
+      -- 兰拼、三拼共用声声空桶判定。有兜底单字时，1 仍可引导部首。
+      if rule.occupied_base then
+        if not env.vacancy_translator or not env.vacancy_memory or not env.vacancy_projection
+            or (not vacancy.has_marginal_characters(env.engine.schema.schema_id, input:sub(1, 2))
+              and vacancy.is_empty(input:sub(1, 2), segment, env.vacancy_translator,
+                env.vacancy_memory, env.vacancy_projection, env.vacancy_cache)) then
+          goto continue
+        end
+      elseif rule.vacant then
         if input:len() ~= 2 or not env.vacancy_translator or not env.vacancy_memory
             or not env.vacancy_projection
             or not vacancy.is_empty(input, segment, env.vacancy_translator,

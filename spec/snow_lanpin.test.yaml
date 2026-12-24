@@ -673,6 +673,13 @@ deploy:
       - send: rzvvv
         # 同一合法笔画前缀下不冻结低频字恰好跨过首页边界的位次。
         assert: cand[1].text == "鳌" and has("嶅") and rank("嶅") > rank("鳌")
+      # 兜底音节仍可筛部首，真正的空桶才交给字位导航。
+      - send: pc
+        assert: cand[1].text == "成品" and has("撮")
+      - send: pc1e
+        assert: has("撮") and not has("成品")
+      - send: "gf1{BackSpace}"
+        assert: preedit == "f"
       - send: rzv1e
         assert: page("嶅")
       # 补两字调辅后首选「息壤」；中间首选「熙攘」已让位。

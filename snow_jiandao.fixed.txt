@@ -475,21 +475,14 @@ cq	采取
 cx	从而
 dx	东西
 ec	蔬菜 E e
-em	上面
 ey	使用
 fc	这次 F f
-fm	方面
 gc	刚才 G g
 gk	赶快
-gm	哥们
 hc	画册 H h
 hk	何况
-hm	后面
-je	介绍
-jz	记载
 kc	库存 K k
 kk	可靠
-km	开门
 ln	理念
 mt	每天
 mx	描写
@@ -499,8 +492,6 @@ pq	脾气
 pt	普通
 px	平行
 py	朋友
-qe	全身
-qz	亲自
 rc	如此 R r
 rg	如果
 rh	任何
@@ -517,7 +508,6 @@ tn	头脑
 tq	调整
 tx	同学
 wc	为此 W w
-wm	我们
 wq	文章
 yc	一次 Y y
 yj	研究
@@ -663,25 +653,25 @@ fia	这里
 fii	这个
 fio	非常
 fiu	直接
-fiv	重点
+fiv	这些
 fo	只
 foa	分别
 foi	之间
 foo	方案
 fou	知道
-fov	反应
+fov	分享
 fu	分
 fua	费用
 fui	方向
 fuo	指南
-fuu	值得
+fuu	之后
 fuv	这种
 fv	转
 fva	直到
 fvi	只要
 fvo	这样
 fvu	只有
-fvv	终于
+fvv	方式
 ga	给
 gaa	供给
 gai	故障
@@ -713,7 +703,7 @@ gvo	过去
 gvu	更大
 gvv	关于
 ha	好
-haa	活泼
+haa	后续
 hai	孩子
 hao	还能
 hau	很好
@@ -722,7 +712,7 @@ hi	会
 hia	花园
 hii	喝茶
 hio	伙伴
-hiu	合作
+hiu	好像
 hiv	还会
 ho	话
 hoa	或许
@@ -793,7 +783,7 @@ kov	开放
 ku	靠
 kua	快乐
 kui	空白
-kuo	开支
+kuo	可爱
 kuu	看待
 kuv	控制
 kv	可
@@ -942,7 +932,7 @@ qou	清单
 qov	全部
 qu	真
 qua	准备
-qui	起身
+qui	全身
 quo	全都
 quu	取得
 quv	去年
@@ -1043,7 +1033,7 @@ tvo	同样
 tvu	特殊
 tvv	同理
 wa	丑
-waa	网络
+waa	持续
 wai	充满
 wao	未能
 wau	我没
@@ -1051,21 +1041,21 @@ wav	无法
 wi	位
 wia	位置
 wii	问候
-wio	往常
+wio	我们
 wiu	文件
 wiv	为何
 wo	为
 woa	无论
 woi	问题
-woo	稳定
-wou	味道
+woo	文字
+wou	完善
 wov	重新
 wu	往
 wua	无疑
 wui	温泉
 wuo	充分
 wuu	无须
-wuv	问我
+wuv	卫生
 wv	无
 wva	无比
 wvi	文档

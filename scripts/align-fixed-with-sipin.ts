@@ -191,36 +191,72 @@ function baseReferences(
 	);
 }
 
-function occupiedBases(targetAlgebra: SpellingAlgebra): Set<string> {
-	const result = new Set<string>();
-	const spellings = new Set<string>();
-	for (const filename of dictionaryFiles) {
-		for (const line of read(filename).split("\n")) {
-			if (line.startsWith("#") || !line.includes("\t")) continue;
-			const [text, spelling, rawWeight] = line.split("\t");
-			if (
-				[...text].length !== 1 ||
-				!spelling ||
-				spelling.startsWith("~") ||
-				Number(rawWeight) <= 1
-			) {
-				continue;
+// 同一读音取全部发布词典中的最高单字权重。字母伪音节不参与占桶。
+let readingWeights: Map<string, number> | undefined;
+function soundBuckets(schema: string) {
+	if (!readingWeights) {
+		readingWeights = new Map();
+		for (const filename of dictionaryFiles) {
+			for (const line of read(filename).split("\n")) {
+				const [text, spelling, rawWeight] = line.split("\t");
+				if (
+					!/^\p{Script=Han}$/u.test(text) ||
+					!spelling ||
+					spelling.startsWith("~")
+				)
+					continue;
+				readingWeights.set(
+					spelling,
+					Math.max(readingWeights.get(spelling) ?? 0, Number(rawWeight) || 0),
+				);
 			}
-			spellings.add(spelling);
 		}
 	}
-	for (const spelling of spellings) {
-		const code = targetAlgebra.apply(spelling).slice(0, 2);
-		if (code.length === 2) result.add(code);
+	const algebra = new SpellingAlgebra(
+		resolve(root, `${schema}.schema.yaml`),
+		"vacancy/canonical_format",
+	);
+	const occupied = new Set<string>();
+	const marginal = new Set<string>();
+	const derived = new Set<string>();
+	for (const [reading, weight] of readingWeights) {
+		const spellings = algebra.applyAll(reading);
+		for (const spelling of spellings) {
+			const code = spelling.slice(0, 2);
+			if (!/^[a-z]{2}$/u.test(code)) continue;
+			(weight > 1 ? occupied : marginal).add(code);
+			if (weight > 1 && spellings.length > 1) derived.add(code);
+		}
 	}
-	return result;
+	for (const code of occupied) marginal.delete(code);
+	return { occupied, marginal, derived };
+}
+
+function renderSoundBuckets() {
+	const classic = soundBuckets("snow_sanpin");
+	const keys = (codes: Iterable<string>) =>
+		[...codes]
+			.sort()
+			.map((code) => `["${code}"] = true`)
+			.join(", ");
+	return [
+		"-- 由 scripts/align-fixed-with-sipin.ts 生成。经典两套共用声韵，派生分支也占桶。",
+		"return {",
+		`  classic_derived = { ${keys(classic.derived)} },`,
+		...["snow_sanpin", "snow_lanpin", "snow_hepin"].map(
+			(schema) => `  ${schema} = { ${keys(soundBuckets(schema).marginal)} },`,
+		),
+		"}",
+		"",
+	].join("\n");
 }
 
 function phraseReferences(
 	targetAlgebra: SpellingAlgebra,
 	schema: string,
 ): Map<string, string> {
-	const occupied = occupiedBases(targetAlgebra);
+	// 经典两套的声母飞键和 uang 双拼写均占桶；分配简词声母仍用规范拼写。
+	const { occupied } = soundBuckets(schema);
 	const bracketUpper = bracketCoveredUpperWords(schema);
 	const result = new Map<string, string>();
 	const used = new Set<string>();
@@ -629,6 +665,14 @@ function main() {
 		if (stale) process.exitCode = 1;
 		return;
 	}
+	const bucketPath = "lua/snow/sound_buckets.lua";
+	const buckets = renderSoundBuckets();
+	if (process.argv.includes("--check")) {
+		if (read(bucketPath) !== buckets) {
+			console.error(`${bucketPath} 未同步`);
+			stale = true;
+		}
+	} else writeFileSync(resolve(root, bucketPath), buckets, "utf8");
 	const path = "config/shenyun-21x26-number-codes.json";
 	const config = {
 		id: "SNOW-SHENYUN-21X26-NUMBER-CODES-V1",
