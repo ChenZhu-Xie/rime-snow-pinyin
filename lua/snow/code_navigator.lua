@@ -302,8 +302,7 @@ function navigator.func(key, env)
   -- 鹤拼导航先于部首处理器。兜底单字即使排在声声词之后，也要能按 1 筛部首。
   if digit == "1" and env.engine.schema.schema_id == "snow_hepin" then
     local input = snow.current(context) or ""
-    if input:match("^[a-z][a-z][aeuio]?$")
-        and vacancy.has_marginal_characters("snow_hepin", input:sub(1, 2)) then
+    if vacancy.has_marginal_characters("snow_hepin", input) then
       return snow.kNoop
     end
   end

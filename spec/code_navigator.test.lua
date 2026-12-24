@@ -197,3 +197,28 @@ for _, property in ipairs({ "snow_bracket", "snow_connector" }) do
   assert(props[property] == "" and refreshes == 1 and ctx.input == "b" and ctx.caret_pos == 0)
   assert(#active_env.positions == 1, "快照使用恢复后的单字候选，而不是连接词字数")
 end
+
+-- 冰雪鹤拼 pb 有 pia1、pia4，pbe 没有二声单字，不能吞掉「旁边」的导航。
+package.loaded["snow.snow"].current = function(ctx) return ctx.input end
+for input, word in pairs({ pb = "普遍", pbi = "批驳", pba = "配备", pbe = "旁边" }) do
+  local ctx = {
+    input = input, caret_pos = #input,
+    is_composing = function() return true end,
+    has_menu = function() return true end,
+    get_property = function() return "" end,
+    get_selected_candidate = function() return { text = word } end,
+    composition = { toSegmentation = function() return { back = function()
+      return { start = 0, _end = #input }
+    end } end },
+  }
+  local hepin = { engine = { context = ctx, schema = { schema_id = "snow_hepin" } } }
+  navigator.init(hepin)
+  local key = { modifier = 0, keycode = 49, release = function() return false end,
+    eq = function() return false end }
+  local result = navigator.func(key, hepin)
+  if input == "pbe" then
+    assert(result == 1 and hepin.logical_index == 1, "无对应声调时应定位第一字")
+  else
+    assert(result == 2 and hepin.snapshot_input == nil, input .. " 应放行部首")
+  end
+end

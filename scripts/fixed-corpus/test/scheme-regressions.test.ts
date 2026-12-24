@@ -717,7 +717,7 @@ test("Shenyun merges translator routes lazily with their iterator state", () => 
 	assert.match(translator, /vacancy\.is_empty\(first_pair/u);
 	assert.match(
 		translator,
-		/not first_vacant or \(n <= 3\s+and env\.marginal_characters and env\.marginal_characters\[first_pair\]\)\)\s+and all_in\(input, 3, B\)/u,
+		/not first_vacant or \(env\.marginal_characters and env\.marginal_characters\[input\]\)\)\s+and all_in\(input, 3, B\)/u,
 	);
 	assert.match(translator, /if first_vacant and n <= 6 and all_in/u);
 	assert.match(translator, /add_route\(routes, "AAA\+B"/u);

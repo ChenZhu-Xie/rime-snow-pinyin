@@ -219,6 +219,12 @@ function soundBuckets(schema: string) {
 	const occupied = new Set<string>();
 	const marginal = new Set<string>();
 	const derived = new Set<string>();
+	// 鹤拼把第三码声调直接写入主码。只有该调确有单字，1 才能从简词导航转交部首。
+	const toneKeys =
+		schema === "snow_hepin"
+			? loadAuxiliarySemantics("21x26").toneKeysByTone
+			: undefined;
+	const toned = new Set<string>();
 	for (const [reading, weight] of readingWeights) {
 		const spellings = algebra.applyAll(reading);
 		for (const spelling of spellings) {
@@ -226,9 +232,14 @@ function soundBuckets(schema: string) {
 			if (!/^[a-z]{2}$/u.test(code)) continue;
 			(weight > 1 ? occupied : marginal).add(code);
 			if (weight > 1 && spellings.length > 1) derived.add(code);
+			const key = toneKeys?.[Number(reading.at(-1)) - 1];
+			if (key && weight <= 1) toned.add(code + key);
 		}
 	}
 	for (const code of occupied) marginal.delete(code);
+	for (const code of toned) {
+		if (marginal.has(code.slice(0, 2))) marginal.add(code);
+	}
 	return { occupied, marginal, derived };
 }
 

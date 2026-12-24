@@ -708,6 +708,13 @@ deploy:
         assert: cand[1].text == "普遍" and has("啪")
       - send: pb1s
         assert: has("啪") and not has("普遍")
+      # pia1 有「啪」，补一声后仍能筛部首。pia2 无单字，1 定位「旁边」的第一字。
+      - send: pbi1s
+        assert: has("啪") and not has("批驳")
+      - send: pbe
+        assert: cand[1].text == "旁边"
+      - send: "pbe1{BackSpace}"
+        assert: cand[1].text == "普遍"
       - send: "bei1b"
         assert: has("冰")
       - send: "bei1x"

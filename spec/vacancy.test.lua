@@ -85,4 +85,9 @@ for code, expected in pairs({ wm = 1, wxi = 1, ln = 1, dx = 2 }) do
   assert(processor.func({ keycode = 49, modifier = 0 }, env) == expected, code)
   assert((properties.shape_input == "1") == (expected == 1), code)
 end
+-- 已有声声词辅码时，不能把 1 拼成无法匹配的「a1」，也不能清掉原来的补辅状态。
+ctx.input = "ln"
+properties = { shape_input = "a", shape_status = "initial_pair" }
+assert(processor.func({ keycode = 49, modifier = 0 }, env) == 2)
+assert(properties.shape_input == "a" and properties.shape_status == "initial_pair")
 print("vacancy.test.lua: ok")

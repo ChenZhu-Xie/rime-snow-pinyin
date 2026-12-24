@@ -538,8 +538,7 @@ local function routes_for(input, segment, env)
     add_route(routes, "SBS", sbs_proxy, sbs_suffix, sbs_length)
   end
   if n >= 2 and contains(A, input:sub(1, 1)) and contains(U, input:sub(2, 2))
-      and (not first_vacant or (n <= 3
-        and env.marginal_characters and env.marginal_characters[first_pair]))
+      and (not first_vacant or (env.marginal_characters and env.marginal_characters[input]))
       and all_in(input, 3, B) then
     add_route(routes, "AU", input:sub(1, 2), input:sub(3), 1)
   end

@@ -124,6 +124,10 @@ function processor.func(key_event, env)
       end
       -- 兰拼、三拼共用声声空桶判定。有兜底单字时，1 仍可引导部首。
       if rule.occupied_base then
+        -- 声声补辅已经选定词路，不能把部首引导键接到词辅码后面。
+        if shape_input ~= "" and context:get_property("shape_status") == "initial_pair" then
+          goto continue
+        end
         if not env.vacancy_translator or not env.vacancy_memory or not env.vacancy_projection
             or (not vacancy.has_marginal_characters(env.engine.schema.schema_id, input:sub(1, 2))
               and vacancy.is_empty(input:sub(1, 2), segment, env.vacancy_translator,
