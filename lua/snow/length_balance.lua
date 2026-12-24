@@ -2,6 +2,7 @@
 -- 四码及以后以原始质量顺序为主；仅在一页缺少某类词长时，从后续候选柔性补位。
 
 local snow = require "snow.snow"
+local profile = require "snow.runtime_profile"
 
 ---@class LengthBalanceEnv: Env
 ---@field profile_remaining integer|nil
@@ -139,7 +140,7 @@ end
 
 ---@param env LengthBalanceEnv
 function filter.init(env)
-  env.profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 12 or 0
+  env.profile_remaining = profile.enabled("SNOW_APPEND_PROFILE") and 12 or 0
   local config = env.engine.schema.config
   env.page_size = config:get_int("menu/page_size") or 6
   env.maximum_candidates = config:get_int("length_balance/maximum_candidates") or 120
@@ -160,7 +161,7 @@ function filter.func(translation, env)
   if profiling then env.profile_remaining = env.profile_remaining - 1 end
   local iterator = translation:iter()
   while true do
-    local profile_start = profiling and os.clock() or 0
+    local profile_start = profiling and profile.start() or nil
     local buffered = {}
     while #buffered < env.maximum_candidates do
       local candidate = iterator(translation)
@@ -168,8 +169,7 @@ function filter.func(translation, env)
       table.insert(buffered, candidate)
     end
     if profiling then
-      io.stderr:write(("append_shi profile length_balance input=%s count=%d upstream_cpu_ms=%.3f\n"):format(
-        snow.current(env.engine.context) or "", #buffered, (os.clock() - profile_start) * 1000))
+      profile.finish(profile_start, "append_shi profile length_balance count=%d upstream_cpu_ms=", #buffered)
     end
     if #buffered == 0 then break end
     -- 保留完整批次参与第一页补位，但后续页等消费者需要时再计算。

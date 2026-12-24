@@ -4,6 +4,8 @@
 -- 必须位于首选后置之前，让后置记录实际首选，并在继续补码时让出首位。
 
 local snow = require "snow.snow"
+local lifecycle = require "snow.component_lifecycle"
+local profile = require "snow.runtime_profile"
 local candidate_priority = require "snow.candidate_priority"
 
 local filter = {}
@@ -80,8 +82,8 @@ function filter.prioritize(candidates, memory, cache, expected_length)
 end
 
 ---@param env LearnedPriorityEnv
-function filter.init(env)
-  env.profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 12 or 0
+local function initialize(env)
+  env.profile_remaining = profile.enabled("SNOW_APPEND_PROFILE") and 12 or 0
   local config = env.engine.schema.config
   local name_space = config:get_string("learned_priority/memory_namespace") or "translator"
   env.memory = Memory(env.engine, env.engine.schema, name_space)
@@ -112,6 +114,10 @@ function filter.init(env)
   end)
 end
 
+function filter.init(env)
+  lifecycle.initialize(env, initialize, filter.fini)
+end
+
 ---@param segment Segment
 ---@param env LearnedPriorityEnv
 function filter.tags_match(segment, env)
@@ -131,7 +137,7 @@ function filter.func(translation, env)
   local input = snow.current(env.engine.context) or ""
   local iterator = translation:iter() --[[@as fun(translation: Translation): Candidate?]]
   while true do
-    local profile_start = profiling and os.clock() or 0
+    local profile_start = profiling and profile.start() or nil
     local buffered = {}
     while #buffered < env.maximum_candidates do
       local candidate = iterator(translation)
@@ -139,8 +145,7 @@ function filter.func(translation, env)
       table.insert(buffered, candidate)
     end
     if profiling then
-      io.stderr:write(("append_shi profile learned_priority input=%s count=%d upstream_cpu_ms=%.3f\n"):format(
-        snow.current(env.engine.context) or "", #buffered, (os.clock() - profile_start) * 1000))
+      profile.finish(profile_start, "append_shi profile learned_priority count=%d upstream_cpu_ms=", #buffered)
     end
     if #buffered == 0 then break end
     for _, candidate in ipairs(filter.prioritize(buffered, env.memory, env.cache, input:len())) do
@@ -152,9 +157,8 @@ end
 
 ---@param env LearnedPriorityEnv
 function filter.fini(env)
-  env.connection:disconnect()
-  if env.memory and env.memory.disconnect then env.memory:disconnect() end
-  env.memory = nil
+  lifecycle.disconnect(env, "connection")
+  lifecycle.disconnect(env, "memory")
   env.cache = nil
   collectgarbage()
 end

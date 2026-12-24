@@ -2,6 +2,7 @@
 -- 一简字和声笔字在自己的短码上优先，其他路径让出单字位置并保留候选。
 
 local snow = require "snow.snow"
+local profile = require "snow.runtime_profile"
 local order = require "snow.shortcut_order"
 local shortcut_priority = require "snow.shortcut_priority"
 local short_codes_store = require "snow.short_codes"
@@ -36,7 +37,7 @@ function filter.init(env)
   env.postpone_sbb_in_standard = config and config.get_bool
       and config:get_bool("translator/postpone_sbb_in_standard") or false
   env.short_codes, env.abb_codes, env.short_state = filter.load_codes(env)
-  env.profile = os.getenv("SNOW_SHORT_PROFILE") == "1"
+  env.profile = profile.enabled("SNOW_SHORT_PROFILE")
   local id = schema and schema.schema_id
   if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
     env.shortcut_owners = shortcut_priority.load(id)
@@ -113,7 +114,7 @@ function filter.func(translation, env)
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-  local started = env.profile and os.clock() or 0
+  local started = env.profile and profile.start() or nil
   local examined, accepted = 0, 0
   order.stream(translation, function(candidate)
     return filter.needs_postponing(candidate, input, context, env.short_codes, env.postpone_sbb_in_standard)
@@ -152,8 +153,7 @@ function filter.func(translation, env)
     return allow
   end)
   if env.profile then
-    io.stderr:write(string.format("short_character profile input=%s examined=%d accepted=%d cpu_ms=%.3f\n",
-      input, examined, accepted, (os.clock() - started) * 1000))
+    profile.finish(started, "short_character profile examined=%d accepted=%d cpu_ms=", examined, accepted)
   end
 end
 

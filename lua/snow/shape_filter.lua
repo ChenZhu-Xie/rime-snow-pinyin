@@ -2,6 +2,7 @@
 -- 本过滤器根据上下文中的形码输入，过滤候选词，并在候选词上显示形码提示。
 
 local snow = require "snow.snow"
+local lifecycle = require "snow.component_lifecycle"
 local bihua = require "snow.bihua"
 local auxiliary_semantics = require "snow.auxiliary_semantics"
 local auxiliary_hint = require "snow.auxiliary_hint"
@@ -13,6 +14,7 @@ local shape_completion = require "snow.shape_completion"
 ---@field pinyin ReverseLookup|nil
 ---@field memory Memory|nil
 ---@field shape_mapping table<string, string>
+---@field shape_mapping_path string|nil
 ---@field jiandao_shape_cache table<string, string>
 ---@field pair_standard_order string
 ---@field three_word_order string
@@ -408,7 +410,7 @@ local function current_state(env)
 end
 
 ---@param env ShapeFilterEnv
-function filter.init(env)
+local function initialize(env)
   local config = env.engine.schema.config
   local dir = rime_api.get_user_data_dir() .. "/lua/snow/"
   local id = env.engine.schema.schema_id
@@ -431,8 +433,14 @@ function filter.init(env)
   local shape_elements = config:get_string("translator/shape_elements") or "snow_bushou"
   env.shape_elements = ReverseLookup(shape_elements)
   local shape_mapping = config:get_string("translator/shape_mapping") or "radical_sipin.txt"
-  env.shape_mapping = snow.table_from_tsv(dir .. shape_mapping)
+  local mapping_path = dir .. shape_mapping
   env.jiandao_shape_cache = {}
+  env.shape_mapping = snow.acquire_tsv(mapping_path)
+  env.shape_mapping_path = mapping_path
+end
+
+function filter.init(env)
+  lifecycle.initialize(env, initialize, filter.fini)
 end
 
 local short_character_strokes = require "snow.short_character_strokes"
@@ -667,10 +675,11 @@ end
 
 ---@param env ShapeFilterEnv
 function filter.fini(env)
+  if env.shape_mapping_path then snow.release_tsv(env.shape_mapping_path) end
+  env.shape_mapping_path = nil
   env.shape_elements = nil
   env.pinyin = nil
-  if env.memory and env.memory.disconnect then env.memory:disconnect() end
-  env.memory = nil
+  lifecycle.disconnect(env, "memory")
   env.shape_mapping = nil
   env.pair_aux_cache = nil
   bihua.release_strokes(env)

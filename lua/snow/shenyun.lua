@@ -9,6 +9,8 @@
 
 local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
+local lifecycle = require "snow.component_lifecycle"
+local profile = require "snow.runtime_profile"
 local shape_completion = require "snow.shape_completion"
 local bihua = require "snow.bihua"
 local vacancy = require "snow.vacancy"
@@ -35,6 +37,7 @@ local translator = {}
 ---@field pinyin ReverseLookup|nil
 ---@field shape_elements ReverseLookup|nil
 ---@field shape_mapping table<string, string>
+---@field shape_mapping_path string|nil
 ---@field initial_keys string
 ---@field final_keys string
 ---@field auxiliary_keys string
@@ -576,8 +579,8 @@ local function routes_for(input, segment, env)
 end
 
 ---@param env ShenyunEnv
-function translator.init(env)
-  env.profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 12 or 0
+local function initialize(env)
+  env.profile_remaining = profile.enabled("SNOW_APPEND_PROFILE") and 12 or 0
   local config = env.engine.schema.config
   env.translator = Component.Translator(env.engine, "shenyun", "script_translator")
   env.sbs_translator = Component.Translator(env.engine, "shenyun_sbs", "script_translator")
@@ -597,7 +600,7 @@ function translator.init(env)
   local shape_elements = config:get_string("translator/shape_elements") or "snow_landao_chaifen"
   env.shape_elements = ReverseLookup(shape_elements)
   local shape_mapping = config:get_string("translator/shape_mapping") or "radical_jiandao.txt"
-  env.shape_mapping = snow.table_from_tsv(rime_api.get_user_data_dir() .. "/lua/snow/" .. shape_mapping)
+  local mapping_path = rime_api.get_user_data_dir() .. "/lua/snow/" .. shape_mapping
   env.initial_keys = config:get_string("translator/shenyun_initial_keys") or "bpmfdtnlgkhjqwvxrzcsy"
   env.final_keys = config:get_string("translator/shenyun_final_keys") or "abcdefghijklmnopqrstuvwxyz"
   env.auxiliary_keys = config:get_string("translator/shenyun_auxiliary_keys") or "aeuio"
@@ -611,6 +614,12 @@ function translator.init(env)
   env.shape_cache = bounded_cache(4096)
   env.vacancy_cache = {}
   if env.auxiliary_mode == "tone" then bihua.load_strokes(env) end
+  env.shape_mapping = snow.acquire_tsv(mapping_path)
+  env.shape_mapping_path = mapping_path
+end
+
+function translator.init(env)
+  lifecycle.initialize(env, initialize, translator.fini)
 end
 
 ---@param input string
@@ -625,7 +634,7 @@ function translator.func(input, segment, env)
   ---@type table<string, UserPhraseWeight>
   local learned_cache = {}
   for _, route in ipairs(routes_for(input, segment, env)) do
-    local profile_start = profiling and os.clock() or 0
+    local profile_start = profiling and profile.start() or nil
     local native = route.family == "SBS" and env.sbs_translator or env.translator
     ---@type Translation|nil
     local translation
@@ -678,8 +687,7 @@ function translator.func(input, segment, env)
       end
     end
     if profiling then
-      io.stderr:write(("append_shi profile shenyun input=%s family=%s init_cpu_ms=%.3f\n"):format(
-        input, route.family, (os.clock() - profile_start) * 1000))
+      profile.finish(profile_start, "append_shi profile shenyun family=%s init_cpu_ms=", route.family)
     end
   end
   ---@type table<string, boolean>
@@ -753,18 +761,19 @@ end
 
 ---@param env ShenyunEnv
 function translator.fini(env)
-  if env.sbs_commit_connection then env.sbs_commit_connection:disconnect() end
-  if env.sbs_delete_connection then env.sbs_delete_connection:disconnect() end
+  if env.shape_mapping_path then snow.release_tsv(env.shape_mapping_path) end
+  env.shape_mapping_path = nil
+  env.shape_mapping = nil
+  lifecycle.disconnect(env, "sbs_commit_connection")
+  lifecycle.disconnect(env, "sbs_delete_connection")
   env.sbs_cache = nil
   env.word_cache = nil
   env.translator = nil
   env.sbs_translator = nil
   env.vacancy_translator = nil
-  if env.vacancy_memory and env.vacancy_memory.disconnect then env.vacancy_memory:disconnect() end
-  env.vacancy_memory = nil
+  lifecycle.disconnect(env, "vacancy_memory")
   env.vacancy_projection = nil
-  if env.memory and env.memory.disconnect then env.memory:disconnect() end
-  env.memory = nil
+  lifecycle.disconnect(env, "memory")
   env.pinyin = nil
   env.shape_elements = nil
   env.auxiliary_cache = nil
