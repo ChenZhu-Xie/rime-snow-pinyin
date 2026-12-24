@@ -34,8 +34,9 @@ local fixed_portable = require "snow.fixed_portable"
 ---@field select_connection Connection
 
 local processor = {}
+local mode_guard = {}
 local translator = {}
-local menu = { processor = processor, translator = translator }
+local menu = { processor = processor, mode_guard = mode_guard, translator = translator }
 
 ---@type table<string, string>
 local portable_actions = { fixed_export = "导出", fixed_import = "导入" }
@@ -184,6 +185,43 @@ end
 ---@return boolean
 local function is_active(input, prefix)
   return input:sub(1, #prefix) == prefix
+end
+
+-- ascii_composer 在 Shift 松开时切换模式，可能提交编码或确认候选；须先关闭菜单。
+-- 只观察单击 Shift，组合键及实际中西文切换继续交由原生处理。
+function mode_guard.init(env)
+  local config = env.engine.schema.config
+  env.prefix = config:get_string("schema_menu/prefix") or "~~"
+  local default_schema = Schema(".default")
+  local bindings_config = config:get_map("ascii_composer/switch_key") and config or default_schema.config
+  env.shift_keys = {}
+  env.shift_pressed = nil
+  local styles = { inline_ascii = true, commit_text = true, commit_code = true,
+    clear = true, set_ascii_mode = true, unset_ascii_mode = true }
+  for _, name in ipairs({ "Shift_L", "Shift_R" }) do
+    if styles[bindings_config:get_string("ascii_composer/switch_key/" .. name)] then
+      env.shift_keys[KeyEvent(name).keycode] = true
+    end
+  end
+end
+
+function mode_guard.func(key_event, env)
+  local keycode = key_event.keycode
+  local bare_shift = env.shift_keys[keycode]
+      and not (key_event:ctrl() or key_event:alt() or key_event:super())
+  if key_event:release() then
+    if bare_shift and env.shift_pressed == keycode then
+      local context = env.engine.context
+      if is_active(context.input, env.prefix) then
+        context:clear()
+        context:set_property("snow_menu_options", "")
+      end
+    end
+    if env.shift_pressed == keycode then env.shift_pressed = nil end
+  else
+    env.shift_pressed = bare_shift and keycode or nil
+  end
+  return snow.kNoop
 end
 
 ---@return table<string, boolean>

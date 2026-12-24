@@ -391,6 +391,39 @@ deploy:
       - send: "{Control+grave}lfjd{space}"
         assert: commit == nil and preedit == nil
       # 原生 switcher 在 engine 级处理，Mira 场景不暴露其状态；Ctrl+Shift+grave 由固定语料测试核对。
+  schema_menu_shift:
+    options:
+      ascii_mode: false
+    patch:
+      ascii_composer/switch_key:
+        Shift_L: inline_ascii
+        Shift_R: commit_text
+    tests:
+      # 单击 Shift 关闭菜单并按原配置切换；再切回中文，不能留下内部输入或误选方案。
+      - send: "{F4}{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_R}{Release+Shift_R}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}lp{Shift_R}{Release+Shift_R}{Control+Shift+2}{F4}lfjd"
+        assert: cand[1].text == "冰雪兰道" and cand[1].comment == "21²5⁴ 零飞键道 三四字词低重" and cand[2] == nil and commit == nil
+      - send: "{F4}qqqq{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{space}{Shift_R}{Release+Shift_R}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_L}{Shift+Tab}{Release+Shift_L}"
+        assert: cand[1].text == "方案选项" and commit == nil
+  schema_menu_shift_code:
+    options:
+      ascii_mode: false
+    patch:
+      ascii_composer/switch_key:
+        Shift_L: commit_code
+        Shift_R: noop
+    tests:
+      - send: "{F4}hd{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_R}{Release+Shift_R}"
+        assert: cand[1].text == "方案选项" and commit == nil
   ascii_shortcuts:
     options:
       ascii_mode: true

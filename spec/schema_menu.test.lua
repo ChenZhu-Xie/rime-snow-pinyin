@@ -9,12 +9,16 @@ end
 function KeyEvent(repr)
   local released = repr:sub(1, 8) == "Release+"
   local name = released and repr:sub(9) or repr
-  local keycodes = { space = 0x20, Return = 0xff0d, BackSpace = 0xff08, Escape = 0xff1b }
+  local keycodes = { space = 0x20, Return = 0xff0d, BackSpace = 0xff08, Escape = 0xff1b,
+    Shift_L = 0xffe1, Shift_R = 0xffe2 }
   return {
     keycode = keycodes[name] or (#name == 1 and name:byte() or 0),
     modifier = 0,
     repr = function() return repr end,
     release = function() return released end,
+    ctrl = function() return repr:find("Control+", 1, true) ~= nil end,
+    alt = function() return repr:find("Alt+", 1, true) ~= nil end,
+    super = function() return repr:find("Super+", 1, true) ~= nil end,
     eq = function(_, other) return repr == other:repr() end,
   }
 end
@@ -22,6 +26,7 @@ end
 local unavailable_schemas = {}
 local schema_list = {}
 local modes = {}
+local default_shift_bindings = { Shift_L = "inline_ascii", Shift_R = "commit_text" }
 -- Config 只借用原生 Schema 的数据。弱引用模拟绑定层不会替调用方保活 Schema。
 local default_owner = setmetatable({}, { __mode = "v" })
 local default_config = {
@@ -32,8 +37,13 @@ local default_config = {
     return #schema_list
   end,
   get_string = function(_, path)
+    local key = path:match("^ascii_composer/switch_key/(.+)$")
+    if key then return default_shift_bindings[key] end
     local index = tonumber(path:match("^schema_list/@(%d+)/schema$"))
     return index and schema_list[index + 1].schema or nil
+  end,
+  get_map = function(_, path)
+    if path == "ascii_composer/switch_key" then return default_shift_bindings end
   end,
   get_list = function(_, path)
     local index = tonumber(path:match("^schema_list/@(%d+)/case$"))
@@ -187,6 +197,7 @@ local context = {
 local menu_switch_name = "character"
 local menu_switch_states = { "字词", "单字" }
 local menu_switches = nil
+local schema_shift_bindings = nil
 local function switch_at(path)
   local index = tonumber(path:match("^switches/@(%d+)/"))
   if not index then return nil end
@@ -194,6 +205,9 @@ local function switch_at(path)
   if index == 0 then return { name = menu_switch_name, states = menu_switch_states } end
 end
 local config = {
+  get_map = function(_, path)
+    if path == "ascii_composer/switch_key" then return schema_shift_bindings end
+  end,
   get_list_size = function(_, path) return path == "switches" and (menu_switches and #menu_switches or 1) or 0 end,
   get_list = function(_, path)
     local switch = switch_at(path)
@@ -203,6 +217,8 @@ local config = {
     end
   end,
   get_string = function(_, path)
+    local key = path:match("^ascii_composer/switch_key/(.+)$")
+    if key then return schema_shift_bindings and schema_shift_bindings[key] end
     local switch = switch_at(path)
     if switch and path:match("/name$") then return switch.name end
     if path == "schema_menu/prefix" then return "~~" end
@@ -241,6 +257,52 @@ assert(menu.processor.func(KeyEvent("space"), processor_env) == 1 and confirmed 
 context.input = "~~'"
 assert(menu.processor.func(KeyEvent("Escape"), processor_env) == 1 and context.input == "",
   "Escape 必须关闭 Lua 选单")
+
+-- 原生 ascii_composer 先于菜单主处理器，必须在它处理单击 Shift 前清理内部输入。
+local guard_env = { engine = engine }
+menu.mode_guard.init(guard_env)
+for _, key in ipairs({ "Shift_L", "Shift_R" }) do
+  for _, page in ipairs({ "", "1", "fixed_result" }) do
+    for _, input in ipairs({ "~~'", "~~'hd", "~~'qqqq" }) do
+      properties.snow_menu_options = page
+      context.input = input
+      assert(menu.mode_guard.func(KeyEvent(key), guard_env) == 2 and context.input == input,
+        "Shift 按下时保留菜单，等待区分单击和组合键")
+      assert(menu.mode_guard.func(KeyEvent("Release+" .. key), guard_env) == 2,
+        "Shift 松开仍须交给原生切换器")
+      assert(context.input == "" and properties.snow_menu_options == "",
+        "单击 Shift 在原生切换前关闭菜单，不确认当前候选或泄漏内部码")
+      assert(confirmed == 1 and not switch_values.ascii_mode, "守卫本身不确认候选，也不代替原生切换模式")
+    end
+  end
+end
+context.input = "~~'hd"
+menu.mode_guard.func(KeyEvent("Shift_L"), guard_env)
+menu.mode_guard.func(KeyEvent("Shift+Tab"), guard_env)
+menu.mode_guard.func(KeyEvent("Release+Shift_L"), guard_env)
+assert(context.input == "~~'hd", "Shift 组合键不得关闭菜单")
+context.input = "ordinary"
+menu.mode_guard.func(KeyEvent("Shift_R"), guard_env)
+menu.mode_guard.func(KeyEvent("Release+Shift_R"), guard_env)
+assert(context.input == "ordinary", "普通输入仍由原生 Shift 策略处理")
+schema_shift_bindings = { Shift_L = "noop", Shift_R = "commit_code" }
+menu.mode_guard.init(guard_env)
+context.input = "~~'"
+menu.mode_guard.func(KeyEvent("Shift_L"), guard_env)
+menu.mode_guard.func(KeyEvent("Release+Shift_L"), guard_env)
+assert(context.input == "~~'", "显式禁用 Shift 时保留菜单，不回退到默认绑定")
+menu.mode_guard.func(KeyEvent("Shift_R"), guard_env)
+menu.mode_guard.func(KeyEvent("Release+Shift_R"), guard_env)
+assert(context.input == "", "commit_code 也必须先清掉内部码")
+schema_shift_bindings = {}
+menu.mode_guard.init(guard_env)
+context.input = "~~'"
+menu.mode_guard.func(KeyEvent("Shift_R"), guard_env)
+menu.mode_guard.func(KeyEvent("Release+Shift_R"), guard_env)
+assert(context.input == "~~'", "方案自己的空绑定表不得继承默认 Shift 行为")
+schema_shift_bindings = nil
+context:clear()
+properties.snow_menu_options = ""
 
 local translator_env = { engine = engine }
 menu.translator.init(translator_env)

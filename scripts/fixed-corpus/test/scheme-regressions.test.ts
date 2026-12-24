@@ -318,6 +318,13 @@ test("the searchable schema menu owns F4 and Ctrl+grave in every released scheme
 		};
 		const processors = content.engine.processors;
 		const menuProcessor = "lua_processor@*snow.schema_menu*processor";
+		const menuGuard = processors.indexOf(
+			"lua_processor@*snow.schema_menu*mode_guard",
+		);
+		assert.ok(
+			menuGuard >= 0 && menuGuard < processors.indexOf("ascii_composer"),
+			schema,
+		);
 		if (schema === "snow_yipin.schema.yaml") {
 			assert.ok(
 				processors.indexOf("ascii_composer") <
