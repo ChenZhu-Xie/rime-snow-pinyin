@@ -334,6 +334,20 @@ deploy:
     tests:
       - send: "{F4}{space}"
         assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}dcgd"
+        assert: cand[1].text == "导出固顶" and cand[2] == nil and preedit == "dcgd" and commit == nil
+      - send: "{F4}{space}drgd"
+        assert: cand[1].text == "导入固顶" and cand[2] == nil and commit == nil
+      - send: "{F4}{space}fgdr"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2] == nil and commit == nil
+      - send: "{F4}{space}wbml"
+        assert: cand[1].text:find("固顶文件位置：用户目录", 1, true) == 1 and cand[2] == nil and commit == nil
+      - send: "{F4}{space}qqqq"
+        assert: cand[1] == nil and commit == nil
+      - send: "{F4}{space}dcgd{BackSpace}{BackSpace}{BackSpace}{BackSpace}"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}dcgd{space}"
+        assert: cand[1].text == "固顶导出成功" and cand[2].text == "再次导出固顶" and commit == nil
       - send: "{F4}{space}{Down}{space}"
         assert: cand[1].text == "固顶导出成功" and cand[1].comment:find(".user_fixed.tsv", 1, true) ~= nil and cand[2].text == "再次导出固顶" and cand[3].text == "返回方案选项" and commit == nil
       - send: "{F4}{space}{Down}{space}{Down}{space}"

@@ -186,15 +186,25 @@ local context = {
 }
 local menu_switch_name = "character"
 local menu_switch_states = { "字词", "单字" }
+local menu_switches = nil
+local function switch_at(path)
+  local index = tonumber(path:match("^switches/@(%d+)/"))
+  if not index then return nil end
+  if menu_switches then return menu_switches[index + 1] end
+  if index == 0 then return { name = menu_switch_name, states = menu_switch_states } end
+end
 local config = {
-  get_list_size = function(_, path) return path == "switches" and 1 or 0 end,
+  get_list_size = function(_, path) return path == "switches" and (menu_switches and #menu_switches or 1) or 0 end,
   get_list = function(_, path)
-    if path == "switches/@0/states" then
-      return { size = 2, get_value_at = function(_, index) return { value = menu_switch_states[index + 1] } end }
+    local switch = switch_at(path)
+    local values = switch and switch[path:match("/([^/]+)$")]
+    if type(values) == "table" then
+      return { size = #values, get_value_at = function(_, index) return { value = values[index + 1] } end }
     end
   end,
   get_string = function(_, path)
-    if path == "switches/@0/name" then return menu_switch_name end
+    local switch = switch_at(path)
+    if switch and path:match("/name$") then return switch.name end
     if path == "schema_menu/prefix" then return "~~" end
     if path == "schema_menu/sentinel" then return "'" end
     if path == "schema_menu/tag" then return "schema_menu" end
@@ -306,6 +316,63 @@ local function choose(index)
   assert(switch_values._auto_commit == false, "操作及结果候选必须禁止自动上屏")
   context.select_notifier.callbacks[2](context)
 end
+
+-- 两侧状态、一次性操作和多选开关共用声母筛选；精确匹配优先于子序列。
+menu_switches = {
+  { name = "character", states = { "字词", "单字" } },
+  { name = "fixed_export", states = { "导出固顶", "导出固顶" } },
+  { name = "fixed_import", states = { "导入固顶", "导入固顶" } },
+  { name = "fixed_import_merge", states = { "覆盖导入", "并集导入" } },
+  { name = "fixed_external", states = { "用户目录", "外部目录" } },
+  { options = { "fluid", "popping", "test_mode" }, states = { "整句", "四顶", "顶功" } },
+}
+properties.snow_menu_options = "1"
+translator_env.portable_desktop_dir = "/测试目录"
+local function search_options(query)
+  yielded = {}
+  menu.translator.func("~~'" .. query, segment, translator_env)
+end
+search_options("qqqq")
+assert(#yielded == 0 and next(translator_env.actions) == nil, "无匹配时不得显示或保留其他选项动作")
+for _, case in ipairs({
+  { "dz", "单字 → 字词" }, { "zc", "单字 → 字词" },
+  { "dcgd", "导出固顶" }, { "DCGD", "导出固顶" },
+  { "drgd", "导入固顶" }, { "drfs", "导入方式：覆盖导入 → 并集导入" },
+  { "bjdr", "导入方式：覆盖导入 → 并集导入" },
+  { "gdwjwz", "固顶文件位置：用户目录 → /测试目录" },
+  { "wbml", "固顶文件位置：用户目录 → /测试目录" },
+  { "zj", "整句 → 四顶" }, { "sd", "整句 → 四顶" }, { "dg", "整句 → 四顶" },
+}) do
+  search_options(case[1])
+  assert(#yielded == 1 and yielded[1].text == case[2], "声母必须定位选项：" .. case[1])
+  assert(yielded[1].preedit == case[1] and yielded[1].comment == "", "选项预编辑显示查询，注释保持为空")
+end
+search_options("dr")
+assert(#yielded == 2 and yielded[1].text == "导入固顶" and yielded[2].text:find("导入方式", 1, true),
+  "无精确匹配时按原顺序显示全部声母子序列匹配")
+search_options("dg")
+choose(1)
+assert(switch_values.popping and not switch_values.fluid and not switch_values.test_mode and context.input == "",
+  "筛选后选择多选开关仍按原规则切到下一状态且不上屏")
+properties.snow_menu_options = "1"
+search_options("dz")
+choose(1)
+assert(not switch_values.character and context.input == "" and properties.snow_menu_options == "",
+  "筛选后选择二态开关必须切换且关闭选项页")
+properties.snow_menu_options = "1"
+context.input = "~~'"
+for char in ("dcgd"):gmatch(".") do menu.processor.func(KeyEvent(char), processor_env) end
+yielded = {}
+menu.translator.func(context.input, segment, translator_env)
+assert(#yielded == 1 and yielded[1].text == "导出固顶", "选项页按键输入必须实际驱动过滤")
+for _ = 1, 4 do menu.processor.func(KeyEvent("BackSpace"), processor_env) end
+yielded = {}
+menu.translator.func(context.input, segment, translator_env)
+assert(#yielded == 6 and properties.snow_menu_options == "1", "删空查询恢复完整选项，仍留在选项页")
+menu_switches = nil
+switch_values.popping = nil
+translator_env.portable_desktop_dir = nil
+
 for _, action in ipairs({ "fixed_export", "fixed_import" }) do
   local verb = action == "fixed_export" and "导出" or "导入"
   menu_switch_name = action
@@ -319,7 +386,7 @@ for _, action in ipairs({ "fixed_export", "fixed_import" }) do
     properties.snow_fixed_portable_result = attempts == 1 and "success" or "failure"
     properties.snow_fixed_portable_status = attempts == 1 and "文件位置：测试.tsv" or "无法写入文件"
   end
-  render_options()
+  search_options(action == "fixed_export" and "dcgd" or "drgd")
   assert(#yielded == 1 and yielded[1].text == verb .. "固顶", "操作入口不能显示状态转换或假成功")
   choose(1)
   render_options()

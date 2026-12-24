@@ -1,5 +1,6 @@
 -- 可筛选方案选单
 -- 以方案名和描述语的拼音声母筛选发布方案。
+-- 方案选项按两侧状态名及操作名称的声母筛选。
 
 local snow = require "snow.snow"
 local fixed_portable = require "snow.fixed_portable"
@@ -38,6 +39,22 @@ local menu = { processor = processor, translator = translator }
 
 ---@type table<string, string>
 local portable_actions = { fixed_export = "导出", fixed_import = "导入" }
+
+-- 与各方案 switches 的显示名称对应，不依赖当前声韵布局或词典反查。
+local option_initials = {
+  ["中文"] = "zw", ["西文"] = "xw",
+  ["半角"] = "bj", ["全角"] = "qj",
+  ["汉字"] = "hz", ["漢字"] = "hz",
+  ["整句"] = "zj", ["顶功"] = "dg", ["四顶"] = "sd", ["飞码"] = "fm",
+  ["默认"] = "mr", ["拆分"] = "cf", ["隐藏"] = "yc", ["注解"] = "zj",
+  ["结束"] = "js", ["缓冲"] = "hc", ["加词中"] = "jcz",
+  ["全息"] = "qx", ["前缀"] = "qz", ["字词"] = "zc", ["单字"] = "dz",
+  ["大写略码"] = "dxlm", ["大写连接"] = "dxlj",
+  ["覆盖导入"] = "fgdr", ["并集导入"] = "bjdr", ["导入方式"] = "drfs",
+  ["导出固顶"] = "dcgd", ["导入固顶"] = "drgd",
+  ["固顶文件位置"] = "gdwjwz", ["用户目录"] = "yhml", ["外部目录"] = "wbml",
+  ["。，"] = "zwbd", ["．，"] = "xwbd",
+}
 
 ---@type SchemaMenuEntry[]
 menu.entries = {
@@ -123,12 +140,10 @@ local function is_subsequence(query, alias)
   return query == ""
 end
 
----@param query string
----@return SchemaMenuEntry[]
-function menu.filter_entries(query)
+local function filter_entries(query, entries)
   query = query:lower()
   local exact = {}
-  for _, entry in ipairs(menu.entries) do
+  for _, entry in ipairs(entries) do
     for _, alias in ipairs(entry.aliases) do
       if query == alias then
         table.insert(exact, entry)
@@ -138,7 +153,7 @@ function menu.filter_entries(query)
   end
   if #exact > 0 then return exact end
   local result = {}
-  for _, entry in ipairs(menu.entries) do
+  for _, entry in ipairs(entries) do
     for _, alias in ipairs(entry.aliases) do
       if is_subsequence(query, alias) then
         table.insert(result, entry)
@@ -147,6 +162,12 @@ function menu.filter_entries(query)
     end
   end
   return result
+end
+
+---@param query string
+---@return SchemaMenuEntry[]
+function menu.filter_entries(query)
+  return filter_entries(query, menu.entries)
 end
 
 ---@param name string
@@ -338,10 +359,11 @@ end
 ---@param text string
 ---@param comment string
 ---@param action fun()
-local function action_candidate(env, segment, text, comment, action)
+---@param query? string
+local function action_candidate(env, segment, text, comment, action, query)
   env.actions[text] = action
   local candidate = Candidate(env.tag, segment.start, segment._end, text, comment)
-  candidate.preedit = ""
+  candidate.preedit = query or ""
   yield(candidate)
 end
 
@@ -373,6 +395,15 @@ function translator.func(input, segment, env)
   end
   if context:get_property("snow_menu_options") == "1" then
     local config = env.engine.schema.config
+    local entries = {}
+    local function add_option(text, labels, action)
+      local aliases = {}
+      for _, label in ipairs(labels) do
+        table.insert(aliases, option_initials[label] or label:lower())
+      end
+      table.insert(aliases, table.concat(aliases))
+      table.insert(entries, { text = text, aliases = aliases, action = action })
+    end
     for index = 0, config:get_list_size("switches") - 1 do
       local path = "switches/@" .. index
       local states = config:get_list(path .. "/states")
@@ -385,13 +416,13 @@ function translator.func(input, segment, env)
         local before = external and external_label or "用户目录"
         local after = external and "用户目录" or external_label
         local text = "固顶文件位置：" .. before .. " → " .. after
-        action_candidate(env, segment, text, "", function()
+        add_option(text, { "固顶文件位置", "用户目录", "外部目录" }, function()
           context:set_option("fixed_external", not external)
           open_options(env)
         end)
       elseif name and portable_actions[name] then
         local text = portable_actions[name] .. "固顶"
-        action_candidate(env, segment, text, "", function() run_fixed_action(env, name) end)
+        add_option(text, { text }, function() run_fixed_action(env, name) end)
       elseif states and states.size >= 2 then
         local current = 0
         if name then
@@ -408,7 +439,13 @@ function translator.func(input, segment, env)
         if before and after and (name or options) then
           local text = before.value .. " → " .. after.value
           if name == "fixed_import_merge" then text = "导入方式：" .. text end
-          env.actions[text] = function()
+          local labels = {}
+          if name == "fixed_import_merge" then table.insert(labels, "导入方式") end
+          for state_index = 0, states.size - 1 do
+            local state = states:get_value_at(state_index)
+            if state then table.insert(labels, state.value) end
+          end
+          add_option(text, labels, function()
             if name then
               context:set_option(name, next_index == 1)
             elseif options then
@@ -418,10 +455,12 @@ function translator.func(input, segment, env)
               end
             end
             context:set_property("snow_menu_options", "")
-          end
-          yield(Candidate(env.tag, segment.start, segment._end, text, ""))
+          end)
         end
       end
+    end
+    for _, entry in ipairs(filter_entries(query, entries)) do
+      action_candidate(env, segment, entry.text, "", entry.action, query)
     end
     return
   end
