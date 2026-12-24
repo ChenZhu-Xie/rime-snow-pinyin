@@ -25,6 +25,7 @@ package.loadlib = function(path, symbol)
   return function() launches = launches + 1 end
 end
 io.open = function(path, mode)
+  if path:match("desktop%-v4%.enabled$") then return nil end
   if mode == "wb" then
     return {
       write = function(_, command) table.insert(commands, command); return true end,
@@ -118,6 +119,51 @@ assert(launches == 1 and shell_launches == 0, "Windows 首次打开不能创建�
 assert(keymap.func(key_event("v"), switched_env) == snow.kAccepted)
 assert(launches == 1, "心跳建立前应限制重复启动")
 
+-- 用独立临时文件模拟新版助手尚未轮询时的连续操作。
+local mock = io.open
+local path = os.tmpname()
+local function contents()
+  local file = assert(original_open(path, "rb"))
+  local data = file:read("*a")
+  file:close()
+  return data
+end
+io.open = function(name, mode)
+  if name:match("desktop%-v4%.enabled$") then return { close = function() end } end
+  if name == editor_env.command_path then return original_open(path, mode) end
+  return mock(name, mode)
+end
+local queued = environment(context(), "snow_hedao", "e")
+keymap.init(queued)
+local function press()
+  assert(keymap.func(key_event("e"), queued) == snow.kAccepted)
+end
+press()
+press()
+local data = contents()
+local _, n = data:gsub("toggle\tsnow_hedao:", "")
+assert(n == 2, "同一轮询间隔内的两次按键必须都能读到")
+local prior = data:match("([^\n]+)\n$")
+for _ = 1, 200 do
+  press()
+  data = contents()
+  assert(#data <= 8192 and data:find(prior, 1, true), "压缩命令文件时保留最近的操作")
+  local latest = data:match("([^\n]+)\n$")
+  assert(latest ~= prior)
+  prior = latest
+end
+snow.keymap_helper_launch_time = 0
+press()
+assert(not contents():find(prior, 1, true), "冷启动不能重放旧命令")
+io.open = function(_, mode)
+  assert(mode == "a+b")
+  return { seek = function() error("sandbox") end, close = function() return true end }
+end
+assert(keymap.func(key_event("e"), queued) == snow.kNoop)
+assert(os.remove(path))
+io.open = mock
+assert(launches == 2, "冷启动只额外启动一次")
+
 -- 打包缺失 DLL 时保留正常字母输入，并给出诊断日志。
 launcher_available = false
 local unavailable = environment(context(), "snow_landao", "v")
@@ -135,7 +181,7 @@ local linux = environment(context(), "snow_lanpin", "v")
 keymap.init(linux)
 assert(linux.available and linux.launch_helper == nil)
 assert(keymap.func(key_event("v"), linux) == snow.kAccepted)
-assert(launches == 1 and shell_launches == 1)
+assert(launches == 2 and shell_launches == 1)
 
 -- 旧组件、禁用外部调用和非法资源名均不能抢占上游按键。
 local mock_open = io.open

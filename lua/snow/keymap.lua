@@ -12,7 +12,7 @@ local snow = require "snow.snow"
 ---@field helper_path string
 ---@field platform string
 ---@field available boolean
----@field serial integer
+---@field queued boolean
 ---@field launch_helper (fun())|nil
 ---@field shortcuts boolean|nil
 ---@field shortcut_key KeyEvent
@@ -92,16 +92,51 @@ local function launch(env)
   return true
 end
 
+-- 同一 Lua 状态内的不同窗口也需要不同的命令编号。
+local serial = 0
+local function write_record(file, data)
+  local ok, written = pcall(file.write, file, data)
+  local closed, result = pcall(file.close, file)
+  return ok and written and closed and result or false
+end
+
+-- v4 追加完整记录。分隔行使前一次中断留下的无换行残片无法被下一次写入补全。
+-- 达到上限前保留最近半个文件，助手按记录去重；冷启动从本次按键开始。
+local function append_record(path, record)
+  local file = open_file(path, "a+b")
+  if not file then return false end
+  local ok, size = pcall(file.seek, file, "end")
+  if not ok or not size then file:close(); return false end
+  if size + #record + 2 <= 8192 then return write_record(file, "#\n" .. record) end
+  local read, tail = pcall(function()
+    if file:seek("end", -4096) then return file:read(4096) end
+  end)
+  if not file:close() or not read or not tail or #tail ~= 4096 then return false end
+  tail = tail:match("^[^\n]*\n(.*)$") or ""
+  file = open_file(path, "wb")
+  return file and write_record(file, tail .. "#\n" .. record) or false
+end
+
 ---@param env KeymapEnv
 ---@param action "follow"|"toggle"
----@return boolean
 local function write_command(env, action)
-  env.serial = env.serial + 1
-  local command = open_file(env.command_path, "wb")
-  if not command then return false end
-  local written = command:write(("%s\t%s:%.6f:%d\t%s\n"):format(
-    action, env.engine.schema.schema_id, os.clock(), env.serial, env.image_name))
-  return command:close() and written ~= nil
+  serial = serial + 1
+  local record = ("%s\t%s:%d:%.6f:%d\t%s\n"):format(
+    action, env.engine.schema.schema_id, os.time(), os.clock(), serial, env.image_name)
+  local launch_time = env.shortcuts and snow.shortcuts_helper_launch_time or snow.keymap_helper_launch_time
+  local retry = action == "toggle" and os.time() - launch_time >= HELPER_RETRY_SECONDS
+  if env.queued and (not retry or helper_alive(env)) then
+    return append_record(env.command_path, record), false
+  end
+  local file = open_file(env.command_path, "wb")
+  if not file or not write_record(file, record) then return false, false end
+  return true, retry and (env.queued or not helper_alive(env))
+end
+
+local function toggle(env)
+  local written, start_helper = write_command(env, "toggle")
+  if not written or (start_helper and not launch(env)) then return snow.kNoop end
+  return snow.kAccepted
 end
 
 ---@param env KeymapEnv
@@ -110,7 +145,6 @@ function processor.init(env)
   local image = env.engine.schema.config:get_string("keymap/image") or ""
   if env.shortcuts then image = env.engine.schema.schema_id .. ".svg" end
   env.keycode = key:len() == 1 and key:byte() or 0
-  env.serial = 0
   env.available = false
   env.helper_path = ""
   env.image_path = ""
@@ -127,7 +161,8 @@ function processor.init(env)
   env.image_path = user_dir .. "/lua/snow/" .. (env.shortcuts and "shortcuts/" or "keymaps/") .. image
   if not image:match("^snow_[a-z_]+%.svg$") then return end
   env.image_name = image
-  if not exists(user_dir .. "/lua/snow/bin/desktop-v3.enabled") then return end
+  env.queued = exists(user_dir .. "/lua/snow/bin/desktop-v4.enabled")
+  if not env.queued and not exists(user_dir .. "/lua/snow/bin/desktop-v3.enabled") then return end
   if env.platform ~= "windows" and type(os.execute) ~= "function" then return end
   local channel = env.shortcuts and "shortcuts-v1" or "keymap-v2"
   env.command_path = user_dir .. "/snow-pinyin-" .. channel .. ".command"
@@ -168,12 +203,7 @@ function processor.func(key_event, env)
   end
   local context = env.engine.context
   if context:get_option("ascii_mode") or context.input ~= "" then return snow.kNoop end
-  if not write_command(env, "toggle") then return snow.kNoop end
-  if not helper_alive(env)
-      and os.time() - snow.keymap_helper_launch_time >= HELPER_RETRY_SECONDS then
-    if not launch(env) then return snow.kNoop end
-  end
-  return snow.kAccepted
+  return toggle(env)
 end
 
 -- 独立通道复用相同 GUI，键位图与快捷键表可同时显示且互不覆盖。
@@ -196,12 +226,8 @@ end
 function processor.shortcuts.func(key_event, env)
   if not env.available or key_event:release()
       or env.engine.context:get_option("ascii_mode") then return snow.kNoop end
-  if not key_event:eq(env.shortcut_key) or not write_command(env, "toggle") then return snow.kNoop end
-  if not helper_alive(env)
-      and os.time() - snow.shortcuts_helper_launch_time >= HELPER_RETRY_SECONDS then
-    if not launch(env) then return snow.kNoop end
-  end
-  return snow.kAccepted
+  if not key_event:eq(env.shortcut_key) then return snow.kNoop end
+  return toggle(env)
 end
 
 return processor

@@ -196,7 +196,7 @@ test("原生工具仅随独立桌面包提供，缺件时拒绝生成启用标�
 		for (const name of HELPER_FILES) writeFileSync(join(dir, name), name);
 		const files = collectDesktopFiles(dir);
 		expect(Object.keys(files).sort()).toEqual(
-			[...HELPER_FILES, "desktop-v3.enabled"]
+			[...HELPER_FILES, "desktop-v4.enabled"]
 				.map((name) => "lua/snow/bin/" + name)
 				.sort(),
 		);

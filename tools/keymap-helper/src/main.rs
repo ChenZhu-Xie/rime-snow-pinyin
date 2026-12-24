@@ -616,10 +616,14 @@ struct CommandReader {
     stamp: Option<(SystemTime, u64)>,
     checked: Option<Instant>,
     accepted: String,
+    pending: std::collections::VecDeque<Command>,
 }
 
 impl CommandReader {
     fn poll(&mut self, path: &Path, root: &Path, folder: &str, now: Instant) -> Option<Command> {
+        if let Some(command) = self.pending.pop_front() {
+            return Some(command);
+        }
         let stamp = |meta: &std::fs::Metadata| {
             if !meta.is_file() || meta.len() == 0 || meta.len() > MAX_COMMAND {
                 return None;
@@ -644,13 +648,25 @@ impl CommandReader {
         }
         self.stamp = Some(before);
         self.checked = Some(now);
-        // An incomplete rewrite must not reset deduplication of the previous toggle.
-        if self.accepted == value {
+        // A v3 writer replaces one record. A v4 writer appends and occasionally
+        // retains the newest suffix. Never consume a partial record or replay that suffix.
+        let end = value.rfind('\n')? + 1;
+        let complete = &value[..end];
+        if self.accepted == complete || self.accepted.starts_with(complete) {
             return None;
         }
-        let command = installed_command(&value, root, folder)?;
-        self.accepted = value;
-        Some(command)
+        let mut seen: std::collections::HashSet<_> = self.accepted.split_inclusive('\n').collect();
+        for record in complete.split_inclusive('\n') {
+            if seen.insert(record)
+                && let Some(command) = installed_command(record, root, folder)
+            {
+                self.pending.push_back(command);
+            }
+        }
+        if !self.pending.is_empty() {
+            self.accepted = complete.to_owned();
+        }
+        self.pending.pop_front()
     }
 }
 
@@ -678,10 +694,12 @@ fn start_command_watcher(
                 let _ = write_heartbeat(&thread_heartbeat_file);
                 last_heartbeat = Instant::now();
             }
-            if let Some(command) = reader.poll(&command_file, &root, folder, Instant::now())
-                && proxy.send_event(UserEvent::Command(command)).is_err()
-            {
-                break;
+            if let Some(command) = reader.poll(&command_file, &root, folder, Instant::now()) {
+                for event in std::iter::once(command).chain(reader.pending.drain(..)) {
+                    if proxy.send_event(UserEvent::Command(event)).is_err() {
+                        return;
+                    }
+                }
             }
             #[cfg(windows)]
             if let Some(handle) = &host {
@@ -1616,6 +1634,28 @@ mod tests {
                 .token,
             "other"
         );
+        let mut tick = now + CONTENT_RECHECK * 4;
+        let mut next = || {
+            tick += CONTENT_RECHECK;
+            reader
+                .poll(&path, &root, "keymaps", tick)
+                .map(|cmd| cmd.token)
+        };
+        let a = "toggle\ta\tsnow_sipin.svg\n";
+        let b = "follow\tb\tsnow_hedao.svg\n";
+        let c = "toggle\tc\tsnow_hedao.svg\n";
+        write(&format!("{a}#\n{b}#\n{c}{a}"));
+        assert_eq!(next().as_deref(), Some("a"));
+        assert_eq!(next().as_deref(), Some("b"));
+        assert_eq!(next().as_deref(), Some("c"));
+        assert_eq!(next(), None);
+        // Compaction, an interrupted append and then a valid fresh command.
+        let partial = "toggle\tpartial\tsnow_hedao.svg";
+        write(&format!("{b}{c}{partial}"));
+        assert_eq!(next(), None);
+        write(&format!("{b}{c}{partial}#\n{original}"));
+        assert_eq!(next().as_deref(), Some("first"));
+        assert_eq!(next(), None);
         std::fs::remove_file(path).unwrap();
         std::fs::remove_dir(dir).unwrap();
     }

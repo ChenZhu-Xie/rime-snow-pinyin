@@ -16,6 +16,8 @@
 
 移动端不把 `e`／`v` 的单击改成界面操作，因为两键仍参与正常编码。键位图以保持宽高比的方式居中在输入法键盘区域；iOS 与 Android 输入法皮肤不能越过输入法区域、在宿主应用的焦点窗口中心弹出。元书和同文的皮肤配置也不能把该图片变成可拖动、可双指缩放的原生视图；这些交互需要输入法应用增加原生组件支持。第三方皮肤不会自动获得键位图页。
 
+v4 的键位图和快捷键表分别写入独立命令文件。助手按写入顺序处理同一轮询间隔内的连续操作，忽略不完整行和保留的旧记录。单个文件上限为 8 KiB，写满前保留末尾约 4 KiB 的完整记录。冷启动以当次按键开始，不重放上次运行的操作。该机制适用于同一前端内的多个会话，多个独立进程同时压缩同一文件时仍可能丢失操作。
+
 桌面前端限制 Lua 文件访问时，无法打开键位图资源或写入命令文件会放行原按键。排查时先确认用户目录下的资源可读、命令文件可写，再检查桌面工具是否正常启动。
 
 ## 安装
@@ -24,7 +26,7 @@
 
 Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows.exe`，再合并覆盖新版压缩包并重新部署。键位图隐藏后 helper 仍会常驻，重新部署只重载 Rime 方案与 Lua，不会替换或重启正在运行的 EXE；若跳过停进程这一步，Windows 可能保留旧 helper，表现为新版交互没有生效。覆盖时同时更新 `lua/snow/bin/snow_keymap_launcher.dll`；若 DLL 正被旧 Lua 状态占用，退出小狼毫后再覆盖并启动。覆盖完成后首次打开键位图会自动启动新版 helper。
 
-新版只在「lua/snow/bin/desktop-v3.enabled」标记和对应平台程序都存在时启用浮窗。旧版残留程序不会自动启用。移除标记并重新部署即可停用。未安装时，键位图与快捷键表处理器放行原按键。Unix 系统解压后须保留相应程序的执行权限。
+新版桌面工具包含 `lua/snow/bin/desktop-v4.enabled`。升级前先退出已有浮窗进程，再配套更新程序、启动 DLL、标记和 Lua，重新部署。只有 v3 标记时仍以单条命令兼容旧助手。移除两个版本的标记并重新部署即可停用。未安装时，键位图与快捷键表处理器放行原按键。Unix 系统解压后须保留相应程序的执行权限。
 
 手机端不会调用 Rust helper。通过链接导入本仓库只安装 Rime 方案文件；键位图页来自独立的移动皮肤资源。元书需要另外安装 Release 中 `snow-pinyin-skins-hamster.zip` 内的 `.cskin`，同文需要安装 `snow-pinyin-skins-trime.zip` 中的主题。移动端皮肤直接使用随包 PNG，不执行 `lua/snow/bin/` 下的任何桌面程序。
 
@@ -86,7 +88,7 @@ cargo build --release --locked --manifest-path tools/keymap-helper/Cargo.toml
 New-Item -ItemType Directory -Path lua/snow/bin -Force | Out-Null
 Copy-Item tools/keymap-helper/target/release/snow-keymap.exe lua/snow/bin/snow-keymap-windows.exe
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/
-Set-Content -LiteralPath lua/snow/bin/desktop-v3.enabled -Value v3
+Set-Content -LiteralPath lua/snow/bin/desktop-v4.enabled -Value v4
 ```
 
 若 `snow-keymap-windows.exe` 已在运行，先结束该进程再执行 `Copy-Item`。重新部署不会替开发者执行构建、复制或进程重启。

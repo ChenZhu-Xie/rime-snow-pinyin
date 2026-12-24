@@ -24,6 +24,7 @@ local commands, symbols, launches, shells = {}, {}, 0, {}
 local running, missing, fail_write = true, false, false
 local original_open, original_loadlib, original_execute = io.open, package.loadlib, os.execute
 io.open = function(path, mode)
+  if path:match("desktop%-v4%.enabled$") then return nil end
   if missing and path:find("/shortcuts/", 1, true) then return nil end
   if path:match("%.alive$") and not running then return nil end
   if mode == "wb" then
@@ -109,6 +110,31 @@ local custom = environment(context(), "snow_yipin", "Control+r")
 help.init(custom)
 assert(help.func(KeyEvent("Control+f"), custom) == snow.kNoop)
 assert(help.func(KeyEvent("Control+r"), custom) == snow.kAccepted)
+
+-- v4 复用独立的快捷键通道，快速连按和切换方案保持先后顺序。
+local mock_open, queue = io.open, ""
+running = true
+io.open = function(path, mode)
+  if path:match("desktop%-v4%.enabled$") then return { close = function() end } end
+  if mode == "a+b" then
+    assert(path:match("snow%-pinyin%-shortcuts%-v1%.command$"))
+    return {
+      seek = function() return #queue end,
+      write = function(_, data) queue = queue .. data; return true end,
+      close = function() return true end,
+    }
+  end
+  return mock_open(path, mode)
+end
+local active = context()
+local first = environment(active, "snow_yipin")
+help.init(first)
+assert(help.func(KeyEvent("Control+f"), first) == snow.kAccepted)
+local second = environment(active, "snow_liandao")
+help.init(second)
+assert(help.func(KeyEvent("Control+f"), second) == snow.kAccepted)
+assert(queue:match("toggle\tsnow_yipin:.-follow\tsnow_liandao:.-toggle\tsnow_liandao:"))
+io.open, running = mock_open, false
 
 for _, platform in ipairs({ "Squirrel", "fcitx5", "ibus", "hamster", "trime" }) do
   rime_api.get_distribution_code_name = function() return platform end
