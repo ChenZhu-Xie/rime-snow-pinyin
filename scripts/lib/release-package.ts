@@ -5,6 +5,7 @@ import { strFromU8 } from "fflate";
 import { load } from "js-yaml";
 import { RADICAL_SUBMODULE, RIME_DEPENDENCIES } from "./rime-dependencies";
 import { runtimeAssetFiles } from "./runtime-assets";
+import { ROOT } from "./paths";
 
 export type PackageFiles = Record<string, Uint8Array>;
 export const MAIN_SCHEMAS = [
@@ -48,9 +49,9 @@ export function collectRimeFiles(source: string): PackageFiles {
 			files[name] = readFileSync(join(source, name));
 	}
 	for (const name of runtimeAssetFiles(source))
-		if (!files[name])
+		if (!files[name]?.length)
 			throw new Error(
-				`缺少运行时索引 ${name}，请运行 bun scripts/prepare-runtime-assets.ts`,
+				`缺少或为空的运行时索引 ${name}，请运行 bun scripts/prepare-runtime-assets.ts`,
 			);
 	for (const name of RIME_DEPENDENCIES) {
 		const nested = join(source, RADICAL_SUBMODULE, name);
@@ -107,13 +108,23 @@ function references(data: Uint8Array): string[] {
 }
 
 export function validateInstallation(files: PackageFiles, schemas: string[]) {
-	for (const id of schemas)
-		if (!files[`${id}.schema.yaml`])
-			throw new Error(`安装包缺少 ${id}.schema.yaml`);
+	const required = new Set([
+		"lua/snow/snow.lua",
+		"lua/snow/sorted_index.lua",
+		"snow_schema_menu_default_patch.yaml",
+		"snow_upstream_keys.yaml",
+	]);
+	for (const id of schemas) {
+		required.add(`${id}.schema.yaml`);
+		required.add(`${id}.fixed.txt`);
+		for (const name of runtimeAssetFiles(ROOT, id)) required.add(name);
+	}
+	for (const name of required)
+		if (!files[name]?.length) throw new Error(`安装包缺少或为空：${name}`);
 	for (const [name, data] of Object.entries(files))
 		if (name.endsWith(".yaml"))
 			for (const ref of references(data))
-				if (!files[ref]) throw new Error(`${name} 缺少依赖 ${ref}`);
+				if (!files[ref]?.length) throw new Error(`${name} 缺少依赖 ${ref}`);
 }
 
 export function splitReleaseFiles(files: PackageFiles) {

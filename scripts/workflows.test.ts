@@ -209,7 +209,10 @@ test("发布使用经双内核与缺分包验证的同一个超越预编译包",
 	expect(read(".github/workflows/functional.yml")).toContain(
 		"scripts/package-chaoyue.test.ts",
 	);
-	expect(read(".github/workflows/test.yml")).toContain("config/chaoyue/**");
+	const testWorkflow = read(".github/workflows/test.yml");
+	expect(testWorkflow).toContain("config/chaoyue/**");
+	expect(testWorkflow).toContain("if: needs.scope.outputs.chaoyue == 'true'");
+	expect(testWorkflow).toContain("uses: ./.github/workflows/chaoyue.yml");
 });
 
 test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () => {
@@ -259,6 +262,16 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 	);
 	for (const path of [
 		...inputs,
+		"scripts/tsconfig.json",
+		"scripts/research/longma-workbook/workbook.test.ts",
+		"scripts/fixed-corpus/algebra.ts",
+		"scripts/fixed-corpus/longma.ts",
+		"scripts/migrate-schema-ids.ts",
+		"scripts/audit-sbb-candidates.ts",
+		"scripts/vendor/keymap-link-colors.js",
+		"scripts/verify-chaoyue-package.ts",
+		"scripts/generate-auxiliary-semantics.ts",
+		"scripts/generate-brackets.test.ts",
 		...new Bun.Glob("config/*.{yaml,json}").scanSync(ROOT),
 		"scripts/link.ts",
 		"scripts/migrate-user-fixed.ts",
@@ -296,6 +309,23 @@ test("软链、同步和 Plum 均包含公共配置且不安装用户补丁", ()
 			expect(matches(file), file).toBe(true);
 		expect(matches("snow_liandao.custom.yaml")).toBe(false);
 	}
+});
+
+test("普通 CI 保留全目录类型检查，工作簿依赖仅在研究目录安装", () => {
+	const workflow = read(".github/workflows/test.yml");
+	expect(workflow).toContain("steps.scope.outputs.typecheck");
+	expect(workflow).toContain("bun run --cwd scripts typecheck");
+	const pkg = JSON.parse(read("scripts/package.json"));
+	expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty(
+		"xlsx",
+	);
+	expect(read("scripts/bun.lock")).not.toContain('"xlsx"');
+	expect(read("scripts/research/longma-workbook/package.json")).toContain(
+		'"xlsx"',
+	);
+	expect(read(".github/workflows/functional.yml")).toContain(
+		"scripts/generate-brackets.test.ts",
+	);
 });
 
 test("经典方案与番外方案的测试入口分别指向同名用例", () => {

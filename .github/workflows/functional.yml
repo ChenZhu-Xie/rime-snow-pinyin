@@ -69,6 +69,7 @@ jobs:
       - name: 核对部首码表与五辅语义
         run: |
           bun scripts/generate-radical-codes.ts --check
+          bun scripts/generate-auxiliary-semantics.ts --check
           bun test scripts/fixed-corpus/test/auxiliary-semantics.test.ts
       - name: 检查十一套方案的全部拼音音节编码
         run: bun scripts/check-pinyin-dict.ts
@@ -135,7 +136,7 @@ jobs:
           lua5.4 spec/desktop_shortcuts.test.lua
           bun scripts/generate-append-shi.ts --check
           bun scripts/generate-brackets.ts --check
-          bun test ./scripts/generate-append-shi.test.ts
+          bun test ./scripts/generate-append-shi.test.ts ./scripts/generate-brackets.test.ts
           bun scripts/generate-connectors.ts --check
           bun scripts/generate-connector-doc.ts --check
           bun test ./scripts/generate-connectors.test.ts ./scripts/connector-allocation.test.ts

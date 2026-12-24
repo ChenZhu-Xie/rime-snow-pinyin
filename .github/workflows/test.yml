@@ -87,7 +87,15 @@ on:
       - 'scripts/generate-skins.ts'
       - 'scripts/generate-chaoyue-color-probe.ts'
       - 'scripts/skin/**'
-      - 'scripts/fixed-corpus/test/**'
+      - 'scripts/fixed-corpus/**'
+      - 'scripts/vendor/**'
+      - 'scripts/research/longma-workbook/**'
+      - 'scripts/tsconfig.json'
+      - 'scripts/migrate-schema-ids.ts'
+      - 'scripts/audit-sbb-candidates.ts'
+      - 'scripts/verify-chaoyue-package.ts'
+      - 'scripts/generate-auxiliary-semantics.ts'
+      - 'scripts/generate-brackets.test.ts'
       - 'scripts/package.json'
       - 'scripts/bun.lock'
       - 'tools/keymap-helper/**'
@@ -118,6 +126,7 @@ jobs:
       tests-only: ${{ steps.scope.outputs.tests-only }}
       functional: ${{ steps.scope.outputs.functional }}
       latency: ${{ steps.scope.outputs.latency }}
+      chaoyue: ${{ steps.scope.outputs.chaoyue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,11 +142,20 @@ jobs:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_DEPLOY: ${{ inputs.deploy }}
         run: bun scripts/ci-scope.ts
+      - name: 安装文档或类型检查所需的常规依赖
+        if: steps.scope.outputs.connector-doc == 'true' || steps.scope.outputs.typecheck == 'true'
+        run: bun install --cwd scripts --frozen-lockfile
       - name: 单独核对大写连接文档
         if: steps.scope.outputs.connector-doc == 'true'
-        run: |
-          bun install --cwd scripts --frozen-lockfile
-          bun scripts/generate-connector-doc.ts --check
+        run: bun scripts/generate-connector-doc.ts --check
+      - name: 无可选研究依赖的全目录类型检查
+        if: steps.scope.outputs.typecheck == 'true'
+        run: bun run --cwd scripts typecheck
+  chaoyue:
+    name: 超越安装包验证
+    needs: scope
+    if: needs.scope.outputs.chaoyue == 'true'
+    uses: ./.github/workflows/chaoyue.yml
   functional:
     name: 功能门禁
     needs: scope

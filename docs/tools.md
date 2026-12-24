@@ -62,6 +62,8 @@ python scripts/experiments/finalize-ckt-bench.py "output/ckt-v6-long-production"
 
 `bun run --cwd scripts typecheck` 以 `scripts/tsconfig.json` 检查整个脚本目录，不生成 JavaScript，也无需准备外部实验数据。运行 `prepare-character-conflict-probes.ts` 时，可在输出文件名后加 `--data-dir <完整研究工作树的 scripts/data 目录>`，从中读取字频表及所需的冲突表和 GB2312 字表。使用 `--current-layout` 时跳过历史冲突表。`probe-character-first-choice.ts --cases <探针输入文件>` 直接使用指定输入，本地只可加 `--prepare-only` 准备文件，真实候选验证由 GitHub Actions 执行。
 
+单独修改 `scripts/research/longma-workbook/` 时，日常 CI 只安装常规依赖并检查整个脚本目录的类型。若同时修改候选用例，另跑受影响方案的双内核测试。若同时修改共享运行时代码，沿用完整门禁。超越打包脚本、验证脚本、专用配置或对应工作流变化时，另行核验超越安装包及跨版本部署。
+
 ## 可选的龙码工作簿适配器
 
 通用脚本、方案生成、发布和归档文本解析不依赖 `xlsx`。只有 `longma-workbook` 适配器需要单独安装的旧版工作簿读取器。该依赖保留在研究目录的独立锁文件中，隔离安装没有修复旧版本自身的安全问题。只在隔离的研究环境中处理可信来源的工作簿，不要用它打开外部未知文件。
