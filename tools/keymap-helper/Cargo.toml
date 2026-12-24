@@ -10,7 +10,6 @@ crate-type = ["cdylib"]
 path = "src/launcher.rs"
 
 [dependencies]
-fs2 = "0.4.3"
 resvg = "0.45.1"
 softbuffer = "0.4.6"
 winit = "0.30.13"

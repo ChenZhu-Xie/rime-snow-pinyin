@@ -4,7 +4,7 @@
 mod windows {
     use std::ffi::{OsString, c_void};
     use std::os::windows::ffi::{OsStrExt, OsStringExt};
-    use std::path::PathBuf;
+    use std::path::{Path, PathBuf};
 
     use windows_sys::Win32::Foundation::CloseHandle;
     use windows_sys::Win32::System::LibraryLoader::{
@@ -15,6 +15,68 @@ mod windows {
         CREATE_NO_WINDOW, CreateProcessW, PROCESS_INFORMATION, STARTUPINFOW,
     };
     use windows_sys::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
+
+    fn launch_arguments(
+        directory: &Path,
+        channel: &str,
+        focus: usize,
+    ) -> std::io::Result<(Vec<u16>, Vec<u16>)> {
+        let invalid = std::io::ErrorKind::InvalidInput;
+        let mut user_dir = directory;
+        for component in ["bin", "snow", "lua"] {
+            if user_dir.file_name() != Some(component.as_ref()) {
+                return Err(invalid.into());
+            }
+            user_dir = user_dir.parent().ok_or(invalid)?;
+        }
+        if !user_dir.is_absolute()
+            || directory
+                .as_os_str()
+                .encode_wide()
+                .any(|c| c == 0 || c == 34)
+            || !matches!(channel, "keymap-v2" | "shortcuts-v1")
+        {
+            return Err(invalid.into());
+        }
+        let helper = directory.join("snow-keymap-windows.exe");
+        let command = user_dir.join(format!("snow-pinyin-{channel}.command"));
+        // Keep native UTF-16, including unpaired surrogates. Both quoted paths end in filenames.
+        let executable = helper.as_os_str().encode_wide().chain(Some(0)).collect();
+        let mut args = OsString::from("\"");
+        args.push(helper);
+        args.push("\" --command-file \"");
+        args.push(command);
+        args.push(format!(
+            "\" --focus-window {focus} --host-pid {}",
+            std::process::id()
+        ));
+        let args: Vec<_> = args.encode_wide().chain(Some(0)).collect();
+        if args.len() > 32767 {
+            return Err(invalid.into());
+        }
+        Ok((executable, args))
+    }
+
+    #[test]
+    fn launcher_keeps_native_paths_and_requires_install_layout() {
+        let mut root = OsString::from(r"D:\中文 空格\");
+        root.push(OsString::from_wide(&[0xd800]));
+        let directory = PathBuf::from(root).join(r"lua\snow\bin");
+        for channel in ["keymap-v2", "shortcuts-v1"] {
+            let (exe, args) = launch_arguments(&directory, channel, 123).unwrap();
+            assert!(exe.contains(&0xd800));
+            assert_eq!(args.iter().filter(|&&c| c == 0xd800).count(), 2);
+            assert_eq!(args.last(), Some(&0));
+            assert_eq!(args.iter().filter(|&&c| c == 34).count(), 4);
+        }
+        for path in [
+            r"D:\other\bin",
+            r#"D:\a"b\lua\snow\bin"#,
+            r"relative\lua\snow\bin",
+        ] {
+            assert!(launch_arguments(Path::new(path), "keymap-v2", 1).is_err());
+        }
+    }
 
     fn launch(channel: &str) -> std::io::Result<()> {
         // Capture the user's window before process startup can change foreground focus.
@@ -40,21 +102,7 @@ mod windows {
         }
         let library = PathBuf::from(OsString::from_wide(&buffer[..length as usize]));
         let directory = library.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
-        let helper = directory.join("snow-keymap-windows.exe");
-        let user_dir = directory
-            .ancestors()
-            .nth(3)
-            .ok_or(std::io::ErrorKind::InvalidInput)?;
-        let command_file = user_dir.join(format!("snow-pinyin-{channel}.command"));
-        let executable: Vec<_> = helper.as_os_str().encode_wide().chain(Some(0)).collect();
-        // Both paths end with filenames, so quoted arguments cannot end in a backslash.
-        let arguments = format!(
-            "\"{}\" --command-file \"{}\" --focus-window {}",
-            helper.display(),
-            command_file.display(),
-            focused_window,
-        );
-        let mut arguments: Vec<_> = arguments.encode_utf16().chain(Some(0)).collect();
+        let (executable, mut arguments) = launch_arguments(directory, channel, focused_window)?;
         let startup = STARTUPINFOW {
             cb: std::mem::size_of::<STARTUPINFOW>() as u32,
             ..Default::default()
