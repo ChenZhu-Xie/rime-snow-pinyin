@@ -13,8 +13,13 @@ $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7) {
     # Windows PowerShell parses the whole file before forwarding, so keep its UTF-8 BOM.
     $pwsh = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    $exe = if ($pwsh) { $pwsh.Source } else { Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe' }
-    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+    $exe = @(
+        if ($pwsh) { $pwsh.Source }
+        Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe'
+        if ($env:SCOOP) { Join-Path $env:SCOOP 'apps\pwsh\current\pwsh.exe' }
+        Join-Path $env:USERPROFILE 'scoop\apps\pwsh\current\pwsh.exe'
+    ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if (-not $exe) {
         throw '赛文器需要 PowerShell 7。请安装 PowerShell 7 并将 pwsh.exe 加入 PATH。'
     }
     $forward = @('-NoProfile', '-File', $PSCommandPath, $Service, '-Port', $Port)
@@ -72,8 +77,15 @@ if ($listener) {
     Write-Output "赛文器未运行 $url"
     return
 } else {
-    $bun = (Get-Command bun.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
-    if (-not $bun) { throw '请先安装 Bun 并将其加入 PATH。' }
+    # GUI launchers may inherit only the persisted PATH, without shell profile additions.
+    $command = Get-Command bun.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $bun = @(
+        if ($command) { $command.Source }
+        if ($env:BUN_INSTALL) { Join-Path $env:BUN_INSTALL 'bin\bun.exe' }
+        Join-Path $env:USERPROFILE '.bun\bin\bun.exe'
+        if ($env:SCOOP) { Join-Path $env:SCOOP 'apps\bun\current\bun.exe' }
+    ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if (-not $bun) { throw '请安装 Bun，或将 BUN_INSTALL 指向包含 bin\bun.exe 的安装目录。' }
     if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'scripts\node_modules'))) {
         throw "请先运行 bun install --cwd `"$(Join-Path $PSScriptRoot 'scripts')`""
     }
