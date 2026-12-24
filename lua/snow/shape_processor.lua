@@ -115,6 +115,9 @@ function processor.func(key_event, env)
     goto update
   else
     local key_char = utf8.char(key_event.keycode)
+    local in_radical = shape_input:sub(1, 1) == "1"
+    -- 1 只引导一次。长按或重复按键不改变部首前缀，也不额外增加退格次数。
+    if in_radical and key_char == "1" then return snow.kAccepted end
     for _, rule in ipairs(env.config) do
       if rule.match and not rime_api.regex_match(input, rule.match) then
         goto continue
@@ -135,6 +138,8 @@ function processor.func(key_event, env)
           goto continue
         end
       elseif rule.vacant then
+        -- 边缘音节同时支持单字和声声词。退完部首前不切换到词辅码。
+        if in_radical then goto continue end
         if input:len() ~= 2 or not env.vacancy_translator or not env.vacancy_memory
             or not env.vacancy_projection
             or not vacancy.is_empty(input, segment, env.vacancy_translator,

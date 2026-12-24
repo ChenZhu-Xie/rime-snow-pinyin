@@ -676,6 +676,10 @@ deploy:
       # 兜底音节仍可筛部首，真正的空桶才交给字位导航。
       - send: pc
         assert: cand[1].text == "成品" and has("撮")
+      - send: pc11e1
+        assert: has("撮") and not has("成品")
+      - send: "pc11e1{BackSpace}{BackSpace}"
+        assert: cand[1].text == "成品" and has("撮")
       - send: pc1e
         assert: has("撮") and not has("成品")
       - send: "gf1{BackSpace}"

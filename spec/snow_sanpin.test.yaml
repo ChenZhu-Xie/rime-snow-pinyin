@@ -163,6 +163,10 @@ deploy:
         assert: has("窗") and not has("床")
       - send: ln
         assert: cand[1].text == "理念" and has("啉")
+      - send: ln11k1
+        assert: has("啉") and not has("理念")
+      - send: "ln11k1{BackSpace}{BackSpace}"
+        assert: cand[1].text == "理念" and has("啉")
       - send: ln1k
         assert: has("啉") and not has("理念")
       - send: "dx1{BackSpace}"

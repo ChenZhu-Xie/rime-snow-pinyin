@@ -70,6 +70,8 @@ deploy:
       # nh 首选「你好」，向左移动一码后按 n 显示「你」，输入仍在编辑中。
       - send: "nh{Control+y}"
         assert: commit == nil and cand[1].text == "你"
+      - send: b11vou
+        assert: commit == nil and cand[1].text == "报"
       - send: b1vou
         assert: commit == nil and cand[1].text == "报" and not has("b") and not has("B")
       # 空用户词典的候选；与学习过「房展」后的顺序分开验证。

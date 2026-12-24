@@ -61,7 +61,7 @@ assert(not vacancy.has_marginal_characters("snow_sanpin", "dx"))
 assert(vacancy.has_marginal_characters("snow_lanpin", "pc"))
 assert(vacancy.has_marginal_characters("snow_hepin", "pb"))
 -- 首选字数不参与分流。普通音节与兜底桶接受部首，纯空桶放行导航。
-package.loaded["snow.snow"] = { current = function(ctx) return ctx.input end, kNoop = 2, kAccepted = 1 }
+package.loaded["snow.snow"] = { current = function(ctx) return ctx.input end, kNoop = 2, kAccepted = 1, kBackSpace = 0xff08 }
 local processor = require "snow.shape_processor"
 rime_api = { regex_match = function(value, pattern) return value == pattern end }
 local properties = {}
@@ -90,4 +90,25 @@ ctx.input = "ln"
 properties = { shape_input = "a", shape_status = "initial_pair" }
 assert(processor.func({ keycode = 49, modifier = 0 }, env) == 2)
 assert(properties.shape_input == "a" and properties.shape_status == "initial_pair")
+
+-- 重复引导不增加退格次数。部首路径不能被声声词补辅规则重新接管。
+local function press(code)
+  return processor.func({ keycode = code, modifier = 0 }, env)
+end
+env.config = {
+  { accept = "a", vacant = true, status = "initial_pair" },
+  { accept = "1", occupied_base = true },
+  { accept = "k", match_shape = "1" },
+  { accept = "a", match_shape = "1" },
+}
+properties = {}
+assert(press(49) == 1 and properties.shape_input == "1")
+assert(press(49) == 1 and properties.shape_input == "1", "重复引导不能写入 11")
+assert(press(string.byte("k")) == 1 and properties.shape_input == "1k")
+assert(press(49) == 1 and properties.shape_input == "1k", "保留已输入的部首")
+assert(press(0xff08) == 1 and properties.shape_input == "1")
+assert(press(string.byte("a")) == 1 and properties.shape_input == "1a" and properties.shape_status == "")
+assert(press(0xff08) == 1 and properties.shape_input == "1")
+assert(press(0xff08) == 1 and properties.shape_input == "" and properties.shape_status == "")
+assert(press(string.byte("a")) == 1 and properties.shape_status == "initial_pair")
 print("vacancy.test.lua: ok")
