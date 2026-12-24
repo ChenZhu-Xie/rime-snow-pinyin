@@ -56,7 +56,9 @@ Windows 首次启动检查临时使用与 helper 一致的每显示器 DPI 感�
 
 移动端由 `scripts/skin/keymaps.ts` 向每套元书和同文皮肤注入统一选择页。元书使用各明暗资源目录中的 PNG 与图片描述文件；同文使用 `backgrounds/` 中的 PNG。完整图与大写详情页共用 `scripts/lib/desktop-uppercase.ts` 的字桶、兜底字和结构略码数据，由 `scripts/lib/keymap-uppercase.ts` 排版；手机详情页每行七键。九份 PNG 与桌面 SVG 均由 `scripts/generate-keymaps.ts` 从同一份原生矢量定义生成，包括冰雪键道、冰雪三拼和冰雪莲道，不再包装旧键位截图。未在主码内嵌入声调的方案沿用 README 两份「声韵辅-键映射」图的莫兰迪语义：声韵占用、纯辅键与多韵键使用独立背景、纹理和边框，韵母前景色按音系族区分。九图的五笔辅统一使用键帽右上角绿框，五调辅与单双码形辅在键中无框显示，冰雪四拼的韵腹、韵尾、声调和笔画使用四种前景色。声调中文首选霞鹜文楷并回退到平台楷体或衬线体，桌面包不捆绑字体；移动端 PNG 在发布构建时已经栅格化，不依赖手机字体。
 
-选择页采用九宫格，从上到下依次为「四拼、莲道、鹮道」「键道、兰道、鹤道」「三拼、兰拼、鹤拼」，每行从左到右排列，每个按钮占整行宽度的 `1/3`。九宫格按钮使用独立生成的灵动插画封面（无图例说明），原画保存在 `scripts/data/keymap-covers/raw/`，明暗两套按钮 PNG 由 `bun scripts/generate-keymap-covers.ts`（`--check` 校验）合成到 `scripts/data/keymap-covers/light/` 与 `dark/`；元书皮肤在 `light/resources/` 与 `dark/resources/` 中分别装入亮色浅宣纸与暗色深琉璃版，同文皮肤在 `backgrounds/` 中默认装入暗色版，不打入桌面主安装包。
+选择页采用九宫格，从上到下依次为「四拼、莲道、鹮道」「键道、兰道、鹤道」「三拼、兰拼、鹤拼」，每行从左到右排列，每个按钮占整行宽度的 `1/3`。九宫格按钮使用独立生成的灵动插画封面（无图例说明），原画保存在 `scripts/data/keymap-covers/raw/`，明暗两套按钮 PNG 由 `bun scripts/generate-keymap-covers.ts`（`--check` 校验）合成到 `scripts/data/keymap-covers/light/` 与 `dark/`；元书皮肤在 `light/resources/` 与 `dark/resources/` 中分别装入亮色浅宣纸与暗色深琉璃版，同文皮肤在 `backgrounds/` 中装入明暗两套图片，安装时须连同主题文件一起复制。封面不打入桌面主安装包。
+
+生成封面时，脚本把每张含原画的 SVG 与对应 PNG 的组合摘要写入 `scripts/data/keymap-covers/checksums.txt`。`--check` 复算摘要并检查 PNG 格式和尺寸，避免不同平台的字体影响验证。修改原画或布局后，重新生成并一起提交图片和摘要。
 
 九宫格封面除插画原图外统一使用莫兰迪配色，并通过四组正交视觉通道表达方案谱系与演进关系（仅供文档与后续维护对照，不印在按钮图上）：
 

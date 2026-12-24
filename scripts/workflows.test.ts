@@ -246,6 +246,12 @@ test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () =
 	expect(functional).not.toContain("releases/download/latest/");
 });
 
+test("移动皮肤检查覆盖原画与明暗封面的一致性", () => {
+	expect(read(".github/workflows/functional.yml")).toContain(
+		"bun scripts/generate-keymap-covers.ts --check",
+	);
+});
+
 test("功能检查脚本与布局配置变更均触发验证", () => {
 	const section = read(".github/workflows/test.yml")
 		.split("    paths:\n")[1]
@@ -262,6 +268,9 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 	);
 	for (const path of [
 		...inputs,
+		"scripts/test.ts",
+		"scripts/generate-keymap-covers.ts",
+		...new Bun.Glob("scripts/data/keymap-covers/**/*").scanSync(ROOT),
 		"scripts/tsconfig.json",
 		"scripts/research/longma-workbook/workbook.test.ts",
 		"scripts/fixed-corpus/algebra.ts",

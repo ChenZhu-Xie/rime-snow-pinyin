@@ -1,13 +1,17 @@
 import { EXTRA_SCHEMAS, MAIN_SCHEMAS } from "../../lib/release-package";
 import { LATENCY_CASES } from "../../data/latency-cases";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { load } from "js-yaml";
 import { applyAlgebra, parseAlgebraRules } from "../algebra";
-import { makeMiraDefaultCustomization } from "../../lib/mira-default-custom";
+import {
+	makeMiraDefaultCustomization,
+	prepareMiraDefaults,
+} from "../../lib/mira-default-custom";
 import { SYLLABLE_PATTERNS } from "../../lib/pinyin-validation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -388,6 +392,23 @@ test("可筛选方案菜单覆盖全部发布方案及其实际名称", () => {
 			schema: { name: string };
 		};
 		assert.equal(entry.name, schema.schema.name, entry.schema);
+	}
+});
+
+test("隔离部署使用 CI 的基础配置，补丁只启用指定方案", () => {
+	const dest = mkdtempSync(join(tmpdir(), "snow-default-"));
+	try {
+		prepareMiraDefaults(dest, "snow_yipin");
+		assert.equal(
+			readFileSync(join(dest, "default.yaml"), "utf8"),
+			read("spec/fixtures/default.yaml"),
+		);
+		assert.equal(
+			readFileSync(join(dest, "default.custom.yaml"), "utf8"),
+			makeMiraDefaultCustomization("snow_yipin"),
+		);
+	} finally {
+		rmSync(dest, { recursive: true, force: true });
 	}
 });
 

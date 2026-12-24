@@ -1,4 +1,4 @@
-// 并行运行十个方案的 mira 测试
+// 并行运行十一个方案的 mira 测试
 //
 //   bun scripts/test.ts                  # 全部方案
 //   bun scripts/test.ts yipin qingyun    # 只跑指定方案，snow_ 前缀可省
@@ -21,7 +21,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { checkPinyinDictionary } from "./check-pinyin-dict";
-import { makeMiraDefaultCustomization } from "./lib/mira-default-custom";
+import { prepareMiraDefaults } from "./lib/mira-default-custom";
 import { ROOT } from "./lib/paths";
 import { prepareRuntimeAssets, runtimeAssetFiles } from "./lib/runtime-assets";
 import { copyRimeDependencies } from "./lib/rime-dependencies";
@@ -66,10 +66,7 @@ function prepareSource(dest: string, schema: string) {
 	}
 	copyRimeDependencies(ROOT, dest);
 	// 每个部署默认会检查 schema_list 里的全部方案，只留被测方案能把部署从约 4 秒降到约 1.4 秒
-	writeFileSync(
-		join(dest, "default.custom.yaml"),
-		makeMiraDefaultCustomization(schema),
-	);
+	prepareMiraDefaults(dest, schema);
 }
 
 // 复制目录里比目标新的文件并保留 mtime。用来给每个方案复制一份缓存，

@@ -71,7 +71,7 @@ patch:
 
 | 前端 | 下载文件 | 使用方式 |
 | --- | --- | --- |
-| 同文（Android） | `snow-pinyin-skins-trime.zip` | 将所需 `.trime.yaml` 放入 Rime 用户文件夹，重新部署并选择主题 |
+| 同文（Android） | `snow-pinyin-skins-trime.zip` | 将所需的 `.trime.yaml` 和整个 `backgrounds/` 目录一起复制到 Rime 用户文件夹，保留图片目录结构，重新部署并选择主题 |
 | 元书（iOS、Android） | `snow-pinyin-skins-hamster.zip` | 两个平台使用同一皮肤包，导入所需 `.cskin` 并启用 |
 | 超越（HarmonyOS） | `snow-pinyin-skins-chaoyue.zip` | 解压合集，在超越的「主题」入口导入并选择其中一款独立主题 ZIP，见[皮肤说明](https://input.tansongchen.com/#手机皮肤) |
 

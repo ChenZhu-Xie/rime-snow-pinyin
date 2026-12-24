@@ -214,6 +214,7 @@ jobs:
           bun run --cwd scripts typecheck
           bun scripts/generate-desktop-shortcuts.ts --check
           bun test --cwd scripts fixed-corpus/test/desktop-shortcuts.test.ts
+          bun scripts/generate-keymap-covers.ts --check
           bun test --cwd scripts fixed-corpus/test/keymaps.test.ts
           bun test --cwd scripts fixed-corpus/test/toned-skins.test.ts
           bun test --cwd scripts fixed-corpus/test/toned-keycaps.test.ts

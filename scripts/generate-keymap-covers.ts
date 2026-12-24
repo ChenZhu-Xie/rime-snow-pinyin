@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -533,7 +534,9 @@ const coversRoot = join(root, "scripts", "data", "keymap-covers");
 
 function main() {
 	const check = process.argv.includes("--check");
-	let changed = 0;
+	// 字体随系统变化。记录含原画的 SVG 和实际 PNG 的组合摘要，跨平台检查时不重新栅格化。
+	const manifest = join(coversRoot, "checksums.txt");
+	const checksums: string[] = [];
 	for (const spec of KEYMAP_COVERS) {
 		const rawPath = join(coversRoot, "raw", `${spec.id}.jpg`);
 		if (!existsSync(rawPath)) {
@@ -543,11 +546,13 @@ function main() {
 		for (const dark of [false, true]) {
 			const mode = dark ? "dark" : "light";
 			const outPath = join(coversRoot, mode, `${spec.id}.png`);
+			const svg = renderCoverSvg(spec, artworkDataUri, dark);
+			let png: Buffer;
 			if (check) {
 				if (!existsSync(outPath)) {
 					throw new Error(`缺少封面产物：${outPath}`);
 				}
-				const png = readFileSync(outPath);
+				png = readFileSync(outPath);
 				const header = [...png.subarray(0, 8)];
 				if (header.join(",") !== "137,80,78,71,13,10,26,10") {
 					throw new Error(`封面产物不是有效 PNG：${outPath}`);
@@ -564,21 +569,27 @@ function main() {
 						`封面产物未采用 256 色索引 PNG-8 压缩：${outPath}（colorType=${png[25]}）`,
 					);
 				}
-				continue;
+			} else {
+				png = encodeQuantizedPng(
+					new Resvg(svg, { fitTo: { mode: "width", value: 444 } }).render(),
+				);
+				mkdirSync(dirname(outPath), { recursive: true });
+				writeFileSync(outPath, png);
 			}
-			const svg = renderCoverSvg(spec, artworkDataUri, dark);
-			const png = encodeQuantizedPng(
-				new Resvg(svg, { fitTo: { mode: "width", value: 444 } }).render(),
-			);
-			mkdirSync(dirname(outPath), { recursive: true });
-			writeFileSync(outPath, png);
-			changed++;
+			const digest = createHash("sha256").update(svg).update(png).digest("hex");
+			checksums.push(`${digest}  ${mode}/${spec.id}.png`);
 		}
 	}
+	const content = checksums.join("\n") + "\n";
 	if (check) {
+		if (readFileSync(manifest, "utf8").replace(/\r\n/g, "\n") !== content)
+			throw new Error(
+				"封面原画、布局或 PNG 与生成记录不一致，请运行 bun scripts/generate-keymap-covers.ts",
+			);
 		console.log(`已校验 ${KEYMAP_COVERS.length * 2} 份九宫格封面 PNG`);
 	} else {
-		console.log(`已生成 ${changed} 份九宫格封面 PNG 到 ${coversRoot}`);
+		writeFileSync(manifest, content);
+		console.log(`已生成 ${checksums.length} 份九宫格封面 PNG 到 ${coversRoot}`);
 	}
 }
 
