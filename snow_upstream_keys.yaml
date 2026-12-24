@@ -1,4 +1,10 @@
 # 上游 ec256a5 的五套方案编辑键。仅在用户补丁显式引用时启用。
+# 经典两套可单独合并此映射；不替换整张标点表。
+half_shape:
+  ";": "；"
+  "/": "/"
+  "|": "｜"
+
 common:
   - { accept: "Control+p", send: Up, when: composing }
   - { accept: "Control+n", send: Down, when: composing }

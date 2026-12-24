@@ -57,6 +57,28 @@ test("经典五套兼容编辑、固顶和导航，不更改默认方案", () =>
 		);
 	}
 });
+test("经典两套半角标点补丁只覆盖三个差异键，与编辑键和词长直选分开", () => {
+	const path = "punctuator/half_shape/+";
+	const base = yaml("snow_pinyin.schema.yaml").punctuator.half_shape;
+	assert.deepEqual(Object.keys(keys.half_shape).sort(), ["/", ";", "|"]);
+	for (const id of ["snow_jiandao", "snow_sanpin"]) {
+		const patch = yaml(id + ".schema.yaml").patch;
+		assert.equal(patch[path][";"], "的");
+		assert.equal(patch[path]["/"], "了");
+		assert.deepEqual({ ...base, ...patch[path], ...keys.half_shape }, base);
+		for (const config of [patch, keys.desktop, keys[id]]) {
+			assert.equal(config["word_length/disable_selection"], undefined);
+		}
+		const spec = yaml("spec/" + id + ".test.yaml").deploy;
+		const restored = spec.upstream_punctuation.patch;
+		assert.equal(restored[path].__include, "snow_upstream_keys:/half_shape");
+		assert.equal(
+			restored["word_length/disable_selection"],
+			id === "snow_sanpin" ? true : undefined,
+		);
+	}
+});
+
 test("一拼兼容并击只替换 jio 的目标键，方括号翻页", () => {
 	const rules = yaml("snow_yipin.schema.yaml").chord_composer.algebra;
 	assert.equal(rules[32], "xform/^jio$/{Control+b}/");

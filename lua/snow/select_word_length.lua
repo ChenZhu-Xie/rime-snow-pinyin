@@ -5,6 +5,7 @@ local snow = require "snow.snow"
 local vacancy = require "snow.vacancy"
 
 ---@class SelectWordLengthEnv: Env
+---@field disabled boolean
 ---@field layout string|nil
 ---@field initial_keys string
 ---@field auxiliary_keys string
@@ -111,6 +112,8 @@ end
 ---@param env SelectWordLengthEnv
 function processor.init(env)
   local config = env.engine.schema.config
+  env.disabled = config:get_bool("word_length/disable_selection") == true
+  if env.disabled then return end
   env.layout = config:get_string("word_length/layout")
   env.initial_keys = config:get_string("speller/initials") or ""
   env.auxiliary_keys = env.layout == "21x26" and "aeuio" or "avuio"
@@ -125,7 +128,7 @@ end
 ---@param key_event KeyEvent
 ---@param env SelectWordLengthEnv
 function processor.func(key_event, env)
-  if snow.redispatching or key_event:release()
+  if env.disabled or snow.redispatching or key_event:release()
       or key_event.modifier ~= 0 and key_event.modifier ~= snow.kShift then
     return snow.kNoop
   end

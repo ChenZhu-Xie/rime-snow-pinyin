@@ -103,7 +103,7 @@ for _, id in ipairs({"snow_sipin", "snow_sanpin", "snow_jiandao", "snow_qingyun"
     context = { is_composing = function() return true end },
   } }
   navigator.init(compatibility)
-  for _, repr in ipairs({"Control+y", "Control+u"}) do
+  for _, repr in ipairs({"Control+y", "Control+u", "Control+i", "Control+o"}) do
     local key = { modifier = 4, release = function() return false end,
       eq = function(_, other) return other == repr end }
     assert(navigator.func(key, compatibility) == 2, id .. ": " .. repr)

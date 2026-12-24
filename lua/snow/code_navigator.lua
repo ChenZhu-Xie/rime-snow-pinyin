@@ -281,7 +281,7 @@ function navigator.func(key, env)
   local is_next = key:eq(env.next_key)
   local is_previous = key:eq(env.previous_key)
   local is_right = key:eq(env.right_key)
-  if env.upstream_navigation and (is_left or is_previous) then
+  if env.upstream_navigation and (is_left or is_previous or is_next or is_right) then
     clear_snapshot(env)
     return snow.kNoop
   end
