@@ -197,7 +197,7 @@ export function progressive(
 	const orders = [
 		...new Set(rows.flatMap((r) => r.stages.map((s: any) => s[0]))),
 	].sort((a: any, b: any) => a - b);
-	const fixed = new Map(d.fixed),
+	const fixed = new Map<string, number>(d.fixed),
 		cacheMotor = new Map<string, number>();
 	if (options.standardFixed)
 		for (const [tokens, id] of d.standardFixed || [])

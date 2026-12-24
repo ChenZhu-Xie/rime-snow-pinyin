@@ -1,7 +1,7 @@
 /** 只生成逐键采集输入，不加载 Rime。 */
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import conflicts from "./data/character-first-choice-conflicts.json";
+import { resolve } from "node:path";
 import {
 	ALL_BENCHMARK_SCHEMES,
 	productionCharacterCodes,
@@ -12,16 +12,40 @@ import {
 import { rootPath, writeOutput } from "./lib/paths";
 import { benchmarkCharacters } from "./lib/benchmark-characters";
 
+interface ConflictSchema {
+	conflictCodes: string[];
+	targets: Record<
+		string,
+		{ previousMinimum: string; rank: number; userCode?: string }
+	>;
+}
+
 const normative = process.argv.includes("--normative-8105");
 const allCharacters = normative || process.argv.includes("--all-characters");
 const currentLayout = process.argv.includes("--current-layout");
 assert.ok(!currentLayout || allCharacters, "--current-layout 需要指定完整字集");
+const dataIndex = process.argv.indexOf("--data-dir");
+const dataDir =
+	dataIndex < 0 ? rootPath("scripts/data") : process.argv[dataIndex + 1];
+assert.ok(
+	dataDir && !dataDir.startsWith("--"),
+	"--data-dir 需要指定研究数据目录",
+);
+const conflicts: { schemas: Record<string, ConflictSchema> } | undefined =
+	currentLayout
+		? undefined
+		: JSON.parse(
+				readFileSync(
+					resolve(dataDir, "character-first-choice-conflicts.json"),
+					"utf8",
+				),
+			);
 const extraIndex = process.argv.indexOf("--extra-characters");
 const extraCharacters = extraIndex < 0 ? [] : [...process.argv[extraIndex + 1]];
 const includeGb2312 = process.argv.includes("--gb2312");
 if (includeGb2312)
 	extraCharacters.push(
-		...readFileSync(rootPath("scripts/data/gb2312-hanzi.tsv"), "utf8")
+		...readFileSync(resolve(dataDir, "gb2312-hanzi.tsv"), "utf8")
 			.split(/\r?\n/u)
 			.filter((line) => line && !line.startsWith("#"))
 			.map((line) => line.split("\t")[0]),
@@ -30,10 +54,7 @@ const expandUnknownShapes = process.argv.includes("--expand-unknown-shapes");
 const schemaIndex = process.argv.indexOf("--schema");
 const onlySchema = schemaIndex < 0 ? undefined : process.argv[schemaIndex + 1];
 const characters = benchmarkCharacters(
-	readFileSync(
-		rootPath("scripts/data/benchmark-character-frequency.tsv"),
-		"utf8",
-	),
+	readFileSync(resolve(dataDir, "benchmark-character-frequency.tsv"), "utf8"),
 	normative ? 8105 : 8000,
 	normative,
 ).map(({ text }) => text);
@@ -70,12 +91,14 @@ const schemas: Record<
 > = {};
 for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	if (onlySchema && scheme.schemaId !== onlySchema) continue;
-	const entry =
-		conflicts.schemas[scheme.schemaId as keyof typeof conflicts.schemas];
+	const entry = conflicts?.schemas[scheme.schemaId];
+	if (conflicts && !entry)
+		throw new Error(`缺少方案冲突数据：${scheme.schemaId}`);
 	const targets = new Map(
-		(currentLayout ? [] : Object.entries(entry.targets)).map(
-			([text, value]) => [text, { ...value, routes: new Set<string>() }],
-		),
+		Object.entries(entry?.targets ?? {}).map(([text, value]) => [
+			text,
+			{ ...value, routes: new Set<string>() },
+		]),
 	);
 	if (allCharacters) {
 		const selected = new Set(characters);
@@ -136,7 +159,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	}
 	for (const [text, code] of directOutputCodes(scheme.id))
 		targets.get(text)?.routes.add(code);
-	const codes = new Set(currentLayout ? [] : entry.conflictCodes);
+	const codes = new Set<string>(entry?.conflictCodes ?? []);
 	for (const target of targets.values()) {
 		if (target.previousMinimum !== "NA")
 			target.routes.add(target.previousMinimum);

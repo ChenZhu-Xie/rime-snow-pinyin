@@ -37,7 +37,7 @@ try {
 	);
 	writeFileSync(
 		`${out}/${scheme}-validation.bin`,
-		serialize(validation.allOutcomes),
+		serialize(validation.allOutcomes, { binaryType: "nodebuffer" }),
 	);
 	if (validation.allOutcomes.length !== expected.length)
 		throw Error("task count mismatch");
@@ -58,7 +58,7 @@ try {
 		["progressive", { algorithm: "progressive" }],
 		["unbalanced", { algorithm: "progressive", lengthBalance: false }],
 		["standardOnly", { algorithm: "progressive", abaSelectable: false }],
-	]) {
+	] as const) {
 		await worker.request({ id: "warm", layout, options });
 		const samples = [];
 		for (let i = 0; i < 3; i++)

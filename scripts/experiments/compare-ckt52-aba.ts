@@ -70,7 +70,7 @@ d.taskHash = createHash("sha256")
 	.digest("hex");
 const variant =
 	"output/ckt61-aba/templates/rc26-shape.selectable-aba.compact.bin";
-writeFileSync(variant, serialize(d));
+writeFileSync(variant, serialize(d, { binaryType: "nodebuffer" }));
 const alpha = "abcdefghijklmnopqrstuvwxyz",
 	layout = { initial: alpha, final: alpha };
 const results: any = {

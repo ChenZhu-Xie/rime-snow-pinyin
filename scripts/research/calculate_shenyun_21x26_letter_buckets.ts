@@ -184,7 +184,9 @@ const xCode = mapping.get("x")?.code;
 if (!xCode) throw new Error("X 缺少共同尾键字母桶。");
 const bestVowelBuckets = [..."abcdefghijklmnopqrstuvwxyz"]
 	.map((suffix) => buckets.get(`x${suffix}`))
-	.filter((bucket) => bucket !== undefined && bucket.code !== xCode)
+	.filter(
+		(bucket): bucket is Bucket => bucket !== undefined && bucket.code !== xCode,
+	)
 	.sort(compareBuckets)
 	.slice(0, 5);
 if (bestVowelBuckets.length !== vowels.length) {

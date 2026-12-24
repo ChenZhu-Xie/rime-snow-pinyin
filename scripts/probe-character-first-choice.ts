@@ -14,7 +14,6 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { dump, load } from "js-yaml";
-import defaultCases from "./data/character-first-choice-probes.json";
 import { makeMiraDefaultCustomization } from "./lib/mira-default-custom";
 import { ROOT } from "./lib/paths";
 import { copyRimeDependencies } from "./lib/rime-dependencies";
@@ -24,7 +23,9 @@ const argument = (name: string) => {
 	const index = process.argv.indexOf(name);
 	return index < 0 ? undefined : process.argv[index + 1];
 };
-const casesPath = argument("--cases");
+const casesPath =
+	argument("--cases") ??
+	join(ROOT, "scripts/data/character-first-choice-probes.json");
 const cases: {
 	schemas: Record<
 		string,
@@ -34,9 +35,7 @@ const cases: {
 			patches?: Record<string, Record<string, unknown>>;
 		}
 	>;
-} = casesPath
-	? JSON.parse(readFileSync(resolve(casesPath), "utf8"))
-	: defaultCases;
+} = JSON.parse(readFileSync(resolve(casesPath), "utf8"));
 const defaultOnly = process.argv.includes("--default-only");
 const source = resolve(argument("--source") ?? ROOT);
 const output = resolve(

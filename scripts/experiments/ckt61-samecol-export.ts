@@ -138,7 +138,18 @@ const tokenRoots = tokenKeys.map((p) => {
 	const r: any = decomp.get(p.slice(0, -1));
 	return roots.indexOf(r.rhymeBody === "_" ? r.fullFinal : r.rhymeBody);
 });
-const tokenRows = tokenKeys.map((p) => routing.toneRows[p.at(-1)!]);
+const tokenRows = tokenKeys.map((p) => {
+	const tone = p.at(-1);
+	if (
+		tone !== "1" &&
+		tone !== "2" &&
+		tone !== "3" &&
+		tone !== "4" &&
+		tone !== "5"
+	)
+		throw new Error(`无效声调：${p}`);
+	return routing.toneRows[tone];
+});
 assert(tokenRoots.every((r) => r >= 0));
 assert.equal(tokenKeys.length, source.onsets.tokenAtoms.length);
 const currentCodes = Object.fromEntries(

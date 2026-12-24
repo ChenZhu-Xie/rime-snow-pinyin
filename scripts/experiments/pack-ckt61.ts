@@ -78,7 +78,12 @@ export function pack(data: any) {
 }
 if (import.meta.main) {
 	const [source, target] = process.argv.slice(2);
-	writeFileSync(target, serialize(pack(deserialize(readFileSync(source)))));
+	writeFileSync(
+		target,
+		serialize(pack(deserialize(readFileSync(source))), {
+			binaryType: "nodebuffer",
+		}),
+	);
 	console.log(
 		JSON.stringify({
 			packed: target,

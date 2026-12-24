@@ -14,7 +14,7 @@ const file = ["rc26-shape", "rc26-tone", "huandao"].includes(id)
 	: `output/ckt61-base99/templates/${id}.compact.bin`;
 let compact = selectableAba(deserialize(readFileSync(file)));
 const common = join(out, "common.compact.bin");
-writeFileSync(common, serialize(compact));
+writeFileSync(common, serialize(compact, { binaryType: "nodebuffer" }));
 compact = null;
 Bun.gc(true);
 copyFileSync(
@@ -29,6 +29,9 @@ const reference = worker.score(
 	{ initial: alpha, final: alpha },
 	{ allOutcomes: true },
 );
+const { allOutcomes, routeRanks } = reference;
+if (!allOutcomes || !routeRanks)
+	throw new Error("完整评分未返回逐任务结果和路径排名");
 Bun.gc(true);
 console.log(
 	JSON.stringify({
@@ -40,11 +43,14 @@ console.log(
 );
 writeFileSync(
 	join(out, "reference.bin"),
-	serialize({
-		outcomes: reference.allOutcomes,
-		ranks: reference.routeRanks,
-		tracks: reference.tracks,
-	}),
+	serialize(
+		{
+			outcomes: allOutcomes,
+			ranks: routeRanks,
+			tracks: reference.tracks,
+		},
+		{ binaryType: "nodebuffer" },
+	),
 );
 const count = new Uint32Array(d.order.length);
 for (const target of d.targets) count[target]++;
@@ -92,7 +98,7 @@ for (const mode of ["stop-only", "progressive"]) {
 	const outcomes = progressive(
 		d,
 		worker.intervalCost,
-		mode === "stop-only" ? reference.routeRanks : undefined,
+		mode === "stop-only" ? routeRanks : undefined,
 	);
 	Bun.gc(true);
 	const summary: any = {
@@ -124,7 +130,7 @@ for (const mode of ["stop-only", "progressive"]) {
 		if (list.length > 8) list.pop();
 	};
 	for (let ti = 0; ti < outcomes.length; ti++) {
-		const a = reference.allOutcomes[ti],
+		const a = allOutcomes[ti],
 			b = outcomes[ti],
 			weight = d.weights[ti],
 			track = summary.tracks[Math.min(d.taskLengths[ti], 5) - 1];
@@ -198,7 +204,7 @@ for (const mode of ["stop-only", "progressive"]) {
 			length: d.taskLengths[ti],
 			weight: d.weights[ti],
 			...flags[ti],
-			reference: reference.allOutcomes[ti],
+			reference: allOutcomes[ti],
 			alternative: outcomes[ti],
 			routes: Array.from(
 				{ length: d.taskOffsets[ti + 1] - d.taskOffsets[ti] },
@@ -206,7 +212,7 @@ for (const mode of ["stop-only", "progressive"]) {
 					const ri = d.taskOffsets[ti] + i;
 					return {
 						code: codeAt(d.routeIds[ri]),
-						rank: reference.routeRanks[ri],
+						rank: routeRanks[ri],
 						aux: d.routeAux[ri],
 					};
 				},
@@ -215,7 +221,10 @@ for (const mode of ["stop-only", "progressive"]) {
 	summary.seconds = (performance.now() - began) / 1000;
 	summary.peakMiB = process.resourceUsage().maxRSS / 1024;
 	writeFileSync(join(out, `${mode}.tsv`), lines.join("\n") + "\n");
-	writeFileSync(join(out, `${mode}.bin`), serialize(outcomes));
+	writeFileSync(
+		join(out, `${mode}.bin`),
+		serialize(outcomes, { binaryType: "nodebuffer" }),
+	);
 	summaries.comparisons[mode] = summary;
 	console.log(
 		JSON.stringify({
