@@ -40,6 +40,22 @@ local menu = { processor = processor, mode_guard = mode_guard, translator = tran
 ---@type table<string, string>
 local portable_actions = { fixed_export = "导出", fixed_import = "导入" }
 
+-- 与各方案 switches 的显示名称对应，不依赖当前声韵布局或词典反查。
+local option_initials = {
+  ["中文"] = "zw", ["西文"] = "xw",
+  ["半角"] = "bj", ["全角"] = "qj",
+  ["汉字"] = "hz", ["漢字"] = "hz",
+  ["整句"] = "zj", ["顶功"] = "dg", ["四顶"] = "sd", ["飞码"] = "fm",
+  ["默认"] = "mr", ["拆分"] = "cf", ["隐藏"] = "yc", ["注解"] = "zj",
+  ["结束"] = "js", ["缓冲"] = "hc", ["加词中"] = "jcz",
+  ["全息"] = "qx", ["前缀"] = "qz", ["字词"] = "zc", ["单字"] = "dz",
+  ["大写略码"] = "dxlm", ["大写连接"] = "dxlj",
+  ["覆盖导入"] = "fgdr", ["并集导入"] = "bjdr", ["导入方式"] = "drfs",
+  ["导出固顶"] = "dcgd", ["导入固顶"] = "drgd",
+  ["固顶文件位置"] = "gdwjwz", ["用户目录"] = "yhml", ["外部目录"] = "wbml",
+  ["。，"] = "zwbd", ["．，"] = "xwbd",
+}
+
 ---@type SchemaMenuEntry[]
 menu.entries = {
   {
@@ -124,12 +140,10 @@ local function is_subsequence(query, alias)
   return query == ""
 end
 
----@param query string
----@return SchemaMenuEntry[]
-function menu.filter_entries(query)
+local function filter_entries(query, entries)
   query = query:lower()
   local exact = {}
-  for _, entry in ipairs(menu.entries) do
+  for _, entry in ipairs(entries) do
     for _, alias in ipairs(entry.aliases) do
       if query == alias then
         table.insert(exact, entry)
@@ -139,7 +153,7 @@ function menu.filter_entries(query)
   end
   if #exact > 0 then return exact end
   local result = {}
-  for _, entry in ipairs(menu.entries) do
+  for _, entry in ipairs(entries) do
     for _, alias in ipairs(entry.aliases) do
       if is_subsequence(query, alias) then
         table.insert(result, entry)
@@ -148,6 +162,12 @@ function menu.filter_entries(query)
     end
   end
   return result
+end
+
+---@param query string
+---@return SchemaMenuEntry[]
+function menu.filter_entries(query)
+  return filter_entries(query, menu.entries)
 end
 
 ---@param name string
@@ -369,10 +389,11 @@ end
 ---@param text string
 ---@param comment string
 ---@param action fun()
-local function action_candidate(env, segment, text, comment, action)
+---@param query? string
+local function action_candidate(env, segment, text, comment, action, query)
   env.actions[text] = action
   local candidate = Candidate(env.tag, segment.start, segment._end, text, comment)
-  candidate.preedit = ""
+  candidate.preedit = query or ""
   yield(candidate)
 end
 
@@ -404,6 +425,15 @@ function translator.func(input, segment, env)
   end
   if context:get_property("snow_menu_options") == "1" then
     local config = env.engine.schema.config
+    local entries = {}
+    local function add_option(text, labels, comment, action)
+      local aliases = {}
+      for _, label in ipairs(labels) do
+        table.insert(aliases, option_initials[label] or label:lower())
+      end
+      table.insert(aliases, table.concat(aliases))
+      table.insert(entries, { text = text, aliases = aliases, comment = comment, action = action })
+    end
     for index = 0, config:get_list_size("switches") - 1 do
       local path = "switches/@" .. index
       local states = config:get_list(path .. "/states")
@@ -417,7 +447,7 @@ function translator.func(input, segment, env)
               and "并集导入：保留其他编码，同码以文件为准；导入前备份"
               or "覆盖导入：替换全部个人固顶；导入前备份"
         end
-        action_candidate(env, segment, text, comment, function() run_fixed_action(env, name) end)
+        add_option(text, { text }, comment, function() run_fixed_action(env, name) end)
         -- 自定义目录是显式配置的默认交换位置。未配置时保留原来的菜单及选项序号。
         local dir = name == "fixed_import" and fixed_portable.custom_dir(env)
         if dir then
@@ -425,7 +455,8 @@ function translator.func(input, segment, env)
           local option = fixed_portable.user_dir_option
           local use_user = context:get_option(option)
           local label = use_user and "用户目录 → " .. dir or dir .. " → 用户目录"
-          action_candidate(env, segment, "固顶文件位置：" .. label, "只切换目录，不读写文件", function()
+          add_option("固顶文件位置：" .. label, { "固顶文件位置", "用户目录", "外部目录" },
+              "只切换目录，不读写文件", function()
             context:set_option(option, not use_user)
             open_options(env)
           end)
@@ -446,7 +477,13 @@ function translator.func(input, segment, env)
         if before and after and (name or options) then
           local text = before.value .. " → " .. after.value
           if name == "fixed_import_merge" then text = "导入方式：" .. text end
-          env.actions[text] = function()
+          local labels = {}
+          if name == "fixed_import_merge" then table.insert(labels, "导入方式") end
+          for state_index = 0, states.size - 1 do
+            local state = states:get_value_at(state_index)
+            if state then table.insert(labels, state.value) end
+          end
+          add_option(text, labels, "", function()
             if name then
               context:set_option(name, next_index == 1)
             elseif options then
@@ -456,10 +493,12 @@ function translator.func(input, segment, env)
               end
             end
             context:set_property("snow_menu_options", "")
-          end
-          yield(Candidate(env.tag, segment.start, segment._end, text, ""))
+          end)
         end
       end
+    end
+    for _, entry in ipairs(filter_entries(query, entries)) do
+      action_candidate(env, segment, entry.text, entry.comment, entry.action, query)
     end
     return
   end

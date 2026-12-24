@@ -329,6 +329,20 @@ deploy:
     tests:
       - send: "{F4}{space}"
         assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}dcgd"
+        assert: cand[1].text == "导出固顶" and cand[2] == nil and preedit == "dcgd" and commit == nil
+      - send: "{F4}{space}drgd"
+        assert: cand[1].text == "导入固顶" and cand[1].comment:find("导入前备份", 1, true) ~= nil and cand[2] == nil and commit == nil
+      - send: "{F4}{space}fgdr"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2] == nil and commit == nil
+      - send: "{F4}{space}wbml"
+        assert: cand[1] == nil and commit == nil
+      - send: "{F4}{space}qqqq"
+        assert: cand[1] == nil and commit == nil
+      - send: "{F4}{space}dcgd{BackSpace}{BackSpace}{BackSpace}{BackSpace}"
+        assert: cand[1].text == "导入方式：并集导入 → 覆盖导入" and cand[2].text == "导出固顶" and cand[3].text == "导入固顶" and commit == nil
+      - send: "{F4}{space}dcgd{space}"
+        assert: cand[1].text == "固顶导出成功" and cand[2].text == "再次导出固顶" and commit == nil
       - send: "{F4}{space}{Down}{space}"
         assert: cand[1].text == "固顶导出成功" and cand[1].comment:find(".user_fixed.tsv", 1, true) ~= nil and cand[2].text == "再次导出固顶" and cand[3].text == "返回方案选项" and commit == nil
       - send: "{F4}{space}{Down}{space}{Down}{space}"
@@ -358,6 +372,10 @@ deploy:
       # 故意不创建外部目录。切回用户目录后才读写，所有按键须在同一会话中完成。
       - send: "{F4}{space}"
         assert: cand[4].text == "固顶文件位置：/snow-fixed-test → 用户目录" and commit == nil
+      - send: "{F4}{space}wbml"
+        assert: cand[1].text == "固顶文件位置：/snow-fixed-test → 用户目录" and cand[2] == nil and commit == nil
+      - send: "{F4}{space}wbml{space}yhml"
+        assert: cand[1].text == "固顶文件位置：用户目录 → /snow-fixed-test" and cand[2] == nil and commit == nil
       - send: "{F4}{space}{Down}{Down}{Down}{space}"
         assert: cand[4].text == "固顶文件位置：用户目录 → /snow-fixed-test" and commit == nil
       - send: "{F4}{space}{Down}{Down}{Down}{space}{Down}{space}{Down}{Down}{space}{Down}{Down}{space}"
@@ -387,6 +405,39 @@ deploy:
       - send: "{Control+grave}lfjd{space}"
         assert: commit == nil and preedit == nil
       # 原生 switcher 在 engine 级处理，Mira 场景不暴露其状态；Ctrl+Shift+grave 由固定语料测试核对。
+  schema_menu_shift:
+    options:
+      ascii_mode: false
+    patch:
+      ascii_composer/switch_key:
+        Shift_L: inline_ascii
+        Shift_R: commit_text
+    tests:
+      # 单击 Shift 关闭菜单并按原配置切换；再切回中文，不能留下内部输入或误选方案。
+      - send: "{F4}{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_R}{Release+Shift_R}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}lp{Shift_R}{Release+Shift_R}{Control+Shift+2}{F4}lfjd"
+        assert: cand[1].text == "冰雪兰道" and cand[1].comment == "21²5⁴ 零飞键道 三四字词低重" and cand[2] == nil and commit == nil
+      - send: "{F4}qqqq{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{space}{Shift_R}{Release+Shift_R}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_L}{Shift+Tab}{Release+Shift_L}"
+        assert: cand[1].text == "方案选项" and commit == nil
+  schema_menu_shift_code:
+    options:
+      ascii_mode: false
+    patch:
+      ascii_composer/switch_key:
+        Shift_L: commit_code
+        Shift_R: noop
+    tests:
+      - send: "{F4}hd{Shift_L}{Release+Shift_L}{Control+Shift+2}"
+        assert: cand[1] == nil and preedit == nil and commit == nil
+      - send: "{F4}{Shift_R}{Release+Shift_R}"
+        assert: cand[1].text == "方案选项" and commit == nil
   ascii_shortcuts:
     options:
       ascii_mode: true
