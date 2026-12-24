@@ -25,6 +25,7 @@ on:
       - 'scripts/generate-neutral-readings.ts'
       - 'scripts/generate-word-dicts.ts'
       - 'scripts/generate-stroke-dict.ts'
+      - 'scripts/data/legacy-schemes/**'
       - 'scripts/data/neutral-word-readings.tsv'
       - 'scripts/data/complete-pinyin-overrides.tsv'
       - 'scripts/data/word-pinyin-overrides.tsv'

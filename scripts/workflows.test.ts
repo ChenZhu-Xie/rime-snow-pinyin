@@ -285,6 +285,8 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 		"scripts/link.ts",
 		"scripts/migrate-user-fixed.ts",
 		"scripts/data/radicals.tsv",
+		"scripts/data/legacy-schemes/3658e22/manifest.json",
+		"scripts/data/legacy-schemes/3658e22/schemas/snow_sanpin.schema.yaml",
 		"scripts/data/neutral-word-readings.tsv",
 		"scripts/data/complete-pinyin-overrides.tsv",
 		"scripts/data/word-pinyin-overrides.tsv",

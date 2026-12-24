@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
@@ -20,6 +21,23 @@ import { shortcutScore } from "../../lib/shortcut-preference";
 import { SpellingAlgebra } from "../../lib/algebra";
 import { rootPath } from "../../lib/paths";
 import { directShortcuts } from "../../lib/direct-shortcuts";
+
+test("经典两套共用的冰雪三拼拼写快照与来源清单一致", () => {
+	const dir = "scripts/data/legacy-schemes/3658e22";
+	const file = "schemas/snow_sanpin.schema.yaml";
+	const manifest = JSON.parse(
+		readFileSync(rootPath(dir, "manifest.json"), "utf8"),
+	);
+	assert.deepEqual(Object.keys(manifest.files), [file]);
+	const source = readFileSync(rootPath(dir, file), "utf8").replace(
+		/\r\n/g,
+		"\n",
+	);
+	assert.equal(
+		createHash("sha256").update(source).digest("hex"),
+		manifest.files[file].sha256,
+	);
+});
 
 test("多字词只补声辅辅空槽，不挤掉合格二字词或重复占位", () => {
 	const choices = allocateShengbiWords(
