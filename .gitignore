@@ -25,6 +25,7 @@ sync/
 *.custom.*
 /snow-pinyin*.zip
 /snow_connector_preferences.yaml
+/snow_connector_preferences.snow_*.yaml
 
 # Rebuilt by scripts/prepare-runtime-assets.ts and distributed in install packages.
 /lua/snow/brackets/*.txt

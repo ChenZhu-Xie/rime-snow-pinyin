@@ -1,15 +1,30 @@
 package.path = "./lua/?.lua;" .. package.path
 local snow = require "snow.snow"
 local connector = require "snow.connector"
-local preferences = {}
+local legacy = "./snow_connector_preferences.yaml"
+local preferences = { [legacy] = { ["schemas/snow_huandao/enabled"] = false } }
+local before_save, fail_save, fail_read
 _G.rime_api = { get_user_data_dir = function() return "." end }
 _G.Config = function()
   local values = {}
   return {
-    load_from_file = function() for k,v in pairs(preferences) do values[k]=v end;return true end,
+    load_from_file = function(_, path)
+      if fail_read then error("unavailable preferences") end
+      for k, v in pairs(preferences[path] or {}) do values[k] = v end
+      return preferences[path] ~= nil
+    end,
     get_bool = function(_, k) return values[k] end,
-    set_bool = function(_, k, v) values[k]=v end,
-    save_to_file = function() preferences=values;return true end,
+    set_bool = function(_, k, v) values[k] = v; return true end,
+    save_to_file = function(_, path)
+      if before_save then
+        local hook = before_save
+        before_save = nil
+        hook()
+      end
+      if fail_save then error("read-only filesystem") end
+      preferences[path] = values
+      return true
+    end,
   }
 end
 local callbacks = {}
@@ -140,10 +155,10 @@ connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "khwie" and ctx:get_property("snow_connector") == "k")
 connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "khwie" and ctx:get_property("snow_connector") == "", "replacement binds at the current core")
-connector.processor.fini(env)
 -- Both true and false persist, independently of other schemas and raw composition.
 ctx.options.connector_mode = true
 callbacks[1](ctx, "connector_mode")
+connector.processor.fini(env)
 ctx.options.connector_mode = false
 connector.processor.init(env)
 assert(ctx.options.connector_mode == true)
@@ -153,7 +168,6 @@ connector.processor.fini(env)
 ctx.options.connector_mode = true
 connector.processor.init(env)
 assert(ctx.options.connector_mode == false)
-assert(preferences["schemas/snow_hedao/enabled"] == false)
 connector.processor.fini(env)
 env.engine.schema.schema_id = "snow_hepin"
 ctx.options.connector_mode = true
@@ -164,8 +178,52 @@ callbacks[7](ctx, "connector_mode")
 connector.processor.fini(env)
 env.engine.schema.schema_id = "snow_hedao"
 connector.processor.init(env)
-assert(ctx.options.connector_mode == false and preferences["schemas/snow_hepin/enabled"] == true)
+assert(ctx.options.connector_mode == false)
 connector.processor.fini(env)
+
+-- Interleave two writes after the outer session has taken its snapshot.
+local function session(id)
+  local context = setmetatable({options = {}, properties = {}}, { __index = ctx })
+  local instance = {engine = {schema = {schema_id = id}, context = context}}
+  connector.processor.init(instance)
+  local notify = callbacks[#callbacks - 1]
+  return instance, function(value)
+    context.options.connector_mode = value
+    notify(context, "connector_mode")
+  end
+end
+local crane, save_crane = session("snow_hedao")
+local tone, save_tone = session("snow_hepin")
+assert(crane.engine.context.options.connector_mode == false)
+assert(tone.engine.context.options.connector_mode == true)
+before_save = function() save_tone(false) end
+save_crane(true)
+local reopened = session("snow_hepin")
+assert(reopened.engine.context.options.connector_mode == false, "interleaved save lost another schema's preference")
+local ibis, save_ibis = session("snow_huandao")
+assert(ibis.engine.context.options.connector_mode == false, "read the legacy false value")
+save_ibis(true)
+local migrated = session("snow_huandao")
+assert(migrated.engine.context.options.connector_mode == true)
+assert(preferences[legacy]["schemas/snow_huandao/enabled"] == false, "legacy file stays read-only")
+local old_log, errors = _G.log, 0
+_G.log = { error = function() errors = errors + 1 end }
+fail_save = true
+crane.engine.context.properties.snow_connector = "k"
+save_crane(false)
+assert(errors == 1 and crane.engine.context.properties.snow_connector == "")
+fail_save = false
+fail_read = true
+local unavailable = session("snow_hepin")
+assert(errors == 2 and unavailable.engine.context.options.connector_mode == true)
+connector.processor.fini(unavailable)
+fail_read = false
+_G.log = old_log
+local retry = session("snow_hedao")
+assert(retry.engine.context.options.connector_mode == true, "failed save preserves last setting")
+for _, instance in ipairs({crane, tone, reopened, ibis, migrated, retry}) do
+  connector.processor.fini(instance)
+end
 
 -- Filter uses the generated real index; no Rime deployment is invoked.
 _G.rime_api = { get_user_data_dir = function() return "." end }
