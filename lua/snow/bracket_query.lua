@@ -2,6 +2,7 @@
 -- 按实际读音和单字形辅筛选，桶间先是后上，桶内按系统词频，不读写用户词典。
 
 local snow = require "snow.snow"
+local find_prefix = require "snow.sorted_index"
 local query = {}
 
 ---@class BracketQueryEnv: Env
@@ -47,8 +48,7 @@ function query.routes(env, input)
   query.load(env)
   if env.bracket_route_input == input then return env.bracket_readings end
   local result = {}
-  local marker = "\n" .. input
-  local position = env.bracket_routes:find(marker, 1, true)
+  local position = find_prefix(env.bracket_routes, input)
   while position do
     local ending = env.bracket_routes:find("\n", position + 1, true) or (#env.bracket_routes + 1)
     local line = env.bracket_routes:sub(position + 1, ending - 1):gsub("\r$", "")
@@ -60,7 +60,8 @@ function query.routes(env, input)
       if next_key ~= "" then route.next_keys[next_key] = true end
       result[reading] = route
     end
-    position = env.bracket_routes:find(marker, ending, true)
+    position = ending < #env.bracket_routes
+        and env.bracket_routes:sub(ending + 1, ending + #input) == input and ending or nil
   end
   env.bracket_route_input, env.bracket_readings = input, result
   return result

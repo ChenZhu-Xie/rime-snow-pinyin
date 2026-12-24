@@ -307,13 +307,6 @@ function translator.init(env)
   env.actions = {}
   env.available_schemas = {}
   env.enabled_schemas = enabled_schemas()
-  for _, entry in ipairs(menu.entries) do
-    if env.enabled_schemas[entry.schema_id] then
-      local schema = Schema(entry.schema_id)
-      env.available_schemas[entry.schema_id] =
-          schema.config:get_string("schema/schema_id") == entry.schema_id
-    end
-  end
   local context = env.engine.context
   env.prepare_connection = context.select_notifier:connect(function(ctx)
     env.selected_schema_id = nil
@@ -480,9 +473,15 @@ function translator.func(input, segment, env)
   for _, entry in ipairs(menu.filter_entries(query)) do
     ---@type string
     local comment
-    if not env.enabled_schemas[entry.schema_id] then
+    -- 只检查本次实际展示的方案。缓存布尔值，切换前仍重新检查启用和部署状态。
+    local id = entry.schema_id
+    if env.enabled_schemas[id] and env.available_schemas[id] == nil then
+      local schema = Schema(id)
+      env.available_schemas[id] = schema.config:get_string("schema/schema_id") == id
+    end
+    if not env.enabled_schemas[id] then
       comment = "未启用：请加入方案列表后重新部署"
-    elseif not env.available_schemas[entry.schema_id] then
+    elseif not env.available_schemas[id] then
       comment = "未部署：请加入方案列表后重新部署"
     else
       comment = entry.comment

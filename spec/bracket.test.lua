@@ -2,6 +2,24 @@ package.path = "./lua/?.lua;" .. package.path
 local snow = require "snow.snow"
 local bracket = require "snow.bracket"
 local query = require "snow.bracket_query"
+
+-- 与原有逐字节搜索对照，覆盖重复编码、短码与长码共存、换行和空桶。
+local find_prefix = require "snow.sorted_index"
+for _, newline in ipairs({ "\n", "\r\n" }) do
+  for _, ending in ipairs({ "", newline }) do
+    local data = table.concat({ "# code", "b\t乙", "b\t丙", "ba\t甲", "baia\t扩展𩪯",
+      "c\t中", "zz\t末尾" }, newline) .. ending
+    for _, code in ipairs({ "a", "b", "ba", "bai", "baia", "bb", "c", "cc", "y", "z", "zz", "zzz" }) do
+      for _, suffix in ipairs({ "", "\t" }) do
+        local prefix = code .. suffix
+        assert(find_prefix(data, prefix) == data:find("\n" .. prefix, 1, true), prefix)
+      end
+    end
+  end
+end
+assert(not find_prefix("", "a") and not find_prefix("# empty\n", "a"))
+assert(find_prefix("\nb\n", "b") == 1)
+
 local function key(code)
   return { keycode = type(code) == "string" and code:byte() or code,
     release = function() return false end, ctrl = function() return false end,
@@ -56,7 +74,7 @@ do
   end
   rime_api, io.open, log = old_api, old_open, old_log
 end
-q.bracket_routes = "\nbhvu\tbu4\t不\nbhuu\tbu4\t布\nbkii\tbi4\t必\n"
+q.bracket_routes = "\nbhuu\tbu4\t布\nbhvu\tbu4\t不\nbkii\tbi4\t必\n"
 q.bracket_words = { ["bu4 shi4"] = { ["不是"] = 100, ["布是"] = 1 }, ["bi4 shi4"] = { ["必是"] = 10 },
   ["bu4 shang4"] = { ["不上"] = 1e9 } }
 local fenv = { engine = env.engine }

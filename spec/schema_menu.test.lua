@@ -52,12 +52,14 @@ local default_config = {
   end,
   get_bool = function(_, path) return modes[path] end,
 }
+local schema_reads = 0
 function Schema(schema_id)
   if schema_id == ".default" then
     local schema = { config = default_config }
     default_owner[1] = schema
     return schema
   end
+  schema_reads = schema_reads + 1
   return {
     schema_id = schema_id,
     config = { get_string = function(_, path)
@@ -291,6 +293,7 @@ properties.snow_menu_options = ""
 
 local translator_env = { engine = engine }
 menu.translator.init(translator_env)
+assert(schema_reads == 0, "初始化选单不应打开各套方案")
 collectgarbage("collect")
 assert(not default_owner[1], "读取结束后不应常驻默认 Schema")
 
@@ -312,6 +315,10 @@ local segment = {
 }
 yielded = {}
 menu.translator.func("hd", segment, translator_env)
+assert(schema_reads == 2, "只检查筛选结果中的两套方案")
+yielded = {}
+menu.translator.func("hd", segment, translator_env)
+assert(schema_reads == 2, "同一选单重复筛选不应再次打开方案")
 assert(#yielded == 2 and yielded[1].text == "冰雪鹤道" and yielded[2].text == "冰雪鹮道",
   "翻译器必须按新名称声母筛选方案")
 assert(yielded[1].preedit == "hd", "候选预编辑只能显示筛选字母")
@@ -471,10 +478,13 @@ context.select_notifier.callbacks[2](context)
 assert(selected_schema == nil and context.input == "", "未部署方案不得替换当前有效引擎")
 menu.translator.fini(missing_env)
 
--- 初始化时存在的部署产物若随后失效，选择时仍不能切到空方案。
+-- 显示时存在的部署产物若随后失效，选择时仍不能切到空方案。
 unavailable_schemas.snow_huandao = nil
 local stale_env = { engine = engine }
 menu.translator.init(stale_env)
+yielded = {}
+menu.translator.func("dthd", segment, stale_env)
+assert(stale_env.available_schemas.snow_huandao)
 unavailable_schemas.snow_huandao = true
 selected_schema = nil
 selected_candidate = Candidate("schema_menu", 0, 3, "冰雪鹮道", "")
@@ -511,6 +521,9 @@ menu.translator.fini(single_env)
 schema_list = { { schema = "snow_huandao" } }
 local removed_env = { engine = engine }
 menu.translator.init(removed_env)
+yielded = {}
+menu.translator.func("dthd", segment, removed_env)
+assert(removed_env.available_schemas.snow_huandao)
 schema_list = { { schema = "snow_sipin" } }
 selected_schema = nil
 selected_candidate = Candidate("schema_menu", 0, 3, "冰雪鹮道", "")
@@ -524,16 +537,22 @@ menu.translator.fini(removed_env)
 schema_list = { { schema = "snow_huandao", case = { "mode/experimental" } } }
 local conditional_env = { engine = engine }
 menu.translator.init(conditional_env)
+yielded = {}
+menu.translator.func("dthd", segment, conditional_env)
 assert(not conditional_env.available_schemas.snow_huandao, "未满足 case 条件的方案不能启用")
 menu.translator.fini(conditional_env)
 modes["mode/experimental"] = true
 menu.translator.init(conditional_env)
+yielded = {}
+menu.translator.func("dthd", segment, conditional_env)
 assert(conditional_env.available_schemas.snow_huandao, "满足 case 条件的方案必须可选")
 menu.translator.fini(conditional_env)
 
 schema_list = {}
 local empty_env = { engine = engine }
 menu.translator.init(empty_env)
+yielded = {}
+menu.translator.func("dthd", segment, empty_env)
 assert(next(empty_env.available_schemas) == nil, "空列表不能回退到全部旧编译方案")
 menu.translator.fini(empty_env)
 
