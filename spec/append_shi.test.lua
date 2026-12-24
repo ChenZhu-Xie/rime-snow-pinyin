@@ -38,6 +38,10 @@ local function run(options)
       end }
     end } },
   }
+  if options.initialization then
+    env.engine.schema = { schema_id = "snow_sipin" }
+    return options.initialization({ engine = env.engine })
+  end
   local result = append.commit(env)
   assert(result == (committed ~= nil) and cleared == result)
   if result then assert(properties.direct_commit_text == committed and properties.commit_text == committed) end
@@ -59,4 +63,53 @@ assert(run({ words = { bu4 = { ["还是"] = 1 } }, traditional = true }) == "還
 local _, count = run({ routes = { bu, bu, bi } })
 assert(count == 2, "同一次按键的重复读音只查一次，下一次重新读用户库")
 assert(run({ words = { bu4 = { ["不是"] = 1 }, bi4 = { ["必是"] = 1 } } }) == "不是")
+-- 资源初始化失败时不能沿用残缺的排序，也不能每次按键都重新读文件。
+run({ initialization = function(env)
+  local original = io.open
+  local opens, closes, disconnects, errors = 0, 0, 0, 0
+  rime_api = { get_user_data_dir = function() return "/mock" end }
+  log.error = function() errors = errors + 1 end
+  io.open = function(path)
+    opens = opens + 1
+    local line = path:match("_words.txt$") and "bu4\t不是\t100" or "b\tbhvk\tbu4\t1"
+    return { lines = function() return function() local value = line; line = nil; return value end end,
+      close = function() closes = closes + 1; return true end }
+  end
+  Opencc = function() return {} end
+  Memory = function() return { disconnect = function() disconnects = disconnects + 1 end } end
+  ReverseLookup = function() error("模拟反查加载失败") end
+  assert(not append.commit(env))
+  assert(not append.commit(env))
+  assert(errors == 1 and opens == 2 and closes == 2 and disconnects == 1)
+  append.fini(env)
+  assert(disconnects == 1)
+  -- 未命中路由时只读取方案表，不触发公共词表和原生资源初始化。
+  io.open = function()
+    opens = opens + 1
+    return { lines = function() return function() return nil end end,
+      close = function() closes = closes + 1; return true end }
+  end
+  assert(not append.commit(env) and not append.commit(env))
+  assert(opens == 3 and closes == 3 and errors == 1 and not env.shi_words)
+  append.fini(env)
+  io.open = function()
+    opens = opens + 1
+    return { lines = function() return function() error("模拟读文件失败") end end,
+      close = function() closes = closes + 1; return true end }
+  end
+  assert(not append.commit(env) and not append.commit(env))
+  assert(opens == 4 and closes == 4 and errors == 2)
+  append.fini(env)
+  io.open = original
+  -- 重建组件后读取实际方案表，连续查询只初始化一次，退出时归还固顶表。
+  rime_api.get_user_data_dir = function() return "." end
+  ReverseLookup = function() return { lookup = function() return "" end } end
+  env.engine.schema.config = { get_int = function() return 6 end, get_bool = function() return false end }
+  local snow = require "snow.snow"
+  local path = snow.get_dictionary_path(env)
+  assert(append.commit(env) and append.commit(env))
+  assert(snow.tsv_ref_counter[path] == 1 and errors == 2)
+  append.fini(env)
+  assert(not snow.tsv_ref_counter[path] and disconnects == 2)
+end })
 print("append_shi: direct dictionary ranking passed")
