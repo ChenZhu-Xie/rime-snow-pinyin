@@ -7,6 +7,7 @@
 - [早期研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 保留早期布局搜索、固定数据集探针和历史报告脚本。
 - [后续研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/28bbd30cfce67f14027329d278610002eeaee734/scripts) 保留 CKT 旧轮次搜索与汇总、冰雪鹮道 R11 导入与发布、大写连接分阶段评审、单字路径修复、前置与追加实验以及经典固顶对照脚本。按原路径在 `experiments/` 和 `research/` 中查阅。
 - [R11 研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/3dcd4e84ff851c9f8e01a6db2a251b2594a0c88d/scripts/research) 保留旧版 21×21 图集导入、21×26 候选池搜索、CKT v2／v3 专用评分与依赖冻结网页的集成测试。当前分支的 `completion_counterpoles.py` 保留两种目标下的代表方案选优，运行 `python -B -m unittest discover -s scripts/research -p "test_*.py"` 可离线检查，需安装 NumPy。
+- [历史评测脚本快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/6b1fec1cae16ad634fc78fe1d0de0666615e87a1/scripts/experiments) 保留 5500 字旧缓存的结构略码剪枝对照与证据汇总、CKT 5.2／6.1 的 ABA 对照和旧模板示例、分阶段计时、单字旧批次报告，以及同列同韵历史候选集的导出和辅序配置。复现时需另备对应批次的缓存、外部模型和报告输入。当前 5500 字评测与汇总仍使用下表入口。
 - 交付分支的长文评测仍使用 `scripts/experiments/prepare-append-corpora.ts` 生成的 `output/append-generalization/corpora.json`。大写连接的现行分配检查使用 `scripts/audit-connector-allocation.ts`，算法及回归仍随仓库提供。
 
 冰雪兰拼备用码表 `scripts/data/snow_lanpin.fixed.630.txt` 由 `bun scripts/生成三拼简词.ts` 生成，追加 `--check` 可核对内容。`bun scripts/audit-fixed-vocabulary.ts --check` 同时检查八份运行时固顶表及这份备用表。备用表不参与部署或打包。
