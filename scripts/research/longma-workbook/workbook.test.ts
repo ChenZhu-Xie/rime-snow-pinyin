@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import test from "node:test";
 
-import { utils, write } from "xlsx";
 import { parseLongmaWorkbook } from "../../fixed-corpus/longma";
 import type { ParseContext } from "../../fixed-corpus/types";
 
@@ -13,6 +13,20 @@ const context: ParseContext = {
 };
 
 test("Longma workbook extracts ranked one- and two-code candidates", () => {
+	// 工作簿依赖只安装在独立研究目录，常规 CI 仍检查此测试的类型。
+	const { utils, write } = createRequire(import.meta.url)(
+		"./node_modules/xlsx",
+	) as {
+		utils: {
+			book_new(): object;
+			aoa_to_sheet(rows: unknown[][]): object;
+			book_append_sheet(book: object, sheet: object, name: string): void;
+		};
+		write(
+			book: object,
+			options: { type: "buffer"; bookType: "xlsx" },
+		): Uint8Array;
+	};
 	const rows = Array.from({ length: 32 }, () => Array<unknown>(27).fill(null));
 	rows[0][0] = "一级简码";
 	rows[1][1] = "q";
