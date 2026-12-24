@@ -22,7 +22,7 @@ v4 的键位图和快捷键表分别写入独立命令文件。助手按写入�
 
 ## 安装
 
-桌面浮窗按需安装。主包、番外、完整版和网页预览都不含原生程序。登录 GitHub，在对应版本的 [Release 工作流](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/workflows/release.yml) 成功记录中下载「snow-pinyin-desktop」构件，解开外层压缩包，再将其中的「snow-pinyin-desktop.zip」解压到 Rime 用户目录并重新部署。仅安装可信构建。构件过期时可按下文从相同版本源码构建。
+桌面浮窗按需安装。主包、番外、完整版和网页预览都不含原生程序。登录 GitHub，在对应版本的 [Release 工作流](https://github.com/rimeinn/rime-snow-pinyin/actions/workflows/release.yml) 成功记录中下载「snow-pinyin-desktop」构件，解开外层压缩包，再将其中的「snow-pinyin-desktop.zip」解压到 Rime 用户目录并重新部署。仅安装可信构建。构件过期时可按下文从相同版本源码构建。
 
 Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows.exe`，再合并覆盖新版压缩包并重新部署。键位图隐藏后 helper 仍会常驻，重新部署只重载 Rime 方案与 Lua，不会替换或重启正在运行的 EXE；若跳过停进程这一步，Windows 可能保留旧 helper，表现为新版交互没有生效。覆盖时同时更新 `lua/snow/bin/snow_keymap_launcher.dll`；若 DLL 正被旧 Lua 状态占用，退出小狼毫后再覆盖并启动。覆盖完成后首次打开键位图会自动启动新版 helper。
 

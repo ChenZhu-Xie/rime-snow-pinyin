@@ -4,7 +4,7 @@
 
 冰雪拼音是一系列基于 [Rime](https://rime.im) 的中文输入方案，涵盖音码、音形码和形码，通过顶功、并击和个性化词频提升输入效率。
 
-[使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
+[使用文档](https://input.tansongchen.com) · [方案总览](https://input.tansongchen.com/snow) · [下载最新版](https://github.com/rimeinn/rime-snow-pinyin/releases/latest) · [QQ 群](https://qm.qq.com/q/vI6avK1YT6)
 
 ## 输入方案
 
@@ -38,7 +38,7 @@
 发布包已包含连接索引。直接从源码或通过 Plum 安装时，请先在源码根目录运行 `bun install --cwd scripts --frozen-lockfile`，再运行 `bun scripts/prepare-runtime-assets.ts`。将生成的 `lua/snow/brackets/`、`lua/snow/sbb_candidates/`、`lua/snow/connectors/` 和 `lua/snow/connector_firsts/` 放入用户目录下的同名路径，再重新部署。缺少单字连接索引时，相关方案会跳过 `[` 连接，保留原有输入。使用 `bun scripts/link.ts link` 或 `sync` 时会自动生成索引。
 
 1. 安装所在平台的 Rime 前端，例如 Windows 小狼毫、macOS 或 Linux 小企鹅、iOS 或 Android 元书、Android 同文、HarmonyOS 超越输入法；下载入口见[使用文档](https://input.tansongchen.com/#下载安装)。
-2. 从[发布页面](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。
+2. 从[发布页面](https://github.com/rimeinn/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。
 3. 在 `default.custom.yaml` 的 `patch/schema_list` 中加入所需方案，执行「重新部署」，再从方案选单中选择。
 
 例如，启用冰雪四拼和冰雪三拼：
@@ -52,7 +52,7 @@ patch:
 
 已有配置时，将设置合并到同一个 `patch` 下，并保留原来需要的方案。首次部署需等待大词库编译完成。
 
-番外方案可从[本仓库发布页面](https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，一次安装全部十一套方案；元书用户直接下载或导入这一份 ZIP，选择导入后的方案目录，再启用所需方案并重新部署。完整版已包含公共词典和运行库，无需另装主包或 extra。
+番外方案可从[本仓库发布页面](https://github.com/rimeinn/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，一次安装全部十一套方案；元书用户直接下载或导入这一份 ZIP，选择导入后的方案目录，再启用所需方案并重新部署。完整版已包含公共词典和运行库，无需另装主包或 extra。
 
 已有同一轮发布主包的用户，也可将 `snow-pinyin-extra.zip` 解压合并到主包所在的用户文件夹，并把所需的 `schema_id` 加入上述列表后重新部署。extra 不能单独安装；元书分别下载或导入两个 ZIP 时，不应假定它们会自动合并到同一目录。仅安装主包即可使用原有五套方案。手机皮肤共用，无需另装番外皮肤包。
 

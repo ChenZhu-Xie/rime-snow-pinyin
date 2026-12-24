@@ -45,10 +45,6 @@ export function renderGiteeReadme(source: string) {
 				"shuangpin-layout-benchmark/blob/main/README.md",
 				"shuangpin-layout-benchmark/blob/main/README_CN.md",
 			)
-			.replaceAll(
-				"https://github.com/ChenZhu-Xie/rime-snow-pinyin/releases/",
-				"https://gitee.com/xie-chenzhu/rime-snow-pinyin/releases/",
-			)
 			.replace(/\n{3,}/gu, "\n\n")
 	);
 }
