@@ -22,10 +22,18 @@ local HELPER_ALIVE_SECONDS = 15
 local HELPER_RETRY_SECONDS = 5
 
 ---@param path string
+---@param mode string
+---@return file*|nil
+local function open_file(path, mode)
+  if not io or type(io.open) ~= "function" then return nil end
+  local ok, file = pcall(io.open, path, mode)
+  if ok then return file end
+end
+
+---@param path string
 ---@return boolean
 local function exists(path)
-  if not io or type(io.open) ~= "function" then return false end
-  local file = io.open(path, "rb")
+  local file = open_file(path, "rb")
   if not file then return false end
   file:close()
   return true
@@ -40,7 +48,7 @@ end
 ---@param env KeymapEnv
 ---@return boolean
 local function helper_alive(env)
-  local alive = io.open(env.alive_path, "rb")
+  local alive = open_file(env.alive_path, "rb")
   if not alive then return false end
   local timestamp = tonumber(alive:read(32))
   alive:close()
@@ -89,7 +97,7 @@ end
 ---@return boolean
 local function write_command(env, action)
   env.serial = env.serial + 1
-  local command = io.open(env.command_path, "wb")
+  local command = open_file(env.command_path, "wb")
   if not command then return false end
   local written = command:write(("%s\t%s:%.6f:%d\t%s\n"):format(
     action, env.engine.schema.schema_id, os.clock(), env.serial, env.image_name))

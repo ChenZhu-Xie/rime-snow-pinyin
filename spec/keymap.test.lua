@@ -139,12 +139,25 @@ assert(launches == 1 and shell_launches == 1)
 
 -- 旧组件、禁用外部调用和非法资源名均不能抢占上游按键。
 local mock_open = io.open
+assert(linux.command_path == "/home/rime/snow-pinyin-keymap-v2.command")
+io.open = function(_, mode)
+  assert(mode == "wb")
+  return { write = function() return true end, close = function() return nil, "disk full" end }
+end
+assert(keymap.func(key_event("v"), linux) == snow.kNoop, "关闭命令文件失败不能拦截字母键")
+assert(shell_launches == 1)
+io.open = mock_open
 local function fallback(id, key)
   local env = environment(context(), id, key)
   keymap.init(env)
   assert(not env.available and snow.keymap_keys[id] == nil)
   assert(keymap.func(key_event(key), env) == snow.kNoop)
 end
+io.open = function() error("sandbox") end
+assert(keymap.func(key_event("v"), linux) == snow.kNoop, "运行中拒绝写入也须放行原键")
+assert(shell_launches == 1)
+fallback("snow_lanpin", "v")
+io.open = mock_open
 os.execute = nil
 fallback("snow_lanpin", "v")
 rime_api.get_user_data_dir = function() return "C:/Rime Data" end

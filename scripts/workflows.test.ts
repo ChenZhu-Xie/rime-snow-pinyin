@@ -95,6 +95,30 @@ test("发布同时依赖本地功能、性能和键位图门禁", () => {
 	);
 });
 
+test("八个正式附件在预览打包后、创建或覆盖发布前统一校验", () => {
+	const { jobs } = load(read(".github/workflows/release.yml")) as {
+		jobs: { build: { steps: { run?: string; uses?: string; if?: string }[] } };
+	};
+	const steps = jobs.build.steps;
+	const check = steps.findIndex(
+		(step) =>
+			step.run?.trim() ===
+			"bun scripts/publish-gitee-release.ts --check-assets",
+	);
+	const pack = steps.findIndex((step) =>
+		step.run?.includes("zip -r snow-pinyin-build.zip"),
+	);
+	expect(pack).toBeGreaterThanOrEqual(0);
+	expect(check).toBeGreaterThan(pack);
+	expect(steps[check].if).toBeUndefined();
+	for (const publish of [
+		steps.findIndex((step) => step.uses?.includes("create-release-action")),
+		steps.findIndex((step) => step.uses?.includes("upload-release-action")),
+		steps.findIndex((step) => step.run?.includes("gh release upload")),
+	])
+		expect(publish).toBeGreaterThan(check);
+});
+
 test("上游仅允许标签发布，手动覆盖和 Gitee 同步限指定 fork", () => {
 	const workflow = read(".github/workflows/release.yml");
 	const { jobs, on } = load(workflow) as {

@@ -38,9 +38,14 @@ function readEngine(file: string, seen = new Set<string>()): Engine {
 	return readEngine(parent[1], seen);
 }
 
-test("十一套方案的字位导航均在识别之后、固顶之前", () => {
+test("十一套方案的选单保护先于中西文切换，字位导航在识别之后、固顶之前", () => {
 	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
 		const { processors } = readEngine(`${id}.schema.yaml`);
+		const guard = processors.indexOf(
+			"lua_processor@*snow.schema_menu*mode_guard",
+		);
+		assert.ok(guard > 0 && processors[guard + 1] === "ascii_composer", id);
+		assert.equal(processors[0], "lua_processor@*snow.statistics*processor", id);
 		const index = processors.indexOf("lua_processor@*snow.code_navigator");
 		assert.ok(
 			processors.indexOf("recognizer") >= 0 &&

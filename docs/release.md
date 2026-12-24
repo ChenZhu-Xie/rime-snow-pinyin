@@ -22,6 +22,10 @@ GitHub 发布任务写入当前仓库。上游 `rimeinn/rime-snow-pinyin` 推送
 
 `snow-pinyin-build.zip` 是合并全部方案的预览编译包，保留笔画和部件反查，移除腾讯扩展词库，不含桌面程序。打包前逐一检查十一套方案的编译配置和固顶表，并确认拼音、笔画两份索引均非空。鸿蒙超越通过应用注册文件安装专用包，不能使用普通 ZIP 的叠加安装方式，因此 `snow-pinyin-chaoyue.zip` 保持十一套方案的完整包，并继续通过双内核及缺分包源码兜底验证。
 
+## 上传前检查
+
+新建 GitHub Release 和覆盖既有附件都要先核对待上传目录。从仓库根目录运行 `bun scripts/publish-gitee-release.ts --check-assets`，只检查当前目录，不联网。根目录的 ZIP 必须与脚本中的 `RELEASE_ASSET_NAMES` 一致，八个文件都须为非空普通文件，不接受符号链接。构建记录及 `optional/` 下的桌面工具包不参与检查。发布工作流在预览包打包后自动执行此检查，失败时不会创建发布或上传附件。
+
 ## 本地检查
 
 ```powershell

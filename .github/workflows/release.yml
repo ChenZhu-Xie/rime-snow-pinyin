@@ -154,6 +154,8 @@ jobs:
           test -s build/snow_pinyin.table.bin
           test -s build/snow_bihua.table.bin
           zip -r snow-pinyin-build.zip build lua snow_*.fixed.txt -x "lua/snow/bin/*"
+      - name: 校验八个正式附件
+        run: bun scripts/publish-gitee-release.ts --check-assets
       - name: 读取标签中的发布说明
         if: github.event_name == 'push'
         run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release-notes.md

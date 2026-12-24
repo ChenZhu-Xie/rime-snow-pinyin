@@ -58,6 +58,7 @@ engine:
   processors:
     - lua_processor@*snow.statistics*processor
     - lua_processor@*snow.qingyun_mode
+    - lua_processor@*snow.schema_menu*mode_guard
     - ascii_composer
     - lua_processor@*snow.keymap*shortcuts
     - lua_processor@*snow.select_character

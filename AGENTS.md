@@ -260,6 +260,7 @@ lua-language-server --check="$PWD" \
 ```yaml
   processors:
     - lua_processor@*snow.statistics*processor
+    - lua_processor@*snow.schema_menu*mode_guard
     - ascii_composer
     - lua_processor@*snow.keymap*shortcuts
     - lua_processor@*snow.shape_processor
@@ -287,6 +288,7 @@ lua-language-server --check="$PWD" \
 | 必须满足 | 原因 |
 | --- | --- |
 | `statistics` 第一 | 看到被其他组件吃掉的每个键；除并击末次松开外返回 `kNoop`，按 `ascii_mode` 跳过全局／临时西文，靠 `snow.redispatching` 去重 |
+| `schema_menu*mode_guard` < `ascii_composer` | 单击绑定中西文切换的 Shift 时先清理选单内部编码，组合键和实际模式切换交给原生处理器 |
 | `shape_processor` < `popping`、`key_binder` | 五套 21×21 和冰雪四拼按此顺序。冰雪一拼对应 `combo_popping`。辅助码键可触发顶屏；四拼 `1` 还被绑为定位；一拼完整音节后任何小写字母都会顶屏 |
 | `abbreviation` < `popping` | 大写略码不能先被转成小写 |
 | `select_character` < `popping` | `[`、`]` 命中标点大写顶 |
