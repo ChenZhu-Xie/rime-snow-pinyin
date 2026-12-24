@@ -13,6 +13,118 @@ import { SYLLABLE_PATTERNS } from "../../lib/pinyin-validation";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 
+const sections = [
+	"processors",
+	"segmentors",
+	"translators",
+	"filters",
+] as const;
+type Engine = Record<(typeof sections)[number], string[]>;
+
+// 只处理发布方案实际使用的根级继承。若新增组件补丁，需要先让检查读取补丁后的顺序。
+function readEngine(file: string, seen = new Set<string>()): Engine {
+	assert.ok(!seen.has(file), `循环继承：${file}`);
+	seen.add(file);
+	const config = load(read(file)) as {
+		engine?: Engine;
+		__include?: string;
+		patch?: Record<string, unknown>;
+	};
+	for (const key of Object.keys(config.patch ?? {}))
+		assert.doesNotMatch(key, /^engine(?:$|\/)/u, file);
+	if (config.engine) return config.engine;
+	const parent = config.__include?.match(/^(snow_\w+(?:\.schema)?\.yaml):\/$/u);
+	assert.ok(parent, `无法解析组件来源：${file}`);
+	return readEngine(parent[1], seen);
+}
+
+test("十一套方案的字位导航均在识别之后、固顶之前", () => {
+	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
+		const { processors } = readEngine(`${id}.schema.yaml`);
+		const index = processors.indexOf("lua_processor@*snow.code_navigator");
+		assert.ok(
+			processors.indexOf("recognizer") >= 0 &&
+				processors.indexOf("recognizer") < index,
+			id,
+		);
+		assert.equal(processors[index + 1], "lua_processor@*snow.user_dict", id);
+	}
+});
+
+test("完整 YAML 中四段共有组件的相对顺序一致，特殊处理位置单独核对", () => {
+	const orders = new Map<string, string>();
+	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
+		const engine = readEngine(`${id}.schema.yaml`);
+		for (const section of sections) {
+			const list = engine[section];
+			const where = `${id} / ${section}`;
+			assert.ok(Array.isArray(list) && list.length > 0, where);
+			const mixed = ["snow_hedao", "snow_hepin", "snow_huandao"].includes(id);
+			if (section === "filters" && mixed) {
+				// 同一个简词过滤器分别处理基础候选和连接结果，按阶段比较。
+				const priority = "lua_filter@*snow.shortcut_priority";
+				const start = list.indexOf(priority);
+				assert.ok(start >= 0, where);
+				assert.deepEqual(
+					list.slice(start, start + 4),
+					[
+						priority,
+						"lua_filter@*snow.postpone",
+						"lua_filter@*snow.connector*filter",
+						priority,
+					],
+					where,
+				);
+				assert.equal(list.filter((name) => name === priority).length, 2, where);
+				list[start + 3] = priority + "#after-connector";
+			}
+			assert.equal(new Set(list).size, list.length, where);
+			// 特例必须恰好位于指定的相邻组件之间，再与其他方案区分。
+			const special = new Set<string>();
+			function between(before: string, names: string[], after: string) {
+				const start = list.indexOf(before);
+				assert.ok(start >= 0, where);
+				assert.deepEqual(
+					list.slice(start + 1, start + names.length + 2),
+					[...names, after],
+					where,
+				);
+				for (const name of names) special.add(name);
+			}
+			if (section === "processors" && id === "snow_yipin")
+				between(
+					"lua_processor@*snow.keymap*shortcuts",
+					["lua_processor@*snow.schema_menu*processor", "selector"],
+					"chord_composer",
+				);
+			if (section === "processors" && mixed)
+				between(
+					"lua_processor@*snow.user_dict",
+					["lua_processor@*snow.shape_processor"],
+					"lua_processor@*snow.history*processor",
+				);
+			if (section === "filters" && ["snow_sipin", "snow_yipin"].includes(id))
+				between(
+					id === "snow_sipin"
+						? "lua_filter@*snow.postpone"
+						: "lua_filter@*snow.shape_filter",
+					["uniquifier"],
+					"simplifier",
+				);
+			for (const [i, a] of list.entries()) {
+				assert.equal(typeof a, "string", where);
+				if (special.has(a)) continue;
+				for (const b of list.slice(i + 1)) {
+					if (special.has(b)) continue;
+					const reverse = orders.get(`${section}:${b}:${a}`);
+					assert.ok(!reverse, `${where} 的 ${a} → ${b} 与 ${reverse} 相反`);
+					orders.set(`${section}:${a}:${b}`, id);
+				}
+			}
+		}
+	}
+});
+
 test("公共用户词典按发布方案全名保留唯一的带调词条", () => {
 	const readings = new Map([
 		["冰雪四拼", "si4 pin1"],
