@@ -26,7 +26,7 @@ function filter.init(env)
   local id = schema.schema_id
   env.hints = hints[id] or {}
   env.initial_keys = config:get_string("translator/shenyun_initial_keys") or ""
-  env.fixed = snow.read_dictionary(snow.get_dictionary_path(env))
+  env.fixed = snow.read_dictionary(snow.get_dictionary_path(env), true)
   env.is_21x26 = config and config.get_string and config:get_string("word_length/layout") == "21x26" or false
   if env.is_21x26 and config and config.get_bool and config:get_bool("translator/enable_schema_user_dict") and snow.get_db then
     env.user_dict_name = config:get_string("translator/user_dict_name") or id

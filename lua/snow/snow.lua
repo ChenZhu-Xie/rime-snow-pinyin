@@ -192,27 +192,21 @@ function snow.table_from_tsv(path)
 end
 
 ---@param path string
-function snow.read_dictionary(path)
+---@param single_key_only? boolean
+function snow.read_dictionary(path, single_key_only)
   ---@type table<string, string[]>
   local result = {}
-  local file = io.open(path, "r")
-  if not file then
-    return result
-  end
-  for line in file:lines() do
-    ---@type string, string
-    local code, content = line:match("([^\t]+)\t([^\t]+)")
-    if not content or not code then
-      goto continue
+  -- 同步扫描现有只读表，不持有原表引用。每个调用方得到独立的候选数组。
+  local raw = snow.tsv_pool[path] or snow.table_from_tsv(path)
+  for code, content in pairs(raw) do
+    if not single_key_only or #code == 1 then
+      local words = {}
+      for word in content:gmatch("[^%s]+") do
+        table.insert(words, word)
+      end
+      result[code] = words
     end
-    local words = {}
-    for word in content:gmatch("[^%s]+") do
-      table.insert(words, word)
-    end
-    result[code] = words
-    ::continue::
   end
-  file:close()
   return result
 end
 

@@ -16,7 +16,8 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field bracket_session string
 
 local processor, filter = {}, {}
-local sessions = {}
+-- 处理器持有查询，注册表只负责让同一上下文的过滤器找到它。
+local sessions = setmetatable({}, { __mode = "v" })
 local session_number = 0
 local active_property = "snow_bracket"
 local base_property = "snow_bracket_base"
@@ -46,7 +47,7 @@ function processor.init(env)
   env.bracket_layout = config:get_string("word_length/layout") or "21x21"
   env.bracket_initials = config:get_string("speller/initials") or "bpmfdtnlgkhjqxzcsrywe"
   env.bracket_auxiliary = env.bracket_layout == "21x26" and "aeuio" or "aviuo"
-  env.bracket_query = { engine = env.engine }
+  env.bracket_query = { schema_id = env.engine.schema.schema_id }
   -- Context 的 Lua userdata 包装可能每次读取都不同，不能用其表键身份共享状态。
   session_number = session_number + 1
   env.bracket_session = tostring(session_number)
@@ -155,23 +156,29 @@ function processor.fini(env)
   query.fini(env.bracket_query)
 end
 
----@param env BracketEnv
-function filter.init(env)
-  env.bracket_query = sessions[env.engine.context:get_property("snow_bracket_session")]
+local function current_query(context)
+  return sessions[context:get_property("snow_bracket_session")]
 end
 
 function filter.tags_match(segment, env)
-  return segment:has_tag("abc") and env.engine.context:get_property(active_property) == "1"
+  local context = env.engine.context
+  return segment:has_tag("abc") and context:get_property(active_property) == "1"
+    and current_query(context) ~= nil
 end
 
 ---@param translation Translation
 ---@param env BracketEnv
 function filter.func(translation, env)
   local context = env.engine.context
+  local state = current_query(context)
+  if not state then
+    for candidate in translation:iter() do yield(candidate) end
+    return
+  end
   local input = full_input(context)
   -- 声辅字和普通声韵字的前两键都是主码。
   local preedit = input:sub(1, 2) .. auxiliary_hint.format_codes(input:sub(3)) .. "·["
-  local result = query.candidates(env.bracket_query, input)
+  local result = query.candidates(state, input)
   local function emit(text, kind, tail, hint)
     local candidate = Candidate(kind, 0, #context.input, text, "__" .. tail .. (hint or ""))
     candidate.preedit = preedit

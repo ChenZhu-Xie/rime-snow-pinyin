@@ -5,7 +5,8 @@ local snow = require "snow.snow"
 local find_prefix = require "snow.sorted_index"
 local query = {}
 
----@class BracketQueryEnv: Env
+---@class BracketQueryEnv
+---@field schema_id string
 ---@field bracket_routes string|nil
 ---@field bracket_words table<string, table<string, number>>|nil
 ---@field bracket_route_input string|nil
@@ -28,7 +29,7 @@ end
 ---@param env BracketQueryEnv
 function query.load(env)
   if env.bracket_routes then return end
-  local routes = read(env.engine.schema.schema_id)
+  local routes = read(env.schema_id)
   local words = routes and read("words")
   -- 缺件时本次部署不接管 [，也不在每次按键时重试。
   env.bracket_routes = words and routes or ""

@@ -131,11 +131,27 @@ local function make_harness(schema_id, postpone_standard)
   local sp_env = { engine = engine }
   local pp_env = { engine = engine }
   local sh_env = { engine = engine }
+  local path = snow.get_dictionary_path(fix_env)
+  local open, reads = io.open, 0
+  io.open = function(file, ...)
+    if file == path then reads = reads + 1 end
+    return open(file, ...)
+  end
   user_dict.init(ud_env)
   fix.init(fix_env)
   shortcut_priority.init(sp_env)
   postpone.init(pp_env)
   shenyun_hint.init(sh_env)
+  io.open = open
+  assert(reads == 1, schema_id .. ": 固顶表实际读取次数 " .. reads)
+  for code, words in pairs(sh_env.fixed) do
+    assert(#code == 1 and type(words) == "table", "仅保留一键候选列表")
+    assert(table.concat(words, " ") == fix_env.dict[code]:gsub("%s+", " "):match("^%s*(.-)%s*$"),
+      "保留一键候选和数字别名的原始顺序")
+  end
+  for code in pairs(fix_env.dict) do
+    if #code == 1 then assert(sh_env.fixed[code], "不能漏掉一键固顶") end
+  end
 
   local function run_fix_sp(code, kind, words)
     context.input = code
@@ -187,6 +203,7 @@ local function make_harness(schema_id, postpone_standard)
     shortcut_priority.fini(sp_env)
     postpone.fini(pp_env)
     shenyun_hint.fini(sh_env)
+    assert(not snow.tsv_pool[path] and not snow.tsv_ref_counter[path], "最后一个持有者退出后应释放固顶表")
   end
 
   return {

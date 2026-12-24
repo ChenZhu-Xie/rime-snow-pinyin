@@ -235,7 +235,7 @@ function filter.init(env)
     }
     ---@type table<string, string>
     local singles = {}
-    for code, words in pairs(snow.read_dictionary(snow.get_dictionary_path(env))) do
+    for code, words in pairs(snow.read_dictionary(snow.get_dictionary_path(env), true)) do
       if #code == 1 and words[1] and utf8.len(words[1]) == 1 then singles[words[1]] = code end
     end
     base.single_codes = singles
