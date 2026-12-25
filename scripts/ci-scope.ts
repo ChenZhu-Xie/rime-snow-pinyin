@@ -39,12 +39,43 @@ export function scopeForFiles(
 	};
 }
 
+// 超越双内核验证还依赖共享的文件收集、索引生成、版本与发布来源。
+const chaoyueInputs = new Set([
+	".github/workflows/chaoyue.yml",
+	"config/mira-runtimes.json",
+	"scripts/verify-chaoyue-package.ts",
+	"scripts/package-chaoyue.ts",
+	"scripts/ci-scope.ts",
+	"scripts/version.ts",
+	"scripts/lib/paths.ts",
+	"scripts/lib/release-package.ts",
+	"scripts/lib/release-source.ts",
+	"scripts/lib/rime-dependencies.ts",
+	"scripts/lib/runtime-assets.ts",
+	"scripts/generate-brackets.ts",
+	"scripts/generate-connectors.ts",
+	"scripts/generate-sbb-candidates.ts",
+	"scripts/package.json",
+	"scripts/bun.lock",
+]);
+
+export function needsChaoyueCheck(files: string[]) {
+	return files.some(
+		(path) =>
+			chaoyueInputs.has(path) ||
+			path.startsWith("config/chaoyue/") ||
+			path.startsWith(".github/actions/setup-mira/") ||
+			path === "deps/rime-radical-pinyin",
+	);
+}
+
 if (import.meta.main) {
 	let checkConnectorDoc = false;
-	let checkChaoyue = false;
 	let scope = { testsOnly: false, schemes };
 	const { EVENT_NAME, BASE_SHA, HEAD_SHA, TARGET_SCHEMA, TARGET_DEPLOY } =
 		process.env;
+	// 新分支或强推缺少可比较的基线时，不能断定安装包未受影响。
+	let checkChaoyue = EVENT_NAME !== "workflow_dispatch";
 	if (EVENT_NAME === "workflow_dispatch") {
 		if (TARGET_SCHEMA && !schemes.some((s) => s.schema === TARGET_SCHEMA))
 			throw new Error("Unknown schema");
@@ -75,14 +106,7 @@ if (import.meta.main) {
 			.split("\0")
 			.filter(Boolean);
 		scope = scopeForFiles(files, existsSync);
-		checkChaoyue = files.some(
-			(path) =>
-				[
-					"scripts/verify-chaoyue-package.ts",
-					"scripts/package-chaoyue.ts",
-					".github/workflows/chaoyue.yml",
-				].includes(path) || path.startsWith("config/chaoyue/"),
-		);
+		checkChaoyue = needsChaoyueCheck(files);
 		// 全量功能门禁已有此检查，纯文档或混合候选变更只补跑生成校验。
 		checkConnectorDoc =
 			scope.testsOnly && files.includes("docs/connector-trial.md");
