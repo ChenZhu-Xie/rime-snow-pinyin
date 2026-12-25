@@ -32,18 +32,38 @@ end
 
 ---@param env AppendShiEnv
 local function load_routes(env)
-  env.shi_routes = {}
+  -- 清韵标点按生成器的区域规则排序。按输入分桶，不依赖字节顺序或相邻行。
+  local buckets = {}
   local path = rime_api.get_user_data_dir() .. "/lua/snow/append_shi_" .. env.engine.schema.schema_id .. ".txt"
   read_rows(path, function(line)
-    local input, code, readings, system = line:match("^([^#\t]+)\t([^\t]+)\t([^\t]+)\t([01])$")
-    if input and code and readings then
-      ---@type AppendShiRoute
-      local route = { code = code, readings = {}, system = system == "1" }
-      for reading in readings:gmatch("%S+") do route.readings[reading] = true end
-      env.shi_routes[input] = env.shi_routes[input] or {}
-      table.insert(env.shi_routes[input], route)
+    local input = line:match("^([^#\t]+)\t")
+    if not input then return end
+    local bucket = buckets[input]
+    if not bucket then
+      bucket = {}
+      buckets[input] = bucket
     end
+    bucket[#bucket + 1] = line
   end)
+  -- 只展开当前输入的读音集合。用解析结果替换原始行，不缓存未命中的输入。
+  env.shi_routes = setmetatable({}, { __index = function(routes, input)
+    local bucket = buckets[input]
+    if not bucket then return nil end
+    local result = {}
+    for _, line in ipairs(bucket) do
+      local code, readings, system = line:match("^[^\t]+\t([^\t]+)\t([^\t]+)\t([01])$")
+      if code then
+        ---@type AppendShiRoute
+        local route = { code = code, readings = {}, system = system == "1" }
+        for reading in readings:gmatch("%S+") do route.readings[reading] = true end
+        result[#result + 1] = route
+      end
+    end
+    buckets[input] = nil
+    if #result == 0 then return nil end
+    rawset(routes, input, result)
+    return result
+  end })
 end
 
 -- 没有匹配路由时，普通追加不需要公共词表和原生查询对象。
