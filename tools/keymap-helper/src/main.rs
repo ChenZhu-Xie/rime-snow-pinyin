@@ -594,7 +594,14 @@ fn host_handle(pid: u32) -> Option<std::os::windows::io::OwnedHandle> {
     if handle.is_null() {
         return None;
     }
-    Some(unsafe { std::os::windows::io::OwnedHandle::from_raw_handle(handle) })
+    let host = unsafe { std::os::windows::io::OwnedHandle::from_raw_handle(handle) };
+    (!host_exited(&host, Duration::ZERO)).then_some(host)
+}
+
+#[cfg(windows)]
+fn startup_host(pid: Option<u32>) -> Result<Option<std::os::windows::io::OwnedHandle>, String> {
+    pid.map(|pid| host_handle(pid).ok_or_else(|| format!("宿主进程 {pid} 已退出或无法监视")))
+        .transpose()
 }
 
 #[cfg(windows)]
@@ -675,7 +682,7 @@ fn start_command_watcher(
     root: PathBuf,
     folder: &'static str,
     proxy: EventLoopProxy<UserEvent>,
-    host_pid: Option<u32>,
+    #[cfg(windows)] host: Option<std::os::windows::io::OwnedHandle>,
 ) -> CommandWatcher {
     let heartbeat_file = heartbeat_path(&command_file);
     let _ = write_heartbeat(&heartbeat_file);
@@ -683,10 +690,6 @@ fn start_command_watcher(
     let thread_stop = stop.clone();
     let thread_heartbeat_file = heartbeat_file.clone();
     let handle = thread::spawn(move || {
-        #[cfg(windows)]
-        let host = host_pid.and_then(host_handle);
-        #[cfg(not(windows))]
-        let _ = host_pid;
         let mut reader = CommandReader::default();
         let mut last_heartbeat = Instant::now();
         while !thread_stop.load(Ordering::Relaxed) {
@@ -1350,6 +1353,11 @@ fn run() -> Result<(), String> {
     let Some(_instance_lock) = InstanceLock::acquire(&command_file)? else {
         return Ok(());
     };
+    // Pin the live host before creating a window or publishing a heartbeat.
+    #[cfg(windows)]
+    let host = startup_host(startup.host_pid)?;
+    #[cfg(not(windows))]
+    let _ = startup.host_pid;
     trace("event_loop.begin");
     let mut builder = EventLoop::<UserEvent>::with_user_event();
     #[cfg(target_os = "macos")]
@@ -1370,7 +1378,8 @@ fn run() -> Result<(), String> {
         root,
         folder,
         event_loop.create_proxy(),
-        startup.host_pid,
+        #[cfg(windows)]
+        host,
     );
     let mut app = App::new();
     app.initial_focused_area = initial_focused_area;
@@ -1722,6 +1731,11 @@ mod tests {
         let child_host = host_handle(child.id()).unwrap();
         child.wait().unwrap();
         assert!(host_exited(&child_host, Duration::ZERO));
+        // The launcher can exit before the helper starts. Keep the handle open
+        // so the PID still refers to this terminated process.
+        assert!(startup_host(Some(child.id())).is_err());
+        assert!(startup_host(None).unwrap().is_none());
+        assert!(startup_host(Some(std::process::id())).unwrap().is_some());
     }
 
     #[test]
