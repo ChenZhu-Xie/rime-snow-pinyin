@@ -108,6 +108,11 @@ run({ initialization = function(env)
   local snow = require "snow.snow"
   local path = snow.get_dictionary_path(env)
   assert(append.commit(env) and append.commit(env))
+  -- 仅展开已查询的编码。缺码不能触发其他桶的读音解析。
+  assert(rawget(env.shi_routes, "b") and not rawget(env.shi_routes, "c"))
+  assert(env.shi_routes["missing"] == nil and not rawget(env.shi_routes, "c"))
+  local other = env.shi_routes.c
+  assert(other and #other > 0 and env.shi_routes.c == other)
   assert(snow.tsv_ref_counter[path] == 1 and errors == 2)
   append.fini(env)
   assert(not snow.tsv_ref_counter[path] and disconnects == 2)

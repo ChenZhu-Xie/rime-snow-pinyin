@@ -31,12 +31,20 @@ test("documentation alone requires no Rime jobs", () => {
 	expect(scopeForFiles(["docs/release.md", "GEMINI.md"]).schemes).toEqual([]);
 });
 
-test("超越专用输入变化才追加实际安装包部署验证", () => {
+test("超越专用输入和共享打包依赖变更时追加实际安装包部署验证", () => {
 	for (const path of [
 		"scripts/package-chaoyue.ts",
 		"scripts/verify-chaoyue-package.ts",
 		".github/workflows/chaoyue.yml",
 		"config/chaoyue/example.yaml",
+		"scripts/lib/release-package.ts",
+		"scripts/lib/release-source.ts",
+		"scripts/lib/rime-dependencies.ts",
+		"scripts/lib/runtime-assets.ts",
+		"scripts/ci-scope.ts",
+		"scripts/generate-brackets.ts",
+		".github/actions/setup-mira/action.yml",
+		"deps/rime-radical-pinyin",
 	]) {
 		const files = ["docs/release.md", path];
 		expect(scopeOutputs(scopeForFiles(files), files)).toContain("chaoyue=true");
@@ -111,7 +119,7 @@ test("21×26 审计探针改动选三套双内核，混合共享依赖仍保守�
 	});
 });
 
-test("force-push with an unavailable old commit retains all gates instead of failing", () => {
+function scopeOutput(event: string, base: string, target = "") {
 	const result = spawnSync(
 		process.execPath,
 		[rootPath("scripts/ci-scope.ts")],
@@ -119,8 +127,10 @@ test("force-push with an unavailable old commit retains all gates instead of fai
 			cwd: ROOT,
 			env: {
 				...process.env,
-				EVENT_NAME: "push",
-				BASE_SHA: "f".repeat(40),
+				EVENT_NAME: event,
+				BASE_SHA: base,
+				TARGET_SCHEMA: target,
+				TARGET_DEPLOY: "",
 				HEAD_SHA: "HEAD",
 				GITHUB_OUTPUT: "",
 			},
@@ -129,8 +139,26 @@ test("force-push with an unavailable old commit retains all gates instead of fai
 		},
 	);
 	expect(result.status).toBe(0);
-	expect(result.stdout).toContain("tests-only=false");
-	expect(result.stdout).toContain("functional=true");
-	expect(result.stdout).toContain("latency=true");
-	expect(result.stdout).toContain(`schemes=${JSON.stringify(schemes)}`);
+	return result.stdout;
+}
+
+test("新分支和强推缺少基线时保留全部门禁", () => {
+	for (const base of ["0".repeat(40), "f".repeat(40)]) {
+		const output = scopeOutput("push", base);
+		expect(output).toContain("tests-only=false");
+		expect(output).toContain("functional=true");
+		expect(output).toContain("latency=true");
+		expect(output).toContain("chaoyue=true");
+		expect(output).toContain(`schemes=${JSON.stringify(schemes)}`);
+	}
+});
+
+test("手动指定单方案不扩大到超越打包或性能验证", () => {
+	const output = scopeOutput("workflow_dispatch", "", "snow_liandao");
+	expect(output).toContain("chaoyue=false");
+	expect(output).toContain("latency=false");
+	expect(output).toContain("tests-only=true");
+	expect(output).toContain(
+		`schemes=${JSON.stringify(schemes.filter((s) => s.schema === "snow_liandao"))}`,
+	);
 });

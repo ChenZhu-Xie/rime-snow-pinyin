@@ -87,21 +87,26 @@ end
 local function candidate_index(menu, segment, four, env)
   ---@type integer|nil
   local fallback
-  local index = 0
-  while menu:prepare(index + 1) > index do
+  -- 已准备的候选可直接读取。按需再取一项，避免预取下一页或截断深页首选。
+  local index, prepared = 0, 0
+  while true do
+    if index >= prepared then
+      prepared = menu:prepare(index + 1)
+      if prepared <= index then break end
+    end
     local candidate = menu:get_candidate_at(index)
     if candidate and candidate._start == segment.start and candidate._end == segment._end
-        and candidate.type ~= "sentence" and word_types[candidate:get_genuine().type] then
+        and candidate.type ~= "sentence" then
       local length = utf8.len(candidate.text)
-      if four then
-        if length == 4 then return index end
-      elseif length then
-        local primary = env.layout == "21x21" and length >= 5
-            or env.layout == "21x26" and length == 3
-        if primary then return index end
-        local secondary = env.layout == "21x21" and length == 2
-            or env.layout == "21x26" and length >= 5
-        if secondary and fallback == nil then fallback = index end
+      if length then
+        local primary = four and length == 4 or not four and (
+            env.layout == "21x21" and length >= 5 or env.layout == "21x26" and length == 3)
+        local secondary = not four and fallback == nil and (
+            env.layout == "21x21" and length == 2 or env.layout == "21x26" and length >= 5)
+        if (primary or secondary) and word_types[candidate:get_genuine().type] then
+          if primary then return index end
+          fallback = index
+        end
       end
     end
     index = index + 1

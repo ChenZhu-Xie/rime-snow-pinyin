@@ -35,7 +35,11 @@ local function setup(layout, input, rows, options)
     candidates[#candidates + 1] = candidate
   end
   segment.menu = {
-    prepare = function(_, count) prepared = math.min(count, #candidates) return prepared end,
+    prepare = function(_, count)
+      if options.on_prepare then options.on_prepare(count) end
+      prepared = math.min(math.max(count, options.prepared or 0), #candidates)
+      return prepared
+    end,
     get_candidate_at = function(_, index) return index < prepared and candidates[index + 1] or nil end,
   }
   local previous = { status = snow.kConfirmed }
@@ -105,6 +109,21 @@ for _ = 1, 150 do many[#many + 1] = "四个汉字" end
 many[#many + 1] = { text = "长词原生补全", type = "completion" }
 assert(selected("21x21", "bpmf", many, 62, 0, { selected_index = 12 }) == "长词原生补全")
 assert(selected("21x21", "bpmf", { "二字", "四个汉字" }, 60, 0, { selected_index = 1 }) == "四个汉字")
+
+-- A prepared page needs one request. Only possible matches need their genuine type.
+local requests, genuine_reads = 0, 0
+local function counted(self)
+  genuine_reads = genuine_reads + 1
+  return self
+end
+assert(selected("21x21", "bpmf", {
+  { text = "三个字", get_genuine = counted },
+  { text = "二字", get_genuine = counted },
+  { text = "二选", get_genuine = counted },
+  { text = "长词原生补全", get_genuine = counted },
+}, 62, 0, { prepared = 6, on_prepare = function() requests = requests + 1 end }) == "长词原生补全")
+assert(requests == 1, "do not prepare the same page repeatedly")
+assert(genuine_reads == 2, "only inspect the first fallback and the preferred match")
 
 -- Completed predictions count; an unconsumed prefix or generated sentence does not.
 assert(selected("21x21", "bpmf", {

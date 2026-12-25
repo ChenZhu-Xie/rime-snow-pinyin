@@ -47,19 +47,45 @@ export function scopeForFiles(
 	};
 }
 
+// 超越双内核验证还依赖共享的文件收集、索引生成、版本与发布来源。
+const chaoyueInputs = new Set([
+	".github/workflows/chaoyue.yml",
+	"config/mira-runtimes.json",
+	"scripts/verify-chaoyue-package.ts",
+	"scripts/package-chaoyue.ts",
+	"scripts/ci-scope.ts",
+	"scripts/version.ts",
+	"scripts/lib/paths.ts",
+	"scripts/lib/release-package.ts",
+	"scripts/lib/release-source.ts",
+	"scripts/lib/rime-dependencies.ts",
+	"scripts/lib/runtime-assets.ts",
+	"scripts/generate-brackets.ts",
+	"scripts/generate-connectors.ts",
+	"scripts/generate-sbb-candidates.ts",
+	"scripts/package.json",
+	"scripts/bun.lock",
+]);
+
+export function needsChaoyueCheck(files: string[]) {
+	return files.some(
+		(path) =>
+			chaoyueInputs.has(path) ||
+			path.startsWith("config/chaoyue/") ||
+			path.startsWith(".github/actions/setup-mira/") ||
+			path === "deps/rime-radical-pinyin",
+	);
+}
+
 // 完整功能门禁已核对两份文档。仅在跳过全量任务时按改动补检。
 export function scopeOutputs(
 	scope: { testsOnly: boolean; schemes: typeof schemes },
-	files: string[],
+	changedFiles: string[] | undefined,
 ) {
+	// 缺少可比较的基线时保留超越门禁；手动定向验证则显式传入空列表。
+	const files = changedFiles ?? [];
 	return [
-		`chaoyue=${files.some(
-			(path) =>
-				path === ".github/workflows/chaoyue.yml" ||
-				path === "scripts/verify-chaoyue-package.ts" ||
-				path === "scripts/package-chaoyue.ts" ||
-				path.startsWith("config/chaoyue/"),
-		)}`,
+		`chaoyue=${changedFiles === undefined || needsChaoyueCheck(files)}`,
 		`schemes=${JSON.stringify(scope.schemes)}`,
 		`tests-only=${scope.testsOnly}`,
 		`functional=${scope.schemes.length > 0}`,
@@ -71,11 +97,12 @@ export function scopeOutputs(
 }
 
 if (import.meta.main) {
-	let files: string[] = [];
+	let files: string[] | undefined;
 	let scope = { testsOnly: false, schemes };
 	const { EVENT_NAME, BASE_SHA, HEAD_SHA, TARGET_SCHEMA, TARGET_DEPLOY } =
 		process.env;
 	if (EVENT_NAME === "workflow_dispatch") {
+		files = [];
 		if (TARGET_SCHEMA && !schemes.some((s) => s.schema === TARGET_SCHEMA))
 			throw new Error("Unknown schema");
 		if (TARGET_SCHEMA || TARGET_DEPLOY)
