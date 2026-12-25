@@ -21,6 +21,7 @@ script: |
   function remember_selection_page()
     if cand[6] == nil then return false end
     next_page_first = cand[7] and cand[7].text
+    next_page_second = cand[8] and cand[8].text
     selection_page = {}
     for i = 1, 6 do selection_page[i] = cand[i].text end
     return true
@@ -34,6 +35,15 @@ deploy:
         assert: commit == nil and cand[1].text == "雪"
       - send: "jio{Release+j}{Release+i}{Release+o}sgi{Release+s}{Release+g}{Release+i}drm{Release+d}{Release+r}{Release+m}"
         assert: commit == nil and cand[1].text == "雪"
+      # 完整兼容补丁下，翻页后数字按当前页选词。每次先记录候选，避免前次上屏改变排序。
+      - send: "sgi{Release+s}{Release+g}{Release+i}"
+        assert: cand[8] ~= nil and remember_selection_page()
+      - send: "sgi{Release+s}{Release+g}{Release+i}]2"
+        assert: commit == next_page_second and cand[1] == nil
+      - send: "sgi{Release+s}{Release+g}{Release+i}"
+        assert: remember_selection_page() and cand[7] ~= nil
+      - send: "sgi{Release+s}{Release+g}{Release+i}][3"
+        assert: commit == selection_page[3] and cand[1] == nil
   bracket_paging:
     patch:
       key_binder/bracket_paging: true
@@ -141,6 +151,13 @@ deploy:
         assert: commit == "冰冰"
       - send: sgi{Release+s}{Release+g}{Release+i}[
         assert: commit == "冰是"
+      # 第二音节带空格并击追加，方括号取整词的首字或末字。
+      - send: "sgi{Release+s}{Release+g}{Release+i}drm {Release+d}{Release+r}{Release+m}{Release+space}"
+        assert: cand[1].text == "冰雪" and commit == nil
+      - send: "sgi{Release+s}{Release+g}{Release+i}drm {Release+d}{Release+r}{Release+m}{Release+space}["
+        assert: commit == "冰" and cand[1] == nil
+      - send: "sgi{Release+s}{Release+g}{Release+i}drm {Release+d}{Release+r}{Release+m}{Release+space}]"
+        assert: commit == "雪" and cand[1] == nil
   statistics:
     tests:
       - send: jkl{Release+j}{Release+k}{Release+l}
