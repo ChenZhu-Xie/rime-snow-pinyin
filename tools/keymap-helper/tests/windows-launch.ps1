@@ -252,11 +252,13 @@ if ($Shortcuts) {
 }
 
 # The staged DLL locates the command file relative to its own installation.
-# Set both the process environment and managed environment for Windows PowerShell/.NET.
+# A separate TEMP catches accidental fallback to the old command directory.
+$isolatedTemp = Join-Path $stage 'temp'
+New-Item -ItemType Directory -Path $isolatedTemp | Out-Null
 $originalTemp = [System.Environment]::GetEnvironmentVariable('TEMP', 'Process')
 $originalTrace = [System.Environment]::GetEnvironmentVariable('SNOW_KEYMAP_TRACE', 'Process')
 try {
-  [System.Environment]::SetEnvironmentVariable('TEMP', $stage, 'Process')
+  [System.Environment]::SetEnvironmentVariable('TEMP', $isolatedTemp, 'Process')
   [System.Environment]::SetEnvironmentVariable('SNOW_KEYMAP_TRACE', '1', 'Process')
   [SnowNativeLaunchProbe]::Run($launcher, $helper, $output) | ConvertTo-Json | Tee-Object -FilePath (Join-Path $output 'measurement.json')
 } finally {

@@ -419,12 +419,15 @@ fn installed_images_are_bounded_and_channel_specific() {
     assert!(installed_command("\tfirst\tsnow_sipin.svg\n", &root, "keymaps").is_none());
     assert!(installed_command("toggle\tx\tsnow_yipin.svg\n", &root, "keymaps").is_none());
     assert!(installed_command("toggle\tx\t../snow_sipin.svg\n", &root, "keymaps").is_none());
+    assert!(installed_command("\tx\tsnow_sipin.svg\n", &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\tsnow_sipin.svg\n\n", &root, "keymaps").is_none());
+    assert!(installed_command("toggle\tx\tsnow_yipin.svg\n", &root, "shortcuts").is_some());
     assert!(read_regular(&svg, 1).is_err());
     assert!(read_regular(&root, MAX_SVG).is_err());
 }
 
 fn parse_command(value: &str) -> Option<Command> {
-    let fields: Vec<_> = value.trim().split('\t').collect();
+    let fields: Vec<_> = value.split('\t').collect();
     let (action, token, image_path) = match fields.as_slice() {
         [token, image_path] => (CommandAction::Toggle, *token, *image_path),
         ["toggle", token, image_path] => (CommandAction::Toggle, *token, *image_path),
@@ -1501,6 +1504,8 @@ mod tests {
         assert!(parse_command("").is_none());
         assert!(parse_command("token-only").is_none());
         assert!(parse_command("\timage.svg").is_none());
+        // An empty action must not turn a three-field record into a legacy toggle.
+        assert!(parse_command("\tx\tsnow_sipin.svg").is_none());
     }
 
     #[test]
