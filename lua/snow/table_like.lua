@@ -18,6 +18,7 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field vacancy_memory Memory
 ---@field vacancy_projection Projection
 ---@field vacancy_cache table<string, boolean>
+---@field marginal_characters table<string, boolean>|nil
 ---@field pair_standard_order string
 ---@field three_word_order string
 ---@field four_word_order string
@@ -115,6 +116,7 @@ function t12.init(env)
   env.pair_translator = Component.Translator(env.engine, "jianpin", "script_translator")
   env.pair_standard_order = env.engine.schema.config:get_string("translator/word_auxiliary_order") or "12"
   local id = env.engine.schema.schema_id
+  env.marginal_characters = require("snow.sound_buckets")[id]
   env.short_aux_complete_only = id == "snow_lanpin" or id == "snow_sanpin"
   env.pattern = env.engine.schema.config:get_string("translator/t1_pattern") or "^.+$"
   env.pattern2 = env.engine.schema.config:get_string("translator/t2_pattern") or "^.+$"
@@ -124,7 +126,7 @@ function t12.init(env)
   env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
   env.vacancy_projection = Projection(
     env.engine.schema.config:get_list("vacancy/canonical_format") or {})
-  env.vacancy_cache = {}
+  env.vacancy_cache = vacancy.new_cache(env.engine.schema.schema_id)
 end
 
 ---@param input string
@@ -171,6 +173,15 @@ function t12.func(input, segment, env)
         end
         return true
       end or nil, complete_only)
+    end
+    if initial_pair_vacant and env.marginal_characters and env.marginal_characters[input] then
+      local suffix = env.engine.context:get_property("shape_input") or ""
+      if suffix == "" or suffix:sub(1, 1) == "1" then
+        translate(input, segment, env, env.preserve_t12_proxy_quality, function(candidate)
+          return utf8.len(candidate.text) == 1
+        end, true)
+        if suffix ~= "" then return end
+      end
     end
     if initial_pair_vacant then
       local groups = { input:sub(1, 1), input:sub(2) }
@@ -317,7 +328,7 @@ function initial_pair.init(env)
   env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
   env.vacancy_projection = Projection(
     env.engine.schema.config:get_list("vacancy/canonical_format") or {})
-  env.vacancy_cache = {}
+  env.vacancy_cache = vacancy.new_cache(env.engine.schema.schema_id)
   env.reserved_pattern =
       env.engine.schema.config:get_string("translator/reserved_initial_pair_pattern") or "^$"
 end

@@ -58,4 +58,26 @@ for _, order in ipairs({ "12", "21" }) do
   table_like.t12.func("yx", { start = 0, _end = 2 }, env)
   assert(#emitted == 1 and emitted[1]._end == 2 and emitted[1].preedit == "y x")
 end
+-- 边缘桶保留完整单字，按 1 后只查单字，不扫描声声候选。
+env.marginal_characters = require("snow.sound_buckets").snow_sanpin
+env.translator = { query = function(_, input)
+  assert(input == "ln")
+  local values = { { text = "啉", _start = 0, _end = 2, quality = 0 }, { text = "理念", _start = 0, _end = 2, quality = 0 } }
+  return { iter = function() return function() return table.remove(values, 1) end end }
+end }
+for _, suffix in ipairs({ "", "1", "1k" }) do
+  emitted = {}
+  env.engine.context.get_property = function() return suffix end
+  env.pair_translator = { query = function(_, proxy)
+    assert(suffix == "" and proxy == "l n")
+    return translation(proxy)
+  end }
+  local matches = 0
+  rime_api.regex_match = function()
+    matches = matches + 1
+    return matches == 1
+  end
+  table_like.t12.func("ln", { start = 0, _end = 2 }, env)
+  assert(emitted[1].text == "啉" and #emitted == (suffix == "" and 2 or 1))
+end
 print("声声查询：前缀提前终止、单一路径、两种辅序的原生调码约束通过")

@@ -8,6 +8,7 @@
 
 local snow = require "snow.snow"
 local dispatch = require "snow.dispatch"
+local vacancy = require "snow.vacancy"
 
 local navigator = {}
 
@@ -297,6 +298,13 @@ function navigator.func(key, env)
   end
   if is_direct and not context:has_menu() then
     return snow.kNoop
+  end
+  -- 鹤拼导航先于部首处理器。兜底单字即使排在声声词之后，也要能按 1 筛部首。
+  if digit == "1" and env.engine.schema.schema_id == "snow_hepin" then
+    local input = snow.current(context) or ""
+    if vacancy.has_marginal_characters("snow_hepin", input) then
+      return snow.kNoop
+    end
   end
   -- 只有实际移动编码光标时才退出连接；Ctrl 候选导航仍保留原菜单。
   -- 先恢复核心候选，再按字数还原字位，避免把连接追加的字也算进编码。

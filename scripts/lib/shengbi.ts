@@ -634,8 +634,7 @@ export function migrateShengbiFixed(
 		? new RegExp(reservedLetterPattern)
 		: undefined;
 	const fallback = loadVacancyFallbackSyllables();
-	// Rime Projection 逐项改写 derive；规范占桶取最终分支，不能把只接受
-	// 旧拼写的其他分支也算作占桶。词语查询则必须覆盖所有 derive 声母。
+	// 经典两套保留全部合法飞键、双韵分支，避免误把派生音码算成声声简词入口。
 	const projection = new SpellingAlgebra(
 		rootPath(`${schema}.schema.yaml`),
 		"vacancy/canonical_format",
@@ -665,7 +664,13 @@ export function migrateShengbiFixed(
 			.filter(
 				(entry) => !fallback.has(entry.syllables[0].replace(/[1-5]$/u, "")),
 			)
-			.map((entry) => projection.apply(entry.syllables[0]).slice(0, 2)),
+			.flatMap((entry) =>
+				current
+					? [projection.apply(entry.syllables[0]).slice(0, 2)]
+					: projection
+							.applyAll(entry.syllables[0])
+							.map((code) => code.slice(0, 2)),
+			),
 	);
 	const firstAuxiliaryPosition = schema === "snow_liandao" ? 0 : 1;
 	for (const entry of coverageWords) {

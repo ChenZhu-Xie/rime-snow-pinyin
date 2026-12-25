@@ -187,7 +187,8 @@ speller:
       match_shape: "^.{4,}$"
       accept: "[viuoa]"
       block: true
-    - match: "[bpmfdtnlgkhjqxzcsrywe][a-z][viuoa]?"
+    - match: "[bpmfdtnlgkhjqxzcsrywe][bpmfdtnlgkhjqxzcsrywe][viuoa]?"
+      occupied_base: true
       accept: "1"
     - match_shape: "1"
       accept: "[a-z]"

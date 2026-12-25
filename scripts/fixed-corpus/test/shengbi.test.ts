@@ -201,7 +201,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 	});
 }
 
-test("经典飞键的兼容拼写不占规范桶；全部派生声母的三键词均参与去重", () => {
+test("经典飞键和双韵拼写均占桶；全部派生声母的三键词均参与去重", () => {
 	for (const schema of ["snow_jiandao", "snow_sanpin"]) {
 		const projection = new SpellingAlgebra(
 			rootPath(`${schema}.schema.yaml`),
@@ -209,15 +209,41 @@ test("经典飞键的兼容拼写不占规范桶；全部派生声母的三键�
 		);
 		assert.equal(projection.apply("zhuang1").slice(0, 2), "fm");
 		assert.equal(projection.apply("zhe4").slice(0, 2), "qe");
+		const fixed = read(`${schema}.fixed.txt`);
+		const occupied = new Set<string>();
+		for (const line of read("snow_pinyin.dict.yaml").split("\n")) {
+			const [word, reading, weight] = line.split("\t");
+			if (!/^\p{Script=Han}$/u.test(word) || !(Number(weight) > 1)) continue;
+			for (const code of projection.applyAll(reading))
+				occupied.add(code.slice(0, 2));
+		}
+		for (const line of fixed.split(/\r?\n/u)) {
+			const [code, text] = line.split("\t");
+			if (code.length === 2 && /^\p{Script=Han}{2}/u.test(text ?? ""))
+				assert.ok(!occupied.has(code), `${schema} ${line}`);
+		}
+		for (const code of ["wm", "wx", "qe", "fe", "fm", "fx"])
+			assert.ok(occupied.has(code), code);
 		const covered = audit.schemas[schema].coveredWithinThreeKeys;
 		const selected = new Set(Object.values(audit.schemas[schema].words));
-		for (const word of ["这些", "方式", "科学", "好像", "随着", "微信"]) {
-			assert.ok(covered[word], `${schema} ${word} 已由 Actions 验证有三键首选`);
+		for (const word of ["这些", "方式", "科学", "好像", "微信", "我们"]) {
 			assert.equal(
-				selected.has(word),
-				false,
-				`${schema} ${word} 不得再次占声辅辅`,
+				covered[word],
+				undefined,
+				`${schema} ${word} 原来占用的声声入口已归还单字`,
 			);
+		}
+		assert.ok(selected.has("我们"));
+		assert.ok(covered["随着"], schema);
+		assert.equal(selected.has("随着"), false, `${schema} 随着不得再次占声辅辅`);
+		const buckets = read("lua/snow/sound_buckets.lua");
+		const derived = buckets.split("classic_derived = {")[1].split("}")[0];
+		for (const code of ["wm", "wx", "qe", "fe", "fm", "fx"])
+			assert.ok(derived.includes(`["${code}"] = true`), code);
+		const marginal = buckets.split("snow_sanpin = {")[1].split("}")[0];
+		for (const code of ["bx", "by", "fc", "ln", "rq", "wq"]) {
+			assert.ok(marginal.includes(`["${code}"] = true`), code);
+			assert.match(fixed, new RegExp(`^${code}\\t\\p{Script=Han}{2}`, "mu"));
 		}
 	}
 });

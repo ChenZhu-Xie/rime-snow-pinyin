@@ -217,7 +217,8 @@ speller:
       match_shape: "^.{4,}$"
       accept: "[ivuao]"
       block: true
-    - match: "[bpmfdtnlgkhjqxzcsrywe][a-z][ivuao]?"
+    - match: "[bpmfdtnlgkhjqxzcsrywe][bpmfdtnlgkhjqxzcsrywe][ivuao]?"
+      occupied_base: true
       accept: "1"
     - match_shape: "1"
       accept: "[a-z]"

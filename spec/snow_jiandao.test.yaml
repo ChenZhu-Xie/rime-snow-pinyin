@@ -80,6 +80,10 @@ deploy:
         assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hr"
         assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+      - send: wm
+        assert: has("窗") and cand[1].text ~= "我们"
+      - send: ln
+        assert: cand[1].text == "理念" and has("啉")
       - send: "hm"
         assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xw"

@@ -610,7 +610,10 @@ test("Shenyun merges translator routes lazily with their iterator state", () => 
 	);
 	assert.match(translator, /add_route\(routes, "AA"/u);
 	assert.match(translator, /vacancy\.is_empty\(first_pair/u);
-	assert.match(translator, /not first_vacant and all_in\(input, 3, B\)/u);
+	assert.match(
+		translator,
+		/not first_vacant or \(env\.marginal_characters and env\.marginal_characters\[input\]\)\)\s+and all_in\(input, 3, B\)/u,
+	);
 	assert.match(translator, /if first_vacant and n <= 6 and all_in/u);
 	assert.match(translator, /add_route\(routes, "AAA\+B"/u);
 	assert.match(
@@ -1424,4 +1427,22 @@ test("all eleven released schemas expose unified portable fixed options without 
 		read("snow_liandao.schema.yaml"),
 		/__include: snow_landao\.schema\.yaml:\//u,
 	);
+});
+
+test("兰拼和三拼仅在有单字的声韵桶用 1 引导部首", () => {
+	for (const schema of ["snow_lanpin", "snow_sanpin"]) {
+		const config = load(read(`${schema}.schema.yaml`)) as {
+			speller: {
+				shape: { accept: string; match: string; occupied_base?: boolean }[];
+			};
+		};
+		const rule = config.speller.shape.find((item) => item.accept === "1");
+		assert.ok(rule?.occupied_base, schema);
+		const pattern = new RegExp(`^(?:${rule.match})$`, "u");
+		for (const code of ["wx", "wxi", "rzv"])
+			assert.ok(pattern.test(code), code);
+		for (const code of ["za", "zaa", "m", "wxii"]) {
+			assert.ok(!pattern.test(code), code);
+		}
+	}
 });

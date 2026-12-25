@@ -42,6 +42,7 @@ local translator = {}
 ---@field first_generation boolean
 ---@field auxiliary_cache table<string, string[]>
 ---@field vacancy_cache table<string, boolean>
+---@field marginal_characters table<string, boolean>|nil
 ---@field pair_standard_order string
 ---@field three_word_order string?
 ---@field four_word_order string?
@@ -540,7 +541,8 @@ local function routes_for(input, segment, env)
     add_route(routes, "SBS", sbs_proxy, sbs_suffix, sbs_length)
   end
   if n >= 2 and contains(A, input:sub(1, 1)) and contains(U, input:sub(2, 2))
-      and not first_vacant and all_in(input, 3, B) then
+      and (not first_vacant or (env.marginal_characters and env.marginal_characters[input]))
+      and all_in(input, 3, B) then
     add_route(routes, "AU", input:sub(1, 2), input:sub(3), 1)
   end
   if first_vacant and n <= 6 and all_in(input, 3, B) then
@@ -625,6 +627,7 @@ function translator.init(env)
   env.pair_standard_order = config:get_string("translator/word_auxiliary_order") or "12"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
   env.four_word_order = config:get_string("translator/four_word_auxiliary_order")
+  env.marginal_characters = require("snow.sound_buckets")[env.engine.schema.schema_id]
   env.first_generation = env.engine.schema.schema_id:match("_first$") ~= nil
   env.auxiliary_cache = bounded_cache(4096)
   env.shape_cache = bounded_cache(4096)
