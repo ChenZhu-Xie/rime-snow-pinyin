@@ -100,6 +100,7 @@ radical_pinyin.dict.yaml
 
 /schema-id-migration-backup/
 snow_connector_preferences.yaml
+snow_connector_preferences.snow_*.yaml
 
 # 候选索引由 bun scripts/prepare-runtime-assets.ts 生成，随安装包发布。
 /lua/snow/brackets/*.txt

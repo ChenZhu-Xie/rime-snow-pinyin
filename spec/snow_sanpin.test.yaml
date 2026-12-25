@@ -281,8 +281,31 @@ deploy:
         assert: commit == nil and cand[1].text == "尖"
       - send: jnviu
         assert: commit == nil and cand[1].text == "尘"
+  upstream_punctuation:
+    patch:
+      punctuator/half_shape/+:
+        __include: snow_upstream_keys:/half_shape
+      word_length/disable_selection: true
+    tests:
+      - send: ";"
+        assert: commit == "；"
+      - send: "/"
+        assert: commit == "/"
+      - send: "|"
+        assert: commit == "｜"
+      - send: "d;"
+        assert: commit == "都；"
+      # 只验证原标点流程接管，不约束标点前的普通候选排序。
+      - send: "rgfn{less}"
+        assert: commit:match("《$") ~= nil
+      - send: "kxfq{greater}"
+        assert: commit:match("》$") ~= nil
   word_length_selection:
     tests:
+      - send: "d;"
+        assert: commit == "都的"
+      - send: "d/"
+        assert: commit == "都了"
       - send: "rgfn{less}"
         assert: commit == "人工智能"
       - send: "kxfq{greater}"

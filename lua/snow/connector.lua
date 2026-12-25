@@ -13,8 +13,6 @@ local vacancy = require "snow.vacancy"
 ---@field connector_selection integer|nil
 ---@field option_connection Connection
 ---@field update_connection Connection
----@field connector_preference_path string
----@field connector_preference_key string
 ---@field connector_long_single boolean
 ---@field connector_singles string
 
@@ -76,6 +74,17 @@ local function editable(context)
     and context:get_property("shape_input") == "" and not context:get_option("buffered")
 end
 
+local function read_preference(path, key)
+  local preferences = Config()
+  if preferences:load_from_file(path) then return preferences:get_bool(key) end
+end
+
+local function save_preference(path, key, value)
+  local preferences = Config()
+  if preferences:set_bool(key, value) == false then return false end
+  return preferences:save_to_file(path)
+end
+
 ---@param env ConnectorProcessorEnv
 function processor.init(env)
   local id = env.engine.schema.schema_id
@@ -88,19 +97,25 @@ function processor.init(env)
   end
   local context = env.engine.context
   reset(context)
-  env.connector_preference_path = rime_api.get_user_data_dir() .. "/snow_connector_preferences.yaml"
-  env.connector_preference_key = "schemas/" .. id .. "/enabled"
-  local preferences = Config()
-  preferences:load_from_file(env.connector_preference_path)
-  local saved = preferences:get_bool(env.connector_preference_key)
+  -- Only known schemes get a private file. The shared legacy file is read-only.
+  local base = rime_api.get_user_data_dir() .. "/snow_connector_preferences"
+  local path = defaults[id] and (base .. "." .. id .. ".yaml")
+  local key = "schemas/" .. id .. "/enabled"
+  local ok, saved = pcall(function()
+    if not path then return end
+    local value = read_preference(path, key)
+    if value ~= nil then return value end
+    return read_preference(base .. ".yaml", key)
+  end)
+  if not ok then
+    log.error("connector: could not read mode preference")
+    saved = nil
+  end
   context:set_option("connector_mode", saved ~= false)
   env.option_connection = context.option_update_notifier:connect(function(ctx, name)
-    if name == "connector_mode" then
-      -- Reload before saving so a second session cannot overwrite another schema's preference.
-      local current = Config()
-      current:load_from_file(env.connector_preference_path)
-      current:set_bool(env.connector_preference_key, ctx:get_option(name))
-      if not current:save_to_file(env.connector_preference_path) then
+    if name == "connector_mode" and path then
+      local success, written = pcall(save_preference, path, key, ctx:get_option(name))
+      if not success or not written then
         log.error("connector: could not save mode preference")
       end
     end

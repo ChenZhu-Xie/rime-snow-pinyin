@@ -120,5 +120,24 @@ for _, platform in ipairs({ "windows", "linux" }) do
     assert(portable.export_dir(env) == "/rime")
   end
 end
+-- 系统探测和显式配置都不能把无效路径交给导入导出操作。
+for _, bad in ipairs({ "relative", "/home/../escape", "/bad\npath" }) do
+  local env = make_env("linux")
+  env.portable_desktop_dir = bad
+  portable.init_directory(env)
+  local path, reason = portable.exchange_path(env)
+  assert(not path and reason:find("目录无效", 1, true))
+  assert(portable.mirror_path(env):find("/rime", 1, true) == 1)
+end
+local original_getenv = os.getenv
+for _, disabled in ipairs({ false, function() error("disabled") end }) do
+  os.getenv = disabled or nil
+  local env = make_env("windows")
+  portable.init_directory(env)
+  assert(not portable.export_dir(env))
+  env.engine.context:set_option("fixed_external", false)
+  assert(portable.export_dir(env) == "/rime")
+end
+os.getenv = original_getenv
 assert(portable.desktop_dir(make_env("mobile")) == nil, "移动端不能杜撰桌面路径")
 print("fixed_directory.test.lua: mobile/desktop defaults, OS desktop paths and two-way selection passed")

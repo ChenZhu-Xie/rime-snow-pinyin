@@ -62,7 +62,17 @@ yield = function(cand) candidates[#candidates + 1] = cand end
 local segment = { start = 0, _end = 1, has_tag = function() return false end }
 translator.func("`", segment, t)
 assert(#candidates == 2 and candidates[1].text == "甲" and candidates[2].text == "乙")
-assert(candidates[1].quality > candidates[2].quality)
+assert(candidates[1].quality == 100 - 0.001 and candidates[2].quality == 100 - 0.002)
+candidates = {}
+translator.func("abc", segment, t)
+assert(#candidates == 0, "普通输入不能混入高权重历史")
+t.size = 0
+translator.func("`", segment, t)
+assert(#candidates == 0, "零条展示上限不能泄出首条历史")
+t.size = 1
+translator.func("`", segment, t)
+assert(#candidates == 1 and candidates[1].text == "甲")
+t.size = 20
 local chosen
 context.select = function(_, slot) chosen = slot; return true end
 local function control(code, name)
@@ -70,6 +80,9 @@ local function control(code, name)
   key.repr = function() return name end
   return processor.func(key, p)
 end
+p.size = 1
+assert(control(50, "Control+2") == snow.kNoop and chosen == nil, "不选取展示上限外的候选")
+p.size = 20
 assert(control(0xffbf, "Control+F2") == snow.kNoop and chosen == nil)
 for digit = 0, 9 do
   chosen = nil

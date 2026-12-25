@@ -43,7 +43,7 @@ for (const variant of ["current", "proposed"] as const) {
 	cpSync(resolve(templateArg), data, {
 		recursive: true,
 		filter: (source) =>
-			!/[\\/](?:[^\\/]+\.userdb|user\.yaml|installation\.yaml|snow_connector_preferences\.yaml)(?:[\\/]|$)/.test(
+			!/[\\/](?:[^\\/]+\.userdb|user\.yaml|installation\.yaml|snow_connector_preferences(?:\.snow_[a-z]+)?\.yaml)(?:[\\/]|$)/.test(
 				source,
 			),
 	});

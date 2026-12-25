@@ -57,6 +57,10 @@ local function setup(layout, input, rows, options)
   context.commit = function() context.committed = context.chosen.text end
   local env = { engine = { context = context, schema = { config = {
     get_list = function() return {} end,
+    get_bool = function(_, path)
+      assert(path == "word_length/disable_selection")
+      return options.disabled
+    end,
     get_string = function(_, path)
       if path == "word_length/layout" then return layout end
       if path == "speller/initials" then
@@ -67,6 +71,19 @@ local function setup(layout, input, rows, options)
   processor.init(env)
   if env.vacancy_translator then env.vacancy_translator.vacant = options.vacant or {} end
   return env, context
+end
+
+-- 关闭直选只让出按键，不触发候选选择、缓冲提交或 21×26 空桶查询。
+for _, layout in ipairs({ "21x21", "21x26" }) do
+  for _, rows in ipairs({ {}, { "四个汉字", "五个汉字词" } }) do
+    local env, context = setup(layout, "bpmf", rows, { disabled = true })
+    for _, event in ipairs({ key(60), key(62), key(0x300A), key(0x300B), key(44, 1), key(46, 1) }) do
+      assert(processor.func(event, env) == snow.kNoop)
+      assert(not context.chosen and not context.committed and context.input == "bpmf")
+    end
+    assert(not env.vacancy_memory and not env.vacancy_translator)
+    processor.fini(env)
+  end
 end
 
 local function selected(layout, input, rows, code, modifier, options)
@@ -154,6 +171,7 @@ for _, row in ipairs({
 end
 assert(selected("21x21", "bpmf", { { text = "二字", type = "fixed" } }, 62) == "二字")
 
+assert(selected("21x21", "bpmf", { "四个汉字" }, 60, 0, { disabled = false }) == "四个汉字")
 local committed, result, context = selected("21x21", "bpmf", { "二字" }, 60)
 assert(committed == nil and result == snow.kAccepted and context.input == "bpmf")
 committed, result, context = selected("21x21", "bpmf", {}, 62)

@@ -117,8 +117,14 @@ function M.custom_dir(env)
   if env.fixed_export_dir and env.fixed_export_dir ~= "" then return env.fixed_export_dir end
   local schema = env.engine and env.engine.schema
   local config = schema and schema.config
-  local configured = config and config:get_string("translator/fixed_export_dir")
+  local configured = config and config.get_string and config:get_string("translator/fixed_export_dir")
   return configured and configured ~= "" and configured or nil
+end
+
+local function getenv(name)
+  if not (os and os.getenv) then return nil end
+  local ok, value = pcall(os.getenv, name)
+  if ok and value ~= "" then return value end
 end
 
 ---@param env table
@@ -133,7 +139,7 @@ function M.platform(env)
   for _, marker in ipairs({ "android", "trime", "hamster", "元书", "仓", "chaoyue", "超越", "harmony", "ohos" }) do
     if identity:find(marker, 1, true) then return "mobile" end
   end
-  if os.getenv("ANDROID_ROOT") or user_dir:find("/var/mobile/", 1, true)
+  if getenv("ANDROID_ROOT") or user_dir:find("/var/mobile/", 1, true)
       or user_dir:find("/containers/data/application/", 1, true) or user_dir:find("/data/user/", 1, true) then
     return "mobile"
   end
@@ -153,12 +159,12 @@ function M.desktop_dir(env)
   if env.portable_desktop_checked then return env.portable_desktop_path end
   env.portable_desktop_checked = true
   local platform = M.platform(env)
-  local home = os.getenv(platform == "windows" and "USERPROFILE" or "HOME")
+  local home = getenv(platform == "windows" and "USERPROFILE" or "HOME")
   local desktop
   if platform == "windows" then
     -- 原生 DLL 只查系统元数据并写本地小文件，不启动或等待命令行进程。
     local user_dir = M.user_dir(env)
-    local temporary = os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP")
+    local temporary = getenv("TEMP") or getenv("TMPDIR") or getenv("TMP")
     if user_dir and temporary then
       local directory = user_dir .. "/lua/snow/bin/"
       local loaded, lookup = pcall(package.loadlib, directory .. "snow_path_provider.dll", "snow_desktop_path")
@@ -167,7 +173,7 @@ function M.desktop_dir(env)
       end
     end
   elseif platform == "linux" and home then
-    local config_home = os.getenv("XDG_CONFIG_HOME")
+    local config_home = getenv("XDG_CONFIG_HOME")
     if not config_home or config_home == "" then config_home = home .. "/.config" end
     local content = read_text(config_home .. "/user-dirs.dirs") or ""
     for line in content:gmatch("[^\r\n]+") do
@@ -215,7 +221,10 @@ end
 ---@return string|nil, string|nil
 function M.external_dir(env)
   local dir = M.custom_dir(env)
-  if not dir then return M.desktop_dir(env) end
+  if not dir then
+    dir = M.desktop_dir(env)
+    if not dir then return nil end
+  end
   local windows = env.portable_platform == "windows" or (not env.portable_platform and package.config:sub(1, 1) == "\\")
   if not valid_directory(dir, windows) then
     return nil, "固顶外部目录无效，请检查 translator/fixed_export_dir"

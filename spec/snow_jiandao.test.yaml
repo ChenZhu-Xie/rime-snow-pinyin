@@ -248,8 +248,28 @@ deploy:
         assert: (commit == nil and has("垶") and cand[2].text == "刑" and not has("V") and not has("v")) or error(failure_probe())
       - send: "xgvvii"
         assert: commit == nil and has("刑")
+  upstream_punctuation:
+    patch:
+      punctuator/half_shape/+:
+        __include: snow_upstream_keys:/half_shape
+    tests:
+      - send: ";"
+        assert: commit == "；"
+      - send: "/"
+        assert: commit == "/"
+      - send: "|"
+        assert: commit == "｜"
+      - send: "d;"
+        assert: commit == "都；"
+      # 单独还原标点不影响四主码直选。
+      - send: "rgfn{less}"
+        assert: commit == "人工智能"
   word_length_selection:
     tests:
+      - send: "d;"
+        assert: commit == "都的"
+      - send: "d/"
+        assert: commit == "都了"
       - send: "rgfn{less}"
         assert: commit == "人工智能"
       - send: "kxfq{greater}"
