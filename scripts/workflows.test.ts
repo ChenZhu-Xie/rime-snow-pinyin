@@ -292,6 +292,10 @@ test("发布使用经双内核与缺分包验证的同一个超越预编译包",
 		"scripts/package-chaoyue.test.ts",
 	);
 	expect(read(".github/workflows/test.yml")).toContain("config/chaoyue/**");
+	const daily = read(".github/workflows/test.yml");
+	expect(daily).toContain("chaoyue: ${{ steps.scope.outputs.chaoyue }}");
+	expect(daily).toContain("if: needs.scope.outputs.chaoyue == 'true'");
+	expect(daily).toContain("uses: ./.github/workflows/chaoyue.yml");
 });
 
 test("推送触发范围覆盖功能门禁直接调用的脚本、映射与生成输入", () => {
@@ -318,6 +322,17 @@ test("推送触发范围覆盖功能门禁直接调用的脚本、映射与生�
 		"scripts/migrate-user-fixed.ts",
 		"scripts/generate-chaoyue-color-probe.ts",
 		"scripts/data/radicals.tsv",
+		"scripts/verify-chaoyue-package.ts",
+		"scripts/migrate-schema-ids.ts",
+		"scripts/generate-auxiliary-semantics.ts",
+		"scripts/test.ts",
+		"scripts/tsconfig.json",
+		"scripts/audit-sbb-candidates.ts",
+		"scripts/vendor/keymap-link-colors.js",
+		"scripts/data/legacy-schemes/3658e22/schemas/snow_sanpin.schema.yaml",
+		"scripts/fixed-corpus/algebra.ts",
+		"scripts/data/keymap-covers/checksums.txt",
+		"scripts/generate-keymap-covers.ts",
 		"scripts/data/neutral-word-readings.tsv",
 		"scripts/data/complete-pinyin-overrides.tsv",
 		"scripts/data/word-pinyin-overrides.tsv",

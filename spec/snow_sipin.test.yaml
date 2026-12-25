@@ -67,6 +67,9 @@ deploy:
   # 注意：这里的断言依赖词频未被本部署内的上屏改变，故上屏类测试一律放在最后
   popping:
     tests:
+      # nh 首选「你好」，向左移动一码后按 n 显示「你」，输入仍在编辑中。
+      - send: "nh{Control+y}"
+        assert: commit == nil and cand[1].text == "你"
       - send: b11vou
         assert: commit == nil and cand[1].text == "报"
       - send: b1vou

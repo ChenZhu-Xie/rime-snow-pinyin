@@ -117,6 +117,9 @@ deploy:
         assert: cand[1].text == "欢迎使用冰雪拼音"
   popping:
     tests:
+      # nh 首选「拍」，向左移动一码后按 n 显示「看」，输入仍在编辑中。
+      - send: "nh{Control+y}"
+        assert: commit == nil and cand[1].text == "看"
       # 组词规则
       - send: b/
         assert: has("冰")

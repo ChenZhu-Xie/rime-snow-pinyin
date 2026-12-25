@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, statSync } from "node:fs";
+import { lstatSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 export const RELEASE_ASSET_NAMES = [
@@ -41,9 +41,10 @@ export function checkReleaseAssets(directory: string) {
 		if (!RELEASE_ASSET_NAMES.includes(name))
 			throw new Error(`意外的发布附件：${name}`);
 	for (const name of RELEASE_ASSET_NAMES) {
-		const file = statSync(resolve(directory, name), { throwIfNoEntry: false });
-		if (!file?.isFile() || !file.size)
-			throw new Error(`发布附件缺失或为空：${name}`);
+		const file = lstatSync(resolve(directory, name), { throwIfNoEntry: false });
+		if (file && !file.isFile())
+			throw new Error(`发布附件不是普通文件：${name}`);
+		if (!file?.size) throw new Error(`发布附件缺失或为空：${name}`);
 	}
 }
 

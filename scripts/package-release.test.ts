@@ -204,6 +204,55 @@ test("ZIP 根目录可直接叠加解压，全部索引保留原始内容", () =
 		);
 });
 
+test("源码安装时重建空索引，保留其余已生成的索引", () => {
+	const dir = mkdtempSync(join(tmpdir(), "snow-assets-"));
+	try {
+		mkdirSync(join(dir, "config"));
+		mkdirSync(join(dir, "scripts"));
+		writeFileSync(join(dir, "config/connector-trial.json"), '{"schemas":{}}');
+		const schema = "snow_jiandao";
+		const target = "lua/snow/brackets/words.txt";
+		for (const name of runtimeAssetFiles(dir, schema)) {
+			mkdirSync(join(dir, name, ".."), { recursive: true });
+			writeFileSync(join(dir, name), name === target ? "" : "kept");
+		}
+		writeFileSync(
+			join(dir, "scripts/generate-brackets.ts"),
+			`await Bun.write("${target}", "rebuilt");`,
+		);
+		prepareRuntimeAssets(dir, schema);
+		expect(readFileSync(join(dir, target), "utf8")).toBe("rebuilt");
+		expect(
+			readFileSync(
+				join(dir, "lua/snow/sbb_candidates/snow_jiandao.txt"),
+				"utf8",
+			),
+		).toBe("kept");
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
+test("安装前拒绝缺失或为空的固顶、共享组件和各方案运行时索引", () => {
+	for (const [files, schemas, name] of [
+		[main, MAIN_SCHEMAS, "snow_jiandao.fixed.txt"],
+		[main, MAIN_SCHEMAS, "lua/snow/sorted_index.lua"],
+		[main, MAIN_SCHEMAS, "lua/snow/component_lifecycle.lua"],
+		[main, MAIN_SCHEMAS, "lua/snow/runtime_profile.lua"],
+		[main, MAIN_SCHEMAS, "lua/snow/sound_buckets.lua"],
+		[main, MAIN_SCHEMAS, "lua/snow/brackets/words.txt"],
+		[main, MAIN_SCHEMAS, "lua/snow/sbb_candidates/snow_sanpin.txt"],
+		[full, EXTRA_SCHEMAS, "lua/snow/connectors/snow_hepin_single.txt"],
+		[full, EXTRA_SCHEMAS, "lua/snow/connector_firsts/snow_huandao.txt"],
+	] as const) {
+		expect(files[name].length).toBeGreaterThan(0);
+		const broken = { ...files, [name]: new Uint8Array() };
+		expect(() => validateInstallation(broken, schemas)).toThrow(name);
+		delete broken[name];
+		expect(() => validateInstallation(broken, schemas)).toThrow(name);
+	}
+});
+
 test("缺主包依赖或只安装 extra 会被拒绝", () => {
 	expect(() => validateInstallation(extra, EXTRA_SCHEMAS)).toThrow();
 	const broken = { ...main };

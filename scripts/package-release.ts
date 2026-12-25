@@ -22,7 +22,7 @@ for (const [kind, files] of Object.entries(packages)) {
 				data,
 				{
 					mtime: new Date("2000-01-01T00:00:00Z"),
-					...(name.startsWith("lua/snow/bin/") && !/\.(exe|dll)$/.test(name)
+					...(name.startsWith("lua/snow/bin/") && /-(linux|macos)$/.test(name)
 						? { os: 3, attrs: 0o100755 << 16 }
 						: {}),
 				},

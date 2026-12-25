@@ -105,7 +105,15 @@ on:
       - 'scripts/generate-chaoyue-color-probe.ts'
       - 'scripts/generate-skins.ts'
       - 'scripts/skin/**'
-      - 'scripts/fixed-corpus/test/**'
+      - 'scripts/verify-chaoyue-package.ts'
+      - 'scripts/migrate-schema-ids.ts'
+      - 'scripts/generate-auxiliary-semantics.ts'
+      - 'scripts/test.ts'
+      - 'scripts/tsconfig.json'
+      - 'scripts/vendor/**'
+      - 'scripts/audit-sbb-candidates.ts'
+      - 'scripts/data/legacy-schemes/**'
+      - 'scripts/fixed-corpus/**'
       - 'scripts/package.json'
       - 'scripts/bun.lock'
       - 'tools/keymap-helper/**'
@@ -136,6 +144,7 @@ jobs:
       tests-only: ${{ steps.scope.outputs.tests-only }}
       functional: ${{ steps.scope.outputs.functional }}
       latency: ${{ steps.scope.outputs.latency }}
+      chaoyue: ${{ steps.scope.outputs.chaoyue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -159,6 +168,11 @@ jobs:
         run: |
           bun install --cwd scripts --frozen-lockfile
           bun scripts/generate-connector-doc.ts --check
+  chaoyue:
+    name: 超越安装包验证
+    needs: scope
+    if: needs.scope.outputs.chaoyue == 'true'
+    uses: ./.github/workflows/chaoyue.yml
   functional:
     name: 功能门禁
     needs: scope

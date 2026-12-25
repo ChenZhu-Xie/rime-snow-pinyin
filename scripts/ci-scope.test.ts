@@ -31,6 +31,27 @@ test("documentation alone requires no Rime jobs", () => {
 	expect(scopeForFiles(["docs/release.md", "GEMINI.md"]).schemes).toEqual([]);
 });
 
+test("超越专用输入变化才追加实际安装包部署验证", () => {
+	for (const path of [
+		"scripts/package-chaoyue.ts",
+		"scripts/verify-chaoyue-package.ts",
+		".github/workflows/chaoyue.yml",
+		"config/chaoyue/example.yaml",
+	]) {
+		const files = ["docs/release.md", path];
+		expect(scopeOutputs(scopeForFiles(files), files)).toContain("chaoyue=true");
+	}
+	for (const path of [
+		"spec/snow_sanpin.test.yaml",
+		"docs/chaoyue-skins.md",
+		"scripts/skin/trime.ts",
+	]) {
+		expect(scopeOutputs(scopeForFiles([path]), [path])).toContain(
+			"chaoyue=false",
+		);
+	}
+});
+
 test("生成文档仅按需补检，不扩大候选或性能验证范围", () => {
 	const outputs = (...files: string[]) =>
 		scopeOutputs(scopeForFiles(files), files).trim().split("\n");

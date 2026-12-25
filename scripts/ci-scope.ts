@@ -53,6 +53,13 @@ export function scopeOutputs(
 	files: string[],
 ) {
 	return [
+		`chaoyue=${files.some(
+			(path) =>
+				path === ".github/workflows/chaoyue.yml" ||
+				path === "scripts/verify-chaoyue-package.ts" ||
+				path === "scripts/package-chaoyue.ts" ||
+				path.startsWith("config/chaoyue/"),
+		)}`,
 		`schemes=${JSON.stringify(scope.schemes)}`,
 		`tests-only=${scope.testsOnly}`,
 		`functional=${scope.schemes.length > 0}`,

@@ -27,7 +27,7 @@ bun scripts/package-release.ts
 
 本地产物位于忽略的 `output/release-packages/`。正式发布使用 `--require-helpers --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper、Windows 启动 DLL 和固顶目录查询 DLL。打包器确认五个文件均非空后，在主包与完整版的 `lua/snow/bin/` 加入 `desktop-v4.enabled`。不带桌面程序的试包、网页版、鸿蒙包和 extra 不提供该标记。本地试包不替代正式附件。
 
-`lua/snow/brackets/*.txt`、`lua/snow/connectors/*.txt` 是从已跟踪词典和生成器重建的运行时索引，在 `send` 只随安装包分发，不进入 Git；`main` 保留原有索引快照。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失时生成相应索引。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
+`lua/snow/brackets/*.txt`、`lua/snow/connectors/*.txt` 是从已跟踪词典和生成器重建的运行时索引，在 `send` 只随安装包分发，不进入 Git；`main` 保留原有索引快照。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失或文件为空时生成相应索引。主包和完整版按所含方案检查固顶表、共享 Lua 组件、运行时索引及 YAML 依赖，缺件或空文件会中止打包。上传前要求八个 ZIP 都是非空的普通文件。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
 
 版本号只由 `bun scripts/version.ts <版本>` 更新。发布前获取上游标签，沿用上游最新标签，不独立递增。发布仅推送本 fork 的 GitHub 与 Gitee；每次推送前运行 `git swap auto`，使用显式 SSH URL，推送后确认两端提交一致。正式发布应逐项下载两端八个附件并核对哈希。
 

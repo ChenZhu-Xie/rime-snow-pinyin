@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** default.yaml 在根目录被忽略；隔离目录必须显式使用受跟踪的 CI 基础配置。 */
@@ -10,6 +10,17 @@ export function miraDefaultFiles(source: string, schema: string) {
 		),
 		"default.custom.yaml": makeMiraDefaultCustomization(schema),
 	};
+}
+
+export function prepareMiraDefaults(
+	source: string,
+	dest: string,
+	schema: string,
+) {
+	for (const [name, content] of Object.entries(
+		miraDefaultFiles(source, schema),
+	))
+		writeFileSync(join(dest, name), content);
 }
 
 export function makeMiraDefaultCustomization(schema: string) {

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -114,6 +114,8 @@ test("GitHub 发布前只接受完整的八个非空 ZIP，允许同目录保留
 		args: { directory },
 	} = fixture();
 	writeFileSync(join(directory, "release-source.txt"), "test");
+	mkdirSync(join(directory, "optional"));
+	writeFileSync(join(directory, "optional/snow-pinyin-desktop.zip"), "helper");
 	checkReleaseAssets(directory);
 	const extra = join(directory, "other.zip");
 	writeFileSync(extra, "unrelated");
@@ -124,6 +126,8 @@ test("GitHub 发布前只接受完整的八个非空 ZIP，允许同目录保留
 	expect(() => checkReleaseAssets(directory)).toThrow("snow-pinyin-full.zip");
 	rmSync(full);
 	expect(() => checkReleaseAssets(directory)).toThrow("snow-pinyin-full.zip");
+	mkdirSync(full);
+	expect(() => checkReleaseAssets(directory)).toThrow("不是普通文件");
 });
 
 test("新发布复用 GitHub 元数据，八个同批附件全部上传并下载核验", async () => {

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const bracketSchemas = [
@@ -53,7 +53,11 @@ export function prepareRuntimeAssets(
 		);
 		if (
 			!files.length ||
-			(!force && files.every((name) => existsSync(join(source, name))))
+			(!force &&
+				files.every((name) => {
+					const stat = statSync(join(source, name), { throwIfNoEntry: false });
+					return stat?.isFile() && stat.size > 0;
+				}))
 		)
 			continue;
 		execFileSync(
