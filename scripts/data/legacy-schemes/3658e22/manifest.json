@@ -1,0 +1,10 @@
+{
+	"sourceCommit": "3658e22a151cfaa703a68e3a47a16101efd88e42",
+	"migrationCommit": "b8fd127da9ecb14d07da1ce9a680ca92d91837f0",
+	"files": {
+		"schemas/snow_sanpin.schema.yaml": {
+			"gitBlob": "afe349c8833e52b28abbfcef97caf25ecb5404bc",
+			"sha256": "fd06216b7d466ea2b7b46b548c8780cc5efa9aee685d45f17c440bb233907444"
+		}
+	}
+}

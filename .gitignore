@@ -8,3 +8,27 @@ user.yaml
 output/
 radical_pinyin.schema.yaml
 radical_pinyin.dict.yaml
+
+# Build, research outputs and private input-method state.
+__pycache__/
+*.py[cod]
+/cache/
+/reports/
+/research-notes/
+/*.sublime-project
+/tools/keymap-helper/target/
+/lua/snow/bin/
+sync/
+*.userdb.*
+*.user_fixed*.tsv
+*.custom.yaml
+*.custom.*
+/snow-pinyin*.zip
+/snow_connector_preferences.yaml
+/snow_connector_preferences.snow_*.yaml
+
+# Rebuilt by scripts/prepare-runtime-assets.ts and distributed in install packages.
+/lua/snow/brackets/*.txt
+/lua/snow/sbb_candidates/*.txt
+/lua/snow/connectors/*.txt
+/lua/snow/connector_firsts/*.txt

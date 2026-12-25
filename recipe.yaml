@@ -14,6 +14,17 @@ install_files:
   - snow_*.schema.yaml
   - snow_*.dict.yaml
   - snow_*.fixed.txt
-  - lua/snow/*
+  - snow_liandao_common.yaml
+  - snow_schema_menu_default_patch.yaml
+  - snow_upstream_keys.yaml
+  - snow_shenyun_common.yaml
+  # 逐层匹配文件，避免旧版 Plum 展开目录时丢失路径。生成索引另见 README。
+  - lua/snow/*.lua
+  - lua/snow/*.txt
+  - lua/snow/easy_shortcuts/*.txt
+  - lua/snow/shortcut_owners/*.txt
+  - lua/snow/keymaps/*.png
+  - lua/snow/keymaps/*.svg
+  - lua/snow/shortcuts/*.svg
   - radical_pinyin.schema.yaml
   - radical_pinyin.dict.yaml

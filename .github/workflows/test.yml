@@ -1,11 +1,180 @@
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - '**'
+    # 只有已实装的 Rime 方案、候选测试、门禁或其生成输入变化时才运行。
+    paths:
+      - 'snow_*'
+      - 'lua/**'
+      - 'opencc/**'
+      - 'spec/**'
+      - 'recipe.yaml'
+      - 'config/fixed-corpus-sources.yaml'
+      - 'config/original-jiandao-algebra.yaml'
+      - 'config/shenyun-21x21-mapping.json'
+      - 'config/shenyun-21x26-mapping.json'
+      - 'docs/shengbi.md'
+      - 'scripts/character-shortcut-preference.test.ts'
+      - 'scripts/check-pinyin-dict.ts'
+      - 'scripts/connector-shortcuts.test.ts'
+      - 'scripts/generate-brackets.ts'
+      - 'scripts/generate-sbb-candidates.ts'
+      - 'scripts/generate-layout-algebra.ts'
+      - 'scripts/generate-liandao-mapping.ts'
+      - 'scripts/generate-liandao-shortcut-owners.ts'
+      - 'scripts/generate-neutral-readings.ts'
+      - 'scripts/generate-word-dicts.ts'
+      - 'scripts/generate-stroke-dict.ts'
+      - 'scripts/data/legacy-schemes/**'
+      - 'scripts/data/neutral-word-readings.tsv'
+      - 'scripts/data/complete-pinyin-overrides.tsv'
+      - 'scripts/data/word-pinyin-overrides.tsv'
+      - 'scripts/data/extra-words.tsv'
+      - 'scripts/data/stroke-source-corrections.tsv'
+      - 'scripts/generate-shortcut-owners.ts'
+      - 'scripts/link.ts'
+      - 'scripts/migrate-user-fixed.ts'
+      - 'scripts/generate-radical-codes.ts'
+      - 'scripts/data/radicals.tsv'
+      - 'scripts/data/jiandao-shape-elements.tsv'
+      - 'scripts/schema-id-migration.test.ts'
+      - 'scripts/shortcut-allocation.test.ts'
+      - 'scripts/shortcut-preference.test.ts'
+      - 'scripts/生成神韵映射.ts'
+      - '.gitmodules'
+      - 'deps/**'
+      - 'config/shenyun-21x26-letter-buckets.json'
+      - 'config/shenyun-21x26-number-codes.json'
+      - 'config/snow-huandao-*.json'
+      - 'config/snow-jiandao-toned-mapping.json'
+      - 'scripts/generate-jiandao-toned.ts'
+      - 'scripts/generate-huandao.ts'
+      - 'docs/*-source.json'
+      - 'docs/*-mapping.json'
+      - 'scripts/生成神韵固顶词.ts'
+      - 'scripts/生成三拼简词.ts'
+      - 'scripts/验证神韵双拼.ts'
+      - 'scripts/固顶*.ts'
+      - 'scripts/align-fixed-with-sipin.ts'
+      - 'scripts/data/tygf-pinyin.tsv'
+      - 'scripts/data/marginal-syllable-baseline.json'
+      - 'scripts/data/general-fixed-vocabulary.txt'
+      - 'scripts/data/snow_lanpin.fixed.630.txt'
+      - 'scripts/audit-fixed-vocabulary.ts'
+      - 'scripts/lib/**'
+      - 'scripts/benchmark-latency*.ts'
+      - 'scripts/summarize-latency.ts'
+      - 'scripts/version*.ts'
+      - 'scripts/workflows.test.ts'
+      - 'scripts/ci-scope*.ts'
+      - 'scripts/package-chaoyue*.ts'
+      - 'scripts/package-release*.ts'
+      - 'scripts/publish-gitee-release*.ts'
+      - 'scripts/prepare-runtime-assets.ts'
+      - 'config/chaoyue/**'
+      - 'scripts/generate-letter-buckets.ts'
+      - 'scripts/generate-shenyun-letters.ts'
+      - 'scripts/generate-shenyun-hints.ts'
+      - 'scripts/generate-append-shi.ts'
+      - 'scripts/generate-easy-shortcuts.ts'
+      - 'scripts/generate-append-shi.test.ts'
+      - 'scripts/generate-connectors.ts'
+      - 'scripts/generate-connectors.test.ts'
+      - 'config/connector-trial.json'
+      - 'config/connector-first-choices.json'
+      - 'scripts/generate-connector-doc.ts'
+      - 'scripts/connector-allocation.test.ts'
+      - 'scripts/audit-connector-allocation.ts'
+      - 'docs/connector-trial.md'
+      - 'config/shengbi-shortcuts.json'
+      - 'scripts/generate-shengbi-doc.ts'
+      - 'scripts/generate-shengbi-candidate-audit.ts'
+      - 'scripts/data/latency-cases.ts'
+      - 'scripts/generate-keymaps.ts'
+      - 'scripts/generate-keymap-covers.ts'
+      - 'scripts/data/keymap-covers/**'
+      - 'scripts/test.ts'
+      - 'scripts/generate-desktop-shortcuts.ts'
+      - 'scripts/generate-skins.ts'
+      - 'scripts/generate-chaoyue-color-probe.ts'
+      - 'scripts/skin/**'
+      - 'scripts/fixed-corpus/**'
+      - 'scripts/vendor/**'
+      - 'scripts/tsconfig.json'
+      - 'scripts/migrate-schema-ids.ts'
+      - 'scripts/audit-sbb-candidates.ts'
+      - 'scripts/verify-chaoyue-package.ts'
+      - 'scripts/generate-auxiliary-semantics.ts'
+      - 'scripts/generate-brackets.test.ts'
+      - 'scripts/package.json'
+      - 'scripts/bun.lock'
+      - 'tools/keymap-helper/**'
+      - '.github/workflows/**'
+      - '.github/actions/**'
+      - 'config/mira-runtimes.json'
+      - 'scripts/ci/**'
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      schema:
+        description: 只测试指定 schema_id；留空则测试全部方案
+        required: false
+        type: string
+      deploy:
+        description: 只运行指定 deploy；留空则运行全部场景
+        required: false
+        type: string
 
 name: 测试
 
 jobs:
+  scope:
+    name: 确定验证范围
+    runs-on: ubuntu-24.04
+    outputs:
+      schemes: ${{ steps.scope.outputs.schemes }}
+      tests-only: ${{ steps.scope.outputs.tests-only }}
+      functional: ${{ steps.scope.outputs.functional }}
+      latency: ${{ steps.scope.outputs.latency }}
+      chaoyue: ${{ steps.scope.outputs.chaoyue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TARGET_SCHEMA: ${{ inputs.schema }}
+          TARGET_DEPLOY: ${{ inputs.deploy }}
+        run: bun scripts/ci-scope.ts
+      - name: 安装文档校验所需的依赖
+        if: steps.scope.outputs.connector-doc == 'true'
+        run: bun install --cwd scripts --frozen-lockfile
+      - name: 单独核对大写连接文档
+        if: steps.scope.outputs.connector-doc == 'true'
+        run: bun scripts/generate-connector-doc.ts --check
+  chaoyue:
+    name: 超越安装包验证
+    needs: scope
+    if: needs.scope.outputs.chaoyue == 'true'
+    uses: ./.github/workflows/chaoyue.yml
   functional:
     name: 功能门禁
+    needs: scope
+    if: needs.scope.outputs.functional == 'true'
     uses: ./.github/workflows/functional.yml
+    with:
+      schemes: ${{ needs.scope.outputs.schemes }}
+      tests_only: ${{ needs.scope.outputs.tests-only == 'true' }}
+      schema: ${{ inputs.schema }}
+      deploy: ${{ inputs.deploy }}
   latency:
     name: 性能门禁
+    needs: scope
+    if: needs.scope.outputs.latency == 'true'
     uses: ./.github/workflows/latency.yml
