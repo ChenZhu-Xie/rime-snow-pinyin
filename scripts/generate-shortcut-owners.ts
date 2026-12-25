@@ -5,6 +5,8 @@ const check = process.argv.includes("--check");
 const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
 const only = process.argv.find((arg) => arg.startsWith("--schema="))?.slice(9);
 if (only && !schemas.includes(only)) throw new Error(`Unknown schema ${only}`);
+const pending = new Map<string, string>();
+const dir = rootPath("lua/snow/shortcut_owners");
 for (const schema of schemas.filter((schema) => !only || only === schema)) {
 	const ones = new Map<string, string>(),
 		reserved = new Set<string>();
@@ -26,13 +28,6 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 	const content =
 		plan.selected.map((e) => `${e.code}\t${e.word}\t${e.cost}`).join("\n") +
 		"\n";
-	const dir = rootPath("lua/snow/shortcut_owners");
-	mkdirSync(dir, { recursive: true });
-	const file = `${dir}/${schema}.txt`;
-	if (check) {
-		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
-			throw new Error(`${schema}: shortcut owners stale`);
-	} else writeFileSync(file, content);
 	const connectionDir = rootPath("lua/snow/connector_firsts");
 
 	const firsts = [...plan.connectorFirsts.values()].sort((a, b) =>
@@ -44,8 +39,15 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 	if (
 		readFileSync(firstsFile, "utf8").replaceAll("\r\n", "\n") !== firstsContent
 	)
-		throw new Error(`${schema}: connector first choices stale`);
+		throw new Error(
+			`${schema}: connector first choices stale, run bun scripts/generate-connectors.ts --schema=${schema}`,
+		);
 
+	const file = `${dir}/${schema}.txt`;
+	if (check) {
+		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
+			throw new Error(`${schema}: shortcut owners stale`);
+	} else pending.set(file, content);
 	console.log(
 		schema,
 		JSON.stringify(
@@ -63,4 +65,10 @@ for (const schema of schemas.filter((schema) => !only || only === schema)) {
 		firsts.length - new Set(firsts.map((entry) => entry.word)).size,
 	);
 	Bun.gc(true);
+}
+
+// 全部选中方案的连接首选校验通过后才更新归属表。
+if (pending.size) {
+	mkdirSync(dir, { recursive: true });
+	for (const [file, content] of pending) writeFileSync(file, content);
 }

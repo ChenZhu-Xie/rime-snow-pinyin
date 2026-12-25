@@ -111,6 +111,9 @@ export function validateInstallation(files: PackageFiles, schemas: string[]) {
 	const required = new Set([
 		"lua/snow/snow.lua",
 		"lua/snow/sorted_index.lua",
+		"lua/snow/component_lifecycle.lua",
+		"lua/snow/runtime_profile.lua",
+		"lua/snow/sound_buckets.lua",
 		"snow_schema_menu_default_patch.yaml",
 		"snow_upstream_keys.yaml",
 	]);
@@ -130,13 +133,15 @@ export function validateInstallation(files: PackageFiles, schemas: string[]) {
 export function splitReleaseFiles(files: PackageFiles) {
 	const required = new Set(MAIN_SCHEMAS.map((id) => `${id}.schema.yaml`));
 	const queue = [...required];
-	for (const name of queue)
+	for (const name of queue) {
+		if (!files[name]?.length) throw new Error(`安装包缺少或为空：${name}`);
 		for (const ref of references(files[name]))
 			if (!required.has(ref)) {
-				if (!files[ref]) throw new Error(`${name} 缺少依赖 ${ref}`);
+				if (!files[ref]?.length) throw new Error(`${name} 缺少依赖 ${ref}`);
 				required.add(ref);
 				queue.push(ref);
 			}
+	}
 	const main: PackageFiles = {},
 		extra: PackageFiles = {};
 	for (const [name, data] of Object.entries(files)) {

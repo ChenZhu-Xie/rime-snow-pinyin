@@ -742,6 +742,22 @@ fn svg_options() -> usvg::Options<'static> {
     options
 }
 
+fn themed_svg_path(path: &Path, dark: bool) -> PathBuf {
+    let dark_path = path.with_file_name(format!(
+        "{}.dark.svg",
+        path.file_stem().unwrap_or_default().to_string_lossy()
+    ));
+    if dark
+        && dark_path
+            .symlink_metadata()
+            .is_ok_and(|m| m.is_file() && m.len() <= MAX_SVG)
+    {
+        dark_path
+    } else {
+        path.to_path_buf()
+    }
+}
+
 fn load_svg(path: &Path, options: &usvg::Options<'_>) -> Result<usvg::Tree, String> {
     let data = read_regular(path, MAX_SVG)
         .map_err(|error| format!("无法读取键位图 {}：{error}", path.display()))?;
@@ -840,6 +856,10 @@ impl App {
     }
 
     fn svg_for_path(&mut self, path: &Path) -> Result<Arc<usvg::Tree>, String> {
+        let use_dark = self.window.as_ref().and_then(|window| window.theme())
+            == Some(winit::window::Theme::Dark);
+        let selected = themed_svg_path(path, use_dark);
+        let path = selected.as_path();
         let metadata = std::fs::metadata(path)
             .map_err(|error| format!("无法读取键位图属性 {}：{error}", path.display()))?;
         let modified = metadata.modified().ok();
@@ -1375,6 +1395,21 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn toned_diagrams_follow_theme_and_other_diagrams_keep_their_source() {
+        let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow/keymaps");
+        for schema in ["snow_liandao", "snow_huandao"] {
+            let path = directory.join(format!("{schema}.svg"));
+            assert_eq!(
+                themed_svg_path(&path, true),
+                directory.join(format!("{schema}.dark.svg"))
+            );
+            assert_eq!(themed_svg_path(&path, false), path);
+        }
+        let path = directory.join("snow_sipin.svg");
+        assert_eq!(themed_svg_path(&path, true), path);
+    }
 
     #[test]
     fn shortcuts_use_an_independent_title_and_all_eleven_tables_parse() {
