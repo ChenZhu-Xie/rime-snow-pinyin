@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { strToU8, zipSync } from "fflate";
-import { parseLongmaArchive, parseLongmaRows } from "../longma";
+import { parseLongmaArchive } from "../longma";
 import type { ParseContext } from "../types";
 
 const context: ParseContext = {
@@ -10,58 +10,6 @@ const context: ParseContext = {
 	sourcePath: "fixture",
 	sourceRevision: "fixture-revision",
 };
-
-test("Longma workbook extracts ranked one- and two-code candidates", () => {
-	const rows = Array.from({ length: 32 }, () => Array<unknown>(27).fill(null));
-	rows[0][0] = "一级简码";
-	rows[1][1] = "q";
-	rows[1][2] = "w";
-	rows[2][1] = "啊";
-	rows[3][1] = "爱";
-	rows[4][0] = "二级简码";
-	rows[5][1] = "q";
-	rows[5][2] = "w";
-	rows[6][0] = "q";
-	rows[6][1] = "嗷嗷\n安安";
-	rows[6][2] = "奥\n安排";
-	const result = parseLongmaRows(rows, "键盘布局", context);
-	assert.equal(result.records[0].metadata?.cell, "B3");
-	assert.deepEqual(
-		result.records.map(({ word, originalCode, rank, category, metadata }) => ({
-			word,
-			code: originalCode,
-			rank,
-			category,
-			role: metadata.evidenceRole,
-		})),
-		[
-			{ word: "啊", code: "q", rank: 1, category: "single", role: "shortcut" },
-			{ word: "爱", code: "q", rank: 2, category: "single", role: "shortcut" },
-			{
-				word: "嗷嗷",
-				code: "qq",
-				rank: 1,
-				category: "erjian",
-				role: "shortcut",
-			},
-			{
-				word: "安安",
-				code: "qq",
-				rank: 2,
-				category: "erjian",
-				role: "shortcut",
-			},
-			{ word: "奥", code: "qw", rank: 1, category: "single", role: "shortcut" },
-			{
-				word: "安排",
-				code: "qw",
-				rank: 2,
-				category: "erjian",
-				role: "shortcut",
-			},
-		],
-	);
-});
 
 test("Longma Rime archive extracts fixed codes but excludes symbols", () => {
 	const dictionary = [

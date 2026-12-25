@@ -272,7 +272,6 @@ test("功能检查脚本与布局配置变更均触发验证", () => {
 		"scripts/generate-keymap-covers.ts",
 		...new Bun.Glob("scripts/data/keymap-covers/**/*").scanSync(ROOT),
 		"scripts/tsconfig.json",
-		"scripts/research/longma-workbook/workbook.test.ts",
 		"scripts/fixed-corpus/algebra.ts",
 		"scripts/fixed-corpus/longma.ts",
 		"scripts/migrate-schema-ids.ts",
@@ -329,18 +328,15 @@ test("软链、同步和 Plum 均包含公共配置且不安装用户补丁", ()
 	}
 });
 
-test("普通 CI 保留全目录类型检查，工作簿依赖仅在研究目录安装", () => {
-	const workflow = read(".github/workflows/test.yml");
-	expect(workflow).toContain("steps.scope.outputs.typecheck");
-	expect(workflow).toContain("bun run --cwd scripts typecheck");
+test("功能 CI 保留全目录类型检查，脚本无需工作簿依赖", () => {
+	expect(read(".github/workflows/functional.yml")).toContain(
+		"bun run --cwd scripts typecheck",
+	);
 	const pkg = JSON.parse(read("scripts/package.json"));
 	expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty(
 		"xlsx",
 	);
 	expect(read("scripts/bun.lock")).not.toContain('"xlsx"');
-	expect(read("scripts/research/longma-workbook/package.json")).toContain(
-		'"xlsx"',
-	);
 	expect(read(".github/workflows/functional.yml")).toContain(
 		"scripts/generate-brackets.test.ts",
 	);

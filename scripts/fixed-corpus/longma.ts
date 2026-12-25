@@ -1,7 +1,4 @@
 import { strFromU8, unzipSync } from "fflate";
-import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { classifyRecord } from "./parsers";
 import type { CorpusRecord, ParseContext, ParseResult } from "./types";
 
@@ -39,103 +36,6 @@ function corpusRecord(
 		derived: false,
 		metadata,
 	};
-}
-
-function text(value: unknown): string | null {
-	if (typeof value === "string") return value.trim() || null;
-	if (typeof value === "number") return String(value);
-	return null;
-}
-
-export function parseLongmaWorkbook(
-	data: Uint8Array,
-	context: ParseContext,
-): ParseResult {
-	const path = fileURLToPath(
-		new URL("../research/longma-workbook/node_modules/xlsx", import.meta.url),
-	);
-	if (!existsSync(path))
-		throw new Error("龙码工作簿适配器未安装，详见 docs/tools.md");
-	const { read, utils } = createRequire(import.meta.url)(path) as {
-		read: (
-			data: Uint8Array,
-			config: object,
-		) => { SheetNames: string[]; Sheets: Record<string, unknown> };
-		utils: { sheet_to_json: (sheet: unknown, config: object) => unknown[][] };
-	};
-	const workbook = read(data, { type: "array", cellDates: false });
-	const sheetName = workbook.SheetNames.includes("键盘布局")
-		? "键盘布局"
-		: workbook.SheetNames[0];
-	if (!sheetName) throw new Error("龙码简码工作簿没有工作表");
-	const sheet = workbook.Sheets[sheetName];
-	if (!sheet) throw new Error(`龙码简码工作簿缺少工作表：${sheetName}`);
-	const rows = utils.sheet_to_json(sheet, {
-		header: 1,
-		raw: true,
-		defval: null,
-	});
-	return parseLongmaRows(rows, sheetName, context);
-}
-
-export function parseLongmaRows(
-	rows: unknown[][],
-	sheetName: string,
-	context: ParseContext,
-): ParseResult {
-	const records: CorpusRecord[] = [];
-	const sourcePath = `${context.sourcePath}#${sheetName}`;
-	const addCell = (
-		rowIndex: number,
-		columnIndex: number,
-		code: string,
-		declaredLevel: "one-code" | "two-code",
-		rankOffset = 0,
-	): void => {
-		const value = text(rows[rowIndex]?.[columnIndex]);
-		if (!value) return;
-		for (const [candidateIndex, rawWord] of value.split(/\r?\n/u).entries()) {
-			const word = rawWord.trim();
-			if (!word) continue;
-			records.push(
-				corpusRecord(
-					word,
-					code,
-					rowIndex + 1,
-					candidateIndex + 1 + rankOffset,
-					null,
-					context,
-					{
-						evidenceRole: "shortcut",
-						declaredLevel,
-						sheet: sheetName,
-						cell:
-							(columnIndex === 26
-								? "AA"
-								: String.fromCharCode(65 + columnIndex)) +
-							(rowIndex + 1),
-					},
-					sourcePath,
-				),
-			);
-		}
-	};
-
-	for (let columnIndex = 1; columnIndex <= 26; columnIndex += 1) {
-		const code = text(rows[1]?.[columnIndex]);
-		if (!code) continue;
-		addCell(2, columnIndex, code, "one-code");
-		addCell(3, columnIndex, code, "one-code", 1);
-	}
-	for (let rowIndex = 6; rowIndex <= 31; rowIndex += 1) {
-		const first = text(rows[rowIndex]?.[0]);
-		if (!first) continue;
-		for (let columnIndex = 1; columnIndex <= 26; columnIndex += 1) {
-			const second = text(rows[5]?.[columnIndex]);
-			if (second) addCell(rowIndex, columnIndex, first + second, "two-code");
-		}
-	}
-	return { records, diagnostics: [] };
 }
 
 function archiveEntry(

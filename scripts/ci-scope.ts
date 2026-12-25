@@ -15,15 +15,12 @@ export const schemes = [
 	["snow_huandao", "冰雪鹮道"],
 ].map(([schema, name]) => ({ schema, name }));
 
-const workbook = "scripts/research/longma-workbook/";
-
 export function scopeForFiles(
 	files: string[],
 	present: (path: string) => boolean = () => true,
 ) {
 	const selected = new Set<string>();
 	for (const path of files) {
-		if (path.startsWith(workbook)) continue;
 		if (/^(?:AGENTS\.md|GEMINI\.md|README[^/]*\.md|docs\/.*\.md)$/.test(path))
 			continue;
 		const match = /^spec\/(snow_[a-z]+)\.test\.yaml$/.exec(path);
@@ -45,7 +42,6 @@ export function scopeForFiles(
 if (import.meta.main) {
 	let checkConnectorDoc = false;
 	let checkChaoyue = false;
-	let typecheck = false;
 	let scope = { testsOnly: false, schemes };
 	const { EVENT_NAME, BASE_SHA, HEAD_SHA, TARGET_SCHEMA, TARGET_DEPLOY } =
 		process.env;
@@ -87,8 +83,6 @@ if (import.meta.main) {
 					".github/workflows/chaoyue.yml",
 				].includes(path) || path.startsWith("config/chaoyue/"),
 		);
-		typecheck =
-			scope.testsOnly && files.some((path) => path.startsWith(workbook));
 		// 全量功能门禁已有此检查，纯文档或混合候选变更只补跑生成校验。
 		checkConnectorDoc =
 			scope.testsOnly && files.includes("docs/connector-trial.md");
@@ -101,7 +95,7 @@ if (import.meta.main) {
 				},
 			);
 	}
-	const output = `chaoyue=${checkChaoyue}\ntypecheck=${typecheck}\nconnector-doc=${checkConnectorDoc}\nschemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
+	const output = `chaoyue=${checkChaoyue}\nconnector-doc=${checkConnectorDoc}\nschemes=${JSON.stringify(scope.schemes)}\ntests-only=${scope.testsOnly}\nfunctional=${scope.schemes.length > 0}\nlatency=${!scope.testsOnly}\n`;
 	if (process.env.GITHUB_OUTPUT)
 		appendFileSync(process.env.GITHUB_OUTPUT, output);
 	console.log(output);

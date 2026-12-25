@@ -27,19 +27,14 @@ test("shared code, fixtures, deleted or unknown specs retain full gates", () => 
 		scopeForFiles(["spec/snow_hepin.test.yaml"], () => false).testsOnly,
 	).toBe(false);
 });
-test("可选工作簿只补类型检查，混合变更仍按实际依赖选择门禁", () => {
-	const workbook = "scripts/research/longma-workbook/workbook.test.ts";
-	expect(scopeForFiles([workbook])).toEqual({ testsOnly: true, schemes: [] });
-	expect(
-		scopeForFiles([workbook, "spec/snow_sanpin.test.yaml"]).schemes,
-	).toEqual(schemes.filter((s) => s.schema === "snow_sanpin"));
+test("共享代码与候选用例混合变更仍保留全部门禁", () => {
 	for (const file of [
 		"scripts/fixed-corpus/algebra.ts",
 		"scripts/lib/runtime-assets.ts",
 		"scripts/tsconfig.json",
 		"lua/snow/snow.lua",
 	])
-		expect(scopeForFiles([workbook, file])).toEqual({
+		expect(scopeForFiles(["spec/snow_sanpin.test.yaml", file])).toEqual({
 			testsOnly: false,
 			schemes,
 		});

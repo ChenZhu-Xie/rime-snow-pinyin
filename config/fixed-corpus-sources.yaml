@@ -198,8 +198,6 @@ sources:
     localPaths:
       - "${FIXED_CORPUS_LONGMA_ROOT}"
     inputs:
-      - adapter: longma-workbook
-        include: [龙码一二级简码表多多版.xlsx]
       - adapter: longma-archive
         include: [龙码整句（汉）2.0-rime部署包.zip]
         options:

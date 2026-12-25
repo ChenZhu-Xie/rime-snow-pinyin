@@ -100,7 +100,6 @@ on:
       - 'scripts/skin/**'
       - 'scripts/fixed-corpus/**'
       - 'scripts/vendor/**'
-      - 'scripts/research/longma-workbook/**'
       - 'scripts/tsconfig.json'
       - 'scripts/migrate-schema-ids.ts'
       - 'scripts/audit-sbb-candidates.ts'
@@ -153,15 +152,12 @@ jobs:
           TARGET_SCHEMA: ${{ inputs.schema }}
           TARGET_DEPLOY: ${{ inputs.deploy }}
         run: bun scripts/ci-scope.ts
-      - name: 安装文档或类型检查所需的常规依赖
-        if: steps.scope.outputs.connector-doc == 'true' || steps.scope.outputs.typecheck == 'true'
+      - name: 安装文档校验所需的依赖
+        if: steps.scope.outputs.connector-doc == 'true'
         run: bun install --cwd scripts --frozen-lockfile
       - name: 单独核对大写连接文档
         if: steps.scope.outputs.connector-doc == 'true'
         run: bun scripts/generate-connector-doc.ts --check
-      - name: 无可选研究依赖的全目录类型检查
-        if: steps.scope.outputs.typecheck == 'true'
-        run: bun run --cwd scripts typecheck
   chaoyue:
     name: 超越安装包验证
     needs: scope

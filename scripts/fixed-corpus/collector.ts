@@ -19,11 +19,7 @@ import {
 	parseOrderedFixed,
 	parseRimeTable,
 } from "./parsers";
-import {
-	parseLongmaArchive,
-	parseLongmaWorkbook,
-	type LongmaArchiveProfile,
-} from "./longma";
+import { parseLongmaArchive, type LongmaArchiveProfile } from "./longma";
 import {
 	readSourceRevision,
 	resolveSource,
@@ -321,9 +317,7 @@ function parseExplicitInput(
 	};
 	const fullPath = resolve(source.root, path);
 	let result: ParseResult;
-	if (input.adapter === "longma-workbook") {
-		result = parseLongmaWorkbook(readFileSync(fullPath), context);
-	} else if (input.adapter === "longma-archive") {
+	if (input.adapter === "longma-archive") {
 		const profile = input.options?.profile;
 		if (profile !== "rime-fixed" && profile !== "no-aux-singles") {
 			throw new Error(`龙码压缩包 ${path} 缺少有效 profile`);

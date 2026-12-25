@@ -1,3 +1,5 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import test from "node:test";
@@ -163,7 +165,7 @@ test("Ice Snow and KeyTao derivatives share one ancestry family", () => {
 	);
 });
 
-test("tracked Longma source selects only the three supplied static artifacts", () => {
+test("tracked Longma source selects only the two text archives", () => {
 	const manifest = loadManifest(
 		resolve(import.meta.dirname, "../../../config/fixed-corpus-sources.yaml"),
 		{
@@ -174,11 +176,43 @@ test("tracked Longma source selects only the three supplied static artifacts", (
 
 	assert.equal(longma?.family, "longma");
 	assert.deepEqual(
-		longma?.inputs.flatMap(({ include }) => include),
+		longma?.inputs.map((input) => [input.adapter, input.options?.profile]),
 		[
-			"龙码一二级简码表多多版.xlsx",
-			"龙码整句（汉）2.0-rime部署包.zip",
-			"龙码字词库无辅文件.zip",
+			["longma-archive", "rime-fixed"],
+			["longma-archive", "no-aux-singles"],
 		],
 	);
+	assert.deepEqual(
+		longma?.inputs.flatMap(({ include }) => include),
+		["龙码整句（汉）2.0-rime部署包.zip", "龙码字词库无辅文件.zip"],
+	);
+});
+
+test("rejects obsolete workbook inputs before text collection", () => {
+	const dir = mkdtempSync(resolve(tmpdir(), "snow-manifest-"));
+	try {
+		const path = resolve(dir, "sources.yaml");
+		writeFileSync(
+			path,
+			JSON.stringify({
+				schemaVersion: 1,
+				globalPolicy: { deny: [], requireExplicitInclude: [] },
+				sources: [
+					{
+						id: "longma",
+						family: "longma",
+						name: "龙码",
+						localPaths: ["."],
+						inputs: [{ adapter: "longma-workbook", include: ["legacy.xlsx"] }],
+					},
+				],
+			}),
+		);
+		assert.throws(
+			() => loadManifest(path, {}),
+			/adapter 不受支持：longma-workbook/u,
+		);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });
