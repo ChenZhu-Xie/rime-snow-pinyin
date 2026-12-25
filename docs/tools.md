@@ -4,7 +4,7 @@
 
 交付分支保留当前生成器、评测入口、可复用模块和独立算法测试。复现旧实验时请使用对应的完整研究工作树，避免混用不同轮次的输入和算法。
 
-- [历史布局评测与经典快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/a248933547e07dd3340a9709bd72e4bf850f95ef/scripts) 保留 `replay-current-layout-benchmark.ts`、配套的评测模块和冻结数据，以及两套经典方案的完整历史快照。复算旧报告时请配套使用同一提交的 `reports/` 和外部评测输入。当前交付分支保留[经典拼写规则](../scripts/data/legacy-schemes/3658e22/README.md)，供冰雪键道和冰雪三拼共用。
+- [历史布局评测与经典快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/a248933547e07dd3340a9709bd72e4bf850f95ef/scripts) 保留 `replay-current-layout-benchmark.ts`、配套的评测模块和冻结数据，以及两套经典方案的完整历史快照。复算旧报告时请配套使用同一提交的 `reports/` 和外部评测输入。当前交付分支保留[经典拼写规则](../scripts/data/legacy-schemes/3658e22/README.md)，供冰雪键道和冰雪三拼共用。 该快照的 `scripts/research/` 还保留飞码 21×28 前缀实验、CKT v4／5.1 辅序比较和神韵 R11 补全评分脚本。
 - [早期研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/22bb762114cca21c72e930398336f0a4757e23b7/scripts) 保留早期布局搜索、固定数据集探针和历史报告脚本。
 - [后续研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/28bbd30cfce67f14027329d278610002eeaee734/scripts) 保留 CKT 旧轮次搜索与汇总、冰雪鹮道 R11 导入与发布、大写连接分阶段评审、单字路径修复、前置与追加实验以及经典固顶对照脚本。按原路径在 `experiments/` 和 `research/` 中查阅。
 - [R11 研究快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/tree/3dcd4e84ff851c9f8e01a6db2a251b2594a0c88d/scripts/research) 保留旧版 21×21 图集导入、21×26 候选池搜索、CKT v2／v3 专用评分与依赖冻结网页的集成测试。当前分支的 `completion_counterpoles.py` 保留两种目标下的代表方案选优，运行 `python -B -m unittest discover -s scripts/research -p "test_*.py"` 可离线检查，需安装 NumPy。
