@@ -394,6 +394,8 @@ test("active diagrams identify 10aaf1dda23f and FINAL_M2_D2_CGX", () => {
 		assert.match(read(`lua/snow/keymaps/${image}`), /FINAL_M2_D2_CGX/u);
 	}
 	for (const [image, label] of [
+		["lua/snow/keymaps/snow_landao.svg", "10aaf1dda23f"],
+		["lua/snow/keymaps/snow_hedao.svg", "FINAL_M2_D2_CGX"],
 		["docs/shenyun-10aaf1dda23f-keyboard.svg", "10aaf1dda23f"],
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "FINAL_M2_D2_CGX"],
 	] as const) {
@@ -403,8 +405,12 @@ test("active diagrams identify 10aaf1dda23f and FINAL_M2_D2_CGX", () => {
 	}
 });
 
-test("README diagrams preserve source-to-target link colors from benchmark", () => {
+test("README and popup diagrams preserve source-to-target link colors from benchmark", () => {
 	for (const [image, source, target, initial, color] of [
+		["lua/snow/keymaps/snow_hedao.svg", "Q", "F", "q", "#e83e8c"],
+		["lua/snow/keymaps/snow_hedao.svg", "X", "Y", "x", "#005bd8"],
+		["lua/snow/keymaps/snow_landao.svg", "P", "C", "p", "#e64a19"],
+		["lua/snow/keymaps/snow_landao.svg", "K", "S", "k", "#00acc1"],
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "Q", "F", "q", "#e83e8c"],
 		["docs/shenyun-final-m2-d2-cgx-keyboard.svg", "X", "Y", "x", "#005bd8"],
 		["docs/shenyun-10aaf1dda23f-keyboard.svg", "P", "C", "p", "#e64a19"],

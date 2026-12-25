@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import test from "node:test";
 import {
@@ -181,4 +183,33 @@ test("tracked Longma source selects only the three supplied static artifacts", (
 			"龙码字词库无辅文件.zip",
 		],
 	);
+});
+
+test("rejects unknown adapters before text collection", () => {
+	const dir = mkdtempSync(resolve(tmpdir(), "snow-manifest-"));
+	try {
+		const path = resolve(dir, "sources.yaml");
+		writeFileSync(
+			path,
+			JSON.stringify({
+				schemaVersion: 1,
+				globalPolicy: { deny: [], requireExplicitInclude: [] },
+				sources: [
+					{
+						id: "longma",
+						family: "longma",
+						name: "龙码",
+						localPaths: ["."],
+						inputs: [{ adapter: "longma-typo", include: ["legacy.xlsx"] }],
+					},
+				],
+			}),
+		);
+		assert.throws(
+			() => loadManifest(path, {}),
+			/adapter 不受支持：longma-typo/u,
+		);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });

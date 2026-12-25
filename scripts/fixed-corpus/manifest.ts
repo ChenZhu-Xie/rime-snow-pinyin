@@ -2,14 +2,16 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { load } from "js-yaml";
 
-export type SourceAdapter =
-	| "rime-table"
-	| "ordered-fixed"
-	| "custom-phrase"
-	| "encoder-derived"
-	| "plain-word-list"
-	| "longma-workbook"
-	| "longma-archive";
+const sourceAdapters = [
+	"rime-table",
+	"ordered-fixed",
+	"custom-phrase",
+	"encoder-derived",
+	"plain-word-list",
+	"longma-workbook",
+	"longma-archive",
+] as const;
+export type SourceAdapter = (typeof sourceAdapters)[number];
 
 export interface GlobalSourcePolicy {
 	deny: string[];
@@ -163,6 +165,11 @@ export function loadManifest(
 			throw new Error(`sources[${index}].inputs 不能为空`);
 		}
 		for (const [inputIndex, input] of source.inputs.entries()) {
+			if (!sourceAdapters.includes(input?.adapter)) {
+				throw new Error(
+					`sources[${index}].inputs[${inputIndex}].adapter 不受支持：${input?.adapter}`,
+				);
+			}
 			assertStringArray(
 				input.include,
 				`sources[${index}].inputs[${inputIndex}].include`,

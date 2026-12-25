@@ -200,6 +200,8 @@ local function fallback(id, key)
   assert(keymap.func(key_event(key), env) == snow.kNoop)
 end
 io.open = function() error("sandbox") end
+assert(keymap.func(key_event("v"), linux) == snow.kNoop, "运行中拒绝写入也须放行原键")
+assert(shell_launches == 1)
 fallback("snow_lanpin", "v")
 io.open = mock_open
 os.execute = nil
