@@ -25,7 +25,7 @@ bun test ./scripts/package-release.test.ts ./scripts/package-chaoyue.test.ts ./s
 bun scripts/package-release.ts
 ```
 
-本地产物位于忽略的 `output/release-packages/`。正式发布使用 `--require-helpers --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper、Windows 启动 DLL 和固顶目录查询 DLL。打包器确认五个文件均非空后，在主包与完整版的 `lua/snow/bin/` 加入 `desktop-v3.enabled`。不带桌面程序的试包、网页版、鸿蒙包和 extra 不提供该标记。本地试包不替代正式附件。
+本地产物位于忽略的 `output/release-packages/`。正式发布使用 `--require-helpers --output-dir=.`，要求 CI 矩阵提供 Windows、macOS、Linux helper、Windows 启动 DLL 和固顶目录查询 DLL。打包器确认五个文件均非空后，在主包与完整版的 `lua/snow/bin/` 加入 `desktop-v4.enabled`。不带桌面程序的试包、网页版、鸿蒙包和 extra 不提供该标记。本地试包不替代正式附件。
 
 `lua/snow/brackets/*.txt`、`lua/snow/connectors/*.txt` 是从已跟踪词典和生成器重建的运行时索引，在 `send` 只随安装包分发，不进入 Git；`main` 保留原有索引快照。`link.ts`、测试暂存、鸿蒙打包和性能采集会在缺失时生成相应索引。修改词典或生成规则后显式重跑生成命令，CI 的 `--check` 检查保证其与当前配置一致。下载源码后手动部署前也须先生成索引。
 

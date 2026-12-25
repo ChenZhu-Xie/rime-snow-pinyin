@@ -92,6 +92,8 @@ on:
       - 'scripts/shortcut-allocation.test.ts'
       - 'scripts/data/latency-cases.ts'
       - 'scripts/generate-keymaps.ts'
+      - 'scripts/generate-keymap-covers.ts'
+      - 'scripts/data/keymap-covers/**'
       - 'scripts/generate-desktop-shortcuts.ts'
       - 'scripts/generate-chaoyue-color-probe.ts'
       - 'scripts/generate-skins.ts'

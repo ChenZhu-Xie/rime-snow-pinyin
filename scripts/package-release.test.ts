@@ -30,7 +30,7 @@ test("发布包含 Windows 原生目录查询 DLL，不携带本机桌面路径�
 });
 
 test("只有完整桌面组件随主包和完整版启用新版通信协议", () => {
-	const marker = "lua/snow/bin/desktop-v3.enabled";
+	const marker = "lua/snow/bin/desktop-v4.enabled";
 	expect(source[marker]).toBeUndefined();
 	const directory = mkdtempSync(join(tmpdir(), "snow-desktop-"));
 	try {
@@ -45,7 +45,7 @@ test("只有完整桌面组件随主包和完整版启用新版通信协议", ()
 			expect(packages.full[file]).toBe(packages.main[file]);
 			expect(packages.extra[file]).toBeUndefined();
 		}
-		expect(strFromU8(desktop[marker])).toBe("v3\n");
+		expect(strFromU8(desktop[marker])).toBe("v4\n");
 		writeFileSync(join(directory, "snow_keymap_launcher.dll"), "");
 		expect(() => collectDesktopFiles(directory)).toThrow("桌面程序文件为空");
 	} finally {

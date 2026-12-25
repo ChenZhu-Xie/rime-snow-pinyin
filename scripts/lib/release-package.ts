@@ -74,7 +74,7 @@ export function collectDesktopFiles(directory: string): PackageFiles {
 		if (!data.length) throw new Error("桌面程序文件为空：" + name);
 		files["lua/snow/bin/" + name] = data;
 	}
-	files["lua/snow/bin/desktop-v3.enabled"] = new TextEncoder().encode("v3\n");
+	files["lua/snow/bin/desktop-v4.enabled"] = new TextEncoder().encode("v4\n");
 	return files;
 }
 

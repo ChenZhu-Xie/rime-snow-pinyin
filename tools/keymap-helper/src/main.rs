@@ -13,7 +13,6 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use fs2::FileExt;
 use resvg::{tiny_skia, usvg};
 use softbuffer::{Context, Surface};
 use winit::application::ApplicationHandler;
@@ -336,6 +335,8 @@ struct Command {
 
 #[derive(Debug)]
 enum UserEvent {
+    #[cfg(windows)]
+    HostExited,
     Command(Command),
 }
 
@@ -353,9 +354,9 @@ impl InstanceLock {
             .write(true)
             .open(&lock_path)
             .map_err(|error| format!("无法打开锁文件 {}：{error}", lock_path.display()))?;
-        match file.try_lock_exclusive() {
+        match file.try_lock() {
             Ok(()) => Ok(Some(Self { file })),
-            Err(error) if error.kind() == ErrorKind::WouldBlock => Ok(None),
+            Err(std::fs::TryLockError::WouldBlock) => Ok(None),
             Err(error) => Err(format!("无法锁定 {}：{error}", lock_path.display())),
         }
     }
@@ -387,7 +388,7 @@ fn read_regular(path: &Path, limit: u64) -> std::io::Result<Vec<u8>> {
 // directory supplied by the command writer. Only a complete record may toggle.
 fn installed_command(value: &str, root: &Path, folder: &str) -> Option<Command> {
     let record = value.strip_suffix('\n')?;
-    if record.contains(['\r', '\n']) || record.split('\t').count() != 3 {
+    if record.trim() != record || record.contains(['\r', '\n']) || record.split('\t').count() != 3 {
         return None;
     }
     let mut command = parse_command(record)?;
@@ -415,6 +416,7 @@ fn installed_images_are_bounded_and_channel_specific() {
     let command = "toggle\ttest:1\tsnow_sipin.svg\n";
     assert!(installed_command(command, &root, "keymaps").is_some());
     assert!(installed_command(command.trim_end(), &root, "keymaps").is_none());
+    assert!(installed_command("\tfirst\tsnow_sipin.svg\n", &root, "keymaps").is_none());
     assert!(installed_command("toggle\tx\tsnow_yipin.svg\n", &root, "keymaps").is_none());
     assert!(installed_command("toggle\tx\t../snow_sipin.svg\n", &root, "keymaps").is_none());
     assert!(installed_command("\tx\tsnow_sipin.svg\n", &root, "keymaps").is_none());
@@ -586,11 +588,97 @@ impl Drop for CommandWatcher {
     }
 }
 
+#[cfg(windows)]
+fn host_handle(pid: u32) -> Option<std::os::windows::io::OwnedHandle> {
+    use std::os::windows::io::FromRawHandle;
+    use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE};
+    // SAFETY: OpenProcess returns a new handle owned by this watcher, or null.
+    let handle = unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, pid) };
+    if handle.is_null() {
+        return None;
+    }
+    Some(unsafe { std::os::windows::io::OwnedHandle::from_raw_handle(handle) })
+}
+
+#[cfg(windows)]
+fn host_exited(handle: &std::os::windows::io::OwnedHandle, interval: Duration) -> bool {
+    use std::os::windows::io::AsRawHandle;
+    use windows_sys::Win32::{Foundation::WAIT_TIMEOUT, System::Threading::WaitForSingleObject};
+    // SAFETY: the borrowed process handle stays open throughout the wait.
+    unsafe {
+        WaitForSingleObject(handle.as_raw_handle(), interval.as_millis() as u32) != WAIT_TIMEOUT
+    }
+}
+
+// Keep the response interval for new commands. Recheck the contents periodically
+// even on filesystems where equal-length rewrites can share a timestamp.
+const CONTENT_RECHECK: Duration = Duration::from_millis(300);
+
+#[derive(Default)]
+struct CommandReader {
+    stamp: Option<(SystemTime, u64)>,
+    checked: Option<Instant>,
+    accepted: String,
+    pending: std::collections::VecDeque<Command>,
+}
+
+impl CommandReader {
+    fn poll(&mut self, path: &Path, root: &Path, folder: &str, now: Instant) -> Option<Command> {
+        if let Some(command) = self.pending.pop_front() {
+            return Some(command);
+        }
+        let stamp = |meta: &std::fs::Metadata| {
+            if !meta.is_file() || meta.len() == 0 || meta.len() > MAX_COMMAND {
+                return None;
+            }
+            Some((meta.modified().ok()?, meta.len()))
+        };
+        let Some(before) = path.symlink_metadata().ok().as_ref().and_then(stamp) else {
+            self.stamp = None;
+            return None;
+        };
+        if self.stamp == Some(before)
+            && self
+                .checked
+                .is_some_and(|last| now.duration_since(last) < CONTENT_RECHECK)
+        {
+            return None;
+        }
+        let value = String::from_utf8(read_regular(path, MAX_COMMAND).ok()?).ok()?;
+        if value.len() as u64 != before.1 || stamp(&path.symlink_metadata().ok()?) != Some(before) {
+            self.stamp = None;
+            return None;
+        }
+        self.stamp = Some(before);
+        self.checked = Some(now);
+        // A v3 writer replaces one record. A v4 writer appends and occasionally
+        // retains the newest suffix. Never consume a partial record or replay that suffix.
+        let end = value.rfind('\n')? + 1;
+        let complete = &value[..end];
+        if self.accepted == complete || self.accepted.starts_with(complete) {
+            return None;
+        }
+        let mut seen: std::collections::HashSet<_> = self.accepted.split_inclusive('\n').collect();
+        for record in complete.split_inclusive('\n') {
+            if seen.insert(record)
+                && let Some(command) = installed_command(record, root, folder)
+            {
+                self.pending.push_back(command);
+            }
+        }
+        if !self.pending.is_empty() {
+            self.accepted = complete.to_owned();
+        }
+        self.pending.pop_front()
+    }
+}
+
 fn start_command_watcher(
     command_file: PathBuf,
     root: PathBuf,
     folder: &'static str,
     proxy: EventLoopProxy<UserEvent>,
+    host_pid: Option<u32>,
 ) -> CommandWatcher {
     let heartbeat_file = heartbeat_path(&command_file);
     let _ = write_heartbeat(&heartbeat_file);
@@ -598,23 +686,31 @@ fn start_command_watcher(
     let thread_stop = stop.clone();
     let thread_heartbeat_file = heartbeat_file.clone();
     let handle = thread::spawn(move || {
-        let mut last_value = String::new();
+        #[cfg(windows)]
+        let host = host_pid.and_then(host_handle);
+        #[cfg(not(windows))]
+        let _ = host_pid;
+        let mut reader = CommandReader::default();
         let mut last_heartbeat = Instant::now();
         while !thread_stop.load(Ordering::Relaxed) {
             if last_heartbeat.elapsed() >= HEARTBEAT_INTERVAL {
                 let _ = write_heartbeat(&thread_heartbeat_file);
                 last_heartbeat = Instant::now();
             }
-            if let Ok(bytes) = read_regular(&command_file, MAX_COMMAND)
-                && let Ok(value) = String::from_utf8(bytes)
-                && value != last_value
-            {
-                last_value.clone_from(&value);
-                if let Some(command) = installed_command(&value, &root, folder)
-                    && proxy.send_event(UserEvent::Command(command)).is_err()
-                {
+            if let Some(command) = reader.poll(&command_file, &root, folder, Instant::now()) {
+                for event in std::iter::once(command).chain(reader.pending.drain(..)) {
+                    if proxy.send_event(UserEvent::Command(event)).is_err() {
+                        return;
+                    }
+                }
+            }
+            #[cfg(windows)]
+            if let Some(handle) = &host {
+                if host_exited(handle, POLL_INTERVAL) {
+                    let _ = proxy.send_event(UserEvent::HostExited);
                     break;
                 }
+                continue;
             }
             thread::sleep(POLL_INTERVAL);
         }
@@ -1134,6 +1230,8 @@ impl ApplicationHandler<UserEvent> for App {
 
     fn user_event(&mut self, event_loop: &ActiveEventLoop, event: UserEvent) {
         match event {
+            #[cfg(windows)]
+            UserEvent::HostExited => event_loop.exit(),
             UserEvent::Command(command) => {
                 self.show_command(event_loop, command);
             }
@@ -1198,6 +1296,7 @@ impl ApplicationHandler<UserEvent> for App {
 }
 
 struct Startup {
+    host_pid: Option<u32>,
     command_file: PathBuf,
     focused_window: Option<usize>,
 }
@@ -1206,11 +1305,19 @@ fn startup_from_args(
     args: impl IntoIterator<Item = std::ffi::OsString>,
 ) -> Result<Startup, String> {
     let mut args = args.into_iter();
+    let mut host_pid = None;
     let mut command_file = None;
     let mut focused_window = None;
     while let Some(argument) = args.next() {
         if argument == "--command-file" {
             command_file = Some(PathBuf::from(args.next().ok_or("--command-file 缺少路径")?));
+        } else if argument == "--host-pid" {
+            host_pid = Some(
+                args.next()
+                    .and_then(|v| v.to_str()?.parse::<u32>().ok())
+                    .filter(|&pid| pid != 0)
+                    .ok_or("--host-pid 缺少有效的进程号")?,
+            );
         } else if argument == "--focus-window" {
             focused_window = Some(
                 args.next()
@@ -1222,6 +1329,7 @@ fn startup_from_args(
         }
     }
     Ok(Startup {
+        host_pid,
         command_file: command_file.ok_or("用法：snow-keymap --command-file <路径>")?,
         focused_window,
     })
@@ -1260,8 +1368,13 @@ fn run() -> Result<(), String> {
         .map_err(|error| format!("无法创建窗口事件循环：{error}"))?;
     trace("event_loop.end");
     let initial_focused_area = startup.focused_window.and_then(window_area);
-    let _command_watcher =
-        start_command_watcher(command_file, root, folder, event_loop.create_proxy());
+    let _command_watcher = start_command_watcher(
+        command_file,
+        root,
+        folder,
+        event_loop.create_proxy(),
+        startup.host_pid,
+    );
     let mut app = App::new();
     app.initial_focused_area = initial_focused_area;
     event_loop
@@ -1494,6 +1607,124 @@ mod tests {
         assert!(should_defer_hidden_follow(CommandAction::Follow, false));
         assert!(!should_defer_hidden_follow(CommandAction::Follow, true));
         assert!(!should_defer_hidden_follow(CommandAction::Toggle, false));
+    }
+
+    #[test]
+    fn instance_lock_excludes_duplicate_watchers_and_allows_restart() {
+        let path = std::env::temp_dir().join(format!(
+            "snow-lock-{}-{:?}.command",
+            std::process::id(),
+            thread::current().id()
+        ));
+        let first = InstanceLock::acquire(&path).unwrap().unwrap();
+        assert!(InstanceLock::acquire(&path).unwrap().is_none());
+        drop(first);
+        drop(InstanceLock::acquire(&path).unwrap().unwrap());
+        std::fs::remove_file(path.with_extension("lock")).unwrap();
+    }
+
+    #[test]
+    fn command_reader_skips_unchanged_files_and_ignores_partial_rewrites() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow");
+        let dir = std::env::temp_dir().join(format!(
+            "snow-poll-{}-{:?}",
+            std::process::id(),
+            thread::current().id()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("test.command");
+        let mut reader = CommandReader::default();
+        let now = Instant::now();
+        let original = "toggle\tfirst\tsnow_sipin.svg\n";
+        let write = |value: &str| std::fs::write(&path, value).unwrap();
+        write(original);
+        assert!(reader.poll(&path, &root, "keymaps", now).is_some());
+        for i in 1..10 {
+            assert!(
+                reader
+                    .poll(&path, &root, "keymaps", now + POLL_INTERVAL * i)
+                    .is_none()
+            );
+        }
+        assert_eq!(reader.checked, Some(now));
+        write("toggle\tfirst\tsnow_sipin.svg");
+        assert!(
+            reader
+                .poll(&path, &root, "keymaps", now + CONTENT_RECHECK)
+                .is_none()
+        );
+        write(original);
+        assert!(
+            reader
+                .poll(&path, &root, "keymaps", now + CONTENT_RECHECK * 2)
+                .is_none()
+        );
+        write("toggle\tother\tsnow_sipin.svg\n");
+        // Simulate a coarse timestamp on an equal-length rewrite.
+        reader.stamp = Some((
+            path.metadata().unwrap().modified().unwrap(),
+            original.len() as u64,
+        ));
+        assert_eq!(
+            reader
+                .poll(&path, &root, "keymaps", now + CONTENT_RECHECK * 3)
+                .unwrap()
+                .token,
+            "other"
+        );
+        let mut tick = now + CONTENT_RECHECK * 4;
+        let mut next = || {
+            tick += CONTENT_RECHECK;
+            reader
+                .poll(&path, &root, "keymaps", tick)
+                .map(|cmd| cmd.token)
+        };
+        let a = "toggle\ta\tsnow_sipin.svg\n";
+        let b = "follow\tb\tsnow_hedao.svg\n";
+        let c = "toggle\tc\tsnow_hedao.svg\n";
+        write(&format!("{a}#\n{b}#\n{c}{a}"));
+        assert_eq!(next().as_deref(), Some("a"));
+        assert_eq!(next().as_deref(), Some("b"));
+        assert_eq!(next().as_deref(), Some("c"));
+        assert_eq!(next(), None);
+        // Compaction, an interrupted append and then a valid fresh command.
+        let partial = "toggle\tpartial\tsnow_hedao.svg";
+        write(&format!("{b}{c}{partial}"));
+        assert_eq!(next(), None);
+        write(&format!("{b}{c}{partial}#\n{original}"));
+        assert_eq!(next().as_deref(), Some("first"));
+        assert_eq!(next(), None);
+        std::fs::remove_file(path).unwrap();
+        std::fs::remove_dir(dir).unwrap();
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn host_wait_detects_exit_without_inheriting_handles() {
+        use std::os::windows::process::CommandExt;
+        use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
+        let startup = startup_from_args(
+            ["--host-pid", "123", "--command-file", "test.command"].map(std::ffi::OsString::from),
+        )
+        .unwrap();
+        assert_eq!(startup.host_pid, Some(123));
+        assert!(
+            startup_from_args(
+                ["--host-pid", "0", "--command-file", "test.command"].map(std::ffi::OsString::from)
+            )
+            .is_err()
+        );
+        let host = host_handle(std::process::id()).unwrap();
+        assert!(!host_exited(&host, Duration::ZERO));
+        let mut child = std::process::Command::new(std::env::current_exe().unwrap())
+            .creation_flags(CREATE_NO_WINDOW)
+            .arg("--list")
+            .stdout(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        let child_host = host_handle(child.id()).unwrap();
+        child.wait().unwrap();
+        assert!(host_exited(&child_host, Duration::ZERO));
     }
 
     #[test]

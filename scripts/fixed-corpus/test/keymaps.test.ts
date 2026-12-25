@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ import { load } from "js-yaml";
 import { keymapLinkColorDistance } from "../../lib/keymap-link-colors";
 import { makeHamsterSkin } from "../../skin/hamster";
 import { withKeymaps } from "../../skin/keymaps";
-import { makeTrimeSkin } from "../../skin/trime";
+import { generateTrimeSkin, makeTrimeSkin } from "../../skin/trime";
 import { tonedKeyAppearance } from "../../skin/toned-keycaps";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -203,6 +204,37 @@ test("runtime keymaps include every configured SVG and PNG resource", () => {
 	}
 });
 
+test("同文九宫格按配色分发全部亮暗封面", () => {
+	const dir = mkdtempSync(join(tmpdir(), "snow-trime-"));
+	try {
+		const keyboards = withKeymaps({
+			pinyin: { colorful: false, label: true, keyInfos: [[{ action: "q" }]] },
+		});
+		generateTrimeSkin(dir, "test", keyboards);
+		for (const key of keyboards.keymaps.keyInfos.flat()) {
+			if (!key.image) continue;
+			for (const mode of ["light", "dark"]) {
+				const target: string = `${key.image}${mode === "dark" ? "_dark" : ""}.png`;
+				assert.deepEqual(
+					readFileSync(join(dir, "backgrounds", target)),
+					readFileSync(
+						join(
+							root,
+							"scripts",
+							"data",
+							"keymap-covers",
+							mode,
+							key.image.slice(6) + ".png",
+						),
+					),
+				);
+			}
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
 test("mobile skins expose all keymaps without stealing normal letter taps", () => {
 	const keyboards = withKeymaps({
 		pinyin: {
@@ -278,6 +310,19 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 
 	const trime = makeTrimeSkin("test", keyboards);
 	assert.equal(trime.preset_keyboards.keymaps.columns, 3);
+	for (const [index, key] of keyboards.keymaps.keyInfos.flat().entries()) {
+		if (!key.image) continue;
+		const button = trime.preset_keyboards.keymaps.keys[index];
+		assert.equal(button.hilited_key_back_color, button.key_back_color);
+		assert.equal(
+			trime.preset_color_schemes.default[button.key_back_color],
+			`${key.image}.png`,
+		);
+		assert.equal(
+			trime.preset_color_schemes.dark[button.key_back_color],
+			`${key.image}_dark.png`,
+		);
+	}
 	assert.deepEqual(
 		trime.preset_keyboards.keymaps.keys.map((key) => [
 			trime.preset_keys[key.click].label,
@@ -289,7 +334,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			.map((key) => [
 				key.label,
 				100 / 3,
-				key.image ? `${key.image}.png` : "fn_back",
+				key.image ? `diagram_${key.image}` : "fn_back",
 			]),
 	);
 	assert.equal(

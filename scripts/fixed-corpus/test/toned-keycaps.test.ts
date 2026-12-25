@@ -1,5 +1,13 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { beforeAll, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { spawnSync } from "node:child_process";
 import UPNG from "upng-js";
 import { Resvg } from "@resvg/resvg-js";
@@ -9,7 +17,7 @@ import { tonedDetails } from "../../lib/toned-colors";
 import { unzipSync } from "fflate";
 import { skinCatalog } from "../../skin/catalog";
 import { makeChaoyueTheme } from "../../skin/chaoyue";
-import { makeHamsterSkin } from "../../skin/hamster";
+import { generateHamsterSkin, makeHamsterSkin } from "../../skin/hamster";
 import { makeTrimeSkin } from "../../skin/trime";
 import {
 	keycapImageName,
@@ -502,3 +510,34 @@ test("元书无需系统 zip 即可打包完整 Unicode 根目录，中文和间
 		true,
 	);
 }, 30_000);
+
+test("元书重复生成移除旧包退出的页面，保留用户新增和修改的文件", () => {
+	const directory = mkdtempSync(join(tmpdir(), "snow-hamster-"));
+	try {
+		const name = "元书・升级";
+		const pinyin = {
+			colorful: false,
+			label: true,
+			keyInfos: [[{ action: "q" }]],
+		};
+		generateHamsterSkin(directory, name, { pinyin, obsolete: pinyin });
+		const light = join(directory, name, "light", "obsolete.yaml");
+		const dark = join(directory, name, "dark", "obsolete.yaml");
+		const custom = join(directory, name, "my.txt");
+		expect(existsSync(light)).toBe(true);
+		writeFileSync(dark, "edited");
+		writeFileSync(custom, "mine");
+		generateHamsterSkin(directory, name, { pinyin });
+		expect(existsSync(light)).toBe(false);
+		expect(readFileSync(dark, "utf8")).toBe("edited");
+		expect(readFileSync(custom, "utf8")).toBe("mine");
+		const files = unzipSync(readFileSync(join(directory, name + ".cskin")));
+		expect(
+			Object.keys(files).some(
+				(key) => key.endsWith("obsolete.yaml") || key.endsWith("my.txt"),
+			),
+		).toBe(false);
+	} finally {
+		rmSync(directory, { force: true, recursive: true });
+	}
+}, 30000);

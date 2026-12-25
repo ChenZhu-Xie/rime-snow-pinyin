@@ -11,8 +11,8 @@
 全部十一套桌面方案还支持 `Ctrl+F` 弹出按功能分组的[快捷键表](desktop-shortcuts.md)，可与键位图同时显示，输入过程中也可查看。
 
 - Windows、macOS 与 Linux 桌面端：在中文模式、输入框为空时，冰雪四拼、冰雪鹤道、冰雪鹤拼和冰雪鹮道按 `e`，其余五个方案按 `v`。Windows 首次打开时居中于当前焦点窗口，macOS 与 Linux X11 回退到当前显示器中心，原生 Wayland 的位置由合成器决定；切换方案时，已打开的浮窗跟随显示新方案的键位图且不主动改变位置。按住左键即可直接拖动，普通左键单击不关闭；按 `Esc`、单击右键或再次按当前方案的键位图键可隐藏。浮窗获得焦点后可用鼠标滚轮缩放，macOS 也支持触控板双指捏合；缩放会复用已解析的 SVG，不再为每个滚轮事件重新读取文件、扫描系统字体和解析图形。
-- 元书输入法（iOS、Android）：使用本项目发布的 `.cskin` 皮肤，在工具栏“中文”按钮上滑，选择方案；短按或长按键位图不退出，有大写连字或结构略码表时，下滑键位图依次查看详情页、返回完整图，上滑返回中文键盘。
-- 同文输入法（Android）：使用本项目发布的 `.trime.yaml` 主题，长按工具栏“中文”按钮，选择方案；短按或长按键位图不退出，有大写连字或结构略码表时，下滑键位图依次查看详情页、返回完整图，上滑返回中文键盘。
+- 元书输入法（iOS、Android）：使用本项目发布的 `.cskin` 皮肤，在工具栏「中文」按钮上滑，选择方案；短按或长按键位图不退出，有大写连字或结构略码表时，下滑键位图依次查看详情页、返回完整图，上滑返回中文键盘。重新生成时，只清理新版已移除且内容与上次同名 `.cskin` 一致的旧文件。用户新增文件和自行修改过的旧页面会保留，新版同名文件仍会更新。
+- 同文输入法（Android）请将 `.trime.yaml` 和整个 `backgrounds/` 目录一起复制到 Rime 用户文件夹，保留图片目录结构。长按工具栏「中文」按钮，九宫格封面跟随主题亮暗配色。点按封面选择方案，下滑键位图可查看可用的大写连字或结构略码表，再下滑返回完整图，上滑返回中文键盘。
 
 - 超越（HarmonyOS）点击顶部「键位图」进入九宫格，点方案卡片查看大图。点击大图返回九宫格。有大写连字或结构略码表时，下滑查看详情，再下滑返回完整图。上滑或点「中文」返回主键盘。
 
@@ -32,9 +32,11 @@ Windows 更新已有安装时，先在任务管理器结束 `snow-keymap-windows
 
 Rime 的候选接口只有文本与注释，没有跨前端的图片接口，因此 Lua 只判断触发条件并发送命令，显示工作由平台层完成。
 
-键位图与快捷键助手共用第三版通信协议。桌面安装包在 `lua/snow/bin/` 写入 `desktop-v3.enabled` 标记。旧安装缺少标记时，Lua 会保留原按键行为。更新时先退出旧助手，整套更新 Lua、可执行文件和启动 DLL，再重新部署。不要给旧程序单独补标记。
+新版桌面助手使用 `lua/snow/bin/desktop-v4.enabled` 标记。升级前先退出已有浮窗进程，配套更新程序、启动 DLL、标记和 Lua，再重新部署。只有 v3 标记时仍以单条命令兼容旧助手。移除两个版本的标记并重新部署即可停用。不要给旧程序单独补新版标记。
 
-命令只传图片文件名，助手从安装位置对应的 `keymaps/` 或 `shortcuts/` 目录读取。命令须为带换行的完整记录，最大 8 KiB，单个 SVG 最大 4 MiB。助手拒绝直接指向符号链接的资源文件，禁用 SVG 外部图片加载。请确保用户目录和安装文件可信。Linux 与 macOS 后台启动时重定向三个标准流，独立进程在打开日志、锁文件和显示连接前释放从宿主继承的非标准描述符。该步骤不会在输入法进程中执行。
+键位图和快捷键表分别按顺序处理显隐与跟随命令，跳过残片和重复记录。命令文件上限为 8 KiB，写满前保留末尾约 4 KiB 的完整记录。冷启动从当次按键开始，不重放上次运行的操作。多个独立进程同时压缩同一文件时仍可能丢失操作。Windows 启动 DLL 校验安装目录，传入宿主进程 ID，助手在宿主退出后结束。
+
+命令只传图片文件名，助手从安装位置对应的 `keymaps/` 或 `shortcuts/` 目录读取。命令须为带换行的完整记录，单个 SVG 最大 4 MiB。助手拒绝直接指向符号链接的资源文件，禁用 SVG 外部图片加载。请确保用户目录和安装文件可信。Linux 与 macOS 后台启动时重定向三个标准流，独立进程在打开日志、锁文件和显示连接前释放从宿主继承的非标准描述符。该步骤不会在输入法进程中执行。
 
 桌面端的 `tools/keymap-helper/` 是无控制台、单实例、常驻的 Rust GUI 程序。它轮询 Rime 用户目录中的命令文件，直接把 `lua/snow/keymaps/*.svg` 栅格化到无边框、置顶且不抢焦点的窗口，并通过同目录心跳文件让重新部署后的 Lua 复用现有进程；Windows 窗口同时声明 `WS_EX_TOOLWINDOW`，避免任务栏、窗口边框工具和普通应用窗口管理误收录。方案初始化和切换只写跟随命令，helper 未运行时也不会自动启动或预加载 SVG；只有用户实际按键打开键位图时才按需启动。Windows 通过同包的 `snow_keymap_launcher.dll` 直接调用 `CreateProcessW`，不创建 CMD 控制台或同步等待 helper 初始化；DLL 导出不访问 Lua C API，因此不依赖前端的 Lua 版本。启动前保存接收快捷键的前台窗口句柄，helper 在首次显示前完成居中，避免启动过程中的焦点变化影响定位。Windows、macOS 与 X11 的窗口首次创建后持续复用，后续显隐与方案切换路径不启动 PowerShell、CMD 或新的 helper 进程。发布工作流分别生成 Windows x64、macOS 双架构（Intel／Apple silicon）和 Linux x64 可执行文件，再将它们及 Windows 启动 DLL 放入安装包的 `lua/snow/bin/`。
 
@@ -52,7 +54,7 @@ Windows 首次启动检查临时使用与 helper 一致的每显示器 DPI 感�
 
 移动端由 `scripts/skin/keymaps.ts` 向每套元书和同文皮肤注入统一选择页。元书使用各明暗资源目录中的 PNG 与图片描述文件；同文使用 `backgrounds/` 中的 PNG。完整图与大写详情页共用 `scripts/lib/desktop-uppercase.ts` 的字桶、兜底字和结构略码数据，由 `scripts/lib/keymap-uppercase.ts` 排版；手机详情页每行七键。九份 PNG 与桌面 SVG 均由 `scripts/generate-keymaps.ts` 从同一份原生矢量定义生成，包括冰雪键道、冰雪三拼和冰雪莲道，不再包装旧键位截图。未在主码内嵌入声调的方案沿用 README 两份「声韵辅-键映射」图的莫兰迪语义：声韵占用、纯辅键与多韵键使用独立背景、纹理和边框，韵母前景色按音系族区分。九图的五笔辅统一使用键帽右上角绿框，五调辅与单双码形辅在键中无框显示，冰雪四拼的韵腹、韵尾、声调和笔画使用四种前景色。声调中文首选霞鹜文楷并回退到平台楷体或衬线体，桌面包不捆绑字体；移动端 PNG 在发布构建时已经栅格化，不依赖手机字体。
 
-选择页采用九宫格，从上到下依次为「四拼、莲道、鹮道」「键道、兰道、鹤道」「三拼、兰拼、鹤拼」，每行从左到右排列，每个按钮占整行宽度的 `1/3`。九宫格按钮使用独立生成的灵动插画封面（无图例说明），原画保存在 `scripts/data/keymap-covers/raw/`，明暗两套按钮 PNG 由 `bun scripts/generate-keymap-covers.ts`（`--check` 校验）合成到 `scripts/data/keymap-covers/light/` 与 `dark/`；元书皮肤在 `light/resources/` 与 `dark/resources/` 中分别装入亮色浅宣纸与暗色深琉璃版，同文皮肤在 `backgrounds/` 中默认装入暗色版，不打入桌面主安装包。
+选择页采用九宫格，从上到下依次为「四拼、莲道、鹮道」「键道、兰道、鹤道」「三拼、兰拼、鹤拼」，每行从左到右排列，每个按钮占整行宽度的 `1/3`。九宫格按钮使用独立生成的灵动插画封面（无图例说明），原画保存在 `scripts/data/keymap-covers/raw/`，明暗两套按钮 PNG 由 `bun scripts/generate-keymap-covers.ts`（`--check` 校验）合成到 `scripts/data/keymap-covers/light/` 与 `dark/`；元书皮肤在 `light/resources/` 与 `dark/resources/` 中分别装入亮色浅宣纸与暗色深琉璃版，同文皮肤在 `backgrounds/` 中同时提供亮暗两版，随主题切换。封面不打入桌面主安装包。`--check` 还会按 `checksums.txt` 核对原画、布局和 18 份 PNG。
 
 九宫格封面除插画原图外统一使用莫兰迪配色，并通过四组正交视觉通道表达方案谱系与演进关系（仅供文档与后续维护对照，不印在按钮图上）：
 
@@ -91,14 +93,14 @@ New-Item -ItemType Directory -Path lua/snow/bin -Force | Out-Null
 Copy-Item tools/keymap-helper/target/release/snow-keymap.exe lua/snow/bin/snow-keymap-windows.exe
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/
 Copy-Item tools/keymap-helper/target/release/snow_keymap_launcher.dll lua/snow/bin/snow_path_provider.dll
-Set-Content -LiteralPath lua/snow/bin/desktop-v3.enabled -Value v3 -Encoding ascii
+Set-Content -LiteralPath lua/snow/bin/desktop-v4.enabled -Value v4 -Encoding ascii
 ```
 
 若 `snow-keymap-windows.exe` 已在运行，先结束该进程再执行 `Copy-Item`。重新部署不会替开发者执行构建、复制或进程重启。
 
 `snow_path_provider.dll` 与启动 DLL 来自同一次构建，以独立文件名供固顶目录查询使用；其 `snow_desktop_path` 导出只调用 Windows 已知文件夹 API 并写临时路径缓存，不启动 GUI、PowerShell、CMD 或其他子进程，也不依赖前端 Lua 的版本。发布打包会自动安装这份 DLL。
 
-macOS 和 Linux 构建产物分别命名为 `snow-keymap-macos` 与 `snow-keymap-linux`。自行构建时将对应程序放入 `lua/snow/bin/`，保留执行权限，确认安装成功后再在同目录创建内容为 `v3` 的 `desktop-v3.enabled`。修改 helper 后运行 `cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml`；修改皮肤入口或资源后运行 `bun test --cwd scripts fixed-corpus/test/keymaps.test.ts` 并实际生成三端皮肤。
+macOS 和 Linux 构建产物分别命名为 `snow-keymap-macos` 与 `snow-keymap-linux`。自行构建时将对应程序放入 `lua/snow/bin/`，保留执行权限，确认安装成功后再在同目录创建内容为 `v4` 的 `desktop-v4.enabled`。修改 helper 后运行 `cargo test --locked --manifest-path tools/keymap-helper/Cargo.toml`；修改皮肤入口或资源后运行 `bun test --cwd scripts fixed-corpus/test/keymaps.test.ts` 并实际生成三端皮肤。
 
 Windows 发布构建后运行 `./tools/keymap-helper/tests/windows-launch.ps1`，使用独立的中文及空格临时路径检查 DLL 直接启动、首帧绘制、首次居中及前台焦点不变；脚本只关闭自己启动的测试进程并清理本次临时目录，不访问真实输入法的命令文件。该检查同时接入 Windows Actions。
 

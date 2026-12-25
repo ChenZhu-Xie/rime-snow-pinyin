@@ -1,5 +1,8 @@
 import {
 	cpSync,
+	existsSync,
+	lstatSync,
+	unlinkSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
@@ -13,7 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { dump } from "js-yaml";
-import { zipSync, type Zippable } from "fflate";
+import { unzipSync, zipSync, type Zippable } from "fflate";
 import { encodeQuantizedPng } from "../lib/png";
 import { rainbow } from "./palette";
 import {
@@ -1266,6 +1269,36 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 	);
 }
 
+// iCloud 展开目录可能含用户文件。只清理旧包中有记录、内容未被修改且新包已移除的文件。
+// 从磁盘枚举路径，不使用压缩包条目拼接待删除路径，也不跟随目录链接。
+function obsoleteSkinFiles(prefix: string, name: string, current: Zippable) {
+	const previous = join(prefix, `${name}.cskin`);
+	const folder = join(prefix, name);
+	if (!existsSync(previous) || !existsSync(folder)) return [];
+	if (!lstatSync(folder).isDirectory() || !lstatSync(previous).isFile())
+		throw new Error(`元书皮肤输出路径异常：${folder}`);
+	const candidates = new Map<string, string>();
+	function visit(directory: string, relative: string) {
+		for (const entry of readdirSync(directory, { withFileTypes: true })) {
+			const path = join(directory, entry.name);
+			const key = `${relative}/${entry.name}`;
+			if (entry.isDirectory()) visit(path, key);
+			else if (entry.isFile() && !Object.hasOwn(current, key))
+				candidates.set(key, path);
+		}
+	}
+	visit(folder, name);
+	if (!candidates.size) return [];
+	const old = unzipSync(readFileSync(previous), {
+		filter: (entry) => candidates.has(entry.name),
+	});
+	const stale: string[] = [];
+	for (const [key, path] of candidates) {
+		if (old[key] && readFileSync(path).equals(old[key])) stale.push(path);
+	}
+	return stale;
+}
+
 export function generateHamsterSkin(
 	prefix: string,
 	name: string,
@@ -1369,8 +1402,10 @@ export function generateHamsterSkin(
 		};
 		collect(folder, name);
 		writeFileSync(archive, zipSync(files, { level: 6 }));
-		renameSync(archive, join(prefix, `${name}.cskin`));
+		const obsolete = obsoleteSkinFiles(prefix, name, files);
 		cpSync(folder, join(prefix, name), { recursive: true });
+		for (const path of obsolete) unlinkSync(path);
+		renameSync(archive, join(prefix, `${name}.cskin`));
 	} finally {
 		rmSync(temporary, { recursive: true, force: true });
 		rmSync(staging, { recursive: true, force: true });
