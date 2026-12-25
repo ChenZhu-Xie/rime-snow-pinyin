@@ -17,13 +17,24 @@ local append = {}
 ---@field shi_words table<string, table<string, number>>|nil
 ---@field shi_converter Opencc|nil
 
+-- 读到一半出现 I/O 错误时也要关闭文件，避免沿用不完整的数据。
+local function read_rows(path, consume)
+  local file = io.open(path, "r")
+  if not file then return false end
+  local ok, err = pcall(function()
+    for line in file:lines() do consume(line) end
+  end)
+  local closed, reason = file:close()
+  if not ok then error(err, 0) end
+  if not closed then error(reason or "close failed", 0) end
+  return true
+end
+
 ---@param env AppendShiEnv
 local function load_routes(env)
   env.shi_routes = {}
   local path = rime_api.get_user_data_dir() .. "/lua/snow/append_shi_" .. env.engine.schema.schema_id .. ".txt"
-  local file = io.open(path, "r")
-  if not file then return end
-  for line in file:lines() do
+  read_rows(path, function(line)
     local input, code, readings, system = line:match("^([^#\t]+)\t([^\t]+)\t([^\t]+)\t([01])$")
     if input and code and readings then
       ---@type AppendShiRoute
@@ -32,23 +43,39 @@ local function load_routes(env)
       env.shi_routes[input] = env.shi_routes[input] or {}
       table.insert(env.shi_routes[input], route)
     end
-  end
-  file:close()
+  end)
+end
+
+-- 没有匹配路由时，普通追加不需要公共词表和原生查询对象。
+---@param env AppendShiEnv
+local function load_resources(env)
   env.shi_words = {}
-  local words = assert(io.open(rime_api.get_user_data_dir() .. "/lua/snow/append_shi_words.txt", "r"))
-  for line in words:lines() do
+  local path = rime_api.get_user_data_dir() .. "/lua/snow/append_shi_words.txt"
+  local loaded = read_rows(path, function(line)
     local reading, word, weight = line:match("^([^#\t]+)\t([^\t]+)\t([%d.eE+-]+)$")
     if reading and word and weight then
       env.shi_words[reading] = env.shi_words[reading] or {}
       env.shi_words[reading][word] = tonumber(weight) or 0
     end
-  end
-  words:close()
+  end)
+  if not loaded then error("cannot open " .. path) end
   env.shi_converter = Opencc("s2t.json")
   env.shi_memory = Memory(env.engine, env.engine.schema, "translator")
   env.shi_pinyin = ReverseLookup("snow_pinyin")
   env.shi_fixed = { engine = env.engine, name_space = "translator" }
   fix.init(env.shi_fixed)
+end
+
+---@param env AppendShiEnv
+local function release(env)
+  env.shi_routes = nil
+  env.shi_words = nil
+  env.shi_converter = nil
+  if env.shi_fixed then fix.fini(env.shi_fixed) end
+  env.shi_fixed = nil
+  if env.shi_memory then env.shi_memory:disconnect() end
+  env.shi_memory = nil
+  env.shi_pinyin = nil
 end
 
 ---@class AppendShiWord
@@ -81,10 +108,16 @@ function append.commit(env)
   if not segment or segment.start ~= 0 or segment._end ~= #context.input
       or context.caret_pos ~= #context.input or not segment:has_tag("abc")
       or context:get_property("shape_input") ~= "" then return false end
+  local initializing = not env.shi_routes
   local ok, result = pcall(function()
-    if not env.shi_routes then load_routes(env) end
+    if initializing then load_routes(env) end
     local routes = env.shi_routes and env.shi_routes[context.input]
     if not routes then return false end
+    if not env.shi_words then
+      initializing = true
+      load_resources(env)
+    end
+    initializing = false
     local known = {}
     if context:get_option("popping") then
       for length, word in (context:get_property("snow_postpone_known") or ""):gmatch("(%d+)\t([^\n]+)") do
@@ -147,20 +180,20 @@ function append.commit(env)
     context:clear()
     return true
   end)
-  if not ok then log.error("append_shi: " .. tostring(result)) end
+  if not ok then
+    if initializing then
+      -- 初始化中断后不能再使用半张词表或缺少固顶的查询结果。
+      release(env)
+      env.shi_routes = {}
+    end
+    log.error("append_shi: " .. tostring(result))
+  end
   return ok and result == true
 end
 
 ---@param env AppendShiEnv
 function append.fini(env)
-  env.shi_routes = nil
-  env.shi_words = nil
-  env.shi_converter = nil
-  if env.shi_fixed then fix.fini(env.shi_fixed) end
-  env.shi_fixed = nil
-  if env.shi_memory then env.shi_memory:disconnect() end
-  env.shi_memory = nil
-  env.shi_pinyin = nil
+  release(env)
   collectgarbage()
 end
 

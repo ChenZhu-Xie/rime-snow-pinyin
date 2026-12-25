@@ -2,6 +2,24 @@ package.path = "./lua/?.lua;" .. package.path
 local snow = require "snow.snow"
 local bracket = require "snow.bracket"
 local query = require "snow.bracket_query"
+
+-- 与原有逐字节搜索对照，覆盖重复编码、短码与长码共存、换行和空桶。
+local find_prefix = require "snow.sorted_index"
+for _, newline in ipairs({ "\n", "\r\n" }) do
+  for _, ending in ipairs({ "", newline }) do
+    local data = table.concat({ "# code", "b\t乙", "b\t丙", "ba\t甲", "baia\t扩展𩪯",
+      "c\t中", "zz\t末尾" }, newline) .. ending
+    for _, code in ipairs({ "a", "b", "ba", "bai", "baia", "bb", "c", "cc", "y", "z", "zz", "zzz" }) do
+      for _, suffix in ipairs({ "", "\t" }) do
+        local prefix = code .. suffix
+        assert(find_prefix(data, prefix) == data:find("\n" .. prefix, 1, true), prefix)
+      end
+    end
+  end
+end
+assert(not find_prefix("", "a") and not find_prefix("# empty\n", "a"))
+assert(find_prefix("\nb\n", "b") == 1)
+
 local function key(code)
   return { keycode = type(code) == "string" and code:byte() or code,
     release = function() return false end, ctrl = function() return false end,
@@ -56,11 +74,10 @@ do
   end
   rime_api, io.open, log = old_api, old_open, old_log
 end
-q.bracket_routes = "\nbhvu\tbu4\t不\nbhuu\tbu4\t布\nbkii\tbi4\t必\n"
+q.bracket_routes = "\nbhuu\tbu4\t布\nbhvu\tbu4\t不\nbkii\tbi4\t必\n"
 q.bracket_words = { ["bu4 shi4"] = { ["不是"] = 100, ["布是"] = 1 }, ["bi4 shi4"] = { ["必是"] = 10 },
   ["bu4 shang4"] = { ["不上"] = 1e9 } }
 local fenv = { engine = env.engine }
-bracket.filter.init(fenv)
 local emitted = {}
 yield = function(candidate) emitted[#emitted + 1] = candidate end
 local empty = { iter = function() return function() return nil end end }
@@ -154,6 +171,33 @@ bracket.processor.func(key(snow.kBackSpace), env)
 bracket.processor.func(key(snow.kBackSpace), env)
 assert(context.input == "bh" and properties.snow_bracket == "1")
 bracket.processor.fini(env)
+assert(not bracket.filter.tags_match(segment, fenv), "已释放的会话不能接管候选")
+local native = Candidate("phrase", 0, 2, "原", "")
+local function original()
+  local done = false
+  return { iter = function() return function()
+    if not done then done = true; return native end
+  end end }
+end
+emitted = {}
+bracket.filter.func(original(), fenv)
+assert(#emitted == 1 and emitted[1] == native, "缺少处理器时原样转交候选")
+
+-- 过滤器先于处理器创建或跨重建保留时，按当前上下文解析，不能复用已释放的查询。
+local weak = setmetatable({}, { __mode = "v" })
+do
+  local abandoned = { engine = env.engine }
+  bracket.processor.init(abandoned)
+  weak[1] = abandoned.bracket_query
+  assert(not weak[1].engine, "查询缓存无需持有引擎")
+  properties.snow_bracket = "1"
+  assert(bracket.filter.tags_match(segment, fenv))
+  abandoned.bracket_query.bracket_result_input = context.input
+  abandoned.bracket_query.bracket_result = { { text = "新是" } }
+  assert(menu()[1].text == "新是")
+end
+collectgarbage("collect")
+assert(not weak[1] and not bracket.filter.tags_match(segment, fenv), "遗漏 fini 时模块不能长期持有会话")
 print("bracket: 静态桶间回退、读音／形码隔离、补辅撤销、顶屏确认及不访问学习接口通过")
 
 -- 简词预览和 630 说明只格式化声母之后的辅码，不把声母计为第一辅。

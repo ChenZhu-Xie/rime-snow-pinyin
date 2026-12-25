@@ -7,7 +7,8 @@ package.loaded["snow.snow"] = {
     return candidate
   end,
   comment = function(candidate, comment) candidate.comment = comment end,
-  table_from_tsv = function() return {} end,
+  acquire_tsv = function() return {} end,
+  release_tsv = function() end,
 }
 package.loaded["snow.bihua"] = {
   codes = function() return { "1" } end,

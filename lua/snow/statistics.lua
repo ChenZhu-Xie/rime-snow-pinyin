@@ -335,21 +335,30 @@ local function chord(key_event, env)
   end
   -- 最后一个键松开时，chord_composer 把并击结果逐键合成、从链顶重投。这里先记下这组并击，再代为处理这个键，
   -- 把重投括起来跳过。并击要先记：重投中途就会上屏
+  local previous_last = env.last
   step(env, 1)
   local current = env.steps[#env.steps]
   env.finishing = true
   env.blank = false
   env.output = 0
-  env.engine:process_key(key_event)
+  local ok, err = pcall(env.engine.process_key, env.engine, key_event)
   env.finishing = false
+  if not ok then
+    -- 只撤回尚未产生合成按键、也没有被上屏回调结算的本次并击。
+    if env.output == 0 and env.steps[#env.steps] == current then
+      table.remove(env.steps)
+      env.last = previous_last
+    end
+    error(err, 0)
+  end
   -- 没有编码时单独打出空格的并击整个不记。合成按键里如果先有别的上屏，这组并击已经结算过了，不再是最后一个
   if env.blank then
     if env.steps[#env.steps] == current then
       table.remove(env.steps)
     end
     -- 没有打出任何编码的并击不算有效按键。没有合成按键也就不会上屏，这组并击还是最后一个
-  elseif env.output == 0 then
-    env.steps[#env.steps].effective = 0
+  elseif env.output == 0 and env.steps[#env.steps] == current then
+    current.effective = 0
   end
   return snow.kAccepted
 end

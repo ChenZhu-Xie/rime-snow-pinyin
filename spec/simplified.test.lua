@@ -27,8 +27,17 @@ assert(collect() == "㬚 这 𤭢 這", "简体模式后置繁体原字，不丢
 traditional = true
 assert(collect() == "這 㬚 这 𤭢", "繁体模式保留固顶原序，交由 simplifier 转换")
 assert(calls == #input, "切换简繁后仅简体模式执行转换")
-env.converter = nil
 traditional = false
+local original = input
+input = {}
+for i = 1, 10000 do input[i] = { text = "词" .. i } end
+collect()
+local size = 0
+for _ in pairs(env.cache) do size = size + 1 end
+assert(size == 4096 and env.cache["词1"] == nil and env.cache["词10000"] == true)
+input = original
+assert(collect() == "㬚 这 𤭢 這", "旧条目淘汰后仍能重新计算排序")
+env.converter = nil
 assert(collect() == "這 㬚 这 𤭢", "缺少 OpenCC 时透传，不吞候选")
 filter.fini(env)
 assert(env.converter == nil and env.cache == nil)

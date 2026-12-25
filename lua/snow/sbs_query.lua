@@ -3,7 +3,6 @@
 
 local query = {}
 local row_limit = 8192
-local profile_remaining = os.getenv("SNOW_APPEND_PROFILE") == "1" and 24 or 0
 
 ---@class SbsQueryEntry
 ---@field translation Translation|nil
@@ -59,11 +58,6 @@ function query.open(cache, native, proxy, segment, prefix, matches)
   -- 原桶超过留存上限后，仍可重放完整保留的稀疏视图；新前缀则重新查询。
   local replay_view = previous_view and previous_view.reusable
   if not entry or not entry.reusable and not replay_view then
-    if profile_remaining > 0 then
-      io.stderr:write(string.format("word_query profile reopen proxy=%s prefix=%s retained=%d reusable=%s\n",
-        proxy, prefix or "", entry and #entry.rows or 0, tostring(entry and entry.reusable)))
-      profile_remaining = profile_remaining - 1
-    end
     local translation = native:query(proxy, segment)
     if not translation then return nil end
     entry = { translation = translation, iterator = translation:iter(), rows = {},

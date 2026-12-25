@@ -2,6 +2,7 @@
 -- 普通核心编码与大写连接绑定分离；仅在明确确认或下一词顶屏时提交。
 
 local snow = require "snow.snow"
+local find_prefix = require "snow.sorted_index"
 local dispatch = require "snow.dispatch"
 local defaults = require "snow.connector_config"
 local auxiliary_hint = require "snow.auxiliary_hint"
@@ -42,7 +43,7 @@ local initials = "bpmfdtnlgkhjqwvxrzcsy"
 ---@param env ConnectorProcessorEnv
 ---@param input string
 local function single_legal(env, input)
-  return input ~= "" and env.connector_singles:find("\n" .. input, 1, true) ~= nil
+  return input ~= "" and find_prefix(env.connector_singles, input) ~= nil
 end
 
 ---@param input string
@@ -262,7 +263,7 @@ end
 local function lookup(index, input)
   local entries = {}
   local marker = "\n" .. input .. "\t"
-  local position = index:find(marker, 1, true)
+  local position = find_prefix(index, input .. "\t")
   while position do
     local ending = index:find("\n", position + 1, true) or (#index + 1)
     local line = index:sub(position + #marker, ending - 1):gsub("\r$", "")
