@@ -94,3 +94,19 @@ bun scripts/migrate-user-fixed.ts convert snow_sanpin "D:\backup\review.tsv" "D:
 ```
 
 4. 先备份目标环境。在个人方案补丁的 `patch` 下设置 `translator/fixed_export_dir: "D:/backup"` 并部署，避免交换文件与实时镜像同名互相覆盖。在「固顶文件位置」确认箭头左侧为指定目录，选择「并集导入」，再触发「导入固顶」。导入前会备份当前增量，备份失败即中止。并集保留未列出的编码，**列出的每个码会按文件内容重设整槽**，要保留的原有候选也须列入。导入后逐码确认，再移除临时目录设置并部署。需要回滚时使用导入前备份恢复旧状态。
+
+## 源码安装与测试配置
+
+在与目标版本一致的 Git 工作树根目录运行以下命令。首次安装及切换版本后均应重建索引，避免沿用上一版已有的非空文件。
+
+```sh
+git submodule update --init deps/rime-radical-pinyin
+bun install --cwd scripts --frozen-lockfile
+bun scripts/prepare-runtime-assets.ts
+```
+
+- **从源码打包**　运行 `bun scripts/package-release.ts --output-dir=output/source-install`，将其中的 `snow-pinyin-full.zip` 解压到 Rime 用户目录。完整包包含十一套方案、部件反查和运行时索引。
+- **软链开发**　运行 `bun scripts/link.ts link`。如果小狼毫已经把当前工作树作为用户目录，脚本会跳过同源文件，补齐部件反查依赖。软链和 `sync` 都会自动生成缺失或为空的索引。
+- **Plum 安装**　配方安装源码中的方案、词典和 Lua 资源，并下载部件反查依赖。Plum 不执行索引生成脚本。将上面生成的 `lua/snow/brackets/`、`lua/snow/sbb_candidates/`、`lua/snow/connectors/` 和 `lua/snow/connector_firsts/` 复制到用户目录下的同名路径。缺少索引时，单字连接、声辅辅候选或大写连接等功能可能不完整。
+
+在用户目录的 `default.custom.yaml` 中启用所需方案并重新部署。不要把 `spec/fixtures/default.yaml` 复制到用户目录。它只为隔离测试提供基础配置，直接把仓库根目录作为 Mira 的测试源不再等价于隔离部署。调试单个部署时，在 GitHub Actions 的「测试」工作流中指定方案和部署名，例如 `snow_sipin` 和 `popping`，工作流会准备独立配置并使用两个内核验证。

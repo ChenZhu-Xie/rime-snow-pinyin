@@ -35,7 +35,7 @@
 
 ## 下载安装
 
-发布包已包含连接索引。直接从源码或通过 Plum 安装时，请先在源码根目录运行 `bun install --cwd scripts --frozen-lockfile`，再运行 `bun scripts/prepare-runtime-assets.ts`。将生成的 `lua/snow/brackets/`、`lua/snow/sbb_candidates/`、`lua/snow/connectors/` 和 `lua/snow/connector_firsts/` 放入用户目录下的同名路径，再重新部署。缺少单字连接索引时，相关方案会跳过 `[` 连接，保留原有输入。使用 `bun scripts/link.ts link` 或 `sync` 时会自动生成索引。
+发布包已包含运行时索引和部件反查依赖，解压后无需安装 Bun。使用源码、软链或 Plum 时，请按[源码安装说明](docs/upstream-compatibility.md#源码安装与测试配置)准备依赖和索引。
 
 1. 安装所在平台的 Rime 前端，例如 Windows 小狼毫、macOS 或 Linux 小企鹅、iOS 或 Android 元书、Android 同文、HarmonyOS 超越输入法；下载入口见[使用文档](https://input.tansongchen.com/#下载安装)。
 2. 从[发布页面](https://github.com/rimeinn/rime-snow-pinyin/releases/latest)下载 `snow-pinyin.zip`，解压到 Rime 用户文件夹，使 `snow_*.schema.yaml` 和 `lua/snow/` 直接位于其中。

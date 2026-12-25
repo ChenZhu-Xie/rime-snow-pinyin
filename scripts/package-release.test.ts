@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import { load } from "js-yaml";
+import { execFileSync } from "node:child_process";
 import { strFromU8, unzipSync, zipSync } from "fflate";
 import {
 	mkdirSync,
@@ -23,6 +25,51 @@ import { prepareRuntimeAssets, runtimeAssetFiles } from "./lib/runtime-assets";
 
 const source = collectRimeFiles(ROOT);
 const { main, extra, full } = splitReleaseFiles(source);
+
+test("Plum 按原路径安装全部源码资源，补齐生成索引后与完整版一致", () => {
+	const recipe = load(readFileSync(join(ROOT, "recipe.yaml"), "utf8")) as {
+		install_files: string[];
+		download_files: string[];
+	};
+	const patterns = recipe.install_files.map((path) => new Bun.Glob(path));
+	const matches = (path: string) =>
+		patterns.some((pattern) => pattern.match(path));
+	const tracked = execFileSync("git", ["ls-files", "-z"], {
+		cwd: ROOT,
+		encoding: "utf8",
+	})
+		.split("\0")
+		.filter(Boolean);
+	const downloads = recipe.download_files.map(
+		(url) => new URL(url).pathname.split("/").pop()!,
+	);
+	const paths = [...tracked, ...downloads];
+	// 旧版 Plum 用 ls 展开配方，匹配目录时会丢失子文件的路径前缀。
+	const directories = new Set<string>();
+	for (const path of paths) {
+		const parts = path.split("/");
+		while (parts.length > 1) {
+			parts.pop();
+			directories.add(parts.join("/"));
+		}
+	}
+	for (const dir of directories) expect(matches(dir), dir).toBe(false);
+	for (const [index, pattern] of patterns.entries())
+		expect(
+			paths.some((path) => pattern.match(path)),
+			recipe.install_files[index],
+		).toBe(true);
+	expect([...paths.filter(matches), ...runtimeAssetFiles(ROOT)].sort()).toEqual(
+		Object.keys(full).sort(),
+	);
+	for (const name of [
+		"default.yaml",
+		"default.custom.yaml",
+		"snow_sipin.custom.yaml",
+		"lua/snow/bin/snow-keymap-windows.exe",
+	])
+		expect(matches(name), name).toBe(false);
+});
 
 test("主包可选上游快捷键，兼容补丁不自动覆盖用户配置", () => {
 	expect(main["snow_upstream_keys.yaml"]).toBeDefined();
