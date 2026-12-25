@@ -93,10 +93,10 @@ jobs:
         run: bun scripts/check-pinyin-dict.ts
       - name: 检查独立鼻音与 ê 的入口及普通音码稳定性
         run: bun test ./scripts/fixed-corpus/test/marginal-syllables.test.ts
-      - name: 检查常用词轻声兼读及原调保留
+      - name: 检查轻声兼读、本调保留与地区笔顺
         run: |
           bun scripts/generate-neutral-readings.ts --check
-          bun test scripts/fixed-corpus/test/neutral-readings.test.ts
+          bun test scripts/fixed-corpus/test/neutral-readings.test.ts scripts/fixed-corpus/test/short-shape-strokes.test.ts
       - name: 检查八套双拼固顶的通用字词资格
         run: |
           bun scripts/audit-fixed-vocabulary.ts --check

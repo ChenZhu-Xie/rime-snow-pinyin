@@ -116,7 +116,7 @@ bun run --cwd scripts check:format    # 检查格式
 | --- | --- | --- |
 | `generate-pinyin-dict.ts [输出文件]` | `data/tygf-pinyin.tsv` 与 `lib/character-pinyin.ts` 中固定版本的在线大字集拼音 | `snow_pinyin.dict.yaml` |
 | `check-pinyin-dict.ts` | 离线检查单字词典全部读音在十一个发布方案中的完整音节编码，异常时退出失败 | 不写文件 |
-| `generate-word-dicts.ts [base ext tencent] [--output-dir 目录]` | 雾凇子模块 `deps/rime-ice/cn_dicts/` 与当前单字词典；省略词库名时生成三份 | `snow_pinyin.*.dict.yaml`；未确定读音写入 `diff/` |
+| `generate-word-dicts.ts [base ext tencent] [--output-dir 目录 | --check]` | 雾凇子模块 `deps/rime-ice/cn_dicts/` 与当前单字词典；省略词库名时生成三份 | `snow_pinyin.*.dict.yaml`；未确定读音写入 `diff/` |
 | `generate-english-dict.ts [输入文件] [输出文件]` | 默认读取 `deps/rime-easy-en/easy_en.dict.yaml` | `snow_yingpin.dict.yaml` |
 | `generate-stroke-dict.ts <输入文件> [输出文件]` | 外部三列笔画 TSV，格式见「笔画与地区字形」 | `snow_bihua.dict.yaml` |
 | `generate-radical-codes.ts [输出目录]` | `data/radicals.tsv` 与冰雪四拼、冰雪兰拼、经典冰雪三拼各自的拼写规则 | `lua/snow/radical_sipin.txt`、`radical_sanpin.txt`、`radical_sanpin_classic.txt` |
@@ -128,7 +128,7 @@ bun run --cwd scripts check:format    # 检查格式
 | `align-fixed-with-sipin.ts [--check]` | 八套双拼单字统一按通用资格与上游本读音权重独立生成，一简不加功能倍率，其余简字保留有限功能偏好；声笔频率仅作参考，经典两套二简词先行，声辅辅最多分配 525 个二字词 | 更新八份 `snow_*.fixed.txt`；`--check` 只校验，不写文件 |
 | `generate-shenyun-hints.ts [--check]` | 按当前词典、声韵映射与固顶首选生成冰雪鹤道、冰雪鹤拼、冰雪鹮道的单键声声空桶提示；词典或固顶表更新后重跑 | `lua/snow/shenyun_hints.lua`；`--check` 只校验，不写文件 |
 
-词典和辅助码生成默认更新仓库产物，审阅时可指定临时输出路径，如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；指定 `--output-dir` 后诊断文件也放在该目录的 `diff/`。注音逻辑集中在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 配置词语读音修正，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 的完整词库。
+先用 `bun scripts/generate-word-dicts.ts --check` 只读比较三份词库，已知重建差异见[词库重建核对](docs/fixed-candidates.md#词库重建核对)。词典和辅助码生成默认更新仓库产物，审阅时可指定临时输出路径，如 `bun scripts/generate-word-dicts.ts base --output-dir /tmp/snow-word-dicts`；指定 `--output-dir` 后诊断文件也放在该目录的 `diff/`。注音逻辑集中在 `lib/word-pinyin.ts`，按需初始化且不写文件；`data/word-pinyin-overrides.tsv` 配置词语读音修正，`data/complete-pinyin-overrides.tsv` 修正 pinyin-pro 的完整词库。
 
 ### 皮肤
 
