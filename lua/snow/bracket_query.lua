@@ -1,7 +1,7 @@
 -- 单字连接静态查询
 -- 按实际读音和单字形辅筛选，桶间先是后上，桶内按系统词频，不读写用户词典。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local find_prefix = require "snow.sorted_index"
 local query = {}
 

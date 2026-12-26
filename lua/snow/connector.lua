@@ -1,7 +1,7 @@
 -- 可撤销连接处理器与过滤器
 -- 普通核心编码与大写连接绑定分离；仅在明确确认或下一词顶屏时提交。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local find_prefix = require "snow.sorted_index"
 local dispatch = require "snow.dispatch"
 local defaults = require "snow.connector_config"

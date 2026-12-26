@@ -1,41 +1,24 @@
 import { readFileSync } from "node:fs";
-import { rootPath } from "./paths";
-import { isCurrentGeneralFixedWord } from "./fixed-vocabulary";
-import { isSsbFallbackEligible } from "./ssb-fallback";
+import { dataPath } from "./paths";
+import { readShortcuts } from "./shortcut-data";
 
-const excluded = new Set([
-	"请别",
-	"泣别",
-	"斯特",
-	"斯坦",
-	"司徒",
-	"索尼",
-	"米高",
-	"起板",
-]);
+function vocabulary(file: string) {
+	return new Set(readFileSync(dataPath(file), "utf8").trim().split(/\s+/u));
+}
+const common = vocabulary("connector-words.txt");
+const baseOnly = vocabulary("connector-base-words.txt");
 export function qualifiedConnectorFallback(
 	word: string,
 	weight: number,
 	isBase: boolean,
-): boolean {
+) {
 	return (
-		/^\p{Script=Han}{2}$/u.test(word) &&
-		Number.isFinite(weight) &&
-		weight >= 50000 &&
-		!excluded.has(word) &&
-		!/[的了]$/u.test(word) &&
-		(isCurrentGeneralFixedWord(word) || (isBase && isSsbFallbackEligible(word)))
+		weight >= 50000 && (common.has(word) || (isBase && baseOnly.has(word)))
 	);
 }
 
-/** 仅441个短大写与原[首选；长大写入口不允许指定独占首选。 */
-export function connectorFirstChoices(schema: string): Map<string, string> {
-	const config = JSON.parse(
-		readFileSync(rootPath("config/connector-first-choices.json"), "utf8"),
-	);
-	const firsts = new Map<string, string>(
-		Object.entries(config.schemas[schema]?.firsts ?? {}),
-	);
+export function connectorFirstChoices(schema: string) {
+	const firsts = readShortcuts("connector-firsts.tsv", schema);
 	const uppercaseWords = new Set<string>();
 	const bracketWords = new Set(
 		[...firsts].filter(([code]) => code.endsWith("[")).map(([, word]) => word),

@@ -21,17 +21,12 @@ schema:
     - snow_pinyin
     - radical_pinyin
     - snow_bihua
-    - snow_landao_chaifen
+    - snow_jiandao_chaifen
 
 shenyun_options:
   auxiliary: shape
 
-keymap:
-  key: e
-  image: snow_huandao.svg
-
 shenyun_algebra:
-  # T2126-QAZ7-M15-RP34-ER；由 scripts/generate-huandao.ts 生成。
   - xform/(^| )ê(?=\d)/$1ei/
   - xform/(^| )(h?)ng(?=\d)/$1$2eng/
   - xform/(^| )n(?=\d)/$1en/

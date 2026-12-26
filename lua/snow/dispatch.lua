@@ -1,5 +1,5 @@
 -- 顶屏统计只在对应的同步回调期间生效。嵌套回调和异常退出都要恢复外层状态。
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local dispatch = {}
 
 function dispatch.valid_code(code)

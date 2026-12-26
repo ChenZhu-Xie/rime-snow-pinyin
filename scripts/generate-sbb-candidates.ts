@@ -1,28 +1,22 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { SpellingAlgebra } from "./lib/algebra";
-import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
+import { extraStrokes, semantics as layouts } from "./lib/extra-dictionary";
 import { rootPath } from "./lib/paths";
-import { readDictionary, readShapeCodes, toneOf } from "./固顶编译器";
+import { readDictionary, readShapeCodes, toneOf } from "./lib/extra-dictionary";
 
 export const sbbSchemas = [
 	"snow_landao",
 	"snow_lanpin",
 	"snow_liandao",
-	"snow_jiandao",
-	"snow_sanpin",
 ] as const;
 
 export type SbbSchema = (typeof sbbSchemas)[number];
 
 export const SBB_BUCKET_LIMIT = 40;
 
-const shapeSchemas = new Set<SbbSchema>([
-	"snow_landao",
-	"snow_liandao",
-	"snow_jiandao",
-]);
+const shapeSchemas = new Set<SbbSchema>(["snow_landao", "snow_liandao"]);
 
-const semantics = loadAuxiliarySemantics("21x21");
+const semantics = layouts["21x21"];
 const strokeKeys = Object.fromEntries(
 	["5", "1", "3", "2", "4"].map((digit, i) => [
 		digit,
@@ -31,7 +25,9 @@ const strokeKeys = Object.fromEntries(
 );
 
 function loadFirstStrokes() {
-	const strokes = new Map<string, string>();
+	const strokes = new Map<string, string>(
+		Object.entries(extraStrokes).map(([key, value]) => [key, value[0]]),
+	);
 	for (const line of readFileSync(
 		rootPath("snow_bihua.dict.yaml"),
 		"utf8",
@@ -53,7 +49,7 @@ const elementKeys = Object.fromEntries(
 		.map((line) => line.split("\t")),
 );
 const shapes = readShapeCodes(
-	rootPath("snow_landao_chaifen.dict.yaml"),
+	rootPath("snow_jiandao_chaifen.dict.yaml"),
 	elementKeys,
 );
 
@@ -172,36 +168,9 @@ export function generateSbbBucketText(schema: SbbSchema): string {
 	return `${lines.join("\n")}\n`;
 }
 
-if (import.meta.main) {
-	const check = process.argv.includes("--check");
-	const requested = process.argv
-		.find((arg) => arg.startsWith("--schema="))
-		?.slice(9);
-	const targets: SbbSchema[] = requested
-		? sbbSchemas.includes(requested as SbbSchema)
-			? [requested as SbbSchema]
-			: (() => {
-					throw new Error(`不支持的 SBB 方案：${requested}`);
-				})()
-		: [...sbbSchemas];
-
-	const directory = rootPath("lua/snow/sbb_candidates");
-	if (!check) mkdirSync(directory, { recursive: true });
-	for (const schema of targets) {
-		const output = generateSbbBucketText(schema);
-		const file = rootPath(`lua/snow/sbb_candidates/${schema}.txt`);
-		if (check) {
-			const actual = readFileSync(file, "utf8").replace(/\r\n/gu, "\n");
-			if (actual !== output)
-				throw new Error(
-					`声辅辅候选索引未同步：lua/snow/sbb_candidates/${schema}.txt`,
-				);
-		} else {
-			writeFileSync(file, output, "utf8");
-		}
-		const bucketCount = output.trimEnd().split("\n").length;
-		console.log(
-			`${schema}: ${bucketCount} SBB buckets (limit ${SBB_BUCKET_LIMIT})`,
-		);
-	}
+const directory = rootPath("lua/snow/sbb_candidates");
+mkdirSync(directory, { recursive: true });
+for (const schema of sbbSchemas) {
+	const output = generateSbbBucketText(schema);
+	writeFileSync(rootPath(directory, schema + ".txt"), output);
 }

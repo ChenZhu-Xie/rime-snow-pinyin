@@ -2,7 +2,7 @@
 -- 1. 记录上屏历史，过滤纯空白与纯标点，避免无意义提交污染历史，并支持超过 5 条（默认 20 条）的查询与多页翻页
 -- 2. 在 i 历史列表激活时，支持通过 Ctrl+2/3/8/9/0 快速选定对应非首候选（避免占用 i+数字 的原有符号功能）
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 
 local processor, translator = {}, {}
 
@@ -194,7 +194,12 @@ function processor.func(key, env)
   end
 
   local target_slot = slots[char]
-  if target_slot and (not env.size or target_slot < env.size) then
+  if target_slot then
+    local segment = context.composition:toSegmentation():back()
+    local size = env.engine.schema.config:get_int("menu/page_size") or 6
+    if not segment or size <= target_slot then return snow.kNoop end
+    target_slot = (segment.selected_index // size) * size + target_slot
+    if env.size and target_slot >= env.size then return snow.kNoop end
     if context:select(target_slot) then
       return snow.kAccepted
     end

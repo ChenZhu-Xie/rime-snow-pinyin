@@ -2,7 +2,7 @@
 -- 在西文模式（ascii_mode）下，除切回中文的 ascii_mode 快捷键外，
 -- 将所有带修饰键的组合键（Ctrl / Alt / Super）直接放行给前台应用，避免与编辑器快捷键冲突。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 
 local processor = {}
 

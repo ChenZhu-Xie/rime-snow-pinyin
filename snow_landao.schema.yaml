@@ -1,7 +1,7 @@
 # Rime schema
 # encoding: utf-8
 
-__include: snow_pinyin.schema.yaml:/
+__include: snow_extra_common.yaml:/
 
 schema:
   schema_id: snow_landao
@@ -18,31 +18,25 @@ schema:
   dependencies:
     - snow_pinyin
     - radical_pinyin
-    - snow_landao_bihua
+    - snow_jiandao_bihua
     - snow_landao_jianpin
-    - snow_landao_chaifen
-
-keymap:
-  key: v
-  image: snow_landao.svg
+    - snow_jiandao_chaifen
 
 engine:
   processors:
     - lua_processor@*snow.statistics*processor
     - lua_processor@*snow.schema_menu*mode_guard
     - ascii_composer
-    - lua_processor@*snow.keymap*shortcuts
     - lua_processor@*snow.bracket*processor
     # select_character 必须早于 popping，否则 [/] 以词定字会先被顶功处理器吞掉。
-    - lua_processor@*snow.shape_processor
-    - lua_processor@*snow.select_character
+    - lua_processor@*snow.extra_shape_processor
+    - lua_processor@*snow.extra_select_character
     - lua_processor@*snow.select_word_length
-    - lua_processor@*snow.popping
+    - lua_processor@*snow.extra_popping
     - recognizer
     - lua_processor@*snow.schema_menu*processor
-    - lua_processor@*snow.keymap
     - lua_processor@*snow.code_navigator
-    - lua_processor@*snow.user_dict
+    - lua_processor@*snow.extra_user_dict
     - lua_processor@*snow.history*processor
     - lua_processor@*snow.ascii_guard
     - key_binder
@@ -64,15 +58,15 @@ engine:
     - punct_translator
     - lua_translator@*snow.schema_menu*translator
     - lua_translator@*snow.sbb_candidates
-    - lua_translator@*snow.table_like*main
+    - lua_translator@*snow.extra_table_like*main
     # 简拼留在 abc 段内查询，避免第三个声母触发 recognizer/affix 重分段。
-    - lua_translator@*snow.table_like*jianpin
+    - lua_translator@*snow.extra_table_like*jianpin
     # 空置 AA 码仍在 abc 段上，由此补入真正的声声二字词候选。
-    - lua_translator@*snow.table_like*initial_pair
+    - lua_translator@*snow.extra_table_like*initial_pair
     - table_translator@stroke
     - table_translator@radical
     - script_translator@pinyin
-    - lua_translator@*snow.buffered
+    - lua_translator@*snow.extra_buffered
     - lua_translator@*snow.datetime
     - lua_translator@*snow.statistics*translator
     - lua_translator@*snow.number
@@ -80,23 +74,21 @@ engine:
     - lua_translator@*snow.calculator
     - lua_translator@*snow.history*translator
   filters:
-    - lua_filter@*snow.placeholder
-    - lua_filter@*snow.bihua
-    - lua_filter@*snow.enforce
+    - lua_filter@*snow.extra_placeholder
+    - lua_filter@*snow.extra_bihua
+    - lua_filter@*snow.extra_enforce
     - reverse_lookup_filter@lookup_pinyin
     - reverse_lookup_filter@lookup_jiandao
-    # 暂停简体原字优先排序；保留源码，取消注释即可恢复。
-    # - lua_filter@*snow.simplified
-    - lua_filter@*snow.fix
-    - lua_filter@*snow.shape_filter
+    - lua_filter@*snow.extra_fix
+    - lua_filter@*snow.extra_shape_filter
     - lua_filter@*snow.single_auxiliary_priority
     - lua_filter@*snow.learned_priority
     - lua_filter@*snow.short_character
-    - lua_filter@*snow.postpone
+    - lua_filter@*snow.extra_postpone
     - lua_filter@*snow.bracket*filter
     - simplifier
     - uniquifier
-    - lua_filter@*snow.hint
+    - lua_filter@*snow.extra_hint
     - lua_filter@*snow.unicode*filter
 
 word_length:
@@ -172,6 +164,7 @@ speller:
       - xform/[viuoa]$// # 无声调
 
 jianpin:
+  user_dict: snow_extra_pinyin
   dictionary: snow_pinyin
   prism: snow_landao_jianpin
   packs:
@@ -241,8 +234,9 @@ patch:
   translator/prism: snow_landao
   translator/preedit_format: null
   translator/enable_schema_user_dict: true
+  translator/user_dict: snow_extra_pinyin
   translator/user_dict_name: snow_landao_10aaf1dda23f_sb1
-  translator/shape_elements: snow_landao_chaifen
+  translator/shape_elements: snow_jiandao_chaifen
   translator/shape_mapping: "radical_jiandao.txt"
   # 全部 83 个运行时空桶均可承载声声二字词；字母与空桶共存时维持词首位、大写第二、小写第三。
   translator/word_auxiliary_order: "12"
@@ -262,5 +256,5 @@ patch:
     - { when: always, accept: "Control+q", toggle: unicode }
     - { when: always, accept: "Control+s", toggle: chaifen }
   menu/alternative_select_keys: "_23890"
-  stroke/prism: snow_landao_bihua
+  stroke/prism: snow_jiandao_bihua
   stroke/preedit_format: [xlit/viuoa/一丨丿丶乙/]

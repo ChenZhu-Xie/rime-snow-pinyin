@@ -1,25 +1,23 @@
 # 冰雪鹤道 / 冰雪鹤拼共用配置
 # 21×26 FINAL_M2_D2_CGX（FINAL_M2_D2_CGX）。
 
-__include: snow_pinyin.schema.yaml:/
+__include: snow_extra_common.yaml:/
 
 engine:
   processors:
     - lua_processor@*snow.statistics*processor
     - lua_processor@*snow.schema_menu*mode_guard
     - ascii_composer
-    - lua_processor@*snow.keymap*shortcuts
     - lua_processor@*snow.connector*processor
-    - lua_processor@*snow.abbreviation
-    - lua_processor@*snow.select_character
+    - lua_processor@*snow.extra_abbreviation
+    - lua_processor@*snow.extra_select_character
     - lua_processor@*snow.select_word_length
-    - lua_processor@*snow.popping
+    - lua_processor@*snow.extra_popping
     - recognizer
     - lua_processor@*snow.schema_menu*processor
-    - lua_processor@*snow.keymap
     - lua_processor@*snow.code_navigator
-    - lua_processor@*snow.user_dict
-    - lua_processor@*snow.shape_processor
+    - lua_processor@*snow.extra_user_dict
+    - lua_processor@*snow.extra_shape_processor
     - lua_processor@*snow.history*processor
     - lua_processor@*snow.ascii_guard
     - key_binder
@@ -44,25 +42,23 @@ engine:
     - table_translator@stroke
     - table_translator@radical
     - script_translator@pinyin
-    - lua_translator@*snow.buffered
+    - lua_translator@*snow.extra_buffered
     - lua_translator@*snow.datetime
     - lua_translator@*snow.statistics*translator
     - lua_translator@*snow.number
     - lua_translator@*snow.calculator
     - lua_translator@*snow.history*translator
   filters:
-    - lua_filter@*snow.placeholder
-    - lua_filter@*snow.bihua
+    - lua_filter@*snow.extra_placeholder
+    - lua_filter@*snow.extra_bihua
     - reverse_lookup_filter@lookup_pinyin
     - reverse_lookup_filter@lookup_shenyun
     - lua_filter@*snow.length_balance
-    # 暂停简体原字优先排序；保留源码，取消注释即可恢复。
-    # - lua_filter@*snow.simplified
-    - lua_filter@*snow.fix
+    - lua_filter@*snow.extra_fix
     - lua_filter@*snow.single_auxiliary_priority
     - lua_filter@*snow.learned_priority
     - lua_filter@*snow.shortcut_priority
-    - lua_filter@*snow.postpone
+    - lua_filter@*snow.extra_postpone
     - lua_filter@*snow.connector*filter
     - lua_filter@*snow.shortcut_priority
     - simplifier
@@ -73,7 +69,6 @@ word_length:
   layout: 21x26
 
 shenyun_algebra:
-  # FINAL_M2_D2_CGX；由 scripts/generate-layout-algebra.ts 生成。
   - xform/(^| )ê(?=\d)/$1ei/
   - xform/(^| )(h?)ng(?=\d)/$1$2eng/
   - xform/(^| )n(?=\d)/$1en/
@@ -159,6 +154,7 @@ sbs_tone_patch:
   speller/algebra/@before 4: abbrev/^.+5$/=/
 
 shenyun:
+  user_dict: snow_extra_pinyin
   dictionary: snow_pinyin
   prism: snow_shenyun
   packs:
@@ -279,7 +275,7 @@ translator:
   prism: snow_shenyun
   preedit_format: null
   enable_schema_user_dict: true
-  shape_elements: snow_landao_chaifen
+  shape_elements: snow_jiandao_chaifen
   shape_mapping: "radical_jiandao.txt"
   shenyun_initial_keys: bpmfdtnlgkhjqwvxrzcsy
   shenyun_final_keys: abcdefghijklmnopqrstuvwxyz

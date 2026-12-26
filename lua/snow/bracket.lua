@@ -1,7 +1,7 @@
 -- 单字连接处理器与过滤器
 -- [ 静态预览「是→上」，补辅可撤销；确认或下一声母顶屏时提交，不调频。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local dispatch = require "snow.dispatch"
 local query = require "snow.bracket_query"
 local auxiliary_hint = require "snow.auxiliary_hint"

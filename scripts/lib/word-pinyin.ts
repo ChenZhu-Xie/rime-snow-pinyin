@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import CompleteDict from "@pinyin-pro/data/complete.json";
 import { addDict, convert, customPinyin, pinyin } from "pinyin-pro";
 import { readCharacterDictionary } from "./dictionary";
-import { neutralReadingsMarker } from "./neutral-readings";
 import { dataPath } from "./paths";
 
 function applyDiff(cdict: Map<string, string[]>) {
@@ -63,7 +62,7 @@ function processCompleteDict(cdict: Map<string, string[]>) {
 	for (const line of readFileSync(
 		dataPath("complete-pinyin-overrides.tsv"),
 		"utf-8",
-	).split(/\r?\n/u)) {
+	).split("\n")) {
 		const [key, value] = line.split("\t");
 		diff.set(key, value);
 	}
@@ -89,8 +88,7 @@ let initialized:
 // 仅在调用时初始化；导入模块不会读词典、改注音配置或写诊断文件。
 export function initializePinyin() {
 	if (initialized) return initialized;
-	// 词典末尾补入的轻声只支持白名单词，不能改变自动注音的多音字判定。
-	const dict = readCharacterDictionary(neutralReadingsMarker);
+	const dict = readCharacterDictionary();
 	applyDiff(dict);
 	const { dictionary, undetermined } = processCompleteDict(dict);
 	addDict(dictionary);

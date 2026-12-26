@@ -1,7 +1,7 @@
 -- 可筛选方案选单
 -- 以方案名和描述语的拼音声母筛选发布方案。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local fixed_portable = require "snow.fixed_portable"
 
 ---@class SchemaMenuEntry

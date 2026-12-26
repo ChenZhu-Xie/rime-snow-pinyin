@@ -3,9 +3,8 @@
 -- 这里用候选的规范音节码反查用户词典，恢复被去重掩盖的已学习身份。
 -- 必须位于首选后置之前，让后置记录实际首选，并在继续补码时让出首位。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local lifecycle = require "snow.component_lifecycle"
-local profile = require "snow.runtime_profile"
 local candidate_priority = require "snow.candidate_priority"
 
 local filter = {}
@@ -20,7 +19,6 @@ local function is_fixed(candidate)
 end
 
 ---@class LearnedPriorityEnv: Env
----@field profile_remaining integer|nil
 ---@field memory Memory
 ---@field cache table<string, UserPhraseWeight>
 ---@field connection Connection
@@ -83,7 +81,6 @@ end
 
 ---@param env LearnedPriorityEnv
 local function initialize(env)
-  env.profile_remaining = profile.enabled("SNOW_APPEND_PROFILE") and 12 or 0
   local config = env.engine.schema.config
   local name_space = config:get_string("learned_priority/memory_namespace") or "translator"
   env.memory = Memory(env.engine, env.engine.schema, name_space)
@@ -132,20 +129,14 @@ end
 ---@param translation Translation
 ---@param env LearnedPriorityEnv
 function filter.func(translation, env)
-  local profiling = (env.profile_remaining or 0) > 0
-  if profiling then env.profile_remaining = env.profile_remaining - 1 end
   local input = snow.current(env.engine.context) or ""
   local iterator = translation:iter() --[[@as fun(translation: Translation): Candidate?]]
   while true do
-    local profile_start = profiling and profile.start() or nil
     local buffered = {}
     while #buffered < env.maximum_candidates do
       local candidate = iterator(translation)
       if not candidate then break end
       table.insert(buffered, candidate)
-    end
-    if profiling then
-      profile.finish(profile_start, "append_shi profile learned_priority count=%d upstream_cpu_ms=", #buffered)
     end
     if #buffered == 0 then break end
     for _, candidate in ipairs(filter.prioritize(buffered, env.memory, env.cache, input:len())) do

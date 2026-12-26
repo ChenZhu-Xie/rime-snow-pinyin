@@ -1,7 +1,7 @@
 # Rime schema
 # encoding: utf-8
 
-__include: snow_pinyin.schema.yaml:/
+__include: snow_extra_common.yaml:/
 
 schema:
   schema_id: snow_landao_jianpin

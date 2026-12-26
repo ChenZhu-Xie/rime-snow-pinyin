@@ -1,39 +1,16 @@
+import { execFileSync } from "node:child_process";
 import {
-	cpSync,
-	existsSync,
-	lstatSync,
-	unlinkSync,
 	mkdirSync,
 	mkdtempSync,
-	readFileSync,
-	readdirSync,
 	renameSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
-import { hasTonedDiagram } from "../lib/toned-colors";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { dump } from "js-yaml";
-import { unzipSync, zipSync, type Zippable } from "fflate";
-import { encodeQuantizedPng } from "../lib/png";
 import { rainbow } from "./palette";
-import {
-	keycapImageName,
-	tonedKeyAppearance,
-	tonedKeycapImages,
-} from "./toned-keycaps";
-import type { Config, KeyboardCollection, KeyInfo } from "./types";
-
-const keymapDirectory = join(
-	dirname(fileURLToPath(import.meta.url)),
-	"../../lua/snow/keymaps",
-);
-const coverDirectory = join(
-	dirname(fileURLToPath(import.meta.url)),
-	"../data/keymap-covers",
-);
+import type { Config, KeyboardCollection } from "./types";
 
 export type HamsterSkinConfig = {
 	name: string; // 皮肤名称
@@ -513,10 +490,8 @@ function systemImageName(ios: string): SystemImageName {
 	return { ios, android };
 }
 
-function parseAction(raw: string, symbol?: boolean): Action | undefined {
-	if (raw === "#空操作") {
-		return undefined;
-	} else if (raw.length === 1) {
+function parseAction(raw: string, symbol?: boolean): Action {
+	if (raw.length === 1) {
 		return symbol ? { symbol: raw } : { character: raw };
 	} else if (raw.startsWith("#")) {
 		return { shortcut: raw };
@@ -544,14 +519,7 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		normalColor: altColor,
 		highlightColor: baseColor,
 	};
-	const coverBackground: GeometryStyle = {
-		buttonStyleType: "geometry",
-		insets: { left: 2, right: 2, top: 2, bottom: 2 },
-		normalColor: "00000000",
-		highlightColor: config.dark ? "ffffff18" : "00000014",
-		cornerRadius: 8,
-	};
-	const styles: Collection = { mainBackground, fnBackground, coverBackground };
+	const styles: Collection = { mainBackground, fnBackground };
 	// 无刻只隐藏颜色，保留与有刻相同的前景层和按键状态。
 	const mainColor = config.label
 		? config.dark
@@ -605,157 +573,87 @@ function makeKeyboardLayoutStyles(config: Config): Collection {
 		};
 		styles[`color${index}Alt`] = altBackgroundStyle;
 	}
-	const registerKey = (key: KeyInfo, keyIndex: number, rowLength: number) => {
-		const isCharacter = key.action.length === 1;
-		const isAlphabet = /^[a-zA-Z]$/.test(key.action);
-		const name = key.name ?? key.action;
-		const action = parseAction(key.action, config.symbol);
-		const foregroundStyle: string[] = [];
-		if (key.image) {
-			const imageName = `${name}Image`;
-			const isCover = key.image.startsWith("cover_");
-			foregroundStyle.push(imageName);
-			styles[imageName] = {
-				buttonStyleType: "fileImage",
-				...(isCover
-					? { insets: { left: 2, right: 2, top: 2, bottom: 2 } }
-					: {}),
-				contentMode: "scaleAspectFit",
-				normalImage: { file: key.image, image: key.image },
-			};
-		} else if (action !== "space") {
-			// label
-			const labelName = `${name}Label`;
-			foregroundStyle.push(labelName);
-			if (isCharacter) {
-				styles[labelName] = {
-					...structuredClone(mainLabel),
-					text: key.label ?? key.action,
-				};
-			} else if (key.label && !materialIcons[key.label]) {
-				styles[labelName] = {
-					...structuredClone(mainLabel),
-					text: key.label,
-				};
-			} else {
-				styles[labelName] = {
-					...structuredClone(fnLabel),
-					systemImageName: systemImageName(key.label ?? key.action),
-				};
-			}
-		}
-		let swipeUpAction: Action | undefined;
-		if (key.keycap) {
-			const semantic = tonedKeyAppearance(key.keycap, key.action, config.dark);
-			const labelStyle = styles[`${name}Label`] as TextStyle;
-			labelStyle.normalColor = labelStyle.highlightColor =
-				semantic.ink.slice(1);
-			labelStyle.center = { y: 0.49 };
-			labelStyle.fontSize = 15;
-			const imageName = `${name}Keycap`;
-			const normal = keycapImageName(key, config.dark);
-			const pressed = keycapImageName(key, config.dark, true);
-			foregroundStyle.unshift(imageName);
-			styles[imageName] = {
-				buttonStyleType: "fileImage",
-				insets: { left: 2, right: 2, top: 2, bottom: 2 },
-				contentMode: "scaleToFill",
-				normalImage: { file: normal, image: normal },
-				highlightImage: { file: pressed, image: pressed },
-			};
-			// 中央字母放在不含字母的键面图片之上，保留原生上档状态。
-		}
-		let swipeDownAction: Action | undefined;
-		const repeatAction = key.hold
-			? parseAction(key.hold, config.symbol)
-			: undefined;
-		if (key.up || isAlphabet) {
-			const up = key.up ?? key.action.toUpperCase();
-			const swipeUpName = `${name}SwipeUp`;
-			if (!key.keycap) foregroundStyle.push(swipeUpName);
-			styles[swipeUpName] = {
-				...structuredClone(upSwipe),
-				text: key.upLabel ?? up,
-			};
-			swipeUpAction = parseAction(up, config.symbol);
-		}
-		if (key.down) {
-			const swipeDownName = `${name}SwipeDown`;
-			if (!key.keycap) foregroundStyle.push(swipeDownName);
-			styles[swipeDownName] = {
-				...structuredClone(downSwipe),
-				text: key.downLabel ?? key.down,
-			};
-			swipeDownAction = parseAction(key.down, config.symbol);
-		}
-		let backgroundStyle: string;
-		if (key.image?.startsWith("cover_")) {
-			backgroundStyle = "coverBackground";
-		} else if (isCharacter) {
-			if (isAlphabet && config.colorful) {
-				const specialCharacters = config.specialCharacters ?? "aeiou";
-				backgroundStyle = specialCharacters.includes(key.action)
-					? `color${keyIndex}Alt`
-					: `color${keyIndex}`;
-			} else {
-				backgroundStyle = "mainBackground";
-			}
-		} else {
-			backgroundStyle = "fnBackground";
-		}
-		if (key.keycap) {
-			backgroundStyle = `${name}SemanticBackground`;
-			styles[backgroundStyle] = {
-				...mainBackground,
-				normalColor: tonedKeyAppearance(
-					key.keycap,
-					key.action,
-					config.dark,
-				).background.slice(1),
-			};
-		}
-		const c: Cell = {
-			size: { width: key.width ?? `1/${rowLength}` },
-			backgroundStyle,
-			foregroundStyle,
-			action,
-			repeatAction,
-			swipeUpAction,
-			swipeDownAction,
-		};
-		if (isAlphabet) {
-			const shiftName = `${name}Shift`;
-			styles[shiftName] = {
-				...structuredClone(
-					key.keycap ? (styles[`${name}Label`] as TextStyle) : mainLabel,
-				),
-				text: key.action.toUpperCase(),
-			};
-			const foreground = [...c.foregroundStyle];
-			foreground[key.keycap ? 1 : 0] = shiftName;
-			c.uppercasedStateForegroundStyle = foreground;
-			c.capsLockedStateForegroundStyle = structuredClone(foreground);
-			c.uppercasedStateAction = parseAction(
-				key.action.toUpperCase(),
-				config.symbol,
-			);
-		}
-		styles[name] = c;
-	};
-
 	for (const row of config.keyInfos) {
 		for (const [keyIndex, key] of row.entries()) {
-			if (key.stack) {
-				for (const subKey of key.stack) {
-					registerKey(
-						{ ...subKey, width: key.width ?? `1/${row.length}` },
-						keyIndex,
-						row.length,
-					);
+			const isCharacter = key.action.length === 1;
+			const isAlphabet = /^[a-zA-Z]$/.test(key.action);
+			const name = key.name ?? key.action;
+			const action = parseAction(key.action, config.symbol);
+			const foregroundStyle: string[] = [];
+			if (action !== "space") {
+				// label
+				const labelName = `${name}Label`;
+				foregroundStyle.push(labelName);
+				if (isCharacter) {
+					styles[labelName] = {
+						...structuredClone(mainLabel),
+						text: key.label ?? key.action,
+					};
+				} else {
+					styles[labelName] = {
+						...structuredClone(fnLabel),
+						systemImageName: systemImageName(key.label ?? key.action),
+					};
+				}
+			}
+			let swipeUpAction: Action | undefined;
+			let swipeDownAction: Action | undefined;
+			if (key.up || isAlphabet) {
+				const up = key.up ?? key.action.toUpperCase();
+				const swipeUpName = `${name}SwipeUp`;
+				foregroundStyle.push(swipeUpName);
+				styles[swipeUpName] = {
+					...structuredClone(upSwipe),
+					text: key.upLabel ?? up,
+				};
+				swipeUpAction = parseAction(up, config.symbol);
+			}
+			if (key.down) {
+				const swipeDownName = `${name}SwipeDown`;
+				foregroundStyle.push(swipeDownName);
+				styles[swipeDownName] = {
+					...structuredClone(downSwipe),
+					text: key.downLabel ?? key.down,
+				};
+				swipeDownAction = parseAction(key.down, config.symbol);
+			}
+			let backgroundStyle: string;
+			if (isCharacter) {
+				if (isAlphabet && config.colorful) {
+					const specialCharacters = config.specialCharacters ?? "aeiou";
+					backgroundStyle = specialCharacters.includes(key.action)
+						? `color${keyIndex}Alt`
+						: `color${keyIndex}`;
+				} else {
+					backgroundStyle = "mainBackground";
 				}
 			} else {
-				registerKey(key, keyIndex, row.length);
+				backgroundStyle = "fnBackground";
 			}
+			const c: Cell = {
+				size: { width: key.width ?? `1/${row.length}` },
+				backgroundStyle,
+				foregroundStyle,
+				action,
+				swipeUpAction,
+				swipeDownAction,
+			};
+			if (isAlphabet) {
+				const shiftName = `${name}Shift`;
+				styles[shiftName] = {
+					...structuredClone(mainLabel),
+					text: key.action.toUpperCase(),
+				};
+				const foreground = [...c.foregroundStyle];
+				foreground[0] = shiftName;
+				c.uppercasedStateForegroundStyle = foreground;
+				c.capsLockedStateForegroundStyle = structuredClone(foreground);
+				c.uppercasedStateAction = parseAction(
+					key.action.toUpperCase(),
+					config.symbol,
+				);
+			}
+			styles[name] = c;
 		}
 	}
 	return styles;
@@ -832,9 +730,6 @@ function makeToolbar(
 	const pinyin: Cell = {
 		foregroundStyle: "pinyinImage",
 		action: { keyboardType: "pinyin" },
-		...(config.keymapMenu
-			? { swipeUpAction: { keyboardType: config.keymapMenu } }
-			: {}),
 		...cellBase,
 	};
 	const pinyinImage: SystemImageStyle = {
@@ -1047,10 +942,10 @@ function makeCandidates(
 		systemImageName: systemImageName("delete.left"),
 	};
 	const candidateContextMenu: CandidateContextMenu = [
-		{ name: "固定", action: { sendKeys: "Control+slash" } },
+		{ name: "固定", action: { sendKeys: "Control+semicolon" } },
 		{ name: "前移", action: { sendKeys: "Control+bracketleft" } },
 		{ name: "后移", action: { sendKeys: "Control+bracketright" } },
-		{ name: "加词", action: { sendKeys: "Control+period" } },
+		{ name: "加词", action: { sendKeys: "Control+apostrophe" } },
 		{ name: "重置", action: { sendKeys: "Control+backslash" } },
 	];
 	const values = {
@@ -1089,17 +984,7 @@ function makeKeyboardLayout(
 	};
 	const keyboardLayout: Layout = config.keyInfos.map((row) => {
 		return {
-			HStack: {
-				subviews: row.map((x) =>
-					x.stack
-						? {
-								VStack: {
-									subviews: x.stack.map((s) => ({ Cell: s.name ?? s.action })),
-								},
-							}
-						: { Cell: x.name ?? x.action },
-				),
-			},
+			HStack: { subviews: row.map((x) => ({ Cell: x.name ?? x.action })) },
 		};
 	});
 	return [keyboardLayout, keyboardStyle, styles];
@@ -1179,7 +1064,6 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 	const height = 256;
 	const panels = [false, true].map((dark, index) => {
 		const skin = makeHamsterSkin({ ...config, dark });
-		const keycaps = tonedKeycapImages(config, dark);
 		const parts = [
 			`<g transform="translate(${index * width},0)">`,
 			`<rect width="${width}" height="${header + height}" fill="${dark ? "#2c2c2c" : "#d1d1d1"}"/>`,
@@ -1190,73 +1074,32 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 			let x = 0;
 			const y = header + rowIndex * rowHeight;
 			for (const key of row) {
+				const cell = skin[key.name ?? key.action] as Cell;
 				const [numerator, denominator] = (key.width ?? `1/${row.length}`)
 					.split("/")
 					.map(Number);
 				const keyWidth = (width * numerator) / denominator;
-				if (key.keycap) {
-					const png = keycaps[keycapImageName(key, dark)];
-					const semantic = tonedKeyAppearance(key.keycap, key.action, dark);
-					const label = skin[`${key.name ?? key.action}Label`] as TextStyle;
+				const background = skin[
+					cell.backgroundStyle ?? "mainBackground"
+				] as GeometryStyle;
+				const color = background.normalColor.replace(/^#/, "");
+				parts.push(
+					`<rect x="${x + 2}" y="${y + 2}" width="${keyWidth - 4}" height="${rowHeight - 4}" rx="${background.cornerRadius}" fill="#${color}"/>`,
+				);
+				const foregrounds = Array.isArray(cell.foregroundStyle)
+					? cell.foregroundStyle
+					: [cell.foregroundStyle];
+				for (const reference of foregrounds) {
+					const style = skin[reference] as TextStyle | SystemImageStyle;
+					const center =
+						style.buttonStyleType === "text" ? style.center : undefined;
+					const text =
+						style.buttonStyleType === "text"
+							? style.text
+							: (iconLabels[key.label ?? key.action] ?? key.action);
 					parts.push(
-						`<image x="${x + 2}" y="${y + 2}" width="${keyWidth - 4}" height="${rowHeight - 4}" preserveAspectRatio="none" href="data:image/png;base64,${png.toString("base64")}"/>`,
+						`<text x="${x + keyWidth * (center?.x ?? 0.5)}" y="${y + rowHeight * (center?.y ?? 0.5)}" dy="0.35em" text-anchor="middle" font-size="${style.fontSize}" fill="#${style.normalColor.replace(/^#/, "")}">${escapeXml(text)}</text>`,
 					);
-					parts.push(
-						`<text x="${x + keyWidth / 2}" y="${y + rowHeight * (label.center?.y ?? 0.49)}" dy="0.35em" text-anchor="middle" font-size="${label.fontSize}" fill="${semantic.ink}">${key.action.toUpperCase()}</text>`,
-					);
-					x += keyWidth;
-					continue;
-				}
-				if (key.stack && key.stack.length > 0) {
-					const subHeight = (rowHeight - 4) / key.stack.length;
-					for (const [subIndex, subKey] of key.stack.entries()) {
-						const subY = y + 2 + subIndex * subHeight;
-						const subCell = skin[subKey.name ?? subKey.action] as Cell;
-						const background = skin[
-							subCell.backgroundStyle ?? "fnBackground"
-						] as GeometryStyle;
-						const color = background.normalColor.replace(/^#/, "");
-						parts.push(
-							`<rect x="${x + 2}" y="${subY + 1}" width="${keyWidth - 4}" height="${subHeight - 2}" rx="${background.cornerRadius}" fill="#${color}"/>`,
-						);
-						const foregrounds = Array.isArray(subCell.foregroundStyle)
-							? subCell.foregroundStyle
-							: [subCell.foregroundStyle];
-						for (const reference of foregrounds) {
-							const style = skin[reference] as TextStyle | SystemImageStyle;
-							const text =
-								style.buttonStyleType === "text"
-									? style.text
-									: (subKey.label ?? subKey.action);
-							parts.push(
-								`<text x="${x + keyWidth * 0.5}" y="${subY + subHeight * 0.5}" dy="0.35em" text-anchor="middle" font-size="13" font-weight="500" fill="#${style.normalColor.replace(/^#/, "")}">${escapeXml(text)}</text>`,
-							);
-						}
-					}
-				} else {
-					const cell = skin[key.name ?? key.action] as Cell;
-					const background = skin[
-						cell.backgroundStyle ?? "mainBackground"
-					] as GeometryStyle;
-					const color = background.normalColor.replace(/^#/, "");
-					parts.push(
-						`<rect x="${x + 2}" y="${y + 2}" width="${keyWidth - 4}" height="${rowHeight - 4}" rx="${background.cornerRadius}" fill="#${color}"/>`,
-					);
-					const foregrounds = Array.isArray(cell.foregroundStyle)
-						? cell.foregroundStyle
-						: [cell.foregroundStyle];
-					for (const reference of foregrounds) {
-						const style = skin[reference] as TextStyle | SystemImageStyle;
-						const center =
-							style.buttonStyleType === "text" ? style.center : undefined;
-						const text =
-							style.buttonStyleType === "text"
-								? style.text
-								: (iconLabels[key.label ?? key.action] ?? key.action);
-						parts.push(
-							`<text x="${x + keyWidth * (center?.x ?? 0.5)}" y="${y + rowHeight * (center?.y ?? 0.5)}" dy="0.35em" text-anchor="middle" font-size="${style.fontSize}" fill="#${style.normalColor.replace(/^#/, "")}">${escapeXml(text)}</text>`,
-						);
-					}
 				}
 				x += keyWidth;
 			}
@@ -1264,39 +1107,7 @@ export function makeHamsterSkinPreview(config: Omit<Config, "dark">): Buffer {
 		return [...parts, "</g>"].join("");
 	});
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${header + height}" font-family="sans-serif">${panels.join("")}</svg>`;
-	return encodeQuantizedPng(
-		new Resvg(svg, { fitTo: { mode: "zoom", value: 2 } }).render(),
-	);
-}
-
-// iCloud 展开目录可能含用户文件。只清理旧包中有记录、内容未被修改且新包已移除的文件。
-// 从磁盘枚举路径，不使用压缩包条目拼接待删除路径，也不跟随目录链接。
-function obsoleteSkinFiles(prefix: string, name: string, current: Zippable) {
-	const previous = join(prefix, `${name}.cskin`);
-	const folder = join(prefix, name);
-	if (!existsSync(previous) || !existsSync(folder)) return [];
-	if (!lstatSync(folder).isDirectory() || !lstatSync(previous).isFile())
-		throw new Error(`元书皮肤输出路径异常：${folder}`);
-	const candidates = new Map<string, string>();
-	function visit(directory: string, relative: string) {
-		for (const entry of readdirSync(directory, { withFileTypes: true })) {
-			const path = join(directory, entry.name);
-			const key = `${relative}/${entry.name}`;
-			if (entry.isDirectory()) visit(path, key);
-			else if (entry.isFile() && !Object.hasOwn(current, key))
-				candidates.set(key, path);
-		}
-	}
-	visit(folder, name);
-	if (!candidates.size) return [];
-	const old = unzipSync(readFileSync(previous), {
-		filter: (entry) => candidates.has(entry.name),
-	});
-	const stale: string[] = [];
-	for (const [key, path] of candidates) {
-		if (old[key] && readFileSync(path).equals(old[key])) stale.push(path);
-	}
-	return stale;
+	return new Resvg(svg, { fitTo: { mode: "zoom", value: 2 } }).render().asPng();
 }
 
 export function generateHamsterSkin(
@@ -1304,9 +1115,7 @@ export function generateHamsterSkin(
 	name: string,
 	keyboards: KeyboardCollection,
 ) {
-	mkdirSync(prefix, { recursive: true });
-	const staging = mkdtempSync(join(prefix, ".skin-source-"));
-	const folder = join(staging, name);
+	const folder = join(prefix, name);
 	mkdirSync(folder, { recursive: true });
 	const skinConfig = makeHamsterSkinConfig(name, keyboards);
 	writeFileSync(join(folder, "config.yaml"), dump(skinConfig), "utf8");
@@ -1314,66 +1123,11 @@ export function generateHamsterSkin(
 		const modeFolder = join(folder, dark ? "dark" : "light");
 		mkdirSync(modeFolder, { recursive: true });
 		for (const [key, config] of Object.entries(keyboards)) {
-			const content = dump(
-				makeHamsterSkin({
-					...config,
-					dark,
-					...(keyboards.keymaps ? { keymapMenu: "keymaps" } : {}),
-				}),
-				{ flowLevel: 2 },
-			);
+			const content = dump(makeHamsterSkin({ ...config, dark }), {
+				flowLevel: 2,
+			});
 			const fileName = join(modeFolder, `${key}.yaml`);
 			writeFileSync(fileName, content, "utf8");
-		}
-		const images = new Set(
-			Object.values(keyboards).flatMap((config) =>
-				config.keyInfos.flatMap((row) =>
-					row.flatMap((key) =>
-						key.stack
-							? key.stack.flatMap((s) => (s.image ? [s.image] : []))
-							: key.image
-								? [key.image]
-								: [],
-					),
-				),
-			),
-		);
-		const semanticImages = Object.assign(
-			{},
-			...Object.values(keyboards).map((config) =>
-				tonedKeycapImages(config, dark),
-			),
-		) as Record<string, Buffer>;
-		for (const name of Object.keys(semanticImages)) images.add(name);
-		if (images.size > 0) {
-			const resources = join(modeFolder, "resources");
-			mkdirSync(resources, { recursive: true });
-			for (const image of images) {
-				const source = image.startsWith("cover_")
-					? join(
-							coverDirectory,
-							dark ? "dark" : "light",
-							`${image.slice(6)}.png`,
-						)
-					: join(
-							keymapDirectory,
-							`${image}${dark && hasTonedDiagram(image) ? ".dark" : ""}.png`,
-						);
-				const png = semanticImages[image] ?? readFileSync(source);
-				const width = png.readUInt32BE(16);
-				const height = png.readUInt32BE(20);
-				writeFileSync(join(resources, `${image}.png`), png);
-				writeFileSync(
-					join(resources, `${image}.yaml`),
-					dump({
-						[image]: {
-							rect: { x: 0, y: 0, width, height },
-							insets: { top: 0, bottom: 0, left: 0, right: 0 },
-						},
-					}),
-					"utf8",
-				);
-			}
 		}
 	}
 	writeFileSync(
@@ -1381,33 +1135,17 @@ export function generateHamsterSkin(
 		makeHamsterSkinPreview(keyboards.pinyin),
 	);
 
-	// 与超越后端使用同一个 ZIP 库，统一 UTF-8 文件名，不依赖系统 zip 的代码页或版本。
-	// 每次新建压缩包，避免旧包残留已经删除的条目。
+	// 从输出目录打包，将所有皮肤文件放在压缩包内的同名文件夹中。
+	// 每次新建压缩包，避免 zip 更新旧包时残留已经删除的条目。
 	const temporary = mkdtempSync(join(prefix, ".skin-"));
 	try {
 		const archive = join(temporary, "skin.cskin");
-		const files: Zippable = {};
-		const collect = (directory: string, relative: string) => {
-			for (const entry of readdirSync(directory, { withFileTypes: true }).sort(
-				(a, b) => a.name.localeCompare(b.name, "en"),
-			)) {
-				if (entry.name.endsWith(".DS_Store")) continue;
-				const path = join(directory, entry.name);
-				const key = `${relative}/${entry.name}`;
-				if (entry.isDirectory()) collect(path, key);
-				else if (entry.isFile())
-					files[key] = [readFileSync(path), { mtime: new Date(2000, 0, 1) }];
-				else throw new Error(`皮肤暂存目录含有非常规文件：${path}`);
-			}
-		};
-		collect(folder, name);
-		writeFileSync(archive, zipSync(files, { level: 6 }));
-		const obsolete = obsoleteSkinFiles(prefix, name, files);
-		cpSync(folder, join(prefix, name), { recursive: true });
-		for (const path of obsolete) unlinkSync(path);
+		execFileSync("zip", ["-qrX", archive, name, "-x", "*.DS_Store"], {
+			cwd: prefix,
+			stdio: "pipe",
+		});
 		renameSync(archive, join(prefix, `${name}.cskin`));
 	} finally {
 		rmSync(temporary, { recursive: true, force: true });
-		rmSync(staging, { recursive: true, force: true });
 	}
 }

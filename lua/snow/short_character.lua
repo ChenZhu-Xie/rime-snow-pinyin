@@ -1,8 +1,7 @@
 -- 简码字让位过滤器
 -- 一简字和声笔字在自己的短码上优先，其他路径让出单字位置并保留候选。
 
-local snow = require "snow.snow"
-local profile = require "snow.runtime_profile"
+local snow = require "snow.extra_snow"
 local order = require "snow.shortcut_order"
 local shortcut_priority = require "snow.shortcut_priority"
 local short_codes_store = require "snow.short_codes"
@@ -14,7 +13,6 @@ local short_codes_store = require "snow.short_codes"
 ---@field user_dict LevelDb|nil
 ---@field user_dict_name string|nil
 ---@field postpone_sbb_in_standard boolean
----@field profile boolean
 ---@field shortcut_owners ShortcutOwners|nil
 
 local filter = {}
@@ -37,7 +35,6 @@ function filter.init(env)
   env.postpone_sbb_in_standard = config and config.get_bool
       and config:get_bool("translator/postpone_sbb_in_standard") or false
   env.short_codes, env.abb_codes, env.short_state = filter.load_codes(env)
-  env.profile = profile.enabled("SNOW_SHORT_PROFILE")
   local id = schema and schema.schema_id
   if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
     env.shortcut_owners = shortcut_priority.load(id)
@@ -114,13 +111,10 @@ function filter.func(translation, env)
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
   local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-  local started = env.profile and profile.start() or nil
-  local examined, accepted = 0, 0
   order.stream(translation, function(candidate)
     return filter.needs_postponing(candidate, input, context, env.short_codes, env.postpone_sbb_in_standard)
         or shortcut_owner_postponed(candidate, input, context, env)
   end, function(candidate)
-    if env.profile then examined = examined + 1 end
     local pinned = (candidate.comment or ""):find("📌", 1, true)
         or (candidate.comment or ""):find("📍", 1, true)
     -- 莲道三键内的非标准简词只保留唯一归属；长码仍只让位，标准四码原样保留；
@@ -138,23 +132,13 @@ function filter.func(translation, env)
           or utf8.len(candidate.text) > 2) then
       return false
     end
-    -- 同码长迁移：揉搓的三键简词归 rov；二键、标准四码与补辅不删候选。
-    local relocated_code = env.short_codes[candidate.text]
-    if candidate.text == "揉搓" and relocated_code == "rov" and input:len() == 3 and input ~= relocated_code
-        and (context:get_property("shape_status") == "initial_pair" or candidate.type == "initial_pair") then
-      return false
-    end
     -- 声辅辅的词长限制独立于让位；预建 SBB 候选与手动固顶放行，单字仍过滤。
     local wlen = utf8.len(candidate.text)
     local allow = not is_abb or pinned ~= nil
         or candidate.type == "sbb_word"
         or env.abb_codes[input] == true and wlen ~= nil and wlen >= 2 and wlen <= 4
-    if env.profile and allow then accepted = accepted + 1 end
     return allow
   end)
-  if env.profile then
-    profile.finish(started, "short_character profile examined=%d accepted=%d cpu_ms=", examined, accepted)
-  end
 end
 
 ---@param env ShortCharacterEnv

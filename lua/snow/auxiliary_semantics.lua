@@ -1,4 +1,3 @@
--- 由 scripts/generate-auxiliary-semantics.ts 根据 config/shenyun-21x*.json 生成，请勿手改。
 -- shape_keys_by_meaning：折、横、撇、竖、点；tone_keys_by_tone：一、二、三、四、轻；
 -- stroke_keys_by_stroke：横、竖、撇、点、折。
 

@@ -3,12 +3,18 @@
 -- 作为跨平台（桌面／手机）实时镜像与导出／导入交换文件，支持方案选项一键触发与
 -- translator/fixed_export_dir 自定义目录；每次导入前强制直接从当前 LevelDB 增量备份旧固顶。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local short_codes = require "snow.short_codes"
 
 local M = {}
 
-M.FORMAT_HEADER = "# snow-user-fixed v1"
+local legacy_header = "# snow-user-fixed v1"
+M.FORMAT_HEADER = "# snow-user-fixed v2"
+
+-- 候选之间仍以空格分隔，词内空白和百分号用十六进制转义。
+local function escape_word(word)
+  return (word:gsub("[%% %c]", function(c) return string.format("%%%02X", c:byte()) end))
+end
 
 ---@param entry string|string[]|nil
 ---@return string[]
@@ -179,7 +185,7 @@ M.desktop_path = M.exchange_path
 ---@param default_words string[]
 ---@param overrides { word: string, index: integer, epoch: integer }[]
 ---@return string[]
-local function compute_effective_list(default_words, overrides)
+function M.effective_list(default_words, overrides, trim)
   local phrases = {}
   for i, word in ipairs(default_words) do
     phrases[i] = word
@@ -190,14 +196,15 @@ local function compute_effective_list(default_words, overrides)
   end)
   local max_index = #phrases
   for _, item in ipairs(overrides) do
-    if item.index == 0 then
+    if item.index >= 0 then
       for i = 1, #phrases do
         if phrases[i] == item.word then
           phrases[i] = snow.placeholder
           break
         end
       end
-    elseif item.index >= 1 then
+    end
+    if item.index >= 1 then
       phrases[item.index] = item.word
       if item.index > max_index then max_index = item.index end
     end
@@ -205,6 +212,7 @@ local function compute_effective_list(default_words, overrides)
   for i = 1, max_index do
     if not phrases[i] then phrases[i] = snow.placeholder end
   end
+  if not trim then return phrases end
   -- 去掉末尾多余占位符；若整槽被清空屏蔽，保留单个 ∅ 表达显式取消默认固顶。
   while #phrases > 1 and phrases[#phrases] == snow.placeholder do
     phrases[#phrases] = nil
@@ -273,8 +281,9 @@ function M.serialize(env)
   local count = 0
   for _, code in ipairs(codes) do
     local default_words = split_words(env.dict and env.dict[code])
-    local effective = compute_effective_list(default_words, grouped[code])
+    local effective = M.effective_list(default_words, grouped[code], true)
     if #effective > 0 and not same_list(effective, default_words) then
+      for i, word in ipairs(effective) do effective[i] = escape_word(word) end
       lines[#lines + 1] = code .. "\t" .. table.concat(effective, " ")
       count = count + 1
     end
@@ -296,7 +305,7 @@ function M.parse(content, expected_schema)
   end
   content = content:gsub("\r\n", "\n"):gsub("\r", "\n")
 
-  local header_ok = false
+  local header_ok, legacy = false, false
   local schema_found = nil
   local seen_codes = {}
   ---@type { code: string, words: string[] }[]
@@ -309,7 +318,8 @@ function M.parse(content, expected_schema)
       goto continue
     end
     if not header_ok then
-      if trimmed ~= M.FORMAT_HEADER then
+      legacy = trimmed == legacy_header
+      if not legacy and trimmed ~= M.FORMAT_HEADER then
         return nil, "缺少合法文件头（须为 " .. M.FORMAT_HEADER .. "）"
       end
       header_ok = true
@@ -335,7 +345,14 @@ function M.parse(content, expected_schema)
     seen_codes[code] = true
     local words = {}
     for token in rhs:gmatch("[^%s]+") do
-      words[#words + 1] = token
+      local word = token
+      if not legacy then
+        word = token:gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
+        if word:find("%c") or escape_word(word) ~= token then
+          return nil, string.format("第 %d 行候选转义无效", line_no)
+        end
+      end
+      words[#words + 1] = word
     end
     if #words == 0 or #words > snow.MAX_INDEX then
       return nil, string.format("第 %d 行候选数量非法（需 1..%d）", line_no, snow.MAX_INDEX)

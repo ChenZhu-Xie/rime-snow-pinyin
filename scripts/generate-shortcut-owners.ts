@@ -1,74 +1,41 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { connectorShortcutPlan } from "./lib/connector-shortcuts";
-import { rootPath } from "./lib/paths";
-const check = process.argv.includes("--check");
-const schemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
-const only = process.argv.find((arg) => arg.startsWith("--schema="))?.slice(9);
-if (only && !schemas.includes(only)) throw new Error(`Unknown schema ${only}`);
-const pending = new Map<string, string>();
-const dir = rootPath("lua/snow/shortcut_owners");
-for (const schema of schemas.filter((schema) => !only || only === schema)) {
-	const ones = new Map<string, string>(),
-		reserved = new Set<string>();
+import { readFileSync } from "node:fs";
+import { rootPath, writeOutput } from "./lib/paths";
+import { readShortcuts } from "./lib/shortcut-data";
+import { extraSchemas } from "./lib/runtime-assets";
+
+// 固顶表是二简、声声辅、声辅辅简词的唯一来源。21×26 另有非固顶的短码。
+for (const schema of extraSchemas) {
+	const entries = new Map<string, string>();
 	let section = "";
 	for (const line of readFileSync(
-		rootPath(`${schema}.fixed.txt`),
+		rootPath(schema + ".fixed.txt"),
 		"utf8",
-	).split(/\r?\n/u)) {
-		if (line.startsWith("#")) {
-			section = line.slice(1).trim();
+	).split(/\r?\n/)) {
+		if (line.startsWith("#")) section = line.slice(1).trim();
+		if (
+			!["二简词", "声声辅简词", "630"].includes(section) ||
+			!line.includes("\t")
+		)
 			continue;
-		}
-		if (!line.includes("\t")) continue;
 		const [code, value] = line.split("\t");
-		if (code.length === 1) ones.set(code, value.split(" ")[0]);
-		if (["单字", "字母"].includes(section)) reserved.add(code);
+		const word = value.split(" ")[0];
+		if ([...word].length > 1) entries.set(code, word + "\t3");
 	}
-	const plan = connectorShortcutPlan(schema, ones, reserved);
-	const content =
-		plan.selected.map((e) => `${e.code}\t${e.word}\t${e.cost}`).join("\n") +
-		"\n";
-	const connectionDir = rootPath("lua/snow/connector_firsts");
-
-	const firsts = [...plan.connectorFirsts.values()].sort((a, b) =>
-		a.code.localeCompare(b.code),
-	);
-	const firstsFile = `${connectionDir}/${schema}.txt`;
-	const firstsContent =
-		firsts.map((entry) => `${entry.code}\t${entry.word}`).join("\n") + "\n";
-	if (
-		readFileSync(firstsFile, "utf8").replaceAll("\r\n", "\n") !== firstsContent
-	)
-		throw new Error(
-			`${schema}: connector first choices stale, run bun scripts/generate-connectors.ts --schema=${schema}`,
-		);
-
-	const file = `${dir}/${schema}.txt`;
-	if (check) {
-		if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== content)
-			throw new Error(`${schema}: shortcut owners stale`);
-	} else pending.set(file, content);
-	console.log(
+	const extended = ["snow_hepin", "snow_hedao", "snow_huandao"].includes(
 		schema,
-		JSON.stringify(
-			Object.fromEntries(
-				["direct", "connector", "SS", "SSB", "SSBB", "SBS", "multi"].map(
-					(r) => [r, plan.selected.filter((e) => e.route === r).length],
-				),
-			),
-		),
-		"unassigned",
-		plan.empty.length,
-		"connection firsts",
-		firsts.length,
-		"unavoidable aliases",
-		firsts.length - new Set(firsts.map((entry) => entry.word)).size,
 	);
-	Bun.gc(true);
-}
-
-// 全部选中方案的连接首选校验通过后才更新归属表。
-if (pending.size) {
-	mkdirSync(dir, { recursive: true });
-	for (const [file, content] of pending) writeFileSync(file, content);
+	if (extended) {
+		for (const [code, value] of readShortcuts("shortcut-extras.tsv", schema)) {
+			if (entries.has(code) || !/[234]$/.test(value))
+				throw new Error(schema + " 简码冲突或代价无效 " + code);
+			entries.set(code, value.slice(0, -1) + "\t" + value.slice(-1));
+		}
+	}
+	const rows = [...entries].sort(
+		extended ? ([a], [b]) => a.localeCompare(b) : undefined,
+	);
+	writeOutput(
+		rootPath("lua/snow/shortcut_owners", schema + ".txt"),
+		rows.map(([key, value]) => key + "\t" + value).join("\n") + "\n",
+	);
 }

@@ -1,7 +1,7 @@
 -- 声声空桶提示过滤器
 -- 一级固顶候选之后逐桶提示二字词，再保留原生单字的频率顺序。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local hints = require "snow.shenyun_hints"
 local auxiliary_hint = require "snow.auxiliary_hint"
 local shortcut_priority = require "snow.shortcut_priority"

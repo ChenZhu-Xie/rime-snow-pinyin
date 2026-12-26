@@ -1,28 +1,18 @@
-// 五套 21×21 的静态单字 [ 路由；21×26 继续使用原有连接索引。
-import {
-	createReadStream,
-	mkdirSync,
-	readFileSync,
-	writeFileSync,
-} from "node:fs";
+// 三套 21×21 的静态单字 [ 路由；21×26 继续使用原有连接索引。
+import { createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import {
-	pronunciationCodes,
-	type BenchmarkSchemeId,
-} from "./lib/benchmark-schemes";
+import { pronunciationCodes, type SchemeId } from "./lib/extra-codes";
 import { readDictionary } from "./lib/dictionary";
 import { rootPath } from "./lib/paths";
 
-export const bracketSchemas: Record<string, BenchmarkSchemeId> = {
+export const bracketSchemas: Record<string, SchemeId> = {
 	snow_landao: "oc21-shape",
 	snow_lanpin: "oc21-tone",
 	snow_liandao: "liandao",
-	snow_jiandao: "classic-shape",
-	snow_sanpin: "classic-tone",
 };
 
 export function bracketSingleCodes(
-	id: BenchmarkSchemeId,
+	id: SchemeId,
 	character: string,
 	reading: string,
 ) {
@@ -35,20 +25,10 @@ export function bracketSingleCodes(
 }
 
 if (import.meta.main) {
-	const check = process.argv.includes("--check");
-	const only = process.argv
-		.find((arg) => arg.startsWith("--schema="))
-		?.slice(9);
-	if (only && !bracketSchemas[only]) throw new Error(`Unknown schema ${only}`);
 	const directory = rootPath("lua/snow/brackets");
-	if (!check) mkdirSync(directory, { recursive: true });
-	const write = (name: string, content: string) => {
-		const path = `${directory}/${name}.txt`;
-		if (check) {
-			if (readFileSync(path, "utf8").replaceAll("\r\n", "\n") !== content)
-				throw new Error(`Regenerate ${name}`);
-		} else writeFileSync(path, content);
-	};
+	mkdirSync(directory, { recursive: true });
+	const write = (name: string, content: string) =>
+		writeFileSync(directory + "/" + name + ".txt", content);
 	const words = new Map<string, number>();
 	for (const dict of ["base", "ext", "tencent", "user"]) {
 		for await (const line of createInterface({
@@ -82,7 +62,6 @@ if (import.meta.main) {
 	);
 	const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 	for (const [schema, id] of Object.entries(bracketSchemas)) {
-		if (only && schema !== only) continue;
 		const records = new Map<string, Set<string>>();
 		for (const [character, reading] of characters) {
 			if (

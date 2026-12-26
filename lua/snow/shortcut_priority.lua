@@ -1,7 +1,7 @@
 -- 二字及多字简词首选分工
 -- 普通简词只在非标准路径分工；易记高频白名单可让标准路径让位，不修改权重。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local order = require "snow.shortcut_order"
 local short_codes = require "snow.short_codes"
 local filter = {}

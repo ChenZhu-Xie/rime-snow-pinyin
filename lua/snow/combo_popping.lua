@@ -2,7 +2,6 @@
 -- 由于 Rime chord_composer 的特殊性，不能复用串击的顶功处理器
 
 local snow = require "snow.snow"
-local dispatch = require "snow.dispatch"
 
 local processor = {}
 
@@ -30,7 +29,6 @@ end
 ---@param key_event KeyEvent
 ---@param env ComboPoppingEnv
 function processor.func(key_event, env)
-  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   local incoming = utf8.char(key_event.keycode)
   local context = env.engine.context
   local buffered = context:get_option("buffered")
@@ -45,11 +43,21 @@ function processor.func(key_event, env)
       return snow.kAccepted
     elseif incoming == "i" or incoming == "o" then -- 在完整音节后面出现 i，表示标点符号
       -- 这是下一组并击的第一个合成按键，输入统计已经把这组并击记下了，要转给下一个词
-      dispatch.confirm(context, buffered, 1)
+      snow.handover = 1
+      context:confirm_current_selection()
+      if not buffered then
+        context:commit()
+      end
+      snow.handover = nil
       return incoming == "i" and snow.kNoop or snow.kAccepted
     elseif rime_api.regex_match(incoming, "[a-z]") then
       if env.active and context:get_option("popping") then
-        dispatch.confirm(context, buffered, 1)
+        snow.handover = 1
+        context:confirm_current_selection()
+        if not buffered then
+          context:commit()
+        end
+        snow.handover = nil
       else
         env.active = true
       end

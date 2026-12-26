@@ -1,8 +1,8 @@
 -- 单字补辅排序过滤器
 -- 完整辅码优先于前缀补全，有辅码记录的匹配优先于无记录放行；不删除候选。
 
-local snow = require "snow.snow"
-local bihua = require "snow.bihua"
+local snow = require "snow.extra_snow"
+local bihua = require "snow.extra_bihua"
 local semantics = require "snow.auxiliary_semantics"
 
 ---@class SingleAuxiliaryPriorityEnv: BihuaEnv
@@ -25,7 +25,7 @@ function filter.init(env)
   env.shape_mode = env.schema_id == "snow_landao" or env.schema_id == "snow_jiandao"
       or env.schema_id == "snow_liandao" or env.schema_id == "snow_hedao" or env.schema_id == "snow_huandao"
   if env.shape_mode then
-    env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_landao_chaifen")
+    env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_jiandao_chaifen")
     env.mapping_path = rime_api.get_user_data_dir() .. "/lua/snow/"
       .. (config:get_string("translator/shape_mapping") or "radical_jiandao.txt")
     env.mapping = snow.acquire_tsv and snow.acquire_tsv(env.mapping_path) or snow.table_from_tsv(env.mapping_path)

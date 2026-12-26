@@ -3,7 +3,6 @@
 -- 根据当前编码和新输入的按键来决定是否将当前编码或其一部分的首选顶上屏
 
 local snow = require "snow.snow"
-local dispatch = require "snow.dispatch"
 
 local processor = {}
 
@@ -24,7 +23,6 @@ local strategies = {
 ---@class PoppingEnv: Env
 ---@field popping PoppingConfig[]
 ---@field auto_select_pattern string
----@field period_is_code boolean
 ---@field option_connection Connection
 ---@field commit_connection Connection
 
@@ -42,8 +40,6 @@ function processor.init(env)
     end
   end)
   local config = env.engine.schema.config
-  local alphabet = config:get_string("speller/alphabet") or ""
-  env.period_is_code = alphabet:find(".", 1, true) ~= nil
   local popping_config = config:get_list("speller/popping")
   if not popping_config then
     return
@@ -72,21 +68,9 @@ function processor.init(env)
   env.auto_select_pattern = config:get_string("speller/auto_select_pattern") or ""
 end
 
-local function forward(env, context, key_event, buffered)
-  env.engine:process_key(key_event)
-  if not buffered then
-    local new_input = snow.current(context) or ""
-    if rime_api.regex_match(new_input, env.auto_select_pattern) then
-      context:confirm_current_selection()
-      context:commit()
-    end
-  end
-end
-
 ---@param key_event KeyEvent
 ---@param env PoppingEnv
 function processor.func(key_event, env)
-  if not dispatch.valid_code(key_event.keycode) then return snow.kNoop end
   if snow.redispatching then
     return snow.kNoop
   end
@@ -124,7 +108,7 @@ function processor.func(key_event, env)
   end
   -- Rime 有一个 bug，在按句号键之后的那个字词的编码的会有一个隐藏的 "."
   -- 这导致顶功判断失败，所以先屏蔽了。但是这个对用 "." 作为编码的方案会有影响
-  if input == "." and not env.period_is_code then
+  if input == "." then
     context:pop_input(1)
     input = snow.current(context)
     if not input then
@@ -165,7 +149,12 @@ function processor.func(key_event, env)
     -- 如果当前有候选，则执行顶屏；否则顶功失败，继续执行下一个规则
     if context:has_menu() then
       -- 非缓冲时 _auto_commit 已开，confirm 这一步就会上屏
-      dispatch.confirm(context, buffered, 1 + (rule.prefix and input:len() - rule.prefix or 0))
+      snow.handover = 1 + (rule.prefix and input:len() - rule.prefix or 0)
+      context:confirm_current_selection()
+      if not buffered then
+        context:commit()
+      end
+      snow.handover = nil
       success = true
     end
     if rule.prefix then
@@ -189,7 +178,16 @@ function processor.func(key_event, env)
   elseif with_punct and map[key_event.keycode] then
     key_event = KeyEvent(utf8.char(map[key_event.keycode]))
   end
-  dispatch.forward(forward, env, context, key_event, buffered)
+  snow.redispatching = true
+  env.engine:process_key(key_event)
+  if not buffered then
+    local new_input = snow.current(context) or ""
+    if rime_api.regex_match(new_input, env.auto_select_pattern) then
+      context:confirm_current_selection()
+      context:commit()
+    end
+  end
+  snow.redispatching = false
   return snow.kAccepted
 end
 

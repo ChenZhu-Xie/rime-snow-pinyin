@@ -1,7 +1,7 @@
 -- 词长直选处理器
 -- 四主码阶段按指定类别选择最终候选；保留原生学习、缓冲与上屏统计。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local vacancy = require "snow.vacancy"
 
 ---@class SelectWordLengthEnv: Env

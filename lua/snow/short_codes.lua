@@ -2,7 +2,7 @@
 -- 合并静态 fixed.txt 与 LevelDB user_dict 覆盖，按版本号 O(1) 复用，
 -- 让声辅单字（2 码）与声辅辅简词（3 码）在手动固顶／取消固顶／替换后即时联动让位与恢复。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 
 local M = {}
 

@@ -6,7 +6,7 @@
 -- shape_input 中，不进入 context.input，不能据此推断键道候选的实际形码顺序。
 -- 四拼、清韵、一拼则复用 Rime 原生音节边界；各方案均由此处理器提供物理循环移动。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local dispatch = require "snow.dispatch"
 local vacancy = require "snow.vacancy"
 

@@ -8,13 +8,15 @@ import {
 	readdirSync,
 	readFileSync,
 	readlinkSync,
+	realpathSync,
+	statSync,
 	renameSync,
 	rmSync,
 	symlinkSync,
 	unlinkSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { Glob } from "bun";
 import { ROOT } from "./lib/paths";
 import { prepareRuntimeAssets } from "./lib/runtime-assets";
@@ -64,8 +66,7 @@ const FILE_PATTERNS = [
 	"snow_*.dict.yaml",
 	"snow_*.fixed.txt",
 	"snow_liandao_common.yaml",
-	"snow_schema_menu_default_patch.yaml",
-	"snow_upstream_keys.yaml",
+	"snow_extra_common.yaml",
 	"snow_shenyun_common.yaml",
 ];
 
@@ -90,7 +91,26 @@ function pairs(): { src: string; dest: string }[] {
 	const list: { src: string; dest: string }[] = [];
 	const add = (src: string, dest: string) => {
 		// Windows 可把仓库本身设为小狼毫用户目录；此时不得把源文件链接给自己。
-		if (resolve(src) !== resolve(dest)) list.push({ src, dest });
+		if (resolve(src) === resolve(dest)) return;
+		// 用户目录或 lua 目录本身可能是指向仓库的软链或 Windows 联接。
+		// 比较父目录的身份，保留正常的目标文件软链以便 unlink 还原。
+		const parent = statSync(dirname(dest), { throwIfNoEntry: false });
+		if (
+			parent &&
+			join(realpathSync(dirname(src)), basename(src)) ===
+				join(realpathSync(dirname(dest)), basename(dest))
+		)
+			return;
+		if (parent) {
+			const sourceParent = statSync(dirname(src));
+			if (
+				parent.dev === sourceParent.dev &&
+				parent.ino === sourceParent.ino &&
+				basename(src) === basename(dest)
+			)
+				return;
+		}
+		list.push({ src, dest });
 	};
 	for (const file of [...glob.scanSync(ROOT)].sort()) {
 		add(join(ROOT, file), join(USER_DIR, file));

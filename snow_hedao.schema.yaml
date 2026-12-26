@@ -21,14 +21,10 @@ schema:
     - snow_pinyin
     - radical_pinyin
     - snow_bihua
-    - snow_landao_chaifen
+    - snow_jiandao_chaifen
 
 shenyun_options:
   auxiliary: shape
-
-keymap:
-  key: e
-  image: snow_hedao.svg
 
 __patch:
   - sbs_tone_patch

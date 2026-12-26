@@ -8,11 +8,10 @@
 -- 冰雪鹮道复用路由，通过配置使用带调布局与形辅 21/12/42。
 
 local bounded_cache = require "snow.bounded_cache"
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 local lifecycle = require "snow.component_lifecycle"
-local profile = require "snow.runtime_profile"
 local shape_completion = require "snow.shape_completion"
-local bihua = require "snow.bihua"
+local bihua = require "snow.extra_bihua"
 local vacancy = require "snow.vacancy"
 local auxiliary_semantics = require "snow.auxiliary_semantics"
 local auxiliary_hint = require "snow.auxiliary_hint"
@@ -27,7 +26,6 @@ local shenyun_semantics = auxiliary_semantics["21x26"]
 local translator = {}
 
 ---@class ShenyunEnv: BihuaEnv
----@field profile_remaining integer|nil
 ---@field translator Translator
 ---@field sbs_translator Translator|nil
 ---@field vacancy_translator Translator
@@ -580,7 +578,6 @@ end
 
 ---@param env ShenyunEnv
 local function initialize(env)
-  env.profile_remaining = profile.enabled("SNOW_APPEND_PROFILE") and 12 or 0
   local config = env.engine.schema.config
   env.translator = Component.Translator(env.engine, "shenyun", "script_translator")
   env.sbs_translator = Component.Translator(env.engine, "shenyun_sbs", "script_translator")
@@ -597,7 +594,7 @@ local function initialize(env)
   env.vacancy_projection = Projection(config:get_list("vacancy/canonical_format") or {})
   env.memory = Memory(env.engine, env.engine.schema, "shenyun")
   env.pinyin = ReverseLookup("snow_pinyin")
-  local shape_elements = config:get_string("translator/shape_elements") or "snow_landao_chaifen"
+  local shape_elements = config:get_string("translator/shape_elements") or "snow_jiandao_chaifen"
   env.shape_elements = ReverseLookup(shape_elements)
   local shape_mapping = config:get_string("translator/shape_mapping") or "radical_jiandao.txt"
   local mapping_path = rime_api.get_user_data_dir() .. "/lua/snow/" .. shape_mapping
@@ -626,15 +623,12 @@ end
 ---@param segment Segment
 ---@param env ShenyunEnv
 function translator.func(input, segment, env)
-  local profiling = (env.profile_remaining or 0) > 0
-  if profiling then env.profile_remaining = env.profile_remaining - 1 end
   ---@type ShenyunStream[]
   local streams = {}
   local internal_query = env.engine.context:get_property("snow_append_query") == "1"
   ---@type table<string, UserPhraseWeight>
   local learned_cache = {}
   for _, route in ipairs(routes_for(input, segment, env)) do
-    local profile_start = profiling and profile.start() or nil
     local native = route.family == "SBS" and env.sbs_translator or env.translator
     ---@type Translation|nil
     local translation
@@ -685,9 +679,6 @@ function translator.func(input, segment, env)
       if advance(stream, env) then
         table.insert(streams, stream)
       end
-    end
-    if profiling then
-      profile.finish(profile_start, "append_shi profile shenyun family=%s init_cpu_ms=", route.family)
     end
   end
   ---@type table<string, boolean>

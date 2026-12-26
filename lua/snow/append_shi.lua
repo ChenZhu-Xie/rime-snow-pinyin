@@ -1,6 +1,6 @@
 -- 单音节的「×是」自适应上屏，直接合并系统词索引与实时用户词。
-local snow = require "snow.snow"
-local fix = require "snow.fix"
+local snow = require "snow.extra_snow"
+local fix = require "snow.extra_fix"
 
 local append = {}
 

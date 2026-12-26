@@ -6,8 +6,7 @@
 		"useIgnoreFile": false
 	},
 	"files": {
-		"ignoreUnknown": false,
-		"includes": ["**", "!vendor/keymap-link-colors.js"]
+		"ignoreUnknown": false
 	},
 	"formatter": {
 		"enabled": true,

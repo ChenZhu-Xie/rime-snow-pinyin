@@ -16,7 +16,6 @@ engine:
   processors:
     - ascii_composer
     - recognizer
-    - lua_processor@*snow.ascii_guard
     - key_binder
     - lua_processor@*snow.popping
     - speller
@@ -33,7 +32,7 @@ engine:
   translators:
     - punct_translator
     - lua_translator@*snow.yingpin
-    - lua_translator@*snow.history*translator
+    - history_translator
   filters:
     - uniquifier
     - simplifier

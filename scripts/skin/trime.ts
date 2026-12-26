@@ -1,15 +1,8 @@
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { hasTonedDiagram } from "../lib/toned-colors";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { dump } from "js-yaml";
 import { qwerty } from "./layouts";
 import { rainbow } from "./palette";
-import {
-	keycapImageName,
-	tonedKeyAppearance,
-	tonedKeycapImages,
-} from "./toned-keycaps";
 import type { Config, KeyboardCollection } from "./types";
 
 // 同文主题中本生成器使用的配置项；颜色可引用 preset_color_schemes 中的名称。
@@ -33,7 +26,6 @@ export interface TrimePresetKey {
 
 export interface TrimeKey {
 	click: string;
-	key_text_size?: number;
 	width: number;
 	swipe_up?: string;
 	swipe_down?: string;
@@ -116,18 +108,6 @@ export interface TrimeSkin {
 }
 
 const author = "谭淞宸 <i@tansongchen.com>";
-const keymapDirectory = join(
-	dirname(fileURLToPath(import.meta.url)),
-	"../../lua/snow/keymaps",
-);
-function hasThemeVariants(image: string) {
-	return image.startsWith("cover_") || hasTonedDiagram(image);
-}
-
-const coverDirectory = join(
-	dirname(fileURLToPath(import.meta.url)),
-	"../data/keymap-covers",
-);
 
 // 用 send 发送符号键，让 Rime 处理中文标点和顶功；symbol 键盘才直接上屏。
 const symbolKeys: Record<string, string> = {
@@ -167,7 +147,6 @@ const symbolKeys: Record<string, string> = {
 };
 
 const actions: Record<string, TrimePresetKey> = {
-	"#空操作": { label: "" },
 	space: { label: " ", send: "space" },
 	backspace: { label: "⌫", send: "BackSpace", repeatable: true },
 	enter: { label: "↵", send: "Return" },
@@ -270,33 +249,6 @@ function makeKeyboard(
 	};
 	for (const row of config.keyInfos) {
 		for (const [index, key] of row.entries()) {
-			if (key.stack && key.stack.length >= 2) {
-				const top = key.stack[0];
-				const bottom = key.stack[1];
-				const [numerator, denominator] = (key.width ?? `1/${row.length}`)
-					.split("/")
-					.map(Number);
-				const width = (100 * numerator) / denominator;
-				if (!Number.isFinite(width) || width <= 0 || width > 100) {
-					throw new Error(`无效的同文按键宽度：${key.width}`);
-				}
-				const click = addAction(top.action, top.label);
-				const swipe_up = addAction(top.action, top.label);
-				const swipe_down = addAction(bottom.action, bottom.label);
-				const rendered: TrimeKey = {
-					click,
-					width,
-					swipe_up,
-					label_symbol: top.label,
-					swipe_down,
-					hint: bottom.label,
-					long_click: swipe_down,
-					key_back_color: "fn_back",
-					hilited_key_back_color: "fn_hilited",
-				};
-				keys.push(rendered);
-				continue;
-			}
 			const isAlphabet = /^[a-z]$/.test(key.action);
 			const isCharacter = key.action.length === 1;
 			const up = key.up ?? (isAlphabet ? key.action.toUpperCase() : undefined);
@@ -309,12 +261,6 @@ function makeKeyboard(
 			}
 			let background = isCharacter ? "key_back_color" : "fn_back";
 			let highlight = isCharacter ? "hilited_key_back_color" : "fn_hilited";
-			if (key.image) {
-				background = hasThemeVariants(key.image)
-					? `diagram_${key.image}`
-					: `${key.image}.png`;
-				highlight = background;
-			}
 			if (isAlphabet && config.colorful) {
 				if (index >= rainbow.length) throw new Error("七色键盘不能超过七列");
 				const special = (config.specialCharacters ?? "aeiou").includes(
@@ -325,9 +271,7 @@ function makeKeyboard(
 			}
 			// 图标名称仅供元书输入法使用，同文采用动作自带的文字或通用符号。
 			const label =
-				isCharacter || key.action.startsWith("*") || key.action.startsWith("!")
-					? key.label
-					: undefined;
+				isCharacter || key.action.startsWith("*") ? key.label : undefined;
 			const click = addAction(key.action, label);
 			const rendered: TrimeKey = {
 				click,
@@ -335,10 +279,6 @@ function makeKeyboard(
 				key_back_color: background,
 				hilited_key_back_color: highlight,
 			};
-			if (key.image) {
-				rendered.key_text_color = "#00000000";
-				rendered.hilited_key_text_color = "#00000000";
-			}
 			if (up) {
 				rendered.swipe_up = addAction(up, key.upLabel);
 				rendered.label_symbol =
@@ -348,8 +288,8 @@ function makeKeyboard(
 				rendered.swipe_down = addAction(key.down, key.downLabel);
 				rendered.hint = key.downLabel ?? presetKeys[rendered.swipe_down].label;
 			}
-			// 长按默认补充上滑功能；需要独立长按动作时显式覆盖。
-			rendered.long_click = key.hold ? addAction(key.hold) : rendered.swipe_up;
+			// 长按补充上滑功能，也让 Shift 的长按行为有实际绑定。
+			rendered.long_click = rendered.swipe_up;
 			if (!config.label) {
 				// 保留动作标签：同文在中文 Shift 状态下还用它生成大写文本。
 				rendered.key_text_color = "#00000000";
@@ -357,17 +297,6 @@ function makeKeyboard(
 				rendered.key_symbol_color = "#00000000";
 				rendered.hilited_key_symbol_color = "#00000000";
 				if (key.action === "shift") presetKeys[click].label = " ";
-			}
-			if (key.keycap) {
-				rendered.key_text_size = 15;
-				const id = `semantic_${key.keycap}_${key.action}`;
-				rendered.key_back_color = `${id}_back`;
-				rendered.hilited_key_back_color = `${id}_pressed`;
-				rendered.key_text_color = `${id}_ink`;
-				rendered.hilited_key_text_color = `${id}_ink`;
-				rendered.key_symbol_color = rendered.hilited_key_symbol_color =
-					"#00000000";
-				rendered.hint = rendered.label_symbol = "";
 			}
 			keys.push(rendered);
 		}
@@ -434,29 +363,6 @@ export function makeTrimeSkin(
 			],
 		},
 	};
-	const colorSchemes = {
-		default: makeColorScheme(false),
-		dark: makeColorScheme(true),
-	};
-	for (const [mode, scheme] of Object.entries(colorSchemes))
-		for (const config of Object.values(allKeyboards))
-			for (const key of config.keyInfos.flat().filter((key) => key.keycap)) {
-				const dark = mode === "dark";
-				const id = `semantic_${key.keycap}_${key.action}`;
-				scheme[`${id}_back`] = `${keycapImageName(key, dark)}.png`;
-				scheme[`${id}_pressed`] = `${keycapImageName(key, dark, true)}.png`;
-				scheme[`${id}_ink`] = tonedKeyAppearance(
-					key.keycap!,
-					key.action,
-					dark,
-				).ink;
-			}
-	for (const [mode, scheme] of Object.entries(colorSchemes))
-		for (const config of Object.values(allKeyboards))
-			for (const key of config.keyInfos.flat())
-				if (key.image && hasThemeVariants(key.image))
-					scheme[`diagram_${key.image}`] =
-						`${key.image}${mode === "dark" ? "_dark" : ""}.png`;
 	const presetKeys: Record<string, TrimePresetKey> = {
 		menu_keyboard: {
 			label: "菜单",
@@ -516,12 +422,7 @@ export function makeTrimeSkin(
 	const buttons = [
 		makeButton("Snow_hide", "ic@keyboard_close", 6),
 		makeButton("Snow_keyboard_alphabetic", "ABC", 5),
-		{
-			...makeButton("Snow_keyboard_pinyin", "中", 4),
-			...(allKeyboards.keymaps
-				? { long_press_action: "Snow_keyboard_keymaps" }
-				: {}),
-		},
+		makeButton("Snow_keyboard_pinyin", "中", 4),
 		makeButton("Snow_keyboard_editor", "ic@cursor_text", 3),
 		makeButton("Snow_clipboard", "ic@clipboard", 2),
 		makeButton("Snow_phrase", "ic@format_quote_close", 1),
@@ -563,7 +464,10 @@ export function makeTrimeSkin(
 		},
 		android_keys: { __include: "trime:/android_keys" },
 		fallback_colors: { candidate_text_color: "text_color" },
-		preset_color_schemes: colorSchemes,
+		preset_color_schemes: {
+			default: makeColorScheme(false),
+			dark: makeColorScheme(true),
+		},
 		preset_keys: presetKeys,
 		preset_keyboards: presetKeyboards,
 	};
@@ -576,43 +480,6 @@ export function generateTrimeSkin(
 	toolbarWidth?: number,
 ) {
 	mkdirSync(prefix, { recursive: true });
-	const images = new Set(
-		Object.values(keyboards).flatMap((config) =>
-			config.keyInfos.flatMap((row) =>
-				row.flatMap((key) => (key.image ? [key.image] : [])),
-			),
-		),
-	);
-	if (images.size > 0) {
-		const backgrounds = join(prefix, "backgrounds");
-		mkdirSync(backgrounds, { recursive: true });
-		for (const image of images) {
-			if (image.startsWith("cover_")) {
-				for (const mode of ["light", "dark"])
-					copyFileSync(
-						join(coverDirectory, mode, `${image.slice(6)}.png`),
-						join(backgrounds, `${image}${mode === "dark" ? "_dark" : ""}.png`),
-					);
-				continue;
-			}
-			const source = join(keymapDirectory, `${image}.png`);
-			copyFileSync(source, join(backgrounds, `${image}.png`));
-			if (hasTonedDiagram(image))
-				copyFileSync(
-					join(keymapDirectory, `${image}.dark.png`),
-					join(backgrounds, `${image}_dark.png`),
-				);
-		}
-	}
-	for (const config of Object.values(keyboards))
-		for (const dark of [false, true])
-			for (const [image, bytes] of Object.entries(
-				tonedKeycapImages(config, dark),
-			)) {
-				const backgrounds = join(prefix, "backgrounds");
-				mkdirSync(backgrounds, { recursive: true });
-				writeFileSync(join(backgrounds, `${image}.png`), bytes);
-			}
 	writeFileSync(
 		join(prefix, `${name}.trime.yaml`),
 		dump(makeTrimeSkin(name, keyboards, toolbarWidth), { noRefs: true }),

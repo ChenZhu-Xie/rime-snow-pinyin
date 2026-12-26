@@ -2,7 +2,7 @@
 -- 读取离线预建的 525 桶二／三／四字词索引（每槽按 2→3→4 字词分层及词频排序并截断），
 -- 不加白名单过滤，按需懒加载、O(1) 查表，方便用户翻页挑选并手动固顶替代默认声辅辅词。
 
-local snow = require "snow.snow"
+local snow = require "snow.extra_snow"
 
 local translator = {}
 

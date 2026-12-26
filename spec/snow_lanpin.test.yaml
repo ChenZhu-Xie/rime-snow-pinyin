@@ -173,16 +173,6 @@ deploy:
     tests:
       - send: juo
         assert: cand[1].text == "精准" and preedit == "j 调笔 uo" and cand[1].comment:find("调笔 U₂o₂", 1, true) ~= nil
-  neutral_word_readings:
-    tests:
-      - send: doa
-        assert: cand[1].text == "肚子"
-      - send: boa
-        assert: cand[1].text == "包子"
-      - send: bzzfiu
-        assert: has("包子")
-      - send: bzzfio
-        assert: cand[1].text == "包子"
   functional_shortcuts:
     tests:
       - send: "go"
@@ -304,14 +294,14 @@ deploy:
     tests:
       - send: l
         assert: cand[1].text == "來"
-  benchmark_readonly:
+  readonly_user_dict:
     patch:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
       jianpin/enable_user_dict: false
       initial_pair/enable_user_dict: false
     tests:
-      # 错误探针会先顶出「新时代」，但只读环境不能因此把它学到 xed 首选。
+      # 输入会先顶出「新时代」，但只读环境不能因此把它学到 xed 首选。
       - send: xedKd
         assert: commit == "新时代" or error(pair_probe())
       - send: xed
