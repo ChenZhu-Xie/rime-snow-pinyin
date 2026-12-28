@@ -4,6 +4,7 @@ import test from "node:test";
 import { load } from "js-yaml";
 import { alignFixedContent } from "../../align-fixed-with-sipin";
 import { SpellingAlgebra } from "../../lib/algebra";
+import { productionCharacterCodes } from "../../lib/benchmark-schemes";
 import { loadAuxiliarySemantics } from "../../lib/auxiliary-semantics";
 import { rootPath } from "../../lib/paths";
 import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
@@ -190,4 +191,57 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 	assert.equal(fixed.get("rg"), "皮");
 	assert.equal(fixed.get("ria"), "如果");
 	assert.deepEqual(fixed.get("xd")?.split(" ").slice(-2), ["O", "o"]);
+});
+
+test("莲道换辅仅增加本字本音的空闲六码，保留原码和全部短前缀", () => {
+	const schema = load(read("snow_liandao.schema.yaml")) as {
+		single_shape_swaps: string[];
+	};
+	const swaps = new Map<string, string>();
+	for (const row of schema.single_shape_swaps) {
+		const [text, original, order] = row.split(" ");
+		assert.match(order, /^(1243|2134)$/u);
+		const extra =
+			original.slice(0, 2) +
+			[...order].map((i) => original[Number(i) + 1]).join("");
+		assert.notEqual(extra, original);
+		assert.ok(!swaps.has(extra), extra);
+		swaps.set(extra, text + original);
+	}
+	assert.equal(swaps.size, 25);
+	const verified = new Set<string>();
+	const normative = new Set(
+		read("scripts/data/tygf-pinyin.tsv")
+			.trim()
+			.split("\n")
+			.map((line) => line.split("\t").slice(0, 2).join("\t")),
+	);
+	const known = new Set(
+		read("snow_landao_chaifen.dict.yaml")
+			.split("\n")
+			.map((line) => line.split("\t")[0]),
+	);
+	for (const line of read("snow_pinyin.dict.yaml").split("\n")) {
+		const [text, reading] = line.split("\t");
+		if (!reading || !known.has(text) || !/^\p{Script=Han}$/u.test(text))
+			continue;
+		const codes = productionCharacterCodes("liandao", text, reading).map(
+			(item) => item.code,
+		);
+		for (const code of codes) {
+			const key = swaps.get(code);
+			if (!key) continue;
+			const original = key.slice(-6);
+			assert.equal(text + original, key, code);
+			assert.ok(codes.includes(original), key);
+			for (let n = 3; n < 6; n++)
+				assert.equal(
+					codes.includes(code.slice(0, n)),
+					original.startsWith(code.slice(0, n)),
+					key,
+				);
+			if (normative.has(text + "\t" + reading)) verified.add(code);
+		}
+	}
+	assert.deepEqual(verified, new Set(swaps.keys()));
 });

@@ -803,6 +803,20 @@ export function sbsCodes(
 	return [...result.values()];
 }
 
+const singleShapeSwaps = new Map<string, string>();
+const liandaoSchema = load(
+	readFileSync(rootPath("snow_liandao.schema.yaml"), "utf8"),
+) as { single_shape_swaps?: string[] };
+for (const row of liandaoSchema.single_shape_swaps ?? []) {
+	const [text, original, order] = row.split(" ");
+	if (!["1243", "2134"].includes(order)) throw new Error(row);
+	singleShapeSwaps.set(
+		text + original,
+		original.slice(0, 2) +
+			[...order].map((i) => original[Number(i) + 1]).join(""),
+	);
+}
+
 export function pronunciationCodes(
 	id: BenchmarkSchemeId,
 	word: string,
@@ -916,6 +930,15 @@ export function pronunciationCodes(
 				for (const auxiliary of sequence) {
 					if (!auxiliary) break;
 					code += auxiliary;
+					if (id === "liandao" && syllables.length === 1 && code.length === 6) {
+						const extra = singleShapeSwaps.get(word + code);
+						if (extra)
+							result.set(extra, {
+								code: extra,
+								mainLength: 2,
+								auxiliaryLength: 4,
+							});
+					}
 					result.set(code, {
 						code,
 						mainLength: main.length,

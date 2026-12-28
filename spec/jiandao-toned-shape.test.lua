@@ -30,6 +30,18 @@ local function match(text, input, suffix, expected)
   local accepted = filter.handle_candidate(text, suffix, env, state)
   assert(accepted == expected, text .. " " .. input .. " " .. suffix)
 end
+env.single_shape_swaps = { ["螈yfiavu"] = "iauv", ["罨yfiavu"] = "aivu" }
+env.jiandao_shape_cache["螈"] = "iavu"
+env.jiandao_shape_cache["罨"] = "iavu"
+match("螈", "yf", "iavu", true)
+match("螈", "yf", "iauv", true)
+match("螈", "yf", "iau", false)
+match("螈", "yf", "aivu", false)
+match("螈", "yd", "iauv", false)
+match("罨", "yf", "aivu", true)
+match("罨", "yf", "a", false)
+local _, _, hint = filter.handle_candidate("螈", "ia", env, state)
+assert(hint == "IaVu/IaUv", hint)
 match("雪", "xl", "voav", true)
 match("雪", "xl", "voava", false)
 match("冰雪", "bmxl", "vo", true)

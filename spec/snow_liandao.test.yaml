@@ -431,6 +431,15 @@ deploy:
         assert: cand[1].text == "柑"
       - send: lhiv
         assert: cand[1].text == "俫"
+      # 三字原码相同，换辅入口仅在第六码生效。
+      - send: yfiau
+        assert: cand[1].text == "𪩘"
+      - send: yfiavu
+        assert: cand[1].text == "岩" and has("螈") and has("罨")
+      - send: yfiauv
+        assert: cand[1].text == "螈"
+      - send: yfaivu
+        assert: cand[1].text == "罨"
       # 馏在另一规范读音 lpua 首选，留出五、六码给飗和鹠。
       - send: lpua
         assert: cand[1].text == "馏"

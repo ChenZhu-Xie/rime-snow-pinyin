@@ -16,6 +16,7 @@ local shape_completion = require "snow.shape_completion"
 ---@field shape_mapping table<string, string>
 ---@field shape_mapping_path string|nil
 ---@field jiandao_shape_cache table<string, string>
+---@field single_shape_swaps table<string, string>|nil
 ---@field pair_standard_order string
 ---@field three_word_order string
 ---@field four_word_order string
@@ -434,6 +435,20 @@ local function initialize(env)
   env.shape_elements = ReverseLookup(shape_elements)
   local shape_mapping = config:get_string("translator/shape_mapping") or "radical_sipin.txt"
   local mapping_path = dir .. shape_mapping
+  if id == "snow_liandao" then
+    local swaps = config:get_list("single_shape_swaps")
+    env.single_shape_swaps = {}
+    for i = 0, (swaps and swaps.size or 0) - 1 do
+      local row = swaps:get_value_at(i):get_string()
+      local char, original, order = row:match("^(%S+) (%l%l%l%l%l%l) (%d+)$")
+      if original and (order == "1243" or order == "2134") then
+        env.single_shape_swaps[char .. original] = order:gsub("%d", function(n)
+          local pos = tonumber(n) + 2
+          return original:sub(pos, pos)
+        end)
+      end
+    end
+  end
   env.jiandao_shape_cache = {}
   env.shape_mapping = snow.acquire_tsv(mapping_path)
   env.shape_mapping_path = mapping_path
@@ -574,6 +589,16 @@ local function match_candidate(text, shape_input, env, state, candidate)
         text, state.current, env.shape_elements, env.shape_mapping, env.jiandao_shape_cache,
         state.id, env.pair_standard_order, env.three_word_order, env.four_word_order)
       local match = code == "" or code:sub(1, #shape_input) == shape_input
+      -- 仅扩展名单内本字本音的形辅路径，保留原码和原有词语取辅。
+      if env.single_shape_swaps and not state.is_pinyin and #state.current == 2
+          and #code == 4 and utf8.len(text) == 1 then
+        local extra = env.single_shape_swaps[text .. state.current .. code]
+        if extra then
+          -- 补充码只在输满四辅时匹配，避免抢占原有三至五码首选。
+          match = match or extra == shape_input
+          code = code .. "/" .. extra
+        end
+      end
       local comment
       if not state.is_pinyin and state.current:len() == 1 then
         comment = "" -- 630 不需要提示
@@ -680,6 +705,7 @@ function filter.fini(env)
   env.shape_elements = nil
   env.pinyin = nil
   lifecycle.disconnect(env, "memory")
+  env.single_shape_swaps = nil
   env.shape_mapping = nil
   env.pair_aux_cache = nil
   bihua.release_strokes(env)
