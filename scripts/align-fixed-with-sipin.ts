@@ -8,6 +8,7 @@ import { characterReadingPriorities } from "./lib/character-reading-priorities";
 import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { selectCurrentCharacters } from "./lib/current-fixed-characters";
 import {
+	liandaoReviewedThirds,
 	schemaOneKeyOverrides,
 	schemaShengbiOverrides,
 	schemaSoftFilterOverrides,
@@ -349,7 +350,14 @@ function threeKeyShapeReferences(
 		}
 		const shape = shapes.get(word);
 		const firstShape = shape && shapeKeyMap.get(shape[0]);
-		if (sound.length !== 2 || !firstShape || !isCurrentGeneralFixedWord(word))
+		if (
+			sound.length !== 2 ||
+			!firstShape ||
+			(!isCurrentGeneralFixedWord(word) &&
+				!(
+					fillLiandao && liandaoReviewedThirds.get(word) === sound + firstShape
+				))
+		)
 			continue;
 		candidates.push({
 			code: sound + firstShape,
@@ -361,7 +369,7 @@ function threeKeyShapeReferences(
 	const reserved = new Set(reservedWords);
 	const chosen = selectThreeKeyFixed(candidates, reserved, 10_000);
 	if (fillLiandao) {
-		// 原有一万档先分完；补位只看空码。低于八千的候选须有双内核实测的次选记录。
+		// 原有一万档先分完；补位只看空码。本轮八千档之外仅补双内核实测的「甜」。
 		const extra = selectThreeKeyFixed(
 			candidates.filter(
 				(c) =>
@@ -373,6 +381,20 @@ function threeKeyShapeReferences(
 			5000,
 		);
 		for (const [code, word] of extra) chosen.set(code, word);
+		// 不挤占已选字。审阅记录只允许本布局的指定音形组合参加末轮。
+		const used = new Set([...reserved, ...chosen.values()]);
+		for (const { word, code, weight } of candidates) {
+			if (
+				liandaoReviewedThirds.get(word) !== code ||
+				weight < 200 ||
+				isExcludedShortcutCharacter(word) ||
+				used.has(word) ||
+				chosen.has(code)
+			)
+				continue;
+			chosen.set(code, word);
+			used.add(word);
+		}
 	}
 	return chosen;
 }

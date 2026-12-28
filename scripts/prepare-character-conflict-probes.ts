@@ -49,7 +49,19 @@ if (normative) {
 	assert.deepEqual(new Set(characters), standard);
 }
 
-const readings = readFileSync(rootPath("snow_pinyin.dict.yaml"), "utf8")
+// 仅约束枚举的单字读音。实际候选竞争仍使用完整生产词典，显式简码与直出键保留。
+const tygfReadings = process.argv.includes("--tygf-readings");
+if (tygfReadings)
+	assert.ok(
+		normative && currentLayout && !includeGb2312 && !extraCharacters.length,
+		"规范字音对照需要当前布局的独立 8105 字集",
+	);
+const readings = readFileSync(
+	rootPath(
+		tygfReadings ? "scripts/data/tygf-pinyin.tsv" : "snow_pinyin.dict.yaml",
+	),
+	"utf8",
+)
 	.split(/\r?\n/u)
 	.filter((line) => line.includes("\t") && !line.startsWith("#"))
 	.map((line) => line.split("\t"));

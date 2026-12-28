@@ -96,6 +96,21 @@ test("冰雪莲道声辅辅避开声辅顶一简，实测受压词保留独立�
 
 test("冰雪莲道实测补位保留短码、数字和字母候选", () => {
 	for (const [code, word] of Object.entries({
+		dzv: "堆",
+		gnv: "甘",
+		lhi: "莱",
+		bqi: "辈",
+		qno: "谦",
+		qj: "情节",
+		qjv: "其间",
+		ftv: "封条",
+		fti: "扶梯",
+		foi: "反映",
+		fg: "分给",
+		fgu: "风格",
+		xjv: "相近",
+		wt: "外套",
+		wtu: "委托",
 		lb: "撸",
 		lj: "卤",
 		mb: "咪",

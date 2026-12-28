@@ -116,4 +116,19 @@ local r5 = run_case("snow_landao", "21x21", "dj", "a", {
 })
 assert(r5 == "赌|簵|渡口|妒", "单字不得跨过多字词，实际：" .. r5)
 
+-- 莲道跨读音重复路径只调整普通单字，不能越过固顶、学习首选或词语。
+elements_db["馏"] = "丿乙・丿乙"
+elements_db["飗"] = "丿乙・丿乙"
+local function alternate(schema, suffix, kind, comment, barrier)
+  local candidates = {{ text = "馏", type = kind, comment = comment }}
+  if barrier then candidates[#candidates+1] = { text = "馏分", type = "phrase", comment = "" } end
+  candidates[#candidates+1] = { text = "飗", type = "phrase", comment = "" }
+  return run_case(schema, "21x21", "lk", suffix, candidates)
+end
+assert(alternate("snow_liandao", "uau", "phrase", "") == "飗|馏")
+assert(alternate("snow_liandao", "ua", "phrase", "") == "馏|飗")
+assert(alternate("snow_landao", "uau", "phrase", "") == "馏|飗")
+assert(alternate("snow_liandao", "uau", "user_phrase", "") == "馏|飗")
+assert(alternate("snow_liandao", "uau", "phrase", "📌") == "馏|飗")
+assert(alternate("snow_liandao", "uau", "phrase", "", true) == "馏|馏分|飗")
 print("ok")

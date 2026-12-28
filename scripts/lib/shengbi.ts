@@ -22,6 +22,7 @@ import {
 } from "./character-shortcut-preference";
 import {
 	isCoreFixedCharacter,
+	isLiandaoInitialPair,
 	isLiandaoSbbWord,
 	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
@@ -766,6 +767,12 @@ export function migrateShengbiFixed(
 		schema === "snow_liandao" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";
+	const eligiblePair =
+		schema === "snow_liandao"
+			? isLiandaoInitialPair
+			: current
+				? isCurrentGeneralFixedWord
+				: isGeneralFixedWord;
 	const uniquePairs = usesUniquePairs
 		? new Map(
 				[
@@ -778,9 +785,7 @@ export function migrateShengbiFixed(
 										([word, weight]) =>
 											weight >= 1_000 &&
 											!bracketUpper.has(word) &&
-											(current
-												? isCurrentGeneralFixedWord(word)
-												: isGeneralFixedWord(word)),
+											eligiblePair(word),
 									)
 									.map(([word, weight]) => ({
 										code,

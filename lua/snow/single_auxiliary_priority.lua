@@ -16,6 +16,20 @@ local semantics = require "snow.auxiliary_semantics"
 
 local filter = {}
 
+-- 莲道跨读音重复首选。仅让已有同长或更短规范入口的单字在该分支退一档，
+-- 仍排在无拆分候选前。五键让位需延续到六码，避免末辅再次抢回首位。
+local liandao_alternate = {
+  -- 三级补位后，原三级首选在补下一辅时不再自动后置，保留原来的后续首选。
+  gnvv = "干", gnvvi = "干", -- gr
+  lhiv = "俩", -- ls
+  kwuv = "重", -- ps
+  tkia = "囤", tkiau = "囤", tkiauv = "囤", -- dpi
+  lkuau = "馏", lkuaua = "馏", -- lpua
+  fjiivi = "芾", -- fqi
+  qxiaia = "岨", -- jxiaia
+  lkioao = "令", -- lpio
+}
+
 ---@param env SingleAuxiliaryPriorityEnv
 function filter.init(env)
   local config = env.engine.schema.config
@@ -100,6 +114,7 @@ function filter.func(translation, env)
     for candidate in translation:iter() do yield(candidate) end
     return
   end
+  local alternate = env.schema_id == "snow_liandao" and not radical_aux and liandao_alternate[input]
   local pending = {}
   local emitted = false
   local matched_count = 0
@@ -130,6 +145,9 @@ function filter.func(translation, env)
       emitted = true
     else
       local rank = filter.rank(candidate, suffix, env, radical_aux)
+      if rank == 0 and alternate == candidate.text and candidate.type == "phrase" then
+        rank = 1
+      end
       if rank == 0 and #pending == 0 then
         -- 尚未遇到待降权候选，直接流式输出并扣减首屏余量，避免无谓缓冲与排序。
         yield(candidate)

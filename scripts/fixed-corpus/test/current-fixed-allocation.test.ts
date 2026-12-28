@@ -7,6 +7,7 @@ import {
 } from "../../lib/shengbi-words";
 import {
 	liandaoTwo,
+	isLiandaoInitialPair,
 	isLiandaoSbbWord,
 	isCurrentGeneralFixedWord,
 } from "../../lib/fixed-vocabulary";
@@ -17,6 +18,7 @@ import {
 	selectCurrentCharacters,
 } from "../../lib/current-fixed-characters";
 import {
+	liandaoReviewedThirds,
 	schemaOneKeyOverrides,
 	schemaShengbiOverrides,
 } from "../../lib/schema-character-overrides";
@@ -118,6 +120,11 @@ test("八套双拼均独立选满一简且单字排除领域字并无重复占�
 				if (currentOnly.has(id) || [...word].length === 1)
 					assert.ok(
 						isCurrentGeneralFixedWord(word) ||
+							(schema === "snow_liandao" &&
+								liandaoReviewedThirds.get(word) === code) ||
+							(schema === "snow_liandao" &&
+								/^[^aviuo]{2}[aviuo]?$/u.test(code) &&
+								isLiandaoInitialPair(word)) ||
 							(schema === "snow_liandao" &&
 								code.length === 2 &&
 								liandaoTwo.has(word)) ||

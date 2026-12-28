@@ -52,3 +52,33 @@ test("首选补查保留冻结八千字，并为无部件字枚举任意四辅�
 		rmSync(directory, { recursive: true, force: true });
 	}
 });
+
+test("莲道规范读音对照排除扩展异读，仍保留直出和新三级入口", () => {
+	const directory = mkdtempSync(join(tmpdir(), "snow-liandao-readings-"));
+	try {
+		const path = join(directory, "input.json");
+		const result = spawnSync(
+			"bun",
+			[
+				rootPath("scripts/prepare-character-conflict-probes.ts"),
+				path,
+				"--schema",
+				"snow_liandao",
+				"--normative-8105",
+				"--current-layout",
+				"--tygf-readings",
+			],
+			{ cwd: rootPath(), encoding: "utf8" },
+		);
+		assert.equal(result.status, 0, result.stderr);
+		const { targets } = JSON.parse(readFileSync(path, "utf8")).schemas
+			.snow_liandao;
+		assert.equal(Object.keys(targets).length, 8105);
+		assert.ok(targets.李.routes.includes("lgv"));
+		assert.ok(!targets.李.routes.includes("lbv"));
+		assert.ok(targets.的.routes.includes(";"));
+		assert.ok(targets.堆.routes.includes("dzv"));
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+});

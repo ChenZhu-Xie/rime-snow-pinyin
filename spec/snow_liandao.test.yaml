@@ -424,6 +424,24 @@ deploy:
         assert: cand[1].text == "即使"
       - send: jgeg
         assert: cand[1].text == "及时" and has("即使")
+      # 甘取得 gnv 后不能使后续的玕、柑和俫多用一键。
+      - send: gnvvv
+        assert: cand[1].text == "玕"
+      - send: gnvvi
+        assert: cand[1].text == "柑"
+      - send: lhiv
+        assert: cand[1].text == "俫"
+      # 馏在另一规范读音 lpua 首选，留出五、六码给飗和鹠。
+      - send: lpua
+        assert: cand[1].text == "馏"
+      - send: lkuau
+        assert: cand[1].text == "飗" and has("馏")
+      - send: lkuaua
+        assert: cand[1].text == "鹠" and has("馏")
+      - send: qj
+        assert: cand[1].text == "情节"
+      - send: qjv
+        assert: cand[1].text == "其间"
       # 630 按新声母重映射兰道；每类固顶仅选一例。
       - send: h
         assert: (cand[1].text == "和") or error(failure_probe())

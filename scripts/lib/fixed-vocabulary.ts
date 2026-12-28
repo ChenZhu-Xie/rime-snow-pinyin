@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { liandaoReviewedThirds } from "./schema-character-overrides";
 import { rootPath } from "./paths";
 import { functionalFixedWords } from "./functional-vocabulary";
 import { isSsbFallbackEligible } from "./ssb-fallback";
@@ -56,6 +57,15 @@ const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
 export const liandaoTwo = new Set<string>();
 const liandaoSbb = new Set<string>();
+const liandaoPairs = new Set<string>();
+const sections = new Map([
+	["[characters]", characters],
+	["[shortcut-characters]", shortcutCharacters],
+	["[words]", words],
+	["[liandao-two]", liandaoTwo],
+	["[liandao-sbb]", liandaoSbb],
+	["[liandao-initial-pairs]", liandaoPairs],
+]);
 let section = "";
 for (const raw of readFileSync(
 	rootPath("scripts/data/general-fixed-vocabulary.txt"),
@@ -67,22 +77,16 @@ for (const raw of readFileSync(
 		section = line;
 		continue;
 	}
-	const isCharSection =
-		section === "[characters]" || section === "[shortcut-characters]";
-	for (const value of isCharSection
+	const bucket = sections.get(section);
+	if (!bucket) throw new Error("未知固顶白名单段 " + section);
+	const single =
+		bucket === characters ||
+		bucket === shortcutCharacters ||
+		bucket === liandaoTwo;
+	for (const value of single
 		? [...line.replace(/\s/gu, "")]
-		: line.split(/\s+/u)) {
-		(section === "[characters]"
-			? characters
-			: section === "[shortcut-characters]"
-				? shortcutCharacters
-				: section === "[liandao-two]"
-					? liandaoTwo
-					: section === "[liandao-sbb]"
-						? liandaoSbb
-						: words
-		).add(value);
-	}
+		: line.split(/\s+/u))
+		bucket.add(value);
 }
 
 export function isCoreFixedCharacter(word: string): boolean {
@@ -136,9 +140,20 @@ export function isLiandaoSbbWord(word: string) {
 	);
 }
 
+export function isLiandaoInitialPair(word: string) {
+	return (
+		isCurrentGeneralFixedWord(word) ||
+		(liandaoPairs.has(word) && !domainWords.has(word))
+	);
+}
+
 export function fixedWordEligibility(file: string) {
 	if (file === "snow_liandao.fixed.txt")
-		return (word: string) => liandaoTwo.has(word) || isLiandaoSbbWord(word);
+		return (word: string) =>
+			liandaoTwo.has(word) ||
+			liandaoReviewedThirds.has(word) ||
+			isLiandaoSbbWord(word) ||
+			isLiandaoInitialPair(word);
 	return /^snow_(?:jiandao|sanpin)\.fixed(?:\.\d+)?\.txt$/u.test(file)
 		? isGeneralFixedWord
 		: isCurrentGeneralFixedWord;

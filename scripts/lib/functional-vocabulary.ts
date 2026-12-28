@@ -1,7 +1,7 @@
 // 八套双拼共用的通用功能表达资格与有限偏好。
 
-// 冰雪莲道双内核实测的标准四码次选及首选。仅在两词仍同码时参与声辅辅选优。
-export const liandaoSbbCollisionFactor = 1.3;
+// 冰雪莲道实测的标准四码受压词及首选。仅在两词仍同码时参与声辅辅选优。
+export const liandaoSbbCollisionFactor = 1.35;
 export const liandaoSbbCompetition = new Map([
 	["不够", "不过"],
 	["不但", "不断"],
@@ -11,6 +11,12 @@ export const liandaoSbbCompetition = new Map([
 	["构成", "过程"],
 	["无限", "无线"],
 	["很大", "活动"],
+	["反映", "反应"],
+	["说过", "收购"],
+	["让她", "让他"],
+	["为她", "为他"],
+	["你再", "你在"],
+	["全力", "权利"],
 ]);
 
 const existingLogicalShortcutWords = new Set(

@@ -2,6 +2,16 @@
 // 一简、声辅锁定均满足各方案真实声母与首形／声调映射；二简差异化只使用同桶软过滤升降级，
 // 绝不硬编码空桶或破坏唯一归属。
 
+// 双口径 Windows DLL 复核：仅在对应字音和形辅仍映射到实测重复码时补位。
+// 旧首选的另一入口分别为 dt、gr、ls、bz、qy，均在规范读音表内。
+export const liandaoReviewedThirds = new Map([
+	["堆", "dzv"],
+	["甘", "gnv"],
+	["莱", "lhi"],
+	["辈", "bqi"],
+	["谦", "qno"],
+]);
+
 const oneKeyBySchema: Readonly<
 	Record<string, ReadonlyArray<readonly [string, string]>>
 > = {
