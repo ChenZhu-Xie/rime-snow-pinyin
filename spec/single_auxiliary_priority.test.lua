@@ -131,4 +131,13 @@ assert(alternate("snow_landao", "uau", "phrase", "") == "馏|飗")
 assert(alternate("snow_liandao", "uau", "user_phrase", "") == "馏|飗")
 assert(alternate("snow_liandao", "uau", "phrase", "📌") == "馏|飗")
 assert(alternate("snow_liandao", "uau", "phrase", "", true) == "馏|馏分|飗")
+elements_db["鹠"] = "丿乙・丿乙"
+for _, pair in ipairs({{"鹠", "飗"}, {"飗", "鹠"}}) do
+  local result = run_case("snow_liandao", "21x21", "lk", "uau", {
+    { text = pair[1], type = "phrase", comment = "" },
+    { text = "馏", type = "phrase", comment = "" },
+    { text = pair[2], type = "phrase", comment = "" },
+  })
+  assert(result == "飗|鹠|馏", result)
+end
 print("ok")

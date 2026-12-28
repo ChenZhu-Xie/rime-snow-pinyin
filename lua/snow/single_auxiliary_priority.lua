@@ -114,7 +114,10 @@ function filter.func(translation, env)
     for candidate in translation:iter() do yield(candidate) end
     return
   end
-  local alternate = env.schema_id == "snow_liandao" and not radical_aux and liandao_alternate[input]
+  local liandao = env.schema_id == "snow_liandao" and not radical_aux
+  local alternate = liandao and liandao_alternate[input]
+  -- 飗、鹠同音同形同权，两个内核原始次序相反。五码先飗，六码由首选后置让出鹠。
+  local tie = liandao and input == "lkuau"
   local pending = {}
   local emitted = false
   local matched_count = 0
@@ -145,8 +148,12 @@ function filter.func(translation, env)
       emitted = true
     else
       local rank = filter.rank(candidate, suffix, env, radical_aux)
-      if rank == 0 and alternate == candidate.text and candidate.type == "phrase" then
-        rank = 1
+      if rank == 0 and (alternate or tie) and candidate.type == "phrase" then
+        if alternate == candidate.text then
+          rank = 1
+        elseif tie and candidate.text == "鹠" then
+          rank = 0.5
+        end
       end
       if rank == 0 and #pending == 0 then
         -- 尚未遇到待降权候选，直接流式输出并扣减首屏余量，避免无谓缓冲与排序。
