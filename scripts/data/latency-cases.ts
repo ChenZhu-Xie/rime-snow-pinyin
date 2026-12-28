@@ -41,7 +41,7 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 	snow_liandao: [
 		{
 			id: "single-four-aux-unknown-fallback",
-			keys: "msoaao",
+			keys: "mkoaao",
 			page: "呣",
 			source: "spec/snow_liandao.test.yaml: full_shape_unknown_fallback",
 		},

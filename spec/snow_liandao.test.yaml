@@ -86,7 +86,7 @@ deploy:
       - send: "cmo"
         assert: (cand[1].text == "噢" and has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "cmoi"
-        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+        assert: (cand[1].text == "蹉" and rank("嗯") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "ce "
         assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
@@ -190,13 +190,15 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       # 四辅末码从未知部件候选之后找到真实匹配；短辅预算由纯 Lua 检查。
+      - send: mkoaao
+        assert: (cand[1].text == "呣" and commit == nil) or error(failure_probe())
       - send: msoaao
-        assert: cand[1].text == "呣" and has("嗎") and commit == nil
+        assert: has("嗎") and not has("呣") and commit == nil
       - send: lkaaiu
         assert: cand[1].text == "纶" and not has("漋") and commit == nil
-      - send: lxaaiu
+      - send: lsaaiu
         assert: has("漋") and not has("纶")
-      - send: "msoaao "
+      - send: "mkoaao "
         assert: commit == "呣"
   functional_shortcuts:
     tests:
@@ -363,11 +365,13 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # cmo 的固顶仍为「噢」；「嗯」在下一码首次成为首选，恢复二码入口不改变补辅筛选。
+      # cmo 的固顶仍为「噢」；补 oi 时「蹉」在「嗯」前，补 oia 时「嗯」首选，恢复二码入口不改变补辅筛选。
       - send: cmo
         assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
       - send: cmoi
-        assert: (cand[1].text == "嗯" and rank("奀") == 2) or error(failure_probe())
+        assert: (cand[1].text == "蹉" and rank("嗯") == 2) or error(failure_probe())
+      - send: cmoia
+        assert: cand[1].text == "嗯" or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil

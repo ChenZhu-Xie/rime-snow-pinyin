@@ -12,6 +12,7 @@ const read = (path: string) =>
 	readFileSync(rootPath(path), "utf8").replaceAll("\r\n", "\n");
 const mapping = JSON.parse(read("config/snow-jiandao-toned-mapping.json")) as {
 	id: string;
+	layoutId: string;
 	name: string;
 	capacity: number[];
 	occupiedBuckets: number;
