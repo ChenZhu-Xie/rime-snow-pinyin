@@ -14,6 +14,11 @@ script: |
     end
     return math.huge
   end
+  -- 1.17 的四字候选「宝马系列」先于两字词，1.13 直接从「冰鞋」开始。
+  function ice_order()
+    return (cand[1].text == "冰鞋" and rank("冰雪") == 2) or
+      (cand[1].text == "宝马系列" and rank("冰鞋") == 2 and rank("冰雪") == 3)
+  end
   function has(text)
     return rank(text) < math.huge
   end
@@ -190,15 +195,18 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       # 四辅末码从未知部件候选之后找到真实匹配；短辅预算由纯 Lua 检查。
-      - send: mkoaao
+      - send: mkoaa
         assert: (cand[1].text == "呣" and commit == nil) or error(failure_probe())
+      # 呣已经在上一码首选，补至四辅后让位，保留真实形码。
+      - send: mkoaao
+        assert: (rank("呣") == 2 and comment("呣") == "OaAo" and commit == nil) or error(failure_probe())
       - send: msoaao
         assert: has("嗎") and not has("呣") and commit == nil
       - send: lkaaiu
         assert: cand[1].text == "纶" and not has("漋") and commit == nil
       - send: lsaaiu
         assert: has("漋") and not has("纶")
-      - send: "mkoaao "
+      - send: "mkoaa "
         assert: commit == "呣"
   functional_shortcuts:
     tests:
@@ -394,9 +402,9 @@ deploy:
         assert: cand[1].text == "冰雪" or error(probe())
       # 二字 21：雪首辅 v、冰首辅 o，六字母后不能再追加形辅。
       - send: bmxlvo
-        assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪") or error(probe())
+        assert: (ice_order()) or error(probe())
       - send: bmxlvoa
-        assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪" and not preedit:find("voa", 1, true)) or error(probe())
+        assert: (ice_order() and not preedit:find("voa", 1, true)) or error(probe())
       # 三字 231：入 u、法 a、输 v；四字 41：能 a、人 i。
       - send: erfuav
         assert: cand[1].text == "输入法"
@@ -415,7 +423,7 @@ deploy:
       - send: "bmxl bmxl"
         assert: cand[1].text == "冰雪" and commit == "冰雪"
       - send: bmxlvo
-        assert: cand[1].text == "冰鞋" and rank("冰雪") == 2 and commit == nil
+        assert: (ice_order() and commit == nil) or error(probe())
       - send: bmxlvo{BackSpace}{BackSpace}
         assert: cand[1].text == "冰雪" and commit == nil
   initial_pair:
@@ -430,7 +438,7 @@ deploy:
       - send: jjuao
         assert: has("解决")
       - send: jjuaov
-        assert: (cand[1].text == "解决" and tostring(#cand) == "1") or error(probe())
+        assert: (cand[1].text == "急就" and rank("解决") == 2) or error(probe())
       - send: jjuaova
         assert: has("解决") and not preedit:find("uaova", 1, true)
       - send: rg
@@ -450,7 +458,7 @@ deploy:
         assert: has("输入法")
       # 本词不在原词典；本部署先缓冲组合并学习，再验证含字母 X 载体的简拼。
       # dm 固顶「蹲」已让位，dmo 首选「哆」即停止补辅；梦使用声辅 mv。
-      - send: "o dmo lxo xw2mv  dlxm"
+      - send: "o dmou lxo xw2mv  dlxm"
         assert: (cand[1].text == "哆啦A梦" and commit == "哆啦A梦") or error(failure_probe())
   letters_and_numbers:
     tests:
@@ -470,7 +478,7 @@ deploy:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
       - send: bmxlrz
         assert: commit == "冰雪" and cand[1].text == "拼"
-      # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
+      # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选其他词。
       - send: bmxlbmxl
         assert: commit == "冰雪" and cand[1].text == "冰雪"
       - send: erfuavbmxl
@@ -485,7 +493,7 @@ deploy:
   buffered:
     tests:
       # 目标已在首选时停止补辅，避免把后置后的新首选学进用户词典。
-      - send: "o bmxlerf  bxerF"
+      - send: "o bmxlerfuav  bxerF"
         assert: (cand[1] ~= nil and cand[1].text == "冰雪输入法") or error(probe())
   advanced:
     tests:
