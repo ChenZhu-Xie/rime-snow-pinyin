@@ -54,6 +54,8 @@ export function isSoftFilteredShortcutCharacter(word: string): boolean {
 const characters = new Set<string>();
 const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
+export const liandaoTwo = new Set<string>();
+const liandaoSbb = new Set<string>();
 let section = "";
 for (const raw of readFileSync(
 	rootPath("scripts/data/general-fixed-vocabulary.txt"),
@@ -74,7 +76,11 @@ for (const raw of readFileSync(
 			? characters
 			: section === "[shortcut-characters]"
 				? shortcutCharacters
-				: words
+				: section === "[liandao-two]"
+					? liandaoTwo
+					: section === "[liandao-sbb]"
+						? liandaoSbb
+						: words
 		).add(value);
 	}
 }
@@ -123,7 +129,16 @@ export function isCurrentGeneralFixedWord(word: string): boolean {
 	return isGeneralFixedWord(word) && !domainWords.has(word);
 }
 
+export function isLiandaoSbbWord(word: string) {
+	return (
+		isCurrentGeneralFixedWord(word) ||
+		(liandaoSbb.has(word) && !domainWords.has(word))
+	);
+}
+
 export function fixedWordEligibility(file: string) {
+	if (file === "snow_liandao.fixed.txt")
+		return (word: string) => liandaoTwo.has(word) || isLiandaoSbbWord(word);
 	return /^snow_(?:jiandao|sanpin)\.fixed(?:\.\d+)?\.txt$/u.test(file)
 		? isGeneralFixedWord
 		: isCurrentGeneralFixedWord;

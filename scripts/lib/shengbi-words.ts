@@ -23,8 +23,9 @@ export function eligibleToneMultiword(
 export function allocateShengbiWords(
 	pairs: ReadonlyMap<string, readonly ShortWord[]>,
 	multiwords: ReadonlyMap<string, readonly ShortWord[]> = new Map(),
+	compare = compareFunctional,
 ) {
-	const selected = allocateUnique(pairs, () => 3, compareFunctional);
+	const selected = allocateUnique(pairs, () => 3, compare);
 	const remaining = new Map(
 		[...multiwords].filter(([code]) => !selected.has(code)),
 	);

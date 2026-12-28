@@ -15,6 +15,8 @@ import {
 import { addNumberAliases, numeralReadings } from "./lib/fixed-number-aliases";
 import {
 	filterGeneralFixedContent,
+	liandaoTwo,
+	isExcludedShortcutCharacter,
 	fixedWordEligibility,
 	isCurrentGeneralFixedWord,
 	normalizeFixedSections,
@@ -181,14 +183,29 @@ function baseReferences(
 	locked = new Map<string, string>(),
 ): Map<string, string> {
 	const { exemptions, additions } = schemaSoftFilterOverrides(schema);
-	return selectCurrentCharacters(
+	const reserved = new Set(reservedWords);
+	const result = selectCurrentCharacters(
 		targetAlgebra,
 		2,
-		reservedWords,
+		reserved,
 		locked,
 		exemptions,
 		additions,
 	);
+	if (schema === "snow_liandao") {
+		const used = new Set([...reserved, ...result.values()]);
+		for (const { word, reading, weight } of readingPriorities
+			.filter((e) => liandaoTwo.has(e.word))
+			.sort((a, b) => b.weight - a.weight)) {
+			if (weight <= 2 || used.has(word) || isExcludedShortcutCharacter(word))
+				continue;
+			const code = targetAlgebra.apply(reading);
+			if (code.length !== 2 || result.has(code)) continue;
+			result.set(code, word);
+			used.add(word);
+		}
+	}
+	return result;
 }
 
 // 同一读音取全部发布词典中的最高单字权重。字母伪音节不参与占桶。
@@ -311,6 +328,7 @@ function threeKeyShapeReferences(
 	algebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
 	kind: Target["kind"] = "21x26",
+	fillLiandao = false,
 ): Map<string, string> {
 	const sourceSemantics = loadAuxiliarySemantics("21x21");
 	const targetSemantics = loadAuxiliarySemantics(kind);
@@ -340,7 +358,23 @@ function threeKeyShapeReferences(
 			weight,
 		});
 	}
-	return selectThreeKeyFixed(candidates, reservedWords, 10_000);
+	const reserved = new Set(reservedWords);
+	const chosen = selectThreeKeyFixed(candidates, reserved, 10_000);
+	if (fillLiandao) {
+		// 原有一万档先分完；补位只看空码。低于八千的候选须有双内核实测的次选记录。
+		const extra = selectThreeKeyFixed(
+			candidates.filter(
+				(c) =>
+					!chosen.has(c.code) &&
+					(c.weight >= 8000 ||
+						(c.word === "甜" && c.reading === "tian2" && c.code === "tfu")),
+			),
+			[...reserved, ...chosen.values()],
+			5000,
+		);
+		for (const [code, word] of extra) chosen.set(code, word);
+	}
+	return chosen;
 }
 
 function refreshShapeThirds(
@@ -361,7 +395,12 @@ function refreshShapeThirds(
 			for (const word of text.split(" "))
 				if (/^\p{Script=Han}$/u.test(word)) reserved.add(word);
 	}
-	const chosen = threeKeyShapeReferences(algebra, reserved, "21x21");
+	const chosen = threeKeyShapeReferences(
+		algebra,
+		reserved,
+		"21x21",
+		target.fixed === "snow_liandao.fixed.txt",
+	);
 	for (const code of protectedCodes) chosen.delete(code);
 	const promoted = new Set(chosen.values());
 	const output: string[] = [];

@@ -5,7 +5,7 @@ bau	比如	3
 bav	不敢	3
 bia	并且	3
 bii	毕业	3
-bio	包含	3
+bio	不但	3
 biu	包括	3
 biv	不会	3
 boa	保证	3
@@ -13,11 +13,11 @@ boi	标题	3
 boo	表情	3
 bou	不断	3
 bov	标准	3
-bua	不用	3
+bua	不够	3
 bui	本身	3
 buo	部分	3
 buu	必须	3
-buv	不知	3
+buv	不管	3
 bva	比较	3
 bvi	不过	3
 bvo	不可	3
@@ -35,7 +35,7 @@ ciu	操作	3
 civ	安全	3
 coa	测试	3
 coi	按照	3
-coo	参赛	3
+coo	爱情	3
 cou	材料	3
 cov	措施	3
 cua	此外	3
@@ -45,7 +45,7 @@ cuu	此后	3
 cuv	财物	3
 cva	参与	3
 cvi	从事	3
-cvo	从来	3
+cvo	存款	3
 cvu	从而	3
 cvv	促进	3
 daa	大约	3
@@ -170,7 +170,7 @@ guv	各种	3
 gva	感到	3
 gvi	根本	3
 gvo	过去	3
-gvu	更大	3
+gvu	构成	3
 gvv	关于	3
 haa	后续	3
 hai	孩子	3
@@ -207,7 +207,7 @@ huv	恢复	3
 hva	回到	3
 hvi	还要	3
 hvo	环境	3
-hvu	还有	3
+hvu	很大	3
 hvv	活动	3
 jaa	继续	3
 jai	句子	3
@@ -218,7 +218,7 @@ jia	结果	3
 jii	假若	3
 jio	经常	3
 jiu	就像	3
-jiv	就会	3
+jiv	即使	3
 jj	积极	3
 jja	即将	3
 jji	拒绝	3
@@ -236,7 +236,7 @@ juo	解释	3
 juu	进行	3
 juv	尽管	3
 jva	计划	3
-jvi	经过	3
+jvi	及其	3
 jvo	即可	3
 jvu	价格	3
 jvv	今天	3
@@ -263,7 +263,7 @@ kuv	这种	3
 kva	直到	3
 kvi	只要	3
 kvo	这样	3
-kvu	只有	3
+kvu	状态	3
 kvv	终于	3
 laa	连续	3
 lai	例子	3
@@ -296,7 +296,7 @@ mao	面对	3
 mau	美好	3
 mav	免费	3
 mia	貌似	3
-mii	每个	3
+mii	面临	3
 mio	目光	3
 miu	模拟	3
 miv	某些	3
@@ -321,7 +321,7 @@ nao	难以	3
 nau	努力	3
 nav	弄清	3
 nia	那里	3
-nii	那个	3
+nii	农业	3
 nio	你们	3
 niu	那份	3
 niv	那些	3
@@ -329,7 +329,7 @@ noa	年初	3
 noi	难题	3
 noo	内容	3
 nou	难道	3
-nov	那就	3
+nov	内部	3
 nua	那么	3
 nui	内向	3
 nuo	难受	3
@@ -388,12 +388,12 @@ qou	清单	3
 qov	全部	3
 qua	钱包	3
 qui	全身	3
-quo	全都	3
+quo	缺乏	3
 quu	取得	3
 quv	去年	3
 qva	汽车	3
 qvi	请求	3
-qvo	起来	3
+qvo	区域	3
 qvu	全面	3
 qvv	清楚	3
 raa	容纳	3
@@ -415,7 +415,7 @@ rua	仍然	3
 rui	片段	3
 ruo	认真	3
 ruu	然后	3
-ruv	让我	3
+ruv	皮肤	3
 rva	碰到	3
 rvi	日期	3
 rvo	平均	3
@@ -444,7 +444,7 @@ suv	控制	3
 sva	看到	3
 svi	思想	3
 svo	看来	3
-svu	所有	3
+svu	随机	3
 svv	森林	3
 taa	体验	3
 tai	提出	3
@@ -472,7 +472,7 @@ tvo	同样	3
 tvu	特殊	3
 tvv	同理	3
 waa	网络	3
-wai	尾巴	3
+wai	无限	3
 wao	未能	3
 wau	我没	3
 wav	无法	3
@@ -571,7 +571,7 @@ yvo	一起	3
 yvu	拥有	3
 yvv	由于	3
 zaa	最终	3
-zai	做出	3
+zai	再也	3
 zao	足以	3
 zau	增加	3
 zav	自己	3

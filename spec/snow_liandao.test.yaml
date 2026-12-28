@@ -415,6 +415,15 @@ deploy:
         assert: has("雪")
       - send: xlvoava
         assert: has("雪") and not preedit:find("voava", 1, true)
+      # 冷态实测补位，原自然首选「舔」仍可选。声辅辅不回收标准四码。
+      - send: lj
+        assert: cand[1].text == "卤"
+      - send: tfu
+        assert: cand[1].text == "甜" and has("舔")
+      - send: jiv
+        assert: cand[1].text == "即使"
+      - send: jgeg
+        assert: cand[1].text == "及时" and has("即使")
       # 630 按新声母重映射兰道；每类固顶仅选一例。
       - send: h
         assert: (cand[1].text == "和") or error(failure_probe())

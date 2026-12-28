@@ -4,10 +4,13 @@ import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { bracketCoveredUpperWords } from "./lib/bracket-shortcuts";
 import { cheaperDirectWords } from "./lib/direct-shortcuts";
 import {
+	isLiandaoSbbWord,
 	isCurrentGeneralFixedWord,
 	isGeneralFixedWord,
 } from "./lib/fixed-vocabulary";
 import {
+	liandaoSbbCollisionFactor,
+	liandaoSbbCompetition,
 	posteriorOrNominalLogicalWords,
 	posteriorScopeWords,
 } from "./lib/functional-vocabulary";
@@ -202,9 +205,12 @@ export function analyzeSchemaSbb(
 		schema === "snow_liandao" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";
-	const whitelistCheck = isCurrent
-		? isCurrentGeneralFixedWord
-		: isGeneralFixedWord;
+	const whitelistCheck =
+		schema === "snow_liandao"
+			? isLiandaoSbbWord
+			: isCurrent
+				? isCurrentGeneralFixedWord
+				: isGeneralFixedWord;
 
 	// 构建标准四码桶（同时包含二字词 SRSR 与四字词 SSSS，用于识别次选压制及同桶高价值竞品）。
 	const stdBuckets = new Map<string, Map<string, BucketEntry>>();
@@ -276,6 +282,14 @@ export function analyzeSchemaSbb(
 		const s2 = applySyllable(entry.syllables[1]);
 		const stdCode = s1.slice(0, 2) + s2.slice(0, 2);
 		const bucket = sortedBuckets.get(stdCode) ?? [];
+		const rival =
+			schema === "snow_liandao"
+				? liandaoSbbCompetition.get(entry.word)
+				: undefined;
+		const factor =
+			rival && bucket.some((item) => item.word === rival)
+				? liandaoSbbCollisionFactor
+				: 1;
 		const idx = bucket.findIndex((item) => item.word === entry.word);
 		const stdRank = idx >= 0 ? idx + 1 : 1;
 		const suppressedBy = stdRank > 1 ? bucket[0] : undefined;
@@ -289,7 +303,9 @@ export function analyzeSchemaSbb(
 			word: entry.word,
 			pinyin: entry.syllables.join(" "),
 			weight: entry.weight,
-			score: Number(shortcutScore(entry.word, entry.weight).toFixed(2)),
+			score: Number(
+				(shortcutScore(entry.word, entry.weight) * factor).toFixed(2),
+			),
 			inWhitelist: whitelistCheck(entry.word),
 			ssbClean: isSsbFallbackEligible(entry.word),
 			preference: shortcutPreference(entry.word),

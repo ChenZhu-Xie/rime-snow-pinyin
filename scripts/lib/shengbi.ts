@@ -1,3 +1,7 @@
+import {
+	liandaoSbbCollisionFactor,
+	liandaoSbbCompetition,
+} from "./functional-vocabulary";
 import { allocateUnique } from "./shortcut-allocation";
 import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./algebra";
@@ -7,6 +11,7 @@ import { loadVacancyFallbackSyllables } from "./runtime-vacancy";
 import {
 	compareFunctional,
 	compareNonPoppingFunctional,
+	shortcutScore,
 } from "./shortcut-preference";
 import {
 	characterPositionRank,
@@ -17,6 +22,7 @@ import {
 } from "./character-shortcut-preference";
 import {
 	isCoreFixedCharacter,
+	isLiandaoSbbWord,
 	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
 	isCurrentGeneralFixedWord,
@@ -27,7 +33,11 @@ import {
 	schemaShengbiOverrides,
 	schemaSoftFilterOverrides,
 } from "./schema-character-overrides";
-import { allocateShengbiWords, eligibleToneMultiword } from "./shengbi-words";
+import {
+	type ShortWord,
+	allocateShengbiWords,
+	eligibleToneMultiword,
+} from "./shengbi-words";
 import { bracketCoveredUpperWords } from "./bracket-shortcuts";
 import { cheaperDirectWords } from "./direct-shortcuts";
 import {
@@ -101,6 +111,35 @@ const allWords = ["base", "ext", "user"]
 			!rejectedFixedWords.has(entry.word) &&
 			!isDirectlyComposableFixedWord(entry.word),
 	);
+// 从当前字典重算标准四码；布局变化或竞争词退出后，旧的实测记录不再加分。
+function liandaoPairComparator(algebra: SpellingAlgebra) {
+	const reviewed = new Set([
+		...liandaoSbbCompetition.keys(),
+		...liandaoSbbCompetition.values(),
+	]);
+	const codes = new Map<string, Set<string>>();
+	for (const { word, syllables } of allWords) {
+		if (!reviewed.has(word)) continue;
+		const code = syllables.map((s) => algebra.apply(s)).join("");
+		if (code.length !== 4) continue;
+		const bucket = codes.get(word) ?? new Set<string>();
+		bucket.add(code);
+		codes.set(word, bucket);
+	}
+	const bonus = new Set<string>();
+	for (const [word, rival] of liandaoSbbCompetition) {
+		if (
+			[...(codes.get(word) ?? [])].some((code) => codes.get(rival)?.has(code))
+		)
+			bonus.add(word);
+	}
+	const score = (entry: ShortWord) =>
+		shortcutScore(entry.word, entry.weight) *
+		(bonus.has(entry.word) ? liandaoSbbCollisionFactor : 1);
+	return (a: ShortWord, b: ShortWord) =>
+		score(b) - score(a) || compareFunctional(a, b);
+}
+
 const words = allWords.filter((entry) => isGeneralFixedWord(entry.word));
 const multiwords = ["base", "ext", "user"]
 	.flatMap((name) => readDictionary(rootPath(`snow_pinyin.${name}.dict.yaml`)))
@@ -563,11 +602,22 @@ export function migrateShengbiFixed(
 	const firstShortcuts = new Map<string, { word: string; weight: number }>();
 	if (current) {
 		const composed = cheaperDirectWords(new Map([...ones, ...shengbi]), 3);
+		const liandao = schema === "snow_liandao";
+		const eligible = liandao ? isLiandaoSbbWord : isCurrentGeneralFixedWord;
+		const pairs = liandao ? allWords : words;
+		if (liandao) {
+			// 声辅可以由下一声母顶出，后接一简字的组合无需另占声辅辅。
+			for (const left of shengbi.values())
+				for (const right of ones.values()) composed.add(left + right);
+		}
+		const compare = liandao
+			? liandaoPairComparator(algebra)
+			: compareFunctional;
 		const pools = new Map<string, Array<{ word: string; weight: number }>>();
-		for (const entry of words) {
+		for (const entry of pairs) {
 			if (
 				entry.weight < 1_000 ||
-				!isCurrentGeneralFixedWord(entry.word) ||
+				!eligible(entry.word) ||
 				composed.has(entry.word) ||
 				bracketUpper.has(entry.word)
 			)
@@ -601,7 +651,11 @@ export function migrateShengbiFixed(
 				multiPools.set(code, pool);
 			}
 		}
-		for (const [code, choice] of allocateShengbiWords(pools, multiPools))
+		for (const [code, choice] of allocateShengbiWords(
+			pools,
+			multiPools,
+			compare,
+		))
 			firstShortcuts.set(code, choice);
 	}
 	let section = "";

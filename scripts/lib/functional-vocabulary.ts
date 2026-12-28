@@ -1,5 +1,18 @@
 // 八套双拼共用的通用功能表达资格与有限偏好。
 
+// 冰雪莲道双内核实测的标准四码次选及首选。仅在两词仍同码时参与声辅辅选优。
+export const liandaoSbbCollisionFactor = 1.3;
+export const liandaoSbbCompetition = new Map([
+	["不够", "不过"],
+	["不但", "不断"],
+	["不管", "不敢"],
+	["即使", "及时"],
+	["及其", "极其"],
+	["构成", "过程"],
+	["无限", "无线"],
+	["很大", "活动"],
+]);
+
 const existingLogicalShortcutWords = new Set(
 	`
 如果 假如 假若 倘若 若是 要是 只要 只有 除非 即使 即便 哪怕 无论 不论 不管

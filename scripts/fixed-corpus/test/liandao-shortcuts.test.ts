@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { initialPairCodes } from "../../lib/benchmark-schemes";
+import { liandaoSbbCompetition } from "../../lib/functional-vocabulary";
 import { rootPath } from "../../lib/paths";
 
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
@@ -78,4 +79,36 @@ test("莲道 SS／SSB／SBB 联合去重，归属表与固顶及语义码表一�
 		assert.equal(audit.coveredWithinThreeKeys[word], code);
 		assert.ok(!Object.values(audit.words).includes(word));
 	}
+});
+
+test("冰雪莲道声辅辅避开声辅顶一简，实测受压词保留独立入口", () => {
+	const ones = new Set(
+		[...rows].filter(([code]) => code.length === 1).map(([, word]) => word),
+	);
+	const sb = new Set(Object.values(audit.characters));
+	const selected = new Set<string>(Object.values(audit.words));
+	assert.equal(selected.size, 525);
+	for (const word of selected)
+		assert.ok(!(sb.has(word[0]) && ones.has(word[1])), word);
+	for (const word of liandaoSbbCompetition.keys())
+		assert.ok(selected.has(word), word);
+});
+
+test("冰雪莲道实测补位保留短码、数字和字母候选", () => {
+	for (const [code, word] of Object.entries({
+		lb: "撸",
+		lj: "卤",
+		mb: "咪",
+		nm: "妞",
+		pe: "秤",
+		tfu: "甜",
+		xqo: "谢",
+		rqv: "配",
+		ema: "深",
+		lkv: "楼 0",
+		mc: "∅ M m",
+	}))
+		assert.equal(rows.get(code), word, code);
+	for (const code of ["fx", "zz", "cro", "kkv"])
+		assert.ok(!rows.has(code), code);
 });
