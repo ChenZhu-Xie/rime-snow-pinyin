@@ -81,3 +81,21 @@ test("声辅延迟用例按当前归属校验轻声、功能字及补位字", ()
 		}
 	}
 });
+
+test("莲道保留原声辅按键与「用」的普通二码测速", () => {
+	const fixed = readFileSync(rootPath("snow_liandao.fixed.txt"), "utf8").split(
+		/\r?\n/u,
+	);
+	for (const [keys, page] of [
+		["yu", "月"],
+		["yw", "用"],
+	]) {
+		assert.ok(fixed.includes(keys + "\t" + page));
+		assert.ok(
+			LATENCY_CASES.snow_liandao.some(
+				(row) => row.keys === keys && row.page === page,
+			),
+			keys,
+		);
+	}
+});

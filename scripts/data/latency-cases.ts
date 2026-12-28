@@ -860,11 +860,22 @@ for (const schema of [
 ]) {
 	LATENCY_CASES[schema].push({
 		id: "functional-character",
-		keys: "yu",
-		page: schema === "snow_lanpin" || schema === "snow_sanpin" ? "也" : "用",
+		keys: schema === "snow_liandao" ? "ya" : "yu",
+		page:
+			schema === "snow_liandao"
+				? "以"
+				: schema === "snow_lanpin" || schema === "snow_sanpin"
+					? "也"
+					: "用",
 		source: "docs/shengbi.md",
 	});
 }
+
+// 莲道保留原来的 yu 按键路径，同时测量「用」迁入的普通二码。
+LATENCY_CASES.snow_liandao.push(
+	{ id: "short-aux-month", keys: "yu", page: "月", source: "docs/shengbi.md" },
+	{ id: "standard-use", keys: "yw", page: "用", source: "docs/liandao.md" },
+);
 
 // 逐键对比声辅与声辅辅，覆盖用户报告的 doa 空桶及第三键延迟。
 for (const schema of ["snow_lanpin", "snow_sanpin"]) {
