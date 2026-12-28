@@ -218,8 +218,15 @@ deploy:
         assert: cand[1].text == "似乎" and commit == nil
       - send: "suob"
         assert: commit == "似乎"
+      # 声辅位给「月」，「用」仍有本读音二码。
       - send: "yu"
+        assert: cand[1].text == "月" and commit == nil
+      - send: "yw"
         assert: cand[1].text == "用" and commit == nil
+      - send: "sn"
+        assert: cand[1].text == "三" and cand[2].text == "3"
+      - send: "wjv"
+        assert: cand[1].text == "五" and cand[2].text == "5"
       - send: "du"
         assert: cand[1].text == "多" and commit == nil
   shengbi_shortcuts:

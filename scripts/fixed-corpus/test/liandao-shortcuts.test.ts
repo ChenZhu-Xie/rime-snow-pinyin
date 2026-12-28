@@ -42,6 +42,30 @@ test("莲道全部显式简码的单字与二字词均只有一个归属，数�
 		);
 });
 
+test("莲道声辅调整保留原字的二码入口，数字随最短固顶移动", () => {
+	for (const [sb, next, sound, previous] of [
+		["wv", "玩", "wj", "无"],
+		["ya", "以", "yl", "也"],
+		["yu", "月", "yw", "用"],
+		["gu", "够", "gq", "各"],
+		["sv", "开", "sl", "可"],
+		["ti", "挺", "ts", "同"],
+	]) {
+		assert.equal(audit.characters[sb], next, sb);
+		assert.equal(rows.get(sb)?.split(" ")[0], next, sb);
+		assert.equal(rows.get(sound), previous, sound);
+	}
+	for (const [key, expected] of Object.entries({
+		wf: "完",
+		tk: "头",
+		wfo: "晚",
+		gqi: "贵",
+		sn: "三 3",
+		wjv: "五 5",
+	}))
+		assert.equal(rows.get(key), expected, key);
+});
+
 test("莲道 SS／SSB／SBB 联合去重，归属表与固顶及语义码表一一对应", () => {
 	assert.equal(new Set(owners.map(([, word]) => word)).size, owners.length);
 	const expected = new Map([

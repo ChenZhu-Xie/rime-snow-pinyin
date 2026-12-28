@@ -109,7 +109,7 @@ gl	隔
 gm	根
 gn	该
 gp	过
-gq	贵
+gq	各
 gr	干
 gs	寡
 gw	挂
@@ -301,9 +301,9 @@ sg	死
 sh	狂
 sj	苦
 sk	口
-sl	渴
+sl	可
 sm	搜
-sn	开
+sn	三 3
 sp	扣
 sq	课
 sr	算
@@ -321,14 +321,14 @@ tf	谈
 tg	提
 th	躺
 tj	图
-tk	挺
+tk	头
 tl	腿
 tm	听
 tn	天
 tp	透
 tq	退
 tr	探
-ts	塔
+ts	同
 tt	替
 tw	痛
 tx	通
@@ -336,9 +336,9 @@ ty	烫
 tz	贴
 w	我
 wb	屋
-wf	玩
+wf	完
 wh	网
-wj	五 5
+wj	无
 wk	文
 wl	唯
 wm	温
@@ -374,7 +374,7 @@ yf	远
 yg	已
 yh	阳
 yk	油
-yl	云
+yl	也
 ym	哟
 yn	烟
 yp	又
@@ -382,7 +382,7 @@ yq	越
 yr	愿
 ys	与
 yt	亿
-yw	遇
+yw	用
 yx	呀
 yy	样
 yz	约
@@ -448,7 +448,7 @@ eyi	帅
 fco	疯
 gfu	管
 gnv	甘
-gpu	够
+gqi	贵
 gqo	跪
 gzv	哥
 hhv	黄
@@ -497,14 +497,12 @@ rpa	弱
 rqv	配
 rra	骗
 ryu	胖
-snv	三 3
 ssi	撒
 sso	咯
 tdu	条
 tfu	甜
 tjo	吐
-tko	头
-wfo	完
+wfo	晚
 wfv	碗
 wjo	唔
 wmo	喔
@@ -518,10 +516,8 @@ xzi	些
 xzo	心
 yfa	演
 yfv	元
-yga	以
 yho	养
 ylv	耶
-yqu	月
 ysv	于
 yzi	因
 yzo	晕
@@ -770,7 +766,7 @@ goi	关闭
 goo	感觉
 gou	更为
 gov	改变
-gu	各
+gu	够
 gua	更多
 gui	各自
 guo	感受
@@ -1076,7 +1072,7 @@ sui	空白
 suo	似乎
 suu	随后
 suv	控制
-sv	可
+sv	开
 sva	看到
 svi	思想
 svo	看来
@@ -1088,7 +1084,7 @@ tai	提出
 tao	团购
 tau	添加
 tav	推迟
-ti	同
+ti	挺
 tia	题目
 tii	推荐
 tio	他们
@@ -1136,7 +1132,7 @@ wui	温泉
 wuo	万分
 wuu	无须
 wuv	卫生
-wv	无
+wv	玩
 wva	无比
 wvi	完整
 wvo	未来
@@ -1172,7 +1168,7 @@ xvi	需要
 xvo	学校
 xvu	现在
 xvv	显示
-ya	也
+ya	以
 yaa	已经
 yai	样子
 yao	原则
@@ -1190,7 +1186,7 @@ yoi	一旦
 yoo	一定
 you	因为
 yov	一次
-yu	用
+yu	月
 yua	以及
 yui	一段
 yuo	一直
@@ -1233,6 +1229,7 @@ zvo	怎样
 zvu	造成
 zvv	昨天
 # 数字
+wjv	五 5
 lpo	六 6
 qbv	七 7
 bxu	八 8
