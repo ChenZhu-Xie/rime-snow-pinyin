@@ -473,7 +473,7 @@ const diagrams: Diagram[] = [
 	{
 		filename: "snow_liandao",
 		title: `冰雪莲道 · ${tonedMarsSource.id}`,
-		subtitle: "带调 21×21：四声上排 · 二三声中排 · 一轻声下排 · 形辅 21/231/14",
+		subtitle: "带调 21×21：四声上排 · 二三声中排 · 一轻声下排 · 形辅 21/231/41",
 		mapping: tonedMars,
 		finalLabels: tonedMarsFinalLabels,
 		finalColors: tonedMarsFinalColors,

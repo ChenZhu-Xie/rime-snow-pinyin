@@ -253,8 +253,8 @@ test("大幅经白名单与前置程度分类进入道系 dia，且不误伤鹤�
 	const [diaAudit] = analyzeSchemaSbb("snow_liandao", { code: "dia" });
 	assert.equal(diaAudit.current?.word, "大幅");
 	assert.equal(diaAudit.current?.stdCode, "dwfj");
-	assert.equal(diaAudit.current?.stdRank, 2);
-	assert.equal(diaAudit.current?.suppressedBy?.word, "豆腐");
+	assert.equal(diaAudit.current?.stdRank, 1);
+	assert.ok(!diaAudit.current?.suppressedBy);
 	const duiTa = diaAudit.alternatives.find((item) => item.word === "对他");
 	assert.ok(duiTa?.cheapPath?.startsWith("da+t"));
 });

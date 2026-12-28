@@ -53,41 +53,41 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
-      - send: dp
+      - send: dq
         assert: cand[1].text == "队"
       # 「对」让位给声辅 da 后，应由新候选「怼」接替「队」。
-      - send: dpa
+      - send: dqa
         assert: (cand[1].text == "怼" and cand[2].text == "队" and has("对")) or error(failure_probe())
-      - send: "dpa{BackSpace}"
+      - send: "dqa{BackSpace}"
         assert: cand[1].text == "队"
-      - send: "dpa{BackSpace}a"
+      - send: "dqa{BackSpace}a"
         assert: cand[1].text == "怼"
   marginal_syllables:
     patch:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
-      - send: "re"
+      - send: "ce"
         assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "re"
+      - send: "ce"
         assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rk"
+      - send: "ck"
         assert: (has("呒") and has("呣")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hc"
         assert: (has("哼")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "hm"
         assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rl"
+      - send: "cl"
         assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rk"
+      - send: "ck"
         assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rp"
+      - send: "cq"
         assert: (has("𠔅")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rmo"
+      - send: "cmo"
         assert: (cand[1].text == "噢" and has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "rmoi"
+      - send: "cmoi"
         assert: (cand[1].text == "嗯" and rank("奀") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
-      - send: "re "
+      - send: "ce "
         assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
 
   connection_navigation:
@@ -193,7 +193,9 @@ deploy:
       - send: msoaao
         assert: cand[1].text == "呣" and has("嗎") and commit == nil
       - send: lkaaiu
-        assert: cand[1].text == "纶" and has("漋") and commit == nil
+        assert: cand[1].text == "纶" and not has("漋") and commit == nil
+      - send: lxaaiu
+        assert: has("漋") and not has("纶")
       - send: "msoaao "
         assert: commit == "呣"
   functional_shortcuts:
@@ -257,19 +259,19 @@ deploy:
       # 声辅辅自由候选＋独占替换＋标准四码让位与 630 注释恢复（幂等循环）。
       - send: "dia"
         assert: 'cand[1].text == "大幅" and #cand > 1 and has("待遇")'
-      - send: "dyye"
+      - send: "dyyw"
         assert: 'cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)'
       - send: "dwfj"
         assert: 'has("大幅") and comment("大幅"):find("630: dia", 1, true)'
       - send: "dia{Down}{Down}{Down}{Control+slash}"
         assert: 'cand[1].text == "待遇" and cand[1].comment:find("📌", 1, true)'
-      - send: "dyye"
+      - send: "dyyw"
         assert: 'cand[1].text ~= "待遇" and has("待遇") and comment("待遇"):find("630: dia", 1, true)'
       - send: "dwfj"
         assert: 'has("大幅") and not comment("大幅"):find("630:", 1, true)'
       - send: "dia{Down}{Down}{Down}{Down}{Down}{Control+slash}"
         assert: 'cand[1].text == "大幅" and cand[1].comment:find("📌", 1, true)'
-      - send: "dyye"
+      - send: "dyyw"
         assert: 'cand[1].text == "待遇" and not comment("待遇"):find("630:", 1, true)'
       - send: "dwfj"
         assert: 'has("大幅") and comment("大幅"):find("630: dia", 1, true)'
@@ -318,21 +320,23 @@ deploy:
         assert: commit == nil and cand[1].text == "不是"
       - send: "b]"
         assert: commit == "不不"
+      - send: ssoo
+        # song3 与 kun3 已分桶，分别检查同辅筛选。
+        assert: (commit == nil and has("悚") and not has("悃")) or error(failure_probe())
       - send: skoo
-        # kun/sen 等当前同桶；「口」已移到 ss，不能再沿用旧布局的桶内排名。
-        assert: (commit == nil and cand[1].text == "悚" and cand[2].text == "悃") or error(failure_probe())
-      - send: ymoii
+        assert: has("悃") and not has("悚")
+      - send: yxoii
         # 「傭」无部件记录，在本桶保留兜底；「奫」排第 125，超出 Mira 的前 100 项采集上限。
         # 「曰」的当前音码为 yz，另验实际路径，不再沿用旧布局的桶内排名。
         # 无部件记录的候选必须保留；原生兜底顺序不承诺此字首选（旧内核第 18）。
         assert: (commit == nil and has("傭")) or error(failure_probe())
       - send: yzo
-        assert: (commit == nil and cand[1].text == "曰") or error(failure_probe())
+        assert: (commit == nil and cand[1].text == "晕" and has("曰")) or error(failure_probe())
   word_length_selection:
     tests:
       - send: "rgkn{less}"
         assert: commit == "人工智能"
-      - send: "rKgMkTn{Shift+comma}"
+      - send: "rKgXkTn{Shift+comma}"
         assert: commit == "人工智能"
       - send: "sxfk{greater}"
         assert: commit == "科学发展观"
@@ -349,7 +353,7 @@ deploy:
   entry_contract:
     tests:
       # 生僻字退出三级固顶后仍可通过合法音形码找到。
-      - send: ppo
+      - send: pqo
         assert: has("㬚")
   traditional_entry_contract:
     options:
@@ -359,25 +363,27 @@ deploy:
         assert: cand[1].text == "來"
   popping:
     tests:
-      # rmo 的固顶仍为「噢」；「嗯」在下一码首次成为首选，恢复二码入口不改变补辅筛选。
-      - send: rmo
+      # cmo 的固顶仍为「噢」；「嗯」在下一码首次成为首选，恢复二码入口不改变补辅筛选。
+      - send: cmo
         assert: (cand[1].text == "噢" and has("嗯")) or error(failure_probe())
-      - send: rmoi
+      - send: cmoi
         assert: (cand[1].text == "嗯" and rank("奀") == 2) or error(failure_probe())
       # 冷态三字简拼不能借用其他查询留下的已学习／候选状态。
       - send: xed
         assert: cand[1].text == "形式的" and rank("新时代") > 1 and commit == nil
       - send: xedY
         assert: cand[1].text == "新时代" and commit == nil
-      # WSX 四列的带调音节和纯形辅：冰 bm、雪 xl、拼 cm；qz 为 qie1。
+      # WSX 四列的带调音节和纯形辅：冰 bm、雪 xl、拼 rz；qz 为 qie1。
       - send: bm
         assert: has("冰")
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
-      - send: cm
-        assert: cand[1].text == "拼" and has("坡")
+      - send: rz
+        assert: cand[1].text == "拼" and has("呸")
       - send: qx
-        assert: cand[1].text == "秋" and has("掐")
+        assert: cand[1].text == "区" and has("掐") and not has("秋")
+      - send: qm
+        assert: cand[1].text == "清" and has("秋")
       - send: qn
         assert: has("枪") and not has("掐") and not has("秋")
       - send: bmxl
@@ -387,10 +393,10 @@ deploy:
         assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪") or error(probe())
       - send: bmxlvoa
         assert: (cand[1].text == "冰鞋" and cand[2].text == "冰雪" and not preedit:find("voa", 1, true)) or error(probe())
-      # 三字 231：入 u、法 a、输 v；四字 14：人 i、能 a。
+      # 三字 231：入 u、法 a、输 v；四字 41：能 a、人 i。
       - send: erfuav
         assert: cand[1].text == "输入法"
-      - send: rgknia
+      - send: rgknai
         assert: cand[1].text == "人工智能"
       # 单字最多追加四辅，雪的实际形码为 voav。
       - send: xlvoav
@@ -410,26 +416,24 @@ deploy:
         assert: cand[1].text == "冰雪" and commit == nil
   initial_pair:
     tests:
-      # rg 是运行时空桶：如 au、果 ia，按标准 21 的反序逐字取两辅。
+      # 解 ua、决 ov。解决已归属 jov，在三键简词让位，四码以上保留。
+      - send: jj
+        assert: cand[1].text == "积极" or error(probe())
+      - send: jju
+        assert: (cand[1].text == "简介" and not has("解决") and comment(cand[1].text):find("形 ", 1, true) ~= nil) or error(probe())
+      - send: jjua
+        assert: has("解决")
+      - send: jjuao
+        assert: has("解决")
+      - send: jjuaov
+        assert: (cand[1].text == "解决" and tostring(#cand) == "1") or error(probe())
+      - send: jjuaova
+        assert: has("解决") and not preedit:find("uaova", 1, true)
       - send: rg
-        assert: cand[1].text == "让给" or error(probe())
-      - send: rga
-        assert: not has("如果") and comment(cand[1].text):find("形 ", 1, true) ~= nil
-      - send: rgau
-        assert: has("如果")
-      - send: rgaui
-        assert: has("如果")
-      - send: rgauia
-        # 四辅终局只剩「如果」时须保留它；让位不等于删除最后一个候选。
-        assert: (cand[1].text == "如果" and tostring(#cand) == "1") or error(probe())
-      - send: rgauiao
-        assert: has("如果") and not preedit:find("auiao", 1, true)
-      # 若干已分给声辅辅；三键入口回收重复简词，由未占其他简码的候选补位。
-      - send: rgi
-        assert: (cand[1].text == "人工" and not has("如果") and not has("若干")) or error(probe())
+        assert: cand[1].text == "皮" and not has("让给")
       # ek 是本地实际占用音节；字母入口 xl 也不得作为声声桶。
       - send: ek
-        assert: (cand[1].text == "神" and has("什") and not has("说过")) or error(probe())
+        assert: (cand[1].text == "手" and has("神") and has("什") and not has("说过")) or error(probe())
       - send: xl
         assert: (cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i") or error(failure_probe())
       # 合法的 SBB 简词不再出现在其他三键首选，但标准声韵四码仍可输入。
@@ -453,14 +457,14 @@ deploy:
       # 「一」迁到标准二码 yb，数字别名仍紧随其后。
       - send: "yb2"
         assert: commit == "1"
-      - send: "jsu2"
+      - send: "jku2"
         assert: commit == "9"
       - send: "xo"
         assert: (cand[1].text == "写") or error(failure_probe())
   top:
     tests:
       # 二字词四码顶、三字词加辅后顶、单字加辅后顶。
-      - send: bmxlcm
+      - send: bmxlrz
         assert: commit == "冰雪" and cand[1].text == "拼"
       # 已学习的「冰雪」仍在 bmxl 首选，应在此顶出，不能继续补辅后误选「冰鞋」。
       - send: bmxlbmxl
@@ -468,7 +472,7 @@ deploy:
       - send: erfuavbmxl
         assert: commit == "输入法" and cand[1].text == "冰雪"
       # 「写」迁到声辅 xo，改用三级固顶 bri「便」验证补辅后顶屏。
-      - send: bricm
+      - send: brirz
         assert: (commit == "便" and cand[1].text == "拼") or error(failure_probe())
       - send: bmxl;
         assert: commit == "冰雪的"

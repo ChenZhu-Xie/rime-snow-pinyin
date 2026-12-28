@@ -372,7 +372,7 @@ test("声母位移的源键与目标注释继承桌面同色，辅键不冒充�
 	expect(tonedKeyAppearance("snow_liandao", "S").initials).toEqual([
 		{ text: "k", color: "#00acc1" },
 	]);
-	expect(tonedKeyAppearance("snow_liandao", "C").initials).toEqual([
+	expect(tonedKeyAppearance("snow_liandao", "R").initials).toEqual([
 		{ text: "p", color: "#e64a19" },
 	]);
 	expect(tonedKeyAppearance("snow_huandao", "P").initials).toEqual([
@@ -382,7 +382,7 @@ test("声母位移的源键与目标注释继承桌面同色，辅键不冒充�
 	expect(() => tonedKeyAppearance("snow_liandao", "/")).toThrow("无效的带调键");
 	for (const [schema, source, target, initial] of [
 		["snow_liandao", "K", "S", "k"],
-		["snow_liandao", "P", "C", "p"],
+		["snow_liandao", "P", "R", "p"],
 		["snow_huandao", "K", "P", "k"],
 		["snow_huandao", "S", "C", "s"],
 	] as const) {

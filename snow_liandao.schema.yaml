@@ -14,9 +14,9 @@ schema:
     - 谢尘竹 <crystal@xczphysics.com>
   description: |
     声调进入前两码、后续只补形笔辅的 21×21 双拼词顶功方案
-    双拼编码：T2121-WSX4-G8-M15-NV-QR（WSX四列 n/v联动 QR型，1,407 带调音节占用 426 桶）
+    双拼编码：T2121-WSX4-G8-M15-NV-QR（WSX四列 QR列同列闭环型 2debfa94，1,407 带调音节占用 429 桶）
     四声／二三声／一轻声依次使用上／中／下排第二码
-    纯形辅序 21/231/14；一至四字词最多六码，声声空桶反序逐字取两辅
+    纯形辅序 21/231/41；一至四字词最多六码，声声空桶反序逐字取两辅
   dependencies:
     - snow_pinyin
     - radical_pinyin
@@ -113,10 +113,10 @@ __patch:
 
 patch:
   translator/prism: snow_liandao
-  translator/user_dict_name: snow_liandao_wsx4_nv_qr_sb1
+  translator/user_dict_name: snow_liandao_wsx4_2debfa94_sb1
   translator/word_auxiliary_order: "21"
   translator/three_word_auxiliary_order: "231"
-  translator/four_word_auxiliary_order: "14"
+  translator/four_word_auxiliary_order: "41"
   translator/reserved_initial_pair_pattern: "^(?:bc|pc|mc|fc|dc|tc|nc|lc|gc|kc|hc|jc|qc|xc|zc|cc|sc|rc|wc|yc|ec|xg|xl|xh|xd|xw)$"
   # 独立 U 笔画反查继续使用键道的折横撇竖点语义。
   stroke/preedit_format: [xlit/viuoa/一丨丿丶乙/]

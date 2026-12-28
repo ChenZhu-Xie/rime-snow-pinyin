@@ -123,6 +123,7 @@ const runtimeVacantCodes = [...soundKeys.toLowerCase()]
 	.sort();
 const mapping = {
 	id: frozen.id,
+	layoutId: source.layoutId,
 	name: "冰雪莲道",
 	sourceRepository: frozen.sourceRepository,
 	sourceCommit: frozen.sourceCommit,
@@ -134,8 +135,8 @@ const mapping = {
 	memoryLower: source.memory.lower,
 	memoryGuard: source.memory.guard,
 	ordinaryInitialDisplacements: source.memory.D,
-	cktV51ShapeOnly: 9.201277222470289,
-	cktV52ShapeOnly: 9.203474545326815,
+	cktV51ShapeOnly: frozen.cktV51ShapeOnly,
+	cktV52ShapeOnly: frozen.cktV52ShapeOnly,
 	cktV61ShapeOnly: source.ckt61.score,
 	shapeKeysByMeaning: source.shapeKeysByMeaning,
 	toneKeysByTone: source.toneKeysByTone,

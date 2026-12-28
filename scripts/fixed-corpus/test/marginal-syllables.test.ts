@@ -21,7 +21,7 @@ const expected: Record<string, string[]> = {
 	snow_lanpin: ["rta", "rmv", "hto", "hmo", "ryv", "rlv"],
 	snow_hedao: ["jj", "jm", "hj", "hm", "jc", "jd"],
 	snow_hepin: ["jj", "jm", "hj", "hm", "jc", "jd"],
-	snow_liandao: ["re", "rk", "hc", "hm", "rl", "rk"],
+	snow_liandao: ["ce", "ck", "hc", "hm", "cl", "ck"],
 	snow_huandao: ["rl", "ri", "hm", "hn", "ro", "ri"],
 };
 

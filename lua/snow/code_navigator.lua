@@ -130,7 +130,7 @@ function navigator.logical_positions(input, word_length, schema_id)
   elseif schema_id == "snow_landao" and word_length == 4 then
     auxiliary_positions = { 2, 3 }
   elseif schema_id == "snow_liandao" and word_length == 4 then
-    auxiliary_positions = { 1, 4 }
+    auxiliary_positions = { 4, 1 }
   elseif schema_id == "snow_lanpin" and word_length == 3 then
     auxiliary_positions = { 2, 1, 3 }
   elseif schema_id == "snow_lanpin" and word_length == 4 then

@@ -12,12 +12,7 @@ if (!directory)
 const id = "T2121-WSX4-G8-M15-NV-QR";
 const sha256 = (value: string | Buffer) =>
 	createHash("sha256").update(value).digest("hex");
-const files = [
-	"a7_CKT_R11.html",
-	"research/config/toned-2121-wsx4-nv-qr.json",
-	"research/.cache/wsx4-nv-qr-r11/fixture.json",
-	"research/notes/2026-12-08-wsx4-nv-qr-r11-publication.json",
-];
+const files = ["a7_CKT_R11.html", "research/config/toned-2121-wsx4-nv-qr.json"];
 const contents = files.map((file) => readFileSync(resolve(directory, file)));
 const html = contents[0].toString("utf8");
 const start = html.indexOf('<script id="payload"');
@@ -29,28 +24,44 @@ const payload = JSON.parse(
 	).toString(),
 );
 const config = JSON.parse(contents[1].toString());
-const fixture = JSON.parse(contents[2].toString());
-const publication = JSON.parse(contents[3].toString());
 const native = payload.tonedContractBenchmark.schemes.research[id];
 assert.equal(config.id, id);
 assert.equal(native.id, id);
-assert.equal(publication.id, id);
-assert.equal(sha256(contents[1]), publication.configSha256);
-assert.deepEqual(fixture.tonedCodes, native.tonedCodes);
-assert.deepEqual(fixture.pinyin, payload.pinyin);
+assert.equal(native.layoutId, "WSX4-LOCAL-2debfa940067");
+assert.equal(config.layoutId, native.layoutId);
+const rhymeAtoms = native.memory.audit.groups.map(
+	({ roots }: any, i: number) => ({
+		name: roots.join("-"),
+		roots,
+		finals: [
+			["a", "ia", "ua", "er", "ong", "iong", "v"],
+			["ai", "uai", "ang", "iang", "uang"],
+			["an", "ian", "uan", "van"],
+			["ao", "iao", "eng", "ueng"],
+			["e", "ie", "ve", "ei", "uei", "in", "vn"],
+			["uen", "en", "ing", "o", "io", "uo", "ou", "iou"],
+			["i"],
+			["u"],
+		][i],
+	}),
+);
 assert.deepEqual(native.contract.wordAuxiliaryPolicy, {
 	word2: "21",
 	word3: "231",
-	word4: "14",
+	word4: "41",
 });
 const previous = JSON.parse(
 	readFileSync(rootPath("config/snow-jiandao-toned-mapping.json"), "utf8"),
 );
-assert.equal(
-	previous.id,
-	"CR-REF-7e650f7a4c",
-	"仅从替换前生产布局导入一次，勿覆盖旧布局审计",
+assert.ok(
+	previous.layoutId === native.layoutId ||
+		previous.sourceCommit === "73616aad9c436a0ac0aa15af5588d040f136d6e8",
 );
+assert.deepEqual(
+	config.wordAuxiliaryPolicy,
+	native.contract.wordAuxiliaryPolicy,
+);
+assert.equal(config.ckt61.score, native.ckt.v61.score);
 const bucketSummary = (codes: string[]) => {
 	const buckets = new Map<string, number>();
 	for (const code of codes) buckets.set(code, (buckets.get(code) ?? 0) + 1);
@@ -66,26 +77,25 @@ const output = {
 	id,
 	name: config.name,
 	sourceRepository: "more-14-different/shuangpin-layout-benchmark",
-	sourceCommit: publication.browser
-		? "73616aad9c436a0ac0aa15af5588d040f136d6e8"
-		: config.sourceRevision,
+	sourceCommit: "60a1935ec85d66330f411cce3b3cf85ef468ba51",
+	cktV51ShapeOnly: native.ckt.v51.score,
+	cktV52ShapeOnly: native.ckt.v52.score,
 	sourceFiles: Object.fromEntries(
 		files.map((file, i) => [file, sha256(contents[i])]),
 	),
 	config,
-	pinyin: fixture.pinyin,
+	pinyin: payload.pinyin,
 	tonedCodes: native.tonedCodes,
 	firstByKey: native.keyboards.firstByKey,
-	rhymeAtoms: fixture.rhymeAtoms.map(({ name, roots, finals }: any) => ({
-		name,
-		roots,
-		finals,
-	})),
-	previousLayoutAudit: {
-		id: previous.id,
-		...bucketSummary(Object.values(previous.referenceTonedCodes)),
-		runtimeVacantCodes: previous.runtimeVacantCodes,
-	},
+	rhymeAtoms,
+	previousLayoutAudit:
+		previous.layoutId === native.layoutId
+			? previous.previousLayoutAudit
+			: {
+					id: "WSX4-LOCAL-3adc870fdde4",
+					...bucketSummary(Object.values(previous.referenceTonedCodes)),
+					runtimeVacantCodes: previous.runtimeVacantCodes,
+				},
 	researchSummary: bucketSummary(
 		native.tonedCodes
 			.flat()
@@ -93,11 +103,11 @@ const output = {
 			.map((code: string) => code.toLowerCase()),
 	),
 };
-assert.equal(output.researchSummary.occupiedBuckets, 426);
+assert.equal(output.researchSummary.occupiedBuckets, 429);
 writeFileSync(
 	rootPath("docs/liandao-wsx4-source.json"),
 	`${JSON.stringify(output, null, 2)}\n`,
 );
 console.log(
-	`${id}：冻结 ${fixture.pinyin.length} 组音节、${native.inventory.legalTonedSyllables} 个带调读音及来源摘要。`,
+	`${id}：冻结 ${payload.pinyin.length} 组音节、${native.inventory.legalTonedSyllables} 个带调读音及来源摘要。`,
 );

@@ -57,8 +57,10 @@ test("只读声辅辅审阅工具单槽诊断能识别标准四码压制与廉�
 	assert.equal(dia.code, "dia");
 	assert.equal(dia.current?.word, "大幅");
 	assert.equal(dia.current?.inWhitelist, true);
-	assert.equal(dia.current?.suppressedBy?.word, "豆腐");
-	assert.ok((dia.current?.stdRank ?? 0) >= 2);
+	const [koo] = analyzeSchemaSbb("snow_liandao", { code: "koo" });
+	assert.equal(koo.current?.word, "着实");
+	assert.equal(koo.current?.suppressedBy?.word, "准时");
+	assert.ok((koo.current?.stdRank ?? 0) >= 2);
 	const duita = dia.alternatives.find((alt) => alt.word === "对他");
 	assert.ok(duita?.cheapPath, "单槽诊断应标出「对他」的廉价短路径");
 	assert.ok(

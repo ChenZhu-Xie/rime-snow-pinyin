@@ -47,14 +47,14 @@ export const LATENCY_CASES: Record<string, LatencyCase[]> = {
 		},
 		{
 			id: "initial-pair-four-aux",
-			keys: "rgauia",
-			page: "如果",
+			keys: "jjuaov",
+			page: "解决",
 			source: "docs/liandao.md",
 		},
 		{ id: "single", keys: "xlv", page: "雪", source: "docs/liandao.md" },
 		{ id: "double", keys: "bmxlvo", page: "冰雪", source: "docs/liandao.md" },
 		{ id: "triple", keys: "erfuav", page: "输入法", source: "docs/liandao.md" },
-		{ id: "four", keys: "rgknia", page: "人工智能", source: "docs/liandao.md" },
+		{ id: "four", keys: "rgknai", page: "人工智能", source: "docs/liandao.md" },
 		{
 			id: "editing",
 			keys: "bmxlvo{BackSpace}",

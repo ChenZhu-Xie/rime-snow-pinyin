@@ -252,7 +252,7 @@ test("double-pinyin schemes isolate fixed-code databases while sharing snow_piny
 		["snow_hepin.schema.yaml", "snow_shenyun_tone_final_m2_d2_cgx"],
 		["snow_jiandao.schema.yaml", "snow_jiandao_classic_sb1"],
 		["snow_sanpin.schema.yaml", "snow_sanpin_classic_sb1"],
-		["snow_liandao.schema.yaml", "snow_liandao_wsx4_nv_qr_sb1"],
+		["snow_liandao.schema.yaml", "snow_liandao_wsx4_2debfa94_sb1"],
 		["snow_huandao.schema.yaml", "snow_huandao_qaz7_m15_rp34_er"],
 	]);
 	assert.equal(new Set(fixedDatabases.values()).size, fixedDatabases.size);

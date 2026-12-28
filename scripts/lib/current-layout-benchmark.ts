@@ -1421,10 +1421,12 @@ export function renderHistoricalBenchmark(
 	rows: readonly BenchmarkRow[],
 ) {
 	const schemes = orderCurrentSchemes(Object.keys(entry.layoutIds));
-	const normalized = entry.markdown.replace(
-		/\[\^zh-benchmark-(toned|missing|v52)-[a-f0-9]+\]/g,
-		"[^zh-benchmark-$1]",
-	);
+	const normalized = entry.markdown
+		.replace(/zh-[a-f0-9]{12}-benchmark-/gu, "zh-benchmark-")
+		.replace(
+			/\[\^zh-benchmark-(toned|missing|v52)-[a-f0-9]+\]/g,
+			"[^zh-benchmark-$1]",
+		);
 	const overview = normalized.match(
 		/### Benchmark 总览\n\n([\s\S]*?)(?=### v5\.2)/,
 	);
@@ -1492,7 +1494,7 @@ export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 	const expected: Record<string, string[]> = {
 		RC26: ["12/12/24", "21/12/21"],
 		OC21: ["12/231/23", "12/213/21"],
-		Liandao: ["21/231/14"],
+		Liandao: ["21/231/41"],
 		Huandao: ["21/12/42"],
 	};
 	for (const [scheme, orders] of Object.entries(expected)) {

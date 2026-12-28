@@ -79,7 +79,7 @@ const names: Record<string, [string, string, string]> = {
 	"classic-tone": ["snow_sanpin", "冰雪三拼（经典参考）", "12/213/23"],
 	"rc26-shape": ["snow_hedao", "冰雪鹤道", "12/12/24"],
 	"rc26-tone": ["snow_hepin", "冰雪鹤拼", "21/12/21"],
-	liandao: ["snow_liandao", "冰雪莲道", "21/231/14"],
+	liandao: ["snow_liandao", "冰雪莲道", "21/231/41"],
 	huandao: ["snow_huandao", "冰雪鹮道", "21/12/42"],
 };
 for (const [layout, ids] of Object.entries(data.layoutMembers))

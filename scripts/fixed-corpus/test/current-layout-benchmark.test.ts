@@ -126,7 +126,7 @@ test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	const expected = {
 		RC26: 9.105623130577985,
 		OC21: 9.579657693775648,
-		Liandao: 9.203474545326815,
+		Liandao: 9.247780460487856,
 		Huandao: 8.637805335278184,
 	};
 	for (const [scheme, score] of Object.entries(expected)) {
@@ -186,7 +186,7 @@ test("当前总览从本代 v4 轨和音节域汇总，不继承旧兰系标量�
 	);
 	assert.notEqual(
 		frozen.metrics.aggregateSelectionRate.OC21,
-		frozen.comparisonHistory.at(-1).snapshot.metrics.aggregateSelectionRate
+		frozen.comparisonHistory.at(-2).snapshot.metrics.aggregateSelectionRate
 			.OC21,
 	);
 });
@@ -210,10 +210,10 @@ test("保留跨合同边界、缺测值和实际零值", () => {
 	);
 	assert.equal(snapshot.metrics.legalSyllables.OC21, 399);
 	assert.equal(snapshot.metrics.legalSyllables.Liandao, 1407);
-	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 426);
+	assert.equal(snapshot.metrics.common399UniqueCodes.Liandao, 429);
 	assert.equal(snapshot.metrics.staticVacancies.Huandao, 31);
-	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 378);
-	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1359);
+	assert.equal(snapshot.metrics.common399CollisionBuckets.Liandao, 371);
+	assert.equal(snapshot.metrics.common399AffectedSyllables.Liandao, 1349);
 	assert.equal(snapshot.metrics.common399CollisionBuckets.Huandao, 402);
 	assert.equal(snapshot.metrics.common399AffectedSyllables.Huandao, 1294);
 	for (const scheme of ["Liandao", "Huandao"]) {
@@ -534,7 +534,7 @@ test("空码显式列键域分母；分布行在 README 与全部历史总览中
 			"Liandao",
 			"vacancies",
 		).split("[^")[0],
-		"15 / 441 (3.401%)",
+		"12 / 441 (2.721%)",
 	);
 	for (const file of [
 		"README.md",
@@ -549,7 +549,12 @@ test("空码显式列键域分母；分布行在 README 与全部历史总览中
 					line.startsWith("|") &&
 					/观察分布|Distribution only|觀察分布/.test(line),
 			);
-		assert.equal(rows.length, 12);
+		assert.equal(
+			rows.length,
+			file.startsWith("reports/")
+				? 4 * (snapshot.comparisonHistory.length + 1)
+				: 12,
+		);
 		for (const row of rows) assert.doesNotMatch(row, /★|🔷|🔹|🥇/, row);
 	}
 });

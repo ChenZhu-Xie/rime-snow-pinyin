@@ -68,7 +68,7 @@ function tonedSections(language: BenchmarkLanguage) {
 			[captions[3], captions[4], captions[4]],
 			[
 				captions[5],
-				"`21/231/14`",
+				`\`${Object.values(liandao.wordAuxiliaryPolicy).join("/")}\``,
 				`\`${Object.values(huandao.wordAuxiliaryPolicy).join("/")}\``,
 			],
 			[captions[6], "`AVUIO`", "`AEUIO`"],
@@ -158,7 +158,7 @@ function tonedSections(language: BenchmarkLanguage) {
 					? `聲母／零聲母、範例、字母占用桶、固頂同碼與執行時空桶規則見[${name}](docs/${link}.md)。研究音節域空碼與執行時聲聲空桶的詞典和口徑不同，不能互相替代。配置是生成來源。`
 					: `声母／零声母、输入示例、字母占用桶、固顶同码和运行时空桶规则见[${name}](docs/${link}.md)。研究音节域的静态空码与运行时声声空桶使用不同词典和口径，不能互相替代。配置是生成来源。`;
 		details.push(
-			`#### ${name} · ${config.id}`,
+			`#### ${name} · ${config.id}${scheme === "Liandao" ? " · " + config.layoutId : ""}`,
 			`![${name}](lua/snow/keymaps/${scheme === "Liandao" ? "snow_liandao" : "snow_huandao"}.svg)`,
 			language === "en"
 				? "**Continuous double-pinyin key frequencies (daily corpus, punctuation included)**"

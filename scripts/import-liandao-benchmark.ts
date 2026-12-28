@@ -11,6 +11,7 @@ import {
 	writeCurrentBenchmarkReport,
 } from "./lib/current-layout-benchmark";
 import { readmeBenchmarkRows } from "./lib/readme-benchmark-rows";
+import { loadCurrentV7, validateCurrentV7 } from "./lib/current-ckt61-v7";
 import { rootPath } from "./lib/paths";
 
 const htmlPath = process.argv[2];
@@ -66,6 +67,40 @@ for (const id of [currentLayoutIds.Liandao, currentLayoutIds.Huandao]) {
 	});
 	assert.equal(native.filterRows.length, 289644);
 }
+assert.equal(
+	payload.tonedContractBenchmark.schemes.research[frozen.id].layoutId,
+	frozen.config.layoutId,
+);
+const original = JSON.parse(
+	readFileSync(rootPath("reports/shenyun-comparison.json"), "utf8"),
+);
+const v7 = loadCurrentV7();
+const published = payload.cktV61.schemes[frozen.id];
+// 新版打分器的构建摘要与旧列不同。按列保留来源，并用共同参考重算四档费用。
+assert.equal(published.version, v7.version);
+assert.equal(
+	published.exeHash,
+	"9f1176103b3026e6ff5466ccc93911a5a27e9db5971f7db998754b89ce43cbbf",
+);
+assert.deepEqual(published.policy, frozen.config.wordAuxiliaryPolicy);
+v7.sources["liandao/exeHash"] = published.exeHash;
+assert.equal(published.correction, v7.correction);
+const { tracks, feeComponents, score, scenarios, q, profile } = published;
+Object.assign(v7.members.liandao, {
+	tracks,
+	feeComponents,
+	score,
+	scenarios,
+	q,
+	profile,
+	policy: Object.values(published.policy).join("/"),
+});
+v7.sources["liandao/a7_CKT_R11.html"] = digest;
+validateCurrentV7(v7, currentLayoutIds);
+writeFileSync(
+	rootPath("scripts/data/current-ckt61-v7.json"),
+	JSON.stringify(v7, null, "\t") + "\n",
+);
 const baseline = latestCurrentBenchmark()!;
 assert.deepEqual(
 	payload.cktV52.references,
@@ -77,9 +112,29 @@ input.layoutIds.Liandao = currentLayoutIds.Liandao;
 // 不把旧布局未重测的统计量迁到新 ID 下。
 for (const values of Object.values(input.metrics) as Record<string, unknown>[])
 	values.Liandao = null;
-const fresh = buildCurrentBenchmark(payload, digest, input);
+const fresh = buildCurrentBenchmark(payload, digest, input, ["Liandao"]);
 const snapshot = structuredClone(baseline);
-snapshot.date = "2026-12-08";
+snapshot.date = "2026-12-28";
+if (original.sourcesByScheme.Liandao.sourceSha256 !== digest) {
+	const report = readFileSync(
+		rootPath("reports/shenyun-comparison.md"),
+		"utf8",
+	).replaceAll("\r\n", "\n");
+	const markdown = report.slice(
+		report.lastIndexOf("<!-- current-layout-benchmark:"),
+	);
+	delete original.comparisonHistory;
+	const hash = (text: string) =>
+		createHash("sha256").update(text).digest("hex");
+	snapshot.comparisonHistory.push({
+		sourceCommit: "042c0a8c93f9a2d6f6ff87a143d8eea651dd9fbf",
+		layoutIds: original.layoutIds,
+		markdown,
+		markdownSha256: hash(markdown),
+		snapshot: original,
+		snapshotSha256: hash(JSON.stringify(original)),
+	});
+}
 snapshot.layoutIds.Liandao = fresh.layoutIds.Liandao;
 for (const field of ["native", "contracts", "details"])
 	snapshot[field].Liandao = fresh[field].Liandao;
@@ -101,6 +156,7 @@ snapshot.sourcesByScheme ??= Object.fromEntries(
 snapshot.sourcesByScheme.Liandao = {
 	sourceSha256: digest,
 	layoutId: frozen.id,
+	internalLayoutId: frozen.config.layoutId,
 	sourceFiles: frozen.sourceFiles,
 };
 snapshot.native.Liandao.cktV61 = payload.cktV61.schemes[frozen.id];

@@ -1,20 +1,22 @@
 {
   "id": "T2121-WSX4-G8-M15-NV-QR",
-  "name": "21×21 WSX四列 · n/v联动 QR型",
+  "name": "21×21 WSX四列 · QR六同列闭合型（2debfa94）",
   "sourceRepository": "more-14-different/shuangpin-layout-benchmark",
-  "sourceCommit": "73616aad9c436a0ac0aa15af5588d040f136d6e8",
+  "sourceCommit": "60a1935ec85d66330f411cce3b3cf85ef468ba51",
+  "cktV51ShapeOnly": 9.244934095554637,
+  "cktV52ShapeOnly": 9.247780460487856,
   "sourceFiles": {
-    "a7_CKT_R11.html": "2d6c8dbb2477b3b6b73bd85f26ae838ad51861608d32a233bf37baa57cfa8aa5",
-    "research/config/toned-2121-wsx4-nv-qr.json": "40c0db0db6477db5015e981d225c81a6ad708de812d4f5db612aeeac7258943c",
-    "research/.cache/wsx4-nv-qr-r11/fixture.json": "a0eefeb54bd97bbfedd63a1374cacc6a9055a331171bc00deae66849c31e4976",
-    "research/notes/2026-12-08-wsx4-nv-qr-r11-publication.json": "bdb7e52ecb57ac26d11bb8b699246ca02ef816f3998ea28fe7482b1b4fc349d5"
+    "a7_CKT_R11.html": "f63a55522e11091ff64500abb2b2776dcb974cd99bdf660af5790c7a0da54f85",
+    "research/config/toned-2121-wsx4-nv-qr.json": "981d403e47327a5ecb30988d773ad1f410b9bad8c1a145a7526096a0a698adcd"
   },
   "config": {
-    "version": "wsx4-nv-qr-r11-v1",
+    "version": "wsx4-nv-qr-2deb-r11-v3",
     "id": "T2121-WSX4-G8-M15-NV-QR",
-    "layoutId": "WSX4-LOCAL-3adc870fdde4",
+    "layoutId": "WSX4-LOCAL-2debfa940067",
+    "layoutHash": "2debfa9400679525",
+    "previousLayoutId": "WSX4-LOCAL-ba4a54c42ea5",
     "parent": "T2121-WSX4-G8-M15-BP",
-    "name": "21×21 WSX四列 · n/v联动 QR型",
+    "name": "21×21 WSX四列 · QR六同列闭合型（2debfa94）",
     "state": {
       "firstKeys": [
         "B",
@@ -29,7 +31,7 @@
         "L",
         "M",
         "N",
-        "C",
+        "R",
         "Q",
         "R",
         "S",
@@ -37,9 +39,9 @@
         "T",
         "X",
         "Z",
-        "R",
-        "R",
-        "R",
+        "C",
+        "C",
+        "C",
         "W",
         "Y",
         "K"
@@ -47,54 +49,54 @@
       "groupKeys": [
         [
           "W",
-          "E",
-          "T",
           "Y",
+          "R",
+          "E",
           "Q",
           "P",
-          "W",
-          "R"
+          "T",
+          "W"
         ],
         [
           "S",
-          "D",
-          "G",
           "H",
-          "K",
+          "F",
+          "D",
           "L",
-          "J",
-          "F"
+          "K",
+          "G",
+          "J"
         ],
         [
           "X",
-          "C",
-          "B",
           "N",
-          "M",
+          "N",
+          "C",
           "Z",
+          "M",
           "B",
-          "N"
+          "B"
         ]
       ],
       "partition": [
         0,
-        3,
-        7,
-        3,
-        1,
-        5,
-        5,
-        4,
-        1,
         1,
         2,
+        1,
+        3,
         4,
         4,
-        4,
-        4,
+        5,
+        3,
         0,
         6,
-        1
+        4,
+        5,
+        5,
+        0,
+        5,
+        7,
+        0
       ]
     },
     "memory": {
@@ -107,6 +109,14 @@
       "g": 8,
       "rules": 5,
       "samecol": 4
+    },
+    "closureCertificate": {
+      "c472_lp935_5x": {
+        "hop1Evaluated": 681,
+        "hop2Evaluated": 545,
+        "hop1RunnerUpDelta": 0.002093,
+        "hop2RunnerUpDelta": 0.008326
+      }
     },
     "shapeKeysByMeaning": "AVUIO",
     "toneKeysByTone": "IVUAO",
@@ -121,23 +131,23 @@
     "wordAuxiliaryPolicy": {
       "word2": "21",
       "word3": "231",
-      "word4": "14"
+      "word4": "41"
     },
     "ckt61": {
       "version": "ckt61-progressive-annealing-v7",
       "correction": "pair-reading-merge",
       "profile": "21x21-toned",
-      "score": 9.104904989764613,
+      "score": 9.080426086358633,
       "policy": {
         "word2": "21",
         "word3": "231",
-        "word4": "14"
+        "word4": "41"
       },
       "scenarios": {
-        "1": 9.104904989764613,
-        "2": 8.874152047227698,
-        "3": 8.71714578541793,
-        "5": 8.513791139868726
+        "1": 9.080426086358633,
+        "2": 8.847927053957003,
+        "3": 8.689242047798338,
+        "5": 8.483301438134822
       },
       "q": [
         0.2795010775158362,
@@ -148,114 +158,128 @@
       ],
       "tracks": [
         {
-          "aux": 7822415,
-          "cognitive": 2346846100,
-          "keys": 94827233,
+          "aux": 7623322,
+          "cognitive": 2287127800,
+          "keys": 94628146,
           "length": 29001603,
           "mass": 29001603,
-          "motor": 3183562543.50252,
+          "motor": 3115753629.1863055,
           "oneMass": 0,
-          "selections": 138,
+          "selections": 146,
           "tasks": 6244
         },
         {
-          "aux": 487668559.385236,
-          "cognitive": 148903644787.0253,
-          "keys": 18352825253.203407,
+          "aux": 489783744.7254265,
+          "cognitive": 149200998623.21964,
+          "keys": 18354817447.617878,
           "length": 7145834310,
           "mass": 3572917155,
-          "motor": 1435736885477.8674,
+          "motor": 1443892722090.5483,
           "oneMass": 0,
-          "selections": 2965494.075794364,
+          "selections": 2605823.526098487,
           "tasks": 132695
         },
         {
-          "aux": 755487224,
-          "cognitive": 234114698700.10373,
-          "keys": 5165612896.479253,
+          "aux": 754263145.5,
+          "cognitive": 233787310600.10373,
+          "keys": 5164421337.979253,
           "length": 3303519705,
           "mass": 1101173235.0000002,
-          "motor": 358122631828.2154,
+          "motor": 358679867461.07965,
           "oneMass": 0,
-          "selections": 5613824.979253111,
+          "selections": 5646016.979253111,
           "tasks": 72926
         },
         {
-          "aux": 446211009,
-          "cognitive": 138017833600,
-          "keys": 4589144733,
+          "aux": 449973400.5,
+          "cognitive": 139564986450,
+          "keys": 4592975070.5,
           "length": 3313203896,
           "mass": 828300974,
-          "motor": 386064322748.79407,
+          "motor": 384556980483.99,
           "oneMass": 0,
-          "selections": 4365967,
+          "selections": 4870624,
           "tasks": 77672
         },
         {
           "aux": 0,
-          "cognitive": 8900185850,
-          "keys": 765692599,
+          "cognitive": 9040771600,
+          "keys": 765692598,
           "length": 565907378,
           "mass": 99889932,
-          "motor": 63729086690.00085,
+          "motor": 63797374529.82067,
           "oneMass": 0,
-          "selections": 13484407,
+          "selections": 13700740,
           "tasks": 77263
         }
       ],
       "feeComponents": [
         [
-          6543602,
-          1187943,
-          90870,
-          138,
-          722,
-          9
+          6325308,
+          1200117,
+          97897,
+          146,
+          782,
+          15
         ],
         [
-          440084660.27204525,
-          47583899.1131908,
+          442895852.0471988,
+          46887892.678227864,
           0,
-          2965494.075794364,
-          13050097.610462755,
-          570918.8181818181
+          2605823.526098487,
+          11360054.443953527,
+          447927.89244895056
         ],
         [
-          530096447.5,
-          186919418.5,
-          38471358,
-          5613824.979253111,
-          49408335.375518665,
-          5432732.479253111
+          529574261,
+          186230465,
+          38458419.5,
+          5646016.979253111,
+          49623620.375518665,
+          5465252.479253111
         ],
         [
-          385083372.5,
-          61127636.5,
+          387935695.5,
+          62037705,
           0,
-          4365967,
-          22125890,
-          1428854
+          4870624,
+          24031038,
+          1496800
         ],
         [
           0,
           0,
           0,
-          13484407,
-          16158691,
-          5357
+          13700740,
+          16374416,
+          5356
         ]
       ],
       "costs": [
-        190.69320559634306,
-        443.5144901267359,
-        537.8239424138555,
-        632.7194737172844,
-        727.093022147626
+        186.2959585091316,
+        445.8803973342528,
+        538.0326720901305,
+        632.7675366635389,
+        729.1840596089371
       ],
-      "source": "rime-snow-pinyin/output/ckt61-wsx4-fivefold-v7/policies/WSX4-LOCAL-3adc870fdde4.json",
-      "sourceSha256": "ed01befdee155de3af8c0a7c00c51091f86173a23eb008ecea642c83d137360d",
-      "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
-      "reference": "经典键道／三拼，同口径同参数均值10；五轨四次幂"
+      "exeHash": "9f1176103b3026e6ff5466ccc93911a5a27e9db5971f7db998754b89ce43cbbf",
+      "reference": "经典键道／三拼，同口径同参数均值10；五轨四次幂",
+      "source": "tools/wsx4_nv_qr_2deb_v61_audit.py",
+      "sourceSha256": "434fbdddd462eb9c40ab06407435cc2fd39b94fe582df80a23a332e3aff0745f"
+    },
+    "latestUpstreamV5": {
+      "score1x": 9.218840717555144,
+      "scenarios": {
+        "1": 9.218840717555144,
+        "2": 8.961099984010804,
+        "3": 8.785146866223165,
+        "5": 8.5566505402746
+      },
+      "policy": {
+        "word2": "21",
+        "word3": "231",
+        "word4": "41"
+      }
     },
     "auxiliaryAudit": {
       "policies": 144,
@@ -266,40 +290,290 @@
         3,
         5
       ],
-      "selectionCriterion": "minimize maximum within-layout relative regret, then mean relative regret",
+      "selectionCriterion": "minimize maximum within-layout relative regret, then mean relative regret (also #1 by mean rank)",
       "selected": {
-        "index": 0,
-        "key": "21/231/14",
+        "index": 117,
+        "key": "21/231/41",
         "policy": {
           "word2": "21",
           "word3": "231",
-          "word4": "14"
+          "word4": "41"
         },
-        "nominalScore": 9.104904989764613,
-        "maxRelativeRegretPercent": 0.048539028886396274,
-        "meanRelativeRegretPercent": 0.0038548833708179978
+        "nominalScore": 9.080426086358633,
+        "scenarios": {
+          "1": 9.080426086358633,
+          "2": 8.847927053957003,
+          "3": 8.689242047798338,
+          "5": 8.483301438134822
+        },
+        "maxRelativeRegretPercent": 0.036019407216395447,
+        "meanRelativeRegretPercent": 0.004957075898571391,
+        "meanRank": 2.37841796875,
+        "worstRank": 9,
+        "top1Rate": 0.3583984375,
+        "top3Rate": 0.8125
       },
       "baseline": {
-        "index": 0,
+        "index": 110,
         "key": "21/231/14",
         "policy": {
           "word2": "21",
           "word3": "231",
           "word4": "14"
         },
-        "nominalScore": 9.104904989764613,
-        "maxRelativeRegretPercent": 0.048539028886396274,
-        "meanRelativeRegretPercent": 0.0038548833708179978
-      }
+        "nominalScore": 9.082585604867857,
+        "scenarios": {
+          "1": 9.082585604867855,
+          "2": 8.84912103077467,
+          "3": 8.689844955225746,
+          "5": 8.483207723544007
+        },
+        "maxRelativeRegretPercent": 0.061006327908861874,
+        "meanRelativeRegretPercent": 0.014654805860238318,
+        "meanRank": 3.1904296875,
+        "worstRank": 7,
+        "top1Rate": 0.16015625,
+        "top3Rate": 0.61181640625
+      },
+      "top5ByMeanRank": [
+        {
+          "index": 117,
+          "key": "21/231/41",
+          "policy": {
+            "word2": "21",
+            "word3": "231",
+            "word4": "41"
+          },
+          "nominalScore": 9.080426086358633,
+          "scenarios": {
+            "1": 9.080426086358633,
+            "2": 8.847927053957003,
+            "3": 8.689242047798338,
+            "5": 8.483301438134822
+          },
+          "maxRelativeRegretPercent": 0.036019407216395447,
+          "meanRelativeRegretPercent": 0.004957075898571391,
+          "meanRank": 2.37841796875,
+          "worstRank": 9,
+          "top1Rate": 0.3583984375,
+          "top3Rate": 0.8125
+        },
+        {
+          "index": 110,
+          "key": "21/231/14",
+          "policy": {
+            "word2": "21",
+            "word3": "231",
+            "word4": "14"
+          },
+          "nominalScore": 9.082585604867857,
+          "scenarios": {
+            "1": 9.082585604867855,
+            "2": 8.84912103077467,
+            "3": 8.689844955225746,
+            "5": 8.483207723544007
+          },
+          "maxRelativeRegretPercent": 0.061006327908861874,
+          "meanRelativeRegretPercent": 0.014654805860238318,
+          "meanRank": 3.1904296875,
+          "worstRank": 7,
+          "top1Rate": 0.16015625,
+          "top3Rate": 0.61181640625
+        },
+        {
+          "index": 118,
+          "key": "21/231/42",
+          "policy": {
+            "word2": "21",
+            "word3": "231",
+            "word4": "42"
+          },
+          "nominalScore": 9.080729689579455,
+          "scenarios": {
+            "1": 9.080729689579453,
+            "2": 8.848177040593013,
+            "3": 8.689459998467253,
+            "5": 8.483482821947439
+          },
+          "maxRelativeRegretPercent": 0.044489923561147136,
+          "meanRelativeRegretPercent": 0.007373444331774091,
+          "meanRank": 3.281982421875,
+          "worstRank": 10,
+          "top1Rate": 0.265625,
+          "top3Rate": 0.687255859375
+        },
+        {
+          "index": 119,
+          "key": "21/231/43",
+          "policy": {
+            "word2": "21",
+            "word3": "231",
+            "word4": "43"
+          },
+          "nominalScore": 9.080927162608056,
+          "scenarios": {
+            "1": 9.080927162608056,
+            "2": 8.8489339229604,
+            "3": 8.690566873132427,
+            "5": 8.485013021750405
+          },
+          "maxRelativeRegretPercent": 0.10305706198857977,
+          "meanRelativeRegretPercent": 0.02115981985440605,
+          "meanRank": 4.572509765625,
+          "worstRank": 11,
+          "top1Rate": 0.21484375,
+          "top3Rate": 0.430419921875
+        },
+        {
+          "index": 109,
+          "key": "21/231/13",
+          "policy": {
+            "word2": "21",
+            "word3": "231",
+            "word4": "13"
+          },
+          "nominalScore": 9.083448475450565,
+          "scenarios": {
+            "1": 9.083448475450565,
+            "2": 8.849933495186887,
+            "3": 8.690629977622235,
+            "5": 8.483965488038002
+          },
+          "maxRelativeRegretPercent": 0.07401150714706305,
+          "meanRelativeRegretPercent": 0.023999541513643734,
+          "meanRank": 5.585205078125,
+          "worstRank": 9,
+          "top1Rate": 0,
+          "top3Rate": 0.0537109375
+        }
+      ]
     },
-    "sourceRevision": "b0609675e688728338fb1304dbe7a909f5563f33",
-    "primaryCommit": "8a30dbfeba4a00f5baa413a60ecb8bf48aca0aea",
-    "sourceHashes": {
-      "layouts.json": "cb1182ad557c06dd9940e89a86a23a7cbb46741acee8580d0c72833df81e0dbb",
-      "WSX4-LOCAL-3adc870fdde4.policy-audit.json": "929f0168d617ffeee64cf109fdfc8cdda516a92bcaf1b9379405bd46bfa151e1",
-      "multiplier-replay.json": "0c1723028056eab20e5ff3563073766becb99534e2bcb1547532af8ab93de496",
-      "manifest.json": "f2373472411314413dc1e64165ffa5faecfed58867ef2ee127c32fa6c7e34a80"
-    }
+    "ergonomicsV61": {
+      "fingerQ5": [
+        0.08691004071242786,
+        0.13370026024790033,
+        0.14549691866009487,
+        0.20508245348156515,
+        0.24444211044732417,
+        0.07761282229352044,
+        0.07305389156425407,
+        0.033701502592913
+      ],
+      "fingerRatios": [
+        [
+          0.09327147399905111,
+          0.13848284035382766,
+          0.16265826221981453,
+          0.16966286864970215,
+          0.250365370540401,
+          0.06893063122278845,
+          0.08384647440132746,
+          0.032782078613087684
+        ],
+        [
+          0.08915798252518739,
+          0.1439109712744087,
+          0.12624930582336807,
+          0.23244241006489952,
+          0.22810686198730365,
+          0.08006092438451932,
+          0.05984120235345223,
+          0.04023034158686084
+        ],
+        [
+          0.0904750214651734,
+          0.10506915086583932,
+          0.15440792659045224,
+          0.19692192683833393,
+          0.25564913651310056,
+          0.08453705954625879,
+          0.08865934766708138,
+          0.02428043051376038
+        ],
+        [
+          0.0719884809179625,
+          0.12889381904783714,
+          0.1417744385831118,
+          0.21280574110734035,
+          0.2536974893231688,
+          0.08295807887934308,
+          0.07672669894361434,
+          0.031155253197621965
+        ],
+        [
+          0.06252202458473691,
+          0.1478243662340094,
+          0.16508142433159795,
+          0.21502464313161862,
+          0.26371304793273076,
+          0.07012144839009327,
+          0.043436811315084145,
+          0.032276234080128925
+        ]
+      ],
+      "homeQ5": 0.39289258065419325,
+      "homeRatios": [
+        0.36085482078223,
+        0.40820716452381534,
+        0.3775230146634761,
+        0.4070249282234423,
+        0.4766305299875415
+      ],
+      "keyP_Q5": 0.033701502592913,
+      "keySemi_Q5": 0,
+      "keySlash_Q5": 0,
+      "keySpecialRatios": [
+        [
+          0.032782078613087684,
+          0,
+          0
+        ],
+        [
+          0.04023034158686084,
+          0,
+          0
+        ],
+        [
+          0.02428043051376038,
+          0,
+          0
+        ],
+        [
+          0.031155253197621965,
+          0,
+          0
+        ],
+        [
+          0.032276234080128925,
+          0,
+          0
+        ]
+      ],
+      "liPeak4": 0.23244241006489952,
+      "liPeak5": 0.23244241006489952,
+      "liQ5": 0.20508245348156515,
+      "lpPeak4": 0.09327147399905111,
+      "lpPeak5": 0.09327147399905111,
+      "lpQ5": 0.08691004071242786,
+      "maxFingerPeak4": 0.25564913651310056,
+      "maxFingerPeak5": 0.26371304793273076,
+      "riPeak4": 0.25564913651310056,
+      "riPeak5": 0.26371304793273076,
+      "riQ5": 0.24444211044732417,
+      "rpPeak4": 0.04023034158686084,
+      "rpPeak5": 0.04023034158686084,
+      "rpQ5": 0.033701502592913,
+      "sfbChar": 0.07203493249474231,
+      "sfbQ5": 0.09385070324368032,
+      "sfbRatios": [
+        0.07203493249474231,
+        0.09361542191112342,
+        0.1087687251012392,
+        0.1109013495746719,
+        0.11864507428762656
+      ]
+    },
+    "previousScore1x": 9.099258432849082
   },
   "pinyin": [
     "a",
@@ -726,38 +1000,38 @@
   ],
   "tonedCodes": [
     [
-      "RX",
-      "RS",
-      "RS",
-      "RW",
-      "RX"
+      "CX",
+      "CS",
+      "CS",
+      "CW",
+      "CX"
     ],
     [
-      "RN",
-      "RH",
-      "RH",
-      "RY",
+      "CN",
+      "CH",
+      "CH",
+      "CY",
       null
     ],
     [
-      "RN",
-      "RF",
-      "RF",
-      "RR",
+      "CN",
+      "CF",
+      "CF",
+      "CR",
       null
     ],
     [
-      "RN",
-      "RH",
-      "RH",
-      "RY",
+      "CN",
+      "CH",
+      "CH",
+      "CY",
       null
     ],
     [
-      "RC",
-      "RD",
-      "RD",
-      "RE",
+      "CC",
+      "CD",
+      "CD",
+      "CE",
       null
     ],
     [
@@ -799,14 +1073,14 @@
       "BZ",
       null,
       "BL",
-      "BP",
+      "BQ",
       "BZ"
     ],
     [
       "BM",
       null,
       "BK",
-      "BQ",
+      "BP",
       null
     ],
     [
@@ -848,28 +1122,28 @@
       "BZ",
       "BL",
       "BL",
+      "BQ",
+      null
+    ],
+    [
+      "BZ",
+      null,
+      null,
+      "BQ",
+      null
+    ],
+    [
+      "BM",
+      null,
+      "BK",
       "BP",
       null
     ],
     [
       "BM",
-      null,
-      null,
-      "BQ",
-      null
-    ],
-    [
-      "BM",
-      null,
-      "BK",
-      "BQ",
-      null
-    ],
-    [
-      "BM",
       "BK",
       "BK",
-      "BQ",
+      "BP",
       "BM"
     ],
     [
@@ -918,7 +1192,7 @@
       null,
       null,
       null,
-      "CP",
+      "CQ",
       null
     ],
     [
@@ -981,14 +1255,14 @@
       "PZ",
       "PL",
       "PL",
-      "PP",
+      "PQ",
       null
     ],
     [
       "PM",
       "PK",
       "PK",
-      "PQ",
+      "PP",
       "PM"
     ],
     [
@@ -1006,17 +1280,17 @@
       "PB"
     ],
     [
-      "PM",
-      "PK",
-      "PK",
-      "PQ",
-      null
-    ],
-    [
       "PX",
       "PS",
       "PS",
       "PW",
+      null
+    ],
+    [
+      "PM",
+      "PK",
+      "PK",
+      "PP",
       null
     ],
     [
@@ -1058,21 +1332,21 @@
       "PZ",
       "PL",
       null,
-      "PP",
-      null
-    ],
-    [
-      "PM",
-      "PK",
-      "PK",
-      null,
-      null
-    ],
-    [
-      "PM",
-      null,
-      null,
       "PQ",
+      null
+    ],
+    [
+      "PM",
+      "PK",
+      "PK",
+      null,
+      null
+    ],
+    [
+      "PM",
+      null,
+      null,
+      "PP",
       null
     ],
     [
@@ -1083,17 +1357,17 @@
       null
     ],
     [
-      "CM",
-      "CK",
-      "CK",
-      "CQ",
+      "CX",
+      "CS",
+      "CS",
+      "CW",
       null
     ],
     [
-      "CX",
-      "CS",
+      "CM",
+      "CK",
       null,
-      "CW",
+      "CP",
       null
     ],
     [
@@ -1114,6 +1388,13 @@
       "CZ",
       null,
       "CL",
+      "CQ",
+      null
+    ],
+    [
+      "CM",
+      "CK",
+      "CK",
       "CP",
       null
     ],
@@ -1121,14 +1402,7 @@
       "CM",
       "CK",
       "CK",
-      "CQ",
-      null
-    ],
-    [
-      "CM",
-      "CK",
-      "CK",
-      "CQ",
+      "CP",
       null
     ],
     [
@@ -1226,35 +1500,28 @@
       "DZ",
       "DL",
       "DL",
+      "DQ",
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "DM",
+      null,
+      "DK",
       "DP",
       null
     ],
     [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    [
       "DM",
       null,
-      "DK",
-      "DQ",
-      null
-    ],
-    [
-      "DX",
       null,
       null,
-      null,
-      null
-    ],
-    [
-      "DM",
-      null,
-      "DK",
-      "DQ",
       null
     ],
     [
@@ -1262,6 +1529,13 @@
       null,
       "DS",
       "DW",
+      null
+    ],
+    [
+      "DM",
+      null,
+      "DK",
+      "DP",
       null
     ],
     [
@@ -1282,29 +1556,29 @@
       "DZ",
       null,
       "DL",
+      "DQ",
+      null
+    ],
+    [
+      "DM",
+      null,
+      "DK",
       "DP",
       null
     ],
     [
       "DM",
-      null,
-      "DK",
-      "DQ",
-      null
-    ],
-    [
-      "DM",
       "DK",
       "DK",
-      "DQ",
+      "DP",
       "DM"
     ],
     [
-      "RZ",
-      "RL",
-      "RL",
-      "RP",
-      "RZ"
+      "CZ",
+      "CL",
+      "CL",
+      "CQ",
+      "CZ"
     ],
     [
       null,
@@ -1314,14 +1588,14 @@
       null
     ],
     [
-      "RM",
+      "CM",
       null,
-      "RK",
-      "RQ",
+      "CK",
+      "CP",
       null
     ],
     [
-      "RC",
+      "CC",
       null,
       null,
       null,
@@ -1329,9 +1603,9 @@
     ],
     [
       null,
-      "RD",
-      "RD",
-      "RE",
+      "CS",
+      "CS",
+      "CW",
       null
     ],
     [
@@ -1359,14 +1633,14 @@
       "FZ",
       "FL",
       "FL",
-      "FP",
+      "FQ",
       null
     ],
     [
       "FM",
       "FK",
       "FK",
-      "FQ",
+      "FP",
       null
     ],
     [
@@ -1391,9 +1665,9 @@
       null
     ],
     [
-      "FX",
-      "FS",
-      "FS",
+      "FM",
+      "FK",
+      "FK",
       null,
       null
     ],
@@ -1443,7 +1717,7 @@
       "GZ",
       "GL",
       "GL",
-      "GP",
+      "GQ",
       null
     ],
     [
@@ -1457,7 +1731,7 @@
       "GM",
       "GK",
       "GK",
-      "GQ",
+      "GP",
       null
     ],
     [
@@ -1468,17 +1742,17 @@
       null
     ],
     [
-      "GM",
-      null,
-      "GK",
-      "GQ",
-      null
-    ],
-    [
       "GX",
       null,
       "GS",
       "GW",
+      null
+    ],
+    [
+      "GM",
+      null,
+      "GK",
+      "GP",
       null
     ],
     [
@@ -1520,21 +1794,21 @@
       "GZ",
       null,
       "GL",
-      "GP",
+      "GQ",
       null
     ],
     [
       null,
       null,
       "GK",
-      "GQ",
+      "GP",
       null
     ],
     [
       "GM",
       "GK",
       "GK",
-      "GQ",
+      "GP",
       "GM"
     ],
     [
@@ -1576,7 +1850,7 @@
       "HZ",
       "HL",
       null,
-      "HP",
+      "HQ",
       null
     ],
     [
@@ -1590,7 +1864,7 @@
       null,
       "HK",
       "HK",
-      "HQ",
+      "HP",
       null
     ],
     [
@@ -1608,17 +1882,17 @@
       null
     ],
     [
-      "HM",
-      "HK",
-      "HK",
-      "HQ",
-      null
-    ],
-    [
       "HX",
       "HS",
       "HS",
       "HW",
+      null
+    ],
+    [
+      "HM",
+      "HK",
+      "HK",
+      "HP",
       null
     ],
     [
@@ -1660,6 +1934,13 @@
       "HZ",
       "HL",
       "HL",
+      "HQ",
+      null
+    ],
+    [
+      "HM",
+      "HK",
+      "HK",
       "HP",
       null
     ],
@@ -1667,14 +1948,7 @@
       "HM",
       "HK",
       "HK",
-      "HQ",
-      null
-    ],
-    [
-      "HM",
-      "HK",
-      "HK",
-      "HQ",
+      "HP",
       "HM"
     ],
     [
@@ -1716,13 +1990,13 @@
       "JZ",
       "JL",
       "JL",
-      "JP",
+      "JQ",
       "JZ"
     ],
     [
-      "JM",
+      "JZ",
       null,
-      "JK",
+      "JL",
       "JQ",
       null
     ],
@@ -1730,28 +2004,28 @@
       "JM",
       null,
       "JK",
-      "JQ",
+      "JP",
+      null
+    ],
+    [
+      "JX",
+      null,
+      "JS",
+      null,
       null
     ],
     [
       "JM",
-      null,
       "JK",
-      null,
-      null
+      "JK",
+      "JP",
+      "JM"
     ],
     [
       "JX",
       "JS",
       "JS",
       "JW",
-      "JX"
-    ],
-    [
-      "JC",
-      "JD",
-      "JD",
-      "JE",
       null
     ],
     [
@@ -1765,13 +2039,13 @@
       "JZ",
       "JL",
       "JL",
-      "JP",
+      "JQ",
       null
     ],
     [
-      "JM",
+      "JZ",
       null,
-      "JK",
+      "JL",
       "JQ",
       null
     ],
@@ -1814,7 +2088,7 @@
       "SZ",
       "SL",
       "SL",
-      "SP",
+      "SQ",
       null
     ],
     [
@@ -1828,7 +2102,7 @@
       "SM",
       null,
       "SK",
-      "SQ",
+      "SP",
       null
     ],
     [
@@ -1839,17 +2113,17 @@
       null
     ],
     [
-      "SM",
-      null,
-      "SK",
-      "SQ",
-      null
-    ],
-    [
       "SX",
       null,
       "SS",
       "SW",
+      null
+    ],
+    [
+      "SM",
+      null,
+      "SK",
+      "SP",
       null
     ],
     [
@@ -1891,21 +2165,21 @@
       "SZ",
       "SL",
       "SL",
-      "SP",
+      "SQ",
       null
     ],
     [
       "SM",
       null,
       "SK",
-      "SQ",
+      "SP",
       null
     ],
     [
       null,
       null,
       null,
-      "SQ",
+      "SP",
       null
     ],
     [
@@ -1947,14 +2221,14 @@
       "LZ",
       null,
       null,
-      "LP",
+      "LQ",
       "LZ"
     ],
     [
       "LZ",
       "LL",
       "LL",
-      "LP",
+      "LQ",
       "LZ"
     ],
     [
@@ -2003,13 +2277,13 @@
       "LZ",
       "LL",
       "LL",
-      "LP",
+      "LQ",
       "LZ"
     ],
     [
-      "LM",
-      "LK",
-      "LK",
+      "LZ",
+      "LL",
+      "LL",
       "LQ",
       null
     ],
@@ -2017,7 +2291,21 @@
       null,
       "LK",
       "LK",
-      "LQ",
+      "LP",
+      null
+    ],
+    [
+      "LM",
+      "LK",
+      "LK",
+      "LP",
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
       null
     ],
     [
@@ -2028,25 +2316,11 @@
       null
     ],
     [
-      null,
-      null,
-      null,
-      null,
-      null
-    ],
-    [
       "LM",
       "LK",
       "LK",
-      "LQ",
-      null
-    ],
-    [
-      "LX",
-      "LS",
-      "LS",
-      "LW",
-      "LX"
+      "LP",
+      "LM"
     ],
     [
       "LB",
@@ -2066,28 +2340,28 @@
       "LM",
       "LK",
       "LK",
-      "LQ",
+      "LP",
       null
     ],
     [
       "LM",
       "LK",
       "LK",
-      "LQ",
+      "LP",
       "LM"
     ],
     [
       null,
-      "LD",
-      "LD",
-      "LE",
+      "LS",
+      "LS",
+      "LW",
       null
     ],
     [
       null,
       null,
       null,
-      "LP",
+      "LQ",
       null
     ],
     [
@@ -2143,14 +2417,14 @@
       null,
       "ML",
       "ML",
-      "MP",
+      "MQ",
       null
     ],
     [
       "MM",
       "MK",
       null,
-      "MQ",
+      "MP",
       "MM"
     ],
     [
@@ -2185,42 +2459,42 @@
       "MZ",
       "ML",
       null,
-      "MP",
-      null
-    ],
-    [
-      null,
-      "MK",
-      "MK",
-      null,
-      null
-    ],
-    [
-      null,
-      "MK",
-      "MK",
       "MQ",
       null
     ],
     [
       null,
+      "ML",
+      "ML",
       null,
-      "MS",
-      "MW",
+      null
+    ],
+    [
+      null,
+      "MK",
+      "MK",
+      "MP",
+      null
+    ],
+    [
+      null,
+      null,
+      "MK",
+      "MP",
       null
     ],
     [
       "MM",
       "MK",
       "MK",
-      "MQ",
+      "MP",
       null
     ],
     [
-      "MX",
-      "MS",
-      "MS",
-      "MW",
+      "MM",
+      "MK",
+      "MK",
+      "MP",
       null
     ],
     [
@@ -2276,21 +2550,21 @@
       null,
       "NL",
       null,
-      "NP",
+      "NQ",
       "NZ"
     ],
     [
       null,
       "NL",
       "NL",
-      "NP",
+      "NQ",
       null
     ],
     [
       null,
       null,
       null,
-      "NQ",
+      "NP",
       null
     ],
     [
@@ -2339,35 +2613,35 @@
       "NZ",
       "NL",
       "NL",
+      "NQ",
+      null
+    ],
+    [
+      null,
+      "NL",
+      "NL",
+      null,
+      null
+    ],
+    [
+      null,
+      "NK",
+      "NK",
+      "NP",
+      null
+    ],
+    [
+      "NM",
+      "NK",
+      "NK",
       "NP",
       null
     ],
     [
       null,
-      "NK",
-      "NK",
-      null,
-      null
-    ],
-    [
-      null,
-      "NK",
-      "NK",
-      "NQ",
-      null
-    ],
-    [
-      "NX",
       "NS",
       "NS",
       "NW",
-      null
-    ],
-    [
-      null,
-      "NK",
-      "NK",
-      "NQ",
       null
     ],
     [
@@ -2402,154 +2676,154 @@
       null,
       "NK",
       "NK",
-      "NQ",
-      null
-    ],
-    [
-      null,
-      "ND",
-      "ND",
-      "NE",
-      null
-    ],
-    [
-      null,
-      null,
-      null,
       "NP",
       null
     ],
     [
-      "RM",
-      "RK",
-      "RK",
-      "RQ",
+      null,
+      "NS",
+      "NS",
+      "NW",
       null
+    ],
+    [
+      null,
+      null,
+      null,
+      "NQ",
+      null
+    ],
+    [
+      "CM",
+      "CK",
+      "CK",
+      "CP",
+      null
+    ],
+    [
+      "CM",
+      "CK",
+      "CK",
+      "CP",
+      "CM"
     ],
     [
       "RX",
       "RS",
       "RS",
       "RW",
-      "RX"
-    ],
-    [
-      "CX",
-      "CS",
-      "CS",
-      "CW",
       null
     ],
     [
-      "CN",
-      "CH",
-      "CH",
-      "CY",
+      "RN",
+      "RH",
+      "RH",
+      "RY",
       null
     ],
     [
-      "CN",
-      "CF",
-      "CF",
-      "CR",
+      "RN",
+      "RF",
+      "RF",
+      "RR",
       null
     ],
     [
-      "CN",
-      "CH",
-      "CH",
-      "CY",
+      "RN",
+      "RH",
+      "RH",
+      "RY",
       null
     ],
     [
-      "CC",
-      "CD",
-      "CD",
-      "CE",
+      "RC",
+      "RD",
+      "RD",
+      "RE",
       null
     ],
     [
-      "CZ",
-      "CL",
-      "CL",
-      "CP",
+      "RZ",
+      "RL",
+      "RL",
+      "RQ",
       null
     ],
     [
-      "CM",
-      "CK",
-      "CK",
-      "CQ",
+      "RM",
+      "RK",
+      "RK",
+      "RP",
       null
     ],
     [
-      "CC",
-      "CD",
-      "CD",
-      "CE",
+      "RC",
+      "RD",
+      "RD",
+      "RE",
       null
     ],
     [
-      "CB",
-      "CG",
-      "CG",
-      "CT",
+      "RB",
+      "RG",
+      "RG",
+      "RT",
       null
     ],
     [
-      "CN",
-      "CF",
-      "CF",
-      "CR",
+      "RN",
+      "RF",
+      "RF",
+      "RR",
       null
     ],
     [
-      "CC",
-      "CD",
-      "CD",
-      "CE",
+      "RC",
+      "RD",
+      "RD",
+      "RE",
       null
     ],
     [
-      "CZ",
+      "RZ",
       null,
-      "CL",
-      "CP",
+      "RL",
+      "RQ",
       null
     ],
     [
-      "CM",
-      "CK",
-      "CK",
-      "CQ",
+      "RZ",
+      "RL",
+      "RL",
+      "RQ",
       null
     ],
     [
-      "CM",
-      "CK",
+      "RM",
+      "RK",
       null,
-      "CQ",
+      "RP",
       null
     ],
     [
-      "CM",
-      "CK",
-      "CK",
-      "CQ",
-      "CM"
+      "RM",
+      "RK",
+      "RK",
+      "RP",
+      "RM"
     ],
     [
-      "CX",
-      "CS",
-      "CS",
+      "RM",
+      "RK",
+      "RK",
       null,
       null
     ],
     [
-      "CB",
-      "CJ",
-      "CJ",
-      "CW",
+      "RB",
+      "RJ",
+      "RJ",
+      "RW",
       null
     ],
     [
@@ -2591,28 +2865,35 @@
       "QZ",
       "QL",
       "QL",
+      "QQ",
+      null
+    ],
+    [
+      "QZ",
+      "QL",
+      "QL",
+      "QQ",
+      null
+    ],
+    [
+      "QM",
+      "QK",
+      "QK",
       "QP",
       null
     ],
     [
-      "QM",
-      "QK",
-      "QK",
-      "QQ",
-      null
-    ],
-    [
-      "QM",
-      "QK",
-      "QK",
-      "QQ",
-      null
-    ],
-    [
-      "QM",
-      "QK",
+      "QX",
+      "QS",
       null,
-      "QQ",
+      "QW",
+      null
+    ],
+    [
+      "QM",
+      "QK",
+      "QK",
+      "QP",
       null
     ],
     [
@@ -2620,14 +2901,7 @@
       "QS",
       "QS",
       "QW",
-      null
-    ],
-    [
-      "QC",
-      "QD",
-      "QD",
-      "QE",
-      "QC"
+      "QX"
     ],
     [
       "QN",
@@ -2640,13 +2914,13 @@
       "QZ",
       "QL",
       null,
-      "QP",
+      "QQ",
       null
     ],
     [
-      "QM",
-      "QK",
-      "QK",
+      "QZ",
+      "QL",
+      "QL",
       null,
       null
     ],
@@ -2675,14 +2949,14 @@
       null,
       "RL",
       "RL",
-      "RP",
+      "RQ",
       null
     ],
     [
       null,
       "RK",
       "RK",
-      "RQ",
+      "RP",
       null
     ],
     [
@@ -2701,16 +2975,16 @@
     ],
     [
       null,
-      "RK",
-      "RK",
-      "RQ",
+      "RS",
+      "RS",
+      "RW",
       null
     ],
     [
       null,
-      "RS",
-      "RS",
-      "RW",
+      "RK",
+      "RK",
+      "RP",
       null
     ],
     [
@@ -2738,21 +3012,21 @@
       null,
       "RL",
       "RL",
+      "RQ",
+      null
+    ],
+    [
+      null,
+      "RK",
+      "RK",
       "RP",
       null
     ],
     [
       null,
       "RK",
-      "RK",
-      "RQ",
-      null
-    ],
-    [
       null,
-      "RK",
-      null,
-      "RQ",
+      "RP",
       null
     ],
     [
@@ -2794,7 +3068,7 @@
       "SZ",
       null,
       null,
-      "SP",
+      "SQ",
       null
     ],
     [
@@ -2850,7 +3124,7 @@
       "EZ",
       "EL",
       "EL",
-      "EP",
+      "EQ",
       null
     ],
     [
@@ -2864,7 +3138,7 @@
       "EM",
       "EK",
       "EK",
-      "EQ",
+      "EP",
       null
     ],
     [
@@ -2882,10 +3156,10 @@
       "EB"
     ],
     [
-      "EX",
-      "ES",
-      "ES",
-      "EW",
+      "EM",
+      "EK",
+      "EK",
+      "EP",
       null
     ],
     [
@@ -2927,21 +3201,21 @@
       null,
       "EL",
       "EL",
-      "EP",
+      "EQ",
       null
     ],
     [
       null,
       null,
       "EK",
-      "EQ",
+      "EP",
       null
     ],
     [
       "EM",
       null,
       null,
-      "EQ",
+      "EP",
       null
     ],
     [
@@ -2952,17 +3226,17 @@
       null
     ],
     [
-      "SM",
-      "SK",
-      "SK",
-      "SQ",
+      "SX",
+      "SS",
+      "SS",
+      "SW",
       null
     ],
     [
-      "SX",
+      "SM",
       null,
-      "SS",
-      "SW",
+      "SK",
+      "SP",
       null
     ],
     [
@@ -2983,21 +3257,21 @@
       "SZ",
       "SL",
       "SL",
-      "SP",
+      "SQ",
       null
     ],
     [
       "SM",
       null,
       "SK",
-      "SQ",
+      "SP",
       null
     ],
     [
       "SM",
       "SK",
       "SK",
-      "SQ",
+      "SP",
       null
     ],
     [
@@ -3039,7 +3313,7 @@
       null,
       null,
       null,
-      "TP",
+      "TQ",
       null
     ],
     [
@@ -3081,21 +3355,14 @@
       "TZ",
       "TL",
       "TL",
+      "TQ",
+      null
+    ],
+    [
+      "TM",
+      "TK",
+      "TK",
       "TP",
-      null
-    ],
-    [
-      "TM",
-      "TK",
-      "TK",
-      "TQ",
-      null
-    ],
-    [
-      "TM",
-      "TK",
-      "TK",
-      "TQ",
       null
     ],
     [
@@ -3103,7 +3370,14 @@
       "TS",
       "TS",
       "TW",
-      "TX"
+      null
+    ],
+    [
+      "TM",
+      "TK",
+      "TK",
+      "TP",
+      "TM"
     ],
     [
       "TB",
@@ -3123,6 +3397,13 @@
       "TZ",
       "TL",
       "TL",
+      "TQ",
+      null
+    ],
+    [
+      "TM",
+      "TK",
+      "TK",
       "TP",
       null
     ],
@@ -3130,14 +3411,7 @@
       "TM",
       "TK",
       "TK",
-      "TQ",
-      null
-    ],
-    [
-      "TM",
-      "TK",
-      "TK",
-      "TQ",
+      "TP",
       null
     ],
     [
@@ -3172,14 +3446,14 @@
       "WZ",
       "WL",
       "WL",
-      "WP",
+      "WQ",
       null
     ],
     [
       "WM",
       "WK",
       "WK",
-      "WQ",
+      "WP",
       null
     ],
     [
@@ -3193,7 +3467,7 @@
       "WM",
       null,
       "WK",
-      "WQ",
+      "WP",
       null
     ],
     [
@@ -3242,28 +3516,35 @@
       "XZ",
       "XL",
       "XL",
+      "XQ",
+      null
+    ],
+    [
+      "XZ",
+      "XL",
+      "XL",
+      "XQ",
+      null
+    ],
+    [
+      "XM",
+      "XK",
+      "XK",
       "XP",
       null
     ],
     [
-      "XM",
-      "XK",
-      "XK",
-      "XQ",
-      null
-    ],
-    [
-      "XM",
-      "XK",
-      "XK",
-      "XQ",
-      null
-    ],
-    [
-      "XM",
-      "XK",
+      "XX",
+      "XS",
       null,
-      "XQ",
+      "XW",
+      null
+    ],
+    [
+      "XM",
+      "XK",
+      "XK",
+      "XP",
       null
     ],
     [
@@ -3271,14 +3552,7 @@
       "XS",
       "XS",
       "XW",
-      null
-    ],
-    [
-      "XC",
-      "XD",
-      "XD",
-      "XE",
-      "XC"
+      "XX"
     ],
     [
       "XN",
@@ -3291,12 +3565,12 @@
       "XZ",
       "XL",
       "XL",
-      "XP",
+      "XQ",
       null
     ],
     [
-      "XM",
-      "XK",
+      "XZ",
+      "XL",
       null,
       "XQ",
       null
@@ -3333,7 +3607,7 @@
       "YZ",
       "YL",
       "YL",
-      "YP",
+      "YQ",
       "YZ"
     ],
     [
@@ -3344,9 +3618,9 @@
       null
     ],
     [
-      "YM",
-      "YK",
-      "YK",
+      "YZ",
+      "YL",
+      "YL",
       "YQ",
       null
     ],
@@ -3354,7 +3628,7 @@
       "YM",
       "YK",
       "YK",
-      "YQ",
+      "YP",
       null
     ],
     [
@@ -3365,13 +3639,6 @@
       "YM"
     ],
     [
-      "YM",
-      "YK",
-      "YK",
-      "YQ",
-      null
-    ],
-    [
       "YX",
       "YS",
       "YS",
@@ -3379,10 +3646,17 @@
       null
     ],
     [
-      "YC",
-      "YD",
-      "YD",
-      "YE",
+      "YM",
+      "YK",
+      "YK",
+      "YP",
+      null
+    ],
+    [
+      "YX",
+      "YS",
+      "YS",
+      "YW",
       null
     ],
     [
@@ -3396,13 +3670,13 @@
       "YZ",
       null,
       "YL",
-      "YP",
+      "YQ",
       null
     ],
     [
-      "YM",
-      "YK",
-      "YK",
+      "YZ",
+      "YL",
+      "YL",
       "YQ",
       null
     ],
@@ -3445,7 +3719,7 @@
       null,
       "ZL",
       null,
-      "ZP",
+      "ZQ",
       null
     ],
     [
@@ -3459,7 +3733,7 @@
       "ZM",
       null,
       "ZK",
-      "ZQ",
+      "ZP",
       null
     ],
     [
@@ -3508,7 +3782,7 @@
       "KZ",
       "KL",
       "KL",
-      "KP",
+      "KQ",
       "KZ"
     ],
     [
@@ -3522,7 +3796,7 @@
       "KM",
       "KK",
       "KK",
-      "KQ",
+      "KP",
       null
     ],
     [
@@ -3540,17 +3814,17 @@
       null
     ],
     [
-      "KM",
+      "KX",
       null,
-      "KK",
-      "KQ",
+      "KS",
+      "KW",
       null
     ],
     [
-      "KX",
-      "KS",
-      "KS",
-      "KW",
+      "KM",
+      "KK",
+      "KK",
+      "KP",
       null
     ],
     [
@@ -3592,21 +3866,21 @@
       "KZ",
       null,
       "KL",
+      "KQ",
+      null
+    ],
+    [
+      "KM",
+      null,
+      "KK",
       "KP",
       null
     ],
     [
       "KM",
-      null,
-      "KK",
-      "KQ",
-      null
-    ],
-    [
-      "KM",
       "KK",
       null,
-      "KQ",
+      "KP",
       null
     ],
     [
@@ -3617,17 +3891,17 @@
       null
     ],
     [
-      "ZM",
-      null,
-      "ZK",
-      "ZQ",
-      null
-    ],
-    [
       "ZX",
       null,
       "ZS",
       "ZW",
+      null
+    ],
+    [
+      "ZM",
+      null,
+      "ZK",
+      "ZP",
       null
     ],
     [
@@ -3648,21 +3922,21 @@
       "ZZ",
       "ZL",
       "ZL",
-      "ZP",
+      "ZQ",
       null
     ],
     [
       "ZM",
       null,
       "ZK",
-      "ZQ",
+      "ZP",
       null
     ],
     [
       "ZM",
       "ZK",
       "ZK",
-      "ZQ",
+      "ZP",
       "ZM"
     ],
     [
@@ -3684,9 +3958,7 @@
       "sh"
     ],
     "R": [
-      "zero-A",
-      "zero-E",
-      "zero-O",
+      "p",
       "r"
     ],
     "T": [
@@ -3734,8 +4006,10 @@
       "x"
     ],
     "C": [
+      "zero-A",
       "c",
-      "p"
+      "zero-E",
+      "zero-O"
     ],
     "V": [],
     "B": [
@@ -3750,43 +4024,21 @@
   },
   "rhymeAtoms": [
     {
-      "name": "a-ou",
+      "name": "a-er-ong-v",
       "roots": [
         "a",
-        "ou"
+        "er",
+        "ong",
+        "v"
       ],
       "finals": [
         "a",
         "ia",
-        "iou",
-        "ou",
-        "ua"
-      ]
-    },
-    {
-      "name": "ao-eng-er-v",
-      "roots": [
-        "ao",
-        "eng",
+        "ua",
         "er",
+        "ong",
+        "iong",
         "v"
-      ],
-      "finals": [
-        "ao",
-        "eng",
-        "er",
-        "iao",
-        "ueng",
-        "v"
-      ]
-    },
-    {
-      "name": "i",
-      "roots": [
-        "i"
-      ],
-      "finals": [
-        "i"
       ]
     },
     {
@@ -3797,55 +4049,10 @@
       ],
       "finals": [
         "ai",
+        "uai",
         "ang",
         "iang",
-        "uai",
         "uang"
-      ]
-    },
-    {
-      "name": "en-n-ng-o-ong",
-      "roots": [
-        "en",
-        "n",
-        "ng",
-        "o",
-        "ong"
-      ],
-      "finals": [
-        "en",
-        "in",
-        "ing",
-        "io",
-        "iong",
-        "o",
-        "ong",
-        "uen",
-        "uo",
-        "vn"
-      ]
-    },
-    {
-      "name": "e-ei",
-      "roots": [
-        "e",
-        "ei"
-      ],
-      "finals": [
-        "e",
-        "ei",
-        "ie",
-        "uei",
-        "ve"
-      ]
-    },
-    {
-      "name": "u",
-      "roots": [
-        "u"
-      ],
-      "finals": [
-        "u"
       ]
     },
     {
@@ -3859,28 +4066,101 @@
         "uan",
         "van"
       ]
+    },
+    {
+      "name": "ao-eng",
+      "roots": [
+        "ao",
+        "eng"
+      ],
+      "finals": [
+        "ao",
+        "iao",
+        "eng",
+        "ueng"
+      ]
+    },
+    {
+      "name": "e-ei-n",
+      "roots": [
+        "e",
+        "ei",
+        "n"
+      ],
+      "finals": [
+        "e",
+        "ie",
+        "ve",
+        "ei",
+        "uei",
+        "in",
+        "vn"
+      ]
+    },
+    {
+      "name": "en-ng-o-ou",
+      "roots": [
+        "en",
+        "ng",
+        "o",
+        "ou"
+      ],
+      "finals": [
+        "uen",
+        "en",
+        "ing",
+        "o",
+        "io",
+        "uo",
+        "ou",
+        "iou"
+      ]
+    },
+    {
+      "name": "i",
+      "roots": [
+        "i"
+      ],
+      "finals": [
+        "i"
+      ]
+    },
+    {
+      "name": "u",
+      "roots": [
+        "u"
+      ],
+      "finals": [
+        "u"
+      ]
     }
   ],
   "previousLayoutAudit": {
-    "id": "CR-REF-7e650f7a4c",
-    "occupiedBuckets": 433,
-    "vacantBuckets": 8,
-    "collisionBuckets": 392,
-    "affectedSyllables": 1366,
-    "runtimeVacantCodes": [
-      "fb",
-      "ff",
-      "gf",
-      "hf",
-      "rf",
-      "sg",
-      "wf"
-    ]
-  },
-  "researchSummary": {
+    "id": "WSX4-LOCAL-3adc870fdde4",
     "occupiedBuckets": 426,
     "vacantBuckets": 15,
     "collisionBuckets": 378,
-    "affectedSyllables": 1359
+    "affectedSyllables": 1359,
+    "runtimeVacantCodes": [
+      "fg",
+      "ft",
+      "gg",
+      "gt",
+      "hg",
+      "ht",
+      "jj",
+      "qj",
+      "rg",
+      "wg",
+      "wt",
+      "xj",
+      "yj"
+    ]
+  },
+  "researchSummary": {
+    "occupiedBuckets": 429,
+    "vacantBuckets": 12,
+    "collisionBuckets": 371,
+    "affectedSyllables": 1349
   }
 }

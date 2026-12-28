@@ -121,7 +121,7 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 		soundLayout: "liandao",
 		auxiliaryMode: "shape",
 		fixedFile: "snow_liandao.fixed.txt",
-		auxiliaryOrder: "21/231/14",
+		auxiliaryOrder: "21/231/41",
 	},
 	{
 		id: "huandao",
