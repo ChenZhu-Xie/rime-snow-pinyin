@@ -13,7 +13,7 @@ function filter.func(translation, env)
   if shape_input then
     full_input = full_input .. shape_input
   end
-  local jianpin = input:gsub("([a-z][A-Z]?)", "%1 "):sub(1, -2)
+  local jianpin = input:gsub("([a-z;/][A-Z:?]?)", "%1 "):sub(1, -2)
   local shuangpin = input:gsub("(..)", "%1 "):sub(1, -2)
   -- 整句模式下，不允许简拼组词，其余都可以接受
   if not env.engine.context:get_option("popping") then
@@ -27,9 +27,9 @@ function filter.func(translation, env)
     end
     return
   end
-  local has_uppercase = input:find("[A-Z]") ~= nil
-  local is_two_code = rime_api.regex_match(full_input, "[bpmfdtnlgkhjqxzcsrywe]{2}[vioua]*")
-  local is_four_code = rime_api.regex_match(full_input, "[bpmfdtnlgkhjqxzcsrywe]{4}[vioua]*")
+  local has_uppercase = input:find("[A-Z:?]") ~= nil
+  local is_two_code = rime_api.regex_match(full_input, "[bpmfdtnlgkhjqxzcsrywe;/]{2}[vioua]*")
+  local is_four_code = rime_api.regex_match(full_input, "[bpmfdtnlgkhjqxzcsrywe;/]{4}[vioua]*")
   for candidate in translation:iter() do
     -- 同段原生翻译结果按消耗长度降序排列。简拼只接受完整编码，遇到短候选即可结束，
     -- 不必逐个生成 preedit 再丢弃整批前缀词；四码仍保留单字，供选择造词使用。

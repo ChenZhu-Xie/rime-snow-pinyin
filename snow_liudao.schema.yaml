@@ -90,11 +90,11 @@ speller:
       accept: "[BPMFDTNLGKHJQXZCSRYWE:?]"
       strategy: append_raw
     # 顶标点
-    - match: ".*[^a-zA-Z0-9;/]"
+    - match: ".*[^a-zA-Z0-9;/:?]"
       accept: "[bpmfdtnlgkhjqxzcsrywe;/]"
     # 标点大写顶
-    - match: ".*[a-z0-9;/]"
-      accept: "[^a-z0-9;/ ]"
+    - match: ".*[a-z0-9;/:?]"
+      accept: "[^a-z0-9;/:? ]"
   algebra:
     __include: snow_liudao_common.yaml:/jiandao_toned_algebra
     __append:

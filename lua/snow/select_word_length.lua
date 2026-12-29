@@ -65,11 +65,12 @@ local function four_main_codes(input, segment, env)
   local uppercase = false
   for index = 1, sound:len() do
     local char = sound:sub(index, index)
+    local lower = char:lower():gsub(":", ";"):gsub("%?", "/")
     if env.initial_keys:find(char, 1, true) then
       count = count + 1
       uppercase = false
       if count > 4 then return false end
-    elseif char:match("^[A-Z]$") and env.initial_keys:find(char:lower(), 1, true)
+    elseif char ~= lower and env.initial_keys:find(lower, 1, true)
         and count > 0 and count < 4 and not uppercase then
       uppercase = true
     else

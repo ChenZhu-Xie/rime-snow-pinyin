@@ -162,6 +162,23 @@ test("标准词码与 Shift 符号补韵都保留纯形辅路由", () => {
 	);
 	assert.ok(jianpin.applyAll("gou3").includes("g:"));
 	assert.ok(jianpin.applyAll("chou1").includes(";?"));
+	const popping = schemaSetting(
+		"snow_liudao.schema.yaml",
+		"speller/popping",
+	) as Array<{ match: string; accept: string; strategy?: string }>;
+	const ruleFor = (input: string, key: string) =>
+		popping.find(
+			(rule) =>
+				new RegExp(`^(?:${rule.match})$`).test(input) &&
+				new RegExp(`^(?:${rule.accept})$`).test(key),
+		);
+	assert.equal(ruleFor("g", ":")?.strategy, "append_raw");
+	assert.equal(
+		ruleFor("g:", "b"),
+		undefined,
+		"Shift 补韵后续写声母不能被当成标点顶屏",
+	);
+	assert.equal(ruleFor(";?", "b"), undefined);
 	assert.deepEqual(
 		schemaSetting("snow_liudao.schema.yaml", "single_shape_swaps"),
 		[],

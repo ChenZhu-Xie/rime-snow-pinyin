@@ -19,34 +19,34 @@ deploy:
     tests:
       # 两个符号在首码与第二码的四种组合；按键不能先提交「的／了」。
       - send: ";/"
-        assert: (cand[1].text == "抽" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "抽" and commit == nil) or error(probe())
       - send: ";;"
-        assert: (cand[1].text == "愁" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "愁" and commit == nil) or error(probe())
       - send: "//"
-        assert: (cand[1].text == "欧" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "欧" and commit == nil) or error(probe())
       - send: "/;"
-        assert: (cand[1].text == "偶" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "偶" and commit == nil) or error(probe())
       - send: ";/ "
         assert: commit == "抽"
       - send: "// "
         assert: commit == "欧"
       - send: "/;{BackSpace};"
-        assert: (cand[1].text == "偶" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "偶" and commit == nil) or error(probe())
       # 一简、声辅、声辅辅、声声、声声辅各一例，全部来自柳道独立分配。
       - send: ";"
-        assert: cand[1].text == "吃"
+        assert: (cand[1] and cand[1].text) == "吃"
       - send: ";a"
-        assert: cand[1].text == "出"
+        assert: (cand[1] and cand[1].text) == "出"
       - send: ";av"
-        assert: cand[1].text == "差异"
+        assert: (cand[1] and cand[1].text) == "差异"
       - send: jj
-        assert: cand[1].text == "积极"
+        assert: (cand[1] and cand[1].text) == "积极"
       - send: jju
-        assert: cand[1].text == "简介"
+        assert: (cand[1] and cand[1].text) == "简介"
       - send: "xl"
-        assert: cand[1].text == "学" and cand[2].text == "I" and cand[3].text == "i"
+        assert: (cand[1] and cand[1].text) == "学" and cand[2].text == "I" and cand[3].text == "i"
       - send: "uwangyan"
-        assert: cand[1].text == "琰"
+        assert: (cand[1] and cand[1].text) == "琰"
 
   standard:
     patch:
@@ -54,16 +54,26 @@ deploy:
       translator/enable_schema_user_dict: false
     tests:
       - send: bmxlvo
-        assert: (cand[1].text == "冰雪") or error(probe())
+        assert: ((cand[1] and cand[1].text) == "冰雪") or error(probe())
       - send: ";bfruo"
-        assert: (cand[1].text == "吃饭" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "吃饭" and commit == nil) or error(probe())
       - send: kcgkii
-        assert: (cand[1].text == "中国") or error(probe())
+        assert: ((cand[1] and cand[1].text) == "中国") or error(probe())
       - send: erfuav
-        assert: (cand[1].text == "输入法") or error(probe())
+        assert: ((cand[1] and cand[1].text) == "输入法") or error(probe())
       - send: rgknai
-        assert: (cand[1].text == "人工智能") or error(probe())
+        assert: ((cand[1] and cand[1].text) == "人工智能") or error(probe())
       - send: "g:blvvu"
-        assert: (cand[1].text == "狗不理" and commit == nil) or error(probe())
+        assert: ((cand[1] and cand[1].text) == "狗不理" and commit == nil) or error(probe())
       - send: "bmxlvo;"
-        assert: (commit == "冰雪" and cand[1].text == "吃") or error(probe())
+        assert: (commit == "冰雪" and (cand[1] and cand[1].text) == "吃") or error(probe())
+
+  buffered:
+    tests:
+      - send: "{Control+b};a;a  "
+        assert: (commit == "出出") or error(probe())
+
+  learning:
+    tests:
+      - send: "o bmxlvoerfuav  bxerF"
+        assert: ((cand[1] and cand[1].text) == "冰雪输入法") or error(probe())

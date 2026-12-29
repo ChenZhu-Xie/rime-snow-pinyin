@@ -12,6 +12,7 @@ schema_list:
   - schema: snow_jiandao
   - schema: snow_sanpin
   - schema: snow_liandao
+  - schema: snow_liudao
 
 ascii_composer:
   good_old_caps_lock: true
