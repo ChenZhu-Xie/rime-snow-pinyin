@@ -258,3 +258,11 @@ test("大幅经白名单与前置程度分类进入道系 dia，且不误伤鹤�
 	const duiTa = diaAudit.alternatives.find((item) => item.word === "对他");
 	assert.ok(duiTa?.cheapPath?.startsWith("da+t"));
 });
+
+test("柳道声辅辅补词不扩大全局或兰道的选词范围", () => {
+	for (const word of ["无限", "让她"]) {
+		assert.ok(fixedWordEligibility("snow_liudao.fixed.txt")(word));
+		assert.ok(!isGeneralFixedWord(word));
+		assert.ok(!fixedWordEligibility("snow_landao.fixed.txt")(word));
+	}
+});
