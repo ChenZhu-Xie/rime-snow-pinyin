@@ -5,6 +5,14 @@ script: |
     for _, c in ipairs(cand) do if c.text == text then return true end end
     return false
   end
+  function rank(text)
+    for i, c in ipairs(cand) do if c.text == text then return i end end
+    return math.huge
+  end
+  function ice_order()
+    return (cand[1] and cand[1].text == "冰鞋" and rank("冰雪") == 2) or
+      (cand[1] and cand[1].text == "宝马系列" and rank("冰鞋") == 2 and rank("冰雪") == 3)
+  end
   function probe()
     local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
     for i = 1, math.min(8, #cand) do parts[#parts + 1] = i .. ":" .. cand[i].text end
@@ -53,10 +61,15 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
-      - send: bmxlvo
+      - send: bmxl
         assert: ((cand[1] and cand[1].text) == "冰雪") or error(probe())
-      - send: ";bfruo"
+      # 冰雪已在四码首选；继续补辅后保留，但应让出首位。
+      - send: bmxlvo
+        assert: ice_order() or error(probe())
+      - send: ";bfr"
         assert: ((cand[1] and cand[1].text) == "吃饭" and commit == nil) or error(probe())
+      - send: ";bfruo"
+        assert: ((cand[1] and cand[1].text) == "初犯" and rank("吃饭") == 2 and commit == nil) or error(probe())
       - send: kcgkii
         assert: ((cand[1] and cand[1].text) == "中国") or error(probe())
       - send: erfuav
@@ -65,7 +78,7 @@ deploy:
         assert: ((cand[1] and cand[1].text) == "人工智能") or error(probe())
       - send: "g:blvvu"
         assert: ((cand[1] and cand[1].text) == "狗不理" and commit == nil) or error(probe())
-      - send: "bmxlvo;"
+      - send: "bmxl;"
         assert: (commit == "冰雪" and (cand[1] and cand[1].text) == "吃") or error(probe())
 
   buffered:
@@ -75,5 +88,5 @@ deploy:
 
   learning:
     tests:
-      - send: "o bmxlvoerfuav  bxerF"
+      - send: "o bmxlerfuav  bxerF"
         assert: ((cand[1] and cand[1].text) == "冰雪输入法") or error(probe())
