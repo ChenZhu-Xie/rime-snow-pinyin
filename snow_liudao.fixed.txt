@@ -462,9 +462,10 @@ bzo	呗
 dbi	低
 ddo	懂
 dfu	短
+dlu	德
 dno	呆
 dtu	第
-dwo	度
+dwo	道
 dyu	戴
 ecu	杀
 edo	啥
@@ -506,9 +507,11 @@ rpa	弱
 sdo	咯
 snv	三 3
 tjo	吐
+tli	铁
 wfo	晚
 wjo	唔
 wmo	喔
+wqo	味
 wzu	微
 xci	瞎
 xkv	型
@@ -1020,7 +1023,7 @@ lu	脸
 lua	利用
 lui	来自
 luo	两者
-luu	略微
+luu	履行
 luv	礼物
 lv	来
 lva	来到
@@ -1048,7 +1051,7 @@ mou	目前
 mov	母亲
 mu	每
 mua	面包
-mui	明白
+mui	目的
 muo	满分
 muu	矛盾
 muv	名称
@@ -1180,7 +1183,7 @@ rvu	然而
 rvv	若干
 sa	随
 saa	送给
-sai	看出
+sai	算了
 sao	可以
 sau	开始
 sav	随即

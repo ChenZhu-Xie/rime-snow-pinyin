@@ -270,3 +270,33 @@ test("分号、斜线在明暗键位图中遵循字母编码键的语义配色",
 		}
 	}
 });
+
+test("柳道各读音按本布局分配，日常简词保留，尾字参与竞争", () => {
+	const rows = new Map(
+		readFileSync(rootPath("snow_liudao.fixed.txt"), "utf8")
+			.split(/\r?\n/u)
+			.filter((l) => l.includes("\t"))
+			.map((l) => {
+				const [c, w] = l.split("\t");
+				return [c, w.split(" ")[0]] as const;
+			}),
+	);
+	for (const [code, word] of Object.entries({
+		dlu: "德",
+		dz: "得",
+		dwo: "道",
+		tli: "铁",
+		wqo: "味",
+		wl: "为",
+		yv: "要",
+		yd: "与",
+		luu: "履行",
+		mui: "目的",
+		sai: "算了",
+		civ: "从此",
+		nua: "那么",
+		svu: "所有",
+		bvu: "并不",
+	}))
+		assert.equal(rows.get(code), word, code);
+});

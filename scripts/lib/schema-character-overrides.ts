@@ -13,10 +13,41 @@ export const liandaoReviewedThirds = new Map([
 	["摩", "mko"],
 ]);
 
+// 已核对另一个读音的首选。仅释放指定的长码，不把原字挪到同音以外的码位。
+export const reviewedThirdReleases: Readonly<
+	Record<
+		string,
+		readonly {
+			code: string;
+			original: string;
+			alternative: string;
+			alternativeReading: string;
+			replacement: string;
+			reading: string;
+		}[]
+	>
+> = {
+	snow_liudao: [
+		{
+			code: "dwo",
+			original: "度",
+			alternative: "dko",
+			alternativeReading: "duo2",
+			replacement: "道",
+			reading: "dao4",
+		},
+	],
+};
+
 // 同桶原首选已有其他规范入口。只在常规分配后仍空闲的本音首辅码补位。
 export const reviewedShapeThirds: Readonly<
 	Record<string, ReadonlyMap<string, string>>
 > = {
+	snow_liudao: new Map([
+		["味", "wqo"],
+		["德", "dlu"],
+		["铁", "tli"],
+	]),
 	snow_jiandao: new Map([["串", "wti"]]),
 	snow_hedao: new Map([["串", "xri"]]),
 	snow_huandao: new Map([["铁", "toi"]]),

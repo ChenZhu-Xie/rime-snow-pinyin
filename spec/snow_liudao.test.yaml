@@ -25,6 +25,19 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      # 多音字让出三码后，原字另读和原音补辅仍可首选。
+      - send: "dwo"
+        assert: (cand[1] and cand[1].text == "道") or error(probe())
+      - send: "dko"
+        assert: (cand[1] and cand[1].text == "度") or error(probe())
+      - send: "dwov"
+        assert: (cand[1] and cand[1].text == "度") or error(probe())
+      - send: "tqi"
+        assert: (cand[1] and cand[1].text == "帖") or error(probe())
+      - send: "luu"
+        assert: (cand[1] and cand[1].text == "履行") or error(probe())
+      - send: "lqwz"
+        assert: (cand[1] and cand[1].text == "略微") or error(probe())
       # 两个符号在首码与第二码的四种组合；按键不能先提交「的／了」。
       - send: ";/"
         assert: ((cand[1] and cand[1].text) == "抽" and commit == nil) or error(probe())

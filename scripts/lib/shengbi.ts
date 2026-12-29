@@ -1,5 +1,5 @@
 import {
-	reviewedCollisionFactor,
+	competitionFactor,
 	competitionTracker,
 	reviewedCompetition,
 } from "./functional-vocabulary";
@@ -42,7 +42,11 @@ import {
 	eligibleToneMultiword,
 } from "./shengbi-words";
 import { bracketCoveredUpperWords } from "./bracket-shortcuts";
-import { cheaperDirectWords } from "./direct-shortcuts";
+import {
+	cheaperDirectWords,
+	spellingAlphabet,
+	shengbiOnePaths,
+} from "./direct-shortcuts";
 import {
 	isSsbFallbackEligible,
 	ssbFallbackMinWeight,
@@ -87,6 +91,7 @@ const shapes = readShapeCodes(
 export function firstShapeKey(word: string) {
 	return shapes.get(word)?.[0];
 }
+// 候选池跨方案共享。尾字能力在分配时按实际字母表判断。
 const baseTwoCharWords = readDictionary(
 	rootPath("snow_pinyin.base.dict.yaml"),
 ).filter(
@@ -94,7 +99,7 @@ const baseTwoCharWords = readDictionary(
 		/^\p{Script=Han}{2}$/u.test(entry.word) &&
 		entry.syllables.length === 2 &&
 		entry.weight >= ssbFallbackMinWeight &&
-		isSsbFallbackEligible(entry.word),
+		isSsbFallbackEligible(entry.word, ";/"),
 );
 const baseMultiWords = readDictionary(
 	rootPath("snow_pinyin.base.dict.yaml"),
@@ -111,8 +116,7 @@ const allWords = ["base", "ext", "user"]
 		(entry) =>
 			/^\p{Script=Han}{2}$/u.test(entry.word) &&
 			entry.syllables.length === 2 &&
-			!rejectedFixedWords.has(entry.word) &&
-			!isDirectlyComposableFixedWord(entry.word),
+			!rejectedFixedWords.has(entry.word),
 	);
 // 从当前字典重算标准四码；布局变化或竞争词退出后，旧的实测记录不再加分。
 function pairComparator(
@@ -133,7 +137,7 @@ function pairComparator(
 	const bonus = tracker.bonus();
 	const score = (entry: ShortWord) =>
 		shortcutScore(entry.word, entry.weight) *
-		(bonus.has(entry.word) ? reviewedCollisionFactor : 1);
+		(bonus.has(entry.word) ? competitionFactor(schema, entry.word) : 1);
 	return (a: ShortWord, b: ShortWord) =>
 		score(b) - score(a) || compareFunctional(a, b);
 }
@@ -157,9 +161,7 @@ const coverageWords = [
 	...allWords,
 	...readDictionary(rootPath("snow_pinyin.tencent.dict.yaml")).filter(
 		(entry) =>
-			/^\p{Script=Han}{2}$/u.test(entry.word) &&
-			entry.syllables.length === 2 &&
-			!isDirectlyComposableFixedWord(entry.word),
+			/^\p{Script=Han}{2}$/u.test(entry.word) && entry.syllables.length === 2,
 	),
 ];
 
@@ -564,6 +566,9 @@ export function migrateShengbiFixed(
 	auxiliary: "shape" | "tone",
 	schema: string,
 ) {
+	const alphabet = spellingAlphabet(schema);
+	const direct = (word: string) =>
+		isDirectlyComposableFixedWord(word, alphabet);
 	const lines = source.trimEnd().split("\n");
 	const ones = new Map(
 		lines
@@ -603,7 +608,11 @@ export function migrateShengbiFixed(
 	const covered = new Map<string, string>();
 	const firstShortcuts = new Map<string, { word: string; weight: number }>();
 	if (current) {
-		const composed = cheaperDirectWords(new Map([...ones, ...shengbi]), 3);
+		const composed = cheaperDirectWords(
+			new Map([...ones, ...shengbi]),
+			3,
+			alphabet,
+		);
 		const liandao = schema === "snow_liandao";
 		const liudao = schema === "snow_liudao";
 		const eligible = liandao
@@ -614,14 +623,15 @@ export function migrateShengbiFixed(
 		const pairs = liandao || liudao ? allWords : words;
 		if (liandao) {
 			// 声辅可以由下一声母顶出，后接一简字的组合无需另占声辅辅。
-			for (const left of shengbi.values())
-				for (const right of ones.values()) composed.add(left + right);
+			for (const word of shengbiOnePaths(ones, shengbi).keys())
+				composed.add(word);
 		}
 		const compare = pairComparator(algebra, schema, "SBB");
 		const pools = new Map<string, Array<{ word: string; weight: number }>>();
 		for (const entry of pairs) {
 			if (
 				entry.weight < 1_000 ||
+				direct(entry.word) ||
 				!eligible(entry.word) ||
 				composed.has(entry.word) ||
 				bracketUpper.has(entry.word)
@@ -737,6 +747,7 @@ export function migrateShengbiFixed(
 		? 0
 		: 1;
 	for (const entry of coverageWords) {
+		if (direct(entry.word)) continue;
 		const firstAuxiliary =
 			auxiliary === "shape"
 				? shapes.get([...entry.word][firstAuxiliaryPosition])?.[0]
@@ -844,6 +855,7 @@ export function migrateShengbiFixed(
 		for (const minWeight of ssbFallbackWeightTiers) {
 			const fallbackPools = new Map<string, Map<string, number>>();
 			for (const entry of baseTwoCharWords) {
+				if (direct(entry.word)) continue;
 				if (entry.weight < minWeight || bracketUpper.has(entry.word)) continue;
 				const firstAuxiliary =
 					auxiliary === "shape"
@@ -907,6 +919,7 @@ export function migrateShengbiFixed(
 			if (auxiliary === "tone") {
 				const strokeSsbPools = new Map<string, Map<string, number>>();
 				for (const entry of baseTwoCharWords) {
+					if (direct(entry.word)) continue;
 					if (
 						entry.weight < minWeight ||
 						bracketUpper.has(entry.word) ||
@@ -986,6 +999,7 @@ export function migrateShengbiFixed(
 	};
 	const pools = new Map<string, Array<{ word: string; weight: number }>>();
 	for (const entry of current ? [] : words) {
+		if (direct(entry.word)) continue;
 		// 不为填槽采用「啊嗷／吧务」等低频项；沿用原调辅简词的千频门槛。
 		if (
 			used.has(entry.word) ||

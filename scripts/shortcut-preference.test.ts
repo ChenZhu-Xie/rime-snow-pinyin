@@ -221,3 +221,12 @@ test("四码竞争只在本方案本路径生效，多音词取两端读音交�
 	tracker.add("及时", "jfef");
 	expect([...tracker.bonus()]).toEqual(["即使"]);
 });
+
+test("扩域标准四码参与重码判断，排除非编码标点和残码", () => {
+	const tracker = competitionTracker(new Map([["甲乙", "丙丁"]]));
+	for (const code of ["a;?b", "abc", "a;/bc"])
+		for (const word of tracker.reviewed) tracker.add(word, code);
+	expect(tracker.bonus().size).toBe(0);
+	for (const word of tracker.reviewed) tracker.add(word, "a;/b");
+	expect([...tracker.bonus()]).toEqual(["甲乙"]);
+});

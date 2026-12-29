@@ -1,3 +1,8 @@
+import {
+	cheaperDirectWords,
+	shengbiOnePaths,
+	spellingAlphabet,
+} from "../../lib/direct-shortcuts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -166,4 +171,28 @@ test("all production fixed candidates exclude two-character words ending in 是"
 				);
 		}
 	}
+});
+
+test("按方案实际占用键区分尾字、叠字和声辅顶一简", () => {
+	const cores = new Map([["y", "有"]]);
+	const alphabet = spellingAlphabet("snow_liudao");
+	for (const word of ["有的", "有了", "说好的", "说好了"]) {
+		assert.equal(isDirectlyComposableFixedWord(word, alphabet), false);
+		assert.equal(
+			isDirectlyComposableFixedWord(word, spellingAlphabet("snow_liandao")),
+			true,
+		);
+	}
+	assert.equal(isDirectlyComposableFixedWord("有了", ";"), true);
+	assert.equal(isDirectlyComposableFixedWord("有的", ";"), false);
+	assert.equal(isDirectlyComposableFixedWord("有是", alphabet), true);
+	assert.deepEqual([...cheaperDirectWords(cores, 3, alphabet)], ["有有"]);
+	assert.equal(
+		shengbiOnePaths(cores, new Map([["du", "都"]])).get("都有"),
+		"duy",
+	);
+	const index = new FixedReplacementIndex(true, alphabet);
+	index.addFixed("y", "有");
+	assert.ok(!index.find("有的", 2));
+	assert.ok(!index.find("有了", 2));
 });

@@ -453,6 +453,7 @@ test("审阅的受压词仅在指定方案的可顶路径分配一次", () => {
 		"snow_hepin",
 		"snow_huandao",
 		"snow_liandao",
+		"snow_liudao",
 	]) {
 		const owners = new Map<string, string[]>();
 		let section = "";

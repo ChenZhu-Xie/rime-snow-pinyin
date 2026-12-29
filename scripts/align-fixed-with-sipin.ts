@@ -10,6 +10,7 @@ import { selectCurrentCharacters } from "./lib/current-fixed-characters";
 import {
 	liandaoReviewedThirds,
 	reviewedShapeThirds,
+	reviewedThirdReleases,
 	schemaOneKeyOverrides,
 	schemaShengbiOverrides,
 	schemaSoftFilterOverrides,
@@ -39,6 +40,7 @@ import {
 	readDictionary,
 	readShapeCodes,
 } from "./固顶编译器";
+import { spellingAlphabet } from "./lib/direct-shortcuts";
 import { isDirectlyComposableFixedWord } from "./固顶替代";
 
 interface Target {
@@ -297,6 +299,7 @@ function phraseReferences(
 ): Map<string, string> {
 	// 经典两套的声母飞键和 uang 双拼写均占桶；分配简词声母仍用规范拼写。
 	const { occupied } = soundBuckets(schema);
+	const alphabet = spellingAlphabet(schema);
 	const bracketUpper = bracketCoveredUpperWords(schema);
 	const result = new Map<string, string>();
 	const used = new Set<string>();
@@ -306,7 +309,7 @@ function phraseReferences(
 				entry.syllables.length === 2 &&
 				/^\p{Script=Han}{2}$/u.test(entry.word) &&
 				isCurrentGeneralFixedWord(entry.word) &&
-				!isDirectlyComposableFixedWord(entry.word) &&
+				!isDirectlyComposableFixedWord(entry.word, alphabet) &&
 				!bracketUpper.has(entry.word) &&
 				entry.weight >= 1000,
 		)
@@ -380,6 +383,38 @@ function threeKeyShapeReferences(
 	}
 	const reserved = new Set(reservedWords);
 	const chosen = selectThreeKeyFixed(candidates, reserved, 10_000);
+	for (const {
+		code,
+		original,
+		alternative,
+		alternativeReading,
+		replacement,
+		reading,
+	} of reviewedThirdReleases[schema] ?? []) {
+		if (
+			chosen.get(code) !== original ||
+			reserved.has(replacement) ||
+			[...chosen.values()].includes(replacement) ||
+			chosen.has(alternative)
+		)
+			continue;
+		if (
+			candidates.some(
+				(c) =>
+					c.word === original &&
+					c.code === alternative &&
+					c.reading === alternativeReading,
+			) &&
+			candidates.some(
+				(c) =>
+					c.word === replacement &&
+					c.code === code &&
+					c.reading === reading &&
+					c.weight >= 10000,
+			)
+		)
+			chosen.set(code, replacement);
+	}
 	if (fillLiandao) {
 		// 原有一万档先分完；补位只看空码。本轮八千档之外仅补双内核实测的「甜」。
 		const extra = selectThreeKeyFixed(

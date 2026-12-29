@@ -367,7 +367,7 @@ lov	立刻	3
 lua	利用	3
 lui	来自	3
 luo	两者	3
-luu	略微	3
+luu	履行	3
 luv	礼物	3
 lva	来到	3
 lvi	留下	3
@@ -390,7 +390,7 @@ moo	名字	3
 mou	目前	3
 mov	母亲	3
 mua	面包	3
-mui	明白	3
+mui	目的	3
 muo	满分	3
 muu	矛盾	3
 muv	名称	3
@@ -523,7 +523,7 @@ rxo	日系	3
 rxu	入学	3
 rxv	韧性	3
 saa	送给	3
-sai	看出	3
+sai	算了	3
 sao	可以	3
 sau	开始	3
 sav	随即	3

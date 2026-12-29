@@ -45,12 +45,12 @@ const multiwordFragmentExcluded = new Set(
 		.split(/\s+/u),
 );
 
-export function isSsbFallbackEligible(word: string): boolean {
+export function isSsbFallbackEligible(word: string, alphabet = ""): boolean {
 	const chars = [...word];
 	if (chars.length === 2) {
 		if (!/^\p{Script=Han}{2}$/u.test(word)) return false;
 		if (
-			isDirectlyComposableFixedWord(word) ||
+			isDirectlyComposableFixedWord(word, alphabet) ||
 			rejectedFixedWords.has(word) ||
 			numericTemplatePattern.test(word) ||
 			bulletinOrPostPattern.test(word) ||
@@ -64,7 +64,7 @@ export function isSsbFallbackEligible(word: string): boolean {
 		if (!/^\p{Script=Han}{3,4}$/u.test(word)) return false;
 		if (
 			/[的了是上]$/u.test(word) ||
-			isDirectlyComposableFixedWord(word) ||
+			isDirectlyComposableFixedWord(word, alphabet) ||
 			rejectedFixedWords.has(word) ||
 			multiwordNumericStartPattern.test(word) ||
 			multiwordExcludedPattern.test(word) ||

@@ -2,6 +2,13 @@
 
 // 按实测标准四码竞争关系审阅。仅在两词仍同码时为相应的可顶三码加分。
 export const reviewedCollisionFactor = 1.35;
+// 「履行职责／义务／承诺」有稳定后接成分，给书面前置权重，不加日常倍率。
+export function competitionFactor(schema: string, word: string) {
+	return (
+		reviewedCollisionFactor *
+		(schema === "snow_liudao" && word === "履行" ? 1.6 : 1)
+	);
+}
 export const liandaoSbbCompetition = new Map([
 	["不够", "不过"],
 	["不但", "不断"],
@@ -42,6 +49,7 @@ const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
 		["不管", "不敢"],
 		["无限", "无线"],
 		["让她", "让他"],
+		["履行", "旅行"],
 		["反映", "反应"],
 	]),
 	snow_landao: new Map([
@@ -84,7 +92,7 @@ export function competitionTracker(competition: ReadonlyMap<string, string>) {
 	return {
 		reviewed,
 		add(word: string, code: string) {
-			if (!reviewed.has(word) || !/^[a-z]{4}$/.test(code)) return;
+			if (!reviewed.has(word) || !/^[a-z;/]{4}$/.test(code)) return;
 			const bucket = codes.get(word) ?? new Set<string>();
 			bucket.add(code);
 			codes.set(word, bucket);

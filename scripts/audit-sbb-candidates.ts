@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { SpellingAlgebra } from "./lib/algebra";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { bracketCoveredUpperWords } from "./lib/bracket-shortcuts";
-import { cheaperDirectWords } from "./lib/direct-shortcuts";
+import {
+	cheaperDirectWords,
+	spellingAlphabet,
+	shengbiOnePaths,
+} from "./lib/direct-shortcuts";
 import {
 	isLiandaoSbbWord,
 	isLiudaoSbbWord,
@@ -10,7 +14,7 @@ import {
 	isGeneralFixedWord,
 } from "./lib/fixed-vocabulary";
 import {
-	reviewedCollisionFactor,
+	competitionFactor,
 	reviewedCompetition,
 	posteriorOrNominalLogicalWords,
 	posteriorScopeWords,
@@ -153,17 +157,17 @@ function buildCheapPaths(
 	shengbiChars: ReadonlyMap<string, string>,
 ) {
 	const cheap = new Map<string, string>();
-	for (const word of cheaperDirectWords(new Map([...ones, ...shengbiChars]), 3))
+	for (const word of cheaperDirectWords(
+		new Map([...ones, ...shengbiChars]),
+		3,
+		spellingAlphabet(schema),
+	))
 		cheap.set(word, "直出/尾字/叠字(<=3键)");
 	for (const word of bracketCoveredUpperWords(schema))
 		if (!cheap.has(word)) cheap.set(word, "单字[覆盖");
-	// 21×21 声辅字可被下一声母直接顶出，因此「声辅字 + 一简字」只需 3 键（如 dat「对他」）。
-	for (const [sbCode, c1] of shengbiChars) {
-		for (const [oneCode, c2] of ones) {
-			const word = c1 + c2;
-			if (!cheap.has(word)) cheap.set(word, `${sbCode}+${oneCode}(声辅顶一简)`);
-		}
-	}
+	for (const [word, code] of shengbiOnePaths(ones, shengbiChars))
+		if (!cheap.has(word))
+			cheap.set(word, code + "(声辅顶一简，末字可能需确认)");
 	return cheap;
 }
 
@@ -203,6 +207,7 @@ export function analyzeSchemaSbb(
 		return mapped;
 	};
 	const { ones, shengbiChars, sbbWords, wordToCode } = loadSchemaFixed(schema);
+	const alphabet = spellingAlphabet(schema);
 	const cheapPaths = buildCheapPaths(schema, ones, shengbiChars);
 	const isCurrent =
 		schema === "snow_liudao" ||
@@ -291,7 +296,7 @@ export function analyzeSchemaSbb(
 		const rival = reviewedCompetition(schema, "SBB")?.get(entry.word);
 		const factor =
 			rival && bucket.some((item) => item.word === rival)
-				? reviewedCollisionFactor
+				? competitionFactor(schema, entry.word)
 				: 1;
 		const idx = bucket.findIndex((item) => item.word === entry.word);
 		const stdRank = idx >= 0 ? idx + 1 : 1;
@@ -310,7 +315,7 @@ export function analyzeSchemaSbb(
 				(shortcutScore(entry.word, entry.weight) * factor).toFixed(2),
 			),
 			inWhitelist: whitelistCheck(entry.word),
-			ssbClean: isSsbFallbackEligible(entry.word),
+			ssbClean: isSsbFallbackEligible(entry.word, alphabet),
 			preference: shortcutPreference(entry.word),
 			isPosteriorScope: posteriorScopeWords.has(entry.word),
 			isPosteriorNominal: posteriorOrNominalLogicalWords.has(entry.word),
@@ -392,6 +397,8 @@ export function analyzeSchemaSbb(
 			if (!options.code && current && current.score >= 50) {
 				alertScore *= 0.55;
 			}
+			if (current?.cheapPath)
+				reasons.push("当前词可拆打：" + current.cheapPath);
 			if (item.cheapPath) reasons.push(`已有短路径:${item.cheapPath}`);
 			if (!item.ssbClean) reasons.push("命中专名/领域/模板过滤");
 			if (item.alreadyFixedAt && item.alreadyFixedAt !== code)
@@ -399,6 +406,10 @@ export function analyzeSchemaSbb(
 
 			const shouldAlert =
 				Boolean(options.code) ||
+				(current?.cheapPath &&
+					current.stdRank === 1 &&
+					item.stdRank >= 2 &&
+					item.score >= current.score / 2) ||
 				(item.stdRank >= 2 &&
 					(!current ||
 						current.isPosteriorScope ||

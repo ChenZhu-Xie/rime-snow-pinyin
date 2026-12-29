@@ -19,7 +19,7 @@ export interface StructuralAbbreviation {
 	trigger: string;
 }
 
-const suffixKeys = [
+export const suffixKeys = [
 	["的", ";"],
 	["了", "/"],
 ] as const;
@@ -35,17 +35,23 @@ function characters(word: string) {
  * `;`、`/` 继续构造三字的／了短语。这些词即使直接短码更短，也应把
  * 稀缺槽位让给无法用现成功能构造的词。
  */
-export function isDirectlyComposableFixedWord(word: string) {
+export function isDirectlyComposableFixedWord(word: string, alphabet = "") {
 	const values = characters(word);
 	if (values.length === 2) {
 		return (
 			values[0] === values[1] ||
 			values[1] === "是" ||
-			values[1] === "的" ||
-			values[1] === "了"
+			suffixKeys.some(
+				([tail, key]) => values[1] === tail && !alphabet.includes(key),
+			)
 		);
 	}
-	return values.length === 3 && (values[2] === "的" || values[2] === "了");
+	return (
+		values.length === 3 &&
+		suffixKeys.some(
+			([tail, key]) => values[2] === tail && !alphabet.includes(key),
+		)
+	);
 }
 
 /** 与 lua/snow/abbreviation.lua 保持逐项一致。 */
@@ -136,7 +142,10 @@ function compareReplacement(a: FixedReplacement, b: FixedReplacement) {
 export class FixedReplacementIndex {
 	private readonly alternatives = new Map<string, FixedReplacement[]>();
 
-	constructor(private readonly includeStructuralAbbreviations = true) {}
+	constructor(
+		private readonly includeStructuralAbbreviations = true,
+		private readonly alphabet = "",
+	) {}
 
 	private add(alternative: FixedReplacement) {
 		const values = this.alternatives.get(alternative.word) ?? [];
@@ -150,6 +159,7 @@ export class FixedReplacementIndex {
 	addFixed(code: string, base: string) {
 		const directOutputs: FixedReplacement[] = [];
 		for (const [suffix, trigger] of suffixKeys) {
+			if (this.alphabet.includes(trigger)) continue;
 			directOutputs.push({
 				word: base + suffix,
 				base,
@@ -172,6 +182,7 @@ export class FixedReplacementIndex {
 			this.add(abbreviation);
 			// 略码会立即提交；随后输入标点映射仍可补“的/了”。
 			for (const [suffix, trigger] of suffixKeys) {
+				if (this.alphabet.includes(trigger)) continue;
 				this.add({
 					word: generated.word + suffix,
 					base,
