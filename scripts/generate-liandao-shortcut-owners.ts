@@ -64,13 +64,25 @@ let landaoDoc = readFileSync(rootPath("docs/landao.md"), "utf8").replace(
 	/\r\n/gu,
 	"\n",
 );
+const shortcutHeader =
+	"| 方案 | 声辅单字 | SS | SSB | SBB | 唯一简词归属 | 未分配 SBB |";
+const lines = landaoDoc.split("\n");
+const header = lines.indexOf(shortcutHeader);
+assert.ok(
+	header >= 0 && header === lines.lastIndexOf(shortcutHeader),
+	"兰系简词表头必须唯一",
+);
 for (const schema of ["snow_landao", "snow_lanpin"]) {
 	const { ss, ssb, sbb, vacant } = counts(schema);
-	landaoDoc = landaoDoc.replace(
-		new RegExp(`^\\| ${names[schema]} \\|[^\\n]*$`, "mu"),
-		`| ${names[schema]} | 105 | ${ss} | ${ssb} | ${sbb} | ${ss + ssb + sbb} | ${vacant} |`,
-	);
+	const matches: number[] = [];
+	for (let i = header + 2; lines[i]?.startsWith("|"); i++) {
+		if (lines[i].startsWith(`| ${names[schema]} |`)) matches.push(i);
+	}
+	assert.equal(matches.length, 1, `简词表缺行或重复：${schema}`);
+	lines[matches[0]] =
+		`| ${names[schema]} | 105 | ${ss} | ${ssb} | ${sbb} | ${ss + ssb + sbb} | ${vacant} |`;
 }
+landaoDoc = lines.join("\n");
 landaoDoc = landaoDoc.replace(
 	/^全部显式汉字单字及(?:二字词|简词)均无重复固定归属[^\n]*$/mu,
 	`全部显式汉字单字及简词均无重复固定归属，26个字母和0～10数字入口完整；SS／SSB／SBB的归属表与固顶逐项对应。当前冰雪兰道、冰雪兰拼分别分配${counts("snow_landao").ss}、${counts("snow_lanpin").ss}个SS，不能把运行时声声空桶总数当作已分配SS。未分配入口受通用资格、频次和唯一归属约束，不代表自然查询无候选，完整SBB空槽名单保存在机器审计中。数量模板不自动授权，功能表达按[选词准则](fixed-vocabulary.md)审阅。`,

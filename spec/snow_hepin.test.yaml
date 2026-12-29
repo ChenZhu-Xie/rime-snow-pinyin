@@ -593,6 +593,11 @@ deploy:
         assert: commit == nil and preedit == nil
   popping:
     tests:
+      # 调笔短码优先常用字，部件保留在候选中。
+      - send: "wiuao"
+        assert: cand[1].text == "以" and has("龴")
+      - send: "wiuaou"
+        assert: cand[1].text == "矣"
       # 完整单字辅码优先，未知部件仅作兜底；不扩展编码。
       - send: viaeie
         assert: cand[1].text == "士"

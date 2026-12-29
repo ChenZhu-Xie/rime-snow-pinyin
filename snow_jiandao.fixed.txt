@@ -435,6 +435,7 @@ wjo	唔
 wlo	喔
 wpi	网
 wso	差
+wti	串
 wwu	微
 xbi	信
 xbo	心

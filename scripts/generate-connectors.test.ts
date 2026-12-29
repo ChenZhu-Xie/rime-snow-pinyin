@@ -218,6 +218,9 @@ test("generated index agrees with configured roles and single-only bracket", () 
 
 test("single-code compression preserves exactly the accepted prefixes", () => {
 	const codes = new Set(["b", "bu", "bua", "bue", "d", "dj"]);
+	expect(
+		compactSingleCodes(new Set([...codes, "buioea"]), new Set(["buioea"])),
+	).toEqual(["=buioea", "bua", "bue", "dj"]);
 	const leaves = "\n" + compactSingleCodes(codes).join("\n") + "\n";
 	for (const code of codes) expect(leaves.includes("\n" + code)).toBe(true);
 	for (const code of ["u", "ua", "buaa", "bui", "dja", "db"])

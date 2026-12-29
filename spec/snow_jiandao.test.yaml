@@ -296,6 +296,13 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 原形码保留同码字，补充入口只在四辅输满后生效。
+      - send: "jkuvvu"
+        assert: cand[1].text == "稽" and has("嵇")
+      - send: "jkvuvu"
+        assert: cand[1].text == "嵇"
+      - send: "wti"
+        assert: cand[1].text == "串"
       # 组词规则
       - send: bgxh
         assert: has("冰雪")

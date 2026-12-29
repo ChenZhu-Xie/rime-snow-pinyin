@@ -30,6 +30,25 @@ local liandao_alternate = {
   lkioao = "令", -- lpio
 }
 
+-- 仅审阅过的重复首选让位，保留本字的其他规范入口。
+local duplicates = {
+  snow_liandao = liandao_alternate,
+  snow_landao = { dduu = "得" },
+  snow_jiandao = { qhi = "摘" },
+  snow_hedao = { dhuu = "得", hre = "还", qnu = "长" },
+  -- 杆已有 guee，gmeee 让给耕，补至 gmeeee 时再让出玕。
+  snow_huandao = { hue = "还", dme = "地", ddi = "当", hsa = "好", gmeee = "杆" },
+}
+
+-- 三套拼系中，这些部件的完整笔画恰与常用字的短前缀相同。
+-- 仅在列出的调笔码让位，独立笔画反查、其他读音和用户词不参与。
+local stroke_targets = { ["龴"] = "以", ["丶"] = "主", ["乀"] = "福", ["乚"] = "引", ["乁"] = "宜" }
+local stroke_symbols = {
+  snow_lanpin = { yfuao = "龴", khuo = "丶", fhvo = "乀", ybua = "乚", yfvo = "乁" },
+  snow_sanpin = { ykuao = "龴", qjuo = "丶", fjvo = "乀", ybua = "乚", ykvo = "乁" },
+  snow_hepin = { wiuao = "龴", quuo = "丶", fueo = "乀", wfua = "乚", wieo = "乁" },
+}
+
 ---@param env SingleAuxiliaryPriorityEnv
 function filter.init(env)
   local config = env.engine.schema.config
@@ -115,7 +134,10 @@ function filter.func(translation, env)
     return
   end
   local liandao = env.schema_id == "snow_liandao" and not radical_aux
-  local alternate = liandao and liandao_alternate[input]
+  local reviewed = not radical_aux and duplicates[env.schema_id]
+  local alternate = reviewed and reviewed[input]
+  local symbols = not radical_aux and stroke_symbols[env.schema_id]
+  local symbol = symbols and symbols[input]
   -- 飗、鹠同音同形同权，两个内核原始次序相反。五码先飗，六码由首选后置让出鹠。
   local tie = liandao and input == "lkuau"
   local pending = {}
@@ -148,7 +170,13 @@ function filter.func(translation, env)
       emitted = true
     else
       local rank = filter.rank(candidate, suffix, env, radical_aux)
-      if rank == 0 and (alternate or tie) and candidate.type == "phrase" then
+      if symbol and candidate.type == "phrase" then
+        if rank == 0 and symbol == candidate.text then
+          rank = 0.5
+        elseif rank == 1 and stroke_targets[symbol] == candidate.text then
+          rank = 0
+        end
+      elseif rank == 0 and (alternate or tie) and candidate.type == "phrase" then
         if alternate == candidate.text then
           rank = 1
         elseif tie and candidate.text == "鹠" then

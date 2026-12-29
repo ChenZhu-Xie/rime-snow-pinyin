@@ -356,7 +356,7 @@ end
 ---@param internal_query boolean
 ---@param skip_hint? boolean
 ---@return boolean, string
-local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, radical_input, internal_query, skip_hint)
+local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length, memo, radical_input, internal_query, skip_hint, route)
   local text = candidate.text
   -- 自适应上屏的菜单只用于选词，不展示形辅提示。无辅码约束时无需
   -- 对预取的每个候选做部件反查；保留原有候选流，让后续排序完全一致。
@@ -391,6 +391,10 @@ local function auxiliary_match(candidate, suffix, env, initial_pair, sbs_length,
     end
   end
   local codes = auxiliary_codes(candidate, env, initial_pair, sbs_length, memo)
+  if env.single_shape_swaps and route.family == "AU" and #suffix == 4 and utf8.len(text) == 1 then
+    local extra = env.single_shape_swaps[text .. route.proxy .. codes[1]]
+    if extra == suffix then return true, "" end
+  end
   if suffix == "" then return true, skip_hint and "" or auxiliary_hint.next_codes(codes, suffix) end
   for _, code in ipairs(codes) do
     if code:sub(1, suffix:len()) == suffix then
@@ -477,7 +481,7 @@ local function advance(stream, env)
       end
       local matches, auxiliary = auxiliary_match(candidate, stream.route.suffix, env, stream.route.family == "AA",
         stream.route.family == "SBS" and stream.route.length or nil, stream.metadata and stream.metadata() or nil,
-        env.engine.context:get_property("shape_input") or "", env.engine.context:get_property("snow_append_query") == "1", stream.skip_hint)
+        env.engine.context:get_property("shape_input") or "", env.engine.context:get_property("snow_append_query") == "1", stream.skip_hint, stream.route)
       if matches then
         if stream.copy_candidate then candidate = stream.copy_candidate(candidate) end
         stream.candidate = snow.prepare(candidate, stream.route.proxy)
@@ -626,6 +630,7 @@ local function initialize(env)
   env.initial_keys = config:get_string("translator/shenyun_initial_keys") or "bpmfdtnlgkhjqwvxrzcsy"
   env.final_keys = config:get_string("translator/shenyun_final_keys") or "abcdefghijklmnopqrstuvwxyz"
   env.auxiliary_keys = config:get_string("translator/shenyun_auxiliary_keys") or "aeuio"
+  env.single_shape_swaps = shape_completion.swaps(config)
   env.auxiliary_mode = config:get_string("shenyun_options/auxiliary") or "shape"
   env.pair_standard_order = config:get_string("translator/word_auxiliary_order") or "12"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
@@ -690,7 +695,7 @@ function translator.func(input, segment, env)
           if candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return false end
           if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
-            route.family == "SBS" and route.length or nil, memo, radical_input, internal_query, skip_hint)
+            route.family == "SBS" and route.length or nil, memo, radical_input, internal_query, skip_hint, route)
         end)
     else
       translation = native:query(route.proxy, segment)

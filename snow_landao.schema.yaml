@@ -22,6 +22,51 @@ schema:
     - snow_landao_jianpin
     - snow_landao_chaifen
 
+# 同音同形单字的补充入口，依次为字、原六码、四个形辅的取位顺序。
+single_shape_swaps:
+  - 嵝 lwiaou 1243
+  - 郗 xfuoai 1243
+  - 罟 ghiauo 1243
+  - 馧 yhuvoi 1243
+  - 𬬮 pmiouv 1243
+  - 瘐 yrovui 1243
+  - 嬿 ynauvi 2134
+  - 襜 pnoaua 1243
+  - 䏡 efuvvi 1243
+  - 茋 dfiiua 1243
+  - 黟 yfiaua 1243
+  - 犄 jfuvvu 1243
+  - 蜮 yriavo 1243
+  - 踉 lmoioa 1243
+  - 悆 yrivoa 2134
+  - 扺 kfiuua 1243
+  - 嵇 jfuvvu 2134
+  - 疫 yfovua 1243
+  - 蒺 jfiiov 1243
+  - 螠 yfiaou 1243
+  - 㫰 lmoioa 1324
+  - 𫖯 fhuovu 1243
+  - 狡 jquaov 1243
+  - 雉 kfuvio 2134
+  - 墼 jfvivo 1243
+  - 苜 mhiiia 1243
+  - 菩 chiiov 1243
+  - 帼 gjiaia 1243
+  - 羕 ymouoa 1243
+  - 𪨰 qriaia 1243
+  - 廪 lbovov 1243
+  - 鳂 wyuaia 1243
+  - 蠼 qriaia 2134
+  - 𪾢 xliaia 1243
+  - 黡 ynvuia 1243
+  - 鹡 jfovua 1243
+  - 厣 ynvuia 2143
+  - 闱 wyoivv 1324
+  - 髃 yriaia 1243
+  - 奄 ynvuia 1432
+  - 碶 qfvuvv 2134
+  - 谧 mfoaoa 1243
+
 keymap:
   key: v
   image: snow_landao.svg

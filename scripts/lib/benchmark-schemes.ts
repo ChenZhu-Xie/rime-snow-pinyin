@@ -803,18 +803,33 @@ export function sbsCodes(
 	return [...result.values()];
 }
 
-const singleShapeSwaps = new Map<string, string>();
-const liandaoSchema = load(
-	readFileSync(rootPath("snow_liandao.schema.yaml"), "utf8"),
-) as { single_shape_swaps?: string[] };
-for (const row of liandaoSchema.single_shape_swaps ?? []) {
-	const [text, original, order] = row.split(" ");
-	if (!["1243", "2134"].includes(order)) throw new Error(row);
-	singleShapeSwaps.set(
-		text + original,
-		original.slice(0, 2) +
-			[...order].map((i) => original[Number(i) + 1]).join(""),
-	);
+const singleShapeSwaps = new Map<BenchmarkSchemeId, Map<string, string>>();
+for (const scheme of ALL_BENCHMARK_SCHEMES) {
+	if (
+		scheme.auxiliaryMode !== "shape" ||
+		!["21x21", "21x26"].includes(scheme.capacity)
+	)
+		continue;
+	const schema = load(
+		readFileSync(rootPath(scheme.schemaId + ".schema.yaml"), "utf8"),
+	) as { single_shape_swaps?: string[] };
+	const swaps = new Map<string, string>();
+	for (const row of schema.single_shape_swaps ?? []) {
+		const [text, original, order] = row.split(" ");
+		if (!["1243", "2134", "1324", "2143", "1432"].includes(order))
+			throw new Error(row);
+		swaps.set(
+			text + original,
+			original.slice(0, 2) +
+				[...order].map((i) => original[Number(i) + 1]).join(""),
+		);
+	}
+	if (swaps.size) singleShapeSwaps.set(scheme.id, swaps);
+}
+
+/** 这些补充入口只接受完整六码，不允许推导短前缀。 */
+export function exactShapeCodes(id: BenchmarkSchemeId): ReadonlySet<string> {
+	return new Set(singleShapeSwaps.get(id)?.values());
 }
 
 export function pronunciationCodes(
@@ -930,8 +945,12 @@ export function pronunciationCodes(
 				for (const auxiliary of sequence) {
 					if (!auxiliary) break;
 					code += auxiliary;
-					if (id === "liandao" && syllables.length === 1 && code.length === 6) {
-						const extra = singleShapeSwaps.get(word + code);
+					if (
+						syllables.length === 1 &&
+						main.length === 2 &&
+						code.length === 6
+					) {
+						const extra = singleShapeSwaps.get(id)?.get(word + code);
 						if (extra)
 							result.set(extra, {
 								code: extra,

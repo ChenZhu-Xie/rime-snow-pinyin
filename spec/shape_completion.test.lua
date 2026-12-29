@@ -4,3 +4,16 @@ for code, expected in pairs({ a = "aa", o = "oo", ua = "uaa", oi = "oii", ova = 
   assert(completion.single(code) == expected, code)
 end
 print("单字短部件重复末码，空码和完整四辅保持原样")
+
+local entries = { "嵇 jfuvvu 2134", "闱 wyoivv 1324", "奄 ynvuia 1432", "厣 ynvuia 2143",
+  "黡 ynvuia 1243", "错 ynvuia 1111" }
+local swaps = completion.swaps({ get_list = function(_, key)
+  assert(key == "single_shape_swaps")
+  return { size = #entries, get_value_at = function(_, i)
+    return { get_string = function() return entries[i + 1] end }
+  end }
+end })
+assert(swaps["嵇jfuvvu"] == "vuvu" and swaps["闱wyoivv"] == "oviv")
+assert(swaps["奄ynvuia"] == "vaiu" and swaps["厣ynvuia"] == "uvai" and swaps["黡ynvuia"] == "vuai")
+assert(not swaps["错ynvuia"] and not swaps["嵇xfuvvu"])
+assert(not completion.swaps({ get_list = function() return nil end }))

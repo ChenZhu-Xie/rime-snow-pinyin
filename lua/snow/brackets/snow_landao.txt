@@ -1053,6 +1053,7 @@ chiiov	cu4	蔟
 chiiov	pu2	菩
 chiiua	pu2	葡
 chiivi	pu2	莆
+chiivo	pu2	菩
 chioii	pu2	镤
 chioiv	cu4	促
 chioo	pu1	卜
@@ -1809,6 +1810,8 @@ dfiaua	di3	骶
 dfiaua	di4	骶
 dfiavi	di4	䗖𫶇
 dfiavu	di2	𬱖
+dfiiau	di2	茋
+dfiiau	di3	茋
 dfiiii	di2	莜
 dfiiov	di4	蒂
 dfiiua	di2	茋荻
@@ -2561,6 +2564,7 @@ efuooi	shi4	耆
 efuovv	shi4	弑
 efuuoa	shi4	肢
 efuviu	shi1	筛
+efuviv	shi4	䏡
 efuvoa	shi4	适
 efuvua	shi4	舐
 efuvvi	shi4	䏡筮
@@ -3166,6 +3170,7 @@ fhuoai	fu2	孚郛
 fhuouo	fu3	父
 fhuouo	fu4	父
 fhuouu	fu3	斧
+fhuouv	fu3	𫖯
 fhuovu	fu3	腑𫖯
 fhuovv	fu3	釜
 fhuuii	fu2	彳
@@ -3690,6 +3695,7 @@ ghauuo	gu5	姑
 ghavoo	gu3	瀔
 ghiaia	gu3	蛊
 ghiaia	gu4	崮
+ghiaou	gu3	罟
 ghiaua	gu2	鹘
 ghiaua	gu3	骰鹘
 ghiauo	gu1	蛄
@@ -3770,6 +3776,7 @@ gj	guo5	過
 gjaiav	guo2	𬇹
 gjaoia	guo1	涡
 gjauvi	guo1	活
+gjiaai	guo2	帼
 gjiaia	guo1	蝈
 gjiaia	guo2	帼
 gjiaia	guo3	蜾
@@ -5262,6 +5269,7 @@ jfiiua	ji2	芨
 jfiiua	ji4	蓟
 jfiiuo	ji4	芰
 jfiivi	ji1	萁
+jfiivo	ji2	蒺
 jfiivv	ji2	藉
 jfioiu	ji4	偈
 jfiovi	ji1	𫓹
@@ -5301,6 +5309,8 @@ jfoovu	ji4	寄
 jfouaa	ji1	叽
 jfouva	ji1	吃
 jfouva	ji2	吃
+jfovau	ji1	鹡
+jfovau	ji2	鹡
 jfovia	ji1	脔
 jfovii	ji2	戢
 jfovii	ji4	剂
@@ -5347,6 +5357,7 @@ jfuvio	ji1	舌
 jfuvou	ji1	积
 jfuvua	ji2	笈
 jfuvua	ji4	穄
+jfuvuv	ji1	犄
 jfuvvi	ji1	箕
 jfuvvo	ji2	秸
 jfuvvu	ji1	嵇犄稽
@@ -5358,6 +5369,8 @@ jfvaov	ji2	辑
 jfvaov	ji5	辑
 jfviia	ji2	革
 jfvioa	ji4	惎
+jfviov	ji1	墼
+jfviov	ji2	墼
 jfviuo	ji1	其
 jfviuo	ji4	其
 jfviuu	ji1	期
@@ -5382,6 +5395,8 @@ jfvuii	ji1	剞
 jfvuua	ji1	矶
 jfvuvi	ji2	厝
 jfvuvo	ji1	奇
+jfvuvu	ji1	嵇
+jfvuvu	ji2	嵇
 jfvvau	ji1	𪟝
 jfvvau	ji4	𪟝
 jfvvia	ji1	击
@@ -5833,6 +5848,7 @@ jquaov	jiao1	鲛
 jquaov	jiao3	狡饺
 jquaov	jiao4	饺
 jquaua	jiao3	角
+jquavo	jiao3	狡
 jquiov	jiao3	皎
 jquiui	jiao3	皛皦
 jquiuo	jiao4	皭
@@ -6164,6 +6180,7 @@ kfiova	zhi4	铚
 kfiuaa	zhi2	絷
 kfiuao	zhi2	贽
 kfiuao	zhi4	贽
+kfiuau	zhi3	扺
 kfiuiu	zhi4	挚
 kfiuoa	zhi4	伎
 kfiuoi	zhi2	值
@@ -6255,6 +6272,7 @@ kfvooa	zhi4	志
 kfvouo	zhi1	枳
 kfvouo	zhi2	埴
 kfvouo	zhi3	枳
+kfvuio	zhi4	雉
 kfvuoa	zhi1	枝
 kfvuoi	zhi2	植
 kfvuov	zhi1	榰
@@ -6904,6 +6922,7 @@ lbovoo	lin4	吝
 lbovou	lin2	麟
 lbovov	lin3	凛廪
 lbovua	luan2	鸾
+lbovvo	lin3	廪
 lbovvv	lin2	啉
 lbovvv	lin3	禀
 lbovvv	luan2	栾
@@ -7444,6 +7463,10 @@ lmoavo	lang3	塱
 lmoavv	lang3	㮾
 lmoavv	liang2	良
 lmoavv	liang3	良
+lmoiao	lang2	踉
+lmoiao	lang4	踉
+lmoiao	liang2	踉
+lmoiao	liang4	踉
 lmoiia	liang2	量
 lmoiia	liang4	量
 lmoiia	liang5	量
@@ -7454,6 +7477,8 @@ lmoioa	liang2	踉
 lmoioa	liang4	踉
 lmoiov	liang4	晾
 lmooav	lang1	啷
+lmooia	lang3	㫰
+lmooia	lang4	㫰
 lmoooa	lang3	悢
 lmoooa	liang4	悢
 lmooov	liang2	惊
@@ -7756,6 +7781,7 @@ lwiaou	lou1	䁖
 lwiaou	lou2	䁖蝼髅
 lwiaou	lou3	嵝
 lwiaou	lou5	䁖
+lwiauo	lou3	嵝
 lwiiou	lou2	蒌
 lwiiou	lou4	蒌
 lwioou	lou4	镂
@@ -7950,6 +7976,7 @@ mfiioi	mi4	蓂
 mfiiov	mi2	蘼
 mfivvv	mi1	芈
 mfivvv	mi3	芈
+mfoaao	mi4	谧
 mfoaia	mi4	幂
 mfoaoa	mi4	祕谧
 mfoaou	mi2	谜
@@ -8067,6 +8094,7 @@ mhauuo	mu3	姥
 mhavv	mu4	沐
 mhiavo	mu4	睦
 mhiavv	mu4	目
+mhiiai	mu4	苜
 mhiiau	mu4	募
 mhiiia	mu4	幕苜
 mhiiio	mu4	慕
@@ -9265,6 +9293,7 @@ pmioio	chang4	倡
 pmioov	chang2	裳
 pmiouv	chang3	敞氅𬬮
 pmiouv	chang5	敞
+pmiovu	chang3	𬬮
 pmiovv	chang2	尝
 pmiuva	chang1	伥
 pmiuva	chang4	伥
@@ -9318,6 +9347,8 @@ pniuao	chan2	儳
 pniuao	chan4	儳
 pniuua	chan1	搀
 pnivia	chan1	觇
+pnoaau	chan1	襜
+pnoaau	chan4	襜
 pnoaii	chan4	谶
 pnoaiv	chan1	裣
 pnoaou	chan2	禅
@@ -9855,6 +9886,7 @@ qfuvva	qi3	气
 qfuvva	qi4	气
 qfuvva	qi5	气
 qfuvvu	qi3	稽
+qfuvvv	qi4	碶
 qfvaa	qi1	七
 qfvaa	qi2	七
 qfvaai	qi1	郪
@@ -10237,12 +10269,14 @@ qr	qu4	㚁㚎㜘㧁㫢㰦䁦䂂䏣䒧䠐刞厷厺呿夻欪耝覰覷覻誇趨跼�
 qraaia	qu1	组
 qraavu	qu1	驱
 qraiav	qu2	灈
+qraiia	qu2	蠼
 qravaa	qu1	沏
 qravai	qu1	屈
 qravai	qu5	屈
 qravia	qu1	届
 qravia	qu4	漆
 qravvv	qu2	渠
+qriaai	qu1	𪨰
 qriaao	qu1	黢
 qriaao	qu4	黢
 qriaia	qu1	岨蛆蛐𪨰
@@ -12922,12 +12956,14 @@ wyouao	wei4	为
 wyouia	wei1	煨
 wyouia	wei4	煟
 wyouvv	wei3	炜
+wyoviv	wei2	闱
 wyovou	wei4	立
 wyovui	wei3	亹廆
 wyovuv	wei3	痿
 wyovvi	wei4	味
 wyuaaa	wei1	危
 wyuaaa	wei2	危
+wyuaai	wei1	鳂
 wyuaav	wei4	鳚
 wyuaia	wei1	鳂
 wyuaia	wei2	觿
@@ -13270,6 +13306,7 @@ xfuiuo	xi1	鼷
 xfuoaa	xi1	奚
 xfuoai	xi1	郗
 xfuoai	xi4	郄郤
+xfuoia	xi1	郗
 xfuooa	xi1	悉
 xfuouo	xi1	谿
 xfuova	xi1	兮
@@ -13448,6 +13485,7 @@ xlauua	xian1	姗
 xlauvi	xian3	洗
 xlavia	xian3	洒
 xlavov	xian2	弦
+xliaai	xian4	𪾢
 xliaao	xian4	县
 xliaia	xian3	蚬
 xliaia	xian4	岘蚬𪾢
@@ -14079,6 +14117,7 @@ yfiaa	yi4	亿
 yfiaaa	yi1	黝
 yfiaao	yi2	眙
 yfiaao	yi4	峄
+yfiaau	yi1	黟
 yfiaoa	yi2	遗
 yfiaoi	yi4	蜴
 yfiaoo	yi2	蛇
@@ -14087,6 +14126,7 @@ yfiaou	yi3	蚁
 yfiaou	yi4	螠
 yfiaua	yi1	黟
 yfiaua	yi2	嶷
+yfiauo	yi4	螠
 yfiauv	yi3	蛾
 yfiauv	yi4	屹
 yfiavu	yi1	崎
@@ -14161,6 +14201,7 @@ yfouov	yi2	羡
 yfouua	yi4	鹢
 yfouuv	yi2	听
 yfovao	yi4	翊
+yfovau	yi4	疫
 yfovav	yi2	咦
 yfovia	yi4	廙裔
 yfovoa	yi1	意
@@ -14303,6 +14344,7 @@ yhuaoa	yun4	怨
 yhuaov	yun2	匀
 yhuaov	yun4	匀
 yhuuuo	yun3	盾
+yhuvio	yun1	馧
 yhuvoa	yun2	筼
 yhuvoi	yun1	氲馧
 yhuvoi	yun2	氲
@@ -14396,6 +14438,7 @@ ymoiia	yang3	映
 ymoiua	yang4	昂
 ymooia	yang1	怏
 ymooia	yang4	怏
+ymouao	yang4	羕
 ymouau	yang2	炀
 ymouau	yang4	炀
 ymouoa	yang4	恙羕
@@ -14513,15 +14556,19 @@ ynovvu	yan3	庵
 ynovvv	yan2	言
 ynovvv	yan4	言
 ynuaav	yan2	狠
+ynuavi	yan4	嬿
 ynuiao	yan2	延
 ynuiav	yan1	胭
 ynuioi	yan3	鼹
 ynuuav	yan2	衍
 ynuuav	yan3	衍
 ynuuua	yan1	殷
+ynuvai	yan3	厣
 ynuvia	yan2	氤
 ynuvui	yan2	筵
 ynuvuo	yan1	腌
+ynvaiu	yan1	奄
+ynvaiu	yan3	奄
 ynviai	yan1	鄢
 ynviio	yan2	严
 ynvioi	yan3	覃
@@ -14542,6 +14589,7 @@ ynvovi	yan3	墕
 ynvovi	yan4	墕
 ynvovo	yan4	堰
 ynvovu	yan3	埯
+ynvuai	yan3	黡
 ynvuao	yan4	赝
 ynvuav	yan2	檐
 ynvuia	yan1	奄
@@ -14657,11 +14705,13 @@ yravou	yu4	熨粥
 yravvi	yu4	尉
 yravvo	yu4	鬻
 yravvv	yu4	聿
+yriaai	yu2	髃
 yriaav	yu4	崛
 yriaia	yu2	嵎髃
 yriaiv	yu2	嵛蜍蝓
 yriaoa	yu2	愚
 yriaoa	yu4	遇
+yriaov	yu4	蜮
 yriauo	yu4	峪
 yriava	yu3	屿
 yriavi	yu3	圄峿
@@ -14727,6 +14777,8 @@ yrouoi	yu4	煜
 yrouui	yu4	燠
 yrovio	yu1	於
 yrovio	yu2	於
+yroviu	yu3	瘐
+yroviu	yu4	瘐
 yrovov	yu1	瘀
 yrovui	yu2	庾
 yrovui	yu3	庾瘐
@@ -14765,6 +14817,7 @@ yrvavv	yu4	与
 yrviai	yu2	郚
 yrviai	yu3	雨
 yrviai	yu4	雨
+yrvioa	yu4	悆
 yrvioo	yu2	吾
 yrviuv	yu3	敔
 yrviuv	yu4	敔

@@ -92,6 +92,14 @@ connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "s" and ctx:get_property("snow_connector") == "[")
 connector.processor.func(key(snow.kBackSpace), env)
 assert(ctx.input == "s" and ctx:get_property("snow_connector") == "")
+-- 鹤道换辅入口只接受完整六码，不把没有普通单字的五码当成可连接前缀。
+ctx.input = "diiia";ctx.caret_pos = 5;segment._end = 5
+assert(connector.processor.func(key("["), env) == snow.kNoop)
+ctx:push_input("u")
+assert(connector.processor.func(key("["), env) == snow.kAccepted)
+assert(ctx:get_property("snow_connector") == "[")
+connector.processor.func(key(snow.kBackSpace), env)
+assert(ctx:get_property("snow_connector") == "")
 ctx.input = "khwi";ctx.caret_pos = 4;segment._end = 4
 assert(connector.processor.func(key("["), env) == snow.kNoop, "multi-character cores retain old select-character handling")
 ctx.input = "x";ctx.caret_pos = 1;segment._end = 1

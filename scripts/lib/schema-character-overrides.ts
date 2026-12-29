@@ -13,6 +13,15 @@ export const liandaoReviewedThirds = new Map([
 	["摩", "mko"],
 ]);
 
+// 同桶原首选已有其他规范入口。只在常规分配后仍空闲的本音首辅码补位。
+export const reviewedShapeThirds: Readonly<
+	Record<string, ReadonlyMap<string, string>>
+> = {
+	snow_jiandao: new Map([["串", "wti"]]),
+	snow_hedao: new Map([["串", "xri"]]),
+	snow_huandao: new Map([["铁", "toi"]]),
+};
+
 const oneKeyBySchema: Readonly<
 	Record<string, ReadonlyArray<readonly [string, string]>>
 > = {

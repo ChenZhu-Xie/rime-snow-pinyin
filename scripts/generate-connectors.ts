@@ -14,6 +14,7 @@ import {
 } from "./lib/connector-first-choices";
 import {
 	type BenchmarkSchemeId,
+	exactShapeCodes,
 	pronunciationCodes,
 	initialPairCodes,
 	sbsCodes,
@@ -70,14 +71,23 @@ export function legalCore(code: string, longSingle = false): boolean {
 	);
 }
 
-// Single-character codes are prefix-closed; retain only leaves for literal prefix lookup.
-export function compactSingleCodes(codes: Set<string>): string[] {
-	const sorted = [...codes].sort();
+// 普通单字码保留叶节点供前缀查询；换辅码加 = 标记，只接受完整输入。
+export function compactSingleCodes(
+	codes: Set<string>,
+	exact: ReadonlySet<string> = new Set(),
+): string[] {
+	const sorted = [...codes].filter((code) => !exact.has(code)).sort();
 	for (const code of sorted) {
 		if (code.length > 1 && !codes.has(code.slice(0, -1)))
 			throw new Error(`Missing single-code prefix: ${code}`);
 	}
-	return sorted.filter((code, i) => !sorted[i + 1]?.startsWith(code));
+	const leaves = sorted.filter((code, i) => !sorted[i + 1]?.startsWith(code));
+	const extras = [...exact].map((code) => {
+		if (code.length !== 6 || !codes.has(code))
+			throw new Error("Invalid exact shape code: " + code);
+		return "=" + code;
+	});
+	return extras.sort().concat(leaves);
 }
 
 const occupiedSounds = new Map<BenchmarkSchemeId, Set<string>>();
@@ -266,7 +276,11 @@ if (import.meta.main) {
 			}
 			write(
 				`lua/snow/connectors/${schema}_single.txt`,
-				"\n" + compactSingleCodes(singles).join("\n") + "\n",
+				"\n" +
+					compactSingleCodes(singles, exactShapeCodes(config.benchmark)).join(
+						"\n",
+					) +
+					"\n",
 			);
 		}
 		for (const dict of ["base", "ext", "tencent", "user"]) {

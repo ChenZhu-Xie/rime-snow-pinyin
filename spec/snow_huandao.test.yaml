@@ -370,6 +370,17 @@ deploy:
         assert: (cand[1].text == "來") or error(failure_probe())
   popping:
     tests:
+      # 原形码保留同码字，补充入口只在四辅输满后生效。
+      - send: "jvueeu"
+        assert: cand[1].text == "稽" and has("嵇")
+      - send: "jveueu"
+        assert: cand[1].text == "嵇"
+      - send: "toi"
+        assert: cand[1].text == "铁"
+      - send: "gmeee"
+        assert: cand[1].text == "耕" and has("杆")
+      - send: "gmeeee"
+        assert: cand[1].text == "玕" and has("耕")
       - send: h
         assert: cand[1].text == "和"
       - send: "jnve"

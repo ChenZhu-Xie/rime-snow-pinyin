@@ -435,20 +435,7 @@ local function initialize(env)
   env.shape_elements = ReverseLookup(shape_elements)
   local shape_mapping = config:get_string("translator/shape_mapping") or "radical_sipin.txt"
   local mapping_path = dir .. shape_mapping
-  if id == "snow_liandao" then
-    local swaps = config:get_list("single_shape_swaps")
-    env.single_shape_swaps = {}
-    for i = 0, (swaps and swaps.size or 0) - 1 do
-      local row = swaps:get_value_at(i):get_string()
-      local char, original, order = row:match("^(%S+) (%l%l%l%l%l%l) (%d+)$")
-      if original and (order == "1243" or order == "2134") then
-        env.single_shape_swaps[char .. original] = order:gsub("%d", function(n)
-          local pos = tonumber(n) + 2
-          return original:sub(pos, pos)
-        end)
-      end
-    end
-  end
+  env.single_shape_swaps = shape_completion.swaps(config)
   env.jiandao_shape_cache = {}
   env.shape_mapping = snow.acquire_tsv(mapping_path)
   env.shape_mapping_path = mapping_path

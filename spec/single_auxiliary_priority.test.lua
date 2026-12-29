@@ -140,4 +140,20 @@ for _, pair in ipairs({{"鹠", "飗"}, {"飗", "鹠"}}) do
   })
   assert(result == "飗|鹠|馏", result)
 end
+-- 正常拼音的指定调笔短码让位，保留部件、固定位置及学习优先。
+strokes_db["龴"] = "54G"
+strokes_db["以"] = "5434G"
+for _, row in ipairs({{"snow_lanpin", "21x21", "yf"}, {"snow_sanpin", "21x21", "yk"},
+    {"snow_hepin", "21x26", "wi"}}) do
+  local function probe(kind, comment, main)
+    return run_case(row[1], row[2], main or row[3], "uao", {
+      { text = "龴", type = kind, comment = comment },
+      { text = "以", type = "phrase", comment = "" },
+    })
+  end
+  assert(probe("phrase", "") == "以|龴")
+  assert(probe("user_phrase", "") == "龴|以")
+  assert(probe("phrase", "📌") == "龴|以")
+  assert(probe("phrase", "", "bb") == "龴|以")
+end
 print("ok")

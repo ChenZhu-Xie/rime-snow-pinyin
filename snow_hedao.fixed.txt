@@ -460,6 +460,7 @@ xn	长
 xno	唱
 xo	缠
 xr	穿
+xri	串
 xt	纯
 xu	处
 xy	抽

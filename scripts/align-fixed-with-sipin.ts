@@ -9,6 +9,7 @@ import { connectorShortcutPlan } from "./lib/connector-shortcuts";
 import { selectCurrentCharacters } from "./lib/current-fixed-characters";
 import {
 	liandaoReviewedThirds,
+	reviewedShapeThirds,
 	schemaOneKeyOverrides,
 	schemaShengbiOverrides,
 	schemaSoftFilterOverrides,
@@ -328,9 +329,10 @@ function mergeFirst(candidates: string, word: string): string {
 function threeKeyShapeReferences(
 	algebra: SpellingAlgebra,
 	reservedWords: Iterable<string>,
-	kind: Target["kind"] = "21x26",
-	fillLiandao = false,
+	kind: Target["kind"],
+	schema: string,
 ): Map<string, string> {
+	const fillLiandao = schema === "snow_liandao";
 	const sourceSemantics = loadAuxiliarySemantics("21x21");
 	const targetSemantics = loadAuxiliarySemantics(kind);
 	const shapeKeyMap = new Map(
@@ -381,11 +383,16 @@ function threeKeyShapeReferences(
 			5000,
 		);
 		for (const [code, word] of extra) chosen.set(code, word);
+	}
+	const reviewed = fillLiandao
+		? liandaoReviewedThirds
+		: reviewedShapeThirds[schema];
+	if (reviewed) {
 		// 不挤占已选字。审阅记录只允许本布局的指定音形组合参加末轮。
 		const used = new Set([...reserved, ...chosen.values()]);
 		for (const { word, code, weight } of candidates) {
 			if (
-				liandaoReviewedThirds.get(word) !== code ||
+				reviewed.get(word) !== code ||
 				weight < 200 ||
 				isExcludedShortcutCharacter(word) ||
 				used.has(word) ||
@@ -421,7 +428,7 @@ function refreshShapeThirds(
 		algebra,
 		reserved,
 		"21x21",
-		target.fixed === "snow_liandao.fixed.txt",
+		target.schema.replace(".schema.yaml", ""),
 	);
 	for (const code of protectedCodes) chosen.delete(code);
 	const promoted = new Set(chosen.values());
@@ -492,7 +499,7 @@ function render21x26(
 	}
 	const threeKeySingles =
 		auxiliary === "shape"
-			? threeKeyShapeReferences(targetAlgebra, reservedWords)
+			? threeKeyShapeReferences(targetAlgebra, reservedWords, "21x26", schema)
 			: new Map<string, string>();
 	const plan = connectorShortcutPlan(
 		schema,

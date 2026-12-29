@@ -456,6 +456,7 @@ tm	天
 tma	贴
 tn	听
 to	疼
+toi	铁
 tou	腿
 tp	台
 tq	同

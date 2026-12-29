@@ -26,6 +26,50 @@ schema:
 shenyun_options:
   auxiliary: shape
 
+# 同音同形单字的补充入口，依次为字、原六码、四个形辅的取位顺序。
+single_shape_swaps:
+  - 嵝 lyiaou 1243
+  - 郗 yiuoai 1243
+  - 罟 guiauo 1243
+  - 馧 wtueoi 1243
+  - 𬬮 xnioue 1243
+  - 瘐 wpoeui 1243
+  - 嬿 woauei 2134
+  - 襜 xooaua 1243
+  - 䏡 viueei 1243
+  - 廆 ycoeui 1243
+  - 茋 diiiua 1243
+  - 黟 wiiaua 1243
+  - 犄 jiueeu 1243
+  - 蜮 wpiaeo 1243
+  - 悆 wpieoa 2134
+  - 扺 qiiuua 1243
+  - 嵇 jiueeu 2134
+  - 疫 wioeua 1243
+  - 蒺 jiiioe 1243
+  - 螠 wiiaou 1243
+  - 𫖯 fuuoeu 1243
+  - 狡 jzuaoe 1243
+  - 雉 qiueio 2134
+  - 黝 wyiaaa 2134
+  - 墼 jieieo 1243
+  - 苜 muiiia 1243
+  - 帼 gkiaia 1243
+  - 羕 wnouoa 1243
+  - 𪨰 fpiaia 1243
+  - 阘 taoioi 1243
+  - 鳂 ycuaia 1243
+  - 蠼 fpiaia 2134
+  - 𪾢 ysiaia 1243
+  - 黡 woeuia 1243
+  - 鹡 jioeua 1243
+  - 厣 woeuia 2143
+  - 闱 ycoiee 1324
+  - 髃 wpiaia 1243
+  - 奄 woeuia 1432
+  - 碶 fieuee 2134
+  - 谧 mioaoa 1243
+
 keymap:
   key: e
   image: snow_hedao.svg

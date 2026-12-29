@@ -1,5 +1,7 @@
 # 单字最短首选统计
 
+八套生产双拼的全读音与规范读音对照见[八套双拼单字效率复核](../reports/shuangpin-character-efficiency.md)。下文保留各次采集的版本、复测命令和历史结论。
+
 ## 当前生产方案无选重复查
 
 旧「冰雪鹤拼 8105 字中 2 字未获首选」及后续清零记录来自本地 `rime.dll`，清单中的运行时为 `local-dll-prefix-batch`，并非 Mira 或 Actions 全量采集。重新布局后的主要复测沿用下面的本地 DLL 批处理入口，保留生产固顶及首选后置，隔离空用户目录并禁止学习；生成输入时加 `--current-layout --normative-8105`，不继承旧布局的冲突码或旧最短码。本地 DLL benchmark 与只能在 Actions 运行的 Mira 功能测试分开。

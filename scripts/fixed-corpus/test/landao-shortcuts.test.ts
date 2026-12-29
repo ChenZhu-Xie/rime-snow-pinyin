@@ -11,6 +11,14 @@ import { toneOf } from "../../固顶编译器";
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
 const auditAll = JSON.parse(read("config/shengbi-shortcuts.json")).schemas;
 
+test("兰系历史首选覆盖率不随简词表重生成", () => {
+	const table = read("docs/landao.md")
+		.split("| 方案 | 8105 字六码内首选 |")[1]
+		.split(/\r?\n\r?\n/u)[0];
+	assert.ok(table.includes("| 冰雪兰道 | 8074 | 0 | 31 | 6230 | 0 | 14 |"));
+	assert.ok(table.includes("| 冰雪兰拼 | 7803 | 302 | 0 | 6097 | 147 | 0 |"));
+});
+
 test("兰拼字母伪音节仅生成三码全码，汉字完整及省调拼写保留", () => {
 	const algebra = new SpellingAlgebra(
 		rootPath("snow_lanpin.schema.yaml"),
@@ -46,9 +54,12 @@ for (const [schema, schemeId] of [
 		const sbb = Object.keys(audit.words).length;
 		const name = schema === "snow_landao" ? "冰雪兰道" : "冰雪兰拼";
 		assert.ok(
-			read("docs/landao.md").includes(
-				`| ${name} | 105 | ${ss} | ${ssb} | ${sbb} | ${pairs.length + sbb} | ${audit.vacantWordCodes.length} |`,
-			),
+			read("docs/landao.md")
+				.split("| 方案 | 声辅单字 | SS |")[1]
+				.split(/\r?\n\r?\n/u)[0]
+				.includes(
+					`| ${name} | 105 | ${ss} | ${ssb} | ${sbb} | ${pairs.length + sbb} | ${audit.vacantWordCodes.length} |`,
+				),
 		);
 	});
 	const owners = read(`lua/snow/shortcut_owners/${schema}.txt`)

@@ -559,6 +559,13 @@ deploy:
         assert: commit == nil and preedit == nil
   popping:
     tests:
+      # 原形码保留同码字，补充入口只在四辅输满后生效。
+      - send: "jiueeu"
+        assert: cand[1].text == "稽" and has("嵇")
+      - send: "jieueu"
+        assert: cand[1].text == "嵇"
+      - send: "xri"
+        assert: cand[1].text == "串"
       # FINAL_M2_D2_CGX 的 qz、zq 都是声声空桶，只走二字词路由。
       - send: qz
         assert: all_have_length(2) and commit == nil

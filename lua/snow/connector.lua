@@ -41,7 +41,8 @@ local initials = "bpmfdtnlgkhjqwvxrzcsy"
 ---@param env ConnectorProcessorEnv
 ---@param input string
 local function single_legal(env, input)
-  return input ~= "" and find_prefix(env.connector_singles, input) ~= nil
+  return input ~= "" and (find_prefix(env.connector_singles, input) ~= nil
+    or #input == 6 and find_prefix(env.connector_singles, "=" .. input .. "\n") ~= nil)
 end
 
 ---@param input string
