@@ -128,7 +128,7 @@ menu.entries = {
   {
     schema_id = "snow_liudao",
     name = "冰雪柳道",
-    comment = "23²5⁴ 带调莲道 扩域声韵",
+    comment = "23²5⁴ 带调竹道 扩域莲道",
     aliases = { "bxld", "ld", "liudao", "2323", "kysy", "bxlid" },
   },
 }

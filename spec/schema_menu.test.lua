@@ -115,7 +115,7 @@ local expected = {
   { "snow_qingyun", "冰雪清韵", "21ᵐ9¹ 四码前缀 多字根字王" },
   { "snow_huandao", "冰雪鹮道", "21¹26¹5⁴ 带调鹤道 最低记忆" },
   { "snow_liandao", "冰雪莲道", "21²5⁴ 带调兰道 字词均衡" },
-  { "snow_liudao", "冰雪柳道", "23²5⁴ 带调莲道 扩域声韵" },
+  { "snow_liudao", "冰雪柳道", "23²5⁴ 带调竹道 扩域莲道" },
 }
 
 assert(#menu.entries == #expected, "方案数必须为 12")
