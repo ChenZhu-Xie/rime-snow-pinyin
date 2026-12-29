@@ -8,6 +8,7 @@ import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
 import {
 	pronunciationCodes,
 	suffixOutputCodes,
+	initialPairCodes,
 } from "../../lib/benchmark-schemes";
 import { schemaSetting } from "../../lib/desktop-shortcuts";
 import { EXTRA_SCHEMAS } from "../../lib/release-package";
@@ -117,6 +118,11 @@ test("运行时空桶按生产词典独立复算，简词不能占用实际音�
 		.sort();
 	assert.deepEqual(vacant, mapping.runtimeVacantCodes);
 	assert.equal(vacant.length, 27);
+	assert.ok(
+		initialPairCodes("liudao", "安保", ["an1", "bao3"]).some(
+			(row) => row.code === "/b",
+		),
+	);
 	assert.ok(vacant.some((code: string) => /[;/]/u.test(code)));
 	for (const code of Object.keys(audit.initialPairs))
 		assert.ok(vacant.includes(code.slice(0, 2)), code);

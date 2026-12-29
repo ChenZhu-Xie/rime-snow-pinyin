@@ -749,7 +749,7 @@ export function initialPairCodes(
 	const initialKeys =
 		scheme.capacity === "21x26"
 			? "bpmfdtnlgkhjqwvxrzcsy"
-			: "bpmfdtnlgkhjqxzcsrwye";
+			: "bpmfdtnlgkhjqxzcsrwye" + (scheme.capacity === "23x23" ? ";/" : "");
 	if (
 		![...main].every((key) => initialKeys.includes(key)) ||
 		occupied.has(main)

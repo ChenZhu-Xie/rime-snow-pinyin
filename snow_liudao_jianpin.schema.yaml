@@ -13,6 +13,7 @@ schema:
     - snow_pinyin
 
 speller:
+  alphabet: "bpmfdtnlgkhjqxzcsrwyeBPMFDTNLGKHJQXZCSRWYE;/:?"
   algebra:
     __include: snow_liudao_common.yaml:/jiandao_toned_algebra
     __append:

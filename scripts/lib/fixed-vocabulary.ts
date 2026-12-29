@@ -5,7 +5,7 @@ import { functionalFixedWords } from "./functional-vocabulary";
 import { isSsbFallbackEligible } from "./ssb-fallback";
 
 export function isGeneralFixedFile(name: string): boolean {
-	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao)\.fixed(?:\.\d+)?\.txt$/u.test(
+	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao|liudao)\.fixed(?:\.\d+)?\.txt$/u.test(
 		name,
 	);
 }
