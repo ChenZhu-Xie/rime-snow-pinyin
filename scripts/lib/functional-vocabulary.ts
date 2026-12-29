@@ -1,6 +1,6 @@
 // 八套双拼共用的通用功能表达资格与有限偏好。
 
-// 冰雪莲道实测的标准四码受压词及首选。仅在两词仍同码时参与声辅辅选优。
+// 冰雪莲道实测的标准四码受压词及首选。仅在两词仍同码时为相应的可顶三码加分。
 export const liandaoSbbCollisionFactor = 1.35;
 export const liandaoSbbCompetition = new Map([
 	["不够", "不过"],
@@ -17,6 +17,18 @@ export const liandaoSbbCompetition = new Map([
 	["为她", "为他"],
 	["你再", "你在"],
 	["全力", "权利"],
+	["何时", "核实"],
+	["横向", "好像"],
+	["入驻", "入住"],
+	["大力", "动力"],
+	["终结", "抓紧"],
+]);
+
+// 声声辅单独审阅，避免同一个词在声辅辅及二简词分配时也获得倍率。
+export const liandaoSsbCompetition = new Map([
+	["切记", "切忌"],
+	["抢救", "强劲"],
+	["一句", "依据"],
 ]);
 
 const existingLogicalShortcutWords = new Set(

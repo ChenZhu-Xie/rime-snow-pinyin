@@ -1,6 +1,7 @@
 import {
 	liandaoSbbCollisionFactor,
 	liandaoSbbCompetition,
+	liandaoSsbCompetition,
 } from "./functional-vocabulary";
 import { allocateUnique } from "./shortcut-allocation";
 import { readFileSync } from "node:fs";
@@ -113,11 +114,11 @@ const allWords = ["base", "ext", "user"]
 			!isDirectlyComposableFixedWord(entry.word),
 	);
 // 从当前字典重算标准四码；布局变化或竞争词退出后，旧的实测记录不再加分。
-function liandaoPairComparator(algebra: SpellingAlgebra) {
-	const reviewed = new Set([
-		...liandaoSbbCompetition.keys(),
-		...liandaoSbbCompetition.values(),
-	]);
+function liandaoPairComparator(
+	algebra: SpellingAlgebra,
+	competition: ReadonlyMap<string, string>,
+) {
+	const reviewed = new Set([...competition.keys(), ...competition.values()]);
 	const codes = new Map<string, Set<string>>();
 	for (const { word, syllables } of allWords) {
 		if (!reviewed.has(word)) continue;
@@ -128,7 +129,7 @@ function liandaoPairComparator(algebra: SpellingAlgebra) {
 		codes.set(word, bucket);
 	}
 	const bonus = new Set<string>();
-	for (const [word, rival] of liandaoSbbCompetition) {
+	for (const [word, rival] of competition) {
 		if (
 			[...(codes.get(word) ?? [])].some((code) => codes.get(rival)?.has(code))
 		)
@@ -612,7 +613,7 @@ export function migrateShengbiFixed(
 				for (const right of ones.values()) composed.add(left + right);
 		}
 		const compare = liandao
-			? liandaoPairComparator(algebra)
+			? liandaoPairComparator(algebra, liandaoSbbCompetition)
 			: compareFunctional;
 		const pools = new Map<string, Array<{ word: string; weight: number }>>();
 		for (const entry of pairs) {
@@ -773,6 +774,10 @@ export function migrateShengbiFixed(
 			: current
 				? isCurrentGeneralFixedWord
 				: isGeneralFixedWord;
+	const compareSsb =
+		schema === "snow_liandao"
+			? liandaoPairComparator(algebra, liandaoSsbCompetition)
+			: compareFunctional;
 	const uniquePairs = usesUniquePairs
 		? new Map(
 				[
@@ -800,7 +805,7 @@ export function migrateShengbiFixed(
 							Number(b.preferred) - Number(a.preferred) ||
 							(a.code.length === 2
 								? compareNonPoppingFunctional(a, b)
-								: compareFunctional(a, b)),
+								: compareSsb(a, b)),
 						new Set([...firstShortcuts.values()].map((e) => e.word)),
 					),
 				].map(([code, choice]) => [code, choice.word]),

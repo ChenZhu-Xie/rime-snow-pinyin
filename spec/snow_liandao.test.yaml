@@ -457,7 +457,9 @@ deploy:
       - send: qj
         assert: cand[1].text == "情节"
       - send: qjv
-        assert: cand[1].text == "其间"
+        assert: cand[1].text == "切记"
+      - send: qqjt
+        assert: cand[1].text == "切忌" and has("切记")
       # 630 按新声母重映射兰道；每类固顶仅选一例。
       - send: h
         assert: (cand[1].text == "和") or error(failure_probe())

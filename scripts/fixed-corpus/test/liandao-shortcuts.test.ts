@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { initialPairCodes } from "../../lib/benchmark-schemes";
-import { liandaoSbbCompetition } from "../../lib/functional-vocabulary";
+import {
+	liandaoSbbCompetition,
+	liandaoSsbCompetition,
+} from "../../lib/functional-vocabulary";
 import { rootPath } from "../../lib/paths";
 
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
@@ -114,8 +117,34 @@ test("冰雪莲道声辅辅避开声辅顶一简，实测受压词保留独立�
 	assert.equal(selected.size, 525);
 	for (const word of selected)
 		assert.ok(!(sb.has(word[0]) && ones.has(word[1])), word);
+	for (const word of liandaoSsbCompetition.keys()) {
+		const code = audit.coveredWithinThreeKeys[word];
+		assert.equal(code?.length, 3, word);
+		assert.equal(audit.initialPairs[code], word);
+		assert.ok(!selected.has(word));
+	}
 	for (const word of liandaoSbbCompetition.keys())
 		assert.ok(selected.has(word), word);
+});
+
+test("莲道可顶三码优先分给实测受压词，二简调整保留同桶高价值词", () => {
+	for (const [code, word] of Object.entries({
+		hoi: "何时",
+		hui: "横向",
+		raa: "入驻",
+		dau: "大力",
+		kaa: "终结",
+		qji: "抢救",
+		yjv: "一句",
+		gg: "广告",
+		ft: "发帖",
+		ggu: "公告",
+		ht: "合同",
+		hti: "回头",
+		hto: "话题",
+		fto: "访谈",
+	}))
+		assert.equal(rows.get(code), word, code);
 });
 
 test("冰雪莲道实测补位保留短码、数字和字母候选", () => {
@@ -126,15 +155,15 @@ test("冰雪莲道实测补位保留短码、数字和字母候选", () => {
 		bqi: "辈",
 		qno: "谦",
 		qj: "情节",
-		qjv: "其间",
+		qjv: "切记",
 		ftv: "封条",
 		fti: "扶梯",
 		foi: "反映",
 		fg: "分给",
 		fgu: "风格",
 		xjv: "相近",
-		wt: "外套",
-		wtu: "委托",
+		wt: "委托",
+		wtu: "舞台",
 		lb: "撸",
 		lj: "卤",
 		mb: "咪",
