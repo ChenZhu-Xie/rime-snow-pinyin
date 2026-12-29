@@ -1,3 +1,4 @@
+import { reviewedToneReleases } from "../../lib/schema-character-overrides";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -222,16 +223,56 @@ test("两套 21×26 道系列三级固顶均为合法主码加首形辅，且不
 			`${schema} 重新生成应稳定`,
 		);
 	}
-	const toneRows = readFileSync(rootPath("snow_hepin.fixed.txt"), "utf8")
-		.split(/\r?\n/u)
-		.filter((line) => !line.startsWith("#") && line.includes("\t"));
-	assert.ok(
-		toneRows.every(
-			(line) =>
-				line.split("\t")[0].length <= 2 ||
-				/ \d+$/u.test(line) ||
-				/^\p{Script=Han}{2,4}$/u.test(line.split("\t")[1]),
-		),
-		"冰雪鹤拼仅允许数字别名使用三级码，不扩展普通三级单字固顶",
-	);
+});
+
+test("拼系多音让位仅限审阅的音调与首笔组合，保留原字高频读音", () => {
+	for (const [schema, scheme, expected] of [
+		["snow_lanpin", "oc21-tone", ["djv 夺", "jlao 渐", "kea 众"]],
+		["snow_sanpin", "classic-tone", ["dlv 夺", "fya 众", "jmao 渐"]],
+		["snow_hepin", "rc26-tone", ["dke 夺", "hre 环", "qmau 众"]],
+	] as const) {
+		const lines = readFileSync(rootPath(schema + ".fixed.txt"), "utf8").split(
+			/\r?\n/u,
+		);
+		const singles = lines
+			.filter((line) => /^[a-z]{3,}\t\p{Script=Han}$/u.test(line))
+			.map((line) => line.replace("\t", " "))
+			.sort();
+		assert.deepEqual(singles, expected, schema);
+		if (schema === "snow_hepin") {
+			for (const line of lines) {
+				if (line.startsWith("#") || !line.includes("\t")) continue;
+				const [code, value] = line.split("\t");
+				assert.ok(
+					code.length <= 2 ||
+						/ \d+$/u.test(line) ||
+						/^\p{Script=Han}{2,4}$/u.test(value) ||
+						singles.includes(code + " " + value),
+					line,
+				);
+			}
+		}
+		for (const {
+			word,
+			original,
+			reading,
+			keep,
+			keepCode,
+			code,
+		} of reviewedToneReleases(schema)) {
+			for (const text of [word, original])
+				assert.ok(
+					pronunciationCodes(scheme, text, [reading]).some(
+						(entry) => entry.code === code,
+					),
+					schema + code + text,
+				);
+			assert.ok(
+				pronunciationCodes(scheme, original, [keep]).some(
+					(entry) => entry.code.startsWith(keepCode) && keepCode !== code,
+				),
+				schema + original + keep,
+			);
+		}
+	}
 });

@@ -24,6 +24,9 @@ x	出
 y	我
 z	在
 # 单字
+dke	夺
+hre	环
+qmau	众
 ba	把
 bc	被
 bd	本

@@ -59,12 +59,6 @@ import { rejectedFixedWords } from "../固顶选优策略";
 const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const read = (file: string) => readFileSync(rootPath(file), "utf8");
 const semantics = loadAuxiliarySemantics("21x21");
-const strokeKeys = Object.fromEntries(
-	["5", "1", "3", "2", "4"].map((digit, i) => [
-		digit,
-		semantics.shapeKeysByMeaning[i],
-	]),
-);
 const characters = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 const strokes = new Map<string, string>();
 for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
@@ -74,8 +68,8 @@ for (const line of read("snow_bihua.dict.yaml").split(/\r?\n/u)) {
 	if ((tags === "" || tags.includes("G")) && !strokes.has(word))
 		strokes.set(word, code[0]);
 }
-export function firstStrokeKey(word: string) {
-	return strokeKeys[strokes.get(word) ?? ""];
+export function firstStrokeKey(word: string, keys = semantics) {
+	return keys.strokeKeysByStroke[Number(strokes.get(word)) - 1];
 }
 
 const elementKeys = Object.fromEntries(

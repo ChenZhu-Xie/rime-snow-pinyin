@@ -7,7 +7,10 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { SpellingAlgebra } from "./lib/algebra";
 import { firstStrokeKey, shengbiCharacters } from "./lib/shengbi";
-import { schemaShengbiOverrides } from "./lib/schema-character-overrides";
+import {
+	reviewedToneReleases,
+	schemaShengbiOverrides,
+} from "./lib/schema-character-overrides";
 import { fixedWordEligibility } from "./lib/fixed-vocabulary";
 import { isSsbFallbackEligible } from "./lib/ssb-fallback";
 import { initialPairCodes } from "./lib/benchmark-schemes";
@@ -207,6 +210,18 @@ function fixedCodeMatches(
 		if (pinyin.length !== 1 || wordLength(word) !== 1) return false;
 		if (code.length === 1) return firstSound[0] === code;
 		if (code.length === 2) return firstSound === code;
+		if (file === "snow_lanpin.fixed.txt" && section === "# 单字")
+			return (
+				reviewedToneReleases("snow_lanpin").some(
+					(slot) =>
+						slot.word === word &&
+						slot.code === code &&
+						slot.reading === pinyin[0],
+				) &&
+				pronunciationCodes("oc21-tone", word, pinyin).some(
+					(entry) => entry.code === code,
+				)
+			);
 		if (file === "snow_lanpin.fixed.txt" && code.length === 3)
 			return new SpellingAlgebra(
 				join(scriptDirectory, "..", "snow_lanpin.schema.yaml"),
@@ -251,6 +266,10 @@ function codeBelongsToSection(file: string, section: string, code: string) {
 	if (["# 单字", "# 数字", "# 字母"].includes(section)) {
 		if (code.length === 1) return mainKeys.has(code);
 		if (code.length === 2) return [...code].every((key) => mainKeys.has(key));
+		if (file === "snow_lanpin.fixed.txt" && section === "# 单字")
+			return reviewedToneReleases("snow_lanpin").some(
+				(slot) => slot.code === code,
+			);
 		return (
 			file === "snow_landao.fixed.txt" &&
 			code.length === 3 &&

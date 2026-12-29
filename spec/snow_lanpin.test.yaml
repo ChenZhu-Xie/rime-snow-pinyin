@@ -85,6 +85,19 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      # 多音字让位后，检查新首选及原字的高权重入口。
+      - send: "kea"
+        assert: cand[1] and cand[1].text == "众"
+      - send: "pe"
+        assert: cand[1] and cand[1].text == "重"
+      - send: "jlao"
+        assert: cand[1] and cand[1].text == "渐"
+      - send: "jli"
+        assert: cand[1] and cand[1].text == "间"
+      - send: "djv"
+        assert: cand[1] and cand[1].text == "夺"
+      - send: "dha"
+        assert: cand[1] and cand[1].text == "度"
       - send: "rt"
         assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rta"

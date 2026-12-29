@@ -11,6 +11,7 @@ import {
 	liandaoReviewedThirds,
 	reviewedShapeThirds,
 	reviewedThirdReleases,
+	reviewedToneReleases,
 	schemaOneKeyOverrides,
 	schemaShengbiOverrides,
 	schemaSoftFilterOverrides,
@@ -26,6 +27,7 @@ import {
 } from "./lib/fixed-vocabulary";
 import {
 	toneCharacters,
+	firstStrokeKey,
 	migrateShengbiFixed,
 	shengbiAudit,
 	shengbiCharacters,
@@ -39,6 +41,7 @@ import {
 	mergeDictionaries,
 	readDictionary,
 	readShapeCodes,
+	toneOf,
 } from "./固顶编译器";
 import { spellingAlphabet } from "./lib/direct-shortcuts";
 import { isDirectlyComposableFixedWord } from "./固顶替代";
@@ -506,6 +509,72 @@ function refreshShapeThirds(
 	);
 }
 
+// 调辅方案没有通用的三级单字固顶层。仅在已审阅的同音竞争仍成立时补位。
+function addReviewedToneSingles(
+	source: string,
+	target: Target,
+	algebra: SpellingAlgebra,
+) {
+	const schema = target.schema.replace(".schema.yaml", "");
+	if (target.auxiliary !== "tone") return source;
+	const slots = reviewedToneReleases(schema);
+	if (!slots.length) return source;
+	const keys = loadAuxiliarySemantics(target.kind);
+	const rows = source.split("\n");
+	const used = new Set<string>(),
+		occupied = new Set<string>();
+	for (const line of rows) {
+		if (line.startsWith("#") || !line.includes("\t")) continue;
+		const [code, text] = line.split("\t");
+		occupied.add(code);
+		used.add(text.split(" ")[0]);
+	}
+	const weight = (word: string, reading: string) =>
+		readingPriorities.find((r) => r.word === word && r.reading === reading)
+			?.weight ?? 0;
+	const extra: string[] = [];
+	for (const { word, code, original, reading, keep, keepCode } of slots) {
+		const sound = algebra.apply(reading);
+		const tone = keys.toneKeysByTone[Number(toneOf(reading)) - 1];
+		const main = sound.slice(0, 2) + tone;
+		const stroke = firstStrokeKey(word, keys);
+		const retained =
+			algebra.apply(keep).slice(0, 2) +
+			keys.toneKeysByTone[Number(toneOf(keep)) - 1];
+		if (
+			!tone ||
+			!main.startsWith(sound) ||
+			!retained.startsWith(keepCode) ||
+			(occupied.has(keepCode) &&
+				!rows.some(
+					(line) => line.split(" ")[0] === keepCode + "\t" + original,
+				)) ||
+			sound.length < 2 ||
+			(code !== main &&
+				!(
+					stroke &&
+					stroke === firstStrokeKey(original, keys) &&
+					code === main + stroke
+				)) ||
+			weight(word, reading) < 200 ||
+			!weight(original, reading) ||
+			weight(original, keep) <= weight(original, reading) ||
+			!isCurrentGeneralFixedWord(word) ||
+			isExcludedShortcutCharacter(word) ||
+			used.has(word) ||
+			occupied.has(code)
+		)
+			throw new Error(schema + " 多音字补位需复核：" + code + " " + word);
+		extra.push(code + "\t" + word);
+		used.add(word);
+		occupied.add(code);
+	}
+	const section = rows.indexOf("# 单字");
+	if (section < 0) throw new Error(schema + " 缺少单字段");
+	rows.splice(section + 1, 0, ...extra.sort());
+	return rows.join("\n");
+}
+
 function render21x26(
 	schema: string,
 	source: string,
@@ -687,7 +756,7 @@ function alignEligibleFixedContent(fixed: string): string {
 		);
 		const shortByWord = new Map([...short].map(([code, word]) => [word, code]));
 		generated = numberAliases(target, generated, shortByWord).content;
-		return generated;
+		return addReviewedToneSingles(generated, target, algebra);
 	}
 	const ones = oneKeyReferences(algebra, schema);
 	const bases = baseReferences(algebra, ones.values(), schema);
@@ -704,7 +773,7 @@ function alignEligibleFixedContent(fixed: string): string {
 			: shenyunLetters,
 	);
 	generated = numberAliases(target, generated).content;
-	return generated;
+	return addReviewedToneSingles(generated, target, algebra);
 }
 
 function numberAliases(

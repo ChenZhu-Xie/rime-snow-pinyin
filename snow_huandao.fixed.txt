@@ -99,6 +99,7 @@ dm	得
 dmu	的
 dn	多
 do	等
+dou	德
 dp	逮
 dq	打
 dqo	懂

@@ -50,7 +50,10 @@ export const reviewedShapeThirds: Readonly<
 	]),
 	snow_jiandao: new Map([["串", "wti"]]),
 	snow_hedao: new Map([["串", "xri"]]),
-	snow_huandao: new Map([["铁", "toi"]]),
+	snow_huandao: new Map([
+		["铁", "toi"],
+		["德", "dou"],
+	]),
 };
 
 const oneKeyBySchema: Readonly<
@@ -162,4 +165,39 @@ export function schemaSoftFilterOverrides(schema: string): {
 		exemptions: new Set(entry?.exemptions ?? []),
 		additions: new Set(entry?.additions ?? []),
 	};
+}
+
+// 只审阅同音同调的实际竞争，保留原字更高权重读音。四码须两字首笔相同。
+const toneReleases = {
+	众: { original: "重", reading: "zhong4", keep: "chong2" },
+	夺: { original: "度", reading: "duo2", keep: "du4" },
+	渐: { original: "间", reading: "jian4", keep: "jian1" },
+	环: { original: "还", reading: "huan2", keep: "hai2" },
+};
+const toneSlots: Readonly<
+	Record<string, readonly [keyof typeof toneReleases, string, string][]>
+> = {
+	snow_lanpin: [
+		["众", "kea", "pe"],
+		["夺", "djv", "dha"],
+		["渐", "jlao", "jli"],
+	],
+	snow_sanpin: [
+		["众", "fya", "wy"],
+		["夺", "dlv", "dja"],
+		["渐", "jmao", "jmi"],
+	],
+	snow_hepin: [
+		["环", "hre", "hx"],
+		["夺", "dke", "dua"],
+		["众", "qmau", "xm"],
+	],
+};
+export function reviewedToneReleases(schema: string) {
+	return (toneSlots[schema] ?? []).map(([word, code, keepCode]) => ({
+		word,
+		code,
+		keepCode,
+		...toneReleases[word],
+	}));
 }

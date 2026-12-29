@@ -99,6 +99,19 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      # 多音字让位后，检查新首选及原字的高权重入口。
+      - send: "hre"
+        assert: cand[1] and cand[1].text == "环"
+      - send: "hx"
+        assert: cand[1] and cand[1].text == "还"
+      - send: "dke"
+        assert: cand[1] and cand[1].text == "夺"
+      - send: "dua"
+        assert: cand[1] and cand[1].text == "度"
+      - send: "qmau"
+        assert: cand[1] and cand[1].text == "众"
+      - send: "xm"
+        assert: cand[1] and cand[1].text == "重"
       - send: "jj"
         assert: (cand[1].text == "嗯" and commit == nil) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "jj"
