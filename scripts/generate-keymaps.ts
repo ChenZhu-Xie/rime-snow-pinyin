@@ -109,6 +109,9 @@ function embeddedToneFill(tones: string) {
 
 const semanticPatterns = `<defs><pattern id="nf4-both" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fbfaf7"/></pattern><pattern id="nf4-ionly" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3eef4"/><path d="M2 0V9M7 0V9" stroke="#7399ad" stroke-opacity=".18"/></pattern><pattern id="nf4-ronly" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f6ebd6"/><circle cx="3" cy="3" r="1.15" fill="#b39253" fill-opacity=".3"/></pattern><pattern id="nf4-none" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#eeece8"/><path d="M0 10L10 0" stroke="#aaa6a4" stroke-opacity=".14"/></pattern><pattern id="nf4-multi" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f8efe2"/><path d="M-2 2L2-2M0 9L9 0M7 11L11 7" stroke="#9a784e" stroke-width="1.6" stroke-opacity=".27"/></pattern><pattern id="nf4-anchor" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3L3-3M0 12L12 0M9 15L15 9" stroke="#a05b37" stroke-width="2.5" stroke-opacity=".48"/></pattern></defs>`;
 
+const zhu = JSON.parse(
+	readFileSync(join(root, "config", "shenyun-23x23-mapping.json"), "utf8"),
+) as Mapping;
 const u357 = JSON.parse(
 	readFileSync(join(root, "config", "shenyun-21x21-mapping.json"), "utf8"),
 ) as Mapping;
@@ -513,6 +516,20 @@ const diagrams: Diagram[] = [
 		auxiliary: shapeNotes(u357.shapeKeysByMeaning),
 	},
 	{
+		filename: "snow_zhupin",
+		title: "冰雪竹拼 · cde16cd0e256",
+		subtitle: "23×23 声韵与声调映射（独立按 V 显隐）",
+		mapping: zhu,
+		auxiliary: toneNotes(zhu),
+	},
+	{
+		filename: "snow_zhudao",
+		title: "冰雪竹道 · cde16cd0e256",
+		subtitle: "23×23 声韵与形笔字根映射（独立按 V 显隐）",
+		mapping: zhu,
+		auxiliary: shapeNotes(zhu.shapeKeysByMeaning),
+	},
+	{
 		filename: "snow_liandao",
 		title: `冰雪莲道 · ${tonedMarsSource.id}`,
 		subtitle: "带调 21×21：四声上排 · 二三声中排 · 一轻声下排 · 形辅 21/231/41",
@@ -850,10 +867,11 @@ function render(diagram: Diagram) {
 			? invert(diagram.mapping.finalMap)
 			: new Map();
 	const groups: string[] = [];
-	const diagramRows =
-		diagram.filename === "snow_liudao"
-			? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"]
-			: rows;
+	const diagramRows = ["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(
+		diagram.filename,
+	)
+		? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"]
+		: rows;
 	const diagramWidth = Math.max(
 		width,
 		...diagramRows.map(

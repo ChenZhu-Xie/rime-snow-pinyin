@@ -14,6 +14,7 @@ on:
       - 'config/fixed-corpus-sources.yaml'
       - 'config/original-jiandao-algebra.yaml'
       - 'config/shenyun-21x21-mapping.json'
+      - 'config/shenyun-23x23-mapping.json'
       - 'config/shenyun-21x26-mapping.json'
       - 'config/shenyun-21x28-mapping.json'
       - 'config/shenyun-21x26-letter-buckets.json'

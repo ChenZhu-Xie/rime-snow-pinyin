@@ -10,6 +10,8 @@ export type BenchmarkSchemeId =
 	| "qingyun"
 	| "classic-tone"
 	| "classic-shape"
+	| "zhudao"
+	| "zhupin"
 	| "oc21-tone"
 	| "oc21-shape"
 	| "rc26-tone"
@@ -31,6 +33,7 @@ export interface BenchmarkScheme {
 		| "sipin"
 		| "qingyun"
 		| "classic"
+		| "oc23"
 		| "oc21"
 		| "rc26"
 		| "liandao"
@@ -80,6 +83,28 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 		auxiliaryMode: "tone",
 		fixedFile: "snow_lanpin.fixed.txt",
 		auxiliaryOrder: "12/213/21",
+	},
+	{
+		id: "zhudao",
+		schemaId: "snow_zhudao",
+		name: "冰雪竹道（cde16cd0e256 23×23）",
+		shortName: "冰雪竹道",
+		capacity: "23x23",
+		soundLayout: "oc23",
+		auxiliaryMode: "shape",
+		fixedFile: "snow_zhudao.fixed.txt",
+		auxiliaryOrder: "12/231/23",
+	},
+	{
+		id: "zhupin",
+		schemaId: "snow_zhupin",
+		name: "冰雪竹拼（cde16cd0e256 23×23）",
+		shortName: "冰雪竹拼",
+		capacity: "23x23",
+		soundLayout: "oc23",
+		auxiliaryMode: "tone",
+		fixedFile: "snow_zhupin.fixed.txt",
+		auxiliaryOrder: "12/213/41",
 	},
 	{
 		id: "qingyun",
@@ -184,7 +209,7 @@ const schemesById = new Map(
 );
 const semantics = {
 	"21x21": loadAuxiliarySemantics("21x21"),
-	"23x23": loadAuxiliarySemantics("21x21"),
+	"23x23": loadAuxiliarySemantics("23x23"),
 	"21x26": loadAuxiliarySemantics("21x26"),
 };
 const qzMapping = JSON.parse(
@@ -228,6 +253,11 @@ const classicAlgebra = new SpellingAlgebra(
 		"snow_sanpin.schema.yaml",
 	),
 	"sanpin_algebra",
+);
+const oc23Algebra = new SpellingAlgebra(
+	rootPath("snow_zhupin.schema.yaml"),
+	"sanpin_algebra",
+	{ derive: false },
 );
 const oc21Algebra = new SpellingAlgebra(
 	rootPath("snow_lanpin.schema.yaml"),
@@ -310,7 +340,7 @@ export function supportsStructuralAbbreviations(
 export function directOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [word: string, code: string]> {
-	if (id === "liudao") return [];
+	if (["liudao", "zhudao", "zhupin"].includes(id)) return [];
 	if (id === "qingyun") {
 		return [
 			["了", "a"],
@@ -331,7 +361,7 @@ export function directOutputCodes(
 export function suffixOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [tail: string, code: string]> {
-	return id === "qingyun" || id === "liudao"
+	return id === "qingyun" || ["liudao", "zhudao", "zhupin"].includes(id)
 		? []
 		: [
 				["的", ";"],
@@ -376,6 +406,12 @@ function computeSoundCodes(
 			.filter((code) => /^[bpmfdtnlgkhjqxzcsrwyv][aoeiu;,./]$/u.test(code));
 	}
 	const plain = plainSyllable(syllable);
+	if (scheme.soundLayout === "oc23") {
+		const code = oc23Algebra.apply(syllable.replace(/0$/u, "5"));
+		return /^[bpmfdtnlgkhjqxzcsrwye;/]{2}[ivuao]$/u.test(code)
+			? [code.slice(0, 2)]
+			: [];
+	}
 	if (scheme.soundLayout === "oc21") {
 		const code = qzMapping.codes[plain];
 		if (code) return [code];
@@ -507,7 +543,9 @@ export function passesUnknownShape(
 	text: string,
 ): boolean {
 	return (
-		["oc21-shape", "classic-shape", "liandao", "liudao"].includes(id) &&
+		["zhudao", "oc21-shape", "classic-shape", "liandao", "liudao"].includes(
+			id,
+		) &&
 		[...text].length === 1 &&
 		text.codePointAt(0)! >= 128 &&
 		!activeShapeCodes.get(text)

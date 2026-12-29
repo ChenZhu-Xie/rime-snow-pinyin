@@ -22,7 +22,9 @@ test("五套 21×21 声辅辅自由候选索引覆盖 525 槽、按 2→3→4 �
 		const lines = actual.trimEnd().split("\n");
 		assert.equal(
 			lines.length,
-			schema === "snow_liudao" ? 575 : 525,
+			["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(schema)
+				? 575
+				: 525,
 			`${schema} 应有 525 槽`,
 		);
 		for (const line of lines) {

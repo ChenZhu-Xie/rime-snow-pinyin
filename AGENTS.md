@@ -29,6 +29,10 @@
 
 - `snow_liandao` 使用冻结的 `T2121-WSX4-G8-M15-NV-QR`「WSX四列 QR列同列闭环型 2debfa94」带调 21×21 布局和纯形辅序 `21/231/41`；其余逻辑沿用冰雪兰道。声声空桶按反序 `12` 逐字取两辅至六码；SS／SSB／SBB 联合去重，三键以内按归属回收重复简词，标准四码二字词及补辅保留。来源、空桶口径和验证命令见 [docs/liandao.md](docs/liandao.md)。
 
+## 冰雪竹道与冰雪竹拼
+
+- 两套方案冻结 `cde16cd0e256 [C1]` 无调 23×23 布局，形辅序 `12/231/23`、调辅序 `12/213/41`。`;`、`/` 编码声韵，Shift 补韵用 `:`、`?`。改动时核对 115 个声辅字、575 个声辅辅位、空桶、字母、换辅及两套独立学习库，见 [docs/zhu.md](docs/zhu.md)。
+
 ## 冰雪柳道
 
 - `snow_liudao` 使用冻结的 `T2323-WSX5P-G9-M14-D1`（`ec5d877c3915`）带调 23×23 布局，是冰雪莲道的扩域方案；`;`、`/` 参与声韵编码，不作「的／了」尾字直出。沿用 `AVUIO` ↔ `IVUAO`、纯形辅 `21/231/41` 和声声空桶反序 `12`，按本布局独立生成简码。Shift 符号 `:`、`?` 用于三字以上补韵；独立学习库与生成验证命令见 [docs/liudao.md](docs/liudao.md)。
@@ -48,7 +52,7 @@
 
 `main` 保留完整研究历史、完整版 README、语料与评测；`send_prepare` 从 `send` 建立，日常改动正常追加提交，不反复 amend 或强推。`send` 面向上游 PR，保持相对上游 `main` 只有一个提交，仅在明确整理或同步发送版本时压缩 `send_prepare` 的累计改动。两条交付分支只保留运行代码、必要资源、生成器、回归测试和当前文档，辅助工具保留源码与独立算法测试，见 [docs/tools.md](docs/tools.md)。同步交付分支到 `main` 时保留研究文件、实验命令及完整 README。`README_CN.md` 由生成器同步。
 
-主包五套、extra 七套，full 为十二套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
+主包五套、extra 九套，full 为十四套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
 
 运行时索引通过 `bun scripts/prepare-runtime-assets.ts` 重建；`send` 的 `lua/snow/brackets/*.txt` 和 `lua/snow/connectors/*.txt` 只随安装包分发，`main` 保留原有快照。鸿蒙十款主题通过 `bun scripts/generate-skins.ts output/skins/chaoyue --backend chaoyue` 生成，结构及静态交互由回归测试验证，真机导入与操作另验，见 [docs/chaoyue-skins.md](docs/chaoyue-skins.md)。
 
@@ -91,6 +95,8 @@
 | 冰雪键道 | 键道 | `snow_jiandao` |
 | 冰雪三拼 | 三拼 | `snow_sanpin` |
 | 冰雪莲道 | 莲道 | `snow_liandao` |
+| 冰雪竹道 | 竹道 | `snow_zhudao` |
+| 冰雪竹拼 | 竹拼 | `snow_zhupin` |
 | 冰雪柳道 | 柳道 | `snow_liudao` |
 | 冰雪鹮道 | 鹮道 | `snow_huandao` |
 

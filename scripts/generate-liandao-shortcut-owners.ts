@@ -8,6 +8,8 @@ const auditAll = JSON.parse(
 
 const names: Record<string, string> = {
 	snow_liandao: "冰雪莲道",
+	snow_zhudao: "冰雪竹道",
+	snow_zhupin: "冰雪竹拼",
 	snow_liudao: "冰雪柳道",
 	snow_landao: "冰雪兰道",
 	snow_lanpin: "冰雪兰拼",
@@ -28,6 +30,8 @@ for (const schema of [
 	"snow_liandao",
 	"snow_landao",
 	"snow_lanpin",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 ] as const) {
 	const audit = auditAll[schema];

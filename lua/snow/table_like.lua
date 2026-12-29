@@ -56,7 +56,8 @@ end
 ---@param complete_only? boolean
 ---@param translator? Translator
 ---@param maximum_candidates? integer
-local function translate(proxy, segment, env, preserve_proxy_quality, accept, complete_only, translator, maximum_candidates)
+---@param length_proxy? string
+local function translate(proxy, segment, env, preserve_proxy_quality, accept, complete_only, translator, maximum_candidates, length_proxy)
   -- 代理码不是合法拼写时 query 返回 nil，这一路当作没有候选
   local translation = (translator or env.translator):query(proxy, segment)
   if not translation then
@@ -69,7 +70,7 @@ local function translate(proxy, segment, env, preserve_proxy_quality, accept, co
     if complete_only and candidate._end - candidate._start < proxy:len() then
       return
     end
-    candidate = prepare(candidate, proxy, preserve_proxy_quality)
+    candidate = prepare(candidate, length_proxy or proxy, preserve_proxy_quality)
     if not accept or accept(candidate) then
       yield(candidate)
     end
@@ -86,7 +87,7 @@ local main = {}
 function main.init(env)
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
   local id = env.engine.schema.schema_id
-  env.shape_short_aux_bounded = id == "snow_landao" or (id == "snow_liandao" or id == "snow_liudao") or id == "snow_jiandao"
+  env.shape_short_aux_bounded = (id == "snow_landao" or id == "snow_zhudao") or (id == "snow_liandao" or id == "snow_liudao") or id == "snow_jiandao"
 end
 
 ---@param input string
@@ -117,7 +118,7 @@ function t12.init(env)
   env.pair_standard_order = env.engine.schema.config:get_string("translator/word_auxiliary_order") or "12"
   local id = env.engine.schema.schema_id
   env.marginal_characters = require("snow.sound_buckets")[id]
-  env.short_aux_complete_only = id == "snow_lanpin" or id == "snow_sanpin"
+  env.short_aux_complete_only = (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin"
   env.pattern = env.engine.schema.config:get_string("translator/t1_pattern") or "^.+$"
   env.pattern2 = env.engine.schema.config:get_string("translator/t2_pattern") or "^.+$"
   env.preserve_t12_proxy_quality =
@@ -305,12 +306,17 @@ function jianpin.func(input, segment, env)
     end
   end
   local proxy = table.concat(groups)
+  -- Shift+/ 是真实补韵键。仅声调前插入的 ? 是占位符，查询串和候选预编辑仍保留原键。
+  local length_proxy
+  if sound_input:find("?", 1, true) then
+    length_proxy = proxy:gsub("%?([ivuao])", "~%1"):gsub("%?", "/")
+  end
   local preedit = tones ~= "" and auxiliary_hint.format_preedit(
       table.concat(groups, " "):gsub("%?[ivuao]", ""), tones, "tone", positions)
   translate(proxy, segment, env, false, function(candidate)
     if preedit then candidate.preedit = preedit end
     return utf8.len(candidate.text) >= initial_count and candidate.type ~= "sentence"
-  end, true)
+  end, true, nil, nil, length_proxy)
 end
 
 ---@param env TableLikeEnv

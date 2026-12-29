@@ -10,7 +10,11 @@ import { SYLLABLE_PATTERNS } from "./lib/pinyin-validation";
 
 export function pairCode(schema: string, first: string, last: string) {
 	if (schema === "snow_sipin") return first.slice(0, 3) + last.slice(0, 3);
-	if (schema === "snow_lanpin" || schema === "snow_sanpin") {
+	if (
+		schema === "snow_zhupin" ||
+		schema === "snow_lanpin" ||
+		schema === "snow_sanpin"
+	) {
 		return first.slice(0, 2) + last.slice(0, 2);
 	}
 	return first + last;

@@ -38,6 +38,11 @@ export function indexInputs(s: BenchmarkScheme) {
 		"scripts/lib/benchmark-dictionary.ts",
 	]);
 	switch (s.soundLayout) {
+		case "oc23":
+			files
+				.add("snow_zhupin.schema.yaml")
+				.add("config/shenyun-23x23-mapping.json");
+			break;
 		case "oc21":
 			files
 				.add("docs/shenyun-10aaf1dda23f-mapping.json")

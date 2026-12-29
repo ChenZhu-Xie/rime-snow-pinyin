@@ -120,7 +120,7 @@ function processor.func(key_event, env)
   end
   if #incoming == 1 and env.bracket_auxiliary:find(incoming, 1, true) then
     if next(query.routes(env.bracket_query, full_input(context) .. incoming)) then
-      if env.bracket_layout == "21x26" or env.engine.schema.schema_id == "snow_lanpin"
+      if env.bracket_layout == "21x26" or (env.engine.schema.schema_id == "snow_lanpin" or env.engine.schema.schema_id == "snow_zhupin")
           and #context.input < 3 or env.engine.schema.schema_id == "snow_sanpin" and #context.input < 3 then
         context:push_input(incoming)
       else

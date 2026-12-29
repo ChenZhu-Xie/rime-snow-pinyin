@@ -1,12 +1,12 @@
 # 发布与安装包
 
-发布由 [release.yml](../.github/workflows/release.yml) 执行，必须通过十二套方案的双内核功能门禁、性能门禁和桌面键位图 helper 构建。
+发布由 [release.yml](../.github/workflows/release.yml) 执行，必须通过十四套方案的双内核功能门禁、性能门禁和桌面键位图 helper 构建。
 
 ## 通用包
 
 - `snow-pinyin.zip`：原有五套方案、公共词典、反查依赖、共享 Lua 运行库和三平台桌面 helper，可独立安装。
-- `snow-pinyin-extra.zip`：冰雪兰拼、冰雪兰道、冰雪鹤拼、冰雪鹤道、冰雪莲道、冰雪柳道、冰雪鹮道及专用配置、固顶、索引和键位图。先安装同一轮发布的主包，再解压 extra 到同一个 Rime 用户目录，加入所需方案并重新部署。
-- `snow-pinyin-full.zip`：主包与 extra 的完整合并，包含全部十二套方案及公共依赖，可独立安装。元书用户直接下载或导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署，无需依次导入两包。
+- `snow-pinyin-extra.zip`：冰雪兰拼、冰雪兰道、冰雪鹤拼、冰雪鹤道、冰雪莲道、冰雪柳道、冰雪竹道、冰雪竹拼、冰雪鹮道及专用配置、固顶、索引和键位图。先安装同一轮发布的主包，再解压 extra 到同一个 Rime 用户目录，加入所需方案并重新部署。
+- `snow-pinyin-full.zip`：主包与 extra 的完整合并，包含全部十四套方案及公共依赖，可独立安装。元书用户直接下载或导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署，无需依次导入两包。
 
 三个 ZIP 均直接以方案文件和 `lua/` 为根目录，没有额外包装目录。extra 与主包没有重名文件，也不复制公共大词典或 Lua 运行库；不能单独安装，不能假定能叠加到任意旧版上游包。元书分别导入两个 ZIP 不保证自动合并，手机用户优先使用完整版。经典冰雪键道、冰雪三拼共用的两份笔画棱镜虽然带 `snow_landao`／`snow_lanpin` 前缀，仍随主包提供。依赖按 YAML 引用展开，不只按文件名前缀拆分。
 
@@ -14,7 +14,7 @@
 
 `snow-pinyin-skins-hamster.zip`、`snow-pinyin-skins-trime.zip`、`snow-pinyin-skins-chaoyue.zip` 分别提供元书、同文、超越皮肤，各含十组布局、亮暗配色、九宫格与十份键位图。超越合集内为十份可独立导入的主题 ZIP，详见[鸿蒙皮肤](chaoyue-skins.md)。皮肤不携带方案或公共词典，不分主包与番外包。
 
-`snow-pinyin-build.zip` 是合并全部方案的网页预览编译包，保留笔画反查，排除腾讯扩展词库、备用候选表和桌面原生程序。鸿蒙超越通过应用注册文件安装专用包，不能使用普通 ZIP 的叠加安装方式，因此 `snow-pinyin-chaoyue.zip` 保持十二套方案的完整包，并继续通过双内核及缺分包源码兜底验证。
+`snow-pinyin-build.zip` 是合并全部方案的网页预览编译包，保留笔画反查，排除腾讯扩展词库、备用候选表和桌面原生程序。鸿蒙超越通过应用注册文件安装专用包，不能使用普通 ZIP 的叠加安装方式，因此 `snow-pinyin-chaoyue.zip` 保持十四套方案的完整包，并继续通过双内核及缺分包源码兜底验证。
 
 ## 本地检查
 
@@ -47,7 +47,7 @@ bun scripts/package-release.ts
 
 Gitee 复用 GitHub Release 的标签、标题和正文；不存在则创建，已存在则更新并只替换同名附件，保留其他附件和 Release。标签须按原流程推送到两端，手动重建附件不移动标签。GitHub 上传成功后调用 `bun scripts/publish-gitee-release.ts`，从 GitHub Release 读取元数据，上传当前构建的同一批文件并下载核对 SHA-256。
 
-手动发布的 `skip_macos_validation` 默认关闭，仅在用户明确豁免时启用。启用后功能门禁只省略 macOS 桌面与皮肤验证，Windows、Linux、十二套方案双内核候选、性能、鸿蒙及交叉内核门禁继续执行，三个平台 helper 仍从本次源码编译。发布说明须记录豁免，不能宣称 macOS 验证通过。
+手动发布的 `skip_macos_validation` 默认关闭，仅在用户明确豁免时启用。启用后功能门禁只省略 macOS 桌面与皮肤验证，Windows、Linux、十四套方案双内核候选、性能、鸿蒙及交叉内核门禁继续执行，三个平台 helper 仍从本次源码编译。发布说明须记录豁免，不能宣称 macOS 验证通过。
 
 ## Git 与远端边界
 

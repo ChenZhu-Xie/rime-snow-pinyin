@@ -16,7 +16,7 @@ const audit = JSON.parse(
 	| undefined;
 if (!audit || !destination)
 	throw new Error(
-		"用法：bun scripts/generate-shengbi-candidate-audit.ts <21×21 schema_id> <输出文件>",
+		"用法：bun scripts/generate-shengbi-candidate-audit.ts <schema_id> <输出文件>",
 	);
 const words = Object.values(audit.words);
 const owners = { ...audit.initialPairs, ...audit.words };
@@ -25,7 +25,9 @@ const ownerByWord = Object.fromEntries(
 );
 // 枚举物理路径而非静态模型的冠军：同一词可在多个码位首选，模型以词为键
 // 会合并这些入口；非空音节桶也要核对，不能只验证预测的声声空桶。
-const initials = "bpmfdtnlgkhjqxzcsrywe";
+const initials =
+	"bpmfdtnlgkhjqxzcsrywe" +
+	(["snow_zhudao", "snow_zhupin", "snow_liudao"].includes(schema) ? ";/" : "");
 const codes = [...initials].flatMap((first) => [
 	first,
 	...[...initials].flatMap((second) =>

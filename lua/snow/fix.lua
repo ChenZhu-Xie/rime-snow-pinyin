@@ -133,7 +133,7 @@ function filter.func(translation, env)
   -- 调笔单字使用独立 Candidate，绝不继承原生 Phrase 的词典条目与学习信息。
   local id = env.engine.schema.schema_id
   local inherited_comment = id == "snow_hedao" or id == "snow_hepin" or id == "snow_huandao"
-  local isolated_single = (id == "snow_lanpin" or id == "snow_sanpin")
+  local isolated_single = ((id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin")
       and full_input:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$") ~= nil
   -- 生成固定候选
   ---@type Candidate[]

@@ -37,6 +37,8 @@ const SCHEMAS = [
 	"snow_jiandao",
 	"snow_sanpin",
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_huandao",
 ];

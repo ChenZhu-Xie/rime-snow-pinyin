@@ -126,6 +126,18 @@ menu.entries = {
     aliases = { "bxld", "ld", "dtld", "ddld", "dtjd", "ddjd", "zmhd", "bxlddtjdzmhd", "zcjh", "bxlddtldzcjh" },
   },
   {
+    schema_id = "snow_zhudao",
+    name = "冰雪竹道",
+    comment = "23²5⁴ 扩域兰道 无调形辅",
+    aliases = { "bxzd", "zd", "zhudao", "2323" },
+  },
+  {
+    schema_id = "snow_zhupin",
+    name = "冰雪竹拼",
+    comment = "23²5⁴ 扩域兰拼 无调调辅",
+    aliases = { "bxzp", "zp", "zhupin", "2323" },
+  },
+  {
     schema_id = "snow_liudao",
     name = "冰雪柳道",
     comment = "23²5⁴ 带调竹道 扩域莲道",

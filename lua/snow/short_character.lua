@@ -39,7 +39,7 @@ function filter.init(env)
   env.short_codes, env.abb_codes, env.short_state = filter.load_codes(env)
   env.profile = profile.enabled("SNOW_SHORT_PROFILE")
   local id = schema and schema.schema_id
-  if (id == "snow_liandao" or id == "snow_liudao") or id == "snow_landao" or id == "snow_lanpin" then
+  if (id == "snow_liandao" or id == "snow_liudao") or (id == "snow_landao" or id == "snow_zhudao") or (id == "snow_lanpin" or id == "snow_zhupin") then
     env.shortcut_owners = shortcut_priority.load(id)
   end
 end

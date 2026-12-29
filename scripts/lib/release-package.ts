@@ -21,6 +21,8 @@ export const EXTRA_SCHEMAS = [
 	"snow_hepin",
 	"snow_hedao",
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_huandao",
 ];

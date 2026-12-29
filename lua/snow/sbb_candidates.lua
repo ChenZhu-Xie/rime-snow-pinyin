@@ -20,7 +20,7 @@ local TONE_SBB_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$"
 function translator.init(env)
   local id = env.engine.schema.schema_id
   env.schema_id = id
-  env.is_tone = id == "snow_lanpin" or id == "snow_sanpin"
+  env.is_tone = (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin"
   env.sbb_path = rime_api.get_user_data_dir() .. "/lua/snow/sbb_candidates/" .. id .. ".txt"
   env.sbb_buckets = nil
 end

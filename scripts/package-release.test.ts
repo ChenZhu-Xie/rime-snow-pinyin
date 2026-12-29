@@ -53,7 +53,7 @@ test("只有完整桌面组件随主包和完整版启用新版通信协议", ()
 	}
 });
 
-test("分组快捷键表按主包五套、extra 六套分发，完整版包含十一套", () => {
+test("分组快捷键表按主包五套、extra 六套分发，完整版包含十四套", () => {
 	for (const [schemas, files] of [
 		[MAIN_SCHEMAS, main],
 		[EXTRA_SCHEMAS, extra],
@@ -66,10 +66,10 @@ test("分组快捷键表按主包五套、extra 六套分发，完整版包含�
 	}
 	expect(
 		Object.keys(full).filter((path) => path.startsWith("lua/snow/shortcuts/")),
-	).toHaveLength(12);
+	).toHaveLength(14);
 });
 
-test("完整版可独立安装十一套方案，内容等于主包叠加 extra", () => {
+test("完整版可独立安装十四套方案，内容等于主包叠加 extra", () => {
 	validateInstallation(full, [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]);
 	expect(Object.keys(full).sort()).toEqual(
 		Object.keys({ ...main, ...extra }).sort(),

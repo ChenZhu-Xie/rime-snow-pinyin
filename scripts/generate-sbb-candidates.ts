@@ -8,6 +8,8 @@ export const sbbSchemas = [
 	"snow_landao",
 	"snow_lanpin",
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_jiandao",
 	"snow_sanpin",
@@ -20,6 +22,7 @@ export const SBB_BUCKET_LIMIT = 40;
 const shapeSchemas = new Set<SbbSchema>([
 	"snow_landao",
 	"snow_liandao",
+	"snow_zhudao",
 	"snow_liudao",
 	"snow_jiandao",
 ]);

@@ -72,8 +72,8 @@ function navigator.logical_positions(input, word_length, schema_id)
     if input_length >= 4 then
       positions[1] = 2
       positions[2] = 4
-      local first_then_second = schema_id == "snow_landao"
-          or schema_id == "snow_lanpin"
+      local first_then_second = (schema_id == "snow_landao" or schema_id == "snow_zhudao")
+          or (schema_id == "snow_lanpin" or schema_id == "snow_zhupin")
           or schema_id == "snow_jiandao"
           or schema_id == "snow_sanpin"
           or schema_id == "snow_hedao"
@@ -125,14 +125,16 @@ function navigator.logical_positions(input, word_length, schema_id)
   local auxiliary_positions
   if (schema_id == "snow_liandao" or schema_id == "snow_liudao") and word_length == 3 then
     auxiliary_positions = { 2, 3, 1 }
-  elseif schema_id == "snow_landao" and word_length == 3 then
+  elseif (schema_id == "snow_landao" or schema_id == "snow_zhudao") and word_length == 3 then
     auxiliary_positions = { 2, 3, 1 }
-  elseif schema_id == "snow_landao" and word_length == 4 then
+  elseif (schema_id == "snow_landao" or schema_id == "snow_zhudao") and word_length == 4 then
     auxiliary_positions = { 2, 3 }
   elseif (schema_id == "snow_liandao" or schema_id == "snow_liudao") and word_length == 4 then
     auxiliary_positions = { 4, 1 }
-  elseif schema_id == "snow_lanpin" and word_length == 3 then
+  elseif (schema_id == "snow_lanpin" or schema_id == "snow_zhupin") and word_length == 3 then
     auxiliary_positions = { 2, 1, 3 }
+  elseif schema_id == "snow_zhupin" and word_length == 4 then
+    auxiliary_positions = { 4, 1 }
   elseif schema_id == "snow_lanpin" and word_length == 4 then
     auxiliary_positions = { 2, 1 }
   elseif schema_id == "snow_jiandao" and word_length == 3 then

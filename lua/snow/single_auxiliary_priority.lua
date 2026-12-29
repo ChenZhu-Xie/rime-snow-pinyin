@@ -44,6 +44,7 @@ local duplicates = {
 -- 仅在列出的调笔码让位，独立笔画反查、其他读音和用户词不参与。
 local stroke_targets = { ["龴"] = "以", ["丶"] = "主", ["乀"] = "福", ["乚"] = "引", ["乁"] = "宜" }
 local stroke_symbols = {
+  snow_zhupin = { yfuao = "龴", khuo = "丶", fhvo = "乀", ybua = "乚", yfvo = "乁" },
   snow_lanpin = { yfuao = "龴", khuo = "丶", fhvo = "乀", ybua = "乚", yfvo = "乁" },
   snow_sanpin = { ykuao = "龴", qjuo = "丶", fjvo = "乀", ybua = "乚", ykvo = "乁" },
   snow_hepin = { wiuao = "龴", quuo = "丶", fueo = "乀", wfua = "乚", wieo = "乁" },
@@ -55,7 +56,7 @@ function filter.init(env)
   env.schema_id = env.engine.schema.schema_id
   env.layout = config:get_string("word_length/layout") or ""
   env.page_size = config:get_int("menu/page_size") or 6
-  env.shape_mode = env.schema_id == "snow_landao" or env.schema_id == "snow_jiandao"
+  env.shape_mode = (env.schema_id == "snow_landao" or env.schema_id == "snow_zhudao") or env.schema_id == "snow_jiandao"
       or (env.schema_id == "snow_liandao" or env.schema_id == "snow_liudao") or env.schema_id == "snow_hedao" or env.schema_id == "snow_huandao"
   if env.shape_mode then
     env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_landao_chaifen")
@@ -64,7 +65,7 @@ function filter.init(env)
     env.mapping = snow.acquire_tsv and snow.acquire_tsv(env.mapping_path) or snow.table_from_tsv(env.mapping_path)
   else
     bihua.load_strokes(env)
-    if env.schema_id == "snow_sipin" or env.schema_id == "snow_lanpin" or env.schema_id == "snow_sanpin" then
+    if env.schema_id == "snow_sipin" or (env.schema_id == "snow_lanpin" or env.schema_id == "snow_zhupin") or env.schema_id == "snow_sanpin" then
       env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_bushou")
       env.mapping_path = rime_api.get_user_data_dir() .. "/lua/snow/"
         .. (config:get_string("translator/shape_mapping") or "radical_sipin.txt")

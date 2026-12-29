@@ -14,8 +14,8 @@ import { uppercaseSections } from "../../lib/desktop-uppercase";
 
 const all = (schema: string) =>
 	shortcutGroups(schema).flatMap((group) => group.rows);
-test("全部十一套方案启用 Ctrl+F，统计在首位，帮助早于并击和编码处理", () => {
-	assert.equal(shortcutSchemas.length, 12);
+test("全部十四套方案启用 Ctrl+F，统计在首位，帮助早于并击和编码处理", () => {
+	assert.equal(shortcutSchemas.length, 14);
 	for (const schema of shortcutSchemas) {
 		const file = `${schema}.schema.yaml`;
 		assert.equal(schemaSetting(file, "shortcuts/key"), "Control+f", schema);

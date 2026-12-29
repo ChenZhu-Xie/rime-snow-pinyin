@@ -10,11 +10,13 @@ const keymapRows = [
 	],
 	[
 		["snow_jiandao", "键道"],
+		["snow_zhudao", "竹道"],
 		["snow_landao", "兰道"],
 		["snow_hedao", "鹤道"],
 	],
 	[
 		["snow_sanpin", "三拼"],
+		["snow_zhupin", "竹拼"],
 		["snow_lanpin", "兰拼"],
 		["snow_hepin", "鹤拼"],
 	],

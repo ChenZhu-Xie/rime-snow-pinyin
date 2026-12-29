@@ -225,6 +225,8 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 			["sipin", "单字笔画／部件"],
 			["oc21-shape", "12/231/23"],
 			["oc21-tone", "12/213/21"],
+			["zhudao", "12/231/23"],
+			["zhupin", "12/213/41"],
 			["qingyun", "词语音码／单字形码"],
 			["rc26-shape", "12/12/24"],
 			["rc26-tone", "21/12/21"],

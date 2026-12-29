@@ -312,7 +312,7 @@ end
 local function initial_pair_match(text, suffix, env, candidate)
   if utf8.len(text) ~= 2 then return false, nil, nil end
   local id = env.engine.schema.schema_id
-  local tone_mode = id == "snow_lanpin" or id == "snow_sanpin"
+  local tone_mode = (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin"
   local cache_key = text
   if tone_mode and candidate then
     local phrase = candidate:get_genuine():to_phrase()
@@ -382,12 +382,12 @@ local function current_state(env)
   if id == "snow_sipin" then
     sipin_passthrough = shape_input:len() == 0
         and not rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrwyv][aeiou]{3}")
-  elseif id == "snow_lanpin" or id == "snow_sanpin" then
+  elseif (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin" then
     sanpin_initial_pair = shape_input:len() > 0
         and context:get_property("shape_status") == "initial_pair"
     sanpin_passthrough = shape_input:len() == 0
         and not rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe;/][a-z][viuoa]")
-  elseif id == "snow_landao" or id == "snow_jiandao" or (id == "snow_liandao" or id == "snow_liudao") then
+  elseif (id == "snow_landao" or id == "snow_zhudao") or id == "snow_jiandao" or (id == "snow_liandao" or id == "snow_liudao") then
     if id == "snow_jiandao" then
       jiandao_active = shape_input:len() > 0
           or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe;/][a-z]([bpmfdtnlgkhjqxzcsrywe;/][a-z]?)?")
@@ -415,7 +415,7 @@ local function initialize(env)
   local config = env.engine.schema.config
   local dir = rime_api.get_user_data_dir() .. "/lua/snow/"
   local id = env.engine.schema.schema_id
-  local is_sanpin = id == "snow_lanpin" or id == "snow_sanpin"
+  local is_sanpin = (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin"
   env.pair_standard_order = config:get_string("translator/word_auxiliary_order") or "12"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
       or (is_sanpin and "213" or "231")
@@ -423,11 +423,11 @@ local function initialize(env)
       or (is_sanpin and "23" or "24")
   env.pair_aux_cache = {}
   env.pair_aux_cache_size = 0
-  if id == "snow_sipin" or id == "snow_lanpin"
+  if id == "snow_sipin" or (id == "snow_lanpin" or id == "snow_zhupin")
       or id == "snow_sanpin" then
     bihua.load_strokes(env)
   end
-  if id == "snow_lanpin" or id == "snow_sanpin" then
+  if (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin" then
     env.pinyin = ReverseLookup("snow_pinyin")
     env.memory = Memory(env.engine, env.engine.schema, "translator")
   end
@@ -458,8 +458,8 @@ end
 
 local function shortcut_display(text, shape_input, state, candidate)
   -- 声辅辅简词是完整固定槽：显示其已输入辅码及实际字位，不冒充后续可补码。
-  local tone_shortcut = state.id == "snow_lanpin" or state.id == "snow_sanpin"
-  local shape_shortcut = state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
+  local tone_shortcut = (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin"
+  local shape_shortcut = (state.id == "snow_landao" or state.id == "snow_zhudao") or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
   local shortcut_aux = tone_shortcut and shape_input == ""
       and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]([aviuo][aviuo])$")
       or shape_shortcut and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]$")
@@ -478,7 +478,7 @@ end
 local function match_candidate(text, shape_input, env, state, candidate)
   -- 预建声辅辅（SBB）二～四字词已按真实编码分桶，O(1) 放行，跳过逐项反查。
   if candidate and candidate.type == "sbb_word" then
-    local tone_mode = state.id == "snow_lanpin" or state.id == "snow_sanpin"
+    local tone_mode = (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin"
     local aux = tone_mode and state.current:sub(2, 3) or shape_input
     local wlen = utf8.len(text) or 2
     local label = tone_mode and (wlen == 2 and "调笔" or "调") or "形"
@@ -486,21 +486,21 @@ local function match_candidate(text, shape_input, env, state, candidate)
   end
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
   local text_len = utf8.len(text)
-  if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
+  if ((state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]$")
       and text_len and text_len >= 1 and text_len <= 4 and candidate
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
     return true, short_character_prompt(state.id, state.current), nil, true
   end
-  if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
+  if ((state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$")
       and text_len == 1 and candidate and candidate.type == "fixed" then
     return true, " " .. auxiliary_hint.label("调", state.current:sub(2, 2))
         .. " " .. auxiliary_hint.label("笔", state.current:sub(3), nil, 1), nil, true
   end
   -- 固顶生成时已按本方案的读音或首笔验证声辅字；也允许用户将二～四字词升格固顶到 2 码声辅槽。
-  if (state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
-      or state.id == "snow_lanpin" or state.id == "snow_sanpin")
+  if ((state.id == "snow_landao" or state.id == "snow_zhudao") or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
+      or (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]$")
       and shape_input:match("^[aviuo]$") and text_len and text_len >= 1 and text_len <= 4
       and candidate and (candidate.comment:find("📌", 1, true)
@@ -508,7 +508,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     return true, short_character_prompt(state.id, state.current .. shape_input), nil, true
   end
   -- 部首只筛单字，不能让无部首记录的简词通过空码兜底。
-  if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
+  if ((state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and shape_input:sub(1, 1) == "1" and text_len ~= 1 then
     return false, nil, nil
   end
@@ -517,8 +517,8 @@ local function match_candidate(text, shape_input, env, state, candidate)
     if not candidate or not (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then return false, nil, nil end
   end
-  if (state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
-      or state.id == "snow_lanpin" or state.id == "snow_sanpin")
+  if ((state.id == "snow_landao" or state.id == "snow_zhudao") or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
+      or (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and ((candidate and candidate.type == "initial_pair") or state.initial_pair
         or state.sanpin_initial_pair) then
     if initial_pair_aux.is_composable(text) then return false, nil, nil end
@@ -527,7 +527,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     if not matched and #shape_input == 1 and candidate
         and (candidate.type == "fixed" or candidate.comment:find("📌", 1, true)
           or candidate.comment:find("📍", 1, true)) then
-      local tone_mode = state.id == "snow_lanpin" or state.id == "snow_sanpin"
+      local tone_mode = (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin"
       local label = tone_mode and (utf8.len(text) == 2 and "调笔" or "调") or "形"
       return true, " " .. auxiliary_hint.label(label, shape_input), nil
     end
@@ -542,7 +542,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     else
       return stroke_match(text, shape_input, env, sipin_reverse_stroke_map, sipin_direct_stroke_map)
     end
-  elseif state.id == "snow_lanpin"
+  elseif (state.id == "snow_lanpin" or state.id == "snow_zhupin")
       or state.id == "snow_sanpin" then -- 冰雪兰拼／冰雪三拼
     if shape_input == "" then
       local comment = sanpin_auxiliary_hint(text, state.current, env, candidate)
@@ -556,7 +556,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     else
       return stroke_match(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true)
     end
-  elseif state.id == "snow_landao"
+  elseif (state.id == "snow_landao" or state.id == "snow_zhudao")
       or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao") then -- 冰雪兰道／冰雪键道／冰雪莲道
     if state.is_pinyin or state.jiandao_active then
       local prompt = shape_input:len() > 0 and " " .. auxiliary_hint.label("形", shape_input) or nil

@@ -157,9 +157,9 @@ test("数字入口在删除首字及重复生成后仍固定第二、三候选",
 	}
 });
 
-test("八套双拼固顶及备用简词候选都采用审阅后的通用字词", () => {
+test("十一套双拼固顶及备用简词候选都采用审阅后的通用字词", () => {
 	const files = generalFixedFiles();
-	assert.equal(files.length, 10);
+	assert.equal(files.length, 12);
 	assert.ok(files.includes("scripts/data/snow_lanpin.fixed.630.txt"));
 	for (const file of files) {
 		let section = "";

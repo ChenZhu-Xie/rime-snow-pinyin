@@ -28,7 +28,11 @@ test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空�
 	for (const [schema, data] of Object.entries(audit.schemas)) {
 		assert.equal(
 			Object.keys(data.characters).length,
-			schema === "snow_liudao" ? 114 : 105,
+			schema.startsWith("snow_zhu")
+				? 115
+				: schema === "snow_liudao"
+					? 114
+					: 105,
 			schema,
 		);
 		assert.equal(
@@ -48,7 +52,9 @@ test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空�
 			Object.keys(data.words).length +
 				Object.keys(data.fallbackCharacters).length +
 				data.vacantWordCodes.length,
-			schema === "snow_liudao" ? 575 : 525,
+			["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(schema)
+				? 575
+				: 525,
 			schema,
 		);
 	}
@@ -113,7 +119,11 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			"speller/algebra",
 			{ derive: false },
 		);
-		const expected = scheme.capacity === "23x23" ? 114 : 105;
+		const expected = scheme.schemaId.startsWith("snow_zhu")
+			? 115
+			: scheme.capacity === "23x23"
+				? 114
+				: 105;
 		assert.equal(Object.keys(data.characters).length, expected);
 		assert.equal(new Set(Object.values(data.characters)).size, expected);
 		const digits: Record<string, string> = {
@@ -126,7 +136,8 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 		for (const [code, word] of Object.entries(data.characters)) {
 			assert.equal(ones.has(word), false, `${code} ${word}`);
 			const toneLayout =
-				scheme.schemaId === "snow_lanpin" || scheme.schemaId === "snow_sanpin";
+				["snow_lanpin", "snow_zhupin"].includes(scheme.schemaId) ||
+				scheme.schemaId === "snow_sanpin";
 			const strokeSlot = data.strokeCodes?.includes(code);
 			if (!toneLayout) assert.equal(firstShapeKey(word), code[1]);
 			else if (strokeSlot)
@@ -173,7 +184,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			Object.keys(data.words).length +
 				Object.keys(data.fallbackCharacters).length +
 				data.vacantWordCodes.length,
-			scheme.schemaId === "snow_liudao" ? 575 : 525,
+			scheme.capacity === "23x23" ? 575 : 525,
 		);
 		assert.equal(
 			new Set(Object.values(data.words)).size,
@@ -186,7 +197,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			);
 			assert.match(
 				word,
-				scheme.schemaId === "snow_lanpin"
+				["snow_lanpin", "snow_zhupin"].includes(scheme.schemaId)
 					? /^\p{Script=Han}{2,4}$/u
 					: /^\p{Script=Han}{2}$/u,
 			);

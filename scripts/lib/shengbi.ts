@@ -25,6 +25,7 @@ import {
 	isCoreFixedCharacter,
 	isLiandaoInitialPair,
 	isLiandaoSbbWord,
+	fixedWordEligibility,
 	isLiudaoSbbWord,
 	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
@@ -439,7 +440,8 @@ export function toneCharacters(
 			...locked,
 			...maximumProduct(pools, positionTables.get(pools)),
 		]);
-		if (short.size !== 105) throw new Error(`调辅单字只有 ${short.size} 槽`);
+		if (short.size !== (schema === "snow_zhupin" ? 115 : 105))
+			throw new Error(`调辅单字只有 ${short.size} 槽`);
 		prevTaken = new Set(short.values());
 		if (iter === 1) {
 			strokeCodes = [...short]
@@ -539,9 +541,12 @@ export function shengbiCharacters(
 		takenInSb.add(selected.word);
 	}
 	// 23×23 的低频声母可能没有合格首形字，空槽保留，不借用别的声母填满。
-	if (schema !== "snow_liudao" && result.size !== 105)
+	if (
+		schema !== "snow_liudao" &&
+		result.size !== (schema === "snow_zhudao" ? 115 : 105)
+	)
 		throw new Error(
-			`声笔码必须覆盖 105 桶，实际 ${result.size}；空桶：${[
+			`声笔码必须覆盖全部声辅桶，实际 ${result.size}；空桶：${[
 				..."bpmfdtnlgkhjqxzcsrywe",
 			]
 				.flatMap((initial) =>
@@ -574,6 +579,8 @@ export function migrateShengbiFixed(
 	);
 	const reserved = [...ones.values(), "的", "了"];
 	const current = [
+		"snow_zhudao",
+		"snow_zhupin",
 		"snow_landao",
 		"snow_lanpin",
 		"snow_liandao",
@@ -609,13 +616,16 @@ export function migrateShengbiFixed(
 		);
 		const liandao = schema === "snow_liandao";
 		const liudao = schema === "snow_liudao";
-		const eligible = liandao
-			? isLiandaoSbbWord
-			: liudao
-				? isLiudaoSbbWord
-				: isCurrentGeneralFixedWord;
-		const pairs = liandao || liudao ? allWords : words;
-		if (liandao) {
+		const zhu = schema === "snow_zhudao" || schema === "snow_zhupin";
+		const eligible = zhu
+			? fixedWordEligibility(schema + ".fixed.txt")
+			: liandao
+				? isLiandaoSbbWord
+				: liudao
+					? isLiudaoSbbWord
+					: isCurrentGeneralFixedWord;
+		const pairs = liandao || liudao || zhu ? allWords : words;
+		if (liandao || zhu) {
 			// 声辅可以由下一声母顶出，后接一简字的组合无需另占声辅辅。
 			for (const word of shengbiOnePaths(ones, shengbi).keys())
 				composed.add(word);
@@ -779,6 +789,8 @@ export function migrateShengbiFixed(
 	const usesUniquePairs =
 		schema === "snow_liudao" ||
 		schema === "snow_liandao" ||
+		schema === "snow_zhudao" ||
+		schema === "snow_zhupin" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";
 	const eligiblePair =
@@ -1057,7 +1069,10 @@ export function migrateShengbiFixed(
 		}
 	}
 	const initials =
-		"bpmfdtnlgkhjqxzcsrywe" + (schema === "snow_liudao" ? ";/" : "");
+		"bpmfdtnlgkhjqxzcsrywe" +
+		(["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(schema)
+			? ";/"
+			: "");
 	shengbiAudit.set(schema, {
 		...(current && {
 			multiwordInitialCodes: Object.fromEntries(

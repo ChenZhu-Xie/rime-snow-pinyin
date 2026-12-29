@@ -12,6 +12,8 @@ schema_list:
   - schema: snow_jiandao
   - schema: snow_sanpin
   - schema: snow_liandao
+  - schema: snow_zhudao
+  - schema: snow_zhupin
   - schema: snow_liudao
 
 ascii_composer:

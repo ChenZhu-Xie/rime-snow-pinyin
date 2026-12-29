@@ -18,7 +18,7 @@ const { auxiliarySemantics, strokeKeysFromToneKeys } =
 	};
 
 export interface AuxiliarySemantics {
-	capacity: "21x21" | "21x26";
+	capacity: "21x21" | "21x26" | "23x23";
 	shapeKeysByMeaning: string;
 	toneKeysByTone: string;
 	strokeKeysByStroke: string;

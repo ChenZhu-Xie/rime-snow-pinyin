@@ -2,7 +2,7 @@
 
 # [冰雪拼音](https://input.tansongchen.com)
 
-新增 **[冰雪柳道](docs/liudao.md)**（`snow_liudao`）：冰雪莲道的 23×23 带调扩域方案，采用 `T2323-WSX5P-G9-M14-D1`／`ec5d877c3915`，`;`、`/` 用于声韵编码，后续使用纯形辅 `21/231/41`。当前源码的番外方案增至七套，后续 full 包为十二套；移动皮肤新增柳道七列布局。研究码表与离线检查已接入，真实候选、学习和延迟验证以本次 GitHub Actions 为准。
+新增 **[冰雪竹道、冰雪竹拼](docs/zhu.md)**，共用 `cde16cd0e256 [C1]` 的 23×23 无调声韵布局。`;` 输入 ch，`/` 输入 k，两键也参与韵母编码。「的」「了」分别用一简 `d`、`l`。冰雪竹道用形辅，冰雪竹拼可追加声调和笔画。
 
 > 优雅、高效、个性化的中文输入体验
 
@@ -15,7 +15,7 @@
 
 配方： ℞ **snow-pinyin**
 
-本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于七套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。
+本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于九套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
@@ -33,7 +33,7 @@
 
 ### 输入方案
 
-各方案教程见下方的主方案与番外方案入口，更多文档见[方案入口总览](https://github.com/ChenZhu-Xie/input/tree/send#方案入口)；本仓库当前源码包含的十二套方案及其联系见[方案关系总表](#方案关系总表)。
+各方案教程见下方的主方案与番外方案入口，更多文档见[方案入口总览](https://github.com/ChenZhu-Xie/input/tree/send#方案入口)；本仓库当前源码包含的十四套方案及其联系见[方案关系总表](#方案关系总表)。
 
 #### 主方案入口
 
@@ -56,26 +56,30 @@
 | 🌺 冰雪兰拼 | 使用声调取代兰道辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-lanpin/) |
 | 🌺 冰雪兰道 | 基于冰雪键道，重排双拼至没有飞键 | [教程](https://input.tansongchen.com/snow-landao/) |
 | 🎵 冰雪莲道 | 基于兰道声母，韵母带调，没有飞键 | [教程](https://input.tansongchen.com/snow-liandao/) |
+| 🎋 冰雪竹道 | 冰雪兰道的 23×23 无调扩域版，形辅 12/231/23 | [说明](docs/zhu.md) |
+| 🎋 冰雪竹拼 | 冰雪兰拼的 23×23 无调扩域版，调辅 12/213/41 | [说明](docs/zhu.md) |
 | 🌿 冰雪柳道 | 冰雪莲道的 23×23 扩域版，分号／斜线参与声韵编码 | [说明](docs/liudao.md) |
 | 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
 | 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
 | 🎵 冰雪鹮道 | 极低记忆量、小键域的带调双拼，没有飞键 | [教程](https://input.tansongchen.com/snow-huandao/) |
 
-七套番外纳入本仓库打包配置；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪莲道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)和[冰雪柳道](docs/liudao.md)。
+九套番外纳入本仓库打包配置；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪竹道／冰雪竹拼](docs/zhu.md)、[冰雪莲道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)和[冰雪柳道](docs/liudao.md)。
 
 #### 方案关系总表
 
-下表按衍生关系排列本仓库当前源码中的十二套方案，缩进表示方案之间的联系，`schema_id` 可用于启用对应方案；共用布局、辅码差别与带调变体见表后说明。
+下表按衍生关系排列本仓库当前源码中的十四套方案，缩进表示方案之间的联系，`schema_id` 可用于启用对应方案；共用布局、辅码差别与带调变体见表后说明。
 
 | 方案 | 特点 | schema_id |
 | --- | --- | --- |
 | 🍀 [冰雪四拼](https://input.tansongchen.com/snow4/) | 音码、主打词组、二三四码顶 | [`snow_sipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sipin.schema.yaml) |
 | 🔱 [冰雪三拼](https://input.tansongchen.com/snow3/) | 音码、主打词组、(二)三四码顶 | [`snow_sanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml) |
 | &#x2004;├─ 🌺 [冰雪兰拼](https://input.tansongchen.com/snow-lanpin/) | 重新设计双拼、没有飞键的三拼 | [`snow_lanpin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_lanpin.schema.yaml) |
+| &#x2004;│　├─ 🎋 [冰雪竹拼](docs/zhu.md) | 冰雪兰拼的 23×23 无调扩域版 | [`snow_zhupin`](snow_zhupin.schema.yaml) |
 | &#x2004;└─ 🪽 [冰雪鹤拼](https://input.tansongchen.com/snow-hepin/) | 二码无调、三码带调音节无重的兰拼 | [`snow_hepin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hepin.schema.yaml) |
 | 🤝 [冰雪一拼](https://input.tansongchen.com/snow1/) | 音形码、字词均衡、一码顶、并击 | [`snow_yipin`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_yipin.schema.yaml) |
 | 🎹 [冰雪键道](https://input.tansongchen.com/snow-jiandao/) | 音形码、字词均衡、(二)三四码顶 | [`snow_jiandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml) |
 | &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | [`snow_landao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml) |
+| &#x2004;│　├─ 🎋 [冰雪竹道](docs/zhu.md) | 冰雪兰道的 23×23 无调扩域版 | [`snow_zhudao`](snow_zhudao.schema.yaml) |
 | &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 共用兰道声母布局、韵组带调的兰道 | [`snow_liandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) |
 | &#x2004;│　  　└─ 🌿 [冰雪柳道](docs/liudao.md) | 23×23 带调扩域，`;`／`/` 参与声韵编码 | [`snow_liudao`](snow_liudao.schema.yaml) |
 | &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml) |
@@ -97,7 +101,7 @@
 
 ### 安装包与手机皮肤
 
-从[本仓库发布页面](https://gitee.com/xie-chenzhu/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，安装该轮发布的全部方案（当前已发布包为十一套，冰雪柳道将在后续发布加入）；元书用户直接导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署。仅需原有五套方案时可选 `snow-pinyin.zip`；已有同一轮发布主包的用户，可将 `snow-pinyin-extra.zip` 解压合并到同一个 Rime 用户目录，再启用所需番外方案。extra 不能单独安装，也不保证能叠加任意旧版上游包；元书分别导入两个 ZIP 不保证自动合并。
+从[本仓库发布页面](https://gitee.com/xie-chenzhu/rime-snow-pinyin/releases/latest)下载 `snow-pinyin-full.zip`，安装该轮发布的全部方案（以当次发布说明为准）；元书用户直接导入这一份 ZIP，选择导入后的方案目录，启用所需方案并重新部署。仅需原有五套方案时可选 `snow-pinyin.zip`；已有同一轮发布主包的用户，可将 `snow-pinyin-extra.zip` 解压合并到同一个 Rime 用户目录，再启用所需番外方案。extra 不能单独安装，也不保证能叠加任意旧版上游包；元书分别导入两个 ZIP 不保证自动合并。
 
 桌面端将通用包内容合并到现有 Rime 用户目录，不另套仓库目录，也不要删除个人补丁和用户词典；启用方案后重新部署。源码克隆或 GitHub 的源码 ZIP 不含发布时注入的桌面 helper；源码安装还须初始化部件反查依赖、生成运行时索引，构建方法见[键位图](docs/keymaps.md)，安装包划分见[发布与安装包](docs/release.md)。
 
@@ -126,8 +130,8 @@
 | 方案 | 拼音反查 | 笔画反查 | 部件全拼反查 |
 | --- | --- | --- | --- |
 | 冰雪四拼 | `a`＋全拼 | `u`＋`eiuoa` | `u`＋连续部件全拼 |
-| 冰雪兰拼、冰雪三拼 | `a`＋全拼 | `u`＋`ivuao` | `u`＋连续部件全拼 |
-| 冰雪兰道、冰雪莲道、冰雪键道 | `a`＋全拼 | `u`＋`viuoa` | `u`＋连续部件全拼 |
+| 冰雪兰拼、冰雪竹拼、冰雪三拼 | `a`＋全拼 | `u`＋`ivuao` | `u`＋连续部件全拼 |
+| 冰雪兰道、冰雪竹道、冰雪莲道、冰雪柳道、冰雪键道 | `a`＋全拼 | `u`＋`viuoa` | `u`＋连续部件全拼 |
 | 冰雪鹤道、冰雪鹤拼、冰雪鹮道 | `a`＋全拼 | `u`＋`eiuoa` | `u`＋连续部件全拼 |
 | 冰雪清韵 | 反引号＋全拼 | 反引号＋`eiuoa` | 反引号＋连续部件全拼 |
 | 冰雪一拼 | 不提供 | 不提供 | 不提供 |
@@ -139,7 +143,7 @@
 > [!TIP]
 > **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
 >
-> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十二套源码方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
+> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十四套源码方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
 
 ### FINAL_M2_D2_CGX 21×26 双拼
 
@@ -886,7 +890,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 以下集中列出方案层快捷键；公共编辑与翻页键由各方案继承，历史和方案固定词等功能只在加载相应模块的方案中出现。
 
-Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏。各方案的后置连字字桶与兜底字、结构略码或大写编码用途，列在 `e`／`v` 键位图底部两行说明下方的浅蓝横表中。全部十二套源码方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
+Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏。各方案的后置连字字桶与兜底字、结构略码或大写编码用途，列在 `e`／`v` 键位图底部两行说明下方的浅蓝横表中。全部十四套源码方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
 
 #### 候选选择与翻页
 
@@ -895,7 +899,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 确认当前高亮候选 | `Space` |
 | 四主码阶段选择四字词首选 | `Shift+,`，即 `<`／《 |
 | 四主码阶段按词长优先选择 | `Shift+.`，即 `>`／》；21×21 为五字及以上优先、二字兜底，21×26 为三字优先、五字及以上兜底 |
-| 十二套方案选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0`；冰雪一拼与其他方案统一，空格确认当前高亮候选 |
+| 十四套方案选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0`；冰雪一拼与其他方案统一，空格确认当前高亮候选 |
 | 上移/下移一个候选 | `Up` / `Down`，或 `Ctrl+K` / `Ctrl+J` |
 | 上移/下移两个候选 | `Ctrl+H` / `Ctrl+L` |
 | 下一页 | `Tab`、`Ctrl+,` 或 `Page_Down` |
@@ -941,7 +945,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 桌面分组快捷键表 | 中文模式按 `Ctrl+F`，再次按下隐藏；输入过程中也可查看，支持十一套方案 |
 | 桌面键位图 | 中文且空输入时，冰雪四拼、冰雪鹤道、冰雪鹤拼、冰雪鹮道按 `e`，冰雪兰道、冰雪兰拼、冰雪莲道、冰雪键道、冰雪三拼按 `v`；再次按下隐藏 |
 | 切换结束/缓冲 | 所有方案用 `Ctrl+B`；除冰雪清韵、冰雪一拼外，也可输入 `o` 后选择「开启缓冲」或「关闭缓冲」；冰雪一拼的 `jio` 并击等效于 `Ctrl+B` |
-| 可筛选方案菜单 | `F4` 或 `Ctrl+反引号`；输入 `ld` 同时显示冰雪兰道、冰雪莲道和冰雪柳道，输入 `liudao` 单独定位冰雪柳道，输入 `dtld` 单独定位冰雪莲道，输入 `hd` 同时显示冰雪鹤道和冰雪鹮道，输入 `dthd` 单独定位冰雪鹮道。仅允许切换当前 `schema_list` 中已启用并部署的方案；未启用的方案仍显示名称与提示，旧编译文件不会使其重新可选 |
+| 可筛选方案菜单 | `F4` 或 `Ctrl+反引号`；输入 `zd`、`zp` 分别查找冰雪竹道、冰雪竹拼，输入 `ld` 同时显示冰雪兰道、冰雪莲道和冰雪柳道，输入 `liudao` 单独定位冰雪柳道，输入 `dtld` 单独定位冰雪莲道，输入 `hd` 同时显示冰雪鹤道和冰雪鹮道，输入 `dthd` 单独定位冰雪鹮道。仅允许切换当前 `schema_list` 中已启用并部署的方案；未启用的方案仍显示名称与提示，旧编译文件不会使其重新可选 |
 | 可筛选方案选项 | 打开方案菜单后选择首项「方案选项」，输入名称声母筛选，例如 `dcgd` 找「导出固顶」、`drgd` 找「导入固顶」、`drfs` 找「导入方式」、`hc` 找「结束 → 缓冲」；同时匹配开关各状态名，精确匹配优先，其余按声母有序子序列筛选；退格删空后恢复全部选项，空格或回车确认，`Esc` 关闭 |
 | 原生方案选单 | `Ctrl+Shift+反引号`；将 `snow_schema_menu_default_patch.yaml` 合并到 `default.custom.yaml` 后重新部署，同时兼容 `grave` 和小狼毫传入的 `asciitilde` |
 | 切换到下一个输入方案 | `Ctrl+Shift+1` |

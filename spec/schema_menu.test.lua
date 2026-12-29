@@ -115,10 +115,12 @@ local expected = {
   { "snow_qingyun", "冰雪清韵", "21ᵐ9¹ 四码前缀 多字根字王" },
   { "snow_huandao", "冰雪鹮道", "21¹26¹5⁴ 带调鹤道 最低记忆" },
   { "snow_liandao", "冰雪莲道", "21²5⁴ 带调兰道 字词均衡" },
+  { "snow_zhudao", "冰雪竹道", "23²5⁴ 扩域兰道 无调形辅" },
+  { "snow_zhupin", "冰雪竹拼", "23²5⁴ 扩域兰拼 无调调辅" },
   { "snow_liudao", "冰雪柳道", "23²5⁴ 带调竹道 扩域莲道" },
 }
 
-assert(#menu.entries == #expected, "方案数必须为 12")
+assert(#menu.entries == #expected, "方案数必须为 14")
 for index, item in ipairs(expected) do
   local entry = menu.entries[index]
   assert(entry.schema_id == item[1], "schema_id 顺序错误：" .. index)

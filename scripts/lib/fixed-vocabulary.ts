@@ -5,7 +5,7 @@ import { functionalFixedWords } from "./functional-vocabulary";
 import { isSsbFallbackEligible } from "./ssb-fallback";
 
 export function isGeneralFixedFile(name: string): boolean {
-	return /^snow_(?:landao|lanpin|jiandao|sanpin|hedao|hepin|huandao|liandao|liudao)\.fixed(?:\.\d+)?\.txt$/u.test(
+	return /^snow_(?:landao|lanpin|zhudao|zhupin|jiandao|sanpin|hedao|hepin|huandao|liandao|liudao)\.fixed(?:\.\d+)?\.txt$/u.test(
 		name,
 	);
 }
@@ -56,6 +56,8 @@ const characters = new Set<string>();
 const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
 export const liandaoTwo = new Set<string>();
+const zhudaoSbb = new Set<string>();
+const zhupinSbb = new Set<string>();
 const liudaoSbb = new Set<string>();
 const liandaoSbb = new Set<string>();
 const liandaoPairs = new Set<string>();
@@ -66,6 +68,8 @@ const sections = new Map([
 	["[liandao-two]", liandaoTwo],
 	["[liandao-sbb]", liandaoSbb],
 	["[liudao-sbb]", liudaoSbb],
+	["[zhudao-sbb]", zhudaoSbb],
+	["[zhupin-sbb]", zhupinSbb],
 	["[liandao-initial-pairs]", liandaoPairs],
 ]);
 let section = "";
@@ -157,6 +161,12 @@ export function isLiandaoInitialPair(word: string) {
 }
 
 export function fixedWordEligibility(file: string) {
+	if (file === "snow_zhudao.fixed.txt" || file === "snow_zhupin.fixed.txt") {
+		const reviewed = file === "snow_zhudao.fixed.txt" ? zhudaoSbb : zhupinSbb;
+		return (word: string) =>
+			isCurrentGeneralFixedWord(word) ||
+			(reviewed.has(word) && !domainWords.has(word));
+	}
 	if (file === "snow_liudao.fixed.txt") return isLiudaoSbbWord;
 	if (file === "snow_liandao.fixed.txt")
 		return (word: string) =>

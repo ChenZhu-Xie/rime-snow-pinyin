@@ -9,6 +9,7 @@ import {
 } from "./lib/direct-shortcuts";
 import {
 	isLiandaoSbbWord,
+	fixedWordEligibility,
 	isLiudaoSbbWord,
 	isCurrentGeneralFixedWord,
 	isGeneralFixedWord,
@@ -30,6 +31,8 @@ import { readDictionary, readShapeCodes, toneOf } from "./固顶编译器";
 
 const supportedSchemas = [
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_landao",
 	"snow_lanpin",
@@ -41,6 +44,7 @@ type SbbSchema = (typeof supportedSchemas)[number];
 
 const shapeSchemas = new Set<SbbSchema>([
 	"snow_liandao",
+	"snow_zhudao",
 	"snow_liudao",
 	"snow_landao",
 	"snow_jiandao",
@@ -215,16 +219,20 @@ export function analyzeSchemaSbb(
 	const isCurrent =
 		schema === "snow_liudao" ||
 		schema === "snow_liandao" ||
+		schema === "snow_zhudao" ||
+		schema === "snow_zhupin" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";
 	const whitelistCheck =
 		schema === "snow_liandao"
 			? isLiandaoSbbWord
-			: schema === "snow_liudao"
-				? isLiudaoSbbWord
-				: isCurrent
-					? isCurrentGeneralFixedWord
-					: isGeneralFixedWord;
+			: schema.startsWith("snow_zhu")
+				? fixedWordEligibility(schema + ".fixed.txt")
+				: schema === "snow_liudao"
+					? isLiudaoSbbWord
+					: isCurrent
+						? isCurrentGeneralFixedWord
+						: isGeneralFixedWord;
 
 	// 构建标准四码桶（同时包含二字词 SRSR 与四字词 SSSS，用于识别次选压制及同桶高价值竞品）。
 	const stdBuckets = new Map<string, Map<string, BucketEntry>>();

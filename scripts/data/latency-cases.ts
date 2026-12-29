@@ -11,6 +11,8 @@ export interface LatencyCase {
 
 export const SCHEMA_NAMES: Record<string, string> = {
 	snow_liandao: "冰雪莲道",
+	snow_zhudao: "冰雪竹道",
+	snow_zhupin: "冰雪竹拼",
 	snow_liudao: "冰雪柳道",
 	snow_huandao: "冰雪鹮道",
 	snow_sipin: "冰雪四拼",
@@ -39,6 +41,24 @@ export function chord(keys: string): string {
 }
 
 export const LATENCY_CASES: Record<string, LatencyCase[]> = {
+	snow_zhudao: [
+		{ id: "single", keys: "xk", page: "雪", source: "docs/zhu.md" },
+		{ id: "double", keys: "btxk", page: "冰雪", source: "docs/zhu.md" },
+		{ id: "triple", keys: "erf", page: "输入法", source: "docs/zhu.md" },
+		{ id: "four", keys: "rgkn", page: "人工智能", source: "docs/zhu.md" },
+		{ id: "symbol-initial", keys: ";/", page: "穿", source: "docs/zhu.md" },
+		{ id: "symbol-final", keys: "/;", page: "亏", source: "docs/zhu.md" },
+		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/zhu.md" },
+	],
+	snow_zhupin: [
+		{ id: "single", keys: "xk", page: "雪", source: "docs/zhu.md" },
+		{ id: "double", keys: "btxk", page: "冰雪", source: "docs/zhu.md" },
+		{ id: "triple", keys: "erf", page: "输入法", source: "docs/zhu.md" },
+		{ id: "four", keys: "rgkn", page: "人工智能", source: "docs/zhu.md" },
+		{ id: "symbol-initial", keys: ";/", page: "穿", source: "docs/zhu.md" },
+		{ id: "symbol-final", keys: "/;", page: "亏", source: "docs/zhu.md" },
+		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/zhu.md" },
+	],
 	snow_liudao: [
 		{ id: "single", keys: "xlv", page: "雪", source: "docs/liudao.md" },
 		{ id: "double", keys: "bmxlvo", page: "冰雪", source: "docs/liudao.md" },
@@ -677,6 +697,8 @@ for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 			"snow_landao",
 			"snow_lanpin",
 			"snow_liandao",
+			"snow_zhudao",
+			"snow_zhupin",
 			"snow_liudao",
 			"snow_jiandao",
 			"snow_sanpin",
@@ -694,6 +716,8 @@ for (const schema of [
 	"snow_landao",
 	"snow_lanpin",
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_jiandao",
 	"snow_sanpin",

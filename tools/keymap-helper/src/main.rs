@@ -1424,7 +1424,7 @@ mod tests {
     }
 
     #[test]
-    fn shortcuts_use_an_independent_title_and_all_twelve_tables_parse() {
+    fn shortcuts_use_an_independent_title_and_all_fourteen_tables_parse() {
         let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lua/snow/shortcuts");
         let options = svg_options();
         let mut count = 0;
@@ -1440,7 +1440,7 @@ mod tests {
             assert!(!image.pixels.is_empty());
             count += 1;
         }
-        assert_eq!(count, 12);
+        assert_eq!(count, 14);
         assert_eq!(
             document_title(Path::new("keymaps/snow_sipin.svg")),
             "冰雪拼音键位图"
@@ -1580,7 +1580,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(count, 13); // 十套布局，加上莲道、柳道、鹮道的暗色版本。
+        assert_eq!(count, 15); // 十二套布局，加上莲道、柳道、鹮道的暗色版本。
     }
 
     #[test]

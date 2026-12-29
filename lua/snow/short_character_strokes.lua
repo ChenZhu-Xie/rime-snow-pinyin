@@ -2,4 +2,5 @@
 return {
   snow_lanpin = { co = true, eo = true, fo = true, go = true, ho = true, jo = true, lo = true, po = true, qo = true, ro = true, so = true, to = true, wo = true, xo = true, zo = true },
   snow_sanpin = { co = true, eo = true, go = true, ho = true, jo = true, ko = true, lo = true, po = true, qo = true, ro = true, so = true, to = true, wo = true, zo = true },
+  snow_zhupin = { ["/o"] = true, [";o"] = true, co = true, eo = true, fo = true, go = true, ho = true, jo = true, lo = true, po = true, qo = true, ro = true, so = true, to = true, wo = true, xo = true, zo = true },
 }

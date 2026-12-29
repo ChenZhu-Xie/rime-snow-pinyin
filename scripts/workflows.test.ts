@@ -368,7 +368,7 @@ test("两份生成文档在完整功能门禁和按需补检中均只读核对",
 	}
 });
 
-test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () => {
+test("分支与 PR 复用十四套方案功能门禁并监听门禁实现", () => {
 	const workflow = read(".github/workflows/test.yml");
 	expect(workflow).toContain("pull_request:");
 	expect(workflow).toContain("uses: ./.github/workflows/functional.yml");
@@ -394,6 +394,9 @@ test("分支与 PR 复用十一套方案功能门禁并监听门禁实现", () =
 		"snow_jiandao",
 		"snow_sanpin",
 		"snow_liandao",
+		"snow_liudao",
+		"snow_zhudao",
+		"snow_zhupin",
 		"snow_huandao",
 	])
 		expect(functional).toContain(`"schema":"${schema}"`);

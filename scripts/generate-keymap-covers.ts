@@ -97,6 +97,19 @@ export const KEYMAP_COVERS: readonly CoverSpec[] = [
 		seal: "形",
 	},
 	{
+		id: "snow_zhudao",
+		label: "竹道",
+		family: "dao",
+		frame: "plain",
+		borderStyle: "solid",
+		borderKey: "lan",
+		toned: false,
+		badge: "23×23",
+		tagPrefix: "扩域",
+		tagBase: "兰道",
+		seal: "形",
+	},
+	{
 		id: "snow_landao",
 		label: "兰道",
 		family: "dao",
@@ -133,6 +146,19 @@ export const KEYMAP_COVERS: readonly CoverSpec[] = [
 		badge: "21×21",
 		tagPrefix: "经典",
 		tagBase: "三拼",
+		seal: "调",
+	},
+	{
+		id: "snow_zhupin",
+		label: "竹拼",
+		family: "pin",
+		frame: "plain",
+		borderStyle: "solid",
+		borderKey: "lan",
+		toned: false,
+		badge: "23×23",
+		tagPrefix: "扩域",
+		tagBase: "兰拼",
 		seal: "调",
 	},
 	{
@@ -554,12 +580,12 @@ function main() {
 		const rawPath = join(
 			coversRoot,
 			"raw",
-			`${spec.id}.${spec.id === "snow_liudao" ? "svg" : "jpg"}`,
+			`${spec.id}.${["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(spec.id) ? "svg" : "jpg"}`,
 		);
 		if (!existsSync(rawPath)) {
 			throw new Error(`缺少封面原画：${rawPath}`);
 		}
-		const artworkDataUri = `data:image/${spec.id === "snow_liudao" ? "svg+xml" : "jpeg"};base64,${readFileSync(rawPath).toString("base64")}`;
+		const artworkDataUri = `data:image/${["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(spec.id) ? "svg+xml" : "jpeg"};base64,${readFileSync(rawPath).toString("base64")}`;
 		for (const dark of [false, true]) {
 			const mode = dark ? "dark" : "light";
 			const outPath = join(coversRoot, mode, `${spec.id}.png`);

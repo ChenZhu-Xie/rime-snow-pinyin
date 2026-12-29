@@ -163,6 +163,8 @@ test("公共用户词典按发布方案全名保留唯一的带调词条", () =>
 		["冰雪鹤道", "he4 dao4"],
 		["冰雪莲道", "lian2 dao4"],
 		["冰雪柳道", "liu3 dao4"],
+		["冰雪竹道", "zhu2 dao4"],
+		["冰雪竹拼", "zhu2 pin1"],
 		["冰雪鹮道", "huan2 dao4"],
 	]);
 	const entries = read("snow_pinyin.user.dict.yaml").split(/\r?\n/u);
@@ -781,7 +783,7 @@ test("Three-Code derives stroke assist codes from AVUIO shape meanings", () => {
 	assert.match(filter, /sanpin_semantics = auxiliary_semantics\["21x21"\]/u);
 	assert.match(
 		filter,
-		/elseif state\.id == "snow_lanpin"[\s\S]+stroke_match\(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true\)/u,
+		/elseif \(state\.id == "snow_lanpin" or state\.id == "snow_zhupin"\)[\s\S]+stroke_match\(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true\)/u,
 	);
 	const semantics = read("lua/snow/auxiliary_semantics.lua");
 	assert.match(semantics, /stroke_keys_by_stroke = "viuoa"/u);

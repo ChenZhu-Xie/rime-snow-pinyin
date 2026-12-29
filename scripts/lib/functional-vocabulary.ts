@@ -41,6 +41,18 @@ export const liandaoSsbCompetition = new Map([
 // 按方案和入口类型隔离。键为标准四码受压词，值为实测的同码首选。
 const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
 	snow_liandao: liandaoSbbCompetition,
+	snow_zhudao: new Map([
+		["初始", "出示"],
+		["字幕", "字母"],
+		["实施", "事实"],
+		["人物", "任务"],
+		["证实", "正式"],
+	]),
+	snow_zhupin: new Map([
+		["指导", "知道"],
+		["人士", "认识"],
+		["链接", "连接"],
+	]),
 	snow_liudao: new Map([
 		["及其", "极其"],
 		["即使", "及时"],

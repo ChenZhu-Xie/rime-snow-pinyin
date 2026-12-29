@@ -6,6 +6,8 @@ const bracketSchemas = [
 	"snow_landao",
 	"snow_lanpin",
 	"snow_liandao",
+	"snow_zhudao",
+	"snow_zhupin",
 	"snow_liudao",
 	"snow_jiandao",
 	"snow_sanpin",

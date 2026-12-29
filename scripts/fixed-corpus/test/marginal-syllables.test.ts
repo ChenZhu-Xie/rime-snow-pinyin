@@ -17,6 +17,8 @@ const dictionary = readDictionary(rootPath("snow_pinyin.dict.yaml"));
 const expected: Record<string, string[]> = {
 	snow_jiandao: ["xr", "xm", "hr", "hm", "xw", "xn"],
 	snow_sanpin: ["xra", "xmv", "hro", "hmo", "xwv", "xnv"],
+	snow_zhudao: ["rr", "rm", "hr", "hm", "re", "rj"],
+	snow_zhupin: ["rra", "rmv", "hro", "hmo", "rev", "rjv"],
 	snow_landao: ["rt", "rm", "ht", "hm", "ry", "rl"],
 	snow_lanpin: ["rta", "rmv", "hto", "hmo", "ryv", "rlv"],
 	snow_hedao: ["jj", "jm", "hj", "hm", "jc", "jd"],

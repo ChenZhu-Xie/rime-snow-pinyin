@@ -97,7 +97,7 @@ jobs:
         run: |
           bun scripts/generate-neutral-readings.ts --check
           bun test scripts/fixed-corpus/test/neutral-readings.test.ts scripts/fixed-corpus/test/short-shape-strokes.test.ts
-      - name: 检查八套双拼固顶的通用字词资格
+      - name: 检查十一套双拼固顶的通用字词资格
         run: |
           bun scripts/audit-fixed-vocabulary.ts --check
           bun test ./scripts/fixed-corpus/test/fixed-vocabulary.test.ts
@@ -191,7 +191,7 @@ jobs:
           bun test --cwd scripts fixed-corpus/test/jiandao-toned.test.ts
           bun test --cwd scripts fixed-corpus/test/liandao-shortcuts.test.ts
           bun scripts/generate-huandao.ts --check
-          bun test --cwd scripts fixed-corpus/test/huandao.test.ts fixed-corpus/test/liudao.test.ts
+          bun test --cwd scripts fixed-corpus/test/huandao.test.ts fixed-corpus/test/liudao.test.ts fixed-corpus/test/zhu.test.ts
           bun test --cwd scripts fixed-corpus/test/character-reading-priorities.test.ts
           bun scripts/generate-letter-buckets.ts --huandao --check
           bun scripts/align-fixed-with-sipin.ts --check
@@ -325,7 +325,7 @@ jobs:
         runtime:
           - version: 1.13.1
           - version: '1.17.0'
-        scheme: ${{ fromJSON(inputs.schemes || (inputs.schema != '' && format('[{{"schema":"{0}","name":"{0}"}}]', inputs.schema)) || '[{"name":"冰雪四拼","schema":"snow_sipin"},{"name":"冰雪兰拼","schema":"snow_lanpin"},{"name":"冰雪一拼","schema":"snow_yipin"},{"name":"冰雪兰道","schema":"snow_landao"},{"name":"冰雪清韵","schema":"snow_qingyun"},{"name":"冰雪鹤道","schema":"snow_hedao"},{"name":"冰雪鹤拼","schema":"snow_hepin"},{"name":"冰雪键道","schema":"snow_jiandao"},{"name":"冰雪三拼","schema":"snow_sanpin"},{"name":"冰雪莲道","schema":"snow_liandao"},{"name":"冰雪柳道","schema":"snow_liudao"},{"name":"冰雪鹮道","schema":"snow_huandao"}]') }}
+        scheme: ${{ fromJSON(inputs.schemes || (inputs.schema != '' && format('[{{"schema":"{0}","name":"{0}"}}]', inputs.schema)) || '[{"name":"冰雪四拼","schema":"snow_sipin"},{"name":"冰雪兰拼","schema":"snow_lanpin"},{"name":"冰雪一拼","schema":"snow_yipin"},{"name":"冰雪兰道","schema":"snow_landao"},{"name":"冰雪清韵","schema":"snow_qingyun"},{"name":"冰雪鹤道","schema":"snow_hedao"},{"name":"冰雪鹤拼","schema":"snow_hepin"},{"name":"冰雪键道","schema":"snow_jiandao"},{"name":"冰雪三拼","schema":"snow_sanpin"},{"name":"冰雪莲道","schema":"snow_liandao"},{"name":"冰雪柳道","schema":"snow_liudao"},{"name":"冰雪竹道","schema":"snow_zhudao"},{"name":"冰雪竹拼","schema":"snow_zhupin"},{"name":"冰雪鹮道","schema":"snow_huandao"}]') }}
     steps:
       - name: 获取代码
         if: inputs.schema == '' || inputs.schema == matrix.scheme.schema
@@ -371,12 +371,12 @@ jobs:
             ./mira -C build -R '^(?!marginal_syllables$).*' spec/${{ matrix.scheme.schema }}.test.yaml
           fi
       - name: 安装声笔碰撞审计运行时
-        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao","snow_zhudao","snow_zhupin"]'), matrix.scheme.schema)
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
       - name: 审计声辅辅与全部三键简词入口的真实碰撞
-        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao"]'), matrix.scheme.schema)
+        if: always() && !cancelled() && !inputs.tests_only && (inputs.deploy == '' || inputs.deploy == 'shengbi_shortcuts') && (inputs.schema == '' || inputs.schema == matrix.scheme.schema) && contains(fromJSON('["snow_landao","snow_lanpin","snow_jiandao","snow_sanpin","snow_liandao","snow_zhudao","snow_zhupin"]'), matrix.scheme.schema)
         run: |
           bun scripts/generate-shengbi-candidate-audit.ts ${{ matrix.scheme.schema }} output/shengbi-collision.test.yaml
           ./mira -C build output/shengbi-collision.test.yaml
