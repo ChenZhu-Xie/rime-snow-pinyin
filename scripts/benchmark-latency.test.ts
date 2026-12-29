@@ -18,6 +18,15 @@ import {
 } from "./lib/latency-budget";
 import { formatLatencySummary } from "./summarize-latency";
 
+test("冰雪柳道的括号查询保持待确认候选，不把延迟探针误写成立即上屏", () => {
+	const item = LATENCY_CASES.snow_liudao.find(
+		(item) => item.id === "adaptive-append-shi",
+	)!;
+	expect(item.keys).toBe("b[");
+	expect(item.page).toBe("不是");
+	expect(item.commit).toBeUndefined();
+});
+
 test("十一套方案统一执行上游严格预算，逐项报告最小余量", () => {
 	const summary: LatencyReport["summary"] = {};
 	const base = { n: 199, p50: 5, p95: 12, p99: 20, max: 45 };
