@@ -53,3 +53,9 @@
 运行 `just liudao` 重建布局代数、固顶、简词归属、括号连接、声辅辅候选索引、追加「是」与键位图；`--check` 只校验。首次导入来源使用 `bun scripts/import-liudao.ts <benchmark目录>`，日常无需重导。
 
 本地运行 `bun scripts/check-pinyin-dict.ts`、`bun test scripts/fixed-corpus/test/liudao.test.ts` 及受影响静态测试；真实候选、学习和按键延迟仅通过推送后的 GitHub Actions 核验。本机不运行 Mira。手机使用「柳道七列・韵调对齐」皮肤，28 个声韵／形辅键完整保留；真机导入与触屏操作另验。
+
+### 云端验证记录（2026-12-29）
+
+[功能回归](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/52508695498)在固定的 librime 1.13.1、1.17.0 上各通过25项，包含符号声韵、简码首选、补辅后的首选后置、Shift符号补韵、顶功、反查、缓冲造词及原生学习。各部署隔离会改变词频的场景。
+
+[冰雪柳道定向延迟](https://github.com/ChenZhu-Xie/rime-snow-pinyin/actions/runs/52509164658)测量源码 `d86dca38`：librime 1.17.0，Linux x64／AMD EPYC 9V74，11个场景各200轮。首轮46次有效反馈最大8.75毫秒；重复轮9,154次有效反馈P50／P95／P99为3.55／7.74／8.90毫秒，最大11.01毫秒，无超过16毫秒的反馈。测量包含控制台IPC和候选生成，不含界面绘制。这是单方案检查，不能代替十二套方案的完整发布性能门禁，也不是连续语料均码实测。
