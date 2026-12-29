@@ -167,7 +167,10 @@ function buildCheapPaths(
 		if (!cheap.has(word)) cheap.set(word, "单字[覆盖");
 	for (const [word, code] of shengbiOnePaths(ones, shengbiChars))
 		if (!cheap.has(word))
-			cheap.set(word, code + "(声辅顶一简，末字可能需确认)");
+			cheap.set(
+				word,
+				`${code.slice(0, 2)}+${code.slice(2)}(声辅顶一简，末字可能需确认)`,
+			);
 	return cheap;
 }
 
