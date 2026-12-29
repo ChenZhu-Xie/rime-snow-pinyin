@@ -13,7 +13,8 @@ export function wordLengthProbeCodes(
 	maximumCost: (word: string) => number = () => Number.POSITIVE_INFINITY,
 ): string[] {
 	const capacity = ALL_BENCHMARK_SCHEMES.find((s) => s.id === scheme)?.capacity;
-	if (capacity !== "21x21" && capacity !== "21x26") return [];
+	if (capacity !== "21x21" && capacity !== "21x26" && capacity !== "23x23")
+		return [];
 	const codes = new Set<string>();
 	for (const entry of entries) {
 		if (entry.syllables.length < 2) continue;
@@ -27,9 +28,9 @@ export function wordLengthProbeCodes(
 			if (countBenchmarkKeys([code + "<"]).keys > bound) continue;
 			if (capacity === "21x26") {
 				if (/^[a-z]{4}[aeuio]*$/u.test(code)) codes.add(code);
-			} else if (/^[a-zA-Z]+$/u.test(code)) {
+			} else if (/^[a-zA-Z;/:?]+$/u.test(code)) {
 				const sound = code.replace(/[avuio]+$/u, "");
-				if ((sound.match(/[a-z]/gu) ?? []).length === 4) codes.add(code);
+				if ((sound.match(/[a-z;/]/gu) ?? []).length === 4) codes.add(code);
 			}
 		}
 	}

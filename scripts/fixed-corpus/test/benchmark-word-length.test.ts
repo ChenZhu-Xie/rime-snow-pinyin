@@ -96,3 +96,25 @@ test("词长直选可输出另一个目标词，不能用生成探针的种子�
 		[],
 	);
 });
+
+test("柳道四主码包括分号和斜线，补韵符号只计 Shift 成本", () => {
+	const entry = (word: string, reading: string) => ({
+		word,
+		syllables: reading.split(" "),
+		weight: 1,
+	});
+	const words = [entry("吃饭", "chi1 fan4"), entry("偶尔", "ou3 er3")];
+	assert.deepEqual(wordLengthProbeCodes("liudao", words, () => 6).sort(), [
+		"/;/d",
+		";bfr",
+	]);
+	const long = [entry("损失赔偿额", "sun3 shi1 pei2 chang2 e2")];
+	assert.deepEqual(
+		wordLengthProbeCodes("liudao", long, () => 7),
+		[],
+	);
+	assert.deepEqual(
+		wordLengthProbeCodes("liudao", long, () => 8),
+		["sep;?"],
+	);
+});
