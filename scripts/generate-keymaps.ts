@@ -1062,12 +1062,6 @@ function render(diagram: Diagram) {
 						? Math.max(20, calculatedSize)
 						: calculatedSize;
 					const weight = size < 24 ? 800 : 600;
-					if (jewel) {
-						const pillWidth = Math.min(84, label.length * size * 0.62 + 10);
-						items.push(
-							`<rect x="${x + (keyWidth - pillWidth) / 2}" y="${y + first + index * step - size}" width="${pillWidth}" height="${size + 6}" rx="4" fill="${tonedDetails.light.plate}"/>`,
-						);
-					}
 					items.push(
 						text(x + keyWidth / 2, y + first + index * step, label, {
 							size,
@@ -1099,6 +1093,64 @@ function render(diagram: Diagram) {
 	const uppercase = keymapUppercase(diagram.filename, diagramWidth, height);
 	const imageHeight = uppercase.bottom + 8;
 	return `<svg xmlns="http://www.w3.org/2000/svg" class="keysvg nf4-keysvg" viewBox="0 0 ${diagramWidth} ${imageHeight}" role="img" aria-labelledby="title desc">${semanticPatterns}<title id="title">${escapeXml(diagram.title)}键位映射图</title><desc id="desc">${escapeXml(diagram.subtitle)}</desc><rect width="${diagramWidth}" height="${imageHeight}" rx="14" fill="#f5f2ec"/>${text(24, 34, diagram.title, { size: 23, fill: "#445650", weight: 760 })}${text(24, 58, diagram.subtitle, { size: 13, fill: "#767a73" })}${groups.join("")}${text(24, 535, semanticLegend, { size: 14, fill: "#5f5862" })}${text(24, 559, foregroundLegend, { size: 12, fill: "#74717a" })}${uppercaseDetailPages(diagram.filename).length ? text(24, 581, "手机：下滑查看大写键详情，上滑返回中文键盘。", { size: 12, fill: "#74717a" }) : ""}${uppercase.svg}</svg>\n`;
+}
+
+function withFinalBackdrops(svg: string) {
+	const finalTags = [
+		...svg.matchAll(/<text\b[^>]*data-final="[^"]+"[^>]*>[^<]*<\/text>/gu),
+	].map(([tag]) => tag);
+	// 一次扫描字体后逐条测量轮廓，输出仍保留可检索的原始文字。
+	const outlines = new Resvg(
+		`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">${finalTags
+			.map((tag, index) =>
+				tag
+					.replace("<text ", `<text id="measure_final_${index}" `)
+					.replace(/\bx="[^"]+"/u, 'x="200"')
+					.replace(/\by="[^"]+"/u, 'y="100"'),
+			)
+			.join("")}</svg>`,
+	).toString();
+	const bounds = new Map<
+		number,
+		{ x: number; y: number; width: number; height: number }
+	>();
+	for (const [, index, paths] of outlines.matchAll(
+		/<g id="measure_final_(\d+)"[^>]*>([\s\S]*?)<\/g>/gu,
+	)) {
+		const bbox = new Resvg(
+			`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">${paths}</svg>`,
+			{ font: { loadSystemFonts: false } },
+		).getBBox();
+		if (!bbox) throw new Error(`无法测量韵母：${finalTags[Number(index)]}`);
+		bounds.set(Number(index), {
+			x: bbox.x - 200,
+			y: bbox.y - 100,
+			width: bbox.width,
+			height: bbox.height,
+		});
+	}
+	let index = 0;
+	return svg.replace(
+		/<text\b[^>]*data-final="[^"]+"[^>]*>[^<]*<\/text>/gu,
+		(tag) => {
+			const box = bounds.get(index++);
+			if (!box) throw new Error(`缺少韵母轮廓：${tag}`);
+			const x = Number(tag.match(/\bx="([^"]+)"/u)![1]);
+			const y = Number(tag.match(/\by="([^"]+)"/u)![1]);
+			const scale = Math.min(
+				1,
+				(keyWidth / 2 - 8) / Math.max(-box.x, box.x + box.width),
+			);
+			const fitted =
+				scale < 1
+					? tag.replace(
+							"<text ",
+							`<text transform="translate(${x} 0) scale(${scale} 1) translate(${-x} 0)" `,
+						)
+					: tag;
+			return `<rect x="${x + box.x * scale - 5}" y="${y + box.y - 2}" width="${box.width * scale + 10}" height="${box.height + 4}" rx="4" fill="${tonedDetails.light.plate}" data-kind="final-backdrop"/>${fitted}`;
+		},
+	);
 }
 
 function styleInitialLinks(svg: string, mapping?: Mapping) {
@@ -1276,7 +1328,11 @@ if (onlySchema && !diagrams.some((diagram) => diagram.filename === onlySchema))
 for (const diagram of diagrams.filter(
 	(diagram) => !onlySchema || diagram.filename === onlySchema,
 )) {
-	const svg = styleInitialLinks(render(diagram), diagram.mapping);
+	const rendered = render(diagram);
+	const svg = styleInitialLinks(
+		diagram.keyTones ? withFinalBackdrops(rendered) : rendered,
+		diagram.mapping,
+	);
 	update(join(outputDirectory, `${diagram.filename}.svg`), svg);
 	const readmeName =
 		diagram.filename === "snow_landao"

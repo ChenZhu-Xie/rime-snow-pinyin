@@ -26,7 +26,7 @@ import {
 	tonedKeycapImages,
 } from "../../skin/toned-keycaps";
 
-// 首次渲染带韵母的键面会扫描系统字体，并缓存两套方案全部韵母的轮廓尺寸。
+// 首次渲染带韵母的键面会扫描系统字体，并缓存三套方案全部韵母的轮廓尺寸。
 // 在准备阶段完成，避免第一个调用渲染器的断言承担字体初始化耗时。
 beforeAll(() => {
 	renderTonedKeycap({ keycap: "snow_liandao", action: "q" }, true);
@@ -175,33 +175,42 @@ test("鹮道明暗均以宝石色与金边识别五辅，蓝绿有足够的色�
 	}
 });
 
-test("暗色韵母衬底逐行贴合实际字宽，短韵母不再出现整键横条", () => {
+test("三套带调方案明暗韵母衬底逐行贴合实际字宽", () => {
 	const widths = new Map<string, number>();
-	for (const schema of ["snow_liandao", "snow_huandao"] as const)
-		for (const key of "abcdefghijklmnopqrstuvwxyz") {
-			const model = tonedKeyAppearance(schema, key, true);
-			const svg = renderTonedKeycap({ keycap: schema, action: key }, true);
-			const boxes = [
-				...svg.matchAll(/<rect\b[^>]*data-kind="final-backdrop"[^>]*>/gu),
-			].map(([tag]) => ({
-				x: Number(tag.match(/\bx="([^"]+)"/u)![1]),
-				y: Number(tag.match(/\by="([^"]+)"/u)![1]),
-				width: Number(tag.match(/\bwidth="([^"]+)"/u)![1]),
-				height: Number(tag.match(/\bheight="([^"]+)"/u)![1]),
-			}));
-			expect(boxes).toHaveLength(model.finals.length);
-			for (const [index, box] of boxes.entries()) {
-				expect(box.x).toBeGreaterThanOrEqual(2);
-				expect(box.x + box.width).toBeLessThanOrEqual(138);
-				expect(Math.abs(box.x + box.width / 2 - 70)).toBeLessThan(2);
-				if (index > 0)
-					expect(box.y).toBeGreaterThanOrEqual(
-						boxes[index - 1].y + boxes[index - 1].height,
+	for (const schema of ["snow_liandao", "snow_huandao", "snow_liudao"] as const)
+		for (const dark of [false, true])
+			for (const key of schema === "snow_liudao"
+				? "abcdefghijklmnopqrstuvwxyz;/"
+				: "abcdefghijklmnopqrstuvwxyz") {
+				const model = tonedKeyAppearance(schema, key, dark);
+				const svg = renderTonedKeycap({ keycap: schema, action: key }, dark);
+				const boxes = [
+					...svg.matchAll(/<rect\b[^>]*data-kind="final-backdrop"[^>]*>/gu),
+				].map(([tag]) => {
+					expect(tag).toContain(
+						`fill="${tonedDetails[dark ? "dark" : "light"].plate}"`,
 					);
-				if (model.finals.length === 1)
-					widths.set(model.finals[index].text, box.width);
+					expect(tag).not.toContain("stroke=");
+					return {
+						x: Number(tag.match(/\bx="([^"]+)"/u)![1]),
+						y: Number(tag.match(/\by="([^"]+)"/u)![1]),
+						width: Number(tag.match(/\bwidth="([^"]+)"/u)![1]),
+						height: Number(tag.match(/\bheight="([^"]+)"/u)![1]),
+					};
+				});
+				expect(boxes).toHaveLength(model.finals.length);
+				for (const [index, box] of boxes.entries()) {
+					expect(box.x).toBeGreaterThanOrEqual(2);
+					expect(box.x + box.width).toBeLessThanOrEqual(138);
+					expect(Math.abs(box.x + box.width / 2 - 70)).toBeLessThan(2);
+					if (index > 0)
+						expect(box.y).toBeGreaterThanOrEqual(
+							boxes[index - 1].y + boxes[index - 1].height,
+						);
+					if (model.finals.length === 1 && schema === "snow_huandao")
+						widths.set(model.finals[index].text, box.width);
+				}
 			}
-		}
 	const narrow = widths.get("i")!,
 		rounded = widths.get("u")!,
 		long = widths.get("a/er/ong")!;

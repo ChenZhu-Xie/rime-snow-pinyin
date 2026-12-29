@@ -235,7 +235,6 @@ export function keycapImageName(key: KeyInfo, dark: boolean, pressed = false) {
 export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 	if (!key.keycap) throw new Error("缺少带调方案");
 	const model = tonedKeyAppearance(key.keycap, key.action, dark);
-	const jewel = key.keycap === "snow_huandao" && !!model.auxiliary.stroke;
 	const details = tonedDetails[dark ? "dark" : "light"];
 	const background = pressed
 		? dark && model.auxiliary.stroke
@@ -316,16 +315,14 @@ export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {
 					),
 				);
 	}
-	// 左侧字根不进入中央字母区；韵母放在下方，暗色用深底保留鲜明韵组色。
+	// 左侧字根不进入中央字母区；明暗两色的每条韵母均以贴合轮廓的底板衬底。
 	model.finals.forEach((label, index) => {
 		const size = finalFontSize(label.text, model.finals.length);
 		const baseline = model.finals.length === 1 ? 112 : 102 + index * 20;
-		if (dark || jewel) {
-			const bounds = finalTextBounds(label.text, size);
-			parts.push(
-				`<rect x="${70 + bounds.x - 5}" y="${baseline + bounds.y - 2}" width="${bounds.width + 10}" height="${bounds.height + 4}" rx="4" fill="${details.plate}" data-kind="final-backdrop"/>`,
-			);
-		}
+		const bounds = finalTextBounds(label.text, size);
+		parts.push(
+			`<rect x="${70 + bounds.x - 5}" y="${baseline + bounds.y - 2}" width="${bounds.width + 10}" height="${bounds.height + 4}" rx="4" fill="${details.plate}" data-kind="final-backdrop"/>`,
+		);
 		parts.push(
 			text(label, 70, baseline, size, 'text-anchor="middle" data-kind="final"'),
 		);

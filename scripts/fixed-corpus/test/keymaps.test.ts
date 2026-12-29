@@ -16,6 +16,7 @@ import { makeHamsterSkin } from "../../skin/hamster";
 import { withKeymaps } from "../../skin/keymaps";
 import { generateTrimeSkin, makeTrimeSkin } from "../../skin/trime";
 import { tonedKeyAppearance } from "../../skin/toned-keycaps";
+import { tonedDetails } from "../../lib/toned-colors";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -28,6 +29,63 @@ const keyGroup = (svg: string, key: string) =>
 	)?.[0] ?? "";
 
 const letterKeys = [..."QWERTYUIOPASDFGHJKLZXCVBNM"];
+
+test("三套带调完整图明暗均逐韵加底板，空键、纯形辅与非带调方案不加", () => {
+	for (const schema of ["snow_liandao", "snow_huandao", "snow_liudao"] as const)
+		for (const dark of [false, true]) {
+			const svg = read(`lua/snow/keymaps/${schema}${dark ? ".dark" : ""}.svg`);
+			const widths = new Map<string, number>();
+			for (const key of [
+				...letterKeys,
+				...(schema === "snow_liudao" ? [";", "/", ",", "."] : []),
+			]) {
+				const group = keyGroup(svg, key === "." ? "\\." : key);
+				const finals = textTags(group).filter((tag) =>
+					tag.includes("data-final="),
+				);
+				const plates = [
+					...group.matchAll(/<rect\b[^>]*data-kind="final-backdrop"[^>]*>/gu),
+				].map(([tag]) => tag);
+				assert.equal(
+					plates.length,
+					finals.length,
+					`${schema}/${key}/${dark} 的每条韵母均有底板`,
+				);
+				const keyX = Number(
+					group.match(/<rect x="([\d.]+)"[^>]*width="92"/u)?.[1],
+				);
+				let bottom = 0;
+				for (const [index, plate] of plates.entries()) {
+					const attr = (name: string) =>
+						Number(plate.match(new RegExp(`\\b${name}="([^"]+)"`, "u"))?.[1]);
+					assert.ok(
+						plate.includes(
+							`fill="${tonedDetails[dark ? "dark" : "light"].plate}"`,
+						),
+					);
+					assert.ok(!plate.includes("stroke="));
+					assert.ok(attr("x") >= keyX + 3);
+					assert.ok(attr("x") + attr("width") <= keyX + 89);
+					assert.ok(attr("y") >= bottom, `${schema}/${key} 的多行底板不重叠`);
+					bottom = attr("y") + attr("height");
+					if (finals.length === 1)
+						widths.set(
+							finals[index].match(/>([^<]*)<\/text>/u)![1],
+							attr("width"),
+						);
+				}
+			}
+			if (schema === "snow_huandao")
+				assert.ok(widths.get("i")! < widths.get("u")!);
+		}
+	for (const [, , image] of schemes)
+		if (!["snow_liandao.svg", "snow_huandao.svg"].includes(image))
+			assert.ok(
+				!read(`lua/snow/keymaps/${image}`).includes(
+					'data-kind="final-backdrop"',
+				),
+			);
+});
 
 test("莲道与鹮道暗色完整图与手机保持同一声调、五辅和韵组配色", () => {
 	for (const schema of ["snow_liandao", "snow_huandao"] as const) {
