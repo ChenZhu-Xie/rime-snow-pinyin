@@ -852,8 +852,15 @@ function render(diagram: Diagram) {
 	const groups: string[] = [];
 	const diagramRows =
 		diagram.filename === "snow_liudao"
-			? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM/"]
+			? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"]
 			: rows;
+	const diagramWidth = Math.max(
+		width,
+		...diagramRows.map(
+			(row, index) =>
+				rowOffsets[index] + (row.length - 1) * keyStep + keyWidth + 20,
+		),
+	);
 	for (let row = 0; row < diagramRows.length; row++) {
 		for (let column = 0; column < diagramRows[row].length; column++) {
 			const key = diagramRows[row][column];
@@ -1089,9 +1096,9 @@ function render(diagram: Diagram) {
 	const foregroundLegend = diagram.keyTones
 		? "同韵组跨排同色 · 0＝轻声；笔画绿框、单辅键码根棕、双辅键码根紫。"
 		: "Morandi semantic map · 韵母前景色按 i/u/ü/a/e/o/*n/*ng 音系族分组";
-	const uppercase = keymapUppercase(diagram.filename, width, height);
+	const uppercase = keymapUppercase(diagram.filename, diagramWidth, height);
 	const imageHeight = uppercase.bottom + 8;
-	return `<svg xmlns="http://www.w3.org/2000/svg" class="keysvg nf4-keysvg" viewBox="0 0 ${width} ${imageHeight}" role="img" aria-labelledby="title desc">${semanticPatterns}<title id="title">${escapeXml(diagram.title)}键位映射图</title><desc id="desc">${escapeXml(diagram.subtitle)}</desc><rect width="${width}" height="${imageHeight}" rx="14" fill="#f5f2ec"/>${text(24, 34, diagram.title, { size: 23, fill: "#445650", weight: 760 })}${text(24, 58, diagram.subtitle, { size: 13, fill: "#767a73" })}${groups.join("")}${text(24, 535, semanticLegend, { size: 14, fill: "#5f5862" })}${text(24, 559, foregroundLegend, { size: 12, fill: "#74717a" })}${uppercaseDetailPages(diagram.filename).length ? text(24, 581, "手机：下滑查看大写键详情，上滑返回中文键盘。", { size: 12, fill: "#74717a" }) : ""}${uppercase.svg}</svg>\n`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" class="keysvg nf4-keysvg" viewBox="0 0 ${diagramWidth} ${imageHeight}" role="img" aria-labelledby="title desc">${semanticPatterns}<title id="title">${escapeXml(diagram.title)}键位映射图</title><desc id="desc">${escapeXml(diagram.subtitle)}</desc><rect width="${diagramWidth}" height="${imageHeight}" rx="14" fill="#f5f2ec"/>${text(24, 34, diagram.title, { size: 23, fill: "#445650", weight: 760 })}${text(24, 58, diagram.subtitle, { size: 13, fill: "#767a73" })}${groups.join("")}${text(24, 535, semanticLegend, { size: 14, fill: "#5f5862" })}${text(24, 559, foregroundLegend, { size: 12, fill: "#74717a" })}${uppercaseDetailPages(diagram.filename).length ? text(24, 581, "手机：下滑查看大写键详情，上滑返回中文键盘。", { size: 12, fill: "#74717a" }) : ""}${uppercase.svg}</svg>\n`;
 }
 
 function styleInitialLinks(svg: string, mapping?: Mapping) {
@@ -1100,7 +1107,7 @@ function styleInitialLinks(svg: string, mapping?: Mapping) {
 		: undefined;
 	const colors = resolved?.colors ?? KEYMAP_LINK_COLOR_CONTRACT;
 	return svg.replace(
-		/<g data-key="([A-Z])"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
+		/<g data-key="([^"]+)"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
 		(group, key: string) => {
 			const source = key.toLowerCase();
 			const movedInitial = resolved?.state.ordinaryMoved[source] ?? false;
@@ -1188,11 +1195,12 @@ function darkTonedDiagram(svg: string, diagram: Diagram) {
 			)
 			.join("")}`;
 	const groups = svg.replace(
-		/<g data-key="([A-Z])"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
+		/<g data-key="([^"]+)"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
 		(group, key: string) => {
 			const aux = !!diagram.auxiliary?.[key];
-			const fill =
-				diagram.filename === "snow_huandao"
+			const fill = group.includes('data-role="unused"')
+				? "#34373a"
+				: diagram.filename === "snow_huandao"
 					? huandaoToneFill(diagram.keyTones![key], true, aux)
 					: liandaoToneFill(diagram.keyTones?.[key], true);
 			let result = group.replace(

@@ -185,10 +185,18 @@ test("标准词码与 Shift 符号补韵都保留纯形辅路由", () => {
 	);
 });
 
-test("发布包、28 键桌面图与移动皮肤均覆盖分号和斜线", () => {
+test("发布包、30 键桌面图与 28 键移动皮肤完整覆盖柳道键域", () => {
 	assert.ok(EXTRA_SCHEMAS.includes("snow_liudao"));
 	const svg = read("lua/snow/keymaps/snow_liudao.svg");
-	assert.equal([...svg.matchAll(/data-key="[A-Z;/]"/gu)].length, 28);
+	const desktopKeys = [...svg.matchAll(/data-key="([^"]+)"/gu)].map(
+		(match) => match[1],
+	);
+	assert.deepEqual(desktopKeys, [..."QWERTYUIOPASDFGHJKL;ZXCVBNM,./"]);
+	for (const key of [",", "."])
+		assert.ok(svg.includes(`<g data-key="${key}" data-role="unused">`));
+	const width = Number(svg.match(/viewBox="0 0 ([\d.]+)/u)?.[1]);
+	for (const rect of svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="92"/gu))
+		assert.ok(Number(rect[1]) + 92 < width, "最右侧编码键必须完整位于画布内");
 	const rows = tonedLetterRows.snow_liudao;
 	const columns = new Map(
 		[...rows].flatMap((row) =>
@@ -212,5 +220,46 @@ test("发布包、28 键桌面图与移动皮肤均覆盖分号和斜线", () =>
 		const appearance = tonedKeyAppearance("snow_liudao", key, false);
 		assert.ok(appearance.finals.length);
 		assert.ok(appearance.initials.length);
+	}
+});
+
+test("分号、斜线在明暗键位图中遵循字母编码键的语义配色", () => {
+	for (const dark of [false, true]) {
+		const svg = read(`lua/snow/keymaps/snow_liudao${dark ? ".dark" : ""}.svg`);
+		const groups = new Map(
+			[
+				...svg.matchAll(
+					/<g data-key="([^"]+)"[\s\S]*?(?=<g data-key=|<text x="24" y="535")/gu,
+				),
+			].map((match) => [match[1], match[0]]),
+		);
+		const baseRect = (group: string) =>
+			group.match(/<rect\b[^>]*width="92"[^>]*>/u)![0];
+		const keyLabel = (group: string) =>
+			group.match(/<text\b[^>]*data-key-label="true"[^>]*>/u)![0];
+		const reference = groups.get("Q")!;
+		for (const key of [";", "/"]) {
+			const group = groups.get(key)!;
+			const model = tonedKeyAppearance("snow_liudao", key, dark);
+			assert.ok(group.includes('data-role="sound"'));
+			assert.ok(baseRect(group).includes(`fill="${model.background}"`));
+			assert.equal(
+				baseRect(group).match(/stroke="[^"]+"/u)?.[0],
+				baseRect(reference).match(/stroke="[^"]+"/u)?.[0],
+			);
+			assert.ok(!baseRect(group).includes("stroke-dasharray="));
+			assert.equal(
+				keyLabel(group).match(/fill="[^"]+"/u)?.[0],
+				keyLabel(reference).match(/fill="[^"]+"/u)?.[0],
+			);
+			for (const label of [...model.initials, ...model.finals])
+				assert.ok(group.includes(`fill="${label.color}"`));
+		}
+		for (const key of [",", "."]) {
+			const group = groups.get(key)!;
+			assert.ok(group.includes('data-role="unused"'));
+			assert.ok(baseRect(group).includes('stroke-dasharray="7 5"'));
+			assert.ok(!group.includes("data-tone-region="));
+		}
 	}
 });

@@ -4,6 +4,8 @@
 
 ![冰雪柳道键位图](../lua/snow/keymaps/snow_liudao.svg)
 
+键位图按实体键盘位置显示 30 键，逗号、句号为不参与声韵编码的空键；分号、斜线与字母编码键采用相同的声韵占用、声调底色及明暗配色规则。
+
 ## 布局与来源
 
 来源为评测仓库 `more-14-different/shuangpin-layout-benchmark` 工作目录中的 R11 页面及 `research/config/toned-2323-wsx5p-g9-m14-d1.json`；准确提交和两个源文件的 SHA-256 保存在[冻结快照](liudao-wsx5p-source.json)。[生产映射](../config/snow-liudao-mapping.json)独立保存 1,407 个研究读音的参考编码，生成器逐条核对。离线生成和 CI 不依赖外部工作目录。
