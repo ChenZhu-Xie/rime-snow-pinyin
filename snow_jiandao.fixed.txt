@@ -718,7 +718,7 @@ hiv	还会
 ho	话
 hoa	或许
 hoi	话题
-hoo	回家
+hoo	回忆
 hou	合并
 hov	回应
 hu	很
@@ -744,7 +744,7 @@ jia	结果
 jii	乘坐
 jio	经常
 jiu	就像
-jiv	就会
+jiv	即使
 jo	将
 joa	建议
 joi	尽量
@@ -759,7 +759,7 @@ juu	进行
 juv	产生
 jv	成
 jva	计划
-jvi	经过
+jvi	及其
 jvo	即可
 jvu	价格
 jvv	今天
@@ -1107,7 +1107,7 @@ yiu	依据
 yiv	因此
 yo	赢
 yoa	应该
-yoi	一旦
+yoi	有时
 yoo	一定
 you	因为
 yov	语言

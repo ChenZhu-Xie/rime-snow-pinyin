@@ -352,7 +352,7 @@ jsv	紧随	3
 jua	交给	3
 jui	结果	3
 juo	精准	3
-juu	尽管	3
+juu	即使	3
 juv	具有	3
 jva	假如	3
 jvi	经常	3
@@ -394,7 +394,7 @@ kgi	主观	3
 kgo	中高	3
 kgu	主管	3
 kgv	治国	3
-kia	找出	3
+kia	支出	3
 kii	这些	3
 kio	之间	3
 kiu	至今	3
@@ -579,7 +579,7 @@ qiu	其他	3
 qiv	汽车	3
 qj	清洁	3
 qja	前进	3
-qji	迄今	3
+qji	其间	3
 qjo	亲家	3
 qju	前景	3
 qjv	情节	3

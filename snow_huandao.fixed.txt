@@ -733,7 +733,7 @@ wfo	晚饭
 wfu	往返
 wga	污垢
 wge	无关
-wgi	网格
+wgi	围观
 wgo	完工
 wgu	外国
 wra	温柔

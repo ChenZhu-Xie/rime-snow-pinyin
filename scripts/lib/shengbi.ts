@@ -1,7 +1,7 @@
 import {
-	liandaoSbbCollisionFactor,
-	liandaoSbbCompetition,
-	liandaoSsbCompetition,
+	reviewedCollisionFactor,
+	competitionTracker,
+	reviewedCompetition,
 } from "./functional-vocabulary";
 import { allocateUnique } from "./shortcut-allocation";
 import { readFileSync } from "node:fs";
@@ -114,30 +114,25 @@ const allWords = ["base", "ext", "user"]
 			!isDirectlyComposableFixedWord(entry.word),
 	);
 // 从当前字典重算标准四码；布局变化或竞争词退出后，旧的实测记录不再加分。
-function liandaoPairComparator(
+function pairComparator(
 	algebra: SpellingAlgebra,
-	competition: ReadonlyMap<string, string>,
+	schema: string,
+	route: "SBB" | "SSB",
 ) {
-	const reviewed = new Set([...competition.keys(), ...competition.values()]);
-	const codes = new Map<string, Set<string>>();
+	const competition = reviewedCompetition(schema, route);
+	if (!competition) return compareFunctional;
+	const tracker = competitionTracker(competition);
 	for (const { word, syllables } of allWords) {
-		if (!reviewed.has(word)) continue;
-		const code = syllables.map((s) => algebra.apply(s)).join("");
-		if (code.length !== 4) continue;
-		const bucket = codes.get(word) ?? new Set<string>();
-		bucket.add(code);
-		codes.set(word, bucket);
+		if (tracker.reviewed.has(word))
+			tracker.add(
+				word,
+				syllables.map((s) => algebra.apply(s).slice(0, 2)).join(""),
+			);
 	}
-	const bonus = new Set<string>();
-	for (const [word, rival] of competition) {
-		if (
-			[...(codes.get(word) ?? [])].some((code) => codes.get(rival)?.has(code))
-		)
-			bonus.add(word);
-	}
+	const bonus = tracker.bonus();
 	const score = (entry: ShortWord) =>
 		shortcutScore(entry.word, entry.weight) *
-		(bonus.has(entry.word) ? liandaoSbbCollisionFactor : 1);
+		(bonus.has(entry.word) ? reviewedCollisionFactor : 1);
 	return (a: ShortWord, b: ShortWord) =>
 		score(b) - score(a) || compareFunctional(a, b);
 }
@@ -612,9 +607,7 @@ export function migrateShengbiFixed(
 			for (const left of shengbi.values())
 				for (const right of ones.values()) composed.add(left + right);
 		}
-		const compare = liandao
-			? liandaoPairComparator(algebra, liandaoSbbCompetition)
-			: compareFunctional;
+		const compare = pairComparator(algebra, schema, "SBB");
 		const pools = new Map<string, Array<{ word: string; weight: number }>>();
 		for (const entry of pairs) {
 			if (
@@ -774,10 +767,7 @@ export function migrateShengbiFixed(
 			: current
 				? isCurrentGeneralFixedWord
 				: isGeneralFixedWord;
-	const compareSsb =
-		schema === "snow_liandao"
-			? liandaoPairComparator(algebra, liandaoSsbCompetition)
-			: compareFunctional;
+	const compareSsb = pairComparator(algebra, schema, "SSB");
 	const uniquePairs = usesUniquePairs
 		? new Map(
 				[
@@ -1008,7 +998,7 @@ export function migrateShengbiFixed(
 	for (const [code, candidate] of allocateUnique(
 		pools,
 		() => 3,
-		compareFunctional,
+		current ? compareFunctional : pairComparator(algebra, schema, "SBB"),
 		used,
 	)) {
 		shortcuts.set(code, candidate.word);

@@ -8,7 +8,11 @@ import {
 	shortcutPreference,
 	logicalCharacters,
 } from "./lib/shortcut-preference";
-import { functionalFixedWords } from "./lib/functional-vocabulary";
+import {
+	functionalFixedWords,
+	competitionTracker,
+	reviewedCompetition,
+} from "./lib/functional-vocabulary";
 import { isCurrentGeneralFixedWord } from "./lib/fixed-vocabulary";
 
 test("功能表达的资格与偏好来自同一份审阅数据，正交两维乘积区分位置与日常度", () => {
@@ -203,4 +207,17 @@ test("不可顶二码声声词偏好后置与常用实词，强前置词降权�
 			{ word: "市场", weight: 500000 },
 		),
 	).toBe("市场");
+});
+
+test("四码竞争只在本方案本路径生效，多音词取两端读音交集", () => {
+	const competition = reviewedCompetition("snow_landao", "SBB")!;
+	const tracker = competitionTracker(competition);
+	expect(competition.get("即使")).toBe("及时");
+	expect(reviewedCompetition("snow_landao", "SSB")?.has("即使")).toBeFalsy();
+	tracker.add("即使", "jfef");
+	tracker.add("及时", "jfe");
+	tracker.add("及时", "jfeg");
+	expect(tracker.bonus().has("即使")).toBe(false);
+	tracker.add("及时", "jfef");
+	expect([...tracker.bonus()]).toEqual(["即使"]);
 });

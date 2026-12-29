@@ -304,7 +304,7 @@ hiu	好像	3
 hiv	还会	3
 hoa	或许	3
 hoi	话题	3
-hoo	回家	3
+hoo	回忆	3
 hou	合并	3
 hov	何况	3
 hua	很多	3
@@ -326,7 +326,7 @@ jia	结果	3
 jii	假若	3
 jio	经常	3
 jiu	就像	3
-jiv	就会	3
+jiv	即使	3
 jj	积极	3
 jja	拒绝	3
 jji	间接	3
@@ -356,7 +356,7 @@ juo	解释	3
 juu	进行	3
 juv	尽管	3
 jva	计划	3
-jvi	经过	3
+jvi	及其	3
 jvo	即可	3
 jvu	价格	3
 jvv	今天	3
@@ -385,7 +385,7 @@ jzo	尽早	3
 jzu	建造	3
 jzv	就在	3
 kaa	直线	3
-kai	找出	3
+kai	支出	3
 kao	只能	3
 kau	只好	3
 kav	逐渐	3
@@ -554,7 +554,7 @@ poo	产品	3
 pou	成为	3
 pov	重新	3
 pua	常用	3
-pui	车身	3
+pui	出自	3
 puo	充分	3
 puu	出行	3
 puv	产生	3
@@ -940,7 +940,7 @@ ylo	一类	3
 ylu	一律	3
 ylv	原来	3
 yoa	应该	3
-yoi	一旦	3
+yoi	有时	3
 yoo	一定	3
 you	因为	3
 yov	一次	3

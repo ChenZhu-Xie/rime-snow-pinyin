@@ -559,6 +559,11 @@ deploy:
         assert: commit == nil and preedit == nil
   popping:
     tests:
+      # 三码分流标准四码次选，保留原码首选和次选入口。
+      - send: "nta"
+        assert: cand[1].text == "哪台"
+      - send: "natx"
+        assert: cand[1].text == "那台" and has("哪台")
       # 原形码保留同码字，补充入口只在四辅输满后生效。
       - send: "jiueeu"
         assert: cand[1].text == "稽" and has("嵇")

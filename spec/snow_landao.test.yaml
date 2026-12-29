@@ -447,6 +447,11 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 三码分流标准四码次选，保留原码首选和次选入口。
+      - send: "jiv"
+        assert: cand[1].text == "即使"
+      - send: "jfef"
+        assert: cand[1].text == "及时" and has("即使")
       # 原形码保留同码字，补充入口只在四辅输满后生效。
       - send: "jfuvvu"
         assert: cand[1].text == "稽" and has("嵇")

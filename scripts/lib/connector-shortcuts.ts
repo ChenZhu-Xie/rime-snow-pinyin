@@ -1,3 +1,8 @@
+import {
+	competitionTracker,
+	reviewedCompetition,
+	reviewedCollisionFactor,
+} from "./functional-vocabulary";
 import { allocateUnique } from "./shortcut-allocation";
 import {
 	allocateConnectorFirsts,
@@ -168,10 +173,19 @@ export function allocateShortcuts(
 	return allocateShortcutRoutes(pools, covered).selected;
 }
 
+function ssbScore(entry: Shortcut, bonus: ReadonlySet<string>) {
+	return (
+		shortcutScore(entry.word, entry.weight) *
+		(entry.route === "SSB" && bonus.has(entry.word)
+			? reviewedCollisionFactor
+			: 1)
+	);
+}
 export function allocateShortcutRoutes(
 	pools: ReadonlyMap<string, Shortcut[]>,
 	covered: ReadonlySet<string>,
 	preferred: ReadonlyMap<string, string> = new Map(),
+	ssbBonus: ReadonlySet<string> = new Set(),
 ) {
 	const byRoute = (connector: boolean) =>
 		new Map(
@@ -215,7 +229,7 @@ export function allocateShortcutRoutes(
 	const ordinaryScore = (entry: Shortcut) =>
 		entry.route === "SS"
 			? nonPoppingShortcutScore(entry.word, entry.weight)
-			: shortcutScore(entry.word, entry.weight);
+			: ssbScore(entry, ssbBonus);
 	const selected = [
 		...connected.values(),
 		...allocateUnique(
@@ -263,11 +277,16 @@ export function connectorShortcutPlan(
 		if (!sounds.has(reading)) sounds.set(reading, algebra.apply(reading));
 		return sounds.get(reading)!;
 	};
+	const tracker = competitionTracker(
+		reviewedCompetition(schema, "SSB") ?? new Map(),
+	);
 	const occupied = new Set<string>();
 	const fallbacks = loadVacancyFallbackSyllables();
 	for (const file of ["snow_pinyin.dict.yaml", ...dictionaries]) {
 		for (const line of dictionaryLines(file)) {
 			const [word, reading] = line.split("\t");
+			if (reading && tracker.reviewed.has(word))
+				tracker.add(word, reading.split(" ").map(encode).join(""));
 			if (
 				reading &&
 				[...word].length === 1 &&
@@ -488,10 +507,12 @@ export function connectorShortcutPlan(
 		isCurrentGeneralFixedWord(entry.word),
 	);
 	const directWords = new Set(direct.map((entry) => entry.word));
+	const ssbBonus = tracker.bonus();
 	const routes = allocateShortcutRoutes(
 		new Map([...pools].map(([code, pool]) => [code, [...pool.values()]])),
 		directWords,
 		preferred,
+		ssbBonus,
 	);
 	const selectedBase = [
 		...direct.map((entry) => ({
@@ -510,7 +531,7 @@ export function connectorShortcutPlan(
 			.map((entry) => entry.word),
 	]);
 	const compareSsb = (a: Shortcut, b: Shortcut) =>
-		shortcutScore(b.word, b.weight) - shortcutScore(a.word, a.weight) ||
+		ssbScore(b, ssbBonus) - ssbScore(a, ssbBonus) ||
 		b.weight - a.weight ||
 		(a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
 	const fillStage = (

@@ -24,6 +24,7 @@ import {
 } from "../../lib/schema-character-overrides";
 import { shortcutScore } from "../../lib/shortcut-preference";
 import { SpellingAlgebra } from "../../lib/algebra";
+import { reviewedCompetition } from "../../lib/functional-vocabulary";
 import { rootPath } from "../../lib/paths";
 import { directShortcuts } from "../../lib/direct-shortcuts";
 
@@ -440,4 +441,49 @@ test("八套双拼二简与三级单字排除候选黑名单，窄桶 dei 唯一
 	assert.equal(sanpin.get("gj"), "故");
 	assert.equal(sanpin.get("de"), "德");
 	assert.equal(sanpin.get("sd"), "艘");
+});
+
+test("审阅的受压词仅在指定方案的可顶路径分配一次", () => {
+	for (const schema of [
+		"snow_landao",
+		"snow_lanpin",
+		"snow_jiandao",
+		"snow_sanpin",
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+		"snow_liandao",
+	]) {
+		const owners = new Map<string, string[]>();
+		let section = "";
+		for (const line of readFileSync(
+			rootPath(schema + ".fixed.txt"),
+			"utf8",
+		).split(/\r?\n/u)) {
+			if (line.startsWith("#")) {
+				section = line.slice(1).trim();
+				continue;
+			}
+			if (!line.includes("\t")) continue;
+			const [code, text] = line.split("\t");
+			if (!/^[a-z]{2,3}$/u.test(code)) continue;
+			const word = text.split(" ")[0];
+			const routes = owners.get(word) ?? [];
+			routes.push(
+				code.length === 2
+					? "SS"
+					: section === "630"
+						? "SBB"
+						: section === "声声辅简词"
+							? "SSB"
+							: section,
+			);
+			owners.set(word, routes);
+		}
+		for (const route of ["SBB", "SSB"] as const) {
+			for (const word of reviewedCompetition(schema, route)?.keys() ?? []) {
+				assert.deepEqual(owners.get(word), [route], schema + "/" + word);
+			}
+		}
+	}
 });

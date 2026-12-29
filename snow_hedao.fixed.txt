@@ -916,7 +916,7 @@ nbe	你不
 nbi	南北
 nbo	南部
 nbu	年版
-nta	暖通
+nta	哪台
 nte	泥土
 nti	农田
 nto	念头

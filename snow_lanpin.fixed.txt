@@ -653,7 +653,7 @@ pyo	创意
 pyu	持有
 pyv	出于
 qja	前进
-qji	迄今
+qji	其间
 qjo	亲家
 qju	前景
 qjv	情节
@@ -1090,7 +1090,7 @@ ju	讲
 jua	交给
 jui	结果
 juo	精准
-juu	尽管
+juu	即使
 juv	具有
 jv	急
 jva	假如
@@ -1105,7 +1105,7 @@ kao	注意
 kau	这个
 kav	这样
 ki	中
-kia	找出
+kia	支出
 kii	这些
 kio	之间
 kiu	至今

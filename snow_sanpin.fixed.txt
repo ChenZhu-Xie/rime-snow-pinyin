@@ -559,7 +559,7 @@ evu	涉及
 evv	水平
 fa	放
 faa	反对
-fai	重量
+fai	反映
 fao	知道
 fau	这个
 fav	这样
@@ -669,7 +669,7 @@ ju	讲
 jua	交给
 jui	结果
 juo	精准
-juu	尽管
+juu	即使
 juv	处理
 jv	长
 jva	假如

@@ -370,6 +370,11 @@ deploy:
         assert: (cand[1].text == "來") or error(failure_probe())
   popping:
     tests:
+      # 三码分流标准四码次选，保留原码首选和次选入口。
+      - send: "wgi"
+        assert: cand[1].text == "围观"
+      - send: "wogm"
+        assert: cand[1].text == "违规" and has("围观")
       # 原形码保留同码字，补充入口只在四辅输满后生效。
       - send: "jvueeu"
         assert: cand[1].text == "稽" and has("嵇")

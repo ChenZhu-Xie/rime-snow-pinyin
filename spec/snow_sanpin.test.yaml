@@ -337,6 +337,11 @@ deploy:
         assert: cand[1].text == "冰雪拼音"
   popping:
     tests:
+      # 三码分流标准四码次选，保留原码首选和次选入口。
+      - send: "juu"
+        assert: cand[1].text == "即使"
+      - send: "jkek"
+        assert: cand[1].text == "及时" and has("即使")
       # 调笔短码优先常用字，部件保留在候选中。
       - send: "ykuao"
         assert: cand[1].text == "以" and has("龴")

@@ -516,7 +516,7 @@ nN	年内	3
 nP	那片	3
 nQ	年中	3
 nt	难题	3
-nta	暖通	3
+nta	哪台	3
 nte	泥土	3
 nti	农田	3
 nto	念头	3

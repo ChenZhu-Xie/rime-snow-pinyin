@@ -407,7 +407,7 @@ wfue	午饭	4
 wg	外观	3
 wga	污垢	3
 wge	无关	3
-wgi	网格	3
+wgi	围观	3
 wgo	完工	3
 wgu	外国	3
 wJ	文件	3

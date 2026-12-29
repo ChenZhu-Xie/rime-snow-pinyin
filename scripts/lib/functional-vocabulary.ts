@@ -1,7 +1,7 @@
 // 八套双拼共用的通用功能表达资格与有限偏好。
 
-// 冰雪莲道实测的标准四码受压词及首选。仅在两词仍同码时为相应的可顶三码加分。
-export const liandaoSbbCollisionFactor = 1.35;
+// 按实测标准四码竞争关系审阅。仅在两词仍同码时为相应的可顶三码加分。
+export const reviewedCollisionFactor = 1.35;
 export const liandaoSbbCompetition = new Map([
 	["不够", "不过"],
 	["不但", "不断"],
@@ -30,6 +30,69 @@ export const liandaoSsbCompetition = new Map([
 	["抢救", "强劲"],
 	["一句", "依据"],
 ]);
+
+// 按方案和入口类型隔离。键为标准四码受压词，值为实测的同码首选。
+const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
+	snow_liandao: liandaoSbbCompetition,
+	snow_landao: new Map([
+		["出自", "出资"],
+		["回忆", "会议"],
+		["及其", "极其"],
+		["即使", "及时"],
+		["有时", "优势"],
+		["支出", "指出"],
+	]),
+	snow_lanpin: new Map([
+		["即使", "及时"],
+		["支出", "指出"],
+	]),
+	snow_jiandao: new Map([
+		["及其", "极其"],
+		["即使", "及时"],
+		["回忆", "会议"],
+		["有时", "优势"],
+	]),
+	snow_sanpin: new Map([
+		["即使", "及时"],
+		["反映", "反应"],
+	]),
+};
+const reviewedSsb: Record<string, ReadonlyMap<string, string>> = {
+	snow_liandao: liandaoSsbCompetition,
+	snow_lanpin: new Map([["其间", "期间"]]),
+	snow_hedao: new Map([["哪台", "那台"]]),
+	snow_huandao: new Map([["围观", "违规"]]),
+};
+export function reviewedCompetition(schema: string, route: "SBB" | "SSB") {
+	return (route === "SBB" ? reviewedSbb : reviewedSsb)[schema];
+}
+
+// 从生产词典收集两边的完整声韵码，保留多音词的所有读音。
+export function competitionTracker(competition: ReadonlyMap<string, string>) {
+	const reviewed = new Set([...competition.keys(), ...competition.values()]);
+	const codes = new Map<string, Set<string>>();
+	return {
+		reviewed,
+		add(word: string, code: string) {
+			if (!reviewed.has(word) || !/^[a-z]{4}$/.test(code)) return;
+			const bucket = codes.get(word) ?? new Set<string>();
+			bucket.add(code);
+			codes.set(word, bucket);
+		},
+		bonus() {
+			const bonus = new Set<string>();
+			for (const [word, rival] of competition) {
+				if (
+					[...(codes.get(word) ?? [])].some((code) =>
+						codes.get(rival)?.has(code),
+					)
+				)
+					bonus.add(word);
+			}
+			return bonus;
+		},
+	};
+}
 
 const existingLogicalShortcutWords = new Set(
 	`

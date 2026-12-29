@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { rootPath } from "./lib/paths";
 import {
 	allocateShortcuts,
+	allocateShortcutRoutes,
 	connectorCoverage,
 	eligibleIndexedConnector,
 	type Shortcut,
@@ -274,4 +275,40 @@ test("logical preference cannot override arbitrarily large frequency gaps", () =
 		new Set(),
 	);
 	expect(result[0].word).toBe("证券");
+});
+
+test("声声辅的同码偏好不改变二简词和连接词排序", () => {
+	const pools = new Map<string, Shortcut[]>();
+	for (const [code, route] of [
+		["ab", "SS"],
+		["cde", "SSB"],
+		["fG", "connector"],
+	] as const) {
+		const pair =
+			route === "SSB"
+				? ["甲方", "乙方"]
+				: route === "SS"
+					? ["丙方", "丁方"]
+					: ["戊方", "己方"];
+		pools.set(
+			code,
+			pair.map((word, i) => ({
+				code,
+				route,
+				word,
+				weight: i ? 9000 : 10000,
+				cost: 3,
+			})),
+		);
+	}
+	const plan = allocateShortcutRoutes(
+		pools,
+		new Set(),
+		new Map(),
+		new Set(["乙方", "丁方", "己方"]),
+	);
+	const rows = new Map(plan.selected.map((r) => [r.code, r.word]));
+	expect(rows.get("ab")).toBe("丙方");
+	expect(rows.get("cde")).toBe("乙方");
+	expect(plan.connectorFirsts.get("fG")?.word).toBe("戊方");
 });

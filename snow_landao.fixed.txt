@@ -1142,7 +1142,7 @@ hiv	还会
 ho	话
 hoa	或许
 hoi	话题
-hoo	回家
+hoo	回忆
 hou	合并
 hov	何况
 hu	很
@@ -1168,7 +1168,7 @@ jia	结果
 jii	假若
 jio	经常
 jiu	就像
-jiv	就会
+jiv	即使
 jo	将
 joa	建议
 joi	尽量
@@ -1183,13 +1183,13 @@ juu	进行
 juv	尽管
 jv	进
 jva	计划
-jvi	经过
+jvi	及其
 jvo	即可
 jvu	价格
 jvv	今天
 ka	张
 kaa	直线
-kai	找出
+kai	支出
 kao	只能
 kau	只好
 kav	逐渐
@@ -1327,7 +1327,7 @@ pou	成为
 pov	重新
 pu	长
 pua	常用
-pui	车身
+pui	出自
 puo	充分
 puu	出行
 puv	产生
@@ -1531,7 +1531,7 @@ yiu	依据
 yiv	因此
 yo	赢
 yoa	应该
-yoi	一旦
+yoi	有时
 yoo	一定
 you	因为
 yov	一次

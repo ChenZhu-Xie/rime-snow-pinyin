@@ -9,8 +9,8 @@ import {
 	isGeneralFixedWord,
 } from "./lib/fixed-vocabulary";
 import {
-	liandaoSbbCollisionFactor,
-	liandaoSbbCompetition,
+	reviewedCollisionFactor,
+	reviewedCompetition,
 	posteriorOrNominalLogicalWords,
 	posteriorScopeWords,
 } from "./lib/functional-vocabulary";
@@ -282,13 +282,10 @@ export function analyzeSchemaSbb(
 		const s2 = applySyllable(entry.syllables[1]);
 		const stdCode = s1.slice(0, 2) + s2.slice(0, 2);
 		const bucket = sortedBuckets.get(stdCode) ?? [];
-		const rival =
-			schema === "snow_liandao"
-				? liandaoSbbCompetition.get(entry.word)
-				: undefined;
+		const rival = reviewedCompetition(schema, "SBB")?.get(entry.word);
 		const factor =
 			rival && bucket.some((item) => item.word === rival)
-				? liandaoSbbCollisionFactor
+				? reviewedCollisionFactor
 				: 1;
 		const idx = bucket.findIndex((item) => item.word === entry.word);
 		const stdRank = idx >= 0 ? idx + 1 : 1;
