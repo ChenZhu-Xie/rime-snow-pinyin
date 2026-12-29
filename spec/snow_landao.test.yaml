@@ -377,7 +377,7 @@ deploy:
       - send: "{Escape}{Control+grave}dtld"
         assert: cand[1].text == "冰雪莲道" and cand[2] == nil
       - send: "{Escape}{F4}ld"
-        assert: cand[1].text == "冰雪兰道" and cand[2].text == "冰雪莲道" and cand[3] == nil
+        assert: cand[1].text == "冰雪兰道" and cand[2].text == "冰雪莲道" and cand[3].text == "冰雪柳道" and cand[4] == nil
       - send: "{Escape}{F4}dthd"
         assert: cand[1].text == "冰雪鹮道" and cand[2] == nil
       - send: "{Escape}{F4}lp"
