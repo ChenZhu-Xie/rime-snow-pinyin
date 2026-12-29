@@ -8059,7 +8059,8 @@ mniivu	man1	颟
 mnuoao	mai5	卖
 mnuvov	mang1	牤
 mnvuia	mian5	面
-mo	mi3	米
+mo	men2	门
+mo	men5	门
 mp	men4	㥃㦖㱪㵍們悗悶惽懣暪殙滿燜瞞𠎒𠵘𢛀𢛩𢟮𤶹𥽔𥾗𦶞𧓭𧴺𨴽𪮰𫃐𬖟
 mp	ming4	㑒䒌掵椧詺𠇭𠇮𠊈𠋒𠵴𡥸𦫭𧟠𧟡𩸍𪂤𫝇𬍱
 mp	miu4	嘐繆謬𣈴𧬶𨫝

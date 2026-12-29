@@ -69,6 +69,17 @@ test("莲道声辅调整保留原字的二码入口，数字随最短固顶移�
 		assert.equal(rows.get(key), expected, key);
 });
 
+test("莲道门转声辅、米回本音，让摩取得三级首选", () => {
+	assert.equal(audit.characters.mo, "门");
+	for (const [code, word] of Object.entries({
+		mo: "门",
+		mg: "米",
+		mko: "摩",
+		mk: "某",
+	}))
+		assert.equal(rows.get(code), word, code);
+});
+
 test("莲道 SS／SSB／SBB 联合去重，归属表与固顶及语义码表一一对应", () => {
 	assert.equal(new Set(owners.map(([, word]) => word)).size, owners.length);
 	const expected = new Map([

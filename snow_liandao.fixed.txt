@@ -200,7 +200,7 @@ mb	咪
 md	毛
 me	冒
 mf	满
-mg	迷
+mg	米
 mh	忙
 mj	母
 mk	某
@@ -479,7 +479,7 @@ lza	了
 mdi	萌
 mdu	秒
 mfo	蛮
-mko	门
+mko	摩
 mqa	妹
 mwv	木
 mxa	妈
@@ -910,7 +910,7 @@ mii	面临
 mio	目光
 miu	模拟
 miv	某些
-mo	米
+mo	门
 moa	面试
 moi	明显
 moo	名字

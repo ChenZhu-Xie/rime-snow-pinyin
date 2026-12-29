@@ -194,6 +194,15 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      # 门移到声辅，补辅依次让位给魔、麽，磨仍在另一分支。
+      - send: mko
+        assert: cand[1].text == "摩" and has("门")
+      - send: mkov
+        assert: cand[1].text == "魔" and has("摩")
+      - send: mkovu
+        assert: cand[1].text == "麽" and has("魔")
+      - send: mkovv
+        assert: cand[1].text == "磨"
       # 四辅末码从未知部件候选之后找到真实匹配；短辅预算由纯 Lua 检查。
       - send: mkoaa
         assert: (cand[1].text == "呣" and commit == nil) or error(failure_probe())

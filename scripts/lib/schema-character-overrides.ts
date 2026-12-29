@@ -2,14 +2,15 @@
 // 一简、声辅锁定均满足各方案真实声母与首形／声调映射；二简差异化只使用同桶软过滤升降级，
 // 绝不硬编码空桶或破坏唯一归属。
 
-// 双口径 Windows DLL 复核：仅在对应字音和形辅仍映射到实测重复码时补位。
-// 旧首选的另一入口分别为 dt、gr、ls、bz、qy，均在规范读音表内。
+// 双口径 Windows DLL 复核：仅在对应字音和形辅仍映射到审阅码时补位。
+// 前五字的原首选另有规范入口 dt、gr、ls、bz、qy。「门」改用声辅 mo 后，mko 给「摩」。
 export const liandaoReviewedThirds = new Map([
 	["堆", "dzv"],
 	["甘", "gnv"],
 	["莱", "lhi"],
 	["辈", "bqi"],
 	["谦", "qno"],
+	["摩", "mko"],
 ]);
 
 const oneKeyBySchema: Readonly<
@@ -51,6 +52,8 @@ const shengbiBySchema: Readonly<
 		["gu", "够"],
 		["sv", "开"],
 		["ti", "挺"],
+		// 米由 mg 首选，门离开 mko 后可逐级缩短摩、魔、麽。
+		["mo", "门"],
 	],
 	snow_jiandao: [
 		["tu", "条"],
