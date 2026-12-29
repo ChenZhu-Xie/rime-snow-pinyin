@@ -6,6 +6,8 @@ deploy:
       translator/enable_user_dict: false
       translator/enable_schema_user_dict: false
     tests:
+      - send: "wdu"
+        assert: cand[1] and cand[1].text == "我的"
       - send: ";"
         assert: cand[1] and cand[1].text == "吃"
       - send: "/"

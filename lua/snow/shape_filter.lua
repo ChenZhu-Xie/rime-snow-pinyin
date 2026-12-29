@@ -17,6 +17,7 @@ local shape_completion = require "snow.shape_completion"
 ---@field shape_mapping_path string|nil
 ---@field jiandao_shape_cache table<string, string>
 ---@field single_shape_swaps table<string, string>|nil
+---@field sound_alphabet string
 ---@field pair_standard_order string
 ---@field three_word_order string
 ---@field four_word_order string
@@ -416,6 +417,7 @@ local function initialize(env)
   local dir = rime_api.get_user_data_dir() .. "/lua/snow/"
   local id = env.engine.schema.schema_id
   local is_sanpin = (id == "snow_lanpin" or id == "snow_zhupin") or id == "snow_sanpin"
+  env.sound_alphabet = config:get_string("speller/alphabet") or ""
   env.pair_standard_order = config:get_string("translator/word_auxiliary_order") or "12"
   env.three_word_order = config:get_string("translator/three_word_auxiliary_order")
       or (is_sanpin and "213" or "231")
@@ -521,7 +523,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
       or (state.id == "snow_lanpin" or state.id == "snow_zhupin") or state.id == "snow_sanpin")
       and ((candidate and candidate.type == "initial_pair") or state.initial_pair
         or state.sanpin_initial_pair) then
-    if initial_pair_aux.is_composable(text) then return false, nil, nil end
+    if initial_pair_aux.is_composable(text, env.sound_alphabet) then return false, nil, nil end
     local matched, prompt, comment = initial_pair_match(text, shape_input, env, candidate)
     -- 空置声声辅（SSB）显式固顶允许以三四字词或首笔点兜底：常规匹配失败时对单辅固顶兜底放行。
     if not matched and #shape_input == 1 and candidate

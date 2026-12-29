@@ -7,11 +7,14 @@ local initial_pair_aux = {}
 
 --- 声声短路径不占用可由单字加尾字键构造的二字词。
 ---@param text string
+---@param alphabet? string 分号和斜线参与声韵编码时，相应尾字没有直出键。
 ---@return boolean
-function initial_pair_aux.is_composable(text)
+function initial_pair_aux.is_composable(text, alphabet)
   if utf8.len(text) ~= 2 then return false end
   local last = text:sub(utf8.offset(text, -1))
-  return last == "的" or last == "了" or last == "是"
+  alphabet = alphabet or ""
+  return last == "是" or (last == "的" and not alphabet:find(";", 1, true))
+      or (last == "了" and not alphabet:find("/", 1, true))
 end
 
 ---@param standard_order string

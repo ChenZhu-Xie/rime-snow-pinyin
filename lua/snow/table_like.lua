@@ -19,6 +19,7 @@ local auxiliary_hint = require "snow.auxiliary_hint"
 ---@field vacancy_projection Projection
 ---@field vacancy_cache table<string, boolean>
 ---@field marginal_characters table<string, boolean>|nil
+---@field sound_alphabet string
 ---@field pair_standard_order string
 ---@field three_word_order string
 ---@field four_word_order string
@@ -112,6 +113,7 @@ end
 
 ---@param env TableLikeEnv
 function t12.init(env)
+  env.sound_alphabet = env.engine.schema.config:get_string("speller/alphabet") or ""
   -- 翻译器持有 engine，不能跨会话共享，否则原会话销毁后会访问失效的引擎
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
   env.pair_translator = Component.Translator(env.engine, "jianpin", "script_translator")
@@ -197,7 +199,7 @@ function t12.func(input, segment, env)
       end
       local proxy = table.concat(groups, " ")
       translate(proxy, segment, env, env.preserve_t12_proxy_quality, function(candidate)
-        if utf8.len(candidate.text) ~= 2 or initial_pair_aux.is_composable(candidate.text) then return false end
+        if utf8.len(candidate.text) ~= 2 or initial_pair_aux.is_composable(candidate.text, env.sound_alphabet) then return false end
         candidate.type = "initial_pair"
         candidate._end = segment._end
         candidate.preedit = input:sub(1, 1) .. " " .. input:sub(2)
@@ -329,6 +331,7 @@ local initial_pair = {}
 
 ---@param env TableLikeEnv
 function initial_pair.init(env)
+  env.sound_alphabet = env.engine.schema.config:get_string("speller/alphabet") or ""
   env.translator = Component.Translator(env.engine, "initial_pair", "script_translator")
   env.vacancy_translator = Component.Translator(env.engine, "vacancy", "script_translator")
   env.vacancy_memory = Memory(env.engine, env.engine.schema, "vacancy")
@@ -350,7 +353,7 @@ function initial_pair.func(input, segment, env)
     return
   end
   translate(input, segment, env, false, function(candidate)
-    if utf8.len(candidate.text) ~= 2 or initial_pair_aux.is_composable(candidate.text) then
+    if utf8.len(candidate.text) ~= 2 or initial_pair_aux.is_composable(candidate.text, env.sound_alphabet) then
       return false
     end
     candidate.type = "initial_pair"

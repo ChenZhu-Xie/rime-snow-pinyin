@@ -7,6 +7,12 @@ for _, text in ipairs({ "是", "获得", "测试", "不知道", "来到了" }) d
   assert(not aux.is_composable(text), text)
 end
 
+assert(not aux.is_composable("我的", "abc;/"))
+assert(not aux.is_composable("来了", "abc;/"))
+assert(aux.is_composable("不是", "abc;/"))
+assert(aux.is_composable("我的", "abc/"))
+assert(aux.is_composable("来了", "abc;"))
+
 local options = { { "aiox" }, { "uova", "iuea" } }
 assert(table.concat(aux.codes(options, "12"), "/") == "uoai/iuai")
 assert(table.concat(aux.codes(options, "21"), "/") == "aiuo/aiiu")
