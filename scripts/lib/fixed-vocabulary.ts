@@ -56,6 +56,7 @@ const characters = new Set<string>();
 const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
 export const liandaoTwo = new Set<string>();
+const liudaoSbb = new Set<string>();
 const liandaoSbb = new Set<string>();
 const liandaoPairs = new Set<string>();
 const sections = new Map([
@@ -64,6 +65,7 @@ const sections = new Map([
 	["[words]", words],
 	["[liandao-two]", liandaoTwo],
 	["[liandao-sbb]", liandaoSbb],
+	["[liudao-sbb]", liudaoSbb],
 	["[liandao-initial-pairs]", liandaoPairs],
 ]);
 let section = "";
@@ -133,6 +135,13 @@ export function isCurrentGeneralFixedWord(word: string): boolean {
 	return isGeneralFixedWord(word) && !domainWords.has(word);
 }
 
+export function isLiudaoSbbWord(word: string) {
+	return (
+		isCurrentGeneralFixedWord(word) ||
+		(liudaoSbb.has(word) && !domainWords.has(word))
+	);
+}
+
 export function isLiandaoSbbWord(word: string) {
 	return (
 		isCurrentGeneralFixedWord(word) ||
@@ -148,6 +157,7 @@ export function isLiandaoInitialPair(word: string) {
 }
 
 export function fixedWordEligibility(file: string) {
+	if (file === "snow_liudao.fixed.txt") return isLiudaoSbbWord;
 	if (file === "snow_liandao.fixed.txt")
 		return (word: string) =>
 			liandaoTwo.has(word) ||

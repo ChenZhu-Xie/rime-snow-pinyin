@@ -243,7 +243,7 @@ if (scheme) {
 				if (!match) {
 					// A suffix shortcut may follow an already selected base word.
 					const input = path.displayCode
-						.replace(/[⇧?]/gu, "")
+						.replace(/⇧|\?(?=[A-Z])/gu, "")
 						.replace(/\{PageDown\}/gu, "\uff56")
 						.replace(/\[Space\]/gu, " ")
 						.replace(/\[([0-9])\]/gu, "$1");
@@ -294,7 +294,7 @@ if (scheme) {
 						.map(
 							(token) =>
 								token.displayCode
-									.replace(/[⇧?]/gu, "")
+									.replace(/⇧|\?(?=[A-Z])/gu, "")
 									.replace(/\[Space\]/gu, " ")
 									.replace(/\{PageDown\}/gu, "\uff56")
 									.replace(/\[([0-9])\]/gu, "$1") +

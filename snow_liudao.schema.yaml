@@ -25,7 +25,28 @@ schema:
     - snow_landao_chaifen
 
 # 单字换辅入口必须按本布局重新审计，不能继承父方案的旧物理码。
-single_shape_swaps: []
+single_shape_swaps:
+  - 螈 yfiavu 1243
+  - 嵇 jbuvvu 1243
+  - 苜 mwiiia 1432
+  - 蚜 ydiava 1243
+  - 玡 ydvvva 1243
+  - 黼 fjiivi 1324
+  - 㫰 lyoioa 1243
+  - 囹 lkiaio 1243
+  - 幛 kyiaov 1243
+  - 廪 lkovov 2134
+  - 潆 ykaiio 1243
+  - 犄 jbuvvu 2134
+  - 睚 ydiavu 1243
+  - 竫 jpovua 1243
+  - 罨 yfiavu 2134
+  - 髃 ydiaia 1243
+  - 鬶 gzvvvo 1243
+  - 黡 yfvuia 1243
+  - 𪨰 qciaia 1243
+  - 𫖯 fjuovu 1243
+  - 𬬮 ;hiouv 2134
 
 keymap:
   key: v

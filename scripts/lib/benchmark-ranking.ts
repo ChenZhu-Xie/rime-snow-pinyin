@@ -290,7 +290,7 @@ export function rankBenchmarkCodes(
 			const byCost = new Map<number, TargetRoute[]>();
 			for (const route of wordRoutes) {
 				const code = route.generated.code;
-				const cost = code.length + (code.match(/[A-Z]/gu)?.length ?? 0);
+				const cost = code.length + (code.match(/[A-Z:?]/gu)?.length ?? 0);
 				const routesAtCost = byCost.get(cost) ?? [];
 				routesAtCost.push(route);
 				byCost.set(cost, routesAtCost);

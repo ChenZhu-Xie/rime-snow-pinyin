@@ -42,6 +42,7 @@ function baseWordReadingWeights(): ReadonlyMap<string, number> {
 export function currentCharacterCandidates(
 	algebra: SpellingAlgebra,
 	includeShortcutExtension = false,
+	reserveDirectOutputs = true,
 ) {
 	const sounds = new Map<string, string>();
 	return characters.flatMap((entry) => {
@@ -50,7 +51,7 @@ export function currentCharacterCandidates(
 			!/^\p{Script=Han}$/u.test(entry.word) ||
 			!isCurrentGeneralFixedWord(entry.word) ||
 			(!includeShortcutExtension && !isCoreFixedCharacter(entry.word)) ||
-			"的了".includes(entry.word)
+			(reserveDirectOutputs && "的了".includes(entry.word))
 		)
 			return [];
 		const reading = entry.syllables[0];
@@ -78,10 +79,15 @@ export function selectCurrentCharacters(
 	locked: ReadonlyMap<string, string> = new Map(),
 	softFilterExemptions: ReadonlySet<string> = new Set(),
 	softFilterAdditions: ReadonlySet<string> = new Set(),
+	reserveDirectOutputs = true,
 ) {
 	type Choice = ReturnType<typeof currentCharacterCandidates>[number];
 	const pools = new Map<string, Choice[]>();
-	for (const choice of currentCharacterCandidates(algebra, length === 2)) {
+	for (const choice of currentCharacterCandidates(
+		algebra,
+		length === 2,
+		reserveDirectOutputs,
+	)) {
 		if (!/^[a-z;/]{2,3}$/u.test(choice.sound)) continue;
 		if (length === 2 && isExcludedShortcutCharacter(choice.word)) continue;
 		const code = choice.sound.slice(0, length);

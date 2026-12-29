@@ -669,6 +669,7 @@
 ;hivvv	chai2	柴
 ;hoaoi	chang3	昶
 ;hoiaa	chuang3	闯
+;hoiuv	chang3	𬬮
 ;hooio	chang3	惝
 ;hoovo	chuang2	噇
 ;hovvv	chuang2	床
@@ -2769,8 +2770,8 @@ dtvuov	di4	碲
 dtvvov	di4	𤧛
 dtvvua	di4	玓
 dtvvuo	di4	杕
-du	duo1	多
-du	duo2	多
+du	dou1	都
+du	du1	都
 dv	dao4	到
 dv	dao5	到
 dw	dao4	䆃䈇䊭䌦䑒䣣䧂䮻儔噵導幬椡檤檮濤燾瓙盜稲箌絩翢翿艔菿薵衜衟軇轁辺醻鞱𠁛𠉭𠐵𠕥𠩼𠪁𠴼𡄒𡬹𡭎𡭑𢃖𢃶𢄛𢅂𢅱𢛂𢹡𣁍𣚑𣜦𣝷𣫜𣫟𣿪𤋆𤑂𤓾𤘀𤷘𤺳𤻟𥊠𥓫𥓬𥔾𥗚𥺅𦇨𦐩𦑢𦒇𦒛𦒞𦒫𦒯𦒺𦓃𦳙𦻢𧒴𧗞𧗟𧘀𧘄𧰝𧼤𨂆𨉔𨔞𨕐𨕥𨖁𨗓𨣊𨭪𨱦𨹇𨹒𩈞𩬱𩭟𫁃𫂻𫄝𱕞𱵮𱵯𲅾𲭪
@@ -3722,6 +3723,7 @@ fjiuiv	fu3	拊
 fjiuoo	fu2	俘
 fjiuvv	fu2	扶
 fjiuvv	fu3	抚
+fjivii	fu3	黼
 fjivuo	fu2	伏
 fjoaiv	fu2	袱
 fjoavo	fu2	福
@@ -3742,6 +3744,7 @@ fjuavo	fu2	匐
 fjuoai	fu2	孚郛
 fjuouo	fu3	父
 fjuouu	fu3	斧
+fjuouv	fu3	𫖯
 fjuovu	fu3	腑𫖯
 fjuovv	fu3	釜
 fjuuii	fu2	彳
@@ -4533,8 +4536,7 @@ gsoivv	gao3	杲
 gsuvov	gao3	稿
 gsuvuv	gao3	筶
 gsvovo	gao3	槁
-gu	ge3	各
-gu	ge4	各
+gu	gou4	够
 gv	geng1	更
 gv	geng4	更
 gw	gao4	⾼䧼䨢勂叝吿峼煰祮祰禞稾誥鋯𠬳𠰛𡋟𡌃𡜲𡷥𢍎𢞟𣝏𥆕𥌒𧠼𧧙𧧞𨖄𨜋𨬼𨼄𩋺𪢡𫌲𫗓𬯱
@@ -4657,6 +4659,7 @@ gzvuao	ge1	格
 gzvuao	ge5	格
 gzvuvo	gui1	硅
 gzvvia	gui1	规
+gzvvov	gui1	鬶
 gzvvui	gui1	瑰
 gzvvvo	gui1	珪鬶
 gzvvvv	geng1	耕
@@ -5522,6 +5525,7 @@ jbuouo	ji1	谿
 jbuuaa	ji1	肌
 jbuvio	ji1	舌
 jbuvou	ji1	积
+jbuvuv	ji1	嵇
 jbuvvi	ji1	箕
 jbuvvu	ji1	嵇犄稽
 jbuvvv	ji1	笄
@@ -5535,6 +5539,7 @@ jbvuaa	ji1	机
 jbvuii	ji1	剞
 jbvuua	ji1	矶
 jbvuvo	ji1	奇
+jbvuvu	ji1	犄
 jbvvau	ji1	𪟝
 jbvvia	ji1	击
 jbvvii	ji1	棋
@@ -6196,6 +6201,7 @@ jpouov	jun4	焞
 jpouvv	jing4	精
 jpovao	jing4	痉
 jpovao	jun4	竣
+jpovau	jing4	竫
 jpovou	jing4	竞
 jpovua	jing4	净竟竫
 jpovua	jiu4	疚鹫
@@ -7290,6 +7296,7 @@ kyaouv	zhang4	账
 kyiaov	zhang4	嶂幛
 kyiaov	zhuang4	幢
 kyiauv	zhang4	帐
+kyiavo	zhang4	幛
 kyiovo	zhuang4	僮
 kyiuia	zhuai4	拽
 kyiuov	zhuang4	撞
@@ -7815,6 +7822,7 @@ lkiaio	ling2	囹岭蛉
 lkiaio	ling3	岭
 lkiaiu	lun2	囵
 lkiaoa	luo2	逻
+lkiaoi	ling2	囹
 lkiaou	lin2	嶙瞵
 lkiaou	lin3	嶙
 lkiaua	luo2	罗
@@ -7886,6 +7894,7 @@ lkvioa	ling2	柃
 lkvoai	ling2	酃
 lkvoio	ling2	坽零
 lkvoiu	lun3	𫭢
+lkvoov	lin3	廪
 lkvovi	lin3	檩
 lkvovo	ling2	堎
 lkvovv	lin2	霖
@@ -8247,9 +8256,8 @@ ltvuvu	li4	砺
 ltvvau	li4	珕
 ltvvua	li4	枥珞𬍛
 lu	lian3	脸
-lv	lian2	连
-lv	lian3	连
-lv	lian4	连
+lv	lai2	来
+lv	lai4	来
 lw	lao4	䜎僗労勞嗠嘮憦楽樂橯澇癆絡耮躼軂閖髝𠄇𠣁𡬘𢚄𢥒𣓿𣟽𣬃𣬄𣬇𣿳𤉍𥅿𥆩𥓶𥢒𦃅𦃆𦒨𦹃𦺜𧢋𧯍𨊊𨣃𫃑𬧤𡬘𰞪𱩃𲄚𳃄樂烙落酪勞牢樂樂
 lw	liao4	㡻㨼㶫䉼䎆䢧尞尦炓爒療窲窷繆蟉轑釕鐐𡯌𡯚𡼷𣩢𤉞𤊽𤋯𤎚𤐗𤑗𤒧𤻲𥛰𥸾𦆲𦌒𨭼𨮛𩕐𩴤𪖷𫃼𫋥𫜆𫟇𫲋𬋘𰔛𰟤𰪧𰪮𱫲𱫽𲚚𳉘了料燎療
 lw	lu4	⾓⾕⿅㓐㖨㛬㜙㟤㦇㩠㪐㪖㫽㯝㯟㲶㼾㿖㿣䃙䌒䍡䎑䎼䐂䘵䚄䟿䡜䣾䩮䱚䴪侓剹勎圥坴塶娽峍廘彔摝攄椂樚淕淥熝盝睩硉磟祿穋簬簵簶籙粶綠緑繆翏膔蔍虂螰觮觻賁賂趢踛蹗輅轆醁錄録錴鏕鏴陸騄騼鯥鱳鴼鵦鵱鷺龣龳𠀽𠃈𠒶𠝧𠞨𠢜𠢯𠫪𠯿𡀔𡉽𡝘𡠢𡭁𡴆𡴪𡴫𡷏𡸒𡸮𡼂𡽋𡽘𡽷𢂤𢅞𢉖𢊩𢑕𢑗𢒚𢕲𢟰𢫫𢮑𢯅𢷅𢺷𢻵𢼆𢾬𢿇𣊭𣗡𣝹𣞓𣩍𣩏𣵌𣼄𣼟𣿍𤝮𤟘𤡊𤢊𤨍𤱒𤺼𤺿𤻱𤽺𤾔𤿴𥀔𥂇𥂖𥂼𥅅𥈛𥉶𥒨𥓎𥓪𥚊𥛞𥛪𥜅𥞾𥢩𥣤𥨁𥫰𥭼𥯐𥲎𥸐𥸒𥸓𥼙𦁪𦋏𦋔𦌏𦌕𦌟𦐟𦐱𦗐𦗓𦜏𦞋𦣗𦪇𦬩𦲙𦶡𦸐𦼋𦽂𦽎𦾞𦾯𦾷𦿖𧃆𧌉𧌍𧍍𧐳𧓮𧢲𧧱𧨹𧸚𧼢𧽥𨀞𨁸𨄘𨄭𨅩𨌠𨍇𨎈𨎲𨏔𨓻𨖖𨝧𨮦𨱴𨽐𨽫𨽰𨽱𨿲𩀳𩁐𩃽𩅄𩌫𩓪𩛼𩣪𩣱𩴾𪂚𪃕𪆬𪆽𪇤𪇸𪊋𪊙𪊠𪋞𪋤𪋵𪍄𪑔𪒏𪛓𪜔𪤤𪦸𪩏𪯖𪵡𪷝𪽘𫀘𫃱𫄉𫋽𫘘𫠋𬆚𬓈𭊛𮀉𮬠碌䘵䩮𱎂𱞩𱴎𱻗𱻝𲈁𲎌𳈣酪路露鷺碌祿綠菉錄鹿賂蓼六戮陸
@@ -8334,6 +8342,7 @@ lyiioa	lang4	莨
 lyiovo	liang4	倞
 lyoaai	lang4	郎
 lyoaov	liang4	谅
+lyoiao	lang4	㫰
 lyoiia	liang4	量
 lyoioa	lang4	㫰踉阆
 lyoioa	liang4	踉
@@ -8927,6 +8936,7 @@ mwauiu	miao4	妙
 mwavv	mu4	沐
 mwiaau	mao4	勖
 mwiaia	mao4	冒帽
+mwiaii	mu4	苜
 mwiaiu	miao4	眇
 mwiauv	mao4	眊
 mwiavo	mu4	睦
@@ -10113,6 +10123,7 @@ qcavaa	qu1	沏
 qcavai	qu1	屈
 qcavai	qu5	屈
 qcavia	qu1	届
+qciaai	qu1	𪨰
 qciaao	qu1	黢
 qciaia	qu1	岨蛆蛐𪨰
 qciaio	qu1	瞿
@@ -12440,8 +12451,7 @@ ttviav	ti4	肆
 ttvoao	ti4	趯
 ttvuoa	ti4	达
 ttvvoi	ti4	替
-tu	tang3	躺
-tu	tang4	躺
+tu	tui3	腿
 tv	ta1	太
 tv	tai4	太
 tv	tai5	太
@@ -12833,8 +12843,7 @@ wnvuvi	wai1	歪
 wnvuvv	wang1	尪
 wnvvvi	wang1	匡
 wnvvvi	wang5	枉
-wo	wei2	为
-wo	wei4	为
+wo	wan2	完
 wp	wen4	⽂㡈㼂䎹䎽䘇䠺䭡問妏彣抆揾搵攵渂紋絻聞脕莬藴醖顐鼤𠀋𠍒𠐢𠳅𠼋𢪖𣙎𣶌𤛁𤪭𥃮𥗑𥹢𦔴𦔵𦕁𦕌𦖫𦦯𦻲𧚇𧢈𨟸𨮆𨯜𨸩𪞙𪣢𪶸𪷡𫍋𫔻𫱚𬛖免免
 wp	wo4	㓇㠗㠛㱧䀑䁊䁷䇶䠎䩊䪝䮸仴噁媉嬒捾擭枂楃濣焥瓁瞃矆矱腛臒臥艧蒦踠雘齷龏𠦷𠿟𡎔𢄰𣁳𣂽𣅁𣵽𣹠𤃖𤆏𤡓𤷧𤻌𥄗𥇄𥈰𥪍𦟿𦤨𦥆𦧌𦮮𦯏𦰖𦰚𦳹𦷵𧛐𧤒𧤜𧥋𨀏𨂙𨄜𨋼𨌝𩅵𩈱𩐦𩖅𩟓𩣵𩷯𩸡𩸶𪁕𪁾𪎤𪑱𪢅𪣡𪵓𪶇𬔞𬳸𭈌𮳚𲄵𲠓瘟
 wpaaov	wen4	纹
@@ -13931,8 +13940,7 @@ y;vuao	you3	友
 y;vuuu	you3	有
 y;vvia	you3	槱
 y;vvvi	you2	聱
-ya	ye3	也
-ya	yi2	也
+ya	yi3	以
 yb	yi1	⼀⼁⾐〡㐆㙠㛄㥋㳖㼢㾨㿲䃜䉗䒾䔱䚷䝝䧇䪰䫏䫑䫯丨乊億吚壱夁嫛嬄嶬弌弬悘戲撎檥檹殹毉渏溰瑿畩禕稦籎蛜衤褘詑譩辷郼醫銥鎄陭鷖鹥黳鿀𠁼𠂣𠅃𠆹𠇜𠈽𠍳𠍼𠎞𠜧𠜰𠤒𠤪𠰄𠲔𠲖𠵱𠶷𠿣𡄵𡇶𡔹𡔾𡕄𡕋𡕌𡕍𡘵𡛂𡜬𡤖𡤵𡭕𡰴𡼭𢉬𢊘𢍾𢒃𢙠𢣉𢤏𢦕𢨮𢯇𢯎𢱼𢻩𢼘𣀬𣁒𣄩𣄫𣌪𣎶𣐿𣘦𣚂𣢷𣢺𣲫𣺈𣿾𤅮𤏈𤡬𤣹𤧕𤧧𤿡𥀴𥏏𥔴𥟏𥯎𥷊𦂹𦑄𦒭𦭇𦯴𦲤𦷧𦸒𧉅𧊰𧙿𧛀𧜤𧫦𧮒𨢒𨧚𨯍𨹪𩒂𩔽𩕲𩥯𩬿𩮵𩮾𩯗𩻭𪀰𪁚𪇣𪈨𪈬𪐚𪐭𪑁𪘬𪨍𪬫𪭉𪮯𪳮𪷼𪾼𫀊𫌻𫍙𫑁𫑝𫖐𫜢𫞫𫥃𬃪𬉀𬍠𬗑𬡅𬬅𬹶𭌣𭟿𮡶衣𰁤𰜟𰜸𱖨𲜈
 yb	yi5	弬
 ybaiav	yi1	洢
@@ -14040,12 +14048,15 @@ ydauov	yu2	娱
 ydauvi	ya3	娅
 ydauvu	yu3	妪
 ydavuv	ya2	涯
+ydiaai	yu2	髃
 ydiaao	yong3	蛹
+ydiaav	ya2	蚜
 ydiaia	yu2	嵎髃
 ydiaiv	yu2	嵛蜍蝓
 ydiaoa	yong2	遇
 ydiaoa	yu2	愚
 ydiaoi	yong3	俑
+ydiauv	ya2	睚
 ydiava	ya2	岈蚜
 ydiava	yu3	屿
 ydiavi	yu3	圄峿
@@ -14140,6 +14151,7 @@ ydvovu	ya2	堐
 ydvovv	yu2	圩雩
 ydvvaa	yu2	亏
 ydvvai	yu2	邘
+ydvvav	ya2	玡
 ydvvia	yu2	盂
 ydvvia	yu3	梧
 ydvvii	yu2	于
@@ -14261,6 +14273,7 @@ yfaavu	yuan2	𫘪
 yfaiiv	yan2	阽
 yfaioa	yuan2	陨
 yfaivo	yan3	渰
+yfaivu	yan3	罨
 yfaivv	yuan2	阮
 yfaooa	yan3	演
 yfaoua	yuan2	允
@@ -14283,6 +14296,7 @@ yfiaoa	yuan2	圆
 yfiaoo	yuan3	畹
 yfiaui	yan2	蜒
 yfiauo	yan3	𪩘
+yfiauv	yuan2	螈
 yfiavo	yan3	蝘
 yfiavu	yan2	岩
 yfiavu	yan3	罨
@@ -14345,6 +14359,7 @@ yfvovi	yan3	墕
 yfvovo	yuan2	垣
 yfvovu	yan3	埯
 yfvovu	yuan2	塬
+yfvuai	yan3	黡
 yfvuav	yan2	檐
 yfvuia	yan3	厣奄黡
 yfvuiv	yan2	梴
@@ -14491,6 +14506,7 @@ ykaiao	ying2	泂
 ykaiao	ying3	泂
 ykaiio	ying2	溁滢潆
 ykaioa	yun3	陨
+ykaioi	ying2	潆
 ykaiua	yin3	隐
 ykaoao	yun2	涢
 ykaoao	yun3	涢
@@ -15040,8 +15056,8 @@ ytvuvo	yi4	殪
 ytvuvv	yi4	医
 ytvv	yi4	一
 ytvvao	yi4	杙
-yu	yong4	用
-yu	yong5	用
+yu	yue4	月
+yu	yue5	月
 yv	yao1	要
 yv	yao3	要
 yv	yao4	要

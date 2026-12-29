@@ -310,6 +310,7 @@ export function supportsStructuralAbbreviations(
 export function directOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [word: string, code: string]> {
+	if (id === "liudao") return [];
 	if (id === "qingyun") {
 		return [
 			["了", "a"],

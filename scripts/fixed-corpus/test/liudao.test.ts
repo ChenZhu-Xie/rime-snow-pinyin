@@ -7,6 +7,7 @@ import { rootPath } from "../../lib/paths";
 import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
 import {
 	pronunciationCodes,
+	directOutputCodes,
 	suffixOutputCodes,
 	initialPairCodes,
 } from "../../lib/benchmark-schemes";
@@ -90,6 +91,7 @@ test("分号斜线可作首码和韵码，五辅往返保持 42310", () => {
 		"speller/alphabet",
 	) as string;
 	for (const key of ";/:?") assert.ok(alphabet.includes(key));
+	assert.deepEqual(directOutputCodes("liudao"), []);
 	assert.deepEqual(suffixOutputCodes("liudao"), []);
 	const punct = schemaSetting(
 		"snow_liudao.schema.yaml",
@@ -179,10 +181,15 @@ test("标准词码与 Shift 符号补韵都保留纯形辅路由", () => {
 		"Shift 补韵后续写声母不能被当成标点顶屏",
 	);
 	assert.equal(ruleFor(";?", "b"), undefined);
-	assert.deepEqual(
-		schemaSetting("snow_liudao.schema.yaml", "single_shape_swaps"),
-		[],
-	);
+});
+
+test("柳道独立分配一简、声辅和同码竞争简词", () => {
+	assert.equal(audit.characters.ya, "以");
+	assert.equal(audit.words.wai, "无限");
+	assert.equal(audit.words.rau, "让她");
+	const fixed = read("snow_liudao.fixed.txt");
+	assert.match(fixed, /^d\t的$/mu);
+	assert.match(fixed, /^l\t了$/mu);
 });
 
 test("发布包、30 键桌面图与 28 键移动皮肤完整覆盖柳道键域", () => {

@@ -5,6 +5,7 @@ import { bracketCoveredUpperWords } from "./lib/bracket-shortcuts";
 import { cheaperDirectWords } from "./lib/direct-shortcuts";
 import {
 	isLiandaoSbbWord,
+	isLiudaoSbbWord,
 	isCurrentGeneralFixedWord,
 	isGeneralFixedWord,
 } from "./lib/fixed-vocabulary";
@@ -211,9 +212,11 @@ export function analyzeSchemaSbb(
 	const whitelistCheck =
 		schema === "snow_liandao"
 			? isLiandaoSbbWord
-			: isCurrent
-				? isCurrentGeneralFixedWord
-				: isGeneralFixedWord;
+			: schema === "snow_liudao"
+				? isLiudaoSbbWord
+				: isCurrent
+					? isCurrentGeneralFixedWord
+					: isGeneralFixedWord;
 
 	// 构建标准四码桶（同时包含二字词 SRSR 与四字词 SSSS，用于识别次选压制及同桶高价值竞品）。
 	const stdBuckets = new Map<string, Map<string, BucketEntry>>();

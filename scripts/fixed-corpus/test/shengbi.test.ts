@@ -90,7 +90,7 @@ for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
 	readings.set(word, values);
 }
 for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
-	(scheme) => scheme.capacity === "21x21",
+	(scheme) => scheme.capacity === "21x21" || scheme.capacity === "23x23",
 )) {
 	const rows = new Map(
 		read(scheme.fixedFile)
@@ -102,7 +102,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			}),
 	);
 	const data = audit.schemas[scheme.schemaId];
-	test(`${scheme.schemaId}：105 个声辅字覆盖真实声母与本槽形辅、调辅或首笔，和一简字、长码固顶无重复`, () => {
+	test(`${scheme.schemaId}：声辅字覆盖真实声母与本槽形辅、调辅或首笔，和一简字、长码固顶无重复`, () => {
 		const ones = new Set(
 			[...rows]
 				.filter(([code]) => code.length === 1)
@@ -113,8 +113,9 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			"speller/algebra",
 			{ derive: false },
 		);
-		assert.equal(Object.keys(data.characters).length, 105);
-		assert.equal(new Set(Object.values(data.characters)).size, 105);
+		const expected = scheme.capacity === "23x23" ? 114 : 105;
+		assert.equal(Object.keys(data.characters).length, expected);
+		assert.equal(new Set(Object.values(data.characters)).size, expected);
 		const digits: Record<string, string> = {
 			v: "1",
 			i: "2",

@@ -195,6 +195,7 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 
 for (const [schemaId, schemeId, count] of [
 	["snow_liandao", "liandao", 25],
+	["snow_liudao", "liudao", 21],
 	["snow_landao", "oc21-shape", 42],
 	["snow_jiandao", "classic-shape", 38],
 	["snow_hedao", "rc26-shape", 41],

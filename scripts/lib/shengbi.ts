@@ -25,6 +25,7 @@ import {
 	isCoreFixedCharacter,
 	isLiandaoInitialPair,
 	isLiandaoSbbWord,
+	isLiudaoSbbWord,
 	isExcludedShortcutCharacter,
 	isGeneralFixedWord,
 	isCurrentGeneralFixedWord,
@@ -604,8 +605,13 @@ export function migrateShengbiFixed(
 	if (current) {
 		const composed = cheaperDirectWords(new Map([...ones, ...shengbi]), 3);
 		const liandao = schema === "snow_liandao";
-		const eligible = liandao ? isLiandaoSbbWord : isCurrentGeneralFixedWord;
-		const pairs = liandao ? allWords : words;
+		const liudao = schema === "snow_liudao";
+		const eligible = liandao
+			? isLiandaoSbbWord
+			: liudao
+				? isLiudaoSbbWord
+				: isCurrentGeneralFixedWord;
+		const pairs = liandao || liudao ? allWords : words;
 		if (liandao) {
 			// 声辅可以由下一声母顶出，后接一简字的组合无需另占声辅辅。
 			for (const left of shengbi.values())

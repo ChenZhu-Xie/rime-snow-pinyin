@@ -77,7 +77,7 @@ bau	比如	3
 bav	不敢	3
 bia	并且	3
 bii	毕业	3
-bio	包含	3
+bio	不但	3
 biu	包括	3
 biv	不会	3
 boa	保证	3
@@ -85,11 +85,11 @@ boi	标题	3
 boo	表情	3
 bou	不断	3
 bov	标准	3
-bua	不用	3
+bua	不够	3
 bui	本身	3
 buo	部分	3
 buu	必须	3
-buv	不知	3
+buv	不管	3
 bva	比较	3
 bvi	不过	3
 bvo	不可	3
@@ -187,7 +187,7 @@ fio	非常	3
 fiu	附件	3
 fiv	方便	3
 foa	分别	3
-foi	房间	3
+foi	反映	3
 foo	方案	3
 fou	分类	3
 fov	分享	3
@@ -302,7 +302,7 @@ jia	结果	3
 jii	假若	3
 jio	经常	3
 jiu	就像	3
-jiv	就会	3
+jiv	即使	3
 jj	积极	3
 jja	即将	3
 jji	拒绝	3
@@ -320,7 +320,7 @@ juo	解释	3
 juu	进行	3
 juv	尽管	3
 jva	计划	3
-jvi	经过	3
+jvi	及其	3
 jvo	即可	3
 jvu	价格	3
 jvv	今天	3
@@ -488,7 +488,7 @@ r/v	瑞安	3
 raa	容纳	3
 rai	日子	3
 rao	乳液	3
-rau	容忍	3
+rau	让她	3
 rav	认清	3
 rg	让给	3
 rga	绕过	3
@@ -585,7 +585,7 @@ w;o	误差	3
 w;u	往常	3
 w;v	王朝	3
 waa	网络	3
-wai	尾巴	3
+wai	无限	3
 wao	未能	3
 wau	我没	3
 wav	无法	3

@@ -181,6 +181,10 @@ function oneKeyReferences(
 		1,
 		[],
 		schemaOneKeyOverrides(schema),
+		undefined,
+		undefined,
+		// 柳道的分号和斜杠编码声韵，「的」「了」按本读音权重竞争一简。
+		schema !== "snow_liudao",
 	);
 }
 

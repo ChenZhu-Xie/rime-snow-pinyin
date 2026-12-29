@@ -44,6 +44,13 @@ const oneKeyBySchema: Readonly<
 const shengbiBySchema: Readonly<
 	Record<string, ReadonlyArray<readonly [string, string]>>
 > = {
+	snow_liudao: [
+		["ya", "以"],
+		["yu", "月"],
+		["gu", "够"],
+		["tu", "腿"],
+		["wo", "完"],
+	],
 	snow_landao: [
 		["pa", "除"],
 		["tu", "特"],

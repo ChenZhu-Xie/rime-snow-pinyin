@@ -57,6 +57,12 @@ export function countBenchmarkKeys(
 				press(selection[1] ? `Candidate${selection[2]}` : selection[2]);
 				result.selections++;
 				i += selection[0].length - 1;
+			} else if (
+				char === ":" ||
+				(char === "?" && !/[A-Z]/u.test(code[i + 1] ?? ""))
+			) {
+				press("Shift");
+				press(char === ":" ? ";" : "/");
 			} else if (char === "⇧" || char === "?") {
 				if (!/[A-Z]/u.test(code[i + 1] ?? ""))
 					throw new Error(`无效 Shift 标记：${code}`);

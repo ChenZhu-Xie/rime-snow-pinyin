@@ -76,7 +76,7 @@ cs	草
 ct	次
 cy	采
 cz	催
-d	都
+d	的
 d/	丢
 d;	抖
 db	滴
@@ -88,7 +88,7 @@ dh	挡
 dj	堵
 dk	躲
 dl	等
-dm	蹲
+dm	多
 dn	当
 dp	定
 dq	队
@@ -149,7 +149,7 @@ gl	隔
 gm	根
 gn	该
 gp	过
-gq	贵
+gq	各
 gr	干
 gs	搞
 gw	故
@@ -220,12 +220,12 @@ kw	住
 kx	招
 ky	撞
 kz	着
-l	来
+l	了
 l/	溜
 l;	留
 ld	俩
 le	绿
-lf	蓝
+lf	连
 lg	离
 lh	两
 lk	零 0
@@ -357,7 +357,7 @@ td	塔
 te	痛
 tf	谈
 tg	提
-th	台
+th	躺
 tj	图
 tk	挺
 tl	疼
@@ -380,7 +380,7 @@ wf	玩
 wh	网
 wj	五 5
 wk	文
-wl	唯
+wl	为
 wm	温
 wn	歪
 wp	问
@@ -410,12 +410,12 @@ y/	优
 y;	油
 yb	一 1
 yd	与
-ye	遇
+ye	用
 yf	远
 yg	已
 yh	阳
 yk	云
-yl	耶
+yl	也
 ym	哟
 yn	烟
 yp	又
@@ -466,7 +466,6 @@ dno	呆
 dtu	第
 dwo	度
 dyu	戴
-dzu	的
 ecu	杀
 edo	啥
 ela	水
@@ -474,7 +473,7 @@ epu	受
 eyi	帅
 fzo	疯
 gfu	管
-gpu	够
+gqi	贵
 gqo	跪
 gzv	哥
 hhv	黄
@@ -492,7 +491,6 @@ l;v	楼
 lco	啦
 lra	练
 lsv	聊
-lza	了
 mca	妈
 mfo	蛮
 mli	萌
@@ -508,8 +506,7 @@ rpa	弱
 sdo	咯
 snv	三 3
 tjo	吐
-tlu	腿
-wfo	完
+wfo	晚
 wjo	唔
 wmo	喔
 wzu	微
@@ -518,10 +515,9 @@ xkv	型
 xmo	心
 ydv	于
 yfv	元
-yga	以
 yho	养
+ylv	耶
 ymo	晕
-yqu	月
 zdo	咋
 # 二简词
 b/	别啊
@@ -741,7 +737,7 @@ bav	不敢
 bi	把
 bia	并且
 bii	毕业
-bio	包含
+bio	不但
 biu	包括
 biv	不会
 bo	被
@@ -751,11 +747,11 @@ boo	表情
 bou	不断
 bov	标准
 bu	白
-bua	不用
+bua	不够
 bui	本身
 buo	部分
 buu	必须
-buv	不知
+buv	不管
 bv	比
 bva	比较
 bvi	不过
@@ -810,7 +806,7 @@ doi	当时
 doo	大家
 dou	当前
 dov	地方
-du	多
+du	都
 dua	当然
 dui	独自
 duo	电脑
@@ -866,7 +862,7 @@ fiu	附件
 fiv	方便
 fo	放
 foa	分别
-foi	房间
+foi	反映
 foo	方案
 fou	分类
 fov	分享
@@ -900,7 +896,7 @@ goi	关闭
 goo	感觉
 gou	更为
 gov	改变
-gu	各
+gu	够
 gua	更多
 gui	各自
 guo	感受
@@ -953,7 +949,7 @@ jia	结果
 jii	假若
 jio	经常
 jiu	就像
-jiv	就会
+jiv	即使
 jo	将
 joa	建议
 joi	尽量
@@ -968,7 +964,7 @@ juu	进行
 juv	尽管
 jv	进
 jva	计划
-jvi	经过
+jvi	及其
 jvo	即可
 jvu	价格
 jvv	今天
@@ -1026,7 +1022,7 @@ lui	来自
 luo	两者
 luu	略微
 luv	礼物
-lv	连
+lv	来
 lva	来到
 lvi	留下
 lvo	立场
@@ -1156,7 +1152,7 @@ ra	如
 raa	容纳
 rai	日子
 rao	乳液
-rau	容忍
+rau	让她
 rav	认清
 ri	若
 ria	如果
@@ -1230,7 +1226,7 @@ toi	同时
 too	同学
 tou	提前
 tov	提高
-tu	躺
+tu	腿
 tua	突然
 tui	图片
 tuo	投入
@@ -1244,7 +1240,7 @@ tvu	特殊
 tvv	同理
 wa	尾
 waa	网络
-wai	尾巴
+wai	无限
 wao	未能
 wau	我没
 wav	无法
@@ -1254,7 +1250,7 @@ wii	问候
 wio	我们
 wiu	文件
 wiv	完全
-wo	为
+wo	完
 woa	无论
 woi	问题
 woo	文字
@@ -1302,7 +1298,7 @@ xvi	需要
 xvo	学校
 xvu	现在
 xvv	显示
-ya	也
+ya	以
 yaa	已经
 yai	样子
 yao	原则
@@ -1320,7 +1316,7 @@ yoi	一旦
 yoo	一定
 you	因为
 yov	一次
-yu	用
+yu	月
 yua	以及
 yui	一段
 yuo	一直

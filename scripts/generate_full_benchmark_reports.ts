@@ -79,7 +79,7 @@ interface SingleCharacterFirstChoiceAudit {
 }
 
 function countUpper(str: string): number {
-	return [...str].filter((c) => /[A-Z]/u.test(c)).length;
+	return [...str].filter((c) => /[A-Z:?]/u.test(c)).length;
 }
 
 function compareAlternative(a: Alternative, b: Alternative) {
@@ -201,7 +201,7 @@ export function buildAlternatives(
 			(alternative.source === "结构略码" || alternative.source === "尾字键")
 		) {
 			const input = alternative.displayCode
-				.replace(/[⇧?]/gu, "")
+				.replace(/⇧|\?(?=[A-Z])/gu, "")
 				.replace(/\[([1-9])\]/gu, "$1");
 			if (commitOracle(input) !== alternative.word) return;
 		}
@@ -212,7 +212,7 @@ export function buildAlternatives(
 			alternative.source !== "大写连接"
 		) {
 			const input = alternative.displayCode
-				.replace(/[⇧?]/gu, "")
+				.replace(/⇧|\?(?=[A-Z])/gu, "")
 				.replace(/\[([0-9])\]/gu, "$1");
 			const committed = commitOracle(input);
 			if (committed === alternative.word)

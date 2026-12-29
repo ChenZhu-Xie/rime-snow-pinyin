@@ -41,6 +41,16 @@ deploy:
       - send: "/;{BackSpace};"
         assert: ((cand[1] and cand[1].text) == "偶" and commit == nil) or error(probe())
       # 一简、声辅、声辅辅、声声、声声辅各一例，全部来自柳道独立分配。
+      - send: d
+        assert: (cand[1] and cand[1].text) == "的"
+      - send: "l "
+        assert: commit == "了"
+      - send: ";hoiuv"
+        assert: (cand[1] and cand[1].text) == "𬬮"
+      - send: ";hiouv"
+        assert: (cand[1] and cand[1].text) == "氅" and has("𬬮")
+      - send: wai
+        assert: (cand[1] and cand[1].text) == "无限"
       - send: ";"
         assert: (cand[1] and cand[1].text) == "吃"
       - send: ";a"

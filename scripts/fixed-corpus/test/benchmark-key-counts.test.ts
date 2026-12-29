@@ -73,3 +73,11 @@ test("功能键独立计次，选重括号不计，左右书名号的 Shift 不�
 		result.keys,
 	);
 });
+
+test("柳道补韵按 Shift 加分号或斜线计费，保留旧式大写标记", () => {
+	const result = countBenchmarkKeys(["l:ddv", "tkjkK?", "?A"]);
+	assert.equal(result.keys, 16);
+	assert.equal(result.shifts, 4);
+	assert.equal(result.frequencies[";"], 1);
+	assert.equal(result.frequencies["/"], 1);
+});
