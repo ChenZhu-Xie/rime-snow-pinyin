@@ -229,6 +229,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 			["rc26-shape", "12/12/24"],
 			["rc26-tone", "21/12/21"],
 			["liandao", "21/231/41"],
+			["liudao", "21/231/41"],
 			["huandao", "21/12/42"],
 		],
 	);

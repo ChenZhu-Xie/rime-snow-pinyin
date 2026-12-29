@@ -82,7 +82,7 @@ export function selectCurrentCharacters(
 	type Choice = ReturnType<typeof currentCharacterCandidates>[number];
 	const pools = new Map<string, Choice[]>();
 	for (const choice of currentCharacterCandidates(algebra, length === 2)) {
-		if (!/^[a-z]{2,3}$/u.test(choice.sound)) continue;
+		if (!/^[a-z;/]{2,3}$/u.test(choice.sound)) continue;
 		if (length === 2 && isExcludedShortcutCharacter(choice.word)) continue;
 		const code = choice.sound.slice(0, length);
 		if (locked.has(code)) continue;
@@ -104,7 +104,7 @@ export function selectCurrentCharacters(
 				sound = algebra.apply(reading);
 				sounds.set(reading, sound);
 			}
-			if (!/^[a-z]{2,3}$/u.test(sound)) continue;
+			if (!/^[a-z;/]{2,3}$/u.test(sound)) continue;
 			const code = sound.slice(0, 2);
 			if (entry.weight > 2) {
 				highWeightCodes.add(code);

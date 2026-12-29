@@ -162,6 +162,7 @@ test("公共用户词典按发布方案全名保留唯一的带调词条", () =>
 		["冰雪鹤拼", "he4 pin1"],
 		["冰雪鹤道", "he4 dao4"],
 		["冰雪莲道", "lian2 dao4"],
+		["冰雪柳道", "liu3 dao4"],
 		["冰雪鹮道", "huan2 dao4"],
 	]);
 	const entries = read("snow_pinyin.user.dict.yaml").split(/\r?\n/u);
@@ -1356,7 +1357,7 @@ test("Three-Code and KeyTao reserve uppercase finals for three-or-more-character
 	const translator = read("lua/snow/table_like.lua");
 	assert.match(
 		translator,
-		/sound_input:gmatch\("\[bpmfdtnlgkhjqxzcsrywe\]\[A-Z\]\?"\)/u,
+		/sound_input:gmatch\("\[bpmfdtnlgkhjqxzcsrywe;\/\]\[A-Z:\?\]\?"\)/u,
 	);
 	assert.match(translator, /local initial_count = #groups/u);
 });

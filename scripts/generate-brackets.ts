@@ -17,6 +17,7 @@ export const bracketSchemas: Record<string, BenchmarkSchemeId> = {
 	snow_landao: "oc21-shape",
 	snow_lanpin: "oc21-tone",
 	snow_liandao: "liandao",
+	snow_liudao: "liudao",
 	snow_jiandao: "classic-shape",
 	snow_sanpin: "classic-tone",
 };

@@ -20,10 +20,14 @@ test("五套 21×21 声辅辅自由候选索引覆盖 525 槽、按 2→3→4 �
 			assert.equal(actual, generateSbbBucketText(schema), `${rel} 未同步`);
 		}
 		const lines = actual.trimEnd().split("\n");
-		assert.equal(lines.length, 525, `${schema} 应有 525 槽`);
+		assert.equal(
+			lines.length,
+			schema === "snow_liudao" ? 575 : 525,
+			`${schema} 应有 525 槽`,
+		);
 		for (const line of lines) {
 			const [code, rest] = line.split("\t");
-			assert.match(code, /^[bpmfdtnlgkhjqxzcsrywe][aviuo]{2}$/u);
+			assert.match(code, /^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]{2}$/u);
 			const words = rest.split(" ");
 			assert.ok(
 				words.length >= 1 && words.length <= SBB_BUCKET_LIMIT,

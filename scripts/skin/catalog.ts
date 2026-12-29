@@ -1,6 +1,6 @@
 import { jiandao, qpkr, qwerty, qwrt, shufu } from "./layouts";
 import type { KeyboardCollection } from "./types";
-import { huandaoToned, liandaoToned } from "./toned-layouts";
+import { huandaoToned, liandaoToned, liudaoToned } from "./toned-layouts";
 
 const general = {
 	colorful: false,
@@ -71,6 +71,21 @@ export const skinCatalog: {
 				colorful: true,
 				label: true,
 				keyInfos: liandaoToned,
+				specialCharacters: "avuio",
+			},
+			alphabetic: general,
+			numeric: symbols,
+			symbolic: symbols,
+		},
+	},
+	{
+		id: "snow_liudao35",
+		name: "柳道七列・韵调对齐",
+		keyboards: {
+			pinyin: {
+				colorful: true,
+				label: true,
+				keyInfos: liudaoToned,
 				specialCharacters: "avuio",
 			},
 			alphabetic: general,

@@ -5,6 +5,7 @@ const keymapRows = [
 	[
 		["snow_sipin", "四拼"],
 		["snow_liandao", "莲道"],
+		["snow_liudao", "柳道"],
 		["snow_huandao", "鹮道"],
 	],
 	[
@@ -43,7 +44,7 @@ export function withKeymaps(keyboards: KeyboardCollection): KeyboardCollection {
 						action: `!keymap_${id}`,
 						label: name,
 						image: `cover_${id}`,
-						width: "1/3",
+						width: `1/${row.length}`,
 					})),
 				),
 				[

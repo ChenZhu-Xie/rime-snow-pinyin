@@ -21,6 +21,7 @@ export const EXTRA_SCHEMAS = [
 	"snow_hepin",
 	"snow_hedao",
 	"snow_liandao",
+	"snow_liudao",
 	"snow_huandao",
 ];
 export const HELPER_FILES = [

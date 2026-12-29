@@ -8,6 +8,7 @@ const auditAll = JSON.parse(
 
 const names: Record<string, string> = {
 	snow_liandao: "冰雪莲道",
+	snow_liudao: "冰雪柳道",
 	snow_landao: "冰雪兰道",
 	snow_lanpin: "冰雪兰拼",
 };
@@ -23,7 +24,12 @@ function save(relative: string, output: string) {
 	else writeFileSync(path, output);
 }
 
-for (const schema of ["snow_liandao", "snow_landao", "snow_lanpin"] as const) {
+for (const schema of [
+	"snow_liandao",
+	"snow_landao",
+	"snow_lanpin",
+	"snow_liudao",
+] as const) {
 	const audit = auditAll[schema];
 	const pairs: Record<string, string> | undefined = audit?.initialPairs;
 	assert.ok(

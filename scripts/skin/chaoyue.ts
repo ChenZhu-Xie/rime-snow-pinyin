@@ -685,9 +685,9 @@ export function generateChaoyueSkin(
 		dump(
 			{
 				name,
-				author: `谭淞宸；ChenZhu-Xie${/^snow_(liandao|huandao)35$/.test(id) ? "；七列排布参考 DSH" : ""}`,
+				author: `谭淞宸；ChenZhu-Xie${/^snow_(liandao|huandao|liudao)35$/.test(id) ? "；七列排布参考 DSH" : ""}`,
 				version: VERSION,
-				description: "冰雪拼音鸿蒙超越主题，含九宫格及九张键位图",
+				description: "冰雪拼音鸿蒙超越主题，含九宫格及十张键位图",
 				preview: "res/demo-light.png",
 				url: releaseSourceUrl(),
 			},
@@ -720,7 +720,7 @@ export function writeChaoyueBundle(
 	}
 	if (!skins.length) throw new Error("超越皮肤合集不能为空");
 	archives["使用说明.txt"] = strToU8(
-		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n顶部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、九张完整键位图和七张大写键详情图。九宫格下方「选单·固顶」打开方案选单，再选「方案选项」即可导入／导出并查看结果与路径；长按或上滑顶部「设置」也可进入。冰雪莲道与冰雪鹮道各有一款七列韵调对齐布局。\n\n静态检查已覆盖九款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
+		"冰雪拼音 · 鸿蒙超越皮肤合集\n\n解压本合集，选择其中一份 snow_*.zip，在超越输入法的「主题」导入入口安装并选择该主题。请按所用输入方案选择合适的布局；无刻版仅隐藏键面文字。方案需另行安装 snow-pinyin-chaoyue.zip，本合集不包含方案或词典。\n\n顶部「键位图」进入九宫格；点击卡片查看单图，点击大图回到九宫格，下滑依次查看大写键详情页、返回完整图，上滑或点「中文」回到主键盘。各款均带亮暗配色、九宫格、十张完整键位图和七张大写键详情图。九宫格下方「选单·固顶」打开方案选单，再选「方案选项」即可导入／导出并查看结果与路径；长按或上滑顶部「设置」也可进入。冰雪莲道、冰雪柳道与冰雪鹮道各有一款七列韵调对齐布局。\n\n静态检查已覆盖十款主题的 ZIP 结构、引用、图片、导航及 Rime 按键动作；实际主题导入、图片显示、上下滑动、大小写、标点顶屏及亮暗切换仍需在鸿蒙超越真机确认。\n",
 	);
 	const archive = pack(archives, 0);
 	const path = join(prefix, "snow-pinyin-skins-chaoyue.zip");
@@ -747,7 +747,7 @@ export function writeChaoyueBundle(
 		.join("");
 	writeFileSync(
 		join(prefix, "preview.html"),
-		`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冰雪拼音 · 鸿蒙超越皮肤预览</title><style>body{font:16px system-ui;margin:24px auto;max-width:1150px;padding:0 16px;background:#f4f5f7;color:#263345}h1{font-size:26px}section{background:white;border-radius:16px;padding:16px;margin:20px 0}.pair{display:flex;gap:12px;flex-wrap:wrap}.pair img{width:calc(50% - 6px);height:auto;object-fit:contain;align-self:start}img{max-width:100%}a{color:#225aa0}@media(max-width:650px){.pair img{width:100%}}</style><h1>冰雪拼音 · 鸿蒙超越皮肤</h1><p>九款布局，亮暗配色，每款均含九宫格和九张键位图。此页为生成配置的设计预览，实际显示与交互仍需超越真机验收。</p><p><a href="snow-pinyin-skins-chaoyue.zip">下载全部主题</a></p><section><h2>九宫格与单图页</h2><div class="pair"><img src="keymaps-preview.png" alt="键位图九宫格"><img src="keymap-preview.png" alt="冰雪四拼键位图"></div></section>${cards}</html>`,
+		`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冰雪拼音 · 鸿蒙超越皮肤预览</title><style>body{font:16px system-ui;margin:24px auto;max-width:1150px;padding:0 16px;background:#f4f5f7;color:#263345}h1{font-size:26px}section{background:white;border-radius:16px;padding:16px;margin:20px 0}.pair{display:flex;gap:12px;flex-wrap:wrap}.pair img{width:calc(50% - 6px);height:auto;object-fit:contain;align-self:start}img{max-width:100%}a{color:#225aa0}@media(max-width:650px){.pair img{width:100%}}</style><h1>冰雪拼音 · 鸿蒙超越皮肤</h1><p>十款布局，亮暗配色，每款均含九宫格和十张键位图。此页为生成配置的设计预览，实际显示与交互仍需超越真机验收。</p><p><a href="snow-pinyin-skins-chaoyue.zip">下载全部主题</a></p><section><h2>九宫格与单图页</h2><div class="pair"><img src="keymaps-preview.png" alt="键位图九宫格"><img src="keymap-preview.png" alt="冰雪四拼键位图"></div></section>${cards}</html>`,
 		"utf8",
 	);
 	return { path, archive };

@@ -26,13 +26,17 @@ const audit = JSON.parse(read("config/shengbi-shortcuts.json")) as {
 
 test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空槽保持空置", () => {
 	for (const [schema, data] of Object.entries(audit.schemas)) {
-		assert.equal(Object.keys(data.characters).length, 105, schema);
+		assert.equal(
+			Object.keys(data.characters).length,
+			schema === "snow_liudao" ? 114 : 105,
+			schema,
+		);
 		assert.equal(
 			new Set(data.vacantWordCodes).size,
 			data.vacantWordCodes.length,
 		);
 		for (const code of data.vacantWordCodes) {
-			assert.match(code, /^[bpmfdtnlgkhjqxzcsrywe][aiouv]{2}$/u);
+			assert.match(code, /^[bpmfdtnlgkhjqxzcsrywe;/][aiouv]{2}$/u);
 			assert.equal(data.words[code], undefined, `${schema}: ${code}`);
 			assert.equal(
 				data.fallbackCharacters[code],
@@ -44,7 +48,7 @@ test("五套 21×21 的 630 区按真实可用词分配；联合去重后的空�
 			Object.keys(data.words).length +
 				Object.keys(data.fallbackCharacters).length +
 				data.vacantWordCodes.length,
-			525,
+			schema === "snow_liudao" ? 575 : 525,
 			schema,
 		);
 	}
@@ -168,7 +172,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES.filter(
 			Object.keys(data.words).length +
 				Object.keys(data.fallbackCharacters).length +
 				data.vacantWordCodes.length,
-			525,
+			scheme.schemaId === "snow_liudao" ? 575 : 525,
 		);
 		assert.equal(
 			new Set(Object.values(data.words)).size,

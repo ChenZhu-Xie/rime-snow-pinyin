@@ -6,9 +6,9 @@ local snow = require "snow.snow"
 
 local translator = {}
 
-local INITIAL_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe]$"
+local INITIAL_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/]$"
 local AUX2_PATTERN = "^[aviuo][aviuo]$"
-local TONE_SBB_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$"
+local TONE_SBB_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$"
 
 ---@class SbbCandidatesEnv: Env
 ---@field schema_id string

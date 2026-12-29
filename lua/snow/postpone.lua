@@ -43,7 +43,7 @@ function filter.init(env)
       env.user_dict = snow.get_db(env.user_dict_name)
     end
     env.hard_short_codes, _, env.short_state = short_character.load_codes(env)
-    if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
+    if (id == "snow_liandao" or id == "snow_liudao") or id == "snow_landao" or id == "snow_lanpin" then
       env.shortcut_owners = shortcut_priority.load(id)
     end
   end

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       schema:
-        description: 单个 schema_id；21x21 测五套 630，double 测八套双拼，sbs 测三套 21×26，current 测六套现行双拼（留空完整门禁）
+        description: 单个 schema_id；21x21 测五套 630，double 测九套双拼，sbs 测三套 21×26，current 测七套现行双拼（留空完整门禁）
         type: string
         default: ""
       case:
@@ -32,7 +32,7 @@ jobs:
   latency:
     name: 按键反馈统一延迟预算
     runs-on: ubuntu-24.04
-    # 十一方案串行部署及 200 轮采样需预留构建与慢宿主机余量；逐键延迟预算不变。
+    # 十二方案串行部署及 200 轮采样需预留构建与慢宿主机余量；逐键延迟预算不变。
     timeout-minutes: 45
     steps:
       - name: 获取方案代码
@@ -85,13 +85,13 @@ jobs:
             args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测五套 21×21 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = double ]; then
-            args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测八套双拼的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = sbs ]; then
             args=(snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测三套 21×26 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = current ]; then
-            args=(snow_landao snow_lanpin snow_liandao snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行验证六套现行双拼的指定场景，统一预算不变。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ -n "$TARGET_SCHEMA" ]; then
             args=("$TARGET_SCHEMA" --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)

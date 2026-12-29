@@ -39,7 +39,7 @@ function filter.init(env)
   env.short_codes, env.abb_codes, env.short_state = filter.load_codes(env)
   env.profile = profile.enabled("SNOW_SHORT_PROFILE")
   local id = schema and schema.schema_id
-  if id == "snow_liandao" or id == "snow_landao" or id == "snow_lanpin" then
+  if (id == "snow_liandao" or id == "snow_liudao") or id == "snow_landao" or id == "snow_lanpin" then
     env.shortcut_owners = shortcut_priority.load(id)
   end
 end
@@ -65,7 +65,7 @@ function filter.needs_postponing(candidate, input, context, short_codes, postpon
   end
   -- 某词升格到更短的 2 码声辅槽（如 di→大幅）后，在 3 码声辅辅槽（dia）自动让位，
   -- 让被释放的 3 码槽自然顶出下一位高频候补词。
-  local is_abb_input = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+  local is_abb_input = input:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$") ~= nil
   if code:len() == 2 and text_len and text_len >= 2 and text_len <= 4 and is_abb_input then
     return true
   end
@@ -113,7 +113,7 @@ function filter.func(translation, env)
   env.abb_codes = state.abb_codes
   local context = env.engine.context
   local input = (snow.current(context) or "") .. (context:get_property("shape_input") or "")
-  local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+  local is_abb = input:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$") ~= nil
   local started = env.profile and profile.start() or nil
   local examined, accepted = 0, 0
   order.stream(translation, function(candidate)

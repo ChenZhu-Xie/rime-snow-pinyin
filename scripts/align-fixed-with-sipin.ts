@@ -51,6 +51,12 @@ interface Target {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const targets: Target[] = [
 	{
+		schema: "snow_liudao.schema.yaml",
+		fixed: "snow_liudao.fixed.txt",
+		kind: "21x21",
+		auxiliary: "shape",
+	},
+	{
 		schema: "snow_huandao.schema.yaml",
 		fixed: "snow_huandao.fixed.txt",
 		kind: "21x26",
@@ -415,7 +421,7 @@ function refreshShapeThirds(
 	const rows = source.trimEnd().split("\n");
 	const reserved = new Set<string>();
 	const protectedCodes = new Set<string>();
-	const isThird = (code: string) => /^[a-z][^aviuo][aviuo]$/u.test(code);
+	const isThird = (code: string) => /^[a-z;/][^aviuo][aviuo]$/u.test(code);
 	for (const row of rows) {
 		if (row.startsWith("#") || !row.includes("\t")) continue;
 		const [code, text] = row.split("\t");
@@ -575,6 +581,7 @@ function alignEligibleFixedContent(fixed: string): string {
 						[...ones.values(), "的", "了"],
 						true,
 						shengbiLocked,
+						schema,
 					)
 				: undefined;
 		const short =
@@ -586,6 +593,7 @@ function alignEligibleFixedContent(fixed: string): string {
 				"",
 				true,
 				shengbiLocked,
+				schema === "snow_liudao" ? schema : "",
 			);
 		const bases = baseReferences(
 			algebra,
@@ -690,8 +698,10 @@ function main() {
 	const only = process.argv
 		.find((arg) => arg.startsWith("--schema="))
 		?.slice(9);
-	if (only && !["snow_liandao", "snow_huandao"].includes(only))
-		throw new Error("定向生成目前仅支持 snow_liandao、snow_huandao");
+	if (only && !["snow_liandao", "snow_huandao", "snow_liudao"].includes(only))
+		throw new Error(
+			"定向生成目前仅支持 snow_liandao、snow_huandao、snow_liudao",
+		);
 	const numberCodes = new Map<string, string[]>();
 	for (const target of targets.filter(
 		(target) => !only || target.schema === `${only}.schema.yaml`,
@@ -734,6 +744,7 @@ function main() {
 		const auditPath = "config/shengbi-shortcuts.json";
 		const audit = JSON.parse(read(auditPath));
 		audit.schemas[only] = shengbiAudit.get(only);
+		audit.schemas = Object.fromEntries(Object.entries(audit.schemas).sort());
 		const serialized = `${JSON.stringify(audit, null, 2)}\n`;
 		if (process.argv.includes("--check")) {
 			if (read(auditPath) !== serialized) {

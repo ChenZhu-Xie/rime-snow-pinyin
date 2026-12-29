@@ -10,11 +10,12 @@ test("五套 21×21 单字 [ 路由按实际布局及辅码生成，不借用其
 		["classic-shape", "bjvuio"],
 		["classic-tone", "bjavui"],
 		["liandao", "bwvuio"],
+		["liudao", "bwvuio"],
 	] as const)
 		expect(
 			bracketSingleCodes(id, "不", "bu4").some((code) => code.startsWith(leaf)),
 		).toBe(true);
-	expect(Object.keys(bracketSchemas)).toHaveLength(5);
+	expect(Object.keys(bracketSchemas)).toHaveLength(6);
 });
 
 test("单字 [ 读音叶索引能区分标准码和同音异形，不截断长调笔码", () => {

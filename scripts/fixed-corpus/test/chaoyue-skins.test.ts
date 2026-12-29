@@ -35,7 +35,7 @@ beforeAll(() => {
 
 test("九款独立主题及合集均可回读，主题内不夹带方案或全局用户配置", () => {
 	const archives = unzipSync(bundle.archive);
-	expect(skins).toHaveLength(9);
+	expect(skins).toHaveLength(10);
 	expect(
 		Object.keys(archives)
 			.filter((name) => name.endsWith(".zip"))
@@ -69,7 +69,10 @@ test("九款独立主题及合集均可回读，主题内不夹带方案或全�
 for (const variant of skinCatalog) {
 	test(`${variant.name}：九宫格、九张图、返回与输入导航完整`, () => {
 		const { theme, id, files } = skins.find((skin) => skin.id === variant.id)!;
-		const grid = theme.preset_keyboards.keymaps.keys.slice(6, 15);
+		const grid = theme.preset_keyboards.keymaps.keys.slice(
+			6,
+			6 + keymapSchemes.length,
+		);
 		expect(grid.map((key) => theme.preset_keys[key.click].label)).toEqual(
 			keymapSchemes.map(([, name]) => name),
 		);
@@ -102,7 +105,7 @@ for (const variant of skinCatalog) {
 						`keymap_${images[(position + 1) % images.length]}`,
 					);
 			}
-			if (["snow_liandao", "snow_huandao"].includes(schema)) {
+			if (["snow_liandao", "snow_huandao", "snow_liudao"].includes(schema)) {
 				expect(Buffer.from(files[`${id}/res/${schema}_dark.png`])).toEqual(
 					readFileSync(rootPath(`lua/snow/keymaps/${schema}.dark.png`)),
 				);
@@ -230,7 +233,10 @@ test("指定键样式同时绑定布局和动作名，回退配色及固顶选�
 				theme.preset_color_schemes.light.specified_name[key.name],
 			).toBeDefined();
 		}
-		const controls = theme.preset_keyboards.keymaps.keys.slice(15, 18);
+		const controls = theme.preset_keyboards.keymaps.keys.slice(
+			6 + keymapSchemes.length,
+			9 + keymapSchemes.length,
+		);
 		expect(controls.map((key) => theme.preset_keys[key.click].send)).toEqual([
 			"F4",
 			"Escape",

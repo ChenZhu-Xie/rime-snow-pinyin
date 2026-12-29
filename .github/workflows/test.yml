@@ -21,6 +21,8 @@ on:
       - 'config/snow-huandao-*.json'
       - 'config/snow-jiandao-toned-mapping.json'
       - 'scripts/generate-jiandao-toned.ts'
+      - 'scripts/*liudao*.ts'
+      - 'config/snow-liudao*.json'
       - 'scripts/generate-huandao.ts'
       - 'docs/*-source.json'
       - 'docs/*-mapping.json'

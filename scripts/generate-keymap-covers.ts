@@ -58,6 +58,19 @@ export const KEYMAP_COVERS: readonly CoverSpec[] = [
 		seal: "形",
 	},
 	{
+		id: "snow_liudao",
+		label: "柳道",
+		family: "dao",
+		frame: "toned",
+		borderStyle: "dashed",
+		borderKey: "liandao",
+		toned: true,
+		badge: "23×23·调",
+		tagPrefix: "带调",
+		tagBase: "兰道",
+		seal: "形",
+	},
+	{
 		id: "snow_huandao",
 		label: "鹮道",
 		family: "dao",
@@ -538,11 +551,15 @@ function main() {
 	const manifest = join(coversRoot, "checksums.txt");
 	const checksums: string[] = [];
 	for (const spec of KEYMAP_COVERS) {
-		const rawPath = join(coversRoot, "raw", `${spec.id}.jpg`);
+		const rawPath = join(
+			coversRoot,
+			"raw",
+			`${spec.id}.${spec.id === "snow_liudao" ? "svg" : "jpg"}`,
+		);
 		if (!existsSync(rawPath)) {
 			throw new Error(`缺少封面原画：${rawPath}`);
 		}
-		const artworkDataUri = `data:image/jpeg;base64,${readFileSync(rawPath).toString("base64")}`;
+		const artworkDataUri = `data:image/${spec.id === "snow_liudao" ? "svg+xml" : "jpeg"};base64,${readFileSync(rawPath).toString("base64")}`;
 		for (const dark of [false, true]) {
 			const mode = dark ? "dark" : "light";
 			const outPath = join(coversRoot, mode, `${spec.id}.png`);

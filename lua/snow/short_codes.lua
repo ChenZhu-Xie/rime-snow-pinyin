@@ -6,8 +6,8 @@ local snow = require "snow.snow"
 
 local M = {}
 
-local EXCLUSIVE_SLOT_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]?$"
-local SHORT_CODE_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe][aviuo]?[aviuo]?$"
+local EXCLUSIVE_SLOT_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]?$"
+local SHORT_CODE_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]?[aviuo]?$"
 
 ---@class ShortCodesState
 ---@field version integer
@@ -67,8 +67,8 @@ end
 ---@return boolean
 function M.is_21x26_ss_ssb_slot(env, code, candidate)
   if type(code) ~= "string" then return false end
-  local is_ss = #code == 2 and code:match("^[a-z][a-z]$") ~= nil
-  local is_ssb = #code == 3 and code:match("^[a-z][a-z][aeuio]$") ~= nil
+  local is_ss = #code == 2 and code:match("^[a-z;/][a-z;/]$") ~= nil
+  local is_ssb = #code == 3 and code:match("^[a-z;/][a-z;/][aeuio]$") ~= nil
   if not is_ss and not is_ssb then return false end
   if candidate and candidate.type == "initial_pair" then
     return true
@@ -314,7 +314,7 @@ function M.resolve_21x26_overrides(env)
     if da then
       for k, v in da:iter() do
         local code, word = k:match("^([^\t ]+) \t(.+)$")
-        if code and word and (code:match("^[a-z]$") or code:match("^[a-z][a-z][aeuio]?$")) then
+        if code and word and (code:match("^[a-z;/]$") or code:match("^[a-z;/][a-z;/][aeuio]?$")) then
           local parsed = snow.parse and snow.parse(v)
           if parsed then
             local epoch, index = snow.decode(parsed)

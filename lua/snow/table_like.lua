@@ -86,7 +86,7 @@ local main = {}
 function main.init(env)
   env.translator = Component.Translator(env.engine, "translator", "script_translator")
   local id = env.engine.schema.schema_id
-  env.shape_short_aux_bounded = id == "snow_landao" or id == "snow_liandao" or id == "snow_jiandao"
+  env.shape_short_aux_bounded = id == "snow_landao" or (id == "snow_liandao" or id == "snow_liudao") or id == "snow_jiandao"
 end
 
 ---@param input string
@@ -96,7 +96,7 @@ function main.func(input, segment, env)
   -- 道系声辅辅（声母＋两辅）由预建 sbb_candidates 直接提供二～四字词，
   -- 跳过原生单声母桶查询，避免无谓扫描必被过滤的单字。
   if env.shape_short_aux_bounded and env.engine.context:get_option("popping")
-      and input:match("^[bpmfdtnlgkhjqxzcsrywe]$")
+      and input:match("^[bpmfdtnlgkhjqxzcsrywe;/]$")
       and (env.engine.context:get_property("shape_input") or ""):match("^[aviuo][aviuo]$") ~= nil then
     return
   end
@@ -163,8 +163,8 @@ function t12.func(input, segment, env)
       -- 声辅辅槽只接受完整三码。短于输入的单字前缀最终会被词长过滤丢弃，
       -- 不应为补齐候选页穷举整个声母桶；完整候选和固顶仍由原链处理。
       local complete_only = env.short_aux_complete_only and env.engine.context:get_option("popping")
-          and input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
-      local single_preedit = input:match("^[a-z][a-z][ivuao]$")
+          and input:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$") ~= nil
+      local single_preedit = input:match("^[a-z;/][a-z;/][ivuao]$")
           and input:sub(1, 2) .. auxiliary_hint.format_codes(input:sub(3))
       translate(input, segment, env, env.preserve_t12_proxy_quality, single_preedit and function(candidate)
         if candidate._end == segment._end and utf8.len(candidate.text) == 1
@@ -291,7 +291,7 @@ function jianpin.func(input, segment, env)
   local sound_input = tones == "" and input or input:sub(1, -tones:len() - 1)
   ---@type string[]
   local groups = {}
-  for group in sound_input:gmatch("[bpmfdtnlgkhjqxzcsrywe][A-Z]?") do
+  for group in sound_input:gmatch("[bpmfdtnlgkhjqxzcsrywe;/][A-Z:?]?") do
     table.insert(groups, group)
   end
   local initial_count = #groups

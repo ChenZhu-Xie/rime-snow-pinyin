@@ -51,7 +51,7 @@ function navigator.logical_positions(input, word_length, schema_id)
   end
 
   if word_length == 2 then
-    if schema_id == "snow_liandao" and input_length >= 3
+    if (schema_id == "snow_liandao" or schema_id == "snow_liudao") and input_length >= 3
         and not auxiliary_keys[input:sub(2, 2)]
         and ("aviuo"):find(input:sub(3, 3), 1, true) then
       -- 莲道声声空桶反序为 B₁B₁B₂B₂。
@@ -123,13 +123,13 @@ function navigator.logical_positions(input, word_length, schema_id)
   local auxiliary_count = math.min(input_length - word_length, 3)
   ---@type integer[]
   local auxiliary_positions
-  if schema_id == "snow_liandao" and word_length == 3 then
+  if (schema_id == "snow_liandao" or schema_id == "snow_liudao") and word_length == 3 then
     auxiliary_positions = { 2, 3, 1 }
   elseif schema_id == "snow_landao" and word_length == 3 then
     auxiliary_positions = { 2, 3, 1 }
   elseif schema_id == "snow_landao" and word_length == 4 then
     auxiliary_positions = { 2, 3 }
-  elseif schema_id == "snow_liandao" and word_length == 4 then
+  elseif (schema_id == "snow_liandao" or schema_id == "snow_liudao") and word_length == 4 then
     auxiliary_positions = { 4, 1 }
   elseif schema_id == "snow_lanpin" and word_length == 3 then
     auxiliary_positions = { 2, 1, 3 }

@@ -11,6 +11,7 @@ export interface LatencyCase {
 
 export const SCHEMA_NAMES: Record<string, string> = {
 	snow_liandao: "冰雪莲道",
+	snow_liudao: "冰雪柳道",
 	snow_huandao: "冰雪鹮道",
 	snow_sipin: "冰雪四拼",
 	snow_lanpin: "冰雪兰拼",
@@ -38,6 +39,16 @@ export function chord(keys: string): string {
 }
 
 export const LATENCY_CASES: Record<string, LatencyCase[]> = {
+	snow_liudao: [
+		{ id: "single", keys: "xlv", page: "雪", source: "docs/liudao.md" },
+		{ id: "double", keys: "bmxlvo", page: "冰雪", source: "docs/liudao.md" },
+		{ id: "triple", keys: "erfuav", page: "输入法", source: "docs/liudao.md" },
+		{ id: "four", keys: "rgknai", page: "人工智能", source: "docs/liudao.md" },
+		{ id: "symbol-initial", keys: ";/", page: "抽", source: "docs/liudao.md" },
+		{ id: "symbol-final", keys: "/;", page: "偶", source: "docs/liudao.md" },
+		{ id: "zero-initial", keys: "//", page: "欧", source: "docs/liudao.md" },
+		{ id: "radical", keys: "uwangyan", page: "琰", source: "docs/liudao.md" },
+	],
 	snow_liandao: [
 		{
 			id: "single-four-aux-unknown-fallback",

@@ -53,6 +53,6 @@ test("莲道与鹮道按各自反序取声声四辅并保留不同的三字主�
 	);
 	assert.equal(supportsStructuralAbbreviations("liandao"), false);
 	assert.equal(supportsStructuralAbbreviations("huandao"), true);
-	assert.equal(ALL_BENCHMARK_SCHEMES.length, 10);
+	assert.equal(ALL_BENCHMARK_SCHEMES.length, 11);
 	assert.ok(!ALL_BENCHMARK_SCHEMES.some((s) => s.schemaId === "snow_yipin"));
 });

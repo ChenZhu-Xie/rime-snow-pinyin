@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="520" viewBox="0 0 888 520">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce9df"/><stop offset="1" stop-color="#f1ede2"/></linearGradient></defs>
+<rect width="888" height="520" fill="url(#sky)"/>
+<path d="M0 370Q190 320 410 366T888 344V520H0" fill="#b8ccc4"/>
+<path d="M0 410Q240 360 500 414T888 390V520H0" fill="#d5e0db"/>
+<g fill="none" stroke-linecap="round"><path d="M805 540Q728 328 784-40" stroke="#606d60" stroke-width="31"/>
+<path d="M777 90Q537-4 164 42M772 153Q562 54 334 102M786 27Q624-30 505 8" stroke="#6b7968" stroke-width="11"/>
+<g stroke="#849b77" stroke-width="4"><path d="M177 44Q133 138 171 264M249 36Q206 160 240 324M324 39Q283 138 314 289M397 57Q363 171 389 354M466 73Q425 184 456 300M544 95Q509 197 533 358M620 118Q585 206 613 317M689 140Q651 230 677 380"/></g></g>
+<g fill="#91a781"><path d="M160 126q-25 24 1 51q12-25-1-51M231 170q-30 29-2 58q17-30 2-58M303 120q-25 21-2 49q16-24 2-49M378 204q-27 29-1 58q16-28 1-58M446 166q-30 23-3 54q17-28 3-54M522 236q-27 25-1 54q16-29 1-54M603 187q-27 24-1 50q15-25 1-50M667 252q-27 24-1 50q16-24 1-50"/></g>
+<g fill="#fafbf5" opacity=".9"><circle cx="105" cy="75" r="4"/><circle cx="454" cy="44" r="5"/><circle cx="575" cy="161" r="3"/><circle cx="315" cy="249" r="5"/><circle cx="82" cy="286" r="3"/><circle cx="731" cy="202" r="4"/></g>
+</svg>

@@ -15,9 +15,10 @@ export type BenchmarkSchemeId =
 	| "rc26-tone"
 	| "rc26-shape"
 	| "liandao"
+	| "liudao"
 	| "huandao";
 
-export type BenchmarkCapacity = "四拼" | "21x9" | "21x21" | "21x26";
+export type BenchmarkCapacity = "四拼" | "21x9" | "21x21" | "23x23" | "21x26";
 export type BenchmarkAuxiliaryMode = "tone" | "shape";
 
 export interface BenchmarkScheme {
@@ -33,6 +34,7 @@ export interface BenchmarkScheme {
 		| "oc21"
 		| "rc26"
 		| "liandao"
+		| "liudao"
 		| "huandao";
 	auxiliaryMode: BenchmarkAuxiliaryMode;
 	fixedFile: string;
@@ -124,6 +126,17 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 		auxiliaryOrder: "21/231/41",
 	},
 	{
+		id: "liudao",
+		schemaId: "snow_liudao",
+		name: "冰雪柳道（T2323-WSX5P-G9-M14-D1 23×23 带调）",
+		shortName: "冰雪柳道",
+		capacity: "23x23",
+		soundLayout: "liudao",
+		auxiliaryMode: "shape",
+		fixedFile: "snow_liudao.fixed.txt",
+		auxiliaryOrder: "21/231/41",
+	},
+	{
 		id: "huandao",
 		schemaId: "snow_huandao",
 		name: "冰雪鹮道（T2126-QAZ7-M15-RP34-ER 21×26 带调）",
@@ -171,6 +184,7 @@ const schemesById = new Map(
 );
 const semantics = {
 	"21x21": loadAuxiliarySemantics("21x21"),
+	"23x23": loadAuxiliarySemantics("21x21"),
 	"21x26": loadAuxiliarySemantics("21x26"),
 };
 const qzMapping = JSON.parse(
@@ -188,6 +202,11 @@ const huandaoAlgebra = new SpellingAlgebra(
 );
 const liandaoAlgebra = new SpellingAlgebra(
 	rootPath("snow_liandao_common.yaml"),
+	"jiandao_toned_algebra",
+	{ derive: false },
+);
+const liudaoAlgebra = new SpellingAlgebra(
+	rootPath("snow_liudao_common.yaml"),
 	"jiandao_toned_algebra",
 	{ derive: false },
 );
@@ -311,7 +330,7 @@ export function directOutputCodes(
 export function suffixOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [tail: string, code: string]> {
-	return id === "qingyun"
+	return id === "qingyun" || id === "liudao"
 		? []
 		: [
 				["的", ";"],
@@ -336,6 +355,10 @@ function computeSoundCodes(
 	if (scheme.soundLayout === "liandao") {
 		const code = liandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
 		return /^[a-z]{2}$/u.test(code) ? [code] : [];
+	}
+	if (scheme.soundLayout === "liudao") {
+		const code = liudaoAlgebra.apply(syllable.replace(/0$/u, "5"));
+		return /^[a-z;/]{2}$/u.test(code) ? [code] : [];
 	}
 	if (scheme.soundLayout === "huandao") {
 		const code = huandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
@@ -454,11 +477,14 @@ export function ckt61StandardCodes(
 
 function isDoublePinyinCapacity(
 	capacity: BenchmarkCapacity,
-): capacity is "21x21" | "21x26" {
-	return capacity === "21x21" || capacity === "21x26";
+): capacity is "21x21" | "23x23" | "21x26" {
+	return capacity === "21x21" || capacity === "23x23" || capacity === "21x26";
 }
 
-function remapShapeCode(code: string, capacity: "21x21" | "21x26"): string {
+function remapShapeCode(
+	code: string,
+	capacity: "21x21" | "23x23" | "21x26",
+): string {
 	const source = semantics["21x21"].shapeKeysByMeaning;
 	const target = semantics[capacity].shapeKeysByMeaning;
 	return [...code]
@@ -480,7 +506,7 @@ export function passesUnknownShape(
 	text: string,
 ): boolean {
 	return (
-		["oc21-shape", "classic-shape", "liandao"].includes(id) &&
+		["oc21-shape", "classic-shape", "liandao", "liudao"].includes(id) &&
 		[...text].length === 1 &&
 		text.codePointAt(0)! >= 128 &&
 		!activeShapeCodes.get(text)
@@ -546,7 +572,9 @@ function sipinWordCodes(sounds: string[]): BenchmarkCode[] {
 	const result = new Map<string, BenchmarkCode>();
 	let main = sounds
 		.map((code, index) =>
-			index < 4 ? code[0].toLowerCase() : code[0].toUpperCase(),
+			index < 4
+				? code[0].toLowerCase()
+				: code[0].toUpperCase().replace(";", ":").replace("/", "?"),
 		)
 		.join("");
 	main += sounds.at(-1)?.slice(1, 3) ?? "";
@@ -563,7 +591,9 @@ function qingyunCodes(sounds: string[]): BenchmarkCode[] {
 	const result = new Map<string, BenchmarkCode>();
 	let main = sounds
 		.map((code, index) =>
-			index < 4 ? code[0].toLowerCase() : code[0].toUpperCase(),
+			index < 4
+				? code[0].toLowerCase()
+				: code[0].toUpperCase().replace(";", ":").replace("/", "?"),
 		)
 		.join("");
 	result.set(main, {
@@ -591,12 +621,18 @@ function mainCode(scheme: BenchmarkScheme, sounds: string[]): string | null {
 			return sounds.map((code) => code[0]).join("") + sounds[2][1];
 		if (sounds.length === 4) return sounds.map((code) => code[0]).join("");
 		return sounds
-			.map((code, index) => (index < 4 ? code[0] : code[0].toUpperCase()))
+			.map((code, index) =>
+				index < 4
+					? code[0]
+					: code[0].toUpperCase().replace(";", ":").replace("/", "?"),
+			)
 			.join("");
 	}
 	return sounds
 		.map((code, index) =>
-			index < 4 ? code[0].toLowerCase() : code[0].toUpperCase(),
+			index < 4
+				? code[0].toLowerCase()
+				: code[0].toUpperCase().replace(";", ":").replace("/", "?"),
 		)
 		.join("");
 }
@@ -608,16 +644,20 @@ function mainCodes(scheme: BenchmarkScheme, sounds: string[]): string[] {
 		return Array.from({ length: base.length - 3 }, (_, i) =>
 			base.slice(0, i + 4),
 		);
-	if (scheme.capacity !== "21x21" || sounds.length < 3) return [base];
+	if (!["21x21", "23x23"].includes(scheme.capacity) || sounds.length < 3)
+		return [base];
 	const result = new Set<string>();
 	for (let mask = 0; mask < 1 << 3; mask += 1) {
 		result.add(
 			sounds
 				.map((sound, index) => {
 					const initial =
-						index < 4 ? sound[0].toLowerCase() : sound[0].toUpperCase();
+						index < 4
+							? sound[0].toLowerCase()
+							: sound[0].toUpperCase().replace(";", ":").replace("/", "?");
 					return index < 3 && (mask & (1 << index)) !== 0
-						? sound[0].toLowerCase() + sound[1].toUpperCase()
+						? sound[0].toLowerCase() +
+								sound[1].toUpperCase().replace(";", ":").replace("/", "?")
 						: initial;
 				})
 				.join(""),
@@ -807,7 +847,7 @@ const singleShapeSwaps = new Map<BenchmarkSchemeId, Map<string, string>>();
 for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	if (
 		scheme.auxiliaryMode !== "shape" ||
-		!["21x21", "21x26"].includes(scheme.capacity)
+		!["21x21", "23x23", "21x26"].includes(scheme.capacity)
 	)
 		continue;
 	const schema = load(
@@ -846,14 +886,14 @@ export function pronunciationCodes(
 		return productionCharacterCodes(id, word, syllables[0]);
 	const scheme = schemeById(id);
 	const result = new Map<string, BenchmarkCode>();
-	if (scheme.capacity === "21x21") {
+	if (["21x21", "23x23"].includes(scheme.capacity)) {
 		let shortcuts = shengbiFixedCodes.get(scheme.schemaId);
 		if (!shortcuts) {
 			shortcuts = new Map(
 				readFileSync(rootPath(scheme.fixedFile), "utf8")
 					.split(/\r?\n/u)
 					.filter((line) =>
-						/^[bpmfdtnlgkhjqxzcsrywe][aviuo]{1,2}\t/u.test(line),
+						/^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]{1,2}\t/u.test(line),
 					)
 					.map((line) => {
 						const [code, text] = line.split("\t");
@@ -1125,7 +1165,7 @@ export function isPoppableCode(
 	if (scheme.soundLayout === "qingyun")
 		return code.mainLength >= 4 || /[aoeiu;,./]$/u.test(code.code);
 	if (scheme.capacity === "21x26") return code.mainLength >= 4;
-	return /^(?:[bpmfdtnlgkhjqxzcsrwye][A-Z]?){4}$/u.test(code.code);
+	return /^(?:[bpmfdtnlgkhjqxzcsrwye;/][A-Z:?]?){4}$/u.test(code.code);
 }
 
 export function isPoppableFixedCode(
@@ -1138,12 +1178,12 @@ export function isPoppableFixedCode(
 	if (scheme.soundLayout === "qingyun")
 		return code.length >= 4 || /[aoeiu;,./]$/u.test(code);
 	if (scheme.capacity === "21x26") return code.length >= 4;
-	if (scheme.capacity !== "21x21") return false;
+	if (scheme.capacity !== "21x21" && scheme.capacity !== "23x23") return false;
 	const auxiliaryKeys = new Set([
 		...semantics[scheme.capacity].shapeKeysByMeaning,
 	]);
 	return (
 		[...code].some((key) => auxiliaryKeys.has(key)) ||
-		(code.length >= 4 && /^[bpmfdtnlgkhjqxzcsrwye]+$/u.test(code))
+		(code.length >= 4 && /^[bpmfdtnlgkhjqxzcsrwye;/]+$/u.test(code))
 	);
 }

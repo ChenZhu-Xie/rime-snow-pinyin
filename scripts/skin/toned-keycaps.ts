@@ -10,7 +10,7 @@ import {
 } from "../lib/toned-colors";
 import type { Config, KeyInfo } from "./types";
 
-export type TonedSchema = "snow_liandao" | "snow_huandao";
+export type TonedSchema = "snow_liandao" | "snow_huandao" | "snow_liudao";
 interface InkLabel {
 	text: string;
 	color: string;
@@ -55,7 +55,7 @@ function readAppearances(schema: TonedSchema) {
 	);
 	const keys = new Map<string, TonedKeyAppearance>();
 	for (const group of svg.matchAll(
-		/<g data-key="([A-Z])"[^>]*>([\s\S]*?)(?=<g data-key=|<text x="24" y="535")/gu,
+		/<g data-key="([A-Z;/])"[^>]*>([\s\S]*?)(?=<g data-key=|<text x="24" y="535")/gu,
 	)) {
 		const [, key, body] = group;
 		const rect =
@@ -112,8 +112,8 @@ function readAppearances(schema: TonedSchema) {
 			throw new Error(`${schema}/${key} 桌面键位图缺少完整语义`);
 		keys.set(key, result);
 	}
-	if (keys.size !== 26)
-		throw new Error(`${schema} 桌面键位图应含 26 键，实际 ${keys.size}`);
+	if (keys.size !== (schema === "snow_liudao" ? 28 : 26))
+		throw new Error(`${schema} 桌面键位图键数错误，实际 ${keys.size}`);
 	appearances.set(schema, keys);
 	return keys;
 }
@@ -145,7 +145,11 @@ function finalTextBounds(label: string, size: number) {
 	if (!finalBounds.has(fingerprint)) {
 		// 一次加载字体并把全部韵母转成轮廓，随后测量轮廓不再扫描系统字体。
 		const requests = new Map<string, { text: string; size: number }>();
-		for (const schema of ["snow_liandao", "snow_huandao"] as const)
+		for (const schema of [
+			"snow_liandao",
+			"snow_huandao",
+			"snow_liudao",
+		] as const)
 			for (const model of readAppearances(schema).values())
 				for (const final of model.finals) {
 					const size = finalFontSize(final.text, model.finals.length);
@@ -217,9 +221,15 @@ export function tonedKeyAppearance(
 }
 
 export function keycapImageName(key: KeyInfo, dark: boolean, pressed = false) {
-	if (!key.keycap || !/^[a-z]$/iu.test(key.action))
+	if (!key.keycap || !/^[a-z;/]$/iu.test(key.action))
 		throw new Error("语义键面必须绑定方案及原始字母");
-	return `keycap_${key.keycap}_${key.action.toLowerCase()}_${dark ? "dark" : "light"}${pressed ? "_pressed" : ""}`;
+	const keyName =
+		key.action === ";"
+			? "semicolon"
+			: key.action === "/"
+				? "slash"
+				: key.action.toLowerCase();
+	return `keycap_${key.keycap}_${keyName}_${dark ? "dark" : "light"}${pressed ? "_pressed" : ""}`;
 }
 
 export function renderTonedKeycap(key: KeyInfo, dark = false, pressed = false) {

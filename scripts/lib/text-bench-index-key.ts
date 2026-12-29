@@ -51,6 +51,10 @@ export function indexInputs(s: BenchmarkScheme) {
 		case "rc26":
 			files.add("snow_shenyun_common.yaml");
 			break;
+		case "liudao":
+			files.add("snow_liudao_common.yaml");
+			files.add("config/snow-liudao-mapping.json");
+			break;
 		case "liandao":
 			files.add("snow_liandao_common.yaml");
 			break;
@@ -64,7 +68,11 @@ export function indexInputs(s: BenchmarkScheme) {
 			files.add("snow_qingyun.dict.yaml");
 			break;
 	}
-	if (s.capacity === "21x21" || s.capacity === "21x26") {
+	if (
+		s.capacity === "21x21" ||
+		s.capacity === "23x23" ||
+		s.capacity === "21x26"
+	) {
 		files
 			.add("scripts/lib/auxiliary-semantics.ts")
 			.add("scripts/lib/auxiliary-semantics-core.js")
@@ -76,7 +84,8 @@ export function indexInputs(s: BenchmarkScheme) {
 				.add("lua/snow/radical_jiandao.txt");
 		else {
 			files.add("snow_bihua.dict.yaml");
-			if (s.capacity === "21x21") files.add("config/shengbi-shortcuts.json");
+			if (s.capacity === "21x21" || s.capacity === "23x23")
+				files.add("config/shengbi-shortcuts.json");
 		}
 	}
 	return [...files];

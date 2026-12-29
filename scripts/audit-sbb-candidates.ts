@@ -25,6 +25,7 @@ import { readDictionary, readShapeCodes, toneOf } from "./固顶编译器";
 
 const supportedSchemas = [
 	"snow_liandao",
+	"snow_liudao",
 	"snow_landao",
 	"snow_lanpin",
 	"snow_jiandao",
@@ -35,6 +36,7 @@ type SbbSchema = (typeof supportedSchemas)[number];
 
 const shapeSchemas = new Set<SbbSchema>([
 	"snow_liandao",
+	"snow_liudao",
 	"snow_landao",
 	"snow_jiandao",
 ]);
@@ -137,7 +139,7 @@ function loadSchemaFixed(schema: SbbSchema) {
 		const [code, text] = line.split("\t");
 		const first = text.split(" ")[0];
 		if (!wordToCode.has(first)) wordToCode.set(first, code);
-		if (/^[a-z]$/u.test(code)) ones.set(code, first);
+		if (/^[a-z;/]$/u.test(code)) ones.set(code, first);
 		if (section === "630" && code.length === 2) shengbiChars.set(code, first);
 		if (section === "630" && code.length === 3) sbbWords.set(code, first);
 	}
@@ -202,6 +204,7 @@ export function analyzeSchemaSbb(
 	const { ones, shengbiChars, sbbWords, wordToCode } = loadSchemaFixed(schema);
 	const cheapPaths = buildCheapPaths(schema, ones, shengbiChars);
 	const isCurrent =
+		schema === "snow_liudao" ||
 		schema === "snow_liandao" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";

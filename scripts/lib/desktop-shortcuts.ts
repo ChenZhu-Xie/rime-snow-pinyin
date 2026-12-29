@@ -59,10 +59,10 @@ export function schemaSetting(
 	const patch = document.patch as Node | undefined;
 	if (patch && Object.hasOwn(patch, path)) result = expand(patch[path]);
 	if (patch && Object.hasOwn(patch, `${path}/+`)) {
-		result = [
-			...((result ?? []) as unknown[]),
-			...(patch[`${path}/+`] as unknown[]),
-		];
+		const addition = patch[`${path}/+`];
+		result = Array.isArray(addition)
+			? [...((result ?? []) as unknown[]), ...addition]
+			: { ...((result ?? {}) as Node), ...(addition as Node) };
 	}
 	return result;
 }

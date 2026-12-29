@@ -134,7 +134,7 @@ function filter.func(translation, env)
   local id = env.engine.schema.schema_id
   local inherited_comment = id == "snow_hedao" or id == "snow_hepin" or id == "snow_huandao"
   local isolated_single = (id == "snow_lanpin" or id == "snow_sanpin")
-      and full_input:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$") ~= nil
+      and full_input:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$") ~= nil
   -- 生成固定候选
   ---@type Candidate[]
   local fixed_candidates = {}

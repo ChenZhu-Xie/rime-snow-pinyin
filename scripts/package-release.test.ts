@@ -66,7 +66,7 @@ test("分组快捷键表按主包五套、extra 六套分发，完整版包含�
 	}
 	expect(
 		Object.keys(full).filter((path) => path.startsWith("lua/snow/shortcuts/")),
-	).toHaveLength(11);
+	).toHaveLength(12);
 });
 
 test("完整版可独立安装十一套方案，内容等于主包叠加 extra", () => {

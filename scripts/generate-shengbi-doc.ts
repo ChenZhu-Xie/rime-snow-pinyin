@@ -20,6 +20,7 @@ const groups = [
 	["冰雪键道", "snow_jiandao"],
 	["冰雪三拼", "snow_sanpin"],
 	["冰雪莲道", "snow_liandao"],
+	["冰雪柳道", "snow_liudao"],
 ] as const;
 const names: Record<string, string> = {
 	snow_landao: "冰雪兰道",
@@ -27,9 +28,10 @@ const names: Record<string, string> = {
 	snow_jiandao: "冰雪键道",
 	snow_sanpin: "冰雪三拼",
 	snow_liandao: "冰雪莲道",
+	snow_liudao: "冰雪柳道",
 };
 const lines = [
-	"# 21×21 声辅字与声辅辅简词",
+	"# 21×21／23×23 声辅字与声辅辅简词",
 	"",
 	"本页由 `bun scripts/generate-shengbi-doc.ts` 生成；逐码字词与排除依据见[机器审计](../config/shengbi-shortcuts.json)。",
 	"",
@@ -59,7 +61,7 @@ const lines = [
 	"",
 	"## 空间审计",
 	"",
-	"105个声辅字必须唯一且避让一简。525个声辅辅槽按通用资格、真实读音、最低频率与唯一归属选择；没有合格词则留空，不以填满率代替净节键收益。历史#630段名保留供读取器使用。",
+	"冰雪柳道沿用同一分配规则，23×23 对应115个声辅位置与575个声辅辅位置，缺少合格候选时留空；分号和斜线参与音码，不是的／了专用入口。21×21的105个声辅字必须唯一且避让一简。525个声辅辅槽按通用资格、真实读音、最低频率与唯一归属选择；没有合格词则留空，不以填满率代替净节键收益。历史#630段名保留供读取器使用。",
 	"",
 	"| 方案 | 声辅单字 | 二字词 | 三四字词 | 声调笔单字 | 空置声辅辅 |",
 	"| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -79,9 +81,11 @@ for (const [title, schema] of groups) {
 			: "| 首码 | 形辅 v | 形辅 i | 形辅 u | 形辅 o | 形辅 a |",
 		"| --- | --- | --- | --- | --- | --- |",
 	);
-	for (const first of [..."bpmfdtnlgkhjqxzcsrywe"].sort())
+	for (const first of [
+		...("bpmfdtnlgkhjqxzcsrywe" + (schema === "snow_liudao" ? ";/" : "")),
+	].sort())
 		lines.push(
-			`| ${first} | ${[..."viuoa"].map((second) => audit.schemas[schema].characters[first + second]).join(" | ")} |`,
+			`| ${first} | ${[..."viuoa"].map((second) => audit.schemas[schema].characters[first + second] ?? "—").join(" | ")} |`,
 		);
 	lines.push("");
 }

@@ -229,6 +229,48 @@ for (const rhyme of tonedMarsSource.rhymeGroups) {
 	}
 }
 
+const tonedLiuSource = JSON.parse(
+	readFileSync(join(root, "config", "snow-liudao-mapping.json"), "utf8"),
+) as {
+	id: string;
+	shapeKeysByMeaning: string;
+	toneKeysByTone: string;
+	toneRegions: Record<string, "upper" | "home" | "lower">;
+	firstKeys: Record<string, string>;
+	rhymeGroups: Array<{
+		label: string;
+		keys: Record<"upper" | "home" | "lower", string>;
+	}>;
+};
+const tonedLiu: Mapping = {
+	shapeKeysByMeaning: tonedLiuSource.shapeKeysByMeaning,
+	toneKeysByTone: tonedLiuSource.toneKeysByTone,
+	initialMap: Object.fromEntries(
+		Object.entries(tonedLiuSource.firstKeys).map(([role, key]) => [
+			role.startsWith("zero-") ? role.slice("zero-".length) : role,
+			key,
+		]),
+	),
+	finalMap: {},
+};
+const tonedLiuFinalLabels: Record<string, string[]> = {};
+const tonedLiuFinalColors: Record<string, string> = {};
+const tonedLiuKeyTones: Record<string, string> = {};
+for (const rhyme of tonedLiuSource.rhymeGroups) {
+	tonedLiuFinalColors[rhyme.label] =
+		embeddedRhymeColors[tonedLiuSource.rhymeGroups.indexOf(rhyme)];
+	for (const [region, key] of Object.entries(rhyme.keys)) {
+		const labels = tonedLiuFinalLabels[key] ?? [];
+		if (!labels.includes(rhyme.label)) labels.push(rhyme.label);
+		tonedLiuFinalLabels[key] = labels;
+		tonedLiuKeyTones[key] = Object.entries(tonedLiuSource.toneRegions)
+			.filter(([, toneRegion]) => toneRegion === region)
+			.map(([tone]) => (tone === "5" ? "0" : tone))
+			.sort()
+			.join("");
+	}
+}
+
 function escapeXml(value: string) {
 	return value
 		.replaceAll("&", "&amp;")
@@ -479,6 +521,16 @@ const diagrams: Diagram[] = [
 		finalColors: tonedMarsFinalColors,
 		keyTones: tonedMarsKeyTones,
 		auxiliary: shapeNotes(tonedMars.shapeKeysByMeaning),
+	},
+	{
+		filename: "snow_liudao",
+		title: `冰雪柳道 · ${tonedLiuSource.id}`,
+		subtitle: "带调 23×23：四声上排 · 二三声中排 · 一轻声下排 · 形辅 21/231/41",
+		mapping: tonedLiu,
+		finalLabels: tonedLiuFinalLabels,
+		finalColors: tonedLiuFinalColors,
+		keyTones: tonedLiuKeyTones,
+		auxiliary: shapeNotes(tonedLiu.shapeKeysByMeaning),
 	},
 	{
 		filename: "snow_jiandao",
@@ -798,9 +850,13 @@ function render(diagram: Diagram) {
 			? invert(diagram.mapping.finalMap)
 			: new Map();
 	const groups: string[] = [];
-	for (let row = 0; row < rows.length; row++) {
-		for (let column = 0; column < rows[row].length; column++) {
-			const key = rows[row][column];
+	const diagramRows =
+		diagram.filename === "snow_liudao"
+			? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM/"]
+			: rows;
+	for (let row = 0; row < diagramRows.length; row++) {
+		for (let column = 0; column < diagramRows[row].length; column++) {
+			const key = diagramRows[row][column];
 			const x = rowOffsets[row] + column * keyStep;
 			const y = rowY[row];
 			const initialRoles = rawInitials.get(key) ?? [];
@@ -1225,7 +1281,9 @@ for (const diagram of diagrams.filter(
 		new Resvg(svg, { fitTo: { mode: "width", value: 1100 } }).render(),
 	);
 	update(join(outputDirectory, `${diagram.filename}.png`), png);
-	if (["snow_huandao", "snow_liandao"].includes(diagram.filename)) {
+	if (
+		["snow_huandao", "snow_liandao", "snow_liudao"].includes(diagram.filename)
+	) {
 		const dark = darkTonedDiagram(svg, diagram);
 		update(join(outputDirectory, `${diagram.filename}.dark.svg`), dark);
 		update(

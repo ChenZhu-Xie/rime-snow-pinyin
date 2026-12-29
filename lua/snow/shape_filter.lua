@@ -160,7 +160,7 @@ local function jiandao_encode(text, current, radicals_map, map, cache, schema_id
   elseif #codes == 1 then
     -- 如果只有一个字符，直接返回对应的编码
     local code = shape_completion.single(codes[1] or "")
-    return schema_id == "snow_liandao" and code:sub(1, 4) or code
+    return (schema_id == "snow_liandao" or schema_id == "snow_liudao") and code:sub(1, 4) or code
   end
   -- 普通词组取每个字的形码首码；活动冰雪兰道采用 10aaf1dda23f 的
   -- 12/231/23，经典冰雪键道继续使用 12/231/24。
@@ -259,20 +259,20 @@ end
 ---@param four_word_order? string
 ---@return integer[]?, string?
 local function sanpin_route(current, word_length, pair_standard_order, three_word_order, four_word_order)
-  local initial = "[bpmfdtnlgkhjqxzcsrywe]"
+  local initial = "[bpmfdtnlgkhjqxzcsrywe;/]"
   ---@type string?
   local suffix
   if word_length == 1 then
-    suffix = current:match("^" .. initial .. "[a-z]([ivuao]*)$")
+    suffix = current:match("^" .. initial .. "[a-z;/]([ivuao]*)$")
     return suffix and { 1 } or nil, suffix
   elseif word_length == 2 then
-    suffix = current:match("^" .. initial .. "[a-z]" .. initial .. "[a-z]([ivuao]*)$")
+    suffix = current:match("^" .. initial .. "[a-z;/]" .. initial .. "[a-z;/]([ivuao]*)$")
     return suffix and initial_pair_aux.positions(pair_standard_order) or nil, suffix
   end
   suffix = current:match("([ivuao]*)$") or ""
   local sound = suffix == "" and current or current:sub(1, -suffix:len() - 1)
   local groups = {}
-  for group in sound:gmatch(initial .. "[A-Z]?") do table.insert(groups, group) end
+  for group in sound:gmatch(initial .. "[A-Z:?]?") do table.insert(groups, group) end
   if #groups < 3 or table.concat(groups) ~= sound or word_length < #groups then return nil, nil end
   return sanpin_auxiliary_positions(#groups, three_word_order, four_word_order), suffix
 end
@@ -386,15 +386,15 @@ local function current_state(env)
     sanpin_initial_pair = shape_input:len() > 0
         and context:get_property("shape_status") == "initial_pair"
     sanpin_passthrough = shape_input:len() == 0
-        and not rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe][a-z][viuoa]")
-  elseif id == "snow_landao" or id == "snow_jiandao" or id == "snow_liandao" then
+        and not rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe;/][a-z][viuoa]")
+  elseif id == "snow_landao" or id == "snow_jiandao" or (id == "snow_liandao" or id == "snow_liudao") then
     if id == "snow_jiandao" then
       jiandao_active = shape_input:len() > 0
-          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe][a-z]([bpmfdtnlgkhjqxzcsrywe][a-z]?)?")
+          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe;/][a-z]([bpmfdtnlgkhjqxzcsrywe;/][a-z]?)?")
     else
       jiandao_active = shape_input:len() > 0
-          or current:find("[BPMFDTNLGKHJQXZCSRYWE]") ~= nil
-          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe]{2,}")
+          or current:find("[BPMFDTNLGKHJQXZCSRYWE:?]") ~= nil
+          or rime_api.regex_match(current, "[bpmfdtnlgkhjqxzcsrywe;/]{2,}")
     end
   end
   return {
@@ -459,10 +459,10 @@ end
 local function shortcut_display(text, shape_input, state, candidate)
   -- 声辅辅简词是完整固定槽：显示其已输入辅码及实际字位，不冒充后续可补码。
   local tone_shortcut = state.id == "snow_lanpin" or state.id == "snow_sanpin"
-  local shape_shortcut = state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
+  local shape_shortcut = state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
   local shortcut_aux = tone_shortcut and shape_input == ""
-      and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]([aviuo][aviuo])$")
-      or shape_shortcut and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]$")
+      and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]([aviuo][aviuo])$")
+      or shape_shortcut and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]$")
         and shape_input:match("^[aviuo][aviuo]$")
   local word_length = shortcut_aux and utf8.len(text)
   if shortcut_aux and word_length and word_length >= 2 and not text:match("^[A-Za-z0-9]+$") and candidate
@@ -487,21 +487,21 @@ local function match_candidate(text, shape_input, env, state, candidate)
   -- 兰拼／三拼把声辅两键留在主输入中；兰道等由 shape_processor 分离辅键。
   local text_len = utf8.len(text)
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
-      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo]$")
+      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]$")
       and text_len and text_len >= 1 and text_len <= 4 and candidate
       and (candidate.comment:find("📌", 1, true) or candidate.comment:find("📍", 1, true)) then
     return true, short_character_prompt(state.id, state.current), nil, true
   end
   if (state.id == "snow_lanpin" or state.id == "snow_sanpin")
-      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe][aviuo][aviuo]$")
+      and shape_input == "" and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]$")
       and text_len == 1 and candidate and candidate.type == "fixed" then
     return true, " " .. auxiliary_hint.label("调", state.current:sub(2, 2))
         .. " " .. auxiliary_hint.label("笔", state.current:sub(3), nil, 1), nil, true
   end
   -- 固顶生成时已按本方案的读音或首笔验证声辅字；也允许用户将二～四字词升格固顶到 2 码声辅槽。
-  if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
+  if (state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")
-      and state.current:match("^[bpmfdtnlgkhjqxzcsrywe]$")
+      and state.current:match("^[bpmfdtnlgkhjqxzcsrywe;/]$")
       and shape_input:match("^[aviuo]$") and text_len and text_len >= 1 and text_len <= 4
       and candidate and (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then
@@ -517,7 +517,7 @@ local function match_candidate(text, shape_input, env, state, candidate)
     if not candidate or not (candidate.comment:find("📌", 1, true)
         or candidate.comment:find("📍", 1, true)) then return false, nil, nil end
   end
-  if (state.id == "snow_landao" or state.id == "snow_jiandao" or state.id == "snow_liandao"
+  if (state.id == "snow_landao" or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao")
       or state.id == "snow_lanpin" or state.id == "snow_sanpin")
       and ((candidate and candidate.type == "initial_pair") or state.initial_pair
         or state.sanpin_initial_pair) then
@@ -557,12 +557,12 @@ local function match_candidate(text, shape_input, env, state, candidate)
       return stroke_match(text, shape_input, env, sanpin_reverse_stroke_map, sanpin_direct_stroke_map, true)
     end
   elseif state.id == "snow_landao"
-      or state.id == "snow_jiandao" or state.id == "snow_liandao" then -- 冰雪兰道／冰雪键道／冰雪莲道
+      or state.id == "snow_jiandao" or (state.id == "snow_liandao" or state.id == "snow_liudao") then -- 冰雪兰道／冰雪键道／冰雪莲道
     if state.is_pinyin or state.jiandao_active then
       local prompt = shape_input:len() > 0 and " " .. auxiliary_hint.label("形", shape_input) or nil
       if not state.is_pinyin and shape_input:len() > 0 then
         local groups = {}
-        for group in state.current:gmatch("[bpmfdtnlgkhjqxzcsrywe][A-Z]?") do
+        for group in state.current:gmatch("[bpmfdtnlgkhjqxzcsrywe;/][A-Z:?]?") do
           table.insert(groups, group)
         end
         local text_length = utf8.len(text)

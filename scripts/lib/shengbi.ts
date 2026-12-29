@@ -267,7 +267,7 @@ function buildSrBucketIndex(
 		)
 			continue;
 		const sound = algebra.apply(e.syllables[0]);
-		if (!/^[a-z]{2,3}$/u.test(sound)) continue;
+		if (!/^[a-z;/]{2,3}$/u.test(sound)) continue;
 		const code = sound.slice(0, 2);
 		const list = buckets.get(code) ?? [];
 		list.push({ word: e.word, weight: e.weight });
@@ -299,7 +299,7 @@ function resolveSrContext(
 	if (isSoft(word)) {
 		return { isTopInSr: false, replacementWeight: 0, isSoftFiltered: true };
 	}
-	if (!/^[a-z]{2,3}$/u.test(sound)) return undefined;
+	if (!/^[a-z;/]{2,3}$/u.test(sound)) return undefined;
 	const bucket = (srBuckets.get(sound.slice(0, 2)) ?? []).filter(
 		(item) => !takenInSb.has(item.word),
 	);
@@ -541,7 +541,8 @@ export function shengbiCharacters(
 		used.add(selected.word);
 		takenInSb.add(selected.word);
 	}
-	if (result.size !== 105)
+	// 23×23 的低频声母可能没有合格首形字，空槽保留，不借用别的声母填满。
+	if (schema !== "snow_liudao" && result.size !== 105)
 		throw new Error(
 			`声笔码必须覆盖 105 桶，实际 ${result.size}；空桶：${[
 				..."bpmfdtnlgkhjqxzcsrywe",
@@ -565,16 +566,19 @@ export function migrateShengbiFixed(
 	const lines = source.trimEnd().split("\n");
 	const ones = new Map(
 		lines
-			.filter((line) => /^[a-z]\t/u.test(line))
+			.filter((line) => /^[a-z;/]\t/u.test(line))
 			.map((line) => {
 				const [code, text] = line.split("\t");
 				return [code, text.split(" ")[0]];
 			}),
 	);
 	const reserved = [...ones.values(), "的", "了"];
-	const current = ["snow_landao", "snow_lanpin", "snow_liandao"].includes(
-		schema,
-	);
+	const current = [
+		"snow_landao",
+		"snow_lanpin",
+		"snow_liandao",
+		"snow_liudao",
+	].includes(schema);
 	const shengbiLocked = schemaShengbiOverrides(schema);
 	// 五套 21×21 的 105 个声辅单字统一按本布局上游字音权重与通用单字白名单独立生成。
 	const toneSelection =
@@ -700,7 +704,7 @@ export function migrateShengbiFixed(
 				...new Set(
 					spellings
 						.applyAll(reading)
-						.filter((code) => /^[bpmfdtnlgkhjqxzcsrywe][a-z]+$/u.test(code))
+						.filter((code) => /^[bpmfdtnlgkhjqxzcsrywe;/][a-z;/]+$/u.test(code))
 						.map((code) => code[0]),
 				),
 			];
@@ -721,7 +725,11 @@ export function migrateShengbiFixed(
 							.map((code) => code.slice(0, 2)),
 			),
 	);
-	const firstAuxiliaryPosition = schema === "snow_liandao" ? 0 : 1;
+	const firstAuxiliaryPosition = ["snow_liandao", "snow_liudao"].includes(
+		schema,
+	)
+		? 0
+		: 1;
 	for (const entry of coverageWords) {
 		const firstAuxiliary =
 			auxiliary === "shape"
@@ -758,6 +766,7 @@ export function migrateShengbiFixed(
 	// 莲道、兰道、兰拼联合分配 SS／SSB；显式首选也不能在另一声声路径重复占位。
 	// 经典键道与经典三拼继续保留各自现有合同。
 	const usesUniquePairs =
+		schema === "snow_liudao" ||
 		schema === "snow_liandao" ||
 		schema === "snow_landao" ||
 		schema === "snow_lanpin";
@@ -1033,7 +1042,8 @@ export function migrateShengbiFixed(
 			shortWords.add(entry.word);
 		}
 	}
-	const initials = "bpmfdtnlgkhjqxzcsrywe";
+	const initials =
+		"bpmfdtnlgkhjqxzcsrywe" + (schema === "snow_liudao" ? ";/" : "");
 	shengbiAudit.set(schema, {
 		...(current && {
 			multiwordInitialCodes: Object.fromEntries(
@@ -1090,7 +1100,7 @@ export function migrateShengbiFixed(
 			.flatMap((line) => {
 				const [code, text] = line.split("\t");
 				return code.length >= 2 &&
-					/^[a-z]{2}[aviuo]*$/u.test(code) &&
+					/^[a-z;/]{2}[aviuo]*$/u.test(code) &&
 					!/[aviuo]/u.test(code[1])
 					? text
 							.split(" ")

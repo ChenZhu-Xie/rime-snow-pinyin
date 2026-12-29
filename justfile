@@ -280,3 +280,15 @@ ckt61-pair-merge-research:
     $env:CKT61_PAIR_MERGE='1'; python scripts/experiments/report-ckt61-word-policies.py --2121
     $env:CKT61_PAIR_MERGE='1'; bun scripts/experiments/score-ckt61-word-policies.ts
     $env:CKT61_PAIR_MERGE='1'; python scripts/experiments/report-ckt61-word-policies.py
+
+# 冰雪柳道 23×23 带调布局与独立简码，分号／斜线参与音码。
+liudao *args:
+    bun scripts/generate-liudao-mapping.ts {{args}}
+    bun scripts/generate-liudao-algebra.ts {{args}}
+    bun scripts/align-fixed-with-sipin.ts --schema=snow_liudao {{args}}
+    bun scripts/generate-brackets.ts --schema=snow_liudao {{args}}
+    bun scripts/align-fixed-with-sipin.ts --schema=snow_liudao {{args}}
+    bun scripts/generate-liandao-shortcut-owners.ts {{args}}
+    bun scripts/generate-sbb-candidates.ts --schema=snow_liudao {{args}}
+    bun scripts/generate-append-shi.ts --schema=snow_liudao {{args}}
+    bun scripts/generate-keymaps.ts --schema=snow_liudao {{args}}

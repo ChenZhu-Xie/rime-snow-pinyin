@@ -11,7 +11,7 @@ export function bracketProbeCodes(
 	targets: ReadonlySet<string>,
 ): string[] {
 	const scheme = ALL_BENCHMARK_SCHEMES.find((item) => item.id === id)!;
-	if (scheme.capacity !== "21x21") return [];
+	if (scheme.capacity !== "21x21" && scheme.capacity !== "23x23") return [];
 	const heads = new Set(
 		[...targets]
 			.filter((word) => /^\p{Script=Han}[是上]$/u.test(word))

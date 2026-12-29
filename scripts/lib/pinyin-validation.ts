@@ -6,6 +6,12 @@ import { rootPath } from "./paths";
 // derive 在这里保留全部完整音节分支，例如三拼、键道的声母飞键和 uang 双编码。
 export const SYLLABLE_PATTERNS = [
 	{
+		schema: "snow_liudao",
+		name: "冰雪柳道",
+		key: "speller/algebra",
+		pattern: /^[bpmfdtnlgkhjqxzcsrwye;/]{2}$/,
+	},
+	{
 		schema: "snow_huandao",
 		name: "冰雪鹮道",
 		key: "shenyun_algebra",

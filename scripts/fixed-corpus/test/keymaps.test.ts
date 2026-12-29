@@ -243,11 +243,11 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			keyInfos: [[{ action: "e" }, { action: "v" }]],
 		},
 	});
-	assert.equal(Object.keys(keyboards).length, 18);
+	assert.equal(Object.keys(keyboards).length, 19);
 	assert.deepEqual(
 		keyboards.keymaps.keyInfos.map((row) => row.map((key) => key.label)),
 		[
-			["四拼", "莲道", "鹮道"],
+			["四拼", "莲道", "柳道", "鹮道"],
 			["键道", "兰道", "鹤道"],
 			["三拼", "兰拼", "鹤拼"],
 			["选单·固顶", "关闭选单", "返回键盘"],
@@ -293,7 +293,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	for (const key of keyboards.keymaps.keyInfos.slice(0, 3).flat()) {
 		assert.equal(
 			(hamsterMenu[key.action] as { size: { width: string } }).size.width,
-			"1/3",
+			key.width,
 		);
 		assert.equal(
 			(hamsterMenu[key.action] as { backgroundStyle: string }).backgroundStyle,
@@ -309,7 +309,7 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	}
 
 	const trime = makeTrimeSkin("test", keyboards);
-	assert.equal(trime.preset_keyboards.keymaps.columns, 3);
+	assert.equal(trime.preset_keyboards.keymaps.columns, 4);
 	for (const [index, key] of keyboards.keymaps.keyInfos.flat().entries()) {
 		if (!key.image) continue;
 		const button = trime.preset_keyboards.keymaps.keys[index];
@@ -329,13 +329,13 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 			key.width,
 			key.key_back_color,
 		]),
-		keyboards.keymaps.keyInfos
-			.flat()
-			.map((key) => [
+		keyboards.keymaps.keyInfos.flatMap((row) =>
+			row.map((key) => [
 				key.label,
-				100 / 3,
+				100 / row.length,
 				key.image ? `diagram_${key.image}` : "fn_back",
 			]),
+		),
 	);
 	assert.equal(
 		trime.tool_bar.buttons.find(
@@ -354,11 +354,11 @@ test("mobile skins expose all keymaps without stealing normal letter taps", () =
 	assert.equal(trime.preset_keys[trimeImageKey.long_click].select, undefined);
 	const sipinSelector = trime.preset_keyboards.keymaps.keys[0].click;
 	assert.equal(trime.preset_keys[sipinSelector].label, "四拼");
-	const lastKey = trime.preset_keyboards.keymaps.keys[8];
+	const lastKey = trime.preset_keyboards.keymaps.keys[9];
 	assert.ok(lastKey);
 	assert.equal(trime.preset_keys[lastKey.click].label, "鹤拼");
 	assert.equal(lastKey.swipe_up, undefined);
-	const controls = trime.preset_keyboards.keymaps.keys.slice(9);
+	const controls = trime.preset_keyboards.keymaps.keys.slice(10);
 	assert.deepEqual(
 		controls.map((key) => trime.preset_keys[key.click].send),
 		["F4", "Escape", "Eisu_toggle"],

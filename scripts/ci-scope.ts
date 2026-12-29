@@ -12,6 +12,7 @@ export const schemes = [
 	["snow_jiandao", "冰雪键道"],
 	["snow_sanpin", "冰雪三拼"],
 	["snow_liandao", "冰雪莲道"],
+	["snow_liudao", "冰雪柳道"],
 	["snow_huandao", "冰雪鹮道"],
 ].map(([schema, name]) => ({ schema, name }));
 

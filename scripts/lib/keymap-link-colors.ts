@@ -8,12 +8,18 @@ import {
 	type ZeroCarrier,
 } from "../vendor/keymap-link-colors.js";
 
-const letterKeys = [..."QWERTYUIOPASDFGHJKLZXCVBNM"];
+const baseLetterKeys = [..."QWERTYUIOPASDFGHJKLZXCVBNM"];
 const zeroCarriers = ["W", "Y"] as const;
 
 export function buildKeymapLinkState(
 	initialMap: Record<string, string>,
 ): KeymapLinkState {
+	const letterKeys = [
+		...baseLetterKeys,
+		...[...new Set(Object.values(initialMap))].filter(
+			(key) => !baseLetterKeys.includes(key),
+		),
+	];
 	const traditionalInitials = KEYMAP_LINK_COLOR_CONTRACT.traditionalInitials;
 	const semantics = Object.fromEntries(
 		letterKeys.map((key) => [key, { roles: [] as string[] }]),

@@ -115,9 +115,10 @@ local expected = {
   { "snow_qingyun", "冰雪清韵", "21ᵐ9¹ 四码前缀 多字根字王" },
   { "snow_huandao", "冰雪鹮道", "21¹26¹5⁴ 带调鹤道 最低记忆" },
   { "snow_liandao", "冰雪莲道", "21²5⁴ 带调兰道 字词均衡" },
+  { "snow_liudao", "冰雪柳道", "23²5⁴ 带调莲道 扩域声韵" },
 }
 
-assert(#menu.entries == #expected, "方案数必须为 11")
+assert(#menu.entries == #expected, "方案数必须为 12")
 for index, item in ipairs(expected) do
   local entry = menu.entries[index]
   assert(entry.schema_id == item[1], "schema_id 顺序错误：" .. index)
@@ -135,11 +136,11 @@ assert(names(menu.filter_entries("dtld")) == "冰雪莲道", "dtld 必须定位�
 assert(names(menu.filter_entries("ddld")) == "冰雪莲道", "带调读作 dai diao 时也能定位莲道")
 assert(names(menu.filter_entries("dtjd")) == "冰雪莲道", "dtjd 必须定位带调莲道")
 assert(names(menu.filter_entries("ddjd")) == "冰雪莲道", "带调读作 dai diao 时也能定位莲道")
-assert(names(menu.filter_entries("ld")) == "冰雪兰道|冰雪莲道", "ld 必须同时显示兰道和莲道")
+assert(names(menu.filter_entries("ld")) == "冰雪兰道|冰雪莲道|冰雪柳道", "ld 必须同时显示兰道和莲道")
 assert(names(menu.filter_entries("lp")) == "冰雪兰拼", "lp 必须定位冰雪兰拼")
 assert(names(menu.filter_entries("hd")) == "冰雪鹤道|冰雪鹮道", "hd 必须同时显示鹤道和鹮道")
 assert(names(menu.filter_entries("hp")) == "冰雪鹤拼", "hp 必须定位冰雪鹤拼")
-assert(names(menu.filter_entries("bxld")) == "冰雪兰道|冰雪莲道", "全称声母必须同时显示兰道和莲道")
+assert(names(menu.filter_entries("bxld")) == "冰雪兰道|冰雪莲道|冰雪柳道", "全称声母必须同时显示兰道和莲道")
 assert(names(menu.filter_entries("bxlp")) == "冰雪兰拼", "全称声母必须定位冰雪兰拼")
 assert(names(menu.filter_entries("bxhd")) == "冰雪鹤道|冰雪鹮道", "全称声母必须同时显示鹤道和鹮道")
 assert(names(menu.filter_entries("bxhp")) == "冰雪鹤拼", "全称声母必须定位冰雪鹤拼")

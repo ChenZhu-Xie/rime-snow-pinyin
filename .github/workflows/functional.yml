@@ -124,6 +124,7 @@ jobs:
           lua5.4 spec/history-commit.test.lua
           lua5.4 spec/memory-lifecycle.test.lua
           lua5.4 spec/jiandao-toned-shape.test.lua
+          lua5.4 spec/liudao-symbols.test.lua
           lua5.4 spec/ued-shape.test.lua
           lua5.4 spec/shape_completion.test.lua
           lua5.4 spec/shape_preedit.test.lua
@@ -183,12 +184,14 @@ jobs:
         run: |
           bun scripts/generate-layout-algebra.ts --check
           bun scripts/generate-jiandao-toned.ts --check
+          bun scripts/generate-liudao-mapping.ts --check
+          bun scripts/generate-liudao-algebra.ts --check
           bun scripts/generate-liandao-mapping.ts --check
           bun scripts/generate-liandao-shortcut-owners.ts --check
           bun test --cwd scripts fixed-corpus/test/jiandao-toned.test.ts
           bun test --cwd scripts fixed-corpus/test/liandao-shortcuts.test.ts
           bun scripts/generate-huandao.ts --check
-          bun test --cwd scripts fixed-corpus/test/huandao.test.ts
+          bun test --cwd scripts fixed-corpus/test/huandao.test.ts fixed-corpus/test/liudao.test.ts
           bun test --cwd scripts fixed-corpus/test/character-reading-priorities.test.ts
           bun scripts/generate-letter-buckets.ts --huandao --check
           bun scripts/align-fixed-with-sipin.ts --check
@@ -322,7 +325,7 @@ jobs:
         runtime:
           - version: 1.13.1
           - version: '1.17.0'
-        scheme: ${{ fromJSON(inputs.schemes || (inputs.schema != '' && format('[{{"schema":"{0}","name":"{0}"}}]', inputs.schema)) || '[{"name":"冰雪四拼","schema":"snow_sipin"},{"name":"冰雪兰拼","schema":"snow_lanpin"},{"name":"冰雪一拼","schema":"snow_yipin"},{"name":"冰雪兰道","schema":"snow_landao"},{"name":"冰雪清韵","schema":"snow_qingyun"},{"name":"冰雪鹤道","schema":"snow_hedao"},{"name":"冰雪鹤拼","schema":"snow_hepin"},{"name":"冰雪键道","schema":"snow_jiandao"},{"name":"冰雪三拼","schema":"snow_sanpin"},{"name":"冰雪莲道","schema":"snow_liandao"},{"name":"冰雪鹮道","schema":"snow_huandao"}]') }}
+        scheme: ${{ fromJSON(inputs.schemes || (inputs.schema != '' && format('[{{"schema":"{0}","name":"{0}"}}]', inputs.schema)) || '[{"name":"冰雪四拼","schema":"snow_sipin"},{"name":"冰雪兰拼","schema":"snow_lanpin"},{"name":"冰雪一拼","schema":"snow_yipin"},{"name":"冰雪兰道","schema":"snow_landao"},{"name":"冰雪清韵","schema":"snow_qingyun"},{"name":"冰雪鹤道","schema":"snow_hedao"},{"name":"冰雪鹤拼","schema":"snow_hepin"},{"name":"冰雪键道","schema":"snow_jiandao"},{"name":"冰雪三拼","schema":"snow_sanpin"},{"name":"冰雪莲道","schema":"snow_liandao"},{"name":"冰雪柳道","schema":"snow_liudao"},{"name":"冰雪鹮道","schema":"snow_huandao"}]') }}
     steps:
       - name: 获取代码
         if: inputs.schema == '' || inputs.schema == matrix.scheme.schema

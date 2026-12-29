@@ -64,6 +64,7 @@ const FILE_PATTERNS = [
 	"snow_*.dict.yaml",
 	"snow_*.fixed.txt",
 	"snow_liandao_common.yaml",
+	"snow_liudao_common.yaml",
 	"snow_schema_menu_default_patch.yaml",
 	"snow_upstream_keys.yaml",
 	"snow_shenyun_common.yaml",

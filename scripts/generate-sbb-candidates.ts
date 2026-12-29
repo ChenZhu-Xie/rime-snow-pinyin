@@ -8,6 +8,7 @@ export const sbbSchemas = [
 	"snow_landao",
 	"snow_lanpin",
 	"snow_liandao",
+	"snow_liudao",
 	"snow_jiandao",
 	"snow_sanpin",
 ] as const;
@@ -19,6 +20,7 @@ export const SBB_BUCKET_LIMIT = 40;
 const shapeSchemas = new Set<SbbSchema>([
 	"snow_landao",
 	"snow_liandao",
+	"snow_liudao",
 	"snow_jiandao",
 ]);
 
@@ -106,7 +108,7 @@ export function generateSbbBucketText(schema: SbbSchema): string {
 		let initial = initialCache.get(syllable);
 		if (initial === undefined) {
 			const mapped = algebra.apply(syllable) ?? "";
-			initial = /^[bpmfdtnlgkhjqxzcsrywe]/u.test(mapped) ? mapped[0] : "";
+			initial = /^[bpmfdtnlgkhjqxzcsrywe;/]/u.test(mapped) ? mapped[0] : "";
 			initialCache.set(syllable, initial);
 		}
 		return initial;

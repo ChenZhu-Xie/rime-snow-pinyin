@@ -125,6 +125,12 @@ menu.entries = {
     comment = "21²5⁴ 带调兰道 字词均衡",
     aliases = { "bxld", "ld", "dtld", "ddld", "dtjd", "ddjd", "zmhd", "bxlddtjdzmhd", "zcjh", "bxlddtldzcjh" },
   },
+  {
+    schema_id = "snow_liudao",
+    name = "冰雪柳道",
+    comment = "23²5⁴ 带调莲道 扩域声韵",
+    aliases = { "bxld", "ld", "liudao", "2323", "kysy", "bxlid" },
+  },
 }
 
 ---@param query string
