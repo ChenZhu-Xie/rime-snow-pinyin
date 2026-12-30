@@ -5,6 +5,7 @@ import {
 } from "./lib/benchmark-dictionary";
 export { dictionaries, readFixed, parseDictionaryLine };
 import { terminalConnectorDominated } from "./lib/terminal-connector-pruning";
+import { connectorFileKey, connectorUpper } from "./lib/connector-keys";
 import { bracketProbeCodes } from "./lib/benchmark-brackets";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import {
@@ -482,18 +483,18 @@ export function buildAlternatives(
 				string,
 				{ default: string },
 			][]) {
-				const trigger = key.toUpperCase();
+				const trigger = connectorUpper(key);
 				for (const [word, paths] of alternatives) {
 					if (!targetWords.has(word + settings.default)) continue;
 					for (const p of paths)
-						if (/^[a-z]+$/.test(p.displayCode))
+						if (/^[a-z;,./]+$/u.test(p.displayCode))
 							inputs.add(p.displayCode + trigger);
 				}
 				const index = readFileSync(
 					join(
 						root,
 						"lua/snow/connectors",
-						schemeConfig.schemaId + "_" + key + ".txt",
+						schemeConfig.schemaId + "_" + connectorFileKey(key) + ".txt",
 					),
 					"utf8",
 				);

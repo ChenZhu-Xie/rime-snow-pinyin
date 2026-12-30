@@ -83,3 +83,27 @@ test("蝉道运行时只在 50 个声声空桶分配简词，不占用合法的�
 	}
 	assert.equal(words.size, 299);
 });
+
+test("蝉道后备匹配字必须实际承担短连字首选", () => {
+	const keys = JSON.parse(read("config/connector-trial.json")).schemas
+		.snow_chandao.keys;
+	const firsts = new Map(
+		read("lua/snow/connector_firsts/snow_chandao.txt")
+			.trim()
+			.split(/\r?\n/u)
+			.map((line) => line.split("\t") as [string, string])
+			.filter(([code]) => code.length === 2 && !code.endsWith("[")),
+	);
+	assert.equal(firsts.size, 529);
+	for (const key of Object.keys(keys)) {
+		const suffix = key.toUpperCase().replace(";", ":").replace("/", "?");
+		const words = [...firsts]
+			.filter(([code]) => code.endsWith(suffix))
+			.map(([, word]) => word);
+		for (const role of keys[key].fallbackRoles ?? [])
+			assert.ok(
+				words.some((word) => word.endsWith(role.char)),
+				suffix + role.char,
+			);
+	}
+});

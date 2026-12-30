@@ -12,6 +12,11 @@ script: |
     end
     return false
   end
+  function hint(text, expected)
+    for _, c in ipairs(cand) do
+      if c.text == text then return (c.comment or ""):find(expected, 1, true) end
+    end
+  end
 deploy:
   default:
     tests:
@@ -80,8 +85,35 @@ deploy:
         assert: (has("输入法")) or error(probe())
       - send: "rgsniu"
         assert: (has("人工智能")) or error(probe())
+      # ABA 同时查询二字词和三字词，第四键按韵、辅、声分别续写。
+      - send: "xox"
+        assert: (cand[1].text == "学校" and preedit == "xo x") or error(probe())
+      - send: "xoxa"
+        assert: (cand[1].text == "学校" and commit == nil) or error(probe())
+      - send: "xoxae"
+        assert: (has("学校") and commit == nil) or error(probe())
+      - send: "xoxaeo"
+        assert: (has("学校") and commit == nil) or error(probe())
+      - send: ";oyrae"
+        assert: (cand[1].text == "可以" and commit == nil) or error(probe())
+      - send: "kuf"
+        assert: (hint("输入法", "形 E₁o₂") and commit == nil) or error(probe())
+      - send: "kufe"
+        assert: (cand[1].text == "输入法" and hint("输入法", "形 O₂a₃") and commit == nil) or error(probe())
+      - send: "kufeo"
+        assert: (hint("输入法", "形 A₃") and commit == nil) or error(probe())
       - send: "kufeoa"
-        assert: (has("输入法")) or error(probe())
+        assert: (cand[1].text == "输入法" and preedit == "k u f 形 EoA" and commit == nil) or error(probe())
+      - send: "kufeoa{BackSpace}a"
+        assert: (cand[1].text == "输入法" and commit == nil) or error(probe())
+      - send: "resn"
+        assert: (cand[1].text == "人工智能" and hint("人工智能", "形 I₁a₄") and commit == nil) or error(probe())
+      - send: "resni"
+        assert: (hint("人工智能", "形 A₄") and commit == nil) or error(probe())
+      - send: "resnia"
+        assert: (has("人工智能") and commit == nil) or error(probe())
+      - send: "resn{less}"
+        assert: commit == "人工智能" or error(probe())
       - send: ";xfsG"
         assert: (has("科学发展观")) or error(probe())
       - send: "tmuiue"

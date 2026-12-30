@@ -36,7 +36,8 @@ for (const name of [
 	"experiments/benchmark-long-corpus.ts",
 ])
 	add(rootPath("scripts", name));
-add(rootPath("output/append-generalization/corpora.json"));
+if (process.env.BENCHMARK_CORPUS !== "mixed5500")
+	add(rootPath("output/append-generalization/corpora.json"));
 if (process.env.RIME_DLL) add(process.env.RIME_DLL);
 if (process.env.RIME_SHARED_DATA)
 	add(join(process.env.RIME_SHARED_DATA, "essay.txt"));
