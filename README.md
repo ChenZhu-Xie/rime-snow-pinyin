@@ -55,7 +55,7 @@
 | 🌺 冰雪兰拼 | 使用声调取代兰道辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-lanpin/) |
 | 🌺 冰雪兰道 | 基于冰雪键道，重排双拼至没有飞键 | [教程](https://input.tansongchen.com/snow-landao/) |
 | 🎵 冰雪莲道 | 韵母带调的兰道，没有飞键 | [教程](https://input.tansongchen.com/snow-liandao/) |
-| 🎋 冰雪竹道 | 兰道的 23×23 扩域版 | [说明](docs/zhu.md) |
+| 🎋 冰雪竹道 | 相同竹拼布局、兰道的 23×23 扩域版 | [说明](docs/zhu.md) |
 | 🎋 冰雪竹拼 | 兰拼的 23×23 扩域版 | [说明](docs/zhu.md) |
 | 🎵 冰雪柳道 | 竹道的双拼带调版、莲道的 23×23 扩域版 | [说明](docs/liudao.md) |
 | 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
