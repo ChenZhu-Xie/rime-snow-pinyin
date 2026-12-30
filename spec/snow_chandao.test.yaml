@@ -1,6 +1,11 @@
 schema: snow_chandao
 source_dir: ..
 script: |
+  function probe()
+    local result = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for i = 1, math.min(6, #cand) do result[#result+1] = cand[i].text end
+    return table.concat(result, " | ")
+  end
   function has(text)
     for _, candidate in ipairs(cand) do
       if candidate.text == text then return true end
@@ -11,54 +16,54 @@ deploy:
   default:
     tests:
       - send: ","
-        assert: commit == "，"
+        assert: (commit == "，") or error(probe())
       - send: "."
-        assert: commit == "。"
+        assert: (commit == "。") or error(probe())
       - send: "t,"
-        assert: commit == nil and cand[1].text == "天"
+        assert: (commit == nil and cand[1] and cand[1].text == "天") or error(probe())
       - send: "f."
-        assert: commit == nil and cand[1].text == "飞"
+        assert: (commit == nil and cand[1] and cand[1].text == "飞") or error(probe())
       - send: "r."
-        assert: commit == "人。"
+        assert: (commit == "人。") or error(probe())
       - send: "t,,"
-        assert: commit == "天，"
+        assert: (commit == "天，") or error(probe())
       - send: "f.."
-        assert: commit == "飞。"
+        assert: (commit == "飞。") or error(probe())
       - send: "t,."
-        assert: commit == "天。"
+        assert: (commit == "天。") or error(probe())
       - send: "jbt,"
-        assert: commit == nil and cand[1].text == "今天"
+        assert: (commit == nil and cand[1] and cand[1].text == "今天") or error(probe())
       - send: "jbt,."
-        assert: commit == "今天。"
+        assert: (commit == "今天。") or error(probe())
       - send: "/,"
-        assert: cand[1].text == "安"
+        assert: (cand[1] and cand[1].text == "安") or error(probe())
       - send: ";."
-        assert: cand[1].text == "亏"
+        assert: (cand[1] and cand[1].text == "亏") or error(probe())
       - send: "wM"
-        assert: cand[1].text == "我们"
+        assert: (cand[1] and cand[1].text == "我们") or error(probe())
       - send: "b:"
-        assert: cand[1].text == "不可"
+        assert: (cand[1] and cand[1].text == "不可") or error(probe())
       - send: ";?"
-        assert: cand[1].text == "可爱"
+        assert: (cand[1] and cand[1].text == "可爱") or error(probe())
       - send: "bK"
-        assert: cand[1].text == "不时"
+        assert: (cand[1] and cand[1].text == "不时") or error(probe())
       - send: "b["
-        assert: cand[1].text == "不是"
+        assert: (cand[1] and cand[1].text == "不是") or error(probe())
       - send: "yy"
-        assert: cand[1].text == "一样"
+        assert: (cand[1] and cand[1].text == "一样") or error(probe())
       - send: "yye"
-        assert: cand[1].text == "原因"
+        assert: (cand[1] and cand[1].text == "原因") or error(probe())
       - send: "bm"
-        assert: cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b"
+        assert: (cand[1] and cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b") or error(probe())
       - send: "bcxoeo"
-        assert: has("冰雪")
+        assert: (has("冰雪")) or error(probe())
       - send: "krfwue"
-        assert: has("输入法")
+        assert: (has("输入法")) or error(probe())
       - send: "rgsniu"
-        assert: has("人工智能")
+        assert: (has("人工智能")) or error(probe())
       - send: "kufeoa"
-        assert: has("输入法")
+        assert: (has("输入法")) or error(probe())
       - send: ";xfsG"
-        assert: has("科学发展观")
+        assert: (has("科学发展观")) or error(probe())
       - send: "tmuiue"
-        assert: cand[1].text == "托"
+        assert: (cand[1] and cand[1].text == "托") or error(probe())

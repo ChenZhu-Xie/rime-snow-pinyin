@@ -150,6 +150,13 @@ test("完整 YAML 中四段共有组件的相对顺序一致，特殊处理位�
 });
 
 test("隔离部署使用 CI 的基础配置，补丁只启用指定方案", () => {
+	const fixture = load(read("spec/fixtures/default.yaml")) as {
+		schema_list: Array<{ schema: string }>;
+	};
+	assert.deepEqual(
+		fixture.schema_list.map((entry) => entry.schema).sort(),
+		[...MAIN_SCHEMAS, ...EXTRA_SCHEMAS].sort(),
+	);
 	const dest = mkdtempSync(join(tmpdir(), "snow-default-"));
 	try {
 		prepareMiraDefaults(root, dest, "snow_yipin");

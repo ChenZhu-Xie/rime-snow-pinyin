@@ -15,6 +15,7 @@ schema_list:
   - schema: snow_zhudao
   - schema: snow_zhupin
   - schema: snow_liudao
+  - schema: snow_chandao
 
 ascii_composer:
   good_old_caps_lock: true

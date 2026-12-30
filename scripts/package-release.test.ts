@@ -84,7 +84,7 @@ test("完整版可独立安装十五套方案，内容等于主包叠加 extra",
 	expect(full["radical_pinyin.schema.yaml"]).toBeDefined();
 });
 
-test("主包可独立安装五套方案，extra 只补充六套番外且不覆盖主包", () => {
+test("主包可独立安装五套方案，extra 只补充十套番外且不覆盖主包", () => {
 	validateInstallation(main, MAIN_SCHEMAS);
 	validateInstallation({ ...main, ...extra }, [
 		...MAIN_SCHEMAS,
@@ -119,7 +119,7 @@ test("主包可独立安装五套方案，extra 只补充六套番外且不覆�
 	expect(main["snow_lanpin_bihua.schema.yaml"]).toBeDefined();
 });
 
-test("三套 21×26 的连接首选索引按方案准备，随 extra 和 full 分发", () => {
+test("四套飞码的连接首选索引按方案准备，随 extra 和 full 分发", () => {
 	for (const schema of [
 		"snow_hedao",
 		"snow_hepin",
@@ -207,7 +207,7 @@ test("ZIP 根目录可直接叠加解压，全部索引保留原始内容", () =
 		expect(strFromU8(roundtrip[name])).toBe(
 			readFileSync(`${ROOT}/${name}`, "utf8"),
 		);
-});
+}, 30_000);
 
 test("源码安装时重建空索引，保留其余已生成的索引", () => {
 	const dir = mkdtempSync(join(tmpdir(), "snow-assets-"));

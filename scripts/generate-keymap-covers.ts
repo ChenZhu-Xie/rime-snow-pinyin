@@ -598,7 +598,16 @@ function main() {
 		if (!existsSync(rawPath)) {
 			throw new Error(`缺少封面原画：${rawPath}`);
 		}
-		const artworkDataUri = `data:image/${["snow_chandao", "snow_liudao", "snow_zhudao", "snow_zhupin"].includes(spec.id) ? "svg+xml" : "jpeg"};base64,${readFileSync(rawPath).toString("base64")}`;
+		// Git 检出 SVG 时统一使用 LF，混合换行的工作副本也应产生同一份摘要。
+		const vector = rawPath.endsWith(".svg");
+		const artwork = vector
+			? Buffer.from(readFileSync(rawPath, "utf8").replaceAll("\r\n", "\n"))
+			: readFileSync(rawPath);
+		const artworkDataUri =
+			"data:image/" +
+			(vector ? "svg+xml" : "jpeg") +
+			";base64," +
+			artwork.toString("base64");
 		for (const dark of [false, true]) {
 			const mode = dark ? "dark" : "light";
 			const outPath = join(coversRoot, mode, `${spec.id}.png`);
