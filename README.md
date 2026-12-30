@@ -83,7 +83,7 @@
 | &#x2004;├─ 🎋 [冰雪竹道](docs/zhu.md) | 兰道的 23×23 扩域版 | [`snow_zhudao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_zhudao.schema.yaml) |
 | &#x2004;│　  └─ 🎵 [冰雪柳道](docs/liudao.md) | 竹道的双拼带调版、莲道的 23×23 扩域版 | [`snow_liudao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liudao.schema.yaml) |
 | &#x2004;├─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml) |
-| &#x2004;│　  └─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 韵组带调的鹤道，支持大写连字 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) |
+| &#x2004;│　  └─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 韵组带调的鹤道，最小键域的二拼 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) |
 | &#x2004;└─── 🎵 [冰雪蝉道](docs/chandao.md) | 鹮道的 23×30 扩域版 | [`snow_chandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_chandao.schema.yaml) |
 | 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_qingyun.schema.yaml) |
 
