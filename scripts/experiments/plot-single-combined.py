@@ -7,24 +7,27 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from single_plot_common import plot_schemas, plot_colors, coverage_note
 
 ROOT=Path(__file__).resolve().parents[2]
 BASE=Path(os.environ.get("SINGLE_BENCH_PLOT_BASE", str(ROOT/"output/single-bench-static")))
-SCHEMAS=["snow_landao","snow_lanpin","snow_hedao","snow_hepin","snow_liandao","snow_huandao","snow_jiandao","snow_sanpin","snow_sipin","snow_qingyun","flypy","sbxh"]
+SCHEMAS=plot_schemas(BASE)
 reports=[json.loads((BASE/s/"bench.json").read_text(encoding="utf-8")) for s in SCHEMAS]
 alternate=[json.loads((BASE/"frequency-blcu"/s/"bench.json").read_text(encoding="utf-8")) for s in SCHEMAS]
 old={r["text"]:r for r in reports[0]["rows"]}
 new={r["text"]:r for r in alternate[0]["rows"]}
+coverage=coverage_note(reports)
+missing_weights=sum(not r.get("frequencyObserved", True) for r in alternate[0]["rows"])
 for a,b in zip(reports,alternate):
     assert set(old)=={r["text"] for r in a["rows"]}=={r["text"] for r in b["rows"]}
     bm={r["text"]:r for r in b["rows"]}
-    assert all(r["best"]==bm[r["text"]]["best"] for r in a["rows"])
+    assert all(r["best"]==bm[r["text"]]["best"] and r["globalBest"]==bm[r["text"]]["globalBest"] for r in a["rows"])
 plt.rcParams.update({"font.family":"Microsoft YaHei","axes.unicode_minus":False,"font.size":10})
 N=[100,500,1000,2000,3000,4000,5000,6000,7000,8000,8105]
 labels=["100","500","1000","2000","3000","5000","GB交集6638","8000","8105"]
 weights=[("equal","等权"),("original","原独立单字频率加权"),("blcu","北语文学语料字频加权")]
 tracks=[("encoding","纯编码"),("stream","静态单字流")]
-colors=list(plt.get_cmap("tab20").colors[:8])+["#795548","#008577","#111111","#cf3972"]
+colors=plot_colors(plt, len(reports))
 for order,order_name,out in [(old,"原独立单字频序",BASE/"charts"),(new,"北语文学语料字频序",BASE/"frequency-blcu/charts")]:
     out.mkdir(exist_ok=True)
     texts=sorted(order,key=lambda c:order[c]["rank"])
@@ -44,7 +47,7 @@ for order,order_name,out in [(old,"原独立单字频序",BASE/"charts"),(new,"�
     lookup={(r["schema"],r["set"],r["weight"],r["track"]):r["mean"] for r in records}
     with (out/"combined-metrics.csv").open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
-    fig,axes=plt.subplots(3,2,figsize=(19,18))
+    fig,axes=plt.subplots(3,2,figsize=(19,max(18, len(reports)*1.4)))
     for i,(weight,wn) in enumerate(weights):
         for j,(track,tn) in enumerate(tracks):
             ax=axes[i,j]
@@ -57,8 +60,8 @@ for order,order_name,out in [(old,"原独立单字频序",BASE/"charts"),(new,"�
             ax.set_xticks(range(len(labels)),labels,rotation=35,ha="right")
             ax.set_yticks(range(len(reports)),[r["name"] for r in reports])
             ax.set_title(f"{wn} · {tn}",fontsize=14,pad=12)
-    fig.suptitle("十二方案：三种权重 × 两条成本轨\n同一前 N 字集，按"+order_name+"排列",fontsize=20)
-    fig.text(.5,.015,"统一色阶：各列内越浅越短；跨列、跨面板请比较数字。GB交集是独立标准集合，位于5000与8000之间。\n无选重优先，选重仅兜底；两轨均计选重翻页。声笔缺「尢」按已覆盖字计算；北语未收录445字暂赋零权重。",ha="center",fontsize=11)
+    fig.suptitle(f"{len(reports)} 方案：三种权重 × 两条成本轨\n同一前 N 字集，按"+order_name+"排列",fontsize=20)
+    fig.text(.5,.015,"统一色阶：各列内越浅越短；跨列、跨面板请比较数字。GB交集是独立标准集合。\n无选重优先，选重仅兜底；两轨均计选重翻页。"+coverage+f"北语未收录 {missing_weights} 字暂赋零权重。",ha="center",fontsize=10)
     fig.tight_layout(rect=[0,.055,1,.95])
     for ext in ["png","svg"]:fig.savefig(out/("top-n-table."+ext),dpi=160)
     plt.close(fig)
@@ -73,7 +76,7 @@ for order,order_name,out in [(old,"原独立单字频序",BASE/"charts"),(new,"�
     for ax in axes[-1]:ax.set_xlabel("同一前 N 字集")
     handles,names=axes[0,0].get_legend_handles_labels()
     fig.legend(handles,names,loc="lower center",ncol=6,bbox_to_anchor=(.5,.025))
-    fig.suptitle("十二方案：三种权重 × 两条成本轨\n前 N 统一按"+order_name+"排列；方案颜色跨面板固定",fontsize=18)
+    fig.suptitle(f"{len(reports)} 方案：三种权重 × 两条成本轨\n前 N 统一按"+order_name+"排列；方案颜色跨面板固定",fontsize=18)
     fig.tight_layout(rect=[0,.09,1,.94])
     for ext in ["png","svg"]:fig.savefig(out/("top-n-curves."+ext),dpi=160)
     plt.close(fig)

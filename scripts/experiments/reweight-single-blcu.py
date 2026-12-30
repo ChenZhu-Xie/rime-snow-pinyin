@@ -5,6 +5,7 @@ import os
 import runpy
 from pathlib import Path
 import openpyxl
+from single_plot_common import plot_schemas
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = Path(os.environ.get("SINGLE_BENCH_PLOT_BASE", str(ROOT / "output/single-bench-static")))
@@ -19,11 +20,13 @@ freq = {r[1]: int(r[2]) for r in data}
 source_rank = {r[1]: r[0] for r in data}
 total = sum(freq.values())
 assert abs(sum(r[2] for r in data[:100]) / total * 100 - data[99][4]) < 1e-6
-reference = json.loads((BASE / "snow_landao/bench.json").read_text(encoding="utf-8"))["rows"]
+schemas = plot_schemas(BASE)
+reference = json.loads((BASE / schemas[0] / "bench.json").read_text(encoding="utf-8"))["rows"]
 order = sorted(reference, key=lambda r: (-freq.get(r["text"], 0), source_rank.get(r["text"], 999999), r["rank"]))
 rank = {r["text"]: i + 1 for i, r in enumerate(order)}
 missing = [r["text"] for r in order if r["text"] not in freq]
-for source in BASE.glob("*/bench.json"):
+for schema in schemas:
+    source = BASE / schema / "bench.json"
     report = json.loads(source.read_text(encoding="utf-8"))
     if not report["contract"].startswith("static-single-v2-first-choice-priority"):
         continue
@@ -51,6 +54,7 @@ metadata = {
 }
 (OUT / "source-metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 os.environ["SINGLE_BENCH_PLOT_BASE"] = str(OUT)
+(OUT / "schemas.json").write_text(json.dumps(schemas, indent=2), encoding="utf-8")
 os.environ["SINGLE_BENCH_PLOT_PROFILE"] = "北语文学语料字频 · 前 N 按新频序重排"
 runpy.run_path(str(ROOT / "scripts/experiments/plot-single-static.py"), run_name="__main__")
 readme = OUT / "charts/README.md"

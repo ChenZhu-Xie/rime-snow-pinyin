@@ -90,4 +90,8 @@ for (const [set, title] of [
 	}
 }
 writeFileSync(join(directory, "summary.md"), lines.join("\n") + "\n");
+writeFileSync(
+	join(directory, "schemas.json"),
+	JSON.stringify(schemas, null, 2) + "\n",
+);
 console.log(lines.join("\n"));
