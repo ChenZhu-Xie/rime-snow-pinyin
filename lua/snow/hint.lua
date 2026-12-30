@@ -64,12 +64,15 @@ function filter.func(translation, env)
   if shape_input then
     full_input = full_input .. shape_input
   end
-  local first = true
   if rime_api.regex_match(full_input, env.shortcut_pattern) then
-    -- 一码，提示 sb 简词
+    -- 竹拼「一」迁到声辅后，保留随字固定的数字次选，再显示五个声辅辅提示。
+    local after = env.engine.schema.schema_id == "snow_zhupin" and full_input == "yi"
+        and fixed[full_input] == "一" and 2 or 1
+    local index = 0
     for candidate in translation:iter() do
-      if first then
-        yield(candidate)
+      yield(candidate)
+      index = index + 1
+      if index == after then
         for letter in env.shortcut_keys:gmatch(".") do
           local code = full_input .. letter
           local word = fixed[code]
@@ -79,10 +82,7 @@ function filter.func(translation, env)
             yield(hint_candidate)
           end
         end
-      else
-        yield(candidate)
       end
-      first = false
     end
   elseif rime_api.regex_match(full_input, env.phrase_pattern) then
     -- 四码，提示所有简词

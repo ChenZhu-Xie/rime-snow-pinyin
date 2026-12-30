@@ -936,7 +936,7 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	const swaps = new Map<string, string>();
 	for (const row of schema.single_shape_swaps ?? []) {
 		const [text, original, order] = row.split(" ");
-		if (!["1243", "2134", "1324", "2143", "1432"].includes(order))
+		if (!["1243", "2134", "1324", "2143", "1432", "2314"].includes(order))
 			throw new Error(row);
 		swaps.set(
 			text + original,

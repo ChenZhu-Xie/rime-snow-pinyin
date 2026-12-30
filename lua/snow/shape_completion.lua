@@ -17,7 +17,7 @@ function completion.swaps(config)
   for i = 0, rows.size - 1 do
     local char, original, order = rows:get_value_at(i):get_string():match("^(%S+) ([%l;/][%l;,./]%l%l%l%l) (%d+)$")
     if original and (order == "1243" or order == "2134" or order == "1324"
-        or order == "2143" or order == "1432") then
+        or order == "2143" or order == "1432" or order == "2314") then
       swaps[char .. original] = order:gsub("%d", function(n)
         local pos = tonumber(n) + 2
         return original:sub(pos, pos)

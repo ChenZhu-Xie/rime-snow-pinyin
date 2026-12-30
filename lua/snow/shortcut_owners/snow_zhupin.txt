@@ -233,7 +233,7 @@ cvo	此前	3
 cvu	采集	3
 cvv	从而	3
 daa	登录	3
-dai	第四	3
+dai	大量	3
 dao	电话	3
 dau	都会	3
 dav	导致	3
@@ -263,7 +263,7 @@ dvo	当前	3
 dvu	当然	3
 dvv	对于	3
 eaa	实际	3
-eai	数量	3
+eai	实践	3
 eao	设定	3
 eau	时候	3
 eav	甚至	3
@@ -356,7 +356,7 @@ fii	发呆	3
 fio	房间	3
 fiu	分钟	3
 fiv	分析	3
-fk	复制	3
+fk	发展	3
 fka	反正	3
 fki	反之	3
 fko	扶着	3
@@ -390,7 +390,7 @@ fti	飞天	3
 fto	风头	3
 ftu	繁体	3
 ftv	附图	3
-fua	发展	3
+fua	父母	3
 fui	防止	3
 fuo	方法	3
 fuu	分手	3
@@ -419,7 +419,7 @@ fzo	贩子	3
 fzu	分组	3
 fzv	否则	3
 gaa	故障	3
-gai	关照	3
+gai	国内	3
 gao	关注	3
 gau	工作	3
 gav	根据	3
@@ -617,7 +617,7 @@ kgi	主观	3
 kgo	中高	3
 kgu	主管	3
 kgv	治国	3
-kia	找出	3
+kia	支出	3
 kii	这些	3
 kio	中心	3
 kiu	至今	3
@@ -1120,8 +1120,8 @@ wsi	萎缩	3
 wso	未遂	3
 wsu	我所	3
 wsv	尾随	3
-wt	外套	3
-wta	胃痛	3
+wt	问题	3
+wta	外套	3
 wti	委托	3
 wto	为他们	3
 wtu	物体	3
@@ -1132,7 +1132,7 @@ wuo	无法	3
 wuu	问我	3
 wuv	完整	3
 wva	未能	3
-wvi	问题	3
+wvi	文明	3
 wvo	未曾	3
 wvu	完全	3
 wvv	完成	3
@@ -1240,7 +1240,7 @@ xzv	写字楼	3
 yaa	一对	3
 yai	一旦	3
 yao	因为	3
-yau	一个	3
+yau	以后	3
 yav	一切	3
 yc	一次	3
 yca	依次	3
@@ -1254,7 +1254,7 @@ yeo	衣裳	3
 yeu	原始	3
 yev	意识	3
 yh	用户	3
-yha	以后	3
+yha	一会	3
 yhi	樱花	3
 yho	蕴含着	3
 yhu	也很	3
@@ -1323,7 +1323,7 @@ zbv	组别	3
 zc	自从	3
 zca	左侧	3
 zci	座舱	3
-zcu	自此	3
+zcu	在此	3
 zcv	再从	3
 zg	走过	3
 zga	足够	3

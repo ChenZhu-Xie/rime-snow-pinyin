@@ -17,12 +17,24 @@ export const chandaoRejectedFallbacks = new Set(
 	),
 );
 
+// 只在相应声声空桶参与竞争，释放原声辅辅位。
+export const reviewedZhuPairs: Record<string, ReadonlySet<string>> = {
+	snow_zhudao: new Set(["问题"]),
+	snow_zhupin: new Set(["问题", "发展"]),
+};
+
 // 双拼共用的通用功能表达资格与有限偏好。
 
 // 按实测标准四码竞争关系审阅。仅在两词仍同码时为相应的可顶三码加分。
 export const reviewedCollisionFactor = 1.35;
 // 「履行职责／义务／承诺」有稳定后接成分，给书面前置权重，不加日常倍率。
 export function competitionFactor(schema: string, word: string) {
+	// 「实践」在「时间、事件」之后。「在此」的竞争词「自从」另有声辅加一简。
+	if (
+		(schema === "snow_zhupin" && word === "实践") ||
+		(schema === "snow_zhudao" && word === "在此")
+	)
+		return 1.45;
 	return (
 		reviewedCollisionFactor *
 		(schema === "snow_liudao" && word === "履行" ? 1.6 : 1)
@@ -61,6 +73,9 @@ export const liandaoSsbCompetition = new Map([
 const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
 	snow_liandao: liandaoSbbCompetition,
 	snow_zhudao: new Map([
+		["无限", "无线"],
+		["支出", "指出"],
+		["那时", "那是"],
 		["初始", "出示"],
 		["字幕", "字母"],
 		["实施", "事实"],
@@ -68,6 +83,8 @@ const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
 		["证实", "正式"],
 	]),
 	snow_zhupin: new Map([
+		["支出", "指出"],
+		["实践", "时间"],
 		["指导", "知道"],
 		["人士", "认识"],
 		["链接", "连接"],
@@ -107,6 +124,8 @@ const reviewedSbb: Record<string, ReadonlyMap<string, string>> = {
 	]),
 };
 const reviewedSsb: Record<string, ReadonlyMap<string, string>> = {
+	snow_zhudao: new Map([["在此", "再次"]]),
+	snow_zhupin: new Map([["在此", "再次"]]),
 	snow_liandao: liandaoSsbCompetition,
 	snow_lanpin: new Map([["其间", "期间"]]),
 	snow_hedao: new Map([["哪台", "那台"]]),

@@ -3755,6 +3755,7 @@ fhiuvv	fu3	抚
 fhivia	fu1	傅
 fhivia	fu4	傅
 fhivia	fu5	傅
+fhivii	fu3	黼
 fhivio	fu4	付
 fhivio	fu5	付
 fhivuo	fu2	伏
@@ -4340,7 +4341,7 @@ ghvuoo	gu1	枯
 ghvuuu	gu1	瓠
 ghvuvi	gu4	梏
 ghvuvu	gu4	顾
-gi	gang1	刚
+gi	gao3	搞
 gj	gen1	𠛵𡏒𣏄𣏅𣒨𣥦𦚣𧻠𨁞𬕤𲝍
 gj	gen3	⾉㫔䫀𥃩𦫌𩑡𩒝𩓓𪟙𪭳𫖱𬱝
 gj	gen4	⾉㫔㮓亙揯搄𠀕𠄣𠄭𠛵𢗶𢳖𣍭𣘰𤥛𥃩𦵕𨒼𪻊𪻘𫖱𬃍
@@ -4691,6 +4692,7 @@ gyiaov	guo1	崞
 gyiavo	guo1	蜮
 gyiavv	guo2	国
 gyiavv	guo3	果
+gyiiaa	guo3	蜾
 gyioia	guo3	锞
 gyiooi	guo1	锅
 gyiooi	guo3	锅
@@ -6785,6 +6787,7 @@ kfovvo	zhi4	庤痔痣
 kfuaoi	zhi3	旨
 kfuaou	zhi4	炙觯
 kfuava	zhi1	氏氐
+kfuiua	zhi4	鸷
 kfuivo	zhi4	雉
 kfuoai	zhi1	𨙸
 kfuoai	zhi4	疐
@@ -10350,6 +10353,7 @@ qfiiva	qi1	萋
 qfiivi	qi2	萁
 qfiivi	qi3	企
 qfiivi	qi4	企
+qfiivo	qi4	葺
 qfiivu	qi2	䓫
 qfioiu	qi4	偈
 qfiovu	qi2	锜
@@ -12604,6 +12608,7 @@ weiovv	wei2	隹
 weiovv	wei4	𬭬
 weiuou	wei2	㧑
 weiuvi	wei1	倭
+weivov	wei3	𬀩
 weivva	wei3	伟
 weoaia	wei4	谓
 weoauv	wei3	诿

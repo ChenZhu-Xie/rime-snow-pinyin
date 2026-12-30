@@ -196,7 +196,7 @@ test("莲道按带调音码独立生成声笔字与去重简词，结果可重�
 for (const [schemaId, schemeId, count] of [
 	["snow_liandao", "liandao", 25],
 	["snow_liudao", "liudao", 21],
-	["snow_zhudao", "zhudao", 38],
+	["snow_zhudao", "zhudao", 43],
 	["snow_landao", "oc21-shape", 42],
 	["snow_jiandao", "classic-shape", 38],
 	["snow_hedao", "rc26-shape", 41],
@@ -209,7 +209,7 @@ for (const [schemaId, schemeId, count] of [
 		const swaps = new Map<string, string>();
 		for (const row of schema.single_shape_swaps) {
 			const [text, original, order] = row.split(" ");
-			assert.match(order, /^(1243|2134|1324|2143|1432)$/u);
+			assert.match(order, /^(1243|2134|1324|2143|1432|2314)$/u);
 			const extra =
 				original.slice(0, 2) +
 				[...order].map((i) => original[Number(i) + 1]).join("");

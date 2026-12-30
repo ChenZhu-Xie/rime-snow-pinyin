@@ -125,7 +125,7 @@ gd	供
 gh	故
 gj	根
 gk	该
-gm	岗
+gm	刚
 gn	干
 gq	光
 gr	更
@@ -134,7 +134,7 @@ gt	怪
 gw	够
 gx	滚
 gy	国
-gz	搞
+gz	高
 h	和
 h/	换
 h;	回
@@ -355,7 +355,7 @@ yb	因
 yd	永
 yf	一 1
 yg	哟
-yk	越
+yk	月
 yl	呀
 ym	样
 yn	演
@@ -410,7 +410,6 @@ g;o	跪
 gka	改
 gna	敢
 gsv	哥
-gzo	高
 hci	花
 hya	活
 hyo	火
@@ -464,9 +463,9 @@ xqu	笑
 xtv	型
 y/o	晕
 y;v	于
-yfa	已
+yfa	以
 yka	约
-yku	月
+ykv	越
 ymo	养
 yrv	元
 ysv	耶
@@ -570,7 +569,7 @@ wd	稳定
 wf	往返
 wp	物品
 wq	委屈
-wt	外套
+wt	问题
 ww	问我
 wx	无效
 wy	唯一
@@ -1102,7 +1101,7 @@ w;i	往常
 w;o	误差
 w;u	王朝
 w;v	无耻
-wba	无边
+wba	尾巴
 wbi	违背
 wbo	未必
 wbu	外币
@@ -1140,7 +1139,7 @@ wta	舞台
 wti	委托
 wto	我听
 wtu	稳妥
-wtv	未填
+wtv	外套
 wwa	委婉
 wwi	无畏
 wwo	威望
@@ -1252,7 +1251,7 @@ zbo	走吧
 zbu	自卑
 zbv	坐标
 zca	自测
-zci	自从
+zci	在此
 zco	作词
 zcu	足彩
 zcv	暂存
@@ -1493,7 +1492,7 @@ gai	故障
 gao	关注
 gau	更加
 gav	公司
-gi	刚
+gi	搞
 gia	共同
 gii	赶紧
 gio	概念
@@ -1525,7 +1524,7 @@ hau	很好
 hav	合法
 hi	会
 hia	花园
-hii	喝茶
+hii	行业
 hio	伙伴
 hiu	好像
 hiv	还会
@@ -1579,7 +1578,7 @@ jvu	价格
 jvv	今天
 ka	张
 kaa	直线
-kai	找出
+kai	支出
 kao	只能
 kau	只好
 kav	逐渐
@@ -1681,7 +1680,7 @@ niu	那份
 niv	那些
 no	哪
 noa	年初
-noi	难题
+noi	那时
 noo	内容
 nou	难道
 nov	内部
@@ -1846,10 +1845,10 @@ tva	听到
 tvi	通过
 tvo	同样
 tvu	特殊
-tvv	同理
+tvv	推动
 wa	屋
 waa	网络
-wai	尾巴
+wai	无限
 wao	未能
 wau	我没
 wav	无法
@@ -1861,7 +1860,7 @@ wiu	文件
 wiv	完全
 wo	为
 woa	无论
-woi	问题
+woi	文明
 woo	文字
 wou	完善
 wov	文章

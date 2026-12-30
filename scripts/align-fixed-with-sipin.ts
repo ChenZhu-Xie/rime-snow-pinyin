@@ -406,6 +406,16 @@ function threeKeyShapeReferences(
 	}
 	const reserved = new Set(reservedWords);
 	const chosen = selectThreeKeyFixed(candidates, reserved, 10_000);
+	// 「已」仍走 yfav，给原本须四键的「以」保留首形入口。
+	if (
+		schema === "snow_zhudao" &&
+		chosen.get("yfa") === "已" &&
+		!reserved.has("以") &&
+		candidates.some(
+			(c) => c.word === "以" && c.reading === "yi3" && c.code === "yfa",
+		)
+	)
+		chosen.set("yfa", "以");
 	for (const {
 		code,
 		original,

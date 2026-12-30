@@ -494,7 +494,7 @@ hgo	很高	3
 hgu	黄瓜	3
 hgv	合格	3
 hia	花园	3
-hii	喝茶	3
+hii	行业	3
 hio	伙伴	3
 hiu	好像	3
 hiv	还会	3
@@ -599,7 +599,7 @@ jzo	尽早	3
 jzu	建造	3
 jzv	就在	3
 kaa	直线	3
-kai	找出	3
+kai	支出	3
 kao	只能	3
 kau	只好	3
 kav	逐渐	3
@@ -737,7 +737,7 @@ nio	你们	3
 niu	那份	3
 niv	那些	3
 noa	年初	3
-noi	难题	3
+noi	那时	3
 noo	内容	3
 nou	难道	3
 nov	内部	3
@@ -1056,7 +1056,7 @@ tva	听到	3
 tvi	通过	3
 tvo	同样	3
 tvu	特殊	3
-tvv	同理	3
+tvv	推动	3
 w/	挖苦	3
 w/a	微孔	3
 w/i	我看	3
@@ -1070,12 +1070,12 @@ w;o	误差	3
 w;u	王朝	3
 w;v	无耻	3
 waa	网络	3
-wai	尾巴	3
+wai	无限	3
 wao	未能	3
 wau	我没	3
 wav	无法	3
 wb	外部	3
-wba	无边	3
+wba	尾巴	3
 wbi	违背	3
 wbo	未必	3
 wbu	外币	3
@@ -1104,7 +1104,7 @@ wio	我们	3
 wiu	文件	3
 wiv	完全	3
 woa	无论	3
-woi	问题	3
+woi	文明	3
 woo	文字	3
 wou	完善	3
 wov	文章	3
@@ -1125,12 +1125,12 @@ wsi	无损	3
 wso	未遂	3
 wsu	我所	3
 wsv	瓦斯	3
-wt	外套	3
+wt	问题	3
 wta	舞台	3
 wti	委托	3
 wto	我听	3
 wtu	稳妥	3
-wtv	未填	3
+wtv	外套	3
 wua	无疑	3
 wui	温泉	3
 wuo	万分	3
@@ -1330,7 +1330,7 @@ zbu	自卑	3
 zbv	坐标	3
 zc	早餐	3
 zca	自测	3
-zci	自从	3
+zci	在此	3
 zco	作词	3
 zcu	足彩	3
 zcv	暂存	3

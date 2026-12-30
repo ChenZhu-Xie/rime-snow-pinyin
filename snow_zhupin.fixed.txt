@@ -125,7 +125,7 @@ gc	挂
 gd	供
 gh	故
 gj	根
-gk	改
+gk	该
 gm	刚
 gn	干
 gq	光
@@ -365,9 +365,9 @@ y/	云
 y;	与
 yb	因
 yd	用
-yf	一 1
+yf	以
 yg	哟
-yk	越
+yk	月
 yl	压
 ym	样
 yn	演
@@ -426,7 +426,7 @@ fb	发布
 fc	饭菜
 fd	放到
 ff	反复
-fk	复制
+fk	发展
 fq	放弃
 fs	发送
 ft	访谈
@@ -493,7 +493,7 @@ wd	稳定
 wf	往返
 wp	物品
 wq	温泉
-wt	外套
+wt	问题
 ww	万物
 wx	无效
 wy	位于
@@ -1051,7 +1051,7 @@ wsi	萎缩
 wso	未遂
 wsu	我所
 wsv	尾随
-wta	胃痛
+wta	外套
 wti	委托
 wto	为他们
 wtu	物体
@@ -1128,7 +1128,7 @@ yei	一声
 yeo	衣裳
 yeu	原始
 yev	意识
-yha	以后
+yha	一会
 yhi	樱花
 yho	蕴含着
 yhu	也很
@@ -1165,7 +1165,7 @@ zbu	再把
 zbv	组别
 zca	左侧
 zci	座舱
-zcu	自此
+zcu	在此
 zcv	再从
 zga	足够
 zgi	最高
@@ -1309,7 +1309,7 @@ cvu	采集
 cvv	从而
 da	对
 daa	登录
-dai	第四
+dai	大量
 dao	电话
 dau	都会
 dav	导致
@@ -1339,7 +1339,7 @@ dvu	当然
 dvv	对于
 ea	上
 eaa	实际
-eai	数量
+eai	实践
 eao	设定
 eau	时候
 eav	甚至
@@ -1386,7 +1386,7 @@ foo	放着
 fou	分得
 fov	分寸
 fu	粉
-fua	发展
+fua	父母
 fui	防止
 fuo	方法
 fuu	分手
@@ -1399,7 +1399,7 @@ fvu	复杂
 fvv	负责
 ga	过
 gaa	故障
-gai	关照
+gai	国内
 gao	关注
 gau	工作
 gav	根据
@@ -1409,7 +1409,7 @@ gii	高中
 gio	关心
 giu	更多
 giv	广播
-go	该
+go	高
 goa	胳臂
 goi	干嘛
 goo	跟着
@@ -1494,7 +1494,7 @@ kao	注意
 kau	这个
 kav	这样
 ki	中
-kia	找出
+kia	支出
 kii	这些
 kio	中心
 kiu	至今
@@ -1783,7 +1783,7 @@ wuu	问我
 wuv	完整
 wv	无
 wva	未能
-wvi	问题
+wvi	文明
 wvo	未曾
 wvu	完全
 wvv	完成
@@ -1821,9 +1821,9 @@ ya	要
 yaa	一对
 yai	一旦
 yao	因为
-yau	一个
+yau	以后
 yav	一切
-yi	约
+yi	一 1
 yia	已经
 yii	应当
 yio	应该

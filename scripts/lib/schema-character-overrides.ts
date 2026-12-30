@@ -78,6 +78,12 @@ const oneKeyBySchema: Readonly<
 const shengbiBySchema: Readonly<
 	Record<string, ReadonlyArray<readonly [string, string]>>
 > = {
+	// 竹道「搞」取扌首形，刚回 gm，高接 gz。竹拼「高」取点起笔，「一」用一声并保留数字别名。
+	snow_zhudao: [["gi", "搞"]],
+	snow_zhupin: [
+		["yi", "一"],
+		["go", "高"],
+	],
 	snow_liudao: [
 		["ya", "以"],
 		["yu", "月"],
@@ -135,6 +141,8 @@ const softFilterBySchema: Readonly<
 		}
 	>
 > = {
+	snow_zhudao: { additions: ["越"] },
+	snow_zhupin: { additions: ["越", "已"] },
 	snow_hedao: { exemptions: ["狂", "胖"], additions: ["故"] },
 	snow_hepin: { exemptions: ["胖", "宅"], additions: ["逆"] },
 	// 仅冰雪鹮道 fo 桶允许「肥」压过「逢」，同时保留 qm「缺」、pe「旁」、pd「抗」、kp「窄」。

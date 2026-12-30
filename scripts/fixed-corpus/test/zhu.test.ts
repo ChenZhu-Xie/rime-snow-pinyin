@@ -106,3 +106,73 @@ test("运行时空桶与字母通道按实际主码区分，符号键不能充�
 		}
 	}
 });
+test("竹系单字按声辅、声韵和补辅联合让位，简词只保留一条三键内路径", () => {
+	for (const schema of ["snow_zhudao", "snow_zhupin"]) {
+		const dao = schema === "snow_zhudao";
+		const rows = new Map(
+			read(schema + ".fixed.txt")
+				.split(/\r?\n/u)
+				.filter((l) => l.includes("\t"))
+				.map((l) => {
+					const [code, words] = l.split("\t");
+					return [code, words.split(" ")[0]] as const;
+				}),
+		);
+		const shared = {
+			d: "的",
+			l: "了",
+			"y;": "与",
+			yk: "月",
+			wt: "问题",
+			fk: "发展",
+		};
+		const local = dao
+			? {
+					gi: "搞",
+					gm: "刚",
+					gz: "高",
+					yv: "要",
+					ya: "也",
+					yfa: "以",
+					ykv: "越",
+					zci: "在此",
+					kai: "支出",
+					wai: "无限",
+					noi: "那时",
+					woi: "文明",
+				}
+			: {
+					yi: "一",
+					yf: "以",
+					go: "高",
+					gk: "该",
+					ya: "要",
+					yu: "也",
+					zcu: "在此",
+					kia: "支出",
+					eai: "实践",
+					dai: "大量",
+					gai: "国内",
+					fua: "父母",
+					wvi: "文明",
+				};
+		for (const [code, word] of Object.entries({ ...shared, ...local })) {
+			assert.equal(rows.get(code), word, schema + "/" + code);
+			assert.deepEqual(
+				[...rows]
+					.filter(([k, v]) => k.length <= 3 && v === word)
+					.map(([k]) => k),
+				[code],
+				schema + "/" + word,
+			);
+		}
+		if (!dao) {
+			assert.match(read(schema + ".fixed.txt"), /^yi\t一 1$/mu);
+			const data = JSON.parse(read("config/shengbi-shortcuts.json")).schemas[
+				schema
+			];
+			assert.ok(data.strokeCodes.includes("go"));
+			assert.ok(!data.strokeCodes.includes("yi"));
+		}
+	}
+});

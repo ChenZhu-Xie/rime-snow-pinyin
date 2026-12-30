@@ -9494,7 +9494,8 @@ gnuvui	gan3	䃭矸𥕵𩈅
 gnuvuo	gan3	𡘝
 gnuvuv	gan3	感
 gnuvvi	gan3	𤿊𱯨
-go	gai1	该
+go	gao1	高
+go	gao4	高
 gqa	guang4	𥶡𨂚
 gqaaiv	guang4	臦臩
 gqaiav	guang4	㫛矌
@@ -29579,8 +29580,7 @@ ygovia	yo5	䤕
 yguiai	yo3	𱛶
 ygv	yo2	𦱿
 ygvvii	yo2	𧀥
-yi	yao1	约
-yi	yue1	约
+yi	yi1	一
 yka	yue4	𠉈𠋁𠋐𠪠𡣛𡦇𡩭𡵤𡶠𢛹𢲍𢵼𣇋𣍼𣳡𣷎𣼌𣼕𤀀𤍼𤏓𤓀𤫮𤰾𤷝𥜫𥣄𥬅𥵋𥾶𦆒𧊎𧒹𧟇𨆗𨗈𨼟𪢻𪦪𪵗𪻬𪽸𫀫𫅀𫌐𫒀𫥂𫰒𬃆𬗇𬜡𬦌𬫌瀹玥𱥟𱷱𲠩𲣍𲣑𲻷樂樂說說樂
 ykaaao	yue4	䋐
 ykaaav	yue4	约

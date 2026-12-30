@@ -1,4 +1,5 @@
 import {
+	reviewedZhuPairs,
 	competitionFactor,
 	competitionTracker,
 	reviewedCompetition,
@@ -23,6 +24,7 @@ import {
 } from "./character-shortcut-preference";
 import {
 	isCoreFixedCharacter,
+	zhuInitialPairs,
 	isLiandaoInitialPair,
 	isLiandaoSbbWord,
 	fixedWordEligibility,
@@ -446,7 +448,18 @@ export function toneCharacters(
 		if (iter === 1) {
 			strokeCodes = [...short]
 				.filter(([code, word]) => {
-					if (locked.has(code)) return false;
+					// 锁定字已从候选池排除，点起笔的「高」不能仅凭池中缺失推断为轻声。
+					if (locked.has(code))
+						return (
+							code[1] === "o" &&
+							firstStrokeKey(word) === code[1] &&
+							!characters.some(
+								(e) =>
+									e.word === word &&
+									toneOf(e.syllables[0]) === "5" &&
+									algebra.apply(e.syllables[0])[0] === code[0],
+							)
+						);
 					if (code[1] === "o") {
 						const logWeight = neutralWeights.get(code)?.get(word);
 						return (
@@ -637,6 +650,9 @@ export function migrateShengbiFixed(
 				entry.weight < 1_000 ||
 				direct(entry.word) ||
 				!eligible(entry.word) ||
+				(zhu &&
+					(zhuInitialPairs.has(entry.word) ||
+						reviewedZhuPairs[schema]?.has(entry.word))) ||
 				composed.has(entry.word) ||
 				bracketUpper.has(entry.word)
 			)
@@ -799,6 +815,7 @@ export function migrateShengbiFixed(
 			: current
 				? isCurrentGeneralFixedWord
 				: isGeneralFixedWord;
+	const zhuPairs = reviewedZhuPairs[schema];
 	const compareSsb = pairComparator(algebra, schema, "SSB");
 	const uniquePairs = usesUniquePairs
 		? new Map(
@@ -812,13 +829,18 @@ export function migrateShengbiFixed(
 										([word, weight]) =>
 											weight >= 1_000 &&
 											!bracketUpper.has(word) &&
-											eligiblePair(word),
+											(eligiblePair(word) ||
+												(zhuPairs &&
+													code.length === 3 &&
+													zhuInitialPairs.has(word))),
 									)
 									.map(([word, weight]) => ({
 										code,
 										word,
 										weight,
-										preferred: fixedRows.get(code) === word,
+										preferred:
+											fixedRows.get(code) === word ||
+											(code.length === 2 && zhuPairs?.has(word) === true),
 									})),
 							]),
 						),

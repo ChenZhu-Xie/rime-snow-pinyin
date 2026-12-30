@@ -59,6 +59,7 @@ const characters = new Set<string>();
 const shortcutCharacters = new Set<string>();
 const words = new Set<string>();
 export const liandaoTwo = new Set<string>();
+export const zhuInitialPairs = new Set<string>();
 const zhudaoSbb = new Set<string>();
 const zhupinSbb = new Set<string>();
 const liudaoSbb = new Set<string>();
@@ -71,6 +72,7 @@ const sections = new Map([
 	["[liandao-two]", liandaoTwo],
 	["[liandao-sbb]", liandaoSbb],
 	["[liudao-sbb]", liudaoSbb],
+	["[zhu-initial-pairs]", zhuInitialPairs],
 	["[zhudao-sbb]", zhudaoSbb],
 	["[zhupin-sbb]", zhupinSbb],
 	["[liandao-initial-pairs]", liandaoPairs],
@@ -171,7 +173,8 @@ export function fixedWordEligibility(file: string) {
 		const reviewed = file === "snow_zhudao.fixed.txt" ? zhudaoSbb : zhupinSbb;
 		return (word: string) =>
 			isCurrentGeneralFixedWord(word) ||
-			(reviewed.has(word) && !domainWords.has(word));
+			((reviewed.has(word) || zhuInitialPairs.has(word)) &&
+				!domainWords.has(word));
 	}
 	if (file === "snow_liudao.fixed.txt") return isLiudaoSbbWord;
 	if (file === "snow_liandao.fixed.txt")
