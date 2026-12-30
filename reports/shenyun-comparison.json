@@ -64510,12 +64510,12 @@
         "★"
       ]
     },
-    "tonedDiamonds": {
+    "tonedNotes": {
       "pool": "toned",
       "recipients": "toned",
       "symbols": [
-        "◆◆",
-        "◆"
+        "♫♫",
+        "♫"
       ]
     },
     "diamonds": {
