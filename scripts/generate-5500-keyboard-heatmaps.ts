@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import {
 	benchmarkHeatmapReport,
+	productionHeatmapReport,
+	renderProductionHeatmapReport,
 	readHeatmapReport,
 	renderBenchmarkHeatmapGallery,
 	updateBenchmarkHeatmapReadme,
@@ -19,6 +21,15 @@ const report = process.argv.includes("--readme-only")
 	: readHeatmapReport();
 if (report) writeBenchmarkHeatmaps(report, check);
 writeProductionHeatmaps(check);
+const summary = renderProductionHeatmapReport();
+const summaryPath = rootPath(productionHeatmapReport);
+if (check)
+	assert.equal(
+		readFileSync(summaryPath, "utf8").replaceAll("\r\n", "\n"),
+		summary,
+		productionHeatmapReport,
+	);
+else writeFileSync(summaryPath, summary);
 for (const filename of [
 	"README.md",
 	...(report ? [benchmarkHeatmapReport] : []),

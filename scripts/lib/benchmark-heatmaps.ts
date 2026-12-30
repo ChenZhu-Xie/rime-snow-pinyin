@@ -226,14 +226,13 @@ export function readProductionHeatmaps() {
 			"qingyun",
 			"classic-shape",
 			"classic-tone",
-		].flatMap((id) => {
+		].map((id) => {
 			// 完整复测更新后，旧局部批次不能覆盖新测值。
 			const local =
 				base.sourceCommit === "f6a1958" || !base.schemes[id]
 					? extra[id]
 					: undefined;
 			const scheme = local ?? base.schemes[id];
-			if (!scheme && id === "liudao") return [];
 			assert.ok(scheme, id);
 			assert.equal(scheme.sampleSha256, base.schemes.liandao.sampleSha256);
 			if (local) {
@@ -248,20 +247,52 @@ export function readProductionHeatmaps() {
 				id,
 			);
 			return [
-				[
-					id,
-					{
-						name: String(scheme.name),
-						total,
-						source: local ? additionalData : currentData,
-						revision: local
-							? String(scheme.sourceCommit).slice(0, 8)
-							: String(base.sourceCommit),
-					},
-				] as const,
-			];
+				id,
+				{
+					name: String(scheme.name),
+					total,
+					source: local ? additionalData : currentData,
+					revision: local
+						? String(scheme.sourceCommit).slice(0, 8)
+						: String(base.sourceCommit),
+				},
+			] as const;
 		}),
 	);
+}
+
+export const productionHeatmapReport = "reports/5500字_生产方案键频总榜.md";
+
+export function renderProductionHeatmapReport() {
+	const schemes = Object.entries(readProductionHeatmaps()).sort(
+		([, a], [, b]) => a.total.keys - b.total.keys,
+	);
+	const daily = new Map(
+		Object.entries({
+			...groups,
+			classic: ["classic-shape", "classic-tone"],
+		}).flatMap(([layout, ids]) => ids.map((id) => [id, layout] as const)),
+	);
+	return [
+		"# 5500 字实测总榜",
+		"",
+		"按每汉字按键数升序列出各方案最近一次通过回放核验的结果。十一场景共 5500 个汉字、392 个标点，十篇文章中的最后一篇另计一次。均键为全部按键数除以 5500，包含辅码、空格、Shift、标点和选重。",
+		"",
+		"各行使用同一份语料，固顶表与运行环境可能随批次变化。点击版本号可查逐键频次。跨批次差异不能单独归因于布局，外部对照见[十二方案复测](5500字_当前生产方案复测.md)。",
+		"",
+		"| 方案 | 总按键 | 均键 | 空格 | Shift | 选重 | 日常八场景 | 十一场景 | 批次 |",
+		"| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |",
+		...schemes.map(([id, { name, total, revision, source }]) => {
+			const layout = daily.get(id);
+			const green = layout
+				? `[主码](../docs/${layout}-keyboard-heat.svg)`
+				: "—";
+			return `| ${name} | ${total.keys} | ${(total.keys / 5500).toFixed(5)} | ${total.spaces} | ${total.shifts} | ${total.selections} | ${green} | [全按键](../${benchmarkHeatmapPath("production-" + id)}) | [${revision}](../${source}) |`;
+		}),
+		"",
+		"绿色图只统计双拼主码及标点，共 2149 次击键，同布局方案共用。冰雪四拼与冰雪清韵不适用该统计。紫色图逐方案统计全部按键。冰雪一拼暂无同口径回放。",
+		"",
+	].join("\n");
 }
 
 export function writeProductionHeatmaps(check = false) {
@@ -304,14 +335,6 @@ export function updateBenchmarkHeatmapReadme(markdown: string): string {
 					: "十一场景 5500 字全按键键频图";
 			const maps = ids.flatMap((id) => {
 				const scheme = schemes[id];
-				if (!scheme)
-					return [
-						en
-							? "Awaiting verified replay data."
-							: trad
-								? "待逐行回放驗證完成。"
-								: "待逐行回放验证完成。",
-					];
 				const { keys, spaces, shifts, selections } = scheme.total;
 				const stats = en
 					? `${keys} keys, Space ${spaces}, Shift ${shifts}, selections ${selections}`

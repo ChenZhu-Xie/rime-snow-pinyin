@@ -55,13 +55,13 @@ A 代表 23 个声母键，B 代表五辅键，U 代表 30 个声韵键。第二
 
 ## 5500 字实测
 
-使用 233ff85f 的运行资源、小狼毫 0.18.0 的 Rime 动态库及空用户词典，关闭学习，按[十一场景口径](benchmark-5500-refresh.md)统计十篇文章，第十篇重复一次。在已枚举路径内先最少选重、再最少按键，计入 392 个标点、Shift、确认和选重，逐键验证后继边界。独立部署按原路径回放 200 行，全部与原文一致。单字调整后再次按原路径回放，200 行均通过，未重新搜索最短路径。
+[最新批次](../reports/readme-5500-supplement.json)使用 `6c43d611` 的运行资源，按[十一场景口径](benchmark-5500-refresh.md)统计，独立回放 200 段全部通过。见[全按键键频图](benchmark-production-chandao-5500-keyboard-heat.svg)和[实测总榜](../reports/5500字_生产方案键频总榜.md)。旧批次 `233ff85f` 为 9477 键，本批次第三场景少 1 键。
 
 | 汉字 | 总按键 | 每汉字按键 | 空格 | Shift | 选重 | 翻页 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5500 | 9477 | 1.72309 | 519 | 378 | 0 | 0 |
+| 5500 | 9476 | 1.72291 | 519 | 378 | 0 | 0 |
 
-按场景顺序分别为 700、903、1023、796、845、744、855、877、876、929、929 键。语料 SHA-256 为 `352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c`。[历史复测](../reports/5500字_当前生产方案复测.md)中冰雪鹮道为 9321 键，两次评测的版本、布局和运行环境有差异，不能据此单独判断扩域的收益。
+按场景顺序分别为 700、903、1022、796、845、744、855、877、876、929、929 键。语料 SHA-256 为 `352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c`。[历史复测](../reports/5500字_当前生产方案复测.md)中冰雪鹮道为 9321 键，两次评测的版本、布局和运行环境有差异，不能据此单独判断扩域的收益。
 
 单方案复测时在 PowerShell 设置 `$env:BENCHMARK_CORPUS='mixed5500'`、`$env:BENCHMARK_PHYSICAL='1'`、`$env:BENCHMARK_SHORTEST='0'`，运行 `& scripts/experiments/benchmark-long-corpus.ps1 -Parallelism 1 -OutputBase output/cd5500-verified -Schemes chandao`，再用 `bun scripts/experiments/verify-long-replay.ts chandao output/cd5500-verified` 独立回放。符号连字按实际 Shift 键计数，回放保留词尾的 `?`。
 

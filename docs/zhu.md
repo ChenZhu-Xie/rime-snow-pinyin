@@ -64,6 +64,10 @@
 | 冰雪竹道 | 8,105 | 0 | 6 | 1.528929 |
 | 冰雪竹拼 | 8,105 | 359 | 10 | 1.528046 |
 
+## 键频图
+
+冰雪竹道和冰雪竹拼共用[日常主码图](zhu-keyboard-heat.svg)。在 [5500 字实测总榜](../reports/5500字_生产方案键频总榜.md)的 `6c43d611` 批次中，[冰雪竹道](benchmark-production-zhudao-5500-keyboard-heat.svg)共按键 9400 次，[冰雪竹拼](benchmark-production-zhupin-5500-keyboard-heat.svg)共按键 9488 次。两张全按键图分别计入各自的辅码、空格、Shift、标点和选重。
+
 ## 重建与验证
 
 从仓库根目录依次运行。正式候选回归由 GitHub Actions 在两版内核上运行。

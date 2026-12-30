@@ -137,14 +137,14 @@
   },
   "chandao": {
     "name": "冰雪蝉道",
-    "sourceCommit": "233ff85f659ba6dc3e7edc801b060b5203c7c2d8",
+    "sourceCommit": "6c43d61164fa73105a1551f761b3aa700075bcd4",
     "inputs": {
-      "snow_chandao.schema.yaml": "6b6dde780f0bc07fb66c4d40b5b7851731a1132b074e089ed22355d737fce307",
-      "snow_chandao.fixed.txt": "9640fd973126925afdda4d5759baf86825c098d28378ad1e3e3be9f804e88645"
+      "snow_chandao.schema.yaml": "f16fe2b25ca8b6053cbec50f4c5b0d1762b3124129840bb14ceaaf24f9e03c66",
+      "snow_chandao.fixed.txt": "a47ff2f9f1c31bc7729c6c3ac935e316a15f09aedd76efe12c84c22fc5ebaf08"
     },
     "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
-    "manifestSha256": "50f21af7a9ddc9a7d471fc2310bdf617ca29c895ddd6cf8d5611daf10ec20b31",
-    "pathsSha256": "1501b2b17be22748e80826a2e5110f249109ec84eb22fa6d0ea1908875238372",
+    "manifestSha256": "f147b458a37b7ecab5faffb0b6eb41d71d4ad3d8f115d49839ba19f08f57ce3a",
+    "pathsSha256": "679d584360159ddd73efad16abd699657074b399804bbf16542662120bbfe8bf",
     "replay": {
       "id": "chandao",
       "tested": 200,
@@ -152,7 +152,7 @@
       "failures": []
     },
     "total": {
-      "keys": 9477,
+      "keys": 9476,
       "spaces": 519,
       "shifts": 378,
       "selections": 0,
@@ -171,7 +171,7 @@
         "X": 379,
         "K": 439,
         "D": 605,
-        "O": 270,
+        "O": 269,
         "I": 238,
         "F": 279,
         "A": 215,
@@ -201,6 +201,142 @@
         "P": 207,
         "]": 10,
         "[": 12
+      }
+    }
+  },
+  "liudao": {
+    "name": "冰雪柳道",
+    "sourceCommit": "6c43d61164fa73105a1551f761b3aa700075bcd4",
+    "inputs": {
+      "snow_liudao.schema.yaml": "be07c46abda50181d97fffa4a23eae2a3c8d12530df4f25986577494eb39c804",
+      "snow_liudao.fixed.txt": "da27b33f52bb31261d7074118500a5bb4271da103dc147f29426cb2302b28d37"
+    },
+    "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+    "manifestSha256": "f147b458a37b7ecab5faffb0b6eb41d71d4ad3d8f115d49839ba19f08f57ce3a",
+    "pathsSha256": "c544d557f2961829ff9f4f2f71f99ae8d88869b4f4488bad08931862dc0d7b4c",
+    "replay": {
+      "id": "liudao",
+      "tested": 200,
+      "sourceSampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "failures": []
+    },
+    "total": {
+      "keys": 9417,
+      "spaces": 448,
+      "shifts": 337,
+      "selections": 0,
+      "pageTurns": 0,
+      "functionKeys": {
+        "[": 8,
+        "]": 0,
+        ";": 246,
+        "/": 59,
+        "<": 0,
+        ">": 15
+      },
+      "frequencies": {
+        "Z": 277,
+        "Space": 448,
+        "X": 367,
+        "M": 242,
+        "E": 412,
+        "D": 663,
+        "F": 253,
+        "Shift": 337,
+        "K": 440,
+        "J": 423,
+        ";": 255,
+        ",": 213,
+        "T": 247,
+        "G": 326,
+        "L": 439,
+        "Q": 268,
+        "O": 253,
+        "R": 199,
+        "Y": 559,
+        "H": 310,
+        "W": 298,
+        ".": 169,
+        "B": 308,
+        "U": 184,
+        "N": 193,
+        "I": 229,
+        "A": 193,
+        "C": 153,
+        "S": 251,
+        "\\": 25,
+        "P": 194,
+        "V": 216,
+        "/": 65,
+        "[": 8
+      }
+    }
+  },
+  "liandao": {
+    "name": "冰雪莲道",
+    "sourceCommit": "6c43d61164fa73105a1551f761b3aa700075bcd4",
+    "inputs": {
+      "snow_liandao.schema.yaml": "d5c398c81dda18cdfddf245f27aa66c44eb9dd946a517334a67381459175121b",
+      "snow_liandao.fixed.txt": "51f55493639b05afc589b19a50225ae0b32c4ba1b171c2a3110357c58fe9ea7d"
+    },
+    "sampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+    "manifestSha256": "f147b458a37b7ecab5faffb0b6eb41d71d4ad3d8f115d49839ba19f08f57ce3a",
+    "pathsSha256": "da2a20bc9ca6f40c294649ef355ac8c703ea78718f8cc354b700725e359dceab",
+    "replay": {
+      "id": "liandao",
+      "tested": 200,
+      "sourceSampleSha256": "352a1a5dfad308ef27d2f15efe58af226dd31ea8cc61ccb906a13df5dd57356c",
+      "failures": []
+    },
+    "total": {
+      "keys": 9313,
+      "spaces": 283,
+      "shifts": 320,
+      "selections": 0,
+      "pageTurns": 0,
+      "functionKeys": {
+        "[": 10,
+        "]": 0,
+        ";": 176,
+        "/": 19,
+        "<": 0,
+        ">": 15
+      },
+      "frequencies": {
+        "Z": 256,
+        "Space": 283,
+        "X": 416,
+        "E": 390,
+        "D": 447,
+        "F": 259,
+        "Shift": 320,
+        "K": 481,
+        "J": 427,
+        "P": 311,
+        ",": 213,
+        "T": 252,
+        "G": 329,
+        "L": 393,
+        "Q": 274,
+        "M": 235,
+        "O": 262,
+        "R": 304,
+        "Y": 569,
+        "H": 313,
+        ";": 176,
+        "W": 342,
+        "U": 172,
+        ".": 169,
+        "B": 311,
+        "N": 202,
+        "I": 221,
+        "A": 181,
+        "C": 187,
+        "S": 351,
+        "\\": 25,
+        "V": 213,
+        "/": 19,
+        "[": 10
       }
     }
   }

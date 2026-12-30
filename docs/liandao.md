@@ -224,6 +224,6 @@ bun run --cwd scripts test:corpus
 
 候选测试为 `spec/snow_liandao.test.yaml`，按部署隔离学习状态；纯 Lua 回归为 `spec/jiandao-toned-shape.test.lua` 和 `spec/liandao-shortcuts.test.lua`。597 个二字简词的归属由固顶表与真实音形码交叉验证。真实候选仅由 GitHub Actions 在 librime 1.13.1／1.17.0 上验证。
 
-旧布局的 Actions 验收和 5000／5500 字实测不能代表新版。当前键频图来自页面的 2149 击键日常样本。小狼毫软链安装重新部署即可。
+旧布局的 Actions 验收和 5000／5500 字实测不能代表新版。新版在 [5500 字复测](../reports/5500字_生产方案键频总榜.md)中共按键 9313 次。可分别查看[日常主码图](liandao-keyboard-heat.svg)和[全按键图](benchmark-production-liandao-5500-keyboard-heat.svg)。小狼毫软链安装重新部署即可。
 
 候选索引由 `bun scripts/prepare-runtime-assets.ts` 从生产词典重建，安装包、软链、测试暂存及性能采集共用该入口。

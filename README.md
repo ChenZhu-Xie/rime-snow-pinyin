@@ -20,7 +20,9 @@
 
 八套双拼均保留独立鼻音与 `ê` 的原读音入口，「嗯」已有二码简码，完整编码见[特殊音节输入](docs/marginal-syllables.md)。
 
-`f6a1958` 批次的 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
+[5500 字实测总榜](reports/5500字_生产方案键频总榜.md)汇总十四套冰雪方案的均键和键频图。冰雪竹道、冰雪竹拼、冰雪柳道、冰雪蝉道和冰雪莲道采用 [`6c43d611` 批次](reports/readme-5500-supplement.json)，其余九套沿用 `f6a1958` 批次。
+
+原 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
 
 <a id="current-layouts"></a>
 
@@ -376,7 +378,7 @@
 
 **十一场景 5500 字全按键键频图**
 
-**冰雪莲道** · 9390 键，Space 275、Shift 332、选重 0 · [f6a1958](reports/5500字_当前生产方案复测.json)
+**冰雪莲道** · 9313 键，Space 283、Shift 320、选重 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪莲道 · 5500](docs/benchmark-production-liandao-5500-keyboard-heat.svg)
 
@@ -464,7 +466,9 @@
 
 **十一场景 5500 字全按键键频图**
 
-待逐行回放验证完成。
+**冰雪柳道** · 9417 键，Space 448、Shift 337、选重 0 · [6c43d611](reports/readme-5500-supplement.json)
+
+![冰雪柳道 · 5500](docs/benchmark-production-liudao-5500-keyboard-heat.svg)
 
 <!-- /benchmark-heatmaps -->
 
@@ -480,7 +484,7 @@
 
 **十一场景 5500 字全按键键频图**
 
-**冰雪蝉道** · 9477 键，Space 519、Shift 378、选重 0 · [233ff85f](reports/readme-5500-supplement.json)
+**冰雪蝉道** · 9476 键，Space 519、Shift 378、选重 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪蝉道 · 5500](docs/benchmark-production-chandao-5500-keyboard-heat.svg)
 
@@ -897,7 +901,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)。
 
-[扩域双拼逐键统计](reports/readme-5500-supplement.json)与 [5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)取自不同版本。十二方案的按键分布见[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料见[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
+[5500 字实测总榜](reports/5500字_生产方案键频总榜.md)按均键排列十四套冰雪方案。[五套双拼逐键统计](reports/readme-5500-supplement.json)与 [5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)取自不同版本。十二方案的按键分布见[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料见[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
 
 ### 英数编码补充
@@ -1128,6 +1132,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 
 - [布局研究与当前采用对照](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#production-layouts)：布局的冻结配置、搜索证据与本仓库实装入口；[同列研究复现说明](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)说明历史 CKT v5.2／v5.1 搜索与后续 v7 发布的边界。
 - [当前七布局／十生产双拼方案比较](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
+- [十四套冰雪方案 5500 字实测总榜](reports/5500字_生产方案键频总榜.md)汇总各批次按键统计及两类键频图。
 - [十二方案 5500 字真实按键复测（f6a1958）](reports/5500字_当前生产方案复测.md)：5500 汉字与 392 标点，包含按均键升序排列的完整统计表、真实边界与独立回放验证、查询器提速对照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[来源证据](reports/5500字_当前生产方案复测_来源与提速证据.json)、[确认续按采用证据](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [历史 5500 字热力图与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留旧布局和旧评测口径的图表；[历史键频 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [历史十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
@@ -1157,6 +1162,8 @@ This fork focuses on developing and evaluating the ten additional schemes, maint
 Layout searches, frozen configurations and candidate frontiers are indexed in [the benchmark repository's current research](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#current-research). Its [adoption table](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#production-layouts) documents earlier layout choices; this repository documents their implementations, [current model comparison](#current-benchmark), and [input benchmarks](#research-evidence). Check the search contract, production auxiliary policy and scoring version separately.
 
 Green maps show 2,149 main-code and punctuation keystrokes. Purple maps count all keystrokes for 5,500 characters and 392 punctuation marks, including auxiliaries, spaces, Shift and selections. The revision links identify the measured batches. See [reverse lookup](#反查入口) and [letter and number codes](#英数编码补充).
+
+The [5,500-character results](reports/5500字_生产方案键频总榜.md) list keystrokes per character and heatmaps for 14 Snow schemes. 冰雪竹道, 冰雪竹拼, 冰雪柳道, 冰雪蝉道 and 冰雪莲道 use [batch `6c43d611`](reports/readme-5500-supplement.json). The other nine retain their `f6a1958` results.
 
 The `f6a1958` [5,500-character benchmark](reports/5500字_当前生产方案复测.md) compares eight double-pinyin schemes, Snow Four-Code, Snow Qingyun, and two external baselines. See the [benchmark notes](docs/benchmark-5500-refresh.md) for shortcut handling, cache reuse, and validation of optimizations.
 
@@ -1396,7 +1403,7 @@ The same frozen 2,149-keystroke daily corpus is used. Tone is embedded in the tw
 
 **All keystrokes over 11 scenarios (5,500 characters)**
 
-**冰雪莲道** · 9390 keys, Space 275, Shift 332, selections 0 · [f6a1958](reports/5500字_当前生产方案复测.json)
+**冰雪莲道** · 9313 keys, Space 283, Shift 320, selections 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪莲道 · 5500](docs/benchmark-production-liandao-5500-keyboard-heat.svg)
 
@@ -1484,7 +1491,9 @@ The daily corpus has 2,149 keystrokes including punctuation, excluding auxiliari
 
 **All keystrokes over 11 scenarios (5,500 characters)**
 
-Awaiting verified replay data.
+**冰雪柳道** · 9417 keys, Space 448, Shift 337, selections 0 · [6c43d611](reports/readme-5500-supplement.json)
+
+![冰雪柳道 · 5500](docs/benchmark-production-liudao-5500-keyboard-heat.svg)
 
 <!-- /benchmark-heatmaps -->
 
@@ -1500,7 +1509,7 @@ The daily corpus has 2,149 keystrokes including punctuation, excluding auxiliari
 
 **All keystrokes over 11 scenarios (5,500 characters)**
 
-**冰雪蝉道** · 9477 keys, Space 519, Shift 378, selections 0 · [233ff85f](reports/readme-5500-supplement.json)
+**冰雪蝉道** · 9476 keys, Space 519, Shift 378, selections 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪蝉道 · 5500](docs/benchmark-production-chandao-5500-keyboard-heat.svg)
 
@@ -1920,6 +1929,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 - [Layout research and adoption](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#production-layouts): frozen sources and implementation links for the layouts; the [same-column reproduction guide](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md) distinguishes historical CKT v5.2/v5.1 searches from later v7 publications.
 - [Current seven-layout / ten-scheme comparison](reports/shenyun-comparison.md#current-layout-233f2bcf01d9): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
+- [5,500-character results for 14 Snow schemes](reports/5500字_生产方案键频总榜.md) with per-batch statistics and links to both types of heatmap.
 - [Twelve-scheme 5,500-character remeasurement (f6a1958)](reports/5500字_当前生产方案复测.md): 5,500 Chinese characters and 392 punctuation marks, the full table sorted by average keystrokes, physical boundaries, independent replays, and query optimization comparisons; [raw JSON](reports/5500字_当前生产方案复测.json), [source evidence](reports/5500字_当前生产方案复测_来源与提速证据.json), [confirmation reuse evidence](reports/5500字_当前生产方案复测_确认续按采用证据.json).
 - [Historical 5,500-character heatmaps and scenario replays](reports/十一场景_5500字_当前十二方案对比评测.md): figures from previous layouts and evaluation contracts; [historical key counts](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
 - [Historical twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
@@ -1942,7 +1952,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 綠色鍵頻圖統計 2149 次主碼與標點擊鍵。紫色鍵頻圖統計 5500 個漢字及 392 個標點的全部按鍵，含輔碼、空格、Shift 與選重。圖旁版本號連至實測資料，另見[反查入口](#反查入口)與[英數編碼補充](#英数编码补充)。
 
-`f6a1958` 批次的 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
+[5500 字實測總榜](reports/5500字_生产方案键频总榜.md)彙總十四套冰雪方案的均鍵和鍵頻圖。冰雪竹道、冰雪竹拼、冰雪柳道、冰雪蟬道和冰雪蓮道採用 [`6c43d611` 批次](reports/readme-5500-supplement.json)，其餘九套沿用 `f6a1958` 批次。
+
+原 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通話拼音為基礎的中文輸入方案，結合字音資訊、離散最佳化、頂功技術與使用習慣學習，提供自然、高效且個人化的輸入體驗。五套主方案為[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪三拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪鍵道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韻](https://input.tansongchen.com/snow-qingyun/)；十套番外為[冰雪蘭拼、冰雪蘭道](docs/landao.md)、[冰雪鶴拼、冰雪鶴道](docs/hedao.md)、[冰雪蓮道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)、[冰雪竹道、冰雪竹拼](docs/zhu.md)、[冰雪柳道](docs/liudao.md)與[冰雪蟬道](docs/chandao.md)。
 
@@ -2180,7 +2192,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 **十一場景 5500 字全按鍵鍵頻圖**
 
-**冰雪莲道** · 9390 鍵，Space 275、Shift 332、選重 0 · [f6a1958](reports/5500字_当前生产方案复测.json)
+**冰雪莲道** · 9313 鍵，Space 283、Shift 320、選重 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪莲道 · 5500](docs/benchmark-production-liandao-5500-keyboard-heat.svg)
 
@@ -2268,7 +2280,9 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 **十一場景 5500 字全按鍵鍵頻圖**
 
-待逐行回放驗證完成。
+**冰雪柳道** · 9417 鍵，Space 448、Shift 337、選重 0 · [6c43d611](reports/readme-5500-supplement.json)
+
+![冰雪柳道 · 5500](docs/benchmark-production-liudao-5500-keyboard-heat.svg)
 
 <!-- /benchmark-heatmaps -->
 
@@ -2284,7 +2298,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 **十一場景 5500 字全按鍵鍵頻圖**
 
-**冰雪蝉道** · 9477 鍵，Space 519、Shift 378、選重 0 · [233ff85f](reports/readme-5500-supplement.json)
+**冰雪蝉道** · 9476 鍵，Space 519、Shift 378、選重 0 · [6c43d611](reports/readme-5500-supplement.json)
 
 ![冰雪蝉道 · 5500](docs/benchmark-production-chandao-5500-keyboard-heat.svg)
 
@@ -2704,7 +2718,8 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 - [布局研究與目前採用對照](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#production-layouts)：布局的凍結設定、搜尋證據與本倉庫實作入口；[同列研究複現說明](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)區分歷史 CKT v5.2／v5.1 搜尋與後續 v7 發布。
 - [目前七布局／十生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
-- [目前十二方案 5500 字真實按鍵復測](reports/5500字_当前生产方案复测.md)：5500 漢字與 392 標點，包含按均鍵升序排列的完整統計表、真實邊界與獨立回放驗證、查詢器提速對照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[來源證據](reports/5500字_当前生产方案复测_来源与提速证据.json)、[確認續按採用證據](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
+- [十四套冰雪方案 5500 字實測總榜](reports/5500字_生产方案键频总榜.md)彙總各批次按鍵統計及兩類鍵頻圖。
+- [十二方案 5500 字真實按鍵復測](reports/5500字_当前生产方案复测.md)：5500 漢字與 392 標點，包含按均鍵升序排列的完整統計表、真實邊界與獨立回放驗證、查詢器提速對照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[來源證據](reports/5500字_当前生产方案复测_来源与提速证据.json)、[確認續按採用證據](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [歷史 5500 字熱力圖與場景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留舊布局和舊評測口徑的圖表；[歷史鍵頻 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [歷史十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
 - [經典鍵道、三拼上游遷移稽核](reports/经典键道三拼上游迁移审计.md)：仍在發布的兩套經典布局如何接入目前功能與候選合同。

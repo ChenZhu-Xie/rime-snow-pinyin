@@ -4,6 +4,8 @@ import test from "node:test";
 import {
 	benchmarkHeatmapPath,
 	benchmarkHeatmapReport,
+	productionHeatmapReport,
+	renderProductionHeatmapReport,
 	readHeatmapReport,
 	readProductionHeatmaps,
 	renderBenchmarkHeatmap,
@@ -78,6 +80,10 @@ test("两份 README 三语分别展示各现行成员，十二方案报告图集
 			"oc21-tone",
 			"liandao",
 			"huandao",
+			"zhudao",
+			"zhupin",
+			"liudao",
+			"chandao",
 		])
 			assert.equal(
 				markdown.split(`](${benchmarkHeatmapPath("production-" + id)})`)
@@ -130,8 +136,26 @@ test("上下翻页各绘制实际次数，与选重键分开", () => {
 	assert.equal(counts["2"], 1);
 });
 
+test("总榜按总键数升序，十四套方案各有全按键图，十二套双拼另有主码图", () => {
+	const report = read(productionHeatmapReport);
+	assert.equal(report, renderProductionHeatmapReport());
+	const rows = report.split("\n").filter((line) => line.startsWith("| 冰雪"));
+	assert.equal(rows.length, 14);
+	const keys = rows.map((row) => Number(row.split("|")[2]));
+	assert.deepEqual(
+		keys,
+		[...keys].sort((a, b) => a - b),
+	);
+	for (const row of rows) {
+		assert.match(row, /\[全按键\]/u);
+		assert.equal(row.includes("[主码]"), !/冰雪四拼|冰雪清韵/u.test(row));
+	}
+});
+
 test("生产键频图按方案取已核验的全按键记录，逐键和总数均一致", () => {
-	for (const [id, scheme] of Object.entries(readProductionHeatmaps())) {
+	const schemes = readProductionHeatmaps();
+	assert.equal(Object.keys(schemes).length, 14);
+	for (const [id, scheme] of Object.entries(schemes)) {
 		const path = benchmarkHeatmapPath("production-" + id);
 		const actual = svgCounts(read(path));
 		assert.deepEqual(actual, scheme.total.frequencies, id);
