@@ -616,6 +616,7 @@ for (const [schema, four, preferred, commit] of [
 	["snow_hedao", "rgqn", "jsji", "计算机"],
 	["snow_hepin", "rgqn", "jsji", "计算机"],
 	["snow_huandao", "rgkn", "srfqe", "输入法"],
+	["snow_chandao", "rgsn", "krfwu", "输入法"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -636,6 +637,7 @@ for (const [schema, prefix, continuation, fallback, commit] of [
 	["snow_hedao", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_hepin", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_huandao", "pxfk", "pxfkG", "gfyx", "股份有限公司"],
+	["snow_chandao", ";xfs", ";xfsG", "gfyx", "股份有限公司"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -664,6 +666,7 @@ for (const [schema, triple, four] of [
 	["snow_hedao", "vufeoa", "reqnia"],
 	["snow_hepin", "vafiuu", "riqnee"],
 	["snow_huandao", "sufeoa", "reknia"],
+	["snow_chandao", "kufeoa", "resnia"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{ id: "sbs-prefix", keys: triple.slice(0, 3), source: "docs/sbs.md" },
@@ -683,6 +686,7 @@ for (const [schema, pair, triple, four] of [
 	["snow_hedao", "beyvoe", "vrfaeu", "rgqnea"],
 	["snow_hepin", "beyvui", "vrfaia", "rgqnie"],
 	["snow_huandao", "bnxoeo", "srfqeu", "rgknae"],
+	["snow_chandao", "bcxoeo", "krfwue", "rgsniu"],
 ]) {
 	for (const [id, code, page] of [
 		["word-query-pair", pair, "冰雪"],
@@ -715,6 +719,7 @@ for (const [schema, cases] of Object.entries(LATENCY_CASES)) {
 			"snow_hedao",
 			"snow_hepin",
 			"snow_huandao",
+			"snow_chandao",
 		].includes(schema)
 			? { page: "不是" }
 			: { commit: "不是" }),
@@ -734,6 +739,7 @@ for (const schema of [
 	"snow_hedao",
 	"snow_hepin",
 	"snow_huandao",
+	"snow_chandao",
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -863,6 +869,7 @@ for (const [schema, ss, word, ssb, extended] of [
 	["snow_hedao", "cv", "测试", "cvo", "措施"],
 	["snow_hepin", "cv", "测试", "cva", "措施"],
 	["snow_huandao", "yy", "一样", "yye", "原因"],
+	["snow_chandao", "yy", "一样", "yye", "原因"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
@@ -890,6 +897,7 @@ for (const [schema, code, word] of [
 	["snow_hedao", "cvoa", "曾说"],
 	["snow_hepin", "cvau", "促使"],
 	["snow_huandao", "yyoa", "永远"],
+	["snow_chandao", "yyoa", "语言"],
 ])
 	LATENCY_CASES[schema].push({
 		id: "dedup-shortcut-four",

@@ -18,14 +18,15 @@ import {
 } from "./lib/latency-budget";
 import { formatLatencySummary } from "./summarize-latency";
 
-test("冰雪柳道的括号查询保持待确认候选，不把延迟探针误写成立即上屏", () => {
-	const item = LATENCY_CASES.snow_liudao.find(
-		(item) => item.id === "adaptive-append-shi",
-	)!;
-	expect(item.keys).toBe("b[");
-	expect(item.page).toBe("不是");
-	expect(item.commit).toBeUndefined();
-});
+for (const schema of ["snow_liudao", "snow_chandao"])
+	test(SCHEMA_NAMES[schema] + " 的括号查询保持待确认候选", () => {
+		const item = LATENCY_CASES[schema].find(
+			(item) => item.id === "adaptive-append-shi",
+		)!;
+		expect(item.keys).toBe("b[");
+		expect(item.page).toBe("不是");
+		expect(item.commit).toBeUndefined();
+	});
 
 test("十一套方案统一执行上游严格预算，逐项报告最小余量", () => {
 	const summary: LatencyReport["summary"] = {};
