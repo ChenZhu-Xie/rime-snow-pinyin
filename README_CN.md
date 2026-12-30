@@ -60,7 +60,7 @@
 | 🎋 冰雪竹拼 | 兰拼的 23×23 扩域版 | [说明](docs/zhu.md) |
 | 🎵 冰雪柳道 | 竹道的双拼带调版、莲道的 23×23 扩域版 | [说明](docs/liudao.md) |
 | 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
-| 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
+| 🪽 冰雪鹤道 | 键道形笔辅码取代鹤拼调笔，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
 | 🎵 冰雪鹮道 | 21×26 带调飞码，支持大写连字 | [教程](https://input.tansongchen.com/snow-huandao/) |
 | 🎵 冰雪蝉道 | 鹮道的 23×30 扩域版 | [用法与键位图](docs/chandao.md) |
 
