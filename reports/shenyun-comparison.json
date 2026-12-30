@@ -64503,8 +64503,20 @@
   ],
   "rankingPolicy": {
     "stars": {
-      "pool": "by-tone-except-B04",
-      "recipients": "all-except-B04"
+      "pool": "untoned-except-B04",
+      "recipients": "untoned-except-B04",
+      "symbols": [
+        "★★",
+        "★"
+      ]
+    },
+    "tonedDiamonds": {
+      "pool": "toned",
+      "recipients": "toned",
+      "symbols": [
+        "◆◆",
+        "◆"
+      ]
     },
     "diamonds": {
       "pool": "all-except-B04",

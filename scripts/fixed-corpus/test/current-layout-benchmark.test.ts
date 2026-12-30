@@ -263,6 +263,7 @@ test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不
 			assert.match(table, /third auxiliary|第三[辅輔]鍵?率|第三辅键率/u);
 			assert.match(table, /benchmark-toned/u);
 			assert.match(table, /★★/u);
+			assert.match(table, /◆◆/u);
 			assert.match(table, /🥇/u);
 			assert.match(table, /🔷/u);
 			for (const row of table.trim().split("\n"))
@@ -298,7 +299,7 @@ test("当前九列参与 v5.2 四档成本、逐轨耗时与终局负载", () =>
 		]);
 });
 
-test("星号分带调与无调两组并排除首道、金牌覆盖所有方案、菱形覆盖所有非首道方案", () => {
+test("带调组用 ◆，无调组用 ★，跨组用 🔷，只有金牌计入首道", () => {
 	const schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
 	const scores = [3, 4, 7, 0.5, 1, 2];
 	const result = decorateCurrentValues(
@@ -311,18 +312,18 @@ test("星号分带调与无调两组并排除首道、金牌覆盖所有方案�
 	assert.equal(result[0], "**3** ★★");
 	assert.equal(result[1], "**4** ★");
 	assert.equal(result[3], "0.5 🥇");
-	assert.equal(result[4], "**1** ★★ 🔷");
-	assert.equal(result[5], "**2** ★ 🔹");
+	assert.equal(result[4], "**1** ◆◆ 🔷");
+	assert.equal(result[5], "**2** ◆ 🔹");
 	const both = decorateCurrentValues([
 		{ scheme: "S005", display: "3", score: 3 },
 		{ scheme: "Liandao", display: "1[^zh-benchmark-toned]", score: 1 },
 		{ scheme: "Huandao", display: "—", score: null },
 	]);
-	assert.equal(both[1], "**1**[^zh-benchmark-toned] ★★ 🔷 🥇");
+	assert.equal(both[1], "**1**[^zh-benchmark-toned] ◆◆ 🔷 🥇");
 	assert.equal(both[2], "—");
 });
 
-test("无调方案可同时获星与菱形，首道不获菱形，跨组第三名仍可获星", () => {
+test("跨组第三名仍可获组内标记，首道只参与金牌排名", () => {
 	const schemes = ["B04", "RC26", "Liandao", "Huandao"];
 	const result = decorateCurrentValues(
 		schemes.map((scheme, index) => ({
@@ -331,13 +332,13 @@ test("无调方案可同时获星与菱形，首道不获菱形，跨组第三�
 			score: index,
 		})),
 	);
-	assert.deepEqual(result, ["0 🥇", "**1** ★★ 🔷", "**2** ★★ 🔹", "**3** ★"]);
+	assert.deepEqual(result, ["0 🥇", "**1** ★★ 🔷", "**2** ◆◆ 🔹", "**3** ◆"]);
 	const tied = decorateCurrentValues([
 		{ scheme: "RC26", display: "1", score: 1 },
 		{ scheme: "OC21", display: "1", score: 1 },
 		{ scheme: "Liandao", display: "2", score: 2 },
 	]);
-	assert.equal(tied[2], "**2** ★★");
+	assert.equal(tied[2], "**2** ◆◆");
 	assert.equal(snapshot.rankingPolicy.diamonds.pool, "all-except-B04");
 	assert.equal(snapshot.rankingPolicy.diamonds.recipients, "all-except-B04");
 	assert.deepEqual(
@@ -347,7 +348,7 @@ test("无调方案可同时获星与菱形，首道不获菱形，跨组第三�
 			{ scheme: "Liandao", display: "3", score: 3 },
 			{ scheme: "Huandao", display: "4", score: 4 },
 		]),
-		["**1** ★★ 🔷 🥇", "**2** ★ 🔹", "**3** ★★", "**4** ★"],
+		["**1** ★★ 🔷 🥇", "**2** ★ 🔹", "**3** ◆◆", "**4** ◆"],
 	);
 });
 
@@ -587,7 +588,7 @@ test("空码显式列键域分母；分布行在 README 与全部历史总览中
 				? 4 * (snapshot.comparisonHistory.length + 1)
 				: 12,
 		);
-		for (const row of rows) assert.doesNotMatch(row, /★|🔷|🔹|🥇/, row);
+		for (const row of rows) assert.doesNotMatch(row, /★|◆|🔷|🔹|🥇/, row);
 	}
 });
 
@@ -598,7 +599,7 @@ test("M-T1 组内优先下限，跨组优先上界，并列第一跳过第二", 
 		{ scheme: "Liudao", display: "C", score: 11, memoryUpper: 14 },
 		{ scheme: "Liandao", display: "D", score: 12, memoryUpper: 13 },
 	]);
-	assert.deepEqual(cells, ["A", "**B** ★★ 🔹", "**C** ★★ 🔹", "**D** 🔷 🥇"]);
+	assert.deepEqual(cells, ["A", "**B** ◆◆ 🔹", "**C** ◆◆ 🔹", "**D** 🔷 🥇"]);
 });
 
 test("记忆账本和三项音节域指标分别核对组内、跨组与全场排名", () => {
@@ -612,16 +613,16 @@ test("记忆账本和三项音节域指标分别核对组内、跨组与全场�
 			.map((cell) => cell.trim());
 	const untoned = ["★★🔷🥇", "★🔹", "", "", "🥇"];
 	const expected = {
-		"M-R2": ["★★🔷🥇", "", "★🔹", "", "★★", "★★", "", "", ""],
-		common399UniqueCodes: ["★★", "★", "", "", ...untoned],
-		common399CollisionBuckets: ["★★", "★", "", "", ...untoned],
-		common399AffectedSyllables: ["★★", "★", "", "", ...untoned],
+		"M-R2": ["◆◆🔷🥇", "", "◆🔹", "", "★★", "★★", "", "", ""],
+		common399UniqueCodes: ["◆◆", "◆", "", "", ...untoned],
+		common399CollisionBuckets: ["◆◆", "◆", "", "", ...untoned],
+		common399AffectedSyllables: ["◆◆", "◆", "", "", ...untoned],
 	};
 	for (const [key, awards] of Object.entries(expected)) {
 		assert.deepEqual(
 			find(key)
 				.slice(1, 10)
-				.map((cell) => cell.match(/★|🔷|🔹|🥇/gu)?.join("") ?? ""),
+				.map((cell) => cell.match(/★|◆|🔷|🔹|🥇/gu)?.join("") ?? ""),
 			awards,
 			key,
 		);
@@ -725,6 +726,6 @@ test("扩列沿用原六列的冻结值，新增布局按可比范围参评", ()
 		.find((line) => line.includes("metric-cktV61)"))!
 		.split("|");
 	assert.match(cells[2], /8\.083844.*🔷 🥇/u);
-	assert.match(cells[2], /★★ 🔷 🥇/u);
+	assert.match(cells[2], /◆◆ 🔷 🥇/u);
 	assert.match(cells[7], /9\.280927.*★/u);
 });

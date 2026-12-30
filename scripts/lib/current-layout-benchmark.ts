@@ -1035,7 +1035,12 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	const v7 = loadCurrentV7();
 	validateCurrentV7(v7, report.layoutIds);
 	report.rankingPolicy = {
-		stars: { pool: "by-tone-except-B04", recipients: "all-except-B04" },
+		stars: {
+			pool: "untoned-except-B04",
+			recipients: "untoned-except-B04",
+			symbols: ["★★", "★"],
+		},
+		tonedDiamonds: { pool: "toned", recipients: "toned", symbols: ["◆◆", "◆"] },
 		diamonds: { pool: "all-except-B04", recipients: "all-except-B04" },
 		gold: { pool: "all", recipients: "all" },
 		ties: "competition",
@@ -1235,14 +1240,14 @@ export function decorateCurrentValues(
 		};
 		const awards = [];
 		if (value.scheme !== "B04") {
-			const starRank = rank(
-				diamondPool.filter(
-					(other) => isToned(other.scheme) === isToned(value.scheme),
-				),
+			const toned = isToned(value.scheme);
+			const groupRank = rank(
+				diamondPool.filter((other) => isToned(other.scheme) === toned),
 				true,
 			);
 			const diamondRank = rank(diamondPool);
-			if (starRank <= 2) awards.push(starRank === 1 ? "★★" : "★");
+			if (groupRank <= 2)
+				awards.push((toned ? "◆" : "★").repeat(3 - groupRank));
 			if (diamondRank <= 2) awards.push(diamondRank === 1 ? "🔷" : "🔹");
 		}
 		let display = value.display;
@@ -1268,17 +1273,17 @@ export function benchmarkRankingLegend(
 	const untoned = diamonds.length - toned;
 
 	return {
-		zh: `★★／★ 表示带调组（最多 ${toned} 列）和无调组（最多 ${untoned} 列）各自的第一／第二名。🔷／🔹 表示跨组第一／第二名（最多 ${diamonds.length} 列）。星标和菱形均排除首道 B04。🥇 表示含首道在内的全场最优值（最多 ${schemes.length} 列）。各范围按未舍入原值独立排名，并列第一后跳过第二名。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
-		en: `★★/★ mark first and second within each group (up to ${toned} toned and ${untoned} untoned columns). 🔷/🔹 mark first and second across groups (up to ${diamonds.length} columns). Stars and diamonds exclude B04. 🥇 marks the best valid value including B04 (up to ${schemes.length} columns). Each ranking uses unrounded values. A tie for first leaves no second place. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
-		zht: `★★／★ 表示帶調組（最多 ${toned} 列）和無調組（最多 ${untoned} 列）各自的第一／第二名。🔷／🔹 表示跨組第一／第二名（最多 ${diamonds.length} 列）。星標和菱形均排除首道 B04。🥇 表示含首道在內的全場最優值（最多 ${schemes.length} 列）。各範圍按未捨入原值獨立排名，並列第一後跳過第二名。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
+		zh: `◆◆／◆ 表示带调组第一／第二名（最多 ${toned} 列）。★★／★ 表示无调组第一／第二名（最多 ${untoned} 列）。🔷／🔹 表示跨组第一／第二名（最多 ${diamonds.length} 列）。星标和菱形均排除首道 B04。🥇 表示含首道在内的全场最优值（最多 ${schemes.length} 列）。各范围按未舍入原值独立排名，并列第一后跳过第二名。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
+		en: `◆◆/◆ mark first and second among toned layouts (up to ${toned} columns). ★★/★ mark first and second among untoned layouts (up to ${untoned} columns). 🔷/🔹 mark first and second across groups (up to ${diamonds.length} columns). Stars and diamonds exclude B04. 🥇 marks the best valid value including B04 (up to ${schemes.length} columns). Each ranking uses unrounded values. A tie for first leaves no second place. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
+		zht: `◆◆／◆ 表示帶調組第一／第二名（最多 ${toned} 列）。★★／★ 表示無調組第一／第二名（最多 ${untoned} 列）。🔷／🔹 表示跨組第一／第二名（最多 ${diamonds.length} 列）。星標和菱形均排除首道 B04。🥇 表示含首道在內的全場最優值（最多 ${schemes.length} 列）。各範圍按未捨入原值獨立排名，並列第一後跳過第二名。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
 	}[language];
 }
 
 export function benchmarkSummaryLegend(language: BenchmarkLanguage) {
 	return {
-		zh: "★ 看组内，🔷 看跨组，🥇 看全场。带调和无调分别评星，只有金牌计入首道 B04。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
-		en: "★ within each tone group, 🔷 across groups, 🥇 overall. Only gold includes B04. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
-		zht: "★ 看組內，🔷 看跨組，🥇 看全場。帶調和無調分別評星，只有金牌計入首道 B04。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
+		zh: "◆ 看带调组，★ 看无调组，🔷 看跨组，🥇 看全场。只有金牌计入首道 B04。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
+		en: "◆ for toned layouts, ★ for untoned layouts, 🔷 across groups, 🥇 overall. Only gold includes B04. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
+		zht: "◆ 看帶調組，★ 看無調組，🔷 看跨組，🥇 看全場。只有金牌計入首道 B04。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
 	}[language];
 }
 
@@ -1857,7 +1862,7 @@ function decorateReportPercentTables(
 				if (stageIndex < 0) throw new Error("报告非首选率阶段不明");
 				const values = schemes.map((scheme, index) => {
 					const display = cells[indices[index]]
-						.replace(/\*\*|★|🔷|🔹|🥇/gu, "")
+						.replace(/\*\*|★|◆|🔷|🔹|🥇/gu, "")
 						.trim();
 					const toned = isToned(scheme);
 					// 显示百分数已舍入，不能用于并列判定；读取本轮冻结原值。
