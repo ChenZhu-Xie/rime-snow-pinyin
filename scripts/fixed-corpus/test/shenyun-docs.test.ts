@@ -208,7 +208,7 @@ test("两份 README 记录现行七份布局、带调对比与全量报告", () 
 		includes(readme, "docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg");
 		includes(readme, "docs/shenyun-10aaf1dda23f-keyboard-heat.svg");
 		includes(readme, "七份生产布局（十套方案）");
-		includes(readme, "🥇：所有可比有效值（含首道）的最优值（最多 9 列）");
+		includes(readme, "🥇 表示含首道在内的全场最优值（最多 9 列）");
 		includes(readme, "CKT v5.2");
 		includes(readme, "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21");
 		includes(readme, "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26");

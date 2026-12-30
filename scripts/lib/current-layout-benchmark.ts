@@ -48,12 +48,6 @@ export const currentLayoutLabels: Record<string, string> = {
 	Huandao: "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26",
 };
 
-const groupByMetric: Record<string, string> = {
-	"M-R2": "memoryLedger",
-	common399UniqueCodes: "syllableInventory",
-	common399CollisionBuckets: "syllableInventory",
-	common399AffectedSyllables: "syllableInventory",
-};
 const tonedSchemes = ["Chandao", "Huandao", "Liudao", "Liandao"];
 const isToned = (scheme: string) => tonedSchemes.includes(scheme);
 
@@ -1040,8 +1034,17 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	);
 	const v7 = loadCurrentV7();
 	validateCurrentV7(v7, report.layoutIds);
-	report.rankingPolicy.groupByMetric = groupByMetric;
-	report.rankingPolicy.tonedMemoryOrder = ["lower", "guard"];
+	report.rankingPolicy = {
+		stars: { pool: "by-tone-except-B04", recipients: "all-except-B04" },
+		diamonds: { pool: "all-except-B04", recipients: "all-except-B04" },
+		gold: { pool: "all", recipients: "all" },
+		ties: "competition",
+		tonedMemoryOrder: {
+			within: ["lower", "guard"],
+			across: ["guard", "lower"],
+		},
+		collisionBucketRate: "common399CollisionBuckets / common399UniqueCodes",
+	};
 	report.columnOrder = orderCurrentSchemes(Object.keys(report.layoutIds));
 	Object.assign(report.metrics, currentV7Metrics(v7));
 	synchronizeDerivedBenchmarkMetrics(report);
@@ -1144,6 +1147,13 @@ export function currentBenchmarkAnchor(snapshot: BenchmarkSnapshot) {
 	return `current-layout-${hash(JSON.stringify(snapshot)).slice(0, 12)}`;
 }
 
+function collisionBucketRate(snapshot: BenchmarkSnapshot, scheme: string) {
+	return (
+		snapshot.metrics.common399CollisionBuckets[scheme] /
+		snapshot.metrics.common399UniqueCodes[scheme]
+	);
+}
+
 export function formatCurrentMetric(
 	snapshot: BenchmarkSnapshot,
 	key: string,
@@ -1173,6 +1183,8 @@ export function formatCurrentMetric(
 		text = `${value.left}:${value.right} / ${(100 * value.leftShare).toFixed(3)}%`;
 	else if (format === "unique" || format === "affected")
 		text = `${value} / ${(100 * snapshot.metrics[format === "unique" ? "common399UniqueRate" : "common399AffectedRate"][scheme]).toFixed(3)}%`;
+	else if (key === "common399CollisionBuckets")
+		text = `${value} / ${(100 * collisionBucketRate(snapshot, scheme)).toFixed(3)}%`;
 	else if (format === "vacancies") {
 		const capacity = value + snapshot.metrics.common399UniqueCodes[scheme];
 		text = `${value} / ${capacity} (${((100 * value) / capacity).toFixed(3)}%)`;
@@ -1191,8 +1203,7 @@ export function decorateCurrentValues(
 		scheme: string;
 		display: string;
 		score: number | null;
-		group?: string;
-		secondary?: number;
+		memoryUpper?: number;
 	}[],
 ) {
 	const valid = values.filter(
@@ -1200,24 +1211,40 @@ export function decorateCurrentValues(
 	);
 
 	const diamondPool = valid.filter((value) => value.scheme !== "B04");
-	const starPool = diamondPool.filter((value) => !isToned(value.scheme));
 	return values.map((value) => {
 		if (value.score === null || !Number.isFinite(value.score))
 			return value.display;
-		const rank = (pool: typeof valid) =>
-			1 +
-			pool.filter(
-				(other) =>
-					other.group === value.group &&
-					(other.score! < value.score! - 1e-12 ||
-						(Math.abs(other.score! - value.score!) <= 1e-12 &&
-							(other.secondary ?? 0) < (value.secondary ?? 0))),
-			).length;
+		// M-T1 组内先比下限，跨组先比保守上界。其余指标始终用同一原值。
+		const rank = (pool: typeof valid, within = false) => {
+			const pair = (v: typeof value) => {
+				const lower = v.score!;
+				const upper = v.memoryUpper ?? lower;
+				return within ? [lower, upper] : [upper, lower];
+			};
+			const [first, second] = pair(value);
+			return (
+				1 +
+				pool.filter((other) => {
+					const [a, b] = pair(other);
+					return (
+						a < first - 1e-12 ||
+						(Math.abs(a - first) <= 1e-12 && b < second - 1e-12)
+					);
+				}).length
+			);
+		};
 		const awards = [];
-		if (starPool.includes(value) && rank(starPool) <= 2)
-			awards.push(rank(starPool) === 1 ? "★★" : "★");
-		if (diamondPool.includes(value) && rank(diamondPool) <= 2)
-			awards.push(rank(diamondPool) === 1 ? "🔷" : "🔹");
+		if (value.scheme !== "B04") {
+			const starRank = rank(
+				diamondPool.filter(
+					(other) => isToned(other.scheme) === isToned(value.scheme),
+				),
+				true,
+			);
+			const diamondRank = rank(diamondPool);
+			if (starRank <= 2) awards.push(starRank === 1 ? "★★" : "★");
+			if (diamondRank <= 2) awards.push(diamondRank === 1 ? "🔷" : "🔹");
+		}
 		let display = value.display;
 		if (awards.length > 0) {
 			const at = display.indexOf("[^");
@@ -1237,20 +1264,21 @@ export function benchmarkRankingLegend(
 	schemes = Object.keys(currentLayoutIds),
 ) {
 	const diamonds = schemes.filter((s) => s !== "B04");
-	const stars = diamonds.filter((s) => !isToned(s));
+	const toned = diamonds.filter(isToned).length;
+	const untoned = diamonds.length - toned;
 
 	return {
-		zh: `★★／★：无调方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最优值（最多 ${schemes.length} 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本按 M-T1／M-R2 分组，码位占比、音节重码桶和受影响音节占比按 1407／399 音节域分组。各组独立评 🔷、🔹 和 🥇。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
-		en: `★★/★: first/second among untoned layouts except B04 (up to ${stars.length} columns). 🔷/🔹: first/second among comparable layouts except B04 (up to ${diamonds.length} columns). 🥇: best comparable valid value including B04 (up to ${schemes.length} columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. Each memory ledger (M-T1 or M-R2) awards 🔷, 🔹 and 🥇 separately. The same applies to each syllable inventory (1407 or 399) for occupancy rate, collision buckets and affected syllable share. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
-		zht: `★★／★：無調方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最優值（最多 ${schemes.length} 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本按 M-T1／M-R2 分組，碼位占比、音節重碼桶和受影響音節占比按 1407／399 音節域分組。各組獨立評 🔷、🔹 和 🥇。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
+		zh: `★★／★ 表示带调组（最多 ${toned} 列）和无调组（最多 ${untoned} 列）各自的第一／第二名。🔷／🔹 表示跨组第一／第二名（最多 ${diamonds.length} 列）。星标和菱形均排除首道 B04。🥇 表示含首道在内的全场最优值（最多 ${schemes.length} 列）。各范围按未舍入原值独立排名，并列第一后跳过第二名。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
+		en: `★★/★ mark first and second within each group (up to ${toned} toned and ${untoned} untoned columns). 🔷/🔹 mark first and second across groups (up to ${diamonds.length} columns). Stars and diamonds exclude B04. 🥇 marks the best valid value including B04 (up to ${schemes.length} columns). Each ranking uses unrounded values. A tie for first leaves no second place. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
+		zht: `★★／★ 表示帶調組（最多 ${toned} 列）和無調組（最多 ${untoned} 列）各自的第一／第二名。🔷／🔹 表示跨組第一／第二名（最多 ${diamonds.length} 列）。星標和菱形均排除首道 B04。🥇 表示含首道在內的全場最優值（最多 ${schemes.length} 列）。各範圍按未捨入原值獨立排名，並列第一後跳過第二名。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
 	}[language];
 }
 
 export function benchmarkSummaryLegend(language: BenchmarkLanguage) {
 	return {
-		zh: "奖牌按各行「何为好」及可比性约束标记；记忆账本及三项音节域指标分带调、无调两组独立颁奖。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
-		en: "Awards follow each row's direction and comparability limits. Toned and untoned layouts receive separate awards for memory and the three inventory metrics. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
-		zht: "獎牌按各行「何者為佳」及可比性約束標記；記憶帳本及三項音節域指標分帶調、無調兩組獨立頒獎。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
+		zh: "★ 看组内，🔷 看跨组，🥇 看全场。带调和无调分别评星，只有金牌计入首道 B04。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
+		en: "★ within each tone group, 🔷 across groups, 🥇 overall. Only gold includes B04. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
+		zht: "★ 看組內，🔷 看跨組，🥇 看全場。帶調和無調分別評星，只有金牌計入首道 B04。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
 	}[language];
 }
 
@@ -1290,6 +1318,8 @@ function rankedMetricCells(
 									: Math.abs(value.leftShare - 0.5);
 			if (score !== null && key === "common399UniqueCodes")
 				score = snapshot.metrics.common399UniqueRate[scheme];
+			if (score !== null && key === "common399CollisionBuckets")
+				score = collisionBucketRate(snapshot, scheme);
 			if (score !== null && key === "common399AffectedSyllables")
 				score = snapshot.metrics.common399AffectedRate[scheme];
 			if (
@@ -1309,8 +1339,7 @@ function rankedMetricCells(
 				score = Math.abs(score - 0.5);
 			return {
 				scheme,
-				group: groupByMetric[key] ? (toned ? "toned" : "untoned") : undefined,
-				secondary: memory?.guard,
+				memoryUpper: memory?.guard,
 				display: formatCurrentMetric(
 					snapshot,
 					key,

@@ -6,9 +6,9 @@ import type {
 // 每个指标有自己的注释入口；版本和倍率只在定义确实相同时共享措辞。
 const definitions: Record<string, readonly [string, string, string]> = {
 	"M-R2": [
-		"无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两组独立颁奖。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，两项相同才并列。两种账本都不衡量实际学习时间。",
-		"Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Rank each ledger separately. Lower is better. For M-T1 compare the lower count first, then the upper count. Both must match for a tie. Neither measures learning time.",
-		"無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩組獨立頒獎。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，兩項相同才並列。兩種帳本都不衡量實際學習時間。",
+		"无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。组内先比下限，再比上界。跨组用上界与 M-R2 比较，相同再比下限，均取低值。跨账本排名仅为模型估算。两种账本都不衡量实际学习时间。",
+		"Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Lower is better. Within M-T1 compare the lower count first, then the upper. Across ledgers compare the upper count with M-R2, breaking ties by the lower count. This comparison is a model estimate. Neither measures learning time.",
+		"無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。組內先比下限，再比上界。跨組用上界與 M-R2 比較，相同再比下限，均取低值。跨帳本排名僅為模型估算。兩種帳本都不衡量實際學習時間。",
 	],
 	initialDisorderAIDV: [
 		"D 计 18 个传统单字母声母的原键偏移；I 在 D 外加入 W/Y，A 再加入 A/E/O 零声母载体；V 计 a/e/i/o/u 五类基础韵母的偏移。保留原键但另加飞键也算偏移；带调 V 在任一合法声调偏移即计一次。只按 D+V 排名，A/I 为诊断。",
@@ -31,19 +31,19 @@ const definitions: Record<string, readonly [string, string, string]> = {
 		"規則一致性綜合分：55% 因子一致、30% 韻部規則支持、15% 聲類規則性，滿分 100。帶調沿用模板及權重並條件化韻部；不是鍵頻均勻度。",
 	],
 	common399UniqueCodes: [
-		"原称「唯一码」的 U 实为不同的已占用两键码位数，不是无碰撞音节数。比例为 U÷音节数：无调除以 399，带调除以 1407。仅在相同音节域内按比例越高越好；带调与无调不互评奖牌，避免把 515/1407 判成胜过 399/399。",
-		"U (formerly unique codes) counts occupied distinct two-key buckets, not collision-free syllables. Rate = U / inventory size: 399 untoned, 1407 toned. Higher rate is better within the same inventory only; toned and untoned values do not compete. 515/1407 must not beat 399/399.",
-		"原稱「唯一碼」的 U 實為不同的已占用兩鍵碼位數，不是無碰撞音節數。比例為 U÷音節數：無調除以 399，帶調除以 1407。僅在相同音節域內按比例越高越好；帶調與無調不互評獎牌，避免把 515/1407 判成勝過 399/399。",
+		"原称「唯一码」的 U 实为不同的已占用两键码位数，不是无碰撞音节数。比例为 U÷音节数：无调除以 399，带调除以 1407。组内和跨组都按比例取高值，避免把 515/1407 判成胜过 399/399。",
+		"U (formerly unique codes) counts occupied distinct two-key buckets, not collision-free syllables. Rate = U / inventory size: 399 untoned, 1407 toned. Higher rates rank better within and across groups. 515/1407 must not beat 399/399.",
+		"原稱「唯一碼」的 U 實為不同的已占用兩鍵碼位數，不是無碰撞音節數。比例為 U÷音節數：無調除以 399，帶調除以 1407。組內和跨組都按比例取高值，避免把 515/1407 判成勝過 399/399。",
 	],
 	common399CollisionBuckets: [
-		"包含至少两个音节的两键码桶数量。同一音节域内越少越好；各桶大小不同，桶数不能替代受影响音节数。带调与无调音节域不同，不互评奖牌。",
-		"Number of two-key buckets containing at least two syllables. Lower within the same inventory; bucket sizes vary, so this is not the affected-syllable count. No toned/untoned awards across inventories.",
-		"包含至少兩個音節的兩鍵碼桶數量。同一音節域內越少越好；各桶大小不同，桶數不能替代受影響音節數。帶調與無調音節域不同，不互評獎牌。",
+		"重码桶含至少两个音节。占比为重码桶数除以已占用码位数 U，组内和跨组都取低值。音节域不同，占比仅反映各自编码任务中的冲突范围。",
+		"A collision bucket contains at least two syllables. Divide collision buckets by occupied buckets U. Lower shares rank better within and across groups. The two inventories represent different encoding tasks.",
+		"重碼桶含至少兩個音節。占比為重碼桶數除以已占用碼位數 U，組內和跨組都取低值。音節域不同，占比僅反映各自編碼任務中的衝突範圍。",
 	],
 	common399AffectedSyllables: [
-		"所有重码桶内的音节总数及其占音节域的比例，包含各桶首选；不是「多出来的重码数」N−U。分母无调为 399、带调为 1407，只在相同音节域内判优，不跨域颁奖。",
-		"Total syllables in collision buckets, including each bucket's first choice, and their inventory share. Not collision excess N−U. Denominator: 399 untoned, 1407 toned. Awards stay within the same inventory.",
-		"所有重碼桶內的音節總數及其占音節域的比例，包含各桶首選；不是「多出來的重碼數」N−U。分母無調為 399、帶調為 1407，只在相同音節域內判優，不跨域頒獎。",
+		"所有重码桶内的音节总数及其占音节域的比例，包含各桶首选；不是「多出来的重码数」N−U。分母无调为 399、带调为 1407，组内和跨组都按比例取低值。",
+		"Total syllables in collision buckets, including each bucket's first choice, and their inventory share. Not collision excess N−U. Denominator: 399 untoned, 1407 toned. Lower shares rank better within and across groups.",
+		"所有重碼桶內的音節總數及其占音節域的比例，包含各桶首選；不是「多出來的重碼數」N−U。分母無調為 399、帶調為 1407，組內和跨組都按比例取低值。",
 	],
 	s2FrequencyWeightedMiss: [
 		"S2 为裸两键音节轨；miss 为按冻结音节频率加权、目标不在该桶首选的质量占比。带调按同一无调音节的声调频率拆分权重；不是重码桶占比，也不是实际打字错误率。",

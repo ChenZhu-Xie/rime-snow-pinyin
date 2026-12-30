@@ -64503,8 +64503,8 @@
   ],
   "rankingPolicy": {
     "stars": {
-      "pool": "untoned-except-B04",
-      "recipients": "untoned"
+      "pool": "by-tone-except-B04",
+      "recipients": "all-except-B04"
     },
     "diamonds": {
       "pool": "all-except-B04",
@@ -64515,16 +64515,17 @@
       "recipients": "all"
     },
     "ties": "competition",
-    "groupByMetric": {
-      "M-R2": "memoryLedger",
-      "common399UniqueCodes": "syllableInventory",
-      "common399CollisionBuckets": "syllableInventory",
-      "common399AffectedSyllables": "syllableInventory"
+    "tonedMemoryOrder": {
+      "within": [
+        "lower",
+        "guard"
+      ],
+      "across": [
+        "guard",
+        "lower"
+      ]
     },
-    "tonedMemoryOrder": [
-      "lower",
-      "guard"
-    ]
+    "collisionBucketRate": "common399CollisionBuckets / common399UniqueCodes"
   },
   "supplement": {
     "file": "current-layout-replay.json",
