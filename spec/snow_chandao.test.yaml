@@ -66,6 +66,12 @@ deploy:
         assert: (cand[1] and cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b") or error(probe())
       - send: "bcxoeo"
         assert: (has("冰雪")) or error(probe())
+      - send: "rgsn{less}"
+        assert: commit == "人工智能" or error(probe())
+      - send: "krfwue{greater}"
+        assert: commit == "输入法" or error(probe())
+      - send: "gfyx{greater}"
+        assert: commit == "股份有限公司" or error(probe())
       - send: "krfwue"
         assert: (has("输入法")) or error(probe())
       - send: "rgsniu"

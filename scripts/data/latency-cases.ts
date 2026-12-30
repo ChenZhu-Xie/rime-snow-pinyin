@@ -616,7 +616,8 @@ for (const [schema, four, preferred, commit] of [
 	["snow_hedao", "rgqn", "jsji", "计算机"],
 	["snow_hepin", "rgqn", "jsji", "计算机"],
 	["snow_huandao", "rgkn", "srfqe", "输入法"],
-	["snow_chandao", "rgsn", "krfwu", "输入法"],
+	// 蝉道 21 先取「入」的辅码，需补「输」的 e 才能排除同前缀的「收入法」。
+	["snow_chandao", "rgsn", "krfwue", "输入法"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
