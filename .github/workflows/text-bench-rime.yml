@@ -29,7 +29,11 @@ jobs:
         with:
           bun-version: 1.3.14
       - run: bun install --cwd scripts --frozen-lockfile
+      - name: 预编译切分求解器，避免首次编译占用单测时限
+        run: bun scripts/lib/bench-core.ts --native
       - name: 编码、符号成本、切分与缓存回归
+        env:
+          SNOW_BENCH_CORE: native
         run: |
           bun test ./scripts/text-bench.test.ts ./scripts/text-bench-index.test.ts ./scripts/text-bench-blocks.test.ts ./scripts/fixed-corpus/test/toned-benchmark.test.ts ./scripts/fixed-corpus/test/rime-candidate-query.test.ts ./scripts/fixed-corpus/test/benchmark-paths.test.ts ./scripts/fixed-corpus/test/benchmark-key-counts.test.ts ./scripts/fixed-corpus/test/benchmark-word-length.test.ts
       - uses: ./.github/actions/setup-mira
