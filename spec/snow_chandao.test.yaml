@@ -99,7 +99,7 @@ deploy:
       - send: "kuf"
         assert: (hint("输入法", "形 E₁o₂") and commit == nil) or error(probe())
       - send: "kufe"
-        assert: (cand[1].text == "输入法" and hint("输入法", "形 O₂a₃") and commit == nil) or error(probe())
+        assert: (cand[1].text == "石牌坊" and cand[2].text == "输入法" and hint("输入法", "形 O₂a₃") and commit == nil) or error(probe())
       - send: "kufeo"
         assert: (hint("输入法", "形 A₃") and commit == nil) or error(probe())
       - send: "kufeoa"
