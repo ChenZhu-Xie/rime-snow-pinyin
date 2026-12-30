@@ -68,8 +68,8 @@ menu.entries = {
   {
     schema_id = "snow_sanpin",
     name = "冰雪三拼",
-    comment = "21²5ⁿ 经典三拼 单字简繁通打",
-    aliases = { "bxsp", "sp", "jdsp", "dzjftd", "bxspjdspdzjftd" },
+    comment = "21²5ⁿ 经典三拼 调笔五辅顶功",
+    aliases = { "bxsp", "sp", "jdsp", "tbwfdg", "dbwfdg", "bxspjdsptbwfdg" },
   },
   {
     schema_id = "snow_landao",
@@ -116,14 +116,14 @@ menu.entries = {
   {
     schema_id = "snow_chandao",
     name = "冰雪蝉道",
-    comment = "23¹30¹5⁴ 带调飞码 扩域鹮道",
-    aliases = { "bxcd", "cd", "chandao", "2330", "dtcd" },
+    comment = "23¹30¹5⁴ 30键鹮道 五辅二拼",
+    aliases = { "bxcd", "cd", "chandao", "2330", "dtcd", "jhd", "wfep", "bxcdjhdwfep" },
   },
   {
     schema_id = "snow_huandao",
     name = "冰雪鹮道",
-    comment = "21¹26¹5⁴ 带调鹤道 最低记忆",
-    aliases = { "bxhd", "hd", "dthd", "ddhd", "dtdp", "jdxf", "bxhddtdpjdxf", "zdjy", "bxhddthdzdjy" },
+    comment = "21¹26¹5⁴ 带调鹤道 26键二拼",
+    aliases = { "bxhd", "hd", "dthd", "ddhd", "dtdp", "jdxf", "bxhddtdpjdxf", "jep", "bxhddthdjep" },
   },
   {
     schema_id = "snow_liandao",
@@ -134,20 +134,20 @@ menu.entries = {
   {
     schema_id = "snow_zhudao",
     name = "冰雪竹道",
-    comment = "23²5⁴ 扩域兰道 无调形辅",
-    aliases = { "bxzd", "zd", "zhudao", "2323" },
+    comment = "23²5⁴ 23键兰道 无调柳道",
+    aliases = { "bxzd", "zd", "zhudao", "2323", "jld", "wtld", "wdld", "bxzdjldwtld" },
   },
   {
     schema_id = "snow_zhupin",
     name = "冰雪竹拼",
-    comment = "23²5⁴ 扩域兰拼 无调调辅",
-    aliases = { "bxzp", "zp", "zhupin", "2323" },
+    comment = "23²5⁴ 23键兰拼 低重鹤拼",
+    aliases = { "bxzp", "zp", "zhupin", "2323", "jlp", "dchp", "bxzpjlpdchp" },
   },
   {
     schema_id = "snow_liudao",
     name = "冰雪柳道",
-    comment = "23²5⁴ 带调竹道 扩域莲道",
-    aliases = { "bxld", "ld", "liudao", "2323", "kysy", "bxlid" },
+    comment = "23²5⁴ 带调竹道 23键莲道",
+    aliases = { "bxld", "ld", "liudao", "2323", "kysy", "bxlid", "dtzd", "ddzd", "jld", "bxlddtzdjld" },
   },
 }
 
