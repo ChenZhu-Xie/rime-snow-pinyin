@@ -1,4 +1,5 @@
 /** 独立重放完整汉字段，校验切分拼接后的实际输出，而非只核对候选。 */
+import { replayKeys } from "./benchmark-replay-keys";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, join, basename } from "node:path";
@@ -57,12 +58,7 @@ try {
 		const keys = row.tokens
 			.map(
 				(token: any) =>
-					token.displayCode
-						.replace(/[⇧?]/gu, "")
-						.replace(/\{PageDown\}/gu, "\uff56")
-						.replace(/\{PageUp\}/gu, "\uff55")
-						.replace(/\[Space\]/gu, " ")
-						.replace(/\[([0-9])\]/gu, "$1") + (token.separator ? " " : ""),
+					replayKeys(token.displayCode) + (token.separator ? " " : ""),
 			)
 			.join("");
 		const actual = oracle.replayCommittedText(keys);

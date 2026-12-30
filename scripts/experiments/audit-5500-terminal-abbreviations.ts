@@ -1,4 +1,5 @@
 /** 只读重放真实观测，比较结构略码末端的严格支配剪枝；不调用 Rime。 */
+import { replayKeys } from "./benchmark-replay-keys";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -35,12 +36,7 @@ for (const line of cacheBytes.toString("utf8").trim().split("\n")) {
 	const { code, ...row } = JSON.parse(line);
 	observations.set(code, row);
 }
-const decode = (display: string) =>
-	display
-		.replace(/[⇧?]/gu, "")
-		.replace(/\{PageDown\}/gu, "\uff56")
-		.replace(/\[Space\]/gu, " ")
-		.replace(/\[([0-9])\]/gu, "$1");
+const decode = (display: string) => replayKeys(display);
 const boundaries = new Map<string, string>();
 for (const [word, paths] of saved.alternatives)
 	for (const path of paths)
