@@ -162,7 +162,21 @@
     }
     td:first-child,
     th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
       text-align: left;
+      box-shadow: 2px 0 0 #dfe6eb;
+    }
+    tbody tr {
+      --row-background: #fff;
+    }
+    tbody tr:nth-child(even),
+    .grid .even-row {
+      --row-background: #edf3f8;
+    }
+    tbody td {
+      background: var(--row-background);
     }
     td:nth-child(2),
     td:nth-child(3) {
@@ -176,7 +190,6 @@
     }
     .grid {
       display: grid;
-      gap: 4px 0;
       width: max-content;
       align-items: baseline;
       font:
@@ -184,13 +197,31 @@
         monospace;
     }
     .grid span {
-      padding-right: 9px;
+      padding: 6px 9px 6px 0;
       white-space: pre;
     }
+    .grid > * {
+      --row-background: #fff;
+      position: relative;
+      z-index: 1;
+    }
+    .grid .row-background {
+      z-index: 0;
+      align-self: stretch;
+      padding: 0;
+      background: var(--row-background);
+      pointer-events: none;
+    }
     .grid b {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      align-self: stretch;
+      background: var(--row-background);
+      box-shadow: 2px 0 0 #dfe6eb;
       font: 14px system-ui;
       color: #52697a;
-      padding-right: 18px;
+      padding: 6px 18px 6px 10px;
     }
     .grid .char {
       font: 600 17px/1.8 system-ui;
@@ -512,14 +543,21 @@
           grid = node(article, "div", "", "grid");
         function cell(row, col, span, tag, text, cls) {
           const el = node(grid, tag, text, cls);
+          el.classList.toggle("even-row", row % 2 === 0);
           el.style.gridRow = row;
           el.style.gridColumn = col + 2 + " / span " + span;
           return el;
         }
+        function rowBackground(row) {
+          const background = cell(row, -1, Array.from(text).length + 1, "span", "", "row-background");
+          background.setAttribute("aria-hidden", "true");
+        }
+        rowBackground(1);
         cell(1, -1, 1, "b", "原文");
         Array.from(text).forEach((c, i) => cell(1, i, 1, "span", c, "char"));
         data.results.forEach((r, j) => {
           const row = j + 2;
+          rowBackground(row);
           cell(row, -1, 1, "b", r.name);
           for (const t of r.sentences[cursor].tokens) {
             const el = cell(
