@@ -7,10 +7,7 @@ import {
 } from "./lib/current-layout-benchmark";
 import { readmeBenchmarkRows } from "./lib/readme-benchmark-rows";
 import { updateTonedReadmeDocumentation } from "./lib/toned-readme-documentation";
-import {
-	readHeatmapReport,
-	updateBenchmarkHeatmapReadme,
-} from "./lib/benchmark-heatmaps";
+import { updateBenchmarkHeatmapReadme } from "./lib/benchmark-heatmaps";
 import { rootPath } from "./lib/paths";
 import { localBenchmarkNotes } from "./lib/benchmark-metric-notes";
 import { linkReadmeFiles, linkShenyunTerms } from "./lib/shenyun-markdown";
@@ -64,11 +61,11 @@ function currentReadmeBenchmarkTable(language: ReadmeBenchmarkLanguage) {
 }
 function finalizeReadme(markdown: string) {
 	let output = updateTonedReadmeDocumentation(markdown);
-	output = updateBenchmarkHeatmapReadme(output, readHeatmapReport());
+	output = updateBenchmarkHeatmapReadme(output);
 	output = linkReadmeFiles(output, "github");
 	for (const language of ["zh", "en", "zht"] as const)
 		output = linkShenyunTerms(output, language, "github");
-	return localBenchmarkNotes(output);
+	return localBenchmarkNotes(updateExtraNumbers(output));
 }
 type ActiveLayoutDocumentation = {
 	initialMap: Record<string, string>;
@@ -119,6 +116,43 @@ const fixedAliases = (filename: string) =>
 				return [code, candidates.split(" ")] as const;
 			}),
 	);
+
+function updateExtraNumbers(markdown: string) {
+	const schemes = [
+		["四拼", "sipin"],
+		["清韵", "qingyun"],
+		["键道", "jiandao"],
+		["三拼", "sanpin"],
+		["莲道", "liandao"],
+		["竹道", "zhudao"],
+		["竹拼", "zhupin"],
+		["柳道", "liudao"],
+		["蝉道", "chandao"],
+	];
+	const codes = schemes.map(([, id]) => [
+		...fixedAliases("snow_" + id + ".fixed.txt"),
+	]);
+	const line = (cells: string[]) => "| " + cells.join(" | ") + " |";
+	const table = [
+		line(["数字", ...schemes.map(([name]) => "冰雪" + name)]),
+		line(Array(schemes.length + 1).fill("---")),
+		...Array.from({ length: 11 }, (_, i) =>
+			line([
+				String(i),
+				...codes.map(
+					(rows) =>
+						rows
+							.filter(([, words]) => words.includes(String(i)))
+							.map(([code]) => "`" + code + "`")
+							.join("／") || "—",
+				),
+			]),
+		),
+	].join("\n");
+	const pattern = /^\| 数字 \| 冰雪四拼 \|[^\n]+(?:\n\|[^\n]*)+/mu;
+	if (!pattern.test(markdown)) throw new Error("缺少数字补充表");
+	return markdown.replace(pattern, () => table);
+}
 
 const qzJiandaoAliases = fixedAliases("snow_landao.fixed.txt");
 const qzSanpinAliases = fixedAliases("snow_lanpin.fixed.txt");
@@ -549,7 +583,7 @@ ${zhBenchmark}
 
 当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md)。
 
-当前测评：[5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)（含按均键排序的完整统计表与提速验证）、[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料：[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
+[扩域双拼逐键统计](reports/readme-5500-supplement.json)与 [5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)取自不同版本。十二方案的按键分布见[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料见[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
 
 `;

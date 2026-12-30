@@ -31,3 +31,48 @@ test("README 保留经典与带调方案的英数字母及数字补充表", () =
 	assert.ok(readme.indexOf("### 英数编码补充") < readme.indexOf("### 快捷键"));
 	assert.match(readme, /音码和辅码仍按经典三拼解释/);
 });
+
+test("方案关系表排序与反查表覆盖十五套方案", () => {
+	for (const file of ["README.md", "README_CN.md"]) {
+		const source = read(file);
+		const tree = source.split("#### 方案关系总表")[1].split("> [!NOTE]")[0];
+		const names = [...tree.matchAll(/\[冰雪(..)\]/gu)].map((m) => m[1]);
+		assert.deepEqual(names, [
+			"四拼",
+			"三拼",
+			"兰拼",
+			"竹拼",
+			"鹤拼",
+			"一拼",
+			"键道",
+			"兰道",
+			"莲道",
+			"竹道",
+			"柳道",
+			"鹤道",
+			"鹮道",
+			"蝉道",
+			"清韵",
+		]);
+		const rows = source
+			.split("### 反查入口")[1]
+			.split("例如，")[0]
+			.split("\n")
+			.filter((l) => l.startsWith("| 冰雪"));
+		for (const name of names) {
+			const matches = rows.filter((row) => row.includes("冰雪" + name));
+			assert.equal(matches.length, 1, name);
+			if (name === "一拼") assert.match(matches[0], /不提供/u);
+			else if (name === "清韵") assert.match(matches[0], /反引号/u);
+			else {
+				assert.ok(matches[0].includes("`u`＋连续部件全拼"));
+				const order = ["兰拼", "竹拼", "三拼"].includes(name)
+					? "ivuao"
+					: ["兰道", "竹道", "莲道", "柳道", "键道"].includes(name)
+						? "viuoa"
+						: "eiuoa";
+				assert.ok(matches[0].includes(order), name);
+			}
+		}
+	}
+});

@@ -7,24 +7,35 @@ import {
 	renderBenchmarkHeatmapGallery,
 	updateBenchmarkHeatmapReadme,
 	writeBenchmarkHeatmaps,
+	writeProductionHeatmaps,
+	readProductionHeatmaps,
 } from "./lib/benchmark-heatmaps";
+import { updateGiteeReadme } from "./generate-gitee-readme";
 import { rootPath } from "./lib/paths";
 
 const check = process.argv.includes("--check");
-const report = readHeatmapReport();
-writeBenchmarkHeatmaps(report, check);
-for (const filename of ["README.md", "README_CN.md", benchmarkHeatmapReport]) {
+const report = process.argv.includes("--readme-only")
+	? null
+	: readHeatmapReport();
+if (report) writeBenchmarkHeatmaps(report, check);
+writeProductionHeatmaps(check);
+for (const filename of [
+	"README.md",
+	...(report ? [benchmarkHeatmapReport] : []),
+]) {
 	const path = rootPath(filename);
 	const source = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
-	const updated = filename.startsWith("README")
-		? updateBenchmarkHeatmapReadme(source, report)
-		: source.replace(
-				/(?:## 实际击键热力图\n[\s\S]*?)?## 带调方案规则/u,
-				`${renderBenchmarkHeatmapGallery(report)}\n\n## 带调方案规则`,
-			);
+	const updated =
+		!report || filename.startsWith("README")
+			? updateBenchmarkHeatmapReadme(source)
+			: source.replace(
+					/(?:## 实际击键热力图\n[\s\S]*?)?## 带调方案规则/u,
+					`${renderBenchmarkHeatmapGallery(report)}\n\n## 带调方案规则`,
+				);
 	if (check) assert.equal(source, updated, `${filename} 需要重新生成`);
 	else if (source !== updated) writeFileSync(path, updated);
 }
+updateGiteeReadme(check);
 console.log(
-	`${check ? "已校验" : "已生成"} ${Object.keys(report.schemes).length} 份 5500 字实际击键热力图及文档。`,
+	`${check ? "已校验" : "已生成"} ${Object.keys(report?.schemes ?? {}).length} 份历史图及 ${Object.keys(readProductionHeatmaps()).length} 份 README 全按键图。`,
 );

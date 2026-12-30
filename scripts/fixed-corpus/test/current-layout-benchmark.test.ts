@@ -238,11 +238,15 @@ test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不
 	for (const file of ["README.md", "README_CN.md"]) {
 		const source = readFileSync(rootPath(file), "utf8");
 		const tables = source.match(
-			/\| (?:指标|Metric|指標) \| 冰雪鹮道[^\n]+\n(?:\|[^\n]*\n)+/gu,
+			/\| (?:指标|Metric|指標) \| 冰雪蝉道[^\n]+\n(?:\|[^\n]*\n)+/gu,
 		)!;
 		assert.equal(tables.length, 3);
 		for (const table of tables) {
-			assert.match(table, /冰雪竹道／冰雪竹拼 cde16cd0e256/u);
+			assert.match(
+				table.split("\n")[0],
+				/冰雪蝉道.*冰雪鹮道.*冰雪柳道.*冰雪莲道.*冰雪鹤系.*冰雪竹系.*冰雪兰系.*S005.*B04/u,
+			);
+			assert.match(table, /冰雪竹系 cde16cd0e256/u);
 			assert.match(table, /冰雪蝉道 T2330-COL10-M11-D1-RP75/u);
 			assert.match(table, /冰雪柳道 T2323-WSX5P-G9-M14-D1/u);
 			assert.match(table, /冰雪莲道 T2121-WSX4-G8-M15-NV-QR/u);
@@ -437,16 +441,24 @@ test("方案列序不移动属性和方向列，单元格跟随鹮道与莲道�
 	}
 });
 
-test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", () => {
+test("带调与竹系日常双拼键频图逐键等于页面冻结文稿", () => {
 	for (const [scheme, file] of [
 		["Liandao", "liandao"],
 		["Huandao", "huandao"],
+		["Chandao", "chandao"],
+		["Liudao", "liudao"],
+		["Zhu", "zhu"],
 	]) {
 		const stat = snapshot.native[scheme].dailyHeat;
 		assert.equal(stat.hits, 2149);
 		assert.equal(stat.shapeIncluded, false);
 		assert.equal(stat.spaceIncluded, false);
-		assert.equal(stat.selectionIncluded, false);
+		if (scheme === "Zhu")
+			assert.equal(
+				stat.strokeSha256,
+				"103f5279675d6c4be7a3c0fd18956b6f6b12c31369aa0ff62af67823b46feb03",
+			);
+		else assert.equal(stat.selectionIncluded, false);
 		const svg = readFileSync(
 			rootPath(`docs/${file}-keyboard-heat.svg`),
 			"utf8",
@@ -456,7 +468,7 @@ test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", ()
 				/data-mxkey="([^"]+)"><title>[^<]*：(\d+) 次，([\d.]+)%/g,
 			),
 		];
-		assert.equal(cells.length, 29);
+		assert.equal(cells.length, stat.heat_map["/"] ? 30 : 29);
 		assert.equal(
 			cells.reduce((sum, cell) => sum + Number(cell[2]), 0),
 			2149,
@@ -596,7 +608,7 @@ test("码位与音节数不能混排；记忆账本不同的带调值不获跨�
 	]) {
 		const row = find(key);
 		assert.doesNotMatch(row.slice(1, 5).join(""), /★|🔷|🔹|🥇/, key);
-		assert.match(row[6], /★★ 🔷 🥇/, key);
+		assert.match(row[5], /★★ 🔷 🥇/, key);
 	}
 	assert.match(find("common399UniqueCodes")[9], /399 \/ 100\.000% 🥇/);
 	// 独立扰动显示计数，验证排名取比例字段而非较大的计数。
@@ -696,7 +708,7 @@ test("扩列沿用原六列的冻结值，新增布局按可比范围参评", ()
 		.split("\n")
 		.find((line) => line.includes("metric-cktV61)"))!
 		.split("|");
-	assert.match(cells[4], /8\.083844.*🔷 🥇/u);
-	assert.doesNotMatch(cells[4] + cells[5], /★/u);
-	assert.match(cells[6], /9\.280927.*★/u);
+	assert.match(cells[2], /8\.083844.*🔷 🥇/u);
+	assert.doesNotMatch(cells[2] + cells[4], /★/u);
+	assert.match(cells[7], /9\.280927.*★/u);
 });

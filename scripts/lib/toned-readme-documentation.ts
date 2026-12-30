@@ -8,6 +8,41 @@ import {
 	type BenchmarkLanguage,
 } from "./current-layout-benchmark";
 
+function expandedLayouts(language: BenchmarkLanguage) {
+	const [title, caption, letters] = {
+		zh: [
+			"扩域双拼",
+			"日常八场景 2149 击键，含标点，不含后置辅码、空格与选重。",
+			"英数入口与数字表",
+		],
+		en: [
+			"Extended double-pinyin layouts",
+			"The daily corpus has 2,149 keystrokes including punctuation, excluding auxiliaries, spaces and candidate selection.",
+			"Letter and number codes",
+		],
+		zht: [
+			"擴域雙拼",
+			"日常八場景 2149 擊鍵，含標點，不含後置輔碼、空格與選重。",
+			"英數入口與數字表",
+		],
+	}[language];
+	return (
+		[
+			"### " + title,
+			...[
+				["冰雪竹道／冰雪竹拼", "23×23", "zhu"],
+				["冰雪柳道", "23×23", "liudao"],
+				["冰雪蝉道", "23×30", "chandao"],
+			].flatMap(([name, size, id]) => [
+				"#### [" + name + "](docs/" + id + ".md) · " + size,
+				"![" + name + " · 2149](docs/" + id + "-keyboard-heat.svg)",
+				caption,
+				"[" + letters + "](#英数编码补充)",
+			]),
+		].join("\n\n") + "\n\n"
+	);
+}
+
 function tonedSections(language: BenchmarkLanguage) {
 	const snapshot = latestCurrentBenchmark();
 	if (!snapshot) return "";
@@ -200,7 +235,10 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 		const end = markdown.indexOf(heading);
 		if (end < 0) throw new Error(`README 缺少 ${heading}`);
 		if (start >= 0) markdown = markdown.slice(0, start) + markdown.slice(end);
-		markdown = markdown.replace(heading, tonedSections(language) + heading);
+		markdown = markdown.replace(
+			heading,
+			tonedSections(language) + expandedLayouts(language) + heading,
+		);
 	}
 	markdown = markdown.replace(
 		/^新增生产方案\[冰雪鹮道\].*$/mu,

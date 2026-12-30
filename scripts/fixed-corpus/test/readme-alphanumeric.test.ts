@@ -106,3 +106,101 @@ test("README数字表逐项对应当前方案的实际数字别名", () => {
 			}
 		}
 });
+
+test("补充表逐项核对九套方案的全部数字码及候选位置", () => {
+	const ids = [
+		"sipin",
+		"qingyun",
+		"jiandao",
+		"sanpin",
+		"liandao",
+		"zhudao",
+		"zhupin",
+		"liudao",
+		"chandao",
+	];
+	const tables = ids.map((id) => fixed("snow_" + id));
+	for (const path of ["README.md", "README_CN.md"]) {
+		const body = read(path).split("### 英数编码补充")[1].split("### 快捷键")[0];
+		const lines = body
+			.split(/\r?\n/u)
+			.filter((line) => /^\| \d+ \|/.test(line));
+		assert.equal(lines.length, 11);
+		for (const [i, line] of lines.entries()) {
+			const actual = line
+				.split("|")
+				.slice(2, -1)
+				.map((c) => c.trim().replaceAll("`", ""));
+			assert.deepEqual(
+				actual,
+				tables.map(
+					(t) =>
+						[...t]
+							.filter(([, words]) => words.includes(String(i)))
+							.map(([code, words]) => {
+								assert.equal(words.indexOf(String(i)), 1, code);
+								return code;
+							})
+							.join("／") || "—",
+				),
+				path + "/" + i,
+			);
+		}
+	}
+});
+test("字母入口按实际布局核对大小写候选和例外键", () => {
+	const exceptions: Record<string, string> = {
+		A: "xw",
+		I: "xl",
+		O: "xd",
+		U: "xh",
+		V: "xg",
+	};
+	for (const id of [
+		"landao",
+		"lanpin",
+		"jiandao",
+		"sanpin",
+		"liandao",
+		"liudao",
+		"zhudao",
+		"zhupin",
+		"huandao",
+		"chandao",
+		"sipin",
+		"qingyun",
+	]) {
+		const table = fixed("snow_" + id);
+		const post = ["lanpin", "sanpin", "zhupin"].includes(id);
+		const [suffix, overrides]: [string, Record<string, string>] =
+			id === "chandao"
+				? [
+						"m",
+						{ A: "xt", D: "ds", E: "xq", I: "xa", O: "xg", S: "ss", U: "xz" },
+					]
+				: id === "huandao"
+					? ["c", { A: "xt", E: "xp", I: "xw", K: "kw", O: "xs", U: "xh" }]
+					: id === "sipin"
+						? ["oo", { A: "sea", E: "see", I: "sei", O: "seo", U: "seu" }]
+						: id === "qingyun"
+							? [".", { A: "ma", E: "me", I: "mi", O: "mo", U: "mu" }]
+							: ["c", exceptions];
+		for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+			const code =
+				(overrides[letter] ?? letter.toLowerCase() + suffix) +
+				(post ? "o" : "");
+			const offset =
+				post || (id === "sipin" && !"JKQX".includes(letter)) ? 0 : 1;
+			assert.deepEqual(
+				table.get(code)?.slice(offset, offset + 2),
+				[letter, letter.toLowerCase()],
+				id + "/" + code,
+			);
+		}
+	}
+	assert.ok(
+		![...fixed("snow_yipin").values()]
+			.flat()
+			.some((t) => /^(?:[a-zA-Z0-9]|10)$/.test(t)),
+	);
+});

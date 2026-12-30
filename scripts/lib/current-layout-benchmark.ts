@@ -39,22 +39,25 @@ export const currentLayoutIds = {
 export const currentLayoutLabels: Record<string, string> = {
 	Chandao: "冰雪蝉道 T2330-COL10-M11-D1-RP75 23×30",
 	Liudao: "冰雪柳道 T2323-WSX5P-G9-M14-D1 23×23",
-	Zhu: "冰雪竹道／冰雪竹拼 cde16cd0e256 23×23",
-	RC26: "FINAL_M2_D2_CGX 21×26",
-	OC21: "10aaf1dda23f 21×21",
+	Zhu: "冰雪竹系 cde16cd0e256 23×23",
+	RC26: "冰雪鹤系 FINAL_M2_D2_CGX 21×26",
+	OC21: "冰雪兰系 10aaf1dda23f 21×21",
 	S005: "原键道 S005",
 	B04: "首道 B04",
 	Liandao: "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21",
 	Huandao: "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26",
 };
 
-const tonedSchemes = ["Huandao", "Liandao", "Chandao", "Liudao"];
+const tonedSchemes = ["Chandao", "Huandao", "Liudao", "Liandao"];
 const isToned = (scheme: string) => tonedSchemes.includes(scheme);
 
 export function orderCurrentSchemes(schemes: readonly string[]) {
 	return [
 		...tonedSchemes.filter((s) => schemes.includes(s)),
-		...schemes.filter((s) => !isToned(s)),
+		...["RC26", "Zhu", "OC21", "S005", "B04"].filter((s) =>
+			schemes.includes(s),
+		),
+		...schemes.filter((s) => !(s in currentLayoutIds)),
 	];
 }
 
@@ -537,7 +540,8 @@ export function buildCurrentBenchmark(
 		const macro = (toned ? tone.macro : payload.macroxue.values[id])[
 			"daily|native-punctuation"
 		];
-		if (toned)
+		if (toned || scheme === "Zhu") {
+			native[scheme] ??= {};
 			native[scheme].dailyHeat = {
 				hits: macro.hits,
 				heat_map: macro.heat_map,
@@ -547,6 +551,7 @@ export function buildCurrentBenchmark(
 				spaceIncluded: macro.spaceIncluded,
 				selectionIncluded: macro.selectionIncluded,
 			};
+		}
 		if (
 			macro.hits !== 2149 ||
 			Object.values(macro.heat_map).reduce((a: number, b: any) => a + b, 0) !==
@@ -1029,6 +1034,7 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	);
 	const v7 = loadCurrentV7();
 	validateCurrentV7(v7, report.layoutIds);
+	report.columnOrder = orderCurrentSchemes(Object.keys(report.layoutIds));
 	Object.assign(report.metrics, currentV7Metrics(v7));
 	synchronizeDerivedBenchmarkMetrics(report);
 	return report;

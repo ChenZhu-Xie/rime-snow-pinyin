@@ -46,6 +46,12 @@ benchmark-current-5500 *args:
 benchmark-heatmaps *args:
     bun scripts/generate-5500-keyboard-heatmaps.ts {{args}}
 
+# 只接收已完成逐行回放的方案。例如 just import-heatmaps output/five-5500-frozen 6c43d611 liudao chandao liandao
+import-heatmaps batch revision +schemes:
+    bun scripts/import-readme-heatmaps.ts "{{batch}}" "{{revision}}" {{schemes}}
+    bun scripts/generate-5500-keyboard-heatmaps.ts --readme-only
+    bun scripts/generate-5500-keyboard-heatmaps.ts --readme-only --check
+
 # 五套 21×21 单字 [ 静态连接的读音、形辅与系统词索引。
 brackets *args:
     bun scripts/generate-brackets.ts {{args}}

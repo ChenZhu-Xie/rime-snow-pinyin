@@ -38,6 +38,18 @@ assert.ok(encoded);
 const payload = JSON.parse(
 	gunzipSync(Buffer.from(encoded[1], "base64")).toString(),
 );
+// 只冻结日常文稿中各音节和标点的次数，供无调布局按本地拼写规则复算。
+const daily = payload.macroxue.corpora.daily;
+const counts: Record<string, number> = {};
+for (const token of daily.tokens) {
+	const key = token.pinyin ?? token.key;
+	assert.match(key, /^(?:[a-z]+|[,.])$/u);
+	counts[key] = (counts[key] ?? 0) + 1;
+}
+assert.equal(
+	Object.values(counts).reduce((n, x) => n + x, 0),
+	1129,
+);
 const path = rootPath("reports/shenyun-comparison.json");
 const old = JSON.parse(readFileSync(path, "utf8"));
 const added = ["Chandao", "Liudao", "Zhu"] as const;
@@ -184,4 +196,12 @@ writeFileSync(
 	),
 );
 writeFileSync(path, JSON.stringify(snapshot, null, 2) + "\n");
+writeFileSync(
+	rootPath("scripts/data/daily-syllable-counts.json"),
+	JSON.stringify(
+		{ sourceSha256: digest, textSha256: daily.textSha256, counts },
+		null,
+		"\t",
+	) + "\n",
+);
 writeCurrentBenchmarkReport(readmeBenchmarkRows);
