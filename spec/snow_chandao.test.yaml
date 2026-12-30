@@ -15,6 +15,15 @@ script: |
 deploy:
   default:
     tests:
+      # 分号、斜杠占用声韵位，一简接回「的」「了」，「都」「来」保留二码首选。
+      - send: "d"
+        assert: (cand[1] and cand[1].text == "的") or error(probe())
+      - send: "l"
+        assert: (cand[1] and cand[1].text == "了") or error(probe())
+      - send: "dc"
+        assert: (cand[1] and cand[1].text == "都") or error(probe())
+      - send: "lt"
+        assert: (cand[1] and cand[1].text == "来") or error(probe())
       - send: ","
         assert: (commit == "，") or error(probe())
       - send: "."
