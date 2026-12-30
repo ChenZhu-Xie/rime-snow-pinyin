@@ -1,6 +1,6 @@
 {
 	"contract": "marginal-syllables-diagnostic-v1",
-	"definition": "逐请求空学习库采集；含现有路径及诶／誒待核拆分的四辅前缀，不预设首选。",
+	"definition": "逐请求空学习库采集；按生产读音、部件或笔画枚举八键以内的路径，不预设首选。",
 	"schemas": {
 		"snow_liandao": {
 			"codes": [
@@ -269,8 +269,6 @@
 				"revoaao",
 				"revoaaou",
 				"revov",
-				"revova",
-				"revovao",
 				"revovv",
 				"revovvv",
 				"revovvvi",

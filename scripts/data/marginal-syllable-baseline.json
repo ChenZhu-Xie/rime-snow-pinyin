@@ -46,5 +46,29 @@
 		"key": "shenyun_algebra",
 		"count": 1694,
 		"sha256": "f5ba203e08ddcb2f61559ac7e7ee4b942510dfe45a9c71da18b4f36f3debd8f6"
+	},
+	{
+		"schema": "snow_zhudao",
+		"key": "speller/algebra",
+		"count": 1694,
+		"sha256": "35851f2aa38fc99871615841ab709d01ff7dead14d3f51eb1e6a102310c3535a"
+	},
+	{
+		"schema": "snow_zhupin",
+		"key": "sanpin_algebra",
+		"count": 1694,
+		"sha256": "d54be0acb9e6da320b26a4b0a255670ba6cce1bcf10498728fb7c9b72a749a09"
+	},
+	{
+		"schema": "snow_liudao",
+		"key": "speller/algebra",
+		"count": 1694,
+		"sha256": "882af6ab6221157a802c71751e448e8220c9a70e11c552e5ab869d92bf5f7505"
+	},
+	{
+		"schema": "snow_chandao",
+		"key": "shenyun_algebra",
+		"count": 1694,
+		"sha256": "a48eb449f746a221bda9273888c15a578ac4840d36da2a847ead23e458dacb56"
 	}
 ]

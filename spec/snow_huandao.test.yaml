@@ -75,7 +75,7 @@ deploy:
       - send: "hn"
         assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "ro"
-        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+        assert: (has("欸") and has("誒") and has("诶")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "ri"
         assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "rl"

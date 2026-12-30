@@ -2,7 +2,16 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { load } from "js-yaml";
+import {
+	auditMarginalSyllables,
+	colloquialReadings,
+	marginalAuditSchemas,
+	marginalProbeCases,
+} from "../../audit-marginal-syllables";
 import { SpellingAlgebra } from "../../lib/algebra";
+import { productionCharacterCodes } from "../../lib/benchmark-schemes";
+import { readShapeCodes } from "../../固顶编译器";
 import { loadVacancyFallbackSyllables } from "../../lib/runtime-vacancy";
 import { readCharacterDictionary, readDictionary } from "../../lib/dictionary";
 import { rootPath } from "../../lib/paths";
@@ -25,9 +34,11 @@ const expected: Record<string, string[]> = {
 	snow_hepin: ["jj", "jm", "hj", "hm", "jc", "jd"],
 	snow_liandao: ["ce", "ck", "hc", "hm", "cl", "ck"],
 	snow_huandao: ["rl", "ri", "hm", "hn", "ro", "ri"],
+	snow_liudao: ["/q", "/k", "hz", "hm", "/l", "/k"],
+	snow_chandao: ["/;", "/e", "h/", "hc", "/o", "/e"],
 };
 
-test("八套双拼保留原独立鼻音和 ê 的入口，并按各自布局生成完整音码", () => {
+test("十二套双拼保留原独立鼻音和 ê 的入口，并按各自布局生成完整音码", () => {
 	for (const { schema, key, pattern } of SYLLABLE_PATTERNS) {
 		if (!expected[schema]) continue;
 		const algebra = new SpellingAlgebra(rootPath(`${schema}.schema.yaml`), key);
@@ -87,13 +98,17 @@ test("全部发布方案完整校验词典读音，76 个受影响字与18个原
 	}
 });
 
-test("八套双拼的1694种普通读音及全部完整 derive 分支保持改动前编码", () => {
+test("十二套双拼的1694种普通读音及全部完整 derive 分支保持改动前编码", () => {
 	const baseline = JSON.parse(
 		readFileSync(
 			rootPath("scripts/data/marginal-syllable-baseline.json"),
 			"utf8",
 		),
 	) as Array<{ schema: string; key: string; count: number; sha256: string }>;
+	assert.deepEqual(
+		baseline.map((row) => row.schema).sort(),
+		Object.keys(expected).sort(),
+	);
 	const readings = [...new Set(dictionary.map(([, p]) => p))]
 		.filter((p) => !p.startsWith("~") && !marginal.test(p))
 		.sort();
@@ -112,7 +127,7 @@ test("八套双拼的1694种普通读音及全部完整 derive 分支保持改�
 	}
 });
 
-test("嗯按原 ng4 字音权重取得八套方案二简，完整带调入口和二的数字别名同时保留", () => {
+test("十二套双拼保留嗯的二简，完整带调入口和二的数字别名同时保留", () => {
 	for (const [schema, codes] of Object.entries(expected)) {
 		const rows = new Map(
 			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
@@ -120,7 +135,9 @@ test("嗯按原 ng4 字音权重取得八套方案二简，完整带调入口和
 				.filter((line) => !line.startsWith("#") && line.includes("\t"))
 				.map((line) => line.split("\t") as [string, string]),
 		);
-		assert.equal(rows.get(codes[0].slice(0, 2))?.split(" ")[0], "嗯", schema);
+		// 柳道的 ng4 与饿同桶；「嗯」已有声辅 /o，不占用 /q 的声韵二简。
+		const short = schema === "snow_liudao" ? "/o" : codes[0].slice(0, 2);
+		assert.equal(rows.get(short)?.split(" ")[0], "嗯", schema);
 		const er = [...rows].find(([, text]) => text.split(" ")[0] === "二");
 		assert.ok(er, `${schema} 二仍有固定入口`);
 		assert.ok(
@@ -180,5 +197,189 @@ test("两套调辅方案只保留实际空桶中的轻声字母全码", () => {
 					schema + "/" + input,
 				);
 			}
+	}
+});
+
+test("五套布局逐读音审计全部34种 Common399 外拼写，诊断请求可复现", () => {
+	const audit = auditMarginalSyllables();
+	assert.equal(audit.commonSyllables, 399);
+	assert.deepEqual(
+		audit.inventory.map((r) => r.syllable),
+		[
+			"biang",
+			"bong",
+			"cei",
+			"chua",
+			"dei",
+			"den",
+			"dia",
+			"din",
+			"ei",
+			"fiao",
+			"gue",
+			"hm",
+			"hng",
+			"kei",
+			"len",
+			"lia",
+			"lo",
+			"lvan",
+			"m",
+			"n",
+			"ng",
+			"nia",
+			"nou",
+			"nui",
+			"nun",
+			"pia",
+			"r",
+			"rua",
+			"sei",
+			"tei",
+			"wong",
+			"yai",
+			"zhei",
+			"ê",
+		],
+	);
+	assert.deepEqual(Object.keys(audit.schemas), [...marginalAuditSchemas]);
+	for (const schema of marginalAuditSchemas) {
+		const { key, pattern } = SYLLABLE_PATTERNS.find(
+			(s) => s.schema === schema,
+		)!;
+		const algebra = new SpellingAlgebra(rootPath(schema + ".schema.yaml"), key);
+		for (const entry of audit.inventory)
+			for (const reading of entry.readings) {
+				const result = algebra.applyAllWithStatus(reading);
+				assert.ok(
+					!result.erased && result.codes.length > 0,
+					`${schema} ${reading}`,
+				);
+				assert.ok(
+					result.codes.every((code) => pattern.test(code)),
+					`${schema} ${reading}`,
+				);
+			}
+		for (const [text, reading] of colloquialReadings)
+			assert.ok(
+				audit.schemas[schema].targets.some(
+					(t) => t.text === text && t.reading === reading,
+				),
+			);
+	}
+	assert.deepEqual(
+		JSON.parse(
+			readFileSync(
+				rootPath("scripts/data/marginal-syllable-probes.json"),
+				"utf8",
+			),
+		),
+		marginalProbeCases(audit),
+	);
+});
+
+test("诶、誒、噷补齐四辅，五套布局没有已知拆分字的完整码冲突", () => {
+	const elements = Object.fromEntries(
+		readFileSync(rootPath("lua/snow/radical_jiandao.txt"), "utf8")
+			.trim()
+			.split(/\r?\n/u)
+			.map((row) => row.split("\t")),
+	);
+	const shapes = readShapeCodes(
+		rootPath("snow_landao_chaifen.dict.yaml"),
+		elements,
+	);
+	assert.equal(shapes.get("诶"), "oaao");
+	assert.equal(shapes.get("誒"), "ovao");
+	assert.equal(shapes.get("噷"), "oovo");
+	for (const schema of marginalAuditSchemas) {
+		if (schema === "snow_zhupin") continue; // 调辅方案按既有笔顺筛选，不使用部件拆分。
+		const { key } = SYLLABLE_PATTERNS.find((s) => s.schema === schema)!;
+		const algebra = new SpellingAlgebra(
+			rootPath(schema + ".schema.yaml"),
+			key,
+			{ derive: false },
+		);
+		for (const [text, reading] of [
+			["诶", "ei2"],
+			["誒", "ei2"],
+			["噷", "hm5"],
+		]) {
+			const code =
+				algebra.apply(reading) +
+				shapes
+					.get(text)!
+					.replaceAll("v", schema === "snow_chandao" ? "e" : "v");
+			for (const [other, reading] of dictionary) {
+				if (other === text || shapes.get(other) !== shapes.get(text)) continue;
+				assert.notEqual(
+					algebra.apply(reading),
+					code.slice(0, 2),
+					`${schema} ${code} 与 ${other} ${reading} 冲突`,
+				);
+			}
+			const id =
+				schema === "snow_liandao"
+					? "liandao"
+					: schema === "snow_zhudao"
+						? "zhudao"
+						: schema === "snow_liudao"
+							? "liudao"
+							: "chandao";
+			assert.ok(
+				productionCharacterCodes(id, text, reading).some(
+					(r) => r.code === code,
+				),
+				`${schema} ${text} ${code}`,
+			);
+		}
+	}
+});
+
+test("五套布局均有独立的口语音节候选回归，不以仅存在完整音码代替可上屏", () => {
+	for (const schema of marginalAuditSchemas) {
+		const spec = load(
+			readFileSync(rootPath(`spec/${schema}.test.yaml`), "utf8"),
+		) as {
+			deploy: Record<
+				string,
+				{
+					patch?: Record<string, unknown>;
+					tests: { send: string; assert: string }[];
+				}
+			>;
+		};
+		const deployment = spec.deploy.marginal_syllables;
+		assert.ok(deployment, schema);
+		assert.equal(
+			deployment.patch?.["translator/enable_user_dict"],
+			false,
+			schema,
+		);
+		assert.equal(
+			deployment.patch?.["translator/enable_schema_user_dict"],
+			false,
+			schema,
+		);
+		for (const text of [
+			"诶",
+			"誒",
+			"欸",
+			"嗯",
+			"呒",
+			"呣",
+			"哼",
+			"噷",
+			"嗲",
+			"俩",
+		])
+			assert.ok(
+				deployment.tests.some((t) => t.assert.includes(`"${text}"`)),
+				`${schema} ${text}`,
+			);
+		assert.ok(
+			deployment.tests.some((t) => t.assert.includes('commit == "诶"')),
+			schema,
+		);
 	}
 });

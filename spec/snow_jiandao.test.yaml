@@ -87,7 +87,7 @@ deploy:
       - send: "hm"
         assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xw"
-        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+        assert: (has("欸") and has("誒") and has("诶")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xn"
         assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "xw"

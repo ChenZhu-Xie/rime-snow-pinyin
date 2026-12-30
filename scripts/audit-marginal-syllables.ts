@@ -139,7 +139,7 @@ export function marginalProbeCases(audit = auditMarginalSyllables()) {
 	return {
 		contract: "marginal-syllables-diagnostic-v1",
 		definition:
-			"逐请求空学习库采集；含现有路径及诶／誒待核拆分的四辅前缀，不预设首选。",
+			"逐请求空学习库采集；按生产读音、部件或笔画枚举八键以内的路径，不预设首选。",
 		schemas: Object.fromEntries(
 			Object.entries(audit.schemas).map(([schema, { targets }]) => {
 				const codes = new Set(
@@ -147,19 +147,6 @@ export function marginalProbeCases(audit = auditMarginalSyllables()) {
 						target.codes.filter((code) => code.length <= 8),
 					),
 				);
-				for (const target of targets.filter((t) => "诶誒".includes(t.text))) {
-					// 讠／言各取两笔，矣取前两笔；21×26 形辅与 21×21 按形义互换。
-					const shape =
-						schema === "snow_chandao"
-							? target.text === "诶"
-								? "oaao"
-								: "oeao"
-							: target.text === "诶"
-								? "oaao"
-								: "ovao";
-					for (let length = 1; length <= shape.length; length++)
-						codes.add(target.code + shape.slice(0, length));
-				}
 				return [
 					schema,
 					{

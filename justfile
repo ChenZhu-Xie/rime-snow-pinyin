@@ -155,10 +155,14 @@ marginal-syllables *args:
     bun scripts/generate-layout-algebra.ts {{args}}
     bun scripts/generate-jiandao-toned.ts {{args}}
     bun scripts/generate-huandao.ts {{args}}
+    bun scripts/generate-chandao.ts {{args}}
     bun scripts/generate-liandao-mapping.ts {{args}}
+    bun scripts/generate-liudao-mapping.ts {{args}}
+    bun scripts/generate-liudao-algebra.ts {{args}}
     bun scripts/生成神韵映射.ts {{args}}
     bun scripts/generate-letter-buckets.ts {{args}}
     bun scripts/generate-letter-buckets.ts --huandao {{args}}
+    bun scripts/generate-letter-buckets.ts --chandao {{args}}
     just general-fixed {{args}}
     bun scripts/generate-shenyun-letters.ts {{args}}
     bun scripts/generate-radical-codes.ts {{args}}

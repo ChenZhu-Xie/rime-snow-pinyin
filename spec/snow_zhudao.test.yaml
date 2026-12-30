@@ -1,5 +1,18 @@
 schema: snow_zhudao
 source_dir: ..
+script: |
+  function marginal_has(text)
+    for _, candidate in ipairs(cand) do
+      if candidate.text == text then return true end
+    end
+    return false
+  end
+  function marginal_probe()
+    local result = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for i = 1, math.min(12, #cand) do result[#result + 1] = i .. ":" .. cand[i].text end
+    return table.concat(result, " | ")
+  end
+
 deploy:
   symbols:
     patch:
@@ -82,3 +95,55 @@ deploy:
         assert: commit == "吹玻璃"
       - send: ";/ "
         assert: commit == "穿"
+
+  marginal_syllables:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: false
+    tests:
+      - send: "rr"
+        assert: (cand[1] and cand[1].text == "嗯" and commit == nil) or error(marginal_probe())
+      - send: "rr "
+        assert: (commit == "嗯") or error(marginal_probe())
+      - send: "rm"
+        assert: (marginal_has("呒") and marginal_has("呣")) or error(marginal_probe())
+      - send: "hr"
+        assert: (marginal_has("哼")) or error(marginal_probe())
+      - send: "hm"
+        assert: (marginal_has("噷")) or error(marginal_probe())
+      - send: "re"
+        assert: (marginal_has("欸") and marginal_has("誒") and marginal_has("诶")) or error(marginal_probe())
+      - send: "reoaao"
+        assert: (marginal_has("诶")) or error(marginal_probe())
+      - send: "reovao"
+        assert: (marginal_has("誒")) or error(marginal_probe())
+      - send: "rev"
+        assert: (not marginal_has("诶")) or error(marginal_probe())
+      - send: "dlou"
+        assert: (cand[1] and cand[1].text == "嗲") or error(marginal_probe())
+      - send: "dlou "
+        assert: (commit == "嗲") or error(marginal_probe())
+      - send: "lli"
+        assert: (cand[1] and cand[1].text == "俩") or error(marginal_probe())
+      # 双内核独立会话实测的首选；与完整音码候选保留分开断言。
+      - send: "reoa"
+        assert: (cand[1] and cand[1].text == "诶" and commit == nil) or error(marginal_probe())
+      - send: "reo"
+        assert: (cand[1] and cand[1].text == "誒" and commit == nil) or error(marginal_probe())
+      - send: "re"
+        assert: (cand[1] and cand[1].text == "欸" and commit == nil) or error(marginal_probe())
+      - send: "hmoo"
+        assert: (cand[1] and cand[1].text == "噷" and commit == nil) or error(marginal_probe())
+      - send: "rmov"
+        assert: (cand[1] and cand[1].text == "呒" and commit == nil) or error(marginal_probe())
+      - send: "rmoa"
+        assert: (cand[1] and cand[1].text == "呣" and commit == nil) or error(marginal_probe())
+      - send: "hr"
+        assert: (cand[1] and cand[1].text == "哼" and commit == nil) or error(marginal_probe())
+      - send: "reoa "
+        assert: (commit == "诶") or error(marginal_probe())
+      - send: "reo "
+        assert: (commit == "誒") or error(marginal_probe())
+      # 只有 ê 读音、零权重的生僻字仍保留原音码入口。
+      - send: "re"
+        assert: marginal_has("𠔅") or error(marginal_probe())

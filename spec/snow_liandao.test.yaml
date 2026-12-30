@@ -1,6 +1,17 @@
 schema: snow_liandao
 source_dir: ..
 script: |
+  function marginal_has(text)
+    for _, candidate in ipairs(cand) do
+      if candidate.text == text then return true end
+    end
+    return false
+  end
+  function marginal_probe()
+    local result = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
+    for i = 1, math.min(12, #cand) do result[#result + 1] = i .. ":" .. cand[i].text end
+    return table.concat(result, " | ")
+  end
   function failure_probe()
     local parts = { "preedit=" .. tostring(preedit), "commit=" .. tostring(commit) }
     for index = 1, math.min(12, #cand) do
@@ -83,7 +94,7 @@ deploy:
       - send: "hm"
         assert: (has("噷")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "cl"
-        assert: (has("欸") and has("誒")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+        assert: (has("欸") and has("誒") and has("诶")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "ck"
         assert: (has("嗯")) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "cq"
@@ -94,6 +105,40 @@ deploy:
         assert: (cand[1].text == "蹉" and rank("嗯") == 2) or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
       - send: "ce "
         assert: (commit == "嗯") or error("candidates=" .. tostring(#cand) .. " | " .. failure_probe())
+
+      # 本布局独立复算的口语字入口；完整音码存在与短路径首选分开验证。
+      - send: "cloaao"
+        assert: (marginal_has("诶")) or error(marginal_probe())
+      - send: "clovao"
+        assert: (marginal_has("誒")) or error(marginal_probe())
+      - send: "clv"
+        assert: (not marginal_has("诶")) or error(marginal_probe())
+      - send: "dsou"
+        assert: (cand[1] and cand[1].text == "嗲") or error(marginal_probe())
+      - send: "dsou "
+        assert: (commit == "嗲") or error(marginal_probe())
+      - send: "ls"
+        assert: (cand[1] and cand[1].text == "俩") or error(marginal_probe())
+
+      # 双内核独立会话实测的首选；与完整音码候选保留分开断言。
+      - send: "cloa"
+        assert: (cand[1] and cand[1].text == "诶" and commit == nil) or error(marginal_probe())
+      - send: "clov"
+        assert: (cand[1] and cand[1].text == "誒" and commit == nil) or error(marginal_probe())
+      - send: "cla"
+        assert: (cand[1] and cand[1].text == "欸" and commit == nil) or error(marginal_probe())
+      - send: "hmoov"
+        assert: (cand[1] and cand[1].text == "噷" and commit == nil) or error(marginal_probe())
+      - send: "ckov"
+        assert: (cand[1] and cand[1].text == "呒" and commit == nil) or error(marginal_probe())
+      - send: "ckoa"
+        assert: (cand[1] and cand[1].text == "呣" and commit == nil) or error(marginal_probe())
+      - send: "hc"
+        assert: (cand[1] and cand[1].text == "哼" and commit == nil) or error(marginal_probe())
+      - send: "cloa "
+        assert: (commit == "诶") or error(marginal_probe())
+      - send: "clov "
+        assert: (commit == "誒") or error(marginal_probe())
 
   connection_navigation:
     tests:
