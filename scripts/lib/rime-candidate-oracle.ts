@@ -20,6 +20,7 @@ import { deployment } from "./rime-deployment";
 import {
 	queryRimeCandidates,
 	RimeCandidatePreview,
+	rimeKeyEvent,
 } from "./rime-candidate-query";
 import {
 	collectCandidatePages,
@@ -570,12 +571,7 @@ export class RimeCandidateOracle {
 		for (const character of code) {
 			this.library.symbols.RimeProcessKey(
 				this.session,
-				character === "<"
-					? 44
-					: character === ">"
-						? 46
-						: character.codePointAt(0)!,
-				/[A-Z<>]/u.test(character) ? 1 : 0,
+				...rimeKeyEvent(character),
 			);
 			this.readCandidates(false);
 			committed += this.takeCommit();

@@ -5,18 +5,9 @@ import csv
 import json
 import pathlib
 
-DEFAULT_IDS = [
-    "sipin",
-    "oc21-shape",
-    "oc21-tone",
-    "qingyun",
-    "rc26-shape",
-    "rc26-tone",
-    "liandao",
-    "huandao",
-    "classic-shape",
-    "classic-tone",
-]
+root = pathlib.Path(__file__).resolve().parents[2]
+catalog = json.loads((root / "config/benchmark-schemes.json").read_text(encoding="utf-8"))
+DEFAULT_IDS = [s["id"] for s in [*catalog["current"], *catalog["legacy"]]]
 ALL_IDS = [*DEFAULT_IDS, "sbxh", "flypy"]
 
 parser = argparse.ArgumentParser()
@@ -26,14 +17,13 @@ args = parser.parse_args()
 
 base = pathlib.Path(args.base)
 scope = json.loads((base / "corpus-scope.json").read_text(encoding="utf-8"))
-root = pathlib.Path(__file__).resolve().parents[2]
 corpus = json.loads((root / "output/multidomain-v1/corpora.json").read_text(encoding="utf-8"))
 expected = {c["id"]: c["sample"] for c in corpus["corpora"]}
 if args.schemes:
     ids = [s.strip() for s in args.schemes.split(",") if s.strip()]
 else:
-    present = [s for s in ALL_IDS if (base / f"{s}-summary.json").exists()]
-    ids = present if len(present) >= len(DEFAULT_IDS) else DEFAULT_IDS
+    ids = ALL_IDS
+assert ids and len(set(ids)) == len(ids) and set(ids) <= set(ALL_IDS), "Unknown or duplicate benchmark scheme"
 totals, domains = [], []
 for id_ in ids:
     summary = json.loads((base / f"{id_}-summary.json").read_text(encoding="utf-8"))

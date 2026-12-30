@@ -154,3 +154,46 @@ test("拒绝空方案和未知方案", () => {
 	expect(() => resolveSchemes([])).toThrow();
 	expect(() => resolveSchemes(["xx"])).toThrow();
 });
+
+test("新增四方案可按名称选择，Shift 符号参与选路且分号斜线作声母", () => {
+	const selected = resolveSchemes(["竹道", "竹拼", "柳道", "蝉道", "莲道"]);
+	expect(selected.map((s) => s.schemaId)).toEqual([
+		"snow_zhudao",
+		"snow_zhupin",
+		"snow_liudao",
+		"snow_chandao",
+		"snow_liandao",
+	]);
+	expect(
+		solve(["甲"], table({ 甲: [route("a?A", "i"), route("abcd", "i")] }))[0]
+			.code,
+	).toBe("abcd");
+	for (const scheme of selected.slice(0, 4)) {
+		const result = analyze(
+			"甲乙",
+			scheme,
+			table({ 甲: [route("abc", "p")], 乙: [route(";", "s")] }),
+		);
+		expect(result.continuous).toMatchObject({ keys: 5, spaces: 1 });
+		expect(result.sentences[0].tokens[0].space).toBe(false);
+		expect(
+			analyze("甲", scheme, table({ 甲: [route("a:?")] })).ours,
+		).toMatchObject({ keys: 6, shifts: 2 });
+	}
+});
+
+test("蝉道标点韵位保留确认，竹柳两系不能把编码符号当确认标点", () => {
+	const [cicada, bamboo] = resolveSchemes(["蝉道", "竹道"]);
+	expect(
+		analyze("甲，", cicada, table({ 甲: [route("b")] })).continuous.spaces,
+	).toBe(1);
+	expect(
+		analyze("甲，", cicada, table({ 甲: [route("bc")] })).continuous.spaces,
+	).toBe(0);
+	expect(
+		analyze("甲，", bamboo, table({ 甲: [route("b")] })).continuous.spaces,
+	).toBe(0);
+	expect(confirms("bca", ",", cicada)).toBe(true);
+	expect(confirms("b;c", ".", cicada)).toBe(false);
+	for (const key of ";/:?") expect(confirms("b", key, bamboo)).toBe(false);
+});

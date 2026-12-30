@@ -1,5 +1,5 @@
 /** 独立重放完整汉字段，校验切分拼接后的实际输出，而非只核对候选。 */
-import { replayKeys } from "./benchmark-replay-keys";
+import { physicalReplayKeys } from "./benchmark-replay-keys";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, join, basename } from "node:path";
@@ -58,7 +58,7 @@ try {
 		const keys = row.tokens
 			.map(
 				(token: any) =>
-					replayKeys(token.displayCode) + (token.separator ? " " : ""),
+					physicalReplayKeys(token.displayCode) + (token.separator ? " " : ""),
 			)
 			.join("");
 		const actual = oracle.replayCommittedText(keys);

@@ -1,14 +1,21 @@
 param(
 	[string]$OutputBase = 'output/ckt-v6-multidomain-v2',
 	[ValidateRange(1, 4)][int]$Parallelism = 3,
-	[string[]]$Schemes = @('rc26-tone','rc26-shape','huandao','classic-shape','liandao','oc21-shape','classic-tone','oc21-tone','sipin','qingyun','sbxh','flypy'),
+	[string[]]$Schemes = @(),
 	[string]$Domains = '',
 	[switch]$LegacyNoOpt,
 	[switch]$SkipSummary,
 	[long]$MaxWorkerBytes = 6GB
 )
 $ErrorActionPreference = 'Stop'
-$Schemes = @($Schemes | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../config/benchmark-schemes.json') -Raw | ConvertFrom-Json
+$allIds = @($catalog.current.id) + @($catalog.legacy.id) + @('sbxh', 'flypy')
+if (!$Schemes.Count) { $Schemes = $allIds }
+$Schemes = @($Schemes | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+if (!$Schemes.Count) { throw 'Select at least one benchmark scheme' }
+foreach ($id in $Schemes) { if ($id -notin $allIds) { throw "Unknown benchmark scheme: $id" } }
+
+$env:BENCHMARK_CORPUS = 'multidomain'
 $root = (Get-Location).Path
 $base = [IO.Path]::GetFullPath($OutputBase)
 

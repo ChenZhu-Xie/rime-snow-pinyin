@@ -59,7 +59,7 @@ export function countBenchmarkKeys(
 				i += selection[0].length - 1;
 			} else if (
 				char === ":" ||
-				(char === "?" && !/[A-Z]/u.test(code[i + 1] ?? ""))
+				(char === "?" && !(i === 0 && /[A-Z]/u.test(code[i + 1] ?? "")))
 			) {
 				press("Shift");
 				press(char === ":" ? ";" : "/");

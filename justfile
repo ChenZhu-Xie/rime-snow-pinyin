@@ -30,11 +30,11 @@ benchmark-native:
 text-bench *args:
     bun scripts/text-bench.ts {{args}}
 
-# 当前十二方案：真实后继边界、段尾确认与独立回放；按输入摘要自动恢复。
+# 当前生产方案：真实后继边界、段尾确认与独立回放；按输入摘要自动恢复。
 benchmark-5500 *args:
     bun scripts/run-5500-benchmark.ts {{args}}
 
-# 十二方案单字：先对照验证，再采集当前生产配置。
+# 当前生产方案单字：先对照验证，再采集当前生产配置。
 benchmark-single *args:
     bun scripts/run-single-benchmark.ts {{args}}
 

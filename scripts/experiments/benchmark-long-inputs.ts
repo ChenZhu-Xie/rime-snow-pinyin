@@ -34,9 +34,12 @@ for (const name of [
 	"generate_full_benchmark_reports.ts",
 	"exact_500_articles.ts",
 	"experiments/benchmark-long-corpus.ts",
+	"experiments/benchmark-replay-keys.ts",
 ])
 	add(rootPath("scripts", name));
-if (process.env.BENCHMARK_CORPUS !== "mixed5500")
+if (process.env.BENCHMARK_CORPUS === "multidomain")
+	add(rootPath("output/multidomain-v1/corpora.json"));
+else if (process.env.BENCHMARK_CORPUS !== "mixed5500")
 	add(rootPath("output/append-generalization/corpora.json"));
 if (process.env.RIME_DLL) add(process.env.RIME_DLL);
 if (process.env.RIME_SHARED_DATA)

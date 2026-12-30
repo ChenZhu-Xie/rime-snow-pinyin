@@ -64,9 +64,16 @@ function main() {
 	);
 	const [schema, outputArg, miraArg, runtime] = process.argv.slice(2);
 	assert.ok(
-		["snow_hedao", "snow_hepin", "snow_liandao", "snow_huandao"].includes(
-			schema,
-		),
+		[
+			"snow_hedao",
+			"snow_hepin",
+			"snow_liandao",
+			"snow_huandao",
+			"snow_zhudao",
+			"snow_zhupin",
+			"snow_liudao",
+			"snow_chandao",
+		].includes(schema),
 	);
 	assert.ok(outputArg && miraArg && runtime);
 	const output = resolve(outputArg),

@@ -236,6 +236,8 @@ for (const file of [
 	"scripts/lib/flypy-benchmark.ts",
 	"scripts/lib/sbxh-benchmark.ts",
 	"config/shenyun-21x21-mapping.json",
+	"config/shenyun-23x23-mapping.json",
+	"config/benchmark-schemes.json",
 	"config/shenyun-21x26-mapping.json",
 	"docs/shenyun-10aaf1dda23f-mapping.json",
 	"scripts/research/auxiliary_semantics.js",
@@ -372,7 +374,7 @@ function internalScheme(
 	}
 	// 英数候选通过无部件／无笔画的过滤分支时仍会保留，不能只加入其裸码。
 	for (const code of relevant) {
-		if (!/^[a-z]+$/u.test(code)) continue;
+		if (!/^[a-z;,./]+$/u.test(code)) continue;
 		if (
 			code.length > 2 &&
 			code.length <= 6 &&

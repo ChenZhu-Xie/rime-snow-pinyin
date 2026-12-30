@@ -1,6 +1,7 @@
 // Collect actual page/slot evidence for offline holes. Use one isolated deployment per invocation.
+import { benchmarkCharacters } from "../lib/benchmark-characters";
 import { readRoutes } from "../lib/text-bench-routes";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { rootPath } from "../lib/paths";
 import {
 	ALL_BENCHMARK_SCHEMES,
@@ -39,7 +40,7 @@ if (Bun.argv[2] === "--merge") {
 				return (
 					(rank > 1 ? 1000 + Math.floor((rank - 1) / 6) + 1 : 0) +
 					code.length +
-					(code.match(/[A-Z]/g)?.length ?? 0)
+					(code.match(/[A-Z:?]/g)?.length ?? 0)
 				);
 			};
 			const min = Math.min(...rows.map(cost));
@@ -60,19 +61,33 @@ const query = db.query<{ code: string }, [string]>(
 	"select code from routes where word=?",
 );
 const todo = new Map<string, string[]>();
-for (const line of readFileSync(
-	rootPath("reports/各方案8000字码表", s.shortName + "_8000字_字频序.txt"),
-	"utf8",
-)
-	.split(/\r?\n/)
-	.slice(2)) {
+const report = rootPath(
+	"reports/各方案8000字码表",
+	s.shortName + "_8000字_字频序.txt",
+);
+const historical =
+	existsSync(report) &&
+	!["liandao", "liudao", "zhudao", "zhupin", "chandao"].includes(s.id);
+const lines = historical
+	? readFileSync(report, "utf8").split(/\r?\n/).slice(2)
+	: benchmarkCharacters(
+			readFileSync(
+				rootPath("scripts/data/benchmark-character-frequency.tsv"),
+				"utf8",
+			),
+		).map(({ text }) => text);
+for (const line of lines) {
 	const [word, code] = line.split("\t");
-	if (!word || !code) continue;
+	if (!word || (historical && !code)) continue;
 	const existing = query.all(word);
-	if (!existing.length) todo.set(word, [code]);
+	if (!existing.length) todo.set(word, code ? [code] : []);
 	if (s.id === "sipin" && word === "龛")
 		todo.set(word, [
-			...new Set([code, ...existing.map((x) => x.code), "ka1reoe"]),
+			...new Set([
+				...(code ? [code] : []),
+				...existing.map((x) => x.code),
+				"ka1reoe",
+			]),
 		]);
 }
 // Previously unresolved characters in the 35,752-character corpus.

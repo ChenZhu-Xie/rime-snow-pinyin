@@ -5,6 +5,30 @@ import {
 	RimeCandidatePreview,
 } from "../../lib/rime-candidate-query";
 
+test("符号补韵与连字逐键保留 Shift，不把分号斜线当尾字键", () => {
+	const events: [number, number][] = [];
+	queryRimeCandidates("a;/:?A,.<>", {
+		clearComposition() {},
+		takeCommit: () => "",
+		readCandidates: () => [],
+		processKey: (key, modifier) => {
+			events.push([key, modifier]);
+		},
+	});
+	assert.deepEqual(events, [
+		[97, 0],
+		[59, 0],
+		[47, 0],
+		[58, 1],
+		[63, 1],
+		[65, 1],
+		[44, 0],
+		[46, 0],
+		[44, 1],
+		[46, 1],
+	]);
+});
+
 test("中间页始终读取，只有无需记录前缀时才省略字符串转换", () => {
 	const pages: boolean[] = [];
 	const driver = {

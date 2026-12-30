@@ -141,6 +141,7 @@ test("冰雪后置只查看前十项，全部已见时优先最近首选", () =>
 
 test("未获首选不能伪装成总体均键，Shift 和频次加权另外核算", () => {
 	assert.equal(physicalKeys("abC"), 4);
+	assert.equal(physicalKeys(";/:?"), 6);
 	const cohort = [
 		{ text: "甲", frequency: 100 },
 		{ text: "乙", frequency: 1 },

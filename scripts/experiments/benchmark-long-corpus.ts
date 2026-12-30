@@ -1,3 +1,4 @@
+import { physicalReplayKeys } from "./benchmark-replay-keys";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
@@ -242,11 +243,7 @@ if (scheme) {
 				);
 				if (!match) {
 					// A suffix shortcut may follow an already selected base word.
-					const input = path.displayCode
-						.replace(/⇧|\?(?=[A-Z])/gu, "")
-						.replace(/\{PageDown\}/gu, "\uff56")
-						.replace(/\[Space\]/gu, " ")
-						.replace(/\[([0-9])\]/gu, "$1");
+					const input = physicalReplayKeys(path.displayCode);
 					checkedSelections++;
 					if (oracle.committedText(input) === word) return true;
 					rejectedSelections++;
@@ -293,11 +290,7 @@ if (scheme) {
 					const input = path.tokens
 						.map(
 							(token) =>
-								token.displayCode
-									.replace(/⇧|\?(?=[A-Z])/gu, "")
-									.replace(/\[Space\]/gu, " ")
-									.replace(/\{PageDown\}/gu, "\uff56")
-									.replace(/\[([0-9])\]/gu, "$1") +
+								physicalReplayKeys(token.displayCode) +
 								(token.separator ? " " : ""),
 						)
 						.join("");

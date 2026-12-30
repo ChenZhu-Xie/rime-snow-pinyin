@@ -10,12 +10,22 @@ import { rootPath } from "../lib/paths";
 import { checkExternalInputs } from "./current-5500-external-inputs";
 
 const base = resolve(process.argv[2] ?? "output/current-5500");
-checkExternalInputs(base);
-const ids = [
+const allIds = [
 	...ALL_BENCHMARK_SCHEMES.map((scheme) => scheme.id),
 	"sbxh",
 	"flypy",
 ];
+const selectionIndex = process.argv.indexOf("--schemes");
+const ids =
+	selectionIndex < 0 ? allIds : process.argv[selectionIndex + 1]?.split(",");
+assert.ok(
+	ids?.length &&
+		new Set(ids).size === ids.length &&
+		ids.every((id) => allIds.includes(id)),
+	"未知或重复评测方案",
+);
+const complete = ids.length === allIds.length;
+checkExternalInputs(base, ids);
 const schemes = Object.fromEntries(
 	ids.map((id) => {
 		const summary = JSON.parse(
@@ -87,10 +97,11 @@ writeFileSync(
 	join(base, "results.json"),
 	JSON.stringify(report, null, 2) + "\n",
 );
-writeFileSync(
-	rootPath("reports/5500字_当前生产方案复测.json"),
-	JSON.stringify(report, null, 2) + "\n",
-);
+if (complete)
+	writeFileSync(
+		rootPath("reports/5500字_当前生产方案复测.json"),
+		JSON.stringify(report, null, 2) + "\n",
+	);
 const resources = JSON.parse(
 	readFileSync(join(base, "resources.json"), "utf8"),
 );
@@ -101,7 +112,7 @@ const lines = [
 	"",
 	"冰雪方案和声笔小鹤核验真实提交、后继首键边界及整行连续回放；小鹤音形（清风版）使用官方码表模型。待确认的单字 [、是／上连接和补辅入口参与枚举。新口径修正旧静态顶屏及段尾确认，不把与旧报告的全部差值归因于短码更新。",
 	"",
-	`原始逐键路径、候选及检查点位于本机批次 \`${base}\`；输入清单 SHA-256：\`${report.inputManifestSha256}\`。十一套 Rime 方案均另建环境独立回放通过，无排除片段。`,
+	`原始逐键路径、候选及检查点位于本机批次 \`${base}\`；输入清单 SHA-256：\`${report.inputManifestSha256}\`。本轮 ${ids.length} 套参评方案中，${ids.filter((id) => id !== "flypy").length} 套 Rime 方案均另建环境独立回放通过，无排除片段。`,
 	"",
 	"| 方案 | 总按键 | 均键 | 空格 | Shift | 选重 |",
 	"| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -121,5 +132,13 @@ lines.push(
 	"[完整统计与来源](./5500字_当前生产方案复测.json)",
 	"",
 );
-writeFileSync(rootPath("reports/5500字_当前生产方案复测.md"), lines.join("\n"));
+writeFileSync(
+	join(base, "summary.md"),
+	lines.join("\n").replace("./5500字_当前生产方案复测.json", "./results.json"),
+);
+if (complete)
+	writeFileSync(
+		rootPath("reports/5500字_当前生产方案复测.md"),
+		lines.join("\n"),
+	);
 console.log(lines.join("\n"));

@@ -6,7 +6,14 @@ on:
       - '.github/workflows/text-bench-rime.yml'
       - 'scripts/data/text-bench-probes.json'
       - 'scripts/experiments/text-bench-rime.ts'
-      - 'scripts/lib/text-bench-audit.ts'
+      - 'scripts/lib/text-bench-*.ts'
+      - 'scripts/lib/benchmark-*.ts'
+      - 'scripts/lib/rime-candidate-*.ts'
+      - 'scripts/lib/character-first-choice.ts'
+      - 'scripts/text-bench*.test.ts'
+      - 'scripts/fixed-corpus/test/toned-benchmark.test.ts'
+      - 'scripts/fixed-corpus/test/rime-candidate-query.test.ts'
+      - 'config/benchmark-schemes.json'
       - 'scripts/ci/text-bench-rime.cpp'
 permissions:
   contents: read
@@ -22,6 +29,9 @@ jobs:
         with:
           bun-version: 1.3.14
       - run: bun install --cwd scripts --frozen-lockfile
+      - name: 编码、符号成本、切分与缓存回归
+        run: |
+          bun test ./scripts/text-bench.test.ts ./scripts/text-bench-index.test.ts ./scripts/text-bench-blocks.test.ts ./scripts/fixed-corpus/test/toned-benchmark.test.ts ./scripts/fixed-corpus/test/rime-candidate-query.test.ts ./scripts/fixed-corpus/test/benchmark-paths.test.ts ./scripts/fixed-corpus/test/benchmark-key-counts.test.ts ./scripts/fixed-corpus/test/benchmark-word-length.test.ts
       - uses: ./.github/actions/setup-mira
         with:
           version: '1.17.0'
@@ -45,6 +55,10 @@ jobs:
           for id in $(jq -r 'keys[]' "$probes"); do
             jq -c --arg id "$id" '.[$id]' "$probes" | bun scripts/experiments/text-bench-rime.ts "$id" > "output/probes/$id.json"
             jq -e '.evidence | any(.[]; length > 0)' "output/probes/$id.json"
+            case "$id" in
+              snow_zhudao|snow_zhupin|snow_liudao|snow_chandao|snow_liandao)
+                jq -e '.evidence | all(.[]; length > 0)' "output/probes/$id.json" ;;
+            esac
             jq -c '{schema,stats,menus:(.menus|with_entries(select(.key|test("^(wik|yvph|jtdm?|hymt|zbdv?|yowr?|fjfla?)$"))))}' "output/probes/$id.json"
             if [[ "$id" == snow_hedao ]]; then
               jq -e '.menus.yow[0] == "万元" and .menus.yowr[0] == "万元" and any(.evidence["万元"][]; .code == "yow" and .rank == 1)' "output/probes/$id.json"

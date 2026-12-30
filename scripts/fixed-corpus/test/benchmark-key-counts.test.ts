@@ -80,4 +80,8 @@ test("柳道补韵按 Shift 加分号或斜线计费，保留旧式大写标记"
 	assert.equal(result.shifts, 4);
 	assert.equal(result.frequencies[";"], 1);
 	assert.equal(result.frequencies["/"], 1);
+	const continued = countBenchmarkKeys(["abcd?H"]);
+	assert.equal(continued.keys, 8);
+	assert.equal(continued.shifts, 2);
+	assert.equal(continued.frequencies["/"], 1);
 });

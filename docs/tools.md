@@ -22,6 +22,19 @@
 | 布局、连接与成本模型实验 | `scripts/experiments/`、`scripts/research/` |
 | 桌面键位图与快捷键浮窗 | `tools/keymap-helper/` |
 
+评测工具共用 `config/benchmark-schemes.json` 的十四套冰雪方案名单，另有声笔小鹤、小鹤音形两套对照；冰雪一拼尚未接入。冰雪竹道、冰雪竹拼、冰雪柳道、冰雪蝉道已接入，冰雪莲道沿用当前冻结映射和 `21/231/41` 形辅序。编码枚举、最优切分、Shift 符号、标点边界、缓存摘要和汇总必须一起更新，工具支持不代表已经重跑完整评测；历史报告保留原方案集合与原布局。
+
+只复测本轮五套方案时使用独立目录：
+
+```powershell
+bun scripts/run-single-benchmark.ts --mode trial --schemas snow_zhudao,snow_zhupin,snow_liudao,snow_chandao,snow_liandao --output-dir output/single-five-current
+bun scripts/run-single-benchmark.ts --mode formal --schemas snow_zhudao,snow_zhupin,snow_liudao,snow_chandao,snow_liandao --output-dir output/single-five-current
+bun scripts/run-5500-benchmark.ts --schemes zhudao,zhupin,liudao,chandao,liandao --output-dir output/five-current-5500
+pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1 -Parallelism 1 -Schemes "zhudao,zhupin,liudao,chandao,liandao" -OutputBase output/five-current-multidomain
+```
+
+单字正式采集要求同批试跑门禁通过，局部试跑与正式采集使用相同 `--schemas`。局部 5500 字汇总只写批次目录，集齐目录中的全部十六套方案才更新 `reports/5500字_当前生产方案复测.*`；未运行的方案不填旧成绩。单字和 5500 字的局部入口不要求安装未选中的外部方案。多域入口直接核验 35,752 字冻结语料，见[多域说明](multidomain-corpus.md)。
+
 在仓库根目录运行 `bun install --cwd scripts --frozen-lockfile` 安装脚本依赖。`bun scripts/run-5500-benchmark.ts --help` 可查看当前评测入口。固定语料采集接受 `--manifest`、`--cache` 等显式输入参数；算法回归位于 `scripts/fixed-corpus/test/`。
 
 工具源码中硬编码的历史目录、外部方案安装路径、`scripts/data/` 探针和 `reports/` 冻结结果属于调用方提供的输入；先核对各入口读取的文件与环境变量，再执行对应实验。历史报告生成器不能在缺少其冻结输入时复算原报告，源代码的保留不表示携带了全部实验数据。生产评测统一使用当前真实按键入口，共享候选枚举和外部方案模块由当前工作器调用，具体合同见各入口实现。

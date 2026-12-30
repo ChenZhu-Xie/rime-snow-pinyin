@@ -40,7 +40,7 @@ export function auditWords(
 		const costs = new Map(
 			[...new Set(alternatives)].map((code) => [
 				code,
-				code.length + (code.match(/[A-Z]/g)?.length ?? 0),
+				code.length + (code.match(/[A-Z:?]/g)?.length ?? 0),
 			]),
 		);
 		const codes = [...costs.keys()];

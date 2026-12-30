@@ -4,13 +4,16 @@ import { cachedWords, nativeEvidence } from "./lib/text-bench-native";
 import { solve, type Route } from "./lib/text-bench-solver";
 import { observedRoutes } from "./lib/text-bench-evidence";
 
+test("冰雪莲道旧布局实测快照不再覆盖当前索引", () => {
+	expect(observedRoutes("snow_liandao", "做不到")).toBeUndefined();
+	expect(observedRoutes("snow_liandao", "诶")).toBeUndefined();
+});
+
 test("本机空库与 Linux 1.17.0 的词语回放一致，次选不冒充首选", () => {
 	for (const [schema, word, code, rank] of [
 		["snow_landao", "黑蒙", "hymt", 1],
 		["snow_landao", "还有明天", "hymt", 2],
 		["snow_landao", "还有明天", "hymtv", 1],
-		["snow_liandao", "做不到", "zbd", 2],
-		["snow_liandao", "做不到", "zbdv", 1],
 		["snow_huandao", "久的", "jtdm", 1],
 		["snow_huandao", "今天的", "jtdm", 3],
 		["snow_huandao", "今天的", "jtd", 2],

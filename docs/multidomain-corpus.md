@@ -67,7 +67,7 @@ bun scripts/experiments/benchmark-multidomain.ts --check output/ckt-v6-multidoma
 
 ## 多域评测入口
 
-在评测机的仓库根目录运行 `pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1`。当前默认最多并行三个工作进程，结果写入 `output/ckt-v6-multidomain-v2/`。除下列十套冰雪方案，还包括声笔小鹤和使用静态码表的小鹤音形。十一套 Rime 方案需独立回放。
+在评测机的仓库根目录运行 `pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1`。当前默认最多并行三个工作进程，结果写入 `output/ckt-v6-multidomain-v2/`。默认按 `config/benchmark-schemes.json` 运行十四套冰雪方案，另包括声笔小鹤和使用静态码表的小鹤音形。十五套 Rime 方案需独立回放，冰雪一拼尚未接入。用 `-Schemes` 显式指定范围，汇总只包含本轮实际选择且通过回放的方案，定向命令见[辅助工具](tools.md)。下文十方案批次是历史记录；当前源码和布局发生变化后须使用新输出目录，不能把当前结果标为历史布局复现。
 
 引擎依次查找 `RIME_DLL`、仓库下的 `output/bench-transfer/engine/rime.dll` 和小狼毫安装记录。共享数据优先使用 `RIME_SHARED_DATA`，省略时使用 DLL 同目录下的 `data/`。请确认该目录含 `essay.txt`，并确保数据与引擎版本匹配。显式路径无效时会在采集前停止，避免误用另一套安装。相对路径以启动目录为准。
 
@@ -85,4 +85,4 @@ pwsh -NoProfile -File scripts/experiments/run-multidomain.ps1 -Parallelism 1 -Ou
 
 64 GiB 机器首轮先用串行入口验证隔离与内存峰值后，可按方案独立并行两路运行；`progress.json` 记录串行调度器的当前采集 PID、工作集和采样峰值，进度日志保存于各方案 stdout。十个方案实测单进程工作集峰值不超过 `2 GiB`，整批 `output/ckt-v6-multidomain-v1/`（含 `cache`、`compiled` 与全部明细）实际占用约 `1.21 GiB`（在 5～10 GiB 预留范围内）。
 
-Git 管代码与哈希，VerySync 管语料及运行载荷。同步须同时包含新语料目录、新批次的 `cache`／`compiled`、既有 `append-generalization/corpora.json`（当前通用输入指纹器仍读取它）和转移引擎；`.verysyncignore` 已将全局 `(?d)cache` 收窄为根目录 `(?d)/cache` 与旧批次缓存，以保持新批次 `output/ckt-v6-multidomain-v1/cache` 的原生 VerySync 双向同步。未确认同步完整时先运行 `--check`，不能用旧语料替代缺失的新语料。
+Git 管代码与哈希，VerySync 管语料及运行载荷。同步须同时包含新语料目录、新批次的 `cache`／`compiled`、和转移引擎；`.verysyncignore` 已将全局 `(?d)cache` 收窄为根目录 `(?d)/cache` 与旧批次缓存，以保持新批次 `output/ckt-v6-multidomain-v1/cache` 的原生 VerySync 双向同步。未确认同步完整时先运行 `--check`，不能用旧语料替代缺失的新语料。

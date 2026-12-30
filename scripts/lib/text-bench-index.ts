@@ -173,7 +173,7 @@ async function build(s: BenchmarkScheme, dir: string) {
 					word,
 					code,
 					1,
-					/[A-Z]/.test(code)
+					/[A-Z:?]/.test(code)
 						? "i"
 						: isPoppableFixedCode(s.id, code)
 							? "p"
@@ -225,7 +225,7 @@ async function build(s: BenchmarkScheme, dir: string) {
 							const rank =
 								postponedCandidates(prefixes, top, fixed).indexOf(word) + 1;
 							if (!rank || rank > 6) continue;
-							const cost = code.length + (code.match(/[A-Z]/g)?.length ?? 0);
+							const cost = code.length + (code.match(/[A-Z:?]/g)?.length ?? 0);
 							if (rank === 1) best = Math.min(best, cost + 1);
 							choices.push({ code, rank, cost, mode: rank === 1 ? c[0] : "i" });
 						}

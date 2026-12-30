@@ -202,7 +202,7 @@ export function buildAlternatives(
 			(alternative.source === "结构略码" || alternative.source === "尾字键")
 		) {
 			const input = alternative.displayCode
-				.replace(/⇧|\?(?=[A-Z])/gu, "")
+				.replace(/⇧/gu, "")
 				.replace(/\[([1-9])\]/gu, "$1");
 			if (commitOracle(input) !== alternative.word) return;
 		}
@@ -213,7 +213,7 @@ export function buildAlternatives(
 			alternative.source !== "大写连接"
 		) {
 			const input = alternative.displayCode
-				.replace(/⇧|\?(?=[A-Z])/gu, "")
+				.replace(/⇧/gu, "")
 				.replace(/\[([0-9])\]/gu, "$1");
 			const committed = commitOracle(input);
 			if (committed === alternative.word)
@@ -623,7 +623,7 @@ export function buildAlternatives(
 					keys.add(c === "，" ? "," : c === "。" ? "." : c === "、" ? "\\" : c);
 				for (let j = i + 1; j <= Math.min(i + 12, chars.length); j++)
 					for (const a of alternatives.get(chars.slice(i, j).join("")) ?? [])
-						keys.add(a.displayCode.replace(/^[⇧?]/u, "")[0]);
+						keys.add(a.displayCode.replace(/^⇧/u, "")[0]);
 				return keys;
 			});
 			for (let i = 0; i < chars.length; i++)

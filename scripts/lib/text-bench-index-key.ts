@@ -31,6 +31,7 @@ export function indexInputs(s: BenchmarkScheme) {
 		"scripts/固顶编译器.ts",
 		"scripts/lib/benchmark-ranking.ts",
 		"scripts/lib/benchmark-schemes.ts",
+		"config/benchmark-schemes.json",
 		"scripts/lib/text-bench-index.ts",
 		"scripts/lib/text-bench-routes.ts",
 		"scripts/lib/text-bench-blocks.ts",
@@ -76,12 +77,17 @@ export function indexInputs(s: BenchmarkScheme) {
 	if (
 		s.capacity === "21x21" ||
 		s.capacity === "23x23" ||
-		s.capacity === "21x26"
+		s.capacity === "21x26" ||
+		s.capacity === "23x30"
 	) {
 		files
 			.add("scripts/lib/auxiliary-semantics.ts")
 			.add("scripts/lib/auxiliary-semantics-core.js")
-			.add("config/shenyun-" + s.capacity + "-mapping.json");
+			.add(
+				"config/shenyun-" +
+					(s.capacity === "23x30" ? "21x26" : s.capacity) +
+					"-mapping.json",
+			);
 		if (s.auxiliaryMode === "shape")
 			files
 				.add("config/shenyun-21x21-mapping.json")

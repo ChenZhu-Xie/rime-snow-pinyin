@@ -41,8 +41,30 @@ const punctuation: Record<string, string> = {
 	"】": "]",
 };
 const shifted = /[A-Z~!@#$%^&*()_+{}|:"<>?]/;
-export function confirms(code: string, key: string, qingyun: boolean) {
+export function confirms(
+	code: string,
+	key: string,
+	scheme: boolean | BenchmarkScheme,
+) {
 	if (!key || !/[!-/:-@\x5b-\x60{-~]/.test(key)) return false;
+	const qingyun =
+		typeof scheme === "boolean" ? scheme : scheme.id === "qingyun";
+	if (
+		typeof scheme !== "boolean" &&
+		["23x23", "23x30"].includes(scheme.capacity)
+	) {
+		// These keys can extend a sound code or invoke a connector. A static
+		// estimate must retain confirmation when their effect is ambiguous.
+		if (";/:?".includes(key)) return false;
+		if (
+			scheme.capacity === "23x30" &&
+			",.".includes(key) &&
+			/^[bcdfghjklmnpqrstvwxyz;/](?:[a-z;,./][bcdfghjklmnpqrstvwxyz;/])?$/u.test(
+				code,
+			)
+		)
+			return false;
+	}
 	if (!qingyun) return true;
 	const long = /^[bpmfdtnlgkhjqxzcsrywv]{4,}$/.test(code);
 	if (";,./".includes(key))
@@ -95,10 +117,15 @@ type Boundary = {
 	maxLength?: (prefix: string) => number;
 	canConfirm?: (code: string) => boolean;
 	tails?: ReadonlyMap<string, string>;
+	initialKeys?: string;
 };
-function firstClass(code: string, tails?: ReadonlyMap<string, string>) {
+function firstClass(
+	code: string,
+	tails?: ReadonlyMap<string, string>,
+	initialKeys = "abcdefghijklmnopqrstuvwxyz",
+) {
 	if (tails && (code === ";" || code === "/") && tails.size) return 2;
-	return Number(/^[a-z]/.test(code));
+	return Number(!!code && initialKeys.includes(code[0]));
 }
 function rustSolve(
 	kernel: NonNullable<ReturnType<typeof benchCore>>,
@@ -129,7 +156,7 @@ function rustSolve(
 					j + 1 === chars.length &&
 					!!boundary.canConfirm?.(r.code);
 				const shortcut = Number(boundary.tails?.get(word) === r.code);
-				const shifts = r.code.match(/[A-Z]/g)?.length ?? 0;
+				const shifts = r.code.match(/[A-Z:?]/g)?.length ?? 0;
 				const keys = r.rank
 					? r.code.length +
 						shifts +
@@ -139,7 +166,7 @@ function rustSolve(
 				edges.push(
 					i,
 					j + 1,
-					firstClass(r.code, boundary.tails),
+					firstClass(r.code, boundary.tails, boundary.initialKeys),
 					Number(r.mode !== "i" && !released),
 					(r.mode === "p" ? 2 : 0) | 4,
 					0,
@@ -212,14 +239,25 @@ export function solve(
 					j + 1 === chars.length &&
 					!!boundary.canConfirm?.(r.code);
 				const shortcut = Number(boundary.tails?.get(word) === r.code);
-				const shifts = r.code.match(/[A-Z]/g)?.length ?? 0;
-				const letter = firstClass(r.code, boundary.tails);
+				const shifts = r.code.match(/[A-Z:?]/g)?.length ?? 0;
+				const letter = firstClass(r.code, boundary.tails, boundary.initialKeys);
 				for (const next of suffix[j + 1]) {
 					const space =
 						r.mode !== "i" &&
 						!released &&
-						firstClass(next.step?.code ?? "", boundary.tails) !== 2 &&
-						!(r.mode === "p" && /^[a-z]/.test(next.step?.code ?? ""));
+						firstClass(
+							next.step?.code ?? "",
+							boundary.tails,
+							boundary.initialKeys,
+						) !== 2 &&
+						!(
+							r.mode === "p" &&
+							firstClass(
+								next.step?.code ?? "",
+								boundary.tails,
+								boundary.initialKeys,
+							) === 1
+						);
 					const keys = r.rank
 						? r.code.length +
 							shifts +
@@ -330,7 +368,11 @@ function withShortcuts(
 			.map((r) => ({
 				code: r.code + trigger,
 				rank: 1,
-				mode: trigger === "[" && s.capacity.startsWith("21x2") ? "p" : "i",
+				mode:
+					trigger === "[" &&
+					["21x21", "21x26", "23x23", "23x30"].includes(s.capacity)
+						? "p"
+						: "i",
 			}));
 	}
 	for (const base of bases) {
@@ -440,8 +482,10 @@ export function analyze(
 				strategy: s.strategy,
 				maxLength,
 				tails,
-				canConfirm: (code) =>
-					!!following && confirms(code, nextKey, s.id === "qingyun"),
+				initialKeys:
+					"abcdefghijklmnopqrstuvwxyz" +
+					(["23x23", "23x30"].includes(s.capacity) ? ";/" : ""),
+				canConfirm: (code) => !!following && confirms(code, nextKey, s),
 			})) {
 				if (!t.rank) missing.add(t.word);
 				keys += t.keys;

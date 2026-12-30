@@ -11,11 +11,16 @@ import { join, resolve } from "node:path";
 import { rootPath } from "../lib/paths";
 
 /** 仅冻结发布配置、词典和 Lua，排除外部用户词典与自定义补丁。 */
-export function checkExternalInputs(output: string) {
-	const sources = {
-		sbxh: join(process.env.APPDATA ?? "", "Rime"),
-		flypy: require("../lib/benchmark-input-paths.js").flypySourceDirectory(),
-	};
+export function checkExternalInputs(
+	output: string,
+	ids: readonly string[] = ["sbxh", "flypy"],
+) {
+	const sources: Record<string, string> = {};
+	if (ids.includes("sbxh"))
+		sources.sbxh = join(process.env.APPDATA ?? "", "Rime");
+	if (ids.includes("flypy"))
+		sources.flypy =
+			require("../lib/benchmark-input-paths.js").flypySourceDirectory();
 	const files: Record<string, string> = {};
 	const add = (path: string) => {
 		assert.ok(existsSync(path), `外部来源缺失：${path}`);
@@ -32,29 +37,33 @@ export function checkExternalInputs(output: string) {
 				add(join(path, item.name));
 		}
 	};
-	for (const name of [
-		"default.yaml",
-		"sbfh.yaml",
-		"sbpy.dict.yaml",
-		"sbpy.schema.yaml",
-		"sbpy.unihan.dict.yaml",
-		"sbxh.dict.yaml",
-		"sbxh.schema.yaml",
-		"sbxlm.yaml",
-		"sbyp.schema.yaml",
-	]) {
-		const path = join(sources.sbxh, name);
-		if (existsSync(path)) add(path);
+	if (sources.sbxh) {
+		for (const name of [
+			"default.yaml",
+			"sbfh.yaml",
+			"sbpy.dict.yaml",
+			"sbpy.schema.yaml",
+			"sbpy.unihan.dict.yaml",
+			"sbxh.dict.yaml",
+			"sbxh.schema.yaml",
+			"sbxlm.yaml",
+			"sbyp.schema.yaml",
+		]) {
+			const path = join(sources.sbxh, name);
+			if (existsSync(path)) add(path);
+		}
+		add(join(sources.sbxh, "sbxh.schema.yaml"));
+		tree(join(sources.sbxh, "lua"), /\.lua$/u);
+		tree(
+			join(sources.sbxh, "build"),
+			/^(?:bihua|sbpy(?:\.(?:base|ext|tencent))?|sbxh(?:\.extended)?|sbxh2|sbyp|zhlf)\.(?:prism\.bin|reverse\.bin|schema\.yaml|table\.bin)$/u,
+		);
 	}
 	add(rootPath("spec/fixtures/default.yaml"));
-	add(join(sources.sbxh, "sbxh.schema.yaml"));
-	tree(join(sources.sbxh, "lua"), /\.lua$/u);
-	tree(
-		join(sources.sbxh, "build"),
-		/^(?:bihua|sbpy(?:\.(?:base|ext|tencent))?|sbxh(?:\.extended)?|sbxh2|sbyp|zhlf)\.(?:prism\.bin|reverse\.bin|schema\.yaml|table\.bin)$/u,
-	);
-	add(join(sources.flypy, "schemas/flypy.schema.toml"));
-	tree(join(sources.flypy, "schemas/flypy"), /\.(?:wdat|yaml)$/u);
+	if (sources.flypy) {
+		add(join(sources.flypy, "schemas/flypy.schema.toml"));
+		tree(join(sources.flypy, "schemas/flypy"), /\.(?:wdat|yaml)$/u);
+	}
 	const target = join(resolve(output), "external-inputs.json");
 	const snapshot = { sources, files };
 	if (existsSync(target))
@@ -97,4 +106,7 @@ export function checkExternalInputs(output: string) {
 	return snapshot;
 }
 if (import.meta.main)
-	checkExternalInputs(process.argv[2] ?? "output/current-5500");
+	checkExternalInputs(
+		process.argv[2] ?? "output/current-5500",
+		process.argv[3]?.split(","),
+	);

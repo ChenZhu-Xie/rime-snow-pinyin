@@ -84,6 +84,11 @@ for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	if (onlySchema && scheme.schemaId !== onlySchema) continue;
 	const entry =
 		conflicts.schemas[scheme.schemaId as keyof typeof conflicts.schemas];
+	if (!currentLayout && !entry && !onlySchema) continue;
+	assert.ok(
+		currentLayout || entry,
+		`${scheme.shortName} 没有旧冲突快照，请使用 --current-layout --normative-8105`,
+	);
 	const targets = new Map(
 		(currentLayout ? [] : Object.entries(entry.targets)).map(
 			([text, value]) => [text, { ...value, routes: new Set<string>() }],

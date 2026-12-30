@@ -95,7 +95,7 @@ jobs:
           extra=()
           if [ "$NORMATIVE_8105" = true ]; then
             test '${{ matrix.source }}' = fork
-            [[ "$PROBE_SCHEMA" =~ ^snow_(hedao|hepin|liandao|huandao)$ ]]
+            [[ "$PROBE_SCHEMA" =~ ^snow_(hedao|hepin|liandao|huandao|zhudao|zhupin|liudao|chandao)$ ]]
             test -z "$CASES_FILE" && test -z "$CODES_JSON"
             mkdir -p 'output/${{ matrix.source }}-${{ matrix.runtime }}'
             bun fork/scripts/collect-current-character-coverage.ts "$PROBE_SCHEMA" 'output/${{ matrix.source }}-${{ matrix.runtime }}' ./mira '${{ matrix.runtime }}'

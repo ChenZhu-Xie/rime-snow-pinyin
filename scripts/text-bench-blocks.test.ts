@@ -39,6 +39,17 @@ test("只追踪影响编码的二简词与 21×21 声辅入口", () => {
 		把: ["shortcut:ba"],
 		不可以: ["shortcut:bai"],
 	});
+	expect(
+		encodingOwners(
+			ALL_BENCHMARK_SCHEMES.find((s) => s.id === "zhupin")!,
+			fixed,
+			";a\t吃\n/ai\t可以吗\n",
+		),
+	).toEqual({
+		不错: ["pair:bc"],
+		吃: ["shortcut:;a"],
+		可以吗: ["shortcut:/ai"],
+	});
 });
 
 test("编码块按输入复用，局部损坏重算，异常回滚，单字占码和映射联动失效", () => {

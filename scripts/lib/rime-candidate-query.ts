@@ -6,6 +6,14 @@ export interface RimeCandidateQueryDriver {
 	takeCommit(): string;
 }
 
+/** Preserve symbol keysyms while recording the physical Shift modifier. */
+export function rimeKeyEvent(character: string): [number, number] {
+	return [
+		character === "<" ? 44 : character === ">" ? 46 : character.codePointAt(0)!,
+		Number(/[A-Z<>:?]/u.test(character)),
+	];
+}
+
 /** 仅续按当前真实会话刚生成的字母码预览；其他会话操作必须使它失效。 */
 export class RimeCandidatePreview {
 	private code: string | undefined;
@@ -43,7 +51,7 @@ export class RimeCandidatePreview {
 			if (driver.takeCommit() !== "")
 				throw new Error(`确认前有未消费的上屏文本：${code}`);
 			const key = code.at(-1)!;
-			driver.processKey(key.charCodeAt(0), Number(/[A-Z]/.test(key)));
+			driver.processKey(...rimeKeyEvent(key));
 			const candidates = driver.readCandidates(),
 				commit = driver.takeCommit();
 			result = {
@@ -85,14 +93,7 @@ export function queryRimeCandidates(
 	const characters = [...code];
 	let prefix = "";
 	for (const [index, character] of characters.entries()) {
-		driver.processKey(
-			character === "<"
-				? 44
-				: character === ">"
-					? 46
-					: (character.codePointAt(0) ?? 0),
-			/[A-Z<>]/u.test(character) ? 1 : 0,
-		);
+		driver.processKey(...rimeKeyEvent(character));
 		result = driver.readCandidates(
 			!!observePrefix || index === characters.length - 1,
 		);

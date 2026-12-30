@@ -13,6 +13,8 @@ test("莲道与鹮道评测主码逐条遵循冻结的 1407 个带调音节，�
 	for (const [id, file] of [
 		["liandao", "snow-jiandao-toned-mapping.json"],
 		["huandao", "snow-huandao-mapping.json"],
+		["liudao", "snow-liudao-mapping.json"],
+		["chandao", "snow-chandao-mapping.json"],
 	] as const) {
 		const mapping = JSON.parse(readFileSync(rootPath("config", file), "utf8"));
 		for (const [reading, main] of Object.entries(mapping.referenceTonedCodes)) {
@@ -53,6 +55,6 @@ test("莲道与鹮道按各自反序取声声四辅并保留不同的三字主�
 	);
 	assert.equal(supportsStructuralAbbreviations("liandao"), false);
 	assert.equal(supportsStructuralAbbreviations("huandao"), true);
-	assert.equal(ALL_BENCHMARK_SCHEMES.length, 11);
+	assert.equal(ALL_BENCHMARK_SCHEMES.length, 14);
 	assert.ok(!ALL_BENCHMARK_SCHEMES.some((s) => s.schemaId === "snow_yipin"));
 });

@@ -1,5 +1,13 @@
-param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes=@('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy'),[string]$WorkerScript='scripts/experiments/benchmark-long-corpus.ts')
+param([ValidateRange(1,2)][int]$Parallelism=2,[string]$OutputBase='output/corpus-benchmark-current',[string[]]$Schemes = @(),[string]$WorkerScript='scripts/experiments/benchmark-long-corpus.ts')
 $ErrorActionPreference='Stop'
+$catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../config/benchmark-schemes.json') -Raw | ConvertFrom-Json
+$allIds = @($catalog.current.id) + @($catalog.legacy.id) + @('sbxh', 'flypy')
+# The historical 36,235-character batch has a frozen twelve-scheme summary.
+if (!$Schemes.Count) { $Schemes = @('sipin','oc21-shape','oc21-tone','qingyun','rc26-shape','rc26-tone','liandao','huandao','classic-shape','classic-tone','sbxh','flypy') }
+$Schemes = @($Schemes | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+if (!$Schemes.Count) { throw 'Select at least one benchmark scheme' }
+foreach ($id in $Schemes) { if ($id -notin $allIds) { throw "Unknown benchmark scheme: $id" } }
+
 $root=(Get-Location).Path
 $base=[IO.Path]::GetFullPath($OutputBase)
 [IO.Directory]::CreateDirectory($base)|Out-Null

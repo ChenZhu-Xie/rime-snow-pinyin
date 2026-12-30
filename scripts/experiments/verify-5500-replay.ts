@@ -1,5 +1,5 @@
 /** 正式混合文本逐行实回放；额外500字与第十篇同源，不冒充独立样本。 */
-import { replayKeys } from "./benchmark-replay-keys";
+import { physicalReplayKeys, replayKeys } from "./benchmark-replay-keys";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -44,7 +44,10 @@ try {
 		assert.equal(replay[articleIndex].length, article.lines.length);
 		for (const [lineIndex, text] of article.lines.entries()) {
 			const tokens = replay[articleIndex][lineIndex];
-			const keys = tokens.map(([, code]) => replayKeys(code)).join("");
+			const decode = scheme?.capacity.startsWith("23x")
+				? physicalReplayKeys
+				: replayKeys;
+			const keys = tokens.map(([, code]) => decode(code)).join("");
 			const actual = oracle.replayCommittedText(keys);
 			if (actual !== text)
 				failures.push({

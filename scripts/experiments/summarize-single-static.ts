@@ -1,22 +1,15 @@
+import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
+import { singleArgument } from "../lib/single-benchmark-input";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { singleRouteCosts } from "../lib/single-route-cost";
 
 const directory = resolve(process.argv[2] ?? "output/single-bench-static");
-const schemas = [
-	"snow_landao",
-	"snow_lanpin",
-	"snow_hedao",
-	"snow_hepin",
-	"snow_liandao",
-	"snow_huandao",
-	"snow_jiandao",
-	"snow_sanpin",
-	"snow_sipin",
-	"snow_qingyun",
-	"flypy",
+const schemas = singleArgument("--schemas")?.split(",") ?? [
+	...ALL_BENCHMARK_SCHEMES.map((s) => s.schemaId),
 	"sbxh",
+	"flypy",
 ];
 const reports = schemas.map((schema) => {
 	const report = JSON.parse(
@@ -48,7 +41,7 @@ const reports = schemas.map((schema) => {
 	return report;
 });
 const lines = [
-	"# 十二方案静态单字 bench",
+	`# ${schemas.length} 方案静态单字 bench`,
 	"",
 	"主结果逐字优先无选重最短路径，仅无无选重路径时使用选重兜底；全局最短另列。两轨均计翻页和选重；单字流轨不可顶加一空格，小鹤每字加一。清韵使用单字模式。等权与冻结字频加权分列。",
 	"",

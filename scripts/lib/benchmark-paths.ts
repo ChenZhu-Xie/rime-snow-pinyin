@@ -53,7 +53,7 @@ export function undominatedBenchmarkAlternatives<
 	const groupKey = (path: T) =>
 		path.word +
 		"\t" +
-		path.displayCode.replace(/^[⇧?]/u, "")[0] +
+		path.displayCode.replace(/^⇧/u, "")[0] +
 		(preserveSelectionPriority ? "\t" + path.selectionCount : "");
 	const bounds = new Map<string, number>();
 	for (const path of paths) {
@@ -266,7 +266,7 @@ function physicalRust<S extends string>(
 					];
 			for (const a of paths) {
 				if (!keys[end].size) continue;
-				const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+				const first = a.displayCode.replace(/^⇧/u, "")[0];
 				if (!keys[i].has(first)) keys[i].set(first, keys[i].size);
 				if (keys[i].size > 64) return;
 				const punct = end < chars.length && !/\p{Script=Han}/u.test(chars[end]);
@@ -356,7 +356,7 @@ export function batchBenchmarkPaths<S extends string>(
 	for (const rows of alternatives.values())
 		for (const a of rows) {
 			if (a.canPopBefore) return result;
-			const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+			const first = a.displayCode.replace(/^⇧/u, "")[0];
 			if (!first) return result;
 			if (!keys.has(first)) keys.set(first, keys.size + 1);
 			if (keys.size >= 64) return result;
@@ -393,7 +393,7 @@ export function batchBenchmarkPaths<S extends string>(
 				a.popBefore ?? (a.popppable ? "abcdefghijklmnopqrstuvwxyz" : ""),
 			);
 			input.push(
-				keys.get(a.displayCode.replace(/^[⇧?]/u, "")[0])!,
+				keys.get(a.displayCode.replace(/^⇧/u, "")[0])!,
 				Number(!a.instant),
 				lo,
 				hi,
@@ -506,7 +506,7 @@ export function shortestBenchmarkLine<S extends string>(
 					];
 			for (const a of opts)
 				for (const [next, rest] of suffix[end]) {
-					const first = a.displayCode.replace(/^[⇧?]/u, "")[0];
+					const first = a.displayCode.replace(/^⇧/u, "")[0];
 					const punct =
 						end < chars.length && !/\p{Script=Han}/u.test(chars[end]);
 					const auto = a.canPopBefore

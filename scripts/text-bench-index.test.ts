@@ -29,10 +29,10 @@ test("索引只跟随本方案的编码输入和共用词典", () => {
 			)
 			.map((s) => s.schemaId)
 			.sort();
-	expect(affected("dict")).toHaveLength(10);
+	expect(affected("dict")).toHaveLength(14);
 	expect(affected("scripts/generate_full_benchmark_reports.ts")).toEqual([]);
 	expect(affected("scripts/lib/benchmark-replay.ts")).toEqual([]);
-	expect(affected("scripts/lib/benchmark-dictionary.ts")).toHaveLength(10);
+	expect(affected("scripts/lib/benchmark-dictionary.ts")).toHaveLength(14);
 	expect(affected("snow_hepin.fixed.txt")).toEqual(["snow_hepin"]);
 	expect(affected("snow_shenyun_common.yaml")).toEqual([
 		"snow_hedao",
@@ -44,16 +44,28 @@ test("索引只跟随本方案的编码输入和共用词典", () => {
 		"snow_lanpin",
 		"snow_sanpin",
 		"snow_sipin",
+		"snow_zhupin",
 	]);
 	expect(affected("config/shengbi-shortcuts.json")).toEqual([
 		"snow_lanpin",
 		"snow_sanpin",
+		"snow_zhupin",
 	]);
 	expect(affected("snow_lanpin.schema.yaml")).toEqual([
 		"snow_landao",
 		"snow_lanpin",
 	]);
 	expect(affected("snow_liandao_common.yaml")).toEqual(["snow_liandao"]);
+	expect(affected("snow_liudao_common.yaml")).toEqual(["snow_liudao"]);
+	expect(affected("snow_chandao.schema.yaml")).toEqual(["snow_chandao"]);
+	expect(affected("snow_landao_chaifen.dict.yaml")).toContain("snow_chandao");
+	expect(affected("lua/snow/radical_jiandao.txt")).toContain("snow_chandao");
+	expect(affected("config/shenyun-21x26-mapping.json")).toEqual([
+		"snow_chandao",
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+	]);
 });
 test("修改时间变化不重建，等长替换仍失效", () => {
 	const dir = mkdtempSync(join(tmpdir(), "bench-key-"));

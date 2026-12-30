@@ -12,24 +12,16 @@ import { join, resolve } from "node:path";
 import { plugin } from "bun";
 import { rootPath } from "../lib/paths";
 
-const ids = [
-	"sipin",
-	"oc21-shape",
-	"oc21-tone",
-	"qingyun",
-	"rc26-shape",
-	"rc26-tone",
-	"liandao",
-	"huandao",
-	"classic-shape",
-	"classic-tone",
+import { ALL_BENCHMARK_SCHEMES } from "../lib/benchmark-schemes";
+const ids: string[] = [
+	...ALL_BENCHMARK_SCHEMES.map((s) => s.id),
 	"sbxh",
 	"flypy",
 ];
 const [id, outputArg = "output/ckt-v6-multidomain-v2"] = process.argv.slice(2);
 assert.ok(
 	id === "--check" || ids.includes(id),
-	"Only the twelve supported benchmark schemes are allowed",
+	"Unknown benchmark scheme; use the shared benchmark catalog",
 );
 const base = resolve(outputArg);
 const hash = (bytes: string | Buffer) =>

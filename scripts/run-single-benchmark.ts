@@ -29,12 +29,22 @@ const schemas = [
 	"sbxh",
 	"flypy",
 ];
+const selection = singleArgument("--schemas")?.split(",") ?? schemas;
+assert.ok(
+	selection.length &&
+		new Set(selection).size === selection.length &&
+		selection.every((s) => schemas.includes(s)),
+	"未知或重复单字评测方案",
+);
+const rimeSelection = selection.filter((s) => s !== "flypy");
 const sbxh = resolve(
 	singleArgument("--sbxh-dir") ?? join(process.env.APPDATA ?? "", "Rime"),
 );
-const flypy = require("./lib/benchmark-input-paths.js").flypySourceDirectory(
-	singleArgument("--flypy-dir"),
-);
+const flypy = selection.includes("flypy")
+	? require("./lib/benchmark-input-paths.js").flypySourceDirectory(
+			singleArgument("--flypy-dir"),
+		)
+	: "";
 const wdatDump = singleArgument("--wdat-dump");
 mkdirSync(base, { recursive: true });
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
@@ -92,30 +102,39 @@ function snapshot() {
 		if (/^snow_.*\.(yaml|txt)$/u.test(name) && !name.endsWith(".custom.yaml"))
 			files[name] = hash(rootPath(name));
 	for (const directory of [
-		join(sbxh, "lua"),
-		join(sbxh, "build"),
-		...(existsSync(join(sbxh, "opencc")) ? [join(sbxh, "opencc")] : []),
-		join(flypy, "schemas/flypy"),
+		...(selection.includes("sbxh")
+			? [
+					join(sbxh, "lua"),
+					join(sbxh, "build"),
+					...(existsSync(join(sbxh, "opencc")) ? [join(sbxh, "opencc")] : []),
+				]
+			: []),
+		...(selection.includes("flypy") ? [join(flypy, "schemas/flypy")] : []),
 	])
 		tree(directory);
 	for (const path of [
 		rootPath("spec/fixtures/default.yaml"),
-		...[
-			"default.yaml",
-			"sbfh.yaml",
-			"sbpy.dict.yaml",
-			"sbpy.schema.yaml",
-			"sbpy.unihan.dict.yaml",
-			"sbyp.schema.yaml",
-			"sbxlm.ico",
-		]
-			.map((name) => join(sbxh, name))
-			.filter(existsSync),
-		join(sbxh, "sbxh.schema.yaml"),
-		join(sbxh, "sbxh.dict.yaml"),
-		join(sbxh, "sbxlm.yaml"),
-		join(flypy, "config.toml"),
-		join(flypy, "schemas/flypy.schema.toml"),
+		...(selection.includes("sbxh")
+			? [
+					...[
+						"default.yaml",
+						"sbfh.yaml",
+						"sbpy.dict.yaml",
+						"sbpy.schema.yaml",
+						"sbpy.unihan.dict.yaml",
+						"sbyp.schema.yaml",
+						"sbxlm.ico",
+					]
+						.map((name) => join(sbxh, name))
+						.filter(existsSync),
+					join(sbxh, "sbxh.schema.yaml"),
+					join(sbxh, "sbxh.dict.yaml"),
+					join(sbxh, "sbxlm.yaml"),
+				]
+			: []),
+		...(selection.includes("flypy")
+			? [join(flypy, "config.toml"), join(flypy, "schemas/flypy.schema.toml")]
+			: []),
 	])
 		files[path] = hash(path);
 	return files;
@@ -258,10 +277,8 @@ try {
 		const deployments: Record<string, any> = {};
 		const runtimes: Record<string, any> = {};
 		const measurements: any[] = [];
-		const selection =
-			singleArgument("--schemas")?.split(",") ??
-			schemas.filter((s) => s !== "flypy");
-		for (const schema of selection) {
+		assert.ok(rimeSelection.length, "试跑至少需要一个 Rime 方案");
+		for (const schema of rimeSelection) {
 			assert.ok(schemas.includes(schema));
 			let expected: any;
 			for (const [round, reference] of [true, false, false, true].entries()) {
@@ -313,7 +330,7 @@ try {
 			state.completed.push(schema);
 			save(statePath, state);
 		}
-		const means = selection.map((schema) => {
+		const means = rimeSelection.map((schema) => {
 			const track = (reference: boolean) =>
 				measurements.filter(
 					(r) => r.schema === schema && r.reference === reference,
@@ -348,7 +365,7 @@ try {
 			fingerprint,
 			inputSha256,
 			sampleSha256: hash(sample),
-			schemas: selection,
+			schemas: rimeSelection,
 			means,
 			completedAt: new Date().toISOString(),
 			differences: 0,
@@ -361,13 +378,13 @@ try {
 			fingerprint,
 			inputSha256,
 			sampleSha256: hash(sample),
-			schemas: schemas.filter((s) => s !== "flypy"),
+			schemas: rimeSelection,
 		});
 		for (const [dll, frozen] of Object.entries(gate.runtimes))
 			assert.deepEqual(runtimeSnapshot(dll), frozen, "试跑后运行时依赖变化");
 		for (const d of Object.values(gate.deployments) as any[])
 			assert.equal(hash(d.runtimeDll), d.runtimeDllSha256, "试跑后 DLL 已变化");
-		for (const schema of schemas) {
+		for (const schema of selection) {
 			state.current = { schema };
 			save(statePath, state);
 			const report = worker(schema, join(base, "formal"));
@@ -384,7 +401,7 @@ try {
 		}
 		run(
 			"experiments/summarize-single-static.ts",
-			[join(base, "formal")],
+			[join(base, "formal"), "--schemas", selection.join(",")],
 			join(base, "summary.log"),
 		);
 	}

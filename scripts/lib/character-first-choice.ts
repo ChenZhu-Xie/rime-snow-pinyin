@@ -14,7 +14,7 @@ export interface FirstChoice {
 }
 
 export function physicalKeys(code: string): number {
-	return [...code].length + (code.match(/[A-Z]/gu)?.length ?? 0);
+	return [...code].length + (code.match(/[A-Z:?]/gu)?.length ?? 0);
 }
 
 /** 同一码同一文本取最大权重；等权保持来源文件顺序。 */

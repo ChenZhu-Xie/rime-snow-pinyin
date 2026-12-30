@@ -41,9 +41,9 @@ export function encodingOwners(
 	const pairs = [...fixed]
 		.filter(([code, x]) => code.length === 2 && [...x.word].length === 2)
 		.map(([code, x]) => ["pair:" + code, x.word]);
-	if (s.capacity === "21x21") {
+	if (s.capacity === "21x21" || s.capacity === "23x23") {
 		for (const line of source.split(/\r?\n/)) {
-			if (/^[bpmfdtnlgkhjqxzcsrywe][aviuo]{1,2}\t/.test(line)) {
+			if (/^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]{1,2}\t/.test(line)) {
 				const [code, value] = line.split("\t");
 				pairs.push(["shortcut:" + code, value.split(" ")[0]]);
 			}
