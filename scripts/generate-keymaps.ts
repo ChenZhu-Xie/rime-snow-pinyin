@@ -6,6 +6,7 @@ import {
 	KEYMAP_LINK_COLOR_CONTRACT,
 	resolveMappingLinkColors,
 } from "./lib/keymap-link-colors";
+import { resolveDarkMappingLinkColors } from "./lib/keymap-link-theme";
 import { encodeQuantizedPng } from "./lib/png";
 import {
 	huandaoAuxiliaryInk,
@@ -1190,9 +1191,11 @@ function withFinalBackdrops(svg: string) {
 	);
 }
 
-function styleInitialLinks(svg: string, mapping?: Mapping) {
+function styleInitialLinks(svg: string, mapping?: Mapping, dark = false) {
 	const resolved = mapping
-		? resolveMappingLinkColors(mapping.initialMap)
+		? dark
+			? resolveDarkMappingLinkColors(mapping.initialMap)
+			: resolveMappingLinkColors(mapping.initialMap)
 		: undefined;
 	const colors = resolved?.colors ?? KEYMAP_LINK_COLOR_CONTRACT;
 	return svg.replace(
@@ -1207,8 +1210,9 @@ function styleInitialLinks(svg: string, mapping?: Mapping) {
 				? colors.initialLinkInk[source]
 				: movedZeroCarrier
 					? colors.zeroLinkStyle[movedZeroCarrier].ink
-					: group.includes('data-aux-style="jewel"')
-						? huandaoAuxiliaryInk.light.ink
+					: group.includes('data-aux-style="jewel"') ||
+							(dark && group.includes('data-aux-badge="stroke"'))
+						? huandaoAuxiliaryInk[dark ? "dark" : "light"].ink
 						: colors.defaultKeycapInk;
 			let styled = group.replace(
 				/<text\b[^>]*data-key-label="true"[^>]*>/u,
@@ -1244,13 +1248,16 @@ function styleInitialLinks(svg: string, mapping?: Mapping) {
 					? colors.zeroLinkStyle[incomingZeroCarrier]
 					: {
 							ink: colors.defaultZeroInitialInk,
-							fill: "#f1e4e1",
+							fill: dark ? "#35433f" : "#f1e4e1",
 							stroke: "#ad8178",
 						};
 				styled = styled
 					.replace(/<rect\b[^>]*stroke-dasharray="4 2"[^>]*>/u, (zeroCard) =>
 						zeroCard
-							.replace(/fill="#[0-9a-fA-F]{6}"/u, `fill="${zeroStyle.fill}"`)
+							.replace(
+								/fill="#[0-9a-fA-F]{6}"/u,
+								`fill="${dark ? "#35433f" : zeroStyle.fill}"`,
+							)
 							.replace(
 								/stroke="#[0-9a-fA-F]{6}"/u,
 								`stroke="${zeroStyle.stroke}"`,
@@ -1387,7 +1394,11 @@ for (const diagram of diagrams.filter(
 			diagram.filename,
 		)
 	) {
-		const dark = darkTonedDiagram(svg, diagram);
+		const dark = styleInitialLinks(
+			darkTonedDiagram(svg, diagram),
+			diagram.mapping,
+			true,
+		);
 		update(join(outputDirectory, `${diagram.filename}.dark.svg`), dark);
 		update(
 			join(outputDirectory, `${diagram.filename}.dark.png`),

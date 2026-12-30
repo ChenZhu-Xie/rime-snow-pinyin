@@ -7,6 +7,7 @@ import {
 	keymapLinkColorDistance,
 	resolveMappingLinkColors,
 } from "../../lib/keymap-link-colors";
+import { resolveDarkMappingLinkColors } from "../../lib/keymap-link-theme";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 
@@ -62,4 +63,28 @@ test("the Mapping adapter lets the shared solver change conflicting preferred co
 		c: [],
 		s: [],
 	});
+});
+
+test("暗色优先增亮并保持饱和度，链色仍由共享求解器消解冲突", () => {
+	const { colors } = resolveDarkMappingLinkColors({ k: "S", p: "R" });
+	assert.match(colors.initialLinkInk.k, /^#00[0-9a-f]{4}$/u);
+	assert.match(colors.initialLinkInk.s, /^#00[0-9a-f]{4}$/u);
+	const conflict = resolveDarkMappingLinkColors({
+		f: "K",
+		k: "F",
+		W: "Y",
+		Y: "W",
+	});
+	assert.ok(
+		keymapLinkColorDistance(
+			conflict.colors.initialLinkInk.f,
+			conflict.colors.initialLinkInk.k,
+		) >= conflict.colors.minimumDistance,
+	);
+	assert.ok(
+		keymapLinkColorDistance(
+			conflict.colors.zeroLinkStyle.W.ink,
+			conflict.colors.zeroLinkStyle.Y.ink,
+		) >= conflict.colors.minimumDistance,
+	);
 });

@@ -129,11 +129,17 @@ function keycapTag(group: string, key: string) {
 }
 
 function assertEveryMovedKeycapHasOneColorLink(svg: string, image: string) {
+	const keys = [...svg.matchAll(/<g data-key="([^"]+)"/gu)].map(
+		([, key]) => key,
+	);
 	const groups = Object.fromEntries(
-		letterKeys.map((key) => [key, keyGroup(svg, key)]),
+		keys.map((key) => [
+			key,
+			keyGroup(svg, key.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")),
+		]),
 	);
 	const movedColors = new Set<string>();
-	for (const source of letterKeys) {
+	for (const source of keys) {
 		const sourceTag = keycapTag(groups[source], source);
 		assert.ok(sourceTag, `${image} should contain source keycap ${source}`);
 		if (!/font-weight="500"/u.test(sourceTag)) continue;
@@ -145,7 +151,7 @@ function assertEveryMovedKeycapHasOneColorLink(svg: string, image: string) {
 		);
 		movedColors.add(color);
 
-		const target = letterKeys.find((key) =>
+		const target = keys.find((key) =>
 			textTags(groups[key]).some((tag) => {
 				if (!tag.includes(`fill="${color}"`)) return false;
 				if (source === "W")
@@ -512,6 +518,37 @@ test("README and popup diagrams link every moved source with one distinct color"
 		...schemes.map(([, , image]) => `lua/snow/keymaps/${image}`),
 	]) {
 		assertEveryMovedKeycapHasOneColorLink(read(image), image);
+	}
+});
+
+test("暗色位移链保持高饱和、迁出迁入同色与同键色差，包含分号目标", () => {
+	for (const schema of [
+		"snow_liandao",
+		"snow_huandao",
+		"snow_liudao",
+		"snow_chandao",
+	]) {
+		const image = `lua/snow/keymaps/${schema}.dark.svg`;
+		const svg = read(image);
+		assertEveryMovedKeycapHasOneColorLink(svg, image);
+		let moved = 0;
+		for (const key of letterKeys) {
+			const tag = keycapTag(keyGroup(svg, key), key)!;
+			if (!tag.includes('font-weight="500"') || /[WY]/u.test(key)) continue;
+			const color = tag.match(/fill="(#[0-9a-f]{6})"/u)![1];
+			const channels = color
+				.slice(1)
+				.match(/../gu)!
+				.map((c) => parseInt(c, 16));
+			assert.ok(
+				(Math.max(...channels) - Math.min(...channels)) /
+					Math.max(...channels) >=
+					0.5,
+				`${schema}/${key} 位移链不应被暗色转换冲成灰白色：${color}`,
+			);
+			moved++;
+		}
+		assert.ok(moved > 0, `${schema} 必须实际检查位移链`);
 	}
 });
 

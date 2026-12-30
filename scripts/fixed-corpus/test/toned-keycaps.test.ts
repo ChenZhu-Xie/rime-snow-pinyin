@@ -87,6 +87,39 @@ test("暗色五辅比同调普通键明亮，全部字母、声韵和字根保�
 	}
 });
 
+test("三套手机暗色键帽与桌面图的主字母和迁入声母逐项同色，按下也保留链色", () => {
+	for (const schema of [
+		"snow_liandao",
+		"snow_huandao",
+		"snow_liudao",
+	] as const) {
+		const svg = readFileSync(
+			rootPath("lua/snow/keymaps", `${schema}.dark.svg`),
+			"utf8",
+		);
+		for (const key of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+			const group = svg.match(
+				new RegExp(
+					`<g data-key="${key}"[\\s\\S]*?(?=<g data-key=|<text x="24" y="535")`,
+					"u",
+				),
+			)![0];
+			const model = tonedKeyAppearance(schema, key, true);
+			const ink = group.match(
+				/<text\b[^>]*fill="(#[0-9a-f]{6})"[^>]*data-key-label="true"/u,
+			)![1];
+			expect(model.ink).toBe(ink);
+			for (const label of model.initials) {
+				expect(group).toContain(`fill="${label.color}">${label.text}</text>`);
+				for (const pressed of [false, true])
+					expect(
+						renderTonedKeycap({ keycap: schema, action: key }, true, pressed),
+					).toContain(`fill="${label.color}"`);
+			}
+		}
+	}
+});
+
 test("暗色韵组颜色保持明显色度与组间差异，宝石色五辅上的韵色也不变", () => {
 	for (const schema of ["snow_liandao", "snow_huandao"] as const) {
 		const colors = new Map<string, string>();

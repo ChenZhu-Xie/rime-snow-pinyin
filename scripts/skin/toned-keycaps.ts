@@ -42,17 +42,15 @@ const escape = (text: string) =>
 		.replaceAll('"', "&quot;");
 const attribute = (text: string, name: string) =>
 	text.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
-const appearances = new Map<TonedSchema, Map<string, TonedKeyAppearance>>();
+const appearances = new Map<string, Map<string, TonedKeyAppearance>>();
 const keycapFontFamily = "Microsoft YaHei UI, Noto Sans CJK SC, sans-serif";
 
 // 消费本仓库生成的 SVG 合同，不把手机键位、颜色或读音再抄成第二份配置。
-function readAppearances(schema: TonedSchema) {
-	const cached = appearances.get(schema);
+function readAppearances(schema: TonedSchema, dark = false) {
+	const filename = `${schema}${dark ? ".dark" : ""}.svg`;
+	const cached = appearances.get(filename);
 	if (cached) return cached;
-	const svg = readFileSync(
-		rootPath("lua/snow/keymaps", `${schema}.svg`),
-		"utf8",
-	);
+	const svg = readFileSync(rootPath("lua/snow/keymaps", filename), "utf8");
 	const keys = new Map<string, TonedKeyAppearance>();
 	for (const group of svg.matchAll(
 		/<g data-key="([A-Z;/])"[^>]*>([\s\S]*?)(?=<g data-key=|<text x="24" y="535")/gu,
@@ -114,7 +112,7 @@ function readAppearances(schema: TonedSchema) {
 	}
 	if (keys.size !== (schema === "snow_liudao" ? 28 : 26))
 		throw new Error(`${schema} 桌面键位图键数错误，实际 ${keys.size}`);
-	appearances.set(schema, keys);
+	appearances.set(filename, keys);
 	return keys;
 }
 
@@ -189,18 +187,10 @@ export function tonedKeyAppearance(
 	key: string,
 	dark = false,
 ): TonedKeyAppearance {
-	const source = readAppearances(schema).get(key.toUpperCase());
+	const source = readAppearances(schema, dark).get(key.toUpperCase());
 	if (!source) throw new Error(`无效的带调键：${schema}/${key}`);
 	const result = structuredClone(source);
 	const details = tonedDetails[dark ? "dark" : "light"];
-	if (dark) {
-		result.ink = mix(result.ink, "#d9e1dc", 0.83);
-		for (const label of result.initials)
-			label.color = mix(label.color, "#d9e1dc", 0.83);
-		// 韵组仅适量提亮，搭配深色衬底，不能再把所有韵色冲成近白色。
-		for (const label of result.finals)
-			label.color = mix(label.color, "#ffffff", 0.4);
-	}
 	result.background =
 		schema === "snow_huandao"
 			? huandaoToneFill(result.tones!, dark, !!result.auxiliary.stroke)
