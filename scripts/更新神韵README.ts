@@ -696,7 +696,7 @@ ${enBenchmark}
 
 #### Complete benchmark reports
 
-Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md).
+See the [current layout report](reports/shenyun-comparison.md) for model scores and the [5,500-character results](reports/5500字_生产方案键频总榜.md) for measured keystrokes. The [five-scheme update](reports/readme-5500-supplement.json) and the [original twelve-scheme report](reports/5500字_当前生产方案复测.md) use different revisions.
 
 
 `;
@@ -811,7 +811,7 @@ ${zhtBenchmark}
 
 #### 完整測評報告
 
-目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md)。
+模型分數見[目前布局比較報告](reports/shenyun-comparison.md)，實際按鍵見[5500 字實測總榜](reports/5500字_生产方案键频总榜.md)。[五套雙拼逐鍵統計](reports/readme-5500-supplement.json)與[原十二方案複測](reports/5500字_当前生产方案复测.md)取自不同版本。
 
 
 `;

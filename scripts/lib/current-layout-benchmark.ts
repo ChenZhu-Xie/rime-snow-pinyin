@@ -1410,9 +1410,9 @@ export function renderCurrentOverview(
 			: "",
 		snapshot.metrics.cktV61
 			? {
-					zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。",
-					en: "CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. B04 has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.",
-					zht: "CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 B04 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。",
+					zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；[v7 指标注释](#zh-benchmark-metric-cktV61)说明计分方法，各方案得分与五轨成本见布局比较报告。",
+					en: "CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. B04 has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. See the [v7 metric note](#en-benchmark-metric-cktV61) for scoring and the layout comparison report for member scores and five-track costs.",
+					zht: "CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。首道 B04 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；[v7 指標註釋](#zht-benchmark-metric-cktV61)說明計分方法，各方案得分與五軌成本見布局比較報告。",
 				}[language]
 			: "",
 		{
@@ -1431,17 +1431,17 @@ export function currentBenchmarkNotes(language: BenchmarkLanguage) {
 		zh: [
 			"带调主码含声调，后置为纯形辅；无调布局列通常汇总形／调辅两成员。v5～v5.2 无调八轨、带调纯形四轨，词长权重 1:3:1:1。表中是相应任务合同的模型值，不能将跨合同差异单独归因于声韵布局；各行边界见编号注释。",
 			"「—」表示未发布或缺测，「不适用」表示不存在该生产合同，「未重选辅序」表示未做该成本点的独立搜索；均不是 0，不参评。单一有效列只能说明已知值，不能证明优于缺测方案。S005 的 v5.2 参考辅序为形 12/213/24、调 12/213/23。",
-			"v5.2 的具体定义见本行编号注释。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。",
+			"[CKT v5.2 指标定义](#zh-benchmark-metric-cktV52)说明模型评分口径。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。",
 		],
 		en: [
 			"Toned main codes include tone and use shape auxiliaries only; untoned layout columns usually aggregate shape/tone members. v5–v5.2 use eight untoned or four toned tracks, with 1:3:1:1 length weights. These are contract-specific model values; cross-contract differences do not isolate layout effects. See each numbered note.",
 			"A dash means unpublished/missing; N/A means no such production contract; policy search not repeated means no separate search at that cost point. None is zero or eligible for awards. One available column does not establish superiority over missing layouts. S005 v5.2 uses reference policies shape 12/213/24 and tone 12/213/23.",
-			"See the numbered v5.2 note for its definition. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.",
+			"See the [CKT v5.2 metric definition](#en-benchmark-metric-cktV52) for the scoring method. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.",
 		],
 		zht: [
 			"帶調主碼含聲調，後置為純形輔；無調布局欄通常彙總形／調輔兩成員。v5～v5.2 無調八軌、帶調純形四軌，詞長權重 1:3:1:1。表中是相應任務合同的模型值，不能將跨合同差異單獨歸因於聲韻布局；各行邊界見編號註釋。",
 			"「—」表示未發布或缺測，「不適用」表示不存在該生產合同，「未重選輔序」表示未做該成本點的獨立搜尋；均不是 0，不參評。單一有效欄只能說明已知值，不能證明優於缺測方案。S005 的 v5.2 參考輔序為形 12/213/24、調 12/213/23。",
-			"v5.2 的具體定義見本行編號註釋。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。",
+			"[CKT v5.2 指標定義](#zht-benchmark-metric-cktV52)說明模型評分口徑。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。",
 		],
 	}[language];
 	return [

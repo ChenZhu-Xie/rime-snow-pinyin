@@ -23,13 +23,13 @@
 
 [5500 字实测总榜](reports/5500字_生产方案键频总榜.md)汇总十四套冰雪方案的均键和键频图。冰雪竹道、冰雪竹拼、冰雪柳道、冰雪蝉道和冰雪莲道采用 [`6c43d611` 批次](reports/readme-5500-supplement.json)，其余九套沿用 `f6a1958` 批次。
 
-原 [5500 字真实按键复测](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
+[十二方案复测（`f6a1958`）](reports/5500字_当前生产方案复测.md)包含八套双拼、冰雪四拼、冰雪清韵及两套外部对照；短码适配、旧缓存复用与无损提速的验证口径见[评测说明](docs/benchmark-5500-refresh.md)。
 
 <a id="current-layouts"></a>
 
-现行双拼的布局、辅序和评测口径见各方案说明。新增的[冰雪蝉道](docs/chandao.md)采用 T2330-COL10-M11-D1-RP75，沿用冰雪鹮道的飞码结构。
+三份无调布局分别由[兰系](docs/landao.md)、[竹系](docs/zhu.md)、[鹤系](docs/hedao.md)的形辅和调辅方案共用。四份带调布局分别用于[冰雪莲道](docs/liandao.md)、[冰雪柳道](docs/liudao.md)、[冰雪鹮道](docs/huandao.md)和[冰雪蝉道](docs/chandao.md)。经典冰雪键道和冰雪三拼另计。
 
-布局搜索、冻结配置和候选前沿由 [shuangpin-layout-benchmark 的当前研究入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)汇总，早期布局的采用记录见[研究仓库的采用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本仓库记录生产实现、[当前模型比较](#current-benchmark)与[实际按键评测](#research-evidence)；复核时需区分研究搜索合同、生产辅序和评分版本。
+布局搜索、冻结配置和候选前沿由 [shuangpin-layout-benchmark 的当前研究入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)汇总，七份布局与十套衍生方案的对应关系见[研究仓库的采用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本仓库记录生产实现、[当前模型比较](#current-benchmark)与[实际按键评测](#research-evidence)；复核时需区分研究搜索合同、生产辅序和评分版本。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通话拼音为基础的中文输入方案。它们充分利用汉字的字音信息来实现自然优雅的编码；它们使用先进的离散优化技术和顶功技术来设计，使得编码十分高效；它们配备了智能算法，通过学习用户的语言习惯来个性化输入体验。
 
@@ -590,7 +590,7 @@
 
 竹系 v5.2 发布分为 9.344919。为统一各列词轨的参考值，本表用同一组 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 逐轨耗时复算，默认分为 9.346135，各费用倍率也采用该口径。冰雪蝉道的 v7 沿用发布页的 21×26 带调轨权。
 
-CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。
+CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；[v7 指标注释](#zh-benchmark-metric-cktV61)说明计分方法，各方案得分与五轨成本见布局比较报告。
 
 #### 本表指标注释（简体中文）
 
@@ -896,7 +896,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 <a id="zh-benchmark-v52"></a>
 
-**[V]** v5.2 的具体定义见本行编号注释。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。
+**[V]** [CKT v5.2 指标定义](#zh-benchmark-metric-cktV52)说明模型评分口径。报告的逐轨复合单元格以表前说明为准，不对运动／有效耗时／按键数这类复合值颁单一奖牌。
 
 #### 完整测评报告
 
@@ -994,7 +994,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 
 | 功能 | 快捷键 |
 | --- | --- |
-| 桌面分组快捷键表 | 中文模式按 `Ctrl+F`，再次按下隐藏；输入过程中也可查看，支持十一套方案 |
+| 桌面分组快捷键表 | 中文模式按 `Ctrl+F`，再次按下隐藏；输入过程中也可查看，支持十五套方案 |
 | 桌面键位图 | 中文且空输入时，冰雪四拼、冰雪鹤道、冰雪鹤拼、冰雪鹮道按 `e`，冰雪兰道、冰雪兰拼、冰雪莲道、冰雪键道、冰雪三拼按 `v`；再次按下隐藏 |
 | 切换结束/缓冲 | 所有方案用 `Ctrl+B`；除冰雪清韵、冰雪一拼外，也可输入 `o` 后选择「开启缓冲」或「关闭缓冲」；冰雪一拼的 `jio` 并击等效于 `Ctrl+B` |
 | 可筛选方案菜单 | `F4` 或 `Ctrl+反引号`；输入 `zd`、`zp` 分别查找冰雪竹道、冰雪竹拼，输入 `ld` 同时显示冰雪兰道、冰雪莲道和冰雪柳道，输入 `liudao` 单独定位冰雪柳道，输入 `dtld` 单独定位冰雪莲道，输入 `hd` 同时显示冰雪鹤道和冰雪鹮道，输入 `dthd` 单独定位冰雪鹮道。仅允许切换当前 `schema_list` 中已启用并部署的方案；未启用的方案仍显示名称与提示，旧编译文件不会使其重新可选 |
@@ -1128,7 +1128,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 
 ### 研究报告与审计资料
 
-以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
+现行模型比较、分批实测和历史报告分别列出。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
 - [布局研究与当前采用对照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：布局的冻结配置、搜索证据与本仓库实装入口；[同列研究复现说明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)说明历史 CKT v5.2／v5.1 搜索与后续 v7 发布的边界。
 - [当前七布局／十生产双拼方案比较](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
@@ -1159,7 +1159,7 @@ Recipe: ℞ **snow-pinyin**
 
 This fork focuses on developing and evaluating the ten additional schemes, maintains compatibility and upgrades for the five bundled main schemes, and feeds applicable fixes and improvements back to the main schemes. See the [scheme entries and relationship table](#输入方案).
 
-Layout searches, frozen configurations and candidate frontiers are indexed in [the benchmark repository's current research](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research). Its [adoption table](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts) documents earlier layout choices; this repository documents their implementations, [current model comparison](#current-benchmark), and [input benchmarks](#research-evidence). Check the search contract, production auxiliary policy and scoring version separately.
+Layout searches, frozen configurations and candidate frontiers are indexed in [the benchmark repository's current research](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research). Its [adoption table](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts) maps seven layouts to ten derived schemes. This repository documents their implementations, [current model comparison](#current-benchmark), and [input benchmarks](#research-evidence). Check the search contract, production auxiliary policy and scoring version separately.
 
 Green maps show 2,149 main-code and punctuation keystrokes. Purple maps count all keystrokes for 5,500 characters and 392 punctuation marks, including auxiliaries, spaces, Shift and selections. The revision links identify the measured batches. See [reverse lookup](#反查入口) and [letter and number codes](#英数编码补充).
 
@@ -1174,7 +1174,7 @@ Download `snow-pinyin-full.zip` to install all fifteen schemes. The main ZIP con
 > [!TIP]
 > **On desktop, remember `Ctrl+F`: open the current scheme’s shortcut sheet whenever needed.**
 >
-> In Chinese mode on Windows, macOS and Linux, `Ctrl+F` toggles the grouped [shortcut sheet](docs/desktop-shortcuts.md), including during composition. All eleven schemes support it; macOS uses Control (⌃). Uppercase connector and abbreviation tables appear below the bottom legends of the `e` / `v` [keymap](docs/keymaps.md). See the [shortcut reference](#快捷键) for individual operations and [package details](docs/release.md) for installation.
+> In Chinese mode on Windows, macOS and Linux, `Ctrl+F` toggles the grouped [shortcut sheet](docs/desktop-shortcuts.md), including during composition. All fifteen schemes support it. macOS uses Control (⌃). Uppercase connector and abbreviation tables appear below the bottom legends of the `e` / `v` [keymap](docs/keymaps.md). See the [shortcut reference](#快捷键) for individual operations and [package details](docs/release.md) for installation.
 
 ### FINAL_M2_D2_CGX 21×26 double pinyin
 
@@ -1610,7 +1610,7 @@ This table uses frozen data for the seven current production layouts (ten scheme
 
 The published v5.2 score for the bamboo pair is 9.344919. Using the same [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) track times across columns gives 9.346135 at default cost. All multipliers use this common reference. 冰雪蝉道 uses the published 21×26 toned track weights for v7.
 
-CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. Member scores and five-track costs are listed in the latest scheme comparison in reports.
+CKT 6.1 v7 uses the corrected five-track model, including words of five or more characters, with frozen capacity-specific q. The classic shape/tone pair averages 10 at each cost multiplier; untoned layout columns average the two final member scores. [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) has no matching v7 data and remains —. CKT 5.2 retains its four-track, per-mode normalization; do not subtract scores across versions. See the [v7 metric note](#en-benchmark-metric-cktV61) for scoring and the layout comparison report for member scores and five-track costs.
 
 #### Metric notes (English)
 
@@ -1916,15 +1916,15 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-v52"></a>
 
-**[V]** See the numbered v5.2 note for its definition. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.
+**[V]** See the [CKT v5.2 metric definition](#en-benchmark-metric-cktV52) for the scoring method. Compound report cells follow their local explanations; motor/effective time/code-key tuples receive no single award.
 
 #### Complete benchmark reports
 
-Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-233f2bcf01d9).
+See the [current layout report](reports/shenyun-comparison.md#current-layout-233f2bcf01d9) for model scores and the [5,500-character results](reports/5500字_生产方案键频总榜.md) for measured keystrokes. The [five-scheme update](reports/readme-5500-supplement.json) and the [original twelve-scheme report](reports/5500字_当前生产方案复测.md) use different revisions.
 
 ### Reports and audits
 
-These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
+Current model comparisons, measurements by batch and historical reports are listed separately. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
 - [Layout research and adoption](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts): frozen sources and implementation links for the layouts; the [same-column reproduction guide](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md) distinguishes historical CKT v5.2/v5.1 searches from later v7 publications.
 - [Current seven-layout / ten-scheme comparison](reports/shenyun-comparison.md#current-layout-233f2bcf01d9): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
@@ -1947,13 +1947,13 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 本倉庫專注於十套番外方案的設計、實作與評測，同時維護原有五套主方案的相容與升級，也會將適用的通用修復與功能改進回饋給主方案；各方案的教程入口與衍生關係見[輸入方案](#输入方案)。
 
-布局搜尋、凍結設定與候選前沿見[研究倉庫的目前入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)，早期布局的採用記錄見[採用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本倉庫記錄生產實作、[目前模型比較](#current-benchmark)及[實際按鍵評測](#research-evidence)；複核時應分別確認搜尋合同、生產輔序與評分版本。
+布局搜尋、凍結設定與候選前沿見[研究倉庫的目前入口](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#current-research)，七份布局與十套衍生方案的對應關係見[採用表](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)。本倉庫記錄生產實作、[目前模型比較](#current-benchmark)及[實際按鍵評測](#research-evidence)；複核時應分別確認搜尋合同、生產輔序與評分版本。
 
 綠色鍵頻圖統計 2149 次主碼與標點擊鍵。紫色鍵頻圖統計 5500 個漢字及 392 個標點的全部按鍵，含輔碼、空格、Shift 與選重。圖旁版本號連至實測資料，另見[反查入口](#反查入口)與[英數編碼補充](#英数编码补充)。
 
 [5500 字實測總榜](reports/5500字_生产方案键频总榜.md)彙總十四套冰雪方案的均鍵和鍵頻圖。冰雪竹道、冰雪竹拼、冰雪柳道、冰雪蟬道和冰雪蓮道採用 [`6c43d611` 批次](reports/readme-5500-supplement.json)，其餘九套沿用 `f6a1958` 批次。
 
-原 [5500 字真實按鍵複測](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
+[十二方案複測（`f6a1958`）](reports/5500字_当前生产方案复测.md)包含八套雙拼、冰雪四拼、冰雪清韻及兩套外部對照；短碼適配、舊快取複用與無損提速的驗證口徑見[評測說明](docs/benchmark-5500-refresh.md)。
 
 [冰雪拼音](https://input.tansongchen.com)是一系列以普通話拼音為基礎的中文輸入方案，結合字音資訊、離散最佳化、頂功技術與使用習慣學習，提供自然、高效且個人化的輸入體驗。五套主方案為[冰雪四拼](https://input.tansongchen.com/snow4/)、[冰雪三拼](https://input.tansongchen.com/snow3/)、[冰雪一拼](https://input.tansongchen.com/snow1/)、[冰雪鍵道](https://input.tansongchen.com/snow-jiandao/)、[冰雪清韻](https://input.tansongchen.com/snow-qingyun/)；十套番外為[冰雪蘭拼、冰雪蘭道](docs/landao.md)、[冰雪鶴拼、冰雪鶴道](docs/hedao.md)、[冰雪蓮道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)、[冰雪竹道、冰雪竹拼](docs/zhu.md)、[冰雪柳道](docs/liudao.md)與[冰雪蟬道](docs/chandao.md)。
 
@@ -1962,7 +1962,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 > [!TIP]
 > **桌面端先記住 `Ctrl+F`：隨時查看目前方案的快捷鍵總表。**
 >
-> Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分組的[快捷鍵表](docs/desktop-shortcuts.md)；輸入過程中也能查看，再按一次隱藏。全部十一套方案支援；macOS 使用 Control（⌃）。各方案的大寫連字與結構略碼列在 `e`／`v` [鍵位圖](docs/keymaps.md)底部說明下方。各項操作見[快捷鍵說明](#快捷键)，安裝見[安裝包說明](docs/release.md)。
+> Windows、macOS 與 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分組的[快捷鍵表](docs/desktop-shortcuts.md)；輸入過程中也能查看，再按一次隱藏。全部十五套方案支援。macOS 使用 Control（⌃）。各方案的大寫連字與結構略碼列在 `e`／`v` [鍵位圖](docs/keymaps.md)底部說明下方。各項操作見[快捷鍵說明](#快捷键)，安裝見[安裝包說明](docs/release.md)。
 
 ### FINAL_M2_D2_CGX 21×26 雙拼
 
@@ -2398,7 +2398,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 竹系 v5.2 發布分為 9.344919。為統一各欄詞軌的參考值，本表用同一組 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 逐軌耗時複算，預設分為 9.346135，各費用倍率也採用此口徑。冰雪蟬道的 v7 沿用發布頁的 21×26 帶調軌權。
 
-CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；成員值與五軌成本見 reports 本輪新方案詳細表。
+CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q；每個費用倍率下經典鍵道／三拼的主分均值為 10，無調布局欄為形、調兩成員最終主分的算術平均。[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 缺同口徑 v7 資料，顯示「—」。CKT 5.2 沿用原四軌及各模式歸一化，不跨代作差；[v7 指標註釋](#zht-benchmark-metric-cktV61)說明計分方法，各方案得分與五軌成本見布局比較報告。
 
 #### 本表指標註釋（繁體中文）
 
@@ -2704,15 +2704,15 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-v52"></a>
 
-**[V]** v5.2 的具體定義見本行編號註釋。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。
+**[V]** [CKT v5.2 指標定義](#zht-benchmark-metric-cktV52)說明模型評分口徑。報告的逐軌複合儲存格以表前說明為準，不對運動／有效耗時／按鍵數這類複合值頒單一獎牌。
 
 #### 完整測評報告
 
-目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)。
+模型分數見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)，實際按鍵見[5500 字實測總榜](reports/5500字_生产方案键频总榜.md)。[五套雙拼逐鍵統計](reports/readme-5500-supplement.json)與[原十二方案複測](reports/5500字_当前生产方案复测.md)取自不同版本。
 
 ### 研究報告與稽核資料
 
-以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
+現行模型比較、分批實測和歷史報告分別列出。[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
 - [布局研究與目前採用對照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：布局的凍結設定、搜尋證據與本倉庫實作入口；[同列研究複現說明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)區分歷史 CKT v5.2／v5.1 搜尋與後續 v7 發布。
 - [目前七布局／十生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-233f2bcf01d9)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。

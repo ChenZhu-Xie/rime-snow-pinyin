@@ -208,6 +208,19 @@ test("两份 README 记录现行七份布局、带调对比与全量报告", () 
 		includes(readme, "docs/shenyun-final-m2-d2-cgx-keyboard-heat.svg");
 		includes(readme, "docs/shenyun-10aaf1dda23f-keyboard-heat.svg");
 		includes(readme, "七份生产布局（十套方案）");
+		for (const section of readme
+			.split(/^## (?:简体中文|English|繁體中文)\r?$/mu)
+			.slice(1)) {
+			includes(section, "](reports/5500字_生产方案键频总榜.md)");
+			includes(section, "](reports/readme-5500-supplement.json)");
+		}
+		for (const lang of ["zh", "en", "zht"]) {
+			for (const key of ["cktV52", "cktV61"]) {
+				assert.ok(
+					readme.split(`](#${lang}-benchmark-metric-${key})`).length >= 3,
+				);
+			}
+		}
 		includes(readme, "🥇 表示含首道在内的全场最优值（最多 9 列）");
 		includes(readme, "CKT v5.2");
 		includes(readme, "冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21");
