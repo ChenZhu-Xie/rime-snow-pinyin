@@ -40,6 +40,8 @@ deploy:
         assert: cand[1] and cand[1].text == "实践"
       - send: "yi"
         assert: cand[1] and cand[1].text == "一" and cand[2] and cand[2].text == "1"
+      - send: "yi2"
+        assert: commit == "1"
       - send: ";ffl"
         assert: cand[1] and cand[1].text == "吃法"
       - send: "btxk"

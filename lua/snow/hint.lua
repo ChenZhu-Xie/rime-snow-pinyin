@@ -49,11 +49,16 @@ function filter.func(translation, env)
     return
   end
   local fixed = env.fixed
+  local number_aliases
   local reverse_630 = env.reverse_630
   if env.dynamic_630 then
     -- O(1) 版本号比对：手动固顶／取消固顶 630 后，预览与标准码「630: ...」注释即时同步。
     local state = short_codes_store.resolve(env)
     fixed = state.hint_by_code
+    local id = env.engine.schema.schema_id
+    if id == "snow_zhudao" or id == "snow_zhupin" then
+      number_aliases = state.number_aliases
+    end
     reverse_630 = state.reverse_630
     env.fixed = fixed
     env.reverse_630 = reverse_630
@@ -65,9 +70,8 @@ function filter.func(translation, env)
     full_input = full_input .. shape_input
   end
   if rime_api.regex_match(full_input, env.shortcut_pattern) then
-    -- 竹拼「一」迁到声辅后，保留随字固定的数字次选，再显示五个声辅辅提示。
-    local after = env.engine.schema.schema_id == "snow_zhupin" and full_input == "yi"
-        and fixed[full_input] == "一" and 2 or 1
+    -- 竹系声辅字随附的数字保留次选，声辅辅提示顺延。
+    local after = number_aliases and number_aliases[full_input] and 2 or 1
     local index = 0
     for candidate in translation:iter() do
       yield(candidate)

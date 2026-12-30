@@ -17,6 +17,7 @@ local SHORT_CODE_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]?[aviuo]?$"
 ---@field sbb_by_code table<string, string>
 ---@field sbb_by_word table<string, string>
 ---@field hint_by_code table<string, string>
+---@field number_aliases table<string, boolean>
 ---@field reverse_630 table<string, string>
 ---@field removed_default_sbb table<string, boolean>
 
@@ -212,6 +213,8 @@ function M.resolve(env)
   local sbb_by_word = {}
   ---@type table<string, string>
   local hint_by_code = {}
+  ---@type table<string, boolean>
+  local number_aliases = {}
   ---@type table<string, string>
   local reverse_630 = {}
   ---@type table<string, string>
@@ -232,6 +235,9 @@ function M.resolve(env)
         end
         local word = resolve_first_word(default_words, overrides[code])
         if word then
+          if #code == 2 and word == default_first and default_words[2] and default_words[2]:match("^%d+$") then
+            number_aliases[code] = true
+          end
           local wlen = utf8.len(word)
           if #code >= 2 and #code <= 3 then
             hint_by_code[code] = word
@@ -274,6 +280,7 @@ function M.resolve(env)
     sbb_by_code = sbb_by_code,
     sbb_by_word = sbb_by_word,
     hint_by_code = hint_by_code,
+    number_aliases = number_aliases,
     reverse_630 = reverse_630,
     removed_default_sbb = removed_default_sbb,
   }

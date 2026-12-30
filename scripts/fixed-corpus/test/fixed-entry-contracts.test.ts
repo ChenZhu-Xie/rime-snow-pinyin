@@ -11,7 +11,9 @@ import { numeralReadings } from "../../lib/fixed-number-aliases";
 
 const read = (path: string) => readFileSync(rootPath(path), "utf8");
 const schemes = ALL_BENCHMARK_SCHEMES.filter((s) =>
-	["classic", "oc21", "rc26", "liandao", "huandao"].includes(s.soundLayout),
+	["classic", "oc21", "oc23", "rc26", "liandao", "huandao"].includes(
+		s.soundLayout,
+	),
 );
 const readings = new Map<string, string[]>();
 for (const line of read("snow_pinyin.dict.yaml").split(/\r?\n/u)) {
@@ -46,6 +48,14 @@ for (const scheme of schemes) {
 			const matches = rows.filter(([, ...words]) => words.includes(letter));
 			assert.equal(matches.length, 1, letter);
 			const [code, ...words] = matches[0];
+			if (scheme.soundLayout === "oc23") {
+				const offset = scheme.auxiliaryMode === "shape" ? 1 : 0;
+				assert.deepEqual(
+					words.slice(offset),
+					[letter.toUpperCase(), letter],
+					code,
+				);
+			}
 			assert.ok(
 				words.indexOf(letter.toUpperCase()) < words.indexOf(letter),
 				code,
@@ -82,6 +92,9 @@ for (const scheme of schemes) {
 			);
 			assert.equal(matches.length, 1, `${digit}`);
 			const [code] = matches[0];
+			if (scheme.soundLayout === "oc23") {
+				assert.deepEqual(matches[0].slice(1), [han, String(digit)], code);
+			}
 			assert.ok(
 				pronunciationCodes(scheme.id, han, [pinyin]).some(
 					(entry) => entry.code === code,
@@ -95,7 +108,7 @@ for (const scheme of schemes) {
 						(sound) =>
 							sound.startsWith(code) ||
 							code.startsWith(sound.slice(0, 2)) ||
-							(scheme.capacity === "21x21" &&
+							(["21x21", "23x23"].includes(scheme.capacity) &&
 								code.length === 2 &&
 								sound[0] === code[0] &&
 								/[aviuo]/u.test(code[1])),
