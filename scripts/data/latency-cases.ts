@@ -638,7 +638,7 @@ for (const [schema, prefix, continuation, fallback, commit] of [
 	["snow_hedao", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_hepin", "kyfq", "kyfqG", "rlzw", "人力资源管理"],
 	["snow_huandao", "pxfk", "pxfkG", "gfyx", "股份有限公司"],
-	["snow_chandao", ";xfs", ";xfsG", "gfyx", "股份有限公司"],
+	["snow_chandao", ";xfs", ";xfsG", "xwfb", "新闻发布会"],
 ]) {
 	LATENCY_CASES[schema].push(
 		{
