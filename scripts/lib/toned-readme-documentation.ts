@@ -204,19 +204,19 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 	}
 	markdown = markdown.replace(
 		/^新增生产方案\[冰雪鹮道\].*$/mu,
-		"六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
+		"十套现行双拼使用七份冻结布局，包括冰雪竹道／冰雪竹拼、冰雪柳道、冰雪蝉道、无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。",
 	);
 	markdown = markdown.replace(
-		/^四套双拼顶功方案分为两组：.*$/mu,
-		"六套双拼顶功方案覆盖四份布局：冰雪兰道／冰雪兰拼共用 10aaf1dda23f 21×21，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道分别使用带调 21×21、21×26，主码已含调，后置为纯形辅。schema_id 保持兼容。",
+		/^(?:四套双拼顶功方案分为两组|六套双拼顶功方案覆盖四份布局)：.*$/mu,
+		"十套双拼顶功方案覆盖七份布局。冰雪竹道／冰雪竹拼共用 cde16cd0e256 23×23，冰雪兰道／冰雪兰拼共用 10aaf1dda23f 21×21，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX 21×26（M=40、无飞键、无音节重码、无 630），每组分别用形辅、调辅；冰雪莲道、冰雪鹮道、冰雪柳道、冰雪蝉道分别使用带调 21×21、21×26、23×23、23×30，主码已含调，后置为纯形辅。schema_id 保持兼容。",
 	);
 	markdown = markdown.replace(
-		/^Four double-pinyin schemes.*$/mu,
-		"Six current double-pinyin schemes use four layouts: the untoned 10aaf1dda23f 21×21 and FINAL_M2_D2_CGX 21×26 each have shape/tone members; 冰雪莲道 and 冰雪鹮道 use tone-in-main 21×21 and 21×26 with shape-only completion. Layouts, policies and benchmark values follow the current frozen production configurations.",
+		/^(?:Four|Six current) double-pinyin schemes.*$/mu,
+		"Ten current double-pinyin schemes use seven layouts. The untoned cde16cd0e256 23×23, 10aaf1dda23f 21×21 and FINAL_M2_D2_CGX 21×26 each have shape/tone members; 冰雪莲道, 冰雪鹮道, 冰雪柳道 and 冰雪蝉道 use tone-in-main 21×21, 21×26, 23×23 and 23×30 with shape-only completion. Layouts, policies and benchmark values follow the current frozen production configurations.",
 	);
 	markdown = markdown.replace(
-		/^四套雙拼頂功方案.*$/mu,
-		"六套雙拼頂功方案使用四份布局：無調 10aaf1dda23f 21×21 與 FINAL_M2_D2_CGX 21×26 各有形輔／調輔成員；冰雪蓮道、冰雪鹮道為帶調 21×21、21×26，主碼內含聲調，後置純形輔。布局、輔序與 benchmark 依目前凍結生產配置更新。",
+		/^[四六]套雙拼頂功方案.*$/mu,
+		"十套雙拼頂功方案使用七份布局。無調 cde16cd0e256 23×23、 10aaf1dda23f 21×21 與 FINAL_M2_D2_CGX 21×26 各有形輔／調輔成員；冰雪蓮道、冰雪鹮道、冰雪柳道、冰雪蟬道為帶調 21×21、21×26、23×23、23×30，主碼內含聲調，後置純形輔。布局、輔序與 benchmark 依目前凍結生產配置更新。",
 	);
 	// 旧版公式留作历史解释，明确它们不是当前生产辅序。
 	markdown = markdown.replace(
@@ -237,7 +237,7 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 	);
 	markdown = markdown.replace(
 		/五布局／六布局追加报告/g,
-		"当前四布局／六生产方案与历史布局追加报告",
+		"当前七布局／十生产方案与历史布局追加报告",
 	);
 	const latestLink = `reports/shenyun-comparison.md#${currentBenchmarkAnchor(snapshot)}`;
 	markdown = markdown.replace(
@@ -271,15 +271,15 @@ export function updateTonedReadmeDocumentation(markdown: string) {
 		);
 	markdown = markdown.replace(
 		/下表以当前 RC26[^\n]*直接替代 README 历史表[^\n]*/gu,
-		`下表对照当前四份布局：FINAL_M2_D2_CGX 与 10aaf1dda23f 各代表形辅／调辅两个生产方案，另增冰雪莲道、冰雪鹮道两列，并保留 S005 与 B04 参考。新增 CKT v5.2、CKT 6.1 v7、成本敏感性、第三辅、耗时、选重与终局负载等维度；[当前完整追加报告](${latestLink})保留逐轨来源及定义。`,
+		`下表对照当前七份布局：cde16cd0e256、FINAL_M2_D2_CGX 与 10aaf1dda23f 各代表形辅／调辅两个生产方案，另列冰雪莲道、冰雪鹮道、冰雪柳道、冰雪蝉道，并保留 S005 与 B04 参考。新增 CKT v5.2、CKT 6.1 v7、成本敏感性、第三辅、耗时、选重与终局负载等维度；[当前完整追加报告](${latestLink})保留逐轨来源及定义。`,
 	);
 	markdown = markdown.replace(
 		/This table replaces[^\n]*historical[^\n]*/gu,
-		`The table compares four current layouts (six production schemes) and two references, adding toned columns and CKT v5.2 cost sensitivity, third auxiliaries, timing and terminal loads. See the [latest appended report](${latestLink}) for source data and definitions.`,
+		`The table compares seven current layouts (ten production schemes) and two references, adding toned columns and CKT v5.2 cost sensitivity, third auxiliaries, timing and terminal loads. See the [latest appended report](${latestLink}) for source data and definitions.`,
 	);
 	markdown = markdown.replace(
 		/下表以目前 RC26[^\n]*直接替代 README 歷史表[^\n]*/gu,
-		`下表對照目前四份布局／六套生產方案與兩個參考，新增兩個帶調欄、CKT v5.2、成本敏感性、第三輔、耗時及終局負載；[最新追加報告](${latestLink})保留逐軌來源與定義。`,
+		`下表對照目前七份布局／十套生產方案與兩個參考，包含四個帶調欄、CKT v5.2、成本敏感性、第三輔、耗時及終局負載；[最新追加報告](${latestLink})保留逐軌來源與定義。`,
 	);
 	markdown = markdown.replace(
 		/These four artifacts are the complete current result/gu,

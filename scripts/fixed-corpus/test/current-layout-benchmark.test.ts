@@ -111,6 +111,8 @@ test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => 
 	for (const [scheme, path] of [
 		["Liandao", "config/snow-jiandao-toned-mapping.json"],
 		["Huandao", "config/snow-huandao-mapping.json"],
+		["Chandao", "config/snow-chandao-mapping.json"],
+		["Liudao", "config/snow-liudao-mapping.json"],
 	]) {
 		const config = JSON.parse(readFileSync(rootPath(path), "utf8"));
 		assert.equal(snapshot.layoutIds[scheme], config.id);
@@ -124,6 +126,9 @@ test("当前 benchmark 冻结实际生产布局、五辅语义与辅序", () => 
 
 test("v5.2 在每轨同时缩放候选和参考的认知成本", () => {
 	const expected = {
+		Chandao: 8.486449216691025,
+		Liudao: 9.040715199096015,
+		Zhu: 9.346134669482174,
 		RC26: 9.105623130577985,
 		OC21: 9.579657693775648,
 		Liandao: 9.247780460487856,
@@ -155,7 +160,7 @@ test("当前总览从本代 v4 轨和音节域汇总，不继承旧兰系标量�
 	const frozen = JSON.parse(
 		readFileSync(rootPath("reports/shenyun-comparison.json"), "utf8"),
 	);
-	for (const scheme of ["RC26", "OC21", "S005", "B04"]) {
+	for (const scheme of ["RC26", "OC21", "Zhu", "S005", "B04"]) {
 		assert.equal(
 			frozen.metrics.common399CollisionExcess[scheme],
 			399 - frozen.metrics.common399UniqueCodes[scheme],
@@ -186,8 +191,10 @@ test("当前总览从本代 v4 轨和音节域汇总，不继承旧兰系标量�
 	);
 	assert.notEqual(
 		frozen.metrics.aggregateSelectionRate.OC21,
-		frozen.comparisonHistory.at(-2).snapshot.metrics.aggregateSelectionRate
-			.OC21,
+		frozen.comparisonHistory.findLast(
+			(entry: { layoutIds: { OC21: string } }) =>
+				entry.layoutIds.OC21 === "UED-3158ce08b5bc",
+		).snapshot.metrics.aggregateSelectionRate.OC21,
 	);
 });
 
@@ -235,6 +242,9 @@ test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不
 		)!;
 		assert.equal(tables.length, 3);
 		for (const table of tables) {
+			assert.match(table, /冰雪竹道／冰雪竹拼 cde16cd0e256/u);
+			assert.match(table, /冰雪蝉道 T2330-COL10-M11-D1-RP75/u);
+			assert.match(table, /冰雪柳道 T2323-WSX5P-G9-M14-D1/u);
 			assert.match(table, /冰雪莲道 T2121-WSX4-G8-M15-NV-QR/u);
 			assert.match(table, /冰雪鹮道 T2126-QAZ7-M15-RP34-ER/u);
 			assert.match(table, /CKT v5\.2/u);
@@ -252,7 +262,7 @@ test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不
 			assert.match(table, /🥇/u);
 			assert.match(table, /🔷/u);
 			for (const row of table.trim().split("\n"))
-				assert.equal(row.split("|").length, 10);
+				assert.equal(row.split("|").length, 13);
 		}
 		assert.ok(!source.includes("`undefined`"));
 		assert.equal(source.split("docs/liandao-keyboard-heat.svg").length - 1, 3);
@@ -260,7 +270,7 @@ test("六张 README benchmark 表覆盖新布局、v5.2 与 v7，覆盖更新不
 	}
 });
 
-test("当前六列参与 v5.2 四档成本、逐轨耗时与终局负载", () => {
+test("当前九列参与 v5.2 四档成本、逐轨耗时与终局负载", () => {
 	for (const scheme of Object.keys(snapshot.layoutIds))
 		for (const key of [
 			"cktV52",
@@ -277,7 +287,7 @@ test("当前六列参与 v5.2 四档成本、逐轨耗时与终局负载", () =>
 				Number.isFinite(snapshot.metrics[key][scheme]),
 				`${key}/${scheme}`,
 			);
-	for (const scheme of ["RC26", "OC21", "S005", "B04"])
+	for (const scheme of ["RC26", "OC21", "Zhu", "S005", "B04"])
 		assert.deepEqual(Object.keys(snapshot.details[scheme].v52), [
 			"keytao",
 			"sanpin",
@@ -459,7 +469,17 @@ test("两份带调连续双拼键频图逐键等于页面冻结日常文稿", ()
 });
 
 test("生产报告保留历史原始快照与整组数据，只勘误展示定义及奖牌", () => {
-	const expected = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"];
+	const expected = [
+		"Chandao",
+		"Liudao",
+		"Zhu",
+		"RC26",
+		"OC21",
+		"S005",
+		"B04",
+		"Liandao",
+		"Huandao",
+	];
 	assert.deepEqual(Object.keys(snapshot.layoutIds), expected);
 	assert.equal("legacyDetails" in snapshot, false);
 	assert.equal("currentLayoutComparisons" in snapshot, false);
@@ -575,10 +595,10 @@ test("码位与音节数不能混排；记忆账本不同的带调值不获跨�
 		"common399AffectedSyllables",
 	]) {
 		const row = find(key);
-		assert.doesNotMatch(row[1] + row[2], /★|🔷|🔹|🥇/, key);
-		assert.match(row[3], /★★ 🔷 🥇/, key);
+		assert.doesNotMatch(row.slice(1, 5).join(""), /★|🔷|🔹|🥇/, key);
+		assert.match(row[6], /★★ 🔷 🥇/, key);
 	}
-	assert.match(find("common399UniqueCodes")[6], /399 \/ 100\.000% 🥇/);
+	assert.match(find("common399UniqueCodes")[9], /399 \/ 100\.000% 🥇/);
 	// 独立扰动显示计数，验证排名取比例字段而非较大的计数。
 	const varied = structuredClone(snapshot);
 	varied.metrics.common399UniqueCodes.RC26 = 300;
@@ -653,4 +673,30 @@ test("报告逐轨率按原值排名，不把舍入后相同的百分数误判�
 	assert.match(row[3], /0\.100%.*🔷 🥇/);
 	assert.match(row[4], /0\.100%.*🔹/);
 	assert.doesNotMatch(row[4], /🥇|🔷/);
+});
+
+test("扩列沿用原六列的冻结值，新增布局按可比范围参评", () => {
+	const previous = snapshot.comparisonHistory.at(-1).snapshot;
+	assert.equal(Object.keys(previous.layoutIds).length, 6);
+	for (const scheme of Object.keys(previous.layoutIds))
+		for (const key of Object.keys(previous.metrics))
+			assert.deepEqual(
+				snapshot.metrics[key][scheme],
+				previous.metrics[key][scheme],
+				key + "/" + scheme,
+			);
+	assert.equal(snapshot.details.Zhu.publishedV52.score, 9.344919148720038);
+	assert.equal(snapshot.metrics.common399UniqueCodes.Zhu, 388);
+	assert.equal(snapshot.metrics.staticVacancies.Chandao, 64);
+	assert.equal(snapshot.metrics.staticVacancies.Liudao, 31);
+	const overview = renderCurrentOverview(snapshot, readmeBenchmarkRows, "zh");
+	for (const count of [4, 8, 9])
+		assert.ok(overview.includes(`最多 ${count} 列`));
+	const cells = overview
+		.split("\n")
+		.find((line) => line.includes("metric-cktV61)"))!
+		.split("|");
+	assert.match(cells[4], /8\.083844.*🔷 🥇/u);
+	assert.doesNotMatch(cells[4] + cells[5], /★/u);
+	assert.match(cells[6], /9\.280927.*★/u);
 });

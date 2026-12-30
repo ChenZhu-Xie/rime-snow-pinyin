@@ -539,7 +539,7 @@ ${shortcutSummary("zh")}
 
 ### 现行双拼与原键道 S005、首道 B04 benchmark
 
-下表使用当前四份生产布局的冻结数据，并以原键道 S005、首道 B04 作为外部参照。
+下表使用当前七份生产布局（十套方案）的冻结数据，并以原键道 S005、首道 B04 作为外部参照。
 
 ${zhBenchmarkLegend}
 
@@ -654,7 +654,7 @@ ${shortcutSummary("en")}
 
 ### Current double-pinyin layouts versus KeyTao S005 and Shoudao B04
 
-This table uses frozen data for the four current production layouts, with KeyTao S005 and Shoudao B04 as external controls.
+This table uses frozen data for the seven current production layouts (ten schemes), with KeyTao S005 and Shoudao B04 as external controls.
 
 ${enBenchmarkLegend}
 
@@ -769,7 +769,7 @@ ${shortcutSummary("zht")}
 
 ### 現行雙拼與原鍵道 S005、首道 B04 benchmark
 
-下表使用目前四份生產布局的凍結資料，並以原鍵道 S005、首道 B04 作為外部參照。
+下表使用目前七份生產布局（十套方案）的凍結資料，並以原鍵道 S005、首道 B04 作為外部參照。
 
 ${zhtBenchmarkLegend}
 

@@ -15,17 +15,21 @@ const data = loadCurrentV7();
 const near = (a: number, b: number) =>
 	assert.ok(Math.abs(a - b) < 1e-10, `${a} != ${b}`);
 
-test("v7 绑定现行八套方案、辅序和键域轨权，保留缺测参考", () => {
+test("v7 绑定现行十二套方案、辅序和键域轨权，保留缺测参考", () => {
 	validateCurrentV7(data, currentLayoutIds);
 	const contract = JSON.parse(
 		readFileSync(rootPath("scripts/data/ckt61-contract.json"), "utf8"),
 	);
-	assert.equal(Object.keys(data.members).length, 8);
+	assert.equal(Object.keys(data.members).length, 12);
+	// R11 的 23×23 两组沿用相应 21×21 的冻结轨权。
 	for (const [id, member] of Object.entries(data.members)) {
 		const scheme = ALL_BENCHMARK_SCHEMES.find((scheme) => scheme.id === id)!;
 		assert.equal(member.schema, scheme.schemaId);
 		assert.equal(member.policy, scheme.auxiliaryOrder);
-		assert.deepEqual(member.q, contract.profiles[member.profile].q);
+		assert.deepEqual(
+			member.q,
+			contract.profiles[member.profile.replace("23x23-", "21x21-")].q,
+		);
 		assert.deepEqual(
 			member.tracks.map((track) => track.tasks),
 			[6244, 132695, 72926, 77672, 77263],

@@ -25,6 +25,9 @@ export type BenchmarkRow = readonly [
 ];
 
 export const currentLayoutIds = {
+	Chandao: "T2330-COL10-M11-D1-RP75",
+	Liudao: "T2323-WSX5P-G9-M14-D1",
+	Zhu: "cde16cd0e256",
 	RC26: "FINAL_M2_D2_CGX",
 	OC21: "10aaf1dda23f",
 	S005: "S005",
@@ -34,6 +37,9 @@ export const currentLayoutIds = {
 } as const;
 
 export const currentLayoutLabels: Record<string, string> = {
+	Chandao: "冰雪蝉道 T2330-COL10-M11-D1-RP75 23×30",
+	Liudao: "冰雪柳道 T2323-WSX5P-G9-M14-D1 23×23",
+	Zhu: "冰雪竹道／冰雪竹拼 cde16cd0e256 23×23",
 	RC26: "FINAL_M2_D2_CGX 21×26",
 	OC21: "10aaf1dda23f 21×21",
 	S005: "原键道 S005",
@@ -42,12 +48,13 @@ export const currentLayoutLabels: Record<string, string> = {
 	Huandao: "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26",
 };
 
+const tonedSchemes = ["Huandao", "Liandao", "Chandao", "Liudao"];
+const isToned = (scheme: string) => tonedSchemes.includes(scheme);
+
 export function orderCurrentSchemes(schemes: readonly string[]) {
-	const middle = schemes.filter((s) => s !== "Huandao" && s !== "Liandao");
 	return [
-		...(schemes.includes("Huandao") ? ["Huandao"] : []),
-		...(schemes.includes("Liandao") ? ["Liandao"] : []),
-		...middle,
+		...tonedSchemes.filter((s) => schemes.includes(s)),
+		...schemes.filter((s) => !isToned(s)),
 	];
 }
 
@@ -329,7 +336,7 @@ export function buildCurrentBenchmark(
 			!onlySchemes.includes(scheme as keyof typeof currentLayoutIds)
 		)
 			continue;
-		const toned = scheme === "Liandao" || scheme === "Huandao";
+		const toned = isToned(scheme);
 		const entry = payload.entries.find((entry: any) => entry.id === id);
 		const tone =
 			payload.toned?.[id] ??
@@ -458,7 +465,7 @@ export function buildCurrentBenchmark(
 				nativeErgonomics: tone.ergonomics,
 			};
 		} else {
-			if (scheme === "RC26" || scheme === "OC21") {
+			if (scheme === "RC26" || scheme === "OC21" || scheme === "Zhu") {
 				for (const version of [3, 4, 5, 51])
 					put(`cktV${version}`, scheme, production[`replayedCktV${version}`]);
 			}
@@ -569,7 +576,23 @@ export function buildCurrentBenchmark(
 		if (modes) {
 			const expected = scheme === "S005" ? 10 : v52.v52.score;
 			const actual = normalizedCostScore(modes, payload.cktV52.references.v52);
-			if (Math.abs(expected - actual) > 1e-9)
+			if (scheme === "Zhu") {
+				// R11 竹系发布分使用的词轨分母与页面公共参考不同。校验原分，比较时统一按公共参考复算。
+				const published = v52.v52.trackScores;
+				const score = (
+					Object.values(published) as Record<string, number>[]
+				).reduce(
+					(n, tracks) =>
+						n + kinds.reduce((sum, k) => sum + weights[k] * tracks[k] ** 4, 0),
+					0,
+				);
+				if (Math.abs((score / 12) ** 0.25 - expected) > 1e-9)
+					throw new Error("竹系发布分与逐轨分不一致");
+				details[scheme].publishedV52 = {
+					score: expected,
+					trackScores: published,
+				};
+			} else if (Math.abs(expected - actual) > 1e-9)
 				throw new Error(
 					`${id} CKT v5.2 逐轨归一化不一致：${actual} != ${expected}`,
 				);
@@ -587,7 +610,21 @@ export function buildCurrentBenchmark(
 			for (const [field, value] of Object.entries(aggregate!))
 				put(`v52${field[0].toUpperCase()}${field.slice(1)}`, scheme, value);
 			details[scheme].v52 = modes;
-			details[scheme].v52Scores = v52?.v52.trackScores;
+			details[scheme].v52Scores =
+				scheme === "Zhu"
+					? Object.fromEntries(
+							Object.entries(modes).map(([mode, tracks]: [string, any]) => [
+								mode,
+								Object.fromEntries(
+									kinds.map((k) => [
+										k,
+										(10 * tracks[k].effectiveMs) /
+											payload.cktV52.references.v52[mode][k].effectiveMs,
+									]),
+								),
+							]),
+						)
+					: v52?.v52.trackScores;
 		}
 		const ergonomic = toned
 			? tonedTerminalErgonomics(tone, payload)
@@ -650,6 +687,9 @@ export function buildCurrentBenchmark(
 		"config/shenyun-21x21-mapping.json",
 		"config/snow-jiandao-toned-mapping.json",
 		"config/snow-huandao-mapping.json",
+		"config/snow-chandao-mapping.json",
+		"config/snow-liudao-mapping.json",
+		"config/shenyun-23x23-mapping.json",
 	];
 	const inputs = Object.fromEntries(
 		mappingFiles.map((file) => [file, hash(readFileSync(rootPath(file)))]),
@@ -997,7 +1037,9 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 // 旧总览的八轨汇总沿用 v4，不得混入含第三辅的 v5.2 汇总。
 // 从当前逐轨原值推导，避免迁移布局后继承上一代总览的标量。
 function synchronizeDerivedBenchmarkMetrics(snapshot: BenchmarkSnapshot) {
-	for (const scheme of ["RC26", "OC21", "S005", "B04"]) {
+	for (const scheme of Object.keys(snapshot.layoutIds).filter(
+		(s) => !isToned(s),
+	)) {
 		const put = (key: string, value: number) => {
 			const previous = snapshot.metrics[key]?.[scheme];
 			if (typeof previous !== "number" || Math.abs(previous - value) > 1e-12)
@@ -1098,11 +1140,7 @@ export function formatCurrentMetric(
 	const value = snapshot.metrics[key]?.[scheme];
 	if (value === null || value === undefined) {
 		let label = "—";
-		if (
-			key.startsWith("native") &&
-			scheme !== "Liandao" &&
-			scheme !== "Huandao"
-		)
+		if (key.startsWith("native") && !isToned(scheme))
 			label = { zh: "不适用", en: "N/A", zht: "不適用" }[language];
 		else if (key.startsWith("v52PointOptimal"))
 			label = {
@@ -1112,7 +1150,7 @@ export function formatCurrentMetric(
 			}[language];
 		return `${label}[^${language}-benchmark-missing]`;
 	}
-	const toned = scheme === "Liandao" || scheme === "Huandao";
+	const toned = isToned(scheme);
 	let text: string;
 	if (typeof value === "string") text = value;
 	else if (format === "flying" || format === "disorder")
@@ -1140,11 +1178,10 @@ export function decorateCurrentValues(
 	const valid = values.filter(
 		(value) => value.score !== null && Number.isFinite(value.score),
 	);
-	const toned = (scheme: string) =>
-		scheme === "Liandao" || scheme === "Huandao";
+
 	const best = Math.min(...valid.map((value) => value.score!));
 	const diamondPool = valid.filter((value) => value.scheme !== "B04");
-	const starPool = diamondPool.filter((value) => !toned(value.scheme));
+	const starPool = diamondPool.filter((value) => !isToned(value.scheme));
 	return values.map((value) => {
 		if (value.score === null || !Number.isFinite(value.score))
 			return value.display;
@@ -1169,11 +1206,17 @@ export function decorateCurrentValues(
 	});
 }
 
-export function benchmarkRankingLegend(language: BenchmarkLanguage) {
+export function benchmarkRankingLegend(
+	language: BenchmarkLanguage,
+	schemes = Object.keys(currentLayoutIds),
+) {
+	const diamonds = schemes.filter((s) => s !== "B04");
+	const stars = diamonds.filter((s) => !isToned(s));
+
 	return {
-		zh: "★★／★：无调方案中除首道 B04 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最优值。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。",
-		en: "★★/★: first/second among untoned layouts except B04. 🔷/🔹: first/second among comparable layouts except B04. 🥇: best comparable valid value including B04. Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.",
-		zht: "★★／★：無調方案中除首道 B04 外的第一／第二名；🔷／🔹：除首道外可比方案的第一／第二名；🥇：所有可比有效值（含首道）的最優值。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。",
+		zh: `★★／★：无调方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最优值（最多 ${schemes.length} 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
+		en: `★★/★: first/second among untoned layouts except B04 (up to ${stars.length} columns). 🔷/🔹: first/second among comparable layouts except B04 (up to ${diamonds.length} columns). 🥇: best comparable valid value including B04 (up to ${schemes.length} columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
+		zht: `★★／★：無調方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最優值（最多 ${schemes.length} 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
 	}[language];
 }
 
@@ -1198,7 +1241,7 @@ function rankedMetricCells(
 			const value = snapshot.metrics[key]?.[scheme];
 			// 两种记忆账本与两种音节域不构成同一排名总体。
 			const incomparableToned =
-				(scheme === "Liandao" || scheme === "Huandao") &&
+				isToned(scheme) &&
 				[
 					"M-R2",
 					"common399UniqueCodes",
@@ -1264,7 +1307,7 @@ export function renderCurrentOverview(
 	snapshot: BenchmarkSnapshot,
 	rows: readonly BenchmarkRow[],
 	language: BenchmarkLanguage,
-	schemes = ["RC26", "OC21", "S005", "B04", "Liandao", "Huandao"],
+	schemes = Object.keys(snapshot.layoutIds),
 	layoutLabels = currentLayoutLabels,
 ): string {
 	schemes = orderCurrentSchemes(schemes);
@@ -1276,6 +1319,8 @@ export function renderCurrentOverview(
 	const allRows = [...rows, ...additionalBenchmarkRows].filter(
 		([key]) => snapshot.metrics[key],
 	);
+	const publishedZhu = snapshot.details?.Zhu?.publishedV52?.score.toFixed(6);
+	const commonZhu = snapshot.metrics.cktV52?.Zhu?.toFixed(6);
 	const lines = [
 		table(
 			[
@@ -1283,9 +1328,7 @@ export function renderCurrentOverview(
 				...schemes.map(
 					(scheme) =>
 						layoutLabels[scheme] +
-						(scheme === "Liandao" || scheme === "Huandao"
-							? `[^${language}-benchmark-toned]`
-							: ""),
+						(isToned(scheme) ? `[^${language}-benchmark-toned]` : ""),
 				),
 				headers[1],
 			],
@@ -1302,7 +1345,14 @@ export function renderCurrentOverview(
 				better[language],
 			]),
 		),
-		benchmarkRankingLegend(language),
+		benchmarkRankingLegend(language, schemes),
+		publishedZhu
+			? {
+					zh: `竹系 v5.2 发布分为 ${publishedZhu}。为统一各列词轨的参考值，本表用同一组 S005 逐轨耗时复算，默认分为 ${commonZhu}，各费用倍率也采用该口径。冰雪蝉道的 v7 沿用发布页的 21×26 带调轨权。`,
+					en: `The published v5.2 score for the bamboo pair is ${publishedZhu}. Using the same S005 track times across columns gives ${commonZhu} at default cost. All multipliers use this common reference. 冰雪蝉道 uses the published 21×26 toned track weights for v7.`,
+					zht: `竹系 v5.2 發布分為 ${publishedZhu}。為統一各欄詞軌的參考值，本表用同一組 S005 逐軌耗時複算，預設分為 ${commonZhu}，各費用倍率也採用此口徑。冰雪蟬道的 v7 沿用發布頁的 21×26 帶調軌權。`,
+				}[language]
+			: "",
 		snapshot.metrics.cktV61
 			? {
 					zh: "CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻结 q；每一费用倍率下经典键道／三拼的主分均值为 10，无调布局列为形、调两成员最终主分的算术平均。首道 B04 缺少同口径 v7 数据，显示「—」。CKT 5.2 沿用原四轨及各模式归一化，两代分数不作差；方案成员值与五轨成本见 reports 的本轮新方案详细表。",
@@ -1358,7 +1408,7 @@ export function table(headers: string[], rows: string[][]) {
 		schemeOf(header) ? [index] : [],
 	);
 	const schemes = indices.map((index) => schemeOf(headers[index])!);
-	if (schemes.includes("Huandao") || schemes.includes("Liandao")) {
+	if (schemes.some(isToned)) {
 		const order = orderCurrentSchemes(schemes).map(
 			(scheme) => indices[schemes.indexOf(scheme)],
 		);
@@ -1496,6 +1546,9 @@ export function validateProductionContracts(snapshot: BenchmarkSnapshot) {
 		OC21: ["12/231/23", "12/213/21"],
 		Liandao: ["21/231/41"],
 		Huandao: ["21/12/42"],
+		Chandao: ["21/21/13"],
+		Liudao: ["21/231/41"],
+		Zhu: ["12/231/23", "12/213/41"],
 	};
 	for (const [scheme, orders] of Object.entries(expected)) {
 		const contract = snapshot.contracts[scheme];
@@ -1522,8 +1575,8 @@ export function renderCurrentReport(
 	const sections = [
 		`<!-- current-layout-benchmark:${identity} -->`,
 		`<a id="${currentBenchmarkAnchor(snapshot)}"></a>`,
-		`## 2026-12-09 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
-		"上文保留迁移前方案的整组表格及原始数值，仅校正展示定义和奖牌；本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪莲道与冰雪鹮道分别使用现行带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史原文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
+		`## ${snapshot.date} 新生产布局整组追加比较（CKT 5.2 与 CKT 6.1 v7）`,
+		"上文保留迁移前方案的整组表格及原始数值，仅校正展示定义和奖牌；本节追加迁移后生产方案的完整比较。冰雪兰道／冰雪兰拼共用 10aaf1dda23f，冰雪鹤道／冰雪鹤拼共用 FINAL_M2_D2_CGX，冰雪竹道／冰雪竹拼共用 cde16cd0e256，冰雪莲道、冰雪鹮道、冰雪蝉道和冰雪柳道各用一份带调布局。各列共用冻结语料及错误模型；S005 在 v5.2 使用页面归一化参考辅序，B04 为外部对照。历史原文与原始快照保存在 JSON 的 comparisonHistory，当前表仍由顶层快照生成。",
 		`来源为用户指定的 a7_CKT_R11.html，基准页面 SHA-256：\`${snapshot.sourceSha256}\`。机器可读当前快照保存在 [shenyun-comparison.json](shenyun-comparison.json)，包括输入摘要、定义、参考轨、辅序与各轨原始测值；单独迁移的列以 sourcesByScheme 的页面摘要为准，其他列保留原始复算。`,
 		`本节兰系全部表格采用 \`${snapshot.layoutIds.OC21}\`，对应页面 SHA-256：\`${snapshot.sourcesByScheme?.OC21?.sourceSha256 ?? snapshot.sourceSha256}\`。总览的三项八轨汇总率按当前 CKT v4 逐轨原值及 1:3:1:1 词长权重重算；v5.2 的第三辅与选重率另列，不能混用。上文 UED 表组属于历史快照。`,
 		"### 布局与生产合同",
@@ -1533,7 +1586,7 @@ export function renderCurrentReport(
 				[
 					"声调与后置辅码",
 					...schemes.map((s) =>
-						s === "Liandao" || s === "Huandao"
+						isToned(s)
 							? "主码带调＋纯形辅[^zh-benchmark-toned]"
 							: "无调主码＋形／调辅系综",
 					),
@@ -1569,7 +1622,7 @@ export function renderCurrentReport(
 					...schemes.map((s) => {
 						const t = snapshot.details[s].v52?.[mode]?.[kind];
 						return t
-							? `${t.motorUpperMs.toFixed(3)} / ${t.effectiveMs.toFixed(3)} / ${t.meanKeys.toFixed(6)}${s === "Liandao" || s === "Huandao" ? "[^zh-benchmark-toned]" : ""}`
+							? `${t.motorUpperMs.toFixed(3)} / ${t.effectiveMs.toFixed(3)} / ${t.meanKeys.toFixed(6)}${isToned(s) ? "[^zh-benchmark-toned]" : ""}`
 							: "—[^zh-benchmark-missing]";
 					}),
 				]),
@@ -1610,7 +1663,7 @@ export function renderCurrentReport(
 					kind,
 					...schemes.map((s) => {
 						const t = snapshot.details[s].adaptedV4[mode][kind];
-						return `${t.motorUpperMs.toFixed(3)} / ${[t.firstAuxRate, t.secondAuxRate, t.selectionRate].map((n) => `${(100 * n).toFixed(3)}%`).join(" / ")}${s === "Liandao" || s === "Huandao" ? "[^zh-benchmark-toned]" : ""}`;
+						return `${t.motorUpperMs.toFixed(3)} / ${[t.firstAuxRate, t.secondAuxRate, t.selectionRate].map((n) => `${(100 * n).toFixed(3)}%`).join(" / ")}${isToned(s) ? "[^zh-benchmark-toned]" : ""}`;
 					}),
 				]),
 			),
@@ -1623,7 +1676,7 @@ export function renderCurrentReport(
 	const modes = ["keytao", "sanpin"];
 	const audits = snapshot.v4Audits;
 	const percent = (n: number) => `${(100 * n).toFixed(3)}%`;
-	const isToned = (s: string) => s === "Liandao" || s === "Huandao";
+
 	const note = (s: string) => (isToned(s) ? "[^zh-benchmark-toned]" : "");
 	const headers = [
 		"编码轨",
@@ -1756,7 +1809,7 @@ function decorateReportPercentTables(
 					const display = cells[indices[index]]
 						.replace(/\*\*|★|🔷|🔹|🥇/gu, "")
 						.trim();
-					const toned = scheme === "Huandao" || scheme === "Liandao";
+					const toned = isToned(scheme);
 					// 显示百分数已舍入，不能用于并列判定；读取本轮冻结原值。
 					const score = toned
 						? snapshot.details[scheme].adaptedV4[mode][kind][

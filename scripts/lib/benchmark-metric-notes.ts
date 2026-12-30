@@ -176,9 +176,9 @@ const definitions: Record<string, readonly [string, string, string]> = {
 		"無調採用 Common399 的 399 個音節，帶調採用 1407 個合法帶調音節；這是被編碼對象的數量，不是鍵域容量，不單獨判優。",
 	],
 	staticVacancies: [
-		"空码＝两键键域容量−已占用码位 U。显示「空码数／容量（空码率）」；当前冰雪鹮道为 31/546（21×26，5.678%），冰雪莲道为 15/441（21×21，3.401%），不是除以 1407。空码可留作快捷入口，但同域重码增加也会腾出空码，故不笼统判大／小优劣，不颁奖。研究音节域不同于实际系统词典，不等于运行时声声空桶。",
-		"Vacancies = two-key capacity − occupied buckets U. Shown as empty/capacity (empty rate): current Huandao 31/546 (21×26, 5.678%), Liandao 15/441 (21×21, 3.401%), not /1407. Empty slots may host shortcuts, but collisions can also create vacancies; no monotonic quality ranking or awards. Research inventory differs from the runtime dictionary and onset-onset vacant buckets.",
-		"空碼＝兩鍵鍵域容量−已占用碼位 U。顯示「空碼數／容量（空碼率）」；目前冰雪鹮道為 31/546（21×26，5.678%），冰雪蓮道為 15/441（21×21，3.401%），不是除以 1407。空碼可留作快捷入口，但同域重碼增加也會騰出空碼，故不籠統判大／小優劣，不頒獎。研究音節域不同於實際系統詞典，不等於執行時聲聲空桶。",
+		"空码＝两键键域容量−已占用码位 U。显示「空码数／容量（空码率）」；分母按布局取声母键数乘韵母键数，例如 23×30 为 690，23×23 为 529。空码可留作快捷入口，但同域重码增加也会腾出空码，故不笼统判大／小优劣，不颁奖。研究音节域不同于实际系统词典，不等于运行时声声空桶。",
+		"Vacancies = two-key capacity − occupied buckets U. Shown as empty/capacity (empty rate): capacity is the product of initial and final key counts, e.g. 690 for 23×30 and 529 for 23×23. Empty slots may host shortcuts, but collisions can also create vacancies; no monotonic quality ranking or awards. Research inventory differs from the runtime dictionary and onset-onset vacant buckets.",
+		"空碼＝兩鍵鍵域容量−已占用碼位 U。顯示「空碼數／容量（空碼率）」；分母按布局取聲母鍵數乘韻母鍵數，例如 23×30 為 690，23×23 為 529。空碼可留作快捷入口，但同域重碼增加也會騰出空碼，故不籠統判大／小優劣，不頒獎。研究音節域不同於實際系統詞典，不等於執行時聲聲空桶。",
 	],
 	cktV61: [
 		"修正后的 CKT 6.1 v7 使用单字、二／三／四／五字以上词五轨及按键域冻结的 q；每档认知倍率下，经典冰雪键道／冰雪三拼主分均值为 10。无调布局列取形、调两成员最终主分算术平均。B04 缺测；不与 v5.2 作差。",
