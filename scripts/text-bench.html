@@ -137,6 +137,28 @@
       font-size: 13px;
       color: #536c7c;
       background: #f5f8fa;
+      padding: 0;
+    }
+    th button {
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      white-space: nowrap;
+    }
+    th button::after {
+      content: " ↕";
+      color: #52697a;
+    }
+    th[aria-sort="ascending"] button::after {
+      content: " ↑";
+    }
+    th[aria-sort="descending"] button::after {
+      content: " ↓";
     }
     td:first-child,
     th:first-child {
@@ -358,8 +380,52 @@
       box.onchange = update;
     }
     update();
+    const scoreBody = document.querySelector("#score tbody"),
+      scoreHeaders = [...document.querySelectorAll("#score th")],
+      scoreValues = new WeakMap();
+    let sortColumn = -1,
+      sortDirection = 1;
+    scoreHeaders.forEach((th, column) => {
+      const title = th.textContent;
+      th.textContent = "";
+      th.scope = "col";
+      const button = node(th, "button", title);
+      button.type = "button";
+      button.title = "点击升序排列，再点倒排";
+      button.onclick = () => {
+        sortDirection = sortColumn === column ? -sortDirection : 1;
+        sortColumn = column;
+        sortScores();
+      };
+    });
+    function sortScores() {
+      if (sortColumn < 0) return;
+      scoreHeaders.forEach((th, column) => {
+        if (column === sortColumn)
+          th.setAttribute("aria-sort", sortDirection === 1 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      const rows = [...scoreBody.rows];
+      rows.sort((a, b) => {
+        const left = [scoreValues.get(a)[sortColumn]].flat(),
+          right = [scoreValues.get(b)[sortColumn]].flat();
+        // 缺失值始终置后；组合计数按从左到右逐项比较。
+        for (let i = 0; i < left.length; i++) {
+          const x = left[i], y = right[i];
+          if (x == null || y == null) {
+            if (x != null) return -1;
+            if (y != null) return 1;
+            continue;
+          }
+          const order = typeof x === "string" ? x.localeCompare(y, "zh-CN") : x - y;
+          if (order) return order * sortDirection;
+        }
+        return 0;
+      });
+      scoreBody.append(...rows);
+    }
     function render(partial = false) {
-      const body = document.querySelector("tbody");
+      const body = scoreBody;
       body.replaceChildren();
       $("warn").textContent = "";
       for (const r of data.scores) {
@@ -367,6 +433,21 @@
           a = r.ours,
           b = r.xiaozhu, c = r.konstantin;
         if (!c) throw Error("请重启赛文服务以使用新版计费");
+        scoreValues.set(tr, [
+          r.name,
+          r.continuous.mean,
+          a.mean,
+          b.mean,
+          c.mean,
+          [a.keys, a.characters],
+          [b.keys, b.characters],
+          [c.keys, c.characters],
+          r.selections,
+          b.removed,
+          a.shifts,
+          r.audit?.eligible ? [r.audit.live, r.audit.eligible] : null,
+          r.audit?.fresh != null ? [r.audit.fresh, r.audit.cached, r.audit.frozen] : null,
+        ]);
         for (const x of [
           r.name,
           r.continuous.mean?.toFixed(4) ?? "—",
@@ -390,6 +471,7 @@
           $("warn").textContent +=
             r.name + " 缺字 " + r.missing.join("") + "，仅列已知按键。 ";
       }
+      sortScores();
       $("model").textContent = data.model ?? $("strategy").selectedOptions[0].text;
       $("output").hidden = false;
       $("score").nextElementSibling.hidden = partial;
