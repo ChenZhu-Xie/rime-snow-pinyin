@@ -282,50 +282,62 @@ function escapeXml(value: string) {
 		.replaceAll('"', "&quot;");
 }
 
-const huandaoSource = JSON.parse(
-	readFileSync(join(root, "config", "snow-huandao-mapping.json"), "utf8"),
-) as {
-	initialMap: Record<string, string>;
-	shapeKeysByMeaning: string;
-	toneKeysByTone: string;
-	rhymeGroups: Array<{ roots: string[]; keys: string[] }>;
-	referenceTonedCodes: Record<string, string>;
-};
-const huandao: Mapping = { ...huandaoSource, finalMap: {} };
-const huandaoFinalLabels: Record<string, string[]> = {};
-const huandaoFinalColors: Record<string, string> = {};
-const huandaoKeyTones: Record<string, string> = {};
-for (const [syllable, code] of Object.entries(
-	huandaoSource.referenceTonedCodes,
-)) {
-	const key = code[1].toUpperCase();
-	const tone = syllable.endsWith("5") ? "0" : syllable.slice(-1);
-	huandaoKeyTones[key] = [...new Set((huandaoKeyTones[key] ?? "") + tone)]
-		.sort()
-		.join("");
-}
-for (const rhyme of huandaoSource.rhymeGroups) {
-	const color = embeddedRhymeColors[huandaoSource.rhymeGroups.indexOf(rhyme)];
-	for (const key of rhyme.keys) {
-		const labels = huandaoFinalLabels[key] ?? [];
-		labels.push(
-			rhyme.roots
-				.map((root) =>
-					root === "ng"
-						? "ing"
-						: root === "n"
-							? "in/ün"
-							: root === "v"
-								? "ü"
-								: root,
-				)
-				.join("/"),
-		);
-		huandaoFinalLabels[key] = labels;
-		huandaoFinalColors[labels[labels.length - 1]] = color;
+function flyMapping(layout: string) {
+	const huandaoSource = JSON.parse(
+		readFileSync(
+			join(root, "config", "snow-" + layout + "-mapping.json"),
+			"utf8",
+		),
+	) as {
+		initialMap: Record<string, string>;
+		shapeKeysByMeaning: string;
+		toneKeysByTone: string;
+		rhymeGroups: Array<{ roots: string[]; keys: string[] }>;
+		referenceTonedCodes: Record<string, string>;
+	};
+	const huandao: Mapping = { ...huandaoSource, finalMap: {} };
+	const huandaoFinalLabels: Record<string, string[]> = {};
+	const huandaoFinalColors: Record<string, string> = {};
+	const huandaoKeyTones: Record<string, string> = {};
+	for (const [syllable, code] of Object.entries(
+		huandaoSource.referenceTonedCodes,
+	)) {
+		const key = code[1].toUpperCase();
+		const tone = syllable.endsWith("5") ? "0" : syllable.slice(-1);
+		huandaoKeyTones[key] = [...new Set((huandaoKeyTones[key] ?? "") + tone)]
+			.sort()
+			.join("");
 	}
-}
+	for (const rhyme of huandaoSource.rhymeGroups) {
+		const color = embeddedRhymeColors[huandaoSource.rhymeGroups.indexOf(rhyme)];
+		for (const key of rhyme.keys) {
+			const labels = huandaoFinalLabels[key] ?? [];
+			labels.push(
+				rhyme.roots
+					.map((root) =>
+						root === "ng"
+							? "ing"
+							: root === "n"
+								? "in/ün"
+								: root === "v"
+									? "ü"
+									: root,
+					)
+					.join("/"),
+			);
+			huandaoFinalLabels[key] = labels;
+			huandaoFinalColors[labels[labels.length - 1]] = color;
+		}
+	}
 
+	return {
+		mapping: huandao,
+		finalLabels: huandaoFinalLabels,
+		finalColors: huandaoFinalColors,
+		keyTones: huandaoKeyTones,
+		auxiliary: shapeNotes(huandao.shapeKeysByMeaning),
+	};
+}
 function invert(mapping: Record<string, string>) {
 	const result = new Map<string, string[]>();
 	for (const [value, key] of Object.entries(mapping)) {
@@ -489,11 +501,13 @@ const diagrams: Diagram[] = [
 		title: "冰雪鹮道 · T2126-QAZ7-M15-RP34-ER",
 		subtitle:
 			"带调 21×26：二三声上排 · 四声中排 · 一轻声下排 · 键道形辅 21/12/42",
-		mapping: huandao,
-		finalLabels: huandaoFinalLabels,
-		finalColors: huandaoFinalColors,
-		keyTones: huandaoKeyTones,
-		auxiliary: shapeNotes(huandao.shapeKeysByMeaning),
+		...flyMapping("huandao"),
+	},
+	{
+		filename: "snow_chandao",
+		title: "冰雪蝉道 · T2330-COL10-M11-D1-RP75",
+		subtitle: "带调 23×30 · 二三声上排 · 四声中排 · 一轻声下排 · 形辅 21/21/13",
+		...flyMapping("chandao"),
 	},
 	{
 		filename: "snow_sipin",
@@ -867,9 +881,12 @@ function render(diagram: Diagram) {
 			? invert(diagram.mapping.finalMap)
 			: new Map();
 	const groups: string[] = [];
-	const diagramRows = ["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(
-		diagram.filename,
-	)
+	const diagramRows = [
+		"snow_chandao",
+		"snow_liudao",
+		"snow_zhudao",
+		"snow_zhupin",
+	].includes(diagram.filename)
 		? ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"]
 		: rows;
 	const diagramWidth = Math.max(
@@ -888,7 +905,9 @@ function render(diagram: Diagram) {
 			const initial = initials.get(key) ?? [];
 			const final = finals.get(key) ?? [];
 			const auxiliary = diagram.auxiliary?.[key];
-			const jewel = diagram.filename === "snow_huandao" && !!auxiliary;
+			const jewel =
+				["snow_chandao", "snow_huandao"].includes(diagram.filename) &&
+				!!auxiliary;
 			const tones = diagram.keyTones?.[key];
 			const hasInitial = initialRoles.length > 0;
 			const hasRhyme =
@@ -947,7 +966,7 @@ function render(diagram: Diagram) {
 						? 2.2
 						: 1.8;
 			const fill = tones
-				? diagram.filename === "snow_huandao"
+				? ["snow_chandao", "snow_huandao"].includes(diagram.filename)
 					? huandaoToneFill(tones, false, !!auxiliary)
 					: embeddedToneFill(tones)
 				: shapeOnly
@@ -1270,7 +1289,7 @@ function darkTonedDiagram(svg: string, diagram: Diagram) {
 			const aux = !!diagram.auxiliary?.[key];
 			const fill = group.includes('data-role="unused"')
 				? "#34373a"
-				: diagram.filename === "snow_huandao"
+				: ["snow_chandao", "snow_huandao"].includes(diagram.filename)
 					? huandaoToneFill(diagram.keyTones![key], true, aux)
 					: liandaoToneFill(diagram.keyTones?.[key], true);
 			let result = group.replace(
@@ -1364,7 +1383,9 @@ for (const diagram of diagrams.filter(
 	);
 	update(join(outputDirectory, `${diagram.filename}.png`), png);
 	if (
-		["snow_huandao", "snow_liandao", "snow_liudao"].includes(diagram.filename)
+		["snow_chandao", "snow_huandao", "snow_liandao", "snow_liudao"].includes(
+			diagram.filename,
+		)
 	) {
 		const dark = darkTonedDiagram(svg, diagram);
 		update(join(outputDirectory, `${diagram.filename}.dark.svg`), dark);

@@ -113,6 +113,7 @@ local expected = {
   { "snow_sipin", "冰雪四拼", "21¹5ⁿ 动态调频 多音节词王" },
   { "snow_yipin", "冰雪一拼", "1200ⁿ95ᵐ 顶功并击 带调音节/击" },
   { "snow_qingyun", "冰雪清韵", "21ᵐ9¹ 四码前缀 多字根字王" },
+  { "snow_chandao", "冰雪蝉道", "23¹30¹5⁴ 带调飞码 扩域鹮道" },
   { "snow_huandao", "冰雪鹮道", "21¹26¹5⁴ 带调鹤道 最低记忆" },
   { "snow_liandao", "冰雪莲道", "21²5⁴ 带调兰道 字词均衡" },
   { "snow_zhudao", "冰雪竹道", "23²5⁴ 扩域兰道 无调形辅" },
@@ -120,7 +121,7 @@ local expected = {
   { "snow_liudao", "冰雪柳道", "23²5⁴ 带调竹道 扩域莲道" },
 }
 
-assert(#menu.entries == #expected, "方案数必须为 14")
+assert(#menu.entries == #expected, "方案数必须为 15")
 for index, item in ipairs(expected) do
   local entry = menu.entries[index]
   assert(entry.schema_id == item[1], "schema_id 顺序错误：" .. index)
@@ -130,6 +131,7 @@ for index, item in ipairs(expected) do
 end
 
 assert(names(menu.filter_entries("")) == names(menu.entries), "空查询必须返回全部方案")
+assert(names(menu.filter_entries("cd")) == "冰雪蝉道")
 assert(names(menu.filter_entries("dthd")) == "冰雪鹮道", "dthd 必须定位冰雪鹮道")
 assert(names(menu.filter_entries("ddhd")) == "冰雪鹮道", "带调读作 dai diao 时也能定位鹮道")
 assert(names(menu.filter_entries("jd")) == "冰雪键道", "jd 必须定位冰雪键道")

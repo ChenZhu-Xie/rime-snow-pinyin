@@ -53,7 +53,7 @@ test("只有完整桌面组件随主包和完整版启用新版通信协议", ()
 	}
 });
 
-test("分组快捷键表按主包五套、extra 六套分发，完整版包含十四套", () => {
+test("分组快捷键表按主包五套、extra 十套分发，完整版包含十五套", () => {
 	for (const [schemas, files] of [
 		[MAIN_SCHEMAS, main],
 		[EXTRA_SCHEMAS, extra],
@@ -66,10 +66,10 @@ test("分组快捷键表按主包五套、extra 六套分发，完整版包含�
 	}
 	expect(
 		Object.keys(full).filter((path) => path.startsWith("lua/snow/shortcuts/")),
-	).toHaveLength(14);
+	).toHaveLength(15);
 });
 
-test("完整版可独立安装十四套方案，内容等于主包叠加 extra", () => {
+test("完整版可独立安装十五套方案，内容等于主包叠加 extra", () => {
 	validateInstallation(full, [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]);
 	expect(Object.keys(full).sort()).toEqual(
 		Object.keys({ ...main, ...extra }).sort(),
@@ -120,7 +120,12 @@ test("主包可独立安装五套方案，extra 只补充六套番外且不覆�
 });
 
 test("三套 21×26 的连接首选索引按方案准备，随 extra 和 full 分发", () => {
-	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"]) {
+	for (const schema of [
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+		"snow_chandao",
+	]) {
 		const path = `lua/snow/connector_firsts/${schema}.txt`;
 		expect(
 			runtimeAssetFiles(ROOT, schema).filter((file) =>

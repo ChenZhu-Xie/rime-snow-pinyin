@@ -25,6 +25,8 @@ on:
       - 'scripts/*liudao*.ts'
       - 'config/snow-liudao*.json'
       - 'scripts/generate-huandao.ts'
+      - 'scripts/generate-chandao*.ts'
+      - 'config/snow-chandao-*.json'
       - 'docs/*-source.json'
       - 'docs/*-mapping.json'
       - 'docs/shengbi.md'

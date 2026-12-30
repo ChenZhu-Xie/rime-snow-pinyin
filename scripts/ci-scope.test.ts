@@ -87,7 +87,7 @@ test("生成文档仅按需补检，不扩大候选或性能验证范围", () =>
 	expect(full).toContain("shengbi-doc=false");
 });
 
-test("21×26 审计探针改动选三套双内核，混合共享依赖仍保守全量", () => {
+test("21×26 审计探针改动选四套双内核，混合共享依赖仍保守全量", () => {
 	const generator = "scripts/generate-shenyun-candidate-audit.ts";
 	const scope = scopeForFiles([
 		generator,
@@ -95,13 +95,14 @@ test("21×26 审计探针改动选三套双内核，混合共享依赖仍保守�
 	]);
 	expect(scope.testsOnly).toBe(true);
 	expect(scope.schemes.map((s) => s.schema).sort()).toEqual([
+		"snow_chandao",
 		"snow_hedao",
 		"snow_hepin",
 		"snow_huandao",
 	]);
 	expect(
 		scopeForFiles([generator, "spec/snow_landao.test.yaml"]).schemes,
-	).toHaveLength(4);
+	).toHaveLength(5);
 	for (const dependency of [
 		"lua/snow/shortcut_priority.lua",
 		"scripts/lib/connector-shortcuts.ts",

@@ -31,8 +31,11 @@ for (const schema of auditSchemas)
 			.trim()
 			.split(/\r?\n/u)
 			.map((line) => line.split("\t")[0]);
-		const longIndexed = indexed.filter((code) => /^[a-z]{2}[A-Z]$/u.test(code));
-		expect(codes.size).toBe(21 * 21 * 6 + 21 * 21 + longIndexed.length);
+		const longIndexed = indexed.filter((code) =>
+			/^[a-z;,./]{2}[A-Z:?]$/u.test(code),
+		);
+		const size = schema === "snow_chandao" ? 23 : 21;
+		expect(codes.size).toBe(size * size * 7 + longIndexed.length);
 		for (const code of ["bb", "bba", "bbe", "bB", "rV"])
 			expect(codes.has(code)).toBe(true);
 		for (const code of longIndexed)
@@ -46,7 +49,7 @@ for (const schema of auditSchemas)
 		])
 			expect(codes.has(code)).toBe(false);
 		expect(ownership.tests.length).toBeGreaterThan(
-			schema === "snow_huandao" ? 300 : 900,
+			schema === "snow_chandao" ? 250 : schema === "snow_huandao" ? 300 : 900,
 		);
 		for (const deployment of Object.values(spec.deploy)) {
 			expect(deployment.patch["translator/enable_user_dict"]).toBe(false);

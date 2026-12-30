@@ -34,14 +34,25 @@ function readEngine(file: string, seen = new Set<string>()): Engine {
 		patch?: Record<string, unknown>;
 	};
 	for (const key of Object.keys(config.patch ?? {}))
-		assert.doesNotMatch(key, /^engine(?:$|\/)/u, file);
+		if (!/^engine\/processors\/@before \d+$/u.test(key))
+			assert.doesNotMatch(key, /^engine(?:$|\/)/u, file);
 	if (config.engine) return config.engine;
 	const parent = config.__include?.match(/^(snow_\w+(?:\.schema)?\.yaml):\/$/u);
 	assert.ok(parent, `无法解析组件来源：${file}`);
-	return readEngine(parent[1], seen);
+	const engine = readEngine(parent[1], seen);
+	for (const [key, item] of Object.entries(config.patch ?? {})) {
+		const match = key.match(/^engine\/processors\/@before (\d+)$/u);
+		if (match) {
+			assert.equal(typeof item, "string");
+			const index = Number(match[1]);
+			assert.ok(index < engine.processors.length);
+			engine.processors.splice(index, 0, String(item));
+		}
+	}
+	return engine;
 }
 
-test("十一套方案的选单保护先于中西文切换，字位导航在识别之后、固顶之前", () => {
+test("十五套方案的选单保护先于中西文切换，字位导航在识别之后、固顶之前", () => {
 	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
 		const { processors } = readEngine(`${id}.schema.yaml`);
 		const guard = processors.indexOf(
@@ -67,7 +78,12 @@ test("完整 YAML 中四段共有组件的相对顺序一致，特殊处理位�
 			const list = engine[section];
 			const where = `${id} / ${section}`;
 			assert.ok(Array.isArray(list) && list.length > 0, where);
-			const mixed = ["snow_hedao", "snow_hepin", "snow_huandao"].includes(id);
+			const mixed = [
+				"snow_hedao",
+				"snow_hepin",
+				"snow_huandao",
+				"snow_chandao",
+			].includes(id);
 			if (section === "filters" && mixed) {
 				// 同一个简词过滤器分别处理基础候选和连接结果，按阶段比较。
 				const priority = "lua_filter@*snow.shortcut_priority";
@@ -166,6 +182,7 @@ test("公共用户词典按发布方案全名保留唯一的带调词条", () =>
 		["冰雪竹道", "zhu2 dao4"],
 		["冰雪竹拼", "zhu2 pin1"],
 		["冰雪鹮道", "huan2 dao4"],
+		["冰雪蝉道", "chan2 dao4"],
 	]);
 	const entries = read("snow_pinyin.user.dict.yaml").split(/\r?\n/u);
 	for (const id of [...MAIN_SCHEMAS, ...EXTRA_SCHEMAS]) {
@@ -240,7 +257,12 @@ test("八套双拼方案在顶功前接入四主码词长直选，其他方案�
 		read("snow_liandao.schema.yaml"),
 		/__include: snow_landao\.schema\.yaml:\//u,
 	);
-	for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
+	for (const schema of [
+		"snow_hedao",
+		"snow_hepin",
+		"snow_huandao",
+		"snow_chandao",
+	])
 		assert.match(
 			read(`${schema}.schema.yaml`),
 			/__include: snow_shenyun_common\.yaml:\//u,
@@ -257,6 +279,7 @@ test("double-pinyin schemes isolate fixed-code databases while sharing snow_piny
 		["snow_sanpin.schema.yaml", "snow_sanpin_classic_sb1"],
 		["snow_liandao.schema.yaml", "snow_liandao_wsx4_2debfa94_sb1"],
 		["snow_huandao.schema.yaml", "snow_huandao_qaz7_m15_rp34_er"],
+		["snow_chandao.schema.yaml", "snow_chandao_col10_m11_d1_rp75"],
 	]);
 	assert.equal(new Set(fixedDatabases.values()).size, fixedDatabases.size);
 	for (const [file, database] of fixedDatabases) {
@@ -1508,6 +1531,7 @@ test("all eleven released schemas expose unified portable fixed options without 
 		snow_hedao: "snow_shenyun_common.yaml",
 		snow_hepin: "snow_shenyun_common.yaml",
 		snow_huandao: "snow_shenyun_common.yaml",
+		snow_chandao: "snow_shenyun_common.yaml",
 	};
 	for (const [schema, file] of Object.entries(switchSources)) {
 		const raw = load(read(file)) as {

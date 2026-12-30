@@ -16,6 +16,7 @@ export const schemes = [
 	["snow_zhupin", "冰雪竹拼"],
 	["snow_liudao", "冰雪柳道"],
 	["snow_huandao", "冰雪鹮道"],
+	["snow_chandao", "冰雪蝉道"],
 ].map(([schema, name]) => ({ schema, name }));
 
 export function scopeForFiles(
@@ -30,7 +31,12 @@ export function scopeForFiles(
 			/^scripts\/generate-shenyun-candidate-audit(?:\.test)?\.ts$/.test(path) &&
 			present(path)
 		) {
-			for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
+			for (const schema of [
+				"snow_hedao",
+				"snow_hepin",
+				"snow_huandao",
+				"snow_chandao",
+			])
 				selected.add(schema);
 			continue;
 		}

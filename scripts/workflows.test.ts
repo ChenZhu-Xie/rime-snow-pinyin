@@ -398,6 +398,7 @@ test("分支与 PR 复用十四套方案功能门禁并监听门禁实现", () =
 		"snow_zhudao",
 		"snow_zhupin",
 		"snow_huandao",
+		"snow_chandao",
 	])
 		expect(functional).toContain(`"schema":"${schema}"`);
 	expect(functional).toContain("version: 1.13.1");

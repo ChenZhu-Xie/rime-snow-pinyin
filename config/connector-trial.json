@@ -1718,6 +1718,942 @@
 					]
 				}
 			}
+		},
+    "snow_chandao": {
+			"benchmark": "chandao",
+			"keys": {
+				"[": {
+					"default": "是",
+					"ordered": true,
+					"singleOnly": true,
+					"roles": [
+						{
+							"char": "是",
+							"side": "post",
+							"readings": [
+								"shi4"
+							]
+						},
+						{
+							"char": "上",
+							"side": "post",
+							"readings": [
+								"shang4"
+							]
+						}
+					]
+				},
+				"/": {
+					"default": "而",
+					"roles": [
+						{
+							"char": "而",
+							"side": "post",
+							"readings": [
+								"er2"
+							]
+						},
+						{
+							"char": "安",
+							"side": "post",
+							"readings": [
+								"an1"
+							]
+						},
+						{
+							"char": "爱",
+							"side": "post",
+							"readings": [
+								"ai4"
+							]
+						},
+						{
+							"char": "儿",
+							"side": "post",
+							"readings": [
+								"er2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "案",
+							"side": "post",
+							"readings": [
+								"an4"
+							]
+						},
+						{
+							"char": "额",
+							"side": "post",
+							"readings": [
+								"e2"
+							]
+						},
+						{
+							"char": "暗",
+							"side": "post",
+							"readings": [
+								"an4"
+							]
+						},
+						{
+							"char": "恶",
+							"side": "post",
+							"readings": [
+								"e4"
+							]
+						},
+						{
+							"char": "恩",
+							"side": "post",
+							"readings": [
+								"en1"
+							]
+						},
+						{
+							"char": "按",
+							"side": "post",
+							"readings": [
+								"an4"
+							]
+						},
+						{
+							"char": "二",
+							"side": "post",
+							"readings": [
+								"er4"
+							]
+						}
+					]
+				},
+				";": {
+					"default": "可",
+					"roles": [
+						{
+							"char": "可",
+							"side": "post",
+							"readings": [
+								"ke3"
+							]
+						},
+						{
+							"char": "看",
+							"side": "post",
+							"readings": [
+								"kan4"
+							]
+						},
+						{
+							"char": "开",
+							"side": "post",
+							"readings": [
+								"kai1"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "快",
+							"side": "post",
+							"readings": [
+								"kuai4"
+							]
+						},
+						{
+							"char": "口",
+							"side": "post",
+							"readings": [
+								"kou3"
+							]
+						},
+						{
+							"char": "空",
+							"side": "post",
+							"readings": [
+								"kong1"
+							]
+						},
+						{
+							"char": "卡",
+							"side": "post",
+							"readings": [
+								"ka3"
+							]
+						},
+						{
+							"char": "科",
+							"side": "post",
+							"readings": [
+								"ke1"
+							]
+						},
+						{
+							"char": "考",
+							"side": "post",
+							"readings": [
+								"kao3"
+							]
+						},
+						{
+							"char": "客",
+							"side": "post",
+							"readings": [
+								"ke4"
+							]
+						}
+					]
+				},
+				"b": {
+					"default": "不",
+					"roles": [
+						{
+							"char": "不",
+							"side": "post",
+							"readings": [
+								"bu4"
+							]
+						},
+						{
+							"char": "别",
+							"side": "post",
+							"readings": [
+								"bie2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "部",
+							"side": "post",
+							"readings": [
+								"bu4"
+							]
+						}
+					]
+				},
+				"c": {
+					"default": "从",
+					"roles": [],
+					"fallbackRoles": [
+						{
+							"char": "次",
+							"side": "post",
+							"readings": [
+								"ci4"
+							]
+						},
+						{
+							"char": "从",
+							"side": "post",
+							"readings": [
+								"cong2"
+							]
+						}
+					]
+				},
+				"d": {
+					"default": "到",
+					"roles": [
+						{
+							"char": "多",
+							"side": "post",
+							"readings": [
+								"duo1"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "度",
+							"side": "post",
+							"readings": [
+								"du4"
+							]
+						},
+						{
+							"char": "到",
+							"side": "post",
+							"readings": [
+								"dao4"
+							]
+						}
+					]
+				},
+				"f": {
+					"default": "非",
+					"roles": [
+						{
+							"char": "非",
+							"side": "post",
+							"readings": [
+								"fei1"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "发",
+							"side": "post",
+							"readings": [
+								"fa1",
+								"fa4"
+							]
+						},
+						{
+							"char": "方",
+							"side": "post",
+							"readings": [
+								"fang1"
+							]
+						}
+					]
+				},
+				"g": {
+					"default": "过",
+					"roles": [
+						{
+							"char": "个",
+							"side": "post",
+							"readings": [
+								"ge4",
+								"ge5"
+							]
+						},
+						{
+							"char": "过",
+							"side": "post",
+							"readings": [
+								"guo4",
+								"guo5"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "工",
+							"side": "post",
+							"readings": [
+								"gong1"
+							]
+						},
+						{
+							"char": "给",
+							"side": "post",
+							"readings": [
+								"gei3"
+							]
+						},
+						{
+							"char": "高",
+							"side": "post",
+							"readings": [
+								"gao1"
+							]
+						}
+					]
+				},
+				"h": {
+					"default": "后",
+					"roles": [
+						{
+							"char": "后",
+							"side": "post",
+							"readings": [
+								"hou4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "会",
+							"side": "post",
+							"readings": [
+								"hui4"
+							]
+						}
+					]
+				},
+				"j": {
+					"default": "就",
+					"roles": [
+						{
+							"char": "经",
+							"side": "post",
+							"readings": [
+								"jing1"
+							]
+						},
+						{
+							"char": "较",
+							"side": "post",
+							"readings": [
+								"jiao4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "件",
+							"side": "post",
+							"readings": [
+								"jian4"
+							]
+						},
+						{
+							"char": "家",
+							"side": "post",
+							"readings": [
+								"jia1"
+							]
+						},
+						{
+							"char": "就",
+							"side": "post",
+							"readings": [
+								"jiu4"
+							]
+						}
+					]
+				},
+				"k": {
+					"default": "时",
+					"roles": [
+						{
+							"char": "时",
+							"side": "post",
+							"readings": [
+								"shi2"
+							]
+						},
+						{
+							"char": "生",
+							"side": "post",
+							"readings": [
+								"sheng1"
+							]
+						},
+						{
+							"char": "说",
+							"side": "post",
+							"readings": [
+								"shuo1"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "事",
+							"side": "post",
+							"readings": [
+								"shi4"
+							]
+						},
+						{
+							"char": "手",
+							"side": "post",
+							"readings": [
+								"shou3"
+							]
+						},
+						{
+							"char": "书",
+							"side": "post",
+							"readings": [
+								"shu1"
+							]
+						},
+						{
+							"char": "受",
+							"side": "post",
+							"readings": [
+								"shou4"
+							]
+						},
+						{
+							"char": "少",
+							"side": "post",
+							"readings": [
+								"shao3"
+							]
+						}
+					]
+				},
+				"l": {
+					"default": "来",
+					"roles": [
+						{
+							"char": "来",
+							"side": "post",
+							"readings": [
+								"lai2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "力",
+							"side": "post",
+							"readings": [
+								"li4"
+							]
+						},
+						{
+							"char": "量",
+							"side": "post",
+							"readings": [
+								"liang2",
+								"liang4"
+							]
+						}
+					]
+				},
+				"m": {
+					"default": "们",
+					"roles": [
+						{
+							"char": "们",
+							"side": "post",
+							"readings": [
+								"men5"
+							]
+						},
+						{
+							"char": "没",
+							"side": "post",
+							"readings": [
+								"mei2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "面",
+							"side": "post",
+							"readings": [
+								"mian4"
+							]
+						}
+					]
+				},
+				"n": {
+					"default": "内",
+					"roles": [
+						{
+							"char": "能",
+							"side": "post",
+							"readings": [
+								"neng2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "年",
+							"side": "post",
+							"readings": [
+								"nian2"
+							]
+						},
+						{
+							"char": "内",
+							"side": "post",
+							"readings": [
+								"nei4"
+							]
+						}
+					]
+				},
+				"p": {
+					"default": "凭",
+					"roles": [
+						{
+							"char": "凭",
+							"side": "post",
+							"readings": [
+								"ping2"
+							]
+						},
+						{
+							"char": "品",
+							"side": "post",
+							"readings": [
+								"pin3"
+							]
+						},
+						{
+							"char": "平",
+							"side": "post",
+							"readings": [
+								"ping2"
+							]
+						},
+						{
+							"char": "配",
+							"side": "post",
+							"readings": [
+								"pei4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "片",
+							"side": "post",
+							"readings": [
+								"pian4"
+							]
+						},
+						{
+							"char": "票",
+							"side": "post",
+							"readings": [
+								"piao4"
+							]
+						},
+						{
+							"char": "批",
+							"side": "post",
+							"readings": [
+								"pi1"
+							]
+						},
+						{
+							"char": "盘",
+							"side": "post",
+							"readings": [
+								"pan2"
+							]
+						},
+						{
+							"char": "评",
+							"side": "post",
+							"readings": [
+								"ping2"
+							]
+						},
+						{
+							"char": "篇",
+							"side": "post",
+							"readings": [
+								"pian1"
+							]
+						},
+						{
+							"char": "旁",
+							"side": "post",
+							"readings": [
+								"pang2"
+							]
+						}
+					]
+				},
+				"q": {
+					"default": "去",
+					"roles": [
+						{
+							"char": "且",
+							"side": "post",
+							"readings": [
+								"qie3"
+							]
+						},
+						{
+							"char": "前",
+							"side": "post",
+							"readings": [
+								"qian2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "期",
+							"side": "post",
+							"readings": [
+								"qi1"
+							]
+						},
+						{
+							"char": "去",
+							"side": "post",
+							"readings": [
+								"qu4"
+							]
+						}
+					]
+				},
+				"r": {
+					"default": "让",
+					"roles": [],
+					"fallbackRoles": [
+						{
+							"char": "人",
+							"side": "post",
+							"readings": [
+								"ren2"
+							]
+						},
+						{
+							"char": "让",
+							"side": "post",
+							"readings": [
+								"rang4"
+							]
+						}
+					]
+				},
+				"s": {
+					"default": "中",
+					"roles": [
+						{
+							"char": "这",
+							"side": "post",
+							"readings": [
+								"zhe4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "色",
+							"side": "post",
+							"readings": [
+								"se4"
+							]
+						},
+						{
+							"char": "着",
+							"side": "post",
+							"readings": [
+								"zhao2",
+								"zhe5",
+								"zhuo2"
+							]
+						},
+						{
+							"char": "中",
+							"side": "post",
+							"readings": [
+								"zhong1",
+								"zhong4"
+							]
+						}
+					]
+				},
+				"t": {
+					"default": "他",
+					"roles": [
+						{
+							"char": "挺",
+							"side": "post",
+							"readings": [
+								"ting3"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "体",
+							"side": "post",
+							"readings": [
+								"ti3"
+							]
+						},
+						{
+							"char": "天",
+							"side": "post",
+							"readings": [
+								"tian1"
+							]
+						},
+						{
+							"char": "他",
+							"side": "post",
+							"readings": [
+								"ta1"
+							]
+						}
+					]
+				},
+				"v": {
+					"default": "出",
+					"roles": [
+						{
+							"char": "除",
+							"side": "post",
+							"readings": [
+								"chu2"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "成",
+							"side": "post",
+							"readings": [
+								"cheng2"
+							]
+						},
+						{
+							"char": "出",
+							"side": "post",
+							"readings": [
+								"chu1"
+							]
+						}
+					]
+				},
+				"w": {
+					"default": "外",
+					"roles": [
+						{
+							"char": "为",
+							"side": "post",
+							"readings": [
+								"wei2",
+								"wei4"
+							]
+						},
+						{
+							"char": "未",
+							"side": "post",
+							"readings": [
+								"wei4"
+							]
+						},
+						{
+							"char": "我",
+							"side": "post",
+							"readings": [
+								"wo3"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "位",
+							"side": "post",
+							"readings": [
+								"wei4"
+							]
+						},
+						{
+							"char": "外",
+							"side": "post",
+							"readings": [
+								"wai4"
+							]
+						}
+					]
+				},
+				"x": {
+					"default": "想",
+					"roles": [
+						{
+							"char": "些",
+							"side": "post",
+							"readings": [
+								"xie1"
+							]
+						},
+						{
+							"char": "先",
+							"side": "post",
+							"readings": [
+								"xian1"
+							]
+						},
+						{
+							"char": "须",
+							"side": "post",
+							"readings": [
+								"xu1"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "行",
+							"side": "post",
+							"readings": [
+								"xing2"
+							]
+						},
+						{
+							"char": "想",
+							"side": "post",
+							"readings": [
+								"xiang3"
+							]
+						}
+					]
+				},
+				"y": {
+					"default": "由",
+					"roles": [
+						{
+							"char": "有",
+							"side": "post",
+							"readings": [
+								"you3"
+							]
+						},
+						{
+							"char": "由",
+							"side": "post",
+							"readings": [
+								"you2"
+							]
+						},
+						{
+							"char": "要",
+							"side": "post",
+							"readings": [
+								"yao4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "用",
+							"side": "post",
+							"readings": [
+								"yong4"
+							]
+						}
+					]
+				},
+				"z": {
+					"default": "在",
+					"roles": [
+						{
+							"char": "再",
+							"side": "post",
+							"readings": [
+								"zai4"
+							]
+						},
+						{
+							"char": "在",
+							"side": "post",
+							"readings": [
+								"zai4"
+							]
+						}
+					],
+					"fallbackRoles": [
+						{
+							"char": "子",
+							"side": "post",
+							"readings": [
+								"zi3",
+								"zi5"
+							]
+						}
+					]
+				}
+			}
 		}
 	}
 }

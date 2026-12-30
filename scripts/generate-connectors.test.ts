@@ -1,3 +1,4 @@
+import { connectorFileKey } from "./lib/connector-keys";
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
@@ -175,7 +176,7 @@ test("generated index agrees with configured roles and single-only bracket", () 
 		expect(value.keys["]"]).toBeUndefined();
 		expect(value.keys["["].singleOnly).toBe(true);
 		expect(Object.keys(value.keys).filter((key) => key !== "[")).toHaveLength(
-			21,
+			schema === "snow_chandao" ? 23 : 21,
 		);
 		for (const [key, c] of Object.entries(value.keys) as any) {
 			validateBuckets(c);
@@ -184,7 +185,7 @@ test("generated index agrees with configured roles and single-only bracket", () 
 				false,
 			);
 			const lines = readFileSync(
-				`lua/snow/connectors/${schema}_${key}.txt`,
+				`lua/snow/connectors/${schema}_${connectorFileKey(key)}.txt`,
 				"utf8",
 			)
 				.trim()

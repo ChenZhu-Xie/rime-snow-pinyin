@@ -27,9 +27,16 @@ const dictionaryFiles = [
 const consonants = [..."bcdfghjklmnpqrstvwxyz"];
 const vowels = [..."aeiou"];
 const valuableWeight = 10_000;
+const chandao = process.argv.includes("--chandao");
 const huandao = process.argv.includes("--huandao");
 const algebra = new SpellingAlgebra(
-	rootPath(huandao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
+	rootPath(
+		chandao
+			? "snow_chandao.schema.yaml"
+			: huandao
+				? "snow_huandao.schema.yaml"
+				: "snow_shenyun_common.yaml",
+	),
 	"shenyun_algebra",
 	{ derive: false },
 );
@@ -55,7 +62,7 @@ function readBuckets() {
 				continue;
 			}
 			const code = algebra.apply(spelling);
-			if (!/^[a-z]{2}$/u.test(code)) continue;
+			if (!/^[a-z;,./]{2}$/u.test(code)) continue;
 			const words = wordsByCode.get(code) ?? new Map<string, number>();
 			words.set(text, Math.max(words.get(text) ?? 0, weight));
 			wordsByCode.set(code, words);
@@ -212,11 +219,17 @@ if (entries.some(({ displacedAtLeast10000 }) => displacedAtLeast10000 > 0)) {
 }
 
 const output = {
-	id: huandao
-		? "SNOW-HUANDAO-OCCUPIED-LETTER-BUCKETS-V1"
-		: "SNOW-SHENYUN-21X26-OCCUPIED-LETTER-BUCKETS-V1",
+	id: chandao
+		? "SNOW-CHANDAO-OCCUPIED-LETTER-BUCKETS-V1"
+		: huandao
+			? "SNOW-HUANDAO-OCCUPIED-LETTER-BUCKETS-V1"
+			: "SNOW-SHENYUN-21X26-OCCUPIED-LETTER-BUCKETS-V1",
 	status: "enabled",
-	schemes: huandao ? ["snow_huandao"] : ["snow_hedao", "snow_hepin"],
+	schemes: chandao
+		? ["snow_chandao"]
+		: huandao
+			? ["snow_huandao"]
+			: ["snow_hedao", "snow_hepin"],
 	contract: {
 		candidateOrder: ["existing-han", "uppercase-letter", "lowercase-letter"],
 		vacantBucketsUsed: 0,
@@ -225,15 +238,17 @@ const output = {
 		consonantExceptions: exceptions,
 		vowelCarrier: "x",
 		preservedNamespaces: {
-			ABA: 21 * 5 * 21,
+			ABA: chandao ? 23 * 5 * 23 : 21 * 5 * 21,
 			AAB: "unchanged",
 			AAAB: "unchanged",
 		},
 	},
 	source: {
-		algebra: huandao
-			? "snow_huandao.schema.yaml:/shenyun_algebra"
-			: "snow_shenyun_common.yaml:/shenyun_algebra",
+		algebra: chandao
+			? "snow_chandao.schema.yaml:/shenyun_algebra"
+			: huandao
+				? "snow_huandao.schema.yaml:/shenyun_algebra"
+				: "snow_shenyun_common.yaml:/shenyun_algebra",
 		dictionaries: dictionaryFiles,
 		occupiedDefinition: "single-character non-pseudo entry with weight > 1",
 	},
@@ -261,9 +276,11 @@ const output = {
 const rendered = `${JSON.stringify(output, null, 2)}\n`;
 const outputPath = rootPath(
 	"config",
-	huandao
-		? "snow-huandao-letter-buckets.json"
-		: "shenyun-21x26-letter-buckets.json",
+	chandao
+		? "snow-chandao-letter-buckets.json"
+		: huandao
+			? "snow-huandao-letter-buckets.json"
+			: "shenyun-21x26-letter-buckets.json",
 );
 if (process.argv.includes("--check")) {
 	if (readFileSync(outputPath, "utf8").replace(/\r\n/gu, "\n") !== rendered) {
@@ -275,5 +292,5 @@ if (process.argv.includes("--check")) {
 	writeFileSync(outputPath, rendered, "utf8");
 }
 console.log(
-	`21×26 字母占用桶：共同尾键 ${commonSuffix}；例外 ${JSON.stringify(exceptions)}；26 个桶均有汉字首选，未占空桶。`,
+	`飞码字母占用桶：共同尾键 ${commonSuffix}；例外 ${JSON.stringify(exceptions)}；26 个桶均有汉字首选，未占空桶。`,
 );

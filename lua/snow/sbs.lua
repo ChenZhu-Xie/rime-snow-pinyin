@@ -1,3 +1,4 @@
+local shenyun_keys = require "snow.shenyun_keys"
 -- 声辅声路由
 -- 第二字首辅嵌入第二键，三字词按 2123、四字词按 214 取辅。
 
@@ -27,7 +28,7 @@ function sbs.route(input, initial_keys, auxiliary_keys)
   for index = start, #input do
     if not auxiliary_keys:find(input:sub(index, index), 1, true) then return nil end
   end
-  local proxy = input:sub(1, 1):upper() .. "?" .. input:sub(3, length == 4 and 4 or 3):upper()
+  local proxy = shenyun_keys.upper(input:sub(1, 1)) .. "?" .. shenyun_keys.upper(input:sub(3, length == 4 and 4 or 3))
   return length, proxy, input:sub(2, 2) .. input:sub(start)
 end
 

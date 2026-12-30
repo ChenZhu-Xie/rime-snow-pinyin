@@ -57,7 +57,7 @@ function filter.init(env)
   env.layout = config:get_string("word_length/layout") or ""
   env.page_size = config:get_int("menu/page_size") or 6
   env.shape_mode = (env.schema_id == "snow_landao" or env.schema_id == "snow_zhudao") or env.schema_id == "snow_jiandao"
-      or (env.schema_id == "snow_liandao" or env.schema_id == "snow_liudao") or env.schema_id == "snow_hedao" or env.schema_id == "snow_huandao"
+      or (env.schema_id == "snow_liandao" or env.schema_id == "snow_liudao") or env.schema_id == "snow_hedao" or (env.schema_id == "snow_huandao" or env.schema_id == "snow_chandao")
   if env.shape_mode then
     env.elements = ReverseLookup(config:get_string("translator/shape_elements") or "snow_landao_chaifen")
     env.mapping_path = rime_api.get_user_data_dir() .. "/lua/snow/"
@@ -127,7 +127,7 @@ function filter.func(translation, env)
   local keys = layout and layout.shape_keys_by_meaning or ""
   local suffix = input:sub(3)
   local radical_aux = shape_input:match("^1.+$") ~= nil and env.elements ~= nil
-  local active = radical_aux or layout and input:match("^[a-z;/][a-z;/][" .. keys .. "]+$")
+  local active = radical_aux or layout and input:match("^[a-z;/][a-z;,./][" .. keys .. "]+$")
       and context:get_property("shape_status") ~= "initial_pair"
       and (env.shape_mode or #suffix > 1)
   if not active then

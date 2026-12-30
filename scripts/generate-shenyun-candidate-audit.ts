@@ -4,9 +4,15 @@ import { dirname, resolve } from "node:path";
 import { schemaSetting } from "./lib/desktop-shortcuts";
 import { loadAuxiliarySemantics } from "./lib/auxiliary-semantics";
 import { rootPath } from "./lib/paths";
+import { connectorUpper } from "./lib/connector-keys";
 import { exclusiveConnectorCode } from "./lib/connector-allocation";
 
-export const auditSchemas = ["snow_hedao", "snow_hepin", "snow_huandao"];
+export const auditSchemas = [
+	"snow_hedao",
+	"snow_hepin",
+	"snow_huandao",
+	"snow_chandao",
+];
 
 export function auditCodes(
 	initials: string,
@@ -23,7 +29,7 @@ export function auditCodes(
 			first,
 			...[...alphabet].map((second) => first + second),
 		]) {
-			for (const key of keys) codes.add(core + key.toUpperCase());
+			for (const key of keys) codes.add(core + connectorUpper(key));
 		}
 	}
 	return [...codes];
@@ -36,13 +42,15 @@ export function candidateAudit(schema: string) {
 	const initials = schemaSetting(file, "speller/initials") as string;
 	const alphabet = [
 		...new Set(
-			(schemaSetting(file, "speller/alphabet") as string).match(/[a-z]/g),
+			(schemaSetting(file, "speller/alphabet") as string).match(/[a-z;,./]/g),
 		),
 	].join("");
 	const settings = JSON.parse(
 		readFileSync(rootPath("config/connector-trial.json"), "utf8"),
 	).schemas[schema];
-	const keys = Object.keys(settings.keys).filter((key) => /^[a-z]$/.test(key));
+	const keys = Object.keys(settings.keys).filter((key) =>
+		/^[a-z;/]$/.test(key),
+	);
 	const auxiliary = loadAuxiliarySemantics("21x26").shapeKeysByMeaning;
 	const physicalCodes = auditCodes(initials, alphabet, keys, auxiliary);
 	const entries = readFileSync(
@@ -70,14 +78,14 @@ export function candidateAudit(schema: string) {
 	// SU + Shift + 连接键已是四次按键；未索引的自然追加不强求与短码互斥。
 	// 已索引长入口仍严格验证既定首选，不把默认拼接误当作已选优的连接词。
 	const codes = physicalCodes.filter(
-		(code) => !/^[a-z]{2}[A-Z]$/u.test(code) || connectorFirsts.has(code),
+		(code) => !/^[a-z;,./]{2}[A-Z:?]$/u.test(code) || connectorFirsts.has(code),
 	);
 	const connections = [...connectorFirsts].filter(([code]) =>
 		codes.includes(code),
 	);
 	const cross = entries.filter(
 		([code, word]) =>
-			/^[a-z]+$/.test(code) &&
+			/^[a-z;/]+$/.test(code) &&
 			connections.some(
 				([connection, value]) =>
 					exclusiveConnectorCode(connection) && value === word,
@@ -109,8 +117,8 @@ export function candidateAudit(schema: string) {
 					send: code,
 					assert: connectorFirsts.has(code)
 						? `(commit == nil and cand[1] ~= nil and cand[1].text == ${JSON.stringify(connectorFirsts.get(code))}) or error(${JSON.stringify(`connection ${code} expected ${connectorFirsts.get(code)}, got `)} .. tostring(cand[1] and cand[1].text))`
-						: (/[A-Z]$/.test(code)
-								? `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text]:match("^[a-z]+$") == nil)`
+						: (/[A-Z:?]$/.test(code)
+								? `(cand[1] == nil or short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text]:match("^[a-z;/]+$") == nil)`
 								: `(cand[1] == nil or (not connector_words[cand[1].text] and (short_word_owners[cand[1].text] == nil or short_word_owners[cand[1].text] == ${JSON.stringify(code)})))`) +
 							` or error(${JSON.stringify(`short-word collision at ${code}: `)} .. tostring(cand[1] and cand[1].text) .. " owner=" .. tostring(cand[1] and short_word_owners[cand[1].text]))`,
 				})),

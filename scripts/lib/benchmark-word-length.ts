@@ -13,7 +13,12 @@ export function wordLengthProbeCodes(
 	maximumCost: (word: string) => number = () => Number.POSITIVE_INFINITY,
 ): string[] {
 	const capacity = ALL_BENCHMARK_SCHEMES.find((s) => s.id === scheme)?.capacity;
-	if (capacity !== "21x21" && capacity !== "21x26" && capacity !== "23x23")
+	if (
+		capacity !== "21x21" &&
+		capacity !== "21x26" &&
+		capacity !== "23x23" &&
+		capacity !== "23x30"
+	)
 		return [];
 	const codes = new Set<string>();
 	for (const entry of entries) {
@@ -26,8 +31,8 @@ export function wordLengthProbeCodes(
 		)) {
 			// 已有零选重路径的最坏成本包含可能的一键 Space；更贵的直选必被其支配。
 			if (countBenchmarkKeys([code + "<"]).keys > bound) continue;
-			if (capacity === "21x26") {
-				if (/^[a-z]{4}[aeuio]*$/u.test(code)) codes.add(code);
+			if (capacity === "21x26" || capacity === "23x30") {
+				if (/^[a-z;,./]{4}[aeuio]*$/u.test(code)) codes.add(code);
 			} else if (/^[a-zA-Z;/:?]+$/u.test(code)) {
 				const sound = code.replace(/[avuio]+$/u, "");
 				if ((sound.match(/[a-z;/]/gu) ?? []).length === 4) codes.add(code);

@@ -35,9 +35,9 @@ local word_types = {
 local function four_main_codes(input, segment, env)
   if env.layout == "21x26" then
     if input:len() < 4 or not env.initial_keys:find(input:sub(1, 1), 1, true)
-        or not input:sub(2, 2):match("^[a-z]$")
+        or not input:sub(2, 2):match("^[a-z;,./]$")
         or not env.initial_keys:find(input:sub(3, 3), 1, true)
-        or not input:sub(4, 4):match("^[a-z]$") then
+        or not input:sub(4, 4):match("^[a-z;,./]$") then
       return false
     end
     for index = 5, input:len() do

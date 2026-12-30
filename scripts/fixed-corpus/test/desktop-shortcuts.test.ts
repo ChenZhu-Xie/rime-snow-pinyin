@@ -14,8 +14,8 @@ import { uppercaseSections } from "../../lib/desktop-uppercase";
 
 const all = (schema: string) =>
 	shortcutGroups(schema).flatMap((group) => group.rows);
-test("全部十四套方案启用 Ctrl+F，统计在首位，帮助早于并击和编码处理", () => {
-	assert.equal(shortcutSchemas.length, 14);
+test("全部十五套方案启用 Ctrl+F，统计在首位，帮助早于并击和编码处理", () => {
+	assert.equal(shortcutSchemas.length, 15);
 	for (const schema of shortcutSchemas) {
 		const file = `${schema}.schema.yaml`;
 		assert.equal(schemaSetting(file, "shortcuts/key"), "Control+f", schema);
@@ -230,9 +230,13 @@ test("结构略码横表区分开关模式，其他方案不显示固定连字",
 			(section) => section.kind === "abbreviations",
 		);
 		if (
-			["snow_sipin", "snow_hedao", "snow_hepin", "snow_huandao"].includes(
-				schema,
-			)
+			[
+				"snow_sipin",
+				"snow_hedao",
+				"snow_hepin",
+				"snow_huandao",
+				"snow_chandao",
+			].includes(schema)
 		) {
 			assert.ok(abbreviations);
 			assert.deepEqual(

@@ -3,7 +3,11 @@ import { rootPath } from "./lib/paths";
 import { readShenyunHints } from "./lib/shenyun-hints";
 
 const { hints, vacant, vacantAA } = readShenyunHints();
-Object.assign(hints, readShenyunHints(true).hints);
+Object.assign(
+	hints,
+	readShenyunHints(true).hints,
+	readShenyunHints("snow_chandao").hints,
+);
 const lines = [
 	"-- 由 scripts/generate-shenyun-hints.ts 生成，请勿手改。",
 	"-- 单键后每个声声空桶只提示一个首选词，按该词的系统词频降序排列。",
@@ -19,7 +23,9 @@ const lines = [
 for (const [schema, entries] of Object.entries(hints)) {
 	lines.push(`  ${schema} = {`);
 	for (const initial of [...new Set(entries.map(({ code }) => code[0]))]) {
-		lines.push(`    ${initial} = {`);
+		lines.push(
+			`    ${/^[a-z]$/.test(initial) ? initial : `[${JSON.stringify(initial)}]`} = {`,
+		);
 		for (const { code, text, weight } of entries.filter(
 			(entry) => entry.code[0] === initial,
 		)) {

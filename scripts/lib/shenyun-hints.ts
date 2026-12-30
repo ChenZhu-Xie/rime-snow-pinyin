@@ -23,16 +23,25 @@ function compareText(left: string, right: string): number {
 	return left < right ? -1 : left > right ? 1 : 0;
 }
 
-export function readShenyunHints(huandao = false) {
+export function readShenyunHints(huandao: boolean | "snow_chandao" = false) {
 	const common = load(
 		readFileSync(rootPath("snow_shenyun_common.yaml"), "utf8"),
 	) as {
 		translator: { shenyun_initial_keys: string; shenyun_final_keys: string };
 	};
-	const initialKeys = common.translator.shenyun_initial_keys;
-	const finalKeys = common.translator.shenyun_final_keys;
+	const chandao = huandao === "snow_chandao";
+	const initialKeys =
+		common.translator.shenyun_initial_keys + (chandao ? ";/" : "");
+	const finalKeys =
+		common.translator.shenyun_final_keys + (chandao ? ";,./" : "");
 	const algebra = new SpellingAlgebra(
-		rootPath(huandao ? "snow_huandao.schema.yaml" : "snow_shenyun_common.yaml"),
+		rootPath(
+			chandao
+				? "snow_chandao.schema.yaml"
+				: huandao
+					? "snow_huandao.schema.yaml"
+					: "snow_shenyun_common.yaml",
+		),
 		"shenyun_algebra",
 		{ derive: false },
 	);
@@ -62,7 +71,7 @@ export function readShenyunHints(huandao = false) {
 			const weight = Number(rawWeight) || 0;
 			const syllables = spelling.split(" ");
 			const codes = syllables.map(encode);
-			if (codes.some((code) => !/^[a-z]{2}$/u.test(code))) continue;
+			if (codes.some((code) => !/^[a-z;,./]{2}$/u.test(code))) continue;
 			if ([...text].length === 1 && codes.length === 1) {
 				const code = codes[0];
 				if (!fallbacks.has(syllables[0].replace(/[0-9]$/u, ""))) {
@@ -86,7 +95,11 @@ export function readShenyunHints(huandao = false) {
 		.filter((code) => !occupied.has(code));
 	const vacantAA = vacant.filter((code) => initialKeys.includes(code[1]));
 	const hints: Record<string, ShenyunHint[]> = {};
-	for (const schema of huandao ? ["snow_huandao"] : schemes) {
+	for (const schema of chandao
+		? ["snow_chandao"]
+		: huandao
+			? ["snow_huandao"]
+			: schemes) {
 		const fixed = new Map(
 			readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
 				.split(/\r?\n/u)

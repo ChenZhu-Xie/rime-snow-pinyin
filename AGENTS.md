@@ -25,6 +25,10 @@
 - `snow_huandao` 使用冻结的 `T2126-QAZ7-M15-RP34-ER` 带调 21×26 布局，声调合入第二码；其他规则复用冰雪鹤道。来源、十韵组、空桶口径与生成验证命令见 [docs/huandao.md](docs/huandao.md)。
 - 形辅序为 `21/12/42`；声声空桶按标准二字词辅序的反序逐字取两辅至六码。ABA／ABAU 与补辅沿用 21×26 混合入口，不引入 21×21 声辅字／声辅辅词；新学习库为 `snow_huandao_qaz7_m15_rp34_er`。更改映射时同步代数、字母桶、固顶、简码归属、连接索引、空桶提示、导航、键位图和候选测试。
 
+## 冰雪蝉道
+
+- snow_chandao 使用 T2330-COL10-M11-D1-RP75 带调 23×30 布局，按鹮道飞码结构处理大写连字和空桶，形辅序为 21/21/13。分号和斜杠参与声韵编码，逗号和句号只在有效韵位作韵，其余位置顶屏追加标点。生成与验证见 [docs/chandao.md](docs/chandao.md)。
+
 ## 冰雪莲道
 
 - `snow_liandao` 使用冻结的 `T2121-WSX4-G8-M15-NV-QR`「WSX四列 QR列同列闭环型 2debfa94」带调 21×21 布局和纯形辅序 `21/231/41`；其余逻辑沿用冰雪兰道。声声空桶按反序 `12` 逐字取两辅至六码；SS／SSB／SBB 联合去重，三键以内按归属回收重复简词，标准四码二字词及补辅保留。来源、空桶口径和验证命令见 [docs/liandao.md](docs/liandao.md)。
@@ -52,7 +56,7 @@
 
 `main` 保留完整研究历史、完整版 README、语料与评测；`send_prepare` 从 `send` 建立，日常改动正常追加提交，不反复 amend 或强推。`send` 面向上游 PR，保持相对上游 `main` 只有一个提交，仅在明确整理或同步发送版本时压缩 `send_prepare` 的累计改动。两条交付分支只保留运行代码、必要资源、生成器、回归测试和当前文档，辅助工具保留源码与独立算法测试，见 [docs/tools.md](docs/tools.md)。同步交付分支到 `main` 时保留研究文件、实验命令及完整 README。`README_CN.md` 由生成器同步。
 
-主包五套、extra 九套，full 为十四套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
+主包五套、extra 十套，full 为十五套完整合并；三前端皮肤共用，不分番外，鸿蒙方案保持专用完整包。CI 向 fork 的 GitHub／Gitee 发布同一批八个 ZIP，见 [docs/release.md](docs/release.md)。本地试包指定独立输出目录，不覆盖已核验的正式 full；每次正式发布后固定保留 `output/release-packages/snow-pinyin-full.zip`，与两端附件 SHA-256 一致，不保留历史 full 包。
 
 运行时索引通过 `bun scripts/prepare-runtime-assets.ts` 重建；`send` 的 `lua/snow/brackets/*.txt` 和 `lua/snow/connectors/*.txt` 只随安装包分发，`main` 保留原有快照。鸿蒙十款主题通过 `bun scripts/generate-skins.ts output/skins/chaoyue --backend chaoyue` 生成，结构及静态交互由回归测试验证，真机导入与操作另验，见 [docs/chaoyue-skins.md](docs/chaoyue-skins.md)。
 
@@ -99,6 +103,7 @@
 | 冰雪竹拼 | 竹拼 | `snow_zhupin` |
 | 冰雪柳道 | 柳道 | `snow_liudao` |
 | 冰雪鹮道 | 鹮道 | `snow_huandao` |
+| 冰雪蝉道 | 蝉道 | `snow_chandao` |
 
 对话和报告里称呼方案时，优先用全称（冰雪四拼），其次用简称（四拼），再次用完整的 schema_id（`snow_sipin`）。不要用不带 `snow_` 前缀的 `sipin` 之类，除非是在引用代码或命令参数。
 

@@ -1,3 +1,5 @@
+import { connectorShortcutPlan } from "./lib/connector-shortcuts";
+import { connectorFileKey, connectorUpper } from "./lib/connector-keys";
 // Bounded static candidate index for the opt-in pending connector experiment.
 import {
 	createReadStream,
@@ -56,13 +58,13 @@ type Settings = {
 const settings: Settings = JSON.parse(
 	readFileSync(rootPath("config/connector-trial.json"), "utf8"),
 );
-const S = "[bpmfdtnlgkhjqwvxrzcsy]",
+const S = "[bpmfdtnlgkhjqwvxrzcsy;/]",
 	B = "[aeuio]";
 const longWordCore = new RegExp(`^${S}{4}$`);
 const corePatterns = [false, true].map(
 	(longSingle) =>
 		new RegExp(
-			`^(?:${S}|${S}[a-z]${B}${longSingle ? "*" : "{0,4}"}|${S}[a-z]${S}|${S}[a-z]${S}[a-z]${B}{0,2}|${S}{3}${B}{1,3}|${S}${B}${S}${B}{0,3})$`,
+			`^(?:${S}|${S}[a-z;,./]${B}${longSingle ? "*" : "{0,4}"}|${S}[a-z;,./]${S}|${S}[a-z;,./]${S}[a-z;,./]${B}{0,2}|${S}{3}${B}{1,3}|${S}${B}${S}${B}{0,3})$`,
 		),
 );
 export function legalCore(code: string, longSingle = false): boolean {
@@ -238,14 +240,14 @@ if (import.meta.main) {
 		lua.push(`  ${schema} = {`);
 		for (const [key, c] of Object.entries(config.keys)) {
 			if (
-				!/^[bpmfdtnlgkhjqwvxrzcsy]$/.test(key) &&
+				!/^[bpmfdtnlgkhjqwvxrzcsy;/]$/.test(key) &&
 				!(key === "[" && c.singleOnly)
 			)
 				throw new Error(key);
 			validateBuckets(c);
 			buckets.set(key, new Map());
 			lua.push(
-				`    ${key === "[" ? `[${JSON.stringify(key)}]` : key} = ${JSON.stringify(c.default)},`,
+				`    ${/^[a-z]$/.test(key) ? key : `[${JSON.stringify(key)}]`} = ${JSON.stringify(c.default)},`,
 			);
 			for (const role of [...c.roles, ...(c.fallbackRoles ?? [])]) {
 				for (const reading of role.readings) {
@@ -325,12 +327,12 @@ if (import.meta.main) {
 								? rolePriority(keyConfig, role)
 								: keyConfig.roles.length + 1;
 							if (
-								preferred.get(code + key.toUpperCase()) === word &&
+								preferred.get(code + connectorUpper(key)) === word &&
 								chars.length === 2
 							) {
-								const old = preferredEntries.get(code + key.toUpperCase());
+								const old = preferredEntries.get(code + connectorUpper(key));
 								if (!old || weight > old.weight)
-									preferredEntries.set(code + key.toUpperCase(), {
+									preferredEntries.set(code + connectorUpper(key), {
 										word,
 										weight,
 										tier: 0,
@@ -370,7 +372,9 @@ if (import.meta.main) {
 				throw new Error(
 					`${schema}/${code}：首选「${word}」不满足通用二字词与五万门槛`,
 				);
-			const key = code.endsWith("[") ? "[" : code.at(-1)!.toLowerCase();
+			const key = code.endsWith("[")
+				? "["
+				: code.at(-1)!.toLowerCase().replace(":", ";").replace("?", "/");
 			const core = code.slice(0, -1),
 				bucket = buckets.get(key)!;
 			bucket.set(
@@ -389,18 +393,32 @@ if (import.meta.main) {
 			for (const [code, values] of [...bucket].sort(([a], [b]) =>
 				a < b ? -1 : a > b ? 1 : 0,
 			)) {
-				if (/^[a-z]{1,2}$/u.test(code) && values.length)
-					firsts.set(code + key.toUpperCase(), values[0].word);
+				if (/^[a-z;,./]{1,2}$/u.test(code) && values.length)
+					firsts.set(code + connectorUpper(key), values[0].word);
 				for (const v of values)
 					lines.push(
 						`${code}\t${v.tier}\t${v.word}\t${v.weight}\t${v.side}\t${nextKeys(bucket, code, v) || "-"}`,
 					);
 			}
 			write(
-				`lua/snow/connectors/${schema}_${key}.txt`,
+				`lua/snow/connectors/${schema}_${connectorFileKey(key)}.txt`,
 				lines.join("\n") + "\n",
 			);
 			total += lines.length - 1;
+		}
+		if (schema === "snow_chandao") {
+			// 23×23 个短连接含无匹配时的一简追加。与 [ 在同一层分配首选。
+			const ones = new Map<string, string>();
+			for (const line of readFileSync(
+				rootPath(schema + ".fixed.txt"),
+				"utf8",
+			).split(/\r?\n/)) {
+				const [code, text] = line.split("\t");
+				if (code.length === 1 && text) ones.set(code, text.split(" ")[0]);
+			}
+			const plan = connectorShortcutPlan(schema, ones, new Set());
+			for (const [code, choice] of plan.connectorFirsts)
+				firsts.set(code, choice.word);
 		}
 		write(
 			"lua/snow/connector_firsts/" + schema + ".txt",

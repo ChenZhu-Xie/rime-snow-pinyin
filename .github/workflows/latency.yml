@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       schema:
-        description: 单个 schema_id；21x21 测五套 630，double 测九套双拼，sbs 测三套 21×26，current 测七套现行双拼（留空完整门禁）
+        description: 单个 schema_id；21x21 测五套 630，double 测九套双拼，sbs 测四套飞码，current 测七套现行双拼（留空完整门禁）
         type: string
         default: ""
       case:
@@ -85,14 +85,14 @@ jobs:
             args=(snow_landao snow_lanpin snow_liandao snow_jiandao snow_sanpin --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次串行复测五套 21×21 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = double ]; then
-            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_zhudao snow_zhupin snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
-            printf '本次串行复测十一套双拼的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
+            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_zhudao snow_zhupin snow_jiandao snow_sanpin snow_hedao snow_hepin snow_huandao snow_chandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            printf '本次串行复测十二套双拼的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = sbs ]; then
-            args=(snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
-            printf '本次串行复测三套 21×26 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
+            args=(snow_hedao snow_hepin snow_huandao snow_chandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            printf '本次串行复测四套飞码 的指定场景，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$TARGET_SCHEMA" = current ]; then
-            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_zhudao snow_zhupin snow_hedao snow_hepin snow_huandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
-            printf '本次串行验证九套现行双拼的指定场景，统一预算不变。\n' >> "$GITHUB_STEP_SUMMARY"
+            args=(snow_landao snow_lanpin snow_liandao snow_liudao snow_zhudao snow_zhupin snow_hedao snow_hepin snow_huandao snow_chandao --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
+            printf '本次串行验证十套现行双拼的指定场景，统一预算不变。\n' >> "$GITHUB_STEP_SUMMARY"
           elif [ -n "$TARGET_SCHEMA" ]; then
             args=("$TARGET_SCHEMA" --case "$TARGET_CASE" --rounds 200 --max-p99-ms 50)
             printf '本次为指定场景复测，不代替完整性能门禁。\n' >> "$GITHUB_STEP_SUMMARY"

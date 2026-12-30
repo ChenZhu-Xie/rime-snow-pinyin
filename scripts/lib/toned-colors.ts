@@ -58,4 +58,6 @@ export const tonedDetails = {
 } as const;
 
 export const hasTonedDiagram = (image: string) =>
-	["snow_liandao", "snow_huandao", "snow_liudao"].includes(image);
+	["snow_liandao", "snow_huandao", "snow_chandao", "snow_liudao"].includes(
+		image,
+	);

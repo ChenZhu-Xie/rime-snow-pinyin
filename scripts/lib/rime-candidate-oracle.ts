@@ -158,7 +158,12 @@ function prepareData(
 	}
 }
 
-const sbsSchemas = new Set(["snow_hedao", "snow_hepin", "snow_huandao"]);
+const sbsSchemas = new Set([
+	"snow_hedao",
+	"snow_hepin",
+	"snow_huandao",
+	"snow_chandao",
+]);
 
 // Keep capacity out of the deployment fingerprint. The oracle communicates the
 // budget to the private session, never to a desktop user directory.

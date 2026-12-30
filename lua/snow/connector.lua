@@ -36,7 +36,8 @@ local processor = {}
 local filter = {}
 local property = "snow_connector"
 local base_property = "snow_connector_base"
-local initials = "bpmfdtnlgkhjqwvxrzcsy"
+local function upper(key) return (key:upper():gsub(";", ":"):gsub("/", "?")) end
+local function lower(key) return (key:lower():gsub(":", ";"):gsub("?", "/")) end
 
 ---@param env ConnectorProcessorEnv
 ---@param input string
@@ -48,14 +49,14 @@ end
 ---@param input string
 ---@param long_single? boolean
 ---@return boolean
-local function legal(input, long_single)
-  local S, B = "[bpmfdtnlgkhjqwvxrzcsy]", "[aeuio]"
+local function legal(input, long_single, expanded)
+  local S, U, B = expanded and "[bpmfdtnlgkhjqwvxrzcsy;/]" or "[bpmfdtnlgkhjqwvxrzcsy]", expanded and "[a-z;,./]" or "[a-z]", "[aeuio]"
   if input:match("^" .. S:rep(4) .. "$") then return false end
-  if input:match("^[bpmfdtnlgkhjqwvxrzcsy]$") then return true end
-  if input:match("^[bpmfdtnlgkhjqwvxrzcsy][a-z][bpmfdtnlgkhjqwvxrzcsy]$") then return true end
-  if (long_single or #input <= 6) and input:match("^" .. S .. "[a-z]" .. B .. "*$") then return true end
+  if input:match("^" .. S .. "$") then return true end
+  if input:match("^" .. S .. U .. S .. "$") then return true end
+  if (long_single or #input <= 6) and input:match("^" .. S .. U .. B .. "*$") then return true end
   if #input > 6 then return false end
-  return input:match("^" .. S .. "[a-z]" .. S .. "[a-z]" .. B .. "*$") ~= nil
+  return input:match("^" .. S .. U .. S .. U .. B .. "*$") ~= nil
     or input:match("^" .. S:rep(3) .. B .. "+$") ~= nil
     or input:match("^" .. S .. B .. S .. B .. "*$") ~= nil
 end
@@ -91,6 +92,8 @@ function processor.init(env)
   local id = env.engine.schema.schema_id
   env.connector_defaults = defaults[id] or {}
   env.connector_long_single = id == "snow_hepin"
+  env.connector_expanded = id == "snow_chandao"
+  env.connector_initials = env.connector_expanded and "bpmfdtnlgkhjqwvxrzcsy;/" or "bpmfdtnlgkhjqwvxrzcsy"
   env.connector_singles = ""
   if env.connector_defaults["["] then
     local file = io.open(rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. id .. "_single.txt", "r")
@@ -188,8 +191,8 @@ function processor.func(key_event, env)
     context:refresh_non_confirmed_composition()
     return snow.kAccepted
   end
-  if incoming:match("^[A-Z]$") and env.connector_defaults[incoming:lower()] then
-    if legal(context.input, env.connector_long_single) then
+  if incoming:match("^[A-Z:?]$") and env.connector_defaults[lower(incoming)] then
+    if legal(context.input, env.connector_long_single, env.connector_expanded) then
       if not active then
         local segment = context.composition:toSegmentation():back()
         env.connector_selection = segment and segment.selected_index or nil
@@ -197,7 +200,7 @@ function processor.func(key_event, env)
         env.connector_selection = nil
       end
       context:set_property(base_property, context.input)
-      context:set_property(property, incoming:lower())
+      context:set_property(property, lower(incoming))
       context:refresh_non_confirmed_composition()
       return snow.kAccepted
     end
@@ -207,13 +210,13 @@ function processor.func(key_event, env)
   if not active then return snow.kNoop end
   if incoming:match("^[aeuio]$") then
     local allowed = context:get_property(property) == "[" and single_legal(env, context.input .. incoming)
-      or context:get_property(property) ~= "[" and legal(context.input .. incoming, env.connector_long_single)
+      or context:get_property(property) ~= "[" and legal(context.input .. incoming, env.connector_long_single, env.connector_expanded)
     if allowed then
       context:push_input(incoming)
     end
     return snow.kAccepted
   end
-  if incoming:match("^[a-z]$") and initials:find(incoming, 1, true) then return commit(env, key_event) end
+  if env.connector_initials:find(incoming, 1, true) then return commit(env, key_event) end
   if key_event.keycode == snow.kSpace then return commit(env, nil) end
   if key_event.keycode == snow.kReturn then return commit(env, nil) end
   -- These are the schema's explicit candidate selectors, not ordinary next-word input.
@@ -266,7 +269,7 @@ local function load_index(env, key)
   -- One key at a time: never retain all 21 dictionaries in the Lua heap.
   env.connector_key = key
   env.connector_index = ""
-  local path = rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. env.connector_schema .. "_" .. key .. ".txt"
+  local path = rime_api.get_user_data_dir() .. "/lua/snow/connectors/" .. env.connector_schema .. "_" .. (key == ";" and "semicolon" or key == "/" and "slash" or key) .. ".txt"
   local file = io.open(path, "r")
   if not file then return end
   env.connector_index = file:read("*a") or ""
@@ -331,7 +334,7 @@ end
 local function preedit(context, key, length, env)
   local input = context.input
   local base = context:get_property(base_property)
-  local binding = key == "[" and "·[" or key:upper()
+  local binding = key == "[" and "·[" or upper(key)
   local display = display_core(input, length, env)
   if base ~= "" and input:sub(1, #base) == base and #input > #base then
     return display:sub(1, #base) .. binding .. " " .. auxiliary_hint.label("续", input:sub(#base + 1))

@@ -1,0 +1,396 @@
+# Rime schema
+# encoding: utf-8
+
+# 沿用冰雪鹤道的飞码、形辅、空桶回收与候选处理；声调已经合入第二码。
+__include: snow_shenyun_common.yaml:/
+
+schema:
+  schema_id: snow_chandao
+  name: 冰雪蝉道
+  version: "0.3.14"
+  author:
+    - 吅吅大山
+    - 谭淞宸 <i@tansongchen.com>
+    - 谢尘竹 <crystal@xczphysics.com>
+  description: |
+    带调双拼＋键道形辅的 23×30 飞码式四码顶方案
+    T2330-COL10-M11-D1-RP75：满十列，记忆量 11/14，上排二三声、中排四声、下排一轻声
+    单字 AU 后最多四形辅；二／三／四字词形辅字位顺序为 21/21/13，最多六码
+    声辅声分支共用三字词 2123、四字词 214；重复字位继续取下一形辅
+  dependencies:
+    - snow_pinyin
+    - radical_pinyin
+    - snow_bihua
+    - snow_landao_chaifen
+
+shenyun_options:
+  auxiliary: shape
+
+single_shape_swaps:
+  - '托 tmiuue 2134'
+  - '田 tiiaei 1243'
+  - '帽 maiaia 1243'
+  - '尤 yeeuao 1243'
+  - '执 sriuua 1243'
+  - '密 mfooia 1243'
+  - '圭 g.eoeo 1243'
+  - '窦 ddoouo 1243'
+  - '螨 miiaii 2134'
+  - '扩 ;jiuoe 1243'
+  - '佟 tpiuao 1243'
+  - '访 fuoaoe 1243'
+
+keymap:
+  key: e
+  image: snow_chandao.svg
+
+shenyun_algebra:
+  # T2330-COL10-M11-D1-RP75；由 scripts/generate-chandao.ts 生成。
+  - xform/(^| )ê(?=\d)/$1ei/
+  - xform/(^| )(h?)ng(?=\d)/$1$2eng/
+  - xform/(^| )n(?=\d)/$1en/
+  - xform/(^| )m(?=\d)/$1en/
+  - xform/(^| )hm(?=\d)/$1hen/
+  - xform~(^| )r5(?= |$)~$1er5~
+  - xform~(^| )wang(?=\d)~$1Wuang~
+  - xform~(^| )weng(?=\d)~$1Wueng~
+  - xform~(^| )yang(?=\d)~$1Yiang~
+  - xform~(^| )ying(?=\d)~$1Ying~
+  - xform~(^| )yong(?=\d)~$1Yiong~
+  - xform~(^| )yuan(?=\d)~$1Yvan~
+  - xform~(^| )wai(?=\d)~$1Wuai~
+  - xform~(^| )wan(?=\d)~$1Wuan~
+  - xform~(^| )wei(?=\d)~$1Wuei~
+  - xform~(^| )wen(?=\d)~$1Wuen~
+  - xform~(^| )yan(?=\d)~$1Yian~
+  - xform~(^| )yao(?=\d)~$1Yiao~
+  - xform~(^| )yin(?=\d)~$1Yin~
+  - xform~(^| )you(?=\d)~$1Yiou~
+  - xform~(^| )yue(?=\d)~$1Yve~
+  - xform~(^| )yun(?=\d)~$1Yvn~
+  - xform~(^| )wa(?=\d)~$1Wua~
+  - xform~(^| )wo(?=\d)~$1Wuo~
+  - xform~(^| )wu(?=\d)~$1Wu~
+  - xform~(^| )ya(?=\d)~$1Yia~
+  - xform~(^| )ye(?=\d)~$1Yie~
+  - xform~(^| )yi(?=\d)~$1Yi~
+  - xform~(^| )yo(?=\d)~$1Yio~
+  - xform~(^| )yu(?=\d)~$1Yv~
+  - xform~([jqx])u~$1v~
+  - xform~ue(?=\d)~ve~
+  - xform~ui(?=\d)~uei~
+  - xform~iu(?=\d)~iou~
+  - xform~un(?=\d)~uen~
+  - xform~(^| )(?=a)~$1/~
+  - xform~(^| )(?=e)~$1/~
+  - xform~(^| )(?=o)~$1/~
+  - xform~(^| )ch~$1V~
+  - xform~(^| )sh~$1K~
+  - xform~(^| )zh~$1S~
+  - xform~(^| )b~$1B~
+  - xform~(^| )c~$1C~
+  - xform~(^| )d~$1D~
+  - xform~(^| )f~$1F~
+  - xform~(^| )g~$1G~
+  - xform~(^| )h~$1H~
+  - xform~(^| )j~$1J~
+  - xform~(^| )k~$1;~
+  - xform~(^| )l~$1L~
+  - xform~(^| )m~$1M~
+  - xform~(^| )n~$1N~
+  - xform~(^| )p~$1P~
+  - xform~(^| )q~$1Q~
+  - xform~(^| )r~$1R~
+  - xform~(^| )s~$1S~
+  - xform~(^| )t~$1T~
+  - xform~(^| )x~$1X~
+  - xform~(^| )z~$1Z~
+  - xform~iang1(?= |$)~M~
+  - xform~iang2(?= |$)~U~
+  - xform~iang3(?= |$)~U~
+  - xform~iang4(?= |$)~J~
+  - xform~iang5(?= |$)~M~
+  - xform~iong1(?= |$)~/~
+  - xform~iong2(?= |$)~P~
+  - xform~iong3(?= |$)~P~
+  - xform~iong4(?= |$)~;~
+  - xform~iong5(?= |$)~/~
+  - xform~uang1(?= |$)~M~
+  - xform~uang2(?= |$)~U~
+  - xform~uang3(?= |$)~U~
+  - xform~uang4(?= |$)~J~
+  - xform~uang5(?= |$)~M~
+  - xform~ueng1(?= |$)~/~
+  - xform~ueng2(?= |$)~P~
+  - xform~ueng3(?= |$)~P~
+  - xform~ueng4(?= |$)~;~
+  - xform~ueng5(?= |$)~/~
+  - xform~ang1(?= |$)~M~
+  - xform~ang2(?= |$)~U~
+  - xform~ang3(?= |$)~U~
+  - xform~ang4(?= |$)~J~
+  - xform~ang5(?= |$)~M~
+  - xform~eng1(?= |$)~/~
+  - xform~eng2(?= |$)~P~
+  - xform~eng3(?= |$)~P~
+  - xform~eng4(?= |$)~;~
+  - xform~eng5(?= |$)~/~
+  - xform~ian1(?= |$)~,~
+  - xform~ian2(?= |$)~I~
+  - xform~ian3(?= |$)~I~
+  - xform~ian4(?= |$)~K~
+  - xform~ian5(?= |$)~,~
+  - xform~iao1(?= |$)~Z~
+  - xform~iao2(?= |$)~Q~
+  - xform~iao3(?= |$)~Q~
+  - xform~iao4(?= |$)~A~
+  - xform~iao5(?= |$)~Z~
+  - xform~ing1(?= |$)~C~
+  - xform~ing2(?= |$)~E~
+  - xform~ing3(?= |$)~E~
+  - xform~ing4(?= |$)~D~
+  - xform~ing5(?= |$)~C~
+  - xform~iou1(?= |$)~C~
+  - xform~iou2(?= |$)~E~
+  - xform~iou3(?= |$)~E~
+  - xform~iou4(?= |$)~D~
+  - xform~iou5(?= |$)~C~
+  - xform~ong1(?= |$)~/~
+  - xform~ong2(?= |$)~P~
+  - xform~ong3(?= |$)~P~
+  - xform~ong4(?= |$)~;~
+  - xform~ong5(?= |$)~/~
+  - xform~uai1(?= |$)~B~
+  - xform~uai2(?= |$)~T~
+  - xform~uai3(?= |$)~T~
+  - xform~uai4(?= |$)~G~
+  - xform~uai5(?= |$)~B~
+  - xform~uan1(?= |$)~,~
+  - xform~uan2(?= |$)~I~
+  - xform~uan3(?= |$)~I~
+  - xform~uan4(?= |$)~K~
+  - xform~uan5(?= |$)~,~
+  - xform~uei1(?= |$)~.~
+  - xform~uei2(?= |$)~O~
+  - xform~uei3(?= |$)~O~
+  - xform~uei4(?= |$)~L~
+  - xform~uei5(?= |$)~.~
+  - xform~uen1(?= |$)~C~
+  - xform~uen2(?= |$)~E~
+  - xform~uen3(?= |$)~E~
+  - xform~uen4(?= |$)~D~
+  - xform~uen5(?= |$)~C~
+  - xform~van1(?= |$)~,~
+  - xform~van2(?= |$)~I~
+  - xform~van3(?= |$)~I~
+  - xform~van4(?= |$)~K~
+  - xform~van5(?= |$)~,~
+  - xform~ai1(?= |$)~B~
+  - xform~ai2(?= |$)~T~
+  - xform~ai3(?= |$)~T~
+  - xform~ai4(?= |$)~G~
+  - xform~ai5(?= |$)~B~
+  - xform~an1(?= |$)~,~
+  - xform~an2(?= |$)~I~
+  - xform~an3(?= |$)~I~
+  - xform~an4(?= |$)~K~
+  - xform~an5(?= |$)~,~
+  - xform~ao1(?= |$)~Z~
+  - xform~ao2(?= |$)~Q~
+  - xform~ao3(?= |$)~Q~
+  - xform~ao4(?= |$)~A~
+  - xform~ao5(?= |$)~Z~
+  - xform~ei1(?= |$)~.~
+  - xform~ei2(?= |$)~O~
+  - xform~ei3(?= |$)~O~
+  - xform~ei4(?= |$)~L~
+  - xform~ei5(?= |$)~.~
+  - xform~en1(?= |$)~C~
+  - xform~en2(?= |$)~E~
+  - xform~en3(?= |$)~E~
+  - xform~en4(?= |$)~D~
+  - xform~en5(?= |$)~C~
+  - xform~er1(?= |$)~C~
+  - xform~er2(?= |$)~E~
+  - xform~er3(?= |$)~E~
+  - xform~er4(?= |$)~D~
+  - xform~er5(?= |$)~C~
+  - xform~ia1(?= |$)~X~
+  - xform~ia2(?= |$)~W~
+  - xform~ia3(?= |$)~W~
+  - xform~ia4(?= |$)~S~
+  - xform~ia5(?= |$)~X~
+  - xform~ie1(?= |$)~.~
+  - xform~ie2(?= |$)~O~
+  - xform~ie3(?= |$)~O~
+  - xform~ie4(?= |$)~L~
+  - xform~ie5(?= |$)~.~
+  - xform~in1(?= |$)~B~
+  - xform~in2(?= |$)~T~
+  - xform~in3(?= |$)~T~
+  - xform~in4(?= |$)~G~
+  - xform~in5(?= |$)~B~
+  - xform~io1(?= |$)~M~
+  - xform~io2(?= |$)~U~
+  - xform~io3(?= |$)~U~
+  - xform~io4(?= |$)~J~
+  - xform~io5(?= |$)~M~
+  - xform~ou1(?= |$)~C~
+  - xform~ou2(?= |$)~E~
+  - xform~ou3(?= |$)~E~
+  - xform~ou4(?= |$)~D~
+  - xform~ou5(?= |$)~C~
+  - xform~ua1(?= |$)~X~
+  - xform~ua2(?= |$)~W~
+  - xform~ua3(?= |$)~W~
+  - xform~ua4(?= |$)~S~
+  - xform~ua5(?= |$)~X~
+  - xform~uo1(?= |$)~M~
+  - xform~uo2(?= |$)~U~
+  - xform~uo3(?= |$)~U~
+  - xform~uo4(?= |$)~J~
+  - xform~uo5(?= |$)~M~
+  - xform~ve1(?= |$)~.~
+  - xform~ve2(?= |$)~O~
+  - xform~ve3(?= |$)~O~
+  - xform~ve4(?= |$)~L~
+  - xform~ve5(?= |$)~.~
+  - xform~vn1(?= |$)~B~
+  - xform~vn2(?= |$)~T~
+  - xform~vn3(?= |$)~T~
+  - xform~vn4(?= |$)~G~
+  - xform~vn5(?= |$)~B~
+  - xform~a1(?= |$)~X~
+  - xform~a2(?= |$)~W~
+  - xform~a3(?= |$)~W~
+  - xform~a4(?= |$)~S~
+  - xform~a5(?= |$)~X~
+  - xform~e1(?= |$)~.~
+  - xform~e2(?= |$)~O~
+  - xform~e3(?= |$)~O~
+  - xform~e4(?= |$)~L~
+  - xform~e5(?= |$)~.~
+  - xform~i1(?= |$)~V~
+  - xform~i2(?= |$)~R~
+  - xform~i3(?= |$)~R~
+  - xform~i4(?= |$)~F~
+  - xform~i5(?= |$)~V~
+  - xform~o1(?= |$)~M~
+  - xform~o2(?= |$)~U~
+  - xform~o3(?= |$)~U~
+  - xform~o4(?= |$)~J~
+  - xform~o5(?= |$)~M~
+  - xform~u1(?= |$)~N~
+  - xform~u2(?= |$)~Y~
+  - xform~u3(?= |$)~Y~
+  - xform~u4(?= |$)~H~
+  - xform~u5(?= |$)~N~
+  - xform~v1(?= |$)~/~
+  - xform~v2(?= |$)~P~
+  - xform~v3(?= |$)~P~
+  - xform~v4(?= |$)~;~
+  - xform~v5(?= |$)~/~
+  - xlit~QWERTYUIOPASDFGHJKLZXCVBNM~qwertyuiopasdfghjklzxcvbnm~
+
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz;,./BCDFGHJKLMNPQRSTVWXYZ:?
+  initials: bcdfghjklmnpqrstvwxyz;/
+  popping:
+    # 四码顶的未完成主码必须直接续写，不依赖中间态是否恰好有候选。
+    # A 后的第二码既可能是单字 U，也可能是三、四字词的 A2。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]$"
+      accept: "[a-z;,./]"
+      strategy: append
+    # AU/AA 后的第三码分流为单字 B 或词语 A；另两枚标点韵键由专用处理器判定。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./]$"
+      accept: "[a-z;,./]"
+      strategy: append
+    # AUA/AAA 后完整接收 30 键 U，形成 AUAU、AAAU 或 AAAA。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][bcdfghjklmnpqrstvwxyz;/]$"
+      accept: "[a-z;,./]"
+      strategy: append
+    # 单字 AU 后最多追加四个辅码，与 21×21 的 AABBBB 单字合同一致。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][aeuio]$"
+      accept: "[aeuio]"
+      strategy: append
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][aeuio]{2}$"
+      accept: "[aeuio]"
+      strategy: append
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][aeuio]{3}$"
+      accept: "[aeuio]"
+      strategy: append
+    # 二、三、四字词的四码主码后依次追加两辅（具体字位顺序由各方案 translator/*_auxiliary_order 决定）。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][bcdfghjklmnpqrstvwxyz;/][a-z;,./]$"
+      accept: "[aeuio]"
+      strategy: append
+    - match: "^[bcdfghjklmnpqrstvwxyz;/][a-z;,./][bcdfghjklmnpqrstvwxyz;/][a-z;,./][aeuio]$"
+      accept: "[aeuio]"
+      strategy: append
+    # 四声母后的大写是显式长词续写；保持大写标记，避免普通小写第五键绕过四码顶。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]{4}[BCDFGHJKLMNPQRSTVWXYZ:?]*$"
+      accept: "[BCDFGHJKLMNPQRSTVWXYZ:?]"
+      strategy: append_raw
+    # 显式长词后最多追加两辅（五字及以上统一末两字 PL：倒数第二字、末字）。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]{4}[BCDFGHJKLMNPQRSTVWXYZ:?]+$"
+      accept: "[aeuio]"
+      strategy: append
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]{4}[BCDFGHJKLMNPQRSTVWXYZ:?]+[aeuio]$"
+      accept: "[aeuio]"
+      strategy: append
+    # 显式长词（含补辅）结束后，小写声母顶屏开始下一个词；不能混入大写续写段。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]{4}[BCDFGHJKLMNPQRSTVWXYZ:?]+[aeuio]{0,2}$"
+      accept: "[bcdfghjklmnpqrstvwxyz;/]"
+      strategy: pop
+    # 显式长词已有两辅后，多余辅键走条件判断以顶出完整首选。
+    - match: "^[bcdfghjklmnpqrstvwxyz;/]{4}[BCDFGHJKLMNPQRSTVWXYZ:?]+[aeuio]{2}$"
+      accept: "[aeuio]"
+      strategy: conditional
+    # 其余字母先尝试追加；不能形成候选时顶出完整码首选，再重放该键。
+    - match: "^[a-z;,./]+$"
+      accept: "[a-z;,./]"
+      strategy: conditional
+    # 标点先顶出候选，再由 punctuator 输出；逗号和句号由 chandao_punct 判定韵码或标点。
+    - match: ".*[a-zA-Z0-9;,./:?]"
+      accept: "[^a-z0-9;,./ ]"
+  algebra:
+    __include: /shenyun_algebra
+    __append:
+      - abbrev~^([bcdfghjklmnpqrstvwxyz;/]).+$~$1~
+      - abbrev~^([bcdfghjklmnpqrstvwxyz]).+$~\U$1~
+      - abbrev~^;.+$~:~
+      - abbrev~^/.+$~|~
+      - abbrev~^[a-z;,./]{2}$~?~
+
+shenyun:
+  prism: snow_chandao
+
+shenyun_sbs:
+  prism: snow_chandao
+
+vacancy:
+  prism: snow_chandao
+  canonical_format:
+    __include: /shenyun_algebra
+
+lookup_shenyun:
+  comment_format:
+    __include: /shenyun_algebra
+
+punctuator:
+  half_shape:
+    __include: snow_pinyin.schema.yaml:/punctuator/half_shape
+
+__patch:
+  - patch
+  - snow_chandao.custom:/patch?
+
+patch:
+  translator/prism: snow_chandao
+  translator/user_dict_name: snow_chandao_col10_m11_d1_rp75
+  translator/word_auxiliary_order: "21"
+  translator/three_word_auxiliary_order: "21"
+  translator/four_word_auxiliary_order: "13"
+  translator/shenyun_initial_keys: bcdfghjklmnpqrstvwxyz;/
+  translator/shenyun_final_keys: abcdefghijklmnopqrstuvwxyz;,./
+  learned_priority/short_input_pattern: "^[bcdfghjklmnpqrstvwxyz;/][aeuio][bcdfghjklmnpqrstvwxyz;/]$"
+  engine/processors/@before 4: lua_processor@*snow.chandao_punct

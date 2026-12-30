@@ -1,0 +1,64 @@
+schema: snow_chandao
+source_dir: ..
+script: |
+  function has(text)
+    for _, candidate in ipairs(cand) do
+      if candidate.text == text then return true end
+    end
+    return false
+  end
+deploy:
+  default:
+    tests:
+      - send: ","
+        assert: commit == "，"
+      - send: "."
+        assert: commit == "。"
+      - send: "t,"
+        assert: commit == nil and cand[1].text == "天"
+      - send: "f."
+        assert: commit == nil and cand[1].text == "飞"
+      - send: "r."
+        assert: commit == "人。"
+      - send: "t,,"
+        assert: commit == "天，"
+      - send: "f.."
+        assert: commit == "飞。"
+      - send: "t,."
+        assert: commit == "天。"
+      - send: "jbt,"
+        assert: commit == nil and cand[1].text == "今天"
+      - send: "jbt,."
+        assert: commit == "今天。"
+      - send: "/,"
+        assert: cand[1].text == "安"
+      - send: ";."
+        assert: cand[1].text == "亏"
+      - send: "wM"
+        assert: cand[1].text == "我们"
+      - send: "b:"
+        assert: cand[1].text == "不可"
+      - send: ";?"
+        assert: cand[1].text == "可爱"
+      - send: "bK"
+        assert: cand[1].text == "不时"
+      - send: "b["
+        assert: cand[1].text == "不是"
+      - send: "yy"
+        assert: cand[1].text == "一样"
+      - send: "yye"
+        assert: cand[1].text == "原因"
+      - send: "bm"
+        assert: cand[1].text == "帮" and cand[2].text == "B" and cand[3].text == "b"
+      - send: "bcxoeo"
+        assert: has("冰雪")
+      - send: "krfwue"
+        assert: has("输入法")
+      - send: "rgsniu"
+        assert: has("人工智能")
+      - send: "kufeoa"
+        assert: has("输入法")
+      - send: ";xfsG"
+        assert: has("科学发展观")
+      - send: "tmuiue"
+        assert: cand[1].text == "托"

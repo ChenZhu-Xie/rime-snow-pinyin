@@ -1,3 +1,4 @@
+import { connectorFileKey } from "./connector-keys";
 import { execFileSync } from "node:child_process";
 import { statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +28,7 @@ export function runtimeAssetFiles(source: string, schema?: string): string[] {
 	for (const [id, config] of Object.entries(settings.schemas)) {
 		files.push("lua/snow/connector_firsts/" + id + ".txt");
 		for (const key of Object.keys(config.keys))
-			files.push(`lua/snow/connectors/${id}_${key}.txt`);
+			files.push(`lua/snow/connectors/${id}_${connectorFileKey(key)}.txt`);
 		if (config.keys["["]?.singleOnly)
 			files.push(`lua/snow/connectors/${id}_single.txt`);
 	}

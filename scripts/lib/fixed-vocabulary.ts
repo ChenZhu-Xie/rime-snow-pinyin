@@ -1,11 +1,14 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { liandaoReviewedThirds } from "./schema-character-overrides";
 import { rootPath } from "./paths";
-import { functionalFixedWords } from "./functional-vocabulary";
+import {
+	chandaoInitialPairs,
+	functionalFixedWords,
+} from "./functional-vocabulary";
 import { isSsbFallbackEligible } from "./ssb-fallback";
 
 export function isGeneralFixedFile(name: string): boolean {
-	return /^snow_(?:landao|lanpin|zhudao|zhupin|jiandao|sanpin|hedao|hepin|huandao|liandao|liudao)\.fixed(?:\.\d+)?\.txt$/u.test(
+	return /^snow_(?:landao|lanpin|zhudao|zhupin|jiandao|sanpin|hedao|hepin|huandao|chandao|liandao|liudao)\.fixed(?:\.\d+)?\.txt$/u.test(
 		name,
 	);
 }
@@ -161,6 +164,9 @@ export function isLiandaoInitialPair(word: string) {
 }
 
 export function fixedWordEligibility(file: string) {
+	if (file === "snow_chandao.fixed.txt")
+		return (word: string) =>
+			isCurrentGeneralFixedWord(word) || chandaoInitialPairs.has(word);
 	if (file === "snow_zhudao.fixed.txt" || file === "snow_zhupin.fixed.txt") {
 		const reviewed = file === "snow_zhudao.fixed.txt" ? zhudaoSbb : zhupinSbb;
 		return (word: string) =>

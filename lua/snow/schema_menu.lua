@@ -114,6 +114,12 @@ menu.entries = {
     aliases = { "bxqy", "qy", "smqz", "dzgzw", "bxqysmqzdzgzw" },
   },
   {
+    schema_id = "snow_chandao",
+    name = "冰雪蝉道",
+    comment = "23¹30¹5⁴ 带调飞码 扩域鹮道",
+    aliases = { "bxcd", "cd", "chandao", "2330", "dtcd" },
+  },
+  {
     schema_id = "snow_huandao",
     name = "冰雪鹮道",
     comment = "21¹26¹5⁴ 带调鹤道 最低记忆",

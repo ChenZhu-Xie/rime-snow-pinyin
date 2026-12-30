@@ -51,13 +51,22 @@ test("增加长入口不会触发短入口补弱词，长入口自然重复且�
 	expect(out.aliases).toHaveLength(1);
 });
 
-for (const schema of ["snow_hedao", "snow_hepin", "snow_huandao"])
+for (const schema of [
+	"snow_hedao",
+	"snow_hepin",
+	"snow_huandao",
+	"snow_chandao",
+])
 	test(`${schema} 全部原有连接入口非空、同层，SS／SSB 无交集`, () => {
 		const report = auditConnectorAllocation(schema);
 		expect(report.indexedNonempty).toBeGreaterThan(0);
-		expect(report.unique441).toBe(441);
-		expect(report.connectionFirsts).toBe(report.indexedNonempty);
-		expect(report.maximumSelectedRank).toBe(1);
+		expect(report.uniqueShort).toBe(schema === "snow_chandao" ? 529 : 441);
+		expect(report.connectionFirsts).toBe(
+			report.indexedNonempty + report.defaultShort,
+		);
+		if (schema === "snow_chandao")
+			expect(report.maximumSelectedRank).toBeLessThanOrEqual(6);
+		else expect(report.maximumSelectedRank).toBe(1);
 	});
 
 test("穷举三个短入口三词的全部图，保证非空覆盖且唯一首选数达到上限", () => {

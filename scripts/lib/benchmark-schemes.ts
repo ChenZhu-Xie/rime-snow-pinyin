@@ -18,9 +18,16 @@ export type BenchmarkSchemeId =
 	| "rc26-shape"
 	| "liandao"
 	| "liudao"
-	| "huandao";
+	| "huandao"
+	| "chandao";
 
-export type BenchmarkCapacity = "四拼" | "21x9" | "21x21" | "23x23" | "21x26";
+export type BenchmarkCapacity =
+	| "四拼"
+	| "21x9"
+	| "21x21"
+	| "23x23"
+	| "21x26"
+	| "23x30";
 export type BenchmarkAuxiliaryMode = "tone" | "shape";
 
 export interface BenchmarkScheme {
@@ -38,7 +45,8 @@ export interface BenchmarkScheme {
 		| "rc26"
 		| "liandao"
 		| "liudao"
-		| "huandao";
+		| "huandao"
+		| "chandao";
 	auxiliaryMode: BenchmarkAuxiliaryMode;
 	fixedFile: string;
 	auxiliaryOrder: string;
@@ -172,6 +180,17 @@ export const BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
 		fixedFile: "snow_huandao.fixed.txt",
 		auxiliaryOrder: "21/12/42",
 	},
+	{
+		id: "chandao",
+		schemaId: "snow_chandao",
+		name: "冰雪蝉道（T2330-COL10-M11-D1-RP75 23×30 带调）",
+		shortName: "冰雪蝉道",
+		capacity: "23x30",
+		soundLayout: "chandao",
+		auxiliaryMode: "shape",
+		fixedFile: "snow_chandao.fixed.txt",
+		auxiliaryOrder: "21/21/13",
+	},
 ] as const;
 
 export const LEGACY_BENCHMARK_SCHEMES: readonly BenchmarkScheme[] = [
@@ -211,12 +230,18 @@ const semantics = {
 	"21x21": loadAuxiliarySemantics("21x21"),
 	"23x23": loadAuxiliarySemantics("23x23"),
 	"21x26": loadAuxiliarySemantics("21x26"),
+	"23x30": loadAuxiliarySemantics("21x26"),
 };
 const qzMapping = JSON.parse(
 	readFileSync(rootPath("docs", "shenyun-10aaf1dda23f-mapping.json"), "utf8"),
 ) as { codes: Record<string, string | null> };
 const rc26Algebra = new SpellingAlgebra(
 	rootPath("snow_shenyun_common.yaml"),
+	"shenyun_algebra",
+	{ derive: false },
+);
+const chandaoAlgebra = new SpellingAlgebra(
+	rootPath("snow_chandao.schema.yaml"),
 	"shenyun_algebra",
 	{ derive: false },
 );
@@ -333,14 +358,15 @@ export function supportsStructuralAbbreviations(
 		id === "sipin" ||
 		id === "rc26-shape" ||
 		id === "rc26-tone" ||
-		id === "huandao"
+		id === "huandao" ||
+		id === "chandao"
 	);
 }
 
 export function directOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [word: string, code: string]> {
-	if (["liudao", "zhudao", "zhupin"].includes(id)) return [];
+	if (["liudao", "zhudao", "zhupin", "chandao"].includes(id)) return [];
 	if (id === "qingyun") {
 		return [
 			["了", "a"],
@@ -361,7 +387,8 @@ export function directOutputCodes(
 export function suffixOutputCodes(
 	id: BenchmarkSchemeId,
 ): ReadonlyArray<readonly [tail: string, code: string]> {
-	return id === "qingyun" || ["liudao", "zhudao", "zhupin"].includes(id)
+	return id === "qingyun" ||
+		["liudao", "zhudao", "zhupin", "chandao"].includes(id)
 		? []
 		: [
 				["的", ";"],
@@ -390,6 +417,10 @@ function computeSoundCodes(
 	if (scheme.soundLayout === "liudao") {
 		const code = liudaoAlgebra.apply(syllable.replace(/0$/u, "5"));
 		return /^[a-z;/]{2}$/u.test(code) ? [code] : [];
+	}
+	if (scheme.soundLayout === "chandao") {
+		const code = chandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
+		return /^[a-z;,./]{2}$/u.test(code) ? [code] : [];
 	}
 	if (scheme.soundLayout === "huandao") {
 		const code = huandaoAlgebra.apply(syllable.replace(/0$/u, "5"));
@@ -480,7 +511,10 @@ export function ckt61StandardCodes(
 			mainLength: main.length,
 			auxiliaryLength: 0,
 		});
-		if (scheme.capacity === "21x26" && syllables.length === 3) {
+		if (
+			["21x26", "23x30"].includes(scheme.capacity) &&
+			syllables.length === 3
+		) {
 			const code = sounds.map((s) => s[0]).join("");
 			result.set(code, { code, mainLength: 3, auxiliaryLength: 0 });
 		}
@@ -495,7 +529,10 @@ export function ckt61StandardCodes(
 					auxiliaryLength: code.length - main.length,
 				});
 			}
-			if (scheme.capacity === "21x26" && syllables.length === 3) {
+			if (
+				["21x26", "23x30"].includes(scheme.capacity) &&
+				syllables.length === 3
+			) {
 				let recovered = sounds.map((s) => s[0]).join("");
 				for (const key of sequence) {
 					if (!key) break;
@@ -514,13 +551,18 @@ export function ckt61StandardCodes(
 
 function isDoublePinyinCapacity(
 	capacity: BenchmarkCapacity,
-): capacity is "21x21" | "23x23" | "21x26" {
-	return capacity === "21x21" || capacity === "23x23" || capacity === "21x26";
+): capacity is "21x21" | "23x23" | "21x26" | "23x30" {
+	return (
+		capacity === "21x21" ||
+		capacity === "23x23" ||
+		capacity === "21x26" ||
+		capacity === "23x30"
+	);
 }
 
 function remapShapeCode(
 	code: string,
-	capacity: "21x21" | "23x23" | "21x26",
+	capacity: "21x21" | "23x23" | "21x26" | "23x30",
 ): string {
 	const source = semantics["21x21"].shapeKeysByMeaning;
 	const target = semantics[capacity].shapeKeysByMeaning;
@@ -655,7 +697,7 @@ function mainCode(scheme: BenchmarkScheme, sounds: string[]): string | null {
 	if (sounds.length === 0) return null;
 	if (sounds.length === 1) return sounds[0];
 	if (sounds.length === 2) return sounds.join("");
-	if (scheme.capacity === "21x26") {
+	if (["21x26", "23x30"].includes(scheme.capacity)) {
 		if (sounds.length === 3)
 			return sounds.map((code) => code[0]).join("") + sounds[2][1];
 		if (sounds.length === 4) return sounds.map((code) => code[0]).join("");
@@ -679,7 +721,7 @@ function mainCode(scheme: BenchmarkScheme, sounds: string[]): string | null {
 function mainCodes(scheme: BenchmarkScheme, sounds: string[]): string[] {
 	const base = mainCode(scheme, sounds);
 	if (!base) return [];
-	if (scheme.capacity === "21x26" && sounds.length >= 5)
+	if (["21x26", "23x30"].includes(scheme.capacity) && sounds.length >= 5)
 		return Array.from({ length: base.length - 3 }, (_, i) =>
 			base.slice(0, i + 4),
 		);
@@ -785,10 +827,9 @@ export function initialPairCodes(
 	const sounds = syllables.map((spelling) => soundCodes(scheme, spelling)[0]);
 	if (sounds.some((code) => !code)) return [];
 	const main = sounds.map((code) => code[0]).join("");
-	const initialKeys =
-		scheme.capacity === "21x26"
-			? "bpmfdtnlgkhjqwvxrzcsy"
-			: "bpmfdtnlgkhjqxzcsrwye" + (scheme.capacity === "23x23" ? ";/" : "");
+	const initialKeys = ["21x26", "23x30"].includes(scheme.capacity)
+		? "bpmfdtnlgkhjqwvxrzcsy" + (scheme.capacity === "23x30" ? ";/" : "")
+		: "bpmfdtnlgkhjqxzcsrwye" + (scheme.capacity === "23x23" ? ";/" : "");
 	if (
 		![...main].every((key) => initialKeys.includes(key)) ||
 		occupied.has(main)
@@ -831,7 +872,7 @@ export function sbsCodes(
 	const scheme = schemeById(id);
 	const length = syllables.length;
 	if (
-		scheme.capacity !== "21x26" ||
+		!["21x26", "23x30"].includes(scheme.capacity) ||
 		length < 2 ||
 		length > 4 ||
 		[...word].length !== length
@@ -886,7 +927,7 @@ const singleShapeSwaps = new Map<BenchmarkSchemeId, Map<string, string>>();
 for (const scheme of ALL_BENCHMARK_SCHEMES) {
 	if (
 		scheme.auxiliaryMode !== "shape" ||
-		!["21x21", "23x23", "21x26"].includes(scheme.capacity)
+		!["21x21", "23x23", "21x26", "23x30"].includes(scheme.capacity)
 	)
 		continue;
 	const schema = load(
@@ -1002,7 +1043,10 @@ export function pronunciationCodes(
 					auxiliaryLength: 0,
 				});
 			}
-			if (scheme.capacity === "21x26" && syllables.length === 3) {
+			if (
+				["21x26", "23x30"].includes(scheme.capacity) &&
+				syllables.length === 3
+			) {
 				result.set(main.slice(0, 3), {
 					code: main.slice(0, 3),
 					mainLength: 3,
@@ -1203,7 +1247,7 @@ export function isPoppableCode(
 		);
 	if (scheme.soundLayout === "qingyun")
 		return code.mainLength >= 4 || /[aoeiu;,./]$/u.test(code.code);
-	if (scheme.capacity === "21x26") return code.mainLength >= 4;
+	if (["21x26", "23x30"].includes(scheme.capacity)) return code.mainLength >= 4;
 	return /^(?:[bpmfdtnlgkhjqxzcsrwye;/][A-Z:?]?){4}$/u.test(code.code);
 }
 
@@ -1216,7 +1260,7 @@ export function isPoppableFixedCode(
 		return code.length >= 4 || /^[bpmfdtnlgkhjqxzcsrwyv].*[aeiou]$/u.test(code);
 	if (scheme.soundLayout === "qingyun")
 		return code.length >= 4 || /[aoeiu;,./]$/u.test(code);
-	if (scheme.capacity === "21x26") return code.length >= 4;
+	if (["21x26", "23x30"].includes(scheme.capacity)) return code.length >= 4;
 	if (scheme.capacity !== "21x21" && scheme.capacity !== "23x23") return false;
 	const auxiliaryKeys = new Set([
 		...semantics[scheme.capacity].shapeKeysByMeaning,

@@ -10,6 +10,13 @@ local candidate_priority = require "snow.candidate_priority"
 
 local filter = {}
 
+local function valid_input(env, input)
+  if env.engine.schema and env.engine.schema.schema_id == "snow_chandao" then
+    return rime_api.regex_match(input, "^[a-z;,./]+$")
+  end
+  return rime_api.regex_match(input, "^[a-z]+$")
+end
+
 ---@param candidate Candidate
 ---@return boolean
 local function is_fixed(candidate)
@@ -104,7 +111,7 @@ local function initialize(env)
         and input and (input:len() >= env.minimum_input_length
           or env.short_input_pattern and rime_api.regex_match(input, env.short_input_pattern)
           or candidate and candidate.type == "initial_pair")
-        and rime_api.regex_match(input, "^[a-z]+$")
+        and valid_input(env, input)
         and segment and segment:has_tag("abc") and candidate
         and candidate_priority.consumes_input(candidate, input:len())
         and not candidate_priority.is_user_phrase(candidate) then
@@ -134,7 +141,7 @@ function filter.tags_match(segment, env)
   return not context:get_option("buffered")
       and segment:has_tag("abc") and input ~= nil and (input:len() >= env.minimum_input_length
         or env.short_input_pattern ~= nil and rime_api.regex_match(input, env.short_input_pattern))
-      and rime_api.regex_match(input, "^[a-z]+$")
+      and valid_input(env, input)
 end
 
 ---@param translation Translation

@@ -9,6 +9,7 @@
 
 local bounded_cache = require "snow.bounded_cache"
 local snow = require "snow.snow"
+local shenyun_keys = require "snow.shenyun_keys"
 local lifecycle = require "snow.component_lifecycle"
 local profile = require "snow.runtime_profile"
 local shape_completion = require "snow.shape_completion"
@@ -465,7 +466,7 @@ local function advance(stream, env)
     -- 已消费完整 proxy 的候选经 prepare 后恰好消费 main_length。
     -- 先筛字数和辅码；只给真正进入合流的候选修正 _end / quality。
     local length = utf8.len(candidate.text)
-    if stream.route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then
+    if stream.route.family == "AA" and initial_pair_aux.is_composable(candidate.text, env.final_keys) then
       goto continue
     end
     local is_long = length and (stream.route.family == "LONG" and stream.route.suffix == ""
@@ -502,13 +503,13 @@ local function routes_for(input, segment, env)
   local n = input:len()
   local A, U, B = env.initial_keys, env.final_keys, env.auxiliary_keys
   -- 大写只在四声母以后表示显式续写，可继续追加最多两辅（末两字 PL）；普通小写第五键仍走四码顶。
-  local long_upper, long_suffix = input:sub(5):match("^([A-Z]+)([a-z]*)$")
+  local long_upper, long_suffix = input:sub(5):match("^([A-Z:?]+)([a-z]*)$")
   if n >= 5 and long_upper and #long_suffix <= 2
       and all_in(input:sub(1, 4), 1, A)
-      and all_in(long_upper:lower(), 1, A)
+      and all_in(shenyun_keys.lower(long_upper), 1, A)
       and all_in(long_suffix, 1, B) then
     local sound = input:sub(1, 4) .. long_upper
-    local proxy = sound:upper()
+    local proxy = shenyun_keys.upper(shenyun_keys.lower(sound))
     -- 补辅时不启用更长词补全，保留精确 N 字词的间隔与 quality 修正。
     if long_suffix ~= "" then
       proxy = proxy:gsub(".", "%0 "):sub(1, -2) --[[@as string]]
@@ -577,7 +578,7 @@ local function routes_for(input, segment, env)
     -- 等长大写简拼没有 AU 完整音节边，避免原生切分优先全拼而删除四声母路径。
     -- 裸四声母不注入填充分隔符，满足原生词补全的输入末尾长度条件。
     ---@type string
-    local proxy = input:sub(1, 4):upper()
+    local proxy = shenyun_keys.upper(input:sub(1, 4))
     -- 补辅时不启用长补全，保留旧查询的间隔与 quality 修正，避免改动跨词长排名。
     if n > 4 then proxy = proxy:gsub(".", "%0 "):sub(1, -2) --[[@as string]] end
     add_route(routes, "AAAA", proxy, input:sub(5), 4)
@@ -693,7 +694,7 @@ function translator.func(input, segment, env)
             return route.family ~= "AA"
           end
           if candidate.type == "sentence" or utf8.len(candidate.text) ~= route.length then return false end
-          if route.family == "AA" and initial_pair_aux.is_composable(candidate.text) then return false end
+          if route.family == "AA" and initial_pair_aux.is_composable(candidate.text, env.final_keys) then return false end
           return auxiliary_match(candidate, route.suffix, env, route.family == "AA",
             route.family == "SBS" and route.length or nil, memo, radical_input, internal_query, skip_hint, route)
         end)

@@ -28,7 +28,7 @@ local filter = {}
 ---@type table<string, ShortcutOwners>
 local cache = setmetatable({}, { __mode = "v" })
 local easy_schemas = { snow_landao = true, snow_lanpin = true, snow_liandao = true,
-  snow_hedao = true, snow_hepin = true, snow_huandao = true }
+  snow_hedao = true, snow_hepin = true, snow_chandao = true, snow_huandao = true }
 
 ---@generic K, V
 ---@param src table<K, V>|nil
@@ -63,7 +63,7 @@ function filter.load(schema)
       if code and word then
         data.connector_firsts[code] = word
         -- 两码核心加大写已经四键，只保留自然首选记录，不占用短码词。
-        if code:match("^[a-z][A-Z]$") or code:match("^[a-z][a-z]?%[$") then
+        if code:match("^[a-z;/][A-Z:?]$") or code:match("^[a-z;/][a-z;,./]?%[$") then
           data.connector_words[word] = true
         end
       end
@@ -177,7 +177,7 @@ function filter.needs_postponing(candidate, input, context, data, postpone_sbb_i
   local key = context:get_property("snow_connector") or ""
   if key ~= "" and candidate.type ~= "connector_match" and candidate.type ~= "connector_fallback" then return false end
   if key ~= "" and candidate.type == "connector_match" and data.connector_firsts then
-    local selected = data.connector_firsts[input .. key:upper()]
+    local selected = data.connector_firsts[input .. key:upper():gsub(";", ":"):gsub("/", "?")]
     if selected then return selected ~= candidate.text end
   end
   if key == "" and data.connector_words and data.connector_words[candidate.text]
@@ -187,12 +187,12 @@ function filter.needs_postponing(candidate, input, context, data, postpone_sbb_i
   local code, cost = input, math.max(3, #input)
   local easy = data.easy_words and data.easy_words[candidate.text]
   if easy and easy:sub(-1) ~= "[" then
-    local current = key ~= "" and input .. key:upper() or input
+    local current = key ~= "" and input .. key:upper():gsub(";", ":"):gsub("/", "?") or input
     return current ~= easy
   end
   if key ~= "" then
     if candidate.type ~= "connector_match" then return false end
-    code = input .. key:upper()
+    code = input .. key:upper():gsub(";", ":"):gsub("/", "?")
     cost = #input + (key == "[" and 1 or 2)
   elseif candidate.type == "short_pair" then
     return false -- ABA 不参加额外的固定归属分工，沿用自然词频与动态后置。
@@ -203,7 +203,7 @@ function filter.needs_postponing(candidate, input, context, data, postpone_sbb_i
         or (context.get_option and context:get_option("postpone_sbb_in_standard"))
     if sbb_standard then
       local owner = data.words[candidate.text]
-      if owner ~= nil and owner ~= input and #owner <= 3 and owner:match("^[a-z][a-z][aeuio]?$") then
+      if owner ~= nil and owner ~= input and #owner <= 3 and owner:match("^[a-z;/][a-z;/][aeuio]?$") then
         return true
       end
     end

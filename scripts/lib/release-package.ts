@@ -25,6 +25,7 @@ export const EXTRA_SCHEMAS = [
 	"snow_zhupin",
 	"snow_liudao",
 	"snow_huandao",
+	"snow_chandao",
 ];
 export const HELPER_FILES = [
 	"snow-keymap-windows.exe",

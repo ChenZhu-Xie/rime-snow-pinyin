@@ -56,6 +56,12 @@ interface Target {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const targets: Target[] = [
 	{
+		schema: "snow_chandao.schema.yaml",
+		fixed: "snow_chandao.fixed.txt",
+		kind: "21x26",
+		auxiliary: "shape",
+	},
+	{
 		schema: "snow_liudao.schema.yaml",
 		fixed: "snow_liudao.fixed.txt",
 		kind: "21x21",
@@ -201,7 +207,9 @@ function oneKeyReferences(
 		undefined,
 		undefined,
 		// 23×23 方案的分号和斜杠编码声韵，「的」「了」按本读音权重竞争一简。
-		!["snow_liudao", "snow_zhudao", "snow_zhupin"].includes(schema),
+		!["snow_liudao", "snow_zhudao", "snow_zhupin", "snow_chandao"].includes(
+			schema,
+		),
 	);
 }
 
@@ -275,7 +283,7 @@ function soundBuckets(schema: string) {
 		const spellings = algebra.applyAll(reading);
 		for (const spelling of spellings) {
 			const code = spelling.slice(0, 2);
-			if (!/^[a-z;/]{2}$/u.test(code)) continue;
+			if (!/^[a-z;,./]{2}$/u.test(code)) continue;
 			(weight > 1 ? occupied : marginal).add(code);
 			if (weight > 1 && spellings.length > 1) derived.add(code);
 			const key = toneKeys?.[Number(reading.at(-1)) - 1];
@@ -443,6 +451,18 @@ function threeKeyShapeReferences(
 			5000,
 		);
 		for (const [code, word] of extra) chosen.set(code, word);
+	}
+	if (schema === "snow_chandao") {
+		// 先锁住高频字，后两轮只补仍空的声韵形码，且不重复占用简字。
+		for (const threshold of [8000, 5000]) {
+			const extra = selectThreeKeyFixed(
+				candidates.filter((c) => !chosen.has(c.code)),
+				[...reserved, ...chosen.values()],
+				threshold,
+			);
+			for (const [code, word] of extra) chosen.set(code, word);
+			console.log("蝉道三码补空", threshold, extra.size);
+		}
 	}
 	const reviewed = fillLiandao
 		? liandaoReviewedThirds
@@ -638,9 +658,13 @@ function render21x26(
 			.map((entry) => [entry.code, entry.word]),
 	);
 	const output = [
-		"# 冰雪神韵 21×26 固顶候选；按当前布局、通用字词与频率选字，二字词短码与大写连接联合去重。",
+		schema === "snow_chandao"
+			? "# 冰雪蝉道 23×30 固顶候选，声声空桶与大写连接联合去重。"
+			: "# 冰雪神韵 21×26 固顶候选；按当前布局、通用字词与频率选字，二字词短码与大写连接联合去重。",
 		"# 一级简码只固定首选；二简词只占用无单字音节的空槽；字母保持大写第 2、小写第 3。",
-		"# 五辅扩展位继续由冰雪鹤道、冰雪鹤拼各自的形辅／声调语义决定。",
+		schema === "snow_chandao"
+			? "# 声调并入韵码，形辅序 21/21/13。"
+			: "# 五辅扩展位继续由冰雪鹤道、冰雪鹤拼各自的形辅／声调语义决定。",
 		...(auxiliary === "shape"
 			? [
 					"# 三级单字取两码主码＋第一形辅；按当前读音常用度与有限搭配偏好选择，低频桶不强填，详见 docs/fixed-candidates.md。",
@@ -780,9 +804,11 @@ function alignEligibleFixedContent(fixed: string): string {
 		new Map(),
 		algebra,
 		target.auxiliary,
-		target.fixed === "snow_huandao.fixed.txt"
-			? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
-			: shenyunLetters,
+		target.fixed === "snow_chandao.fixed.txt"
+			? JSON.parse(read("config/snow-chandao-letter-buckets.json"))
+			: target.fixed === "snow_huandao.fixed.txt"
+				? JSON.parse(read("config/snow-huandao-letter-buckets.json"))
+				: shenyunLetters,
 	);
 	generated = numberAliases(target, generated).content;
 	return addReviewedToneSingles(generated, target, algebra);
@@ -845,13 +871,14 @@ function main() {
 		![
 			"snow_liandao",
 			"snow_huandao",
+			"snow_chandao",
 			"snow_liudao",
 			"snow_zhudao",
 			"snow_zhupin",
 		].includes(only)
 	)
 		throw new Error(
-			"定向生成目前仅支持 snow_liandao、snow_huandao、snow_liudao、snow_zhudao、snow_zhupin",
+			"定向生成目前仅支持 snow_liandao、snow_huandao、snow_chandao、snow_liudao、snow_zhudao、snow_zhupin",
 		);
 	const numberCodes = new Map<string, string[]>();
 	for (const target of targets.filter(
@@ -877,6 +904,10 @@ function main() {
 		}
 	}
 	if (only) {
+		if (only === "snow_chandao") {
+			if (stale) process.exitCode = 1;
+			return;
+		}
 		if (only === "snow_huandao") {
 			const path = "config/shenyun-21x26-number-codes.json";
 			const config = JSON.parse(read(path));

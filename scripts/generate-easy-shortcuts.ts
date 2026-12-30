@@ -20,6 +20,7 @@ const schemas = [
 	"snow_hedao",
 	"snow_hepin",
 	"snow_huandao",
+	"snow_chandao",
 ];
 const check = process.argv.includes("--check");
 const candidates = new Map<
@@ -30,14 +31,14 @@ for (const schema of schemas) {
 	const ones = new Map(
 		readFileSync(rootPath(`${schema}.fixed.txt`), "utf8")
 			.split(/\r?\n/u)
-			.filter((line) => /^[a-z]\t/u.test(line))
+			.filter((line) => /^[a-z;/]\t/u.test(line))
 			.map((line) => {
 				const [code, text] = line.split("\t");
 				return [code, text.split(" ")[0]];
 			}),
 	);
 	const paths: Array<{ code: string; word: string; mechanism: string }> =
-		directShortcuts(ones);
+		directShortcuts(ones, schema === "snow_chandao" ? ";/" : "");
 	candidates.set(schema, paths);
 }
 const requested = new Set(
@@ -66,11 +67,12 @@ const names = [
 	"冰雪鹤道",
 	"冰雪鹤拼",
 	"冰雪鹮道",
+	"冰雪蝉道",
 ];
 const report = [
 	"# 易记高频快捷入口",
 	"",
-	"本页与六份易记表由 `bun scripts/generate-easy-shortcuts.ts` 同步生成。人工审阅的小词表位于 `scripts/lib/easy-shortcuts.ts`，仅接受系统词典权重至少十万、单键核心加标点即可到达的稳定默认结果。该权重是词典排序依据，不是独立使用概率；高权重的枚举式「三是」等不自动获得资格。",
+	"本页与七份易记表由 `bun scripts/generate-easy-shortcuts.ts` 同步生成。人工审阅的小词表位于 `scripts/lib/easy-shortcuts.ts`，仅接受系统词典权重至少十万、单键核心加标点即可到达的稳定默认结果。该权重是词典排序依据，不是独立使用概率；高权重的枚举式「三是」等不自动获得资格。",
 	"",
 	"易记表中的词在标准声韵词码及其他较长入口让出首选，词仍保留可选；已手动固顶、没有可替代项或触及扫描预算时保留原有边界。普通声辅辅、声声、声声辅简词不要求标准路径让位。",
 	"",
@@ -78,7 +80,7 @@ const report = [
 	"",
 	"所有方案的单键[默认结果均不登记跨标准码强制让位名单，标准二字词继续按原生词频、学习与用户固顶排序。连接路径的短码归属与连接桶内排序单独处理，不据默认连接结果干预标准路径。;/与]只登记人工审阅且达到门槛的自然表达，不扩大成任意词尾组合。",
 	"",
-	"经典冰雪键道、冰雪三拼保留兼容分配与动态后置，单字[与其余双拼统一使用静态待确认连接；不接入上述六套名单，也不据此强制标准二字词码让位。词表重排和分配优先级仍遵循各自现有兼容合同，通用机制修复按经典实际编码独立验证。",
+	"经典冰雪键道、冰雪三拼保留兼容分配与动态后置，单字[与其余双拼统一使用静态待确认连接；不接入上述七套名单，也不据此强制标准二字词码让位。词表重排和分配优先级仍遵循各自现有兼容合同，通用机制修复按经典实际编码独立验证。",
 	"",
 	"| 方案 | 易记入口 | 单键[ | 追加尾字 | 叠字 |",
 	"| --- | ---: | ---: | ---: | ---: |",

@@ -14,7 +14,7 @@
 
 配方： ℞ **snow-pinyin**
 
-本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于九套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。
+本仓库是[冰雪拼音主仓库](https://github.com/rimeinn/rime-snow-pinyin)的衍生仓库，专注于十套番外方案的设计、实现与评测，同时维护原有五套主方案的兼容与升级，也会将适用的通用修复与功能改进反馈给主方案。
 
 开发脚本与维护约定见 [AGENTS.md](AGENTS.md)。
 
@@ -24,7 +24,7 @@
 
 <a id="current-layouts"></a>
 
-六套现行双拼使用四份冻结布局：无调 21×21 的冰雪兰道／冰雪兰拼（10aaf1dda23f）、无调 21×26 的冰雪鹤道／冰雪鹤拼（FINAL_M2_D2_CGX），以及带调[冰雪莲道](docs/liandao.md)（T2121-WSX4-G8-M15-NV-QR）与[冰雪鹮道](docs/huandao.md)（T2126-QAZ7-M15-RP34-ER）。布局、辅序、键位图与 benchmark 已按当前生产配置更新，历史结果在 reports 中保留并追加对照。
+现行双拼的布局、辅序和评测口径见各方案说明。新增的[冰雪蝉道](docs/chandao.md)采用 T2330-COL10-M11-D1-RP75，沿用冰雪鹮道的飞码结构。下方历史评测表尚未纳入蝉道。
 
 布局搜索、冻结配置和候选前沿由 [shuangpin-layout-benchmark 的当前研究入口](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#current-research)汇总，四布局与六套生产方案的对应关系见[研究仓库的采用表](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/README.md#production-layouts)。本仓库记录生产实现、[当前模型比较](#current-benchmark)与[实际按键评测](#research-evidence)；复核时需区分研究搜索合同、生产辅序和评分版本。
 
@@ -32,7 +32,7 @@
 
 ### 输入方案
 
-各方案教程见下方的主方案与番外方案入口，更多文档见[方案入口总览](https://github.com/ChenZhu-Xie/input/tree/send#方案入口)；本仓库当前源码包含的十四套方案及其联系见[方案关系总表](#方案关系总表)。
+各方案教程见下方的主方案与番外方案入口，更多文档见[方案入口总览](https://github.com/ChenZhu-Xie/input/tree/send#方案入口)；本仓库当前源码包含的十五套方案及其联系见[方案关系总表](#方案关系总表)。
 
 #### 主方案入口
 
@@ -60,13 +60,14 @@
 | 🌿 冰雪柳道 | 冰雪莲道的 23×23 扩域版，分号／斜线参与声韵编码 | [说明](docs/liudao.md) |
 | 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
 | 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
-| 🎵 冰雪鹮道 | 极低记忆量、小键域的带调双拼，没有飞键 | [教程](https://input.tansongchen.com/snow-huandao/) |
+| 🎵 冰雪鹮道 | 21×26 带调飞码，支持大写连字 | [教程](https://input.tansongchen.com/snow-huandao/) |
+| 🎵 冰雪蝉道 | 23×30 带调飞码，四码顶，支持大写连字 | [用法与键位图](docs/chandao.md) |
 
-九套番外纳入本仓库打包配置；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪竹道／冰雪竹拼](docs/zhu.md)、[冰雪莲道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)和[冰雪柳道](docs/liudao.md)。
+十套番外纳入本仓库打包配置；布局、辅序与实现说明见[冰雪兰拼／冰雪兰道](docs/landao.md)、[冰雪鹤拼／冰雪鹤道](docs/hedao.md)、[冰雪竹道／冰雪竹拼](docs/zhu.md)、[冰雪莲道](docs/liandao.md)、[冰雪鹮道](docs/huandao.md)、[冰雪柳道](docs/liudao.md)和[冰雪蝉道](docs/chandao.md)。
 
 #### 方案关系总表
 
-下表按衍生关系排列本仓库当前源码中的十四套方案，缩进表示方案之间的联系，`schema_id` 可用于启用对应方案；共用布局、辅码差别与带调变体见表后说明。
+下表按衍生关系排列本仓库当前源码中的十五套方案，缩进表示方案之间的联系，`schema_id` 可用于启用对应方案；共用布局、辅码差别与带调变体见表后说明。
 
 | 方案 | 特点 | schema_id |
 | --- | --- | --- |
@@ -83,6 +84,7 @@
 | &#x2004;│　  　└─ 🌿 [冰雪柳道](docs/liudao.md) | 23×23 带调扩域，`;`／`/` 参与声韵编码 | [`snow_liudao`](snow_liudao.schema.yaml) |
 | &#x2004;└─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml) |
 | &#x2004;&#x2002;&#x2009;&#x3000;&#x2009;&#x200A;└─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 带调双拼的鹤道，最低记忆量 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) |
+| &#x2004;　　　　　└─ 🎵 [冰雪蝉道](docs/chandao.md) | 冰雪鹮道的 23×30 带调扩域版，逗号、句号兼作韵键 | [`snow_chandao`](snow_chandao.schema.yaml) |
 | 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_qingyun.schema.yaml) |
 
 > [!NOTE]
@@ -142,7 +144,7 @@
 > [!TIP]
 > **桌面端先记住 `Ctrl+F`：随时查看当前方案的快捷键总表。**
 >
-> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十四套源码方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
+> Windows、macOS 与 Linux 在中文模式按 `Ctrl+F`，即可查看按功能分组的快捷键；输入过程中也能查看，再按一次隐藏。全部十五套源码方案支持；macOS 使用 Control（⌃）。各方案的大写连字与结构略码列在 `e`／`v` [键位图](docs/keymaps.md)底部说明下方。详见[快捷键表](docs/desktop-shortcuts.md)，安装请见[桌面安装包与手机皮肤](#安装包与手机皮肤)。
 
 ### FINAL_M2_D2_CGX 21×26 双拼
 
@@ -890,7 +892,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 以下集中列出方案层快捷键；公共编辑与翻页键由各方案继承，历史和方案固定词等功能只在加载相应模块的方案中出现。
 
-Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏。各方案的后置连字字桶与兜底字、结构略码或大写编码用途，列在 `e`／`v` 键位图底部两行说明下方的浅蓝横表中。全部十四套源码方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
+Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当前方案按功能分组的[快捷键表](docs/desktop-shortcuts.md)，再按一次隐藏。各方案的后置连字字桶与兜底字、结构略码或大写编码用途，列在 `e`／`v` 键位图底部两行说明下方的浅蓝横表中。全部十五套源码方案支持，输入过程中也能查看，可与键位图同时显示。macOS 使用 Control（⌃），西文模式下保留应用原来的 `Ctrl+F` 功能。
 
 #### 候选选择与翻页
 
@@ -899,7 +901,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 | 确认当前高亮候选 | `Space` |
 | 四主码阶段选择四字词首选 | `Shift+,`，即 `<`／《 |
 | 四主码阶段按词长优先选择 | `Shift+.`，即 `>`／》；21×21 为五字及以上优先、二字兜底，21×26 为三字优先、五字及以上兜底 |
-| 十四套方案选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0`；冰雪一拼与其他方案统一，空格确认当前高亮候选 |
+| 十五套方案选择当前页第 2～6 候选 | `2 / 3 / 8 / 9 / 0`；冰雪一拼与其他方案统一，空格确认当前高亮候选 |
 | 上移/下移一个候选 | `Up` / `Down`，或 `Ctrl+K` / `Ctrl+J` |
 | 上移/下移两个候选 | `Ctrl+H` / `Ctrl+L` |
 | 下一页 | `Tab`、`Ctrl+,` 或 `Page_Down` |

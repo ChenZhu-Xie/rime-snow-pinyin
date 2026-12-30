@@ -41,6 +41,7 @@ const SCHEMAS = [
 	"snow_zhupin",
 	"snow_liudao",
 	"snow_huandao",
+	"snow_chandao",
 ];
 
 // 写时复制（APFS 上几乎不花时间），不支持时退化为普通复制

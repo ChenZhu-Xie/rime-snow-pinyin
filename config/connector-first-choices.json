@@ -1,6 +1,12 @@
 {
 	"version": 1,
 	"schemas": {
+		"snow_chandao": {
+			"firsts": {
+				"bK": "不时",
+				";K": "课时"
+			}
+		},
 		"snow_hedao": {
 			"firsts": {
 				"b[": "不是",

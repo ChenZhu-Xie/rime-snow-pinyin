@@ -21,7 +21,7 @@ function processor.init(env)
   elseif config:get_string("word_length/layout") == "21x26" then
     local initials = config:get_string("speller/initials") or ""
     env.long_word_initials = initials
-    env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper() .. "]*$"
+    env.long_word_pattern = "^" .. ("[" .. initials .. "]"):rep(4) .. "[" .. initials:upper():gsub(";", ":"):gsub("/", "?") .. "]*$"
   end
 end
 
@@ -75,8 +75,8 @@ function processor.func(key_event, env)
   end
   local input = snow.current(context) or ""
   -- 21×26 显式长词续写优先于略码，与飞码开关和当前短词首选无关。
-  if env.long_word_initials and env.long_word_pattern and incoming:match("^[A-Z]$")
-      and env.long_word_initials:find(incoming:lower(), 1, true) and input:match(env.long_word_pattern) then
+  if env.long_word_initials and env.long_word_pattern and incoming:match("^[A-Z:?]$")
+      and env.long_word_initials:find((incoming:lower():gsub(":", ";"):gsub("?", "/")), 1, true) and input:match(env.long_word_pattern) then
     return snow.kNoop
   end
   -- 四拼每个音节可带韵调，按声母数判断长词。短词追加的辅码不占声母位。

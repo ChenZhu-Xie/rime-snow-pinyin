@@ -405,6 +405,82 @@ local hints = {
       { code = "yy", text = "一样", weight = 501677 },
     },
   },
+  snow_chandao = {
+    ["/"] = {
+      { code = "/y", text = "而已", weight = 500312 },
+      { code = "/h", text = "爱好", weight = 253780 },
+      { code = "/r", text = "偶然", weight = 135310 },
+      { code = "/n", text = "儿女", weight = 99055 },
+      { code = "/v", text = "爱吃", weight = 57020 },
+      { code = "/f", text = "安放", weight = 36540 },
+    },
+    [";"] = {
+      { code = ";f", text = "开放", weight = 500581 },
+      { code = ";v", text = "开车", weight = 295295 },
+      { code = ";r", text = "考入", weight = 56635 },
+    },
+    f = {
+      { code = "ff", text = "方法", weight = 502196 },
+      { code = "fz", text = "负责", weight = 501709 },
+      { code = "fb", text = "发布", weight = 501368 },
+      { code = "fv", text = "发出", weight = 500421 },
+      { code = "fq", text = "放弃", weight = 500343 },
+      { code = "fr", text = "放入", weight = 363050 },
+      { code = "ft", text = "访谈", weight = 108895 },
+      { code = "fg", text = "分给", weight = 40395 },
+    },
+    g = {
+      { code = "gv", text = "过程", weight = 501018 },
+      { code = "gr", text = "感染", weight = 500301 },
+      { code = "gf", text = "功夫", weight = 343745 },
+    },
+    h = {
+      { code = "hf", text = "恢复", weight = 500443 },
+      { code = "hr", text = "忽然", weight = 499565 },
+      { code = "hv", text = "火车", weight = 297820 },
+    },
+    j = {
+      { code = "jh", text = "计划", weight = 800718 },
+      { code = "jy", text = "经验", weight = 501735 },
+      { code = "jn", text = "今年", weight = 501273 },
+    },
+    n = {
+      { code = "nn", text = "牛奶", weight = 708129 },
+    },
+    q = {
+      { code = "qy", text = "企业", weight = 506151 },
+      { code = "qn", text = "去年", weight = 500507 },
+      { code = "qh", text = "取回", weight = 50915 },
+    },
+    r = {
+      { code = "rg", text = "如果", weight = 505388 },
+      { code = "rw", text = "让我", weight = 500579 },
+      { code = "rs", text = "认真", weight = 500517 },
+      { code = "rz", text = "日子", weight = 500313 },
+      { code = "rv", text = "日常", weight = 435275 },
+      { code = "rt", text = "如同", weight = 357960 },
+      { code = "rr", text = "柔软", weight = 216020 },
+      { code = "rb", text = "仍不", weight = 112380 },
+      { code = "rx", text = "容许", weight = 40765 },
+    },
+    w = {
+      { code = "wv", text = "完成", weight = 501390 },
+      { code = "wf", text = "无法", weight = 501139 },
+      { code = "wz", text = "文字", weight = 500947 },
+      { code = "wq", text = "完全", weight = 500930 },
+      { code = "wr", text = "围绕", weight = 500279 },
+    },
+    x = {
+      { code = "xh", text = "喜欢", weight = 501039 },
+      { code = "xy", text = "相应", weight = 500940 },
+      { code = "xn", text = "新年", weight = 270325 },
+    },
+    y = {
+      { code = "yh", text = "用户", weight = 502836 },
+      { code = "yy", text = "一样", weight = 501677 },
+      { code = "yn", text = "一年", weight = 500655 },
+    },
+  },
 }
 
 return hints

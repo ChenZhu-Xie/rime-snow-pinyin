@@ -1,4 +1,23 @@
-// 八套双拼共用的通用功能表达资格与有限偏好。
+// 蝉道的四个声声空桶在现有白名单与大写连字去重后无归属。限定本布局，仍须验证读音和空桶。
+export const chandaoInitialPairs = new Set(["仍不", "安放", "儿女", "爱吃"]);
+// 仅限原有声声辅候选池。缺少读音、形辅不合或已被更短入口占用时不强填。
+export const chandaoReviewedSsb = new Map([
+	["/fa", ""], // 只剩人名、地名及低频称谓。
+	["/fi", "偶发"],
+	["/ha", "二话没说"],
+	["/na", "婀娜"],
+	["rse", "热衷于"],
+	["rbe", "容不下"],
+	["fte", "翻天覆地"],
+	["rtu", "如图所示"],
+]);
+export const chandaoRejectedFallbacks = new Set(
+	"酷睿 阿飞 俄方 洱海 阿牛 奉天 佛堂 佛祖 仁波切 瑞斯 乳头 榕城 越南".split(
+		" ",
+	),
+);
+
+// 双拼共用的通用功能表达资格与有限偏好。
 
 // 按实测标准四码竞争关系审阅。仅在两词仍同码时为相应的可顶三码加分。
 export const reviewedCollisionFactor = 1.35;

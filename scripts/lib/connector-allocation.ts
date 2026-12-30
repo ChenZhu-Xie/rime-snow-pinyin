@@ -1,7 +1,7 @@
 import { allocateUnique } from "./shortcut-allocation";
 
 export const exclusiveConnectorCode = (code: string) =>
-	/^(?:[a-z][A-Z]|[a-z]{1,2}\[)$/u.test(code);
+	/^(?:[a-z;/][A-Z:?]|[a-z;/][a-z;,./]?\[)$/u.test(code);
 
 /** 短连接先分配；两码核心的大写连接保留自然首选，可重复且不占词。 */
 export function allocateConnectorFirsts<T extends { word: string }>(

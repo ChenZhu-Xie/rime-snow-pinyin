@@ -7,6 +7,7 @@ const keymapRows = [
 		["snow_liandao", "莲道"],
 		["snow_liudao", "柳道"],
 		["snow_huandao", "鹮道"],
+		["snow_chandao", "蝉道"],
 	],
 	[
 		["snow_jiandao", "键道"],

@@ -15,6 +15,7 @@ export const SCHEMA_NAMES: Record<string, string> = {
 	snow_zhupin: "冰雪竹拼",
 	snow_liudao: "冰雪柳道",
 	snow_huandao: "冰雪鹮道",
+	snow_chandao: "冰雪蝉道",
 	snow_sipin: "冰雪四拼",
 	snow_lanpin: "冰雪兰拼",
 	snow_yipin: "冰雪一拼",
@@ -41,6 +42,15 @@ export function chord(keys: string): string {
 }
 
 export const LATENCY_CASES: Record<string, LatencyCase[]> = {
+	snow_chandao: [
+		{ id: "single", keys: "bc", page: "冰", source: "docs/chandao.md" },
+		{ id: "double", keys: "bcxo", page: "冰雪", source: "docs/chandao.md" },
+		{ id: "triple", keys: "krfw", page: "输入法", source: "docs/chandao.md" },
+		{ id: "four", keys: "rgsn", page: "人工智能", source: "docs/chandao.md" },
+		{ id: "comma-final", keys: "t,", page: "天", source: "docs/chandao.md" },
+		{ id: "dot-final", keys: "f.", page: "飞", source: "docs/chandao.md" },
+		{ id: "connector", keys: "wM", page: "我们", source: "docs/chandao.md" },
+	],
 	snow_zhudao: [
 		{ id: "single", keys: "xk", page: "雪", source: "docs/zhu.md" },
 		{ id: "double", keys: "btxk", page: "冰雪", source: "docs/zhu.md" },

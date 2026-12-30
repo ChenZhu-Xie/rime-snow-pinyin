@@ -233,6 +233,7 @@ test("benchmark schemes use the current main-code contracts and auxiliary orders
 			["liandao", "21/231/41"],
 			["liudao", "21/231/41"],
 			["huandao", "21/12/42"],
+			["chandao", "21/21/13"],
 		],
 	);
 	assert.ok(

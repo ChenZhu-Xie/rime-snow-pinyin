@@ -36,9 +36,9 @@ function navigator.logical_positions(input, word_length, schema_id)
     return { input_length }
   end
 
-  if (schema_id == "snow_hedao" or schema_id == "snow_hepin" or schema_id == "snow_huandao")
+  if (schema_id == "snow_hedao" or schema_id == "snow_hepin" or (schema_id == "snow_huandao" or schema_id == "snow_chandao"))
       and input_length >= 3 and ("aeuio"):find(input:sub(2, 2), 1, true)
-      and ("bpmfdtnlgkhjqwvxrzcsy"):find(input:sub(3, 3), 1, true) then
+      and ("bpmfdtnlgkhjqwvxrzcsy;/"):find(input:sub(3, 3), 1, true) then
     if word_length == 2 and input_length == 3 then return { 2, 3 } end
     if word_length == 3 then
       -- S1 B2 S3 B1 B2 B3；返回该字最后一个已输入码位。
@@ -57,7 +57,7 @@ function navigator.logical_positions(input, word_length, schema_id)
       -- 莲道声声空桶反序为 B₁B₁B₂B₂。
       return { math.min(input_length, 4), input_length >= 5 and input_length or 2 }
     end
-    if (schema_id == "snow_huandao" or schema_id == "snow_hepin") and input_length >= 3
+    if ((schema_id == "snow_huandao" or schema_id == "snow_chandao") or schema_id == "snow_hepin") and input_length >= 3
         and not ("aeuio"):find(input:sub(2, 2), 1, true)
         and ("aeuio"):find(input:sub(3, 3), 1, true) then
       -- 鹮道与鹤拼标准二字词辅序均为 21，声声空桶反序为 B₁B₁B₂B₂。
@@ -97,13 +97,13 @@ function navigator.logical_positions(input, word_length, schema_id)
     end
   end
 
-  if (schema_id == "snow_huandao"
+  if ((schema_id == "snow_huandao" or schema_id == "snow_chandao")
       or schema_id == "snow_hedao"
       or schema_id == "snow_hepin")
       and word_length == 3 and input_length >= word_length then
     -- 21×26 标准三字主码为 AAAU；第 4 码属于第三字，后置辅码从第 5 码开始按 B1、B2 排列。
-    positions[1] = input_length >= 5 and 5 or 1
-    positions[2] = input_length >= 6 and 6 or 2
+    positions[1] = input_length >= (schema_id == "snow_chandao" and 6 or 5) and (schema_id == "snow_chandao" and 6 or 5) or 1
+    positions[2] = input_length >= (schema_id == "snow_chandao" and 5 or 6) and (schema_id == "snow_chandao" and 5 or 6) or 2
     positions[3] = input_length >= 4 and 4 or 3
     return positions
   end
@@ -147,6 +147,8 @@ function navigator.logical_positions(input, word_length, schema_id)
     auxiliary_positions = { 2, 3 }
   elseif schema_id == "snow_hedao" and word_length == 4 then
     auxiliary_positions = { 2, 4 }
+  elseif schema_id == "snow_chandao" and word_length == 4 then
+    auxiliary_positions = { 1, 3 }
   elseif schema_id == "snow_huandao" and word_length == 4 then
     auxiliary_positions = { 4, 2 }
   elseif schema_id == "snow_hepin"

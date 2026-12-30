@@ -42,7 +42,7 @@ export function connectorFirstChoices(schema: string): Map<string, string> {
 	);
 	for (const [code, word] of firsts) {
 		if (
-			!/^(?:[bpmfdtnlgkhjqwvxrzcsy][BPMFDTNLGKHJQWVXRZCSY]|[bpmfdtnlgkhjqwvxrzcsy][a-z]?\[)$/.test(
+			!/^(?:[bpmfdtnlgkhjqwvxrzcsy;/][BPMFDTNLGKHJQWVXRZCSY:?]|[bpmfdtnlgkhjqwvxrzcsy;/][a-z;,./]?\[)$/.test(
 				code,
 			) ||
 			!/^\p{Script=Han}{2}$/u.test(word)

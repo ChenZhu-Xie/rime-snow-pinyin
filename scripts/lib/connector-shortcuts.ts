@@ -1,5 +1,9 @@
+import { connectorFileKey, connectorUpper } from "./connector-keys";
 import {
 	competitionTracker,
+	chandaoInitialPairs,
+	chandaoRejectedFallbacks,
+	chandaoReviewedSsb,
 	reviewedCompetition,
 	reviewedCollisionFactor,
 } from "./functional-vocabulary";
@@ -86,6 +90,7 @@ const schemaIds: Record<string, BenchmarkSchemeId> = {
 	snow_hedao: "rc26-shape",
 	snow_hepin: "rc26-tone",
 	snow_huandao: "huandao",
+	snow_chandao: "chandao",
 };
 const dictionaries = [
 	"snow_pinyin.base.dict.yaml",
@@ -125,6 +130,10 @@ export function connectorCoverage(
 	schema: string,
 	ones: ReadonlyMap<string, string>,
 ): Map<string, string> {
+	const initials =
+		schema === "snow_chandao"
+			? "bcdfghjklmnpqrstvwxyz;/"
+			: "bpmfdtnlgkhjqwvxrzcsy";
 	const config = JSON.parse(
 		readFileSync(rootPath("config/connector-trial.json"), "utf8"),
 	).schemas[schema];
@@ -136,13 +145,13 @@ export function connectorCoverage(
 		const bracket = key === "[";
 		const first = new Map<string, string>();
 		for (const line of readFileSync(
-			rootPath(`lua/snow/connectors/${schema}_${key}.txt`),
+			rootPath(`lua/snow/connectors/${schema}_${connectorFileKey(key)}.txt`),
 			"utf8",
 		).split(/\r?\n/u)) {
 			const [code, , word] = line.split("\t");
 			if (
 				(bracket
-					? /^[a-z]{1,2}$/u.test(code)
+					? /^[a-z;,./]{1,2}$/u.test(code)
 					: code?.length === 1 && initials.includes(code)) &&
 				word &&
 				!first.has(code)
@@ -160,7 +169,7 @@ export function connectorCoverage(
 			const base = ones.get(code);
 			const word = first.get(code) ?? (base ? base + setting.default : "");
 			if ([...word].length >= 2 && !covered.has(word))
-				covered.set(word, `${code}${key.toUpperCase()}`);
+				covered.set(word, `${code}${connectorUpper(key)}`);
 		}
 	}
 	return covered;
@@ -264,6 +273,10 @@ export function connectorShortcutPlan(
 	]);
 	const previous = cache.get(cacheKey);
 	if (previous) return previous;
+	const initials =
+		schema === "snow_chandao"
+			? "bcdfghjklmnpqrstvwxyz;/"
+			: "bpmfdtnlgkhjqwvxrzcsy";
 	const id = schemaIds[schema];
 	if (!id) throw new Error(`Unsupported connector shortcut schema: ${schema}`);
 	const preferred = connectorFirstChoices(schema);
@@ -309,6 +322,12 @@ export function connectorShortcutPlan(
 		weight: number,
 	) => {
 		if (reservedCodes.has(code)) return;
+		if (
+			id === "chandao" &&
+			chandaoReviewedSsb.has(code) &&
+			chandaoReviewedSsb.get(code) !== word
+		)
+			return;
 		const pool = target.get(code) ?? new Map<string, Shortcut>();
 		const old = pool.get(word);
 		if (!old || weight > old.weight)
@@ -348,11 +367,17 @@ export function connectorShortcutPlan(
 				weight < 1000 ||
 				!/^\p{Script=Han}{2,4}$/u.test(word) ||
 				/[的了]$/u.test(word) ||
-				isDirectlyComposableFixedWord(word) ||
+				isDirectlyComposableFixedWord(
+					word,
+					schema === "snow_chandao" ? ";/" : "",
+				) ||
 				rejectedFixedWords.has(word)
 			)
 				continue;
-			const inWhitelist = isCurrentGeneralFixedWord(word);
+			if (id === "chandao" && chandaoRejectedFallbacks.has(word)) continue;
+			const inWhitelist =
+				isCurrentGeneralFixedWord(word) ||
+				(id === "chandao" && chandaoInitialPairs.has(word));
 			const ssbFallbackOk =
 				isBase &&
 				!inWhitelist &&
@@ -362,7 +387,11 @@ export function connectorShortcutPlan(
 			const syllables = reading.split(" ");
 			if (syllables.length !== [...word].length) continue;
 			const codes = syllables.map(encode);
-			if (codes.some((code) => !/^[bpmfdtnlgkhjqwvxrzcsy][a-z]$/u.test(code)))
+			if (
+				codes.some(
+					(code) => !/^[bpmfdtnlgkhjqwvxrzcsy;/][a-z;,./]$/u.test(code),
+				)
+			)
 				continue;
 			if (
 				isBase &&
@@ -446,13 +475,13 @@ export function connectorShortcutPlan(
 		const tiers = new Map<string, string>();
 		const natural = new Map<string, Shortcut>();
 		for (const line of dictionaryLines(
-			`lua/snow/connectors/${schema}_${key}.txt`,
+			`lua/snow/connectors/${schema}_${connectorFileKey(key)}.txt`,
 		)) {
 			const [core, tier, word, rawWeight] = line.split("\t");
-			if (!/^[a-z]{1,2}$/u.test(core)) continue;
+			if (!/^[a-z;,./]{1,2}$/u.test(core)) continue;
 			if (!tiers.has(core)) tiers.set(core, tier);
 			if (tiers.get(core) !== tier || [...word].length < 2) continue;
-			const naturalCode = core + key.toUpperCase();
+			const naturalCode = core + connectorUpper(key);
 			if (!natural.has(naturalCode))
 				natural.set(naturalCode, {
 					code: naturalCode,
@@ -467,10 +496,10 @@ export function connectorShortcutPlan(
 				tiers.get(core) !== tier ||
 				[...word].length < 2 ||
 				(!eligibleIndexedConnector(word, Number(rawWeight)) &&
-					preferred.get(core + key.toUpperCase()) !== word)
+					preferred.get(core + connectorUpper(key)) !== word)
 			)
 				continue;
-			const code = core + key.toUpperCase();
+			const code = core + connectorUpper(key);
 			const pool = pools.get(code) ?? new Map<string, Shortcut>();
 			if (!pool.has(word))
 				pool.set(word, {
@@ -489,7 +518,7 @@ export function connectorShortcutPlan(
 		if (key !== "[")
 			for (const core of initials) {
 				if (tiers.has(core) || !ones.has(core)) continue;
-				const code = core + key.toUpperCase(),
+				const code = core + connectorUpper(key),
 					word = ones.get(core)! + setting.default;
 				pools.set(
 					code,
@@ -503,9 +532,10 @@ export function connectorShortcutPlan(
 			}
 	}
 	const beneficial = pools;
-	const direct = directShortcuts(ones).filter((entry) =>
-		isCurrentGeneralFixedWord(entry.word),
-	);
+	const direct = directShortcuts(
+		ones,
+		schema === "snow_chandao" ? ";/" : "",
+	).filter((entry) => isCurrentGeneralFixedWord(entry.word));
 	const directWords = new Set(direct.map((entry) => entry.word));
 	const ssbBonus = tracker.bonus();
 	const routes = allocateShortcutRoutes(
