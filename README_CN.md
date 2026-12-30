@@ -58,7 +58,7 @@
 | 🎵 冰雪莲道 | 韵母带调的兰道，没有飞键 | [教程](https://input.tansongchen.com/snow-liandao/) |
 | 🎋 冰雪竹道 | 兰道的 23×23 扩域版 | [说明](docs/zhu.md) |
 | 🎋 冰雪竹拼 | 兰拼的 23×23 扩域版 | [说明](docs/zhu.md) |
-| 🌿 冰雪柳道 | 韵组带调的竹道、莲道的 23×23 扩域版 | [说明](docs/liudao.md) |
+| 🎵 冰雪柳道 | 韵组带调的竹道、莲道的 23×23 扩域版 | [说明](docs/liudao.md) |
 | 🪽 冰雪鹤拼 | 二码无调、三码带调音节无重，没有飞键 | [教程](https://input.tansongchen.com/snow-hepin/) |
 | 🪽 冰雪鹤道 | 使用形笔取代鹤拼辅助码，没有飞键 | [教程](https://input.tansongchen.com/snow-hedao/) |
 | 🎵 冰雪鹮道 | 21×26 带调飞码，支持大写连字 | [教程](https://input.tansongchen.com/snow-huandao/) |
@@ -82,14 +82,14 @@
 | &#x2004;├─ 🌺 [冰雪兰道](https://input.tansongchen.com/snow-landao/) | 相同兰拼布局、没有飞键的键道 | [`snow_landao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml) |
 | &#x2004;│　  └─ 🎵 [冰雪莲道](https://input.tansongchen.com/snow-liandao/) | 韵组带调的兰道 | [`snow_liandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) |
 | &#x2004;├─ 🎋 [冰雪竹道](docs/zhu.md) | 兰道的 23×23 扩域版 | [`snow_zhudao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_zhudao.schema.yaml) |
-| &#x2004;│　  └─ 🌿 [冰雪柳道](docs/liudao.md) | 韵组带调的竹道、莲道的 23×23 扩域版 | [`snow_liudao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liudao.schema.yaml) |
+| &#x2004;│　  └─ 🎵 [冰雪柳道](docs/liudao.md) | 韵组带调的竹道、莲道的 23×23 扩域版 | [`snow_liudao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liudao.schema.yaml) |
 | &#x2004;├─ 🪽 [冰雪鹤道](https://input.tansongchen.com/snow-hedao/) | 相同鹤拼布局、399 音节无重的兰道 | [`snow_hedao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml) |
 | &#x2004;│　  └─ 🎵 [冰雪鹮道](https://input.tansongchen.com/snow-huandao/) | 韵组带调的鹤道，支持大写连字 | [`snow_huandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) |
 | &#x2004;└─── 🎵 [冰雪蝉道](docs/chandao.md) | 鹮道的 23×30 扩域版 | [`snow_chandao`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_chandao.schema.yaml) |
 | 🎐 [冰雪清韵](https://input.tansongchen.com/snow-qingyun/) | 形码、主打单字、前缀码 | [`snow_qingyun`](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_qingyun.schema.yaml) |
 
 > [!NOTE]
-> 🌺 标记兰系，🎋 标记竹系，🪽 标记鹤系。🎵 和 🌿 表示声调合入双拼第二码。
+> 🌺 标记兰系，🎋 标记竹系，🪽 标记鹤系。🎵 表示声调合入双拼第二码。
 >
 > - 🪽 冰雪鹤拼是[廿六双拼](https://github.com/arsenali/rime-triple-pinyin-lishi26)的顶功版。
 > - 🪽 冰雪鹤道是[声笔小鹤](https://sbxlm.github.io/sbxh/)的加强版。
