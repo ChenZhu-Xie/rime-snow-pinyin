@@ -6,9 +6,9 @@ import type {
 // 每个指标有自己的注释入口；版本和倍率只在定义确实相同时共享措辞。
 const definitions: Record<string, readonly [string, string, string]> = {
 	"M-R2": [
-		"无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两种账本不同，带调值不参与本行奖牌；均不是实测学习时间。",
-		"Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Different ledgers: toned values do not compete here. Neither measures learning time.",
-		"無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩種帳本不同，帶調值不參與本行獎牌；均不是實測學習時間。",
+		"无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两组独立颁奖。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，两项相同才并列。两种账本都不衡量实际学习时间。",
+		"Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Rank each ledger separately. Lower is better. For M-T1 compare the lower count first, then the upper count. Both must match for a tie. Neither measures learning time.",
+		"無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩組獨立頒獎。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，兩項相同才並列。兩種帳本都不衡量實際學習時間。",
 	],
 	initialDisorderAIDV: [
 		"D 计 18 个传统单字母声母的原键偏移；I 在 D 外加入 W/Y，A 再加入 A/E/O 零声母载体；V 计 a/e/i/o/u 五类基础韵母的偏移。保留原键但另加飞键也算偏移；带调 V 在任一合法声调偏移即计一次。只按 D+V 排名，A/I 为诊断。",

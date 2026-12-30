@@ -64514,7 +64514,17 @@
       "pool": "all",
       "recipients": "all"
     },
-    "ties": "competition"
+    "ties": "competition",
+    "groupByMetric": {
+      "M-R2": "memoryLedger",
+      "common399UniqueCodes": "syllableInventory",
+      "common399CollisionBuckets": "syllableInventory",
+      "common399AffectedSyllables": "syllableInventory"
+    },
+    "tonedMemoryOrder": [
+      "lower",
+      "guard"
+    ]
   },
   "supplement": {
     "file": "current-layout-replay.json",

@@ -48,6 +48,12 @@ export const currentLayoutLabels: Record<string, string> = {
 	Huandao: "冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26",
 };
 
+const groupByMetric: Record<string, string> = {
+	"M-R2": "memoryLedger",
+	common399UniqueCodes: "syllableInventory",
+	common399CollisionBuckets: "syllableInventory",
+	common399AffectedSyllables: "syllableInventory",
+};
 const tonedSchemes = ["Chandao", "Huandao", "Liudao", "Liandao"];
 const isToned = (scheme: string) => tonedSchemes.includes(scheme);
 
@@ -1034,6 +1040,8 @@ export function latestCurrentBenchmark(): BenchmarkSnapshot | undefined {
 	);
 	const v7 = loadCurrentV7();
 	validateCurrentV7(v7, report.layoutIds);
+	report.rankingPolicy.groupByMetric = groupByMetric;
+	report.rankingPolicy.tonedMemoryOrder = ["lower", "guard"];
 	report.columnOrder = orderCurrentSchemes(Object.keys(report.layoutIds));
 	Object.assign(report.metrics, currentV7Metrics(v7));
 	synchronizeDerivedBenchmarkMetrics(report);
@@ -1179,20 +1187,32 @@ export function formatCurrentMetric(
 }
 
 export function decorateCurrentValues(
-	values: { scheme: string; display: string; score: number | null }[],
+	values: {
+		scheme: string;
+		display: string;
+		score: number | null;
+		group?: string;
+		secondary?: number;
+	}[],
 ) {
 	const valid = values.filter(
 		(value) => value.score !== null && Number.isFinite(value.score),
 	);
 
-	const best = Math.min(...valid.map((value) => value.score!));
 	const diamondPool = valid.filter((value) => value.scheme !== "B04");
 	const starPool = diamondPool.filter((value) => !isToned(value.scheme));
 	return values.map((value) => {
 		if (value.score === null || !Number.isFinite(value.score))
 			return value.display;
 		const rank = (pool: typeof valid) =>
-			1 + pool.filter((other) => other.score! < value.score! - 1e-12).length;
+			1 +
+			pool.filter(
+				(other) =>
+					other.group === value.group &&
+					(other.score! < value.score! - 1e-12 ||
+						(Math.abs(other.score! - value.score!) <= 1e-12 &&
+							(other.secondary ?? 0) < (value.secondary ?? 0))),
+			).length;
 		const awards = [];
 		if (starPool.includes(value) && rank(starPool) <= 2)
 			awards.push(rank(starPool) === 1 ? "★★" : "★");
@@ -1207,7 +1227,7 @@ export function decorateCurrentValues(
 					: `**${display}**`;
 			display += ` ${awards.join(" ")}`;
 		}
-		if (Math.abs(value.score! - best) <= 1e-12) display += " 🥇";
+		if (rank(valid) === 1) display += " 🥇";
 		return display;
 	});
 }
@@ -1220,17 +1240,17 @@ export function benchmarkRankingLegend(
 	const stars = diamonds.filter((s) => !isToned(s));
 
 	return {
-		zh: `★★／★：无调方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最优值（最多 ${schemes.length} 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
-		en: `★★/★: first/second among untoned layouts except B04 (up to ${stars.length} columns). 🔷/🔹: first/second among comparable layouts except B04 (up to ${diamonds.length} columns). 🥇: best comparable valid value including B04 (up to ${schemes.length} columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
-		zht: `★★／★：無調方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最優值（最多 ${schemes.length} 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
+		zh: `★★／★：无调方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最优值（最多 ${schemes.length} 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本按 M-T1／M-R2 分组，码位占比、音节重码桶和受影响音节占比按 1407／399 音节域分组。各组独立评 🔷、🔹 和 🥇。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。`,
+		en: `★★/★: first/second among untoned layouts except B04 (up to ${stars.length} columns). 🔷/🔹: first/second among comparable layouts except B04 (up to ${diamonds.length} columns). 🥇: best comparable valid value including B04 (up to ${schemes.length} columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. Each memory ledger (M-T1 or M-R2) awards 🔷, 🔹 and 🥇 separately. The same applies to each syllable inventory (1407 or 399) for occupancy rate, collision buckets and affected syllable share. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.`,
+		zht: `★★／★：無調方案中除首道 B04 外的第一／第二名（最多 ${stars.length} 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 ${diamonds.length} 列）；🥇：所有可比有效值（含首道）的最優值（最多 ${schemes.length} 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本按 M-T1／M-R2 分組，碼位占比、音節重碼桶和受影響音節占比按 1407／399 音節域分組。各組獨立評 🔷、🔹 和 🥇。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。`,
 	}[language];
 }
 
 export function benchmarkSummaryLegend(language: BenchmarkLanguage) {
 	return {
-		zh: "奖牌按各行「何为好」及可比性约束标记；记忆账本与音节域不跨口径，静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
-		en: "Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
-		zht: "獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
+		zh: "奖牌按各行「何为好」及可比性约束标记；记忆账本及三项音节域指标分带调、无调两组独立颁奖。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。",
+		en: "Awards follow each row's direction and comparability limits. Toned and untoned layouts receive separate awards for memory and the three inventory metrics. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.",
+		zht: "獎牌按各行「何者為佳」及可比性約束標記；記憶帳本及三項音節域指標分帶調、無調兩組獨立頒獎。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。",
 	}[language];
 }
 
@@ -1245,36 +1265,29 @@ function rankedMetricCells(
 	return decorateCurrentValues(
 		schemes.map((scheme) => {
 			const value = snapshot.metrics[key]?.[scheme];
-			// 两种记忆账本与两种音节域不构成同一排名总体。
-			const incomparableToned =
-				isToned(scheme) &&
-				[
-					"M-R2",
-					"common399UniqueCodes",
-					"common399CollisionBuckets",
-					"common399AffectedSyllables",
-				].includes(key);
+			const toned = isToned(scheme);
+			const memory =
+				key === "M-R2" && toned ? snapshot.native[scheme].memory : undefined;
 			let score: number | null =
-				value === null ||
-				value === undefined ||
-				better === "Distribution only" ||
-				incomparableToned
+				value === null || value === undefined || better === "Distribution only"
 					? null
-					: typeof value === "number"
-						? value
-						: Array.isArray(value)
-							? (key === "initialDisorderAIDV" ? value.slice(2) : value).reduce(
-									(a, b) => a + b,
-									0,
-								)
-							: typeof value === "string"
-								? key === "initialDisorderAIDV"
-									? [...value.matchAll(/\d+/g)].reduce(
-											(n, x) => n + Number(x[0]),
-											0,
-										)
-									: Number.parseFloat(value)
-								: Math.abs(value.leftShare - 0.5);
+					: memory
+						? memory.lower
+						: typeof value === "number"
+							? value
+							: Array.isArray(value)
+								? (key === "initialDisorderAIDV"
+										? value.slice(2)
+										: value
+									).reduce((a, b) => a + b, 0)
+								: typeof value === "string"
+									? key === "initialDisorderAIDV"
+										? [...value.matchAll(/\d+/g)].reduce(
+												(n, x) => n + Number(x[0]),
+												0,
+											)
+										: Number.parseFloat(value)
+									: Math.abs(value.leftShare - 0.5);
 			if (score !== null && key === "common399UniqueCodes")
 				score = snapshot.metrics.common399UniqueRate[scheme];
 			if (score !== null && key === "common399AffectedSyllables")
@@ -1296,6 +1309,8 @@ function rankedMetricCells(
 				score = Math.abs(score - 0.5);
 			return {
 				scheme,
+				group: groupByMetric[key] ? (toned ? "toned" : "untoned") : undefined,
+				secondary: memory?.guard,
 				display: formatCurrentMetric(
 					snapshot,
 					key,

@@ -591,7 +591,17 @@ test("空码显式列键域分母；分布行在 README 与全部历史总览中
 	}
 });
 
-test("码位与音节数不能混排；记忆账本不同的带调值不获跨合同奖牌", () => {
+test("M-T1 下限相同时比较上界，两项相同才并列", () => {
+	const cells = decorateCurrentValues([
+		{ scheme: "Chandao", display: "A", score: 11, secondary: 16 },
+		{ scheme: "Huandao", display: "B", score: 11, secondary: 14 },
+		{ scheme: "Liudao", display: "C", score: 11, secondary: 14 },
+		{ scheme: "Liandao", display: "D", score: 12, secondary: 13 },
+	]);
+	assert.deepEqual(cells, ["A", "**B** 🔷 🥇", "**C** 🔷 🥇", "D"]);
+});
+
+test("记忆账本和三项音节域指标分组颁奖，星标仅限无调组", () => {
 	const overview = renderCurrentOverview(snapshot, readmeBenchmarkRows, "zh");
 	const find = (key: string) =>
 		overview
@@ -600,15 +610,21 @@ test("码位与音节数不能混排；记忆账本不同的带调值不获跨�
 			.split("|")
 			.slice(1, -1)
 			.map((cell) => cell.trim());
-	for (const key of [
-		"M-R2",
-		"common399UniqueCodes",
-		"common399CollisionBuckets",
-		"common399AffectedSyllables",
-	]) {
-		const row = find(key);
-		assert.doesNotMatch(row.slice(1, 5).join(""), /★|🔷|🔹|🥇/, key);
-		assert.match(row[5], /★★ 🔷 🥇/, key);
+	const untoned = ["★★🔷🥇", "★🔹", "", "", "🥇"];
+	const expected = {
+		"M-R2": ["🔷🥇", "", "🔹", "", "★★🔷🥇", "★★🔷🥇", "", "", ""],
+		common399UniqueCodes: ["🔷🥇", "🔹", "", "", ...untoned],
+		common399CollisionBuckets: ["", "🔹", "", "🔷🥇", ...untoned],
+		common399AffectedSyllables: ["🔷🥇", "🔹", "", "", ...untoned],
+	};
+	for (const [key, awards] of Object.entries(expected)) {
+		assert.deepEqual(
+			find(key)
+				.slice(1, 10)
+				.map((cell) => cell.match(/★|🔷|🔹|🥇/gu)?.join("") ?? ""),
+			awards,
+			key,
+		);
 	}
 	assert.match(find("common399UniqueCodes")[9], /399 \/ 100\.000% 🥇/);
 	// 独立扰动显示计数，验证排名取比例字段而非较大的计数。

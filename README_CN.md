@@ -504,18 +504,18 @@
 
 下表使用当前七份生产布局（十套方案）的冻结数据，并以原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 作为外部参照。
 
-奖牌按各行「何为好」及可比性约束标记；记忆账本与音节域不跨口径，静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。
+奖牌按各行「何为好」及可比性约束标记；记忆账本及三项音节域指标分带调、无调两组独立颁奖。静态空码与分布项不判优。范围、并列和指标含义见表后逐项注释。
 
 | 指标 | 冰雪蝉道 T2330-COL10-M11-D1-RP75 23×30[T](#zh-benchmark-toned) | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zh-benchmark-toned) | 冰雪柳道 T2323-WSX5P-G9-M14-D1 23×23[T](#zh-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zh-benchmark-toned) | 冰雪鹤系 FINAL_M2_D2_CGX 21×26 | 冰雪竹系 cde16cd0e256 23×23 | 冰雪兰系 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何为好 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 记忆账本 M-R2／M-T1 [1](#zh-benchmark-metric-M-R2) | 11 / 14 (M-T1) | 15 / 19 (M-T1) | 14 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | 同账本越低越好；不跨 M-R2／M-T1 |
+| 记忆账本 M-R2／M-T1 [1](#zh-benchmark-metric-M-R2) | **11 / 14 (M-T1)** 🔷 🥇 | 15 / 19 (M-T1) | **14 / 19 (M-T1)** 🔹 | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | 同账本越低越好，M-T1 先比下限，再比上界 |
 | 全声母／字母声母／传统声母／韵母乱序度 A/I/D/V [2](#zh-benchmark-metric-initialDisorderAIDV) | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 为诊断；仍按 D+V 越低越好 |
 | 飞键成分（声母／零声母组／韵母） [3](#zh-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
 | [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑审计 [4](#zh-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
 | [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 逻辑均匀度 [5](#zh-benchmark-metric-logicUniformityLUv1r) | 75.544722 | 75.121291 | 76.344937 | 73.540672 | **83.486154** ★★ 🔷 🥇 | **81.361224** ★ 🔹 | 79.385336 | 78.897555 | 83.107434 | 越高越统一 |
-| 已占用码位／音节数比 U/N（399／1407 域） [6](#zh-benchmark-metric-common399UniqueCodes) | 626 / 44.492% | 515 / 36.603% | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | 同音节域按比例越高越好 |
-| 音节重码桶（399／1407 域） [7](#zh-benchmark-metric-common399CollisionBuckets) | 448 | 402 | 407 | 371 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | 同音节域越低越好 |
-| 受影响音节／占比（399／1407 域） [8](#zh-benchmark-metric-common399AffectedSyllables) | 1229 / 87.349% | 1294 / 91.969% | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | 同音节域按比例越低越好 |
+| 已占用码位／音节数比 U/N（399／1407 域） [6](#zh-benchmark-metric-common399UniqueCodes) | **626 / 44.492%** 🔷 🥇 | **515 / 36.603%** 🔹 | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | 同音节域按比例越高越好 |
+| 音节重码桶（399／1407 域） [7](#zh-benchmark-metric-common399CollisionBuckets) | 448 | **402** 🔹 | 407 | **371** 🔷 🥇 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | 同音节域越低越好 |
+| 受影响音节／占比（399／1407 域） [8](#zh-benchmark-metric-common399AffectedSyllables) | **1229 / 87.349%** 🔷 🥇 | **1294 / 91.969%** 🔹 | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | 同音节域按比例越低越好 |
 | 频率加权 S2 miss [9](#zh-benchmark-metric-s2FrequencyWeightedMiss) | 13.777% | 15.943% | 16.976% | 18.026% | **0.000%** ★★ 🔷 🥇 | **0.362%** ★ 🔹 | 2.068% | 0.929% | 0.000% 🥇 | 越低越好 |
 | S2 补全平均码长 [10](#zh-benchmark-metric-s2CompletionMeanKeys) | 2.843299 | 2.998938 | 2.980691 | 3.041932 | **2.000000** ★★ 🔷 🥇 | **2.028631** ★ 🔹 | 2.097424 | 2.072546 | 2.000000 🥇 | 越低越好 |
 | S2 补全中心时间（ms） [11](#zh-benchmark-metric-s2CompletionCenterMs) | 181.361 | 203.165 | 201.462 | 210.609 | **69.451** ★★ 🔷 🥇 | **75.149** ★ 🔹 | 89.817 | 90.257 | 79.890 | 越低越好 |
@@ -582,7 +582,7 @@
 | 四码五截面平均跨词长受影响率 [72](#zh-benchmark-metric-fourCodeCrossAffected) | **4.256%** 🔷 🥇 | **4.555%** 🔹 | 5.795% | 6.510% | **5.251%** ★★ | **5.948%** ★ | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | 越低越好 |
 | 四码五截面平均跨词长首选损失率 [73](#zh-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.319%** 🔷 🥇 | **1.334%** 🔹 | 1.801% | 2.003% | **1.821%** ★★ | **1.943%** ★ | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | —[?](#zh-benchmark-missing) | 越低越好 |
 
-★★／★：无调方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名（最多 4 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 8 列）；🥇：所有可比有效值（含首道）的最优值（最多 9 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本与音节域不同时不跨口径颁奖，带调值在这四行不参评；静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。
+★★／★：无调方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名（最多 4 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 8 列）；🥇：所有可比有效值（含首道）的最优值（最多 9 列）。三个范围独立，并列采用竞赛排名；按未舍入原值排名，显示值相同不一定并列。记忆账本按 M-T1／M-R2 分组，码位占比、音节重码桶和受影响音节占比按 1407／399 音节域分组。各组独立评 🔷、🔹 和 🥇。静态空码、音节域大小和上下排分布不判优。其余跨合同模型分只表示所列任务成本，不等于真人速度。详见逐项注释。
 
 竹系 v5.2 发布分为 9.344919。为统一各列词轨的参考值，本表用同一组 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 逐轨耗时复算，默认分为 9.346135，各费用倍率也采用该口径。冰雪蝉道的 v7 沿用发布页的 21×26 带调轨权。
 
@@ -592,7 +592,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 <a id="zh-benchmark-metric-M-R2"></a>
 
-**[1] 记忆账本 M-R2／M-T1**：无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两种账本不同，带调值不参与本行奖牌；均不是实测学习时间。
+**[1] 记忆账本 M-R2／M-T1**：无调 M-R2 逐项计入非原键声韵映射和额外路由规则；带调显示 M-T1「压缩规则下限／保守关联上界」，不是分数比值。两组独立颁奖。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，两项相同才并列。两种账本都不衡量实际学习时间。
 
 <a id="zh-benchmark-metric-initialDisorderAIDV"></a>
 
@@ -896,7 +896,7 @@ CKT 6.1 v7 采用已修正的五轨模型（含五字以上词），按键域冻
 
 #### 完整测评报告
 
-当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-d6c162244aad)。
+当前生产布局与外部基线的可复算比较见 [当前布局比较报告](reports/shenyun-comparison.md#current-layout-0e738d41cbad)。
 
 [扩域双拼逐键统计](reports/readme-5500-supplement.json)与 [5500 字十二方案真实按键复测](reports/5500字_当前生产方案复测.md)取自不同版本。十二方案的按键分布见[复测原始 JSON](reports/5500字_当前生产方案复测.json)。历史资料见[5500 字图集与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)、[原 5000 字十二方案](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)。
 
@@ -1127,7 +1127,7 @@ Windows、macOS 与 Linux 桌面端在中文模式按 `Ctrl+F`，即可弹出当
 以下报告对应当前生产配置；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、声笔小鹤与小鹤音形仅作为外部对照。
 
 - [布局研究与当前采用对照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：布局的冻结配置、搜索证据与本仓库实装入口；[同列研究复现说明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)说明历史 CKT v5.2／v5.1 搜索与后续 v7 发布的边界。
-- [当前七布局／十生产双拼方案比较](reports/shenyun-comparison.md#current-layout-d6c162244aad)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
+- [当前七布局／十生产双拼方案比较](reports/shenyun-comparison.md#current-layout-0e738d41cbad)：生产辅序、五辅语义、CKT v5.2 与 CKT 6.1 v7、逐轨耗时与键位负载；[原始 JSON](reports/shenyun-comparison.json)、[v7 冻结原始统计](scripts/data/current-ckt61-v7.json)。
 - [十二方案 5500 字真实按键复测（f6a1958）](reports/5500字_当前生产方案复测.md)：5500 汉字与 392 标点，包含按均键升序排列的完整统计表、真实边界与独立回放验证、查询器提速对照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[来源证据](reports/5500字_当前生产方案复测_来源与提速证据.json)、[确认续按采用证据](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [历史 5500 字热力图与场景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留旧布局和旧评测口径的图表；[历史键频 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐场景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [历史十二方案 5000 字评测](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最优切分、字词比例与选重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。
@@ -1519,18 +1519,18 @@ The daily corpus has 2,149 keystrokes including punctuation, excluding auxiliari
 
 This table uses frozen data for the seven current production layouts (ten schemes), with KeyTao [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) and Shoudao [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) as external controls.
 
-Awards follow each row's direction and comparability limits. Different memory ledgers and syllable inventories do not compete; vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
+Awards follow each row's direction and comparability limits. Toned and untoned layouts receive separate awards for memory and the three inventory metrics. Vacancies and distribution-only rows receive no awards. See the legend and individual metric notes below.
 
 | Metric | 冰雪蝉道 T2330-COL10-M11-D1-RP75 23×30[T](#en-benchmark-toned) | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#en-benchmark-toned) | 冰雪柳道 T2323-WSX5P-G9-M14-D1 23×23[T](#en-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#en-benchmark-toned) | 冰雪鹤系 FINAL_M2_D2_CGX 21×26 | 冰雪竹系 cde16cd0e256 23×23 | 冰雪兰系 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | Better |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | 11 / 14 (M-T1) | 15 / 19 (M-T1) | 14 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | Lower within one ledger; no M-R2/M-T1 ranking |
+| Memory ledger M-R2 / M-T1 [1](#en-benchmark-metric-M-R2) | **11 / 14 (M-T1)** 🔷 🥇 | 15 / 19 (M-T1) | **14 / 19 (M-T1)** 🔹 | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | Lower within each ledger. For M-T1 compare lower then upper counts |
 | All/written/traditional-initial/final disorder A/I/D/V [2](#en-benchmark-metric-initialDisorderAIDV) | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A/I diagnostic; ranking remains lower D+V |
 | Flying-key components (initials/zero-initial groups/finals) [3](#en-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | Lower |
 | [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic audit [4](#en-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | **98.298315** ★ | 97.708694 | 99.763391 | Higher |
 | [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) logic uniformity [5](#en-benchmark-metric-logicUniformityLUv1r) | 75.544722 | 75.121291 | 76.344937 | 73.540672 | **83.486154** ★★ 🔷 🥇 | **81.361224** ★ 🔹 | 79.385336 | 78.897555 | 83.107434 | Higher |
-| Occupied codes / syllable ratio U/N (399 / 1407 inventory) [6](#en-benchmark-metric-common399UniqueCodes) | 626 / 44.492% | 515 / 36.603% | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | Higher rate within the same inventory |
-| Syllable collision buckets (399 / 1407 inventory) [7](#en-benchmark-metric-common399CollisionBuckets) | 448 | 402 | 407 | 371 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | Lower within the same inventory |
-| Affected syllables/rate (399 / 1407 inventory) [8](#en-benchmark-metric-common399AffectedSyllables) | 1229 / 87.349% | 1294 / 91.969% | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | Lower rate within the same inventory |
+| Occupied codes / syllable ratio U/N (399 / 1407 inventory) [6](#en-benchmark-metric-common399UniqueCodes) | **626 / 44.492%** 🔷 🥇 | **515 / 36.603%** 🔹 | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | Higher rate within the same inventory |
+| Syllable collision buckets (399 / 1407 inventory) [7](#en-benchmark-metric-common399CollisionBuckets) | 448 | **402** 🔹 | 407 | **371** 🔷 🥇 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | Lower within the same inventory |
+| Affected syllables/rate (399 / 1407 inventory) [8](#en-benchmark-metric-common399AffectedSyllables) | **1229 / 87.349%** 🔷 🥇 | **1294 / 91.969%** 🔹 | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | Lower rate within the same inventory |
 | Frequency-weighted S2 miss [9](#en-benchmark-metric-s2FrequencyWeightedMiss) | 13.777% | 15.943% | 16.976% | 18.026% | **0.000%** ★★ 🔷 🥇 | **0.362%** ★ 🔹 | 2.068% | 0.929% | 0.000% 🥇 | Lower |
 | S2 completion mean code length [10](#en-benchmark-metric-s2CompletionMeanKeys) | 2.843299 | 2.998938 | 2.980691 | 3.041932 | **2.000000** ★★ 🔷 🥇 | **2.028631** ★ 🔹 | 2.097424 | 2.072546 | 2.000000 🥇 | Lower |
 | S2 completion center time (ms) [11](#en-benchmark-metric-s2CompletionCenterMs) | 181.361 | 203.165 | 201.462 | 210.609 | **69.451** ★★ 🔷 🥇 | **75.149** ★ 🔹 | 89.817 | 90.257 | 79.890 | Lower |
@@ -1597,7 +1597,7 @@ Awards follow each row's direction and comparability limits. Different memory le
 | Four-code five-cut mean cross-length affected rate [72](#en-benchmark-metric-fourCodeCrossAffected) | **4.256%** 🔷 🥇 | **4.555%** 🔹 | 5.795% | 6.510% | **5.251%** ★★ | **5.948%** ★ | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | Lower |
 | Four-code five-cut mean cross-length first-choice loss [73](#en-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.319%** 🔷 🥇 | **1.334%** 🔹 | 1.801% | 2.003% | **1.821%** ★★ | **1.943%** ★ | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | —[?](#en-benchmark-missing) | Lower |
 
-★★/★: first/second among untoned layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 4 columns). 🔷/🔹: first/second among comparable layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 8 columns). 🥇: best comparable valid value including [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 9 columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. No awards across different memory ledgers or syllable inventories: toned values do not compete in those four rows. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.
+★★/★: first/second among untoned layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 4 columns). 🔷/🔹: first/second among comparable layouts except [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 8 columns). 🥇: best comparable valid value including [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) (up to 9 columns). Independent groups; competition ties use unrounded source values, so equal displayed values may differ. Each memory ledger (M-T1 or M-R2) awards 🔷, 🔹 and 🥇 separately. The same applies to each syllable inventory (1407 or 399) for occupancy rate, collision buckets and affected syllable share. Vacancies, inventory size and upper/lower-row distributions receive no awards. Other cross-contract model scores describe task costs, not human speed. See individual notes.
 
 The published v5.2 score for the bamboo pair is 9.344919. Using the same [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) track times across columns gives 9.346135 at default cost. All multipliers use this common reference. 冰雪蝉道 uses the published 21×26 toned track weights for v7.
 
@@ -1607,7 +1607,7 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 <a id="en-benchmark-metric-M-R2"></a>
 
-**[1] Memory ledger M-R2 / M-T1**：Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Different ledgers: toned values do not compete here. Neither measures learning time.
+**[1] Memory ledger M-R2 / M-T1**：Untoned M-R2 counts non-home mappings and extra routing rules. Toned M-T1 shows a compressed-rule lower count / conservative association upper count, not a ratio. Rank each ledger separately. Lower is better. For M-T1 compare the lower count first, then the upper count. Both must match for a tie. Neither measures learning time.
 
 <a id="en-benchmark-metric-initialDisorderAIDV"></a>
 
@@ -1911,14 +1911,14 @@ CKT 6.1 v7 uses the corrected five-track model, including words of five or more 
 
 #### Complete benchmark reports
 
-Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-d6c162244aad).
+Reproducible current production layout comparisons and external controls are in the [current layout report](reports/shenyun-comparison.md#current-layout-0e738d41cbad).
 
 ### Reports and audits
 
 These reports cover current production configurations. [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts), [B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段), 声笔小鹤 and 小鹤音形 serve only as external controls.
 
 - [Layout research and adoption](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts): frozen sources and implementation links for the layouts; the [same-column reproduction guide](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md) distinguishes historical CKT v5.2/v5.1 searches from later v7 publications.
-- [Current seven-layout / ten-scheme comparison](reports/shenyun-comparison.md#current-layout-d6c162244aad): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
+- [Current seven-layout / ten-scheme comparison](reports/shenyun-comparison.md#current-layout-0e738d41cbad): production policies, auxiliary semantics, CKT v5.2 and CKT 6.1 v7, track costs and key loads; [raw JSON](reports/shenyun-comparison.json), [frozen v7 statistics](scripts/data/current-ckt61-v7.json).
 - [Twelve-scheme 5,500-character remeasurement (f6a1958)](reports/5500字_当前生产方案复测.md): 5,500 Chinese characters and 392 punctuation marks, the full table sorted by average keystrokes, physical boundaries, independent replays, and query optimization comparisons; [raw JSON](reports/5500字_当前生产方案复测.json), [source evidence](reports/5500字_当前生产方案复测_来源与提速证据.json), [confirmation reuse evidence](reports/5500字_当前生产方案复测_确认续按采用证据.json).
 - [Historical 5,500-character heatmaps and scenario replays](reports/十一场景_5500字_当前十二方案对比评测.md): figures from previous layouts and evaluation contracts; [historical key counts](reports/5500字_当前十二方案最优切分实测结果.json), [scenario replays](reports/十一场景_5500字_当前十二方案逐键对齐回放/).
 - [Historical twelve-scheme 5,000-character benchmark](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md): segmentation, word-length mix and selections across ten articles; [raw JSON](reports/5000字_当前十二方案最优切分实测结果.json).
@@ -2302,18 +2302,18 @@ These reports cover current production configurations. [S005](https://pingshunhu
 
 下表使用目前七份生產布局（十套方案）的凍結資料，並以原鍵道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 作為外部參照。
 
-獎牌按各行「何者為佳」及可比性約束標記；記憶帳本與音節域不跨口徑，靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
+獎牌按各行「何者為佳」及可比性約束標記；記憶帳本及三項音節域指標分帶調、無調兩組獨立頒獎。靜態空碼與分布項不判優。範圍、並列和指標含義見表後逐項註釋。
 
 | 指標 | 冰雪蝉道 T2330-COL10-M11-D1-RP75 23×30[T](#zht-benchmark-toned) | 冰雪鹮道 T2126-QAZ7-M15-RP34-ER 21×26[T](#zht-benchmark-toned) | 冰雪柳道 T2323-WSX5P-G9-M14-D1 23×23[T](#zht-benchmark-toned) | 冰雪莲道 T2121-WSX4-G8-M15-NV-QR 21×21[T](#zht-benchmark-toned) | 冰雪鹤系 FINAL_M2_D2_CGX 21×26 | 冰雪竹系 cde16cd0e256 23×23 | 冰雪兰系 10aaf1dda23f 21×21 | 原键道 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) | [首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) | 何者為佳 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | 11 / 14 (M-T1) | 15 / 19 (M-T1) | 14 / 19 (M-T1) | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | 同帳本越低越好；不跨 M-R2／M-T1 |
+| 記憶帳本 M-R2／M-T1 [1](#zht-benchmark-metric-M-R2) | **11 / 14 (M-T1)** 🔷 🥇 | 15 / 19 (M-T1) | **14 / 19 (M-T1)** 🔹 | 15 / 20 (M-T1) | **40** ★★ 🔷 🥇 | **40** ★★ 🔷 🥇 | 41 | 44 | 51 | 同帳本越低越好，M-T1 先比下限，再比上界 |
 | 全聲母／字母聲母／傳統聲母／韻母亂序度 A/I/D/V [2](#zht-benchmark-metric-initialDisorderAIDV) | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **7 / 4 / 2 / 2** ★★ 🔷 | 4 / 1 / 1 / 5 | 5 / 2 / 2 / 5 | **3 / 0 / 0 / 4** ★★ 🔷 | 1 / 0 / 0 / 0 🥇 | A、I 為診斷；仍按 D+V 越低越好 |
 | 飛鍵成分（聲母／零聲母組／韻母） [3](#zht-benchmark-metric-flyingKeyComponents) | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | **0 / 0 / 0** ★★ 🔷 🥇 | 2 / 0 / 1 | 0 / 1 / 7 | 越少越好 |
 | [FA-1](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯稽核 [4](#zht-benchmark-metric-logicAuditFA1) | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **100.000000** 🔷 🥇 | **98.999608** ★★ | **98.298315** ★ | **98.298315** ★ | 97.708694 | 99.763391 | 越高越一致 |
 | [LU-v1r](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#代表方案性能) 邏輯均勻度 [5](#zht-benchmark-metric-logicUniformityLUv1r) | 75.544722 | 75.121291 | 76.344937 | 73.540672 | **83.486154** ★★ 🔷 🥇 | **81.361224** ★ 🔹 | 79.385336 | 78.897555 | 83.107434 | 越高越統一 |
-| 已占用碼位／音節數比 U/N（399／1407 域） [6](#zht-benchmark-metric-common399UniqueCodes) | 626 / 44.492% | 515 / 36.603% | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | 同音節域按比例越高越好 |
-| 音節重碼桶（399／1407 域） [7](#zht-benchmark-metric-common399CollisionBuckets) | 448 | 402 | 407 | 371 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | 同音節域越低越好 |
-| 受影響音節／占比（399／1407 域） [8](#zht-benchmark-metric-common399AffectedSyllables) | 1229 / 87.349% | 1294 / 91.969% | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | 同音節域按比例越低越好 |
+| 已占用碼位／音節數比 U/N（399／1407 域） [6](#zht-benchmark-metric-common399UniqueCodes) | **626 / 44.492%** 🔷 🥇 | **515 / 36.603%** 🔹 | 498 / 35.394% | 429 / 30.490% | **399 / 100.000%** ★★ 🔷 🥇 | **388 / 97.243%** ★ 🔹 | 355 / 88.972% | 372 / 93.233% | 399 / 100.000% 🥇 | 同音節域按比例越高越好 |
+| 音節重碼桶（399／1407 域） [7](#zht-benchmark-metric-common399CollisionBuckets) | 448 | **402** 🔹 | 407 | **371** 🔷 🥇 | **0** ★★ 🔷 🥇 | **11** ★ 🔹 | 43 | 27 | 0 🥇 | 同音節域越低越好 |
+| 受影響音節／占比（399／1407 域） [8](#zht-benchmark-metric-common399AffectedSyllables) | **1229 / 87.349%** 🔷 🥇 | **1294 / 91.969%** 🔹 | 1316 / 93.532% | 1349 / 95.878% | **0 / 0.000%** ★★ 🔷 🥇 | **22 / 5.514%** ★ 🔹 | 87 / 21.805% | 54 / 13.534% | 0 / 0.000% 🥇 | 同音節域按比例越低越好 |
 | 頻率加權 S2 miss [9](#zht-benchmark-metric-s2FrequencyWeightedMiss) | 13.777% | 15.943% | 16.976% | 18.026% | **0.000%** ★★ 🔷 🥇 | **0.362%** ★ 🔹 | 2.068% | 0.929% | 0.000% 🥇 | 越低越好 |
 | S2 補全平均碼長 [10](#zht-benchmark-metric-s2CompletionMeanKeys) | 2.843299 | 2.998938 | 2.980691 | 3.041932 | **2.000000** ★★ 🔷 🥇 | **2.028631** ★ 🔹 | 2.097424 | 2.072546 | 2.000000 🥇 | 越低越好 |
 | S2 補全中心時間（ms） [11](#zht-benchmark-metric-s2CompletionCenterMs) | 181.361 | 203.165 | 201.462 | 210.609 | **69.451** ★★ 🔷 🥇 | **75.149** ★ 🔹 | 89.817 | 90.257 | 79.890 | 越低越好 |
@@ -2380,7 +2380,7 @@ These reports cover current production configurations. [S005](https://pingshunhu
 | 四碼五截面平均跨詞長受影響率 [72](#zht-benchmark-metric-fourCodeCrossAffected) | **4.256%** 🔷 🥇 | **4.555%** 🔹 | 5.795% | 6.510% | **5.251%** ★★ | **5.948%** ★ | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 | 四碼五截面平均跨詞長首選損失率 [73](#zht-benchmark-metric-fourCodeCrossFirstChoiceLoss) | **1.319%** 🔷 🥇 | **1.334%** 🔹 | 1.801% | 2.003% | **1.821%** ★★ | **1.943%** ★ | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | —[?](#zht-benchmark-missing) | 越低越好 |
 
-★★／★：無調方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名（最多 4 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 8 列）；🥇：所有可比有效值（含首道）的最優值（最多 9 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本與音節域不同時不跨口徑頒獎，帶調值在這四行不參評；靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
+★★／★：無調方案中除[首道 B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段) 外的第一／第二名（最多 4 列）；🔷／🔹：除首道外可比方案的第一／第二名（最多 8 列）；🥇：所有可比有效值（含首道）的最優值（最多 9 列）。三個範圍獨立，並列採競賽排名；按未捨入原值排名，顯示值相同不一定並列。記憶帳本按 M-T1／M-R2 分組，碼位占比、音節重碼桶和受影響音節占比按 1407／399 音節域分組。各組獨立評 🔷、🔹 和 🥇。靜態空碼、音節域大小和上下排分布不判優。其餘跨合同模型分只表示所列任務成本，不等於真人速度。詳見逐項註釋。
 
 竹系 v5.2 發布分為 9.344919。為統一各欄詞軌的參考值，本表用同一組 [S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts) 逐軌耗時複算，預設分為 9.346135，各費用倍率也採用此口徑。冰雪蟬道的 v7 沿用發布頁的 21×26 帶調軌權。
 
@@ -2390,7 +2390,7 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 <a id="zht-benchmark-metric-M-R2"></a>
 
-**[1] 記憶帳本 M-R2／M-T1**：無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩種帳本不同，帶調值不參與本行獎牌；均不是實測學習時間。
+**[1] 記憶帳本 M-R2／M-T1**：無調 M-R2 逐項計入非原鍵聲韻映射和額外路由規則；帶調顯示 M-T1「壓縮規則下限／保守關聯上界」，不是分數比值。兩組獨立頒獎。M-R2 取低值，M-T1 先比下限，再比上界，均取低值，兩項相同才並列。兩種帳本都不衡量實際學習時間。
 
 <a id="zht-benchmark-metric-initialDisorderAIDV"></a>
 
@@ -2694,14 +2694,14 @@ CKT 6.1 v7 採已修正五軌模型（含五字以上詞），依鍵域凍結 q�
 
 #### 完整測評報告
 
-目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-d6c162244aad)。
+目前生產布局與外部基線的可複算比較見[目前布局比較報告](reports/shenyun-comparison.md#current-layout-0e738d41cbad)。
 
 ### 研究報告與稽核資料
 
 以下報告對應目前生產設定；[S005](https://pingshunhuangalex.gitbook.io/rime-xkjd/learn-xkjd/layouts)、[B04](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#探索阶段)、聲筆小鶴與小鶴音形僅作為外部對照。
 
 - [布局研究與目前採用對照](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/README_CN.md#production-layouts)：布局的凍結設定、搜尋證據與本倉庫實作入口；[同列研究複現說明](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/blob/main/docs/research-history/samecol-2026-12-integration.md)區分歷史 CKT v5.2／v5.1 搜尋與後續 v7 發布。
-- [目前七布局／十生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-d6c162244aad)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
+- [目前七布局／十生產雙拼方案比較](reports/shenyun-comparison.md#current-layout-0e738d41cbad)：生產輔序、五輔語義、CKT v5.2 與 CKT 6.1 v7、逐軌耗時與鍵位負載；[原始 JSON](reports/shenyun-comparison.json)、[v7 凍結原始統計](scripts/data/current-ckt61-v7.json)。
 - [目前十二方案 5500 字真實按鍵復測](reports/5500字_当前生产方案复测.md)：5500 漢字與 392 標點，包含按均鍵升序排列的完整統計表、真實邊界與獨立回放驗證、查詢器提速對照；[原始 JSON](reports/5500字_当前生产方案复测.json)、[來源證據](reports/5500字_当前生产方案复测_来源与提速证据.json)、[確認續按採用證據](reports/5500字_当前生产方案复测_确认续按采用证据.json)。
 - [歷史 5500 字熱力圖與場景回放](reports/十一场景_5500字_当前十二方案对比评测.md)：保留舊布局和舊評測口徑的圖表；[歷史鍵頻 JSON](reports/5500字_当前十二方案最优切分实测结果.json)、[逐場景回放](reports/十一场景_5500字_当前十二方案逐键对齐回放/)。
 - [歷史十二方案 5000 字評測](reports/十篇五百字_当前十二方案最优切分及字词比率报告.md)：十篇文稿的最優切分、字詞比例與選重；[原始 JSON](reports/5000字_当前十二方案最优切分实测结果.json)。

@@ -9,9 +9,9 @@ export const readmeBenchmarkRows = [
 			zht: "記憶帳本 M-R2／M-T1",
 		},
 		{
-			zh: "同账本越低越好；不跨 M-R2／M-T1",
-			en: "Lower within one ledger; no M-R2/M-T1 ranking",
-			zht: "同帳本越低越好；不跨 M-R2／M-T1",
+			zh: "同账本越低越好，M-T1 先比下限，再比上界",
+			en: "Lower within each ledger. For M-T1 compare lower then upper counts",
+			zht: "同帳本越低越好，M-T1 先比下限，再比上界",
 		},
 		"integer",
 	],
