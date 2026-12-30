@@ -71,6 +71,13 @@ export function auditMarginalSyllables() {
 					.map((row) => row.reading),
 			),
 		].sort(),
+		characters: rows
+			.filter((row) => row.reading.slice(0, -1) === syllable)
+			.sort((a, b) => b.weight - a.weight)
+			.filter(
+				(row, i, values) => values.findIndex((r) => r.text === row.text) === i,
+			)
+			.slice(0, 8),
 	}));
 	const schemas = Object.fromEntries(
 		marginalAuditSchemas.map((schema) => {
@@ -86,9 +93,15 @@ export function auditMarginalSyllables() {
 					.filter((line) => !line.startsWith("#") && line.includes("\t"))
 					.map((line) => line.split("\t") as [string, string]),
 			);
+			const codesByReading = new Map(
+				[...new Set(rows.map((row) => row.reading))].map((reading) => [
+					reading,
+					algebra.apply(reading),
+				]),
+			);
 			const encoded = rows.map((row) => ({
 				...row,
-				code: algebra.apply(row.reading),
+				code: codesByReading.get(row.reading)!,
 			}));
 			const targets = colloquialReadings.map(([text, reading]) => {
 				const entry = rows.find(
@@ -122,8 +135,7 @@ export function auditMarginalSyllables() {
 	return { commonSyllables: common.size, inventory, schemas };
 }
 
-export function marginalProbeCases() {
-	const audit = auditMarginalSyllables();
+export function marginalProbeCases(audit = auditMarginalSyllables()) {
 	return {
 		contract: "marginal-syllables-diagnostic-v1",
 		definition:
@@ -174,7 +186,7 @@ if (import.meta.main) {
 	mkdirSync(dirname(casesPath), { recursive: true });
 	writeFileSync(
 		casesPath,
-		JSON.stringify(marginalProbeCases(), null, 2) + "\n",
+		JSON.stringify(marginalProbeCases(audit), null, 2) + "\n",
 	);
 	console.log(
 		`Common399 之外 ${audit.inventory.length} 种拼写；${marginalAuditSchemas.length} 套布局审计写入 ${output}，候选请求写入 ${casesPath}`,

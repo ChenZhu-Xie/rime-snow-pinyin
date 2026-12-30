@@ -51,6 +51,8 @@
 /.aoua
 /.auai
 /.eieo
+/.oaao
+/.oeao
 /.oeeo
 /.oeua
 /.oioe
@@ -208,8 +210,10 @@
 /liooo
 /liuei
 /liueu
+/loaao
 /loaie
 /loaoo
+/loeao
 /loeeu
 /loeii
 /loeua
@@ -247,7 +251,9 @@
 /oioue
 /oiuaa
 /oiuei
+/ooaao
 /ooaiu
+/ooeao
 /oooeu
 /oouaa
 /oouei
@@ -3238,6 +3244,7 @@ hciiae
 hciiea
 hcoaee
 hcoiua
+hcooeo
 hcooua
 hcuaoi
 hcuiua
@@ -3254,6 +3261,7 @@ hdoaoa
 hdoauu
 hdoiea
 hdooae
+hdooeo
 hdoooe
 hdooua
 hdouoi
@@ -3282,6 +3290,7 @@ heoeae
 heoeia
 heoiae
 heoiea
+heooeo
 heooua
 heouee
 heouia
@@ -10958,6 +10967,7 @@ xboeuo
 xboeuu
 xboiue
 xboiuu
+xbooeo
 xboooe
 xboouu
 xbouuu
@@ -11461,6 +11471,7 @@ xviuei
 xviuio
 xviuoe
 xviuoo
+xvoaao
 xvoaeo
 xvoaoi
 xvoauu

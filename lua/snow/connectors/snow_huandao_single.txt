@@ -2914,6 +2914,7 @@ hioaae
 hioaee
 hioeae
 hioiea
+hiooeo
 hiooua
 hiouii
 hiuaae
@@ -3003,6 +3004,7 @@ hkoeoa
 hkoiea
 hkoiii
 hkooae
+hkooeo
 hkoooe
 hkoouo
 hkoueo
@@ -3141,6 +3143,7 @@ hnoeoi
 hnoiea
 hnoiii
 hnoiua
+hnooeo
 hnooua
 hnoouo
 hnouau
@@ -8331,8 +8334,10 @@ rliuau
 rliuei
 rliueu
 rliuoo
+rloaao
 rloaie
 rloaoo
+rloeao
 rloeeu
 rloeii
 rloeua
@@ -8366,7 +8371,9 @@ rmieia
 rmioei
 rmioia
 rmiuau
+rmoaao
 rmoaoe
+rmoeao
 rmoeeo
 rmoeeu
 rmoeua
@@ -8410,7 +8417,9 @@ roioue
 roiuaa
 roiuau
 roiuei
+rooaao
 rooaiu
+rooeao
 rooeia
 rooiae
 rooiie
@@ -10767,6 +10776,7 @@ xboiee
 xboioo
 xboiue
 xboiuu
+xbooeo
 xboooe
 xboouu
 xbouai
@@ -11398,6 +11408,7 @@ xviuei
 xviuio
 xviuoe
 xviuoo
+xvoaao
 xvoaeo
 xvoaoi
 xvoauu

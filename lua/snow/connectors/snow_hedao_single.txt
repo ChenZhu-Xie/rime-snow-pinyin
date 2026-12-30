@@ -2651,6 +2651,7 @@ hdoaae
 hdoaee
 hdoeae
 hdooae
+hdooeo
 hdoooe
 hduaae
 hduuae
@@ -2861,6 +2862,7 @@ hmoeie
 hmoeii
 hmoieu
 hmooei
+hmooeo
 hmooeu
 hmouee
 hmouei
@@ -3265,6 +3267,8 @@ jceuua
 jceuuu
 jcieii
 jcioei
+jcoaao
+jcoeao
 jcoeii
 jcuaa
 jcuaei
@@ -9939,6 +9943,7 @@ yfoeui
 yfoeuo
 yfoeuu
 yfoiuu
+yfooeo
 yfoouu
 yfouuu
 yfuiou
