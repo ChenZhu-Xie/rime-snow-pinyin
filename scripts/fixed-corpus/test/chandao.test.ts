@@ -84,6 +84,26 @@ test("蝉道运行时只在 50 个声声空桶分配简词，不占用合法的�
 	assert.equal(words.size, 299);
 });
 
+test("蝉道高频二码分流后保留原字首形，重复首选让给三码", () => {
+	const fixed = new Map(
+		read("snow_chandao.fixed.txt")
+			.split(/\r?\n/u)
+			.map((line) => line.split("\t") as [string, string]),
+	);
+	for (const [code, word] of Object.entries({
+		bi: "版",
+		bie: "板",
+		to: "腿",
+		toi: "铁",
+		"w.": "微",
+		"w.u": "危",
+		"s;i": "众",
+		hie: "环",
+		lle: "列",
+		hpo: "恒",
+	}))
+		assert.equal(fixed.get(code), word, code);
+});
 test("蝉道后备匹配字必须实际承担短连字首选", () => {
 	const keys = JSON.parse(read("config/connector-trial.json")).schemas
 		.snow_chandao.keys;

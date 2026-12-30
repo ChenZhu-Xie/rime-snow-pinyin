@@ -48,6 +48,15 @@ export const reviewedShapeThirds: Readonly<
 		["德", "dlu"],
 		["铁", "tli"],
 	]),
+	snow_chandao: new Map([
+		["板", "bie"],
+		["铁", "toi"],
+		["危", "w.u"],
+		["众", "s;i"],
+		["环", "hie"],
+		["列", "lle"],
+		["恒", "hpo"],
+	]),
 	snow_jiandao: new Map([["串", "wti"]]),
 	snow_hedao: new Map([["串", "xri"]]),
 	snow_huandao: new Map([
@@ -141,6 +150,8 @@ const softFilterBySchema: Readonly<
 		}
 	>
 > = {
+	// 仅在蝉道放开同桶软过滤，板、铁、危分别保留 bie、toi、w.u。
+	snow_chandao: { exemptions: ["腿", "微", "版"] },
 	snow_zhudao: { additions: ["越"] },
 	snow_zhupin: { additions: ["越", "已"] },
 	snow_hedao: { exemptions: ["狂", "胖"], additions: ["故"] },

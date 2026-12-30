@@ -2772,6 +2772,7 @@ yeuaeu	0	颍上	7025	post	-
 yeuaeu	0	颖上	1000	post	-
 yeuao	0	迎上	13580	post	a
 yeuaoa	0	迎上	13580	post	-
+yeuaue	0	颍上	7025	post	-
 yf	0	亦是	92625	post	o
 yfo	0	亦是	92625	post	e
 yfoe	0	亦是	92625	post	u

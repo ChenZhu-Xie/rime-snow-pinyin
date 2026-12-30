@@ -94,8 +94,8 @@ be	本
 bf	必
 bg	败
 bh	部
-bi	板
-biu	版
+bi	版
+bie	板
 bj	棒
 bk	变
 bka	办
@@ -245,6 +245,7 @@ he	很
 hg	坏
 hh	户
 hi	喊
+hie	环
 hj	或
 hk	换
 hka	汗
@@ -252,6 +253,7 @@ hl	会
 hn	呼
 ho	回
 hp	红
+hpo	恒
 hq	好
 hs	话
 hse	画
@@ -365,6 +367,7 @@ lk	乱
 lka	练
 ll	累
 lla	泪
+lle	列
 llo	类
 llu	乐
 lo	雷
@@ -520,6 +523,7 @@ s.	着
 s.u	追
 s/	中
 s;	正
+s;i	众
 s;o	送
 s;u	种
 sa	照
@@ -585,8 +589,8 @@ tk	探
 tl	特
 tmi	拖
 tn	凸
-to	铁
-tou	腿
+to	腿
+toi	铁
 tp	同
 tpo	疼
 tq	条
@@ -633,8 +637,8 @@ vwe	查
 vy	除
 vz	超
 w,	弯
-w.	危
-w.u	微
+w.	微
+w.u	危
 wb	歪
 wc	温
 wd	问

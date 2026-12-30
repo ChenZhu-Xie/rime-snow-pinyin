@@ -201,6 +201,7 @@ for (const [schemaId, schemeId, count] of [
 	["snow_jiandao", "classic-shape", 38],
 	["snow_hedao", "rc26-shape", 41],
 	["snow_huandao", "huandao", 17],
+	["snow_chandao", "chandao", 31],
 ] as const) {
 	test(`${schemaId} 换辅仅增加本字本音的空闲六码，保留原码和全部短前缀`, () => {
 		const schema = load(read(schemaId + ".schema.yaml")) as {

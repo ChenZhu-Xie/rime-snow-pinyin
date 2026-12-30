@@ -116,5 +116,13 @@ deploy:
         assert: commit == "人工智能" or error(probe())
       - send: ";xfsG"
         assert: (has("科学发展观")) or error(probe())
+      - send: "w."
+        assert: (cand[1].text == "微") or error(probe())
+      - send: "w.u"
+        assert: (cand[1].text == "危") or error(probe())
+      - send: "s;i"
+        assert: (cand[1].text == "众") or error(probe())
+      - send: "vuioeu"
+        assert: (cand[1].text == "𬬮") or error(probe())
       - send: "tmuiue"
         assert: (cand[1] and cand[1].text == "托") or error(probe())
