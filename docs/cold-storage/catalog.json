@@ -4934,6 +4934,166 @@
           "historicalIndexPreserved": true
         }
       ]
+    },
+    {
+      "id": "20261231T141232Z-d5b22092-a8499c",
+      "archiveBranch": "main",
+      "archiveHead": "d5b2209239a9da3847acdd3aa3b979e599abfbe4",
+      "indexSha256": "8869f25b379c8a7460f2daeceade302a0840afef8428f9b53277e4058251b460",
+      "entries": [
+        {
+          "original": "output/five-audit/joint",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/five-audit/joint",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 178,
+          "bytes": 5631762862,
+          "manifest": "00.files.jsonl",
+          "manifestSha256": "59807d711269e0abfa63702b913bb1e81848295e53daa7c140a533e7aeae6698",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\five-audit\\joint",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/five-audit/perm/tprior",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/five-audit/perm/tprior",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 328,
+          "bytes": 3780235759,
+          "manifest": "01.files.jsonl",
+          "manifestSha256": "2fc4abf45e2bc99ac34eae30d0b4d3bce81c3d79f7064e43b5f867103bb41c7c",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\five-audit\\perm\\tprior",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/five-audit/perm/traces",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/five-audit/perm/traces",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 32,
+          "bytes": 853315700,
+          "manifest": "02.files.jsonl",
+          "manifestSha256": "261b583cd4ce71ed620c3827e5ec9909a3db499fb1e057549bca843c9900c164",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\five-audit\\perm\\traces",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/five-audit/v7",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/five-audit/v7",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 56,
+          "bytes": 6443585323,
+          "manifest": "03.files.jsonl",
+          "manifestSha256": "bad47fd28de1bc14bedcc8eaf9ce8b79dfb4ac52857883b64a5276cbb1318be1",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\five-audit\\v7",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          },
+          "selection": "Only the 56 numbered CKT layout input JSON files. Scripts and reports retained on hot disk."
+        },
+        {
+          "original": "output/poly9",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/poly9",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2082,
+          "bytes": 3427497740,
+          "manifest": "04.files.jsonl",
+          "manifestSha256": "61af12eaf96b64fcfbb9593f823cce4487439dd2ec24394db57b27802ac71156",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\poly9",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/poly-final",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/poly-final",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 715,
+          "bytes": 1305531771,
+          "manifest": "05.files.jsonl",
+          "manifestSha256": "6d0a0168b215bc1f09d4a9079cd4bcd52bda54de6e630d64568615410fc61ea4",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\poly-final",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/eight17",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/eight17",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 304,
+          "bytes": 837367239,
+          "manifest": "06.files.jsonl",
+          "manifestSha256": "98b1f577556d8a37d230d6254dfd40ace52eec9cef077fe8a823664bbfd89648",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\eight17",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/eight18",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/eight18",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 355,
+          "bytes": 885075301,
+          "manifest": "07.files.jsonl",
+          "manifestSha256": "e3544ddc1fad9a89d521fee70eccf28fee90322c7a170a873633393729e37b23",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\eight18",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/words19",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/words19",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 2407,
+          "bytes": 2709225401,
+          "manifest": "08.files.jsonl",
+          "manifestSha256": "a6940666d6df756007a5adcafbeed5206905b242df192877b85448669c845a4f",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\words19",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        },
+        {
+          "original": "output/rime-deployments",
+          "coldRelative": "20261231T141232Z-d5b22092-a8499c/archive/output/rime-deployments",
+          "state": "source-removed-after-verified-snapshot",
+          "files": 1756,
+          "bytes": 6096183651,
+          "manifest": "09.files.jsonl",
+          "manifestSha256": "16a464f8894fef514901e2a7da80399053bd755287f698442eddea55f56b1746",
+          "sourceHead": null,
+          "provenance": {
+            "absoluteOriginal": "D:\\C2D\\Documents\\rime-snow-pinyin\\output\\rime-deployments",
+            "sourceBranch": null,
+            "basis": "Historical ignored experiment outputs; exact generation commits unknown."
+          }
+        }
+      ],
+      "receiptSha256": "f09cdd443b500188ac315c44a9e4cff6202218deaad41e75cea3e96200808ce1"
     }
   ]
 }
