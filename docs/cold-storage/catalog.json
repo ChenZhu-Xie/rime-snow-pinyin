@@ -5094,6 +5094,30 @@
         }
       ],
       "receiptSha256": "f09cdd443b500188ac315c44a9e4cff6202218deaad41e75cea3e96200808ce1"
+    },
+    {
+      "id": "20270101T143700Z-38d50572-5aux11",
+      "archiveBranch": "main",
+      "archiveHead": "38d50572afc6e318eb0d4e35de1ca888f141faab",
+      "indexSha256": "3520793b72387422e04f1cb7a32043af530b3c4fba8fe1d7b42dda5e10674f24",
+      "entries": [
+        {
+          "original": "output/five-audit",
+          "coldRelative": "20270101T143700Z-38d50572-5aux11/archive",
+          "state": "verified-compressed-snapshot-partial-source-retention",
+          "files": 1,
+          "bytes": 11958878655,
+          "manifest": "00.files.jsonl",
+          "manifestSha256": "c1c60753fdaef1b447cd0141322a2723da907fa87d2c1307dd3e12057eb4d062",
+          "sourceHead": null,
+          "sourceManifestSha256": "9a8cb24ba79057cf837e49b2e50405ff18c1540d7a80c0345a5e8ad079ff1100",
+          "sourceFiles": 70428,
+          "sourceBytes": 52226920104,
+          "selection": "five-audit.tar.zst members relative to original. See source.files.jsonl. New standard runs under standard/ are separate evidence."
+        }
+      ],
+      "evidenceManifestSha256": "41534a70ce44d76ab0b2ca5c2e3caeefa9d70cc8a70dce6042c40a61947fdcfc",
+      "receiptSha256": "220d4af566492542b891b8eeecc396aafeaf6999be1e6dadc790097e87c8f3b3"
     }
   ]
 }
