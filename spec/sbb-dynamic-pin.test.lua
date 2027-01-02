@@ -569,4 +569,34 @@ for _, row in ipairs({
   user_dict.fini(u)
 end
 
+-- 经典声声辅从空桶动态生成，首辅保存在 shape_input，三拼也一样。
+for _, row in ipairs({ { "snow_jiandao", "o" }, { "snow_sanpin", "u" } }) do
+  short_codes.reset_cache()
+  mem_db = make_mem_db()
+  local h = make_harness(row[1])
+  local u, f, t = { engine = h.engine }, { engine = h.engine }, { engine = h.engine }
+  user_dict.init(u)
+  fix.init(f)
+  short_character.init(t)
+  local code = "yx" .. row[2]
+  assert(not u.dict[code] and short_codes.resolve(u).pair_by_code.yx == "一些")
+  h.context.input = "yx"
+  h.segment._end = 2
+  h.props.shape_input = row[2]
+  h.props.shape_status = "initial_pair"
+  local alt = Candidate("initial_pair", 0, 2, "也许", "")
+  h.set_selected(alt, 25)
+  assert(user_dict.func(KeyEvent("Control+slash"), u) == snow.kAccepted)
+  local menu = run_fix_and_short(h, f, t, "yx", row[2], "initial_pair",
+      { Candidate("initial_pair", 0, 2, "原词", ""), alt })
+  assert(menu[1].text == "也许" and short_codes.resolve(u).pair_by_code[code] == "也许")
+  assert(short_codes.resolve(u).pair_by_code.yx == "一些")
+  h.set_selected(menu[1], 1)
+  assert(user_dict.func(KeyEvent("Control+backslash"), u) == snow.kAccepted)
+  assert(not short_codes.resolve(u).pair_by_code[code])
+  short_character.fini(t)
+  fix.fini(f)
+  user_dict.fini(u)
+end
+
 print("sbb-dynamic-pin.test.lua: SB/SBB/SS/SSB passed")
