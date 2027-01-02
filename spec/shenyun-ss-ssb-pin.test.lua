@@ -286,10 +286,11 @@ do
 end
 
 -- ============================================================
--- 2. 冰雪鹤拼（snow_hepin）与冰雪鹮道（snow_huandao）SS / SSB 独立替换验证
+-- 2. 冰雪鹤拼（snow_hepin）、冰雪鹮道与冰雪蝉道 SS / SSB 独立替换验证
 -- ============================================================
 for _, case in ipairs({
   { schema = "snow_hepin", ss = "df", ss_def = "地方", ss_alt = "电费", ssb = "dfa", ssb_def = "对方", ssb_alt = "大发" },
+  { schema = "snow_chandao", ss = "/f", ss_def = "安放", ss_alt = "偶发", ssb = "/fe", ssb_def = "而发", ssb_alt = "爱抚" },
   { schema = "snow_huandao", ss = "bg", ss_def = "不够", ss_alt = "表格", ssb = "bga", ssb_def = "办公", ssb_alt = "保管" },
 }) do
   local h = make_harness(case.schema, false)

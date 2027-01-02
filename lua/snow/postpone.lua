@@ -44,7 +44,8 @@ function filter.init(env)
     end
     env.hard_short_codes, _, env.short_state = short_character.load_codes(env)
     if (id == "snow_liandao" or id == "snow_liudao") or (id == "snow_landao" or id == "snow_zhudao") or (id == "snow_lanpin" or id == "snow_zhupin") then
-      env.shortcut_owners = shortcut_priority.load(id)
+      env.base_shortcut_owners = shortcut_priority.load(id)
+      env.shortcut_owners = env.base_shortcut_owners
     end
   end
   if config:get_string("word_length/layout") == "21x26" then
@@ -127,6 +128,7 @@ function filter.finalize(postponed_candidates, regular_candidates, final_table, 
   if env.is_21x21 then
     local state = short_codes_store.resolve(env)
     env.short_state = state
+    if env.base_shortcut_owners then env.shortcut_owners = shortcut_priority.resolve(env, state.pair_overrides) end
     env.hard_short_codes = state.short_codes
   elseif env.is_21x26 and shortcut_priority.resolve then
     env.shortcut_owners = shortcut_priority.resolve(env)

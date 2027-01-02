@@ -84,20 +84,21 @@ function filter.load(schema)
   return data
 end
 
---- 将 21×26 用户词典里的声声（SS）／声声辅（SSB）及一简覆盖动态叠加到静态归属表上；
+--- 合并声声／声声辅归属。21×21 系列复用简码缓存，21×26 系列同时处理一简。
 --- 热路径仅做 O(1) 版本号比对，无覆盖时直接零拷贝复用 base_shortcut_owners。
 ---@param env table
+---@param pair_overrides? table<string, ShenyunOverrideEntry>
 ---@return ShortcutOwners|nil
-function filter.resolve(env)
+function filter.resolve(env, pair_overrides)
   local base = env.base_shortcut_owners or env.shortcut_owners
-  if not base or not env.is_21x26 or not env.user_dict then
+  if not base or (not env.is_21x26 and not pair_overrides) or not env.user_dict then
     return base
   end
   local ver = short_codes.version(env.user_dict_name)
   if env.resolved_version == ver and env.shortcut_owners then
     return env.shortcut_owners
   end
-  local delta = short_codes.resolve_21x26_overrides(env)
+  local delta = pair_overrides and { overrides = pair_overrides } or short_codes.resolve_21x26_overrides(env)
   if next(delta.overrides) == nil then
     env.shortcut_owners = base
     env.resolved_version = ver

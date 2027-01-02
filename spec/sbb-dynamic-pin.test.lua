@@ -510,4 +510,63 @@ do
   hint.fini(hint_env)
 end
 
-print("sbb-dynamic-pin.test.lua: all idempotent SB/SBB cases passed")
+
+-- 使用生产槽位，模拟翻页后的选择。经典两套没有默认 SSB。
+for _, row in ipairs({
+  { "snow_jiandao", "be" }, { "snow_sanpin", "be" },
+  { "snow_landao", "bd", "bda" }, { "snow_lanpin", "bd", "bda" },
+  { "snow_liandao", "fg", "fga" }, { "snow_liudao", "b/", "/ba" },
+  { "snow_zhudao", "/b", "/ba" }, { "snow_zhupin", "/b", "/ba" },
+}) do
+  local id, ss, ssb = table.unpack(row)
+  short_codes.reset_cache()
+  mem_db = make_mem_db()
+  local h = make_harness(id)
+  local u, f, t = { engine = h.engine }, { engine = h.engine }, { engine = h.engine }
+  user_dict.init(u)
+  fix.init(f)
+  short_character.init(t)
+  local function pin(code, word, kind)
+    local input = id:match("pin$") and code or code:sub(1, kind == "sbb_word" and 1 or 2)
+    h.context.input = input
+    h.segment._end = #input
+    h.props.shape_input = code:sub(#input + 1)
+    h.props.shape_status = kind == "sbb_word" and "" or "initial_pair"
+    local cand = Candidate(kind, 0, #input, word, "")
+    h.set_selected(cand, 25)
+    assert(user_dict.func(KeyEvent("Control+slash"), u) == snow.kAccepted)
+    assert(h.segment.selected_index == 0)
+    local menu = run_fix_and_short(h, f, t, input, h.props.shape_input, h.props.shape_status,
+        { Candidate(kind, 0, #input, "旧词", ""), cand })
+    assert(menu[1].text == word, id .. code)
+    return short_codes.resolve(u)
+  end
+  local base = short_codes.resolve(u)
+  local old = assert(base.pair_by_code[ss])
+  assert(not short_codes.is_pair_slot(u, "bb", Candidate("phrase", 0, 2, "宾", "")))
+  assert(not short_codes.is_pair_slot(u, "bb", Candidate("phrase", 0, 2, "其他", "")))
+  assert(not short_codes.is_pair_slot(u, "bbai", Candidate("initial_pair", 0, 2, "其他", "")))
+  local state = pin(ss, "例词", "initial_pair")
+  assert(state.pair_by_code[ss] == "例词" and state.removed_default_sbb[old])
+  assert(not state.reverse_630["例词"] and not state.hint_by_code[ss])
+  if ssb then
+    assert(t.shortcut_owners.words["例词"] == ss and not t.shortcut_owners.words[old])
+    assert(state.pair_by_code[ssb] == base.pair_by_code[ssb])
+    state = pin(ssb, "例词", "initial_pair")
+    assert(not state.pair_by_code[ss] and state.pair_by_code[ssb] == "例词")
+    assert(t.shortcut_owners.words["例词"] == ssb and not t.shortcut_owners.codes[ss])
+  end
+  state = pin("baa", "例词", "sbb_word")
+  assert(not state.pair_by_code[ssb or ss] and state.reverse_630["例词"] == "baa")
+  state = pin(ss, "例词", "initial_pair")
+  assert(not state.sbb_by_code.baa and not state.reverse_630["例词"])
+  state = pin(ss, old, "initial_pair")
+  assert(state.pair_by_code[ss] == old and not state.pair_overrides[ss])
+  assert(not state.short_codes["例词"])
+  if ssb then assert(t.shortcut_owners.words[old] == ss) end
+  short_character.fini(t)
+  fix.fini(f)
+  user_dict.fini(u)
+end
+
+print("sbb-dynamic-pin.test.lua: SB/SBB/SS/SSB passed")

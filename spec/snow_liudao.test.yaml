@@ -30,7 +30,29 @@ script: |
     return table.concat(parts, " | ")
   end
 
+  function remember_free(slot)
+    if not cand[2] or cand[2].text == cand[1].text then return false end
+    if slot == "ss" then ss_free = cand[2].text else ssb_free = cand[2].text end
+    return true
+  end
 deploy:
+  pair_pin:
+    patch:
+      translator/enable_user_dict: false
+      translator/enable_schema_user_dict: true
+    tests:
+      - send: fg
+        assert: cand[1].text == "分给" and remember_free("ss")
+      - send: "fg{Down}{Control+slash}"
+        assert: cand[1].text == ss_free and cand[1].comment:find("📌", 1, true)
+      - send: fga
+        assert: cand[1].text == "发给" and remember_free("ssb")
+      - send: "fga{Down}{Control+slash}"
+        assert: cand[1].text == ssb_free and cand[1].comment:find("📌", 1, true)
+      - send: "fga{Control+backslash}"
+        assert: cand[1].text == "发给"
+      - send: "fg{Control+backslash}"
+        assert: cand[1].text == "分给"
   symbols:
     patch:
       translator/enable_user_dict: false

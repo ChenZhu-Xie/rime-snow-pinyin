@@ -7,9 +7,12 @@ local snow = require "snow.snow"
 local M = {}
 
 local EXCLUSIVE_SLOT_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo][aviuo]?$"
+local PAIR_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][bpmfdtnlgkhjqxzcsrywe;/][aviuo]?$"
 local SHORT_CODE_PATTERN = "^[bpmfdtnlgkhjqxzcsrywe;/][aviuo]?[aviuo]?$"
 
 ---@class ShortCodesState
+---@field pair_by_code table<string, string>
+---@field pair_overrides table<string, ShenyunOverrideEntry>
 ---@field version integer
 ---@field has_user_dict boolean
 ---@field short_codes table<string, string>
@@ -58,6 +61,24 @@ local function split_words(entry)
     end
   end
   return words
+end
+
+-- 两个声母也可能是普通声韵码。仅接管空桶候选或已有简词的槽。
+local function phrase(word)
+  return word and (utf8.len(word) or 0) >= 2 and not word:match("^[%w%p]+$")
+end
+
+function M.is_pair_slot(env, code, candidate)
+  if not code:match(PAIR_PATTERN) or not phrase(candidate.text) then return false end
+  local first = split_words(env.dict and env.dict[code])[1]
+  if first and not phrase(first) then return false end
+  return candidate.type == "initial_pair"
+      or env.engine.context:get_property("shape_status") == "initial_pair"
+      or phrase(first) == true
+end
+
+local function tracked(code)
+  return code:match(SHORT_CODE_PATTERN) or code:match(PAIR_PATTERN)
 end
 
 --- 判断 21×26 编码是否属于声声（SS，2 码）或声声辅（SSB，3 码且末码为 aeuio）独占槽。
@@ -128,7 +149,7 @@ local function read_base_dict(dict_path)
     local raw = snow.acquire_tsv(dict_path)
     local copy = {}
     for code, entry in pairs(raw) do
-      if code:match(SHORT_CODE_PATTERN) then
+      if tracked(code) then
         copy[code] = entry
       end
     end
@@ -174,7 +195,7 @@ function M.resolve(env)
     if da then
       for k, v in da:iter() do
         local code, word = k:match("^([^\t ]+) \t(.+)$")
-        if code and word and code:match(SHORT_CODE_PATTERN) then
+        if code and word and tracked(code) then
           local parsed = snow.parse and snow.parse(v)
           if parsed then
             local epoch, index = snow.decode(parsed)
@@ -197,7 +218,7 @@ function M.resolve(env)
   ---@type table<string, boolean>
   local all_codes = {}
   for code in pairs(base) do
-    if code:match(SHORT_CODE_PATTERN) then all_codes[code] = true end
+    if tracked(code) then all_codes[code] = true end
   end
   for code in pairs(overrides) do
     all_codes[code] = true
@@ -219,6 +240,7 @@ function M.resolve(env)
   local reverse_630 = {}
   ---@type table<string, string>
   local default_sbb_words = {}
+  local pair_by_code, pair_overrides = {}, {}
 
   -- 第一轮写入未覆盖项，第二轮写入用户覆盖项，确保用户手动固顶优先拥有归属权。
   for pass = 1, 2 do
@@ -227,14 +249,21 @@ function M.resolve(env)
       if (pass == 1 and not is_overridden) or (pass == 2 and is_overridden) then
         local default_words = split_words(base[code])
         local default_first = default_words[1]
-        if pass == 2 and #code == 3 and default_first and default_first ~= snow.placeholder then
+        local pair = code:match(PAIR_PATTERN)
+        if pass == 2 and (#code == 3 or pair) and default_first and default_first ~= snow.placeholder then
           local dlen = utf8.len(default_first)
           if dlen and dlen >= 2 and dlen <= 4 then
             default_sbb_words[default_first] = code
           end
         end
         local word = resolve_first_word(default_words, overrides[code])
-        if word then
+        if pair then
+          -- 普通声韵单字及声声简词都不能写入 630 提示、反查或 SBB 自由候选表。
+          if (not default_first or phrase(default_first)) and phrase(word) then pair_by_code[code] = word end
+          if is_overridden and (phrase(default_first) or pair_by_code[code]) then
+            pair_overrides[code] = { default_first = default_first, active = pair_by_code[code] }
+          end
+        elseif word then
           if #code == 2 and word == default_first and default_words[2] and default_words[2]:match("^%d+$") then
             number_aliases[code] = true
           end
@@ -263,10 +292,13 @@ function M.resolve(env)
     end
   end
 
+  for code, info in pairs(pair_overrides) do
+    if info.active then short_codes[info.active] = code end
+  end
   ---@type table<string, boolean>
   local removed_default_sbb = {}
   for word in pairs(default_sbb_words) do
-    if not sbb_by_word[word] then
+    if not short_codes[word] then
       removed_default_sbb[word] = true
     end
   end
@@ -275,6 +307,7 @@ function M.resolve(env)
   local state = {
     version = ver,
     has_user_dict = has_db,
+    pair_by_code = pair_by_code, pair_overrides = pair_overrides,
     short_codes = short_codes,
     abb_codes = abb_codes,
     sbb_by_code = sbb_by_code,
@@ -366,7 +399,7 @@ function M.resolve_21x26_overrides(env)
 end
 
 --- 查找同方案简码独占槽家族内当前仍持有 word 的其他槽位（用于双向自动释放）：
---- - 21×21：仅限声辅（2 码）↔ 声辅辅（3 码），绝不动一简或普通音节槽；
+--- - 21×21：声辅、声辅辅、声声、声声辅，绝不动一简或普通音节槽；
 --- - 21×26：仅限声声（2 码空桶）↔ 声声辅（3 码空桶），绝不动一简或普通音节槽。
 ---@param env table
 ---@param word string
@@ -379,6 +412,9 @@ function M.find_exclusive_owners(env, word, exclude_code)
   end
   if env.is_21x21 then
     local state = M.resolve(env)
+    for code, active in pairs(state.pair_by_code) do
+      if code ~= exclude_code and active == word then owners[#owners + 1] = code end
+    end
     for code, active in pairs(state.hint_by_code) do
       if code ~= exclude_code and active == word and M.is_exclusive_slot(code) then
         owners[#owners + 1] = code

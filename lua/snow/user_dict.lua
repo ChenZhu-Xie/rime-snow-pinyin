@@ -238,7 +238,7 @@ end
 ---@param env UserDictEnv
 ---@param epoch number
 function processor.replace_exclusive_slot(input, word, env, epoch)
-  -- 双向自动释放：若该词当前仍占据同家族另一个简码独占槽（21×21 SB↔SBB 或 21×26 SS↔SSB），
+  -- 双向自动释放：若该词当前仍占据同家族另一个简码独占槽（21×21 SB/SBB/SS/SSB 或 21×26 SS↔SSB），
   -- 自动释放旧槽为自然首选，保持全局唯一归属、不猜写替补固顶词。
   local old_slots = short_codes.find_exclusive_owners(env, word, input)
   for _, old_code in ipairs(old_slots) do
@@ -393,7 +393,7 @@ function processor.func(key_event, env)
   local epoch = snow.epoch()
 
   if key_event:eq(env.fix_key) then -- 固定/取消固定
-    local exclusive = (env.is_21x21 and short_codes.is_exclusive_slot(input))
+    local exclusive = (env.is_21x21 and (short_codes.is_exclusive_slot(input) or short_codes.is_pair_slot(env, input, candidate)))
         or (env.is_21x26 and short_codes.is_21x26_ss_ssb_slot(env, input, candidate))
     if exclusive and not processor.is_fixed(candidate) then
       processor.replace_exclusive_slot(input, word, env, epoch)
